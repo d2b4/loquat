@@ -19,6 +19,30 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-06: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on where a line's relation to its closure lives, C4's Norm part
+  (n4e4e) ([c4-norm.md](../plans/c4-norm.md)), found planning it. Under `com_path`'s
+  `plam` the inner tube holds the path's endpoints, whose ties to the closure's
+  endpoints `gcom_prem` could not give: a normal form does not say which term a tube's
+  end is related to. Options: (a) `gpath_parts` holds the endpoints' ties, which moving
+  along `glu_agree` cannot carry without the relation; (b) `gpath_parts` holds `gty_rel`
+  of the path line, which `glu_agree` cannot carry either, since a path's `teq_path` has
+  parts only at stages and so no `cteq_fam` follows under a renaming; (c) a law of `cteq`
+  under renaming, a new theorem over every clause of `teq_`; (d) `gcom_prem` holds
+  `gty_rel` of the instance's line ([gp_rel]), the rule `T_com` giving it from
+  `genv_line` and `genv_ty_rel`. Chosen (d): each builder has the relation at hand, at a
+  Π or Σ part from the parts of `teq_pi` and `teq_sigma`, at a decoding's abstraction
+  from `unat` of the code line, and it spares `gkan_tie`'s separate premise, revising
+  the sentence of the entry below that `gkan_tie` takes `gty_rel` of the line: it now
+  reads it from `gcom_prem`. A cost, tested in building it: `gkan_el_code` asks `unat`
+  of the code line, since `teq` at a decoding relates the codes it reads under no
+  renaming, and (n4e7) must give it from the universe's `urel`. Untested: the path case
+  itself, (n4e4e2). Reversing costs the field, its bullet in each builder
+  (`GluingKanFill.v`, `GluingKanStage.v`, `GluingKanPiLine.v`, `GluingKanPiFam.v`,
+  `GluingKanSigmaSnd.v`, `GluingKanSigmaFst.v`, `GluingKanCode.v`) and the premise on
+  `gkan_el_code`; it stops being cheap once (n4e7) reads the field. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-06: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on an argument's tie in composition at Π and Σ lines, C4's Norm part
   (n4e4c) ([c4-norm.md](../plans/c4-norm.md)), found building it. `gfam` and
   `gpi_tm` ask `gtie` of an argument, and the argument under `com_pi`'s `λ` is a

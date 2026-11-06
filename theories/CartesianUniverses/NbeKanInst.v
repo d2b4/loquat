@@ -6,7 +6,8 @@
     Π type (NbeKanPi.v) and at a Σ type (NbeKanSigma.v) gets the family's
     instance from the type's equality with itself, against every right
     side (the decision of 2026-11-05 on that instance). Part (n3d8h3c5)
-    of C4's Norm (docs/plans/c4-norm.md).
+    of C4's Norm (docs/plans/c4-norm.md). The instance on both sides
+    ([cteq_inst_both]) is for (n4e4e1).
 
     Source: Written here; Abel's habilitation thesis, §3.5, as C3's
     SubstOrder.v cites it, notes the extensional equality.
@@ -16,8 +17,7 @@
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
-From Loquat.CartesianUniverses Require Import NbeSbLevels NbeCtx NbeKanPiLaws NbeSemDsubst NbeSubstWk
-  NbeNeApp SyntaxLaws Fuel FuelOrder.
+From Loquat.CartesianUniverses Require Import NbeSbLevels NbeKanPiLaws NbeSemDsubst NbeNeApp SyntaxLaws.
 
 (** * The instance *)
 
@@ -121,6 +121,19 @@ Lemma cteq_subst1_inst l u B E D : cereg E ->
   cteq l B (ccons (ceval u E D) E) D B (ccons (ceval u E D) E) D ->
   cteq l (ty_subst1 u B) E D B (ccons (ceval u E D) E) D.
 Proof. intros G; exact (cteq_inst l (fun n => n) u B E D G). Qed.
+
+(** Two instances of families, equal at the values of their terms, are equal. *)
+Lemma cteq_inst_both l u X E D F (zeta : nat -> nat) Y E2 D2 : cereg E -> cereg E2 ->
+  cteq l X (ccons (ceval u E D) E) D Y (ccons (ceval F E2 D2) (fun k => E2 (zeta k))) D2 ->
+  cteq l (ty_subst1 u X) E D (ty_subst (scons F (fun n => var (zeta n))) Y) E2 D2.
+Proof.
+  intros G G2 C.
+  assert (GZ : cereg (ccons (ceval u E D) E)) by (apply cereg_ccons; [apply creg_eval, G | exact G]).
+  pose proof (cereg_inst zeta F E2 D2 G2) as GZ2.
+  pose proof (cteq_subst1_inst l u X E D G (cteq_refl _ _ _ _ _ _ _ GZ GZ2 C)) as C1.
+  pose proof (cteq_inst l zeta F Y E2 D2 G2 (cteq_refl _ _ _ _ _ _ _ GZ2 GZ (cteq_sym _ _ _ _ _ _ _ GZ GZ2 C))) as C2.
+  exact (cteq_trans _ _ _ _ _ _ _ _ _ _ G GZ2 G2 (cteq_trans _ _ _ _ _ _ _ _ _ _ G GZ GZ2 C1 C) (cteq_sym _ _ _ _ _ _ _ G2 GZ2 C2)).
+Qed.
 
 (** * Examples *)
 

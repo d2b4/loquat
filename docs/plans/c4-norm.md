@@ -38,18 +38,33 @@ fragment, which has no Kan composition and no Glue types.
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
     - (n4e4) Π, Σ and path lines. Split, each part may split further:
-      - (n4e4e) path lines, after C3's `GluingComAtPath.v`;
+      - (n4e4e) path lines, after C3's `GluingComAtPath.v`, the composition under
+        `com_path`'s `plam` at the line with the dimension swapped. Split, by the decision of
+        2026-11-06 on a line's relation to its closure:
+        - (n4e4e2) the premises of the inner composition. `gpath_line_parts`, as
+          `gsig_line_parts`, reads the line's parts from `gp_line` by `glu_path_inv`;
+          `NbeKanPath.v`'s `inner` splits into its `ckan_prem` and the application. The
+          tube splits: where the cofibration holds from `gp_tube` by `gtie_papp_at`; at
+          an endpoint from `gp_line`'s clause, whose end is equated with the instance's
+          by `E_papp0` and `E_papp1` at the filler (the types by `tyof_unique`), tied by
+          `gp_rel` with `gty_rel_conv` and `cteq_path_end`, the values by `ccof_split_l`
+          and `ccof_split_r`;
+        - (n4e4e3) the case: the base by `gl_papp` and `gtie_papp_at`, the composition by
+          `com_path_parts`, `E_com_path` and `gcom_gl`, the parts' predicate at every stage
+          to match `ckan_at_path`'s hypothesis;
     - (n4e5) Glue lines, after C3's `GluingComAtGlue.v` and what it reads;
     - (n4e6) universes, at `com_u`, which C3 has no case for;
     - (n4e8) `gkan_tie` (`GluingKanStage.v`), by the decision of 2026-11-06 on an argument's
       tie: from the closure's Kan predicate against any right side (`ckan_at_el_any`,
       `ckan_at_con_any` and the case at each former, generalising `NbeKanPiAny.v` beyond
-      parts that are decodings), at the instance's line, which `gty_rel` relates to the closure;
+      parts that are decodings), at the instance's line, which `gcom_prem`'s `gp_rel` relates to the
+      closure;
     - (n4e7) the induction, and the rule `T_com`. `GluingKan.v`'s `gcom_prem` asks
       the model's relations of a composition's parts and of the composition, which
       `NbeSemCom.v`'s `csem_com_prem` and `csem_com_at` give at the rule's line; at a
       part of a line they should come from the line's `ckv` (`NbeKanLineAll.v`),
-      untested until (n4e4);
+      untested until (n4e4). `gp_rel` comes from the rule's `genv_line` and `genv_ty_rel`,
+      `gkan_el_code`'s `unat` of the code line from the universe's `urel`, untested;
   - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
     `GluingS1ind*.v`, which reads composition at every line;
   - (n4f) the fundamental lemma and soundness, after C3's

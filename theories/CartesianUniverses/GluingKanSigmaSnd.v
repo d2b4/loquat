@@ -1,6 +1,7 @@
 (** A Σ line's composition in C4's gluing family, its second components: a second
     projection moved to the line at the filler ([ss_snd]), and the premises of the
-    composition of the second components ([gsig_snd_prem]). Part (n4e4d2) of C4's Norm
+    composition of the second components ([gsig_snd_prem]), with the family's relation to
+    its closure at the filler ([ss_rel]). Part (n4e4d2) of C4's Norm
     (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingComAtSigma.v (CartesianCircle), whose
@@ -17,7 +18,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingKanSigmaFill.
-From Loquat.CartesianUniverses Require Import NbeRbPi Presupposition.
+From Loquat.CartesianUniverses Require Import NbeKanInst NbeRbPi NbeSemComplete Presupposition.
 Import ListNotations.
 
 Section Snd.
@@ -98,6 +99,23 @@ Proof.
   exact (gtie_ty _ _ _ _ _ EX (gtie_ccof _ _ _ _ _ Rc' Cc (gtie_snd _ _ _ _ _ _ W2 Hfst Qs Rc Tu))).
 Qed.
 
+(** * The line in the model *)
+
+(** The family at the filler, related to the closure at the first components' filler. *)
+Theorem ss_rel : gty_rel (dshift_ctx Delta) Tq BF Eg (dup delta).
+Proof.
+  pose proof (gty_rel_conv _ _ _ _ _ _ (cereg_shift _ _ G) QL (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H)) as Hr.
+  intros tau z Theta Hz HT.
+  destruct (Hr tau z Theta Hz HT) as (k & C); cbn [ty_dsubst ty_ren] in C.
+  pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
+  assert (Gr : cereg (cenv_ren z (cenv_shift tau Eg))) by (apply cereg_ren, cereg_shift, cereg_shift, G).
+  pose proof (ss_fill_tie l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf K1 KF TF tau z Theta Hz HT) as Hy.
+  apply (cper_r_eq _ _ _ _ _ _ GT (creg_eval _ _ _ Gr) (comp_eq_eval_kripke _ _ _ _ _ (cereg_shift _ _ G))) in Hy.
+  pose proof (proj2 (cteq_sigma_parts _ _ _ _ _ _ _ _ _ GT Gr C) _ _ Hy) as C2.
+  exists k; rewrite ty_dsubst_subst1, ty_ren_subst1.
+  exact (cteq_inst_both _ _ _ _ _ _ (fun n => n) _ _ _ GT Gr C2).
+Qed.
+
 (** * The tube and the base *)
 
 Lemma ss_tube s x : Semantics.sat (dcomp s delta) a ->
@@ -150,7 +168,7 @@ Theorem gsig_snd_prem : ckan_at l BF BF rho rho delta ->
   gcom_prem l BF rho delta Delta Tq r r' a (snd t) (snd b) (snd T) (snd B).
 Proof.
   intros K.
-  refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ Fm ss_kan _ _ (proj1 ss_base) (proj2 ss_base) Mo2 K).
+  refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ ss_rel Fm ss_kan _ _ (proj1 ss_base) (proj2 ss_base) Mo2 K).
   - intros s x Ha.
     exact (gl_one_of_gl _ _ _ _ _ _ _ _ (GS s) (creg_eval _ _ _ (GS s)) (proj1 (ss_tube s x Ha))).
   - intros s x Ha; exact (proj2 (ss_tube s x Ha)).

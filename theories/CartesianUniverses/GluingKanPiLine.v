@@ -134,6 +134,42 @@ Proof.
   exact (wf_ty_ren _ _ _ _ _ (ren_ok_dshift _ _ _ Hxi) (wf_ctx_dshift _ _ HD) W).
 Qed.
 
+Local Notation E0 := (cenv_shift dshift Ee).
+
+Lemma pl_GE0 : cereg E0.
+Proof. apply cereg_shift, pl_Ge. Qed.
+
+(** The domain's instances, related to the closure [ty_ren S A1] reads. *)
+Lemma pl_tail tau z : ceenv (cenv_ren z (cenv_shift tau (cenv_ren xi (cenv_shift dshift rho))))
+  (cenv_ren z (cenv_shift tau (cenv_shift dshift Ex))).
+Proof.
+  apply ceenv_ren, ceenv_shift.
+  refine (ceenv_trans _ _ _ (ceenv_ren _ _ _ (ceenv_shift_seq _ _ _ G _)) (ceenv_ren_shift xi dshift dvar rho G)).
+  intros i; reflexivity.
+Qed.
+
+Lemma pl_stage_up tau : seq (dcomp tau (dup delta)) (dcomp tau (dup D0)).
+Proof.
+  apply dcomp_seq; [apply seq_refl |].
+  intros [| i]; [reflexivity |]; unfold dcomp, dup; cbn [dscons]; unfold dshift_dim.
+  rewrite dsubst_id; reflexivity.
+Qed.
+
+Lemma pl_rel : gty_rel (dshift_ctx Delta') (ty_ren xi L1) AS E0 (dup D0).
+Proof.
+  pose proof (gty_rel_ren xi _ _ _ _ _ _ (cereg_shift _ _ G) (ren_ok_dshift _ _ _ Hxi) (proj1 Hf)) as Hr.
+  intros tau xi2 Theta H2 HT.
+  destruct (Hr tau xi2 Theta H2 HT) as (k & C); exists k.
+  pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
+  assert (Gr : cereg (cenv_ren xi2 (cenv_shift tau E0))) by (apply cereg_ren, cereg_shift, pl_GE0).
+  apply (proj2 (cteq_ty_ren_r _ _ _ _ _ S _ _ GT Gr)).
+  refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GT _ GT _ (ceenv_refl _) (seq_refl _) _ _ C).
+  - apply cereg_ren, cereg_shift, cereg_ren, cereg_shift, G.
+  - exact (cereg_ren xi2 _ (cereg_shift tau _ (cereg_shift dshift _ pl_G0))).
+  - exact (pl_tail tau xi2).
+  - exact (pl_stage_up tau).
+Qed.
+
 Theorem pl_coe_prem : ckan_at l AS AS Ee Ee D0 ->
   gcom_prem l AS Ee D0 Delta' (ty_ren xi L1) r' r cbot abort b0 abort (var 0).
 Proof.
@@ -141,7 +177,7 @@ Proof.
   pose proof pl_arg_cper as Pe.
   assert (Hs : forall s x, cteq l AS (cenv_shift s Ee) (dscons x (dcomp s D0)) AS (cenv_shift s Ee) (dscons x (dcomp s D0))).
   { intros s x; refine (cteq_refl _ _ _ _ _ _ _ (pl_GE s) (pl_GX s) (cteq_sym _ _ _ _ _ _ _ (pl_GX s) (pl_GE s) (pl_line_ren s x))). }
-  refine (gcom_prem_coe l AS Ee D0 Delta' (ty_ren xi L1) r' r b0 (var 0) pl_dom Hs pl_wf_L1 _ _ _ _ K); rewrite pl_dim.
+  refine (gcom_prem_coe l AS Ee D0 Delta' (ty_ren xi L1) r' r b0 (var 0) pl_rel pl_dom Hs pl_wf_L1 _ _ _ _ K); rewrite pl_dim.
   - rewrite <- ty_ren_dsubst1; exact (gl_typed _ _ _ _ _ _ _ _ Gb).
   - rewrite <- ty_ren_dsubst1.
     pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ pl_G0 pl_Ge pl_line_cteq Pe Gb) as Hg.
@@ -153,7 +189,6 @@ Qed.
 
 (** * The argument's coercion and filler *)
 
-Local Notation E0 := (cenv_shift dshift Ee).
 Local Notation FL := (ty_dsubst (dup dshift) AS).
 Local Notation Fv := (fill AS r' cbot abort (var 0)).
 Local Notation Fl := (fill (ty_ren xi L1) y cbot abort b0).
@@ -172,39 +207,17 @@ Proof.
     (ceenv_shift_dvar _ pl_Ge) (ceenv_shift_dvar _ pl_Ge) (dcomp_id_l _) (KAs dvar)).
 Qed.
 
-Lemma pl_GE0 : cereg E0.
-Proof. apply cereg_shift, pl_Ge. Qed.
-
 Lemma pl_K0 : ckan_at l FL FL E0 E0 (dup D0).
 Proof.
   exact (ckan_at_ext _ _ _ _ _ _ _ _ _ (cereg_shift _ _ pl_GE0) (cereg_shift _ _ pl_GE0) pl_GE0 pl_GE0
     (ceenv_shift_dvar _ pl_GE0) (ceenv_shift_dvar _ pl_GE0) (dcomp_id_l _) (KF dvar)).
 Qed.
 
-(** The domain's instances, related to the closure [ty_ren S A1] reads. *)
-Lemma pl_rel : gty_rel (dshift_ctx Delta') (ty_ren xi L1) AS E0 (dup D0).
-Proof.
-  pose proof (gty_rel_ren xi _ _ _ _ _ _ (cereg_shift _ _ G) (ren_ok_dshift _ _ _ Hxi) (proj1 Hf)) as Hr.
-  intros tau xi2 Theta H2 HT.
-  destruct (Hr tau xi2 Theta H2 HT) as (k & C); exists k.
-  pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
-  assert (Gr : cereg (cenv_ren xi2 (cenv_shift tau E0))) by (apply cereg_ren, cereg_shift, pl_GE0).
-  apply (proj2 (cteq_ty_ren_r _ _ _ _ _ S _ _ GT Gr)).
-  refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GT _ GT _ (ceenv_refl _) (seq_refl _) _ _ C).
-  - apply cereg_ren, cereg_shift, cereg_ren, cereg_shift, G.
-  - exact (cereg_ren xi2 _ (cereg_shift tau _ (cereg_shift dshift _ pl_G0))).
-  - apply ceenv_ren, ceenv_shift.
-    refine (ceenv_trans _ _ _ (ceenv_ren _ _ _ (ceenv_shift_seq _ _ _ G _)) (ceenv_ren_shift xi dshift dvar rho G)).
-    intros i; reflexivity.
-  - apply dcomp_seq; [apply seq_refl |].
-    intros [| i]; [reflexivity |]; unfold dcomp, dup; cbn [dscons]; unfold dshift_dim.
-    rewrite dsubst_id; reflexivity.
-Qed.
 
 Theorem pl_coe_tie : gtie Delta' (ty_dsubst1 (dsubst delta r) (ty_ren xi L1))
   (coe (ty_ren xi L1) y (dsubst delta r) b0) (ceval (coe AS r' r (var 0)) Ee D0).
 Proof.
-  pose proof (gcoe_tie _ _ _ _ _ _ _ _ _ _ TA (pl_coe_prem pl_KA) pl_rel) as Hg.
+  pose proof (gcoe_tie _ _ _ _ _ _ _ _ _ _ TA (pl_coe_prem pl_KA)) as Hg.
   rewrite !pl_dim in Hg; exact Hg.
 Qed.
 
@@ -216,7 +229,7 @@ Qed.
 
 Theorem pl_fill_tie : gtie (dshift_ctx Delta') (ty_ren xi L1) Fl (ceval Fv E0 (dup D0)).
 Proof.
-  pose proof (gfill_tie _ _ _ _ _ _ _ _ _ _ _ _ _ pl_Ge (pl_coe_prem pl_KA) pl_K0 TF pl_rel) as Hg.
+  pose proof (gfill_tie _ _ _ _ _ _ _ _ _ _ _ _ _ pl_Ge (pl_coe_prem pl_KA) pl_K0 TF) as Hg.
   rewrite pl_dim in Hg; exact Hg.
 Qed.
 

@@ -19,7 +19,7 @@
 
     License: MIT. *)
 
-From Stdlib Require Import List.
+From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export NbeFundamentalEnv.
 From Loquat.CartesianUniverses Require Import NbeSemComplete NbeGlueCodes NbeRenLaws NbeNeApp Renaming.
 Import ListNotations.
@@ -147,6 +147,20 @@ Proof.
     (dcomp_assoc _ _ _) C).
   - exact (cereg_ren _ _ (cereg_shift _ _ Gr)).
   - exact (cereg_ren _ _ (cereg_shift _ _ (cereg_ren _ _ (cereg_shift _ _ Gr)))).
+Qed.
+
+(** Along an equality of the instance's types. *)
+Lemma gty_rel_conv Gamma T T' A rho delta : cereg rho -> ty_eq [] Gamma T T' ->
+  gty_rel Gamma T A rho delta -> gty_rel Gamma T' A rho delta.
+Proof.
+  intros Gr EX H tau xi Delta Hxi HD.
+  pose proof (cereg_cenv_ctx Delta (fun k => k)) as GE.
+  destruct (cteq_at_env _ _ _ (ty_eq_later _ _ _ _ _ _ Hxi HD EX)) as (l1 & C1).
+  destruct (H tau xi Delta Hxi HD) as (l2 & C2).
+  exists (max l1 l2).
+  refine (cteq_trans _ _ _ _ _ _ _ _ _ _ GE GE (cereg_ren _ _ (cereg_shift _ _ Gr))
+    (cteq_cumu _ _ _ _ _ _ _ _ _ (cteq_sym _ _ _ _ _ _ _ GE GE C1)) (cteq_cumu _ _ _ _ _ _ _ _ _ C2));
+    apply Nat.le_max_l || apply Nat.le_max_r.
 Qed.
 
 Lemma gty_rel_ren xi Gamma Delta T A rho delta : cereg rho -> ren_ok xi Gamma Delta ->

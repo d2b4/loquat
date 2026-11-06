@@ -1,6 +1,6 @@
 (** A composition's premises in C4's gluing family at a later stage: [gcom_prem]
-    (GluingKan.v) moves along a stage ([gcom_prem_later]), given the model's Kan
-    predicate there, so that the Kan predicate of gluing at every later stage
+    (GluingKan.v) moves along a stage ([gcom_prem_later]), with its line's relation to
+    its closure ([gty_rel_line_later]), given the model's Kan predicate there, so that the Kan predicate of gluing at every later stage
     relates a composition ([gcom_gl]) and a filler ([gfill_gl]) at every stage, as [gout] and [gl] ask of a Π or Σ line's
     argument and family. The tie of a composition to its evaluation, as a
     predicate at the closure ([gkan_tie]), which gives a coercion's and a filler's
@@ -19,7 +19,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingKanFill.
-From Loquat.CartesianUniverses Require Import FillTyping NbeKanIcomX NbeElPrem GluingPathParts NbeSemComplete.
+From Loquat.CartesianUniverses Require Import FillTyping NbeKanIcomX NbeElPrem.
 Import ListNotations.
 
 (** * One stage along equal closures *)
@@ -43,6 +43,24 @@ Qed.
 
 (** * The premises at a later stage *)
 
+(** The line at a later stage, related to its closure. *)
+Lemma gty_rel_line_later Delta A' A rho s delta : cereg rho ->
+  gty_rel (dshift_ctx Delta) A' A (cenv_shift dshift rho) (dup delta) ->
+  gty_rel (dshift_ctx (dctx s Delta)) (ty_dsubst (dup s) A') A
+    (cenv_shift dshift (cenv_shift s rho)) (dup (dcomp s delta)).
+Proof.
+  intros G Hr.
+  pose proof (gty_rel_dsubst (dup s) _ _ _ _ _ (cereg_shift _ _ G) Hr) as H1.
+  assert (Ec : dctx (dup s) (dshift_ctx Delta) = dshift_ctx (dctx s Delta)).
+  { rewrite <- (dctx_dshift Delta), <- (dctx_dshift (dctx s Delta)), !dctx_comp; apply map_ext; intros X; apply ty_dsubst_ext; intros i; reflexivity. }
+  rewrite Ec in H1.
+  refine (gty_rel_eenv _ _ _ _ _ _ _ (cereg_shift _ _ (cereg_shift _ _ G)) (cereg_shift _ _ (cereg_shift _ _ G)) _ _ H1).
+  - refine (ceenv_trans _ _ _ (ceenv_shift_comp _ _ _ G) (ceenv_trans _ _ _ (ceenv_shift_seq _ _ _ G _) (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G)))).
+    intros i; reflexivity.
+  - intros [| i]; [reflexivity |]; unfold dcomp, dup; cbn [dscons]; unfold dshift_dim.
+    rewrite !dsubst_comp; apply dsubst_ext; intros j; reflexivity.
+Qed.
+
 Section Later.
 Variables (l : nat) (A : ty) (rho : cenv) (delta s : stage) (Delta : list ty) (A' : ty)
   (r r' : dim) (a : cof) (t b T B : tm).
@@ -58,8 +76,9 @@ Proof.
   assert (G1 : forall z, cereg (cenv_shift z rho)) by (intros; apply cereg_shift, G).
   assert (GS : forall z, cereg (cenv_shift z E0)) by (intros; apply cereg_shift, G1).
   pose proof (creg_eval B _ delta G) as RB.
-  refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (ckan_prem_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G (gp_model _ _ _ _ _ _ _ _ _ _ _ _ _ H)) K).
+  - exact (gty_rel_line_later _ _ _ _ s _ G (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H)).
   - intros sigma x; rewrite dctx_comp, ty_dsubst_dup_dscons.
     exact (gty_one_ext _ _ _ _ _ _ _ _ (G1 _) (GS _) (ceenv_later _ _ _ G) (seq_later_cons _ _ _ _)
       (gp_line _ _ _ _ _ _ _ _ _ _ _ _ _ H _ x)).
@@ -128,41 +147,12 @@ Qed.
     it passes as an argument, and what gluing's clauses do not say. *)
 Definition gkan_tie (A : ty) (rho : cenv) (delta : stage) : Prop :=
   forall l Delta A' r r' a t b T B, gcom_prem l A rho delta Delta A' r r' a t b T B ->
-  gty_rel (dshift_ctx Delta) A' A (cenv_shift dshift rho) (dup delta) ->
   gtie Delta (ty_dsubst1 (dsubst delta r') A')
     (com A' (dsubst delta r) (dsubst delta r') (csubst delta a) t b)
     (ceval (com A r r' a T B) rho delta).
 
-(** The line of a filler, related to its closure. *)
-Lemma gty_rel_fill Delta A' A rho delta : cereg rho ->
-  gty_rel (dshift_ctx Delta) A' A (cenv_shift dshift rho) (dup delta) ->
-  gty_rel (dshift_ctx (dshift_ctx Delta)) (ty_dsubst (dup dshift) A') (ty_dsubst (dup dshift) A)
-    (cenv_shift dshift (cenv_shift dshift rho)) (dup (dup delta)).
-Proof.
-  intros G Hr tau xi Theta Hxi HT.
-  assert (H1 : ren_ok xi (dctx (dcomp tau (dup dshift)) (dshift_ctx Delta)) Theta).
-  { replace (dctx (dcomp tau (dup dshift)) (dshift_ctx Delta)) with (dctx tau (dshift_ctx (dshift_ctx Delta))); [exact Hxi |].
-    rewrite <- (dctx_dshift (dshift_ctx Delta)), <- (dctx_dshift Delta), !dctx_comp.
-    apply map_ext; intros X; apply ty_dsubst_ext; intros i; reflexivity. }
-  destruct (Hr _ xi Theta H1 HT) as (k & C); exists k.
-  rewrite ty_dsubst_comp.
-  pose proof (cereg_cenv_ctx Theta (fun n => n)) as GE.
-  assert (Gs : cereg (cenv_ren xi (cenv_shift tau (cenv_shift dshift (cenv_shift dshift rho))))).
-  { apply cereg_ren, cereg_shift, cereg_shift, cereg_shift, G. }
-  apply (cteq_dsubst_r _ _ _ _ _ _ _ _ GE Gs).
-  refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GE _ GE Gs (ceenv_refl _) (seq_refl _) _ _ C).
-  - apply cereg_ren, cereg_shift, cereg_shift, G.
-  - apply ceenv_ren.
-    refine (ceenv_trans _ _ _ (ceenv_shift_comp _ _ _ G) (ceenv_trans _ _ _ (ceenv_shift_seq _ _ _ G _)
-      (ceenv_sym _ _ (ceenv_trans _ _ _ (ceenv_shift _ _ _ (ceenv_shift_comp _ _ _ G)) (ceenv_shift_comp _ _ _ G))))).
-    intros i; reflexivity.
-  - intros [| i]; [reflexivity |]; unfold dcomp, dup; cbn [dscons dsubst dshift]; unfold dshift_dim.
-    cbn [dsubst dshift dscons]; rewrite !dsubst_comp; apply dsubst_ext; intros j; reflexivity.
-Qed.
-
 Theorem gcoe_tie l A rho delta Delta A' r r' u U : gkan_tie A rho delta ->
   gcom_prem l A rho delta Delta A' r r' cbot abort u abort U ->
-  gty_rel (dshift_ctx Delta) A' A (cenv_shift dshift rho) (dup delta) ->
   gtie Delta (ty_dsubst1 (dsubst delta r') A') (coe A' (dsubst delta r) (dsubst delta r') u)
     (ceval (coe A r r' U) rho delta).
 Proof. intros K; exact (K _ _ _ _ _ _ _ _ _ _). Qed.
@@ -171,12 +161,11 @@ Theorem gfill_tie l A rho delta Delta A' r r' a t b T B : cereg rho ->
   gcom_prem l A rho delta Delta A' r r' a t b T B ->
   ckan_at l (ty_dsubst (dup dshift) A) (ty_dsubst (dup dshift) A) (cenv_shift dshift rho) (cenv_shift dshift rho) (dup delta) ->
   gkan_tie (ty_dsubst (dup dshift) A) (cenv_shift dshift rho) (dup delta) ->
-  gty_rel (dshift_ctx Delta) A' A (cenv_shift dshift rho) (dup delta) ->
   gtie (dshift_ctx Delta) A' (fill A' (dsubst delta r) (csubst delta a) t b)
     (ceval (fill A r a T B) (cenv_shift dshift rho) (dup delta)).
 Proof.
-  intros G H K0 K Hr.
-  pose proof (K _ _ _ _ _ _ _ _ _ _ (gcom_prem_fill _ _ _ _ _ _ _ _ _ _ _ _ _ G H K0) (gty_rel_fill _ _ _ _ _ G Hr)) as Hg.
+  intros G H K0 K.
+  pose proof (K _ _ _ _ _ _ _ _ _ _ (gcom_prem_fill _ _ _ _ _ _ _ _ _ _ _ _ _ G H K0)) as Hg.
   rewrite fill_dims, fill_cof in Hg; cbn [dsubst dup dscons] in Hg.
   rewrite ty_dsubst1_fill in Hg; exact Hg.
 Qed.

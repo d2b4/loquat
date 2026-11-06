@@ -2,7 +2,8 @@
     empty tube of a coercion ([gcom_prem_coe]), and at the filler's line from
     the composition's ([gcom_prem_fill]), which the Kan predicate of gluing at the
     line and at the filler's line read to give the coercion and the filler
-    (GluingKanStage.v). Part (n4e4a) of C4's Norm (docs/plans/c4-norm.md).
+    (GluingKanStage.v), with the line's relation to its closure at the filler's line
+    ([gty_rel_fill]). Part (n4e4a) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingComAtCoe.v and GluingComAtFill.v
     (CartesianCircle), whose [glued_coe_at] and [glued_fill_at] read these premises, and
@@ -17,7 +18,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require InstanceLaws Semantics.
 From Loquat.CartesianUniverses Require Export GluingKanBound.
-From Loquat.CartesianUniverses Require Import FillTyping NbeSemComplete NbeSimClo GluingPathParts.
+From Loquat.CartesianUniverses Require Import FillTyping NbeElPrem NbeSemComplete NbeSimClo GluingPathParts.
 Import ListNotations.
 
 (** * Along similar computations *)
@@ -35,6 +36,7 @@ Qed.
 (** The premises of [gcom_prem], given the model's Kan predicate for what it asks of
     the composition. *)
 Lemma gcom_prem_of l A rho delta Delta A' r r' a t b T B :
+  gty_rel (dshift_ctx Delta) A' A (cenv_shift dshift rho) (dup delta) ->
   (forall sigma x, gty_one l A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
     (dctx sigma Delta) (ty_dsubst (dscons x sigma) A')) ->
   kan_ok [] Delta A' (dsubst delta r) (dsubst delta r') (csubst delta a) t b ->
@@ -50,7 +52,7 @@ Lemma gcom_prem_of l A rho delta Delta A' r r' a t b T B :
   ckan_at l A A rho rho delta ->
   gcom_prem l A rho delta Delta A' r r' a t b T B.
 Proof.
-  intros HL HK Ht Htt Hb Hbt PM K.
+  intros Hr HL HK Ht Htt Hb Hbt PM K.
   pose proof PM as (E1 & E2 & E3 & E4 & E5 & E6 & E7).
   destruct (K _ _ _ _ _ _ _ _ _ _ E1 E2 E3 E4 E5 E6 E7) as (C1 & C2 & C3).
   constructor; assumption.
@@ -59,6 +61,7 @@ Qed.
 (** * The coercion *)
 
 Lemma gcom_prem_coe l A rho delta Delta A' r r' u U :
+  gty_rel (dshift_ctx Delta) A' A (cenv_shift dshift rho) (dup delta) ->
   (forall sigma x, gty_one l A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
     (dctx sigma Delta) (ty_dsubst (dscons x sigma) A')) ->
   (forall sigma x, cteq l A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
@@ -70,11 +73,38 @@ Lemma gcom_prem_coe l A rho delta Delta A' r r' u U :
   ckan_at l A A rho rho delta ->
   gcom_prem l A rho delta Delta A' r r' cbot abort u abort U.
 Proof.
-  intros HL HT Hw Hu Hb Hbt Pb K.
-  refine (gcom_prem_of l A rho delta Delta A' r r' cbot abort u abort U HL (kan_ok_coe [] Delta A' _ _ u Hw Hu) _ _ Hb Hbt _ K).
+  intros Hr HL HT Hw Hu Hb Hbt Pb K.
+  refine (gcom_prem_of l A rho delta Delta A' r r' cbot abort u abort U Hr HL (kan_ok_coe [] Delta A' _ _ u Hw Hu) _ _ Hb Hbt _ K).
   1, 2: intros sigma x F; exfalso; exact (Semantics.sat_cbot_any _ F).
   split; [reflexivity | split; [reflexivity | split; [reflexivity | split; [exact HT | split; [exact Pb | split]]]]];
     intros sigma; [intros x |]; intros F; exfalso; exact (Semantics.sat_cbot_any _ F).
+Qed.
+
+(** The line of a filler, related to its closure. *)
+Lemma gty_rel_fill Delta A' A rho delta : cereg rho ->
+  gty_rel (dshift_ctx Delta) A' A (cenv_shift dshift rho) (dup delta) ->
+  gty_rel (dshift_ctx (dshift_ctx Delta)) (ty_dsubst (dup dshift) A') (ty_dsubst (dup dshift) A)
+    (cenv_shift dshift (cenv_shift dshift rho)) (dup (dup delta)).
+Proof.
+  intros G Hr tau xi Theta Hxi HT.
+  assert (H1 : ren_ok xi (dctx (dcomp tau (dup dshift)) (dshift_ctx Delta)) Theta).
+  { replace (dctx (dcomp tau (dup dshift)) (dshift_ctx Delta)) with (dctx tau (dshift_ctx (dshift_ctx Delta))); [exact Hxi |].
+    rewrite <- (dctx_dshift (dshift_ctx Delta)), <- (dctx_dshift Delta), !dctx_comp.
+    apply map_ext; intros X; apply ty_dsubst_ext; intros i; reflexivity. }
+  destruct (Hr _ xi Theta H1 HT) as (k & C); exists k.
+  rewrite ty_dsubst_comp.
+  pose proof (cereg_cenv_ctx Theta (fun n => n)) as GE.
+  assert (Gs : cereg (cenv_ren xi (cenv_shift tau (cenv_shift dshift (cenv_shift dshift rho))))).
+  { apply cereg_ren, cereg_shift, cereg_shift, cereg_shift, G. }
+  apply (cteq_dsubst_r _ _ _ _ _ _ _ _ GE Gs).
+  refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GE _ GE Gs (ceenv_refl _) (seq_refl _) _ _ C).
+  - apply cereg_ren, cereg_shift, cereg_shift, G.
+  - apply ceenv_ren.
+    refine (ceenv_trans _ _ _ (ceenv_shift_comp _ _ _ G) (ceenv_trans _ _ _ (ceenv_shift_seq _ _ _ G _)
+      (ceenv_sym _ _ (ceenv_trans _ _ _ (ceenv_shift _ _ _ (ceenv_shift_comp _ _ _ G)) (ceenv_shift_comp _ _ _ G))))).
+    intros i; reflexivity.
+  - intros [| i]; [reflexivity |]; unfold dcomp, dup; cbn [dscons dsubst dshift]; unfold dshift_dim.
+    cbn [dsubst dshift dscons]; rewrite !dsubst_comp; apply dsubst_ext; intros j; reflexivity.
 Qed.
 
 (** * The filler's line *)
@@ -163,7 +193,8 @@ Proof.
   assert (GS : forall sigma, cereg (cenv_shift sigma E0)) by (intros; apply cereg_shift, GE).
   assert (G1 : forall sigma, cereg (cenv_shift sigma rho)) by (intros; apply cereg_shift, G).
   pose proof (creg_eval B _ delta G) as RB.
-  refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ PM K).
+  refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ PM K).
+  - exact (gty_rel_fill _ _ _ _ _ G (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H)).
   - intros sigma x; rewrite fill_gctx, ty_dsubst_dup_dscons.
     exact (gty_one_model _ _ _ _ _ _ _ _ _ (G1 _) (GS _) (fill_cteq _ _) (gp_line _ _ _ _ _ _ _ _ _ _ _ _ _ H _ x)).
   - rewrite fill_dims, fill_cof; exact (kan_ok_fill _ _ _ _ _ _ _ _ (gp_kan _ _ _ _ _ _ _ _ _ _ _ _ _ H)).
@@ -201,6 +232,7 @@ End Fill.
 
 (** A coercion's premises along a line of booleans. *)
 Example gcom_prem_coe_bool l rho delta Delta A' r r' u U :
+  gty_rel (dshift_ctx Delta) A' TBool (cenv_shift dshift rho) (dup delta) ->
   (forall sigma x, gty_one l TBool (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
     (dctx sigma Delta) (ty_dsubst (dscons x sigma) A')) ->
   (forall sigma x, cteq l TBool (cenv_shift sigma rho) (dscons x (dcomp sigma delta))

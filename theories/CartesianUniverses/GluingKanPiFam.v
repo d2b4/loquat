@@ -1,6 +1,7 @@
 (** A Π line's composition in C4's gluing family, at an argument: the premises of the
     composition in the family at the argument's filler ([gpi_fam_prem]), the composition
-    under [com_pi]'s [λ], from the family and the model in GluingKanPiModel.v. Part
+    under [com_pi]'s [λ], from the family and the model in GluingKanPiModel.v, with the
+    family's relation to its closure at the filler ([pf_rel]). Part
     (n4e4c2a) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingComAtPi.v (CartesianCircle), whose
@@ -17,10 +18,27 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingKanPiModel.
-From Loquat.CartesianUniverses Require Import NbeKanPiBody ComPiSigmaSteps GluingPiParts.
+From Loquat.CartesianUniverses Require Import NbeRbPi NbeKanInst NbeKanPiBody NbeSemComplete ComPiSigmaSteps GluingPiParts.
 Import ListNotations.
 
 (** * The tube, the base and the premises *)
+
+(** Equal Π types have families equal at related computations. *)
+Lemma cteq_pi_parts l A B rho0 delta0 A1 B1 rho1 delta1 : cereg rho0 -> cereg rho1 ->
+  cteq l (TPi A B) rho0 delta0 (TPi A1 B1) rho1 delta1 ->
+  forall a a', cper A rho0 delta0 a a' -> cteq l B (ccons a rho0) delta0 B1 (ccons a' rho1) delta1.
+Proof.
+  intros G0 G1 C a a' Ha.
+  pose proof (cereg_ren (fun n => n) _ (cereg_shift dvar _ G0)) as G2.
+  pose proof (cereg_ren (fun n => n) _ (cereg_shift dvar _ G1)) as G3.
+  destruct (cper_reg _ _ _ _ _ Ha) as (Ra & Ra').
+  assert (Hb : cper A (cenv_ren (fun n => n) (cenv_shift dvar rho0)) (dcomp dvar delta0) a a').
+  { refine (cper_eenv _ _ _ _ _ _ _ G0 G2 (ceenv_sym _ _ (ceenv_ren_id_shift _ G0)) (seq_sym _ _ (dcomp_id_l _)) Ha). }
+  pose proof (proj2 (cteq_pi_fam l A B rho0 delta0 A1 B1 rho1 delta1 (fun n => n) dvar G0 G1 C) a a' Hb) as C2.
+  refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (cereg_ccons _ _ Ra G2) (cereg_ccons _ _ Ra' G3) (cereg_ccons _ _ Ra G0) (cereg_ccons _ _ Ra' G1)
+    _ (dcomp_id_l _) _ (dcomp_id_l _) C2);
+    apply ceenv_ccons; [apply comp_eq_refl | exact (ceenv_ren_id_shift _ G0) | apply comp_eq_refl | exact (ceenv_ren_id_shift _ G1)].
+Qed.
 
 Section Fam.
 Variables (l : nat) (A1 B1 : ty) (rho : cenv) (delta : stage) (Delta : list ty) (A' : ty)
@@ -86,6 +104,11 @@ Let Gg := pf_gl l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB 
 Let Tg := pf_tie l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb KAs KF GF.
 Let Mo := pf_model l A1 B1 rho delta Delta A' r r' a t b T B G H xi e He KF.
 Let HF := pf_inst l A1 B1 rho delta Delta A' r r' a t b T B G H xi e He.
+Let Ge0 := pl_Ge A1 rho delta r' G xi e He.
+Let Tail tau z := pl_tail rho G xi tau z.
+Let Sup tau := pl_stage_up delta tau.
+Let Ftie := pl_fill_tie l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0
+  Hxi HD He Gb Tb KAs KF TF.
 
 Local Notation Tm := (app (tm_ren S T) Fv).
 Local Notation Bm := (app (tm_ren S B) C).
@@ -196,6 +219,32 @@ Proof.
   exact (kan_ok_pi_app _ _ _ _ _ _ _ _ _ b0 HD K Hb0).
 Qed.
 
+(** * The line in the model *)
+
+(** The family at the filler, related to the closure at the argument's filler. *)
+Theorem pf_rel : gty_rel (dshift_ctx Delta') Tq BF E0 (dup D0).
+Proof.
+  pose proof (gty_rel_ren xi _ _ _ _ _ _ (cereg_shift _ _ G) (ren_ok_dshift _ _ _ Hxi)
+    (gty_rel_conv _ _ _ _ _ _ (cereg_shift _ _ G) QL (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H))) as Hr.
+  intros tau z Theta Hz HT.
+  destruct (Hr tau z Theta Hz HT) as (k & C); cbn [ty_dsubst ty_ren] in C.
+  pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
+  assert (Gr : cereg (cenv_ren z (cenv_shift tau (cenv_ren xi (cenv_shift dshift rho))))).
+  { apply cereg_ren, cereg_shift, cereg_ren, cereg_shift, G. }
+  assert (GE0 : cereg (cenv_shift dshift Ee)) by (apply cereg_shift, Ge0).
+  assert (Gs : cereg (cenv_ren z (cenv_shift tau E0))) by (apply cereg_ren, cereg_shift, GE0).
+  pose proof (Ftie tau z Theta Hz HT) as Hy.
+  apply (cper_r_eq _ _ _ _ _ _ GT (creg_eval _ _ _ Gs) (comp_eq_eval_kripke _ _ _ _ _ GE0)) in Hy.
+  pose proof (cteq_pi_parts _ _ _ _ _ _ _ _ _ GT Gr C _ _ Hy) as C2.
+  pose proof (proj1 (cper_reg _ _ _ _ _ Hy)) as Ra.
+  pose proof (proj2 (cper_reg _ _ _ _ _ Hy)) as Rv.
+  exists k; rewrite ty_dsubst_subst1, ty_ren_subst1.
+  refine (cteq_inst_both _ _ _ _ _ _ S _ _ _ GT Gs _).
+  refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (cereg_ccons _ _ Ra GT) (cereg_ccons _ _ Rv Gr) (cereg_ccons _ _ Ra GT)
+    (cereg_inst S _ _ _ Gs) (ceenv_refl _) (seq_refl _) _ (Sup tau) C2).
+  apply ceenv_ccons; [apply comp_eq_refl | exact (Tail tau z)].
+Qed.
+
 (** * The premises *)
 
 Theorem gpi_fam_prem : ckan_at l BF BF Ee Ee D0 ->
@@ -203,7 +252,7 @@ Theorem gpi_fam_prem : ckan_at l BF BF Ee Ee D0 ->
     (app (tm_ren xi b) (coe (ty_ren xi L1) y q b0)) Tm Bm.
 Proof.
   intros K.
-  refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ Fam pf_kan _ pf_tube_tie _ _ Mo K).
+  refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ pf_rel Fam pf_kan _ pf_tube_tie _ _ Mo K).
   - intros s x Ha; exact (gl_one_of_gl _ _ _ _ _ _ _ _ (GE s) (creg_eval _ _ _ (GE s)) (pf_tube_gl s x Ha)).
   - rewrite (pl_dim delta); exact pf_base_gl.
   - rewrite (pl_dim delta); exact pf_base_tie.

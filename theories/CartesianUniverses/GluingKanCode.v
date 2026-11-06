@@ -3,8 +3,9 @@
     is related to the composition at the abstraction of the code's decoding, under
     [vcom_el]'s environment (Evaluation.v), which reads a tube as a path and a base
     as variables. So it holds given the predicate and the model's Kan predicate at
-    the abstraction ([gkan_el_code]).
-    Part (n4e3b) of C4's Norm (docs/plans/c4-norm.md).
+    the abstraction ([gkan_el_code]), for a code line natural in [unat]'s sense, which
+    carries the line's relation to its closure to the abstraction ([el_rel]; the decision
+    of 2026-11-06 on that relation). Part (n4e3b) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C4's NbeElPrem.v, whose [ckan_prem_el_abs] gives
     the premises at the abstraction in the completeness model, and NbeKanEl.v, whose
@@ -15,17 +16,17 @@
 
     License: MIT. *)
 
-From Stdlib Require Import List.
+From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Semantics.
 From Loquat.CartesianUniverses Require Export GluingKanEl.
-From Loquat.CartesianUniverses Require Import NbeKanEl NbeKanSelf.
+From Loquat.CartesianUniverses Require Import NbeKanEl NbeKanSelf NbeElAbsRen NbeComEl NbeSemComplete.
 Import ListNotations.
 
 (** * At the abstraction *)
 
 Section ElCode.
 
-Variables (l : nat) (u : tm) (rho : cenv) (delta : stage) (Delta : list ty) (A' : ty)
+Variables (l j : nat) (u : tm) (rho : cenv) (delta : stage) (Delta : list ty) (A' : ty)
   (r r' : dim) (a : cof) (t b T B : tm) (A1 : ty) (delta1 : stage).
 
 Local Notation E0 := (cenv_shift dvar rho).
@@ -36,7 +37,8 @@ Local Notation T' := (papp (var 1) (dvar 0)).
 Local Notation B' := (var 0).
 
 Hypotheses (G : cereg rho) (H : gcom_prem l (TEl u) rho delta Delta A' r r' a t b T B)
-  (Hc : ccode (ceval u (cenv_shift dshift E0) (dup d)) dvar A1 delta1).
+  (Hc : ccode (ceval u (cenv_shift dshift E0) (dup d)) dvar A1 delta1)
+  (Hn : unat (teq j) (ceval u (cenv_shift dshift E0) (dup d))).
 
 Lemma el_G0 : cereg E0.
 Proof. apply cereg_shift, G. Qed.
@@ -61,7 +63,48 @@ Proof.
   - exact (ceenv_shift sigma _ _ (ceenv_shift_dvar _ G)).
   - intros [| i]; [reflexivity |].
     unfold dcomp, dup; cbn [dscons]; unfold dshift_dim; rewrite !dsubst_comp.
-    apply dsubst_ext; intros j; reflexivity.
+    apply dsubst_ext; intros j0; reflexivity.
+Qed.
+
+(** The line's relation to its closure, moved to the abstraction: at
+    the renamed shifts of a natural code's decoding by
+    [teq_el_abs_ren]. *)
+Lemma el_rel : gty_rel (dshift_ctx Delta) A' X (cenv_shift dshift Ecl) (dup dvar).
+Proof.
+  intros tau z Theta Hz HT.
+  destruct (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H tau z Theta Hz HT) as (k & R0 & D0).
+  pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
+  assert (GE : cereg (cenv_shift dshift E0)) by (apply cereg_shift, el_G0).
+  assert (Gr : cereg (cenv_ren z (cenv_shift tau (cenv_shift dshift rho)))).
+  { apply cereg_ren, cereg_shift, cereg_shift, G. }
+  assert (Gt : cereg (cenv_ren z (cenv_shift (dscons (tau 0) (dcomp tau dshift)) (cenv_shift dshift E0)))).
+  { apply cereg_ren, cereg_shift, GE. }
+  assert (GX' : cereg (cenv_ren z (cenv_shift (dcomp tau dshift) Ecl))).
+  { apply cereg_ren, cereg_shift, el_GX. }
+  assert (GX2 : cereg (cenv_ren z (cenv_shift tau (cenv_shift dshift Ecl)))).
+  { apply cereg_ren, cereg_shift, cereg_shift, el_GX. }
+  pose proof (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ (teq_cumu_max_l _ j _ _ _ _ _ _ _ D0) (cereg_mono _ GT) (cereg_mono _ Gr))) as D1.
+  assert (C1 : cteq (max k j) (TEl u)
+      (cenv_ren z (cenv_shift (dscons (tau 0) (dcomp tau dshift)) (cenv_shift dshift E0)))
+      (dcomp (dscons (tau 0) (dcomp tau dshift)) (dup d))
+      (ty_ren z (ty_dsubst tau A')) (cenv_id Theta) dvar).
+  { refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gr GT Gt GT _ _ (ceenv_refl _) (seq_refl _) (ex_intro _ _ D1)).
+    - apply ceenv_ren.
+      refine (ceenv_trans _ _ _ (ceenv_shift_comp _ _ _ G) (ceenv_trans _ _ _ (ceenv_shift_seq _ _ _ G _)
+        (ceenv_trans _ _ _ (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G))
+           (ceenv_shift _ _ _ (ceenv_shift _ _ _ (ceenv_sym _ _ (ceenv_shift_dvar _ G))))))).
+      intros i; reflexivity.
+    - intros [| i]; [reflexivity |]; unfold dcomp, dup; cbn [dscons]; unfold dshift_dim.
+      rewrite dsubst_id, !dsubst_comp; apply dsubst_ext; intros i0; reflexivity. }
+  destruct C1 as (R1 & D2).
+  destruct (teq_el_abs_ren _ j _ _ _ _ _ (ceval B E0 d) (cvtube (ceval T (cenv_shift dshift E0) (dup d)))
+    (dcomp tau dshift) (tau 0) z _ _ _ _ (Nat.le_max_r _ _) GE (creg_eval _ _ _ el_G0)
+    (creg_cvtube _ (creg_eval _ _ _ GE)) GT Hn Hc D2) as (R2 & D3).
+  exists (max k j).
+  refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GT GX' GT GX2 (ceenv_refl _) (seq_refl _) _ _
+    (cteq_sym _ _ _ _ _ _ _ GX' GT (ex_intro _ R2 D3))).
+  - exact (ceenv_ren _ _ _ (ceenv_sym _ _ (ceenv_shift_comp _ _ _ el_GX))).
+  - intros [| i]; reflexivity.
 Qed.
 
 Lemma el_ccof_tube sigma x : ccof (ctube T rho delta sigma x) (ctube T' Ecl dvar sigma x).
@@ -90,7 +133,7 @@ Lemma el_sat_at sigma : Semantics.sat (dcomp sigma dvar) (csubst d a) -> Semanti
 Proof.
   intros Hs; apply Semantics.sat_csubst in Hs.
   refine (proj1 (Semantics.sat_ext _ _ _ _) Hs); intros i; unfold dcomp; rewrite dsubst_id.
-  apply dsubst_ext; intros j; reflexivity.
+  apply dsubst_ext; intros j0; reflexivity.
 Qed.
 
 (** The premises at the abstraction, off the direction and the cofibration, where
@@ -136,6 +179,7 @@ Proof.
   - intros Hs; exfalso; apply Sa; apply Semantics.sat_csubst in Hs.
     refine (proj1 (Semantics.sat_ext _ _ _ _) Hs); intros i; unfold dcomp; rewrite !dsubst_id; reflexivity.
   - rewrite !el_dims; intros E; contradiction.
+  - exact el_rel.
 Qed.
 
 (** Off the direction and the cofibration, through the abstraction. *)
@@ -173,17 +217,18 @@ End ElCode.
 
 (** A decoding whose code line reads a code is Kan, given the predicate and the
     model's Kan predicate at the abstraction of its decoding, under any base and tube. *)
-Theorem gkan_el_code l u rho delta A1 delta1 : cereg rho ->
+Theorem gkan_el_code l j u rho delta A1 delta1 : cereg rho ->
   ccode (ceval u (cenv_shift dshift (cenv_shift dvar rho)) (dup (dcomp dvar delta))) dvar A1 delta1 ->
+  unat (teq j) (ceval u (cenv_shift dshift (cenv_shift dvar rho)) (dup (dcomp dvar delta))) ->
   (forall T B, ckan_at l (ty_abs [] 2 (ty_dsubst delta1 A1)) (ty_dsubst (dup (dcomp dvar delta)) (TEl u))
        (el_env u T B (cenv_shift dvar rho) (dcomp dvar delta) A1 delta1) (cenv_shift dvar rho) dvar /\
      gkan l (ty_abs [] 2 (ty_dsubst delta1 A1))
        (el_env u T B (cenv_shift dvar rho) (dcomp dvar delta) A1 delta1) dvar) ->
   gkan l (TEl u) rho delta.
 Proof.
-  intros G Hc IH; apply gkan_of_off; [exact G |]; intros Delta A' r r' a t b T B H Er Sa.
+  intros G Hc Hn IH; apply gkan_of_off; [exact G |]; intros Delta A' r r' a t b T B H Er Sa.
   destruct (IH T B) as (K & I).
-  exact (gcom_el_code _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G H Hc Er Sa K I).
+  exact (gcom_el_code _ j _ _ _ _ _ _ _ _ _ _ _ _ _ _ G H Hc Hn Er Sa K I).
 Qed.
 
 (** * Examples *)

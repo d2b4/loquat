@@ -1,6 +1,6 @@
 (** A Σ line's composition in C4's gluing family, at the first components' filler: the
     model's premises of the composition of the second components ([ss_model]); the filler
-    at a point of the line, in the domain's clause ([ss_fill_gl_at], [ss_fill_tie_at]); and
+    at a point of the line, in the domain's clause ([ss_fill_gl_at], [ss_fill_tie]); and
     the family at it, as the line of the second components ([ss_fam]). Part (n4e4d2) of
     C4's Norm (docs/plans/c4-norm.md).
 
@@ -153,9 +153,13 @@ Proof.
   rewrite Nat.max_id in Hg; exact Hg.
 Qed.
 
+(** The filler's tie, on the generic line. *)
+Lemma ss_fill_tie : gtie (dshift_ctx Delta) L1 Fl (ceval F Eg (dup delta)).
+Proof. exact (gfill_tie _ _ _ _ _ _ _ _ _ _ _ _ _ G P1 ss_K0 TF). Qed.
+
 Theorem ss_fill_tie_at s x : gtie (dctx s Delta) (ty_dsubst (dscons x s) L1) (tm_dsubst (dscons x s) Fl) (Fx s x).
 Proof.
-  pose proof (gfill_tie _ _ _ _ _ _ _ _ _ _ _ _ _ G P1 ss_K0 TF (proj1 Hf)) as FT.
+  pose proof ss_fill_tie as FT.
   pose proof (gtie_dsubst (dscons x s) _ _ _ _ (creg_eval _ _ _ GE0) FT) as Ht.
   rewrite dctx_dscons_dshift in Ht.
   exact (gtie_ext _ _ _ _ _ (creg_eval _ _ _ (GS s)) (ss_fill_eq s x) Ht).
