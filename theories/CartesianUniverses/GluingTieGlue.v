@@ -128,8 +128,22 @@ Proof.
   exact H5.
 Qed.
 
-(** What a Glue type's parts hold of its equivalence, read at its function: the
-    first part of a Σ type, whose type is related to the closure's first part. *)
+(** The relation of an equivalence to its closure's, read at its function: the first
+    part of a Σ type, whose type is related to the closure's first part. *)
+Lemma gequiv_tie_fun T f B rho delta Gamma T' B' f' : cereg rho -> wf_ty [] Gamma (equiv T' B') ->
+  gequiv_tie T f B rho delta Gamma (equiv T' B') f' ->
+  gfun_tie T f B rho delta Gamma (TPi T' (ty_ren S B')) (fst f').
+Proof.
+  intros Gr WX (Hr & Hy); split.
+  - intros tau xi Delta Hxi HD; destruct (Hr tau xi Delta Hxi HD) as (k & C); exists k.
+    rewrite ty_dsubst_equiv, ty_ren_equiv in C.
+    rewrite ty_dsubst_fun, ty_ren_fun.
+    exact (proj1 (cteq_sigma_parts _ _ _ _ _ _ _ _ _ (cereg_cenv_ctx Delta (fun k => k))
+      (cereg_ren _ _ (cereg_shift _ _ Gr)) C)).
+  - exact (gtie_fst _ _ _ _ _ _ (TE_refl _ _ _ WX) (creg_eval _ _ _ Gr) Hy).
+Qed.
+
+(** So at a stage where a Glue type's cofibration holds, from its parts. *)
 Lemma gglue_parts_fun a T f B rho delta PB PT EF Gamma a' T' f' B' s : cereg rho ->
   wf_ty [] Gamma (TGlue a' T' f' B') -> gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' ->
   decide [] (csubst (dcomp s delta) a) = true ->
@@ -137,20 +151,13 @@ Lemma gglue_parts_fun a T f B rho delta PB PT EF Gamma a' T' f' B' s : cereg rho
     (ty_dsubst s (TPi T' (ty_ren S B'))) (tm_dsubst s (fst f')).
 Proof.
   intros Gr WG (H1 & H2 & _ & H4) Hs.
-  destruct (H4 s Hs) as (_ & _ & (Hr & Hy) & _).
+  destruct (H4 s Hs) as (_ & _ & Ht & _).
   pose proof (entails_at_stage _ _ _ _ H1 H2 Hs) as Ea.
   destruct (wf_glue_inv _ _ _ _ _ _ WG) as (_ & _ & Hf).
   pose proof (proj1 (proj2 (proj2 judg_dsubst)) _ _ _ _ Hf s) as Hfs; cbn [map] in Hfs.
   pose proof (has_ty_wf_ty _ _ _ _ (has_ty_cof_cut _ _ _ _ _ Ea Hfs)) as WX.
-  rewrite ty_dsubst_equiv in Hr, Hy, WX.
-  split.
-  - intros tau xi Delta Hxi HD; destruct (Hr tau xi Delta Hxi HD) as (k & C); exists k.
-    rewrite ty_dsubst_equiv, ty_ren_equiv in C.
-    rewrite ty_dsubst_fun, ty_dsubst_fun, ty_ren_fun.
-    exact (proj1 (cteq_sigma_parts _ _ _ _ _ _ _ _ _ (cereg_cenv_ctx Delta (fun k => k))
-      (cereg_ren _ _ (cereg_shift _ _ (cereg_shift _ _ Gr))) C)).
-  - cbn [tm_dsubst]; rewrite ty_dsubst_fun.
-    exact (gtie_fst _ _ _ _ _ _ (TE_refl _ _ _ WX) (creg_eval _ _ _ (cereg_shift _ _ Gr)) Hy).
+  rewrite ty_dsubst_equiv in Ht, WX; rewrite ty_dsubst_fun; cbn [tm_dsubst].
+  exact (gequiv_tie_fun _ _ _ _ _ _ _ _ _ (cereg_shift _ _ Gr) WX Ht).
 Qed.
 
 Theorem gtie_unglue Gamma X a' T' f' B' u a f rho delta c : cereg rho -> creg c ->
