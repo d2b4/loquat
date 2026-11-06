@@ -767,3 +767,46 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C4's composition cases repeat two steps. `GluingKanEl.v`'s `gkan_el_ne` and `GluingKanCode.v`'s
+  `gkan_el_code` open with the same seven lines, which send a composition along a trivial
+  direction to `gcom_refl`, one whose cofibration holds to `gcom_tube`, and leave the rest; and
+  `gkan_bool` and `gkan_s1` in `GluingKan.v` share their first eight lines, which turn the line
+  into equality with the closed type, through the twins `tyof_eq_bool` and `tyof_eq_s1`. There too,
+  `ty_dsubst_line` restates `ContextLaws.ty_dsubst_dscons_shift`. Fixing it gains one statement of
+  each step. Builds on it: parts (n4e4) to (n4e6) of `docs/plans/c4-norm.md` would each repeat the
+  first, and (n4e6) the second. Fix, one batch: delete `ty_dsubst_line`, state the first step as a
+  lemma concluding `gkan` from the case off the direction and the cofibration, and the second as
+  one lemma over a closed type, and use them at the four sites.
+- The right-hand gluing family of a relation is obtained in two steps, `teq_sym_lvl` and then
+  `glu_of_teq`, at six sites: `GluingKanCode.v` (`gl_one_model`, `gty_one_model`),
+  `GluingEnvModel.v` (`gl_model`, `gty_model`), `GluingAgreeFamily.v` and `GluingReflectEl.v`.
+  Fixing it gains one statement, and each site loses its symmetry step. Builds on it: the model
+  moves of (n4e4) to (n4e7). Fix, one batch: state it beside `glu_of_teq` in `GluingTeq.v`, and use
+  it at the six sites.
+- `kan_ok_conv` is stated and proved in C3's `GluingComAtGlue.v` and in C4's `GluingKan.v`, with one
+  statement, and C4's proof inlines `ty_eq_dsubst1`, which C4 has. Fixing it gains one owner, in
+  `LibCubical`, before (n4e5) adapts C3's `GluingComAtGlue.v` and reads it. Builds on it: C3's Glue
+  line, C4's `gkan_bool` and `gkan_s1`. Fix, one batch: move it to a new file of `LibCubical` with
+  its own section, since `KanTyping.v`'s section takes every hypothesis at every lemma and five
+  rows instantiate it, and take it at C3 and C4.
+- `GluingKanEl.v` is 295 lines, over the guideline, and its section `Bound`, the boundary and tube of
+  any line (`gcom_refl`, `gcom_tube`, `gcom_line`), is on another subject than its section `ElNe`,
+  the neutral code. `gl_one_along` there and `gl_one_model` in `GluingKanCode.v` sit under one
+  heading in two files. Fixing it gains a file under the guideline, and one file for what (n4e4) to
+  (n4e6) read, apart from the neutral case. Builds on it: `GluingKanCode.v`, and those parts. Fix, one batch: move `Bound`, `gl_one_along`, `gl_one_model` and `gty_one_model` to a
+  new file below `GluingKanEl.v`, with a ledger row.
+- C4 imports modules it does not need, by the check of `docs/process/reviewing.md`, restricted to an
+  `Import` of a module that no other import of the file reaches, so that removing it spares a load:
+  of 224 such, 24 can go, one at a time, in 20 files: `EvalSimilar.v` (`Induction`),
+  `GluingAgreeSigma.v` (`GluingTeq`), `GluingReflectBase.v` (`GluingAgree`), `GluingS1indParts.v`
+  (`GluingBoolParts`), `NbeCanon.v` (`NbeCofReadings`, `NbeRenLaws`, `NbeSimNe`), `NbeComStage.v`
+  (`NbeNeIf`), `NbeDecode.v` (`NbePerLeft`), `NbeKanAlignTube.v` (`NbeLineInstance`,
+  `NbeSemUnglue`), `NbeKanElLeft.v` (`NbeKanExt`), `NbeKanFiber.v` (`NbeSemS1indNe`),
+  `NbeKanPathLaws.v` (`NbeSemPi`), `NbeLineInstance.v` (`NbeLineStage`), `NbeNeIf.v`, `NbeNeS1ind.v`,
+  `NbeS1indBeta.v` and `NbeSemPath.v` (`NbeBeta`), `NbeNeUnglue.v` (`NbeShiftCodes`),
+  `NbeReflectNe.v` (`NbeReflectU`), `NbeSemComPrem.v` (`NbePlam`, `NbeSemMotive`) and `NbeStat.v`
+  (`NbeRbPi`). Fixing it gains shorter import lists, and those files stop loading what they read
+  through nothing else. Builds on it: only the files above them, which a rebuild checks. Fix, one
+  batch: remove them, rebuild, and restore where a file above fails. Section 7's other directories
+  have not had this check.
