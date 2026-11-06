@@ -38,10 +38,10 @@ fragment, which has no Kan composition and no Glue types.
     by the decision of 2026-11-05 in
     [decisions.md](../process/decisions.md) on how gluing supplies a
     type's reading, split:
-    - (n4d6) Glue types, whose rule supplies
+    - (n4d6c) Glue's formation, whose rule supplies
       the normal form of the equivalence that `gglue_parts` holds
       (`GluingEquivNf.v`), by reification with `gtie` of the syntactic function
-      from the fundamental lemma; (n4d7) `if` and the circle; (n4d8) the
+      from the fundamental lemma; (n4d6d) `glue` and `unglue`; (n4d7) `if` and the circle; (n4d8) the
       universes and the codes.
   - (n4e) composition, after C3's `GluingCom*.v`;
   - (n4f) the fundamental lemma and soundness, after C3's

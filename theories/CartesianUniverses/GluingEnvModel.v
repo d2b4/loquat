@@ -70,3 +70,19 @@ Proof.
   destruct (glu_of_teq _ _ _ _ _ _ _ _ D2 (cereg_shift s _ Gr') (cereg_shift s _ Gr)) as (P & E & F).
   exists P, E; exact (glu_cumu _ _ _ _ _ _ _ (Nat.le_max_r l k) F).
 Qed.
+
+(** A type glued at a closure is glued at any closure equal to it in the model. *)
+Theorem gty_model l k A rho delta A' rho' delta' Gamma T : cereg rho -> cereg rho' ->
+  cteq k A rho delta A' rho' delta' -> gty l A rho delta Gamma T -> gty (max l k) A' rho' delta' Gamma T.
+Proof.
+  intros Gr Gr' (R & D) H s.
+  destruct (teq_shift_lvl _ _ _ _ _ _ _ _ D Gr Gr' s) as (R' & D' & _).
+  destruct (H s) as (P & E & D1 & He).
+  pose proof (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ D' (cereg_mono _ (cereg_shift s _ Gr)) (cereg_mono _ (cereg_shift s _ Gr')))) as D2.
+  destruct (glu_of_teq _ _ _ _ _ _ _ _ D2 (cereg_shift s _ Gr') (cereg_shift s _ Gr)) as (P' & E' & F).
+  exists P', E'; split; [exact (glu_cumu _ _ _ _ _ _ _ (Nat.le_max_r l k) F) |].
+  destruct (glu_agree (max l k) _ _ _ _ _ _ R' P E P' E' (teq_cumu_max_r _ _ _ _ _ _ _ _ _ D')
+    (cereg_shift _ _ Gr) (cereg_shift _ _ Gr')
+    (glu_cumu _ _ _ _ _ _ _ (Nat.le_max_l _ _) D1) (glu_cumu _ _ _ _ _ _ _ (Nat.le_max_r l k) F)) as [Ag _].
+  exact (proj1 (Ag _ _) He).
+Qed.
