@@ -768,16 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `GluingContrExtend.v`'s `Gcs` and `Ycs` and the `Gv` and `Yv` of `gep_stage` in `GluingEquivPoint.v`
-  are the one move of a glued term and of a tie to a later dimension stage at an evaluation:
-  `gl_dsubst` or `gtie_dsubst`, then `gl_ext` or `gtie_ext` along `comp_eq_shift_eval`. A copy of
-  `GluingPathConst.v` holding `gl_eval_stage` and `gtie_eval_stage` beside `gl_later` compiles, and so
-  do copies of the two files reading them, with the same imports. In the same way `Ek` in
-  `gty_rel_fiber` (`GluingFiberRel.v`) inlines `comp_eq_later` of `GluingPathConst.v`, which loads no
-  file of the fiber's: a copy importing it and reading `Ek` from it compiles. Fixing it gains one
-  statement of each move. Builds on it: the readers of `gequiv_point`, and (n4e5c4c) to (n4e5c5), not
-  yet written. Fix, one batch: state the two lemmas beside `gl_later`, read the three proofs from them
-  and from `comp_eq_later`, and rebuild.
 - `gl_contr_path` (`GluingContrParts.v`) and `gl_equiv_contr` (`GluingEquivContr.v`) open with the same
   steps: weaken the point's type past the Σ's first component by `cteq_ty_ren_r`, `cper_ty_ren` and
   `gl_model`, then `gl_snd_id` and `gl_app_id`. Copies of both reading one lemma `gl_snd_app`, the second

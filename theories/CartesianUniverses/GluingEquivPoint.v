@@ -44,22 +44,15 @@ Proof.
   assert (Pv : forall X t, cper X E0 D0 (ceval t E0 D0) (ceval t E0 D0) ->
     cper X (cenv_shift s E0) (dcomp s D0) (ceval t (cenv_shift s E0) (dcomp s D0)) (ceval t (cenv_shift s E0) (dcomp s D0))).
   { intros X t P; exact (cper_ext _ _ _ _ _ _ _ Gs (Ev t) (Ev t) (creg_eval _ _ _ Gs) (creg_eval _ _ _ Gs) (cper_shift _ _ _ _ _ s G P)). }
-  assert (Gv : forall X Y t u, gl l X E0 D0 Gamma Y u (ceval t E0 D0) ->
-    gl l X (cenv_shift s E0) (dcomp s D0) (dctx s Gamma) (ty_dsubst s Y) (tm_dsubst s u) (ceval t (cenv_shift s E0) (dcomp s D0))).
-  { intros X Y t u Hg; exact (gl_ext _ _ _ _ _ _ _ _ _ _ _ Gs Gs (ceenv_refl _) (seq_refl _) (creg_eval _ _ _ Gs) (Ev t)
-      (gl_dsubst _ s _ _ _ _ _ _ _ G (creg_eval _ _ _ G) Hg)). }
-  assert (Yv : forall Y t u, gtie Gamma Y u (ceval t E0 D0) ->
-    gtie (dctx s Gamma) (ty_dsubst s Y) (tm_dsubst s u) (ceval t (cenv_shift s E0) (dcomp s D0))).
-  { intros Y t u Hy; exact (gtie_ext _ _ _ _ _ (creg_eval _ _ _ Gs) (Ev t) (gtie_dsubst s _ _ _ _ (creg_eval _ _ _ G) Hy)). }
   destruct H as [He Pe GT GB Gf [Rf Yf] Gw Yw Pw]; constructor.
   - exact (cteq_shift _ _ _ _ _ _ _ s G G He).
   - exact (Pv _ _ Pe).
   - exact (gty_dsubst _ s _ _ _ _ _ G GT).
   - exact (gty_dsubst _ s _ _ _ _ _ G GB).
-  - rewrite <- ty_dsubst_equiv; exact (Gv _ _ _ _ Gf).
-  - rewrite <- ty_dsubst_equiv; split; [exact (gty_rel_dsubst _ _ _ _ _ _ G Rf) | exact (Yv _ _ _ Yf)].
-  - exact (Gv _ _ _ _ Gw).
-  - exact (Yv _ _ _ Yw).
+  - rewrite <- ty_dsubst_equiv; exact (gl_eval_stage _ _ _ _ _ _ _ _ _ G Gf).
+  - rewrite <- ty_dsubst_equiv; split; [exact (gty_rel_dsubst _ _ _ _ _ _ G Rf) | exact (gtie_eval_stage _ _ _ _ _ _ _ G Yf)].
+  - exact (gl_eval_stage _ _ _ _ _ _ _ _ _ G Gw).
+  - exact (gtie_eval_stage _ _ _ _ _ _ _ G Yw).
   - exact (Pv _ _ Pw).
 Qed.
 

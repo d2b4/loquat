@@ -78,16 +78,11 @@ Proof.
   exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G1 G1 G2 G2 (ceenv_later _ _ _ G) (dcomp_assoc _ _ _) (ceenv_later _ _ _ G) (dcomp_assoc _ _ _) (HA (dcomp s' s))).
 Qed.
 
-Let Gcs s : gl l (contractible Ac) (Es s) (Ds s) (dctx s Delta) (ty_dsubst s (contractible A)) (tm_dsubst s c) (ceval C (Es s) (Ds s)).
-Proof.
-  exact (gl_ext _ _ _ _ _ _ _ _ _ _ _ (GS s) (GS s) (ceenv_refl _) (seq_refl _) (creg_eval _ _ _ (GS s))
-    (comp_eq_shift_eval _ _ _ _ G) (gl_dsubst _ s _ _ _ _ _ _ _ G RC Gc)).
-Qed.
+Let Gcs s : gl l (contractible Ac) (Es s) (Ds s) (dctx s Delta) (ty_dsubst s (contractible A)) (tm_dsubst s c) (ceval C (Es s) (Ds s)) :=
+  gl_eval_stage _ _ _ _ _ _ _ _ s G Gc.
 
-Let Ycs s : gtie (dctx s Delta) (ty_dsubst s (contractible A)) (tm_dsubst s c) (ceval C (Es s) (Ds s)).
-Proof.
-  exact (gtie_ext _ _ _ _ _ (creg_eval _ _ _ (GS s)) (comp_eq_shift_eval _ _ _ _ G) (gtie_dsubst s _ _ _ _ RC Yc)).
-Qed.
+Let Ycs s : gtie (dctx s Delta) (ty_dsubst s (contractible A)) (tm_dsubst s c) (ceval C (Es s) (Ds s)) :=
+  gtie_eval_stage _ _ _ _ _ _ s G Yc.
 
 Let tube s y (Hs : Semantics.sat (Ds s) b) :
   gl l Ac (Es s) (Ds s) (dctx s Delta) (ty_dsubst s A) (papp (app (snd (tm_dsubst s c)) (tm_dsubst s x)) y)

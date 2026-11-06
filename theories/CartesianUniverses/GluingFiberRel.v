@@ -14,7 +14,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingKanBound.
-From Loquat.CartesianUniverses Require Import NbeKanPiLaws NbeNeApp NbeRenLaws GluingReflectVar GluingPathParts NbeSemComplete.
+From Loquat.CartesianUniverses Require Import GluingPathConst NbeKanPiLaws NbeNeApp NbeRenLaws GluingReflectVar GluingPathParts NbeSemComplete.
 Import ListNotations.
 
 (** * The environments reached *)
@@ -162,10 +162,8 @@ Proof.
     pose proof (cteq_fun_at _ _ _ _ _ _ _ _ _ GE Gx C) as P.
     assert (Pf := Tf tau xi Delta Hxi HD); rewrite EF in Pf.
     assert (Pv := Tv tau xi Delta Hxi HD).
-    assert (Ek : forall t, comp_eq (cren xi (comp_shift tau (ceval t rho delta))) (ceval t (cenv_ren xi (cenv_shift tau rho)) (dcomp tau delta))).
-    { intros t; exact (comp_eq_trans _ _ _ (comp_eq_ren xi _ _ (comp_eq_shift_eval _ _ _ _ Gr)) (comp_eq_ren_eval _ _ _ _)). }
-    assert (Pf' := cper_r_eq _ _ _ _ _ _ GE (creg_eval F _ _ Gx) (Ek F) Pf).
-    assert (Pv' := cper_r_eq _ _ _ _ _ _ GE (creg_eval V _ _ Gx) (Ek V) Pv).
+    assert (Pf' := cper_r_eq _ _ _ _ _ _ GE (creg_eval F _ _ Gx) (comp_eq_later F xi tau rho delta Gr) Pf).
+    assert (Pv' := cper_r_eq _ _ _ _ _ _ GE (creg_eval V _ _ Gx) (comp_eq_later V xi tau rho delta Gr) Pv).
     assert (HT := fun xi0 s => proj1 (P xi0 s)); assert (HB := fun xi0 s => proj2 (P xi0 s)).
     split; [exact (cteq_fiber_stages _ _ _ _ _ _ _ _ _ _ _ _ GE Gx HT HB Pf' Pv') |
       exact (cteq_contr_fiber_stages _ _ _ _ _ _ _ _ _ _ _ _ GE Gx HT HB Pf' Pv')]. }
