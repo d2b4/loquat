@@ -767,12 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `GluingKanSigmaFst.v` exports `GluingKanPiLine.v` for `pl_env` and `pl_seq` alone, which say
-  nothing of Π: they relate the generic instance's closure and stage at a later stage to the
-  context's. So a Σ line's files load the modules of a Π line's coercion. Fixing it gains Σ and path
-  lines a lighter load and the two laws a name for what they say. Builds on it:
-  `GluingKanPiLine.v`, `GluingKanPiPoint.v` and `GluingKanSigmaFst.v`, and (n4e4d2) and (n4e4e), not
-  yet written. Fix, one batch: move both to `GluingKanAt.v`, unchanged but for a name that drops
-  `pl_`, and have `GluingKanSigmaFst.v` export `GluingKanAt.v` in place of `GluingKanPiLine.v`, with
-  whatever import of its own that then needs.

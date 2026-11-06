@@ -153,8 +153,8 @@ Proof.
   assert (EY : ty_eq [] Delta1 (ty_ren xi T1) (ty_ren xi (ty_dsubst1 (dsubst delta r') L1))).
   { refine (tyof_unique _ _ _ _ _ _ _ _ Gx _ _ (glu_tyof _ _ _ _ _ _ _ (DA' xi dvar) Gx _ _ PT)
       (glu_tyof _ _ _ _ _ _ _ (DA xi _) (cereg_ren _ _ (cereg_shift _ _ (cereg_shift _ _ G))) _ _ PL)).
-    - exact (ceenv_trans _ _ _ (pl_env rho G xi dvar _) (ceenv_shift_dvar _ Gx)).
-    - exact (fun i => eq_trans (pl_seq delta dvar _ i) (pl_tseq delta r' i)). }
+    - exact (ceenv_trans _ _ _ (line_env rho G xi dvar _) (ceenv_shift_dvar _ Gx)).
+    - exact (fun i => eq_trans (line_seq delta dvar _ i) (pl_tseq delta r' i)). }
   pose proof (gl_of_gout _ _ _ _ _ _ _ _ _ _ _ _ G DA' Go) as Gl.
   pose proof (gl_conv _ _ _ _ _ _ _ _ _ _ Gx Gl EY (Typing.E_refl _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ Gl))) as Gb.
   pose proof (gtie_ty _ _ _ _ _ EY Te) as Tb.

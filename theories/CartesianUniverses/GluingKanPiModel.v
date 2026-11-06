@@ -13,7 +13,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List PeanoNat.
-From Loquat.CartesianUniverses Require Export GluingKanPiPoint GluingKanPiApp GluingKanAt.
+From Loquat.CartesianUniverses Require Export GluingKanPiPoint GluingKanPiApp.
 From Loquat.CartesianUniverses Require Import NbeKanPiBody NbeKanInst Presupposition.
 Import ListNotations.
 
@@ -114,7 +114,7 @@ Proof.
   pose proof (ceenv_kripke_shift xi dvar s rho G) as Ek.
   assert (Sq : seq (dcomp dvar (dscons x (dcomp s delta))) (Dp s x)) by exact (dcomp_id_dscons_seq x s dvar delta).
   (* The argument, at the closure of the function's domain. *)
-  pose proof (gl_ext _ _ _ _ _ _ _ _ _ _ _ (pl_GC rho G xi s x) GX0 (pl_env rho G xi s x) (pl_seq delta s x) RX (comp_eq_refl _) (Fg s x)) as G1.
+  pose proof (gl_ext _ _ _ _ _ _ _ _ _ _ _ (pl_GC rho G xi s x) GX0 (line_env rho G xi s x) (line_seq delta s x) RX (comp_eq_refl _) (Fg s x)) as G1.
   pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ GX0 GX0 (pl_line_self l A1 B1 rho delta Delta A' r r' a t b T B G H xi s x) (cper_sym _ _ _ _ _ GX0 HW) G1) as G2.
   rewrite Nat.max_id in G2.
   pose proof (gl_ext _ _ _ _ _ _ _ _ _ _ _ GX0 GC0 (ceenv_sym _ _ Ek) (seq_sym _ _ Sq) RW (comp_eq_refl _) G2) as G3.

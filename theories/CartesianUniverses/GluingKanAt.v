@@ -1,7 +1,8 @@
 (** A composition's parts in C4's gluing family at the stages of its line: a type glued at
     one stage of each later stage, glued at every stage ([gty_of_stages]); the tube and the
-    base, from one stage of each to every stage ([gp_tube_gl], [gp_base_gl]); and one stage
-    of a term glued at every stage ([gl_one_of_gl]). Part (n4e4d1) of C4's Norm
+    base, from one stage of each to every stage ([gp_tube_gl], [gp_base_gl]); one stage of
+    a term glued at every stage ([gl_one_of_gl]); and the closure and stage of a line's
+    generic instance at a later stage ([line_env], [line_seq]). Part (n4e4d1) of C4's Norm
     (docs/plans/c4-norm.md), from what Π and Σ lines share.
 
     Source: Written here, following C3's GluingComAtPi.v (CartesianCircle), where [glued] is
@@ -13,7 +14,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingKanStage.
-From Loquat.CartesianUniverses Require Import NbeKanAlignTube.
+From Loquat.CartesianUniverses Require Import NbeNeApp.
 Import ListNotations.
 
 (** * A type at every stage *)
@@ -79,6 +80,23 @@ Proof.
   pose proof (glu_ext _ _ _ _ _ _ _ _ (cereg_shift _ _ G0) G0 (ceenv_shift_dvar _ G0) (dcomp_id_l _) D) as D1.
   exists P, E; split; [exact D1 |].
   exact (glu_tm_comp _ _ _ _ _ _ _ _ _ _ _ D1 G0 Rc (comp_eq_shift_dvar _ Rc) Hp).
+Qed.
+
+(** * A line's generic instance at a later stage *)
+
+(** Its closure and stage, against the context's. *)
+Lemma line_env rho (G : cereg rho) xi s x :
+  ceenv (cenv_ren xi (cenv_shift (dscons x s) (cenv_shift dshift rho))) (cenv_shift s (cenv_ren xi (cenv_shift dvar rho))).
+Proof.
+  refine (ceenv_trans _ _ _ (ceenv_ren _ _ _ (ceenv_trans _ _ _ (ceenv_shift_comp _ _ _ G) _)) (ceenv_ren_shift xi s dvar rho G)).
+  intros k; apply comp_eq_refl.
+Qed.
+
+Lemma line_seq delta s x :
+  seq (dcomp (dscons x s) (dscons (dvar 0) (dcomp dshift delta))) (dscons x (dcomp s (dcomp dvar delta))).
+Proof.
+  intros [| i]; [reflexivity |]; unfold dcomp; cbn [dscons]; unfold dshift_dim.
+  rewrite dsubst_comp, dsubst_comp; apply dsubst_ext; intros j; reflexivity.
 Qed.
 
 (** * Examples *)

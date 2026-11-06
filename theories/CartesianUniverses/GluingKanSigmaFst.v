@@ -15,8 +15,8 @@
     License: MIT. *)
 
 From Stdlib Require Import List PeanoNat.
-From Loquat.CartesianUniverses Require Export GluingKanPiLine.
-From Loquat.CartesianUniverses Require Import GluingKanAt NbeRbPi Presupposition.
+From Loquat.CartesianUniverses Require Export GluingKanAt.
+From Loquat.CartesianUniverses Require Import NbeRbPi Presupposition.
 Import ListNotations.
 
 (** * A first projection at a closure *)
@@ -85,9 +85,9 @@ Proof.
   pose proof (proj1 (proj2 Hf _ _ _ Hr (gs_wf s))) as Hp; rewrite ty_ren_id in Hp.
   refine (gty_one_ext _ _ _ _ _ _ _ _ (cereg_ren _ _ (cereg_shift _ _ (cereg_shift _ _ G))) (GS s) _ _
     (ex_intro _ _ (ex_intro _ _ (conj (DA _ _) Hp)))).
-  - refine (ceenv_trans _ _ _ (pl_env rho G _ s x) _).
+  - refine (ceenv_trans _ _ _ (line_env rho G _ s x) _).
     exact (ceenv_shift _ _ _ (ceenv_ren_id_shift _ G)).
-  - refine (fun i => eq_trans (pl_seq delta s x i) (dscons_seq _ _ _ (dcomp_seq _ _ _ _ (seq_refl s) (dcomp_id_l delta)) i)).
+  - refine (fun i => eq_trans (line_seq delta s x i) (dscons_seq _ _ _ (dcomp_seq _ _ _ _ (seq_refl s) (dcomp_id_l delta)) i)).
 Qed.
 
 Lemma gs_gty s x : gty l A1 (Es s) (Dp s x) (dctx s Delta) (ty_dsubst (dscons x s) L1).

@@ -17,7 +17,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List PeanoNat.
-From Loquat.CartesianUniverses Require Export GluingKanStage.
+From Loquat.CartesianUniverses Require Export GluingKanAt.
 From Loquat.CartesianUniverses Require Import NbeSemComplete NbeElPrem NbeKanGlueEl Presupposition NbeKanExt
   NbeNeApp.
 Import ListNotations.
@@ -82,18 +82,6 @@ Proof. rewrite dctx_dscons_dshift; exact (ren_ok_dsubst _ _ _ _ Hxi). Qed.
 Lemma pl_wf s : wf_ctx [] (dctx s Delta').
 Proof. exact (proj1 judg_dsubst _ _ HD s). Qed.
 
-Lemma pl_env s x : ceenv (cenv_ren xi (cenv_shift (dscons x s) Eg)) (cenv_shift s Ex).
-Proof.
-  refine (ceenv_trans _ _ _ (ceenv_ren _ _ _ (ceenv_trans _ _ _ (ceenv_shift_comp _ _ _ G) _)) (ceenv_ren_shift xi s dvar rho G)).
-  intros k; apply comp_eq_refl.
-Qed.
-
-Lemma pl_seq s x : seq (dcomp (dscons x s) Dg) (dscons x (dcomp s D0)).
-Proof.
-  intros [| i]; [reflexivity |]; unfold dcomp; cbn [dscons]; unfold dshift_dim.
-  rewrite dsubst_comp, dsubst_comp; apply dsubst_ext; intros j; reflexivity.
-Qed.
-
 Lemma pl_line_self s x : cteq l A1 (cenv_shift s Ex) (dscons x (dcomp s D0)) A1 (cenv_shift s Ex) (dscons x (dcomp s D0)).
 Proof. exact (cteq_pi_line_dom l A1 B1 A1 B1 rho rho delta G G (gp_self _ _ _ _ _ _ _ _ _ _ _ _ _ H) xi dvar s x). Qed.
 
@@ -106,7 +94,7 @@ Proof.
   pose proof (proj1 (proj2 Hf _ xi _ (pl_ren s x) (pl_wf s))) as Hp.
   rewrite ty_dsubst_ren.
   refine (gty_one_model _ _ _ _ _ _ _ _ _ (pl_GX s) (pl_GE s) (pl_line_ren s x)
-    (gty_one_ext _ _ _ _ _ _ _ _ _ (pl_GX s) (pl_env s x) (pl_seq s x) (ex_intro _ _ (ex_intro _ _ (conj (DA xi _) Hp))))).
+    (gty_one_ext _ _ _ _ _ _ _ _ _ (pl_GX s) (line_env rho G xi s x) (line_seq delta s x) (ex_intro _ _ (ex_intro _ _ (conj (DA xi _) Hp))))).
   apply cereg_ren, cereg_shift, cereg_shift, G.
 Qed.
 
