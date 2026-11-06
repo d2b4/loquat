@@ -23,7 +23,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export NbeShiftCodes NbeSimClo.
-From Loquat.CartesianUniverses Require Import Equivalences.
+From Loquat.CartesianUniverses Require Import Equivalences NbeRegularRead.
 Import ListNotations.
 
 (** A relation respects [dsim] when it holds of regular computations

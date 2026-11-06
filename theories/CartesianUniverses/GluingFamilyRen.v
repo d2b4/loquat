@@ -20,7 +20,8 @@ From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export GluingPairRen GluingLevels.
 From Loquat.CartesianUniverses Require Import GluingFamilyMove NbeRenLaws NbeExtReadings
-  NbeShiftLaws NbeRegular NbeSubstWk NbeCtx ComGlueLaws Renaming ContextLaws SyntaxLaws DimStability.
+  NbeShiftLaws NbeRegular NbeSubstWk NbeCtx ComGlueLaws Renaming ContextLaws SyntaxLaws DimStability
+  NbeRegularRead.
 Import ListNotations.
 
 Section Family.

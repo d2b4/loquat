@@ -20,7 +20,8 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Import Stages.
-From Loquat.CartesianUniverses Require Import NbeAgree NbeCofLevels NbeRenLaws NbeSubstWk NbeElUniv.
+From Loquat.CartesianUniverses Require Import NbeAgree NbeCofLevels NbeRenLaws NbeSubstWk NbeElUniv
+  NbeRegularRead.
 From Loquat.CartesianUniverses Require Export NbePerShift.
 
 (** * Natural codes from every shift *)

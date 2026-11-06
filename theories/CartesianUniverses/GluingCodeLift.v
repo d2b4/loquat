@@ -17,7 +17,8 @@
 From Stdlib Require Import List PeanoNat Lia.
 From Loquat.CartesianUniverses Require Export GluingUniv.
 From Loquat.CartesianUniverses Require Import GluingAgreeFamily GluingConv GluingLevels GluingTeq
-  NbeDecode NbeGlueCodes NbeLiftReadings NbePerLevels NbePerLift NbeSemClift NbeUrbCodes NfOfLift.
+  NbeDecode NbeGlueCodes NbeLiftReadings NbePerLevels NbePerLift NbeSemClift NbeUrbCodes NfOfLift
+  NbeRegularRead.
 Import ListNotations.
 
 (** A term's reading at a universe, lifted, is its lift's. *)

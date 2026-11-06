@@ -17,6 +17,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision Stability.
 From Loquat.CartesianUniverses Require Export NbeShiftCodes.
+From Loquat.CartesianUniverses Require Import NbeRegularRead.
 
 Section Codes.
 

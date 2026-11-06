@@ -22,7 +22,7 @@
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
-From Loquat.CartesianUniverses Require Import Fuel NbePerExt.
+From Loquat.CartesianUniverses Require Import Fuel NbePerExt NbeRegularRead.
 From Loquat.CartesianUniverses Require Export NbeNeApp.
 
 (** * Reflection at a path type and its applications *)

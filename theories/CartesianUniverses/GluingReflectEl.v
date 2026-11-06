@@ -17,7 +17,7 @@ From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export GluingReflectBase.
 From Loquat.CartesianUniverses Require Import GluingAgree GluingAgreeFamily GluingLevels GluingTeq GluingUnglue NbeCperStat NbePerUnfold NbeRbEl NbeReflectBool
-  NbeSubstWk NbeUnglueCross NfOfInv.
+  NbeSubstWk NbeUnglueCross NfOfInv NbeRegularRead.
 Import ListNotations.
 
 (** * A neutral code *)

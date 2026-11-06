@@ -18,6 +18,7 @@
 
 From Stdlib Require Import Arith.
 From Loquat.CartesianUniverses Require Export NbeSimClo.
+From Loquat.CartesianUniverses Require Import NbeRegularRead.
 
 (** * Readings of similar computations *)
 

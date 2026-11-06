@@ -15,7 +15,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingRenaming.
 From Loquat.CartesianUniverses Require Import NfOfRen NbeRenLaws EvalRen RenLaws Renaming
-  ContextLaws SyntaxLaws NbeSemDsubst.
+  ContextLaws SyntaxLaws NbeSemDsubst NbeRegularRead.
 Import ListNotations.
 
 Lemma gbase_ren xi A rho delta Gamma Delta T u c : ren_ok xi Gamma Delta -> wf_ctx [] Delta ->

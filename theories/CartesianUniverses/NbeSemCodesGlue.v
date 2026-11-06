@@ -32,7 +32,7 @@ From Loquat.CartesianInterval Require Import Faces Decision InstanceLaws StageDe
 From Loquat.CartesianInterval Require Instances FacesCanon.
 From Loquat.CartesianUniverses Require Export NbeSemLiftCodes.
 From Loquat.CartesianUniverses Require Import Equivalences NbeRbGlue NbeStatTeq NbeSemCodesPath NbeSemGlueTy NbeGlueCodes
-  NbeReflectU NbeElCof NbeCofLevels NbeNeApp NbePerUnfold NbeSubstWk NbeSemClift.
+  NbeReflectU NbeElCof NbeCofLevels NbeNeApp NbePerUnfold NbeSubstWk NbeSemClift NbeRegularRead.
 Import ListNotations.
 
 (** * The readback of codes of Glue types *)

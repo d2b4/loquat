@@ -30,7 +30,8 @@ From Stdlib Require Import List Bool.
 From Loquat.CartesianInterval Require Import Decision Faces FacesCanon InstanceLaws StageDecisions Stages.
 From Loquat.CartesianUniverses Require Export NbeNeLayers NbeKanLeftSubst.
 From Loquat.CartesianUniverses Require Import NbeKanRightLayers NbeKanGlue NbeComEl NbeComElNe NbeKanElLeft
-  NbeElPrem NbeElAbs NbeKanSelf NbeKanIcomPrem NbeSemDsubst NbeShiftLaws NbeRegular NbeKanBool.
+  NbeElPrem NbeElAbs NbeKanSelf NbeKanIcomPrem NbeSemDsubst NbeShiftLaws NbeRegular NbeKanBool
+  NbeRegularRead.
 Import ListNotations.
 
 (** * The reading *)

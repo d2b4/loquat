@@ -40,7 +40,7 @@
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Import NbePerUnfold.
+From Loquat.CartesianUniverses Require Import NbePerUnfold NbeRegularRead.
 From Loquat.CartesianUniverses Require Export NbeAgree NbePerIrrel.
 Import ListNotations.
 

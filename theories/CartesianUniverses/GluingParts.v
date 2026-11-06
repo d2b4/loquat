@@ -15,7 +15,8 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingAgree GluingConvParts.
-From Loquat.CartesianUniverses Require Import GluingTieLaws NbeRbEl NbeRbGlue NbeRbPi NbeRbSigma NbeSubstWk NfOfUnique.
+From Loquat.CartesianUniverses Require Import GluingTieLaws NbeRbEl NbeRbGlue NbeRbPi NbeRbSigma NbeSubstWk NfOfUnique
+  NbeRegularRead.
 Import ListNotations.
 
 (** * Types *)

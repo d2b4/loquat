@@ -18,7 +18,8 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Import NbePerUnfold NbePerIrrel NbePerSym NbePerExt.
+From Loquat.CartesianUniverses Require Import NbePerUnfold NbePerIrrel NbePerSym NbePerExt
+  NbeRegularRead.
 From Loquat.CartesianUniverses Require Export NbeReflectBool NbeReflectS1 NbeRbS1 NbeReflectU
   NbeRbGlue NbeRbEl NbeReflectUnfold.
 Import ListNotations.

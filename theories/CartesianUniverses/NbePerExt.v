@@ -22,7 +22,7 @@
 
 From Stdlib Require Import List Lia.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Import Fuel EvalStageExt.
+From Loquat.CartesianUniverses Require Import Fuel EvalStageExt NbeRegularRead.
 From Loquat.CartesianUniverses Require Export NbeExtReadings NbePerIrrel.
 Import ListNotations.
 

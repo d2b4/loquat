@@ -15,7 +15,7 @@
     License: MIT. *)
 
 From Loquat.CartesianUniverses Require Import NbePerIrrel NbePerSym NbePerExt NbePerCof NbePerLevels
-  NbePerLaws NbeShiftLaws NbeCofLevels NbeRenLaws.
+  NbePerLaws NbeShiftLaws NbeCofLevels NbeRenLaws NbeRegularRead.
 From Loquat.CartesianUniverses Require Export NbeStatPi NbeStatGlue.
 
 Section StatTeq.

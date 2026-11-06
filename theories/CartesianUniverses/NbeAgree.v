@@ -19,7 +19,7 @@
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
-From Loquat.CartesianUniverses Require Import ReadingLaws Fuel.
+From Loquat.CartesianUniverses Require Import ReadingLaws Fuel NbeRegularRead.
 From Loquat.CartesianUniverses Require Export NbeCofReadings.
 
 (** * Agreement of readings up to the fuel *)

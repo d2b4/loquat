@@ -26,6 +26,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export NbeRenLaws.
+From Loquat.CartesianUniverses Require Import NbeRegularRead.
 Import ListNotations.
 
 Section Ren.

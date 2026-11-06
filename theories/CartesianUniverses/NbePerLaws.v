@@ -28,6 +28,7 @@
 
 From Stdlib Require Import Arith Lia.
 From Loquat.CartesianUniverses Require Export NbePerExt NbePerTransitivity.
+From Loquat.CartesianUniverses Require Import NbeRegularRead.
 
 (** A computation monotone in the fuel reads at a stage codes of one
     decoding, at pointwise equal stages. *)

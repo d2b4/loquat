@@ -18,7 +18,8 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export NbeElAbs.
-From Loquat.CartesianUniverses Require Import NbeComEl NbeAbsSlots NbeRenLaws NbeKanSim NbeCofLevels.
+From Loquat.CartesianUniverses Require Import NbeComEl NbeAbsSlots NbeRenLaws NbeKanSim NbeCofLevels
+  NbeRegularRead.
 Import ListNotations.
 
 (** * Under a renaming *)

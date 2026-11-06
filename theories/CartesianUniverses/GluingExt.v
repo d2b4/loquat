@@ -21,7 +21,7 @@
     License: MIT. *)
 
 From Loquat.CartesianUniverses Require Export GluingPathGlueExt.
-From Loquat.CartesianUniverses Require Import NbeCtx.
+From Loquat.CartesianUniverses Require Import NbeCtx NbeRegularRead.
 
 (** * The laws *)
 

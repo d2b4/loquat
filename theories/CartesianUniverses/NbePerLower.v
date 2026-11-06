@@ -25,7 +25,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision Stages.
-From Loquat.CartesianUniverses Require Import NbePerLevels NbePerExt.
+From Loquat.CartesianUniverses Require Import NbePerLevels NbePerExt NbeRegularRead.
 From Loquat.CartesianUniverses Require Export NbePerSelf.
 Import ListNotations.
 

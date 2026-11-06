@@ -28,7 +28,7 @@ From Stdlib Require Import List Arith.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianUniverses Require Export NbeSemElCodes NbeUrbCodes.
 From Loquat.CartesianUniverses Require Import NbeSemForm NbePerLaws NbePerLeft NbeNeApp NbeCofReadings
-  NbeCofLevels NbeRenLaws NbeSemDsubst NbeSubst.
+  NbeCofLevels NbeRenLaws NbeSemDsubst NbeSubst NbeRegularRead.
 Import ListNotations.
 
 (** * Codes of a type under their environment, at a universe *)

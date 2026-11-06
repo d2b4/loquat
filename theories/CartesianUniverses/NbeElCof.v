@@ -22,6 +22,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export NbePerCof.
+From Loquat.CartesianUniverses Require Import NbeRegularRead.
 Import ListNotations.
 
 Section ElCof.

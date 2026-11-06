@@ -19,7 +19,7 @@
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
-From Loquat.CartesianUniverses Require Import NbePerLaws SyntaxLaws ContextLaws.
+From Loquat.CartesianUniverses Require Import NbePerLaws SyntaxLaws ContextLaws NbeRegularRead.
 From Loquat.CartesianUniverses Require Export NbePerSim.
 
 (** * The universe *)

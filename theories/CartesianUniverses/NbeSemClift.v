@@ -22,7 +22,8 @@
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianUniverses Require Export NbeSemElLift.
-From Loquat.CartesianUniverses Require Import NbePerLevels LiftReadback NbeElCof NbeCofLevels NbeSubstWk.
+From Loquat.CartesianUniverses Require Import NbePerLevels LiftReadback NbeElCof NbeCofLevels NbeSubstWk
+  NbeRegularRead.
 Import ListNotations.
 
 (** * The readback of a lift *)

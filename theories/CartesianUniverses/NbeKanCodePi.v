@@ -22,7 +22,7 @@ From Loquat.CartesianInterval Require Import Stages.
 From Loquat.CartesianUniverses Require Export NbeKanSigmaAny.
 From Loquat.CartesianUniverses Require Import NbeSlotCof NbeAbsSlots NbeAbsMove NbeReach NbeKanSame NbeKanRel NbeKanCof NbeKanU
   NbeKanBool NbeKanLeftSubst NbeKanFill NbeCtx NbeSemCodes NbeSemElCodes NbeSemForm NbeSubst NbeSubstWk NbePerLaws
-  NbeNeApp NbeSemDsubst.
+  NbeNeApp NbeSemDsubst NbeRegularRead.
 Import ListNotations.
 
 (** * Moves *)

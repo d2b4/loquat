@@ -26,7 +26,8 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Export NbeKanGlueAny.
 From Loquat.CartesianUniverses Require Import NbeKanSame NbeKanRel NbeAbsSlots NbeGlueReadings NbeKanUCong
-  NbeKanUReduce NbeKanUEquiv NbeKanCoeEquivPair NbeKanCof NbeComEl NbeKanU NbeCofReadings NbeKanLeftSubst ComU.
+  NbeKanUReduce NbeKanUEquiv NbeKanCoeEquivPair NbeKanCof NbeComEl NbeKanU NbeCofReadings NbeKanLeftSubst ComU
+  NbeRegularRead.
 Import ListNotations.
 
 (** * A Glue code off its cofibration *)

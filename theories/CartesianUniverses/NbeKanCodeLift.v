@@ -25,7 +25,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export NbeKanCodePath.
 From Loquat.CartesianUniverses Require Import NbeKanLineEl NbeSemClift NbeKanSame NbeAbsSlots NbeSemDsubst
-  NbeSemPath NbeSlotCof NbeRenLaws NbeShiftLaws NbeElPrem.
+  NbeSemPath NbeSlotCof NbeRenLaws NbeShiftLaws NbeElPrem NbeRegularRead.
 Import ListNotations.
 
 (** * The abstraction of a lift *)

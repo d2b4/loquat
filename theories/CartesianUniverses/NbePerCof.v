@@ -21,6 +21,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export NbeCofS1 NbeShiftCodes.
+From Loquat.CartesianUniverses Require Import NbeRegularRead.
 Import ListNotations.
 
 (** A relation respects cofinal equivalence when it holds of regular

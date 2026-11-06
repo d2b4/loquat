@@ -17,7 +17,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Entailment.
 From Loquat.CartesianUniverses Require Export GluingLevels GluingConvParts.
-From Loquat.CartesianUniverses Require Import NbeCompleteness Presupposition.
+From Loquat.CartesianUniverses Require Import NbeCompleteness Presupposition NbeRegularRead.
 Import ListNotations.
 
 (** * The family *)

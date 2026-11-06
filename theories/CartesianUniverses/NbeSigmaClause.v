@@ -22,7 +22,7 @@
     License: MIT. *)
 
 From Loquat.CartesianUniverses Require Import NbePerExt NbePerShift NbePerSym NbePerCof
-  NbeExtReadings.
+  NbeExtReadings NbeRegularRead.
 From Loquat.CartesianUniverses Require Export NbeSigmaRel NbeReflectPi.
 
 Section Sigma.

@@ -19,7 +19,8 @@
 
     License: MIT. *)
 
-From Loquat.CartesianUniverses Require Import NbeAgree NbeNeApp NbeRenLaws NbePerIrrel NbeRegular.
+From Loquat.CartesianUniverses Require Import NbeAgree NbeNeApp NbeRenLaws NbePerIrrel NbeRegular
+  NbeRegularRead.
 
 (** * The clause at the identity stage *)
 

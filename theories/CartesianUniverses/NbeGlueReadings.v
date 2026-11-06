@@ -21,7 +21,7 @@
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Decision StageDecisions.
-From Loquat.CartesianUniverses Require Import NbeUnatStages NbeLiftReadings.
+From Loquat.CartesianUniverses Require Import NbeUnatStages NbeLiftReadings NbeRegularRead.
 From Loquat.CartesianUniverses Require Export NbeSemElCodes.
 Import ListNotations.
 

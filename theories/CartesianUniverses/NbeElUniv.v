@@ -23,7 +23,7 @@
     License: MIT. *)
 
 From Loquat.CartesianUniverses Require Export NbePerShift.
-From Loquat.CartesianUniverses Require Import NbePerTrans.
+From Loquat.CartesianUniverses Require Import NbePerTrans NbeRegularRead.
 
 (** * Computations related at a universe *)
 

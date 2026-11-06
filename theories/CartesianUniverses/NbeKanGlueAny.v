@@ -28,7 +28,7 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeKanGlueEl.
 From Loquat.CartesianUniverses Require Import NbeKanGlueOn NbeKanElNe NbeKanLineEl NbeCanon NbeGlueReadings
-  NbeElPrem NbeKanSelf NbeSemDsubst.
+  NbeElPrem NbeKanSelf NbeSemDsubst NbeRegularRead.
 Import ListNotations.
 
 (** A decoding that reads a code at the identity stage has every code

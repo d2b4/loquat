@@ -19,7 +19,8 @@
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Import NbePerShift NbePerSym NbePerTransitivity NbePerTrans.
+From Loquat.CartesianUniverses Require Import NbePerShift NbePerSym NbePerTransitivity NbePerTrans
+  NbeRegularRead.
 From Loquat.CartesianUniverses Require Export NbeReflect.
 Import ListNotations.
 

@@ -28,7 +28,7 @@
 
 From Stdlib Require Import Arith Lia.
 From Loquat.CartesianUniverses Require Import NbePerLaws NbeCofLevels NbeShiftCodes NbeRenLaws
-  NbePerTrans NbePerLevels NbeCofReadings NbeUnatStages NbeKanStages.
+  NbePerTrans NbePerLevels NbeCofReadings NbeUnatStages NbeKanStages NbeRegularRead.
 From Loquat.CartesianUniverses Require Export NbeS1Agree.
 
 (** * The cases of [univ_rel] *)

@@ -14,7 +14,7 @@
     License: MIT. *)
 
 From Loquat.CartesianUniverses Require Export GluingReflectGlue GluingReflectPi GluingReflectSigma.
-From Loquat.CartesianUniverses Require Import NbeAgree NbeSubstWk.
+From Loquat.CartesianUniverses Require Import NbeAgree NbeSubstWk NbeRegularRead.
 
 (** * The induction *)
 

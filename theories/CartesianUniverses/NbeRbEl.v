@@ -20,7 +20,7 @@
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
-From Loquat.CartesianUniverses Require Import Fuel NbeS1Agree.
+From Loquat.CartesianUniverses Require Import Fuel NbeS1Agree NbeRegularRead.
 From Loquat.CartesianUniverses Require Export NbeReflectBool.
 
 (** * Readback at a code's decoding *)

@@ -17,7 +17,7 @@
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Decision StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeSbClo.
-From Loquat.CartesianUniverses Require Import Fuel.
+From Loquat.CartesianUniverses Require Import Fuel NbeRegularRead.
 Import ListNotations.
 
 (** * The orders at their grades *)

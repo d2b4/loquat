@@ -14,7 +14,7 @@ From Stdlib Require Import List PeanoNat Lia.
 From Loquat.CartesianInterval Require Import Decision Stages Syntax.
 From Loquat.CartesianUniverses Require Export GluingExt.
 From Loquat.CartesianUniverses Require Import NbeRegular NbeExtReadings ReadingLaws SyntaxLaws
-  DimStability NfOf NbePer NbeCtx NbeSemDsubst NbeSubstWk.
+  DimStability NfOf NbePer NbeCtx NbeSemDsubst NbeSubstWk NbeRegularRead.
 Import ListNotations.
 
 (** * Moving a derivation *)

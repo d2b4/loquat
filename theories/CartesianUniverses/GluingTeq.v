@@ -18,7 +18,7 @@ From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision Stages.
 From Loquat.CartesianUniverses Require Export GluingFamilyRen.
 From Loquat.CartesianUniverses Require Import GluingLevels NbePer NbeCtx NbeRegular
-  NbeSubstWk NbeSubst.
+  NbeSubstWk NbeSubst NbeRegularRead.
 Import ListNotations.
 
 (** * Existence *)

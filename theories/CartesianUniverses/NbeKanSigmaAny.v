@@ -20,7 +20,8 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions Stages.
 From Loquat.CartesianUniverses Require Export NbeKanPiAny.
 From Loquat.CartesianUniverses Require Import NbeKanSigma NbeKanInst NbeKanSb NbeReach NbeKanGlueOn NbeKanElNe
-  NbeKanLineEl NbeKanLeftSubst NbeCanon NbeElPrem NbeKanSelf NbeSubstWk NbeKanFill SyntaxLaws.
+  NbeKanLineEl NbeKanLeftSubst NbeCanon NbeElPrem NbeKanSelf NbeSubstWk NbeKanFill SyntaxLaws
+  NbeRegularRead.
 Import ListNotations.
 
 (** * Two Σ types *)

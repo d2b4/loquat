@@ -23,7 +23,7 @@
 
 From Stdlib Require Import List Arith.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Import EvalStage EvalStageExt ReadingLaws.
+From Loquat.CartesianUniverses Require Import EvalStage EvalStageExt ReadingLaws NbeRegularRead.
 From Loquat.CartesianUniverses Require Export NbePerLaws.
 Import ListNotations.
 

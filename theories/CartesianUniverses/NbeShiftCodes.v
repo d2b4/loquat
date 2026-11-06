@@ -17,6 +17,7 @@
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Decision Stability.
 From Loquat.CartesianUniverses Require Export NbeShiftLaws.
+From Loquat.CartesianUniverses Require Import NbeRegularRead.
 Import ListNotations.
 
 (** * Readings at later stages *)

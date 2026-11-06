@@ -12,7 +12,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Stages.
 From Loquat.CartesianUniverses Require Export GluingAgreePair GluingExt GluingLevels GluingS1Per.
-From Loquat.CartesianUniverses Require Import NbePerRen.
+From Loquat.CartesianUniverses Require Import NbePerRen NbeRegularRead.
 Import ListNotations.
 
 (** * The clauses at normal forms *)

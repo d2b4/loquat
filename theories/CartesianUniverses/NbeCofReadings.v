@@ -23,7 +23,7 @@
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
-From Loquat.CartesianUniverses Require Import Fuel FuelOrder.
+From Loquat.CartesianUniverses Require Import Fuel FuelOrder NbeRegularRead.
 From Loquat.CartesianUniverses Require Export NbeExtReadings.
 
 (** * Cofinal equivalence *)

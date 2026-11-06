@@ -18,7 +18,8 @@
 
 From Stdlib Require Import List PeanoNat Lia.
 From Loquat.CartesianUniverses Require Export GluingSemantic.
-From Loquat.CartesianUniverses Require Import GluingAgreeFamily GluingConv GluingConvParts GluingInversion GluingPiParts GluingS1Rules GluingTeq NbeRbEl NbeSemCodes NbeSemCodesPi NbeSemElCodes.
+From Loquat.CartesianUniverses Require Import GluingAgreeFamily GluingConv GluingConvParts GluingInversion GluingPiParts GluingS1Rules GluingTeq NbeRbEl NbeSemCodes NbeSemCodesPi NbeSemElCodes
+  NbeRegularRead.
 Import ListNotations.
 
 (** * Formation *)
