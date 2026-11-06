@@ -76,6 +76,16 @@ Proof.
     apply ccof_eval_snd, Gr | apply ccof_refl].
 Qed.
 
+(** The contraction of the fiber over the point, in the model. *)
+Theorem cper_contr_point : cper (contractible (hfiber Tc Bc (equiv_fun Fc) Vc)) E0 D0 (ceval (app (snd Fc) Vc) E0 D0)
+  (ceval (app (snd Fc) Vc) E0 D0).
+Proof.
+  exact (cper_equiv_contr _ _ _ _ _ _ _ _ _ _ Gr Gr
+    (fun E1 D1 K => gep_reach_T _ _ _ _ _ _ _ _ _ _ _ _ Gr H E1 E1 D1 K)
+    (fun E1 D1 K => gep_reach_B _ _ _ _ _ _ _ _ _ _ _ _ Gr H E1 E1 D1 K)
+    (gep_per _ _ _ _ _ _ _ _ _ _ _ _ H) (gep_v_per _ _ _ _ _ _ _ _ _ _ _ _ H)).
+Qed.
+
 Theorem gl_equiv_contr : gl l (contractible (hfiber Tc Bc (equiv_fun Fc) Vc)) E0 D0 Gamma
   (contractible (hfiber T B (equiv_fun f) v)) (app (snd f) v) (ceval (app (snd Fc) Vc) E0 D0).
 Proof.
@@ -87,8 +97,7 @@ Proof.
   pose proof (fun E1 D1 K => gep_reach_T _ _ _ _ _ _ _ _ _ _ _ _ Gr H E1 E1 D1 K) as RT.
   pose proof (fun E1 D1 K => gep_reach_B _ _ _ _ _ _ _ _ _ _ _ _ Gr H E1 E1 D1 K) as RB.
   pose proof (cteq_fam_contr _ _ _ _ _ _ _ Gr RT RB (gep_fun_per _ _ _ _ _ _ _ _ _ _ _ _ Gr H) PV) as HC.
-  pose proof (cper_equiv_contr _ _ _ _ _ _ _ _ _ _ Gr Gr RT RB (gep_per _ _ _ _ _ _ _ _ _ _ _ _ H) PV) as Q.
-  pose proof (cper_l_ccof _ _ _ _ _ _ Gr (creg_app _ _ (creg_snd _ RF) RV) CA Q) as Pm.
+  pose proof (cper_l_ccof _ _ _ _ _ _ Gr (creg_app _ _ (creg_snd _ RF) RV) CA cper_contr_point) as Pm.
   pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ G2 Gr HC Pm H2) as H3; rewrite Nat.max_id in H3.
   exact (gl_at_type _ _ _ _ _ _ _ _ _ _ Gr (gty_contr_point _ _ _ _ _ _ _ _ _ _ _ _ Gr H) H3).
 Qed.

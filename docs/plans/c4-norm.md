@@ -46,14 +46,10 @@ fragment, which has no Kan composition and no Glue types.
       Where `∀z.α` holds, `GluingKanGlueOn.v`'s `gkan_glue_on`; off it, the line's parts are
       `GluingKanGlueLine.v`'s and the premises of the composition of the `unglue`s
       `GluingKanGlueUnglue.v`'s. Split, off it, each part may split further:
-      - (n4e5c) the fiber, after C3's `GluingIcomFiberAt.v`:
-        - (n4e5c5b) the extension of the fiber where the cofibration holds at the target, after
-          C3's `rglued_icom_fiber_at`: `gl_contr_extend` at `GluingIcomFiberPoint.v`'s
-          `gequiv_point_target`, its element `gl_glue_to_fiber` of `GluingIcomTubeAt.v`'s tube, which
-          needs the tube's reading moved from the Glue closure to `T` by `gl_one_glue_on`, and
-          `gl_contr_extend`'s `gkan` at `ty_dshift` of the fiber from `gkan_hfiber`;
       - (n4e5d) `wglue`, after C3's `GluingWglueAt.v`;
-      - (n4e5e) `icom_glue` glued to its value, after C3's `GluingIcomAt.v`;
+      - (n4e5e) `icom_glue` glued to its value, after C3's `GluingIcomAt.v`; it reads
+        `GluingIcomFiberAt.v`'s `gl_icom_fiber_at`, whose hypotheses at the fiber's constant line
+        (`ckan_at`, `gfiber_parts_kan` and `gkan_tie` at `ty_dshift`) are still to be supplied;
       - (n4e5f) `com_glue`'s tube and the case, after C3's `GluingComGlueAt.v`;
     - (n4e6) universes, at `com_u`, which C3 has no case for;
     - (n4e8) `gkan_tie` (`GluingKanStage.v`), by the decision of 2026-11-06 on an argument's
