@@ -23,7 +23,7 @@
     License: MIT. *)
 
 From Loquat.CartesianUniverses Require Export NbeShiftNat.
-From Loquat.CartesianUniverses Require Import NbePerUnfold NbePerLeft NbeElCof NbeCofLevels NbeSubstWk.
+From Loquat.CartesianUniverses Require Import NbePerUnfold NbeElCof NbeCofLevels NbeSubstWk.
 
 (** * Natural codes *)
 

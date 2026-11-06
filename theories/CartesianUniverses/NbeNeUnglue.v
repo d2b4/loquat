@@ -24,7 +24,7 @@
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import FacesCanon Decision InstanceLaws StageDecisions.
-From Loquat.CartesianUniverses Require Import Fuel NbeShiftCodes.
+From Loquat.CartesianUniverses Require Import Fuel.
 From Loquat.CartesianUniverses Require Export NbeRbGlue.
 Import ListNotations.
 

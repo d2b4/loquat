@@ -24,7 +24,7 @@
 From Stdlib Require Import List Bool Arith Lia.
 From Loquat.CartesianInterval Require Import Faces.
 From Loquat.CartesianUniverses Require Export NbeShiftLaws NbeCofReadings NbeReflectBool.
-From Loquat.CartesianUniverses Require Import EvalStage EvalStageExt NbeNeIf.
+From Loquat.CartesianUniverses Require Import EvalStage EvalStageExt.
 Import ListNotations.
 
 (** * Composition at [bool] at one fuel *)

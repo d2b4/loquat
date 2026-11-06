@@ -14,7 +14,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Stages.
 From Loquat.CartesianUniverses Require Export GluingAgreeParts.
-From Loquat.CartesianUniverses Require Import GluingInversion GluingTeq GluingTieMove NbePerIrrel NbePerLaws NbeRbPi
+From Loquat.CartesianUniverses Require Import GluingInversion GluingTieMove NbePerIrrel NbePerLaws NbeRbPi
   NbeRegular NbeSubstWk.
 Import ListNotations.
 

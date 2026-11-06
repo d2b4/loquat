@@ -23,7 +23,7 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import InstanceLaws StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeKanIcomAlign.
 From Loquat.CartesianUniverses Require Import NbeSplit NbeLineStage NbeSubst NbeSemDsubst NbeCperStat
-  NbeShiftLaws NbeUnglueCross NbeSemUnglue NbeLineInstance.
+  NbeShiftLaws NbeUnglueCross.
 Import ListNotations.
 
 (** * A split along a line *)

@@ -29,7 +29,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export NbeKanGlueOn NbeKanSigma NbeKanPath.
 From Loquat.CartesianUniverses Require Import FiberTyping NbeSemPi NbePerLeft NbeSemDsubst
-  NbeSimLevels NbeSemS1indNe NbeBeta.
+  NbeSimLevels NbeBeta.
 Import ListNotations.
 
 (** * Renaming the right closure *)

@@ -29,7 +29,7 @@ From Stdlib Require Import List Bool.
 From Loquat.CartesianInterval Require Import Faces Decision.
 From Loquat.LibRen Require Import Renamings.
 From Loquat.CartesianUniverses Require Export Similarity.
-From Loquat.CartesianUniverses Require Import Evaluation Induction ComGlueLaws ComU SyntaxLaws
+From Loquat.CartesianUniverses Require Import Evaluation ComGlueLaws ComU SyntaxLaws
   SubstLaws ContextLaws RenLaws.
 
 (** * The theorem *)

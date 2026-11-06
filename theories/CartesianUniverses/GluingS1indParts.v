@@ -16,7 +16,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Stages.
 From Loquat.CartesianUniverses Require Export GluingS1Rules GluingBranch NbeNeS1ind.
-From Loquat.CartesianUniverses Require Import ContextLaws DimStability GluingBoolParts GluingParts
+From Loquat.CartesianUniverses Require Import ContextLaws DimStability GluingParts
   GluingPathParts GluingReflect NbeDistinct NbeFundamentalEnv NbeSemMotive NbeSemS1 NbeSemS1indNe NbeShiftLaws
   NbeSubst NfOfInv NfOfUnique Presupposition SubstOrder SyntaxLaws.
 Import ListNotations.

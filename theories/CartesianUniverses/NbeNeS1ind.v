@@ -25,7 +25,7 @@
 
 From Stdlib Require Import Arith Lia.
 From Loquat.CartesianUniverses Require Export NbeCperStat NbeAgree NbeReflect.
-From Loquat.CartesianUniverses Require Import NbeBeta NbeShiftLaws NbeExtReadings Fuel FuelOrder.
+From Loquat.CartesianUniverses Require Import NbeShiftLaws NbeExtReadings Fuel FuelOrder.
 
 (** * The readings of [s1ind] at a normal form *)
 

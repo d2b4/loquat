@@ -22,7 +22,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision StageDecisions.
-From Loquat.CartesianUniverses Require Import NbeSimNe NbeCofReadings NbeRenLaws.
+From Loquat.CartesianUniverses Require Import NbeRenLaws.
 Import ListNotations.
 
 (** * Against a Glue type off its cofibration *)

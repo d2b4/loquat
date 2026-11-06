@@ -23,7 +23,7 @@
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
-From Loquat.CartesianUniverses Require Import NbeShiftCodes NbeReflectU NbePerShift NbePerSym.
+From Loquat.CartesianUniverses Require Import NbeShiftCodes NbePerShift NbePerSym.
 From Loquat.CartesianUniverses Require Export NbeRbEl NbeReflectUnfold.
 
 Section Ne.

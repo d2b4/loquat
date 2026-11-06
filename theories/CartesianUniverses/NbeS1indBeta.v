@@ -21,7 +21,7 @@
 
 From Stdlib Require Import Lia.
 From Loquat.CartesianUniverses Require Export NbeSubst.
-From Loquat.CartesianUniverses Require Import NbeBeta NbeSubstWk NbeSimClo EvalStageExt ContextLaws.
+From Loquat.CartesianUniverses Require Import NbeSubstWk NbeSimClo EvalStageExt ContextLaws.
 
 (** * The [s1ind] at a value of its branch at [loop] *)
 

@@ -23,7 +23,7 @@ From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianInterval Require Import Entailment InstanceLaws.
 From Loquat.CartesianUniverses Require Export NbeSemDsubst.
-From Loquat.CartesianUniverses Require Import NbePathEnds NbeNePath NbeNeApp NbeBeta SubstLaws
+From Loquat.CartesianUniverses Require Import NbePathEnds NbeNePath NbeNeApp SubstLaws
   NbePerLeft.
 Import ListNotations.
 

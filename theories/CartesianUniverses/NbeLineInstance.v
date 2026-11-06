@@ -21,7 +21,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
-From Loquat.CartesianUniverses Require Import NbeLineStage NbeGlueEval NbeSemDsubst NbeSimClo
+From Loquat.CartesianUniverses Require Import NbeGlueEval NbeSemDsubst NbeSimClo
   NbeKanFill.
 Import ListNotations.
 

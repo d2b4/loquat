@@ -768,17 +768,3 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C4 imports modules it does not need, by the check of `docs/process/reviewing.md`, restricted to an
-  `Import` of a module that no other import of the file reaches, so that removing it spares a load:
-  of 224 such, 24 can go, one at a time, in 20 files: `EvalSimilar.v` (`Induction`),
-  `GluingAgreeSigma.v` (`GluingTeq`), `GluingReflectBase.v` (`GluingAgree`), `GluingS1indParts.v`
-  (`GluingBoolParts`), `NbeCanon.v` (`NbeCofReadings`, `NbeRenLaws`, `NbeSimNe`), `NbeComStage.v`
-  (`NbeNeIf`), `NbeDecode.v` (`NbePerLeft`), `NbeKanAlignTube.v` (`NbeLineInstance`,
-  `NbeSemUnglue`), `NbeKanElLeft.v` (`NbeKanExt`), `NbeKanFiber.v` (`NbeSemS1indNe`),
-  `NbeKanPathLaws.v` (`NbeSemPi`), `NbeLineInstance.v` (`NbeLineStage`), `NbeNeIf.v`, `NbeNeS1ind.v`,
-  `NbeS1indBeta.v` and `NbeSemPath.v` (`NbeBeta`), `NbeNeUnglue.v` (`NbeShiftCodes`),
-  `NbeReflectNe.v` (`NbeReflectU`), `NbeSemComPrem.v` (`NbePlam`, `NbeSemMotive`) and `NbeStat.v`
-  (`NbeRbPi`). Fixing it gains shorter import lists, and those files stop loading what they read
-  through nothing else. Builds on it: only the files above them, which a rebuild checks. Fix, one
-  batch: remove them, rebuild, and restore where a file above fails. Section 7's other directories
-  have not had this check.
