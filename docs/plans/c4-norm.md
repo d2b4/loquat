@@ -35,17 +35,15 @@ fragment, which has no Kan composition and no Glue types.
   - (n4c) reflection and reification, after C4-SNe's
     `ComputabilityLaws.v`, `ReflectionLines.v` and `Reflection.v`, and
     C3's `GluingReflection.v`, split:
-    - (n4c4c) a Glue type's `unglue` at the parts of one stage, at every
-      stage, as C3's `glued_unglue_at` (`GluingReflectionLaws.v`): off the
-      cofibration, the equivalences that two stages' clauses name agree at
-      its faces, by reification and `nf_of_unique`, so their `unglue`s are
-      equal (`tm_eq_faces`); where it holds, through the equivalence's
-      function;
     - (n4c5) reflection and reification proved together by induction on a
       derivation: reflection of `e` to a `c` in `cper A ρ δ` whose reading
       at the identity stage is cofinal with `reflect` at the closure, and
       reification from `gl` to `nf_of` at `readback`, with a case at each
-      type former as its own lemma given the laws at its parts;
+      type former as its own lemma given the laws at its parts. Reification
+      takes its computation in the model too (`cper A ρ δ c c`): a family is
+      asked only at arguments of the model, and `gl_unglue` asks it, and asks
+      reification at the equivalence as `greify`, which the induction's
+      hypothesis at `glu_glue`'s derivations supplies;
   - (n4d) the semantic rules of the type formers and the codes, after
     C4-SNe's `CompRules.v` and `CompCodes.v`, and C3's `GluingPiSigma.v`,
     `GluingPaths.v`, `GluingGlue.v`, `GluingIf.v` and `GluingS1Rules.v`;

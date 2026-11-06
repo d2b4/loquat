@@ -50,6 +50,24 @@ Proof.
   - exact (proj1 (HP _ _) H).
 Qed.
 
+(** A glued term's type is related to the closure. *)
+Lemma glu_tm_tyof l G A rho delta P E : glu_ l G A rho delta P E -> cereg rho ->
+  forall Gamma T u c, E Gamma T u c -> tyof A rho delta Gamma T.
+Proof.
+  induction 1 as
+    [ rho delta P E HP HE | rho delta P E HP HE | j rho delta P E Hj HP HE
+    | A B rho delta PA EA PB EB P E HA IHA HB IHB HP HE
+    | A B rho delta PA EA PB EB P E HA IHA HB IHB HP HE
+    | A a0 a1 rho delta PA EA P E HA IHA HP HE
+    | a T f B rho delta PB EB PT ET PF EF P E Hoff HB IHB HT IHT HF IHF HP HE
+    | a T f B rho delta P E Hon HT IHT | t rho delta A1 delta1 P E Hc HD IHD
+    | t rho delta e P E Hn HP HE ]; intros Gr Gamma X u c H;
+    try (apply HE in H; exact (proj2 (proj2 (proj1 H)))).
+  - destruct (IHT Gr _ _ _ _ H) as (N & Hr & Hn); exists N; split; [exact (crbty_glue_on _ _ _ _ _ _ _ Gr Hon Hr) | exact Hn].
+  - destruct (IHD (cereg_code _ _ (creg_eval _ _ _ Gr)) _ _ _ _ H) as (N & Hr & Hn).
+    exists N; split; [exact (crbty_el_of _ _ _ _ _ _ Gr Hc Hr) | exact Hn].
+Qed.
+
 (** What [tyof] says of a normal type the closure reads. *)
 Lemma tyof_read C rho delta Gamma T N : cereg rho -> tyof C rho delta Gamma T -> crbty C rho delta N ->
   nfty_of Gamma T N /\ nbety Gamma T N.

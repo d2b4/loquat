@@ -387,6 +387,9 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingParts.v` | written | new here: the family's types as `tyof`, types reading one normal type equal, the normal types of a Π, Σ or path type's parts |
 | `CartesianUniverses/GluingPartsGlue.v` | written | new here: a Glue type's parts related to the normal parts its closure reads, with C3's `rbsys_ty_nftysys` and `rbsys_nfsys` restated |
 | `CartesianUniverses/GluingPartsElim.v` | written | new here: a term glued at a Π, Σ or path type glued at the parts named at one stage |
+| `CartesianUniverses/GluingEquivFun.v` | written | new here: `gl` along closures the model relates, and an equivalence's function glued, following C3's `GluingReflectionLaws.v` |
+| `CartesianUniverses/GluingGlueStage.v` | written | new here: a Glue clause's parts restaged, and the base and equivalence they hold at every stage |
+| `CartesianUniverses/GluingUnglue.v` | written | following C3's `GluingReflectionLaws.v`: a Glue type's `unglue` at the parts of one stage, at every stage |
 | `CartesianUniverses/GluingPartsStage.v` | written | new here: a clause's parts restaged, and two parts at one closure equal |
 | `CartesianUniverses/GluingConv.v` | written | C3's `GluingConv.v`: closure of the family under equal types and equal terms, by induction on a derivation in place of C3's shapes |
 | `CartesianUniverses/GluingConvParts.v` | written | C3's `GluingConv.v` for `gs1_tm_eq`; new here: the clauses' shared parts at equal types and terms, and that a glued term is typed |
