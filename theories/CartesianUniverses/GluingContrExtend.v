@@ -36,9 +36,7 @@ Qed.
 
 Lemma contr_tube_inst y s c x : tm_dsubst (dscons y s) (contr_tube c x) = papp (app (snd (tm_dsubst s c)) (tm_dsubst s x)) y.
 Proof.
-  assert (H : forall t, tm_dsubst (dscons y s) (tm_dshift t) = tm_dsubst s t).
-  { intros t; unfold tm_dshift; rewrite tm_dsubst_comp; apply tm_dsubst_ext; intros i; exact (dshift_seq y s i). }
-  unfold contr_tube; cbn [tm_dsubst]; rewrite !H; reflexivity.
+  unfold contr_tube; cbn [tm_dsubst]; rewrite !tm_dsubst_dscons_dshift; reflexivity.
 Qed.
 
 Lemma gtie_contr_tube Gamma Y u c x E D y : cereg E ->
@@ -112,9 +110,6 @@ Proof.
   exact (gtie_contr_path _ _ _ _ _ _ y (has_ty_wf_ty _ _ _ _ Tx1) T1 Tx1 (creg_eval _ _ _ (GS s)) (creg_eval _ _ _ (GS s)) Y (Yx s Hs)).
 Qed.
 
-Let Eq_line s y : ty_dsubst (dscons y s) (ty_dshift A) = ty_dsubst s A.
-Proof. unfold ty_dshift; rewrite ty_dsubst_comp; apply ty_dsubst_ext; intros i; exact (dshift_seq y s i). Qed.
-
 Let Pc0 : cper (contractible Ac) rho delta (ceval C rho delta) (ceval C rho delta).
 Proof. exact (cper_eval_dvar _ _ _ _ _ _ G G (Pc dvar)). Qed.
 
@@ -127,13 +122,13 @@ Theorem gcontr_extend_prem : gcom_prem l (ty_dshift Ac) rho delta Delta (ty_dshi
 Proof.
   refine (gcom_prem_of l (ty_dshift Ac) rho delta Delta (ty_dshift A) d0 d1 b (contr_tube c x) (fst c) (contr_tube C X) (fst C) (gty_rel_dshift _ _ _ _ _ G RA) _ (kan_ok_contr_extend _ _ _ _ _ _ WA Tc Tx) _ _ _ _
     (ckan_prem_contr _ _ _ _ _ _ _ _ _ _ _ _ G G HA Pc (fun _ => iff_refl _) Px) K).
-  - intros s y; rewrite Eq_line.
+  - intros s y; rewrite ty_dsubst_dscons_dshift.
     exact (gty_one_model _ _ _ _ _ _ _ _ _ (GS s) (GS s) (cteq_const_line _ _ _ _ _ _ _ (GS s) (GS s) (HA s))
       (gty_at _ _ _ _ _ _ (GS s) (gty_dsubst _ s _ _ _ _ _ G GA))).
-  - intros s y Hs; rewrite Eq_line, contr_tube_inst.
+  - intros s y Hs; rewrite ty_dsubst_dscons_dshift, contr_tube_inst.
     exact (gl_one_model _ _ _ _ _ _ _ _ _ _ _ _ (GS s) (GS s) (cteq_const_line _ _ _ _ _ _ _ (GS s) (GS s) (HA s)) (tube_model s y Hs)
       (gl_one_of_gl _ _ _ _ _ _ _ _ (GS s) (creg_papp _ _ (creg_app _ _ (creg_snd _ (creg_eval _ _ _ (GS s))) (creg_eval _ _ _ (GS s)))) (tube s y Hs))).
-  - intros s y Hs; rewrite Eq_line, contr_tube_inst; unfold ctube.
+  - intros s y Hs; rewrite ty_dsubst_dscons_dshift, contr_tube_inst; unfold ctube.
     exact (gtie_contr_tube _ _ _ _ _ _ _ _ (GS s) (tube_tie s y Hs)).
   - exact (const_at_end _ _ _ _ _ _ _ _ G G HA d0 (fst c) _ (fst C)
       (gl_contr_fst _ _ _ _ _ _ _ _ _ G RC GA Gc) fst_model).

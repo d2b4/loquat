@@ -105,9 +105,7 @@ Proof.
   destruct (gty_rel_id _ _ _ _ _ G2 Wd Rel) as (k & C).
   refine (gpath_of _ k _ _ _ _ _ _ _ _ _ G2 _ C (const_at_end _ _ _ _ G0 P0) _ (const_at_end _ _ _ _ G1 P1) _ _ _ WF Dg).
   - intros s r.
-    assert (Eq : ty_dsubst (dscons r s) (ty_dshift B1) = ty_dsubst s B1)
-      by (unfold ty_dshift; rewrite ty_dsubst_comp; apply ty_dsubst_ext; intros i; exact (dshift_seq r s i)).
-    rewrite Eq.
+    rewrite ty_dsubst_dscons_dshift.
     refine (gty_one_model _ _ _ _ _ _ _ _ _ (GS s) (GS2 s) (const_line s r) _).
     exact (gty_at _ _ _ _ _ _ (GS s) (gty_dsubst _ s _ _ _ _ _ G GB)).
   - rewrite ty_dsubst1_shift; exact Y0.

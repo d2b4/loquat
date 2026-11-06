@@ -768,11 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `GluingContrExtend.v`'s `Eq_line` and the `H` of `contr_tube_inst`, and the `Eq` in `GluingPathConst.v`,
-  restate `ContextLaws.v`'s `ty_dsubst_dscons_dshift` and `tm_dsubst_dscons_dshift`. Copies of both files
-  rewriting with those compile with the same imports. Fixing it gains one statement of the law, and three
-  proofs fewer. Builds on it: `GluingIcomFiberAt.v` reads these files' statements, which stay. Fix, one batch:
-  rewrite with the library's two and delete the three.
 - `GluingIcomTubeAt.v`'s and `GluingIcomFiberPoint.v`'s `ty_at` and `tm_at` are one law, that a term at
   `dscons (dsubst s r0) s` is its instance at `r0` at the stage `s`, and `Ha1` in `GluingIcomFiberAt.v` proves
   the same of a cofibration inline. A scratch file stating the three as lemmas over `GluingIcomTubeAt.v`

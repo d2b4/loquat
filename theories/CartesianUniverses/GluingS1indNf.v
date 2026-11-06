@@ -18,7 +18,6 @@
     License: MIT. *)
 
 From Stdlib Require Import List PeanoNat.
-From Loquat.CartesianInterval Require Stages.
 From Loquat.CartesianUniverses Require Export GluingS1indBranch.
 From Loquat.CartesianUniverses Require Import ContextLaws DimStability Functionality GluingEquivFun
   GluingParts GluingPathParts GluingReflect GluingReflectPath GluingWeaken NbeFundamentalEnv NbePlam
@@ -155,8 +154,7 @@ Section S1ind.
     (* The instance's type and term. *)
     assert (ET : ty_subst tau (ty_dsubst (dscons (dvar j) delta) (ty_subst1 (tloop (dvar 0)) (ty_dshift C))) =
       ty_subst1 (tloop (dvar j)) C0).
-    { rewrite ty_inst_subst1; cbn [tm_dsubst tm_subst dsubst dscons]; f_equal.
-      unfold ty_dshift; rewrite ty_dsubst_comp; f_equal; apply ty_dsubst_ext, Stages.dshift_seq. }
+    { rewrite ty_inst_subst1; cbn [tm_dsubst tm_subst dsubst dscons]; rewrite ty_dsubst_dscons_dshift; reflexivity. }
     rewrite ET, <- tm_line_inst in G.
     exact (gs1ind_sel _ _ _ _ _ _ (nf_of_s1_loop _ _ _ Nu) (fun H => E_s1ind_loop _ _ _ _ _ _ H) G D).
   Qed.
