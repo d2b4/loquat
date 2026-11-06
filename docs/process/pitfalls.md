@@ -30,6 +30,7 @@ also goes into its standards.
 - `reg` leaves a goal it cannot finish, with no failure: `[reg | reg | ...]` leaves `cereg (fun k => F (S k))` open, and the error comes later as "This proof is focused, but cannot be unfocused this way". NbeAbsKripke.v's `regd` applies `cereg_drop` first. Likewise `cregs` leaves `creg (capp _ _)` and `creg (cpapp _ _)` of evaluations; give `creg_app`, `creg_papp` and `creg_eval`. (2026-11-05)
 - `by cregs` copied from C3, "Proof is not complete": C4's `cregs` (`NbeKanFill.v`) applies only `cereg_shift`, where C3's also applies `cereg_ren` and `cereg_ccons`. Use `reg` on such concrete goals. (2026-11-01)
 - `tea` is `try eassumption`: it never fails, so a typing premise it leaves stays a goal. List the goals with `all: match goal with |- ?g => idtac g end; fail` in a dune build, not an MCP state, which prints the whole section context for every goal. (2026-11-04)
+- `exact (lemma _ _ ltac:(assumption) H)`, "No such assumption" when the `ltac:` goal still has evars that `H`, a later argument, would fill: elaboration runs it first. Use `refine (lemma _ _ _ H); assumption`. (2026-11-06)
 
 ## Rocq: `apply`, `refine` and unification
 
@@ -55,6 +56,7 @@ also goes into its standards.
 - `apply` with a combined scheme (`NatRedTmEq._NatRedEqInduction`) does not unify its product with a goal written with `×`, even given the motives. Use `unshelve epose proof (h := scheme motives _ _ _ _)`, prove the premises, then `destruct h; split; assumption`, and `cbv beta` the premises first, since `intros` does not introduce under the motive's β-redex. (2026-11-04)
 - `pose proof (proj1 P)` of a `csub_per` at `A :: Gamma`, or `proj1` of a `csem_ctx` at a cons: the tail's type is the unfolded fixpoint, and a later `apply L in H` fails to unify. State it: `assert (H : csub_per Gamma ...) by exact (proj1 P)`. (2026-11-05)
 - `pose proof (cereg_code _ _ (creg_eval t _ delta Gr))`, "Cannot infer this placeholder of type stage": the stage is only in the conclusion, so state it, `assert (Ge : cereg (ccode_env (ceval t rho delta) dvar)) by exact (cereg_code _ _ (creg_eval _ _ _ Gr))`. (2026-11-05)
+- `exact (E_lift_path _ _ _ _ _ _ Ha ...)` with `Ha : has_ty [] (dshift_ctx Gamma) a _`, "expected to have type has_ty (cshift_ctx ?phi) ...": `cshift_ctx` does not invert, so `[]` does not solve `?phi`. Give `phi` explicitly: `E_lift_path [] ...`. And `eq_refl` at `former_head ?X = Some ?n` fails until `X` is given. (2026-11-06)
 
 ## Rocq: `rewrite`, `destruct`, `simpl` and selectors
 

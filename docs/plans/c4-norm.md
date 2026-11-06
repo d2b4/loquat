@@ -32,14 +32,6 @@ fragment, which has no Kan composition and no Glue types.
   cannot carry reflection; and C3's relation to normal forms for its
   equations, since a normal Glue type is not well typed.
   Split, each part may split further:
-  - (n4d) the semantic rules of the type formers and the codes, after
-    C4-SNe's `CompRules.v` and `CompCodes.v`, and C3's `GluingPiSigma.v`,
-    `GluingPaths.v`, `GluingGlue.v`, `GluingIf.v` and `GluingS1Rules.v`,
-    by the decision of 2026-11-05 in
-    [decisions.md](../process/decisions.md) on how gluing supplies a
-    type's reading, split:
-    - (n4d8e) the lift of a code, whose readback at the level above reads a
-      code's parts at that level, unlike the part's own at its level.
   - (n4e) composition, after C3's `GluingCom*.v`, with the rule `T_com` at
     the line `TS1`; then (n4d7b3) `s1ind` at a stuck composition and the rule
     `T_s1ind`, after C3's `GluingS1ind*.v`, which reads composition at every
@@ -56,11 +48,12 @@ fragment, which has no Kan composition and no Glue types.
   inversion of type equality at `TEl`. `nf_of_unique_all` needs none,
   given a reading in each clause reading a type's parts (decision of
   2026-11-05 revising the relation's form), and `Gluing.v`'s clauses
-  hold such a reading in `tyof` at every stage. What is left to show is
-  that gluing supplies it, by (n4d)'s route. `GluingEnv.v`'s `genv_ty_rel`
+  hold such a reading in `tyof` at every stage. `GluingEnv.v`'s `genv_ty_rel`
   relates an instance of a type to its closure, which gives `nbety`
-  (`GluingPiParts.v`'s `genv_nbety`), and Π, Σ, paths and Glue types supply
-  `tyof` so; the rest of (n4d) has yet to, at the codes.
+  (`GluingPiParts.v`'s `genv_nbety`), and the semantic rules of the type
+  formers and the codes supply `tyof` so. What is left to show is that the
+  fundamental lemma of (n4f) can read them, composition's rule of (n4e)
+  included.
 - C2's (d6) and (d7) were stated for plain terms, whose `if` motives
   have no Glue type (decision of 2026-10-23 on plain terms), and (n4),
   restating C2's (d6), meets the same `if` motives. C2 has since

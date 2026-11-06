@@ -15,14 +15,16 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeFundamentalEnv,
-    CartesianUniverses.NbeSemComplete, CartesianUniverses.Typing,
-    CartesianUniverses.ContextLaws, CartesianUniverses.SyntaxLaws, Stdlib.
+    CartesianUniverses.NbeCanon, CartesianUniverses.NbeSemComplete,
+    CartesianUniverses.Typing, CartesianUniverses.ContextLaws,
+    CartesianUniverses.SyntaxLaws, CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export NbeFundamentalEnv.
-From Loquat.CartesianUniverses Require Import NbeSemComplete Typing ContextLaws SyntaxLaws.
+From Loquat.CartesianUniverses Require Import NbeCanon NbeSemComplete Typing ContextLaws SyntaxLaws.
 Import ListNotations.
 
 (** * Heads of type formers *)
@@ -61,6 +63,19 @@ Qed.
 Corollary ty_eq_U_level Gamma l j : ty_eq [] Gamma (TU l) (TU j) -> l = j.
 Proof.
   intros H; pose proof (ty_eq_former _ _ _ _ _ H eq_refl eq_refl) as E; injection E as E; exact E.
+Qed.
+
+(** A Glue type off its cofibration is no type former. *)
+Lemma ty_eq_glue_former Gamma c T f B X n : former_head X = Some n -> ~ entails [] c ->
+  ~ ty_eq [] Gamma (TGlue c T f B) X.
+Proof.
+  intros HX Hc H; destruct (cteq_at_env _ _ _ H) as (l & R & D).
+  assert (Hd : decide [] (csubst dvar c) = false).
+  { rewrite csubst_id; destruct (decide [] c) eqn:E; [| reflexivity].
+    exfalso; exact (Hc (decide_sound _ _ E)). }
+  assert (Hh : chead X dvar) by (destruct X; try discriminate; exact I).
+  destruct (teq_glue_off_chead _ _ _ _ _ _ _ _ _ _ _ _ Hd Hh D) as (a1 & T1 & f1 & B1 & E & _).
+  subst X; discriminate HX.
 Qed.
 
 Corollary ty_eq_bool_pi Gamma A B : ~ ty_eq [] Gamma TBool (TPi A B).

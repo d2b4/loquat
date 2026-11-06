@@ -467,6 +467,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingCodeBind.v` | written | here, following C4's `NbeSemCodesPi.v` and C4-SNe's `CompCodes.v`: the semantic rules of the codes of Π and Σ |
 | `CartesianUniverses/GluingCodePath.v` | written | here, following C4's `NbeSemCodesPath.v` and C4-SNe's `CompCodes.v`: the semantic rule of the code of a path type |
 | `CartesianUniverses/GluingCodeGlue.v` | written | here, following C4's `NbeSemCodesGlue.v`: the semantic rule of the code of a Glue type, with its systems of normal forms |
+| `CartesianUniverses/GluingCodeLift.v` | written | here: the semantic rule of the lift of a code, whose value may be neutral at an instance |
+| `CartesianUniverses/NfOfLift.v` | written | here: a term related to a normal form at a universe has its lift related to that form's `nflift` at the universe above |
 | `CartesianUniverses/GluingBranch.v` | written | here, following C3's `GluingIf.v`: a branch of an eliminator at a closed scrutinee, its readback and normal form, a glued substitution under the motive's binder, and a branch glued at the scrutinee's motive, shared by `if` and `s1ind` |
 | `CartesianUniverses/GluingS1indParts.v` | written | here, following C3's `GluingS1indNf.v`: normal forms at the circle, a selected normal form at later stages, the motive's binder and its line |
 | `CartesianUniverses/GluingS1indBranch.v` | written | here, following C3's `GluingS1indNf.v` and C4's `NbeSemS1indNe.v`: the branch at `loop` at the fresh dimension |

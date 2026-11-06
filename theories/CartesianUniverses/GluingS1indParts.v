@@ -60,7 +60,7 @@ Proof.
   all: try (exact (no_conv _ _ _ _ _ _ Hr E EA)).
   all: try solve [exfalso; exact Hh].
   all: try match goal with He : nfglue_of _ _ _ _ _ _ _ _ _ |- _ =>
-    inversion He; subst; exfalso; eapply (ty_eq_glue_base _ _ _ _ _ TS1 (or_intror eq_refl)); eauto end.
+    inversion He; subst; exfalso; eapply (ty_eq_glue_former _ _ _ _ _ TS1 _ eq_refl); eauto end.
   all: try solve [exfalso; apply Hs; left; reflexivity].
   all: try solve [exfalso; apply Hs; right; eexists; reflexivity].
 Qed.
