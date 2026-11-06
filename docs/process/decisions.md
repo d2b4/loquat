@@ -17,6 +17,33 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-06: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on where C4's gluing gets the family of an eliminator.
+  `T_app`, `T_fst`, `T_snd`, `T_papp` and `T_unglue` premise only the
+  typing of their argument. Gluing's rule at each reads the instance's
+  parts (`gl_pi_app` takes a `gfam` of the instance's `T2`, and every
+  conclusion names it), which only a semantic judgment at the family
+  supplies: the clause at `TPi A B` names other parts, which no
+  inversion of type equality relates to these (decision of 2026-11-05
+  on the parts' stages), so `gsem_tm` at the Π type does not give it.
+  C3 needs no such premise, since its shapes read the type's syntax.
+  Options: (a) the rules take the family's well-formedness as premises,
+  as McTT's `wf_app`, `wf_fst` and `wf_snd` do
+  (`theories/Core/Syntactic/System/Definitions.v` at `2643df3`),
+  admissible by `Presupposition.v`, as C2-Plain's `T_unglue` of
+  2026-11-01; (b) keep the rules and carry a hereditary motive, as the
+  completeness model's `cv_ty` does, which `T_conv` reaches only through
+  a semantic reading of both sides of every rule of equality; (c) a
+  copy of the judgments with the premises, which needs its own
+  presupposition. Chosen: (a), a few premises against an induction over
+  every rule of equality. The rules' judgments stay the same relation,
+  so no headline changes in content. `gsem_T_app` takes the family's
+  semantic judgment as a premise, so part (n4d4b) changes no rule; part
+  (n4d4p) of `docs/plans/c4-norm.md` does. Reversing costs (b)'s
+  induction and the premises' uses; it stops being cheap once (n4f)'s
+  fundamental lemma reads the premises. Decided under the
+  reversible-decision rule; the owner may overturn it.
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the glued substitutions and semantic judgments of C4's Norm
