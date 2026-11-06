@@ -47,8 +47,6 @@ fragment, which has no Kan composition and no Glue types.
       `GluingKanGlueLine.v`'s and the premises of the composition of the `unglue`s
       `GluingKanGlueUnglue.v`'s. Split, off it, each part may split further:
       - (n4e5c) the fiber, after C3's `GluingIcomFiberAt.v`:
-        - (n4e5c2) `contr_extend` glued as a composition's premises, after C3's
-          `glued_contr_extend_eval`;
         - (n4e5c3) the Kan predicate at a fiber's closure, after C3's `glued_com_at_hfiber`;
         - (n4e5c4) the contraction of the equivalence at the composition and `glue_to_fiber` glued,
           after C3's `GluingFiberAt.v`;

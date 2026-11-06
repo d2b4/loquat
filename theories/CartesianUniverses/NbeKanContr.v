@@ -175,15 +175,10 @@ Hypotheses (G : cereg rho) (G' : cereg rho')
        (ceval x (cenv_shift sigma rho) (dcomp sigma delta))
        (ceval x' (cenv_shift sigma rho') (dcomp sigma delta))).
 
-(** [contr_extend] is a [com] in the constant line of [A], whose tube,
-    where [b] holds, is the contraction's path to [x], and whose base
-    is the contraction's centre: the two sides are related, and where
-    [b] holds the left one is related to [x']. *)
-Theorem cper_contr_extend :
-  cper A rho delta (ceval (contr_extend A c b x) rho delta)
-    (ceval (contr_extend A' c' b' x') rho' delta) /\
-  (Semantics.sat delta b ->
-   cper A rho delta (ceval (contr_extend A c b x) rho delta) (ceval x' rho' delta)).
+(** The premises of the [com] of [contr_extend]: its line constant at [A], its tube, where [b] holds,
+    the contraction's path to [x], and its base the contraction's centre. *)
+Theorem ckan_prem_contr : ckan_prem l (ty_dshift A) (ty_dshift A') rho rho' delta d0 d0 d1 d1 b b'
+  (contr_tube c x) (contr_tube c' x') (fst c) (fst c').
 Proof.
   pose proof (cper_eval_dvar _ _ _ _ _ _ G G' (Hc dvar)) as Hc0.
   assert (GS : forall sigma, cereg (cenv_shift sigma rho)) by (intros; apply cereg_shift, G).
@@ -217,8 +212,23 @@ Proof.
     refine (cper_r_ccof _ _ _ _ _ _ (GS sigma) (creg_eval _ _ _ (GS sigma))
       (ccof_sym _ _ (ccof_eval_fst _ _ _ (GS sigma))) _).
     exact (proj1 (proj2 (cper_contr_path _ _ _ _ _ _ _ (GS sigma) (Hc sigma) (Hx sigma Hs)))). }
+  exact (conj eq_refl (conj eq_refl (conj Eb (conj HA (conj Hb (conj Ht Htb)))))).
+Qed.
+
+(** [contr_extend] is a [com] in the constant line of [A], whose tube,
+    where [b] holds, is the contraction's path to [x], and whose base
+    is the contraction's centre: the two sides are related, and where
+    [b] holds the left one is related to [x']. *)
+Theorem cper_contr_extend :
+  cper A rho delta (ceval (contr_extend A c b x) rho delta)
+    (ceval (contr_extend A' c' b' x') rho' delta) /\
+  (Semantics.sat delta b ->
+   cper A rho delta (ceval (contr_extend A c b x) rho delta) (ceval x' rho' delta)).
+Proof.
+  pose proof (cper_eval_dvar _ _ _ _ _ _ G G' (Hc dvar)) as Hc0.
   change (contr_extend A c b x) with (com (ty_dshift A) d0 d1 b (contr_tube c x) (fst c)).
   change (contr_extend A' c' b' x') with (com (ty_dshift A') d0 d1 b' (contr_tube c' x') (fst c')).
+  destruct ckan_prem_contr as (_ & _ & _ & HA & Hb & Ht & Htb).
   destruct (K d0 d0 d1 d1 b b' (contr_tube c x) (contr_tube c' x') (fst c) (fst c') eq_refl eq_refl
     Eb HA Hb Ht Htb) as (P & Q & _).
   cbn [dsubst] in P, Q; split; [exact (proj1 (cper_dshift _ _ _ _ _ _ G) P) |].
