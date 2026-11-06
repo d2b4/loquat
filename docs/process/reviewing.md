@@ -79,6 +79,17 @@ waiting shows), and a fix sized to one batch. The commit's subject is
 says `Findings: none.` A review that finds nothing still counts, and
 doubles the interval before the next.
 
+Each review also consolidates one section of
+[pitfalls.md](pitfalls.md), the one consolidated longest ago: it merges
+entries that describe the same trap into one, starts each entry with the
+tactic or command and the exact error text, then the fix and one date,
+drops a tail naming where a trap was first met unless the fix depends on
+it, removes entries for tool problems that no longer occur, and splits a
+section over about 300 lines by subject. Whether two entries describe one
+trap takes judgment, so no script checks it. The commit message names the
+section consolidated, so `git log` answers which comes next (owner request
+of 2026-11-05).
+
 ## Fixing a finding
 
 Findings are coherence defects, so item 1 of

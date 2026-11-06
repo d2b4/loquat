@@ -46,5 +46,6 @@ leave the theorem out of the audit
 ([`../standards/proofs.md`](../standards/proofs.md)).
 
 A trap met on the way, in a tactic, a tool or a model's definitions,
-gets a dated line in [pitfalls.md](pitfalls.md); a defect in a script
+gets a dated line in [pitfalls.md](pitfalls.md), extending the entry that
+a search for its tactic and error message finds; a defect in a script
 or tool gets one in [backlog.md](backlog.md).

@@ -17,6 +17,12 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-05: owner request, relayed by another session, on
+  `pitfalls.md`, which had grown to 1,160 lines. Consolidate it once, in
+  one commit with no `.v` changes; search it before adding to it, as its
+  header says; and each review consolidates its one section consolidated
+  longest ago, as `reviewing.md` says. No script checks it, since whether
+  two entries describe one trap takes judgment.
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the circle's clause in C4's gluing
