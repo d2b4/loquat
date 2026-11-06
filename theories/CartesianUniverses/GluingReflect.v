@@ -57,7 +57,7 @@ Proof.
   intros Gr Gc Hy Hc Hd; destruct (Gc dvar) as (P & E & D & _).
   pose proof (glu_ext _ _ _ _ _ _ _ _ (cereg_shift dvar _ Gr) Gr (ceenv_shift_dvar _ Gr) (dcomp_id_l _) D) as D0.
   exact (proj2 (glu_grr _ _ _ _ _ _ D0 Gr) l _ _ _ _ _
-    (gl_self _ _ _ _ _ _ _ _ _ _ Gr (proj1 (cper_reg _ _ _ _ _ Hc)) D0 Gc) Gc Hy Hc Hd).
+    (gl_self _ _ _ _ _ _ _ _ _ _ _ Gr (proj1 (cper_reg _ _ _ _ _ Hc)) D0 Gc) Gc Hy Hc Hd).
 Qed.
 
 (** * Examples *)

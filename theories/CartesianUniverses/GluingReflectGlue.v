@@ -125,7 +125,7 @@ Proof.
     refine (rbsys_nfsys _ _ _ _ _ _ (faces_proper _) _ Es).
     intros e n He En.
     pose proof (gl_glue_part _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Rc (proj1 Pa) (proj1 (proj2 Pa)) EX (Hfc e He) Gk) as Ge.
-    pose proof (gl_self _ _ _ _ _ _ _ _ _ _ (Gs _) (creg_shift _ _ Rc) (HTk _ (Hfc e He)) Ge) as Ee.
+    pose proof (gl_self _ _ _ _ _ _ _ _ _ _ _ (Gs _) (creg_shift _ _ Rc) (HTk _ (Hfc e He)) Ge) as Ee.
     exact (proj2 (RT _ (Hfc e He)) k _ _ _ _ n Ee Ge
       (gtie_glue_part _ _ _ _ _ _ _ _ _ _ _ Rc (proj1 Pa) (proj1 (proj2 Pa)) EX (Hfc e He) Hy) (Ct _ (Hfc e He)) (ex_intro _ m En)).
 Qed.

@@ -42,15 +42,18 @@ Proof.
     (glu_cumu l _ _ _ _ _ _ (Nat.le_max_r k l) D) (glu_cumu l _ _ _ _ _ _ (Nat.le_max_r k l) D)) _ _ _ _ _ H).
 Qed.
 
-(** A term glued at a closure is in the relation of any derivation there. *)
-Lemma gl_self l A rho delta P E Gamma T u c : cereg rho -> creg c -> glu l A rho delta P E ->
-  gl l A rho delta Gamma T u c -> E Gamma T u c.
+(** A term glued at a closure is in the relation of any derivation there, at
+    any level. *)
+Lemma gl_self l l' A rho delta P E Gamma T u c : cereg rho -> creg c -> glu l A rho delta P E ->
+  gl l' A rho delta Gamma T u c -> E Gamma T u c.
 Proof.
-  intros Gr Rc D H; destruct (H dvar) as (P' & E' & D' & He).
+  intros Gr Rc D H.
+  destruct (gl_cumu l' (max l l') _ _ _ _ _ _ _ (Nat.le_max_r l l') H dvar) as (P' & E' & D' & He).
   rewrite dctx_id, ty_dsubst_id, tm_dsubst_id in He.
   assert (D2 := glu_ext _ _ _ _ _ _ _ _ (cereg_shift dvar _ Gr) Gr (ceenv_shift_dvar _ Gr) (dcomp_id_l _) D').
-  exact (glu_tm_comp _ _ _ _ _ _ _ _ _ _ _ D Gr Rc (comp_eq_shift_dvar _ Rc)
-    (proj1 (proj2 (glu_irrel _ _ _ _ _ _ _ _ D2 D Gr) _ _ _ _) He)).
+  pose proof (glu_cumu l (max l l') _ _ _ _ _ (Nat.le_max_l l l') D) as D1.
+  exact (glu_tm_comp _ _ _ _ _ _ _ _ _ _ _ D1 Gr Rc (comp_eq_shift_dvar _ Rc)
+    (proj1 (proj2 (glu_irrel _ _ _ _ _ _ _ _ D2 D1 Gr) _ _ _ _) He)).
 Qed.
 
 (** * The case at paths *)
@@ -100,7 +103,7 @@ Proof.
     pose proof (gl_papp _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ dshift (dvar 0) Gr Rc HAl Hp
       (gl_cumu l' _ _ _ _ _ _ _ _ (Nat.le_max_r l l') Gc)) as Gp.
     pose proof (cper_path_line _ _ _ _ _ c c dshift (dvar 0) Gr Hc) as Cp.
-    pose proof (gl_self _ _ _ _ _ _ _ _ _ _ (Gs dshift) (proj1 (cper_reg _ _ _ _ _ Cp)) (HAl dshift (dvar 0)) Gp) as Ep.
+    pose proof (gl_self _ _ _ _ _ _ _ _ _ _ _ (Gs dshift) (proj1 (cper_reg _ _ _ _ _ Cp)) (HAl dshift (dvar 0)) Gp) as Ep.
     destruct (cper_crb_self _ _ _ _ (Gs dshift) Cp) as (t' & Ct).
     pose proof (proj2 (RA dshift (dvar 0)) _ _ _ _ _ _ Ep Gp (gtie_papp_at dshift (dvar 0) _ _ _ _ _ _ _ EqT Rc Hy) Cp Ct) as Nt.
     assert (Et : ty_dsubst (dscons (dvar 0) dshift) T1 = T1).

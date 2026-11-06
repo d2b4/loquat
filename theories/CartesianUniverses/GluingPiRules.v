@@ -34,17 +34,6 @@ From Loquat.CartesianUniverses Require Import GluingPartsElim GluingPartsStage G
   NbeBeta NbeSemComplete NbeCofReadings NbeGlueCodes NbeRbPi NbeRegular NbeRenLaws NbeShiftLaws NbeSubstWk Functionality Inversion Presupposition SubstLaws Substitution.
 Import ListNotations.
 
-(** * Levels *)
-
-(** A term glued at a closure, at any level, is in any derivation's relation. *)
-Lemma gl_self_lvl l l' A rho delta P E Gamma T u c : cereg rho -> creg c -> glu l A rho delta P E ->
-  gl l' A rho delta Gamma T u c -> E Gamma T u c.
-Proof.
-  intros Gr Rc D H.
-  exact (gl_self (max l l') _ _ _ _ _ _ _ _ _ Gr Rc (glu_cumu l _ _ _ _ _ _ (Nat.le_max_l l l') D)
-    (gl_cumu l' _ _ _ _ _ _ _ _ (Nat.le_max_r l l') H)).
-Qed.
-
 (** * Abstraction *)
 
 Theorem gsem_T_lam phi Gamma A B t : wf_ty phi Gamma A -> has_ty phi (A :: Gamma) t B ->
@@ -82,7 +71,7 @@ Proof.
   assert (Cc : ccof (ceval t (ccons x (cenv_ren xi (cenv_shift dvar rho))) (dcomp dvar delta)) (capp (cren xi (ceval (lam t) rho delta)) x)).
   { refine (ccof_trans _ _ _ (ccof_sym _ _ (ccof_app_lam _ _ _ _ Gr' Rx)) (ccof_comp_eq _ _ (comp_eq_app _ _ _ _ (comp_eq_sym _ _ Ee) (comp_eq_refl _)))). }
   pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gc Gc C (cper_r_ccof _ _ _ _ _ _ Gc Rc' Cc Pt) Gt) as G.
-  refine (gl_self_lvl _ _ _ _ _ _ _ _ _ _ _ Gc Rc' (TB xi dvar x Hx) _).
+  refine (gl_self _ _ _ _ _ _ _ _ _ _ _ Gc Rc' (TB xi dvar x Hx) _).
   pose proof (ty_later_up dvar xi tau delta B b) as E2; rewrite ty_dsubst_id in E2.
   rewrite E2.
   pose proof (tm_later dvar xi tau delta (lam t)) as E3; rewrite tm_dsubst_id in E3; cbn [tm_dsubst tm_subst] in E3.
@@ -128,7 +117,7 @@ Proof.
   destruct (genv_cteq _ _ _ _ _ _ _ _ (TE_refl _ _ _ HT) Hg) as (k & (R & D)).
   destruct (glu_of_teq _ _ _ _ _ _ _ _ D Gr Gr) as (P0 & E0 & D0).
   destruct (glu_pi_inv _ _ _ _ _ _ _ _ D0) as (PA & EA & PB & EB & DA & DB & _ & SE).
-  destruct (proj1 (SE _ _ _ _) (gl_self_lvl _ _ _ _ _ _ _ _ _ _ _ Gr Rt D0 Gt)) as (_ & T1 & T2 & _ & Hf & _).
+  destruct (proj1 (SE _ _ _ _) (gl_self _ _ _ _ _ _ _ _ _ _ _ Gr Rt D0 Gt)) as (_ & T1 & T2 & _ & Hf & _).
   pose (L := max k (max l1 l2)).
   assert (L0 : k <= L) by (unfold L; apply Nat.le_max_l).
   assert (L1 : l1 <= L) by (unfold L; etransitivity; [apply Nat.le_max_l | apply Nat.le_max_r]).
