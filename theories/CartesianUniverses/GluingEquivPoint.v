@@ -38,22 +38,16 @@ Lemma gep_stage l T B f v Tc Bc Fc Vc E0 D0 Gamma s : cereg E0 ->
   gequiv_point l (ty_dsubst s T) (ty_dsubst s B) (tm_dsubst s f) (tm_dsubst s v) Tc Bc Fc Vc (cenv_shift s E0) (dcomp s D0) (dctx s Gamma).
 Proof.
   intros G H.
-  pose proof (cereg_shift s _ G) as Gs.
-  assert (Ev : forall t, comp_eq (comp_shift s (ceval t E0 D0)) (ceval t (cenv_shift s E0) (dcomp s D0)))
-    by (intros t; exact (comp_eq_shift_eval _ _ _ _ G)).
-  assert (Pv : forall X t, cper X E0 D0 (ceval t E0 D0) (ceval t E0 D0) ->
-    cper X (cenv_shift s E0) (dcomp s D0) (ceval t (cenv_shift s E0) (dcomp s D0)) (ceval t (cenv_shift s E0) (dcomp s D0))).
-  { intros X t P; exact (cper_ext _ _ _ _ _ _ _ Gs (Ev t) (Ev t) (creg_eval _ _ _ Gs) (creg_eval _ _ _ Gs) (cper_shift _ _ _ _ _ s G P)). }
   destruct H as [He Pe GT GB Gf [Rf Yf] Gw Yw Pw]; constructor.
   - exact (cteq_shift _ _ _ _ _ _ _ s G G He).
-  - exact (Pv _ _ Pe).
+  - exact (cper_eval_stage _ _ _ _ _ _ G Pe).
   - exact (gty_dsubst _ s _ _ _ _ _ G GT).
   - exact (gty_dsubst _ s _ _ _ _ _ G GB).
   - rewrite <- ty_dsubst_equiv; exact (gl_eval_stage _ _ _ _ _ _ _ _ _ G Gf).
   - rewrite <- ty_dsubst_equiv; split; [exact (gty_rel_dsubst _ _ _ _ _ _ G Rf) | exact (gtie_eval_stage _ _ _ _ _ _ _ G Yf)].
   - exact (gl_eval_stage _ _ _ _ _ _ _ _ _ G Gw).
   - exact (gtie_eval_stage _ _ _ _ _ _ _ G Yw).
-  - exact (Pv _ _ Pw).
+  - exact (cper_eval_stage _ _ _ _ _ _ G Pw).
 Qed.
 
 (** * The parts at every environment reached *)
@@ -135,7 +129,7 @@ Proof.
     [apply gep_reach_T | apply gep_reach_B]; exact (kreach_trans _ _ _ _ _ _ _ _ _ K K2).
 Qed.
 
-Let glf : gl l (TPi Tc (ty_ren S Bc)) E0 D0 Gamma (TPi T (ty_ren S B)) (equiv_fun f) (ceval (equiv_fun Fc) E0 D0).
+Theorem gep_fun_gl : gl l (TPi Tc (ty_ren S Bc)) E0 D0 Gamma (TPi T (ty_ren S B)) (equiv_fun f) (ceval (equiv_fun Fc) E0 D0).
 Proof.
   destruct gfun_point as (P & Q & D & Hp).
   destruct (gl_fst_id _ _ _ _ _ _ _ _ _ Gr RF (gep_f _ _ _ _ _ _ _ _ _ _ _ _ H)) as (T1 & H1).
@@ -146,8 +140,8 @@ Proof.
   exact (gl_conv _ _ _ _ _ _ _ _ _ _ Gr H2 Eq (Typing.E_refl _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ H2))).
 Qed.
 
-Let Yf : gtie Gamma (TPi T (ty_ren S B)) (equiv_fun f) (ceval (equiv_fun Fc) E0 D0) :=
-  gtie_ccof _ _ _ _ _ (creg_eval _ _ _ Gr) (ccof_sym _ _ (ccof_eval_fst _ _ _ Gr)) (proj2 Yfun).
+Theorem gep_fun_tie : gtie Gamma (TPi T (ty_ren S B)) (equiv_fun f) (ceval (equiv_fun Fc) E0 D0).
+Proof. exact (gtie_ccof _ _ _ _ _ (creg_eval _ _ _ Gr) (ccof_sym _ _ (ccof_eval_fst _ _ _ Gr)) (proj2 Yfun)). Qed.
 
 (** * The fiber *)
 
@@ -175,7 +169,7 @@ Let fib_eq : cteq l (hfiber Tc Bc (equiv_fun Fc) Vc) E0 D0 (hfiber Tc Bc (equiv_
 
 Theorem gty_rel_fiber_point : gty_rel Gamma (hfiber T B (equiv_fun f) v) (hfiber Tc Bc (equiv_fun Fc) Vc) E0 D0 /\
   gty_rel Gamma (contractible (hfiber T B (equiv_fun f) v)) (contractible (hfiber Tc Bc (equiv_fun Fc) Vc)) E0 D0.
-Proof. exact (gty_rel_fiber _ _ _ _ _ _ _ _ _ _ _ Gr (proj1 Yfun) Yf (gep_v_tie _ _ _ _ _ _ _ _ _ _ _ _ H)). Qed.
+Proof. exact (gty_rel_fiber _ _ _ _ _ _ _ _ _ _ _ Gr (proj1 Yfun) gep_fun_tie (gep_v_tie _ _ _ _ _ _ _ _ _ _ _ _ H)). Qed.
 
 Theorem gfiber_point : exists P Q, glu l (hfiber Tc Bc (equiv_fun Fc) Vc) E0 D0 P Q /\ P Gamma (hfiber T B (equiv_fun f) v).
 Proof.
@@ -184,7 +178,7 @@ Proof.
   exists P, Q; split; [exact Dg |].
   destruct (wf_sigma_inv _ _ _ _ Wfib) as (WX & _).
   exact (gfiber_of _ _ _ _ _ _ _ _ _ _ _ _ Gr WX (gep_T _ _ _ _ _ _ _ _ _ _ _ _ H) (gep_B _ _ _ _ _ _ _ _ _ _ _ _ H) HB (proj1 Yfun)
-    glf Yf PFx (gep_v _ _ _ _ _ _ _ _ _ _ _ _ H) (gep_v_tie _ _ _ _ _ _ _ _ _ _ _ _ H) PVx _ _ Dg).
+    gep_fun_gl gep_fun_tie PFx (gep_v _ _ _ _ _ _ _ _ _ _ _ _ H) (gep_v_tie _ _ _ _ _ _ _ _ _ _ _ _ H) PVx _ _ Dg).
 Qed.
 
 End Point.
