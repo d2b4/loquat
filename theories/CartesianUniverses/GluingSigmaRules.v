@@ -62,14 +62,6 @@ Proof.
   eexists; eexists; exact (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr C Pc R1).
 Qed.
 
-(** A term's relation to a computation holds of any cofinal one. *)
-Lemma gtie_ccof Gamma T u c c' : creg c' -> ccof c c' -> gtie Gamma T u c -> gtie Gamma T u c'.
-Proof.
-  intros R C H tau xi Delta Hxi Wd.
-  exact (cper_r_ccof _ _ _ _ _ _ (cereg_cenv_ctx Delta (fun k => k)) (creg_ren xi _ (creg_shift tau _ R))
-    (ccof_ren xi _ _ (ccof_shift tau _ _ C)) (H _ _ _ Hxi Wd)).
-Qed.
-
 Theorem gsem_T_snd phi Gamma A B t : has_ty phi Gamma t (TSigma A B) ->
   gsem_tm phi Gamma t (TSigma A B) -> gsem_tm phi Gamma (snd t) (ty_subst1 (fst t) B).
 Proof.

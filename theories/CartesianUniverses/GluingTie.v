@@ -194,12 +194,18 @@ Proof.
   cbn [ty_ren]; f_equal; rewrite !ty_ren_comp; apply ty_ren_ext; reflexivity.
 Qed.
 
+(** A term's relation to a computation holds of any cofinal one. *)
+Lemma gtie_ccof Gamma T u c c' : creg c' -> ccof c c' -> gtie Gamma T u c -> gtie Gamma T u c'.
+Proof.
+  intros R C H tau xi Delta Hxi Wd.
+  exact (cper_r_ccof _ _ _ _ _ _ (cereg_cenv_ctx Delta (fun k => k)) (creg_ren xi _ (creg_shift tau _ R))
+    (ccof_ren xi _ _ (ccof_shift tau _ _ C)) (H _ _ _ Hxi Wd)).
+Qed.
+
 (** Along pointwise equal computations. *)
 Lemma gtie_ext Gamma T u c c' : creg c' -> comp_eq c c' -> gtie Gamma T u c -> gtie Gamma T u c'.
 Proof.
-  intros Rc E H tau xi Delta Hxi HD.
-  exact (cper_r_eq _ _ _ _ _ _ (cereg_cenv_ctx Delta (fun k => k)) (creg_ren _ _ (creg_shift _ _ Rc))
-    (comp_eq_ren _ _ _ (comp_eq_shift _ _ _ E)) (H tau xi Delta Hxi HD)).
+  intros R E; exact (gtie_ccof _ _ _ _ _ R (ccof_comp_eq _ _ E)).
 Qed.
 
 Lemma gtie_dsubst tau Gamma T u c : creg c -> gtie Gamma T u c ->

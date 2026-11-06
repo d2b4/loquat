@@ -768,13 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C4's `gtie_ext` (`CartesianUniverses/GluingTie.v`, along pointwise equal
-  computations) is a special case of `gtie_ccof` (`GluingSigmaRules.v`, along
-  cofinal ones), through `ccof_comp_eq`. Fixing it gains one proof, beside the
-  relation it is about, which the rules of (n4d5) to (n4d8) can read without
-  importing the rules of Σ. Builds on it: `GluingTie.v`'s and
-  `GluingPartsElim.v`'s uses of `gtie_ext`. Fix, one batch: move `gtie_ccof` to
-  `GluingTie.v`, and prove `gtie_ext` from it.
 - C4's step from a term's computation, renamed, to its evaluation at the
   renamed environment is written out twice, as the assertion `Ee` of `gsem_T_lam`
   (`CartesianUniverses/GluingPiRules.v`) and of `gsem_T_pair`
