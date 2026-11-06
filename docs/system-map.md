@@ -767,3 +767,20 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C4's model read at a judgment is stated twice: `csem_of_ty_eq` and
+  `csem_of_tm_eq` in `CartesianUniverses/NbeFundamentalEnv.v` are
+  `csem_ty_eq_of` and `csem_tm_eq_of` of `GluingEnvModel.v` at no cofibration
+  hypotheses, by the same step of the fundamental lemma. Fixing it gains one
+  statement of the step, which the semantic rules of (n4d4) will read.
+  Builds on it: `NbeCompleteness.v`, `NfOfNbe.v` and `GluingEnv.v`. Fix, one
+  batch: state the general two and `csem_ctx_of` in `NbeFundamentalEnv.v`, and
+  read them at `[]` in the places that read the special two.
+- `CartesianUniverses/GluingAgreeFamily.v` is over the line guideline and
+  splits by subject: 287 lines, grown from 277 by the last three changes to the
+  clauses, nearly all one proof, whose longest case is Σ's at 59 lines. Fixing
+  it gains a file that a further premise of a Σ clause does not lengthen. Builds on it: `glu_agree`, which
+  `GluingEquivFun.v`, `GluingTieMove.v`, `GluingReflectEl.v` and
+  `GluingReflectPath.v` read, whose statement the fix leaves alone. Fix, one
+  batch: move the Σ case's work to a lemma taking the induction hypotheses, in
+  its own file.
