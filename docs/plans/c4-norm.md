@@ -39,19 +39,10 @@ fragment, which has no Kan composition and no Glue types.
     each part may split further:
     - (n4e4) Π, Σ and path lines. Split, each part may split further:
       - (n4e4e) path lines, after C3's `GluingComAtPath.v`, the composition under
-        `com_path`'s `plam` at the line with the dimension swapped. Split, by the decision of
-        2026-11-06 on a line's relation to its closure:
-        - (n4e4e2) the premises of the inner composition. `gpath_line_parts`, as
-          `gsig_line_parts`, reads the line's parts from `gp_line` by `glu_path_inv`;
-          `NbeKanPath.v`'s `inner` splits into its `ckan_prem` and the application. The
-          tube splits: where the cofibration holds from `gp_tube` by `gtie_papp_at`; at
-          an endpoint from `gp_line`'s clause, whose end is equated with the instance's
-          by `E_papp0` and `E_papp1` at the filler (the types by `tyof_unique`), tied by
-          `gp_rel` with `gty_rel_conv` and `cteq_path_end`, the values by `ccof_split_l`
-          and `ccof_split_r`;
-        - (n4e4e3) the case: the base by `gl_papp` and `gtie_papp_at`, the composition by
-          `com_path_parts`, `E_com_path` and `gcom_gl`, the parts' predicate at every stage
-          to match `ckan_at_path`'s hypothesis;
+        `com_path`'s `plam` at the line with the dimension swapped: the case, the base by
+        `gl_papp` and `gtie_papp_at`, the composition by `com_path_parts`, `E_com_path` and
+        `gcom_gl`, the parts' predicate at every stage to match `ckan_at_path`'s hypothesis.
+        `gpath_line_parts` gives the line's parts and `gpath_inner_prem` the premises;
     - (n4e5) Glue lines, after C3's `GluingComAtGlue.v` and what it reads;
     - (n4e6) universes, at `com_u`, which C3 has no case for;
     - (n4e8) `gkan_tie` (`GluingKanStage.v`), by the decision of 2026-11-06 on an argument's

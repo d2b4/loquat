@@ -226,40 +226,20 @@ Qed.
 
 (** * The composition under [Λx] *)
 
-(** The predicate at the line, with its two dimensions exchanged, at
-    the shifted environments, over each dimension of the path. *)
-Hypothesis IH : forall sigma y, ckan_at l X (ty_dsubst dswap A') (cenv_shift sigma rho)
-  (cenv_shift sigma rho') (dscons y (dcomp sigma delta)).
-
-(** The premises of the composition under [Λx] hold at every stage
-    and dimension, so the predicate at the line applies to it. *)
-Lemma inner sigma y :
-  let D := dscons y (dcomp sigma delta) in
-  let q' := dsubst (dcomp sigma delta) r' in
-  let K := com X (dshift_dim r) (dshift_dim r') (com_path_cof a) (com_path_tube a0 a1 a t)
-             (com_path_base b) in
-  let K' := com (ty_dsubst dswap A') (dshift_dim r1) (dshift_dim r1') (com_path_cof a')
-              (com_path_tube a0' a1' a' t') (com_path_base b') in
-  cper X (cenv_shift sigma rho) (dscons q' D) (ceval K (cenv_shift sigma rho) D)
-    (ceval K' (cenv_shift sigma rho') D) /\
-  (Semantics.sat D (com_path_cof a) ->
-   cper X (cenv_shift sigma rho) (dscons q' D) (ceval K (cenv_shift sigma rho) D)
-     (ceval (com_path_tube a0' a1' a' t') (cenv_shift sigma rho') (dscons q' D))) /\
-  (dsubst (dcomp sigma delta) r = q' ->
-   cper X (cenv_shift sigma rho) (dscons q' D) (ceval K (cenv_shift sigma rho) D)
-     (ceval (com_path_base b') (cenv_shift sigma rho') D)).
+(** The premises of the composition under [Λx], at every stage and dimension. *)
+Lemma inner_prem sigma y :
+  ckan_prem l X (ty_dsubst dswap A') (cenv_shift sigma rho) (cenv_shift sigma rho')
+    (dscons y (dcomp sigma delta)) (dshift_dim r) (dshift_dim r1) (dshift_dim r') (dshift_dim r1')
+    (com_path_cof a) (com_path_cof a') (com_path_tube a0 a1 a t) (com_path_tube a0' a1' a' t')
+    (com_path_base b) (com_path_base b').
 Proof.
-  intros D q' K K'.
+  set (D := dscons y (dcomp sigma delta)).
   assert (G1 : cereg (cenv_shift sigma rho)) by cregs.
   assert (G1' : cereg (cenv_shift sigma rho')) by cregs.
-  assert (Eq' : dsubst D (dshift_dim r') = q') by apply dsubst_dscons_shift.
   assert (Eq : dsubst D (dshift_dim r) = dsubst (dcomp sigma delta) r) by apply dsubst_dscons_shift.
-  pose proof (IH sigma y (dshift_dim r) (dshift_dim r1) (dshift_dim r') (dshift_dim r1')
-    (com_path_cof a) (com_path_cof a') (com_path_tube a0 a1 a t) (com_path_tube a0' a1' a' t')
-    (com_path_base b) (com_path_base b')) as P; fold D in P.
-  rewrite Eq', Eq in P; apply P; clear P.
+  refine (conj _ (conj _ (conj _ (conj _ (conj _ (conj _ _)))))).
   - unfold D; rewrite !dsubst_dscons_shift, !dsubst_dcomp, Er; reflexivity.
-  - unfold D, q'; rewrite !dsubst_dscons_shift, !dsubst_dcomp, Er'; reflexivity.
+  - unfold D; rewrite !dsubst_dscons_shift, !dsubst_dcomp, Er'; reflexivity.
   - intros sigma2; unfold com_path_cof; cbn [Semantics.sat]; unfold D.
     pose proof (InstanceLaws.sat_line_stage sigma2 sigma y delta a).
     pose proof (InstanceLaws.sat_line_stage sigma2 sigma y delta a').
@@ -275,7 +255,7 @@ Proof.
     assert (Q := seq_line_stage sigma2 sigma y z delta).
     exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gt Gt' G2 G2' (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G)) Q
       (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G')) Q T).
-  - unfold D; apply (cper_swap _ _ _ _ _ _ _ G1).
+  - rewrite Eq; unfold D; apply (cper_swap _ _ _ _ _ _ _ G1).
     apply cper_l_base; [exact G1 | exact G |]; apply cper_r_base; [exact G1 | exact G' |].
     pose proof (cper_path_line _ _ _ _ _ _ _ sigma y G Hb) as P.
     refine (cper_eenv _ _ _ _ _ _ _ G1 G1 (ceenv_refl _) _ P).
@@ -313,6 +293,38 @@ Proof.
     + apply (comp_eq_eval_shift_comp _ _ _ _ _ _ G Q1).
     + apply creg_eval, G2.
     + apply creg_shift, creg_eval, G1.
+Qed.
+
+
+(** The predicate at the line, with its two dimensions exchanged, at
+    the shifted environments, over each dimension of the path. *)
+Hypothesis IH : forall sigma y, ckan_at l X (ty_dsubst dswap A') (cenv_shift sigma rho)
+  (cenv_shift sigma rho') (dscons y (dcomp sigma delta)).
+
+(** The premises of the composition under [Λx] hold at every stage
+    and dimension, so the predicate at the line applies to it. *)
+Lemma inner sigma y :
+  let D := dscons y (dcomp sigma delta) in
+  let q' := dsubst (dcomp sigma delta) r' in
+  let K := com X (dshift_dim r) (dshift_dim r') (com_path_cof a) (com_path_tube a0 a1 a t)
+             (com_path_base b) in
+  let K' := com (ty_dsubst dswap A') (dshift_dim r1) (dshift_dim r1') (com_path_cof a')
+              (com_path_tube a0' a1' a' t') (com_path_base b') in
+  cper X (cenv_shift sigma rho) (dscons q' D) (ceval K (cenv_shift sigma rho) D)
+    (ceval K' (cenv_shift sigma rho') D) /\
+  (Semantics.sat D (com_path_cof a) ->
+   cper X (cenv_shift sigma rho) (dscons q' D) (ceval K (cenv_shift sigma rho) D)
+     (ceval (com_path_tube a0' a1' a' t') (cenv_shift sigma rho') (dscons q' D))) /\
+  (dsubst (dcomp sigma delta) r = q' ->
+   cper X (cenv_shift sigma rho) (dscons q' D) (ceval K (cenv_shift sigma rho) D)
+     (ceval (com_path_base b') (cenv_shift sigma rho') D)).
+Proof.
+  intros D q' K K'.
+  assert (Eq' : dsubst D (dshift_dim r') = q') by apply dsubst_dscons_shift.
+  assert (Eq : dsubst D (dshift_dim r) = dsubst (dcomp sigma delta) r) by apply dsubst_dscons_shift.
+  destruct (inner_prem sigma y) as (E1 & E2 & E3 & E4 & E5 & E6 & E7).
+  pose proof (IH sigma y _ _ _ _ _ _ _ _ _ _ E1 E2 E3 E4 E5 E6 E7) as P; fold D in P.
+  rewrite Eq', Eq in P; exact P.
 Qed.
 
 (** * The path *)

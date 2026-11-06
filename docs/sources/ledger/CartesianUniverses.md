@@ -482,6 +482,10 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingKanSigmaFst.v` | written | here, following C3's `GluingComAtSigma.v`: a Σ line's parts and the premises of the composition of its first components |
 | `CartesianUniverses/GluingKanSigmaFill.v` | written | here, following C3's `GluingComAtSigma.v`: at a Σ line's filler of first components, the model's premises of the second, the filler at a point of the line and the family at it |
 | `CartesianUniverses/GluingKanSigmaSnd.v` | written | here, following C3's `GluingComAtSigma.v`: a second projection at the line at the filler, and the premises of the composition of a Σ line's second components |
+| `CartesianUniverses/GluingKanPathLine.v` | written | here, following C3's `GluingComAtPath.v`: a path line's parts, the line with its dimensions exchanged, glued and related to its closure, and a path applied at a dimension |
+| `CartesianUniverses/GluingKanPathTie.v` | written | here, following `NbeKanPathLaws.v` and C3's `GluingComAtPath.v`: ties along the parts of `com_path`'s composition, and an endpoint's tie moved to the tube |
+| `CartesianUniverses/GluingKanPathEnd.v` | written | here, following C3's `GluingComAtPath.v`: the tube of `com_path`'s composition at a point, the model's relations of its value, and an endpoint glued and tied |
+| `CartesianUniverses/GluingKanPathTube.v` | written | here, following C3's `GluingComAtPath.v`: the tube and the base of `com_path`'s composition in gluing, and its premises |
 | `CartesianUniverses/GluingKanSigma.v` | written | here, following C3's `GluingComAtSigma.v`: a composition at a Σ line in gluing, at the pair of the compositions of its components |
 | `CartesianUniverses/GluingKanCode.v` | written | here, following C4's `NbeElPrem.v` and `NbeKanEl.v`: the Kan predicate of gluing at a decoding of a code, through its abstraction |
 | `CartesianUniverses/GluingUniv.v` | written | here, following C4-SNe's `CompRules.v` and `CompCodes.v`: the formation of universes and decodings, what a code whose decoding is a glued type asks, and the codes `cU`, `cbool` and `cs1`, in the semantic judgments |
