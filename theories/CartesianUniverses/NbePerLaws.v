@@ -57,6 +57,15 @@ Qed.
 Lemma urb_eq j c d t : cmono d -> comp_eq c d -> urb j c t -> urb j d t.
 Proof. intros Md E; apply (urb_le _ _ _ _ Md); intros m; exists m; intros s; apply (proj1 (E m s)). Qed.
 
+(** A reading at a universe holds at the environment shifted by the
+    identity stage. *)
+Lemma urb_shift_dvar l t rho delta n : cereg rho -> urb l (ceval t rho delta) n ->
+  urb l (ceval t (cenv_shift dvar rho) (dcomp dvar delta)) n.
+Proof.
+  intros G; apply urb_eq; [apply cmono_eval, cereg_mono, cereg_shift, G |].
+  apply comp_eq_eval; [exact (ceenv_sym _ _ (ceenv_shift_dvar _ G)) | exact (seq_sym _ _ (dcomp_id_l _))].
+Qed.
+
 (** A monotone computation reads back at a universe to one term. *)
 Lemma urb_unique j c t t' : cmono c -> urb j c t -> urb j c t' -> t = t'.
 Proof.

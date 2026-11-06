@@ -65,8 +65,7 @@ Proof.
   destruct (gsem_univ_read _ _ _ _ _ _ _ _ Hb Gb Hc) as (tb & Ub & Nb).
   rewrite tm_inst_var0 in Nb.
   exists ta, tb; split; [| split; [exact Ub | split; [exact Na | exact Nb]]].
-  refine (urb_eq _ _ _ _ (proj1 (creg_eval _ _ _ (cereg_shift _ _ Gr))) _ Ua).
-  apply comp_eq_eval; [exact (ceenv_sym _ _ (ceenv_shift_dvar _ Gr)) | exact (seq_sym _ _ (dcomp_id_l _))].
+  exact (urb_shift_dvar _ _ _ _ _ Gr Ua).
 Qed.
 
 (** A code with a binder reads back as a normal form of its instance. *)

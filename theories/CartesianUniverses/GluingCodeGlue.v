@@ -101,7 +101,7 @@ Proof.
   { intros e He; destruct (Fe e He) as (x & C & _); exact (ex_intro _ x (conj C C)). }
   (* The base, and the code's reading. *)
   destruct (gsem_univ_read _ _ _ _ _ _ _ _ Hb Gb Hg) as (tb & Ub & Nb).
-  pose proof (urb_eq _ _ _ _ (proj1 (creg_eval b _ (dcomp dvar delta) G1)) (comp_eq_eval _ _ _ _ _ Es (seq_sym _ _ Qd)) Ub) as Ub1.
+  pose proof (urb_shift_dvar _ _ _ _ _ Gr Ub) as Ub1.
   assert (U1 : urb l (ceval (cglue c t f b) rho delta) (cglue (ccanon (csubst delta c)) S' s tb)).
   { rewrite <- E0; apply urb_cglue_off; [exact Gr | rewrite E0; exact Hd | rewrite E0; exact HS | rewrite E0; exact Hq | exact Ub1]. }
   rewrite (urb_read_eq _ _ _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ Gr)) Hn U1).
