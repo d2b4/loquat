@@ -17,6 +17,30 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the Σ clause in C4's gluing
+  ([c4-norm.md](../plans/c4-norm.md), (n4c5c)). `gsigma_tm` asks the
+  second projection glued at the family at the first projection, which
+  needs that first projection glued at every later stage (`gout`);
+  reflection reads a computation at the identity stage alone. Options:
+  (a) make that part conditional on `gout`, at every renaming, as C3's
+  clause at Σ is, with reification taking `gl` beside the relation, as
+  C3's takes `glued`, so `gl_fst` supplies `gout`; (b) keep the clause,
+  and state reflection of a computation neutral at every stage, each with
+  its own normal form, at a type glued at every stage, which every case
+  must then read through other parts at every stage and which restates
+  `no_app`'s readback at each; (c) drop `tyof` from the term relation of
+  the family's instance, which `nf_of_unique_all` and every clause's
+  `gbase` read. Chosen (a): the smallest change, and C3's form, whose
+  proof (n4c5) follows; (b) is the fallback. The renaming quantifier is
+  needed since a `gout` at a renamed context does not rename back, and
+  the argument is any computation pointwise equal to the renamed first
+  projection, so that the family's index needs no move. Untested until
+  (n4c5c) lands. Reversing costs the Σ cases of the `Gluing*.v` files
+  named in the map's defect, and stops being cheap once (n4d)'s semantic
+  rule for pairs builds on it. Decided under the reversible-decision
+  rule; the owner may overturn it.
 - 2026-11-05: owner request, relayed by another session, on
   `pitfalls.md`, which had grown to 1,160 lines. Consolidate it once, in
   one commit with no `.v` changes; search it before adding to it, as its

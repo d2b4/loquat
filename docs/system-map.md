@@ -767,3 +767,24 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C4's Σ clause cannot carry reflection (review of 2026-11-05).
+  `gsigma_tm` (`GluingClauses.v`) asks `EB` at `ty_subst1 (fst u) T2`
+  outright, and that holds `tyof` there, which only `gfam`'s second part
+  gives, on `gout`: `fst u` glued to `cfst c` at every later stage.
+  Reflection knows `c`'s reading at the identity stage alone, and a
+  neutral's readback at a later stage is another normal form, so
+  `grefl` cannot supply `gout`. Files: `GluingClauses.v`, `GluingConv.v`,
+  `GluingAgreePair.v`, `GluingAgreeFamily.v`, `GluingPairExt.v`,
+  `GluingPairRen.v`, `GluingFamilyRen.v`, `GluingPartsElim.v`. Fixing it
+  gains (n4c5c) of [C4's Norm](plans/c4-norm.md); (n4c5c) and (n4c5d)
+  wait on it. Fix, by the decision of 2026-11-05 in
+  [decisions.md](process/decisions.md), in one batch: the clause asks,
+  for every renaming `ξ` to `Δ` and every `x` with
+  `comp_eq x (cren ξ (cfst c))`, that `gout EA ξ dvar Δ (ty_ren ξ T1)
+  (fst (tm_ren ξ u)) x` implies `EB ξ dvar x Δ` at the renamed instance,
+  of `snd (tm_ren ξ u)` and `cren ξ (csnd c)`. `glu_sigma_ren` loses its
+  hypothesis at `B`, composing renamings instead; `gsigma_agree` takes
+  the first projections related at each renaming, and a `gout` between
+  related computations; `gsigma_move` is proved directly; `gl_snd` reads
+  the clause at the identity, as `gpi_tm_parts` does.
