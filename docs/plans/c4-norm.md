@@ -23,7 +23,24 @@ fragment, which has no Kan composition and no Glue types.
 - (n4) Gluing for soundness, which gives normalization: a term judged
   under no cofibration hypotheses equals the readback of its value, a
   normal form of `NormalForms.v`, and under hypotheses a normal tree,
-  as C2's `NormalTrees.v`.
+  as C2's `NormalTrees.v`. By the decision of 2026-11-05 on its form, a
+  relation by levels, indexed by the type's reading, its equations at
+  the normal type, as C4-SNe's `Computability.v`. Split, each part may
+  split further:
+  - (n4b) the relation: its clauses, extensionality in the readings,
+    and closure under substitutions of dimensions and renamings, after
+    C4-SNe's `Computability.v` and C3's `Gluing.v`, `GluingS1.v` and
+    `NfOf.v`;
+  - (n4c) closure under equal types and reflection, after C4-SNe's
+    `ComputabilityLaws.v`, `ReflectionLines.v` and `Reflection.v`, and
+    C3's `GluingConv.v` and `GluingReflection.v`;
+  - (n4d) the semantic rules of the type formers and the codes, after
+    C4-SNe's `CompRules.v` and `CompCodes.v`, and C3's `GluingPiSigma.v`,
+    `GluingPaths.v`, `GluingGlue.v`, `GluingIf.v` and `GluingS1Rules.v`;
+  - (n4e) composition, after C3's `GluingCom*.v`;
+  - (n4f) the fundamental lemma and soundness, after C3's
+    `GluingFundamental.v` and C4-SNe's `CompFundamental.v` and
+    `Soundness.v`, and normal trees, after C2's `NormalTrees.v`.
 
 ## Open
 

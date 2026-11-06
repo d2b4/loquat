@@ -19,6 +19,29 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on the form of the gluing relation of C4's Norm part (n4)
+  ([c4-norm.md](../plans/c4-norm.md)). C3's `Gluing.v` recurs on a shape
+  and matches the syntactic type at each clause (`SPi s1 s2, TPi T1 T2`),
+  reading its parts by `Injectivity.v`'s inversion of type equality. In
+  C4 a type `TEl a` has no such head: its shape is that of `a`'s reading,
+  which varies with the stage, and it may equal a type of any head.
+  Options: (i) C3's relation, with a clause unfolding `TEl` by the
+  equations of codes, and C4's inversion proved first, which C4-SNe gets
+  only from soundness, so that it would need an argument over codes the
+  experiment "Injectivity under a cubical universe" did not need; (ii)
+  C4-SNe's form (`CartesianUniverses_SNe/Computability.v`): the relation
+  recurs on a level, is indexed by the type's reading, and states each
+  equation at the normal type read back from it, so that closure under
+  equal types needs no inversion. Option (ii) chosen: that experiment
+  built its whole soundness half this way with no inversion of type
+  equality. C4-SNe's fragment has no Glue types, composition or circle,
+  so whether C3's clauses at them carry over to this form is untested.
+  Reversing it costs only (n4)'s own files, of which none exists yet; it
+  stops being cheap once (n4c)'s reflection builds on it. Decided under
+  the reversible-decision rule; the owner may overturn it.
+
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how C4's Norm part (n3d8h3c) gets the family's instance
   on the right of a Π or Σ type ([c4-norm.md](../plans/c4-norm.md)).
   Found when planning it: `ucl` asks the Kan predicate against every

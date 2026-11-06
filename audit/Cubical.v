@@ -1276,6 +1276,15 @@ Print Assumptions Loquat.CartesianUniverses.NbeCompleteness.nbe_norm.
 Print Assumptions Loquat.CartesianUniverses.NbeCompleteness.nbe_complete_ty.
 Print Assumptions Loquat.CartesianUniverses.NbeCompleteness.nbe_norm_ty.
 
+From Loquat.CartesianUniverses Require NbeDistinct.
+
+Print Assumptions Loquat.CartesianUniverses.NbeDistinct.ty_eq_former.
+Print Assumptions Loquat.CartesianUniverses.NbeDistinct.ty_eq_U_level.
+Print Assumptions Loquat.CartesianUniverses.NbeDistinct.ty_eq_bool_pi.
+Print Assumptions Loquat.CartesianUniverses.NbeDistinct.ty_eq_bool_U.
+Print Assumptions Loquat.CartesianUniverses.NbeDistinct.ty_eq_pi_sigma.
+Print Assumptions Loquat.CartesianUniverses.NbeDistinct.ty_eq_path_s1.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction

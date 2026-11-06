@@ -557,6 +557,13 @@ repository also goes into its standards.
 
 ## Exports and shadowing
 
+- 2026-11-05, drafting C4's `NbeFundS1.v` from a scratch copy of the
+  changed `NbeFundMotive.v`. A scratch module `Scratch.NbeFundMotive`
+  imported before a repository file that itself exports the repository's
+  `NbeFundMotive` is shadowed by it: the error then shows the old
+  definition's shape, here `cv_typing` one conjunct short. Once a draft
+  imports anything that builds on the module changed, edit the module
+  in `theories/` and build with dune instead.
 - 2026-11-04, in C4's `NbeUnatStages.v`. A plan that uses a lemma in a
   file low in the import graph can meet a cycle: `NbeElUniv.v`
   imported `NbePerLeft.v`, which reaches `NbeUnatStages.v` through

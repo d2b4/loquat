@@ -351,6 +351,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeFundEl.v` | written | The equalities of a decoding of a code with its type, which C3 lacks, from `NbeKanLineEl.v`'s `ckan_line_el` |
 | `CartesianUniverses/NbeFundamental.v` | written | C3's `NbeFundamental.v`, `cfundamental`, with the rules of the universes and the codes |
 | `CartesianUniverses/NbeCompleteness.v` | written | C3's `NbeCompleteness.v`, `nbe_complete`, `nbe_norm`, `nbe_complete_ty` and `nbe_norm_ty` |
+| `CartesianUniverses/NbeDistinct.v` | written | C4-SNe's `Completeness.v`, its distinct type formers, at all of C4's |
 | `CartesianUniverses/NbeHcomS1ind.v` | written | C3's `S1indReadings.v`, for `s1ind_comt` and `vs1ind_hcom`, and `NbeHcomS1ind.v` |
 | `CartesianUniverses/NbeS1indGlue.v` | written | C3's `NbeS1indGlue.v`, by C4's gluing |
 | `CartesianUniverses/NbeFillS1.v` | written | C3's `NbeFillS1.v`, `cs1` as C4's `s1per`, `ccof_papp_vtube` from C4's `NbeSlotCof.v` |
