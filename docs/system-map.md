@@ -767,3 +767,18 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `GluingPathConst.v`'s `gl_app_const` opens with `gl_fun_app` at the identity renaming and moves the
+  result back to the function's own environment and stage, which is `gl_app_id` of the later
+  `GluingContrParts.v`, inlined with a detour through the renamed environment. A copy of
+  `GluingPathConst.v` holding `gl_app_id`, with `gl_app_const` read from it, compiles with the same
+  imports, a dozen lines shorter. Fixing it gains one statement of the application at its own stage.
+  Builds on it: `GluingFiberTy.v` and `GluingContrParts.v`, and (n4e5c3) to (n4e5c5), not yet written.
+  Fix, one batch: move `gl_app_id` down to `GluingPathConst.v`, prove `gl_app_const` from it, and
+  rebuild.
+- `GluingPiParts.v`'s `gty_rel_nbety` restates in one proof what `GluingFormTy.v` states as
+  `gty_rel_id` and `nbety_of_cteq`. A copy of `GluingPiParts.v` holding the two, with
+  `gty_rel_nbety` their composite, compiles with the same imports. Fixing it gains one statement of
+  each. Builds on it: the readers of `gty_rel_nbety` and of `GluingFormTy.v`, and (n4e5c3) to
+  (n4e5c5), not yet written. Fix, one batch: move both lemmas down to `GluingPiParts.v`, prove
+  `gty_rel_nbety` from them, and rebuild.
