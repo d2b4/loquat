@@ -15,13 +15,15 @@
     no universes.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.LiftFuel, CartesianInterval.Faces,
+    Dependencies: CartesianUniverses.LiftFuel, CartesianUniverses.Equivalences,
+    CartesianInterval.Faces,
     CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia Wf_nat.
 From Loquat.CartesianInterval Require Import Faces Decision.
+From Loquat.CartesianUniverses Require Import Equivalences.
 From Loquat.CartesianUniverses Require Export LiftFuel.
 
 (** * At a universe, from the readback of codes *)
@@ -47,6 +49,17 @@ Proof.
 Qed.
 
 (** * Codes *)
+
+(** The system of the lifted codes at the faces of a Glue code. *)
+Lemma rbsys_lift (rb rb' : eqn -> option tm) es t :
+  (forall e x, rb e = Some x -> rb' e = Some (nflift x)) -> rbsys rb es = Some t ->
+  rbsys rb' es = Some (nflift t).
+Proof.
+  intros H; revert t; induction es as [| e es IH]; intros t E; simpl in E |- *;
+    [now injection E as <- |].
+  destruct (rb e) eqn:E1; [| discriminate]; destruct (rbsys rb es) eqn:E2; [| discriminate].
+  injection E as <-; rewrite (H _ _ E1), (IH _ eq_refl); reflexivity.
+Qed.
 
 Theorem readback_code_lift n : forall m, 2 * n <= m ->
   forall l A rho rho' delta delta' x, env_lle rho rho' -> seq delta delta' ->
@@ -94,8 +107,17 @@ Proof.
     reflexivity.
   - rewrite (csubst_ext _ _ c Hd) in E; destruct (decide _ _);
       [exact (IH n ltac:(lia) m ltac:(lia) _ _ _ _ _ _ _ Hr Hd E) |].
+    destruct (rbsys (fun e => readback_code _ _ _ _ _) _) as [t |] eqn:E0; [| discriminate].
+    destruct (rbsys (fun e => readback _ _ _ _ _) _) as [s |] eqn:E2; [| discriminate].
     destruct (readback_code n l B rho delta) as [b |] eqn:E1; [| discriminate].
+    pose proof (fun e => env_lle_venv (face_mgu e) _ _ Hr) as Hr'.
+    pose proof (fun e => dcomp_seq _ (face_mgu e) _ _ (seq_refl _) Hd) as Hd'.
     rewrite (IH n ltac:(lia) m ltac:(lia) _ _ _ _ _ _ _ Hr Hd E1).
+    rewrite (rbsys_lift _ _ _ _ (fun e x =>
+      IH n ltac:(lia) m ltac:(lia) _ _ _ _ _ _ x (Hr' e) (Hd' e)) E0).
+    rewrite (rbsys_mono _ _ _ _ (fun e x => readback_lle n m (equiv T B)
+      (equiv (ty_lift T) (ty_lift B)) _ _ _ _ _ _ x ltac:(lia)
+      (or_intror (eq_sym (ty_lift_equiv T B))) (Hr' e) (Hd' e) (eval_lle n m f _ _ _ _ ltac:(lia) (Hr' e) (Hd' e))) E2).
     injection E as <-; reflexivity.
   - injection E as <-; reflexivity.
   - injection E as <-; reflexivity.

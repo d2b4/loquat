@@ -235,6 +235,7 @@ Fixpoint nflift (t : tm) : tm :=
   | csigma a b => csigma (nflift a) (nflift b)
   | cpath a a0 a1 => cpath (nflift a) a0 a1
   | cglue c t f b => cglue c (nflift t) f (nflift b)
+  | tsplit a t b u => tsplit a (nflift t) b (nflift u)
   | abort => abort
   | t => clift t
   end.

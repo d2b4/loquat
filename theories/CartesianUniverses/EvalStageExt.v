@@ -17,7 +17,7 @@
     [readback_code].
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.StageLaws, CartesianUniverses.SyntaxLaws,
+    Dependencies: CartesianUniverses.StageLaws, CartesianUniverses.SyntaxLaws, CartesianUniverses.Equivalences,
     CartesianInterval.Faces,
     CartesianInterval.Decision, Stdlib.
 
@@ -26,7 +26,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Faces Decision.
 From Loquat.CartesianUniverses Require Export StageLaws.
-From Loquat.CartesianUniverses Require Import SyntaxLaws.
+From Loquat.CartesianUniverses Require Import SyntaxLaws Equivalences.
 
 (** * Evaluation reads equal stages alike *)
 
@@ -311,7 +311,18 @@ Proof.
       rewrite (Hrb A _ _ _ _ _ _ Hr (dscons_seq d1 _ _ Hd) (Hev a1 _ _ _ _ Hr Hd)).
       reflexivity.
     + rewrite (csubst_ext _ _ a Hd); destruct (decide _ _); [apply Hrt; assumption |].
-      rewrite (Hrt B _ _ _ _ Hr Hd); reflexivity.
+      rewrite (Hrt B _ _ _ _ Hr Hd).
+      pose proof (fun e => erel_venv _ _ (face_mgu e) _ Hr (seq_refl _)) as He.
+      assert (Hs : forall e, seq (dcomp (face_mgu e) delta) (dcomp (face_mgu e) delta'))
+        by (intros e; apply dcomp_seq; [apply seq_refl | exact Hd]).
+      rewrite (rbsys_ty_ext _ (fun e => readback_ty n T (venv (face_mgu e) rho')
+                                         (dcomp (face_mgu e) delta')));
+        [| intros e; apply Hrt; [apply He | apply Hs]].
+      rewrite (rbsys_ext (fun e => readback _ _ _ _ _) (fun e => readback n (equiv T B) (venv (face_mgu e) rho')
+                                      (dcomp (face_mgu e) delta')
+                                      (eval n f (venv (face_mgu e) rho') (dcomp (face_mgu e) delta'))));
+        [reflexivity |].
+      intros e; apply Hrb; [apply He | apply Hs | apply Hev; [apply He | apply Hs]].
     + reflexivity.
     + reflexivity.
     + pose proof (Hev c rho rho' delta delta' Hr Hd dvar dvar (seq_refl _)) as Hc.
@@ -334,7 +345,18 @@ Proof.
       rewrite (Hrb A _ _ _ _ _ _ Hr (dscons_seq d1 _ _ Hd) (Hev a1 _ _ _ _ Hr Hd)).
       reflexivity.
     + rewrite (Hrc l B _ _ _ _ Hr Hd), (csubst_ext _ _ c Hd).
-      destruct (decide _ _); [rewrite (Hrc l T _ _ _ _ Hr Hd) |]; reflexivity.
+      destruct (decide _ _); [rewrite (Hrc l T _ _ _ _ Hr Hd); reflexivity |].
+      pose proof (fun e => erel_venv _ _ (face_mgu e) _ Hr (seq_refl _)) as He.
+      assert (Hs : forall e, seq (dcomp (face_mgu e) delta) (dcomp (face_mgu e) delta'))
+        by (intros e; apply dcomp_seq; [apply seq_refl | exact Hd]).
+      rewrite (rbsys_ext (fun e => readback_code _ _ _ _ _) (fun e => readback_code n l T (venv (face_mgu e) rho')
+                                      (dcomp (face_mgu e) delta')));
+        [| intros e; apply Hrc; [apply He | apply Hs]].
+      rewrite (rbsys_ext (fun e => readback _ _ _ _ _) (fun e => readback n (equiv T B) (venv (face_mgu e) rho')
+                                      (dcomp (face_mgu e) delta')
+                                      (eval n f (venv (face_mgu e) rho') (dcomp (face_mgu e) delta'))));
+        [reflexivity |].
+      intros e; apply Hrb; [apply He | apply Hs | apply Hev; [apply He | apply Hs]].
     + reflexivity.
     + reflexivity.
     + apply Hrb; [exact Hr | exact Hd | apply Hev; assumption].

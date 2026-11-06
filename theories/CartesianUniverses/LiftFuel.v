@@ -20,14 +20,14 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.Fuel, CartesianUniverses.LiftOrder,
-    CartesianUniverses.SyntaxLaws, CartesianInterval.Faces,
+    CartesianUniverses.SyntaxLaws, CartesianUniverses.Equivalences, CartesianInterval.Faces,
     CartesianInterval.Decision, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import Arith Lia.
 From Loquat.CartesianInterval Require Import Faces Decision.
-From Loquat.CartesianUniverses Require Import SyntaxLaws.
+From Loquat.CartesianUniverses Require Import SyntaxLaws Equivalences.
 From Loquat.CartesianUniverses Require Export Fuel LiftOrder.
 
 (** * A type and its lift *)
@@ -60,6 +60,22 @@ Proof. intros [-> | ->]; eexists; (split; [reflexivity |]); tlle_ok. Qed.
 Lemma tlle_glue a T f B C : tlle (TGlue a T f B) C ->
   exists T' B', C = TGlue a T' f B' /\ tlle T T' /\ tlle B B'.
 Proof. intros [-> | ->]; do 2 eexists; (split; [reflexivity | split]); tlle_ok. Qed.
+
+(** The type of equivalences lifted is that of the lifted parts. *)
+Lemma ty_lift_equiv T B : ty_lift (equiv T B) = equiv (ty_lift T) (ty_lift B).
+Proof.
+  unfold equiv, contractible, hfiber, ty_dshift; cbn [ty_lift].
+  repeat first [progress cbn [ty_lift] | rewrite <- ty_ren_lift | rewrite <- ty_dsubst_lift]; reflexivity.
+Qed.
+
+(** A Glue type's parts are both kept or both lifted, and so is the type
+    of its equivalences. *)
+Lemma tlle_glue_equiv a T f B T' B' : tlle (TGlue a T f B) (TGlue a T' f B') ->
+  tlle (equiv T B) (equiv T' B').
+Proof.
+  intros [E | E]; injection E as -> ->; [apply tlle_refl |].
+  rewrite <- ty_lift_equiv; apply tlle_lift.
+Qed.
 
 Lemma tlle_el c C : tlle (TEl c) C -> C = TEl c \/ C = TEl (clift c).
 Proof. intros [-> | ->]; [left | right]; reflexivity. Qed.
@@ -508,8 +524,16 @@ Proof.
     + destruct (tlle_glue _ _ _ _ _ HA) as (T1 & B1 & -> & HT & HB); simpl.
       rewrite (csubst_ext _ _ a Hd) in E; destruct (decide _ _);
         [exact (HrtL _ _ _ _ _ _ _ HT Hr Hd E) |].
+      destruct (rbsys_ty _ _) eqn:E0; [| discriminate].
+      destruct (rbsys _ _) eqn:E2; [| discriminate].
       destruct (readback_ty n B _ _) eqn:E1; [| discriminate].
-      rewrite (HrtL _ _ _ _ _ _ _ HB Hr Hd E1); exact E.
+      pose proof (fun e => env_lle_venv (face_mgu e) _ _ Hr) as Hr'.
+      pose proof (fun e => dcomp_seq _ (face_mgu e) _ _ (seq_refl _) Hd) as Hd'.
+      rewrite (HrtL _ _ _ _ _ _ _ HB Hr Hd E1).
+      rewrite (rbsys_ty_mono _ _ _ _ (fun e x => HrtL _ _ _ _ _ _ x HT (Hr' e) (Hd' e)) E0).
+      rewrite (rbsys_mono _ _ _ _ (fun e x => HrbL _ _ _ _ _ _ _ _ x (tlle_glue_equiv _ _ _ _ _ _ HA)
+        (Hr' e) (Hd' e) (Hev _ _ _ _ _ (Hr' e) (Hd' e))) E2).
+      exact E.
     + rewrite (tlle_fix _ _ eq_refl HA); exact E.
     + rewrite (tlle_fix _ _ eq_refl HA); exact E.
     + destruct (tlle_el _ _ HA) as [-> | ->]; simpl.
@@ -554,8 +578,16 @@ Proof.
       exact E.
     + rewrite (csubst_ext _ _ c Hd) in E; destruct (decide _ _);
         [exact (Hrc _ _ _ _ _ _ _ Hr Hd E) |].
+      destruct (rbsys (fun e => readback_code _ _ _ _ _) _) eqn:E0; [| discriminate].
+      destruct (rbsys (fun e => readback _ _ _ _ _) _) eqn:E2; [| discriminate].
       destruct (readback_code n l B rho delta) eqn:E1; [| discriminate].
-      rewrite (Hrc _ _ _ _ _ _ _ Hr Hd E1); exact E.
+      pose proof (fun e => env_lle_venv (face_mgu e) _ _ Hr) as Hr'.
+      pose proof (fun e => dcomp_seq _ (face_mgu e) _ _ (seq_refl _) Hd) as Hd'.
+      rewrite (Hrc _ _ _ _ _ _ _ Hr Hd E1).
+      rewrite (rbsys_mono _ _ _ _ (fun e x => Hrc _ _ _ _ _ _ x (Hr' e) (Hd' e)) E0).
+      rewrite (rbsys_mono _ _ _ _ (fun e x => Hrb _ _ _ _ _ _ _ x (Hr' e) (Hd' e)
+        (Hev _ _ _ _ _ (Hr' e) (Hd' e))) E2).
+      exact E.
     + exact E.
     + exact E.
     + exact (Hrb _ _ _ _ _ _ _ _ Hr Hd (Hev _ _ _ _ _ Hr Hd) E).

@@ -24,7 +24,8 @@
     ([ccof_clift_cglue]).
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision,
+    Dependencies: CartesianUniverses.NbeRbGlue, CartesianUniverses.NbeStatTeq,
+    CartesianInterval.Faces, CartesianInterval.Decision,
     CartesianInterval.Instances, CartesianInterval.InstanceLaws,
     CartesianInterval.StageDecisions, CartesianInterval.FacesCanon,
     CartesianUniverses.NbeSemLiftCodes,
@@ -38,10 +39,10 @@
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
+From Loquat.CartesianInterval Require Import Faces Decision InstanceLaws StageDecisions.
 From Loquat.CartesianInterval Require Instances FacesCanon.
 From Loquat.CartesianUniverses Require Export NbeSemLiftCodes.
-From Loquat.CartesianUniverses Require Import Equivalences NbeSemCodesPath NbeSemGlueTy NbeGlueCodes
+From Loquat.CartesianUniverses Require Import Equivalences NbeRbGlue NbeStatTeq NbeSemCodesPath NbeSemGlueTy NbeGlueCodes
   NbeReflectU NbeElCof NbeCofLevels NbeNeApp NbePerUnfold NbeSubstWk NbeSemClift.
 Import ListNotations.
 
@@ -50,9 +51,15 @@ Import ListNotations.
 Lemma rb_cglue n l c T f B rho delta : readback_code (S n) l (TGlue c T f B) rho delta =
   if decide [] (csubst delta c) then readback_code n l T rho delta
   else
-    match readback_code n l B rho delta with
-    | Some b => Some (cglue (FacesCanon.ccanon (csubst delta c)) (cbool l) abort b)
-    | None => None
+    match rbsys (fun e => readback_code n l T (venv (face_mgu e) rho)
+                           (dcomp (face_mgu e) delta)) (faces (csubst delta c)),
+          rbsys (fun e => readback n (equiv T B) (venv (face_mgu e) rho)
+                           (dcomp (face_mgu e) delta)
+                           (eval n f (venv (face_mgu e) rho) (dcomp (face_mgu e) delta)))
+            (faces (csubst delta c)),
+          readback_code n l B rho delta with
+    | Some t, Some f', Some b => Some (cglue (FacesCanon.ccanon (csubst delta c)) t f' b)
+    | _, _, _ => None
     end.
 Proof. reflexivity. Qed.
 
@@ -67,24 +74,130 @@ Proof.
   apply eval_le; [lia |]; intros k; apply (cereg_mono _ G); lia.
 Qed.
 
-(** Off its cofibration, a code of a Glue type reads back from its
-    base's readback alone, with the cofibration's canonical form and
-    placeholders. *)
-Lemma urb_cglue_off j c t f b rho delta tb : cereg rho ->
-  decide [] (csubst (dcomp dvar delta) c) = false ->
-  urb j (ceval b (cenv_shift dvar rho) (dcomp dvar delta)) tb ->
-  urb j (ceval (cglue c t f b) rho delta) (cglue (FacesCanon.ccanon (csubst (dcomp dvar delta) c)) (cbool j) abort tb).
+(** The system of the readbacks of a code's part at the faces [es], from
+    some fuel on, in environments read with as much fuel or more:
+    NbeRbGlue.v's [crbtys] in codes. *)
+Definition crbcodes (l : nat) (T : ty) (rho : cenv) (delta : stage) (es : list eqn) (S' : tm) : Prop :=
+  exists m0, forall m k, m0 <= m -> m <= k ->
+    rbsys (fun e => readback_code m l T (venv (face_mgu e) (cat rho k))
+                     (dcomp (face_mgu e) delta)) es = Some S'.
+
+(** A term read back at the universe is its decoding's code. *)
+Lemma urb_code_el l t rho sigma delta u : cereg rho ->
+  urb l (ceval t (cenv_shift sigma rho) delta) u ->
+  exists m0, forall m k, m0 <= m -> m <= k ->
+    readback_code m l (TEl t) (venv sigma (cat rho k)) delta = Some u.
 Proof.
-  intros G Ed (n & Hb); exists (S (S (S n))).
+  intros G (m0 & H); exists (S m0); intros [| m] k L1 L2; [lia |]; cbn [readback_code].
+  rewrite (readback_univ_any m l _ _ (fun _ => vbot) dvar).
+  refine (readback_le m0 m (TU l) _ _ _ _ _ (eval m t (venv sigma (cat rho k)) delta) u ltac:(lia)
+            (env_le_refl _) (seq_refl _) _ H).
+  intros s; apply eval_le; [lia | apply env_le_venv_cat; [exact G | lia]].
+Qed.
+
+(** Parts that read back alike at each face give systems that agree. *)
+Lemma crbcodes_agree l t rho delta t' rho' delta' es : cereg rho -> cereg rho' ->
+  (forall e, In e es -> exists u,
+     urb l (ceval t (cenv_shift (face_mgu e) rho) (dcomp (face_mgu e) delta)) u /\
+     urb l (ceval t' (cenv_shift (face_mgu e) rho') (dcomp (face_mgu e) delta')) u) ->
+  exists S', crbcodes l (TEl t) rho delta es S' /\ crbcodes l (TEl t') rho' delta' es S'.
+Proof.
+  intros G G' H; induction es as [| e es IH].
+  { exists abort; split; exists 0; intros; reflexivity. }
+  destruct IH as (S' & (m1 & H1) & (m1' & H1')); [intros e' He'; apply H; right; exact He' |].
+  destruct (H e (or_introl eq_refl)) as (x & U & U').
+  destruct (urb_code_el _ _ _ _ _ _ G U) as (m2 & H2).
+  destruct (urb_code_el _ _ _ _ _ _ G' U') as (m2' & H2').
+  exists (tsplit (eqc e) x (disj es) S'); split;
+    [exists (Nat.max m1 m2) | exists (Nat.max m1' m2')]; intros m k Le Lk; cbn [rbsys].
+  - rewrite (H1 m k ltac:(lia) Lk), (H2 m k ltac:(lia) Lk); reflexivity.
+  - rewrite (H1' m k ltac:(lia) Lk), (H2' m k ltac:(lia) Lk); reflexivity.
+Qed.
+
+(** Off its cofibration, a code of a Glue type reads back from the
+    systems of its part and of its equivalence at the faces of its
+    cofibration, and from its base's readback, with the cofibration's
+    canonical form. *)
+Lemma urb_cglue_off j c t f b rho delta S' s tb : cereg rho ->
+  decide [] (csubst (dcomp dvar delta) c) = false ->
+  crbcodes j (TEl t) (cenv_shift dvar rho) (dcomp dvar delta) (faces (csubst (dcomp dvar delta) c)) S' ->
+  crbeqv (TEl t) (TEl b) f (cenv_shift dvar rho) (dcomp dvar delta) (faces (csubst (dcomp dvar delta) c)) s ->
+  urb j (ceval b (cenv_shift dvar rho) (dcomp dvar delta)) tb ->
+  urb j (ceval (cglue c t f b) rho delta)
+    (cglue (FacesCanon.ccanon (csubst (dcomp dvar delta) c)) S' s tb).
+Proof.
+  intros G Ed (m1 & H1) (m2 & H2) (n & Hb).
+  set (m := Nat.max n (Nat.max m1 m2)); exists (S (S (S m))).
   unfold ceval; rewrite eval_cglue; cbn [readback]; rewrite Ed.
-  unfold vcode; rewrite rb_cglue, Ed; cbn [readback_code].
-  set (r := venv dvar (cat rho (S (S (S n))))).
+  unfold vcode; rewrite rb_cglue, Ed.
+  set (r := venv dvar (cat rho (S (S (S m))))).
+  set (F := faces (csubst (dcomp dvar delta) c)) in *.
+  assert (E1 : rbsys (fun e => readback_code (S m) j (TEl t) (venv (face_mgu e) r)
+                                (dcomp (face_mgu e) (dcomp dvar delta))) F = Some S')
+    by exact (H1 (S m) (S (S (S m))) ltac:(lia) ltac:(lia)).
+  assert (E2 : rbsys (fun e => readback (S m) (equiv (TEl t) (TEl b)) (venv (face_mgu e) r)
+                                (dcomp (face_mgu e) (dcomp dvar delta))
+                                (eval (S m) f (venv (face_mgu e) r) (dcomp (face_mgu e) (dcomp dvar delta)))) F
+               = Some s)
+    by exact (H2 (S m) (S (S (S m))) ltac:(lia) ltac:(lia)).
+  rewrite E1, E2; cbn [readback_code].
   assert (Hr : env_le (venv dvar (cat rho n)) r)
     by (apply env_le_venv; intros i; apply (cereg_mono _ G); lia).
-  rewrite (readback_univ_any n j r (dcomp dvar delta) (fun _ => vbot) dvar).
-  rewrite (readback_le n n (TU j) _ _ _ _ _ (eval n b r (dcomp dvar delta)) _ ltac:(lia)
-             (env_le_refl _) (seq_refl _) (fun s => eval_le n n b _ _ _ s ltac:(lia) Hr) Hb).
+  rewrite (readback_univ_any m j r (dcomp dvar delta) (fun _ => vbot) dvar).
+  rewrite (readback_le n m (TU j) _ _ _ _ _ (eval m b r (dcomp dvar delta)) _ ltac:(lia)
+             (env_le_refl _) (seq_refl _) (fun s => eval_le n m b _ _ _ s ltac:(lia) Hr) Hb).
   reflexivity.
+Qed.
+
+(** Equal Glue closures off their cofibrations read their equivalences
+    back alike at the faces, through [teq_glue]'s derivation at
+    [equiv T B]. *)
+Lemma crbeqv_of_cteq j a T f B rho delta a' T' f' B' rho' delta' : cereg rho -> cereg rho' ->
+  decide [] (csubst delta a) = false -> decide [] (csubst delta' a') = false ->
+  cteq j (TGlue a T f B) rho delta (TGlue a' T' f' B') rho' delta' ->
+  exists s, crbeqv T B f rho delta (faces (csubst delta a)) s /\
+    crbeqv T' B' f' rho' delta' (faces (csubst delta a)) s.
+Proof.
+  intros G G' Ed Ed' (R & D).
+  inversion D as [| | | | | | ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? RE ? ? ? _ _ _ _ _ _ _ _ _ _ DE Hf
+                  | | | | |]; subst; try congruence.
+  apply crbeqv_agree; [exact G | exact G' |]; intros e He.
+  assert (Ee : decide [] (csubst (dcomp (face_mgu e) delta) a) = true)
+    by exact (proj2 (FacesCanon.decide_stage_sat _ _ _) (face_mgu_sat_cof _ _ He)).
+  pose proof (cereg_shift (face_mgu e) _ G) as Ge; pose proof (cereg_shift (face_mgu e) _ G') as Ge'.
+  exact (proj1 (proj2 (proj2 (proj2 (teq_stat_levels j _ _ _ _ _ _ _ (DE _ Ee) Ge Ge'))) _ _ _ _ (DE _ Ee) Ge')
+           _ _ (Hf _ Ee)).
+Qed.
+
+(** Codes of Glue types read back alike: on their cofibrations, as their
+    parts; off them, from their parts at the faces, their equivalences,
+    through the equality of the Glue types, and their bases. *)
+Lemma urb_cglue_of j c c' t t' f f' b b' rho rho' delta : cereg rho -> cereg rho' ->
+  decide [] (csubst (dcomp dvar delta) c) = decide [] (csubst (dcomp dvar delta) c') ->
+  (forall sigma, decide [] (csubst (dcomp sigma (dcomp dvar delta)) c)
+                 = decide [] (csubst (dcomp sigma (dcomp dvar delta)) c')) ->
+  (decide [] (csubst (dcomp dvar delta) c) = true -> exists u,
+     urb j (ceval t rho delta) u /\ urb j (ceval t' rho' delta) u) ->
+  (forall e, In e (faces (csubst (dcomp dvar delta) c)) -> exists u,
+     urb j (ceval t (cenv_shift (face_mgu e) (cenv_shift dvar rho)) (dcomp (face_mgu e) (dcomp dvar delta))) u /\
+     urb j (ceval t' (cenv_shift (face_mgu e) (cenv_shift dvar rho')) (dcomp (face_mgu e) (dcomp dvar delta))) u) ->
+  (exists u, urb j (ceval b (cenv_shift dvar rho) (dcomp dvar delta)) u /\
+     urb j (ceval b' (cenv_shift dvar rho') (dcomp dvar delta)) u) ->
+  cteq j (TGlue c (TEl t) f (TEl b)) (cenv_shift dvar rho) (dcomp dvar delta)
+    (TGlue c' (TEl t') f' (TEl b')) (cenv_shift dvar rho') (dcomp dvar delta) ->
+  exists u, urb j (ceval (cglue c t f b) rho delta) u /\ urb j (ceval (cglue c' t' f' b') rho' delta) u.
+Proof.
+  intros G G' D0 Ds Hon Hf (tb & Tb & Tb') HA.
+  pose proof (cereg_shift dvar _ G) as G1; pose proof (cereg_shift dvar _ G') as G1'.
+  destruct (decide [] (csubst (dcomp dvar delta) c)) eqn:Ed.
+  - destruct (Hon eq_refl) as (ta & Ta & Ta'); exists ta; split; apply urb_cglue_on; try assumption.
+    exact (eq_sym D0).
+  - destruct (crbcodes_agree j t _ _ t' _ _ _ G1 G1' Hf) as (S' & HS & HS').
+    destruct (crbeqv_of_cteq j c (TEl t) f (TEl b) _ _ c' (TEl t') f' (TEl b') _ _ G1 G1' Ed (eq_sym D0) HA) as (s & Hq & Hq').
+    exists (cglue (FacesCanon.ccanon (csubst (dcomp dvar delta) c)) S' s tb); split;
+      [apply urb_cglue_off; assumption |].
+    rewrite (FacesCanon.ccanon_agree _ _ _ _ Ds); rewrite (FacesCanon.faces_agree _ _ _ _ Ds) in HS', Hq'.
+    apply urb_cglue_off; [exact G' | exact (eq_sym D0) | exact HS' | exact Hq' | exact Tb'].
 Qed.
 
 (** Codes of Glue types whose cofibrations entail each other, whose
@@ -93,32 +206,37 @@ Qed.
 Lemma urb_cglue phi Gamma l c c' t t' f f' b b' :
   entails (c :: phi) c' -> entails (c' :: phi) c ->
   csem_tm_eq (c :: phi) Gamma t t' (TU l) -> csem_tm_eq phi Gamma b b' (TU l) ->
+  csem_ty_lvl phi Gamma l (TGlue c (TEl t) f (TEl b)) (TGlue c' (TEl t') f' (TEl b')) ->
   forall delta tau rho tau' rho', Instances.sat delta phi -> cereg rho -> cereg rho' ->
     csub_per Gamma delta tau rho tau' rho' -> exists u,
     urb l (ceval (tm_subst tau (cglue c t f b)) rho delta) u /\
     urb l (ceval (tm_subst tau' (cglue c' t' f' b')) rho' delta) u.
 Proof.
-  intros Hc Hc' (_ & Ht) ((HG & _) & Hb) delta tau rho tau' rho' Hs G G' E.
+  intros Hc Hc' (_ & Ht) ((HG & _) & Hb) HA delta tau rho tau' rho' Hs G G' E.
   pose proof (Instances.sat_comp _ dvar _ Hs) as Hs1.
   pose proof (cereg_shift dvar _ G) as G1; pose proof (cereg_shift dvar _ G') as G1'.
   pose proof (csem_shift _ _ _ _ _ _ _ dvar HG Hs G G' E) as E1.
   pose proof (Hb _ _ _ _ _ Hs1 G1 G1' E1) as U; apply cper_univ_iff in U.
   destruct U as ((C & C' & _) & U & _); destruct (urb_rel_id _ _ _ C C' U) as (tb & Tb & Tb').
   pose proof (decide_entails_iff phi c c' _ Hs1 Hc Hc') as D0.
-  cbn [tm_subst]; destruct (decide [] (csubst (dcomp dvar delta) c)) eqn:Ed.
-  - assert (Ed0 : decide [] (csubst delta c) = true)
+  cbn [tm_subst]; apply urb_cglue_of; [exact G | exact G' | exact D0 | | | | exists tb; exact (conj Tb Tb') | ].
+  - intros sigma; exact (decide_entails_iff phi c c' _ (Instances.sat_comp _ sigma _ Hs1) Hc Hc').
+  - intros Ed.
+    assert (Ed0 : decide [] (csubst delta c) = true)
       by (rewrite <- Ed; f_equal; apply csubst_seq, seq_sym, dcomp_id_l).
     pose proof (Ht _ _ _ _ _ (Instances.sat_cons _ _ _ Hs (decide_sound _ _ Ed0)) G G' E) as V.
     apply cper_univ_iff in V; destruct V as ((D & D' & _) & V & _).
-    destruct (urb_rel_id _ _ _ D D' V) as (ta & Ta & Ta').
-    exists ta; split; apply urb_cglue_on; try assumption.
-    exact (eq_trans (eq_sym D0) Ed).
-  - exists (cglue (FacesCanon.ccanon (csubst (dcomp dvar delta) c)) (cbool l) abort tb); split;
-      [apply urb_cglue_off; assumption |].
-    assert (Ds : forall sigma, decide [] (csubst (dcomp sigma (dcomp dvar delta)) c)
-                               = decide [] (csubst (dcomp sigma (dcomp dvar delta)) c'))
-      by (intros sigma; exact (decide_entails_iff phi c c' _ (Instances.sat_comp _ sigma _ Hs1) Hc Hc')).
-    rewrite (FacesCanon.ccanon_agree _ _ _ _ Ds); apply urb_cglue_off; [exact G' | exact (eq_trans (eq_sym D0) Ed) | exact Tb'].
+    exact (urb_rel_id _ _ _ D D' V).
+  - intros e He.
+    assert (Ee : decide [] (csubst (dcomp (face_mgu e) (dcomp dvar delta)) c) = true)
+      by exact (proj2 (FacesCanon.decide_stage_sat _ _ _) (face_mgu_sat_cof _ _ He)).
+    pose proof (Instances.sat_comp _ (face_mgu e) _ Hs1) as Hs2.
+    pose proof (Ht _ _ _ _ _ (Instances.sat_cons _ _ _ Hs2 (decide_sound _ _ Ee))
+                  (cereg_shift (face_mgu e) _ G1) (cereg_shift (face_mgu e) _ G1')
+                  (csem_shift _ _ _ _ _ _ _ (face_mgu e) HG Hs1 G1 G1' E1)) as V.
+    apply cper_univ_iff in V; destruct V as ((D & D' & _) & V & _).
+    exact (urb_rel_id _ _ _ D D' V).
+  - exact (HA _ _ _ _ _ Hs1 G1 G1' E1).
 Qed.
 
 (** * The rules *)
@@ -134,7 +252,7 @@ Proof.
   pose proof (csem_ty_lvl_glue _ _ _ _ _ _ _ _ _ _ _ _ Hc Hc' HG (csem_el_lvl _ _ _ _ _ Ht) Hf
                 (csem_el_lvl _ _ _ _ _ Hb)) as HA.
   rewrite Nat.max_id in HA.
-  pose proof (csem_urb_rel _ _ _ _ _ HG (urb_cglue phi Gamma l c c' t t' f f' b b' Hc Hc' Ht Hb)) as HU.
+  pose proof (csem_urb_rel _ _ _ _ _ HG (urb_cglue phi Gamma l c c' t t' f f' b b' Hc Hc' Ht Hb HA)) as HU.
   split; [apply csem_univ, HG |].
   intros delta tau rho tau' rho' Hs G G' E; cbn [ty_subst tm_subst].
   apply (proj2 (cper_univ_iff _ _ _ _ _)).

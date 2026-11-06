@@ -53,7 +53,10 @@ fragment, which has no Kan composition and no Glue types.
   restating C2's (d6), meets the same `if` motives. C2 has since
   lifted plainness by (a′), and so has C3 (on 2026-11-01;
   `git log -- docs/plans/c3-plainness.md` finds that plan), so (n4)
-  is stated for all terms, and C4's readback and model take (a′) as C2's parts (l1) to
-  (l4b) do, codes of Glue types under `TEl` included; it is re-split
-  when planned, now that (n3d8g7c4a2a) reads a Glue code on its
-  cofibration as its part's.
+  is stated for all terms. C4's readback takes (a′) since (n4a2), codes
+  of Glue types included, its model having no need of C3's (l1), since
+  `teq_glue` already holds a derivation at `equiv T B`; so (n4b)'s
+  normal Glue types keep their parts as C3's `nt_glue` does (a chain at
+  the faces of the cofibration and a system at `equiv T B`), normal Glue
+  codes keep them as systems, and (n4c) to (n4f) follow C3's (l3) to
+  (l4c).

@@ -28,11 +28,12 @@
       (Domain.v's [pushlift]), so that the readback of a lift is the
       lift of the code's readback (Domain.v's [nflift]), also where a
       neutral code is a code former. A
-      code of a Glue type is read as C2 reads Glue types: where its
+      code of a Glue type is read as C3 reads Glue types: where its
       cofibration holds, as its part's code, as [E_cglue_face] says;
-      off it, with its cofibration written by its faces and with
-      placeholders, [abort] for its equivalence and [cbool l] for its
-      part.
+      off it, with its cofibration written by its faces, and its part
+      and its equivalence as systems at those faces (variant (a′),
+      docs/plans/c4-norm.md, part (n4a2)). A system of codes, unlike
+      [rbsys_ty]'s chain of types, is a term of C4's syntax.
     - A composition at [TU l] evaluates the right side of [E_com_U],
       [com_u], as at Π. A composition at [TEl c] reads the code line
       [c] under the binder of the direction: at a code, it is the
@@ -75,6 +76,24 @@ Fixpoint rbsys (rb : eqn -> option tm) (es : list eqn) : option tm :=
 
 Lemma rbsys_ext (rb rb' : eqn -> option tm) es :
   (forall e, rb e = rb' e) -> rbsys rb es = rbsys rb' es.
+Proof. intros H; induction es as [| e es IH]; simpl; [reflexivity | rewrite H, IH; reflexivity]. Qed.
+
+(** The chain of the types [rb e] at the faces [es], C3's: a Glue type
+    over [bool] along each face, with [rb e] for its [T]; [None] when
+    one of them is. It stands for a system of types, which C4's syntax
+    lacks, in a Glue type read back off its cofibration. *)
+Fixpoint rbsys_ty (rb : eqn -> option ty) (es : list eqn) : option ty :=
+  match es with
+  | [] => Some TBool
+  | e :: es =>
+      match rb e, rbsys_ty rb es with
+      | Some T, Some S' => Some (TGlue (eqc e) T abort S')
+      | _, _ => None
+      end
+  end.
+
+Lemma rbsys_ty_ext (rb rb' : eqn -> option ty) es :
+  (forall e, rb e = rb' e) -> rbsys_ty rb es = rbsys_ty rb' es.
 Proof. intros H; induction es as [| e es IH]; simpl; [reflexivity | rewrite H, IH; reflexivity]. Qed.
 
 (** * Evaluation *)
@@ -508,12 +527,18 @@ with readback_ty (n : nat) (A : ty) (rho : nat -> val) (delta : stage) {struct n
           | Some A', Some t0, Some t1 => Some (TPath A' t0 t1)
           | _, _, _ => None
           end
-      | TGlue a T _ B =>
+      | TGlue a T f B =>
           if decide [] (csubst delta a) then readback_ty n T rho delta
           else
-            match readback_ty n B rho delta with
-            | Some B' => Some (TGlue (ccanon (csubst delta a)) TBool abort B')
-            | None => None
+            let F := faces (csubst delta a) in
+            match rbsys_ty (fun e => readback_ty n T (venv (face_mgu e) rho)
+                                      (dcomp (face_mgu e) delta)) F,
+                  rbsys (fun e => readback n (equiv T B) (venv (face_mgu e) rho)
+                                   (dcomp (face_mgu e) delta)
+                                   (eval n f (venv (face_mgu e) rho) (dcomp (face_mgu e) delta))) F,
+                  readback_ty n B rho delta with
+            | Some T', Some f', Some B' => Some (TGlue (ccanon (csubst delta a)) T' f' B')
+            | _, _, _ => None
             end
       | TU l => Some (TU l)
       | TEl c =>
@@ -528,9 +553,9 @@ with readback_ty (n : nat) (A : ty) (rho : nat -> val) (delta : stage) {struct n
 
 (** The code at the level [l] whose decoding is [A] under [ρ] and [δ]:
     each type former's code, with the codes of its parts; a Glue
-    type's, as C2 reads Glue types back, as its part's code where its
+    type's, as C3 reads Glue types back, as its part's code where its
     cofibration holds, and off it with its cofibration written by its
-    faces and placeholders for its part and its equivalence; and at
+    faces, and its part and its equivalence as systems at them; and at
     [TEl c], [c]'s value read back in the universe. *)
 with readback_code (n : nat) (l : nat) (A : ty) (rho : nat -> val) (delta : stage)
   {struct n} : option tm :=
@@ -568,12 +593,18 @@ with readback_code (n : nat) (l : nat) (A : ty) (rho : nat -> val) (delta : stag
           | Some a, Some t0, Some t1 => Some (cpath a t0 t1)
           | _, _, _ => None
           end
-      | TGlue c T _ B =>
+      | TGlue c T f B =>
           if decide [] (csubst delta c) then readback_code n l T rho delta
           else
-            match readback_code n l B rho delta with
-            | Some b => Some (cglue (ccanon (csubst delta c)) (cbool l) abort b)
-            | None => None
+            let F := faces (csubst delta c) in
+            match rbsys (fun e => readback_code n l T (venv (face_mgu e) rho)
+                                   (dcomp (face_mgu e) delta)) F,
+                  rbsys (fun e => readback n (equiv T B) (venv (face_mgu e) rho)
+                                   (dcomp (face_mgu e) delta)
+                                   (eval n f (venv (face_mgu e) rho) (dcomp (face_mgu e) delta))) F,
+                  readback_code n l B rho delta with
+            | Some t, Some f', Some b => Some (cglue (ccanon (csubst delta c)) t f' b)
+            | _, _, _ => None
             end
       | TEl c => readback n (TU l) rho delta (eval n c rho delta)
       end

@@ -49,6 +49,15 @@ Proof.
   rewrite (H _ _ E1), (IH _ eq_refl); exact E.
 Qed.
 
+Lemma rbsys_ty_mono (rb rb' : eqn -> option ty) es S' :
+  (forall e x, rb e = Some x -> rb' e = Some x) -> rbsys_ty rb es = Some S' ->
+  rbsys_ty rb' es = Some S'.
+Proof.
+  intros H; revert S'; induction es as [| e es IH]; intros S' E; simpl in E |- *; [exact E |].
+  destruct (rb e) eqn:E1; [| discriminate]; destruct (rbsys_ty rb es) eqn:E2; [| discriminate].
+  rewrite (H _ _ E1), (IH _ eq_refl); exact E.
+Qed.
+
 (** Closes an [rle] goal between equal readings. *)
 Ltac rle_ok := first [reflexivity | apply rle_refl | exact I].
 
@@ -422,8 +431,16 @@ Proof.
       exact E.
     + rewrite (csubst_ext _ _ a Hd) in E; destruct (decide _ _);
         [exact (Hrt _ _ _ _ _ _ Hr Hd E) |].
+      destruct (rbsys_ty _ _) eqn:E0; [| discriminate].
+      destruct (rbsys _ _) eqn:E2; [| discriminate].
       destruct (readback_ty n B _ _) eqn:E1; [| discriminate].
-      rewrite (Hrt _ _ _ _ _ _ Hr Hd E1); exact E.
+      pose proof (fun e => env_le_venv (face_mgu e) _ _ Hr) as Hr'.
+      pose proof (fun e => dcomp_seq _ (face_mgu e) _ _ (seq_refl _) Hd) as Hd'.
+      rewrite (Hrt _ _ _ _ _ _ Hr Hd E1).
+      rewrite (rbsys_ty_mono _ _ _ _ (fun e x => Hrt _ _ _ _ _ x (Hr' e) (Hd' e)) E0).
+      rewrite (rbsys_mono _ _ _ _ (fun e x => Hrb _ _ _ _ _ _ _ x (Hr' e) (Hd' e)
+        (Hev _ _ _ _ _ (Hr' e) (Hd' e))) E2).
+      exact E.
     + exact E.
     + exact E.
     + pose proof (Hev c rho rho' delta delta' Hr Hd dvar) as Hc.
@@ -460,8 +477,16 @@ Proof.
       exact E.
     + rewrite (csubst_ext _ _ c Hd) in E; destruct (decide _ _);
         [exact (Hrc _ _ _ _ _ _ _ Hr Hd E) |].
+      destruct (rbsys (fun e => readback_code _ _ _ _ _) _) eqn:E0; [| discriminate].
+      destruct (rbsys (fun e => readback _ _ _ _ _) _) eqn:E2; [| discriminate].
       destruct (readback_code n l B rho delta) eqn:E1; [| discriminate].
-      rewrite (Hrc _ _ _ _ _ _ _ Hr Hd E1); exact E.
+      pose proof (fun e => env_le_venv (face_mgu e) _ _ Hr) as Hr'.
+      pose proof (fun e => dcomp_seq _ (face_mgu e) _ _ (seq_refl _) Hd) as Hd'.
+      rewrite (Hrc _ _ _ _ _ _ _ Hr Hd E1).
+      rewrite (rbsys_mono _ _ _ _ (fun e x => Hrc _ _ _ _ _ _ x (Hr' e) (Hd' e)) E0).
+      rewrite (rbsys_mono _ _ _ _ (fun e x => Hrb _ _ _ _ _ _ _ x (Hr' e) (Hd' e)
+        (Hev _ _ _ _ _ (Hr' e) (Hd' e))) E2).
+      exact E.
     + exact E.
     + exact E.
     + exact (Hrb _ _ _ _ _ _ _ _ Hr Hd (Hev _ _ _ _ _ Hr Hd) E).

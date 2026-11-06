@@ -67,10 +67,17 @@ Example norm_unglue_face :
   norm 5 [] TBool (unglue (ceq d0 d0) (pair (lam (var 0)) abort) tfalse) = Some tfalse.
 Proof. reflexivity. Qed.
 
-(** A Glue type is read back with placeholders for its parts, and as its
-    [T] where its cofibration holds. *)
-Example normty_glue e :
-  normty 5 [] (glue_x0 e) = Some (TGlue (ccanon (ceq (dvar 0) d0)) TBool abort TBool).
+(** A Glue type is read back with its [T] and its equivalence at each
+    face of its cofibration, and as its [T] where its cofibration
+    holds. Here the equivalence is [abort], read at [equiv bool bool]
+    by its η-expansion. *)
+Example normty_glue :
+  normty 30 [] (glue_x0 abort)
+  = Some (TGlue (ccanon (ceq (dvar 0) d0)) (TGlue (ceq (dvar 0) d0) TBool abort TBool)
+            (tsplit (ceq (dvar 0) d0)
+               (pair (lam abort) (lam (pair (pair abort (plam abort)) (lam (plam (pair abort (plam abort)))))))
+               (ceq d0 d1) abort)
+            TBool).
 Proof. reflexivity. Qed.
 
 Example normty_glue_face e :
@@ -162,8 +169,12 @@ Proof. reflexivity. Qed.
 
 (** A code of a Glue type, off its cofibration and where it holds. *)
 Example norm_cglue :
-  norm 8 [] (TU 0) (cglue (ceq (dvar 0) d0) (cs1 0) abort (cbool 0))
-  = Some (cglue (ccanon (ceq (dvar 0) d0)) (cbool 0) abort (cbool 0)).
+  norm 30 [] (TU 0) (cglue (ceq (dvar 0) d0) (cs1 0) abort (cbool 0))
+  = Some (cglue (ccanon (ceq (dvar 0) d0)) (tsplit (ceq (dvar 0) d0) (cs1 0) (ceq d0 d1) abort)
+            (tsplit (ceq (dvar 0) d0)
+               (pair (lam abort) (lam (pair (pair abort (plam abort)) (lam (plam (pair abort (plam abort)))))))
+               (ceq d0 d1) abort)
+            (cbool 0)).
 Proof. reflexivity. Qed.
 
 Example norm_cglue_face :

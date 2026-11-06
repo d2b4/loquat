@@ -4,7 +4,8 @@
     reads back as its [T], with one fuel more; off it, an element reads
     back as [glue] of the system of its readbacks at [T] at the faces of
     the cofibration and of its [unglue]'s readback at the base, and the
-    type as [TGlue] of its base's readback.
+    type as [TGlue] of the chain of its [T] and the system of its
+    equivalence at those faces, and of its base's readback.
 
     Source: Written here, following C3's NbeGlueGlue.v (CartesianCircle),
     whose [crbsys], [crbsys_agree], [crb_glue_off], [crb_glue] and
@@ -17,21 +18,22 @@
       interchanged by the derivation's premise; at [teq_glue_l] and
       [teq_glue_r], from readback at [T] on the side whose cofibration
       holds.
-    - Type readback, which C3 does not state at one type, reads a Glue
-      type off its cofibration as [TGlue] with placeholders for [T] and
-      the equivalence (Evaluation.v's [readback_ty]), from its base's
-      readback.
+    - Type readback, which C3's NbeReifyTyCases.v states at one type
+      ([crbtys], [crbeqv], [crbty_glue_off]), takes the equivalences'
+      readback at some fuel ([crb]), which C3 asks from some fuel on
+      ([crbe]); evaluation's monotonicity gives every larger fuel
+      ([crb_venv]).
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeReflectBool, CartesianUniverses.NbeS1Agree,
-    CartesianUniverses.Fuel, CartesianInterval.FacesCanon, CartesianInterval.Decision,
+    CartesianUniverses.Fuel, CartesianUniverses.Equivalences, CartesianInterval.FacesCanon, CartesianInterval.Decision,
     Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import FacesCanon Decision.
-From Loquat.CartesianUniverses Require Import Fuel NbeS1Agree.
+From Loquat.CartesianUniverses Require Import Fuel NbeS1Agree Equivalences.
 From Loquat.CartesianUniverses Require Export NbeReflectBool.
 Import ListNotations.
 
@@ -115,6 +117,93 @@ Proof.
   intros sigma; apply eval_le; [lia | exact Hr].
 Qed.
 
+(** * The chain and the system of a Glue type at the faces *)
+
+(** The chain of the readbacks of [T] at the faces [es], and the
+    system of the readbacks of [f] at [equiv T B] there, from some fuel
+    on, in environments read with as much fuel or more. *)
+Definition crbtys (T : ty) (rho : cenv) (delta : stage) (es : list eqn) (S' : ty) : Prop :=
+  exists m0, forall m k, m0 <= m -> m <= k ->
+    rbsys_ty (fun e => readback_ty m T (venv (face_mgu e) (cat rho k)) (dcomp (face_mgu e) delta)) es
+    = Some S'.
+
+Definition crbeqv (T B : ty) (f : tm) (rho : cenv) (delta : stage) (es : list eqn) (s : tm) : Prop :=
+  exists m0, forall m k, m0 <= m -> m <= k ->
+    rbsys (fun e => readback m (equiv T B) (venv (face_mgu e) (cat rho k)) (dcomp (face_mgu e) delta)
+                      (eval m f (venv (face_mgu e) (cat rho k)) (dcomp (face_mgu e) delta))) es
+    = Some s.
+
+Lemma env_le_venv_cat rho sigma k k' : cereg rho -> k <= k' ->
+  env_le (venv sigma (cat rho k)) (venv sigma (cat rho k')).
+Proof. intros G Le n; apply vle_shift, (cereg_mono _ G), Le. Qed.
+
+(** Readbacks that agree at each face give chains and systems that
+    agree. *)
+Lemma crbtys_agree T rho delta T' rho' delta' es : cereg rho -> cereg rho' ->
+  (forall e, In e es -> exists X,
+     crbty T (cenv_shift (face_mgu e) rho) (dcomp (face_mgu e) delta) X /\
+     crbty T' (cenv_shift (face_mgu e) rho') (dcomp (face_mgu e) delta') X) ->
+  exists S', crbtys T rho delta es S' /\ crbtys T' rho' delta' es S'.
+Proof.
+  intros G G' H; induction es as [| e es IH].
+  { exists TBool; split; exists 0; intros; reflexivity. }
+  destruct IH as (S' & (m1 & H1) & (m1' & H1')); [intros e' He'; apply H; right; exact He' |].
+  destruct (H e (or_introl eq_refl)) as (X & (m2 & H2) & (m2' & H2')).
+  exists (TGlue (eqc e) X abort S'); split;
+    [exists (Nat.max m1 m2) | exists (Nat.max m1' m2')]; intros m k Le Lk; cbn [rbsys_ty].
+  - rewrite (H1 m k ltac:(lia) Lk).
+    rewrite (readback_ty_le m2 m _ _ _ _ _ _ ltac:(lia) (env_le_venv_cat _ _ m2 k G ltac:(lia))
+               (seq_refl _) H2); reflexivity.
+  - rewrite (H1' m k ltac:(lia) Lk).
+    rewrite (readback_ty_le m2' m _ _ _ _ _ _ ltac:(lia) (env_le_venv_cat _ _ m2' k G' ltac:(lia))
+               (seq_refl _) H2'); reflexivity.
+Qed.
+
+(** A term's readback at some fuel is its readback at every larger one,
+    in environments read with as much fuel or more. *)
+Lemma crb_venv A g rho sigma delta t m0 m k : cereg rho -> m0 <= m -> m <= k ->
+  readback m0 A (venv sigma (cat rho m0)) delta (eval m0 g (venv sigma (cat rho m0)) delta) = Some t ->
+  readback m A (venv sigma (cat rho k)) delta (eval m g (venv sigma (cat rho k)) delta) = Some t.
+Proof.
+  intros G Lm Lk H.
+  refine (readback_le m0 m A _ _ delta delta _ _ t Lm
+            (env_le_venv_cat _ _ m0 k G ltac:(lia)) (seq_refl _) _ H).
+  intros s'; apply eval_le; [exact Lm | apply env_le_venv_cat; [exact G | lia]].
+Qed.
+
+Lemma crbeqv_agree T B f rho delta T' B' f' rho' delta' es : cereg rho -> cereg rho' ->
+  (forall e, In e es -> exists t,
+     crb (equiv T B) (cenv_shift (face_mgu e) rho) (dcomp (face_mgu e) delta)
+       (ceval f (cenv_shift (face_mgu e) rho) (dcomp (face_mgu e) delta)) t /\
+     crb (equiv T' B') (cenv_shift (face_mgu e) rho') (dcomp (face_mgu e) delta')
+       (ceval f' (cenv_shift (face_mgu e) rho') (dcomp (face_mgu e) delta')) t) ->
+  exists s, crbeqv T B f rho delta es s /\ crbeqv T' B' f' rho' delta' es s.
+Proof.
+  intros G G' H; induction es as [| e es IH].
+  { exists abort; split; exists 0; intros; reflexivity. }
+  destruct IH as (s & (m1 & H1) & (m1' & H1')); [intros e' He'; apply H; right; exact He' |].
+  destruct (H e (or_introl eq_refl)) as (t & (m2 & H2) & (m2' & H2')).
+  exists (tsplit (eqc e) t (disj es) s); split;
+    [exists (Nat.max m1 m2) | exists (Nat.max m1' m2')]; intros m k Le Lk; cbn [rbsys].
+  - rewrite (H1 m k ltac:(lia) Lk).
+    rewrite (crb_venv _ _ _ _ _ _ m2 m k G ltac:(lia) Lk H2); reflexivity.
+  - rewrite (H1' m k ltac:(lia) Lk).
+    rewrite (crb_venv _ _ _ _ _ _ m2' m k G' ltac:(lia) Lk H2'); reflexivity.
+Qed.
+
+Lemma crbty_glue_off a T f B rho delta S' s X : cereg rho -> decide [] (csubst delta a) = false ->
+  crbtys T rho delta (faces (csubst delta a)) S' ->
+  crbeqv T B f rho delta (faces (csubst delta a)) s -> crbty B rho delta X ->
+  crbty (TGlue a T f B) rho delta (TGlue (ccanon (csubst delta a)) S' s X).
+Proof.
+  intros Gr E (m1 & H1) (m2 & H2) (k & H); exists (S (Nat.max k (Nat.max m1 m2))); cbn [readback_ty]; rewrite E.
+  set (m := Nat.max k (Nat.max m1 m2)).
+  rewrite (H1 m (S m) ltac:(lia) ltac:(lia)), (H2 m (S m) ltac:(lia) ltac:(lia)).
+  assert (Hr : env_le (cat rho k) (cat rho (S m))) by (intros i; apply (cereg_mono _ Gr); lia).
+  rewrite (readback_ty_le k m _ _ _ _ _ _ ltac:(lia) Hr (seq_refl _) H).
+  reflexivity.
+Qed.
+
 (** * Readback, definedness and type readback at a Glue type *)
 
 (** At [teq_glue]: both cofibrations fail, hold at the same later
@@ -175,15 +264,27 @@ Lemma crbty_glue a T f B rho delta a' T' f' B' rho' delta' : cereg rho -> cereg 
   (forall sigma, decide [] (csubst (dcomp sigma delta) a)
                  = decide [] (csubst (dcomp sigma delta') a')) ->
   crbty_at B rho delta B' rho' delta' ->
+  (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
+     crbty_at T (cenv_shift sigma rho) (dcomp sigma delta)
+       T' (cenv_shift sigma rho') (dcomp sigma delta')) ->
+  (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true -> exists t,
+     crb (equiv T B) (cenv_shift sigma rho) (dcomp sigma delta)
+       (ceval f (cenv_shift sigma rho) (dcomp sigma delta)) t /\
+     crb (equiv T' B') (cenv_shift sigma rho') (dcomp sigma delta')
+       (ceval f' (cenv_shift sigma rho') (dcomp sigma delta')) t) ->
   crbty_at (TGlue a T f B) rho delta (TGlue a' T' f' B') rho' delta'.
 Proof.
-  intros Gr Gr' E E' Ed (X & (m & Hm) & (m' & Hm')).
-  exists (TGlue (ccanon (csubst delta a)) TBool abort X); split;
-    [exists (S m) | exists (S m'); rewrite (ccanon_agree _ _ _ _ Ed)]; simpl.
-  - rewrite E, (readback_ty_le m m _ _ (cat rho (S m)) _ _ _ (le_n m)
-      (fun k => cereg_mono _ Gr k _ _ (le_S _ _ (le_n m))) (seq_refl _) Hm); reflexivity.
-  - rewrite E', (readback_ty_le m' m' _ _ (cat rho' (S m')) _ _ _ (le_n m')
-      (fun k => cereg_mono _ Gr' k _ _ (le_S _ _ (le_n m'))) (seq_refl _) Hm'); reflexivity.
+  intros Gr Gr' E E' Ed (X & HX & HX') HT HE.
+  assert (Hf : forall e, In e (faces (csubst delta a)) ->
+                 decide [] (csubst (dcomp (face_mgu e) delta) a) = true)
+    by (intros e He; exact (proj2 (decide_stage_sat _ _ _) (face_mgu_sat_cof _ _ He))).
+  destruct (crbtys_agree T rho delta T' rho' delta' (faces (csubst delta a)) Gr Gr'
+              (fun e He => HT _ (Hf e He))) as (S' & Hs & Hs').
+  destruct (crbeqv_agree T B f rho delta T' B' f' rho' delta' (faces (csubst delta a)) Gr Gr'
+              (fun e He => HE _ (Hf e He))) as (s & Hq & Hq').
+  exists (TGlue (ccanon (csubst delta a)) S' s X); split;
+    [| rewrite (ccanon_agree _ _ _ _ Ed); rewrite (faces_agree _ _ _ _ Ed) in Hs', Hq'];
+    apply crbty_glue_off; assumption.
 Qed.
 
 (** At [teq_glue_l] and [teq_glue_r]: the laws at [T], on the side whose
@@ -220,8 +321,9 @@ Qed.
 
 (** * Examples *)
 
-(** A Glue type whose cofibration fails, at the base [bool], reads back
-    with two units of fuel as [TGlue] of [bool], with its placeholders. *)
+(** A Glue type whose cofibration fails at every stage has no faces, so
+    it reads back with two units of fuel as [TGlue] of [bool], with the
+    empty chain and the empty system. *)
 Example readback_ty_glue_bool rho delta :
   readback_ty 2 (TGlue cbot TBool abort TBool) rho delta
   = Some (TGlue (ccanon cbot) TBool abort TBool).

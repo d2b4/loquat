@@ -15,14 +15,15 @@
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.NbeLiftReadings, CartesianUniverses.NbeCofLevels,
     CartesianUniverses.NbePerLeft, CartesianUniverses.NbeCtx,
-    CartesianUniverses.NbeShiftCodes, CartesianUniverses.Equivalences, Stdlib.
+    CartesianUniverses.NbeShiftCodes, CartesianUniverses.Equivalences,
+    CartesianUniverses.LiftFuel, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia Bool.
 From Loquat.CartesianUniverses Require Export NbeLiftReadings NbeCofLevels NbePerLeft NbeCtx
   NbeShiftCodes.
-From Loquat.CartesianUniverses Require Import Equivalences.
+From Loquat.CartesianUniverses Require Import Equivalences LiftFuel.
 Import ListNotations.
 
 (** * Moving a derivation *)
@@ -41,8 +42,7 @@ Qed.
 (** The type of equivalences lifted is that of the lifted parts. *)
 Lemma liftb_equiv b T B : liftb b (equiv T B) = equiv (liftb b T) (liftb b B).
 Proof.
-  destruct b; [| reflexivity]; unfold liftb, equiv, contractible, hfiber, ty_dshift; cbn [ty_lift].
-  repeat first [progress cbn [ty_lift] | rewrite <- ty_ren_lift | rewrite <- ty_dsubst_lift]; reflexivity.
+  destruct b; [apply ty_lift_equiv | reflexivity].
 Qed.
 
 (** * The lift of a decoding *)

@@ -24,7 +24,7 @@
     p. 450), so its congruence is that of Glue types.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianInterval.Decision, CartesianInterval.InstanceLaws,
+    Dependencies: CartesianUniverses.NbePerShift, CartesianInterval.Faces, CartesianInterval.Decision, CartesianInterval.InstanceLaws,
     CartesianInterval.StageDecisions, CartesianInterval.FacesCanon,
     CartesianUniverses.ComU, CartesianUniverses.NbeKanUHyps, CartesianUniverses.NbeKanU,
     CartesianUniverses.NbeGlueStages, CartesianUniverses.NbeGlueCodes,
@@ -35,9 +35,9 @@
     License: MIT. *)
 
 From Stdlib Require Import List Arith.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
+From Loquat.CartesianInterval Require Import Faces Decision InstanceLaws StageDecisions.
 From Loquat.CartesianInterval Require FacesCanon.
-From Loquat.CartesianUniverses Require Import ComU NbeKanU NbeGlueStages NbeGlueCodes NbeSemCodesGlue
+From Loquat.CartesianUniverses Require Import NbePerShift ComU NbeKanU NbeGlueStages NbeGlueCodes NbeSemCodesGlue
   NbeSemDsubst NbeDecode NbePerLaws NbeSemCodesPi.
 From Loquat.CartesianUniverses Require Export NbeKanUHyps.
 Import ListNotations.
@@ -207,25 +207,35 @@ Proof.
 Qed.
 
 (** The codes read back alike: as their parts on the cofibration, and
-    from their bases off it. *)
-Lemma cuhyps_urb : exists u,
+    off it from their parts at its faces, their equivalences and their
+    bases. *)
+Lemma cuhyps_urb :
+  cteq j (TGlue C (TEl P) F (TEl b)) (cenv_shift dvar rho) (dcomp dvar delta)
+    (TGlue C' (TEl P') F' (TEl b')) (cenv_shift dvar rho') (dcomp dvar delta) ->
+  exists u,
   urb j (ceval (com_u r r' a t b) rho delta) u /\ urb j (ceval (com_u r1 r1' a' t' b') rho' delta) u.
 Proof.
-  pose proof (cuhyps_decide _ _ _ _ _ _ _ _ _ _ _ _ _ _ H dvar) as D0.
-  unfold com_u; destruct (decide [] (csubst (dcomp dvar delta) C)) eqn:Ed.
-  - pose proof (cuhyps_part _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H
+  intros HA; unfold com_u.
+  apply urb_cglue_of; [exact G | exact G' | exact (cuhyps_decide _ _ _ _ _ _ _ _ _ _ _ _ _ _ H dvar)
+                      | exact (cuhyps_decide _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Hs dvar)) | | | | exact HA].
+  - intros Ed.
+    pose proof (cuhyps_part _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H
                   (proj1 (sat_dvar_iff _ _) (proj1 (decide_csubst _ _) Ed))) as U.
     apply cper_univ_iff in U; destruct U as (_ & U & _).
-    destruct (urb_rel_id _ _ _ (creg_eval _ _ _ G) (creg_eval _ _ _ G') U) as (u & Tu & Tu').
-    exists u; split; apply urb_cglue_on; try assumption.
-    exact (eq_sym D0).
+    exact (urb_rel_id _ _ _ (creg_eval _ _ _ G) (creg_eval _ _ _ G') U).
+  - intros e He.
+    assert (Ee : decide [] (csubst (dcomp (face_mgu e) (dcomp dvar delta)) C) = true)
+      by exact (proj2 (FacesCanon.decide_stage_sat _ _ _) (face_mgu_sat_cof _ _ He)).
+    pose proof (cereg_shift (face_mgu e) _ (Gs dvar)) as G2.
+    pose proof (cereg_shift (face_mgu e) _ (Gs' dvar)) as G2'.
+    pose proof (cuhyps_part _ _ _ _ _ _ _ _ _ _ _ _ _ _ G2 G2'
+                  (cuhyps_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ (face_mgu e) (Gs dvar) (Gs' dvar) (Hs dvar))
+                  (proj1 (decide_csubst _ _) Ee)) as U.
+    apply cper_univ_iff in U; destruct U as (_ & U & _).
+    exact (urb_rel_id _ _ _ (creg_eval _ _ _ G2) (creg_eval _ _ _ G2') U).
   - destruct (Hs dvar) as (_ & _ & _ & Hb & _).
     apply cper_univ_iff in Hb; destruct Hb as (_ & U & _).
-    destruct (urb_rel_id _ _ _ (creg_eval _ _ _ (Gs dvar)) (creg_eval _ _ _ (Gs' dvar)) U) as (u & Tu & Tu').
-    exists (cglue (FacesCanon.ccanon (csubst (dcomp dvar delta) C)) (cbool j) abort u); split;
-      [apply urb_cglue_off; assumption |].
-    rewrite (FacesCanon.ccanon_agree _ _ _ _ (cuhyps_decide _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Hs dvar))).
-    apply urb_cglue_off; [exact G' | exact (eq_sym D0) | exact Tu'].
+    exact (urb_rel_id _ _ _ (creg_eval _ _ _ (Gs dvar)) (creg_eval _ _ _ (Gs' dvar)) U).
 Qed.
 
 End Glue.
@@ -276,7 +286,14 @@ Proof.
              (proj1 (decide_csubst _ _) Ds)).
   - intros xi sigma; exact (cuhyps_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs xi sigma) (Gs' xi sigma) (Hm xi sigma) (HE xi sigma)).
   - intros xi sigma.
-    destruct (cuhyps_urb _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs xi sigma) (Gs' xi sigma) (Hm xi sigma)) as (u & U & U').
+    destruct (cuhyps_urb _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs xi sigma) (Gs' xi sigma) (Hm xi sigma))
+      as (u & U & U').
+    { destruct (cuhyps_glue _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs xi sigma) (Gs' xi sigma) (Hm xi sigma) (HE xi sigma))
+        as (R & D).
+      destruct (teq_shift j (uels j) (fun i _ => uels_creg j i) (fun i Hi => proj1 (uels_laws j i Hi))
+                  (fun i Hi => proj2 (uels_laws j i Hi)) (fun i _ => uels_shift j i)
+                  _ _ _ _ _ _ _ D (Gs xi sigma) (Gs' xi sigma) dvar) as (R' & D' & _).
+      exists R'; exact D'. }
     exists u; split.
     + eapply urb_eq; [apply (cmono_at xi sigma), creg_eval, G | apply comp_eq_sym, comp_eq_eval_kripke, G | exact U].
     + eapply urb_eq; [apply (cmono_at xi sigma), creg_eval, G' | apply comp_eq_sym, comp_eq_eval_kripke, G' | exact U'].

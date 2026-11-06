@@ -695,8 +695,26 @@ Proof.
       reflexivity.
     + rewrite (csubst_sim _ _ _ a Hd) in E; destruct (decide _ _);
         [exact (Hrt T sg tau rho rho' delta delta' X Rr Hr Hd E) |].
+      destruct (rbsys_ty _ _) as [S1 |] eqn:E0 in E; [| discriminate E].
+      destruct (rbsys _ _) as [s1 |] eqn:E1 in E; [| discriminate E].
       rb_some E t1 E2; injection E as <-.
-      rewrite (Hrt B sg tau rho rho' delta delta' t1 Rr Hr Hd E2); reflexivity.
+      pose proof (fun e => erel_venv _ _ (face_mgu e) _ Rr (seq_refl _)) as Re.
+      pose proof (fun e => env_sub_venv g (face_mgu e) _ _ _ _ Rr Hr) as He.
+      pose proof (fun e => seq_sim_comp (face_mgu e) _ _ _ Hd) as Hs.
+      assert (E0' : rbsys_ty (fun e => readback_ty n T (venv (face_mgu e) rho')
+                                        (dcomp (face_mgu e) delta')) (faces (csubst delta' a))
+                    = Some S1).
+      { apply (rbsys_ty_mono _ _ _ _) with (2 := E0); intros e x Ex.
+        exact (Hrt T sg tau _ _ _ _ x (Re e) (He e) (Hs e) Ex). }
+      assert (E1' : rbsys (fun e => readback n (equiv T B) (venv (face_mgu e) rho')
+                                     (dcomp (face_mgu e) delta')
+                                     (eval n f (venv (face_mgu e) rho') (dcomp (face_mgu e) delta')))
+                      (faces (csubst delta' a)) = Some s1).
+      { apply (rbsys_mono _ _ _ _) with (2 := E1); intros e x Ex.
+        rewrite <- ty_subst_equiv, <- ty_dsubst_equiv in Ex.
+        exact (Hrb (equiv T B) sg tau _ _ _ _ _ _ x (Re e) (He e) (Hs e)
+                 (eval_reg _ _ _ _ (Re e)) (Hev f sg tau _ _ _ _ (Re e) (He e) (Hs e)) Ex). }
+      rewrite E0', E1', (Hrt B sg tau rho rho' delta delta' t1 Rr Hr Hd E2); reflexivity.
     + exact E.
     + exact E.
     + pose proof (Hev c sg tau rho rho' delta delta' Rr Hr Hd dvar) as Hc.
@@ -741,8 +759,26 @@ Proof.
       reflexivity.
     + rewrite (csubst_sim _ _ _ c Hd) in E; destruct (decide _ _);
         [exact (Hrc l T sg tau rho rho' delta delta' X Rr Hr Hd E) |].
+      destruct (rbsys _ _) as [S1 |] eqn:E0 in E; [| discriminate E].
+      destruct (rbsys _ _) as [s1 |] eqn:E1 in E; [| discriminate E].
       rb_some E t1 E2; injection E as <-.
-      rewrite (Hrc l B sg tau rho rho' delta delta' t1 Rr Hr Hd E2); reflexivity.
+      pose proof (fun e => erel_venv _ _ (face_mgu e) _ Rr (seq_refl _)) as Re.
+      pose proof (fun e => env_sub_venv g (face_mgu e) _ _ _ _ Rr Hr) as He.
+      pose proof (fun e => seq_sim_comp (face_mgu e) _ _ _ Hd) as Hs.
+      assert (E0' : rbsys (fun e => readback_code n l T (venv (face_mgu e) rho')
+                                            (dcomp (face_mgu e) delta')) (faces (csubst delta' c))
+                    = Some S1).
+      { apply (rbsys_mono _ _ _ _) with (2 := E0); intros e x Ex.
+        exact (Hrc l T sg tau _ _ _ _ x (Re e) (He e) (Hs e) Ex). }
+      assert (E1' : rbsys (fun e => readback n (equiv T B) (venv (face_mgu e) rho')
+                                     (dcomp (face_mgu e) delta')
+                                     (eval n f (venv (face_mgu e) rho') (dcomp (face_mgu e) delta')))
+                      (faces (csubst delta' c)) = Some s1).
+      { apply (rbsys_mono _ _ _ _) with (2 := E1); intros e x Ex.
+        rewrite <- ty_subst_equiv, <- ty_dsubst_equiv in Ex.
+        exact (Hrb (equiv T B) sg tau _ _ _ _ _ _ x (Re e) (He e) (Hs e)
+                 (eval_reg _ _ _ _ (Re e)) (Hev f sg tau _ _ _ _ (Re e) (He e) (Hs e)) Ex). }
+      rewrite E0', E1', (Hrc l B sg tau rho rho' delta delta' t1 Rr Hr Hd E2); reflexivity.
     + exact E.
     + exact E.
     + exact (Hrb (TU l) sg tau _ _ _ _ _ _ _ Rr Hr Hd (eval_reg _ _ _ _ Rr) (Hev c sg tau _ _ _ _ Rr Hr Hd) E).

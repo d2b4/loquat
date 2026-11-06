@@ -10,7 +10,7 @@
     Source: Written here, after NbeStat.v; no external source.
 
     System: CartesianUniverses. Layer: algorithms.
-    Dependencies: CartesianUniverses.NbeStat, CartesianUniverses.NbeGluePath,
+    Dependencies: CartesianUniverses.Equivalences, CartesianUniverses.NbeStat, CartesianUniverses.NbeGluePath,
     CartesianUniverses.NbeNePath, CartesianUniverses.NbeReflectGlue,
     CartesianUniverses.NbeGlueGlue, CartesianUniverses.NbeReflectNe,
     CartesianUniverses.NbePerIrrel, CartesianUniverses.NbePerSym,
@@ -23,6 +23,7 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Import NbePerIrrel NbePerSym NbePerExt NbePerCof
   NbeGluePath NbeNePath NbeReflectGlue NbeGlueGlue NbeReflectNe.
+From Loquat.CartesianUniverses Require Import Equivalences.
 From Loquat.CartesianUniverses Require Export NbeStat.
 Import ListNotations.
 
@@ -76,7 +77,7 @@ Qed.
 
 (** * The motive at Glue types off their cofibration *)
 
-Lemma cstat_glue a T f B rho delta T' f' B' rho' delta' (RB0 : crel) (RB RT : stage -> crel) R :
+Lemma cstat_glue a T f B rho delta T' f' B' rho' delta' (RB0 : crel) (RB RT RE : stage -> crel) R :
   cereg rho -> cereg rho' -> decide [] (csubst delta a) = false ->
   (forall sigma,
      teq_ l U B (cenv_shift sigma rho) (dcomp sigma delta)
@@ -95,9 +96,11 @@ Lemma cstat_glue a T f B rho delta T' f' B' rho' delta' (RB0 : crel) (RB RT : st
   cstat l U B rho delta RB0 ->
   (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
      cstat l U T (cenv_shift sigma rho) (dcomp sigma delta) (RT sigma)) ->
+  (forall sigma, decide [] (csubst (dcomp sigma delta) a) = true ->
+     cstat l U (equiv T B) (cenv_shift sigma rho) (dcomp sigma delta) (RE sigma)) ->
   cstat l U (TGlue a T f B) rho delta R.
 Proof.
-  intros Gr Gr' Ha DB DT Hf HR (FB0 & GB0 & CB0 & BB0) ST.
+  intros Gr Gr' Ha DB DT Hf HR (FB0 & GB0 & CB0 & BB0) ST SE.
   split; [refine (crefl_glue l U U_creg U_per U_ext U_cof _ _ _ _ _ _ _ _ _ _ _ RB0 RB RT R
                     Gr Gr' DB DT Hf HR FB0 _) |].
   { intros sigma Hs; exact (proj1 (ST sigma Hs)). }
@@ -107,14 +110,19 @@ Proof.
   split; [refine (cdef_glue _ _ _ _ RB0 RT R HR CB0 _) |].
   { intros sigma Hs; exact (proj1 (proj2 (proj2 (ST sigma Hs)))). }
   apply (crb_every_head l U U_creg); [exact Ha |]; intros Y rY dY RY D G Hh.
-  inversion D as [| | | | | | ? ? ? ? ? ? ? ? ? ? ? ? RB02 RB2 RT2 RT22 ? ? Ha2 Ha2' Hd2 DB02 _ DT2 _ _
-                  Hu2 _ _ _ HR2 _ _ | | | | |]; subst; try lhead_contra Hh; try congruence.
+  inversion D as [| | | | | | ? ? ? ? ? ? ? ? ? ? ? ? RB02 RB2 RT2 RT22 ? RE2 Ha2 Ha2' Hd2 DB02 _ DT2 _ _
+                  Hu2 _ _ _ HR2 DE2 Hf2 | | | | |]; subst; try lhead_contra Hh; try congruence.
   split.
   - refine (crb_glue _ _ _ _ _ _ _ _ _ _ _ _ RB02 RT2 RY Gr G Ha2 Ha2' Hd2 Hu2 HR2
               (proj1 (BB0 _ _ _ _ DB02 G)) _).
     intros sigma Hs.
     exact (proj1 (proj2 (proj2 (proj2 (ST sigma Hs))) _ _ _ _ (DT2 sigma Hs) ltac:(apply cereg_shift, G))).
-  - exact (crbty_glue _ _ _ _ _ _ _ _ _ _ _ _ Gr G Ha2 Ha2' Hd2 (proj2 (BB0 _ _ _ _ DB02 G))).
+  - refine (crbty_glue _ _ _ _ _ _ _ _ _ _ _ _ Gr G Ha2 Ha2' Hd2 (proj2 (BB0 _ _ _ _ DB02 G)) _ _).
+    + intros sigma Hs.
+      exact (proj2 (proj2 (proj2 (proj2 (ST sigma Hs))) _ _ _ _ (DT2 sigma Hs) ltac:(apply cereg_shift, G))).
+    + intros sigma Hs.
+      exact (proj1 (proj2 (proj2 (proj2 (SE sigma Hs))) _ _ _ _ (DE2 sigma Hs) ltac:(apply cereg_shift, G))
+               _ _ (Hf2 sigma Hs)).
 Qed.
 
 (** * The motive at neutral codes *)

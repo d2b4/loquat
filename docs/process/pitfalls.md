@@ -555,6 +555,15 @@ repository also goes into its standards.
   unfolded, and `assumption` then fails with "No such assumption". Give
   the conjunction as a term (`conj Hs (conj G (conj G E))`).
 
+- 2026-11-05, in C4's Norm part (n4a2). When a goal or hypothesis holds
+  two instances of one function, `destruct (rbsys _ _) eqn:E0` followed
+  by a second `destruct (rbsys _ _) eqn:E2` matches the first instance
+  again, inside the hypothesis `E0` the first one made, so the second
+  instance stays, and a later `discriminate` fails with "No primitive
+  equality found". `rewrite (rbsys_ext _ f)` likewise rewrites the first
+  instance twice. Give the pattern under its binder:
+  `destruct (rbsys (fun e => readback _ _ _ _ _) _) eqn:E2`.
+
 ## Exports and shadowing
 
 - 2026-11-05, drafting C4's `NbeFundS1.v` from a scratch copy of the

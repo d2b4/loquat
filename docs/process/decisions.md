@@ -19,6 +19,22 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how C4's readback writes a Glue code off its cofibration
+  (part (n4a2) of [c4-norm.md](../plans/c4-norm.md)). Options: (a) as
+  C3 writes a Glue type, its part a chain of Glue codes over `cbool l`
+  with `abort` for each equivalence; (b) its part a system of codes,
+  `tsplit` at each face, as C4's syntax can write (`rbsys`, with
+  Domain.v's `nflift` pushed under `tsplit`). Option (b) chosen: a chain
+  is not a typed term, and a system of codes is, as the paper's codes
+  of Glue types are composed along a system (Angiuli et al., MSCS 2021,
+  §2.12), so normal codes need no relation standing in for typing. A
+  Glue *type*'s part stays a chain, since C4's types have no systems.
+  Reversing costs `readback_code`'s clause and the lemmas of
+  `NbeSemCodesGlue.v`; it stops being cheap once (n4b)'s normal codes
+  build on it. Decided under the reversible-decision rule; the owner
+  may overturn it.
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the form of the gluing relation of C4's Norm part (n4)
   ([c4-norm.md](../plans/c4-norm.md)). C3's `Gluing.v` recurs on a shape
   and matches the syntactic type at each clause (`SPi s1 s2, TPi T1 T2`),

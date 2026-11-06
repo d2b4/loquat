@@ -447,7 +447,19 @@ Proof.
            (seq_sim_cons _ _ _ _ Hd) (Hev a1 xi tau _ _ _ _ Hr Hd)).
       reflexivity.
     + rewrite (csubst_sim _ _ _ a Hd); destruct (decide _ _); [apply Hrt; assumption |].
-      rewrite (Hrt B xi tau rho rho' delta delta' Hr Hd); reflexivity.
+      rewrite (Hrt B xi tau rho rho' delta delta' Hr Hd).
+      assert (He : forall e, env_sim xi (venv (face_mgu e) rho) (venv (face_mgu e) rho'))
+        by (intros e; apply env_sim_venv, Hr).
+      pose proof (fun e => seq_sim_comp (face_mgu e) _ _ _ Hd) as Hs.
+      rewrite (rbsys_ty_ext _ (fun e => readback_ty n T (venv (face_mgu e) rho')
+                                         (dcomp (face_mgu e) delta')));
+        [| intros e; apply Hrt; [apply He | apply Hs]].
+      rewrite (rbsys_ext (fun e => readback _ _ _ _ _) (fun e => readback n (equiv T B) (venv (face_mgu e) rho')
+                                      (dcomp (face_mgu e) delta')
+                                      (eval n f (venv (face_mgu e) rho') (dcomp (face_mgu e) delta'))));
+        [reflexivity |].
+      intros e; rewrite <- ty_ren_equiv, <- ty_dsubst_equiv.
+      apply Hrb; [apply He | apply Hs | apply Hev; [apply He | apply Hs]].
     + reflexivity.
     + reflexivity.
     + pose proof (Hev c xi tau rho rho' delta delta' Hr Hd dvar) as Hc.
@@ -477,7 +489,19 @@ Proof.
            (seq_sim_cons _ _ _ _ Hd) (Hev a1 xi tau _ _ _ _ Hr Hd)).
       reflexivity.
     + rewrite (Hrc l B xi tau rho rho' delta delta' Hr Hd), (csubst_sim _ _ _ c Hd).
-      destruct (decide _ _); [rewrite (Hrc l T xi tau rho rho' delta delta' Hr Hd) |]; reflexivity.
+      destruct (decide _ _); [rewrite (Hrc l T xi tau rho rho' delta delta' Hr Hd); reflexivity |].
+      assert (He : forall e, env_sim xi (venv (face_mgu e) rho) (venv (face_mgu e) rho'))
+        by (intros e; apply env_sim_venv, Hr).
+      pose proof (fun e => seq_sim_comp (face_mgu e) _ _ _ Hd) as Hs.
+      rewrite (rbsys_ext (fun e => readback_code _ _ _ _ _) (fun e => readback_code n l T (venv (face_mgu e) rho')
+                                      (dcomp (face_mgu e) delta')));
+        [| intros e; apply Hrc; [apply He | apply Hs]].
+      rewrite (rbsys_ext (fun e => readback _ _ _ _ _) (fun e => readback n (equiv T B) (venv (face_mgu e) rho')
+                                      (dcomp (face_mgu e) delta')
+                                      (eval n f (venv (face_mgu e) rho') (dcomp (face_mgu e) delta'))));
+        [reflexivity |].
+      intros e; rewrite <- ty_ren_equiv, <- ty_dsubst_equiv.
+      apply Hrb; [apply He | apply Hs | apply Hev; [apply He | apply Hs]].
     + reflexivity.
     + reflexivity.
     + exact (Hrb (TU l) xi tau _ _ _ _ _ _ Hr Hd (Hev c xi tau _ _ _ _ Hr Hd)).
