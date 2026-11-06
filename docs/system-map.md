@@ -767,3 +767,33 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- **`GluingMove.v` restates two laws of C4's completeness model** (review of
+  section 7, 2026-11-05). `cper_env_ext` is `NbeSemDsubst.v`'s `cper_eenv` at
+  `c = c'`, and `cper_creg` is the first half of `NbeSubstWk.v`'s `cper_reg`;
+  `GluingExt.v` and `GluingFamilyMove.v` read them. Fixing it gains one
+  statement of each, before (n4c) reads them too. Fix, one batch: delete the
+  two, read `cper_eenv` and `cper_reg` in their place, and have `GluingMove.v`
+  import those two files.
+
+- **Four C4 files over the line guideline split by subject** (review of
+  section 7, 2026-11-05). `NormalForms.v` (371 lines; shapes, normal forms,
+  their renaming, the side conditions of a neutral `com`), `ReadingLaws.v` (308;
+  the order, renaming, extensionality, equal readings and their inversion),
+  `Gluing.v` (284; the clauses, the family and its levels) and `GluingMove.v`
+  (267; readings, clauses between closures, inversion). Fixing it gains files
+  of one subject, and the cost of waiting grows, since (n4c) to (n4f) will
+  import the two gluing files. The siblings with the same seams are C3's
+  `NormalForms.v` (344) and `ReadingLaws.v` (279) and `CartesianGlue/`'s
+  `NormalForms.v` (313) and `ReadingLaws.v` (262). Fix, one batch: split the
+  eight along those sections, re-exporting so that importers do not change,
+  keeping the duplicate exceptions in step; statements unchanged.
+
+- **The plan's (n4) still gives the relation's earlier form** (review of
+  section 7, 2026-11-05). `docs/plans/c4-norm.md` says the relation is "indexed
+  by the type's reading, as C4-SNe's `Computability.v`", which the decision of
+  2026-11-05 on reversing its form replaced: `Gluing.v` is an inductive family
+  indexed by a closure and its relations, after McTT's `glu_univ_elem_core`.
+  Fixing it keeps (n4c) to (n4f) from following the wrong source. Nothing builds
+  on the sentence. Fix, with little work, one batch: say what `Gluing.v` is, and
+  cite the two decisions of that date.
