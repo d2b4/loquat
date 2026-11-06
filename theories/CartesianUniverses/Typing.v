@@ -28,6 +28,10 @@
       model inverts. For the same reason, the β rule of paths, which
       in C3 takes the typing of the path abstraction, takes the typing
       of its body too, as [T_plam] does.
+    - [T_lam] takes its family's well-formedness and [T_plam] its line's,
+      which [Presupposition.v] shows admissible, since gluing's rules at
+      these introductions must name the type: a term's semantic judgment
+      does not give its type's.
     - A code of a Glue type takes a code [t] of [U l] and an
       equivalence from [El t] to the decoding of its base, under its
       cofibration, and decodes to the Glue type; its lift lifts [t] and
@@ -96,7 +100,8 @@ with has_ty : list cof -> list ty -> tm -> ty -> Prop :=
     has_ty phi Gamma v2 (ty_subst1 tfalse C) ->
     has_ty phi Gamma (tif C u v1 v2) (ty_subst1 u C)
 | T_lam phi Gamma A B t :
-    wf_ty phi Gamma A -> has_ty phi (A :: Gamma) t B -> has_ty phi Gamma (lam t) (TPi A B)
+    wf_ty phi Gamma A -> wf_ty phi (A :: Gamma) B -> has_ty phi (A :: Gamma) t B ->
+    has_ty phi Gamma (lam t) (TPi A B)
 | T_app phi Gamma A B t u :
     has_ty phi Gamma t (TPi A B) -> has_ty phi Gamma u A ->
     has_ty phi Gamma (app t u) (ty_subst1 u B)
@@ -110,6 +115,7 @@ with has_ty : list cof -> list ty -> tm -> ty -> Prop :=
     has_ty phi Gamma t (TSigma A B) ->
     has_ty phi Gamma (snd t) (ty_subst1 (fst t) B)
 | T_plam phi Gamma A t a0 a1 :
+    wf_ty (cshift_ctx phi) (dshift_ctx Gamma) A ->
     has_ty (cshift_ctx phi) (dshift_ctx Gamma) t A ->
     tm_eq phi Gamma (tm_dsubst1 d0 t) a0 (ty_dsubst1 d0 A) ->
     tm_eq phi Gamma (tm_dsubst1 d1 t) a1 (ty_dsubst1 d1 A) ->

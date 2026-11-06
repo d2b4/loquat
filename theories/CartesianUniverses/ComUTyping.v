@@ -51,7 +51,12 @@ Qed.
 Lemma coe_fun_typed psi Gamma t r r' :
   wf_ty (cshift_ctx psi) (dshift_ctx Gamma) (TEl t) ->
   has_ty psi Gamma (coe_fun t r r') (TPi (TEl (tm_dsubst1 r t)) (ty_ren S (TEl (tm_dsubst1 r' t)))).
-Proof. intros Ht; apply T_lam; [exact (wf_ty_dsubst1 _ _ _ r Ht) | now apply coe_body_typed]. Qed.
+Proof.
+  intros Ht; pose proof (wf_ty_dsubst1 _ _ _ r Ht) as Hr.
+  apply T_lam; [exact Hr | | now apply coe_body_typed].
+  exact (wf_ty_weaken _ _ _ _ (wf_ty_dsubst1 _ _ _ r' Ht)
+           (C_cons _ _ _ (wf_ty_wf_ctx _ _ _ Hr) Hr)).
+Qed.
 
 (** Where [r = r'], the coercion is the identity. *)
 Lemma coe_fun_refl psi Gamma t r r' :
@@ -99,7 +104,7 @@ Proof.
   assert (HL : wf_ty (cshift_ctx psi) (dshift_ctx Gamma)
     (is_equiv (TEl (tm_dshift (tm_dsubst1 r' t))) (TEl t)
        (coe_fun (tm_dsubst (dup dshift) t) (dshift_dim r') (dvar 0)))).
-  { apply is_equiv_wf; [exact (proj1 (proj2 judg_dsubst) _ _ _ HA dshift) | exact Ht |].
+  { apply is_equiv_wf; [exact (wf_ty_dshift _ _ _ HA) | exact Ht |].
     eapply has_ty_at;
       [exact (coe_fun_typed _ _ _ (dshift_dim r') (dvar 0) (line_El_wf _ _ _ Ht)) |].
     rewrite tm_dsubst1_fill_tube; do 2 f_equal; dext. }

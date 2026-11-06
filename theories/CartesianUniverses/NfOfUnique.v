@@ -601,7 +601,8 @@ Proof.
   assert (Hv2 : has_ty [] [TBool; TBool] (var 0) TBool)
     by (apply (T_var _ _ _ TBool); [exact HG2 | apply (in_here _ TBool)]).
   apply (nf_lam _ _ _ _ _ TBool TBool);
-    [apply T_lam; [apply W_bool, C_nil | exact Hv] | apply nt_bool, C_nil | apply nt_bool, HG
+    [apply T_lam; [apply W_bool, C_nil | apply W_bool, HG | exact Hv] | apply nt_bool, C_nil
+    | apply nt_bool, HG
     | exists 3; reflexivity |].
   apply nf_ne, (no_conv _ (var 0) _ _ TBool TBool); [now apply no_var | | exact (TE_refl _ _ _ HB)].
   exact (E_sym _ _ _ _ _ (E_app_beta _ _ TBool TBool (var 0) (var 0) HB Hv2 Hv)).

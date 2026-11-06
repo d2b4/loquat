@@ -63,7 +63,7 @@ Proof.
   - (* T_pair *) apply E_pair; auto.
   - (* T_fst *) eapply E_fst; apply H; auto.
   - (* T_snd *) eapply E_snd; apply H; auto.
-  - (* T_plam *) apply E_plam; [apply T_plam; auto | apply H, unifier_shift; auto].
+  - (* T_plam *) apply E_plam; [apply T_plam; auto | apply H0, unifier_shift; auto].
   - (* T_papp *) eapply E_papp; [apply H; auto | apply Hd; auto].
   - (* T_com *)
     destruct (entails_csubst_conv phi sigma a H3) as [Ha1 Ha2].

@@ -16,12 +16,14 @@
     are values, so a lift of a code reduces only by its head rule.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
-    Dependencies: CartesianUniverses.Reduction, Stdlib.
+    Dependencies: CartesianUniverses.Reduction,
+    CartesianUniverses.Presupposition, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export Reduction.
+From Loquat.CartesianUniverses Require Import Presupposition.
 Import ListNotations.
 
 (** * Reduction entails judgmental equality *)
@@ -34,7 +36,8 @@ Proof.
   all: try (eapply (T_com _ _ TBool); eassumption).
   all: try (eapply T_papp; eassumption).
   - now apply T_if.
-  - apply T_app with A; [now apply T_lam | assumption].
+  - apply T_app with A; [| assumption].
+    apply T_lam; [assumption | eapply has_ty_wf_ty; eassumption | assumption].
   - now apply T_app with A.
   - apply (T_fst _ _ _ B), T_pair; assumption.
   - now apply (T_fst _ _ _ B).

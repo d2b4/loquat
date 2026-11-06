@@ -164,6 +164,7 @@ Hypotheses
   (T_papp : forall phi Gamma A a0 a1 t r,
     has_ty phi Gamma t (TPath A a0 a1) -> has_ty phi Gamma (papp t r) (ty_dsubst1 r A))
   (T_plam : forall phi Gamma A t a0 a1,
+    wf_ty (cshift_ctx phi) (dshift_ctx Gamma) A ->
     has_ty (cshift_ctx phi) (dshift_ctx Gamma) t A ->
     tm_eq phi Gamma (tm_dsubst1 d0 t) a0 (ty_dsubst1 d0 A) ->
     tm_eq phi Gamma (tm_dsubst1 d1 t) a1 (ty_dsubst1 d1 A) ->
@@ -386,13 +387,14 @@ Theorem has_ty_com_path phi Gamma A a0 a1 r r' a t b :
   has_ty phi Gamma (com_path A a0 a1 r r' a t b)
     (ty_dsubst1 r' (TPath A a0 a1)).
 Proof.
-  intros H; pose proof (has_ty_kan _ _ _ _ _ _ _ _ (kan_ok_path_body _ _ _ _ _ _ _ _ _ _ H))
-    as Hbody.
+  intros H; pose proof (kan_ok_path_body _ _ _ _ _ _ _ _ _ _ H) as Hk.
+  pose proof (has_ty_kan _ _ _ _ _ _ _ _ Hk) as Hbody.
+  rewrite kan_ok_def in Hk; pose proof (wf_ty_dsubst1 _ _ _ (dshift_dim r') (proj1 Hk)) as HL.
   rewrite kan_ok_def in H; destruct H as (HP & Ht & _ & _).
   destruct (com_path_tube_typed _ _ _ _ _ _ _ HP Ht) as (_ & _ & HE0 & HE1).
   rewrite com_path_parts, ty_dsubst1_def, ty_dsubst_path.
-  rewrite line_at in Hbody.
-  apply T_plam; [exact Hbody | |].
+  rewrite line_at in Hbody, HL.
+  apply T_plam; [exact HL | exact Hbody | |].
   - apply (com_path_end _ _ _ _ _ _ _ _ _ _ _ _ dsubst_d0); [now apply E_or_l, entails_refl
       | exact Hbody | exact HE0].
   - apply (com_path_end _ _ _ _ _ _ _ _ _ _ _ _ dsubst_d1); [now apply E_or_r, entails_refl

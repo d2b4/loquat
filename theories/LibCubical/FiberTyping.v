@@ -128,6 +128,7 @@ Hypotheses
   (T_snd : forall phi Gamma A B t,
     has_ty phi Gamma t (TSigma A B) -> has_ty phi Gamma (snd t) (ty_subst1 (fst t) B))
   (T_plam : forall phi Gamma A t a0 a1,
+    wf_ty (cshift_ctx phi) (dshift_ctx Gamma) A ->
     has_ty (cshift_ctx phi) (dshift_ctx Gamma) t A ->
     tm_eq phi Gamma (tm_dsubst1 d0 t) a0 (ty_dsubst1 d0 A) ->
     tm_eq phi Gamma (tm_dsubst1 d1 t) a1 (ty_dsubst1 d1 A) ->
@@ -291,6 +292,7 @@ Proof.
   split; [exact HT' |]; split; [exact (proj2 (wf_sigma_inv _ _ _ _ Hw)) |].
   split; [exact (T_conv _ _ _ _ _ Hg (TE_glue_face _ _ _ _ _ _ HG Ha)) |].
   apply T_plam.
+  - exact (wf_ty_dshift _ _ _ HB).
   - exact (has_ty_dshift _ _ _ _ (T_unglue _ _ _ _ _ _ _ Hf Hg)).
   - rewrite tm_dsubst1_shift, ty_dsubst1_shift; exact (E_unglue_face _ _ _ _ _ _ _ Hg Ha).
   - rewrite tm_dsubst1_shift, ty_dsubst1_shift; exact Ev.

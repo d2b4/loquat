@@ -100,6 +100,10 @@ Corollary wf_ctx_dshift phi Gamma :
   wf_ctx phi Gamma -> wf_ctx (cshift_ctx phi) (dshift_ctx Gamma).
 Proof. intros H; exact (proj1 judg_dsubst _ _ H dshift). Qed.
 
+Corollary wf_ty_dshift phi Gamma A :
+  wf_ty phi Gamma A -> wf_ty (cshift_ctx phi) (dshift_ctx Gamma) (ty_dshift A).
+Proof. intros H; exact (proj1 (proj2 judg_dsubst) _ _ _ H dshift). Qed.
+
 Corollary has_ty_dshift phi Gamma t A :
   has_ty phi Gamma t A ->
   has_ty (cshift_ctx phi) (dshift_ctx Gamma) (tm_dshift t) (ty_dshift A).

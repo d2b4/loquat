@@ -47,7 +47,7 @@ Proof.
   apply (gsem_tm_intro _ _ _ _ l); intros Delta tau rho delta Hg.
   destruct (H _ _ _ _ Hg) as (TA & TB & Hf & Hy).
   pose proof Hg as (_ & _ & HD & Gr & _).
-  pose proof (genv_has_ty _ _ _ _ _ _ Hg _ _ (T_lam _ _ _ _ _ WA Ht)) as Tl.
+  pose proof (genv_has_ty _ _ _ _ _ _ Hg _ _ (T_lam _ _ _ _ _ WA WB Ht)) as Tl.
   pose proof (genv_wf_ty _ _ _ _ _ _ Hg _ HT) as HT'.
   eexists; eexists; split; [exact (glu_pi _ _ _ _ _ _ _ _ _ _ _ _ TA TB (gty_same_refl _) (gtm_same_refl _)) |].
   cbn [ty_dsubst ty_subst tm_dsubst tm_subst] in Tl, HT' |- *.
@@ -157,7 +157,8 @@ Proof.
   assert (Hv : gsem_tm [] [TBool] (var 0) TBool).
   { exact (gsem_var [] [TBool] 0 TBool (in_here _ _)). }
   pose proof (gsem_T_lam [] [] TBool TBool (var 0) HB Tv (gsem_W_bool _ _) (gsem_W_bool _ _) Hv) as Hl.
-  destruct (gsem_T_app [] [] TBool TBool (lam (var 0)) ttrue (T_lam _ _ _ _ _ HB Tv) (T_true _ _ (C_nil _))
+  destruct (gsem_T_app [] [] TBool TBool (lam (var 0)) ttrue (T_lam _ _ _ _ _ HB (W_bool _ _ Wc) Tv)
+    (T_true _ _ (C_nil _))
     Hl (gsem_T_true _ _) _ _ _ _ (genv_nil _ Gr)) as (l & T & H).
   destruct (gsem_W_bool [] []) as (k & HT).
   exists l; exact (gl_at_type _ _ _ _ _ _ _ _ _ _ Gr (HT _ _ _ _ (genv_nil _ Gr)) H).

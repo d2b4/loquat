@@ -52,7 +52,8 @@ Qed.
 Lemma id_fun_typed phi Gamma A :
   wf_ty phi Gamma A -> has_ty phi Gamma id_fun (TPi A (ty_ren S A)).
 Proof.
-  intros HA; apply T_lam; [exact HA |].
+  intros HA; apply T_lam;
+    [exact HA | exact (wf_ty_weaken _ _ _ _ HA (C_cons _ _ _ (wf_ty_wf_ctx _ _ _ HA) HA)) |].
   apply T_var; [apply C_cons; [exact (wf_ty_wf_ctx _ _ _ HA) | exact HA] | apply in_here].
 Qed.
 
@@ -85,7 +86,7 @@ Lemma fib_ctx_dshift psi Delta A :
   fib_ctx psi Delta A -> fib_ctx (cshift_ctx psi) (dshift_ctx Delta) (ty_dshift A).
 Proof.
   intros (HA & Hb & Hf & Hy); repeat split.
-  - exact (proj1 (proj2 judg_dsubst) _ _ _ HA dshift).
+  - exact (wf_ty_dshift _ _ _ HA).
   - exact (has_ty_dshift _ _ _ _ Hb).
   - exact (has_ty_dshift _ _ _ _ Hf).
   - eapply has_ty_at; [exact (has_ty_dshift _ _ _ _ Hy) |].
@@ -195,6 +196,7 @@ Lemma plam_sq_typed psi Delta A i :
     (TPath (ty_dshift A) (app id_fun (sq_at A i d0)) (var 1)).
 Proof.
   intros HF; pose proof HF as (HA & _ & _ & _); apply T_plam.
+  - exact (wf_ty_dshift _ _ _ HA).
   - now apply sq_at_typed, fib_ctx_dshift.
   - rewrite tm_dsubst1_sq_at_shift, ty_dsubst1_shift.
     apply E_sym, id_fun_beta; [exact HA | now apply sq_at_typed].

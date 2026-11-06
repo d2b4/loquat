@@ -75,6 +75,7 @@ Proof.
   change (ty_subst (scons (var 0) var) (ty_ren S (ty_ren S A)))
     with (ty_subst1 (var 0) (ty_ren S (ty_ren S A))).
   rewrite ty_subst1_shift; cbn; apply T_plam.
+  - exact (wf_ty_dshift _ _ _ HA1).
   - exact (has_ty_dshift _ _ _ _ H0).
   - rewrite ty_dsubst1_shift; cbn; apply E_sym, id_fun_beta; assumption.
   - rewrite ty_dsubst1_shift; cbn; now apply Typing.E_refl.
@@ -153,9 +154,12 @@ Proof.
     by (apply T_var; [exact HG2 | apply in_here]).
   pose proof HX2 as HW; rewrite fibX_ren in HW; unfold fiberTy in HW.
   inversion HW as [| | ? ? ? ? HA2 HP | | | | | ]; subst.
-  unfold contraction; apply T_lam; [exact HX |]; apply T_plam.
+  unfold contraction; apply T_lam; [exact HX | | apply T_plam].
+  - apply W_path; rewrite ?ty_dsubst1_shift; [exact (wf_ty_dshift _ _ _ HX2) | | exact Hv].
+    exact (has_ty_weaken _ _ _ _ _ (centre_typed _ _ _ HA) HG2).
+  - exact (wf_ty_dshift _ _ _ HX2).
   - rewrite fibX_dshift; apply pair_sq_typed; [exact HF' |].
-    rewrite <- fibX_dshift; exact (proj1 (proj2 judg_dsubst) _ _ _ HX2 dshift).
+    rewrite <- fibX_dshift; exact (wf_ty_dshift _ _ _ HX2).
   - (* At [i = 0], the centre. *)
     rewrite pair_sq_dsubst1, ty_dsubst1_shift, fibX_ren.
     apply E_pair; [exact HA2 | exact HP | now apply sq_at_i0 |].
@@ -200,7 +204,7 @@ Proof.
   intros HA; pose proof (fibX_wf _ _ _ HA) as HX.
   pose proof (contractible_wf _ _ _ HX) as HC; unfold contractible in HC.
   inversion HC as [| | ? ? ? ? _ HP | | | | | ]; subst.
-  unfold id_is_equiv, is_equiv; apply T_lam; [exact HA |].
+  unfold id_is_equiv, is_equiv; apply T_lam; [exact HA | exact (contractible_wf _ _ _ HX) |].
   change (hfiber (ty_ren S A) (ty_ren S A) (tm_ren S id_fun) (var 0)) with (fibX A).
   unfold contractible; apply T_pair; [exact HX | exact HP | now apply centre_typed |].
   eapply has_ty_at; [now apply contraction_typed |].

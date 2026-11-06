@@ -157,7 +157,7 @@ Proof.
     pose proof (IHv1 _ _ _ Hs HD) as H1; pose proof (IHv2 _ _ _ Hs HD) as H2.
     fnorm; apply E_if; [apply IHC; eauto with fsubst | now apply IHu | exact H1 | exact H2].
   - (* T_lam *)
-    intros phi Gamma A B t HA _ _ IHt tau tau' Delta Hs HD.
+    intros phi Gamma A B t HA _ _ _ _ IHt tau tau' Delta Hs HD.
     pose proof (wf_ty_subst _ _ _ _ _ HA (subst_eq_ok _ _ _ _ _ Hs) HD) as HA'.
     cbn [ty_subst tm_subst]; apply E_lam; [exact HA' |].
     apply IHt; [now apply subst_eq_up, C_cons | now apply C_cons].
@@ -180,9 +180,9 @@ Proof.
     intros phi Gamma A B t _ IHt tau tau' Delta Hs HD.
     pose proof (IHt _ _ _ Hs HD) as Ht; fnorm; exact (E_snd _ _ _ _ _ _ Ht).
   - (* T_plam *)
-    intros phi Gamma A t a0 a1 Ht IHt H0 _ H1 _ tau tau' Delta Hs HD.
+    intros phi Gamma A t a0 a1 HA _ Ht IHt H0 _ H1 _ tau tau' Delta Hs HD.
     pose proof (has_ty_subst _ _ (plam t) (TPath A a0 a1) tau Delta
-      (T_plam _ _ _ _ _ _ Ht H0 H1) (subst_eq_ok _ _ _ _ _ Hs) HD) as Hl.
+      (T_plam _ _ _ _ _ _ HA Ht H0 H1) (subst_eq_ok _ _ _ _ _ Hs) HD) as Hl.
     fnorm; eapply E_plam; [exact Hl | apply IHt; eauto with fsubst].
   - (* T_papp *)
     intros phi Gamma A a0 a1 t r _ IHt tau tau' Delta Hs HD.
@@ -318,7 +318,8 @@ Proof.
   assert (HG : wf_ctx [] [TBool]) by (apply C_cons; [apply C_nil | apply W_bool, C_nil]).
   assert (HG2 : wf_ctx [] [TBool; TBool]) by (apply C_cons; [exact HG | apply W_bool, HG]).
   assert (Hl : has_ty [] [] (lam (var 0)) (TPi TBool TBool))
-    by (apply T_lam; [apply W_bool, C_nil | apply T_var; [exact HG | exact (in_here [] TBool)]]).
+    by (apply T_lam; [apply W_bool, C_nil | apply W_bool, HG
+      | apply T_var; [exact HG | exact (in_here [] TBool)]]).
   assert (Happ : has_ty [] [] (app (lam (var 0)) ttrue) TBool)
     by exact (T_app _ _ TBool TBool _ _ Hl (T_true _ _ (C_nil _))).
   apply (ty_eq_subst1_arg _ _ _ _ _ TBool); [apply C_nil | | exact Happ |].

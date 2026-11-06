@@ -38,11 +38,7 @@ fragment, which has no Kan composition and no Glue types.
     by the decision of 2026-11-05 in
     [decisions.md](../process/decisions.md) on how gluing supplies a
     type's reading, split:
-    - (n4d4p) `T_lam` and `T_plam` take as premises the family's and the line's
-      well-formedness, by the decision of 2026-11-06 in
-      [decisions.md](../process/decisions.md), with `LibCubical`'s three uses
-      and each system's instance; (n4d4c) pairs
-      and projections; (n4d5) paths; (n4d6) Glue types, whose rule supplies
+    - (n4d4c) pairs and projections; (n4d5) paths; (n4d6) Glue types, whose rule supplies
       the normal form of the equivalence that `gglue_parts` holds
       (`GluingEquivNf.v`), by reification with `gtie` of the syntactic function
       from the fundamental lemma; (n4d7) `if` and the circle; (n4d8) the

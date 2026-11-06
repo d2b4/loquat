@@ -113,7 +113,8 @@ Hypotheses
   (C_cons : forall phi Gamma A, wf_ctx phi Gamma -> wf_ty phi Gamma A -> wf_ctx phi (A :: Gamma))
   (T_var : forall phi Gamma n A, wf_ctx phi Gamma -> in_ctx Gamma n A -> has_ty phi Gamma (var n) A)
   (T_lam : forall phi Gamma A B t,
-    wf_ty phi Gamma A -> has_ty phi (A :: Gamma) t B -> has_ty phi Gamma (lam t) (TPi A B))
+    wf_ty phi Gamma A -> wf_ty phi (A :: Gamma) B -> has_ty phi (A :: Gamma) t B ->
+    has_ty phi Gamma (lam t) (TPi A B))
   (T_app : forall phi Gamma A B t u,
     has_ty phi Gamma t (TPi A B) -> has_ty phi Gamma u A -> has_ty phi Gamma (app t u) (ty_subst1 u B))
   (T_pair : forall phi Gamma A B u v,
@@ -371,8 +372,8 @@ Theorem has_ty_com_pi phi Gamma A B r r' a t b :
 Proof.
   intros HG H; pose proof (has_ty_pi_body _ _ _ _ _ _ _ _ _ HG H) as Hbody.
   rewrite kan_ok_def in H; destruct H as (HP & _); pose proof (wf_ty_dsubst1 _ _ _ r' HP) as HPr.
-  rewrite ty_dsubst1_pi in HPr |- *; apply wf_pi_inv in HPr as [HAr _].
-  rewrite com_pi_def; apply T_lam; [exact HAr | exact Hbody].
+  rewrite ty_dsubst1_pi in HPr |- *; apply wf_pi_inv in HPr as [HAr HBr].
+  rewrite com_pi_def; apply T_lam; [exact HAr | exact HBr | exact Hbody].
 Qed.
 
 End ComPiSigmaTyping.

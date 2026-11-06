@@ -78,7 +78,7 @@ Proof.
     + csem csem_if.
     + exact (cv_ty_subst1 _ _ _ _ _ (proj1 Hu) HC).
   - (* T_lam *)
-    intros phi Gamma A B t _ HA _ Ht; pose proof (cv_typing_ty Ht) as KB; ctyping.
+    intros phi Gamma A B t _ HA _ _ _ Ht; pose proof (cv_typing_ty Ht) as KB; ctyping.
     + csem csem_lam.
     + exact (cv_ty_pi _ _ _ _ HA KB).
   - (* T_app *)
@@ -100,7 +100,7 @@ Proof.
     + refine (cv_ty_subst1 _ _ _ _ _ _ KB); intros zeta.
       exact (csem_fst _ _ _ _ _ _ (proj1 Ht zeta)).
   - (* T_plam *)
-    intros phi Gamma A t a0 a1 _ Ht _ H0 _ H1; pose proof (cv_typing_ty Ht) as KA; ctyping.
+    intros phi Gamma A t a0 a1 _ _ _ Ht _ H0 _ H1; pose proof (cv_typing_ty Ht) as KA; ctyping.
     + csem csem_plam.
     + refine (cv_ty_path _ _ _ _ _ KA _ _); intros zeta;
         [exact (csem_tm_l _ _ _ _ _ (csem_tm_sym _ _ _ _ _ (proj1 H0 zeta)))

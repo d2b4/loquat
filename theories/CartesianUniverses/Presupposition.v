@@ -69,7 +69,7 @@ Proof.
     intros phi Gamma C u v1 v2 HC _ Hu _ _ _ _ _.
     exact (wf_ty_subst1 _ _ _ _ _ (has_ty_wf_ctx _ _ _ _ Hu) HC Hu).
   - (* T_lam *)
-    intros phi Gamma A B t HA _ _ HB; now apply W_pi.
+    intros phi Gamma A B t HA _ HB _ _ _; now apply W_pi.
   - (* T_app *)
     intros phi Gamma A B t u _ HP Hu _; apply wf_pi_inv in HP as [_ HB].
     exact (wf_ty_subst1 _ _ _ _ _ (has_ty_wf_ctx _ _ _ _ Hu) HB Hu).
@@ -81,7 +81,7 @@ Proof.
     intros phi Gamma A B t Ht HS; apply wf_sigma_inv in HS as [_ HB].
     exact (wf_ty_subst1 _ _ _ _ _ (has_ty_wf_ctx _ _ _ _ Ht) HB (T_fst _ _ _ _ _ Ht)).
   - (* T_plam *)
-    intros phi Gamma A t a0 a1 _ HA _ (_ & _ & Ha0) _ (_ & _ & Ha1); now apply W_path.
+    intros phi Gamma A t a0 a1 HA _ _ _ _ (_ & _ & Ha0) _ (_ & _ & Ha1); now apply W_path.
   - (* T_papp *)
     intros phi Gamma A a0 a1 t r _ HP; apply wf_path_inv in HP as (HA & _).
     exact (wf_ty_dsubst1 _ _ _ r HA).
@@ -237,8 +237,8 @@ Proof.
     exact (TE_sym _ _ _ _ (ty_eq_subst1_arg _ _ _ _ _ _ HG HB (T_fst _ _ _ _ _ Ht1)
                              (E_fst _ _ _ _ _ _ Ht))).
   - (* E_plam *)
-    intros phi Gamma A t t' a0 a1 Hp HP Ht (_ & Ht1 & Ht2).
-    repeat split; [exact HP | exact Hp |]; apply T_plam; [exact Ht2 | |].
+    intros phi Gamma A t t' a0 a1 Hp HP Ht (HA & Ht1 & Ht2).
+    repeat split; [exact HP | exact Hp |]; apply T_plam; [exact HA | exact Ht2 | |].
     + apply E_trans with (tm_dsubst1 d0 t);
         [exact (E_sym _ _ _ _ _ (tm_eq_dsubst1 _ _ _ _ _ d0 Ht)) |].
       exact (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ (E_path_beta _ _ _ _ _ _ d0 Hp Ht1))
@@ -379,7 +379,7 @@ Proof.
     intros phi Gamma A B t Ht HP.
     pose proof (has_ty_wf_ctx _ _ _ _ Ht) as HG; pose proof (wf_pi_inv _ _ _ _ HP) as [HA HB].
     pose proof (C_cons _ _ _ HG HA) as HG1.
-    repeat split; [exact HP | exact Ht |]; apply T_lam; [exact HA |].
+    repeat split; [exact HP | exact Ht |]; apply T_lam; [exact HA | exact HB |].
     rewrite <- (ty_subst1_var0_shift B); eapply T_app;
       [exact (has_ty_weaken _ _ _ _ _ Ht HG1) | apply T_var; [exact HG1 | constructor]].
   - (* E_fst_beta *)
@@ -405,7 +405,7 @@ Proof.
     intros phi Gamma A a0 a1 t Ht HP.
     repeat split; [exact HP | exact Ht |].
     pose proof (has_ty_dshift _ _ _ _ Ht) as Hs; cbn [ty_dshift ty_dsubst] in Hs.
-    apply T_plam.
+    apply T_plam; [exact (proj1 (wf_path_inv _ _ _ _ _ HP)) | | |].
     + pose proof (T_papp _ _ _ _ _ _ (dvar 0) Hs) as H; rewrite ty_dsubst1_fill in H; exact H.
     + unfold tm_dsubst1 at 1; cbn [tm_dsubst]; fold (tm_dsubst1 d0 (tm_dshift t)).
       rewrite tm_dsubst1_shift; exact (E_papp0 _ _ _ _ _ _ Ht).

@@ -58,7 +58,8 @@ Local Notation gen x := (x dim cof ceq cbot cshift cshift_ctx entails cof_le
   Entailment.E_refl cof_le_tl ty_dsubst1_subst1
   (fun xi r t => tm_dsubst_ren t (dscons r dvar) xi) ty_ren_dsubst1
   ty_subst_scons_shift ty_subst1_var0_shift fill_dsubst1
-  in_here C_cons T_var T_lam T_app T_pair T_fst T_snd T_conv TE_refl TE_trans
+  in_here C_cons T_var (fun phi Gamma A B t HA _ => T_lam phi Gamma A B t HA)
+  T_app T_pair T_fst T_snd T_conv TE_refl TE_trans
   Typing.E_refl E_sym E_trans E_conv E_app E_fst E_snd E_com_refl
   wf_pi_inv wf_sigma_inv wf_ctx_dshift wf_ctx_cof_weaken wf_ty_cof_cons
   has_ty_cof_weaken wf_ty_dsubst1 has_ty_dsubst1 wf_ty_weaken has_ty_weaken

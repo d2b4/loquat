@@ -54,7 +54,8 @@ Local Notation gen x := (x dim cof dvar d0 d1 dsubst dscons dshift dup
   (fun _ _ _ _ _ => eq_refl) (fun _ => eq_refl)
   ty_dsubst_ext tm_dsubst_ext ty_dsubst_comp tm_dsubst_comp dctx_id
   ty_dsubst_dsubst1 ty_dsubst_id
-  T_papp T_plam TE_sym E_trans E_com_tube wf_ty_dsubst1 has_ty_dsubst1
+  T_papp (fun phi Gamma A t a0 a1 _ => T_plam phi Gamma A t a0 a1)
+  TE_sym E_trans E_com_tube wf_ty_dsubst1 has_ty_dsubst1
   has_ty_dshift (proj2 (proj2 (proj2 (proj2 judg_dsubst)))) ty_eq_dsubst_conv
   wf_ty_incl tm_eq_cof_le wf_path_inv split3_eq has_ty_kan ctx_dsubst_shift2
   com_path_parts com_path_tube_typed).
