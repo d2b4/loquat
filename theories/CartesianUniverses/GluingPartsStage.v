@@ -16,7 +16,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingConv GluingLevels GluingParts.
-From Loquat.CartesianUniverses Require Import NbeCperStat NbeElPrem NbeKanPiLaws NbeNeApp NbeRegular
+From Loquat.CartesianUniverses Require Import NbeCperStat NbeKanPiLaws NbeNeApp NbeRegular
   NbeSemDsubst NbeShiftLaws.
 Import ListNotations.
 

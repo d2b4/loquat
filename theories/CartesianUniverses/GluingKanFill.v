@@ -18,7 +18,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require InstanceLaws Semantics.
 From Loquat.CartesianUniverses Require Export GluingKanBound.
-From Loquat.CartesianUniverses Require Import FillTyping NbeElPrem NbeSemComplete NbeSimClo GluingPathParts.
+From Loquat.CartesianUniverses Require Import FillTyping NbeSemComplete NbeSimClo GluingPathParts.
 Import ListNotations.
 
 (** * Along similar computations *)

@@ -24,7 +24,7 @@ From Stdlib Require Import List Arith Lia Bool.
 From Loquat.CartesianInterval Require Import Decision Faces FacesCanon InstanceLaws StageCases.
 From Loquat.CartesianUniverses Require Export NbeComElNe.
 From Loquat.CartesianUniverses Require Import NbeKanSelf NbeKanIcomPrem NbeCperStat NbeKanFill
-  NbeSubstWk NbeShiftLaws NbeSemDsubst NbeElPrem.
+  NbeSubstWk NbeShiftLaws NbeSemDsubst.
 Import ListNotations.
 
 (** * The readbacks of the two sides agree *)

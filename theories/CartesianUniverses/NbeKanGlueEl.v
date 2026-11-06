@@ -27,7 +27,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeKanGlue NbeKanIcomKan NbeEquivParts.
-From Loquat.CartesianUniverses Require Import NbeKanLineEl NbeKanLineGlueAll NbeReach NbeSemDsubst NbeAbsKripke NbeElPrem
+From Loquat.CartesianUniverses Require Import NbeKanLineEl NbeKanLineGlueAll NbeReach NbeSemDsubst NbeAbsKripke
   NbeKanLeftSubst Equivalences.
 Import ListNotations.
 

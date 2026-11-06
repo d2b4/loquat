@@ -52,6 +52,11 @@ Lemma comp_eq_shift_seq tau tau' c : creg c -> seq tau tau' ->
   comp_eq (comp_shift tau c) (comp_shift tau' c).
 Proof. intros (_ & H) Q m s; apply rrel_req, H, dcomp_seq; [apply seq_refl | exact Q]. Qed.
 
+(** An environment shifted along equal stages. *)
+Lemma ceenv_shift_seq tau tau' rho : cereg rho -> seq tau tau' ->
+  ceenv (cenv_shift tau rho) (cenv_shift tau' rho).
+Proof. intros G H k; apply comp_eq_shift_seq; [apply G | exact H]. Qed.
+
 Lemma comp_eq_ren xi c d : comp_eq c d -> comp_eq (cren xi c) (cren xi d).
 Proof. intros H m sigma; apply req_ren, H. Qed.
 

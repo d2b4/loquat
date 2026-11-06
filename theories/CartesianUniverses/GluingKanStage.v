@@ -19,7 +19,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingKanFill.
-From Loquat.CartesianUniverses Require Import FillTyping NbeKanIcomX NbeElPrem.
+From Loquat.CartesianUniverses Require Import FillTyping NbeKanIcomX.
 Import ListNotations.
 
 (** * One stage along equal closures *)

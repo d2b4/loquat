@@ -24,7 +24,7 @@ From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Decision Faces StageCases.
 From Loquat.CartesianUniverses Require Export NbeComEl.
 From Loquat.CartesianUniverses Require Import NbeComStage Fuel FuelOrder NbeKanIcomPrem
-  NbeCperStat NbeKanFill NbeSubstWk NbeShiftLaws NbeElPrem.
+  NbeCperStat NbeKanFill NbeSubstWk NbeShiftLaws.
 Import ListNotations.
 
 (** * The neutral composition at one fuel *)

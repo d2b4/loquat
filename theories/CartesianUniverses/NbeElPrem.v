@@ -29,13 +29,6 @@ From Loquat.CartesianUniverses Require Import NbeComEl NbeAbsSlots NbeSemDsubst
   NbeKanIcomPrem NbeShiftLaws NbeSubstWk NbeSemPath NbeSimClo NbeSlotCof ContextLaws.
 Import ListNotations.
 
-(** * Shifts along equal stages *)
-
-(** An environment shifted along equal stages. *)
-Lemma ceenv_shift_seq tau tau' rho : cereg rho -> seq tau tau' ->
-  ceenv (cenv_shift tau rho) (cenv_shift tau' rho).
-Proof. intros G H k; apply comp_eq_shift_seq; [apply G | exact H]. Qed.
-
 (** The environment of [vcom_el]'s composition at a stage [d], where
     the code line reads the code [A1] at [delta1]. *)
 Definition el_env (c t b : tm) (E0 : cenv) (d : stage) (A1 : ty) (delta1 : stage) : cenv :=

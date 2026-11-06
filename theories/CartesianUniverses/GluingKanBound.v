@@ -18,7 +18,7 @@ From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Faces.
 From Loquat.CartesianInterval Require Entailment InstanceLaws Semantics.
 From Loquat.CartesianUniverses Require Export GluingKan.
-From Loquat.CartesianUniverses Require Import KanTyping GluingReflect NbeElPrem GluingTeq.
+From Loquat.CartesianUniverses Require Import KanTyping GluingReflect GluingTeq.
 Import ListNotations.
 
 (** * Along the model *)
