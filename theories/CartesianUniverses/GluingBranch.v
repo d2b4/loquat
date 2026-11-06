@@ -1,9 +1,9 @@
 (** A branch of an eliminator at a scrutinee that reads a closed normal form, in
     C4's semantic judgments (GluingSemantic.v): at the closure a neutral eliminator
     reads it in, the motive under the constant, its readback, and the normal form
-    it is related to, which the neutral [if] and [s1ind] read, and a glued
-    substitution under the motive's binder. Moved here from GluingIf.v in part
-    (n4d7b2) of C4's Norm (docs/plans/c4-norm.md).
+    it is related to, which the neutral [if] and [s1ind] read; a glued substitution
+    under the motive's binder; and a branch glued at the scrutinee's motive. Moved
+    here from GluingIf.v in part (n4d7b2) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingIf.v (CartesianCircle), for what its
     rule of [if] and its GluingS1indNf.v's [s1ind] share.
@@ -94,6 +94,34 @@ Proof.
   pose proof (gtie_ext _ _ _ _ _ Rv' Ev (genv_tm_tie _ _ _ _ _ _ _ _ Tv Hg)) as Hy.
   pose proof (gl_reify _ _ _ _ _ _ _ _ _ Gx' G' Hy Pv' Hn) as Nn.
   rewrite ty_inst_subst1, Et in Nn; exact Nn.
+Qed.
+
+(** * A branch at the scrutinee's motive *)
+
+(** A scrutinee [x] the model relates to [t]: the branch [v] at [t], glued at the
+    motive under [x], as the eliminator [c] the model relates to the branch. *)
+Lemma gl_branch_scrut phi Gamma Delta tau rho delta A C x t v c :
+  wf_ty phi Gamma A -> wf_ty phi (A :: Gamma) C -> has_ty phi Gamma x A -> has_ty phi Gamma t A ->
+  has_ty phi Gamma v (ty_subst1 t C) -> gsem_ty phi Gamma A -> gsem_ty phi (A :: Gamma) C ->
+  gsem_tm phi Gamma t A -> gsem_tm phi Gamma v (ty_subst1 t C) -> genv phi Gamma Delta tau rho delta ->
+  cper A rho delta (ceval x rho delta) (ceval t rho delta) ->
+  (cper (ty_subst1 x C) rho delta (ceval v rho delta) (ceval v rho delta) ->
+   cper (ty_subst1 x C) rho delta c (ceval v rho delta)) ->
+  exists l, gl l (ty_subst1 x C) rho delta Delta
+    (ty_subst1 (tm_subst tau (tm_dsubst delta t)) (ty_subst (up tau) (ty_dsubst delta C)))
+    (tm_subst tau (tm_dsubst delta v)) c.
+Proof.
+  intros WA HC Tx Tt Tv IA IC It Iv Hg Hx Hc.
+  pose proof Hg as (_ & _ & _ & Gr & _).
+  pose proof (cereg_ccons _ _ (creg_eval x _ delta Gr) Gr) as Gc.
+  destruct (genv_family_lvl _ _ _ _ HC) as (k & Hk).
+  pose proof (cteq_trans _ _ _ _ _ _ _ _ _ _ Gr Gc Gr (cteq_sym _ _ _ _ _ _ _ Gc Gr (Hk _ _ _ _ t _ Hg Hx))
+    (Hk _ _ _ _ x _ Hg (genv_tm_cper _ _ _ _ _ _ _ _ Tx Hg))) as CT.
+  pose proof (proj1 (cper_teq _ _ _ _ _ _ _ _ _ Gr Gr CT) (genv_tm_cper _ _ _ _ _ _ _ _ Tv Hg)) as Pv.
+  pose proof (gsem_ty_subst1 _ _ _ _ _ WA HC Tt IA IC It) as IT.
+  destruct (gsem_tm_inst _ _ _ _ IT Iv _ _ _ _ Hg) as (l & Gv).
+  pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr CT (cper_sym _ _ _ _ _ Gr (Hc Pv)) Gv) as G.
+  rewrite ty_inst_subst1 in G; eexists; exact G.
 Qed.
 
 (** * Examples *)

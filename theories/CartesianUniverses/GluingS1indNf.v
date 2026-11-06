@@ -103,17 +103,10 @@ Section S1ind.
     intros Hc Nu D.
     assert (Hall : forall s, crnf (comp_shift s X) tbase)
       by (intros s; exact (s1_sel_stab _ _ _ _ Gr Px Hc (or_introl eq_refl) s)).
-    pose proof (cper_base_eval _ delta _ Gr RX Hall) as Hx0.
-    destruct (genv_family_lvl _ _ _ _ HC) as (k & Hk).
-    pose proof (cereg_ccons _ _ RX Gr) as Gc.
-    pose proof (cteq_trans _ _ _ _ _ _ _ _ _ _ Gr Gc Gr (cteq_sym _ _ _ _ _ _ _ Gc Gr (Hk _ _ _ _ tbase _ Hg Hx0))
-      (Hk _ _ _ _ x _ Hg Px)) as CT.
-    pose proof (proj1 (cper_teq _ _ _ _ _ _ _ _ _ Gr Gr CT) (genv_tm_cper _ _ _ _ _ _ _ _ Tb Hg)) as Pb.
-    pose proof (cper_s1ind_base _ _ _ C b l x _ _ Gr Gr Hall Pb) as Pc.
-    pose proof (gsem_ty_subst1 _ _ _ _ _ (W_s1 _ _ HG) HC (T_base _ _ HG) (gsem_W_s1 _ _) IC (gsem_T_base _ _)) as IT.
-    destruct (gsem_tm_inst _ _ _ _ IT Ib _ _ _ _ Hg) as (lb & Gb).
-    pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr CT (cper_sym _ _ _ _ _ Gr Pc) Gb) as G.
-    rewrite ty_inst_subst1 in G; cbn [tm_dsubst tm_subst] in G.
+    destruct (gl_branch_scrut _ _ _ _ _ _ _ _ _ _ _ _ (W_s1 _ _ HG) HC Tx (T_base _ _ HG) Tb (gsem_W_s1 _ _) IC
+      (gsem_T_base _ _) Ib Hg (cper_base_eval _ delta _ Gr RX Hall)
+      (cper_s1ind_base _ _ _ C b l x _ _ Gr Gr Hall)) as (lb & G).
+    cbn [tm_dsubst tm_subst] in G.
     exact (gs1ind_sel _ _ _ _ _ _ (nf_of_s1_base _ _ Nu) (fun H => E_s1ind_base _ _ _ _ _ H) G D).
   Qed.
 

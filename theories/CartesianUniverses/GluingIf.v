@@ -84,22 +84,15 @@ Section If.
     assert (Tt : has_ty phi Gamma t TBool) by (destruct Ht as [-> | ->]; [apply T_true | apply T_false]; exact HG).
     assert (It : gsem_tm phi Gamma t TBool) by (destruct Ht as [-> | ->]; [apply gsem_T_true | apply gsem_T_false]).
     assert (Et : tm_subst tau (tm_dsubst delta t) = t) by (destruct Ht as [-> | ->]; reflexivity).
-    pose proof (gsem_ty_subst1 _ _ _ _ _ (W_bool _ _ HG) HC Tt (gsem_W_bool _ _) IC It) as IT.
-    destruct (gsem_tm_inst _ _ _ _ IT Iv _ _ _ _ Hg) as (l & Gv).
     (* In the model, the motive at the scrutinee is the motive at the constant. *)
     destruct (proj1 (cper_bool_iff _ _ _ _ Gr) Pb) as (_ & _ & Bb & _ & _).
     assert (Hall : forall s, cnf b s t).
     { intros s; exact (cnf_seq _ _ _ _ Rb (dcomp_id_r s) (proj2 Bb dvar s t Ht Ct)). }
-    pose proof (cper_bool_const b t rho delta Ht Gr Rb (proj1 Bb) Hall) as Hx.
-    destruct (genv_family_lvl _ _ _ _ HC) as (k & Hk).
-    pose proof (cereg_ccons _ _ Rb Gr) as Gc.
-    pose proof (cteq_trans _ _ _ _ _ _ _ _ _ _ Gr Gc Gr (cteq_sym _ _ _ _ _ _ _ Gc Gr (Hk _ _ _ _ t _ Hg Hx))
-      (Hk _ _ _ _ u _ Hg Pb)) as C3.
-    pose proof (proj1 (cper_teq _ _ _ _ _ _ _ _ _ Gr Gr C3) (genv_tm_cper _ _ _ _ _ _ _ _ Tv Hg)) as Pv.
-    pose proof (cper_if_branch _ _ _ C u v1 v2 rho delta t v Gr Gr Hsel Hall Pv) as Pc.
-    pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr C3 (cper_sym _ _ _ _ _ Gr Pc) Gv) as G.
+    destruct (gl_branch_scrut _ _ _ _ _ _ _ _ _ _ _ _ (W_bool _ _ HG) HC Tu Tt Tv (gsem_W_bool _ _) IC It Iv Hg
+      (cper_bool_const b t rho delta Ht Gr Rb (proj1 Bb) Hall)
+      (cper_if_branch _ _ _ C u v1 v2 rho delta t v Gr Gr Hsel Hall)) as (l & G).
     (* In the terms, the [if] is its branch. *)
-    rewrite ty_inst_subst1, Et in G.
+    rewrite Et in G.
     pose proof (nf_of_canon _ _ _ Ht (gif_scrut t Ct)) as Eu.
     pose proof (ty_eq_subst1_arg _ _ _ _ _ _ HD gif_wf (proj1 (tm_eq_has_ty _ _ _ _ _ Eu)) Eu) as Ty.
     pose proof (genv_has_ty _ _ _ _ _ _ Hg _ _ T1) as Hv1.

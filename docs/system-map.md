@@ -768,14 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C4's `gif_const` (`GluingIf.v`) and `gs1ind_base` (`GluingS1indNf.v`) repeat one
-  chain: the family's closures at the constant and at the scrutinee made equal by
-  `genv_family_lvl`, the branch's instance by `gsem_ty_subst1`, and `gl_model` across
-  them. Fixing it gains one statement of a branch glued at the scrutinee's motive, and
-  brings `GluingS1indNf.v`, at 259 lines, under the guideline. Builds on it: those
-  two. Fix, one batch: state the
-  chain in `GluingBranch.v` as a lemma from the scrutinee's relation to the constant
-  and the eliminator's relation to the branch, and read it in the two.
 - C4's `CartesianUniverses/NbeNeS1ind.v` has 277 lines, over the guideline, by two
   subjects: the readings at `base` and `loop`, and those at a normal form that selects
   no branch, as `NbeNeIf.v` and `NbeNeIfStuck.v` split them for `if`. Fixing it gains
