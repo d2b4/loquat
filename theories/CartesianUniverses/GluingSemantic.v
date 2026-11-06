@@ -3,25 +3,29 @@
     that need no type former: variables, booleans and conversion. At every glued
     substitution (GluingEnv.v), a type is glued to its closure at a level chosen
     before the substitution, since a Π or Σ type's clause asks one level of its
-    family; and a term to its evaluation, at some level. A judgment need only be
-    shown at the identity stage. Part (n4d3) of C4's Norm
-    (docs/plans/c4-norm.md).
+    family; and a term to its evaluation, at some level and at some type glued
+    to the closure, by the decision of 2026-11-06 in docs/process/decisions.md:
+    an eliminator's instance type is not known to be glued. The instance's own
+    type is glued where its semantic judgment holds ([gsem_tm_inst]). Part (n4d3)
+    of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingSemantic.v (CartesianCircle).
-    Departures: levels stand where C3 has shapes, and conversion moves a term
+    Departures: levels stand where C3 has shapes, conversion moves a term
     along the completeness model's equality of closures ([gl_model]), where C3
-    has the relation's closure under equality of types at any two shapes.
+    has the relation's closure under equality of types at any two shapes, and a
+    term's judgment names no instance type, where C3's shapes read the syntax.
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.GluingEnv,
-    CartesianUniverses.CtxConv, CartesianInterval.Instances, Stdlib.
+    CartesianUniverses.CtxConv, CartesianUniverses.GluingParts,
+    CartesianInterval.Instances, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianUniverses Require Export GluingEnv.
-From Loquat.CartesianUniverses Require Import CtxConv.
+From Loquat.CartesianUniverses Require Import CtxConv GluingParts.
 Import ListNotations.
 
 (** * Semantic judgments *)
@@ -32,10 +36,10 @@ Definition gsem_ty (phi : list cof) (Gamma : list ty) (A : ty) : Prop :=
 
 Definition gsem_tm (phi : list cof) (Gamma : list ty) (t : tm) (A : ty) : Prop :=
   forall Delta tau rho delta, genv phi Gamma Delta tau rho delta ->
-    exists l, gl l A rho delta Delta (ty_subst tau (ty_dsubst delta A)) (tm_subst tau (tm_dsubst delta t)) (ceval t rho delta).
+    exists l T, gl l A rho delta Delta T (tm_subst tau (tm_dsubst delta t)) (ceval t rho delta).
 
-(** Each judgment need only be shown at the identity stage, since glued
-    substitutions are closed under later stages. *)
+(** Each judgment need only be shown at the identity stage, a term's at its
+    instance type, since glued substitutions are closed under later stages. *)
 Lemma gsem_ty_intro phi Gamma A l :
   (forall Delta tau rho delta, genv phi Gamma Delta tau rho delta ->
      exists P E, glu l A rho delta P E /\ P Delta (ty_subst tau (ty_dsubst delta A))) ->
@@ -57,7 +61,7 @@ Lemma gsem_tm_intro phi Gamma t A l :
        E Delta (ty_subst tau (ty_dsubst delta A)) (tm_subst tau (tm_dsubst delta t)) (ceval t rho delta)) ->
   gsem_tm phi Gamma t A.
 Proof.
-  intros H Delta tau rho delta Hg; exists l; intros sigma.
+  intros H Delta tau rho delta Hg; exists l, (ty_subst tau (ty_dsubst delta A)); intros sigma.
   pose proof (proj1 (proj2 (proj2 Hg))) as HD.
   pose proof (genv_later sigma (fun n => n) _ _ _ _ _ _ _ Hg (ren_ok_id _) (wf_ctx_dsubst sigma _ HD)) as Hg'.
   pose proof (proj1 (proj2 (proj2 (proj2 Hg)))) as Gr.
@@ -79,7 +83,7 @@ Proof.
   intros Hn Delta tau rho delta Hg; pose proof Hg as (_ & HG & _ & Gr & _ & H).
   destruct (H _ _ Hn) as (_ & l & Hl).
   destruct (genv_cteq _ _ _ _ _ _ _ _ (TE_refl _ _ _ (in_ctx_wf _ _ _ _ HG Hn)) Hg) as (k & C).
-  exists (max l k); cbn [tm_dsubst tm_subst].
+  exists (max l k), (ty_subst tau (ty_dsubst delta A)); cbn [tm_dsubst tm_subst].
   refine (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr C _ Hl).
   exact (cper_r_ccof _ _ _ _ _ _ Gr (creg_eval _ _ _ Gr) (ccof_sym _ _ (ccof_var _ _ _ Gr)) (genv_cper _ _ _ _ _ _ _ _ Hn Hg)).
 Qed.
@@ -119,19 +123,50 @@ Theorem gsem_conv phi Gamma t A B : ty_eq phi Gamma A B -> has_ty phi Gamma t A 
   gsem_tm phi Gamma t A -> gsem_tm phi Gamma t B.
 Proof.
   intros EX Ht H Delta tau rho delta Hg; pose proof Hg as (_ & _ & _ & Gr & _).
-  destruct (H _ _ _ _ Hg) as (l & Hl).
+  destruct (H _ _ _ _ Hg) as (l & T & Hl).
   destruct (genv_cteq _ _ _ _ _ _ _ _ EX Hg) as (k & C).
   pose proof (proj1 (cper_teq _ _ _ _ _ _ _ _ _ Gr Gr C) (genv_tm_cper _ _ _ _ _ _ _ _ Ht Hg)) as Pb.
-  pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr C Pb Hl) as Hm.
-  exists (max l k).
-  exact (gl_conv _ _ _ _ _ _ _ _ _ _ Gr Hm (genv_ty_eq _ _ _ _ _ _ Hg _ _ EX) (Typing.E_refl _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ Hm))).
+  exists (max l k), T; exact (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr C Pb Hl).
+Qed.
+
+(** * The instance's own type *)
+
+(** A type glued at every stage, at the identity stage. *)
+Lemma gty_at l A rho delta Gamma T : cereg rho -> gty l A rho delta Gamma T ->
+  exists P E, glu l A rho delta P E /\ P Gamma T.
+Proof.
+  intros Gr H; destruct (H dvar) as (P & E & D & He); rewrite dctx_id, ty_dsubst_id in He.
+  exists P, E; split; [| exact He].
+  exact (glu_ext _ _ _ _ _ _ _ _ (cereg_shift _ _ Gr) Gr (ceenv_shift_dvar _ Gr) (dcomp_id_l _) D).
+Qed.
+
+(** A term glued at a closure is glued at any type glued to that closure, since
+    two types glued to one closure are equal. *)
+Lemma gl_at_type l k A rho delta Delta T T' u c : cereg rho -> gty k A rho delta Delta T' ->
+  gl l A rho delta Delta T u c -> gl l A rho delta Delta T' u c.
+Proof.
+  intros Gr Hy H.
+  destruct (gty_at _ _ _ _ _ _ Gr Hy) as (P & E & D & Hp).
+  pose proof (tyof_unique _ _ _ _ _ _ _ _ Gr (ceenv_refl _) (seq_refl _) (gl_tyof _ _ _ _ _ _ _ _ Gr H)
+    (glu_tyof _ _ _ _ _ _ _ D Gr _ _ Hp)) as EX.
+  exact (gl_conv _ _ _ _ _ _ _ _ _ _ Gr H EX (Typing.E_refl _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ H))).
+Qed.
+
+(** A term's judgment at its instance type, given the type's judgment. *)
+Theorem gsem_tm_inst phi Gamma t A : gsem_ty phi Gamma A -> gsem_tm phi Gamma t A ->
+  forall Delta tau rho delta, genv phi Gamma Delta tau rho delta ->
+  exists l, gl l A rho delta Delta (ty_subst tau (ty_dsubst delta A)) (tm_subst tau (tm_dsubst delta t)) (ceval t rho delta).
+Proof.
+  intros (k & IA) It Delta tau rho delta Hg; pose proof Hg as (_ & _ & _ & Gr & _).
+  destruct (It _ _ _ _ Hg) as (l & T & H).
+  exists l; exact (gl_at_type _ _ _ _ _ _ _ _ _ _ Gr (IA _ _ _ _ Hg) H).
 Qed.
 
 (** * Examples *)
 
 (** [true] is glued at the empty context, under any regular environment. *)
 Example gl_true_nil rho : cereg rho -> exists l, gl l TBool rho dvar [] TBool ttrue (ceval ttrue rho dvar).
-Proof. intros Gr; exact (gsem_T_true [] [] [] _ _ _ (genv_nil _ Gr)). Qed.
+Proof. intros Gr; exact (gsem_tm_inst [] [] _ _ (gsem_W_bool _ _) (gsem_T_true _ _) [] _ _ _ (genv_nil _ Gr)). Qed.
 
 (** The type [bool] is glued at the empty context. *)
 Example gty_bool_nil rho : cereg rho -> exists l, gty l TBool rho dvar [] TBool.

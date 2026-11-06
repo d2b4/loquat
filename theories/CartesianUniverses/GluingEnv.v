@@ -23,6 +23,7 @@
     CartesianUniverses.GluingTieLaws, CartesianUniverses.CtxConv,
     CartesianUniverses.Functionality,
     CartesianUniverses.NbeElPrem, CartesianUniverses.NbeCsemSubst,
+    CartesianUniverses.NbeSemPi,
     CartesianUniverses.NbeSimClo, CartesianUniverses.NbeRenLaws,
     CartesianUniverses.NbeSemComplete, CartesianInterval.Instances,
     Stdlib.
@@ -32,7 +33,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianUniverses Require Export GluingEnvModel GluingFamilyRen GluingTieLaws.
-From Loquat.CartesianUniverses Require Import CtxConv Functionality NbeElPrem NbeCsemSubst NbeSimClo NbeRenLaws NbeSemComplete.
+From Loquat.CartesianUniverses Require Import CtxConv Functionality NbeElPrem NbeCsemSubst NbeSemPi NbeSimClo NbeRenLaws NbeSemComplete.
 Import ListNotations.
 
 (** * Glued substitutions *)
@@ -109,6 +110,20 @@ Proof.
   pose proof (proj2 Sv _ _ _ _ _ Hs Gr Gr Hp) as P; rewrite ty_subst_id in P; cbn [tm_subst] in P.
   pose proof (ccof_var n rho delta Gr) as C.
   exact (cper_l_ccof _ _ _ _ _ _ Gr (Gr n) C (cper_r_ccof _ _ _ _ _ _ Gr (Gr n) C P)).
+Qed.
+
+(** A family at an argument's evaluation is the instance at the argument, by the
+    model alone. *)
+Lemma genv_family_at phi Gamma Delta tau rho delta A B u : wf_ty phi (A :: Gamma) B -> has_ty phi Gamma u A ->
+  genv phi Gamma Delta tau rho delta ->
+  exists l, cteq l B (ccons (ceval u rho delta) rho) delta (ty_subst1 u B) rho delta.
+Proof.
+  intros HB Hu (Hs & _ & _ & Gr & Hp & _).
+  destruct (csem_family_at _ _ _ _ _ _ _ _ _ _ (csem_ty_eq_of _ _ _ _ (TE_refl _ _ _ HB))
+    (csem_tm_eq_of _ _ _ _ _ (Typing.E_refl _ _ _ _ Hu)) Hs Gr Gr Hp) as (l & C).
+  assert (Eu : ty_subst (up var) B = B).
+  { rewrite <- (ty_subst_id B) at 2; apply ty_subst_ext; intros [| n]; reflexivity. }
+  exists l; rewrite tm_subst_id, ty_subst_id, Eu in C; exact C.
 Qed.
 
 (** ** What the relations give *)

@@ -19,6 +19,34 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-06: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), revising the entry below on where C4's gluing gets the
+  family of an eliminator. Building that entry's option (a) showed its
+  cost: `Presupposition.v` imports the Kan typing files, which apply
+  `LibCubical`'s lemmas to the rules premise-free, so premises on `T_fst`
+  and the others have no premise-free form before it, and the library
+  lemmas (`has_ty_fst_equiv` among them) would gain premises across C1c,
+  C2, C3 and C4. A copy of the judgments fails at `T_conv`, whose
+  validity reads an equality's right side. Options now: (a) as below,
+  with that cost; (d) `gsem_tm` holds a term at some type glued to the
+  closure, not at its instance type. An eliminator then reads the parts
+  its argument's clause names, and needs no judgment at the family: the
+  argument, glued at a type glued to the domain's closure, is glued at
+  that clause's domain, since two types glued to one closure are equal
+  (`gl_at_type`), and the result is glued at that clause's instance.
+  The instance type is recovered where its own judgment holds
+  (`gsem_tm_inst`), which soundness has from a type's well-formedness by
+  presupposition. Only introductions must name a type: `T_lam` needs the
+  family's judgment and `T_plam` the line's, which their premises do not
+  give, since a term's judgment no longer gives its type's. Chosen: (d),
+  with those two rules taking those premises, part (n4d4p) of
+  `docs/plans/c4-norm.md`, whose use in `LibCubical` is three sites, and
+  each system's instance a wrapper. Untested: that the rest of (n4d) to
+  (n4f) go through at the weaker judgment; `gsem_T_app` is its first
+  test. Reversing means restating each rule at the instance type, with
+  (a)'s cost; it stops being cheap once (n4f) reads the judgment. Decided
+  under the reversible-decision rule; the owner may overturn it.
+- 2026-11-06: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on where C4's gluing gets the family of an eliminator.
   `T_app`, `T_fst`, `T_snd`, `T_papp` and `T_unglue` premise only the
   typing of their argument. Gluing's rule at each reads the instance's
@@ -43,7 +71,8 @@ or "below", it means the backlog of its date, which
   (n4d4p) of `docs/plans/c4-norm.md` does. Reversing costs (b)'s
   induction and the premises' uses; it stops being cheap once (n4f)'s
   fundamental lemma reads the premises. Decided under the
-  reversible-decision rule; the owner may overturn it.
+  reversible-decision rule; the owner may overturn it. Revised by the
+  entry above, the same day.
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the glued substitutions and semantic judgments of C4's Norm

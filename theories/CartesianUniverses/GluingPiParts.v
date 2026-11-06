@@ -49,15 +49,6 @@ Proof.
   rewrite <- (crbty_unique _ _ _ _ _ Gs H2 HN'); exists m; exact H1.
 Qed.
 
-(** A type glued at every stage, at the identity stage. *)
-Lemma gty_at l A rho delta Gamma T : cereg rho -> gty l A rho delta Gamma T ->
-  exists P E, glu l A rho delta P E /\ P Gamma T.
-Proof.
-  intros Gr H; destruct (H dvar) as (P & E & D & He); rewrite dctx_id, ty_dsubst_id in He.
-  exists P, E; split; [| exact He].
-  exact (glu_ext _ _ _ _ _ _ _ _ (cereg_shift _ _ Gr) Gr (ceenv_shift_dvar _ Gr) (dcomp_id_l _) D).
-Qed.
-
 (** An instance of a family under a binder, at a later stage and renaming. *)
 Lemma ty_later_up sigma xi tau delta B b :
   ty_subst1 b (ty_ren (up_ren xi) (ty_dsubst sigma (ty_subst (up tau) (ty_dsubst delta B)))) =
