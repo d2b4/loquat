@@ -37,8 +37,14 @@ fragment, which has no Kan composition and no Glue types.
     line's size (decision of 2026-11-06 in
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
-    - (n4e4) Π, Σ and path lines, after C3's `GluingComAtPi.v`,
-      `GluingComAtSigma.v` and `GluingComAtPath.v`;
+    - (n4e4) Π, Σ and path lines. Split, each part may split further:
+      - (n4e4b) every later stage: `gkan` concludes at one stage, and a Π line's
+        argument and family ask the coercion and the filler at every stage (`gout`,
+        `gl`), so `gcom_prem` moves to a later stage, by `ckan_prem_shift`
+        (`NbeKanIcomPrem.v`) for its model part, and at a renaming;
+      - (n4e4c) Π lines, after C3's `GluingComAtPi.v`;
+      - (n4e4d) Σ lines, after C3's `GluingComAtSigma.v`;
+      - (n4e4e) path lines, after C3's `GluingComAtPath.v`;
     - (n4e5) Glue lines, after C3's `GluingComAtGlue.v` and what it reads;
     - (n4e6) universes, at `com_u`, which C3 has no case for;
     - (n4e7) the induction, and the rule `T_com`. `GluingKan.v`'s `gcom_prem` asks

@@ -142,28 +142,17 @@ Proof.
   - apply comp_eq_eval; [apply ceenv_sym, ceenv_shift_comp, G' | exact Q].
 Qed.
 
-(** The filler at the point [y]: related to the other side's, to the
-    tube where the cofibration holds, and to the base at [y = r]. *)
-Lemma fill_kan sigma y :
-  let D := dscons y (dcomp sigma delta) in
-  cper A (cenv_shift sigma rho) D (ceval (fill A r a t b) (cenv_shift sigma rho) D)
-    (ceval (fill A' r1 a' t' b') (cenv_shift sigma rho') D) /\
-  (Semantics.sat (dcomp sigma delta) a ->
-   cper A (cenv_shift sigma rho) D (ceval (fill A r a t b) (cenv_shift sigma rho) D)
-     (ctube t' rho' delta sigma y)) /\
-  (dsubst (dcomp sigma delta) r = y ->
-   cper A (cenv_shift sigma rho) D (ceval (fill A r a t b) (cenv_shift sigma rho) D)
-     (comp_shift sigma (ceval b' rho' delta))).
+(** The premises of the Kan predicate at the filler's line, at the point [y]. *)
+Lemma fill_kan_prem sigma y :
+  ckan_prem l (ty_dsubst (dup dshift) A) (ty_dsubst (dup dshift) A') (cenv_shift sigma rho)
+    (cenv_shift sigma rho') (dscons y (dcomp sigma delta)) (dshift_dim r) (dshift_dim r1) (dvar 0) (dvar 0)
+    (cshift a) (cshift a') (tm_dsubst (dup dshift) t) (tm_dsubst (dup dshift) t') (tm_dshift b) (tm_dshift b').
 Proof.
-  intros D.
+  set (D := dscons y (dcomp sigma delta)).
   assert (G1 : cereg (cenv_shift sigma rho)) by cregs.
   assert (G1' : cereg (cenv_shift sigma rho')) by cregs.
-  assert (QD : seq (dcomp (dscons y D) (dup dshift)) D) by (intros [| n]; reflexivity).
   assert (QS : seq (dcomp D dshift) (dcomp sigma delta)) by (intros n; reflexivity).
-  pose proof (K sigma y (dshift_dim r) (dshift_dim r1) (dvar 0) (dvar 0) (cshift a) (cshift a')
-    (tm_dsubst (dup dshift) t) (tm_dsubst (dup dshift) t') (tm_dshift b) (tm_dshift b')) as P;
-    fold D in P.
-  destruct P as (P1 & P2 & P3).
+  split; [| split; [| split; [| split; [| split; [| split]]]]].
   - unfold D; rewrite !dsubst_dscons_shift, !dsubst_dcomp, Er; reflexivity.
   - reflexivity.
   - intros sigma2; unfold D; rewrite !InstanceLaws.sat_line_stage; apply Ea.
@@ -222,22 +211,44 @@ Proof.
     + apply comp_eq_eval; [apply ceenv_sym, ceenv_shift_comp, G | exact Q].
     + eapply comp_eq_trans; [apply comp_eq_shift_eval, G |].
       apply comp_eq_eval; [apply ceenv_sym, ceenv_shift_comp, G | apply dcomp_assoc].
-  - change (dsubst D (dvar 0)) with y in P1, P2, P3.
-    rewrite (cper_ty_dsubst_seq _ _ _ _ _ _ _ G1 QD) in P1.
-    rewrite (cper_ty_dsubst_seq _ _ _ _ _ _ _ G1 QD) in P2.
-    rewrite (cper_ty_dsubst_seq _ _ _ _ _ _ _ G1 QD) in P3.
-    assert (R : creg (ceval (fill A r a t b) (cenv_shift sigma rho) D)) by (apply creg_eval, G1).
-    unfold fill in R |- *; split; [exact P1 | split].
-    + intros Ha.
-      assert (Ha' : Semantics.sat D (cshift a)) by (unfold D; apply sat_cshift, Ha).
-      specialize (P2 Ha').
-      rewrite (cper_r_dsubst _ _ _ _ _ _ _ _ _ G1 G1' R QD) in P2; exact P2.
-    + intros Ey.
-      assert (Ey' : dsubst D (dshift_dim r) = y) by (unfold D; rewrite dsubst_dscons_shift; exact Ey).
-      specialize (P3 Ey'); unfold tm_dshift in P3.
-      rewrite (cper_r_dsubst _ _ _ _ _ _ _ _ _ G1 G1' R QS) in P3.
-      exact (cper_r_eq _ _ _ _ _ _ G1 ltac:(apply creg_shift, creg_eval, G')
-        (comp_eq_sym _ _ (comp_eq_shift_eval _ _ _ _ G')) P3).
+Qed.
+
+(** The filler at the point [y]: related to the other side's, to the
+    tube where the cofibration holds, and to the base at [y = r]. *)
+Lemma fill_kan sigma y :
+  let D := dscons y (dcomp sigma delta) in
+  cper A (cenv_shift sigma rho) D (ceval (fill A r a t b) (cenv_shift sigma rho) D)
+    (ceval (fill A' r1 a' t' b') (cenv_shift sigma rho') D) /\
+  (Semantics.sat (dcomp sigma delta) a ->
+   cper A (cenv_shift sigma rho) D (ceval (fill A r a t b) (cenv_shift sigma rho) D)
+     (ctube t' rho' delta sigma y)) /\
+  (dsubst (dcomp sigma delta) r = y ->
+   cper A (cenv_shift sigma rho) D (ceval (fill A r a t b) (cenv_shift sigma rho) D)
+     (comp_shift sigma (ceval b' rho' delta))).
+Proof.
+  intros D.
+  assert (G1 : cereg (cenv_shift sigma rho)) by cregs.
+  assert (G1' : cereg (cenv_shift sigma rho')) by cregs.
+  assert (QD : seq (dcomp (dscons y D) (dup dshift)) D) by (intros [| n]; reflexivity).
+  assert (QS : seq (dcomp D dshift) (dcomp sigma delta)) by (intros n; reflexivity).
+  destruct (fill_kan_prem sigma y) as (E1 & E2 & E3 & E4 & E5 & E6 & E7); fold D in E1, E2, E3, E4, E5, E6, E7.
+  destruct (K sigma y _ _ _ _ _ _ _ _ _ _ E1 E2 E3 E4 E5 E6 E7) as (P1 & P2 & P3).
+  fold D in P1, P2, P3; change (dsubst D (dvar 0)) with y in P1, P2, P3.
+  rewrite (cper_ty_dsubst_seq _ _ _ _ _ _ _ G1 QD) in P1.
+  rewrite (cper_ty_dsubst_seq _ _ _ _ _ _ _ G1 QD) in P2.
+  rewrite (cper_ty_dsubst_seq _ _ _ _ _ _ _ G1 QD) in P3.
+  assert (R : creg (ceval (fill A r a t b) (cenv_shift sigma rho) D)) by (apply creg_eval, G1).
+  unfold fill in R |- *; split; [exact P1 | split].
+  + intros Ha.
+    assert (Ha' : Semantics.sat D (cshift a)) by (unfold D; apply sat_cshift, Ha).
+    specialize (P2 Ha').
+    rewrite (cper_r_dsubst _ _ _ _ _ _ _ _ _ G1 G1' R QD) in P2; exact P2.
+  + intros Ey.
+    assert (Ey' : dsubst D (dshift_dim r) = y) by (unfold D; rewrite dsubst_dscons_shift; exact Ey).
+    specialize (P3 Ey'); unfold tm_dshift in P3.
+    rewrite (cper_r_dsubst _ _ _ _ _ _ _ _ _ G1 G1' R QS) in P3.
+    exact (cper_r_eq _ _ _ _ _ _ G1 ltac:(apply creg_shift, creg_eval, G')
+      (comp_eq_sym _ _ (comp_eq_shift_eval _ _ _ _ G')) P3).
 Qed.
 
 End Fill.

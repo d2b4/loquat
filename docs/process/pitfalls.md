@@ -128,6 +128,7 @@ also goes into its standards.
 
 ## Grep and tooling
 
+- `rocq_check` from a `rocq_start` preamble of several `From ... Require Import` lines, "The variable X was not found" for a lemma of a listed module, and `Locate X` shows only `Module.X`: the module was not imported in that state. Repeat its `Require Import` at the head of the `rocq_check` body. (2026-11-06)
 - `make`, `make: *** [Makefile:21: build] Error 1`, with no compiler error in the log, once after a script rewrote imports in about 90 files: run it again before looking for the cause. It passed the second time with one comment changed; the first failure's cause is not known. (2026-11-06)
 ### Grep and search
 

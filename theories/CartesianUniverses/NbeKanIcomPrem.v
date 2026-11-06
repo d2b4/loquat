@@ -29,22 +29,6 @@ Import ListNotations.
 
 (** * The premises of composition at every later stage *)
 
-(** The premises of [ckan_at A A'] at one right side. *)
-Definition ckan_prem (l : nat) (A A' : ty) (rho rho' : cenv) (delta : stage) (r r1 r' r1' : dim)
-  (a a' : cof) (t t' b b' : tm) : Prop :=
-  dsubst delta r = dsubst delta r1 /\ dsubst delta r' = dsubst delta r1' /\
-  (forall sigma, Semantics.sat (dcomp sigma delta) a <-> Semantics.sat (dcomp sigma delta) a') /\
-  (forall sigma x, cteq l A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
-     A' (cenv_shift sigma rho') (dscons x (dcomp sigma delta))) /\
-  cper A rho (dscons (dsubst delta r) delta) (ceval b rho delta) (ceval b' rho' delta) /\
-  (forall sigma x, Semantics.sat (dcomp sigma delta) a ->
-     cper A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
-       (ctube t rho delta sigma x) (ctube t' rho' delta sigma x)) /\
-  (forall sigma, Semantics.sat (dcomp sigma delta) a ->
-     cper A (cenv_shift sigma rho) (dscons (dsubst (dcomp sigma delta) r) (dcomp sigma delta))
-       (ctube t rho delta sigma (dsubst (dcomp sigma delta) r))
-       (comp_shift sigma (ceval b rho delta))).
-
 (** A tube at a stage after a later one is the tube at the composite. *)
 Lemma comp_eq_ctube_later t rho delta sigma s x : cereg rho ->
   comp_eq (ctube t rho delta (dcomp sigma s) x) (ctube t (cenv_shift s rho) (dcomp s delta) sigma x).
