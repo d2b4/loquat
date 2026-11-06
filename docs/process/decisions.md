@@ -19,6 +19,19 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-06: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on how gluing reads a composition at a Glue line off its cofibration, C4's Norm part
+  (n4e5) ([c4-norm.md](../plans/c4-norm.md)). Evaluation reads such a composition stage by stage,
+  as composition in `T` where `∀z.α` holds and as `com_glue` elsewhere. Options: (a) C3's split by
+  stage (`GluingComAtGlue.v`, `GluingGluePartAt.v`), which reads its relation at each stage; (b) move
+  the composition along the model to `com_glue`, as `NbeKanGlue.v`'s `gk_left_l` relates them, since
+  C4's clause (`gglue_tm`) asks only the `unglue` at one stage and later stages go through `gl`. Choice:
+  (b), not yet tested, with the on-cofibration case apart as `gkan_glue_on`, since a line's instance
+  need not be a Glue type there. Why: it spares a counterpart of `GluingGluePartAt.v`, and the model
+  already has the relation. Reversing costs a new file after C3's and a change to (n4e5f) only; it
+  stops being cheap once (n4e5f) lands on it. Decided under the reversible-decision rule; the owner
+  may overturn it.
+- 2026-11-06: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on where a line's relation to its closure lives, C4's Norm part
   (n4e4e) ([c4-norm.md](../plans/c4-norm.md)), found planning it. Under `com_path`'s
   `plam` the inner tube holds the path's endpoints, whose ties to the closure's

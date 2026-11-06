@@ -43,10 +43,9 @@ fragment, which has no Kan composition and no Glue types.
       asks only the `unglue`, in `B`, and at a stage where the cofibration holds, `T`.
       The composition is moved along the model to `com_glue`, as `NbeKanGlue.v`'s
       `gk_left_l`, so C3's split by stage in `GluingComAtGlue.v` is not needed, untested.
-      Where `∀z.α` holds, `GluingKanGlueOn.v`'s `gkan_glue_on`. Split, off it, each part
-      may split further:
-      - (n4e5b) the line's parts, and the premises of the composition of the `unglue`s, after
-        C3's `GluingComAtUnglue.v`;
+      Where `∀z.α` holds, `GluingKanGlueOn.v`'s `gkan_glue_on`; off it, the line's parts are
+      `GluingKanGlueLine.v`'s and the premises of the composition of the `unglue`s
+      `GluingKanGlueUnglue.v`'s. Split, off it, each part may split further:
       - (n4e5c) the fiber: `contr_extend` at `hfiber`, after C3's `GluingIcomFiberAt.v`;
       - (n4e5d) `icom_glue`'s tube at the target and `wglue`, after C3's `GluingIcomTubeAt.v`
         and `GluingWglueAt.v`;
