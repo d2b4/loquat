@@ -68,7 +68,7 @@ Proof.
     - exact (gl_line_of _ _ _ _ _ _ _ _ d1 WA T1 IA I1 Hg).
     - exact (gl_line_of _ _ _ _ _ _ _ _ d0 WA T0 IA I0 Hg). }
   apply (gsem_ty_intro _ _ _ l); intros Delta tau rho delta Hg.
-  destruct (H _ _ _ _ Hg) as (TA & Hp & Hy).
+  destruct (H _ _ _ _ Hg) as (TA & Hp & Hy & _).
   eexists; eexists; split; [exact (glu_path _ _ _ _ _ _ _ _ _ _ _ TA (gty_same_refl _) (gtm_same_refl _)) |].
   split; [exact Hy |].
   do 3 eexists; split; [exact (TE_refl _ _ _ (genv_wf_ty _ _ _ _ _ _ Hg _ HT)) | exact Hp].
@@ -110,7 +110,7 @@ Proof.
     - exact (gl_line_eq _ _ _ _ _ _ _ _ _ d1 WA Ht E1 IA It Hg).
     - exact (gl_line_eq _ _ _ _ _ _ _ _ _ d0 WA Ht E0 IA It Hg). }
   apply (gsem_tm_intro _ _ _ _ l); intros Delta tau rho delta Hg.
-  destruct (H _ _ _ _ Hg) as (TA & Hp & Hy).
+  destruct (H _ _ _ _ Hg) as (TA & Hp & Hy & _).
   pose proof Hg as (_ & _ & _ & Gr & _).
   pose proof (genv_has_ty _ _ _ _ _ _ Hg _ _ Tp) as Tl.
   pose proof (genv_wf_ty _ _ _ _ _ _ Hg _ HT) as HT'.

@@ -84,6 +84,20 @@ Proof.
   apply ty_subst_ext; intros n; unfold dlift; rewrite tm_dsubst_dscons_dshift; reflexivity.
 Qed.
 
+(** A line's body's instance, likewise, and under the fresh dimension. *)
+Lemma tm_line_later r sigma xi tau delta t :
+  tm_ren xi (tm_dsubst (dscons r sigma) (tm_subst (dlift tau) (tm_dsubst (dup delta) t))) =
+  tm_subst (fun n => tm_ren xi (tm_dsubst sigma (tau n))) (tm_dsubst (dscons r (dcomp sigma delta)) t).
+Proof.
+  rewrite tm_later.
+  rewrite (tm_dsubst_ext t _ (dscons r (dcomp sigma delta)))
+    by (intros [| n]; [reflexivity | cbn; unfold dcomp; cbn; destruct (delta n); reflexivity]).
+  apply tm_subst_ext; intros n; unfold dlift; rewrite tm_dsubst_dscons_dshift; reflexivity.
+Qed.
+
+Lemma tm_dsubst_dscons_shift t : tm_dsubst (dscons (dvar 0) dshift) t = t.
+Proof. rewrite (tm_dsubst_ext t _ dvar) by (intros [| n]; reflexivity); apply tm_dsubst_id. Qed.
+
 (** * A path type's parts *)
 
 (** The total relations of the line at a level. *)
@@ -102,13 +116,17 @@ Proof.
 Qed.
 
 (** What formation gives at a glued substitution, at the total relations of the
-    line: the line's derivations, the instance's parts in them, and its reading. *)
+    line: the line's derivations, the instance's parts in them, its reading, and
+    its endpoints' normal forms. *)
 Definition gpath_at (phi : list cof) (Gamma : list ty) (A : ty) (a0 a1 : tm) (l : nat) : Prop :=
   forall Delta tau rho delta, genv phi Gamma Delta tau rho delta ->
     (forall s r, glu l A (cenv_shift s rho) (dscons r (dcomp s delta)) (gpl l A rho delta s r) (gel l A rho delta s r)) /\
     gpath_parts a0 a1 rho delta (gpl l A rho delta) (gel l A rho delta) Delta
       (ty_subst (dlift tau) (ty_dsubst (dup delta) A)) (tm_subst tau (tm_dsubst delta a0)) (tm_subst tau (tm_dsubst delta a1)) /\
-    tyof (TPath A a0 a1) rho delta Delta (ty_subst tau (ty_dsubst delta (TPath A a0 a1))).
+    tyof (TPath A a0 a1) rho delta Delta (ty_subst tau (ty_dsubst delta (TPath A a0 a1))) /\
+    forall b, exists n, crb A rho (dscons (dend b) delta) (ceval (tend b a0 a1) rho delta) n /\
+      nf_of Delta (ty_dsubst1 (dend b) (ty_subst (dlift tau) (ty_dsubst (dup delta) A)))
+        (tm_subst tau (tm_dsubst delta (tend b a0 a1))) n.
 
 (** From the line's judgment and the endpoints glued at the line. *)
 Lemma gpath_at_intro phi Gamma A a0 a1 : wf_ty phi Gamma (TPath A a0 a1) ->
@@ -161,7 +179,7 @@ Proof.
     exact (proj2 (glu_grr _ _ _ _ _ _ (TA dvar (dend b)) (Gs dvar)) _ _ _ _ _ _ He G' Hy
       (cper_eenv _ _ _ _ _ _ _ Gr (Gs dvar) Es Qs Pe) (crb_move _ _ _ _ _ _ _ _ Es Qs (comp_eq_refl _) Cn)). }
   destruct (Hb false) as (B0 & n0 & C0 & N0); destruct (Hb true) as (B1 & n1 & C1 & N1).
-  split; [exact TA | split; [exact (conj HL (conj B0 B1)) |]].
+  split; [exact TA | split; [exact (conj HL (conj B0 B1)) | split; [| intros b; exact (proj2 (Hb b))]]].
   pose proof (HL dshift (dvar 0)) as Hf; rewrite ty_dsubst_dscons_shift, dctx_dshift in Hf.
   destruct (glu_tyof _ _ _ _ _ _ _ (TA _ _) (Gs _) _ _ Hf) as (NA & RA & Na & _).
   pose proof (crbty_path_of _ _ _ _ _ _ _ _ Gr RA C0 C1) as Rp.
