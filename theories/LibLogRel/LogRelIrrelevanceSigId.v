@@ -15,19 +15,20 @@
     resolution (LibLogRel.TermFormers).
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics, LibLogRel.TermFormers,
-    LibLogRel.JudgmentNotations, LibLogRel.NotationsLogRel,
+    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
+    LibLogRel.TermFormers, LibLogRel.JudgmentNotations,
     LibLogRel.LogRelPrelude, .LogRelUniverse, .LogRelNe, .LogRelPoly,
-    .LogRelPi, .LogRelNat, .LogRelEmpty, .LogRelSig, .LogRelId, .LogRelDef,
-    .LogRelHelper, .LogRelHelperId, LibLogRel.Syntax.RawWeakening,
-    LibLogRel.Syntax.WellWeakening, LibLogRel.AutoSubst, Stdlib.
+    .LogRelPi, .LogRelNat, .LogRelEmpty, .LogRelSig, .LogRelId,
+    .LogRelDef, .LogRelHelper, .LogRelHelperId,
+    LibLogRel.Syntax.RawWeakening, LibLogRel.Syntax.WellWeakening,
+    LibLogRel.AutoSubst, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import CRelationClasses.
-From Loquat.LibLogRel Require Import Utils Tactics TermFormers JudgmentNotations
-  NotationsLogRel LogRelPrelude LogRelPoly LogRelNe LogRelUniverse LogRelPi
+From Loquat.LibLogRel Require Import Utils Tactics TermFormers
+  JudgmentNotations LogRelPrelude LogRelPoly LogRelNe LogRelUniverse LogRelPi
   LogRelSig LogRelNat LogRelEmpty LogRelId LogRelDef LogRelHelper
   LogRelHelperId.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.

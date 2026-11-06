@@ -12,17 +12,17 @@
     LibLogRel.LogRelWhRedTmHelper, which Helper.v re-exports.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
-    LibLogRel.NotationsLogRel, MLTTSigmaId_WeakJ.LogicalRelation.Definition.Prelude,
-    MLTTSigmaId_WeakJ.LogicalRelation.Definition.Ne,
-    LibLogRel.LogRelId, Stdlib.
+    Dependencies: MLTTSigmaId_WeakJ.Syntax.All,
+    MLTTSigmaId_WeakJ.GenericAll,
+    MLTTSigmaId_WeakJ.LogicalRelation.Definition.Prelude,
+    MLTTSigmaId_WeakJ.LogicalRelation.Definition.Ne, LibLogRel.LogRelId,
+    Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Definition Require Import Prelude Ne.
 From Loquat.LibLogRel Require Export LogRelId.

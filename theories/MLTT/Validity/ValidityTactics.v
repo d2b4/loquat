@@ -8,12 +8,12 @@
     module Examples; the rest is in MLTT.Validity.ValidityTacticsMore.
 
     System: MLTT. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.PackedPER, LibLogRel.PERTacticsUF,
-    LibLogRel.PERTactics, MLTT.Syntax.All, MLTT.GenericAll,
-    LibLogRel.NotationsLogRel, MLTT.LogicalRelation,
-    MLTT.LogicalRelation.Properties, MLTT.Validity.Validity,
-    .Induction, .Irrelevance, .IrrelevancePER, .Properties, .Escape,
-    Stdlib, Ltac2 (shipped with rocq-core).
+    Dependencies: LibLogRel.Utils, LibLogRel.PackedPER,
+    LibLogRel.PERTacticsUF, LibLogRel.PERTactics, MLTT.Syntax.All,
+    MLTT.GenericAll, MLTT.LogicalRelation,
+    MLTT.LogicalRelation.Properties, MLTT.Validity.Validity, .Induction,
+    .Irrelevance, .IrrelevancePER, .Properties, .Escape, Stdlib, Ltac2
+    (shipped with rocq-core).
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -22,7 +22,6 @@ From Ltac2 Require Import Ltac2 Printf.
 From Stdlib Require Import CRelationClasses.
 From Loquat.LibLogRel Require Import Utils PackedPER PERTacticsUF PERTactics.
 From Loquat.MLTT.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTT Require Import GenericAll LogicalRelation.
 From Loquat.MLTT.LogicalRelation Require Import Properties.
 From Loquat.MLTT.Validity Require Import Validity Induction Irrelevance IrrelevancePER

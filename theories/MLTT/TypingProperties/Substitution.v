@@ -14,21 +14,20 @@
 
     System: MLTT. Layer: syntactic metatheory.
     Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    LibLogRel.NotationsLogRel, MLTT.DeclarativeTyping,
-    MLTT.DeclarativeInstances, MLTT.DeclarativeInduction,
+    MLTT.DeclarativeTyping, MLTT.DeclarativeInstances,
+    MLTT.DeclarativeInduction,
     MLTT.TypingProperties.DeclarativeBoundaries,
     MLTT.TypingProperties.WeakDeclarativeInstance,
-    MLTT.TypingProperties.PropertiesDefinition, MLTT.LogicalRelation, MLTT.LogicalRelation.Properties,
-    MLTT.Validity.Validity, MLTT.Validity.Irrelevance,
-    MLTT.Validity.Induction, MLTT.Fundamental.Definitions,
-    MLTT.Fundamental.Fundamental.
+    MLTT.TypingProperties.PropertiesDefinition, MLTT.LogicalRelation,
+    MLTT.LogicalRelation.Properties, MLTT.Validity.Validity,
+    MLTT.Validity.Irrelevance, MLTT.Validity.Induction,
+    MLTT.Fundamental.Definitions, MLTT.Fundamental.Fundamental.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTT.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction LogicalRelation.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeBoundaries

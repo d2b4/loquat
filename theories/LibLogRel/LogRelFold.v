@@ -17,13 +17,13 @@
 
     System: LibLogRel. Layer: semantic metatheory.
     Dependencies: LibLogRel.TermFormers, LibLogRel.JudgmentNotations,
-    LibLogRel.NotationsLogRel, LibLogRel.LogRelPrelude,
-    LibLogRel.LogRelUniverse, LibLogRel.LogRelDef, LibLogRel.AutoSubst.
+    LibLogRel.LogRelPrelude, LibLogRel.LogRelUniverse,
+    LibLogRel.LogRelDef, LibLogRel.AutoSubst.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.LibLogRel Require Import TermFormers JudgmentNotations NotationsLogRel
+From Loquat.LibLogRel Require Import TermFormers JudgmentNotations
   LogRelPrelude LogRelUniverse LogRelDef.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
 

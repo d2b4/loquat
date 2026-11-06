@@ -37,20 +37,18 @@ From Loquat.LibLogRel Require Import Utils Tactics TermFormers TermFormerLaws
   RedTypeProperties RedTermBaseProperties SigIdTypingProperties
   SigIdConvTermProperties SigIdConvNeuProperties SigIdRedTermProperties
   SigIdTypeProperties SigIdGenericConsequences SigIdGenericDerived
-  SigIdGenericEta GenericDeterminism NotationsLogRel LogRelPrelude
-  LogRelUniverse LogRelNe LogRelPoly LogRelPi LogRelNat LogRelEmpty LogRelSig
-  LogRelId LogRelDef LogRelHelper LogRelHelperId LogRelInduction
-  LogRelWhRedTy LogRelWhRedTyHelper LogRelWhRedTm LogRelWhRedTmHelper
-  LogRelEscape LogRelInversion LogRelFold LogRelIrrelevanceSigId
-  LogRelIrrelevance LogRelSymmetry LogRelTransitivityLemmas
-  LogRelTransitivityLemmasSigId LogRelTransitivity
-  LogRelTransitivityConsequences PackedPER LogRelNeutral LogRelWeakening
-  LogRelReductionLemmas
-  WhRenLaws ValidityDef ValidityInduction ValidityIrrelevance
-  ValidityIrrelevancePER ValidityProperties ValidityEscape
-  LogRelInstKripke LogRelNormalRed LogRelIntroUniverse LogRelIntroPoly
-  LogRelIntroPi PERTacticsUF PERTactics ValidityTactics ValidityIntroUniverse
-  ValidityIntroPoly.
+  SigIdGenericEta GenericDeterminism LogRelPrelude LogRelUniverse LogRelNe
+  LogRelPoly LogRelPi LogRelNat LogRelEmpty LogRelSig LogRelId LogRelDef
+  LogRelHelper LogRelHelperId LogRelInduction LogRelWhRedTy
+  LogRelWhRedTyHelper LogRelWhRedTm LogRelWhRedTmHelper LogRelEscape
+  LogRelInversion LogRelFold LogRelIrrelevanceSigId LogRelIrrelevance
+  LogRelSymmetry LogRelTransitivityLemmas LogRelTransitivityLemmasSigId
+  LogRelTransitivity LogRelTransitivityConsequences PackedPER LogRelNeutral
+  LogRelWeakening LogRelReductionLemmas WhRenLaws ValidityDef
+  ValidityInduction ValidityIrrelevance ValidityIrrelevancePER
+  ValidityProperties ValidityEscape LogRelInstKripke LogRelNormalRed
+  LogRelIntroUniverse LogRelIntroPoly LogRelIntroPi PERTacticsUF PERTactics
+  ValidityTactics ValidityIntroUniverse ValidityIntroPoly.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws
   RawWeakening ContextAccess WellWeakening WellWeakeningLemmas

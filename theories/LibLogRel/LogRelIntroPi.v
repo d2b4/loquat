@@ -30,14 +30,13 @@ From Loquat.LibLogRel Require Import Utils Tactics TermFormers TermFormerLaws
   RedTypeProperties RedTermBaseProperties SigIdTypingProperties
   SigIdConvTermProperties SigIdConvNeuProperties SigIdRedTermProperties
   SigIdTypeProperties SigIdGenericConsequences SigIdGenericDerived
-  SigIdGenericEta GenericDeterminism NotationsLogRel LogRelPrelude
-  LogRelUniverse LogRelNe LogRelPoly LogRelPi LogRelNat LogRelEmpty LogRelSig
-  LogRelId LogRelDef LogRelHelper LogRelHelperId LogRelInduction
-  LogRelWhRedTy LogRelWhRedTyHelper LogRelWhRedTm LogRelWhRedTmHelper
-  LogRelEscape LogRelInversion LogRelFold LogRelIrrelevanceSigId
-  LogRelIrrelevance LogRelSymmetry LogRelTransitivityLemmas
-  LogRelTransitivityLemmasSigId LogRelTransitivity
-  LogRelTransitivityConsequences PackedPER
+  SigIdGenericEta GenericDeterminism LogRelPrelude LogRelUniverse LogRelNe
+  LogRelPoly LogRelPi LogRelNat LogRelEmpty LogRelSig LogRelId LogRelDef
+  LogRelHelper LogRelHelperId LogRelInduction LogRelWhRedTy
+  LogRelWhRedTyHelper LogRelWhRedTm LogRelWhRedTmHelper LogRelEscape
+  LogRelInversion LogRelFold LogRelIrrelevanceSigId LogRelIrrelevance
+  LogRelSymmetry LogRelTransitivityLemmas LogRelTransitivityLemmasSigId
+  LogRelTransitivity LogRelTransitivityConsequences PackedPER
   LogRelInstKripke LogRelIntroPoly.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws

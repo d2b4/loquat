@@ -10,21 +10,21 @@
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
     Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, LibLogRel.NotationsLogRel,
-    MLTTSigmaId.DeclarativeTyping, MLTTSigmaId.DeclarativeInstances,
+    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
+    MLTTSigmaId.DeclarativeInstances,
     MLTTSigmaId.TypingProperties.DeclarativeBoundaries,
     MLTTSigmaId.TypingProperties.WeakDeclarativeInstance,
     MLTTSigmaId.TypingProperties.PropertiesDefinition,
     MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Properties,
     MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Escape,
-    MLTTSigmaId.Fundamental.Definitions, MLTTSigmaId.Fundamental.Fundamental.
+    MLTTSigmaId.Fundamental.Definitions,
+    MLTTSigmaId.Fundamental.Fundamental.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping
   DeclarativeInstances LogicalRelation.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeBoundaries

@@ -8,10 +8,10 @@
     MLTTSigmaId_WeakJ.LogicalRelation.Reduction.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
-    LibLogRel.NotationsLogRel, MLTTSigmaId_WeakJ.LogicalRelation,
-    MLTTSigmaId_WeakJ.LogicalRelation.Induction, .Inversion, .Escape, .Irrelevance,
-    .Transitivity, .TransitivityConsequences,
+    Dependencies: MLTTSigmaId_WeakJ.Syntax.All,
+    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.LogicalRelation,
+    MLTTSigmaId_WeakJ.LogicalRelation.Induction, .Inversion, .Escape,
+    .Irrelevance, .Transitivity, .TransitivityConsequences,
     LibLogRel.LogRelReductionLemmas.
 
     The lemmas are generic over the terms and come from
@@ -23,7 +23,6 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Induction Inversion Escape Irrelevance
   Transitivity TransitivityConsequences.

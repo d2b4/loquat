@@ -18,15 +18,13 @@
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    LibLogRel.NotationsLogRel, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Induction, LibLogRel.LogRelEscape,
-    LibLogRel.LogRelInversion.
+    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Induction,
+    LibLogRel.LogRelEscape, LibLogRel.LogRelInversion.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Induction.
 From Loquat.LibLogRel Require Export LogRelEscape LogRelInversion.

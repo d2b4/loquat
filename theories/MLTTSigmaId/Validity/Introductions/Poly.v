@@ -9,30 +9,10 @@
     re-exports.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, LibLogRel.NotationsLogRel,
-    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Properties,
-    MLTTSigmaId.LogicalRelation.Introductions.Poly,
-    MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Induction,
-    MLTTSigmaId.Validity.Irrelevance,
-    MLTTSigmaId.Validity.IrrelevancePER,
-    MLTTSigmaId.Validity.Properties, MLTTSigmaId.Validity.Escape,
-    MLTTSigmaId.Validity.Introductions.Universe,
-    LibLogRel.ValidityIntroPoly, Stdlib.
+    Dependencies: LibLogRel.ValidityIntroPoly.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import ssrbool.
-From Loquat.LibLogRel Require Import Utils.
-From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
-From Loquat.MLTTSigmaId Require Import GenericAll.
-From Loquat.MLTTSigmaId Require Import LogicalRelation.
-From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
-From Loquat.MLTTSigmaId.LogicalRelation.Introductions Require Import Poly.
-From Loquat.MLTTSigmaId.Validity Require Import Validity Induction Irrelevance
-  IrrelevancePER Properties Escape.
-From Loquat.MLTTSigmaId.Validity.Introductions Require Import Universe.
 
 From Loquat.LibLogRel Require Export ValidityIntroPoly.

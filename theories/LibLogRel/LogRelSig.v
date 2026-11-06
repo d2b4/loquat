@@ -20,15 +20,15 @@
 
     System: LibLogRel. Layer: semantic metatheory.
     Dependencies: LibLogRel.Tactics, LibLogRel.JudgmentNotations,
-    LibLogRel.GenericJudgments, LibLogRel.NotationsLogRel,
-    LibLogRel.LogRelPrelude, LibLogRel.LogRelPoly, LibLogRel.AutoSubst,
+    LibLogRel.GenericJudgments, LibLogRel.LogRelPrelude,
+    LibLogRel.LogRelPoly, LibLogRel.AutoSubst,
     LibLogRel.Syntax.RawWeakening, LibLogRel.Syntax.WellWeakening.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.LibLogRel Require Import Tactics JudgmentNotations GenericJudgments
-  NotationsLogRel LogRelPrelude LogRelPoly.
+From Loquat.LibLogRel Require Import Tactics JudgmentNotations
+  GenericJudgments LogRelPrelude LogRelPoly.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RawWeakening WellWeakening.
 Import UnscopedNotations.

@@ -15,16 +15,16 @@
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    LibLogRel.NotationsLogRel, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Induction, .Escape, .Irrelevance, .Symmetry,
-    .Transitivity, .TransitivityConsequences,
-    MLTTSigmaId.LogicalRelation.WeakeningLemmas, LibLogRel.LogRelWeakening.
+    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Induction,
+    .Escape, .Irrelevance, .Symmetry, .Transitivity,
+    .TransitivityConsequences,
+    MLTTSigmaId.LogicalRelation.WeakeningLemmas,
+    LibLogRel.LogRelWeakening.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Induction Escape Irrelevance Symmetry
   Transitivity TransitivityConsequences.

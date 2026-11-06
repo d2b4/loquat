@@ -10,17 +10,19 @@
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, LibLogRel.NotationsLogRel,
-    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Properties,
+    MLTTSigmaId.GenericAll, MLTTSigmaId.LogicalRelation,
+    MLTTSigmaId.LogicalRelation.Properties,
     MLTTSigmaId.LogicalRelation.Introductions.Empty,
     MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Induction,
-    MLTTSigmaId.Validity.Irrelevance, MLTTSigmaId.Validity.IrrelevancePER,
+    MLTTSigmaId.Validity.Irrelevance,
+    MLTTSigmaId.Validity.IrrelevancePER,
     MLTTSigmaId.Validity.Properties, MLTTSigmaId.Validity.Escape,
     MLTTSigmaId.Validity.Introductions.Universe,
     MLTTSigmaId.Validity.Introductions.Pi,
     MLTTSigmaId.Validity.Introductions.SimpleArr,
     MLTTSigmaId.Validity.Introductions.Var,
-    MLTTSigmaId.Validity.Introductions.Application, Stdlib, LibLogRel.ValidityIntroEmpty.
+    MLTTSigmaId.Validity.Introductions.Application, Stdlib,
+    LibLogRel.ValidityIntroEmpty.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -28,7 +30,6 @@
 From Stdlib Require Import CRelationClasses.
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll.
 From Loquat.MLTTSigmaId Require Import LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.

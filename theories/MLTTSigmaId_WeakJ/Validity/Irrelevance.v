@@ -12,16 +12,14 @@
     library's.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.LogicalRelation,
+    Dependencies: MLTTSigmaId_WeakJ.GenericAll,
     MLTTSigmaId_WeakJ.LogicalRelation.Properties,
     MLTTSigmaId_WeakJ.Validity.Validity, LibLogRel.ValidityIrrelevance.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll LogicalRelation.
+From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity.
 From Loquat.LibLogRel Require Export ValidityIrrelevance.

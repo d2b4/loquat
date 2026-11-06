@@ -10,10 +10,11 @@
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, LibLogRel.NotationsLogRel,
-    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Properties,
+    MLTTSigmaId.GenericAll, MLTTSigmaId.LogicalRelation,
+    MLTTSigmaId.LogicalRelation.Properties,
     MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Irrelevance,
-    MLTTSigmaId.Validity.IrrelevancePER, MLTTSigmaId.Validity.Properties,
+    MLTTSigmaId.Validity.IrrelevancePER,
+    MLTTSigmaId.Validity.Properties,
     MLTTSigmaId.Validity.ValidityTactics,
     MLTTSigmaId.Validity.Introductions.Nat, .Empty,
     MLTTSigmaId.Fundamental.Definitions.
@@ -23,7 +24,6 @@
 
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId.Validity Require Import Validity Irrelevance IrrelevancePER Properties

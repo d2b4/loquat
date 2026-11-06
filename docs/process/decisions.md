@@ -17,6 +17,13 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-06: owner request (relayed by another session working for the
+  owner): "I want to gradually approach perfection through review. [...]
+  clean up the worst offenders now and then make it a policy to check
+  during review that each file [imports] exactly what it needs and
+  nothing else." The owner wrote "ports"; the relay reads "imports". The
+  policy is a review check, not a script (`reviewing.md`,
+  `review-checklist.md`), since telling takes a compile.
 - 2026-11-06: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), revising the entry below that chose option (d), on `unglue`.

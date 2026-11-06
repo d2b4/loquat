@@ -18,18 +18,19 @@
     forms of the whole relation rather than case by case.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.Tactics, LibLogRel.TermFormers,
-    LibLogRel.JudgmentNotations, LibLogRel.GenericJudgments,
-    LibLogRel.GenericProperties, the property classes of
-    LibLogRel.TypingBaseProperties, LibLogRel.ConvTypeBaseProperties,
-    LibLogRel.ConvTermBaseProperties, LibLogRel.ConvNeuBaseProperties,
-    LibLogRel.RedTypeProperties, LibLogRel.RedTermBaseProperties,
-    LibLogRel.SigIdTypingProperties, LibLogRel.SigIdConvTermProperties and
-    LibLogRel.SigIdRedTermProperties, LibLogRel.SigIdGenericConsequences,
-    LibLogRel.GenericDeterminism, LibLogRel.NotationsLogRel,
+    Dependencies: LibLogRel.Utils, LibLogRel.Tactics,
+    LibLogRel.TermFormers, LibLogRel.JudgmentNotations,
+    LibLogRel.GenericJudgments, LibLogRel.GenericProperties, the
+    property classes of LibLogRel.TypingBaseProperties,
+    LibLogRel.ConvTypeBaseProperties, LibLogRel.ConvTermBaseProperties,
+    LibLogRel.ConvNeuBaseProperties, LibLogRel.RedTypeProperties,
+    LibLogRel.RedTermBaseProperties, LibLogRel.SigIdTypingProperties,
+    LibLogRel.SigIdConvTermProperties and
+    LibLogRel.SigIdRedTermProperties,
+    LibLogRel.SigIdGenericConsequences, LibLogRel.GenericDeterminism,
     LibLogRel.LogRelPrelude, .LogRelUniverse, .LogRelNe, .LogRelPoly,
-    .LogRelPi, .LogRelNat, .LogRelEmpty, .LogRelSig, .LogRelId, .LogRelDef,
-    .LogRelHelper, .LogRelHelperId, .LogRelInduction,
+    .LogRelPi, .LogRelNat, .LogRelEmpty, .LogRelSig, .LogRelId,
+    .LogRelDef, .LogRelHelper, .LogRelHelperId, .LogRelInduction,
     LibLogRel.LogRelWhRedTy, LibLogRel.LogRelWhRedTyHelper,
     LibLogRel.LogRelWhRedTm, LibLogRel.LogRelWhRedTmHelper,
     LibLogRel.Syntax.RenamingLaws, LibLogRel.AutoSubst, Stdlib.
@@ -38,15 +39,15 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import CRelationClasses.
-From Loquat.LibLogRel Require Import Utils Tactics TermFormers JudgmentNotations
-  GenericJudgments GenericProperties TypingBaseProperties
+From Loquat.LibLogRel Require Import Utils Tactics TermFormers
+  JudgmentNotations GenericJudgments GenericProperties TypingBaseProperties
   ConvTypeBaseProperties ConvTermBaseProperties ConvNeuBaseProperties
   RedTypeProperties RedTermBaseProperties SigIdTypingProperties
   SigIdConvTermProperties SigIdRedTermProperties SigIdGenericConsequences
-  GenericDeterminism NotationsLogRel LogRelPrelude LogRelUniverse LogRelNe
-  LogRelPoly LogRelPi LogRelNat LogRelEmpty LogRelSig LogRelId LogRelDef
-  LogRelHelper LogRelHelperId LogRelInduction LogRelWhRedTy
-  LogRelWhRedTyHelper LogRelWhRedTm LogRelWhRedTmHelper.
+  GenericDeterminism LogRelPrelude LogRelUniverse LogRelNe LogRelPoly
+  LogRelPi LogRelNat LogRelEmpty LogRelSig LogRelId LogRelDef LogRelHelper
+  LogRelHelperId LogRelInduction LogRelWhRedTy LogRelWhRedTyHelper
+  LogRelWhRedTm LogRelWhRedTmHelper.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws.
 

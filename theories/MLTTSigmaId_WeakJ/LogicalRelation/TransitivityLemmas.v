@@ -10,13 +10,9 @@
     LibLogRel.LogRelTransitivityLemmas, which this file re-exports.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
-    MLTTSigmaId_WeakJ.LogicalRelation, LibLogRel.LogRelTransitivityLemmas, Stdlib.
+    Dependencies: LibLogRel.LogRelTransitivityLemmas.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import CRelationClasses.
-From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll LogicalRelation.
 From Loquat.LibLogRel Require Export LogRelTransitivityLemmas.

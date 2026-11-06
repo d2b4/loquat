@@ -9,10 +9,9 @@
     re-exports.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.LogicalRelation, LibLogRel.LogRelInduction.
+    Dependencies: LibLogRel.LogRelInduction.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTTSigmaId_WeakJ Require Import LogicalRelation.
 From Loquat.LibLogRel Require Export LogRelInduction.

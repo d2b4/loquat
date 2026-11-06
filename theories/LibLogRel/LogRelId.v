@@ -18,8 +18,8 @@
     reducibility relation written out in place of RedRel.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.JudgmentNotations, LibLogRel.GenericJudgments,
-    LibLogRel.NotationsLogRel, LibLogRel.LogRelPrelude,
+    Dependencies: LibLogRel.JudgmentNotations,
+    LibLogRel.GenericJudgments, LibLogRel.LogRelPrelude,
     LibLogRel.LogRelNe, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -27,7 +27,7 @@
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.LibLogRel Require Import JudgmentNotations GenericJudgments
-  NotationsLogRel LogRelPrelude LogRelNe.
+  LogRelPrelude LogRelNe.
 
 Set Primitive Projections.
 Set Universe Polymorphism.

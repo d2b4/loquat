@@ -11,16 +11,14 @@
 
     System: MLTT. Layer: semantic metatheory.
     Dependencies: MLTT.Syntax.All, MLTT.GenericAll,
-    LibLogRel.NotationsLogRel, MLTT.LogicalRelation.Definition.Prelude,
-    MLTT.LogicalRelation.Definition.Poly,
-    LibLogRel.LogRelPi, Stdlib.
+    MLTT.LogicalRelation.Definition.Prelude,
+    MLTT.LogicalRelation.Definition.Poly, LibLogRel.LogRelPi, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTT.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTT Require Import GenericAll.
 From Loquat.MLTT.LogicalRelation.Definition Require Import Prelude Poly.
 From Loquat.LibLogRel Require Export LogRelPi.

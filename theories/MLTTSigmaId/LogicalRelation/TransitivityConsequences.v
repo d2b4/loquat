@@ -9,10 +9,9 @@
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: LibLogRel.PackedPER, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, LibLogRel.NotationsLogRel,
-    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Induction,
-    .Escape, .Irrelevance, .Symmetry, .Inversion, .TransitivityLemmas,
-    .Transitivity,
+    MLTTSigmaId.GenericAll, MLTTSigmaId.LogicalRelation,
+    MLTTSigmaId.LogicalRelation.Induction, .Escape, .Irrelevance,
+    .Symmetry, .Inversion, .TransitivityLemmas, .Transitivity,
     LibLogRel.LogRelTransitivityConsequences, Stdlib.
 
     The lemmas are generic over the terms and come from
@@ -26,7 +25,6 @@
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.LibLogRel Require Import PackedPER.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Induction Escape Irrelevance Symmetry
   Inversion

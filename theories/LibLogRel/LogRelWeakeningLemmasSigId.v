@@ -15,24 +15,27 @@
     renaming of Σ and identity types taken from the class SigIdLaws.
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.LogRelWeakeningLemmas, LibLogRel.Utils, LibLogRel.Tactics, LibLogRel.TermFormers,
-    LibLogRel.TermFormerLaws, LibLogRel.JudgmentNotations,
-    LibLogRel.GenericJudgments, LibLogRel.GenericProperties, the property
-    classes of LibLogRel.TypingBaseProperties,
-    LibLogRel.ConvTypeBaseProperties, LibLogRel.ConvTermBaseProperties,
-    LibLogRel.ConvNeuBaseProperties, LibLogRel.RedTypeProperties,
-    LibLogRel.RedTermBaseProperties, LibLogRel.SigIdTypingProperties,
-    LibLogRel.SigIdConvTermProperties and LibLogRel.SigIdRedTermProperties,
+    Dependencies: LibLogRel.LogRelWeakeningLemmas, LibLogRel.Utils,
+    LibLogRel.Tactics, LibLogRel.TermFormers, LibLogRel.TermFormerLaws,
+    LibLogRel.JudgmentNotations, LibLogRel.GenericJudgments,
+    LibLogRel.GenericProperties, the property classes of
+    LibLogRel.TypingBaseProperties, LibLogRel.ConvTypeBaseProperties,
+    LibLogRel.ConvTermBaseProperties, LibLogRel.ConvNeuBaseProperties,
+    LibLogRel.RedTypeProperties, LibLogRel.RedTermBaseProperties,
+    LibLogRel.SigIdTypingProperties, LibLogRel.SigIdConvTermProperties
+    and LibLogRel.SigIdRedTermProperties,
     LibLogRel.SigIdGenericConsequences, LibLogRel.GenericDeterminism,
-    LibLogRel.NotationsLogRel, LibLogRel.LogRelPrelude, .LogRelUniverse,
-    .LogRelNe, .LogRelPoly, .LogRelPi, .LogRelNat, .LogRelEmpty, .LogRelSig,
-    .LogRelId, .LogRelDef, .LogRelHelper, .LogRelHelperId, .LogRelInduction,
+    LibLogRel.LogRelPrelude, .LogRelUniverse, .LogRelNe, .LogRelPoly,
+    .LogRelPi, .LogRelNat, .LogRelEmpty, .LogRelSig, .LogRelId,
+    .LogRelDef, .LogRelHelper, .LogRelHelperId, .LogRelInduction,
     LibLogRel.LogRelWhRedTy, LibLogRel.LogRelWhRedTyHelper,
     LibLogRel.LogRelWhRedTm, LibLogRel.LogRelWhRedTmHelper,
-    LibLogRel.LogRelEscape, LibLogRel.LogRelInversion, LibLogRel.LogRelFold,
-    LibLogRel.LogRelIrrelevanceSigId, LibLogRel.LogRelIrrelevance,
-    LibLogRel.LogRelSymmetry, LibLogRel.LogRelTransitivityLemmas,
-    LibLogRel.LogRelTransitivityLemmasSigId, LibLogRel.LogRelTransitivity,
+    LibLogRel.LogRelEscape, LibLogRel.LogRelInversion,
+    LibLogRel.LogRelFold, LibLogRel.LogRelIrrelevanceSigId,
+    LibLogRel.LogRelIrrelevance, LibLogRel.LogRelSymmetry,
+    LibLogRel.LogRelTransitivityLemmas,
+    LibLogRel.LogRelTransitivityLemmasSigId,
+    LibLogRel.LogRelTransitivity,
     LibLogRel.LogRelTransitivityConsequences, LibLogRel.PackedPER,
     LibLogRel.Syntax.RenamingLaws, LibLogRel.Syntax.SubstitutionLaws,
     LibLogRel.Syntax.RawWeakening, LibLogRel.Syntax.WellWeakening,
@@ -55,13 +58,12 @@ From Loquat.LibLogRel Require Import Utils Tactics TermFormers TermFormerLaws
   ConvTypeBaseProperties ConvTermBaseProperties ConvNeuBaseProperties
   RedTypeProperties RedTermBaseProperties SigIdTypingProperties
   SigIdConvTermProperties SigIdRedTermProperties SigIdGenericConsequences
-  GenericDeterminism NotationsLogRel LogRelPrelude LogRelUniverse LogRelNe
-  LogRelPoly LogRelPi LogRelNat LogRelEmpty LogRelSig LogRelId LogRelDef
-  LogRelHelper LogRelHelperId LogRelInduction LogRelWhRedTy
-  LogRelWhRedTyHelper LogRelWhRedTm LogRelWhRedTmHelper LogRelEscape
-  LogRelInversion LogRelFold LogRelIrrelevanceSigId LogRelIrrelevance
-  LogRelSymmetry LogRelTransitivityLemmas
-  LogRelTransitivityLemmasSigId LogRelTransitivity
+  GenericDeterminism LogRelPrelude LogRelUniverse LogRelNe LogRelPoly
+  LogRelPi LogRelNat LogRelEmpty LogRelSig LogRelId LogRelDef LogRelHelper
+  LogRelHelperId LogRelInduction LogRelWhRedTy LogRelWhRedTyHelper
+  LogRelWhRedTm LogRelWhRedTmHelper LogRelEscape LogRelInversion LogRelFold
+  LogRelIrrelevanceSigId LogRelIrrelevance LogRelSymmetry
+  LogRelTransitivityLemmas LogRelTransitivityLemmasSigId LogRelTransitivity
   LogRelTransitivityConsequences PackedPER.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws RawWeakening

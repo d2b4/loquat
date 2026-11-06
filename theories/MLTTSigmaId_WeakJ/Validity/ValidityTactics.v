@@ -11,24 +11,19 @@
     resolves are local there, and declared here.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: LibLogRel.Utils, LibLogRel.PackedPER, LibLogRel.PERTacticsUF,
-    LibLogRel.PERTactics, MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
-    LibLogRel.NotationsLogRel, MLTTSigmaId_WeakJ.LogicalRelation,
-    MLTTSigmaId_WeakJ.LogicalRelation.Properties, MLTTSigmaId_WeakJ.Validity.Validity,
-    .Induction, .Irrelevance, .IrrelevancePER, .Properties, .Escape,
-    LibLogRel.ValidityTactics, Stdlib.
+    Dependencies: LibLogRel.PackedPER, MLTTSigmaId_WeakJ.Syntax.All,
+    MLTTSigmaId_WeakJ.GenericAll,
+    MLTTSigmaId_WeakJ.LogicalRelation.Properties,
+    MLTTSigmaId_WeakJ.Validity.Validity, LibLogRel.ValidityTactics.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import CRelationClasses.
-From Loquat.LibLogRel Require Import Utils PackedPER PERTacticsUF PERTactics.
+From Loquat.LibLogRel Require Import PackedPER.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
-From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll LogicalRelation.
+From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
-From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity Induction Irrelevance IrrelevancePER
-  Properties Escape.
+From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity.
 
 From Loquat.LibLogRel Require Export ValidityTactics.
 

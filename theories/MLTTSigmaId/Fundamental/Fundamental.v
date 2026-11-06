@@ -11,21 +11,19 @@
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, LibLogRel.NotationsLogRel,
-    MLTTSigmaId.DeclarativeTyping, MLTTSigmaId.DeclarativeInstances,
-    MLTTSigmaId.DeclarativeInduction, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Properties, MLTTSigmaId.Validity.Validity,
-    MLTTSigmaId.Validity.Irrelevance, MLTTSigmaId.Validity.IrrelevancePER,
-    MLTTSigmaId.Validity.Escape, MLTTSigmaId.Fundamental.Definitions,
-    MLTTSigmaId.Fundamental.Cases, MLTTSigmaId.Fundamental.CasesConv,
-    .CasesSig, .CasesId.
+    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
+    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.DeclarativeInduction,
+    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Properties,
+    MLTTSigmaId.Validity.Validity, MLTTSigmaId.Validity.Irrelevance,
+    MLTTSigmaId.Validity.IrrelevancePER, MLTTSigmaId.Validity.Escape,
+    MLTTSigmaId.Fundamental.Definitions, MLTTSigmaId.Fundamental.Cases,
+    MLTTSigmaId.Fundamental.CasesConv, .CasesSig, .CasesId.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.

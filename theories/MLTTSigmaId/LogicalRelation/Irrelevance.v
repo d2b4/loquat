@@ -13,16 +13,14 @@
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    LibLogRel.NotationsLogRel, MLTTSigmaId.LogicalRelation,
-    MLTTSigmaId.LogicalRelation.Inversion, .IrrelevanceSigId,
-    LibLogRel.LogRelIrrelevance, Stdlib.
+    MLTTSigmaId.LogicalRelation, MLTTSigmaId.LogicalRelation.Inversion,
+    .IrrelevanceSigId, LibLogRel.LogRelIrrelevance, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Inversion IrrelevanceSigId.
 From Loquat.LibLogRel Require Export LogRelIrrelevance.

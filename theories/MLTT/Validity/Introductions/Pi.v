@@ -7,8 +7,7 @@
 
     System: MLTT. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    LibLogRel.NotationsLogRel, MLTT.LogicalRelation,
-    MLTT.LogicalRelation.Properties,
+    MLTT.LogicalRelation, MLTT.LogicalRelation.Properties,
     MLTT.LogicalRelation.Introductions.Poly,
     MLTT.LogicalRelation.Introductions.Pi, MLTT.Validity.Validity,
     MLTT.Validity.Induction, MLTT.Validity.Irrelevance,
@@ -23,7 +22,6 @@
 From Stdlib Require Import ssrbool.
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTT.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTT Require Import GenericAll.
 From Loquat.MLTT Require Import LogicalRelation.
 From Loquat.MLTT.LogicalRelation Require Import Properties.

@@ -15,8 +15,9 @@
     MLTTSigmaId_WeakJ.LogicalRelation.Definition.Helper.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
-    Dependencies: MLTTSigmaId_WeakJ.Syntax.All, MLTTSigmaId_WeakJ.GenericAll,
-    LibLogRel.NotationsLogRel, MLTTSigmaId_WeakJ.LogicalRelation.Definition.Prelude, .Ne,
+    Dependencies: MLTTSigmaId_WeakJ.Syntax.All,
+    MLTTSigmaId_WeakJ.GenericAll,
+    MLTTSigmaId_WeakJ.LogicalRelation.Definition.Prelude, .Ne,
     .Universe, .Poly, .Pi, .Sig, .Nat, .Empty, .Id, .Def, .Helper,
     LibLogRel.LogRelHelperId, Stdlib.
 
@@ -25,7 +26,6 @@
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Definition Require Import Prelude Ne Universe Poly
   Pi Sig Nat Empty Id Def Helper.

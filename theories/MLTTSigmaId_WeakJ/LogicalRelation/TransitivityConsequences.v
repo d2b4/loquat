@@ -9,8 +9,7 @@
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
     Dependencies: LibLogRel.PackedPER, MLTTSigmaId_WeakJ.Syntax.All,
-    MLTTSigmaId_WeakJ.GenericAll, LibLogRel.NotationsLogRel,
-    MLTTSigmaId_WeakJ.LogicalRelation,
+    MLTTSigmaId_WeakJ.GenericAll, MLTTSigmaId_WeakJ.LogicalRelation,
     MLTTSigmaId_WeakJ.LogicalRelation.Induction, .Escape, .Irrelevance,
     .Symmetry, .Inversion, .TransitivityLemmas, .Transitivity,
     LibLogRel.LogRelTransitivityConsequences, Stdlib.
@@ -26,7 +25,6 @@
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.LibLogRel Require Import PackedPER.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Induction Escape Irrelevance Symmetry
   Inversion

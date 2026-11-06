@@ -14,26 +14,29 @@
     formers found by instance resolution (LibLogRel.TermFormers).
 
     System: LibLogRel. Layer: semantic metatheory.
-    Dependencies: LibLogRel.LogRelNeutralLemmas, LibLogRel.Utils, LibLogRel.Tactics, LibLogRel.TermFormers,
-    LibLogRel.TermFormerLaws, LibLogRel.JudgmentNotations,
-    LibLogRel.GenericJudgments, LibLogRel.GenericProperties, the property
-    classes of LibLogRel.TypingBaseProperties,
-    LibLogRel.ConvTypeBaseProperties, LibLogRel.ConvTermBaseProperties,
-    LibLogRel.ConvNeuBaseProperties, LibLogRel.RedTypeProperties,
-    LibLogRel.RedTermBaseProperties, LibLogRel.SigIdTypeProperties,
-    LibLogRel.SigIdTypingProperties, LibLogRel.SigIdConvTermProperties,
-    LibLogRel.SigIdConvNeuProperties and LibLogRel.SigIdRedTermProperties,
+    Dependencies: LibLogRel.LogRelNeutralLemmas, LibLogRel.Utils,
+    LibLogRel.Tactics, LibLogRel.TermFormers, LibLogRel.TermFormerLaws,
+    LibLogRel.JudgmentNotations, LibLogRel.GenericJudgments,
+    LibLogRel.GenericProperties, the property classes of
+    LibLogRel.TypingBaseProperties, LibLogRel.ConvTypeBaseProperties,
+    LibLogRel.ConvTermBaseProperties, LibLogRel.ConvNeuBaseProperties,
+    LibLogRel.RedTypeProperties, LibLogRel.RedTermBaseProperties,
+    LibLogRel.SigIdTypeProperties, LibLogRel.SigIdTypingProperties,
+    LibLogRel.SigIdConvTermProperties, LibLogRel.SigIdConvNeuProperties
+    and LibLogRel.SigIdRedTermProperties,
     LibLogRel.SigIdGenericConsequences, LibLogRel.SigIdGenericDerived,
     LibLogRel.SigIdGenericEta, LibLogRel.GenericDeterminism,
-    LibLogRel.NotationsLogRel, LibLogRel.LogRelPrelude, .LogRelUniverse,
-    .LogRelNe, .LogRelPoly, .LogRelPi, .LogRelNat, .LogRelEmpty, .LogRelSig,
-    .LogRelId, .LogRelDef, .LogRelHelper, .LogRelHelperId, .LogRelInduction,
+    LibLogRel.LogRelPrelude, .LogRelUniverse, .LogRelNe, .LogRelPoly,
+    .LogRelPi, .LogRelNat, .LogRelEmpty, .LogRelSig, .LogRelId,
+    .LogRelDef, .LogRelHelper, .LogRelHelperId, .LogRelInduction,
     LibLogRel.LogRelWhRedTy, LibLogRel.LogRelWhRedTyHelper,
     LibLogRel.LogRelWhRedTm, LibLogRel.LogRelWhRedTmHelper,
-    LibLogRel.LogRelEscape, LibLogRel.LogRelInversion, LibLogRel.LogRelFold,
-    LibLogRel.LogRelIrrelevanceSigId, LibLogRel.LogRelIrrelevance,
-    LibLogRel.LogRelSymmetry, LibLogRel.LogRelTransitivityLemmas,
-    LibLogRel.LogRelTransitivityLemmasSigId, LibLogRel.LogRelTransitivity,
+    LibLogRel.LogRelEscape, LibLogRel.LogRelInversion,
+    LibLogRel.LogRelFold, LibLogRel.LogRelIrrelevanceSigId,
+    LibLogRel.LogRelIrrelevance, LibLogRel.LogRelSymmetry,
+    LibLogRel.LogRelTransitivityLemmas,
+    LibLogRel.LogRelTransitivityLemmasSigId,
+    LibLogRel.LogRelTransitivity,
     LibLogRel.LogRelTransitivityConsequences, LibLogRel.PackedPER,
     LibLogRel.Syntax.RenamingLaws, LibLogRel.Syntax.SubstitutionLaws,
     LibLogRel.Syntax.RawWeakening, LibLogRel.Syntax.ContextAccess,
@@ -57,14 +60,13 @@ From Loquat.LibLogRel Require Import Utils Tactics TermFormers TermFormerLaws
   RedTypeProperties RedTermBaseProperties SigIdTypingProperties
   SigIdConvTermProperties SigIdConvNeuProperties SigIdRedTermProperties
   SigIdTypeProperties SigIdGenericConsequences SigIdGenericDerived
-  SigIdGenericEta GenericDeterminism NotationsLogRel LogRelPrelude LogRelUniverse LogRelNe
+  SigIdGenericEta GenericDeterminism LogRelPrelude LogRelUniverse LogRelNe
   LogRelPoly LogRelPi LogRelNat LogRelEmpty LogRelSig LogRelId LogRelDef
   LogRelHelper LogRelHelperId LogRelInduction LogRelWhRedTy
   LogRelWhRedTyHelper LogRelWhRedTm LogRelWhRedTmHelper LogRelEscape
   LogRelInversion LogRelFold LogRelIrrelevanceSigId LogRelIrrelevance
-  LogRelSymmetry LogRelTransitivityLemmas
-  LogRelTransitivityLemmasSigId LogRelTransitivity
-  LogRelTransitivityConsequences PackedPER.
+  LogRelSymmetry LogRelTransitivityLemmas LogRelTransitivityLemmasSigId
+  LogRelTransitivity LogRelTransitivityConsequences PackedPER.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws RawWeakening
   ContextAccess WellWeakening WellWeakeningLemmas WeakeningSubstLemmas PiLaws

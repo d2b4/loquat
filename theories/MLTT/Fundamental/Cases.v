@@ -9,20 +9,18 @@
 
     System: MLTT. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    LibLogRel.NotationsLogRel, MLTT.LogicalRelation,
-    MLTT.LogicalRelation.Properties, MLTT.Validity.Validity,
-    MLTT.Validity.Irrelevance, MLTT.Validity.IrrelevancePER,
-    MLTT.Validity.Properties,
-    MLTT.Validity.ValidityTactics,
-    MLTT.Validity.Introductions.Universe, .Pi, .Lambda, .Eta, .Var,
-    .Application, MLTT.Fundamental.Definitions.
+    MLTT.LogicalRelation, MLTT.LogicalRelation.Properties,
+    MLTT.Validity.Validity, MLTT.Validity.Irrelevance,
+    MLTT.Validity.IrrelevancePER, MLTT.Validity.Properties,
+    MLTT.Validity.ValidityTactics, MLTT.Validity.Introductions.Universe,
+    .Pi, .Lambda, .Eta, .Var, .Application,
+    MLTT.Fundamental.Definitions.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTT.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTT Require Import GenericAll LogicalRelation.
 From Loquat.MLTT.LogicalRelation Require Import Properties.
 From Loquat.MLTT.Validity Require Import Validity Irrelevance IrrelevancePER Properties

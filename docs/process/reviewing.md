@@ -46,6 +46,19 @@ Start from cheap signals, and read only what they point at:
 - backlog lines that name the part under review;
 - a row's notes in the map over the limit of the map's "Notes" rule
   (about 15 lines), or listing lemmas or files.
+- imports: each file under review imports exactly what it needs and
+  nothing else (owner request of 2026-11-06). An import names a module
+  whose declarations, notations, instances, hints or tactics the file
+  uses. To test one, compile a copy of the file outside the repository
+  against the built tree with that import removed, one at a time, since
+  several imports often re-export the same thing; then rebuild, since a
+  file above may have relied on a module loaded only through the import
+  removed, and such a file gets the import itself. A `Require Export`
+  serves the files that import it, so it is judged by them, not by this
+  test. A file that declares a notation keeps the import of its
+  `Reserved Notation`, even if it compiles without it: the notation then
+  gets default levels, and the files above it stop parsing. No script
+  checks this; it takes a compile to tell.
 
 List a module's statements instead of reading it, as in any batch.
 
@@ -60,6 +73,9 @@ List a module's statements instead of reading it, as in any batch.
   removable.
 - Names or a split into files that break the standards, or a file over
   the line guideline that splits by subject.
+- An import that a file does not need, where removing it spares the
+  file modules it loads by no other route; the fix takes the import out
+  and updates the header's `Dependencies:`.
 - A map row whose notes break the map's "Notes" rule.
 - A map cell whose state no longer matches its files, or a ledger row
   or backlog line that is stale.

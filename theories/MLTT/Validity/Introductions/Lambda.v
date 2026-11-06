@@ -12,12 +12,11 @@
 
     System: MLTT. Layer: semantic metatheory.
     Dependencies: LibLogRel.Utils, MLTT.Syntax.All, MLTT.GenericAll,
-    LibLogRel.NotationsLogRel, MLTT.LogicalRelation,
-    MLTT.LogicalRelation.Properties, MLTT.Validity.Validity,
-    MLTT.Validity.Induction, MLTT.Validity.Irrelevance,
-    MLTT.Validity.IrrelevancePER, MLTT.Validity.Properties,
-    MLTT.Validity.Escape, MLTT.Validity.Introductions.Poly,
-    MLTT.Validity.Introductions.Pi,
+    MLTT.LogicalRelation, MLTT.LogicalRelation.Properties,
+    MLTT.Validity.Validity, MLTT.Validity.Induction,
+    MLTT.Validity.Irrelevance, MLTT.Validity.IrrelevancePER,
+    MLTT.Validity.Properties, MLTT.Validity.Escape,
+    MLTT.Validity.Introductions.Poly, MLTT.Validity.Introductions.Pi,
     MLTT.Validity.Introductions.Application,
     MLTT.Validity.Introductions.Var, MLTT.Validity.ValidityTactics.
 
@@ -26,7 +25,6 @@
 
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTT.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTT Require Import GenericAll.
 From Loquat.MLTT Require Import LogicalRelation.
 From Loquat.MLTT.LogicalRelation Require Import Properties.

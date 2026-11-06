@@ -13,19 +13,19 @@
 
     System: LibLogRel. Layer: semantic metatheory.
     Dependencies: LibLogRel.TermFormers, LibLogRel.JudgmentNotations,
-    LibLogRel.NotationsLogRel, LibLogRel.LogRelPrelude,
-    LibLogRel.LogRelPoly, LibLogRel.LogRelNe, LibLogRel.LogRelUniverse,
-    LibLogRel.LogRelPi, LibLogRel.LogRelSig, LibLogRel.LogRelNat,
-    LibLogRel.LogRelEmpty, LibLogRel.LogRelId, LibLogRel.LogRelDef,
-    LibLogRel.LogRelHelper, LibLogRel.LogRelHelperId,
-    LibLogRel.Syntax.WellWeakening, LibLogRel.AutoSubst.
+    LibLogRel.LogRelPrelude, LibLogRel.LogRelPoly, LibLogRel.LogRelNe,
+    LibLogRel.LogRelUniverse, LibLogRel.LogRelPi, LibLogRel.LogRelSig,
+    LibLogRel.LogRelNat, LibLogRel.LogRelEmpty, LibLogRel.LogRelId,
+    LibLogRel.LogRelDef, LibLogRel.LogRelHelper,
+    LibLogRel.LogRelHelperId, LibLogRel.Syntax.WellWeakening,
+    LibLogRel.AutoSubst.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.LibLogRel Require Import TermFormers JudgmentNotations NotationsLogRel
-  LogRelPrelude LogRelPoly LogRelNe LogRelUniverse LogRelPi LogRelSig LogRelNat
-  LogRelEmpty LogRelId LogRelDef LogRelHelper LogRelHelperId.
+From Loquat.LibLogRel Require Import TermFormers JudgmentNotations
+  LogRelPrelude LogRelPoly LogRelNe LogRelUniverse LogRelPi LogRelSig
+  LogRelNat LogRelEmpty LogRelId LogRelDef LogRelHelper LogRelHelperId.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
 From Loquat.LibLogRel.Syntax Require Import WellWeakening.
 

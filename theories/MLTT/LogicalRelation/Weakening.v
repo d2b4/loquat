@@ -9,16 +9,15 @@
 
     System: MLTT. Layer: semantic metatheory.
     Dependencies: MLTT.Syntax.All, MLTT.GenericAll,
-    LibLogRel.NotationsLogRel, MLTT.LogicalRelation,
-    MLTT.LogicalRelation.Induction, .Escape, .Irrelevance, .Symmetry,
-    .Transitivity, .TransitivityConsequences, Equations, Stdlib.
+    MLTT.LogicalRelation, MLTT.LogicalRelation.Induction, .Escape,
+    .Irrelevance, .Symmetry, .Transitivity, .TransitivityConsequences,
+    Equations, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import ssrbool CRelationClasses.
 From Loquat.MLTT.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTT Require Import GenericAll LogicalRelation.
 From Loquat.MLTT.LogicalRelation Require Import Induction Escape Irrelevance Symmetry
   Transitivity TransitivityConsequences.

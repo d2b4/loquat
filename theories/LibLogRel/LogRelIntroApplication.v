@@ -13,8 +13,8 @@
     System: LibLogRel. Layer: semantic metatheory.
     Dependencies: LibLogRel's syntax, judgment classes and logical
     relation up to LibLogRel.LogRelTransitivityConsequences,
-    LibLogRel.LogRelInstKripke, .LogRelNormalRed, .LogRelReductionLemmas,
-    .LogRelReduction, Equations, Stdlib.
+    LibLogRel.LogRelInstKripke, .LogRelNormalRed,
+    .LogRelReductionLemmas, .LogRelReduction, Equations, Stdlib.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
@@ -31,14 +31,13 @@ From Loquat.LibLogRel Require Import Utils Tactics TermFormers TermFormerLaws
   RedTypeProperties RedTermBaseProperties SigIdTypingProperties
   SigIdConvTermProperties SigIdConvNeuProperties SigIdRedTermProperties
   SigIdTypeProperties SigIdGenericConsequences SigIdGenericDerived
-  SigIdGenericEta GenericDeterminism NotationsLogRel LogRelPrelude
-  LogRelUniverse LogRelNe LogRelPoly LogRelPi LogRelNat LogRelEmpty LogRelSig
-  LogRelId LogRelDef LogRelHelper LogRelHelperId LogRelInduction
-  LogRelWhRedTy LogRelWhRedTyHelper LogRelWhRedTm LogRelWhRedTmHelper
-  LogRelEscape LogRelInversion LogRelFold LogRelIrrelevanceSigId
-  LogRelIrrelevance LogRelSymmetry LogRelTransitivityLemmas
-  LogRelTransitivityLemmasSigId LogRelTransitivity
-  LogRelTransitivityConsequences PackedPER
+  SigIdGenericEta GenericDeterminism LogRelPrelude LogRelUniverse LogRelNe
+  LogRelPoly LogRelPi LogRelNat LogRelEmpty LogRelSig LogRelId LogRelDef
+  LogRelHelper LogRelHelperId LogRelInduction LogRelWhRedTy
+  LogRelWhRedTyHelper LogRelWhRedTm LogRelWhRedTmHelper LogRelEscape
+  LogRelInversion LogRelFold LogRelIrrelevanceSigId LogRelIrrelevance
+  LogRelSymmetry LogRelTransitivityLemmas LogRelTransitivityLemmasSigId
+  LogRelTransitivity LogRelTransitivityConsequences PackedPER
   LogRelInstKripke LogRelNormalRed LogRelReductionLemmas LogRelReduction.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws

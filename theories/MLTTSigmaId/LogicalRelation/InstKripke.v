@@ -12,7 +12,7 @@
 
     System: MLTTSigmaId. Layer: semantic metatheory.
     Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
-    LibLogRel.NotationsLogRel, MLTTSigmaId.LogicalRelation,
+    MLTTSigmaId.LogicalRelation,
     MLTTSigmaId.LogicalRelation.TransitivityConsequences, .Neutral,
     LibLogRel.LogRelInstKripke, Stdlib.
 
@@ -21,7 +21,6 @@
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import TransitivityConsequences Neutral.
 From Loquat.LibLogRel Require Export LogRelInstKripke.

@@ -11,36 +11,27 @@
     lines and stays whole, as one subject.
 
     System: MLTTSigmaId. Layer: algorithms.
-    Dependencies: LibLogRel.Utils, MLTTSigmaId.Syntax.All,
-    MLTTSigmaId.GenericAll, MLTTSigmaId.DeclarativeTyping,
-    MLTTSigmaId.DeclarativeInstances, MLTTSigmaId.DeclarativeInduction,
-    MLTTSigmaId.TypingProperties.DeclarativeProperties,
+    Dependencies: MLTTSigmaId.Syntax.All, MLTTSigmaId.GenericAll,
+    MLTTSigmaId.DeclarativeTyping, MLTTSigmaId.DeclarativeInduction,
     MLTTSigmaId.TypingProperties.DeclarativeBoundaries,
     MLTTSigmaId.TypingProperties.PropertiesDefinition,
     MLTTSigmaId.TypingProperties.SubstConsequences,
-    MLTTSigmaId.TypingProperties.Stability,
     MLTTSigmaId.TypingProperties.Boundary,
     MLTTSigmaId.TypingProperties.ConvCtx,
     MLTTSigmaId.TypingProperties.TypeInjectivity,
-    MLTTSigmaId.TypingProperties.SubjectReduction,
-    MLTTSigmaId.TypingProperties.NeutralConv,
     MLTTSigmaId.TypingProperties.NeutralConvPER,
     MLTTSigmaId.TypingProperties.DeclarativeInstance,
-    MLTTSigmaId.TypingProperties.WhClassification, Stdlib.
+    MLTTSigmaId.TypingProperties.WhClassification.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import CRelationClasses.
-From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping DeclarativeInstances
+From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping
   DeclarativeInduction.
-From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries PropertiesDefinition
-  SubstConsequences Stability Boundary ConvCtx TypeInjectivity
-  SubjectReduction NeutralConv NeutralConvPER DeclarativeInstance
-  WhClassification.
+From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeBoundaries
+  PropertiesDefinition SubstConsequences Boundary ConvCtx TypeInjectivity
+  NeutralConvPER DeclarativeInstance WhClassification.
 
 Set Printing Primitive Projection Parameters.
 

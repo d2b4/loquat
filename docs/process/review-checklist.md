@@ -7,6 +7,12 @@ Before a commit to `main`:
 - Each new or changed `.v` file's header credits the work it follows
   or adapts, names its system and dependencies, and matches its ledger
   row, in its system's file under `docs/sources/ledger/`.
+- Each new or changed `.v` file imports exactly what it needs and
+  nothing else: each import names a module whose declarations,
+  notations, instances, hints or tactics it uses (owner request of
+  2026-11-06). When in doubt, remove the import and compile. A new file,
+  or a new rung's copy of a file, starts from the imports it fails
+  without, not from a sibling's list.
 - Each new judgment has an `Example`.
 - Each new headline theorem is in its audit file (`audit/Assumptions.v`,
   `audit/Dependent.v`, `audit/DependentDec.v` or `audit/Cubical.v`).
