@@ -17,7 +17,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export GluingKanGlueLine.
-From Loquat.CartesianUniverses Require Import ComGlueTyping GluingTieGlue GluingUnglue NbeGlueEval NbeKanIcomX.
+From Loquat.CartesianUniverses Require Import ComGlueTyping GluingTieGlue GluingUnglue NbeGlueEval NbeKanIcomX Presupposition.
 Import ListNotations.
 
 Section Unglue.
@@ -91,9 +91,9 @@ Proof.
   pose proof (ty_eq_dsubst tau _ _ _ QL) as EX; cbn [ty_dsubst] in EX.
   assert (Hy1 : gtie (dctx tau Gg) (ty_dsubst tau A') u c) by (rewrite Ec; exact Hy).
   pose proof (gl_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ GX DB1 DT1 DF1 Hcf Hcp EX Ps Hgl Hy1) as Gu.
-  pose proof Ps as (P1 & P2 & _ & P4).
+  pose proof Ps as (P1 & P2 & _).
   pose proof (gtie_unglue _ _ _ _ _ _ _ _ _ _ _ c GX Rc EX P1 P2
-    (fun s' Hs => proj2 (match P4 s' Hs with conj _ (conj _ (conj Gf _)) => Gf end)) Hy1) as Ty.
+    (fun s' Hs => proj2 (gglue_parts_fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ s' GX (proj2 (ty_eq_wf_ty _ _ _ _ EX)) Ps Hs)) Hy1) as Ty.
   pose proof (creg_unglue c0 (Es s) (Dp s x) _ _ (creg_eval f0 _ (Dp s x) Gs) Rc) as Rf.
   pose proof (comp_eq_unglue c0 (cenv_shift tau Eg) (Es s) (dcomp tau Dg) (Dp s x) _ _ _ _ Sd (comp_eq_eval f0 _ _ _ _ Er Sd) (comp_eq_refl c)) as Ef.
   rewrite Ec in Gu, Ty; split.

@@ -86,8 +86,8 @@ Section Glue.
     EF s Gamma X u (ceval f (cenv_shift s rho) (dcomp s delta)) <->
     EF' s Gamma X u (ceval f' (cenv_shift s rho') (dcomp s delta')).
   Hypothesis SG : forall s, decide [] (csubst (dcomp s delta) a) = true -> forall Gamma X u,
-    gfun_tie T f B (cenv_shift s rho) (dcomp s delta) Gamma X u <->
-    gfun_tie T' f' B' (cenv_shift s rho') (dcomp s delta') Gamma X u.
+    gequiv_tie T f B (cenv_shift s rho) (dcomp s delta) Gamma X u <->
+    gequiv_tie T' f' B' (cenv_shift s rho') (dcomp s delta') Gamma X u.
   Hypothesis SN : forall s, decide [] (csubst (dcomp s delta) a) = true -> forall Gamma X u,
     gequiv_nf T f B (cenv_shift s rho) (dcomp s delta) Gamma X u <->
     gequiv_nf T' f' B' (cenv_shift s rho') (dcomp s delta') Gamma X u.

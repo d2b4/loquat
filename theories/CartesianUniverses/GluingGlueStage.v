@@ -118,9 +118,8 @@ Section Parts.
         refine (proj1 (proj2 (glu_irrel _ _ _ _ _ _ _ _ D (HF1 s Hon) (Rs' tau s)) _ _ _ _) _).
         refine (glu_tm_comp _ _ _ _ _ _ _ _ _ _ _ D (Rs' tau s) (creg_eval _ _ _ (Rs' tau s)) _ Hf).
         exact (comp_eq_eval _ _ _ _ _ (Er tau s) (Sd tau s)).
-      + rewrite <- ty_dsubst_fun, dctx_comp, ty_dsubst_comp.
-        change (fst (tm_dsubst tau f')) with (tm_dsubst tau (fst f')); rewrite tm_dsubst_comp.
-        exact (gfun_tie_eenv _ _ _ _ _ _ _ _ _ _ (Rs tau s) (Rs' tau s) (Er tau s) (Sd tau s) Hg).
+      + rewrite <- ty_dsubst_equiv, dctx_comp, ty_dsubst_comp, tm_dsubst_comp.
+        exact (gequiv_tie_eenv _ _ _ _ _ _ _ _ _ _ (Rs tau s) (Rs' tau s) (Er tau s) (Sd tau s) Hg).
       + rewrite <- ty_dsubst_equiv, dctx_comp, ty_dsubst_comp, tm_dsubst_comp.
         exact (gequiv_nf_eenv _ _ _ _ _ _ _ _ _ _ (Er tau s) (Sd tau s) Hn).
   Qed.

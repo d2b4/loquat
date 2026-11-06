@@ -1,9 +1,7 @@
 (** What a Glue type's parts in C4's gluing family (GluingClauses.v) hold of
     its equivalence, at a stage where its cofibration holds: the closure's
     equivalence reads back to a normal form of the term naming it. A normal
-    Glue type keeps that normal form at the faces of its cofibration, and
-    reification at the equivalence would ask [gtie] of the whole term, which
-    the parts hold only of its function ([gfun_tie], GluingTyRel.v). Here: the
+    Glue type keeps that normal form at the faces of its cofibration. Here: the
     relation, and its moves along equal environments, renamings and related
     equivalences. Part of (n4d2) of C4's Norm (docs/plans/c4-norm.md).
 

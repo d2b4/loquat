@@ -6,8 +6,8 @@
     every later stage and renaming; a derivation that holds its type at every
     renaming, as [teq_pi]'s and [teq_sigma]'s parts do, gives that relation from
     the relation at the identity ([cteq_fam], [cper_every_fam]). A Glue type's
-    function moves so through the Σ type of its equivalence, whose first part
-    [teq_sigma] holds at every renaming ([gequiv_fun_agree]). Part (n4d2b) of
+    equivalence moves so, a Σ type whose parts [teq_sigma] holds at every renaming
+    ([teq_sigma_cteq_fam], [gequiv_tie_agree]). Part (n4d2b) of
     C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, by the decisions of 2026-11-05 in
@@ -20,7 +20,7 @@
 
 From Stdlib Require Import List Arith.
 From Loquat.CartesianUniverses Require Export GluingTyRel.
-From Loquat.CartesianUniverses Require Import GluingAgreeParts Equivalences NbeCperStat NbeCtx NbeSemDsubst NbeSemComplete NbeNeApp NbeRenLaws NbeSigmaRel NbeSubstWk Renaming.
+From Loquat.CartesianUniverses Require Import GluingAgreeParts NbePerLeft NbeSemComplete NbeRenLaws NbeSigmaRel.
 Import ListNotations.
 
 (** * Closures and computations at every later stage and renaming *)
@@ -147,43 +147,83 @@ Proof.
   exact (gtie_move _ _ _ _ _ _ _ _ Rr Ht (cper_every_fam _ _ _ _ _ _ _ _ _ Rr Rr' (cteq_fam_later _ _ _ _ _ _ _ _ _ Gr Gr' F) P)).
 Qed.
 
-(** * The function of an equivalence *)
+(** * An equivalence *)
 
-(** The function type of an equivalence, at every later stage and renaming:
-    [teq_sigma] holds its first part there, where [teq_glue] holds its parts at
-    later stages only. *)
-Lemma teq_equiv_fun_fam l T B E D T' B' E' D' R :
-  teq l (equiv T B) E D (equiv T' B') E' D' R ->
-  cteq_fam l (TPi T (ty_ren S B)) E D (TPi T' (ty_ren S B')) E' D'.
+(** A Σ type at every later stage and renaming: [teq_sigma] holds its parts there,
+    so their own later stages and renamings, where [teq_glue] holds a Glue type's
+    parts at later stages only. *)
+Theorem teq_sigma_cteq_fam l A B E D A' B' E' D' R : cereg E -> cereg E' ->
+  teq l (TSigma A B) E D (TSigma A' B') E' D' R ->
+  cteq_fam l (TSigma A B) E D (TSigma A' B') E' D'.
 Proof.
-  intros X xi sigma; unfold equiv in X.
-  destruct (teq_sigma_fam _ _ _ _ _ _ _ _ _ _ _ X) as (RA & RB & DA & _).
-  exact (ex_intro _ _ (DA xi sigma)).
+  intros G G' X xi sigma.
+  destruct (teq_sigma_fam _ _ _ _ _ _ _ _ _ _ _ X) as (RA & RB & DA & DB).
+  assert (GK : forall x s E0, cereg E0 -> cereg (cenv_ren x (cenv_shift s E0)))
+    by (intros; apply cereg_ren, cereg_shift; assumption).
+  pose (E1 := cenv_ren xi (cenv_shift sigma E)); pose (E1' := cenv_ren xi (cenv_shift sigma E')).
+  assert (G1 : cereg E1) by exact (GK _ _ _ G); assert (G1' : cereg E1') by exact (GK _ _ _ G').
+  assert (HA : forall x s, cteq l A (cenv_ren x (cenv_shift s E1)) (dcomp s (dcomp sigma D))
+    A' (cenv_ren x (cenv_shift s E1')) (dcomp s (dcomp sigma D'))).
+  { intros x s; exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (GK _ _ _ G) (GK _ _ _ G') (GK _ _ _ G1) (GK _ _ _ G1')
+      (ceenv_ren_later _ _ _ _ _ G) (dcomp_assoc _ _ _) (ceenv_ren_later _ _ _ _ _ G') (dcomp_assoc _ _ _)
+      (ex_intro _ _ (DA (fun n => x (xi n)) (dcomp s sigma)))). }
+  assert (HB : forall x s a a', cper A (cenv_ren x (cenv_shift s E1)) (dcomp s (dcomp sigma D)) a a' ->
+    cteq l B (ccons a (cenv_ren x (cenv_shift s E1))) (dcomp s (dcomp sigma D))
+      B' (ccons a' (cenv_ren x (cenv_shift s E1'))) (dcomp s (dcomp sigma D'))).
+  { intros x s a a' Ha; destruct (cper_reg _ _ _ _ _ Ha) as (Ra & Ra').
+    pose proof (ceenv_ren_later x s xi sigma E G) as Ee.
+    pose proof (ceenv_ren_later x s xi sigma E' G') as Ee'.
+    pose proof (cper_eenv _ _ _ _ _ _ _ (GK _ _ _ G1) (GK _ _ _ G) (ceenv_sym _ _ Ee)
+      (seq_sym _ _ (dcomp_assoc _ _ _)) Ha) as Ha0.
+    pose proof (proj1 (cper_iff _ _ _ _ _ _ _ _ _ _ (GK _ _ _ G) (GK _ _ _ G') (DA (fun n => x (xi n)) (dcomp s sigma))) Ha0) as Hr.
+    refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (cereg_ccons _ _ Ra (GK _ _ _ G)) (cereg_ccons _ _ Ra' (GK _ _ _ G'))
+      (cereg_ccons _ _ Ra (GK _ _ _ G1)) (cereg_ccons _ _ Ra' (GK _ _ _ G1'))
+      (ceenv_ccons _ _ _ _ (comp_eq_refl a) Ee) (dcomp_assoc _ _ _)
+      (ceenv_ccons _ _ _ _ (comp_eq_refl a') Ee') (dcomp_assoc _ _ _) (ex_intro _ _ (DB _ _ _ _ Hr))). }
+  assert (Gc : forall x s a, creg a -> cereg (ccons a (cenv_ren x (cenv_shift s E1)))) by (intros; apply cereg_ccons; [assumption | exact (GK _ _ _ G1)]).
+  assert (Gc' : forall x s a, creg a -> cereg (ccons a (cenv_ren x (cenv_shift s E1')))) by (intros; apply cereg_ccons; [assumption | exact (GK _ _ _ G1')]).
+  assert (DB1 : forall x s a a', cper A (cenv_ren x (cenv_shift s E1)) (dcomp s (dcomp sigma D)) a a' ->
+    teq l B (ccons a (cenv_ren x (cenv_shift s E1))) (dcomp s (dcomp sigma D))
+      B' (ccons a' (cenv_ren x (cenv_shift s E1'))) (dcomp s (dcomp sigma D'))
+      (cper B (ccons a (cenv_ren x (cenv_shift s E1))) (dcomp s (dcomp sigma D)))).
+  { intros x s a a' Ha; destruct (cper_reg _ _ _ _ _ Ha) as (Ra & Ra').
+    exact (cteq_cper _ _ _ _ _ _ _ (Gc _ _ _ Ra) (Gc' _ _ _ Ra') (HB _ _ _ _ Ha)). }
+  assert (H0 := HA (fun n => n) dvar).
+  (* the parts at the identity of [E1], from a later stage and renaming equal to it *)
+  assert (C0 : cteq l A E1 (dcomp sigma D) A' E1' (dcomp sigma D')).
+  { exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (GK _ _ _ G1) (GK _ _ _ G1') G1 G1' (ceenv_ren_id_shift _ G1) (dcomp_id_l _)
+      (ceenv_ren_id_shift _ G1') (dcomp_id_l _) H0). }
+  eexists; eapply teq_sigma with
+    (RA0 := cper A E1 (dcomp sigma D)) (RB0 := fun a a' => cper B (ccons a E1) (dcomp sigma D))
+    (RA := fun x s => cper A (cenv_ren x (cenv_shift s E1)) (dcomp s (dcomp sigma D)))
+    (RB := fun x s a a' => cper B (ccons a (cenv_ren x (cenv_shift s E1))) (dcomp s (dcomp sigma D))).
+  - exact (cteq_cper _ _ _ _ _ _ _ G1 G1' C0).
+  - intros a a' Ha; destruct (cper_reg _ _ _ _ _ Ha) as (Ra & Ra').
+    pose proof (cper_eenv _ _ _ _ _ _ _ G1 (GK _ _ _ G1) (ceenv_sym _ _ (ceenv_ren_id_shift _ G1)) (seq_sym _ _ (dcomp_id_l _)) Ha) as Ha1.
+    assert (Eg : forall F0 : cenv, cereg F0 -> ceenv (ccons a (cenv_ren (fun n => n) (cenv_shift dvar F0))) (ccons a F0))
+      by (intros F0 GF; exact (ceenv_ccons _ _ _ _ (comp_eq_refl a) (ceenv_ren_id_shift _ GF))).
+    assert (Eg' : ceenv (ccons a' (cenv_ren (fun n => n) (cenv_shift dvar E1'))) (ccons a' E1'))
+      by exact (ceenv_ccons _ _ _ _ (comp_eq_refl a') (ceenv_ren_id_shift _ G1')).
+    apply cteq_cper; [apply cereg_ccons; assumption | apply cereg_ccons; assumption |].
+    exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (Gc _ _ _ Ra) (Gc' _ _ _ Ra') (cereg_ccons _ _ Ra G1) (cereg_ccons _ _ Ra' G1')
+      (Eg _ G1) (dcomp_id_l _) Eg' (dcomp_id_l _) (HB _ _ _ _ Ha1)).
+  - intros x s; exact (cteq_cper _ _ _ _ _ _ _ (GK _ _ _ G1) (GK _ _ _ G1') (HA x s)).
+  - exact DB1.
+  - intros x s a a' Ha e' He; destruct (cper_reg _ _ _ _ _ Ha) as (Ra & Ra').
+    exact (creflect_rel_lvl _ _ _ _ _ _ _ _ _ (Gc _ _ _ Ra) (Gc' _ _ _ Ra') He (DB1 _ _ _ _ Ha)).
+  - apply releq_refl.
 Qed.
 
-(** The functions of related equivalences are related, on each side. *)
-Lemma cper_equiv_fun l T B E D T' B' E' D' R c c' : cereg E -> cereg E' ->
-  teq l (equiv T B) E D (equiv T' B') E' D' R -> R c c' ->
-  cper (TPi T (ty_ren S B)) E D (cfst c) (cfst c') /\ cper (TPi T' (ty_ren S B')) E' D' (cfst c) (cfst c').
+(** An equivalence moves along related equivalences, as [gglue_parts] holds it: its
+    type related to the closure's, and [gtie] of it. *)
+Theorem gequiv_tie_agree l T B E D T' B' E' D' R f f' Gamma X u : cereg E -> cereg E' ->
+  teq l (equiv T B) E D (equiv T' B') E' D' R -> R (ceval f E D) (ceval f' E' D') ->
+  gequiv_tie T f B E D Gamma X u <-> gequiv_tie T' f' B' E' D' Gamma X u.
 Proof.
-  intros G G' X Hc; unfold equiv in X.
-  destruct (teq_sigma_rel _ _ _ _ _ _ _ _ _ _ _ X) as (RA0 & RB0 & DA & _ & H).
-  pose proof (proj1 (H _ _ Hc)) as Hf.
-  split.
-  - exact (proj2 (cper_iff _ _ _ _ _ _ _ _ _ _ G G' DA) Hf).
-  - exact (proj2 (cper_iff _ _ _ _ _ _ _ _ _ _ G' G (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ DA (cereg_mono _ G) (cereg_mono _ G')))) Hf).
-Qed.
-
-(** A Glue type's function moves along related equivalences, as [gglue_parts]
-    holds it: its type related to the closure's, and [gtie] of it. *)
-Theorem gequiv_fun_agree l T B E D T' B' E' D' R c c' Gamma X u : cereg E -> cereg E' ->
-  teq l (equiv T B) E D (equiv T' B') E' D' R -> R c c' ->
-  (gty_rel Gamma X (TPi T (ty_ren S B)) E D /\ gtie Gamma X u (cfst c)) <->
-  (gty_rel Gamma X (TPi T' (ty_ren S B')) E' D' /\ gtie Gamma X u (cfst c')).
-Proof.
-  intros G G' Y Hc.
-  destruct (cper_equiv_fun _ _ _ _ _ _ _ _ _ _ _ _ G G' Y Hc) as [P P'].
-  exact (gty_tie_agree _ _ _ _ _ _ _ _ _ _ _ _ G G' (teq_equiv_fun_fam _ _ _ _ _ _ _ _ _ _ Y) P P').
+  intros G G' Y Hc; unfold gequiv_tie.
+  pose proof (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ Y (cereg_mono _ G) (cereg_mono _ G'))) as Y'.
+  exact (gty_tie_agree _ _ _ _ _ _ _ _ _ _ _ _ G G' (teq_sigma_cteq_fam _ _ _ _ _ _ _ _ _ _ G G' Y)
+    (proj2 (cper_iff _ _ _ _ _ _ _ _ _ _ G G' Y) Hc) (proj2 (cper_iff _ _ _ _ _ _ _ _ _ _ G' G Y') Hc)).
 Qed.
 
 (** * Examples *)

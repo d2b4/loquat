@@ -19,6 +19,32 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-06: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on what a Glue type's parts hold of its equivalence, C4's Norm part
+  (n4e5c4) ([c4-norm.md](../plans/c4-norm.md)), found planning it. It revises
+  the entry of 2026-11-05 on what those parts hold for `gtie`, and overturns its
+  ground for rejecting `gtie` of the whole equivalence. `gl_contr_extend` asks
+  `gtie` of a contraction, `app (snd f') v`, and the parts held only the
+  function's (`gfun_tie`), which says nothing of the second component; reading a
+  normal form (`gequiv_nf`) does not give it, since no lemma relates a value to
+  the evaluation of its readback. Options: (a) `gglue_parts` holds the type related
+  to `equiv T B` and `gtie` of the whole term (`gequiv_tie`), replacing the
+  function's, which `gglue_parts_fun` reads from it; (b) hold both, stating the
+  function's twice; (c) drop the ties from `gcom_prem` at these lines, which `gkan`'s
+  cases read at every former. Chosen (a). The entry of 2026-11-05 held that the
+  whole moves along `glu_agree` only given an equivalence closed under renaming,
+  and took that closure as missing. `teq_sigma` holds its parts at every renaming,
+  so a Σ type is so closed (`teq_sigma_cteq_fam`), and `gequiv_tie_agree` moves the
+  whole as `gty_tie_agree` moved the function. The supply (`gglue_on_fun`) already
+  had the whole from typing. `gequiv_nf` stays: reification at the equivalence could
+  now replace it, which no decision waits on. Tested: `make verify` with every move
+  and reader of the clause. Untested: reading the tie of a contraction, part
+  (n4e5c4b). Reversing costs this clause and its moves, and leaves
+  `gl_contr_extend`'s `Yc` unsupplied; it stops being cheap once (n4e5c5) reads the
+  contraction's tie. Decided under the reversible-decision rule; the owner may
+  overturn it.
+
+- 2026-11-06: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how gluing reads a composition at a Glue line off its cofibration, C4's Norm part
   (n4e5) ([c4-norm.md](../plans/c4-norm.md)). Evaluation reads such a composition stage by stage,
   as composition in `T` where `∀z.α` holds and as `com_glue` elsewhere. Options: (a) C3's split by

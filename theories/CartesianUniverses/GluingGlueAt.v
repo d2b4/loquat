@@ -72,7 +72,6 @@ Qed.
 Section Parts.
   Variables (phi : list cof) (Gamma : list ty) (a : cof) (T : ty) (f : tm) (B : ty) (l : nat).
   Hypothesis Tf : has_ty (a :: phi) Gamma f (equiv T B).
-  Hypothesis WF : wf_ty (a :: phi) Gamma (TPi T (ty_ren S B)).
   Hypothesis IT : forall Delta tau rho delta, genv (a :: phi) Gamma Delta tau rho delta ->
     gty l T rho delta Delta (ty_subst tau (ty_dsubst delta T)).
   Hypothesis IE : forall Delta tau rho delta, genv (a :: phi) Gamma Delta tau rho delta ->
@@ -129,12 +128,12 @@ Section Parts.
   Qed.
 
   (** The term naming the equivalence, at a stage where the cofibration holds: in
-      its total relation, its function tied to the closure's, and its normal form. *)
+      its total relation, tied to the closure's, and its normal form. *)
   Lemma gglue_on_fun s : decide [] (csubst (dcomp s delta) a) = true ->
     gste l (equiv T B) rho delta s (dctx s Delta) (ty_dsubst s (equiv T' B')) (tm_dsubst s f')
       (ceval f (cenv_shift s rho) (dcomp s delta)) /\
-    gfun_tie T f B (cenv_shift s rho) (dcomp s delta) (dctx s Delta)
-      (ty_dsubst s (TPi T' (ty_ren S B'))) (tm_dsubst s (fst f')) /\
+    gequiv_tie T f B (cenv_shift s rho) (dcomp s delta) (dctx s Delta)
+      (ty_dsubst s (equiv T' B')) (tm_dsubst s f') /\
     gequiv_nf T f B (cenv_shift s rho) (dcomp s delta) (dctx s Delta)
       (ty_dsubst s (equiv T' B')) (tm_dsubst s f').
   Proof.
@@ -153,18 +152,10 @@ Section Parts.
     pose proof (gtie_ext _ _ _ _ _ Rc Ec Hy) as Hy'.
     pose proof (gglue_on_cper s Hd) as Pc2.
     split; [exact He | split].
-    - split.
-      + pose proof (genv_ty_rel _ _ _ _ _ _ _ WF Hg1) as Hr.
-        rewrite <- ty_later, ty_ren_id in Hr.
-        assert (Ef : ty_subst tau (ty_dsubst delta (TPi T (ty_ren S B))) = TPi T' (ty_ren S B')).
-        { rewrite ty_dsubst_fun; cbn [ty_subst]; rewrite ty_subst_up_shift; reflexivity. }
-        rewrite Ef in Hr.
-        exact (gty_rel_eenv _ _ _ _ _ _ _ (Gi s) (Gs s) (ceenv_ren_id _) (seq_refl _) Hr).
-      + pose proof (genv_wf_ty _ _ _ _ _ _ Hg1 _ (has_ty_wf_ty _ _ _ _ Tf)) as WX.
-        rewrite <- ty_later, ty_ren_id, Ei, ty_dsubst_equiv in WX.
-        rewrite ty_dsubst_equiv in Hy'.
-        cbn [tm_dsubst]; rewrite ty_dsubst_fun.
-        exact (gtie_fst _ _ _ _ _ _ (TE_refl _ _ _ WX) Rc Hy').
+    - split; [| exact Hy'].
+      pose proof (genv_ty_rel _ _ _ _ _ _ _ (has_ty_wf_ty _ _ _ _ Tf) Hg1) as Hr.
+      rewrite <- ty_later, ty_ren_id, Ei in Hr.
+      exact (gty_rel_eenv _ _ _ _ _ _ _ (Gi s) (Gs s) (ceenv_ren_id _) (seq_refl _) Hr).
     - destruct (cper_crb_self _ _ _ _ (Gs s) Pc2) as (t & Ct).
       exists t; split; [exact Ct |].
       exact (proj2 (glu_grr _ _ _ _ _ _ TF (Gs s)) _ _ _ _ _ _ He G' Hy' Pc2 Ct).
@@ -207,11 +198,11 @@ Section Parts.
 End Parts.
 
 (** What every rule of a Glue type reads of its parts' judgments: the
-    equivalence's typing, its function's type and its instance, and the parts
+    equivalence's typing and its instance, and the parts
     at any level above one. *)
 Lemma gglue_setup phi Gamma a T f B : wf_ty phi Gamma (TGlue a T f B) ->
   gsem_ty phi Gamma B -> gsem_ty (a :: phi) Gamma T -> gsem_tm (a :: phi) Gamma f (equiv T B) ->
-  has_ty (a :: phi) Gamma f (equiv T B) /\ wf_ty (a :: phi) Gamma (TPi T (ty_ren S B)) /\
+  has_ty (a :: phi) Gamma f (equiv T B) /\
   (forall Delta tau rho delta, genv (a :: phi) Gamma Delta tau rho delta ->
      exists k, gl k (equiv T B) rho delta Delta (ty_subst tau (ty_dsubst delta (equiv T B)))
        (tm_subst tau (tm_dsubst delta f)) (ceval f rho delta)) /\
@@ -227,9 +218,7 @@ Proof.
   destruct (wf_glue_inv _ _ _ _ _ _ HT) as (WB & WT & Tf).
   pose proof (gsem_ty_cof a _ _ _ (wf_ty_wf_ctx _ _ _ WB) IB) as IB'.
   pose proof (gsem_W_equiv _ _ _ _ WT (wf_ty_cof_cons _ a _ _ WB) IT IB') as IE.
-  pose proof (equiv_wf _ _ _ _ WT (wf_ty_cof_cons _ a _ _ WB)) as WE.
-  destruct (wf_sigma_inv _ _ _ _ WE) as (WF & _).
-  split; [exact Tf | split; [exact WF | split; [exact (gsem_tm_inst _ _ _ _ IE If) |]]].
+  split; [exact Tf | split; [exact (gsem_tm_inst _ _ _ _ IE If) |]].
   destruct IB as (lb & Ib), IT as (lt & It), IE as (le & Ie).
   exists (max lb (max lt le)); intros l Hl.
   assert (Lb : lb <= l) by lia.

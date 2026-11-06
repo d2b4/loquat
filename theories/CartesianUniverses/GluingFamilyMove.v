@@ -115,8 +115,8 @@ Section Family.
         gglue_parts a T f B rho' delta' PB PT EF Gamma a' T' f' B').
       { intros Gamma a' T' f' B'; refine (gglue_parts_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gu (fun _ => gty_same_refl _)
           (fun _ _ => gty_same_refl _) _ _ _ _ _ _ _ _).
-        2: { intros s _ G1 X w; split; [exact (gfun_tie_eenv _ _ _ _ _ _ _ _ _ _ (Gs s) (Gs' s) (Sv s) (dcomp_seq _ _ _ _ (seq_refl _) Ed)) |].
-             exact (gfun_tie_eenv _ _ _ _ _ _ _ _ _ _ (Gs' s) (Gs s) (ceenv_sym _ _ (Sv s)) (seq_sym _ _ (dcomp_seq _ _ _ _ (seq_refl _) Ed))). }
+        2: { intros s _ G1 X w; split; [exact (gequiv_tie_eenv _ _ _ _ _ _ _ _ _ _ (Gs s) (Gs' s) (Sv s) (dcomp_seq _ _ _ _ (seq_refl _) Ed)) |].
+             exact (gequiv_tie_eenv _ _ _ _ _ _ _ _ _ _ (Gs' s) (Gs s) (ceenv_sym _ _ (Sv s)) (seq_sym _ _ (dcomp_seq _ _ _ _ (seq_refl _) Ed))). }
         2: { intros s _ G1 X w; split; [exact (gequiv_nf_eenv _ _ _ _ _ _ _ _ _ _ (Sv s) (dcomp_seq _ _ _ _ (seq_refl _) Ed)) |].
              exact (gequiv_nf_eenv _ _ _ _ _ _ _ _ _ _ (ceenv_sym _ _ (Sv s)) (seq_sym _ _ (dcomp_seq _ _ _ _ (seq_refl _) Ed))). }
         intros s Hs G1 T1 w; split; intros H.

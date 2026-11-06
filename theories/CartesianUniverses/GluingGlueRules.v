@@ -33,13 +33,13 @@ Theorem gsem_T_unglue phi Gamma a T f B g : wf_ty phi Gamma (TGlue a T f B) ->
 Proof.
   intros HT Tg IB IT If Ig Delta tau rho delta Hg.
   pose proof Hg as (_ & _ & _ & Gr & _).
-  destruct (gglue_setup _ _ _ _ _ _ HT IB IT If) as (Tf & WF & IF & l0 & Hl).
+  destruct (gglue_setup _ _ _ _ _ _ HT IB IT If) as (Tf & IF & l0 & Hl).
   destruct (gsem_W_glue _ _ _ _ _ _ HT IB IT If) as (lg & IG).
   destruct (Ig _ _ _ _ Hg) as (k & X & Hu).
   pose proof (gl_at_type _ _ _ _ _ _ _ _ _ _ Gr (IG _ _ _ _ Hg) Hu) as Hi.
   destruct (Hl (max k l0) (Nat.le_max_r _ _)) as (Ib & It & Ie).
   pose proof (gl_cumu _ _ _ _ _ _ _ _ _ (Nat.le_max_l k l0) Hi) as Hi'.
-  destruct (gglue_at_clause _ _ _ _ _ _ _ Tf WF It Ie IF _ _ _ _ Hg (Ib _ _ _ _ Hg)) as (DB & DT & DF & Pa & _).
+  destruct (gglue_at_clause _ _ _ _ _ _ _ Tf It Ie IF _ _ _ _ Hg (Ib _ _ _ _ Hg)) as (DB & DT & DF & Pa & _).
   pose proof (genv_wf_ty _ _ _ _ _ _ Hg _ HT) as HX; cbn [ty_dsubst ty_subst] in HX, Hi', Pa |- *.
   pose proof (gl_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr DB DT DF
     (fun s H => gglue_on_cper _ _ _ _ _ _ Tf _ _ _ _ Hg s H)
@@ -63,7 +63,7 @@ Theorem gsem_T_glue phi Gamma a T f B t u : wf_ty phi Gamma (TGlue a T f B) ->
   gsem_tm phi Gamma (glue a t u) (TGlue a T f B).
 Proof.
   intros HT Tu Tt Htu IB IT If Gt Gu.
-  destruct (gglue_setup _ _ _ _ _ _ HT IB IT If) as (Tf & WF & IF & l & Hl).
+  destruct (gglue_setup _ _ _ _ _ _ HT IB IT If) as (Tf & IF & l & Hl).
   destruct (Hl l (Nat.le_refl l)) as (Ib & It & Ie).
   destruct (gsem_W_glue _ _ _ _ _ _ HT IB IT If) as (lg & IG).
   destruct (wf_glue_inv _ _ _ _ _ _ HT) as (WB & WT & _).
@@ -91,7 +91,7 @@ Proof.
     exact (gl_self _ _ _ _ _ _ _ _ _ _ _ Gr Rg D
       (gl_conv _ _ _ _ _ _ _ _ _ _ Gr G (TE_sym _ _ _ _ EX) (E_sym _ _ _ _ _ Ee))).
   - (* Elsewhere, its [unglue] is its base, in the terms and in the model. *)
-    destruct (gglue_at_clause _ _ _ _ _ _ _ Tf WF It Ie IF _ _ _ _ Hg (Ib _ _ _ _ Hg)) as (DB & _ & _ & Pa & Dg).
+    destruct (gglue_at_clause _ _ _ _ _ _ _ Tf It Ie IF _ _ _ _ Hg (Ib _ _ _ _ Hg)) as (DB & _ & _ & Pa & Dg).
     eexists; eexists; split.
     + exact (Dg Hd).
     + destruct (gty_at _ _ _ _ _ _ Gr (IG _ _ _ _ Hg)) as (P0 & E0 & D0 & Hp0).

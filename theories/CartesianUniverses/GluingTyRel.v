@@ -1,8 +1,8 @@
 (** The relation in C4's completeness model between a type and a closure, at every
     later stage and renaming: [gty_rel Γ T A ρ δ] says that [T], read in the
     environment of [Γ], is equal to [A] under [ρ] and [δ], which decides the relation
-    a clause reads; and what a Glue type's clause holds of its function ([gfun_tie]),
-    the relation of GluingTie.v at a type so related. Part (n4d2c1) of C4's Norm
+    a clause reads; and what a Glue type's clause holds of its equivalence and its function
+    ([gequiv_tie], [gfun_tie]), the relation of GluingTie.v at a type so related. Part (n4d2c1) of C4's Norm
     (docs/plans/c4-norm.md).
 
     Source: Written here, by the decision of 2026-11-05 in
@@ -14,7 +14,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingTie.
-From Loquat.CartesianUniverses Require Import NbeSemComplete NbeNeApp NbeRenLaws Renaming.
+From Loquat.CartesianUniverses Require Import Equivalences NbeSemComplete NbeNeApp NbeRenLaws Renaming.
 Import ListNotations.
 
 (** * A type related to a closure *)
@@ -125,18 +125,23 @@ Qed.
 Definition gfun_tie (T : ty) (f : tm) (B : ty) (rho : cenv) (delta : stage) (Gamma : list ty) (X : ty) (u : tm) : Prop :=
   gty_rel Gamma X (TPi T (ty_ren S B)) rho delta /\ gtie Gamma X u (cfst (ceval f rho delta)).
 
-Lemma gfun_tie_eenv T f B rho rho' delta delta' Gamma X u : cereg rho -> cereg rho' -> ceenv rho rho' -> seq delta delta' ->
-  gfun_tie T f B rho delta Gamma X u -> gfun_tie T f B rho' delta' Gamma X u.
+(** What it holds of the whole equivalence there: [X], the type of the term [u], is
+    related to the closure's [equiv T B], and [u] to the closure's equivalence. The
+    function's follows ([gglue_parts_fun], GluingTieGlue.v). *)
+Definition gequiv_tie (T : ty) (f : tm) (B : ty) (rho : cenv) (delta : stage) (Gamma : list ty) (X : ty) (u : tm) : Prop :=
+  gty_rel Gamma X (equiv T B) rho delta /\ gtie Gamma X u (ceval f rho delta).
+
+Lemma gequiv_tie_eenv T f B rho rho' delta delta' Gamma X u : cereg rho -> cereg rho' -> ceenv rho rho' -> seq delta delta' ->
+  gequiv_tie T f B rho delta Gamma X u -> gequiv_tie T f B rho' delta' Gamma X u.
 Proof.
   intros Gr Gr' Er Ed [Ht Hf]; split; [exact (gty_rel_eenv _ _ _ _ _ _ _ Gr Gr' Er Ed Ht) |].
-  exact (gtie_ext _ _ _ _ _ (creg_fst _ (creg_eval _ _ _ Gr')) (comp_eq_fst _ _ (comp_eq_eval _ _ _ _ _ Er Ed)) Hf).
+  exact (gtie_ext _ _ _ _ _ (creg_eval _ _ _ Gr') (comp_eq_eval _ _ _ _ _ Er Ed) Hf).
 Qed.
 
-Lemma gfun_tie_ren xi T f B rho delta Gamma Delta X u : cereg rho -> ren_ok xi Gamma Delta ->
-  gfun_tie T f B rho delta Gamma X u -> gfun_tie T f B (cenv_ren xi rho) delta Delta (ty_ren xi X) (tm_ren xi u).
+Lemma gequiv_tie_ren xi T f B rho delta Gamma Delta X u : cereg rho -> ren_ok xi Gamma Delta ->
+  gequiv_tie T f B rho delta Gamma X u -> gequiv_tie T f B (cenv_ren xi rho) delta Delta (ty_ren xi X) (tm_ren xi u).
 Proof.
   intros Gr Hxi [Ht Hf]; split; [exact (gty_rel_ren _ _ _ _ _ _ _ Gr Hxi Ht) |].
-  refine (gtie_ext _ _ _ _ _ (creg_fst _ (creg_eval _ _ _ (cereg_ren _ _ Gr))) _
-    (gtie_ren _ _ _ _ _ _ (creg_fst _ (creg_eval _ _ _ Gr)) Hxi Hf)).
-  exact (comp_eq_trans _ _ _ (comp_eq_ren_fst _ _) (comp_eq_fst _ _ (comp_eq_ren_eval _ _ _ _))).
+  exact (gtie_ext _ _ _ _ _ (creg_eval _ _ _ (cereg_ren _ _ Gr)) (comp_eq_ren_eval _ _ _ _)
+    (gtie_ren _ _ _ _ _ _ (creg_eval _ _ _ Gr) Hxi Hf)).
 Qed.

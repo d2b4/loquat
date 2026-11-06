@@ -126,9 +126,10 @@ Definition gpath_tm A a0 a1 rho delta PA EA : gterm :=
 
 (** A Glue type's parts, off its cofibration: the cofibration, that of the
     closure; its [B] at every stage; and at each stage where its
-    cofibration holds, its [T], its equivalence and its function, the last
-    related to the closure's in the completeness model, which [unglue]'s
-    relation crosses through ([gfun_tie]), and the equivalence's normal form
+    cofibration holds, its [T] and its equivalence, the last related to the
+    closure's in the completeness model ([gequiv_tie]), which [unglue]'s relation
+    crosses through by the function and a contraction's reads by the second
+    component, and the equivalence's normal form
     ([gequiv_nf]), which a normal Glue type keeps at its faces. *)
 Definition gglue_parts a T f B rho delta (PB : stage -> gtype) (PT : stage -> gtype) (EF : stage -> gterm)
     (Gamma : list ty) (a' : cof) (T' : ty) (f' : tm) (B' : ty) : Prop :=
@@ -138,8 +139,8 @@ Definition gglue_parts a T f B rho delta (PB : stage -> gtype) (PT : stage -> gt
     PT sigma (dctx sigma Gamma) (ty_dsubst sigma T') /\
     EF sigma (dctx sigma Gamma) (ty_dsubst sigma (equiv T' B')) (tm_dsubst sigma f')
       (ceval f (cenv_shift sigma rho) (dcomp sigma delta)) /\
-    gfun_tie T f B (cenv_shift sigma rho) (dcomp sigma delta) (dctx sigma Gamma)
-      (ty_dsubst sigma (TPi T' (ty_ren S B'))) (tm_dsubst sigma (fst f')) /\
+    gequiv_tie T f B (cenv_shift sigma rho) (dcomp sigma delta) (dctx sigma Gamma)
+      (ty_dsubst sigma (equiv T' B')) (tm_dsubst sigma f') /\
     gequiv_nf T f B (cenv_shift sigma rho) (dcomp sigma delta) (dctx sigma Gamma)
       (ty_dsubst sigma (equiv T' B')) (tm_dsubst sigma f').
 

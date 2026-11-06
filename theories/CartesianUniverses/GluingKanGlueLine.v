@@ -10,7 +10,7 @@
     stage goes through the closure. A clause does not relate its base to the closure's, and a
     derivation between Glue types says nothing of their bases where the cofibration holds, so
     there the base's relation comes from the codomain of the equivalence's function
-    ([gfun_tie]), at a reflected variable.
+    ([gfun_tie], read by [gglue_parts_fun]), at a reflected variable.
 
     System: CartesianUniverses. Layer: algorithms.
 
@@ -19,7 +19,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision FacesCanon.
 From Loquat.CartesianUniverses Require Export GluingKanAt.
-From Loquat.CartesianUniverses Require Import GluingReflectVar GluingUnglue NbeKanGlueEl NbeSemComplete.
+From Loquat.CartesianUniverses Require Import GluingReflectVar GluingTieGlue GluingUnglue NbeKanGlueEl NbeSemComplete Presupposition.
 Import ListNotations.
 
 (** * The base's relation to its closure *)
@@ -153,9 +153,9 @@ Qed.
 
 Theorem gu_rel : gty_rel Gg B' B0 Eg Dg.
 Proof.
-  destruct Pa as (H1 & H2 & _ & H4).
+  pose proof Pa as (H1 & H2 & _).
   refine (gty_rel_glue_base _ _ _ _ _ _ _ _ _ _ _ GE H1 H2 (gty_rel_conv _ _ _ _ _ _ GE QL (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H)) _).
-  intros s Hs; destruct (H4 s Hs) as (_ & _ & Gf & _); exact (proj1 Gf).
+  intros s Hs; exact (proj1 (gglue_parts_fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ s GE (proj2 (ty_eq_wf_ty _ _ _ _ QL)) Pa Hs)).
 Qed.
 
 End Line.

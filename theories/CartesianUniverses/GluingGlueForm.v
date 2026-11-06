@@ -25,7 +25,7 @@ Theorem gsem_W_glue phi Gamma a T f B : wf_ty phi Gamma (TGlue a T f B) ->
   gsem_ty phi Gamma (TGlue a T f B).
 Proof.
   intros HT IB IT If.
-  destruct (gglue_setup _ _ _ _ _ _ HT IB IT If) as (Tf & WF & IF & l & Hl).
+  destruct (gglue_setup _ _ _ _ _ _ HT IB IT If) as (Tf & IF & l & Hl).
   destruct (Hl l (Nat.le_refl l)) as (Ib & It' & Ie').
   apply (gsem_ty_intro _ _ _ l); intros Delta tau rho delta Hg.
   pose proof Hg as (_ & _ & _ & Gr & _).
@@ -38,7 +38,7 @@ Proof.
     refine (proj1 (glu_conv l (gels l) (fun k _ => gels_conv l k) _ _ _ _ _ D Gr) _ _ _ Hp _).
     exact (TE_sym _ _ _ _ (TE_glue_face _ _ _ _ _ _ HX (decide_sound _ _ Hd))).
   - (* Off it, its parts' total relations. *)
-    destruct (gglue_at_clause _ _ _ _ _ _ _ Tf WF It' Ie' IF _ _ _ _ Hg (Ib _ _ _ _ Hg)) as (DB & DT & _ & Hp & Dg).
+    destruct (gglue_at_clause _ _ _ _ _ _ _ Tf It' Ie' IF _ _ _ _ Hg (Ib _ _ _ _ Hg)) as (DB & DT & _ & Hp & Dg).
     eexists; eexists; split.
     + exact (Dg Hd).
     + split; [| do 4 eexists; split; [exact (TE_refl _ _ _ HX) | exact Hp]].

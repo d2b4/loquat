@@ -148,9 +148,9 @@ Section Family.
         EF' s Gamma X u (ceval f' (cenv_shift s rho') (dcomp s delta')))
         by (intros s Hs Gamma X u; exact (proj2 (IHE s Hs (HE s Hs) (Gs s) (Gs' s) _ _ _ _ (DF s Hs) (DF' s (On s Hs))) _ _ _ _ _ (Hf s Hs))).
       assert (SG : forall s, decide [] (csubst (dcomp s delta) a) = true -> forall Gamma X u,
-        gfun_tie T f B (cenv_shift s rho) (dcomp s delta) Gamma X u <->
-        gfun_tie T' f' B' (cenv_shift s rho') (dcomp s delta') Gamma X u)
-        by (intros s Hs Gamma X u; exact (gequiv_fun_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs s) (Gs' s) (HE s Hs) (Hf s Hs))).
+        gequiv_tie T f B (cenv_shift s rho) (dcomp s delta) Gamma X u <->
+        gequiv_tie T' f' B' (cenv_shift s rho') (dcomp s delta') Gamma X u)
+        by (intros s Hs Gamma X u; exact (gequiv_tie_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs s) (Gs' s) (HE s Hs) (Hf s Hs))).
       assert (SN : forall s, decide [] (csubst (dcomp s delta) a) = true -> forall Gamma X u,
         gequiv_nf T f B (cenv_shift s rho) (dcomp s delta) Gamma X u <->
         gequiv_nf T' f' B' (cenv_shift s rho') (dcomp s delta') Gamma X u)

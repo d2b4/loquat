@@ -103,8 +103,8 @@ Section Family.
       assert (Mv : forall Gamma a' T' f' B', gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' <->
         gglue_parts a T f B rho' delta' PB' PT' EF' Gamma a' T' f' B').
       { intros Gamma a' T' f' B'; refine (gglue_parts_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gu (fun s => proj1 (SB s)) ST _ _ _ _ _ _ _ _).
-        2: { intros s _ G1 X w; split; [exact (gfun_tie_eenv _ _ _ _ _ _ _ _ _ _ (Gs s) (Gs' s) (Sv s) (Sd s)) |].
-             exact (gfun_tie_eenv _ _ _ _ _ _ _ _ _ _ (Gs' s) (Gs s) (ceenv_sym _ _ (Sv s)) (seq_sym _ _ (Sd s))). }
+        2: { intros s _ G1 X w; split; [exact (gequiv_tie_eenv _ _ _ _ _ _ _ _ _ _ (Gs s) (Gs' s) (Sv s) (Sd s)) |].
+             exact (gequiv_tie_eenv _ _ _ _ _ _ _ _ _ _ (Gs' s) (Gs s) (ceenv_sym _ _ (Sv s)) (seq_sym _ _ (Sd s))). }
         2: { intros s _ G1 X w; split; [exact (gequiv_nf_eenv _ _ _ _ _ _ _ _ _ _ (Sv s) (Sd s)) |].
              exact (gequiv_nf_eenv _ _ _ _ _ _ _ _ _ _ (ceenv_sym _ _ (Sv s)) (seq_sym _ _ (Sd s))). }
         intros s Hs Gamma1 T1 w; split; intros H.

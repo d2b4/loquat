@@ -22,7 +22,7 @@
 From Stdlib Require Import List PeanoNat Lia.
 From Loquat.CartesianInterval Require Import Decision Faces FacesCanon StageDecisions.
 From Loquat.CartesianUniverses Require Export GluingReflectPath GluingUnglue.
-From Loquat.CartesianUniverses Require Import GluingTieGlue NbeKanElLeft NbeNeUnglue.
+From Loquat.CartesianUniverses Require Import GluingTieGlue NbeKanElLeft NbeNeUnglue Presupposition.
 Import ListNotations.
 
 (** * The equivalence *)
@@ -105,7 +105,7 @@ Proof.
     assert (Hg : forall s, decide [] (csubst (dcomp s delta) a) = true ->
       gtie (dctx s Gamma) (ty_dsubst s (TPi T' (ty_ren S B'))) (tm_dsubst s (fst f'))
         (cfst (ceval f (cenv_shift s rho) (dcomp s delta)))).
-    { intros s Hs; exact (proj2 (proj1 (proj2 (proj2 (proj2 (proj2 (proj2 Pa)) s Hs))))). }
+    { intros s Hs; exact (proj2 (gglue_parts_fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ s Gr (proj2 (ty_eq_wf_ty _ _ _ _ EX)) Pa Hs)). }
     pose proof (gtie_unglue _ _ _ _ _ _ _ _ _ _ _ _ Gr Rc EX (proj1 Pa) (proj1 (proj2 Pa)) Hg Hy) as Yu.
     pose proof (proj2 (RB dvar) k _ _ _ _ b Hun (gl_ext _ _ _ _ _ _ _ _ _ _ _ Gr (Gs dvar) Ce Sd Ru (comp_eq_refl _) Gu) Yu
       (cper_eenv _ _ _ _ _ _ _ Gr (Gs dvar) Ce Sd Cu) (crb_move _ _ _ _ _ _ _ _ Ce Sd (comp_eq_refl _) Cb)) as Nu.

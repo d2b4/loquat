@@ -47,8 +47,11 @@ fragment, which has no Kan composition and no Glue types.
       `GluingKanGlueLine.v`'s and the premises of the composition of the `unglue`s
       `GluingKanGlueUnglue.v`'s. Split, off it, each part may split further:
       - (n4e5c) the fiber, after C3's `GluingIcomFiberAt.v`:
-        - (n4e5c4) the contraction of the equivalence at the composition and `glue_to_fiber` glued,
-          after C3's `GluingFiberAt.v`;
+        - (n4e5c4b) the contraction of the equivalence at the composition glued and tied, the fiber
+          and its contractibility glued as types, after C3's `GluingFiberAt.v`,
+          `glued_equiv_contr_eval`: `gl_contr_extend` asks `gtie` of the contraction, read from
+          `gglue_parts`' `gequiv_tie` by `gtie_snd` and `gtie_app`;
+        - (n4e5c4c) `glue_to_fiber` glued, after C3's `rglued_glue_to_fiber_eval`;
         - (n4e5c5) the extension of the fiber where the cofibration holds at the target, after
           C3's `rglued_icom_fiber_at`;
       - (n4e5d) `icom_glue`'s tube at the target and `wglue`, after C3's `GluingIcomTubeAt.v`
