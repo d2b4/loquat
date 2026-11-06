@@ -46,8 +46,7 @@ Lemma gsem_ty_intro phi Gamma A l :
   gsem_ty phi Gamma A.
 Proof.
   intros H; exists l; intros Delta tau rho delta Hg sigma.
-  pose proof (proj1 (proj2 (proj2 Hg))) as HD.
-  pose proof (genv_later sigma (fun n => n) _ _ _ _ _ _ _ Hg (ren_ok_id _) (wf_ctx_dsubst sigma _ HD)) as Hg'.
+  pose proof (genv_stage sigma _ _ _ _ _ _ Hg) as Hg'.
   pose proof (proj1 (proj2 (proj2 (proj2 Hg)))) as Gr.
   destruct (H _ _ _ _ Hg') as (P & E & D & Hp).
   pose proof (cereg_shift sigma _ Gr) as Gs.
@@ -62,8 +61,7 @@ Lemma gsem_tm_intro phi Gamma t A l :
   gsem_tm phi Gamma t A.
 Proof.
   intros H Delta tau rho delta Hg; exists l, (ty_subst tau (ty_dsubst delta A)); intros sigma.
-  pose proof (proj1 (proj2 (proj2 Hg))) as HD.
-  pose proof (genv_later sigma (fun n => n) _ _ _ _ _ _ _ Hg (ren_ok_id _) (wf_ctx_dsubst sigma _ HD)) as Hg'.
+  pose proof (genv_stage sigma _ _ _ _ _ _ Hg) as Hg'.
   pose proof (proj1 (proj2 (proj2 (proj2 Hg)))) as Gr.
   destruct (H _ _ _ _ Hg') as (P & E & D & He).
   pose proof (cereg_shift sigma _ Gr) as Gs.

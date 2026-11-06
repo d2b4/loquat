@@ -71,6 +71,15 @@ Proof.
       (gl_dsubst _ sigma _ _ _ _ _ _ _ Gr (Gr n) Hl)) as P; exact P.
 Qed.
 
+(** At a later stage, with no renaming. *)
+Corollary genv_stage sigma phi Gamma Delta tau rho delta : genv phi Gamma Delta tau rho delta ->
+  genv phi Gamma (dctx sigma Delta) (fun n => tm_ren (fun k => k) (tm_dsubst sigma (tau n)))
+    (cenv_ren (fun k => k) (cenv_shift sigma rho)) (dcomp sigma delta).
+Proof.
+  intros Hg; exact (genv_later sigma (fun k => k) _ _ _ _ _ _ _ Hg (ren_ok_id _)
+    (wf_ctx_dsubst sigma _ (proj1 (proj2 (proj2 Hg))))).
+Qed.
+
 (** ** The model at the environment *)
 
 (** What a glued substitution's environment gives by the model's fundamental

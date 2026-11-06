@@ -132,7 +132,7 @@ Proof.
   assert (HL : forall sigma r, gpl (max k la) A rho delta sigma r (dctx sigma Delta)
       (ty_dsubst (dscons r sigma) (ty_subst (dlift tau) (ty_dsubst (dup delta) A)))).
   { intros sigma r.
-    pose proof (genv_line r _ _ _ _ _ _ (genv_later sigma (fun n => n) _ _ _ _ _ _ _ Hg (ren_ok_id _) (wf_ctx_dsubst sigma _ HD))) as Hl.
+    pose proof (genv_line r _ _ _ _ _ _ (genv_stage sigma _ _ _ _ _ _ Hg)) as Hl.
     destruct (gty_at _ _ _ _ _ _ (cereg_ren _ _ (Gs sigma)) (gty_cumu la _ _ _ _ _ _ (Nat.le_max_r k la) (IA _ _ _ _ Hl))) as (P & E & D & Hp).
     rewrite <- ty_line_later, ty_ren_id in Hp.
     exists P, E; split; [exact (glu_ext _ _ _ _ _ _ _ _ (cereg_ren _ _ (Gs sigma)) (Gs sigma) (ceenv_ren_id _) (seq_refl _) D) | exact Hp]. }

@@ -100,8 +100,7 @@ Section Parts.
     genv (a :: phi) Gamma (dctx s Delta) (fun n => tm_ren (fun k => k) (tm_dsubst s (tau n)))
       (cenv_ren (fun k => k) (cenv_shift s rho)) (dcomp s delta).
   Proof.
-    intros Hd; refine (genv_cof _ _ _ _ _ _ _ (genv_later s (fun k => k) _ _ _ _ _ _ _ Hg (ren_ok_id _) _) Hd).
-    exact (wf_ctx_dsubst s _ (proj1 (proj2 (proj2 Hg)))).
+    intros Hd; exact (genv_cof _ _ _ _ _ _ _ (genv_stage s _ _ _ _ _ _ Hg) Hd).
   Qed.
 
   Lemma gglue_on_ty s : decide [] (csubst (dcomp s delta) a) = true ->
