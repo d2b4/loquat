@@ -384,6 +384,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingAgreePair.v` | written | new here: the agreement at the clauses of Π and Σ types, and its instances at equal environments and stages |
 | `CartesianUniverses/GluingAgreeGlue.v` | written | new here: the agreement at the clauses of path and Glue types |
 | `CartesianUniverses/GluingAgreeParts.v` | written | new here: the universe's clause, relations at moved closures, a Π or Σ type's parts |
+| `CartesianUniverses/GluingAgreeSigma.v` | written | new here: `glu_agree_`'s case at a Σ type, moved from `GluingAgreeFamily.v`, for the clause of `GluingClauses.v` |
 | `CartesianUniverses/GluingAgreeFamily.v` | written | McTT `theories/Core/Soundness/LogicalRelation/Lemmas.v` at `2643df3` (MIT), `glu_univ_elem_per_univ_typ_iff`, for the statement: `glu_agree`, by induction on the model's derivation and on the level |
 | `CartesianUniverses/GluingParts.v` | written | new here: the family's types as `tyof`, types reading one normal type equal, the normal types of a Π, Σ or path type's parts |
 | `CartesianUniverses/GluingPartsGlue.v` | written | new here: a Glue type's parts related to the normal parts its closure reads, with C3's `rbsys_ty_nftysys` and `rbsys_nfsys` restated |

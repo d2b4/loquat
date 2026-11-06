@@ -767,12 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `CartesianUniverses/GluingAgreeFamily.v` is over the line guideline and
-  splits by subject: 287 lines, grown from 277 by the last three changes to the
-  clauses, nearly all one proof, whose longest case is Σ's at 59 lines. Fixing
-  it gains a file that a further premise of a Σ clause does not lengthen. Builds on it: `glu_agree`, which
-  `GluingEquivFun.v`, `GluingTieMove.v`, `GluingReflectEl.v` and
-  `GluingReflectPath.v` read, whose statement the fix leaves alone. Fix, one
-  batch: move the Σ case's work to a lemma taking the induction hypotheses, in
-  its own file.
