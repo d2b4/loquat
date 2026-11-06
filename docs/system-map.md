@@ -768,3 +768,20 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
+- C4's `GluingPiParts.v` (`CartesianUniverses/`) is 267 lines, over the
+  guideline of 250, since it took the clauses of Π and Σ from the rules' files.
+  It holds two subjects: the readings of a family's parts, to `End Parts`, and
+  `gbind_total`, `gbind_at`, the clauses and `gpi_at`, `gsigma_at` after them.
+  `GluingPathParts.v` exports it and reads none of the second. Fixing it gains a
+  file back under the guideline, and rules of (n4d6c) to (n4d8) that import only
+  the readings. Builds on it: `GluingPiSigma.v`, `GluingPiRules.v`,
+  `GluingSigmaRules.v`, by name, and whatever exports them. Fix, one batch: move
+  the second subject to a new file with a header and a ledger row, exported where
+  those three need it.
+- C4's `csim_ren_cons` (`CartesianUniverses/NbeKanFiber.v`) is a special case of
+  `csim_ren_eval` (`GluingWeaken.v`), at `S` and a consed environment, by the same
+  proof: `csim_ren_eval w S (ccons U E) D` has its type. Fixing it gains one
+  proof, in the model, where a later rule can find it without importing weakening
+  of the gluing. Builds on it: the 7 other files of the system that read
+  `csim_ren_cons`, unchanged by the fix. Fix, one batch: move `csim_ren_eval` to
+  `NbeKanFiber.v`, and prove `csim_ren_cons` from it.

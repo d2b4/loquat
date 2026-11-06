@@ -132,22 +132,20 @@ also goes into its standards.
 
 ### Grep and search
 
-- `git ls-files ... | xargs command grep ... 2>/dev/null` looks like "no matches": `command` is a shell builtin, xargs cannot run it, and the redirect hides the error. Use `git grep -lw NAME`, and try a name known to occur before trusting silence. (2026-11-05)
-- `grep -rn NAME --include=*.v .`: the shell's `grep` wraps ugrep, and missed three of six files using a lemma about to be deleted. Before deleting or renaming, `git grep -lw NAME -- theories audit`. (2026-10-21)
+- `git ls-files ... | xargs command grep ... 2>/dev/null` or `grep -rn NAME --include=*.v .` finds too little, with no error: `command` is a shell builtin that xargs cannot run, and the redirect hides that; the shell's `grep` wraps ugrep, which missed three of six files using a lemma. Before deleting or renaming, `git grep -lw NAME -- theories audit`, and try a name known to occur before trusting silence. (2026-11-05)
 - `Search comp_eq (comp_shift _ _)` in the rocq-search skill, "The reference comp_eq was not found": it loads modules with `Require`, not `Import`. Qualify every name, or `rocq_start` a preamble of the system's imports and `rocq_query` from it. (2026-11-05)
 - `Search has_ty ...`, "Abbreviation is not applied enough": `has_ty` and `dshift_ctx` are abbreviations. Search `(dctx (dup _) _)` in parentheses, or by name. (2026-10-31)
-- A count of each name's uses finds a lemma used nowhere, not one used only by such a lemma (C2's `ckv_trans` and `ckv_r`, the only users of the rest of a file). Count again after removing one. (2026-10-23)
+- A count of each name's uses finds a lemma used nowhere, not one used only by such a lemma. Count again after removing one. (2026-10-23)
 
 ### The standards script and `make verify`
 
-- A name declared twice in one system fails the standards check after the full build (`sat_cbot`, `vif_true` in a soundness file, a C3 lemma restated for C4 that is already there under its C3 name, as `crb_glue_on`). Run `About` on each name first, and `python3 scripts/check_standards.py` (seconds) after writing a file. (2026-11-01)
-- A doubled name may be listed in `scripts/duplicate-exceptions.txt` with its reason. Grep there before recording a finding; a batch deleting one of the two also deletes its `name` line, since the check fails on a stale line. (2026-11-04)
+- `standards: NAME is declared in more than one file`, after the full build: a lemma restated in one system, or a new name a file elsewhere in it already has. Run `About` on each name first, and `python3 scripts/check_standards.py` (seconds) after writing a file. An allowed pair is listed in `scripts/duplicate-exceptions.txt` with its reason: grep there before recording a finding, and a batch deleting one of the two also deletes its `name` line, since the check fails on a stale line. (2026-11-06)
 - An `identical` line names the two files in path order; the other order fails as unlisted and stale at once. Removing a lemma can make a file identical to a variant's: diff it against every variant's file of that name, and add the pair with the group's count. Renaming a use in a listed file fails until its line goes and the count drops, and its header and ledger row stop saying "unchanged but for its imports". (2026-10-31)
 - `make verify` exits 1 with only warnings, no `Error:`, while the map was being edited; run again at once, it exits 0. Edit no file while it runs, and when a build fails without `Error:`, run it once more before looking for a cause. (2026-11-04)
 
 ### Shell, scripts and scratch files
 
-- A Bash call run in the background reports completed at once, with no exit line in the log, when it ends in `( ... ) &`: the subshell goes on, or is cut short. Run `make verify` as the command itself, with `run_in_background`, and read its log. (2026-11-05)
+- A Bash call run in the background misreports `make verify`: ending in `( ... ) &`, it completes at once with no exit line in the log, the subshell going on or cut short; ending in `echo` or `tail`, it reports exit code 0 for a failed build, a task's status being its chain's last command. Run `make verify` as the command itself, with `run_in_background`, and read its status and log. (2026-11-06)
 - "Unknown interpretation for notation _ / _", or a `Prop` "expected to have type nat", after a scripted edit: `/\` at the end of a line, in an unquoted heredoc or a non-raw Python string, loses its backslash and newline. Use `<<'EOF'` or `r'''...'''`, and grep for a lone `/` before spaces. (2026-11-01)
 - `mkdir -p /tmp/d2 && ...` fails on a plain file another session left, silently skipping the chain. Use `mktemp -d`. (2026-11-05)
 - "contains library <Name> and not library Loquat.<System>.<Name>": a scratch file compiled with only `-R <repository>/_build/default/theories Loquat` gets a bare name. Compile each with `-Q <scratch dir> Loquat.<System>` beside the `-R`; a copy of a module already in `_build` is then ambiguous, so draft only new modules this way. (2026-10-31)
@@ -159,7 +157,7 @@ also goes into its standards.
 - `rocq_check`, "Forbidden command 'Cd'": it rejects the word in any case. Name hypotheses `Rd` or `Hd`. (2026-10-31)
 - `rocq_check` reports `proof_finished: true`, "No goals remaining", for a body ending in `Abort.`, whatever goals remain. End a trial with `Qed.` (2026-10-31)
 - A failed `rocq_check`'s `last_valid_state_id` has the commands before the failure already run, a `{` or a `rewrite` among them. Resume without repeating them. (2026-11-05)
-- A finished `rocq_check` returns every tactic from the root state, so lemma after lemma from one state repeats the file in each result. For many short lemmas, compile a scratch copy instead. (2026-10-31)
+- `rocq_check` output too long to read: a finished check returns every tactic from the root state, so lemma after lemma from one state repeats the file in each result, and several `Search`es in a body reached 161,055 characters and went to a file. For many short lemmas, compile a scratch copy; to search, use `rocq_query` with `max_results`. (2026-11-06)
 - `rocq_start` without `force_restart` after a rebuild: new lemmas are "not found", and a changed definition is worse, with no error, goals computed from the old one, and a proof that then fails in the build. Use `force_restart` after any rebuild of an imported module. (2026-11-01)
 - `rocq_start`, "File path must be within workspace", and its preamble refuses `Add LoadPath`. Pass the scratch file's text up to the target as the preamble. (2026-10-24)
 - `rocq_step_multi`, `rocq_start` at a position, and `Show Existentials` print every goal or evar with its full context, over 20,000 characters on an induction over `teq_`. Focus one goal first (`- idtac.`), clear what the step does not use, or `Show` one by number. (2026-10-31)
