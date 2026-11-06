@@ -768,16 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C4's composition cases repeat two steps. `GluingKanEl.v`'s `gkan_el_ne` and `GluingKanCode.v`'s
-  `gkan_el_code` open with the same seven lines, which send a composition along a trivial
-  direction to `gcom_refl`, one whose cofibration holds to `gcom_tube`, and leave the rest; and
-  `gkan_bool` and `gkan_s1` in `GluingKan.v` share their first eight lines, which turn the line
-  into equality with the closed type, through the twins `tyof_eq_bool` and `tyof_eq_s1`. There too,
-  `ty_dsubst_line` restates `ContextLaws.ty_dsubst_dscons_shift`. Fixing it gains one statement of
-  each step. Builds on it: parts (n4e4) to (n4e6) of `docs/plans/c4-norm.md` would each repeat the
-  first, and (n4e6) the second. Fix, one batch: delete `ty_dsubst_line`, state the first step as a
-  lemma concluding `gkan` from the case off the direction and the cofibration, and the second as
-  one lemma over a closed type, and use them at the four sites.
 - The right-hand gluing family of a relation is obtained in two steps, `teq_sym_lvl` and then
   `glu_of_teq`, at six sites: `GluingKanCode.v` (`gl_one_model`, `gty_one_model`),
   `GluingEnvModel.v` (`gl_model`, `gty_model`), `GluingAgreeFamily.v` and `GluingReflectEl.v`.

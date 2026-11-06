@@ -17,7 +17,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Faces.
-From Loquat.CartesianInterval Require InstanceLaws Semantics.
+From Loquat.CartesianInterval Require Semantics.
 From Loquat.CartesianUniverses Require Export GluingKanEl.
 From Loquat.CartesianUniverses Require Import NbeKanEl NbeKanSelf GluingTeq.
 Import ListNotations.
@@ -209,15 +209,7 @@ Theorem gkan_el_code l u rho delta A1 delta1 : cereg rho ->
        (el_env u T B (cenv_shift dvar rho) (dcomp dvar delta) A1 delta1) dvar) ->
   gkan l (TEl u) rho delta.
 Proof.
-  intros G Hc IH Delta A' r r' a t b T B H.
-  destruct (dim_eqb (dsubst delta r) (dsubst delta r')) eqn:Eq.
-  { exact (gcom_refl _ _ _ _ _ _ _ _ _ _ _ _ _ G H (proj1 (dim_eqb_spec _ _) Eq)). }
-  assert (Er : dsubst delta r <> dsubst delta r').
-  { intros E; rewrite (proj2 (dim_eqb_spec _ _) E) in Eq; discriminate. }
-  destruct (decide [] (csubst delta a)) eqn:Ea.
-  { exact (gcom_tube _ _ _ _ _ _ _ _ _ _ _ _ _ G H (proj1 (InstanceLaws.decide_csubst _ _) Ea)). }
-  assert (Sa : ~ Semantics.sat delta a).
-  { intros S; rewrite (proj2 (InstanceLaws.decide_csubst _ _) S) in Ea; discriminate. }
+  intros G Hc IH; apply gkan_of_off; [exact G |]; intros Delta A' r r' a t b T B H Er Sa.
   destruct (IH T B) as (K & I).
   exact (gcom_el_code _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G H Hc Er Sa K I).
 Qed.

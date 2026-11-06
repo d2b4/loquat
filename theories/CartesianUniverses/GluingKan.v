@@ -102,11 +102,6 @@ Qed.
 
 (** * The line at its generic and target stages *)
 
-Lemma ty_dsubst_line A' : ty_dsubst (dscons (dvar 0) dshift) A' = A'.
-Proof.
-  rewrite <- (ty_dsubst_id A') at 2; apply ty_dsubst_ext; intros [| i]; reflexivity.
-Qed.
-
 Lemma gty_one_end l A rho delta Delta A' x : cereg rho ->
   gty_one l A (cenv_shift dvar rho) (dscons x (dcomp dvar delta)) (dctx dvar Delta) (ty_dsubst (dscons x dvar) A') ->
   gty_one l A rho (dscons x delta) Delta (ty_dsubst1 x A').
@@ -114,6 +109,25 @@ Proof.
   intros G (P & E & D & Hp); rewrite dctx_id in Hp; exists P, E; split; [| exact Hp].
   refine (glu_ext _ _ _ _ _ _ _ _ (cereg_shift _ _ G) G (ceenv_shift_dvar _ G) _ D).
   intros [| i]; [reflexivity | exact (dcomp_id_l delta i)].
+Qed.
+
+(** * A line at a closed type *)
+
+(** A line whose glued instances equal the closed type [C]: its generic instance
+    does, and the composition's premises hold along [C]. *)
+Lemma gcom_line_closed l C rho delta Delta A' r r' a t b T B :
+  (forall rho0 delta0 Gamma X, wf_ctx [] Gamma -> gty_one l C rho0 delta0 Gamma X -> ty_eq [] Gamma X C) ->
+  gcom_prem l C rho delta Delta A' r r' a t b T B ->
+  wf_ctx [] Delta /\ ty_eq [] (dshift_ctx Delta) A' C /\
+  kan_ok [] Delta C (dsubst delta r) (dsubst delta r') (csubst delta a) t b.
+Proof.
+  intros HC [HL HK _ _ _ _ _ _ _ _].
+  pose proof HK as (_ & _ & Hb0 & _).
+  pose proof (has_ty_wf_ctx _ _ _ _ Hb0) as HD.
+  pose proof (proj1 judg_dsubst _ _ HD dshift) as HDs; cbn [map] in HDs.
+  pose proof (HC _ _ _ _ HDs (HL dshift (dvar 0))) as Q.
+  rewrite ty_dsubst_dscons_shift in Q.
+  exact (conj HD (conj Q (kan_ok_conv _ _ _ _ _ _ _ _ HK Q))).
 Qed.
 
 (** * [bool] *)
@@ -132,14 +146,10 @@ Qed.
 
 Theorem gkan_bool l rho delta : cereg rho -> gkan l TBool rho delta.
 Proof.
-  intros G Delta A' r r' a t b T B [HL HK Ht _ Hb _ _ _ _ _].
-  pose proof HK as (_ & _ & Hb0 & _).
-  pose proof (has_ty_wf_ctx _ _ _ _ Hb0) as HD.
-  pose proof (proj1 judg_dsubst _ _ HD dshift) as HDs; cbn [map] in HDs.
-  assert (Q : ty_eq [] (dshift_ctx Delta) A' TBool).
-  { pose proof (tyof_eq_bool _ _ _ _ HDs (gty_one_tyof_bool _ _ _ _ _ (HL dshift (dvar 0)))) as Q.
-    rewrite ty_dsubst_line in Q; exact Q. }
-  pose proof (kan_ok_conv _ _ _ _ _ _ _ _ HK Q) as HK'.
+  intros G Delta A' r r' a t b T B H.
+  destruct (gcom_line_closed l TBool _ _ _ _ _ _ _ _ _ _ _
+    (fun _ _ _ _ HW Hg => tyof_eq_bool _ _ _ _ HW (gty_one_tyof_bool _ _ _ _ _ Hg)) H) as (HD & Q & HK').
+  destruct H as [HL HK Ht _ Hb _ _ _ _ _].
   pose proof (gty_one_tyof_bool _ _ _ _ _ (gty_one_end _ _ _ _ _ _ (dsubst delta r') G (HL dvar _))) as Ty.
   pose proof (creg_eval (com TBool r r' a T B) _ delta G) as Rc.
   eexists; eexists; split; [apply glu_bool; [apply gty_same_refl | apply gtm_same_refl] |].
@@ -169,14 +179,10 @@ Qed.
 
 Theorem gkan_s1 l rho delta : cereg rho -> gkan l TS1 rho delta.
 Proof.
-  intros G Delta A' r r' a t b T B [HL HK Ht _ Hb _ _ _ _ _].
-  pose proof HK as (_ & _ & Hb0 & _).
-  pose proof (has_ty_wf_ctx _ _ _ _ Hb0) as HD.
-  pose proof (proj1 judg_dsubst _ _ HD dshift) as HDs; cbn [map] in HDs.
-  assert (Q : ty_eq [] (dshift_ctx Delta) A' TS1).
-  { pose proof (tyof_eq_s1 _ _ _ _ HDs (gty_one_tyof_s1 _ _ _ _ _ (HL dshift (dvar 0)))) as Q.
-    rewrite ty_dsubst_line in Q; exact Q. }
-  pose proof (kan_ok_conv _ _ _ _ _ _ _ _ HK Q) as HK'.
+  intros G Delta A' r r' a t b T B H.
+  destruct (gcom_line_closed l TS1 _ _ _ _ _ _ _ _ _ _ _
+    (fun _ _ _ _ HW Hg => tyof_eq_s1 _ _ _ _ HW (gty_one_tyof_s1 _ _ _ _ _ Hg)) H) as (HD & Q & HK').
+  destruct H as [HL HK Ht _ Hb _ _ _ _ _].
   pose proof (gty_one_tyof_s1 _ _ _ _ _ (gty_one_end _ _ _ _ _ _ (dsubst delta r') G (HL dvar _))) as Ty.
   pose proof (creg_eval (com TS1 r r' a T B) _ delta G) as Rc.
   eexists; eexists; split; [apply glu_s1; [apply gty_same_refl | apply gtm_same_refl] |].

@@ -1,6 +1,7 @@
 (** The Kan predicate of C4's gluing family (GluingKan.v) where no type former
     is read: along a trivial direction, the base ([gcom_refl]); where the
-    cofibration holds, the tube ([gcom_tube]); and at a decoding whose code line
+    cofibration holds, the tube ([gcom_tube]); so it holds given the case off both
+    ([gkan_of_off]); and at a decoding whose code line
     reads a neutral code, the reflection of the neutral composition of the
     readbacks of its tube on the faces of its cofibration and of its base, by
     reification and [no_com_el] ([gcom_el_ne], [gkan_el_ne]). Part (n4e3a) of C4's
@@ -174,6 +175,29 @@ Proof.
 Qed.
 End Bound.
 
+(** * Off the direction and the cofibration *)
+
+(** The Kan predicate, given a composition off a trivial direction and off its
+    cofibration: the others are its base and its tube. *)
+Theorem gkan_of_off l A rho delta : cereg rho ->
+  (forall Delta A' r r' a t b T B, gcom_prem l A rho delta Delta A' r r' a t b T B ->
+    dsubst delta r <> dsubst delta r' -> ~ Semantics.sat delta a ->
+    gl_one l A rho (dscons (dsubst delta r') delta) Delta (ty_dsubst1 (dsubst delta r') A')
+      (com A' (dsubst delta r) (dsubst delta r') (csubst delta a) t b)
+      (ceval (com A r r' a T B) rho delta)) ->
+  gkan l A rho delta.
+Proof.
+  intros G Off Delta A' r r' a t b T B H.
+  destruct (dim_eqb (dsubst delta r) (dsubst delta r')) eqn:Eq.
+  { exact (gcom_refl _ _ _ _ _ _ _ _ _ _ _ _ _ G H (proj1 (dim_eqb_spec _ _) Eq)). }
+  assert (Er : dsubst delta r <> dsubst delta r').
+  { intros E; rewrite (proj2 (dim_eqb_spec _ _) E) in Eq; discriminate. }
+  destruct (decide [] (csubst delta a)) eqn:Ea.
+  { exact (gcom_tube _ _ _ _ _ _ _ _ _ _ _ _ _ G H (proj1 (InstanceLaws.decide_csubst _ _) Ea)). }
+  apply (Off _ _ _ _ _ _ _ _ _ H Er).
+  intros Sa; rewrite (proj2 (InstanceLaws.decide_csubst _ _) Sa) in Ea; discriminate.
+Qed.
+
 (** * A decoding of a neutral code *)
 
 Section ElNe.
@@ -237,7 +261,7 @@ Proof.
   (* The line. *)
   assert (Nl : nfty_of (dshift_ctx Delta) A' (TEl (unlift e))).
   { destruct (gp_line _ _ _ _ _ _ _ _ _ _ _ _ _ H dshift (dvar 0)) as (P0 & E00 & D0 & Hp0).
-    rewrite ty_dsubst_line in Hp0.
+    rewrite ty_dsubst_dscons_shift in Hp0.
     pose proof (glu_tyof _ _ _ _ _ _ _ D0 (cereg_shift _ _ G) _ _ Hp0) as Ty.
     assert (Eq : seq (dscons (dvar 0) (dcomp dshift delta)) (dup d)).
     { intros [| i]; [reflexivity |]; unfold dcomp, dup; cbn [dscons]; unfold dshift_dim.
@@ -273,15 +297,8 @@ Theorem gkan_el_ne l u rho delta e : cereg rho ->
   ccne (ceval u (cenv_shift dshift (cenv_shift dvar rho)) (dup (dcomp dvar delta))) dvar e ->
   gkan l (TEl u) rho delta.
 Proof.
-  intros G He Delta A' r r' a t b T B H.
-  destruct (dim_eqb (dsubst delta r) (dsubst delta r')) eqn:Eq.
-  { exact (gcom_refl _ _ _ _ _ _ _ _ _ _ _ _ _ G H (proj1 (dim_eqb_spec _ _) Eq)). }
-  assert (Er : dsubst delta r <> dsubst delta r').
-  { intros E; rewrite (proj2 (dim_eqb_spec _ _) E) in Eq; discriminate. }
-  destruct (decide [] (csubst delta a)) eqn:Ea.
-  { exact (gcom_tube _ _ _ _ _ _ _ _ _ _ _ _ _ G H (proj1 (InstanceLaws.decide_csubst _ _) Ea)). }
-  apply (gcom_el_ne _ _ _ _ _ _ _ _ _ _ _ _ _ G H e Er); [| exact He].
-  intros Sa; rewrite (proj2 (InstanceLaws.decide_csubst _ _) Sa) in Ea; discriminate.
+  intros G He; apply gkan_of_off; [exact G |]; intros Delta A' r r' a t b T B H Er Sa.
+  exact (gcom_el_ne _ _ _ _ _ _ _ _ _ _ _ _ _ G H e Er Sa He).
 Qed.
 
 (** * Examples *)
