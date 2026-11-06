@@ -767,9 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- Four re-export files of D2 that nothing imports: `LogicalRelation/Introductions/Pi.v`,
-  `Poly.v`, `SimpleArr.v` and `Universe.v`, each one `Require Export` of `LibLogRel`, orphaned
-  when the imports were trimmed on 2026-11-06; D2-W has the same four. Fixing it gains four fewer
-  files per system to read and list. Builds on them: nothing. Fix, one batch: delete all eight
-  and their ledger rows.
