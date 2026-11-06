@@ -90,13 +90,17 @@ Proof.
   intros H Hg; destruct (genv_cteq_lvl _ _ _ _ H) as (l & Hl); exists l; exact (Hl _ _ _ _ Hg).
 Qed.
 
-Lemma genv_tm_cper phi Gamma Delta tau rho delta t A : has_ty phi Gamma t A -> genv phi Gamma Delta tau rho delta ->
-  cper A rho delta (ceval t rho delta) (ceval t rho delta).
+Lemma genv_tm_eq_cper phi Gamma Delta tau rho delta t u A : tm_eq phi Gamma t u A -> genv phi Gamma Delta tau rho delta ->
+  cper A rho delta (ceval t rho delta) (ceval u rho delta).
 Proof.
   intros H (Hs & _ & _ & Gr & Hp & _).
-  pose proof (proj2 (csem_tm_eq_of _ _ _ _ _ (Typing.E_refl _ _ _ _ H)) _ _ _ _ _ Hs Gr Gr Hp) as P.
-  rewrite ty_subst_id, tm_subst_id in P; exact P.
+  pose proof (proj2 (csem_tm_eq_of _ _ _ _ _ H) _ _ _ _ _ Hs Gr Gr Hp) as P.
+  rewrite ty_subst_id, !tm_subst_id in P; exact P.
 Qed.
+
+Lemma genv_tm_cper phi Gamma Delta tau rho delta t A : has_ty phi Gamma t A -> genv phi Gamma Delta tau rho delta ->
+  cper A rho delta (ceval t rho delta) (ceval t rho delta).
+Proof. intros H; exact (genv_tm_eq_cper _ _ _ _ _ _ _ _ _ (Typing.E_refl _ _ _ _ H)). Qed.
 
 Lemma genv_cper phi Gamma Delta tau rho delta n A : in_ctx Gamma n A -> genv phi Gamma Delta tau rho delta ->
   cper A rho delta (rho n) (rho n).

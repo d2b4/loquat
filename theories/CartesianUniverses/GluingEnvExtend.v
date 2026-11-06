@@ -88,4 +88,11 @@ Section Instances.
     pose proof Hg as (Hs & _ & HD & _); intros H.
     exact (ty_eq_subst _ _ _ _ _ _ (ty_eq_inst _ _ _ _ _ H Hs) genv_ok HD).
   Qed.
+
+  Lemma genv_tm_eq t u A : tm_eq phi Gamma t u A ->
+    tm_eq [] Delta (tm_subst tau (tm_dsubst delta t)) (tm_subst tau (tm_dsubst delta u)) (ty_subst tau (ty_dsubst delta A)).
+  Proof.
+    pose proof Hg as (Hs & _ & HD & _); intros H.
+    exact (proj2 (proj2 (proj2 (proj2 judg_subst))) _ _ _ _ _ (tm_eq_inst _ _ _ _ _ _ H Hs) _ _ genv_ok HD).
+  Qed.
 End Instances.
