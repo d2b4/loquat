@@ -363,7 +363,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NfOfInv.v` | written | C3's `NfOfInv.v`, with the cases of C4's `NfOf.v` |
 | `CartesianUniverses/NfOfUnique.v` | written | C3's `NfOfUnique.v`, with the readings in place of its inversions of type equality and the cases of C4's `NfOf.v` |
 | `CartesianUniverses/NfOfRen.v` | written | C3's `NfOfRen.v`, with the cases of C4's `NfOf.v` and the clauses' readings renamed by `NfOfNbe.v` |
-| `CartesianUniverses/GluingS1.v` | written | C3's `GluingS1.v`, with one more reading in its pattern |
+| `CartesianUniverses/GluingS1.v` | written | C3's `GluingS1.v`, its clause by computations after the model's `s1per` in place of fuel by fuel |
 | `CartesianUniverses/Gluing.v` | written | McTT `glu_univ_elem_core` at `2643df3` for carrying the relations as indices of an inductive family, C3's `Gluing.v` for the clauses; over computations and judged under no cofibration hypotheses, which neither is |
 | `CartesianUniverses/GluingClauses.v` | written | C3's `Gluing.v` for the clauses; over computations and judged under no cofibration hypotheses, as `Gluing.v` |
 | `CartesianUniverses/GluingMove.v` | written | new here: the clauses of the family between closures at equal environments and stages |
