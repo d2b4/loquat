@@ -128,7 +128,8 @@ Section Family.
       assert (DBr := fun xi s x (Rx : RA xi s x x) => DB' xi s x (proj1 (CR _ _ _) Rx)).
       assert (SB := parts_agree l A A' B B' rho rho' delta delta' PB PB' EB EB' RA RB Gr Gr' HA DBl DBr
         (fun xi s a a' Ra G1 G2 => IHB xi s a a' Ra (HB xi s a a' Ra) G1 G2)).
-      assert (SG := fun Gamma T => gty_rel_agree l Gamma T A rho delta A' rho' delta' Gr Gr' (fun xi s => ex_intro _ _ (HA xi s))).
+      assert (FA : cteq_fam l A rho delta A' rho' delta') by (intros xi s; exact (ex_intro _ _ (HA xi s))).
+      assert (SG := fun Gamma T => gty_rel_agree l Gamma T A rho delta A' rho' delta' Gr Gr' FA).
       assert (Em : ceenv rho (cenv_ren (fun n => n) (cenv_shift dvar rho))) by exact (ceenv_sym _ _ (ceenv_ren_id_shift _ Gr)).
       assert (Em' : ceenv rho' (cenv_ren (fun n => n) (cenv_shift dvar rho'))) by exact (ceenv_sym _ _ (ceenv_ren_id_shift _ Gr')).
       assert (Sd := seq_sym _ _ (dcomp_id_l delta)).
@@ -156,9 +157,9 @@ Section Family.
         * intros xi s t x y Rxy.
           apply (proj1 (cper_iff l _ _ _ _ _ _ _ _ _ (Rr _ _) (Rr' _ _) (HA _ _))).
           exact (cper_later _ _ _ _ _ _ _ _ Gr (proj2 (cper_iff l _ _ _ _ _ _ _ _ _ (Rr _ _) (Rr' _ _) (HA _ _)) Rxy)).
-        * exact (cper_renamed l _ _ _ _ _ _ _ _ _ _ (fun xi => RA xi dvar) _ Gr Gr' Gr' HA0 (fun xi => HA xi dvar) (Tr _ _ _ Rf0 (Sy _ _ Rf0))).
-        * refine (cper_renamed l _ _ _ _ _ _ _ _ _ _ (fun xi => RA xi dvar) _ Gr' Gr Gr HA0' _ (Tr _ _ _ (Sy _ _ Rf0) Rf0)).
-          intros xi; exact (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ (HA xi dvar) (cereg_mono _ (Rr xi dvar)) (cereg_mono _ (Rr' xi dvar)))).
+        * exact (cper_every_dvar l _ _ _ _ _ _ _ _ Gr Gr' FA (proj2 (cper_iff l _ _ _ _ _ _ _ _ _ Gr Gr' HA0) (Tr _ _ _ Rf0 (Sy _ _ Rf0)))).
+        * exact (cper_every_dvar l _ _ _ _ _ _ _ _ Gr' Gr (cteq_fam_sym _ _ _ _ _ _ _ Gr Gr' FA)
+            (proj2 (cper_iff_r l _ _ _ _ _ _ _ _ _ Gr Gr' HA0) (Tr _ _ _ (Sy _ _ Rf0) Rf0))).
         * intros xi x y Rg Rg' Ex Ey Delta X t.
           assert (Rxy := Rx _ _ _ Rg Rg' Ex Ey).
           assert (Rf1 := proj1 (cper_reg _ _ _ _ _ (proj2 (cper_iff l _ _ _ _ _ _ _ _ _ Gr Gr' HA0) Rf0))).

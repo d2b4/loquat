@@ -79,6 +79,18 @@ Proof.
     (ceenv_ren_comp _ _ _) (seq_refl _) (ceenv_ren_comp _ _ _) (seq_refl _) P1).
 Qed.
 
+(** At the identity stage and every renaming, as a clause's guard reads it. *)
+Lemma cper_every_dvar l A rho delta A' rho' delta' c c' : cereg rho -> cereg rho' ->
+  cteq_fam l A rho delta A' rho' delta' -> cper A rho delta c c' -> forall xi,
+  cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) (cren xi c) (cren xi c').
+Proof.
+  intros Gr Gr' F P xi.
+  destruct (cper_reg _ _ _ _ _ P) as (Rc & Rc').
+  exact (cper_ext _ _ _ _ _ _ _ (cereg_ren _ _ (cereg_shift _ _ Gr))
+    (comp_eq_ren _ _ _ (comp_eq_shift_dvar _ Rc)) (comp_eq_ren _ _ _ (comp_eq_shift_dvar _ Rc'))
+    (creg_ren _ _ Rc) (creg_ren _ _ Rc') (cper_every_fam _ _ _ _ _ _ _ _ _ Gr Gr' F P dvar xi)).
+Qed.
+
 Lemma cper_every_sym A rho delta c c' : cereg rho -> cper_every A rho delta c c' -> cper_every A rho delta c' c.
 Proof. intros Gr H tau xi; exact (cper_sym _ _ _ _ _ (cereg_ren _ _ (cereg_shift _ _ Gr)) (H tau xi)). Qed.
 

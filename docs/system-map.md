@@ -767,12 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `cper_renamed` in `CartesianUniverses/GluingAgreeParts.v` is a special case
-  of `GluingTieMove.v`'s `cper_every_fam`, at the identity stage, given a
-  derivation at each renaming, and its two uses in `GluingAgreeFamily.v`'s
-  Σ case hold the family `cper_every_fam` asks. Fixing it gains one proof
-  of a relation at every renaming, before (n4d2c4) reads it at the same
-  case. Builds on it: `glu_agree_`'s Σ case. Fix, one batch: read
-  `cper_every_fam` there, moved across `comp_eq_shift_dvar`, and delete
-  `cper_renamed`.

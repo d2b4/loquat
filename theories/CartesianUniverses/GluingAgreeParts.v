@@ -8,14 +8,7 @@
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.GluingAgreePair,
     CartesianUniverses.GluingExt, CartesianUniverses.GluingLevels,
-    CartesianUniverses.GluingS1Per, CartesianUniverses.NbeAgree,
-    CartesianUniverses.NbeCperStat, CartesianUniverses.NbeCtx,
-    CartesianUniverses.NbeKanBool, CartesianUniverses.NbeNeApp, CartesianUniverses.NbePer,
-    CartesianUniverses.NbePerIrrel, CartesianUniverses.NbePerLaws,
-    CartesianUniverses.NbePerLevels, CartesianUniverses.NbePerRen,
-    CartesianUniverses.NbePerTrans, CartesianUniverses.NbeRbPi,
-    CartesianUniverses.NbeRegular, CartesianUniverses.NbeSemDsubst,
-    CartesianUniverses.NbeSubstWk, CartesianUniverses.NbeShiftLaws,
+    CartesianUniverses.GluingS1Per, CartesianUniverses.NbePerRen,
     CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
@@ -23,8 +16,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Stages.
 From Loquat.CartesianUniverses Require Export GluingAgreePair GluingExt GluingLevels GluingS1Per.
-From Loquat.CartesianUniverses Require Import NbeAgree NbeCperStat NbeCtx NbeKanBool NbeNeApp NbePer NbePerIrrel
-  NbePerLaws NbePerLevels NbePerRen NbePerTrans NbeRbPi NbeRegular NbeSemDsubst NbeSubstWk NbeShiftLaws.
+From Loquat.CartesianUniverses Require Import NbePerRen.
 Import ListNotations.
 
 (** * The clauses at normal forms *)
@@ -75,28 +67,6 @@ Section Moved.
                 (ceenv_sym _ _ Er') (seq_sym _ _ Ed') (ex_intro _ _ D2)) as (R3 & D3).
     exact (teq_rel_move _ _ _ _ _ _ _ _ _ _ _ _ _ _ D3 D2 (cereg_ren _ _ G1) (cereg_ren _ _ G1') G2 G2' Er Ed
       (teq_ren_lvl l _ _ _ _ _ _ _ D1 G1 G1' xi _ _ _ _ D3 (cereg_ren _ _ G1') _ _ H)).
-  Qed.
-
-  (** A Σ type's guard: the first projection under every renaming, from
-      the relation of the type's first part. *)
-  Lemma cper_renamed A rho delta Y rhoY deltaY R A2 rho2 delta2 (R2 : (nat -> nat) -> crel) x :
-    cereg rho -> cereg rhoY -> cereg rho2 -> teq l A rho delta Y rhoY deltaY R ->
-    (forall xi, teq l A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta)
-                  A2 (cenv_ren xi (cenv_shift dvar rho2)) (dcomp dvar delta2) (R2 xi)) ->
-    R x x -> forall xi,
-    cper A (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar delta) (cren xi x) (cren xi x).
-  Proof.
-    intros Gr GY G2 D DS Hx xi.
-    assert (Rr := cereg_ren xi _ (cereg_shift dvar _ Gr)); assert (Rr2 := cereg_ren xi _ (cereg_shift dvar _ G2)).
-    assert (Er : ceenv (cenv_ren xi (cenv_shift dvar rho)) (cenv_ren xi rho))
-      by exact (ceenv_ren _ _ _ (ceenv_shift_dvar _ Gr)).
-    assert (Er2 : ceenv (cenv_ren xi (cenv_shift dvar rho2)) (cenv_ren xi rho2))
-      by exact (ceenv_ren _ _ _ (ceenv_shift_dvar _ G2)).
-    destruct (cteq_eenv l _ _ _ _ _ _ _ _ _ _ Rr Rr2 (cereg_ren _ _ Gr) (cereg_ren _ _ G2) Er (dcomp_id_l _) Er2 (dcomp_id_l _)
-                (ex_intro _ _ (DS xi))) as (R3 & D3).
-    pose proof (teq_ren_lvl l _ _ _ _ _ _ _ D Gr GY xi _ _ _ _ D3 (cereg_ren _ _ G2) _ _ Hx) as H3.
-    refine (cper_eenv _ _ _ _ _ _ _ (cereg_ren _ _ Gr) Rr (ceenv_sym _ _ Er) (seq_sym _ _ (dcomp_id_l _))
-              (proj2 (cper_iff l _ _ _ _ _ _ _ _ _ (cereg_ren _ _ Gr) (cereg_ren _ _ G2) D3) H3)).
   Qed.
 End Moved.
 
