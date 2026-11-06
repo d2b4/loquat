@@ -38,8 +38,6 @@ fragment, which has no Kan composition and no Glue types.
     by the decision of 2026-11-05 in
     [decisions.md](../process/decisions.md) on how gluing supplies a
     type's reading, split:
-    - (n4d8b) the codes of Π and Σ, reading the normal code's parts from the
-      parts' glued judgments, under a binder at the family;
     - (n4d8c) the code of a path type;
     - (n4d8d) the code of a Glue type, with its systems of normal forms;
     - (n4d8e) the lift of a code, whose readback at the level above reads a

@@ -1,7 +1,6 @@
 (** The semantic rules of C4's gluing family at the universes: the formation
-    of a universe and of the decoding of a code, and the codes [cU], [cbool]
-    and [cs1], which read, at every stage, a code whose decoding is a type with
-    no environment. A term glued at a universe reads a code or a neutral code
+    of a universe and of the decoding of a code, what a code whose decoding is
+    a glued type asks ([gsem_code]), and the codes [cU], [cbool] and [cs1]. A term glued at a universe reads a code or a neutral code
     at the identity stage: the decoding of a code is glued by the universe's
     clause, and that of a neutral code is by [glu_ne], which reads it as its
     context's environment does. Part (n4d8a) of C4's Norm
@@ -15,16 +14,18 @@
 
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.GluingSemantic,
+    CartesianUniverses.GluingAgreeFamily, CartesianUniverses.GluingConv,
     CartesianUniverses.GluingConvParts, CartesianUniverses.GluingInversion,
     CartesianUniverses.GluingPiParts, CartesianUniverses.GluingS1Rules,
-    CartesianUniverses.NbeRbEl,
-    CartesianUniverses.NbeSemCodes, Stdlib.
+    CartesianUniverses.GluingTeq, CartesianUniverses.NbeRbEl,
+    CartesianUniverses.NbeSemCodes, CartesianUniverses.NbeSemCodesPi,
+    CartesianUniverses.NbeSemElCodes, Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List PeanoNat Lia.
 From Loquat.CartesianUniverses Require Export GluingSemantic.
-From Loquat.CartesianUniverses Require Import GluingConvParts GluingInversion GluingPiParts GluingS1Rules NbeRbEl NbeSemCodes.
+From Loquat.CartesianUniverses Require Import GluingAgreeFamily GluingConv GluingConvParts GluingInversion GluingPiParts GluingS1Rules GluingTeq NbeRbEl NbeSemCodes NbeSemCodesPi NbeSemElCodes.
 Import ListNotations.
 
 (** * Formation *)
@@ -78,70 +79,81 @@ Proof.
     exact (genv_nbety _ _ _ _ _ _ _ _ W Hg Rd).
 Qed.
 
-(** * The closed codes *)
+(** * The codes *)
 
-(** A closed code of a type with no environment, from what its type gives. *)
-Lemma gsem_con phi Gamma t A l :
-  ccon t A -> (forall tau delta, tm_subst tau (tm_dsubst delta t) = t) ->
-  (forall Delta, wf_ctx [] Delta -> has_ty [] Delta t (TU l)) ->
-  (forall Delta, wf_ctx [] Delta -> ty_eq [] Delta A (TEl t)) ->
-  (forall Delta u, tm_eq [] Delta u t (TU l) -> nf_of Delta (TU l) u t) ->
-  (forall rho delta, exists E, glu l A rho delta (tyof A rho delta) E) ->
-  (forall rho delta Delta, wf_ctx [] Delta -> tyof A rho delta Delta A) ->
-  (forall m r d r' d' n, readback m (TU l) r d (eval m t r' d') = Some n -> n = t) ->
+(** A code whose decoding is a glued type, given that it reads back to a normal
+    form of its instance. The code's decoding is glued at the universe's level,
+    by the universe's relation at it, and agrees with the glued type there. *)
+Lemma gsem_code phi Gamma t A l :
+  ccon t A -> has_ty phi Gamma t (TU l) -> gsem_ty phi Gamma A -> ty_eq phi Gamma A (TEl t) ->
+  (forall Delta tau rho delta, genv phi Gamma Delta tau rho delta -> forall m n,
+     readback m (TU l) (cat rho m) delta (ceval t rho delta m) = Some n ->
+     nf_of Delta (TU l) (tm_subst tau (tm_dsubst delta t)) n) ->
   gsem_tm phi Gamma t (TU l).
 Proof.
-  intros Hc Hi Ht Hq Hnf Hg Hy Hr.
-  apply (gsem_tm_intro _ _ _ _ (S l)); intros Delta tau rho delta Hgv.
-  pose proof Hgv as (_ & _ & HD & Gr & _).
+  intros Hc Ht (k & IA) Ee Hn.
+  apply (gsem_tm_intro _ _ _ _ (S l)); intros Delta tau rho delta Hg.
+  pose proof Hg as (_ & _ & HD & Gr & _).
+  pose proof (genv_has_ty _ _ _ _ _ _ Hg _ _ Ht) as Ti; cbn [ty_dsubst ty_subst] in Ti.
   eexists; eexists; split; [apply glu_univ; [lia | apply gty_same_refl | apply gtm_same_refl] |].
-  cbn [ty_dsubst ty_subst]; rewrite Hi.
-  split; [exact (conj (creg_eval _ _ _ Gr) (conj (Ht _ HD) (tyof_U_self _ _ _ _ HD))) | split; [| split]].
-  - intros m n Hb; rewrite (Hr _ _ _ _ _ _ Hb).
-    exact (Hnf _ _ (Typing.E_refl _ _ _ _ (Ht _ HD))).
-  - intros A' d' Hk; rewrite (ccon_ccode _ _ _ _ _ _ _ Hc Hk).
+  cbn [ty_dsubst ty_subst].
+  split; [exact (conj (creg_eval _ _ _ Gr) (conj Ti (tyof_U_self _ _ _ _ HD))) | split; [| split]].
+  - exact (Hn _ _ _ _ Hg).
+  - intros A' d' Hk; destruct (ccon_ccode_eq _ _ _ _ _ _ _ Hc Hk) as (-> & ->).
     apply gels_lt; [lia |].
-    destruct (Hg (ccode_env (ceval t rho delta) dvar) d') as (E & D).
-    exists (tyof A (ccode_env (ceval t rho delta) dvar) d'), E; split; [exact D |].
-    exact (tyof_conv _ _ _ _ _ _ (Hy _ _ _ HD) (Hq _ HD)).
+    pose proof (proj1 (cper_univ_iff _ _ _ _ _) (genv_tm_cper _ _ _ _ _ _ _ _ Ht Hg)) as Hu.
+    destruct (urel_ccon_code _ _ _ _ _ _ _ _ _ Gr Gr Hc Hc Hu) as (A1 & d1 & R & K & D).
+    destruct (ccon_ccode_eq _ _ _ _ _ _ _ Hc K) as (-> & ->).
+    assert (Ge : cereg (ccode_env (ceval t rho delta) dvar)) by exact (cereg_code _ _ (creg_eval _ _ _ Gr)).
+    destruct (glu_of_teq _ _ _ _ _ _ _ _ D Ge Gr) as (P & E & D0).
+    pose proof (genv_ty_eq _ _ _ _ _ _ Hg _ _ Ee) as Ei; cbn [ty_dsubst ty_subst] in Ei.
+    destruct (gty_at _ _ _ _ _ _ Gr (gty_conv _ _ _ _ _ _ _ Gr (IA _ _ _ _ Hg) Ei)) as (P1 & E1 & D1 & Hp).
+    exists P, E; split; [exact D0 |].
+    exact (proj2 (proj1 (glu_agree (max l k) _ _ _ _ _ _ _ _ _ _ _ (teq_cumu_max_l _ k _ _ _ _ _ _ _ D) Ge Gr
+      (glu_cumu l _ _ _ _ _ _ (Nat.le_max_l l k) D0) (glu_cumu k _ _ _ _ _ _ (Nat.le_max_r l k) D1)) _ _) Hp).
   - intros e He; destruct (ccon_ne _ _ _ _ _ _ Hc He).
 Qed.
 
-Theorem gsem_T_cbool phi Gamma l : gsem_tm phi Gamma (cbool l) (TU l).
+(** A term glued at a universe reads back there, as a normal form of it. *)
+Lemma gsem_univ_read phi Gamma t l Delta tau rho delta : has_ty phi Gamma t (TU l) -> gsem_tm phi Gamma t (TU l) ->
+  genv phi Gamma Delta tau rho delta ->
+  exists n, urb l (ceval t rho delta) n /\ nf_of Delta (TU l) (tm_subst tau (tm_dsubst delta t)) n.
 Proof.
-  apply (gsem_con _ _ _ TBool); [apply ccon_cbool | reflexivity | | | | | | ].
-  - intros Delta HD; apply T_cbool, HD.
-  - intros Delta HD; apply TE_sym, TE_El_bool, HD.
-  - intros Delta u Eq; apply nf_cbool, Eq.
-  - intros rho delta; eexists; apply glu_bool; [apply gty_same_refl | apply gtm_same_refl].
-  - intros rho delta Delta HD; apply tyof_bool_self, HD.
-  - intros [| m] r d r' d' n Hb; [discriminate |]; destruct m; [discriminate |]; injection Hb as <-; reflexivity.
+  intros Ht H Hg; pose proof Hg as (_ & _ & _ & Gr & _).
+  destruct (H _ _ _ _ Hg) as (k & T & Gl).
+  pose proof (proj1 (cper_univ_iff _ _ _ _ _) (genv_tm_cper _ _ _ _ _ _ _ _ Ht Hg)) as ((C & _ & _) & U & _).
+  destruct (urb_rel_id _ _ _ C C U) as (n & (m & Hm) & _).
+  destruct (gl_univ _ _ _ _ _ _ _ _ Gr (creg_eval _ _ _ Gr) Gl) as (_ & _ & Hr & _ & _).
+  exists n; split; [exists m; exact Hm |].
+  apply (Hr m); rewrite (readback_univ_any m l (cat rho m) delta (fun _ => vbot) dvar); exact Hm.
 Qed.
 
-Theorem gsem_T_cs1 phi Gamma l : gsem_tm phi Gamma (cs1 l) (TU l).
+(** * The closed codes *)
+
+Theorem gsem_T_cbool phi Gamma l : wf_ctx phi Gamma -> gsem_tm phi Gamma (cbool l) (TU l).
 Proof.
-  apply (gsem_con _ _ _ TS1); [apply ccon_cs1 | reflexivity | | | | | | ].
-  - intros Delta HD; apply T_cs1, HD.
-  - intros Delta HD; apply TE_sym, TE_El_s1, HD.
-  - intros Delta u Eq; apply nf_cs1, Eq.
-  - intros rho delta; eexists; apply glu_s1; [apply gty_same_refl | apply gtm_same_refl].
-  - intros rho delta Delta HD; apply tyof_s1_self, HD.
-  - intros [| m] r d r' d' n Hb; [discriminate |]; destruct m; [discriminate |]; injection Hb as <-; reflexivity.
+  intros HG; apply (gsem_code _ _ _ TBool); [apply ccon_cbool | apply T_cbool, HG | apply gsem_W_bool | apply TE_sym, TE_El_bool, HG |].
+  intros Delta tau rho delta (_ & _ & HD & _) [| m] n Hb; [discriminate |]; destruct m; [discriminate |].
+  injection Hb as <-; apply nf_cbool, Typing.E_refl, T_cbool, HD.
 Qed.
 
-Theorem gsem_T_cU phi Gamma l j : j < l -> gsem_tm phi Gamma (cU l j) (TU l).
+Theorem gsem_T_cs1 phi Gamma l : wf_ctx phi Gamma -> gsem_tm phi Gamma (cs1 l) (TU l).
 Proof.
-  intros Hj; apply (gsem_con _ _ _ (TU j)); [apply ccon_cU | reflexivity | | | | | | ].
-  - intros Delta HD; apply T_cU; [exact HD | exact Hj].
-  - intros Delta HD; apply TE_sym, TE_El_U; [exact HD | exact Hj].
-  - intros Delta u Eq; apply nf_cU, Eq.
-  - intros rho delta; eexists; apply glu_univ; [exact Hj | apply gty_same_refl | apply gtm_same_refl].
-  - intros rho delta Delta HD; apply tyof_U_self, HD.
-  - intros [| m] r d r' d' n Hb; [discriminate |]; destruct m; [discriminate |]; injection Hb as <-; reflexivity.
+  intros HG; apply (gsem_code _ _ _ TS1); [apply ccon_cs1 | apply T_cs1, HG | apply gsem_W_s1 | apply TE_sym, TE_El_s1, HG |].
+  intros Delta tau rho delta (_ & _ & HD & _) [| m] n Hb; [discriminate |]; destruct m; [discriminate |].
+  injection Hb as <-; apply nf_cs1, Typing.E_refl, T_cs1, HD.
+Qed.
+
+Theorem gsem_T_cU phi Gamma l j : wf_ctx phi Gamma -> j < l -> gsem_tm phi Gamma (cU l j) (TU l).
+Proof.
+  intros HG Hj; apply (gsem_code _ _ _ (TU j)); [apply ccon_cU | apply T_cU; [exact HG | exact Hj] | apply gsem_W_U |
+    apply TE_sym, TE_El_U; [exact HG | exact Hj] |].
+  intros Delta tau rho delta (_ & _ & HD & _) [| m] n Hb; [discriminate |]; destruct m; [discriminate |].
+  injection Hb as <-; apply nf_cU, Typing.E_refl, T_cU; [exact HD | exact Hj].
 Qed.
 
 (** * Examples *)
 
 (** The decoding of the code of [bool] is a glued type at the empty context. *)
 Example gsem_El_bool : gsem_ty [] [] (TEl (cbool 0)).
-Proof. exact (gsem_W_El _ _ _ 0 (T_cbool _ _ _ (C_nil _)) (gsem_T_cbool _ _ _)). Qed.
+Proof. exact (gsem_W_El _ _ _ 0 (T_cbool _ _ _ (C_nil _)) (gsem_T_cbool _ _ _ (C_nil _))). Qed.

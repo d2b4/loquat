@@ -68,6 +68,27 @@ Proof.
            (ceenv_refl _) S (ceenv_refl _) (seq_refl _)).
 Qed.
 
+(** Codes related at a universe: the left's code, at the identity stage, is
+    equal to the right's decoding at the right's own closure. *)
+Lemma urel_ccon_code j t A rho delta t' A' rho' delta' : cereg rho -> cereg rho' -> ccon t A -> ccon t' A' ->
+  urel j (teq j) (ceval t rho delta) (ceval t' rho' delta') ->
+  exists A1 d1 R, ccode (ceval t rho delta) dvar A1 d1 /\
+    teq j A1 (ccode_env (ceval t rho delta) dvar) d1 A' rho' delta' R.
+Proof.
+  intros G G' Hc Hc' ((C & C' & U) & _).
+  destruct (U (fun n => n) dvar) as [(e & He & _) | (A1 & d1 & A1' & d1' & R & K & K' & D)].
+  - destruct (ccon_read _ _ rho delta dvar Hc) as (A1 & d1 & K).
+    destruct (ccne_ccode _ _ _ _ _ (creg_mono _ C) He K).
+  - destruct (ccon_ccode_eq _ _ _ _ _ _ _ Hc' K') as (-> & ->).
+    apply teq_ren_id in D; [| apply cereg_code, C | apply cereg_code, C'].
+    destruct (teq_cof_lvl _ _ _ _ _ _ _ _ D (cereg_code _ _ C) (cereg_code _ _ C')) as (D1 & _).
+    pose proof (D1 _ _ (cereg_code _ _ C) (cereg_shift dvar _ G') (cenv_cof_refl _)
+                  (cenv_cof_ccon _ _ _ _ _ G' Hc')) as D2.
+    exists A1, d1, R; split; [exact K |].
+    exact (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D2 (cereg_code _ _ C) (cereg_shift _ _ G')) _ _ _ _
+             (cereg_code _ _ C) G' (ceenv_refl _) (seq_refl _) (ceenv_shift_dvar _ G') (dcomp_id_l _)).
+Qed.
+
 (** A code of a universe that evaluates, under every substitution, to
     the code of the substituted [A] decodes to [A], at the universe's
     level. *)
@@ -76,19 +97,9 @@ Lemma csem_el_code phi Gamma t A l : csem_has_ty phi Gamma t (TU l) ->
 Proof.
   intros ((HG & _) & H) HA; split; [exact HG |]; exists l.
   intros delta tau rho tau' rho' Hs G G' E; cbn [ty_subst].
-  pose proof (proj1 (cper_univ_iff _ _ _ _ _) (H _ _ _ _ _ Hs G G' E)) as ((C & C' & U) & _ & Nc & _).
-  set (c := ceval (tm_subst tau t) rho delta) in *; set (c' := ceval (tm_subst tau' t) rho' delta) in *.
-  destruct (U (fun n => n) dvar) as [(e & He & _) | (A1 & d1 & A1' & d1' & R & K & K' & D)].
-  - destruct (ccon_read _ _ rho delta dvar (HA tau)) as (A1 & d1 & K).
-    destruct (ccne_ccode _ _ _ _ _ (creg_mono _ C) He K).
-  - exists R; apply (teq_el_code _ _ _ _ _ _ _ _ A1 d1 G G' Nc K).
-    destruct (ccon_ccode_eq _ _ _ _ _ _ _ (HA tau') K') as (-> & ->).
-    apply teq_ren_id in D; [| apply cereg_code, C | apply cereg_code, C'].
-    destruct (teq_cof_lvl _ _ _ _ _ _ _ _ D (cereg_code _ _ C) (cereg_code _ _ C')) as (D1 & _).
-    pose proof (D1 _ _ (cereg_code _ _ C) (cereg_shift dvar _ G') (cenv_cof_refl _)
-                  (cenv_cof_ccon _ _ _ _ _ G' (HA tau'))) as D2.
-    exact (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D2 (cereg_code _ _ C) (cereg_shift _ _ G')) _ _ _ _
-             (cereg_code _ _ C) G' (ceenv_refl _) (seq_refl _) (ceenv_shift_dvar _ G') (dcomp_id_l _)).
+  pose proof (proj1 (cper_univ_iff _ _ _ _ _) (H _ _ _ _ _ Hs G G' E)) as Hu.
+  destruct (urel_ccon_code _ _ _ _ _ _ _ _ _ G G' (HA tau) (HA tau') Hu) as (A1 & d1 & R & K & D).
+  exists R; exact (teq_el_code _ _ _ _ _ _ _ _ A1 d1 G G' (proj1 (proj2 (proj2 Hu))) K D).
 Qed.
 
 (** * The rules *)
