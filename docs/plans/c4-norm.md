@@ -38,10 +38,6 @@ fragment, which has no Kan composition and no Glue types.
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
     - (n4e4) Π, Σ and path lines. Split, each part may split further:
-      - (n4e4b) every later stage: `gkan` concludes at one stage, and a Π line's
-        argument and family ask the coercion and the filler at every stage (`gout`,
-        `gl`), so `gcom_prem` moves to a later stage, by `ckan_prem_shift`
-        (`NbeKanIcomPrem.v`) for its model part, and at a renaming;
       - (n4e4c) Π lines, after C3's `GluingComAtPi.v`;
       - (n4e4d) Σ lines, after C3's `GluingComAtSigma.v`;
       - (n4e4e) path lines, after C3's `GluingComAtPath.v`;
