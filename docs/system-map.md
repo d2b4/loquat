@@ -767,11 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C4's `csim_ren_cons` (`CartesianUniverses/NbeKanFiber.v`) is a special case of
-  `csim_ren_eval` (`GluingWeaken.v`), at `S` and a consed environment, by the same
-  proof: `csim_ren_eval w S (ccons U E) D` has its type. Fixing it gains one
-  proof, in the model, where a later rule can find it without importing weakening
-  of the gluing. Builds on it: the 7 other files of the system that read
-  `csim_ren_cons`, unchanged by the fix. Fix, one batch: move `csim_ren_eval` to
-  `NbeKanFiber.v`, and prove `csim_ren_cons` from it.

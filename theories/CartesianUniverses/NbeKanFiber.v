@@ -65,13 +65,17 @@ Proof.
   exact (proj1 (cper_ty_ren B S _ _ _ _ (cereg_ccons _ _ Rx G)) Q).
 Qed.
 
+(** A renamed term reads as the term under the renamed environment. *)
+Lemma csim_ren_eval w xi rho delta : csim (ceval (tm_ren xi w) rho delta) (ceval w (fun k => rho (xi k)) delta).
+Proof.
+  apply csim_eval; intros m; exists xi, dvar; rewrite tm_dsubst_id.
+  split; [reflexivity | split; [intros i; reflexivity | intros k; apply vsim_refl]].
+Qed.
+
 (** A term renamed past a consed environment reads as the term under
     the environment. *)
 Lemma csim_ren_cons w U E D : csim (ceval (tm_ren S w) (ccons U E) D) (ceval w E D).
-Proof.
-  apply csim_eval; intros m; exists S, dvar; rewrite tm_dsubst_id.
-  split; [reflexivity | split; [intros i; reflexivity | intros k; apply vsim_refl]].
-Qed.
+Proof. exact (csim_ren_eval w S (ccons U E) D). Qed.
 
 (** A fiber is Kan where its base is, also with a dimension inserted,
     and its path type is, with the two dimensions exchanged, as in the

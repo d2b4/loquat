@@ -13,7 +13,7 @@
     System: CartesianUniverses. Layer: algorithms.
     Dependencies: CartesianUniverses.GluingPathParts,
     CartesianUniverses.ContextLaws, CartesianUniverses.CtxConv,
-    CartesianUniverses.NbeSimClo, CartesianUniverses.NbeKanFiber,
+    CartesianUniverses.NbeKanFiber,
     CartesianUniverses.NbeSemDsubst,
     CartesianUniverses.NbeSubstWk, CartesianUniverses.Presupposition,
     CartesianUniverses.Renaming, CartesianUniverses.SubstLaws,
@@ -23,7 +23,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingPathParts.
-From Loquat.CartesianUniverses Require Import ContextLaws CtxConv NbeSimClo NbeKanFiber NbeSemDsubst NbeSubstWk
+From Loquat.CartesianUniverses Require Import ContextLaws CtxConv NbeKanFiber NbeSemDsubst NbeSubstWk
   Presupposition Renaming SubstLaws SyntaxLaws.
 Import ListNotations.
 
@@ -62,12 +62,6 @@ Proof.
     exists (max l k).
     refine (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gt (proj1 (cteq_ty_ren_r _ _ _ _ _ _ _ _ Gr Gr) C) _ Hl).
     exact (proj1 (cper_ty_ren _ _ _ _ _ _ Gr) (genv_cper _ _ _ _ _ _ _ _ Hn' Hg)).
-Qed.
-
-Lemma csim_ren_eval w xi rho delta : csim (ceval (tm_ren xi w) rho delta) (ceval w (fun k => rho (xi k)) delta).
-Proof.
-  apply csim_eval; intros m; exists xi, dvar; rewrite tm_dsubst_id.
-  split; [reflexivity | split; [intros i; reflexivity | intros k; apply vsim_refl]].
 Qed.
 
 Theorem gsem_ty_wk phi Gamma A X : wf_ty phi Gamma X -> gsem_ty phi Gamma X -> gsem_ty phi (A :: Gamma) (ty_ren S X).
