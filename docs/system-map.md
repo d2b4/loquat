@@ -768,15 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C4's `ty_subst (up var) X = X` is proved inline at four sites:
-  `CartesianUniverses/GluingEnv.v` (`genv_family_lvl`), `GluingTieLaws.v`,
-  `GluingS1indParts.v` (`genv_family_both`) and `GluingS1indNf.v`
-  (`gs1ind_read_loop`). Fixing it gains one statement of a fact every reading of the
-  model at the identity substitution needs, as the codes in (n4d8) and composition in
-  (n4e) will. Builds on it: those four proofs. Fix, one batch: state it beside
-  `ty_subst_id_dvar` in `SubstOrder.v`, or in a module all four import, with
-  `tm_subst (dlift var) t = t`, which `gs1ind_read_loop` also proves inline, and read
-  them at the four sites.
 - C4's `genv_motive` (`GluingBoolParts.v`) and `genv_motive_s1` (`GluingS1indParts.v`)
   are one proof at two base types, differing in the type's formation, the model's
   relation at the variable and the variable's gluing. Fixing it gains one statement of

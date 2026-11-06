@@ -19,8 +19,8 @@
     CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeSubst,
     CartesianUniverses.DimStability, CartesianUniverses.ContextLaws,
     CartesianUniverses.NfOfUnique, CartesianUniverses.NfOfInv,
-    CartesianUniverses.Presupposition, CartesianUniverses.SyntaxLaws,
-    CartesianInterval.Stages, Stdlib.
+    CartesianUniverses.Presupposition, CartesianUniverses.SubstOrder,
+    CartesianUniverses.SyntaxLaws, CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 
@@ -29,7 +29,7 @@ From Loquat.CartesianInterval Require Stages.
 From Loquat.CartesianUniverses Require Export GluingS1Rules GluingBranch NbeNeS1ind.
 From Loquat.CartesianUniverses Require Import ContextLaws DimStability GluingBoolParts GluingParts
   GluingPathParts GluingReflect NbeDistinct NbeFundamentalEnv NbeSemMotive NbeSemS1 NbeSemS1indNe NbeShiftLaws
-  NbeSubst NfOfInv NfOfUnique Presupposition SyntaxLaws.
+  NbeSubst NfOfInv NfOfUnique Presupposition SubstOrder SyntaxLaws.
 Import ListNotations.
 
 (** * Normal forms at the circle *)
@@ -160,7 +160,5 @@ Proof.
   intros HC; destruct (proj2 (csem_ty_eq_of _ _ _ _ (TE_refl _ _ _ HC))) as (l & Hl).
   exists l; intros Delta tau rho delta y y' (Hs & _ & _ & Gr & Hp & _) P.
   pose proof (cmot_up _ _ _ _ _ _ Hl _ _ _ _ _ _ _ Hs Gr Gr Hp P) as H.
-  assert (Eu : ty_subst (up var) C = C).
-  { rewrite <- (ty_subst_id C) at 2; apply ty_subst_ext; intros [| n]; reflexivity. }
-  rewrite Eu in H; exact H.
+  rewrite ty_subst_up_var in H; exact H.
 Qed.

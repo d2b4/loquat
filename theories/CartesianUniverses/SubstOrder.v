@@ -90,6 +90,12 @@ Proof. rewrite tm_dsubst_id, (tm_subst_ext t _ var up_var); apply tm_subst_id. Q
 Lemma ty_subst_id_dvar A : ty_subst var (ty_dsubst dvar A) = A.
 Proof. rewrite ty_dsubst_id; apply ty_subst_id. Qed.
 
+Lemma ty_subst_up_var A : ty_subst (up var) A = A.
+Proof. rewrite (ty_subst_ext A _ var up_var); apply ty_subst_id. Qed.
+
+Lemma tm_subst_dlift_var t : tm_subst (dlift var) t = t.
+Proof. rewrite <- (tm_subst_id t) at 2; apply tm_subst_ext; intros n; reflexivity. Qed.
+
 Lemma rsub_of_rle g b : forall a, rle a b -> rsub g a b.
 Proof.
   induction b as [t | A rho IH delta e | t rho IH delta | b1 IH1 b2 IH2 | f IH | b IH | r r' c t IHt u IHu | A rho IH delta |];

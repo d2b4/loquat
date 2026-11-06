@@ -23,7 +23,8 @@
     CartesianUniverses.NbeShiftLaws, CartesianUniverses.NbeSubst,
     CartesianUniverses.ContextLaws, CartesianUniverses.DimStability,
     CartesianUniverses.Functionality, CartesianUniverses.Presupposition,
-    CartesianUniverses.SyntaxLaws, CartesianInterval.Stages, Stdlib.
+    CartesianUniverses.SubstOrder, CartesianUniverses.SyntaxLaws,
+    CartesianInterval.Stages, Stdlib.
 
     License: MIT. *)
 
@@ -32,7 +33,7 @@ From Loquat.CartesianInterval Require Stages.
 From Loquat.CartesianUniverses Require Export GluingS1indBranch.
 From Loquat.CartesianUniverses Require Import ContextLaws DimStability Functionality GluingEquivFun
   GluingParts GluingPathParts GluingReflect GluingReflectPath GluingWeaken NbeFundamentalEnv NbePlam
-  NbeSemS1 NbeSemS1indLoop NbeShiftLaws NbeSubst Presupposition SyntaxLaws.
+  NbeSemS1 NbeSemS1indLoop NbeShiftLaws NbeSubst Presupposition SubstOrder SyntaxLaws.
 Import ListNotations.
 
 Section S1ind.
@@ -130,11 +131,7 @@ Section S1ind.
       (csem_tm_eq_of _ _ _ _ _ (Typing.E_refl _ _ _ _ Tb)) (csem_tm_eq_of _ _ _ _ _ (Typing.E_refl _ _ _ _ Tl))
       (csem_tm_eq_of _ _ _ _ _ Tl0) (csem_tm_eq_of _ _ _ _ _ Tl1) (csem_tm_eq_of _ _ _ _ _ (Typing.E_refl _ _ _ _ Tx))
       delta var var rho rho Hs Gr Gr Hp dvar j) as H.
-    assert (Eu : ty_subst (up var) C = C).
-    { rewrite <- (ty_subst_id C) at 2; apply ty_subst_ext; intros [| n]; reflexivity. }
-    assert (El : tm_subst (dlift var) l = l).
-    { rewrite <- (tm_subst_id l) at 2; apply tm_subst_ext; intros n; reflexivity. }
-    rewrite Eu, El, !tm_subst_id in H.
+    rewrite ty_subst_up_var, tm_subst_dlift_var, !tm_subst_id in H.
     specialize (H Hc').
     pose proof (cereg_shift dvar _ Gr) as Gs.
     refine (cper_ext _ _ _ _ _ _ _ Gr (comp_eq_shift_dvar _ (creg_eval _ _ _ Gr))

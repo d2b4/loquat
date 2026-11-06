@@ -14,13 +14,14 @@
     CartesianUniverses.NbeNeApp, CartesianUniverses.NbePerLeft,
     CartesianUniverses.NbeRenLaws, CartesianUniverses.NbeSemComplete,
     CartesianUniverses.NbeSemPath, CartesianUniverses.NbeSimLevels,
-    CartesianUniverses.Presupposition, Stdlib.
+    CartesianUniverses.Presupposition, CartesianUniverses.SubstOrder,
+    Stdlib.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingTie.
-From Loquat.CartesianUniverses Require Import EvalRen NfOfNbe NbeNeApp NbePerLeft NbeRenLaws NbeSemComplete NbeSemPath NbeSimLevels Presupposition.
+From Loquat.CartesianUniverses Require Import EvalRen NfOfNbe NbeNeApp NbePerLeft NbeRenLaws NbeSemComplete NbeSemPath NbeSimLevels Presupposition SubstOrder.
 Import ListNotations.
 
 (** * The eliminations at a context's environment *)
@@ -35,9 +36,7 @@ Proof.
   pose proof (csem_of_has _ _ _ Hb) as Sb.
   pose proof (csub_per_env _ (csem_ctx_csctx _ _ _ (proj1 (proj1 Sb)) (Instances.sat_nil dvar))) as E.
   destruct (csem_family_at _ _ _ _ _ _ _ _ _ _ (csem_of_wf _ _ HB) Sb (Instances.sat_nil dvar) Gr Gr E) as (l & D).
-  assert (Eu : ty_subst (up var) T2 = T2).
-  { transitivity (ty_subst var T2); [apply ty_subst_ext; intros [| k]; reflexivity | apply ty_subst_id]. }
-  rewrite tm_subst_id, ty_subst_id, Eu in D.
+  rewrite tm_subst_id, ty_subst_id, ty_subst_up_var in D.
   exact (proj1 (cper_teq _ _ _ _ _ _ _ _ _ (cereg_ccons _ _ (creg_eval _ _ _ Gr) Gr) Gr D) P).
 Qed.
 

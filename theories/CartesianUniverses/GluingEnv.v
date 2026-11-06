@@ -21,7 +21,8 @@
     CartesianUniverses.GluingFamilyRen,
     CartesianUniverses.GluingTieLaws, CartesianUniverses.NbeElPrem,
     CartesianUniverses.NbeSimClo, CartesianUniverses.NbeRenLaws,
-    CartesianUniverses.NbeSemComplete, CartesianInterval.Instances,
+    CartesianUniverses.NbeSemComplete, CartesianUniverses.SubstOrder,
+    CartesianInterval.Instances,
     Stdlib.
 
     License: MIT. *)
@@ -29,7 +30,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianUniverses Require Export GluingEnvModel GluingFamilyRen GluingTieLaws.
-From Loquat.CartesianUniverses Require Import NbeElPrem NbeSimClo NbeRenLaws NbeSemComplete.
+From Loquat.CartesianUniverses Require Import NbeElPrem NbeSimClo NbeRenLaws NbeSemComplete SubstOrder.
 Import ListNotations.
 
 (** * Glued substitutions *)
@@ -133,9 +134,7 @@ Proof.
   exists l; intros Delta tau rho delta u x (Hs & _ & _ & Gr & Hp & _) Hx.
   rewrite <- (ty_subst_id A) in Hx.
   pose proof (H _ _ _ _ _ _ _ Hs Gr Gr Hp Hx) as C.
-  assert (Eu : ty_subst (up var) B = B).
-  { rewrite <- (ty_subst_id B) at 2; apply ty_subst_ext; intros [| n]; reflexivity. }
-  rewrite Eu in C; exact C.
+  rewrite ty_subst_up_var in C; exact C.
 Qed.
 
 Lemma genv_family_cper phi Gamma Delta tau rho delta A B u x : wf_ty phi (A :: Gamma) B ->
