@@ -767,3 +767,19 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C4's model read at a context's environment by its fundamental lemma is
+  restated: `csem_of_wf`, `csem_of_has`, `csem_at_env` and `cteq_at_env`
+  in `CartesianUniverses/GluingTie.v` name what `NfOfNbe.v` (four
+  times), `NbeDistinct.v` and `NbeCompleteness.v` (twice) inline, as
+  `proj1 ... cfundamental ... dvar` with the same `rewrite`. Fixing it
+  gains one statement of the step, which the semantic rules of (n4d)
+  will read again. Builds on it: `GluingTieLaws.v` and the files named.
+  Fix, one batch: state the extraction once, in a file over
+  `NbeFundamental.v` that those files import, and read it in each place.
+- A Glue type's part at a stage where its cofibration holds is derived
+  twice: `gl_glue_part` in `CartesianUniverses/GluingReflectGlue.v`, and
+  the first branch of `gl_unglue` in `GluingUnglue.v` inlines the same
+  steps. Fixing it gains one proof, before (n4d2) changes `gl_unglue`.
+  Builds on it: `grr_glue`. Fix, one batch: move `gl_glue_part` to
+  `GluingUnglue.v` and read it in that branch.
