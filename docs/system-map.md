@@ -768,11 +768,3 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-
-- A backlog line on the deduplication, of 2026-10-19, ends by saying that D2's and D2-W's
-  `LogicalRelation/Introductions/Id.v` share their first part with `LibLogRel/LogRelIntroId.v`
-  and differ after it by D2-W's `tIdElimComp`. The batch of 2026-11-04 moved that part into the
-  library: both files now re-export it, and each header says so, so the sentence names work that
-  has landed. Fixing it gains a backlog of only open work, and a later batch not looking for a
-  copy that is gone. Builds on it: nothing. Fix, one batch: delete that sentence from
-  `docs/process/backlog.md`.
