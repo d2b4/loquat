@@ -19,6 +19,28 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-05: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"), on what a Glue type's parts hold for `gtie`, C4's Norm part
+  (n4d2) ([c4-norm.md](../plans/c4-norm.md)). The entry below left a Glue
+  type's `unglue` untested, through `cper_unglue_rel`, which relates the
+  context's Glue type to the closure's. Options: (a) `gglue_parts` holds that
+  relation at every stage and renaming, as `cper_unglue_rel` asks; moving it
+  along `glu_agree` then needs the Glue types related at renamed closures,
+  and `teq_glue` quantifies over stages only; (b) it holds `gtie` of the
+  equivalence, which moves along `glu_agree` only given an equivalence closed
+  under renaming, through its second component; (c) it holds, at each stage
+  where the cofibration holds, `gtie` of the function at its Π type and that
+  Π type related to the closure's: off the cofibration `unglue` reads
+  `vunglue` at any closure (`cper_cung_glue_l`), so nothing relates the Glue
+  types, and `teq_sigma` holds the Π type at every renaming. Chosen (c):
+  `GluingTieGlue.v`'s `gtie_unglue` proves the crossing from the function's
+  `gtie`, taken as a hypothesis, and this supersedes the entry below's
+  `cper_unglue_rel`. Untested: moving (c) along `glu_agree`, part (n4d2b).
+  Reversing costs that one hypothesis until (n4d2c) lands; it stops being
+  cheap once (n4d2c)'s clauses are read by (n4d3). Decided under the
+  reversible-decision rule; the owner may overturn it.
+
+- 2026-11-05: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on how gluing supplies a type's reading, C4's Norm part (n4d)
   ([c4-norm.md](../plans/c4-norm.md)), found planning it. `tyof` asks that
   a type read in its context's environment as its closure does (`nbety`).

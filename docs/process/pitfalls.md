@@ -78,7 +78,7 @@ also goes into its standards.
 - `injection` of an equation between two `hfiber`s, or `cbn [ty_subst]` after unfolding `ty_subst1`, reduces the path component into its parts, and it no longer matches. State the component's equation by `cbn` and the parts' equations, rewrite back with the folded lemma, or `change` the component to a projection of the whole type and rewrite with the whole's law. (2026-11-05)
 - `rewrite <- (lemma a)` whose right side is the variable `a`: rewrites every `a`. State the instance with `pose proof`. (2026-10-22)
 - `rewrite` finds no subterm with a `let`-bound stage: `let D := dcomp dvar delta in ...` puts `D` in the context, and keyed matching does not unfold it. `unfold D in H` first; `exact` and `apply` see through it. After `eapply` of a lemma with a let-bound binder, `fold ρ` likewise. (2026-11-05)
-- `rewrite <- H` finds no subterm after `set (r2 := dsubst delta r') in *` and a later `cbn [ty_dsubst]`, which prints `dsubst delta r'` again. `exact H` works, by conversion. (2026-11-01)
+- `rewrite <- H` finds no subterm after `set (r2 := dsubst delta r') in *` and a later `cbn [ty_dsubst]`, which prints `dsubst delta r'` again. `exact H` works, by conversion. (2026-11-01) Likewise after `apply` on a lemma whose new goal spells out the `set` body (2026-11-05).
 - `rewrite (readback_le ...)` finds no subterm after `cbn` unfolds `readback_code` at a code of Π or Σ: the variable shows as `fun sigma => reflect n A (venv sigma _) _ (tm_dsubst sigma (var 0))`. `change` it back to `vreflect`, and give `v'` explicitly. (2026-11-01)
 - `erewrite (L _ _ E)` whose placeholders are proofs leaves them shelved, and the bullets miscount. Write `unshelve erewrite`, whose shelved goals come first. (2026-10-21)
 - `dnorm` (`DimStability.v`) rewrites every hypothesis too, so `refine (rule ... K ...)` fails on premises brought in before it. Run `dnorm` on the goal first. A rule asking the first form takes it after `rewrite <- cshift_ctx_dsubst, <- dshift_ctx_dsubst in H`, run after `dnorm`, which undoes it. (2026-10-31)
@@ -198,6 +198,7 @@ also goes into its standards.
 - `glued_fst_eval` does not unify with a hypothesis at `shape_of (equiv T B)`. Unfold `equiv` and `cbn [shape_of]` in a copy. Close shape equations by `f_equal` and `exact`. (2026-11-01)
 - `cper_csim` rewrites from the right of `csim`, `cper_csim_r` from the left: a term read past `cs1envp`'s four entries is on the left of `csim_eval`, so a C3 `cper_r_sim` may become either. (2026-11-05)
 - A `gl` at `TEl t` does not pass to the code's decoding at its own level: a code read at a later stage decodes to another type, related only by a derivation of the completeness model, whose level may be higher. `gl_el` returns a level, so `greif` takes `gl` at any level, and a case lifts its parts to the maximum with `glu_cumu` and `gl_cumu`. 2026-11-05.
+- `exact (proj1 (teq_sim_lvl ...) true ...)` with `cclo_sim_dsubst_r`: "has type cclo_sim (ty_dsubst ?zeta ...) ... while it is expected to have type dclo true ...". `dclo true X .. A ..` is `cclo_sim X .. A ..`, the new closure first; to move from `ty_dsubst zeta A` at `delta` to `A` at `dcomp delta zeta`, pass `false`. A relation moves from `csim c d` by `cper_csim_r`, and to it by `cper_l_sim` (2026-11-05).
 
 ### Restating C3 in C4
 

@@ -38,13 +38,20 @@ fragment, which has no Kan composition and no Glue types.
     by the decision of 2026-11-05 in
     [decisions.md](../process/decisions.md) on how gluing supplies a
     type's reading, split:
-    - (n4d2) the clauses read `gtie` (`GluingTie.v`): `gfam` holds its
-      domain related to the closure in the model, at every stage and
-      renaming; `gfam`, `gpi_tm` and `gsigma_tm` ask `gtie` of their
-      arguments; `gglue_parts` holds it of the equivalence; `greif`,
-      `gl_unglue` and `gl_equiv_app` take it of the term, and reification
-      passes it down by `GluingTieLaws.v`, at a Glue type's `unglue` through
-      `NbeKanGlueUng.v`'s `cper_unglue_rel` (untested);
+    - (n4d2) the clauses read `gtie` (`GluingTie.v`), by the decision of
+      2026-11-05 on what a Glue type's parts hold, split:
+      - (n4d2b) what moving the clauses along `glu_agree` asks, in a new
+        file with no clause changed (untested): a type related to a closure
+        at every stage and renaming (`gty_rel`); `gtie` moved along it to a
+        computation related to the first at every stage and renaming; and a
+        Π type's relation closed under renaming, after `cper_pi_iff`;
+      - (n4d2c) the clauses: `gfam` holds `gty_rel` of its domain; `gfam`,
+        `gpi_tm` and `gsigma_tm` ask `gtie` of their arguments;
+        `gglue_parts` holds, at each stage where its cofibration holds,
+        `gty_rel` of the function type and `gtie` of the function; `greif`,
+        `gl_unglue` and `gl_equiv_app` take `gtie` of the term, and
+        reification passes it down by `GluingTieLaws.v` and, at a Glue
+        type's `unglue`, by `GluingTieGlue.v`'s `gtie_unglue`;
     - (n4d3) glued substitutions and the semantic judgments, after C3's
       `GluingEnv.v` and `GluingSemantic.v`, a glued substitution holding
       `csub_per` from the context's environment to the closure's at every
