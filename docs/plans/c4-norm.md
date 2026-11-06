@@ -37,7 +37,21 @@ fragment, which has no Kan composition and no Glue types.
     line's size (decision of 2026-11-06 in
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
-    - (n4e5) Glue lines, after C3's `GluingComAtGlue.v` and what it reads;
+    - (n4e5) Glue lines, after C3's `GluingComAtGlue.v` and what it reads. A line's instance
+      is glued to its closure, so off the cofibration its parts are the clause's at the
+      generic stage, read through `gglue_parts_dsubst` at every other stage; `gglue_tm`
+      asks only the `unglue`, in `B`, and at a stage where the cofibration holds, `T`.
+      The composition is moved along the model to `com_glue`, as `NbeKanGlue.v`'s
+      `gk_left_l`, so C3's split by stage in `GluingComAtGlue.v` is not needed, untested.
+      Where `∀z.α` holds, `GluingKanGlueOn.v`'s `gkan_glue_on`. Split, off it, each part
+      may split further:
+      - (n4e5b) the line's parts, and the premises of the composition of the `unglue`s, after
+        C3's `GluingComAtUnglue.v`;
+      - (n4e5c) the fiber: `contr_extend` at `hfiber`, after C3's `GluingIcomFiberAt.v`;
+      - (n4e5d) `icom_glue`'s tube at the target and `wglue`, after C3's `GluingIcomTubeAt.v`
+        and `GluingWglueAt.v`;
+      - (n4e5e) `icom_glue` glued to its value, after C3's `GluingIcomAt.v`;
+      - (n4e5f) `com_glue`'s tube and the case, after C3's `GluingComGlueAt.v`;
     - (n4e6) universes, at `com_u`, which C3 has no case for;
     - (n4e8) `gkan_tie` (`GluingKanStage.v`), by the decision of 2026-11-06 on an argument's
       tie: from the closure's Kan predicate against any right side (`ckan_at_el_any`,
