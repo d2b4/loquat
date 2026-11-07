@@ -48,17 +48,16 @@ Local Notation Tq := (ty_subst1 Fl L2).
 Local Notation Fx s x := (ceval F (Es s) (Dp s x)).
 
 (** The Kan predicates of the filler's line. *)
-Hypotheses (KF : forall s, ckan_at l FL FL (cenv_shift s Eg) (cenv_shift s Eg) (dcomp s (dup delta)))
-  (GF : forall s, gkan l FL (cenv_shift s Eg) (dcomp s (dup delta))).
+Hypothesis (GF : forall s, gkan l FL (cenv_shift s Eg) (dcomp s (dup delta))).
 
 Let GS s : cereg (Es s) := cereg_shift s _ G.
-Let Mo2 := ss_model l A1 B1 rho delta Delta A' r r' a t b T B G H KF.
+Let Mo2 := ss_model l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf.
 Let MB := proj1 (proj2 (proj2 (proj2 (proj2 Mo2)))).
 Let MT := proj1 (proj2 (proj2 (proj2 (proj2 (proj2 Mo2))))).
-Let Fk s y := ss_fk l A1 B1 rho delta Delta A' r r' a t b T B G H KF s y.
-Let Fc s x W := ss_fam_cteq l A1 B1 rho delta Delta A' r r' a t b T B G H KF s x W.
-Let Fm := ss_fam l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf KF GF.
-Let Gt := ss_gty l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf KF GF.
+Let Fk s y := ss_fk l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf s y.
+Let Fc s x W := ss_fam_cteq l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf s x W.
+Let Fm := ss_fam l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf GF.
+Let Gt := ss_gty l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf GF.
 
 (** * A second projection at the family *)
 
@@ -192,5 +191,5 @@ Proof.
   intros G H DA DB QL Hf.
   assert (Gs : forall s, cereg (cenv_shift s (cenv_shift dshift rho))) by (intros; apply cereg_shift, cereg_shift, G).
   refine (gsig_snd_prem l TBool TBool rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf
-    (fun s => ckan_at_bool _ _ _ _ (Gs s) (Gs s)) (fun s => gkan_bool _ _ _ (Gs s))).
+    (fun s => gkan_bool _ _ _ (Gs s))).
 Qed.

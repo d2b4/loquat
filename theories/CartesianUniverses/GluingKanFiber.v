@@ -20,8 +20,7 @@ From Loquat.CartesianUniverses Require Import FiberTyping.
 Definition gfiber_parts_kan (l : nat) (T B : ty) (rho : cenv) (delta : stage) : Prop :=
   let FL := ty_dsubst (dup dshift) T in
   let Eg := cenv_shift dshift rho in
-  ckan_at l T T rho rho delta /\ gkan l T rho delta /\
-  (forall s, ckan_at l FL FL (cenv_shift s Eg) (cenv_shift s Eg) (dcomp s (dup delta))) /\
+  gkan l T rho delta /\
   (forall s, gkan l FL (cenv_shift s Eg) (dcomp s (dup delta))) /\
   gpath_parts_kan l (ty_dshift B) rho delta.
 
@@ -30,9 +29,9 @@ Definition gfiber_parts_kan (l : nat) (T B : ty) (rho : cenv) (delta : stage) : 
 Theorem gkan_hfiber l T B F v rho delta : cereg rho -> gfiber_parts_kan l T B rho delta ->
   gkan l (hfiber T B F v) rho delta.
 Proof.
-  intros Gr HK; cbv zeta in HK; destruct HK as (K1 & G1 & KF & GF & KP).
+  intros Gr HK; cbv zeta in HK; destruct HK as (G1 & GF & KP).
   unfold hfiber; apply gkan_sigma; [exact Gr |].
-  refine (conj K1 (conj G1 (conj KF (conj GF _)))).
+  refine (conj G1 (conj GF _)).
   intros u _; rewrite hfiber_path_ty; exact (gkan_path _ _ _ _ _ _ Gr KP).
 Qed.
 

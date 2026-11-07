@@ -63,13 +63,11 @@ Hypotheses (G : cereg rho) (G' : cereg rho')
        (ctube t rho delta sigma (dsubst (dcomp sigma delta) r))
        (comp_shift sigma (ceval b rho delta))).
 
-(** The predicate at the line of the first components, at the filler's
-    line, and at the line of the second components over terms related
-    along the line; and the family's instance at a term related to
-    itself, on each side, and on the left under renamings too. *)
+(** The predicate at the line of the first components, and at the line
+    of the second components over terms related along the line; and the
+    family's instance at a term related to itself, on each side, and on
+    the left under renamings too. *)
 Hypotheses (K1 : ckan_at l A A' rho rho' delta)
-  (Kf : forall sigma y, ckan_at l (ty_dsubst (dup dshift) A) (ty_dsubst (dup dshift) A')
-     (cenv_shift sigma rho) (cenv_shift sigma rho') (dscons y (dcomp sigma delta)))
   (K2 : forall u u', (forall sigma x,
        cper A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
          (ceval u (cenv_shift sigma rho) (dscons x (dcomp sigma delta)))
@@ -124,8 +122,15 @@ Proof.
     (ccof_shift sigma _ _ (ccof_sym _ _ (ccof_eval_fst _ _ _ G))) (Htb sigma Ha)).
 Qed.
 
-Let FK sigma y := fill_kan l A A' r r1 a a' (fst t) (fst t') (fst b) (fst b') rho rho' delta G G' Er Ea
-  sigma_line_fst sigma_base_fst sigma_tube_fst sigma_adj_fst Kf sigma y.
+(** The filler of the first components at each point, as NbeKanFill.v's
+    [fill_kan] concludes from the predicate at the filler's line. *)
+Hypothesis FK : forall sigma y,
+  let D := dscons y (dcomp sigma delta) in
+  cper A (cenv_shift sigma rho) D (ceval F (cenv_shift sigma rho) D) (ceval F' (cenv_shift sigma rho') D) /\
+  (Semantics.sat (dcomp sigma delta) a ->
+   cper A (cenv_shift sigma rho) D (ceval F (cenv_shift sigma rho) D) (ctube (fst t') rho' delta sigma y)) /\
+  (dsubst (dcomp sigma delta) r = y ->
+   cper A (cenv_shift sigma rho) D (ceval F (cenv_shift sigma rho) D) (comp_shift sigma (ceval (fst b') rho' delta))).
 
 (** ** The line of the second components *)
 
@@ -281,14 +286,19 @@ Proof.
 Qed.
 
 (** The filler at the target is the first component, at the identity
-    stage and after the identity shift. *)
-Lemma sigma_fill_target_id : cper A rho D' (ceval F rho D') (ceval K1t rho delta).
+    stage and after the identity shift, given that component related to
+    itself. *)
+Lemma sigma_fill_target_of : cper A rho D' (ceval K1t rho delta) (ceval K1t rho delta) ->
+  cper A rho D' (ceval F rho D') (ceval K1t rho delta).
 Proof.
-  pose proof (cper_refl _ _ _ _ _ G (proj1 sigma_com_fst)) as S.
+  intros S.
   apply (proj1 (cper_l_dsubst A _ _ _ F (dscons r' dvar) rho delta D' G G
     (creg_eval _ _ _ G) ltac:(intros [| n]; reflexivity))).
   rewrite tm_dsubst1_fill; exact S.
 Qed.
+
+Lemma sigma_fill_target_id : cper A rho D' (ceval F rho D') (ceval K1t rho delta).
+Proof. exact (sigma_fill_target_of (cper_refl _ _ _ _ _ G (proj1 sigma_com_fst))). Qed.
 
 Lemma sigma_fill_target : cper A (cenv_shift dvar rho) (dscons y (dcomp dvar delta))
   (ceval F (cenv_shift dvar rho) (dscons y (dcomp dvar delta))) (ceval K1t rho delta).
@@ -494,7 +504,9 @@ Proof.
     by (intros sigma x; exact (cteq_refl _ _ _ _ _ _ _ (GS' _) (GS _)
       (cteq_sym _ _ _ _ _ _ _ (GS _) (GS' _) (HL sigma x)))).
   refine (sigma_kan l A B A' B' r r1 r' r1' a a' t t' b b' rho rho' delta G G' Er Er' Ea HL Hb Ht Htb
-    K1 Kf K2 _ _ _).
+    K1 K2 _ _ _ (fill_kan l A A' r r1 a a' (fst t) (fst t') (fst b) (fst b') rho rho' delta G G' Er Ea
+      (sigma_line_fst l A B A' B' rho rho' delta G G' HL) (sigma_base_fst A B r b b' rho rho' delta G G' Hb)
+      (sigma_tube_fst A B a t t' rho rho' delta G G' Ht) (sigma_adj_fst A B r a t b rho delta G Htb) Kf)).
   - intros u sigma x E D Hu; apply cteq_subst1_inst; [apply GS |].
     exact (proj2 (cteq_sigma_parts _ _ _ _ _ _ _ _ _ (GS _) (GS _) (HS sigma x)) _ _ Hu).
   - intros u sigma x E D Hu; apply cteq_subst1_inst; [apply GS' |].

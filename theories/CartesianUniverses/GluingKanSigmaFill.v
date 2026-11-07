@@ -14,7 +14,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingKanSigmaFst.
-From Loquat.CartesianUniverses Require Import GluingKanTieValid NbeKanInst NbeKanGlueClauses NbeKanExt.
+From Loquat.CartesianUniverses Require Import GluingKanTieValid NbeKanInst NbeKanGlueClauses.
 Import ListNotations.
 
 Section Fill.
@@ -45,9 +45,8 @@ Local Notation BF := (ty_subst1 F B1).
 Local Notation Tq := (ty_subst1 Fl L2).
 Local Notation Fx s x := (ceval F (Es s) (Dp s x)).
 
-(** The Kan predicates of the filler's line. *)
-Hypotheses (KF : forall s, ckan_at l FL FL (cenv_shift s Eg) (cenv_shift s Eg) (dcomp s (dup delta)))
-  (GF : forall s, gkan l FL (cenv_shift s Eg) (dcomp s (dup delta))).
+(** The Kan predicate of the filler's line. *)
+Hypothesis GF : forall s, gkan l FL (cenv_shift s Eg) (dcomp s (dup delta)).
 
 Let self := gp_self l (TSigma A1 B1) rho delta Delta A' r r' a t b T B H.
 Let GS s : cereg (Es s) := cereg_shift s _ G.
@@ -56,7 +55,6 @@ Let Mo := gp_model _ _ _ _ _ _ _ _ _ _ _ _ _ H.
 Let Mb := proj1 (proj2 (proj2 (proj2 (proj2 Mo)))).
 Let Mt := proj1 (proj2 (proj2 (proj2 (proj2 (proj2 Mo))))).
 Let Mtb := proj2 (proj2 (proj2 (proj2 (proj2 (proj2 Mo))))).
-Let Ea s := iff_refl (Semantics.sat (dcomp s delta) a).
 Let P1 := gsig_fst_prem l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf.
 Let Env s x := gs_env rho G s x.
 Let Sq s x := gs_seq delta s x.
@@ -64,13 +62,6 @@ Let Wf s := gs_wf _ _ _ _ _ _ _ _ _ _ _ _ _ _ H s.
 Let GC s x : cereg (Cl s x) := cereg_ren _ _ (cereg_shift _ _ GE0).
 
 (** * The model *)
-
-Lemma ss_Kf s y : ckan_at l FL FL (Es s) (Es s) (Dp s y).
-Proof.
-  assert (Gs : cereg (cenv_shift (dscons y s) Eg)) by apply cereg_shift, GE0.
-  pose proof (proj1 (gen_point delta rho s y G)) as E1.
-  exact (ckan_at_ext _ _ _ _ _ _ _ _ _ Gs Gs (GS s) (GS s) E1 E1 (dcomp_dup_r_seq _ _) (KF (dscons y s))).
-Qed.
 
 Lemma ss_HF u s x : let E := Es s in let D := Dp s x in
   cper A1 E D (ceval u E D) (ceval u E D) -> cteq l (ty_subst1 u B1) E D B1 (ccons (ceval u E D) E) D.
@@ -83,21 +74,15 @@ Lemma ss_fk s y : let D := Dp s y in
   cper A1 (Es s) D (ceval F (Es s) D) (ceval F (Es s) D) /\
   (Semantics.sat (dcomp s delta) a -> cper A1 (Es s) D (ceval F (Es s) D) (ctube (fst T) rho delta s y)) /\
   (dsubst (dcomp s delta) r = y -> cper A1 (Es s) D (ceval F (Es s) D) (comp_shift s (ceval (fst B) rho delta))).
-Proof.
-  exact (fill_kan l A1 A1 r r a a (fst T) (fst T) (fst B) (fst B) rho rho delta G G eq_refl Ea
-    (sigma_line_fst l A1 B1 A1 B1 rho rho delta G G self)
-    (sigma_base_fst A1 B1 r B B rho rho delta G G Mb)
-    (sigma_tube_fst A1 B1 a T T rho rho delta G G Mt)
-    (sigma_adj_fst A1 B1 r a T B rho delta G Mtb) ss_Kf s y).
-Qed.
+Proof. exact (gfill_rel _ _ _ _ _ _ _ _ _ _ _ _ _ G P1 s y). Qed.
 
 Theorem ss_model : ckan_prem l BF BF rho rho delta r r r' r' a a (snd T) (snd T) (snd B) (snd B).
 Proof.
   refine (conj eq_refl (conj eq_refl (conj (fun _ => iff_refl _) (conj _ (conj _ (conj _ _)))))).
-  - exact (sigma_line_snd l A1 B1 A1 B1 r r a a T T B B rho rho delta G G eq_refl Ea self Mb Mt Mtb ss_Kf ss_HF ss_HF).
-  - exact (sigma_base_snd l A1 B1 A1 B1 r r a a T T B B rho rho delta G G eq_refl Ea self Mb Mt Mtb ss_Kf ss_HF).
-  - exact (sigma_tube_snd l A1 B1 A1 B1 r r a a T T B B rho rho delta G G eq_refl Ea self Mb Mt Mtb ss_Kf ss_HF).
-  - exact (sigma_adj_snd l A1 B1 A1 B1 r r a a T T B B rho rho delta G G eq_refl Ea self Mb Mt Mtb ss_Kf ss_HF).
+  - exact (sigma_line_snd l A1 B1 A1 B1 r r a a T T B B rho rho delta G G self ss_HF ss_HF ss_fk).
+  - exact (sigma_base_snd l A1 B1 A1 B1 r r a a T T B B rho rho delta G G self Mb ss_HF ss_fk).
+  - exact (sigma_tube_snd l A1 B1 A1 B1 r r a a T T B B rho rho delta G G self Mt ss_HF ss_fk).
+  - exact (sigma_adj_snd l A1 B1 A1 B1 r r a a T T B B rho rho delta G G self Mt Mtb ss_HF ss_fk).
 Qed.
 
 (** * The filler at a point of the line *)
@@ -208,6 +193,6 @@ Example ss_self_bool l A' rho delta Delta r r' a t b T B :
     (ceval (fill TBool r a (fst T) (fst B)) (cenv_shift s rho) (dscons x (dcomp s delta))).
 Proof.
   intros G H s x.
-  assert (Gs : forall s, cereg (cenv_shift s (cenv_shift dshift rho))) by (intros; apply cereg_shift, cereg_shift, G).
-  exact (ss_self l TBool TBool rho delta Delta A' r r' a t b T B G H (fun s => ckan_at_bool _ _ _ _ (Gs s) (Gs s)) s x).
+  destruct (gsig_line_parts l TBool TBool rho delta Delta A' r r' a t b T B H) as (L1 & L2 & PA & EA & PB & EB & DA & DB & QL & Hf).
+  exact (ss_self l TBool TBool rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf s x).
 Qed.

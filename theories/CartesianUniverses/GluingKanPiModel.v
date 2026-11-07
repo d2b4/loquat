@@ -54,8 +54,7 @@ Local Notation Fv := (fill AS r' cbot abort (var 0)).
 Local Notation Fl := (fill (ty_ren xi L1) y cbot abort b0).
 Local Notation BF := (ty_subst (scons Fv (fun n => var (S n))) B1).
 
-Hypotheses (KF : forall s, ckan_at l FL FL (cenv_shift s E0) (cenv_shift s E0) (dcomp s (dup D0)))
-  (GF : forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0))).
+Hypothesis (GF : forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0))).
 
 Local Notation Es s := (cenv_shift s Ee).
 Local Notation Dp s x := (dscons x (dcomp s D0)).
@@ -69,12 +68,12 @@ Let self := gp_self l (TPi A1 B1) rho delta Delta A' r r' a t b T B H.
 Let Re := pl_Re A1 rho delta r' xi e He.
 Let GE s := pl_GE A1 rho delta r' G xi e He s.
 Let GX s := pl_GX rho G xi s.
-Let Kf := pl_Kf l A1 rho delta r' G xi e He KF.
-Let Fself := pl_fill_self l A1 B1 rho delta Delta A' r r' a t b T B G H xi e He KF.
+Let Fk := pl_fk l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb.
+Let Fself := pl_fill_self l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb.
 Let Fam := pl_fam l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf xi Delta' e b0
-  Hxi HD He Gb Tb KF GF.
+  Hxi HD He Gb Tb GF.
 Let Fg := pl_fill_gl_at l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0
-  Hxi HD He Gb Tb KF GF.
+  Hxi HD He Gb Tb GF.
 
 (** ** The family at an argument *)
 
@@ -157,10 +156,10 @@ Theorem pf_model : ckan_prem l BF BF Ee Ee D0 r r r' r' a a Tm Tm Bm Bm.
 Proof.
   destruct (gp_model _ _ _ _ _ _ _ _ _ _ _ _ _ H) as (_ & _ & _ & HL & Hb & Ht & Htb).
   refine (conj eq_refl (conj eq_refl (conj (fun _ => iff_refl _) (conj _ (conj _ (conj _ _)))))).
-  - intros s x; exact (pi_line_body l A1 B1 A1 B1 r' r' rho rho delta G G eq_refl self xi dvar e e He Kf pf_inst pf_inst s x).
-  - exact (pi_base l A1 B1 A1 B1 r r r' r' B B rho rho delta G G eq_refl eq_refl self Hb xi dvar e e He Kf pf_inst).
-  - intros s x Ha; exact (pi_tube l A1 B1 A1 B1 r' r' a T T rho rho delta G G eq_refl self Ht xi dvar e e He Kf pf_inst s x Ha).
-  - intros s Ha; exact (pi_adj l A1 B1 A1 B1 r r' r' a T B rho rho delta G G eq_refl self Htb xi dvar e e He Kf pf_inst s Ha).
+  - intros s x; exact (pi_line_body l A1 B1 A1 B1 r' r' rho rho delta G G self xi dvar e e He Fk pf_inst pf_inst s x).
+  - exact (pi_base l A1 B1 A1 B1 r r r' r' B B rho rho delta G G eq_refl self Hb xi dvar e e He Fk pf_inst).
+  - intros s x Ha; exact (pi_tube l A1 B1 A1 B1 r' r' a T T rho rho delta G G self Ht xi dvar e e He Fk pf_inst s x Ha).
+  - intros s Ha; exact (pi_adj l A1 B1 A1 B1 r r' r' a T B rho rho delta G G self Htb xi dvar e e He Fk pf_inst s Ha).
 Qed.
 
 End Fam.

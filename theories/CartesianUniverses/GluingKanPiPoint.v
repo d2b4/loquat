@@ -14,8 +14,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingKanPiLine.
-From Loquat.CartesianUniverses Require Import NbeKanGlueClauses NbeKanInst NbeKanExt
- .
+From Loquat.CartesianUniverses Require Import GluingKanTieValid NbeKanGlueClauses NbeKanInst.
 Import ListNotations.
 
 Section Point.
@@ -53,9 +52,8 @@ Local Notation Fv := (fill AS r' cbot abort (var 0)).
 Local Notation Fl := (fill (ty_ren xi L1) y cbot abort b0).
 Local Notation BF := (ty_subst (scons Fv (fun n => var (S n))) B1).
 
-(** The Kan predicates of the filler's line. *)
-Hypotheses (KF : forall s, ckan_at l FL FL (cenv_shift s E0) (cenv_shift s E0) (dcomp s (dup D0)))
-  (GF : forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0))).
+(** The Kan predicate of the filler's line. *)
+Hypothesis GF : forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0)).
 
 Let Re := pl_Re A1 rho delta r' xi e He.
 Let GX s := pl_GX rho G xi s.
@@ -80,15 +78,17 @@ Local Notation Cl s x := (cenv_ren xi (cenv_shift (dscons x s) Eg)).
 Lemma pl_GC s x : cereg (Cl s x).
 Proof. apply cereg_ren, cereg_shift, cereg_shift, G. Qed.
 
-Lemma pl_Kf s y0 : ckan_at l FL FL (Es s) (Es s) (Dp s y0).
+(** The filler in the model, as NbeKanPiLaws.v's [fill_coe_kan] concludes, from the coercion's premises. *)
+Lemma pl_fk s y0 : let E := Es s in let D := Dp s y0 in
+  cper AS E D (ceval Fv E D) (ceval Fv E D) /\
+  (dsubst (dcomp s D0) r' = y0 -> cper AS E D (ceval Fv E D) (comp_shift s (ceval (var 0) Ee D0))).
 Proof.
-  assert (Gs : cereg (cenv_shift (dscons y0 s) E0)) by (apply cereg_shift, GE0).
-  pose proof (proj1 (gen_point D0 Ee s y0 Ge)) as Eg0.
-  exact (ckan_at_ext _ _ _ _ _ _ _ _ _ Gs Gs (GE _) (GE _) Eg0 Eg0 (dcomp_dup_r_seq _ _) (KF (dscons y0 s))).
+  pose proof (gfill_rel _ _ _ _ _ _ _ _ _ _ _ _ _ Ge CP s y0) as (P1 & _ & P3).
+  exact (conj P1 P3).
 Qed.
 
 Lemma pl_fill_self s x : cper AS (Es s) (Dp s x) (ceval Fv (Es s) (Dp s x)) (ceval Fv (Es s) (Dp s x)).
-Proof. exact (proj1 (fill_coe_kan l A1 B1 A1 B1 rho rho delta G G (gp_self _ _ _ _ _ _ _ _ _ _ _ _ _ H) r' r' xi dvar e e eq_refl He pl_Kf s x)). Qed.
+Proof. exact (proj1 (pl_fk s x)). Qed.
 
 (** The filler's value, at the point, is its value at the generic point shifted. *)
 Lemma pl_fill_eq s x : comp_eq (comp_shift (dscons x s) (ceval Fv E0 (dup D0))) (ceval Fv (Es s) (Dp s x)).

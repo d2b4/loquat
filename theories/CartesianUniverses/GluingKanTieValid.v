@@ -3,8 +3,8 @@
     typed, so it is valid and Kan against any right side. So are a coercion ([gcoe_tie]) and a filler
     ([gfill_tie]), which a Π or Σ clause passes as an argument, and the composition is related to itself at
     the line's target ([gcom_self]), to its base along a trivial direction ([gcom_rel_base]), and to its
-    tube where the cofibration holds ([gcom_rel_tube]). Parts (n4e7b), (n4e7c) and (n4e7d1) of C4's Norm
-    (docs/plans/c4-norm.md).
+    tube where the cofibration holds ([gcom_rel_tube]); a filler likewise at each point ([gfill_rel]). Parts
+    (n4e7b), (n4e7c), (n4e7d1) and (n4e7d3a) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, after GluingKanTie.v's [gtie_com_of_ckan]; C3's GluingComAtLine.v (CartesianCircle)
     has no such relation.
@@ -16,7 +16,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianInterval Require Entailment InstanceLaws Semantics.
-From Loquat.CartesianUniverses Require Import GluingKanStage GluingKanTie NbeKanValidWf NbeSemComplete GluingContrTy Presupposition.
+From Loquat.CartesianUniverses Require Import GluingKanStage GluingKanTie NbeKanValidWf NbeSemComplete NbeKanGlueClauses GluingContrTy Presupposition.
 Import ListNotations.
 
 (** The Kan predicate has the instance's line on the left, and that line is typed at each later context, so
@@ -112,6 +112,57 @@ Proof.
   exact (gtie_conv _ _ _ _ _ _ (tm_eq_ty_refl _ _ _ _ (Typing.E_refl _ _ _ _ Hc))
     (E_com_tube _ _ _ _ _ _ _ _ Hc (decide_sound _ _ (proj2 (InstanceLaws.decide_csubst _ _) Sa)))
     (gcom_tie _ _ _ _ _ _ _ _ _ _ _ _ _ G H)).
+Qed.
+
+(** * The filler in the model *)
+
+(** The filler at each point: related to itself, to the tube where the cofibration holds, and to the base
+    at the source, as NbeKanFill.v's [fill_kan] concludes from the predicate at the filler's line. Here it
+    follows from the composition's premises at that line ([gcom_prem_fill]). *)
+Theorem gfill_rel l A rho delta Delta A' r r' a t b T B : cereg rho ->
+  gcom_prem l A rho delta Delta A' r r' a t b T B ->
+  forall s y, let E := cenv_shift s rho in let D := dscons y (dcomp s delta) in
+  cper A E D (ceval (fill A r a T B) E D) (ceval (fill A r a T B) E D) /\
+  (Semantics.sat (dcomp s delta) a -> cper A E D (ceval (fill A r a T B) E D) (ctube T rho delta s y)) /\
+  (dsubst (dcomp s delta) r = y -> cper A E D (ceval (fill A r a T B) E D) (comp_shift s (ceval B rho delta))).
+Proof.
+  intros G H s y E D.
+  assert (GE : cereg E) by (apply cereg_shift, G).
+  assert (G0 : cereg (cenv_shift dshift rho)) by (apply cereg_shift, G).
+  assert (Gz : cereg (cenv_shift (dscons y s) (cenv_shift dshift rho))) by (apply cereg_shift, G0).
+  pose proof (gcom_prem_later _ _ _ _ (dscons y s) _ _ _ _ _ _ _ _ _ G0 (gcom_prem_fill _ _ _ _ _ _ _ _ _ _ _ _ _ G H)) as P.
+  destruct (gen_point delta rho s y G) as (Ee & Qd).
+  assert (Mv : forall c c', cper (ty_dsubst (dup dshift) A) (cenv_shift (dscons y s) (cenv_shift dshift rho))
+      (dscons y (dcomp (dscons y s) (dup delta))) c c' -> cper A E D c c').
+  { intros c c' Pc.
+    assert (QD : seq (dcomp (dscons y D) (dup dshift)) D) by (intros [| n]; reflexivity).
+    apply (proj1 (cper_ty_dsubst_seq A (dup dshift) E (dscons y D) D c c' GE QD)).
+    refine (cper_eenv _ _ _ _ _ _ _ Gz GE Ee _ Pc).
+    intros [| i]; [reflexivity | exact (Qd i)]. }
+  pose proof (Mv _ _ (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ Gz P)) as P1.
+  assert (RF : creg (ceval (fill A r a T B) E D)) by (apply creg_eval, GE).
+  assert (ML : forall c', cper A E D (ceval (fill A r a T B) (cenv_shift (dscons y s) (cenv_shift dshift rho))
+      (dcomp (dscons y s) (dup delta))) c' -> cper A E D (ceval (fill A r a T B) E D) c').
+  { intros c' Pc; exact (cper_l_eq _ _ _ _ _ _ GE RF (comp_eq_eval _ _ _ _ _ Ee Qd) Pc). }
+  split; [| split].
+  - apply ML.
+    exact (cper_sym _ _ _ _ _ GE (ML _ (cper_sym _ _ _ _ _ GE P1))).
+  - intros Sa; apply ML.
+    assert (Sa' : Semantics.sat (dcomp (dscons y s) (dup delta)) (cshift a))
+      by exact (proj2 (InstanceLaws.sat_line_stage (dscons y s) dshift (dvar 0) delta a) Sa).
+    pose proof (Mv _ _ (gcom_rel_tube _ _ _ _ _ _ _ _ _ _ _ _ _ Gz P Sa')) as Pt.
+    assert (QT : seq (dcomp (dscons y (dcomp (dscons y s) (dup delta))) (dup dshift)) D)
+      by (intros [| i]; [reflexivity | exact (Qd (S i))]).
+    rewrite (cper_r_dsubst _ _ _ _ _ _ _ _ D GE Gz (creg_eval _ _ _ Gz) QT) in Pt.
+    exact (cper_r_eq _ _ _ _ _ _ GE (creg_eval _ _ _ GE) (comp_eq_eval _ _ _ _ _ Ee (seq_refl _)) Pt).
+  - intros Ey; apply ML.
+    assert (Ey' : dsubst (dcomp (dscons y s) (dup delta)) (dshift_dim r) = dsubst (dcomp (dscons y s) (dup delta)) (dvar 0)).
+    { rewrite (dsubst_ext _ _ _ Qd); cbn [dsubst]; rewrite dsubst_dscons_shift; exact Ey. }
+    pose proof (Mv _ _ (gcom_rel_base _ _ _ _ _ _ _ _ _ _ _ _ _ Gz P Ey')) as Pb; unfold tm_dshift in Pb.
+    assert (QS : seq (dcomp (dcomp (dscons y s) (dup delta)) dshift) (dcomp s delta)) by (intros i; exact (Qd (S i))).
+    rewrite (cper_r_dsubst _ _ _ _ _ _ _ _ _ GE Gz (creg_eval _ _ _ Gz) QS) in Pb.
+    refine (cper_r_eq _ _ _ _ _ _ GE (creg_shift _ _ (creg_eval _ _ _ G)) _ Pb).
+    exact (comp_eq_trans _ _ _ (comp_eq_eval _ _ _ _ _ Ee (seq_refl _)) (comp_eq_sym _ _ (comp_eq_shift_eval _ _ _ _ G))).
 Qed.
 
 (** * Examples *)

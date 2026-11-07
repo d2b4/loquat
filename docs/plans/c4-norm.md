@@ -37,11 +37,7 @@ fragment, which has no Kan composition and no Glue types.
     line's size (decision of 2026-11-06 in
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
-    - (n4e7d3) What the gluing files still read of the model's Kan predicate. At Π and Σ, `gpi_parts_kan`'s
-      and `gsig_parts_kan`'s `ckan_at` at the filler's line, and `gsig_parts_kan`'s at the domain, read by
-      `fill_kan`, `fill_coe_kan`, `sigma_fill_target_id` and the lemmas of `NbeKanSigma.v` and
-      `NbeKanPiBody.v` above them; those lemmas ask only the filler's relations, which `gcom_self`,
-      `gcom_rel_tube` and `gcom_rel_base` give at `gcom_prem_fill`, untested. At a Glue line,
+    - (n4e7d3b) What the gluing files still read of the model's Kan predicate, at a Glue line:
       `gglue_parts_kan`'s, read by `ict_unglue_com`, `cper_contr_extend`, `wglue_hcom`, `icom_wt`, `cper_icom`
       and `gk_left_l`, untested (decision of 2026-11-06 in [decisions.md](../process/decisions.md)).
     - (n4e7) the induction, and with it the rule `T_com`, by `GluingComRule.v`'s `gsem_com_of_kan`.

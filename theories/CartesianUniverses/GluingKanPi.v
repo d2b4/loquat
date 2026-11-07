@@ -65,7 +65,16 @@ Variables (l : nat) (A1 B1 : ty) (rho : cenv) (delta : stage) (Delta : list ty) 
   (r r' : dim) (a : cof) (t b T B : tm).
 Hypotheses (G : cereg rho) (H : gcom_prem l (TPi A1 B1) rho delta Delta A' r r' a t b T B).
 
-Variables (xi : nat -> nat) (e : comp).
+Local Notation Eg := (cenv_shift dshift rho).
+Local Notation Dg := (dscons (dvar 0) (dcomp dshift delta)).
+
+Variables (L1 L2 : ty) (PA : (nat -> nat) -> stage -> gtype) (EA : (nat -> nat) -> stage -> gterm)
+  (PB : (nat -> nat) -> stage -> comp -> gtype).
+Hypotheses (DA : forall xi s, glu l A1 (cenv_ren xi (cenv_shift s Eg)) (dcomp s Dg) (PA xi s) (EA xi s))
+  (QL : ty_eq [] (dshift_ctx Delta) A' (TPi L1 L2))
+  (Hf : gfam A1 Eg Dg PA EA PB (dshift_ctx Delta) L1 L2).
+
+Variables (xi : nat -> nat) (Delta' : list ty) (e : comp) (b0 : tm).
 
 Local Notation y := (dsubst delta r').
 Local Notation Ex := (cenv_ren xi (cenv_shift dvar rho)).
@@ -77,14 +86,15 @@ Local Notation FL := (ty_dsubst (dup dshift) AS).
 Local Notation Fv := (fill AS r' cbot abort (var 0)).
 Local Notation BF := (ty_subst (scons Fv (fun n => var (S n))) B1).
 
-Hypotheses (He : cper A1 Ex (dcomp dvar (dscons y delta)) e e)
-  (KF : forall s, ckan_at l FL FL (cenv_shift s E0) (cenv_shift s E0) (dcomp s (dup D0))).
+Hypotheses (Hxi : ren_ok xi Delta Delta') (HD : wf_ctx [] Delta')
+  (He : cper A1 Ex (dcomp dvar (dscons y delta)) e e)
+  (Gb : gl l A1 Ex (dcomp dvar (dscons y delta)) Delta' (ty_ren xi (ty_dsubst1 y L1)) b0 e)
+  (Tb : gtie Delta' (ty_ren xi (ty_dsubst1 y L1)) b0 e).
 
 Let self := gp_self l (TPi A1 B1) rho delta Delta A' r r' a t b T B H.
 Let Re := pl_Re A1 rho delta r' xi e He.
 Let Gx := pl_G0 rho G xi.
 Let Ge := pl_Ge A1 rho delta r' G xi e He.
-Let Kf := pl_Kf l A1 rho delta r' G xi e He KF.
 Let HF := pf_inst l A1 B1 rho delta Delta A' r r' a t b T B G H xi e He.
 
 (** At the target the filler is the argument, so the family at the filler is the family
@@ -94,13 +104,13 @@ Proof.
   assert (G1 : cereg (cenv_shift dvar Ee)) by (apply cereg_shift, Ge).
   assert (Gd : cereg (cenv_shift dvar Ex)) by (apply cereg_shift, Gx).
   assert (Ey : dsubst (dcomp dvar D0) r' = dsubst D0 r') by (rewrite dsubst_dcomp, dsubst_id; reflexivity).
-  pose proof (proj2 (fill_coe_kan l A1 B1 A1 B1 rho rho delta G G self r' r' xi dvar e e eq_refl He Kf dvar (dsubst D0 r')) Ey) as F2.
+  pose proof (proj2 (pl_fk l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb dvar (dsubst D0 r')) Ey) as F2.
   cbv zeta in F2.
   apply (proj1 (cper_ty_ren _ _ _ _ _ _ G1)) in F2.
   apply (cper_r_eq _ _ _ _ _ (ceval (var 0) Ee D0)) in F2;
     [| exact Gd | apply creg_eval, Ge | apply comp_eq_shift_dvar, creg_eval, Ge].
   apply (cper_r_ccof _ _ _ _ _ e) in F2; [| exact Gd | exact Re | exact (ccof_var 0 _ D0 Ge)].
-  pose proof (pf_fam_cteq l A1 B1 rho delta Delta A' r r' a t b T B G H xi e He KF dvar _ e (cper_sym _ _ _ _ _ Gd F2)) as C.
+  pose proof (pf_fam_cteq l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb dvar _ e (cper_sym _ _ _ _ _ Gd F2)) as C.
   rewrite (pl_dim delta) in C.
   assert (Gw : cereg (ccons e (cenv_shift dvar Ex))) by (apply cereg_ccons; [exact Re | exact Gd]).
   apply (cteq_sym _ _ _ _ _ _ _ Gw G1) in C.
@@ -123,7 +133,6 @@ Definition gpi_parts_kan (l : nat) (A1 B1 : ty) (rho : cenv) (delta : stage) : P
   let FL := ty_dsubst (dup dshift) AS in
   let E0 := cenv_shift dshift Ee in
   let BF := ty_subst (scons (fill AS r' cbot abort (var 0)) (fun n => var (S n))) B1 in
-  (forall s, ckan_at l FL FL (cenv_shift s E0) (cenv_shift s E0) (dcomp s (dup D0))) /\
   (forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0))) /\
   gkan l BF Ee D0.
 
@@ -140,7 +149,7 @@ Proof.
   split; [exact (conj (creg_eval _ _ _ G) (conj (has_ty_kan _ _ _ _ _ _ _ _ Kan) Ty)) |].
   exists T1, T2; split; [exact Q | split; [exact Hf' |]].
   intros xi Delta1 Hxi HD b0 e He Go Te.
-  pose proof (HK r' xi e He) as K; cbv zeta in K; destruct K as (KF & GF & GB).
+  pose proof (HK r' xi e He) as K; cbv zeta in K; destruct K as (GF & GB).
   pose proof (pl_G0 rho G xi) as Gx.
   pose proof (pl_Ge A1 rho delta r' G xi e He) as Ge.
   assert (H0 : ren_ok xi (dctx dvar Delta) Delta1) by (rewrite dctx_id; exact Hxi).
@@ -157,20 +166,20 @@ Proof.
   pose proof (gl_conv _ _ _ _ _ _ _ _ _ _ Gx Gl EY (Typing.E_refl _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ Gl))) as Gb.
   pose proof (gtie_ty _ _ _ _ _ EY Te) as Tb.
   pose proof (gpi_fam_prem l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf xi Delta1 e b0
-    Hxi HD He Gb Tb KF GF) as Prem.
+    Hxi HD He Gb Tb GF) as Prem.
   pose proof (GB _ _ _ _ _ _ _ _ _ Prem) as Gc.
   pose proof (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ Ge Prem) as Pc.
   rewrite !(pl_dim delta), pf_cof in Gc.
   (* The composition applied, at the family at the argument. *)
-  pose proof (pi_to_fam l A1 B1 A1 B1 r' r' rho rho delta G G eq_refl (gp_self _ _ _ _ _ _ _ _ _ _ _ _ _ H) xi dvar e e He
-    (pl_Kf l A1 rho delta r' G xi e He KF) (pf_inst l A1 B1 rho delta Delta A' r r' a t b T B G H xi e He) _ _ Pc) as Pb.
+  pose proof (pi_to_fam l A1 B1 A1 B1 r' r' rho rho delta G G (gp_self _ _ _ _ _ _ _ _ _ _ _ _ _ H) xi dvar e e He
+    (pl_fk l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta1 e b0 Hxi HD He Gb Tb) (pf_inst l A1 B1 rho delta Delta A' r r' a t b T B G H xi e He) _ _ Pc) as Pb.
   pose proof (cper_r_app_com_pi _ _ _ _ A1 B1 r r' a T B rho delta xi dvar e Ge G (pl_Re A1 rho delta r' xi e He) Pb) as Pa.
   assert (Rc : creg (ceval (com (TPi A1 B1) r r' a T B) rho delta)) by apply creg_eval, G.
   apply (cper_r_eq _ _ _ _ _ (capp (cren xi (ceval (com (TPi A1 B1) r r' a T B) rho delta)) e)) in Pa;
     [| exact Ge | exact (creg_app _ _ (creg_ren _ _ Rc) (pl_Re A1 rho delta r' xi e He))
      | exact (comp_eq_app _ _ _ _ (comp_eq_ren _ _ _ (comp_eq_shift_dvar _ Rc)) (comp_eq_refl _))].
   pose proof (gl_one_model _ _ _ _ _ _ _ _ _ _ _ _ Ge Ge
-    (gpi_fam_target l A1 B1 rho delta Delta A' r r' a t b T B G H xi e He KF) Pa Gc) as Gn.
+    (gpi_fam_target l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta1 e b0 Hxi HD He Gb Tb) Pa Gc) as Gn.
   pose proof (gl_one_along _ _ _ _ _ _ _ _ _ _ _ _ Ge (cper_refl_r _ _ _ _ _ Ge Pa) (DB' xi dvar e He) Gn) as He3.
   (* The type and the term at the clause's. *)
   pose proof (tyof_unique _ _ _ _ _ _ _ _ Ge (ceenv_refl _) (seq_refl _) (glu_tm_tyof _ _ _ _ _ _ _ (DB' xi dvar e He) Ge _ _ _ _ He3)

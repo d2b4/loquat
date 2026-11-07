@@ -58,8 +58,7 @@ Local Notation Fv := (fill AS r' cbot abort (var 0)).
 Local Notation Fl := (fill (ty_ren xi L1) y cbot abort b0).
 Local Notation BF := (ty_subst (scons Fv (fun n => var (S n))) B1).
 
-Hypotheses (KF : forall s, ckan_at l FL FL (cenv_shift s E0) (cenv_shift s E0) (dcomp s (dup D0)))
-  (GF : forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0))).
+Hypothesis (GF : forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0))).
 
 Local Notation Es s := (cenv_shift s Ee).
 Local Notation Dp s x := (dscons x (dcomp s D0)).
@@ -72,17 +71,17 @@ Local Notation Fx s x := (ceval Fv (Es s) (Dp s x)).
 Let self := gp_self l (TPi A1 B1) rho delta Delta A' r r' a t b T B H.
 Let GE s := pl_GE A1 rho delta r' G xi e He s.
 Let GX s := pl_GX rho G xi s.
-Let Kf := pl_Kf l A1 rho delta r' G xi e He KF.
+Let Fk := pl_fk l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb.
 Let Fam := pl_fam l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf xi Delta' e b0
-  Hxi HD He Gb Tb KF GF.
+  Hxi HD He Gb Tb GF.
 Let Ft := pl_fill_tie_at l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0
   Hxi HD He Gb Tb.
 Let Cg := pl_coe_tie l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0
   Hxi HD He Gb Tb.
-Let Fp := pf_fill_per l A1 B1 rho delta Delta A' r r' a t b T B G H xi e He KF.
-Let Gg := pf_gl l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf xi Delta' e b0 Hxi HD He Gb Tb KF GF.
-Let Tg := pf_tie l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb KF GF.
-Let Mo := pf_model l A1 B1 rho delta Delta A' r r' a t b T B G H xi e He KF.
+Let Fp := pf_fill_per l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb.
+Let Gg := pf_gl l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf xi Delta' e b0 Hxi HD He Gb Tb GF.
+Let Tg := pf_tie l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb GF.
+Let Mo := pf_model l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb.
 Let HF := pf_inst l A1 B1 rho delta Delta A' r r' a t b T B G H xi e He.
 Let Ge0 := pl_Ge A1 rho delta r' G xi e He.
 Let Tail tau z := pl_tail rho G xi tau z.
@@ -116,7 +115,7 @@ Proof.
   refine (Gg s x _ _ _ _ RF (gp_tube_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G H s x (pf_sat s Ha)) (Fp s x) (Ft s x) _).
   refine (pf_app_cper _ _ _ T Fv (Es s) (Dp s x) _ _ _ (GE s) (GE s) (creg_ren _ _ RF) RX (pf_kripke T s x) (comp_eq_refl _) _).
   destruct (gp_model _ _ _ _ _ _ _ _ _ _ _ _ _ H) as (_ & _ & _ & HL & _ & Ht & _).
-  exact (pi_tube l A1 B1 A1 B1 r' r' a T T rho rho delta G G eq_refl self Ht xi dvar e e He Kf HF s x Ha).
+  exact (pi_tube l A1 B1 A1 B1 r' r' a T T rho rho delta G G self Ht xi dvar e e He Fk HF s x Ha).
 Qed.
 
 Lemma pf_tube_tie s x : Semantics.sat (dcomp s D0) a ->
@@ -140,7 +139,7 @@ Proof. intros [| i]; [reflexivity | exact (seq_sym _ _ (dcomp_id_l D0) i)]. Qed.
 
 Lemma pf_coe_per : cper A1 (cenv_shift dvar Ex) (Dp dvar q) (ceval C Ee D0) (Fx dvar q).
 Proof.
-  pose proof (pi_fill_coe l A1 B1 A1 B1 r r' r' rho rho delta G G eq_refl self xi dvar e e He Kf dvar) as L; cbv zeta in L.
+  pose proof (pi_fill_coe A1 A1 r r' r' rho rho delta G xi dvar e e He Fk dvar) as L; cbv zeta in L.
   assert (Eq : dsubst (dcomp dvar D0) r = q) by (rewrite dsubst_dcomp, dsubst_id; exact (pl_dim delta r)).
   rewrite Eq in L.
   apply (cper_r_eq _ _ _ _ _ (ceval C Ee D0) (GE dvar) Rc (comp_eq_eval _ _ _ _ _ (ceenv_shift_dvar _ Ge) (dcomp_id_l _))) in L.
@@ -159,7 +158,7 @@ Qed.
 Lemma pf_base_per : cper BF (Es dvar) (Dp dvar q) (capp (cren xi (ceval B rho delta)) (ceval C Ee D0)) (ceval Bm Ee D0).
 Proof.
   destruct (gp_model _ _ _ _ _ _ _ _ _ _ _ _ _ H) as (_ & _ & _ & _ & Hb & _ & _).
-  pose proof (pi_base l A1 B1 A1 B1 r r r' r' B B rho rho delta G G eq_refl eq_refl self Hb xi dvar e e He Kf HF) as P.
+  pose proof (pi_base l A1 B1 A1 B1 r r r' r' B B rho rho delta G G eq_refl self Hb xi dvar e e He Fk HF) as P.
   rewrite (pl_dim delta r) in P.
   apply (pf_app_cper _ _ _ B C Ee D0 (cren xi (ceval B rho delta)) (ceval C Ee D0) _ Ge Ge (creg_ren _ _ (creg_eval _ _ _ G)) Rc
     (comp_eq_sym _ _ (comp_eq_eval_ren B xi rho delta G)) (comp_eq_refl _)) in P.

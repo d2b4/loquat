@@ -175,12 +175,14 @@ Section Arg.
 Variables (xi : nat -> nat) (sigma : stage) (e e' : comp).
 Hypothesis He : cper A (Ex xi sigma) (dcomp sigma (dscons y delta)) e e'.
 
+Let FKb s y := fill_coe_kan l A B A' B' rho rho' delta G G' HL r' r1' xi sigma e e' Er' He (Kf xi sigma _ e e' He) s y.
+
 Let PBK := pi_body_kan l A B A' B' r r1 r' r1' a a' t t' b b' rho rho' delta G G' Er Er' Ea HL Hb Ht Htb
-  xi sigma e e' He (Kf xi sigma _ e e' He) (HF xi sigma _ e e' He) (HF' xi sigma _ e e' He)
+  xi sigma e e' He FKb (HF xi sigma _ e e' He) (HF' xi sigma _ e e' He)
   (K2 xi sigma _ e e' He).
 
-Let P2F X Y := pi_to_fam l A B A' B' r' r1' rho rho' delta G G' Er' HL xi sigma e e' He
-  (Kf xi sigma _ e e' He) (HF xi sigma _ e e' He) X Y.
+Let P2F X Y := pi_to_fam l A B A' B' r' r1' rho rho' delta G G' HL xi sigma e e' He
+  FKb (HF xi sigma _ e e' He) X Y.
 
 Lemma pi_arg_com :
   cper B (ccons e (Ex xi sigma)) (dcomp sigma (dscons y delta))
@@ -192,7 +194,7 @@ Proof.
   apply cper_l_app_com_pi; [exact Ge | exact G | exact Re |].
   apply cper_r_app_com_pi; [exact Ge | exact G' | exact Re' |].
   exact (pi_body l A B A' B' r r1 r' r1' a a' t t' b b' rho rho' delta G G' Er Er' Ea HL Hb Ht Htb
-    xi sigma e e' He (Kf xi sigma _ e e' He) (HF xi sigma _ e e' He) (HF' xi sigma _ e e' He)
+    xi sigma e e' He FKb (HF xi sigma _ e e' He) (HF' xi sigma _ e e' He)
     (K2 xi sigma _ e e' He)).
 Qed.
 
@@ -261,8 +263,8 @@ Proof.
   (* the other side's coercion along the trivial direction is its argument *)
   assert (Eq1 : dsubst (dcomp dvar D0) r1 = y0)
     by (unfold y0, D0; rewrite !dsubst_dcomp, dsubst_id, <- Er, Hr; reflexivity).
-  pose proof (pi_fill_coe_r l A B A' B' r1 r' r1' rho rho' delta G G' Er' HL xi sigma e e' He
-    (Kf xi sigma _ e e' He) dvar) as L; cbv zeta in L; fold D0 in L; rewrite Eq1 in L.
+  pose proof (pi_fill_coe_r l A B A' B' r1 r' r1' rho rho' delta G G' HL xi sigma e e' He
+    FKb dvar) as L; cbv zeta in L; fold D0 in L; rewrite Eq1 in L.
   pose proof (pi_line_dom_ren l A B A' B' r' rho rho' delta G G' HL xi sigma e e' He dvar y0) as LD.
   assert (G1 : cereg (cenv_shift dvar (ccons e (Ex xi sigma)))) by reg.
   assert (G1' : cereg (cenv_shift dvar (ccons e' (Ex' xi sigma)))) by reg.

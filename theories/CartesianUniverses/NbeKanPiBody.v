@@ -85,12 +85,16 @@ Local Notation BF' := (ty_subst (scons F' (fun n => var (S n))) B').
 
 Hypothesis He : cper A Ex (dcomp sigma (dscons (dsubst delta r') delta)) e e'.
 
-(** The predicate at the domain weakened past the argument and the
-    filler's dimension, and the family's instance at a term related to
-    itself at the domain, on each side. *)
+(** The filler of the coercion at each point, as NbeKanPiLaws.v's
+    [fill_coe_kan] concludes from the predicate at the domain weakened
+    past the argument and the filler's dimension, and the family's
+    instance at a term related to itself at the domain, on each side. *)
 Hypotheses
-  (Kf : forall s y, ckan_at l (ty_dsubst (dup dshift) (ty_ren S A)) (ty_dsubst (dup dshift) (ty_ren S A'))
-     (Es s) (Es' s) (dscons y (dcomp s D0)))
+  (FK : forall s y,
+     let E := Es s in let D := dscons y (dcomp s D0) in
+     cper (ty_ren S A) E D (ceval F E D) (ceval F' (Es' s) D) /\
+     (dsubst (dcomp s D0) r' = y ->
+      cper (ty_ren S A) E D (ceval F E D) (comp_shift s (ceval (var 0) (ccons e' Ex') D0))))
   (HF : forall u s x,
      let E := Es s in let D := dscons x (dcomp s D0) in
      cper (ty_ren S A) E D (ceval u E D) (ceval u E D) ->
@@ -108,8 +112,6 @@ Proof. exact (proj2 (cper_reg _ _ _ _ _ He)). Qed.
 
 Lemma reg_sx s : cereg (cenv_shift s Ex).
 Proof. reg. Qed.
-
-Let FK s y := fill_coe_kan l A B A' B' rho rho' delta G G' HL r' r1' xi sigma e e' Er' He Kf s y.
 
 (** ** The filler and the line of the body *)
 

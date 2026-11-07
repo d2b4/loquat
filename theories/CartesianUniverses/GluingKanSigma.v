@@ -64,13 +64,8 @@ Variables (l : nat) (A1 B1 : ty) (rho : cenv) (delta : stage) (r r' : dim) (a : 
 Hypotheses (G : cereg rho)
   (HL : forall s x, cteq l (TSigma A1 B1) (cenv_shift s rho) (dscons x (dcomp s delta))
      (TSigma A1 B1) (cenv_shift s rho) (dscons x (dcomp s delta)))
-  (Mb : cper (TSigma A1 B1) rho (dscons (dsubst delta r) delta) (ceval B rho delta) (ceval B rho delta))
-  (Mt : forall s x, Semantics.sat (dcomp s delta) a -> cper (TSigma A1 B1) (cenv_shift s rho) (dscons x (dcomp s delta))
-     (ctube T rho delta s x) (ctube T rho delta s x))
-  (Mtb : forall s, Semantics.sat (dcomp s delta) a -> cper (TSigma A1 B1) (cenv_shift s rho)
-     (dscons (dsubst (dcomp s delta) r) (dcomp s delta))
-     (ctube T rho delta s (dsubst (dcomp s delta) r)) (comp_shift s (ceval B rho delta)))
-  (K1 : ckan_at l A1 A1 rho rho delta).
+  (S1 : cper A1 rho (dscons (dsubst delta r') delta) (ceval (com A1 r r' a (fst T) (fst B)) rho delta)
+     (ceval (com A1 r r' a (fst T) (fst B)) rho delta)).
 
 Local Notation D' := (dscons (dsubst delta r') delta).
 Local Notation F := (fill A1 r a (fst T) (fst B)).
@@ -104,7 +99,7 @@ Proof.
   assert (Gx : cereg (Ex xi)) by (apply cereg_ren, cereg_shift, G).
   pose proof (proj1 (cteq_sigma_fam _ _ _ _ _ xi dvar c c G self)) as SA.
   pose proof (cper_kripke _ _ _ _ xi dvar _ _ _ _ _ G Gx SA
-    (sigma_fill_target_id l A1 B1 A1 B1 r r r' r' a a T T B B rho rho delta G G eq_refl eq_refl (fun _ => iff_refl _) HL Mb Mt Mtb K1)) as P.
+    (sigma_fill_target_of A1 r r' a T B rho delta G S1)) as P.
   apply (cper_l_eq _ _ _ _ _ _ Gx (creg_eval _ _ _ Gx) (comp_eq_eval_kripke _ _ _ _ _ G)) in P.
   refine (cper_r_ccof _ _ _ _ _ _ Gx (creg_ren _ _ (creg_fst _ gk_creg)) _ P).
   apply ccof_ren, (ccof_trans _ _ _ (ccof_comp_eq _ _ (comp_eq_shift_dvar _ (creg_eval _ _ _ G)))), ccof_sym, gk_cof_fst.
@@ -137,8 +132,7 @@ End Target.
 Definition gsig_parts_kan (l : nat) (A1 B1 : ty) (rho : cenv) (delta : stage) : Prop :=
   let FL := ty_dsubst (dup dshift) A1 in
   let Eg := cenv_shift dshift rho in
-  ckan_at l A1 A1 rho rho delta /\ gkan l A1 rho delta /\
-  (forall s, ckan_at l FL FL (cenv_shift s Eg) (cenv_shift s Eg) (dcomp s (dup delta))) /\
+  gkan l A1 rho delta /\
   (forall s, gkan l FL (cenv_shift s Eg) (dcomp s (dup delta))) /\
   forall u, (forall s x, let E := cenv_shift s rho in let D := dscons x (dcomp s delta) in
       cper A1 E D (ceval u E D) (ceval u E D)) ->
@@ -147,7 +141,7 @@ Definition gsig_parts_kan (l : nat) (A1 B1 : ty) (rho : cenv) (delta : stage) : 
 Theorem gkan_sigma l A1 B1 rho delta : cereg rho -> gsig_parts_kan l A1 B1 rho delta -> gkan l (TSigma A1 B1) rho delta.
 Proof.
   intros Gr HK Delta A' r r' a t b T B H.
-  cbv zeta in HK; destruct HK as (K1 & GK1 & KF & GF & KB).
+  cbv zeta in HK; destruct HK as (GK1 & GF & KB).
   destruct (gsig_line_parts l A1 B1 rho delta Delta A' r r' a t b T B H) as (L1 & L2 & PA & EA & PB & EB & DA & DB & QL & Hf).
   destruct (gty_one_end _ _ _ _ _ _ (dsubst delta r') Gr (gp_line _ _ _ _ _ _ _ _ _ _ _ _ _ H dvar _)) as (P & E & D & Hp).
   destruct (glu_sigma_inv _ _ _ _ _ _ _ _ D) as (PA' & EA' & PB' & EB' & DA' & DB' & SP & SE).
@@ -159,14 +153,15 @@ Proof.
   pose proof (has_ty_kan _ _ _ _ _ _ _ _ Kan) as Hu.
   pose proof (has_ty_wf_ctx _ _ _ _ Hu) as HW.
   destruct (gsig_com_eq _ _ _ _ _ _ _ _ _ Kan QL) as (Ef & Es).
-  destruct (gp_model _ _ _ _ _ _ _ _ _ _ _ _ _ H) as (_ & _ & _ & HL & Mb & Mt & Mtb).
+  destruct (gp_model _ _ _ _ _ _ _ _ _ _ _ _ _ H) as (_ & _ & _ & HL & _).
   pose proof (gk_cof_fst A1 B1 rho delta r r' a T B Gr) as Cf.
   pose proof (gk_cof_snd A1 B1 rho delta r r' a T B Gr) as Cs.
   pose proof (gk_creg A1 B1 rho delta r r' a T B Gr) as Rc.
   (* The compositions of the components. *)
-  pose proof (GK1 _ _ _ _ _ _ _ _ _ (gsig_fst_prem l A1 B1 rho delta Delta A' r r' a t b T B Gr H L1 L2 PA EA PB DA QL Hf)) as G1.
-  pose proof (KB (fill A1 r a (fst T) (fst B)) (fun s x => proj1 (ss_fk l A1 B1 rho delta Delta A' r r' a t b T B Gr H KF s x))) as Gb.
-  pose proof (Gb _ _ _ _ _ _ _ _ _ (gsig_snd_prem l A1 B1 rho delta Delta A' r r' a t b T B Gr H L1 L2 PA EA PB EB DA DB QL Hf KF GF)) as G2.
+  pose proof (gsig_fst_prem l A1 B1 rho delta Delta A' r r' a t b T B Gr H L1 L2 PA EA PB DA QL Hf) as Pr1.
+  pose proof (GK1 _ _ _ _ _ _ _ _ _ Pr1) as G1.
+  pose proof (KB (fill A1 r a (fst T) (fst B)) (fun s x => proj1 (ss_fk l A1 B1 rho delta Delta A' r r' a t b T B Gr H L1 L2 PA EA PB DA QL Hf s x))) as Gb.
+  pose proof (Gb _ _ _ _ _ _ _ _ _ (gsig_snd_prem l A1 B1 rho delta Delta A' r r' a t b T B Gr H L1 L2 PA EA PB EB DA DB QL Hf GF)) as G2.
   split; [exact (conj Rc (conj Hu Ty)) |].
   exists T1, T2; split; [exact Q | split; [exact Hf' |]].
   split; [intros xi; exact (proj1 (cper_sigma_ren _ _ _ _ _ xi Gr Pc)) |].
@@ -203,7 +198,7 @@ Proof.
     assert (Px : cper A1 (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar (dscons (dsubst delta r') delta)) x (cren xi (cfst (ceval (com (TSigma A1 B1) r r' a T B) rho delta))))
       by exact (cper_r_eq _ _ _ _ _ _ Gx (proj2 (cper_reg _ _ _ _ _ (proj1 (cper_sigma_ren _ _ _ _ _ xi Gr Pc)))) Ex Hx).
     pose proof (gl_one_model _ _ _ _ _ _ _ _ _ _ _ _ Gx Gc
-      (gk_fam l A1 B1 rho delta r r' a T B Gr HL Mb Mt Mtb K1 xi x Px) Pr G4) as G5.
+      (gk_fam l A1 B1 rho delta r r' a T B Gr HL (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Pr1) xi x Px) Pr G4) as G5.
     pose proof (gl_one_along _ _ _ _ _ _ _ _ _ _ _ _ Gc Ps (DB' xi dvar x Hx) G5) as He3.
     pose proof (tyof_unique _ _ _ _ _ _ _ _ Gc (ceenv_refl _) (seq_refl _)
       (glu_tm_tyof _ _ _ _ _ _ _ (DB' xi dvar x Hx) Gc _ _ _ _ He3) (glu_tyof _ _ _ _ _ _ _ (DB' xi dvar x Hx) Gc _ _ (PF _ x Hx Go Te))) as EZ.
