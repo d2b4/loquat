@@ -42,7 +42,18 @@ fragment, which has no Kan composition and no Glue types.
     premises hold in the model (`NbeS1indComPrem.v`), so that, given the
     `s1ind`s of its tube and base glued and tied, the composition is glued
     by `gkan_all` (`GluingS1indCom.v`). Split:
-    - (n4d7b3d) the induction on `gs1` and the rule `T_s1ind`;
+    - (n4d7b3d) the induction on `gs1` and the rule `T_s1ind`. Its motive
+      reads the rule at the context extended by the scrutinee
+      (`GluingS1indIh.v`'s `s1ind_ih`, with its case at a normal form).
+      Split:
+      - (n4d7b3d2) the motive at a tube point and at the base gives
+        `GluingS1indCom.v`'s premises: the `s1ind`s of the tube and the base
+        glued and tied at their types under `s1ind_comt`'s environment,
+        moved along the model from the motive at the extended substitution;
+      - (n4d7b3d3) the motive at a stuck composition, from `gl_s1ind_comt`,
+        `rcof_s1ind_hcom` and `E_s1ind_com`, and so the induction on `gs1`;
+      - (n4d7b3d4) the rule `T_s1ind` in the gluing family, from the
+        induction at the scrutinee's glued computation.
   - (n4f) the fundamental lemma and soundness, after C3's
     `GluingFundamental.v` and C4-SNe's `CompFundamental.v` and
     `Soundness.v`, and normal trees, after C2's `NormalTrees.v`. Its
