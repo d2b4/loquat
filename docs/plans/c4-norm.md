@@ -61,20 +61,16 @@ fragment, which has no Kan composition and no Glue types.
       read (`gkan_mot_code_nat`), and at a neutral decoding with no hypothesis (`gkan_mot_ne`);
       `GluingKanMotiveValid.v` gives the motive over valid lines at all the leaves with no
       hypothesis. Left:
-      - (n4e7e6) the induction on the line's derivation, and the rule `T_com`. Split, each part
-        may split further:
-        - (n4e7e6b) the motive over valid lines, by the decision of 2026-11-07 in
-          [decisions.md](../process/decisions.md): `GluingKanMotiveValid.v`'s `gkan_motv` asks
-          `gkan` at lines equal to themselves at every renaming and stage (`kvalid`), and holds at
-          the leaves with no naturality hypothesis. `GluingKanMotiveValidPi.v` restates
-          `gkan_mot_pi_parts` over `gkan_motv` (`gkan_motv_pi_parts`), the parts' lines valid by
-          the Π clauses, Kripke in renamings, with no hypothesis on the line's own validity.
-          `GluingKanMotiveValidSigma.v` restates `gkan_mot_sigma_parts` and
-          `gkan_mot_path_parts` (`gkan_motv_sigma_parts`, `gkan_motv_path_parts`), the parts'
-          lines valid from the line's validity. Left:
-          - (n4e7e6b4) `gkan_mot_glue_parts` (`GluingKanMotiveGlue.v`) restated over
-            `gkan_motv`, the parts' lines valid from the line's validity;
-        - (n4e7e6c) the induction on the line's derivation, and the rule `T_com`;
+      - (n4e7e6) the induction on the line's derivation, and the rule `T_com`, over valid lines,
+        by the decision of 2026-11-07 in [decisions.md](../process/decisions.md):
+        `GluingKanMotiveValid.v`'s `gkan_motv` asks `gkan` at lines equal to themselves at every
+        renaming and stage (`kvalid`), and holds at the leaves with no naturality hypothesis.
+        `gkan_motv_pi_parts` (`GluingKanMotiveValidPi.v`), `gkan_motv_sigma_parts` and
+        `gkan_motv_path_parts` (`GluingKanMotiveValidSigma.v`) and `gkan_motv_glue_parts`
+        (`GluingKanMotiveValidGlue.v`) give the parts' predicates from the motive over valid
+        lines, the parts' lines valid from the line's validity, or at Π by the Π clauses with no
+        hypothesis on it. Left: the induction on the line's derivation, with validity carried
+        to the parts, and the rule `T_com`.
   - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
     `GluingS1ind*.v`, which reads composition at every line;
   - (n4f) the fundamental lemma and soundness, after C3's

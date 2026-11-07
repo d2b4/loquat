@@ -21,12 +21,12 @@ From Loquat.CartesianUniverses Require Import NbeKanGlueClauses.
 Import List.ListNotations.
 
 (** Equal stages written as substitutions of dimensions, pointwise. *)
-Local Ltac dims_eq := cbn; rewrite ?dsubst_comp; first [reflexivity | apply dsubst_ext; intros ?; dims_eq].
-Local Ltac seq_dims := let n := fresh "n" in intros n; destruct n as [| n]; unfold dcomp, dup, dshift, dscons; dims_eq.
+Ltac dims_eq := cbn; rewrite ?dsubst_comp; first [reflexivity | apply dsubst_ext; intros ?; dims_eq].
+Ltac seq_dims := let n := fresh "n" in intros n; destruct n as [| n]; unfold dcomp, dup, dshift, dscons; dims_eq.
 
 (** Environments shifted by stages with equal composites, the environment [G] regular. *)
-Local Ltac shift_norm G := repeat (eapply comp_eq_trans; [apply comp_eq_shift_comp; repeat apply creg_shift; apply G |]).
-Local Ltac ceenv_shifts G := let k := fresh "k" in intros k; unfold cenv_shift; shift_norm G; apply comp_eq_sym;
+Ltac shift_norm G := repeat (eapply comp_eq_trans; [apply comp_eq_shift_comp; repeat apply creg_shift; apply G |]).
+Ltac ceenv_shifts G := let k := fresh "k" in intros k; unfold cenv_shift; shift_norm G; apply comp_eq_sym;
   shift_norm G; apply comp_eq_sym, comp_eq_shift_seq; [apply G |]; seq_dims.
 
 (** * A line at a stage *)
