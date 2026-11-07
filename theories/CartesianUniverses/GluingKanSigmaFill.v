@@ -70,11 +70,8 @@ Proof.
   exact (proj2 (cteq_sigma_parts _ _ _ _ _ _ _ _ _ (GS _) (GS _) (self s x)) _ _ Hu).
 Qed.
 
-Lemma ss_fk s y : let D := Dp s y in
-  cper A1 (Es s) D (ceval F (Es s) D) (ceval F (Es s) D) /\
-  (Semantics.sat (dcomp s delta) a -> cper A1 (Es s) D (ceval F (Es s) D) (ctube (fst T) rho delta s y)) /\
-  (dsubst (dcomp s delta) r = y -> cper A1 (Es s) D (ceval F (Es s) D) (comp_shift s (ceval (fst B) rho delta))).
-Proof. exact (gfill_rel _ _ _ _ _ _ _ _ _ _ _ _ _ G P1 s y). Qed.
+Lemma ss_fk : fill_rel A1 A1 r r a a (fst T) (fst T) (fst B) (fst B) rho rho delta.
+Proof. exact (gfill_rel _ _ _ _ _ _ _ _ _ _ _ _ _ G P1). Qed.
 
 Theorem ss_model : ckan_prem l BF BF rho rho delta r r r' r' a a (snd T) (snd T) (snd B) (snd B).
 Proof.

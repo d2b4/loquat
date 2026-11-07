@@ -121,12 +121,9 @@ Qed.
     follows from the composition's premises at that line ([gcom_prem_fill]). *)
 Theorem gfill_rel l A rho delta Delta A' r r' a t b T B : cereg rho ->
   gcom_prem l A rho delta Delta A' r r' a t b T B ->
-  forall s y, let E := cenv_shift s rho in let D := dscons y (dcomp s delta) in
-  cper A E D (ceval (fill A r a T B) E D) (ceval (fill A r a T B) E D) /\
-  (Semantics.sat (dcomp s delta) a -> cper A E D (ceval (fill A r a T B) E D) (ctube T rho delta s y)) /\
-  (dsubst (dcomp s delta) r = y -> cper A E D (ceval (fill A r a T B) E D) (comp_shift s (ceval B rho delta))).
+  fill_rel A A r r a a T T B B rho rho delta.
 Proof.
-  intros G H s y E D.
+  intros G H s y D; set (E := cenv_shift s rho).
   assert (GE : cereg E) by (apply cereg_shift, G).
   assert (G0 : cereg (cenv_shift dshift rho)) by (apply cereg_shift, G).
   assert (Gz : cereg (cenv_shift (dscons y s) (cenv_shift dshift rho))) by (apply cereg_shift, G0).

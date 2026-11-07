@@ -32,6 +32,21 @@ From Loquat.CartesianUniverses Require Import NbeCperStat NbeSimClo NbeSubstWk N
   SubstLaws ContextLaws.
 Import ListNotations.
 
+(** * The filler's relations *)
+
+(** What readers ask of a filler at a stage: at each later point it is related to the other, to the
+    other tube where the cofibration holds, and to the other base at the source. *)
+Definition fill_rel (A A' : ty) (r r1 : dim) (a a' : cof) (t t' b b' : tm) (E E' : cenv) (D0 : stage) : Prop :=
+  forall sigma y, let D := dscons y (dcomp sigma D0) in
+  cper A (cenv_shift sigma E) D (ceval (fill A r a t b) (cenv_shift sigma E) D)
+    (ceval (fill A' r1 a' t' b') (cenv_shift sigma E') D) /\
+  (Semantics.sat (dcomp sigma D0) a ->
+   cper A (cenv_shift sigma E) D (ceval (fill A r a t b) (cenv_shift sigma E) D)
+     (ctube t' E' D0 sigma y)) /\
+  (dsubst (dcomp sigma D0) r = y ->
+   cper A (cenv_shift sigma E) D (ceval (fill A r a t b) (cenv_shift sigma E) D)
+     (comp_shift sigma (ceval b' E' D0))).
+
 (** * Moving between a stage and its weakening *)
 
 (** C3's laws of [cper] and [cteq] in the shapes C3's proofs use, from
@@ -211,18 +226,9 @@ Qed.
 
 (** The filler at the point [y]: related to the other side's, to the
     tube where the cofibration holds, and to the base at [y = r]. *)
-Lemma fill_kan sigma y :
-  let D := dscons y (dcomp sigma delta) in
-  cper A (cenv_shift sigma rho) D (ceval (fill A r a t b) (cenv_shift sigma rho) D)
-    (ceval (fill A' r1 a' t' b') (cenv_shift sigma rho') D) /\
-  (Semantics.sat (dcomp sigma delta) a ->
-   cper A (cenv_shift sigma rho) D (ceval (fill A r a t b) (cenv_shift sigma rho) D)
-     (ctube t' rho' delta sigma y)) /\
-  (dsubst (dcomp sigma delta) r = y ->
-   cper A (cenv_shift sigma rho) D (ceval (fill A r a t b) (cenv_shift sigma rho) D)
-     (comp_shift sigma (ceval b' rho' delta))).
+Lemma fill_kan : fill_rel A A' r r1 a a' t t' b b' rho rho' delta.
 Proof.
-  intros D.
+  intros sigma y D.
   assert (G1 : cereg (cenv_shift sigma rho)) by cregs.
   assert (G1' : cereg (cenv_shift sigma rho')) by cregs.
   assert (QD : seq (dcomp (dscons y D) (dup dshift)) D) by (intros [| n]; reflexivity).

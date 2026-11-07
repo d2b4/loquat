@@ -768,12 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `CartesianUniverses/NbeKanIcomAlign.v`'s `fill_rel` (section 7) restates three other statements of the filler's three
-  relations: the conclusion of `NbeKanFill.v`'s `fill_kan`, the hypothesis `FK` of `NbeKanSigma.v`, and the conclusion of
-  `GluingKanTieValid.v`'s `gfill_rel` on one side. 26dd5a64 added it. One definition gains the readers one statement to
-  compare, and `FK` then says what it holds at; `GluingComGlueAt.v`'s `FK` builds on it. Fix: move `fill_rel` to
-  `NbeKanFill.v`, state `fill_kan` and `NbeKanSigma.v`'s `FK` by it, and `gfill_rel` at `fill_rel A A r r a a T T B B`.
-  `NbeKanPiBody.v`'s `FK` has two relations and stays. Not compiled on copies.
 - Section names with no reader in `CartesianUniverses/` (section 7): the `Let`s `GluingCoeFun.v`'s `HD`,
   `GluingComGlueAt.v`'s `GD`, `GluingKanPi.v`'s `self` and `HF`, and `NbeKanIcomKan.v`'s `F` and `F'`; the hypothesis
   `GluingKanPiLine.v`'s `DB` in its section; and the notations `GluingKanPath.v`'s and `GluingKanPiModel.v`'s `q`,

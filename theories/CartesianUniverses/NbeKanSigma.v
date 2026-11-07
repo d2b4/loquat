@@ -124,13 +124,7 @@ Qed.
 
 (** The filler of the first components at each point, as NbeKanFill.v's
     [fill_kan] concludes from the predicate at the filler's line. *)
-Hypothesis FK : forall sigma y,
-  let D := dscons y (dcomp sigma delta) in
-  cper A (cenv_shift sigma rho) D (ceval F (cenv_shift sigma rho) D) (ceval F' (cenv_shift sigma rho') D) /\
-  (Semantics.sat (dcomp sigma delta) a ->
-   cper A (cenv_shift sigma rho) D (ceval F (cenv_shift sigma rho) D) (ctube (fst t') rho' delta sigma y)) /\
-  (dsubst (dcomp sigma delta) r = y ->
-   cper A (cenv_shift sigma rho) D (ceval F (cenv_shift sigma rho) D) (comp_shift sigma (ceval (fst b') rho' delta))).
+Hypothesis FK : fill_rel A A' r r1 a a' (fst t) (fst t') (fst b) (fst b') rho rho' delta.
 
 (** ** The line of the second components *)
 

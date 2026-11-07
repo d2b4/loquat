@@ -25,19 +25,6 @@ From Loquat.CartesianUniverses Require Export NbeKanIcomPrem.
 From Loquat.CartesianUniverses Require Import NbeUnglueCross NbeKanFill.
 Import ListNotations.
 
-(** * The filler's relations *)
-
-(** What the aligned composition reads of the filler of [T] at a stage: at each later point it is
-    related to the other, to the other tube where [β] holds, and to the other base at [r]. *)
-Definition fill_rel (T T' : ty) (r r1 : dim) (c c' : cof) (t t' b b' : tm) (E E' : cenv) (D : stage) : Prop :=
-  forall sigma y, let E1 := cenv_shift sigma E in let E1' := cenv_shift sigma E' in
-  let D1 := dscons y (dcomp sigma D) in
-  cper T E1 D1 (ceval (fill T r c t b) E1 D1) (ceval (fill T' r1 c' t' b') E1' D1) /\
-  (Semantics.sat (dcomp sigma D) c ->
-   cper T E1 D1 (ceval (fill T r c t b) E1 D1) (ctube t' E' D sigma y)) /\
-  (dsubst (dcomp sigma D) r = y ->
-   cper T E1 D1 (ceval (fill T r c t b) E1 D1) (comp_shift sigma (ceval b' E' D))).
-
 (** * A Glue line on its cofibration *)
 
 (** Two Glue types on their cofibrations are equal as their [T]s
