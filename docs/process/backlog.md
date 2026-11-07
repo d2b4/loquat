@@ -137,3 +137,6 @@ the work it names lands or its question is answered. Not here:
   PACMPL 3, POPL 2019, 1:1–1:27, doi:10.1145/3290314, as the
   publication of its Part II. That published version is not in the
   library and is unread.
+- 2026-11-06: check `CartesianUniverses/GluingComGlueAt.v` (262 lines) against the line guideline. The message of the
+  review 3ec35c8d says "no clean split seen", but nothing was looked at; the file has two headed subjects, the widened
+  tube and the aligned composition, in one section, so a split may exist. The next review of section 7 tests one on copies.
