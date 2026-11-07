@@ -154,6 +154,12 @@ Proof.
   intros sigma; apply KP, cereg_shift, G.
 Qed.
 
+Example ckan_at_glue_bool_any l a f A' rho rho' delta : cereg rho -> cereg rho' -> ckan_at l (TGlue a TBool f TBool) A' rho rho' delta.
+Proof.
+  intros G G'; apply ckan_at_glue_parts_any; [exact G | exact G' |].
+  split; intros zeta E0 D0 A1 E1 GE0 GE1 _; exact (ckan_at_bool_any _ _ _ _ _ GE0 GE1).
+Qed.
+
 (** The code of [bool] is Kan against any decoding of it. *)
 Example ckan_at_bool_el l c rho rho' delta : cereg rho -> cereg rho' -> ckan_at l TBool (TEl c) rho rho' delta.
 Proof.

@@ -43,10 +43,10 @@ fragment, which has no Kan composition and no Glue types.
       `gkan_tie_univ` does at a universe. What is left is that predicate at each other former, from the
       closure's Kan predicate against any right side. Π, Σ and path types have it from their parts'
       (`cpi_parts`, `csigma_parts`, `cpath_parts` in `NbeKanPiAny.v`, `NbeKanSigmaAny.v`,
-      `NbeKanPathAny.v`), at the closure and at each instance at the identity stage. Split:
-      - (n4e8b) a Glue type, the same way, generalising `NbeKanGlueAny.v`'s `ckan_at_glue_any`, whose
-        parts are decodings and whose cofibration stays off along the line;
-      - (n4e8c) the parts' predicates supplied at every closure, untested. These three ask a part at its
+      `NbeKanPathAny.v`), at the closure and at each instance at the identity stage, and a Glue type from
+      `NbeKanGlueParts.v`'s `cglue_parts` at the closure, which holds its parts at every point reached
+      (`ckan_at_glue_parts_any` in `NbeKanGlueAny.v`). Split:
+      - (n4e8c) the parts' predicates supplied at every closure, untested. These four ask a part at its
         weakened and swapped instances and a family at a term's instance, and `ckan_at` moves neither
         side alone along such an instance, since a composition's tube and base are read at that side's
         environment. Decodings have it from the code's relation at `TU j` (`cpi_parts_el`), which moves

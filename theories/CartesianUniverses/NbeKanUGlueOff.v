@@ -92,8 +92,6 @@ Proof.
   pose proof (fun sigma x => cabs_com_el (ty_dsubst delta A) rho u v G Ru Rv sigma x) as HX.
   set (E := abs_env u v _ rho) in *.
   unfold A in *; cbn [ty_dsubst ty_abs ty_parts length Nat.add] in *.
-  assert (S0 : seq (dcomp (dup dvar) delta) delta)
-    by (intros n; unfold dcomp; destruct (delta n); try destruct n0; reflexivity).
   apply (ckan_at_glue_any j j _ _ _ _ E r' dvar GX G').
   - intros sigma x; destruct (HX sigma x) as (_ & _ & HBc & _).
     exact (slot_univ w 4 E sigma x HBc GX (HB _)).
@@ -101,7 +99,6 @@ Proof.
     apply (slot_univ P 2 E sigma x HT GX), HP.
     rewrite (decide_sim cf delta _ (dcomp (dscons x sigma) delta)) in Hd; [exact Hd |].
     exact (dcomp_seq _ _ _ _ (dscons_seq x _ _ (fun n => eq_refl)) (seq_refl delta)).
-  - rewrite (decide_sim cf delta _ delta S0); exact Ed.
 Qed.
 
 End GlueOff.

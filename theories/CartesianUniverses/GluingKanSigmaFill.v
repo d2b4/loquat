@@ -14,7 +14,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingKanSigmaFst.
-From Loquat.CartesianUniverses Require Import NbeKanInst NbeKanGlueEl NbeKanExt.
+From Loquat.CartesianUniverses Require Import NbeKanInst NbeKanGlueParts NbeKanExt.
 Import ListNotations.
 
 Section Fill.

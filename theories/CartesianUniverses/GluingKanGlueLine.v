@@ -19,7 +19,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision FacesCanon.
 From Loquat.CartesianUniverses Require Export GluingKanAt.
-From Loquat.CartesianUniverses Require Import GluingReflectVar GluingTieGlue GluingUnglue NbeKanGlueEl NbeSemComplete Presupposition.
+From Loquat.CartesianUniverses Require Import GluingReflectVar GluingTieGlue GluingUnglue NbeKanGlueParts NbeSemComplete Presupposition.
 Import ListNotations.
 
 (** * The base's relation to its closure *)

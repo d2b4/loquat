@@ -1,19 +1,18 @@
 (** The Kan predicate of C4's completeness model at two Glue types off
-    their cofibrations at the line's generic point, whose [T] and [B]
-    are decodings of codes related at [TU j], against a right side
-    related to them at the line's later stages only (C4's Norm, part
-    (n3d8h2c3b), docs/plans/c4-norm.md). The derivation at the generic
-    point is a [teq_glue] ([teq_glue_glue_inv]), whose clauses hold at
-    every later stage of it, and so at every point of every later stage
-    of the line ([gen_point]): they give NbeKanGlue.v's
-    [ckan_at_glue_glue] the lines of [B] equal, the cofibrations
-    deciding alike and the equivalences related where they hold. The
-    decodings are Kan against every right side by NbeKanLineEl.v's
-    [ckan_at_el], and the incoherent composition's premises come from
-    NbeKanIcomKan.v's [ic_kan_widened], whose types at [r'] at the
-    pairs reached ([kreach]) where the cofibration holds there are read
-    off the equivalences' types (NbeEquivParts.v), every pair reached
-    being a renaming of a later stage ([kreach_norm]).
+    their cofibrations at the line's generic point, against a right side
+    related to them at the line's later stages only, given the predicate
+    at their parts [T] and [B] against every right side at the points
+    reached ([ckan_reach], [cglue_parts]; C4's Norm, parts (n3d8h2c3b) and
+    (n4e8b), docs/plans/c4-norm.md). The derivation at the generic point
+    is a [teq_glue] ([teq_glue_glue_inv]), whose clauses hold at every
+    later stage of it, and so at every point of every later stage of the
+    line ([gen_point]): they give NbeKanGlue.v's [ckan_at_glue_glue] the
+    lines of [B] equal, the cofibrations deciding alike and the
+    equivalences related where they hold. The incoherent composition's
+    premises come from NbeKanIcomKan.v's [ic_kan_widened], whose types at
+    [r'] at the pairs reached ([kreach]) where the cofibration holds there
+    are read off the equivalences' types (NbeEquivParts.v), every pair
+    reached being a renaming of a later stage ([kreach_norm]).
 
     Source: Written here, following NbeKanLineGlueOff.v's
     [ckan_at_glue_glue_valid] and NbeKanLineGlueAll.v's [ic_kan_line],
@@ -28,7 +27,7 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeKanGlue NbeKanIcomKan NbeEquivParts.
 From Loquat.CartesianUniverses Require Import NbeKanLineEl NbeKanLineGlueAll NbeReach NbeSemDsubst NbeAbsKripke
-  NbeKanLeftSubst Equivalences.
+  Equivalences.
 Import ListNotations.
 
 (** * The derivation at the generic point *)
@@ -90,14 +89,30 @@ Lemma seq_point_sh2 x sigma y D r :
     (dscons (dsubst (dcomp sigma D) r) (dcomp sigma D)).
 Proof. intros [| n]; unfold dcomp; cbn; rewrite <- ?dsubst_dcomp; reflexivity. Qed.
 
-Section GlueEl.
+(** * Parts against every right side *)
 
-Variables (l j : nat) (a : cof) (u f w : tm) (a' : cof) (T' : ty) (f' : tm) (B' : ty)
+(** A type is Kan against every right side, at each substitution of
+    dimensions and pair reached whose every point is a later point of the
+    line where [P] holds. *)
+Definition ckan_reach (l : nat) (P : stage -> Prop) (X : ty) (rho : cenv) (delta : stage) : Prop :=
+  forall zeta E0 D0 A1 E1, cereg E0 -> cereg E1 ->
+  (forall sigma x, exists sigma0 x0, ceenv (cenv_shift sigma E0) (cenv_shift sigma0 rho) /\
+     seq (dcomp (dscons x (dcomp sigma D0)) zeta) (dscons x0 (dcomp sigma0 delta)) /\
+     P (dscons x0 (dcomp sigma0 delta))) ->
+  ckan_at l (ty_dsubst zeta X) A1 E0 E1 D0.
+
+(** What a Glue type's Kan predicate asks of its parts: [T] where the
+    cofibration holds, and [B] everywhere. *)
+Definition cglue_parts (l : nat) (a : cof) (T B : ty) (rho : cenv) (delta : stage) : Prop :=
+  ckan_reach l (fun D => decide [] (csubst D a) = true) T rho delta /\
+  ckan_reach l (fun _ => True) B rho delta.
+
+Section GlueParts.
+
+Variables (l : nat) (a : cof) (T : ty) (f : tm) (B : ty) (a' : cof) (T' : ty) (f' : tm) (B' : ty)
   (rho rho' : cenv) (delta : stage).
-Hypotheses (G : cereg rho) (G' : cereg rho')
-  (UB : forall sigma x, exists c, cper (TU j) rho delta (ceval w (cenv_shift sigma rho) (dscons x (dcomp sigma delta))) c)
-  (UT : forall sigma x, decide [] (csubst (dscons x (dcomp sigma delta)) a) = true ->
-     exists c, cper (TU j) rho delta (ceval u (cenv_shift sigma rho) (dscons x (dcomp sigma delta))) c)
+Hypotheses (G : cereg rho) (G' : cereg rho') (KT : ckan_reach l (fun D => decide [] (csubst D a) = true) T rho delta)
+  (KB : ckan_reach l (fun _ => True) B rho delta)
   (Ea : decide [] (csubst (dup delta) a) = false) (Ea' : decide [] (csubst (dup delta) a') = false).
 
 (** * The points of the line *)
@@ -113,27 +128,6 @@ Proof.
   - intros [| n]; [reflexivity |]; unfold dcomp; cbn; rewrite <- dsubst_dcomp; reflexivity.
 Qed.
 
-(** The decoding of a term whose code is related at [TU j] at the
-    points where [P] holds is Kan at a substitution of dimensions,
-    against every right side, where every point it reaches is one. *)
-Lemma ckan_el_at v (P : stage -> Prop) zeta E0 D0 A1 E1 :
-  (forall sigma x, P (dscons x (dcomp sigma delta)) ->
-     exists c, cper (TU j) rho delta (ceval v (cenv_shift sigma rho) (dscons x (dcomp sigma delta))) c) ->
-  cereg E0 -> cereg E1 ->
-  (forall sigma x, exists sigma0 x0, ceenv (cenv_shift sigma E0) (cenv_shift sigma0 rho) /\
-     seq (dcomp (dscons x (dcomp sigma D0)) zeta) (dscons x0 (dcomp sigma0 delta)) /\
-     P (dscons x0 (dcomp sigma0 delta))) ->
-  ckan_at l (ty_dsubst zeta (TEl v)) A1 E0 E1 D0.
-Proof.
-  intros HV GE0 GE1 HPt; cbn [ty_dsubst].
-  apply (ckan_at_el l j _ _ _ _ _ GE0 GE1).
-  intros sigma x; destruct (HPt sigma x) as (sigma0 & x0 & HE & HD & HPx).
-  destruct (HV sigma0 x0 HPx) as (c & Hc); exists c; apply (cper_univ_move j rho delta).
-  refine (cper_l_sim _ _ _ _ _ _ G (creg_eval _ _ _ (cereg_shift _ _ GE0)) (csim_dsubst_at _ _ _ _) _).
-  exact (cper_l_eq _ _ _ _ _ _ G (creg_eval _ _ _ (cereg_shift _ _ GE0))
-           (comp_eq_eval _ _ _ _ _ (ceenv_sym _ _ HE) (seq_sym _ _ HD)) Hc).
-Qed.
-
 (** * The derivation's clauses at the points *)
 
 Let Eg := cenv_shift dshift rho.
@@ -143,7 +137,7 @@ Let gen := dscons (dvar 0) (dcomp dshift delta).
 Section Gen.
 
 Variable R0 : crel.
-Hypothesis D0 : teq l (TGlue a (TEl u) f (TEl w)) Eg gen (TGlue a' T' f' B') Eg' gen R0.
+Hypothesis D0 : teq l (TGlue a T f B) Eg gen (TGlue a' T' f' B') Eg' gen R0.
 
 Lemma gen_off : decide [] (csubst gen a) = false /\ decide [] (csubst gen a') = false.
 Proof. unfold gen; rewrite !(decide_seq _ _ _ (seq_dup_dshift delta)); split; assumption. Qed.
@@ -151,9 +145,9 @@ Proof. unfold gen; rewrite !(decide_seq _ _ _ (seq_dup_dshift delta)); split; as
 (** Where the cofibration holds at a point of a later stage, the parts
     are related at every renaming of it. *)
 Lemma parts_at xi s y : decide [] (csubst (dscons y (dcomp s delta)) a) = true ->
-  cteq l (TEl u) (cenv_ren xi (cenv_shift s rho)) (dscons y (dcomp s delta))
+  cteq l T (cenv_ren xi (cenv_shift s rho)) (dscons y (dcomp s delta))
     T' (cenv_ren xi (cenv_shift s rho')) (dscons y (dcomp s delta)) /\
-  cteq l (TEl w) (cenv_ren xi (cenv_shift s rho)) (dscons y (dcomp s delta))
+  cteq l B (cenv_ren xi (cenv_shift s rho)) (dscons y (dcomp s delta))
     B' (cenv_ren xi (cenv_shift s rho')) (dscons y (dcomp s delta)).
 Proof.
   intros Hy; destruct gen_off as (Eo & Eo').
@@ -183,8 +177,8 @@ Qed.
 Lemma reached_parts E E' D s r0 r2 : cereg E -> cereg E' -> ceenv E (cenv_shift s rho) ->
   ceenv E' (cenv_shift s rho') -> seq D (dcomp s delta) -> dsubst D r0 = dsubst D r2 ->
   forall E1 E1' D1, kreach E E' D E1 E1' D1 -> Semantics.sat D1 (csubst1 r0 a) ->
-  cteq l (ty_dsubst1 r0 (TEl u)) E1 D1 (ty_dsubst1 r2 T') E1' D1 /\
-  cteq l (ty_dsubst1 r0 (TEl w)) E1 D1 (ty_dsubst1 r2 B') E1' D1.
+  cteq l (ty_dsubst1 r0 T) E1 D1 (ty_dsubst1 r2 T') E1' D1 /\
+  cteq l (ty_dsubst1 r0 B) E1 D1 (ty_dsubst1 r2 B') E1' D1.
 Proof.
   intros GE GE' HE HE' HD Er E1 E1' D1 K Ha.
   destruct (kreach_reg _ _ _ _ _ _ GE GE' K) as (G1 & G1').
@@ -215,9 +209,9 @@ Qed.
     NbeKanIcomKan.v's [ic_kan_widened]. *)
 Lemma ic_at E E' D s r r1 r' r1' c c' t t' b b' : cereg E -> cereg E' -> ceenv E (cenv_shift s rho) ->
   ceenv E' (cenv_shift s rho') -> seq D (dcomp s delta) ->
-  ic_hyps l a (TEl u) f (TEl w) a' T' f' B' E E' D r r1 r' r1' c c' t t' b b' ->
-  ic_kan l a (TEl u) f (TEl w) a' T' f' B' E E' D r r1 r' r1' (cor c (call a)) (cor c' (call a'))
-    (tsplit (cshift c) t (cshift (call a)) (fill (TEl u) r c t b))
+  ic_hyps l a T f B a' T' f' B' E E' D r r1 r' r1' c c' t t' b b' ->
+  ic_kan l a T f B a' T' f' B' E E' D r r1 r' r1' (cor c (call a)) (cor c' (call a'))
+    (tsplit (cshift c) t (cshift (call a)) (fill T r c t b))
     (tsplit (cshift c') t' (cshift (call a')) (fill T' r1 c' t' b')) b b'.
 Proof.
   intros GE GE' HE HE' HD H.
@@ -230,33 +224,33 @@ Proof.
   pose proof (fun s1 sigma sigma' => stage_later _ _ _ sigma' (HD2 s1 sigma)) as HD3.
   assert (GS : forall s1 F, cereg F -> cereg (cenv_shift s1 F)) by (intros; apply cereg_shift; assumption).
   apply (ic_kan_widened _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ GE GE' H).
-  - intros s1 Ha sigma y; apply (ckan_el_at u (fun D => decide [] (csubst D a) = true)); [exact UT | auto | auto |].
+  - intros s1 Ha sigma y; apply KT; [auto | auto |].
     intros sigma' x; exists (dcomp sigma' (dcomp sigma (dcomp s1 s))), x; split; [exact (HE3 _ _ _) | split].
     + exact (seq_trans _ _ _ (seq_dcomp_dup_dshift _ _ _ _) (dscons_seq _ _ _ (HD3 _ _ _))).
     + rewrite <- (decide_seq a _ _ (dscons_seq x _ _ (seq_trans _ _ _ (stage_later _ _ _ (dcomp sigma' sigma) (HD1 s1))
         (dcomp_seq _ _ _ _ (dcomp_assoc _ _ _) (seq_refl _))))).
       exact (sat_call_at _ _ _ _ Ha).
-  - intros s1; rewrite <- (SyntaxLaws.ty_dsubst_id (TEl w)).
-    apply (ckan_el_at w (fun _ => True)); [intros sigma x _; exact (UB sigma x) | auto | auto |].
+  - intros s1; rewrite <- (SyntaxLaws.ty_dsubst_id B).
+    apply KB; [auto | auto |].
     intros sigma x; exists (dcomp sigma (dcomp s1 s)), x; split; [exact (HE2 _ _) | split; [| exact I]].
     exact (seq_trans _ _ _ (dcomp_id_r _) (dscons_seq _ _ _ (HD2 _ _))).
-  - intros s1; unfold ty_dshift, ty_dsubst1; rewrite (SyntaxLaws.ty_dsubst_comp (TEl w)).
-    apply (ckan_el_at w (fun _ => True)); [intros sigma x _; exact (UB sigma x) | auto | auto |].
+  - intros s1; unfold ty_dshift, ty_dsubst1; rewrite (SyntaxLaws.ty_dsubst_comp B).
+    apply KB; [auto | auto |].
     intros sigma x; exists (dcomp sigma (dcomp s1 s)), (dsubst (dcomp sigma (dcomp s1 D)) r'); split; [exact (HE2 _ _) | split; [| exact I]].
     exact (seq_trans _ _ _ (seq_point_sh1 _ _ _ _) (dscons_seq _ _ _ (HD2 _ _))).
-  - intros s1 sigma y; unfold ty_dshift, ty_dsubst1; rewrite !(SyntaxLaws.ty_dsubst_comp (TEl w)).
-    apply (ckan_el_at w (fun _ => True)); [intros sigma0 x _; exact (UB sigma0 x) | auto | auto |].
+  - intros s1 sigma y; unfold ty_dshift, ty_dsubst1; rewrite !(SyntaxLaws.ty_dsubst_comp B).
+    apply KB; [auto | auto |].
     intros sigma' x; exists (dcomp sigma' (dcomp sigma (dcomp s1 s))), (dsubst (dcomp sigma' (dcomp sigma (dcomp s1 D))) r').
     split; [exact (HE3 _ _ _) | split; [| exact I]].
     exact (seq_trans _ _ _ (seq_point_sh2 _ _ _ _ _) (dscons_seq _ _ _ (HD3 _ _ _))).
-  - intros s1 Ha; unfold ty_dshift, ty_dsubst1; rewrite (SyntaxLaws.ty_dsubst_comp (TEl u)).
-    apply (ckan_el_at u (fun D => decide [] (csubst D a) = true)); [exact UT | auto | auto |].
+  - intros s1 Ha; unfold ty_dshift, ty_dsubst1; rewrite (SyntaxLaws.ty_dsubst_comp T).
+    apply KT; [auto | auto |].
     intros sigma x; exists (dcomp sigma (dcomp s1 s)), (dsubst (dcomp sigma (dcomp s1 D)) r'); split; [exact (HE2 _ _) | split].
     + exact (seq_trans _ _ _ (seq_point_sh1 _ _ _ _) (dscons_seq _ _ _ (HD2 _ _))).
     + rewrite <- (decide_seq a _ _ (dscons_seq _ _ _ (HD2 _ _))).
       apply (proj2 (decide_csubst _ _)), (proj1 (Semantics.sat_csubst1 _ _ _)), Semantics.sat_mono, Ha.
-  - intros s1 Ha sigma y; unfold ty_dshift, ty_dsubst1; rewrite !(SyntaxLaws.ty_dsubst_comp (TEl u)).
-    apply (ckan_el_at u (fun D => decide [] (csubst D a) = true)); [exact UT | auto | auto |].
+  - intros s1 Ha sigma y; unfold ty_dshift, ty_dsubst1; rewrite !(SyntaxLaws.ty_dsubst_comp T).
+    apply KT; [auto | auto |].
     intros sigma' x; exists (dcomp sigma' (dcomp sigma (dcomp s1 s))), (dsubst (dcomp sigma' (dcomp sigma (dcomp s1 D))) r').
     split; [exact (HE3 _ _ _) | split].
     + exact (seq_trans _ _ _ (seq_point_sh2 _ _ _ _ _) (dscons_seq _ _ _ (HD3 _ _ _))).
@@ -270,7 +264,7 @@ End Gen.
 
 (** * The Kan predicate *)
 
-Theorem ckan_at_glue_el : ckan_at l (TGlue a (TEl u) f (TEl w)) (TGlue a' T' f' B') rho rho' delta.
+Theorem ckan_at_glue_parts : ckan_at l (TGlue a T f B) (TGlue a' T' f' B') rho rho' delta.
 Proof.
   intros r r1 r' r1' c c' t t' b b' Er Er' Ec HA.
   destruct (HA dshift (dvar 0)) as (R0 & D0).
@@ -282,7 +276,7 @@ Proof.
   pose proof (fun s sigma => stage_later _ _ _ sigma (seq_refl (dcomp s delta))) as HD2.
   pose proof (fun s sigma sigma' => stage_later _ _ _ sigma' (HD2 s sigma)) as HD3.
   assert (GS : forall s1 F, cereg F -> cereg (cenv_shift s1 F)) by (intros; apply cereg_shift; assumption).
-  apply (ckan_at_glue_glue l a (TEl u) f (TEl w) a' T' f' B' rho rho' delta G G').
+  apply (ckan_at_glue_glue l a T f B a' T' f' B' rho rho' delta G G').
   - intros sigma x; destruct (gen_point rho sigma x G) as (Q & S); destruct (gen_point rho' sigma x G') as (Q' & S').
     exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ (cereg_shift _ _ G)) (cereg_shift _ _ (cereg_shift _ _ G'))
       (cereg_shift _ _ G) (cereg_shift _ _ G') Q S Q' S' (HB (dscons x sigma))).
@@ -296,15 +290,15 @@ Proof.
     refine (cper_l_eq _ _ _ _ _ _ (cereg_shift _ _ G) (creg_eval _ _ _ (cereg_shift _ _ G)) (comp_eq_eval _ _ _ _ _ Q S) _).
     exact (cper_r_eq _ _ _ _ _ _ (cereg_shift _ _ G) (creg_eval _ _ _ (cereg_shift _ _ G'))
       (comp_eq_eval _ _ _ _ _ Q' S') P).
-  - intros s Ha sigma y; apply (ckan_el_at u (fun D => decide [] (csubst D a) = true)); [exact UT | auto | auto |].
+  - intros s Ha sigma y; apply KT; [auto | auto |].
     intros sigma' x; exists (dcomp sigma' (dcomp sigma s)), x; split; [exact (HE3 _ _ _) | split].
     + exact (seq_trans _ _ _ (seq_dcomp_dup_dshift _ _ _ _) (dscons_seq _ _ _ (HD3 _ _ _))).
     + rewrite <- (decide_seq a _ _ (dscons_seq x _ _ (seq_trans _ _ _
         (stage_later _ _ _ (dcomp sigma' sigma) (seq_refl (dcomp s delta)))
         (dcomp_seq _ _ _ _ (dcomp_assoc _ _ _) (seq_refl _))))).
       exact (sat_call_at _ _ _ _ Ha).
-  - intros s Ha; rewrite <- (SyntaxLaws.ty_dsubst_id (TEl u)).
-    apply (ckan_el_at u (fun D => decide [] (csubst D a) = true)); [exact UT | auto | auto |].
+  - intros s Ha; rewrite <- (SyntaxLaws.ty_dsubst_id T).
+    apply KT; [auto | auto |].
     intros sigma x; exists (dcomp sigma s), x; split; [exact (HE2 _ _) | split].
     + exact (seq_trans _ _ _ (dcomp_id_r _) (dscons_seq _ _ _ (HD2 _ _))).
     + rewrite <- (decide_seq a _ _ (dscons_seq x _ _ (HD2 _ _))); exact (sat_call_at _ _ _ _ Ha).
@@ -315,4 +309,4 @@ Proof.
     exact (ic_at R0 D0 _ _ _ s _ _ _ _ _ _ _ _ _ _ (GS _ _ G) (GS _ _ G') (ceenv_refl _) (ceenv_refl _) (seq_refl _) H).
 Qed.
 
-End GlueEl.
+End GlueParts.
