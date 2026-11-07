@@ -57,7 +57,7 @@ Proof.
   pose proof (W_glue _ _ _ _ _ _ (W_El _ _ _ _ Hb) (W_El _ _ _ _ Ht) Hf) as WG.
   destruct (gglue_setup _ _ _ _ _ _ WG (gsem_W_El _ _ _ _ Hb Gb) (gsem_W_El _ _ _ _ Ht Gt) Gf) as (Tf & IF & k & Hl).
   destruct (Hl k (Nat.le_refl k)) as (Ib & It & Ie).
-  destruct (gglue_at_clause _ _ _ _ _ _ _ Tf It Ie IF _ _ _ _ Hg (Ib _ _ _ _ Hg)) as (_ & _ & _ & (Ha1 & Ha2 & _ & Pt) & _).
+  destruct (gglue_given_clause _ _ _ _ _ _ _ _ _ _ _ Gr (gglue_given_genv _ _ _ _ _ _ _ Tf It Ie IF _ _ _ _ Hg) (Ib _ _ _ _ Hg)) as (_ & _ & _ & (Ha1 & Ha2 & _ & Pt) & _).
   pose proof (cereg_shift dvar _ Gr) as G1.
   pose proof (ceenv_sym _ _ (ceenv_shift_dvar _ Gr)) as Es.
   pose proof (dcomp_id_l delta) as Qd.

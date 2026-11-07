@@ -39,7 +39,7 @@ Proof.
   pose proof (gl_at_type _ _ _ _ _ _ _ _ _ _ Gr (IG _ _ _ _ Hg) Hu) as Hi.
   destruct (Hl (max k l0) (Nat.le_max_r _ _)) as (Ib & It & Ie).
   pose proof (gl_cumu _ _ _ _ _ _ _ _ _ (Nat.le_max_l k l0) Hi) as Hi'.
-  destruct (gglue_at_clause _ _ _ _ _ _ _ Tf It Ie IF _ _ _ _ Hg (Ib _ _ _ _ Hg)) as (DB & DT & DF & Pa & _).
+  destruct (gglue_given_clause _ _ _ _ _ _ _ _ _ _ _ Gr (gglue_given_genv _ _ _ _ _ _ _ Tf It Ie IF _ _ _ _ Hg) (Ib _ _ _ _ Hg)) as (DB & DT & DF & Pa & _).
   pose proof (genv_wf_ty _ _ _ _ _ _ Hg _ HT) as HX; cbn [ty_dsubst ty_subst] in HX, Hi', Pa |- *.
   pose proof (gl_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr DB DT DF
     (fun s H => gglue_on_cper _ _ _ _ _ _ Tf _ _ _ _ Hg s H)
@@ -91,7 +91,7 @@ Proof.
     exact (gl_self _ _ _ _ _ _ _ _ _ _ _ Gr Rg D
       (gl_conv _ _ _ _ _ _ _ _ _ _ Gr G (TE_sym _ _ _ _ EX) (E_sym _ _ _ _ _ Ee))).
   - (* Elsewhere, its [unglue] is its base, in the terms and in the model. *)
-    destruct (gglue_at_clause _ _ _ _ _ _ _ Tf It Ie IF _ _ _ _ Hg (Ib _ _ _ _ Hg)) as (DB & _ & _ & Pa & Dg).
+    destruct (gglue_given_clause _ _ _ _ _ _ _ _ _ _ _ Gr (gglue_given_genv _ _ _ _ _ _ _ Tf It Ie IF _ _ _ _ Hg) (Ib _ _ _ _ Hg)) as (DB & _ & _ & Pa & Dg).
     eexists; eexists; split.
     + exact (Dg Hd).
     + destruct (gty_at _ _ _ _ _ _ Gr (IG _ _ _ _ Hg)) as (P0 & E0 & D0 & Hp0).

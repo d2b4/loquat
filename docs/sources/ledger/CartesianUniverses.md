@@ -464,7 +464,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingPathRules.v` | written | here, following C3's `GluingPaths.v`: the semantic rules of path types |
 | `CartesianUniverses/GluingWeaken.v` | written | here, after `NbeSemEquiv.v`'s weakening lemmas: the semantic judgments weakened by a variable and by a dimension |
 | `CartesianUniverses/GluingEquivTy.v` | written | here, following `NbeSemEquiv.v`'s order: the type judgment at contractible types, fibers and equivalences |
-| `CartesianUniverses/GluingGlueAt.v` | written | here, following C3's `GluingGlue.v`: a glued substitution under a cofibration, and a Glue type's parts at one |
+| `CartesianUniverses/GluingGlueAt.v` | written | here, following C3's `GluingGlue.v`: a glued substitution under a cofibration, and a Glue type's parts at one closure |
+| `CartesianUniverses/GluingGlueGenv.v` | written | here, following C3's `GluingGlue.v`: a Glue type's parts at a glued substitution, and what every rule of a Glue type reads of its parts' judgments |
 | `CartesianUniverses/GluingGlueForm.v` | written | here, following C3's `GluingGlue.v`: the semantic formation rule of Glue types |
 | `CartesianUniverses/GluingGlueRules.v` | written | here, following C3's `GluingGlue.v`: the semantic rules of `glue` and `unglue` |
 | `CartesianUniverses/GluingBoolParts.v` | written | here, following C3's `GluingIf.v` and `GluingComBool.v`: normal forms at `bool`, and a glued substitution under the motive's binder |

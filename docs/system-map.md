@@ -768,13 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `GluingGlueAt.v` (C4) has 292 lines and splits by subject: a Glue type's parts at one closure (`gglue_given` and
-  its section) and at a glued substitution (`Section Parts`). And `gglue_at_clause` states `gglue_given_clause`'s
-  whole conclusion again, its proof one line reading `gglue_given_genv`. Its readers are `GluingCodeGlue.v`,
-  `GluingGlueRules.v` and `GluingGlueForm.v`. Fixing it gains a file within the guideline and one statement of the
-  clause; (n4e6d2) will read the clause at one closure and restate `gcode_glue_read` through it, so waiting adds
-  readers. Fix: move `Section Parts` to a new file, with its header and ledger row, delete `gglue_at_clause`, and
-  have its readers apply `gglue_given_clause` to `gglue_given_genv`; no headline statement changes.
 - `GluingGlueClosure.v`'s `gty_one_given_on` and `gty_one_given_off` (C4) restate the two branches of
   `GluingGlueForm.v`'s `gsem_W_glue`, at one closure. `gsem_W_glue` can read them: a draft outside the repository,
   importing `GluingGlueClosure` and ending in `gty_one_glue_given` at `gglue_given_genv` and `genv_ty_rel`, compiles,
