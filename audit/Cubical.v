@@ -1459,6 +1459,11 @@ Print Assumptions Loquat.CartesianUniverses.CheckerFamily.crel_former_fst.
 Print Assumptions Loquat.CartesianUniverses.CheckerFamily.crel_pi_fst.
 Print Assumptions Loquat.CartesianUniverses.CheckerFamily.crel_sigma_fst.
 
+From Loquat.CartesianUniverses Require CheckerReadHead.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerReadHead.read_head.
+Print Assumptions Loquat.CartesianUniverses.CheckerReadHead.read_head_pointed.
+
 From Loquat.CartesianUniverses Require CheckerFormer.
 
 Print Assumptions Loquat.CartesianUniverses.CheckerFormer.read_former.

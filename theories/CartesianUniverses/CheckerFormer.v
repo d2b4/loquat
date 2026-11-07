@@ -1,16 +1,8 @@
-(** The head of a closure read under no cofibration hypotheses, for
-    C4's checker, once for every type former with a domain and a
-    family. A closure related to a type reads back, at some fuel, to
-    the type's normal type (CheckerConv.v). When the normal type has
-    the former at its head, every type related to the closure is equal
-    to one with the former at its head (HeadInversion.v), and a search
-    over fuels finds one at which the closure unfolds to such a closure
-    (CheckerParts.v); otherwise no type related to the closure is equal
-    to one ([read_former]). Under hypotheses that entail the equations
-    of a face that unification solves, the closure's instance at the
-    face's unifier is read so, and when it is not the former, no type
-    related to the closure is equal under the hypotheses to one with
-    the former at its head (CheckerPointed.v, [read_former_pointed]).
+(** The head of a closure read for C4's checker at every type former
+    with a domain and a family: CheckerReadHead.v's [read_head] at such
+    a former, its parts taken as a pair, under no cofibration
+    hypotheses ([read_former]), and its [read_head_pointed], at the
+    unifier of a face that hypotheses entail ([read_former_pointed]).
     Their instances at Π and Σ are the heads read by the cases of λ,
     pairs, applications and projections ([read_pi], [read_sigma] and
     their [_pointed] forms). The
@@ -37,9 +29,8 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Import CtxConv GluingEnvModel GluingParts Presupposition HeadInversion
-  CheckerCtx CheckerHead CheckerParts CheckerFamily CheckerConv CheckerCtxCof CheckerConvFaces CheckerCases
-  CheckerPointed.
+From Loquat.CartesianUniverses Require Import CtxConv GluingEnvModel Presupposition HeadInversion CheckerCtx
+  CheckerHead CheckerParts CheckerFamily CheckerCtxCof CheckerConvFaces CheckerCases CheckerPointed CheckerReadHead.
 Import ListNotations.
 
 (** * A former's head *)
@@ -61,30 +52,32 @@ Hypothesis Hcrel : forall Gamma T X Y A rho delta, crel_ty Gamma T (A, rho, delt
     crel_ty Gamma X (A', rho', delta') /\
     crel_ty (X :: Gamma) Y (B', ccons (cvar0 A' rho' delta') (cenv_ren S rho'), delta').
 
-(** A type whose normal type does not have the former at its head is
-    equal to no type that has it. *)
-Lemma nbety_not_former Gamma T N : nbety Gamma T N -> (forall NA NB, N <> K NA NB) ->
-  forall A B, ~ ty_eq [] Gamma (K A B) T.
-Proof.
-  intros R HN A B E; destruct (Hhead _ _ _ _ _ (TE_sym _ _ _ _ E) R) as (NA & NB & -> & _).
-  exact (HN _ _ eq_refl).
-Qed.
+(** The former as a head whose parts are its domain and family, and the
+    hypotheses of [Head] at it. *)
+Definition former_ty (p : ty * ty) : ty := let (A, B) := p in K A B.
 
-(** The parts of a closure with the former at its head. *)
-Definition former_of (C : clo) : option (ty * ty * cenv * stage) :=
-  let '(A, rho, delta) := C in
-  match K_of A with Some (A1, B1) => Some (A1, B1, rho, delta) | None => None end.
+Lemma former_kof T p : K_of T = Some p <-> T = former_ty p.
+Proof. destruct p as [A B]; exact (HKof T A B). Qed.
 
-Lemma former_of_some C A B rho delta : former_of C = Some (A, B, rho, delta) -> C = (K A B, rho, delta).
+Lemma nbety_former_inv Gamma T q : wf_ty [] Gamma T -> nbety Gamma T (former_ty q) ->
+  exists p, ty_eq [] Gamma T (former_ty p).
+Proof. destruct q; intros W R; destruct (Hinv _ _ _ _ W R) as (A & B & E & _); exists (A, B); exact E. Qed.
+
+Lemma nbety_former_head Gamma T p N : ty_eq [] Gamma T (former_ty p) -> nbety Gamma T N -> exists q, N = former_ty q.
+Proof. destruct p; intros E R; destruct (Hhead _ _ _ _ _ E R) as (NA & NB & -> & _); exists (NA, NB); reflexivity. Qed.
+
+Lemma crel_former_ty Gamma T p A rho delta : crel_ty Gamma T (A, rho, delta) -> ty_eq [] Gamma (former_ty p) T ->
+  exists m q rho' delta', cwhd m A rho delta = (former_ty q, rho', delta').
 Proof.
-  destruct C as [[A0 r] d]; cbn; destruct (K_of A0) as [[A1 B1] |] eqn:E; [| discriminate].
-  intros Ee; injection Ee as -> -> -> ->; rewrite (proj1 (HKof _ _ _) E); reflexivity.
+  destruct p; intros HC E; destruct (Hcrel _ _ _ _ _ _ _ HC E) as (m & A' & B' & rho' & delta' & Ew & _).
+  exists m, (A', B'), rho', delta'; exact Ew.
 Qed.
 
 (** Under no hypotheses, a closure related to a type at a context
     related to closures unfolds at some fuel to a closure with the
     former at its head, and every type related to it is equal to one
-    with the former at its head; or no type related to it is. *)
+    with the former at its head; or no type related to it is
+    ([read_head] at the former). *)
 Definition read_former D A rho delta :
   (exists Gamma T, ctx_of [] D Gamma /\ ty_of [] Gamma (A, rho, delta) T) ->
   {p : ty * ty * cenv * stage | let '(A', B', rho', delta') := p in
@@ -92,37 +85,25 @@ Definition read_former D A rho delta :
     forall Gamma T, ctx_of [] D Gamma -> ty_of [] Gamma (A, rho, delta) T -> exists X Y, ty_eq [] Gamma T (K X Y)}
   + {forall Gamma T, ctx_of [] D Gamma -> ty_of [] Gamma (A, rho, delta) T -> forall X Y, ~ ty_eq [] Gamma (K X Y) T}.
 Proof.
-  intros Ex.
-  assert (Hr : exists m N, clo_read m (A, rho, delta) = Some N)
-    by (destruct Ex as (Gamma & T & _ & _ & HT); exact (proj2 (crel_ty_reads _ _ _ (crel_ty_of_cof_nil _ _ _ HT)))).
-  destruct (fuel_search _ Hr) as [N HN].
-  destruct (K_of N) as [[NA NB] |] eqn:EN;
-    [| right; intros Gamma T _ (_ & HT); apply (nbety_not_former _ _ _ (crel_nbety _ _ _ _ (crel_ty_of_cof_nil _ _ _ HT) HN));
-       intros NA NB ->; rewrite (proj2 (HKof _ _ _) eq_refl) in EN; discriminate].
-  rewrite (proj1 (HKof _ _ _) EN) in HN.
-  assert (Hs : forall Gamma T, ctx_of [] D Gamma -> ty_of [] Gamma (A, rho, delta) T ->
-    exists X Y, ty_eq [] Gamma T (K X Y)).
-  { intros Gamma T _ (WT & HT).
-    destruct (Hinv _ _ _ _ WT (crel_nbety _ _ _ _ (crel_ty_of_cof_nil _ _ _ HT) HN)) as (X & Y & E & _).
-    exists X, Y; exact E. }
-  assert (Exh : exists m v, former_of (cwhd m A rho delta) = Some v).
-  { destruct Ex as (Gamma & T & HG & HT); destruct (Hs _ _ HG HT) as (X & Y & E).
-    destruct (Hcrel _ _ _ _ _ _ _ (crel_ty_of_cof_nil _ _ _ (proj2 HT)) (TE_sym _ _ _ _ E))
-      as (m & A' & B' & rho' & delta' & Ew & _).
-    exists m, (A', B', rho', delta'); rewrite Ew; cbn; rewrite (proj2 (HKof _ _ _) eq_refl); reflexivity. }
-  destruct (fuel_search _ Exh) as [[[[A' B'] rho'] delta'] Hh]; left; exists (A', B', rho', delta'); split; [| exact Hs].
-  destruct Hh as (m & Hm); exists m; exact (former_of_some _ _ _ _ _ Hm).
+  intros Ex; destruct (read_head _ _ _ former_kof nbety_former_inv nbety_former_head crel_former_ty _ _ _ _ Ex)
+    as [[[[[A' B'] rho'] delta'] [Ew Hs]] | Hn]; [left; exists (A', B', rho', delta'); split; [exact Ew |] | right].
+  - intros Gamma T HG HT; destruct (Hs _ _ HG HT) as ([X Y] & E); exists X, Y; exact E.
+  - intros Gamma T HG HT X Y; exact (Hn _ _ HG HT (X, Y)).
 Defined. (* computes: a decider, run by reduction *)
 
 (** A former whose instances at a stage are instances of the former. *)
 Hypothesis HKd : forall s A B, ty_dsubst s (K A B) = K (ty_dsubst s A) (ty_dsubst s B).
+
+Lemma former_dsubst s p : exists q, ty_dsubst s (former_ty p) = former_ty q.
+Proof. destruct p as [A B]; exists (ty_dsubst s A, ty_dsubst s B); exact (HKd s A B). Qed.
 
 (** Under hypotheses that entail a solved face's equations, a closure
     related to a type is read at the face's unifier: its instance there
     unfolds at a fuel to a closure with the former at its head, and
     every type related to the instance is equal to one with the former
     at its head; or no type related to the closure is equal under the
-    hypotheses to one that has it. *)
+    hypotheses to one that has it ([read_head_pointed] at the
+    former). *)
 Definition read_former_pointed phi F theta D A rho delta :
   In F (choices (map nf phi)) -> solve dvar F = Some theta -> (forall e, In e F -> entails phi (eqc e)) ->
   (exists Gamma T, ctx_of phi D Gamma /\ ty_of phi Gamma (A, rho, delta) T) ->
@@ -133,13 +114,11 @@ Definition read_former_pointed phi F theta D A rho delta :
   + {forall Gamma T, ctx_of phi D Gamma -> ty_of phi Gamma (A, rho, delta) T -> forall X Y, ~ ty_eq phi Gamma (K X Y) T}.
 Proof.
   intros HF Hs He Ex.
-  assert (Ex0 : exists Gamma0 T0, ctx_of [] (map (clo_at theta) D) Gamma0 /\
-    ty_of [] Gamma0 (A, cenv_shift theta rho, dcomp theta delta) T0).
-  { destruct Ex as (Gamma & T & HG & HT); exists (dctx theta Gamma), (ty_dsubst theta T).
-    exact (conj (ctx_of_pointed _ _ _ HF Hs He _ _ HG) (ty_of_pointed _ _ _ HF Hs _ _ _ HT)). }
-  destruct (read_former _ _ _ _ Ex0) as [p | Hn]; [left; exact p | right].
-  intros Gamma T HG HT X Y E; pose proof (ty_eq_inst _ _ _ _ _ E (pointed_sat _ _ _ HF Hs)) as E0.
-  rewrite HKd in E0; exact (Hn _ _ (ctx_of_pointed _ _ _ HF Hs He _ _ HG) (ty_of_pointed _ _ _ HF Hs _ _ _ HT) _ _ E0).
+  destruct (read_head_pointed _ _ _ former_kof nbety_former_inv nbety_former_head crel_former_ty former_dsubst
+    _ _ _ _ _ _ _ HF Hs He Ex) as [[[[[A' B'] rho'] delta'] [Ew Hp]] | Hn];
+    [left; exists (A', B', rho', delta'); split; [exact Ew |] | right].
+  - intros Gamma0 T0 HG HT; destruct (Hp _ _ HG HT) as ([X Y] & E); exists X, Y; exact E.
+  - intros Gamma T HG HT X Y; exact (Hn _ _ HG HT (X, Y)).
 Defined. (* computes: a decider, run by reduction *)
 
 End Former.
@@ -257,9 +236,13 @@ Definition read_sigma_pointed :=
 (** The booleans read back to themselves, so they are equal to no Π
     type and no Σ type. *)
 Example bool_not_pi A B : ~ ty_eq [] [] (TPi A B) TBool.
-Proof. apply (nbety_not_former TPi nbety_pi_head _ _ TBool); [exists 1; reflexivity | intros ? ? ?; discriminate]. Qed.
+Proof.
+  refine (nbety_not_head _ _ (nbety_former_head TPi nbety_pi_head) [] TBool TBool _ _ (A, B));
+    [exists 1; reflexivity | intros [? ?]; discriminate].
+Qed.
 
 Example bool_not_sigma A B : ~ ty_eq [] [] (TSigma A B) TBool.
 Proof.
-  apply (nbety_not_former TSigma nbety_sigma_head _ _ TBool); [exists 1; reflexivity | intros ? ? ?; discriminate].
+  refine (nbety_not_head _ _ (nbety_former_head TSigma nbety_sigma_head) [] TBool TBool _ _ (A, B));
+    [exists 1; reflexivity | intros [? ?]; discriminate].
 Qed.
