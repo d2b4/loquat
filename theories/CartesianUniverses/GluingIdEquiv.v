@@ -91,8 +91,7 @@ Proof.
     + exact Iv.
   - apply gsem_T_plam; [exact WD | exact Tb | exact E0 | exact E1 | exact ID |].
     rewrite fibX_dshift.
-    refine (gsem_pair_sq j GK _ _ _ (dvar 0) (gidf_dshift _ _ _ _ gidf_fib) _).
-    rewrite fibX_dshift in WD; exact WD.
+    exact (gsem_pair_sq j GK _ _ _ (dvar 0) (gidf_dshift _ _ _ _ gidf_fib)).
 Qed.
 
 (** The proof that the identity is an equivalence. *)

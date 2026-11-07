@@ -118,12 +118,12 @@ Qed.
 
 (** The pair of the square's end and the path. *)
 Theorem gsem_pair_sq psi Delta n i : gidf psi Delta n ->
-  wf_ty psi Delta (fiberTy (TEl (var n)) (var 1)) ->
   gsem_tm psi Delta (pair (sq_at (TEl (var n)) i d0) (plam (sq_at (ty_dshift (TEl (var n))) (dshift_dim i) (dvar 0))))
     (fiberTy (TEl (var n)) (var 1)).
 Proof.
-  intros H HW; pose proof (gf_ctx _ _ _ H) as HF; pose proof HF as (HA & _).
-  unfold fiberTy in HW |- *; destruct (wf_sigma_inv _ _ _ _ HW) as (_ & HP).
+  intros H; pose proof (gf_ctx _ _ _ H) as HF; pose proof HF as (HA & Hb & _).
+  pose proof (hfiber_wf _ _ _ _ _ _ HA HA (id_fun_typed _ _ _ HA) Hb) as HW.
+  unfold hfiber in HW; unfold fiberTy; destruct (wf_sigma_inv _ _ _ _ HW) as (_ & HP).
   apply gsem_T_pair; [exact HA | exact HP | exact (sq_at_typed _ _ _ _ _ HF) | | exact (gidf_ty _ _ _ H) | exact (gsem_fiber_fam _ _ _ H) | exact (gsem_sq_at _ _ _ _ _ H) |].
   - rewrite fiberTy_subst1; exact (plam_sq_typed _ _ _ _ HF).
   - rewrite fiberTy_subst1; exact (gsem_plam_sq _ _ _ _ H).

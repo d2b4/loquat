@@ -768,10 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `gsem_pair_sq` (`GluingIdSquare.v`) holds `wf_ty psi Delta (fiberTy (TEl (var n)) (var 1))`, which `gidf`'s `gf_ctx` gives by
-  `EquivTyping.v`'s `hfiber_wf`, since `hfiber` at `id_fun` is `fiberTy` by conversion; a copy of the file deriving it compiles, and
-  its one caller, `gsem_contraction` (`GluingIdEquiv.v`), rewrites to supply it. Fixing it gains a hypothesis fewer for (n4e6d),
-  which reads `gsem_id_equiv`. Fix, one batch: derive it, drop the premise, and shorten the caller.
 - `IdentityTyping.v` has 330 lines, over the guideline of 250, and splits by subject at its heading "The identity equivalence":
   the part above builds the centre and the contraction, 242 lines, the part below is 88 lines that state `contractible_wf`,
   `equiv_wf` and the typing of `id_is_equiv` and `id_equiv`. Fix, one batch: move the part below to a new file, `IdentityEquivTyping.v`, with its header and ledger row,
