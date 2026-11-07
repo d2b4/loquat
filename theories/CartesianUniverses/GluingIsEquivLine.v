@@ -42,20 +42,10 @@ Proof.
   intros G Ha Hb Hf tau xi Theta Hxi HT; exists j; rewrite ty_dsubst_is_equiv, ty_ren_is_equiv; cbn [ty_dsubst ty_ren].
   pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
   pose proof (cereg_ren xi _ (cereg_shift tau _ G)) as Gx.
-  set (Ex := cenv_ren xi (cenv_shift tau E)) in *; set (Dx := dcomp tau D).
-  assert (Mv : forall (Z : tm) A c, gtie Gamma A c (ceval Z E D) ->
-    cper (ty_ren xi (ty_dsubst tau A)) (cenv_id Theta) dvar (ceval (tm_ren xi (tm_dsubst tau c)) (cenv_id Theta) dvar) (ceval (tm_dsubst Dx Z) Ex dvar)).
-  { intros Z A c Hc.
-    pose proof (cper_r_eq _ _ _ _ _ _ GT (creg_eval Z _ _ Gx) (comp_eq_later Z xi tau E D G) (Hc tau xi Theta Hxi HT)) as P.
-    refine (cper_r_sim _ _ _ _ _ _ GT (creg_eval _ _ _ Gx) (fun m => eval_dsubst_sim m Z _ _ _) _).
-    exact (cper_r_eq _ _ _ _ _ _ GT (creg_eval _ _ _ Gx) (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (dcomp_id_l _))) P). }
-  assert (C : cteq j (is_equiv (TEl (tm_ren xi (tm_dsubst tau a))) (TEl (tm_ren xi (tm_dsubst tau b))) (tm_ren xi (tm_dsubst tau f))) (cenv_id Theta) dvar
-      (is_equiv (TEl (tm_dsubst Dx X)) (TEl (tm_dsubst Dx Y)) (tm_dsubst Dx F)) Ex dvar).
-  { apply cteq_is_equiv; [exact GT | exact Gx | apply kreach_cteq_el; [exact GT | exact Gx | exact (Mv _ _ _ Ha)] | apply kreach_cteq_el; [exact GT | exact Gx | exact (Mv _ _ _ Hb)] |].
-    pose proof (Mv _ _ _ Hf) as Pf; rewrite ty_fun_later in Pf; exact Pf. }
-  refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GT Gx GT Gx (ceenv_refl _) (dcomp_id_l dvar) (ceenv_refl _) (dcomp_id_l Dx)
-    (proj1 (cteq_ty_dsubst _ _ _ dvar Dx _ _ _ _ GT Gx) _)).
-  rewrite ty_dsubst_id, ty_dsubst_is_equiv; cbn [ty_dsubst]; exact C.
+  apply cteq_stage; [exact Gx |]; rewrite ty_dsubst_is_equiv; cbn [ty_dsubst].
+  pose proof (gtie_stage _ _ _ _ _ _ _ _ _ G Hxi HT Ha) as Pa; pose proof (gtie_stage _ _ _ _ _ _ _ _ _ G Hxi HT Hb) as Pb.
+  pose proof (gtie_stage _ _ _ _ _ _ _ _ _ G Hxi HT Hf) as Pf; rewrite ty_fun_later in Pf.
+  apply cteq_is_equiv; [exact GT | exact Gx | apply kreach_cteq_el; first [exact GT | exact Gx | exact Pa] | apply kreach_cteq_el; first [exact GT | exact Gx | exact Pb] | exact Pf].
 Qed.
 
 Section Point.

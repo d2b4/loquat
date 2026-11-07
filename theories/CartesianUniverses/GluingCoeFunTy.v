@@ -15,6 +15,31 @@ From Loquat.CartesianUniverses Require Export GluingCodeLine.
 From Loquat.CartesianUniverses Require Import GluingPathConst NbeKanCoeFun GluingTeq NbeSemComplete Presupposition NbeSimClo.
 Import ListNotations.
 
+(** A tie read in the environment of a later context, against the closure moved to that stage. *)
+Lemma gtie_stage Gamma A c (Z : tm) E D tau xi Theta : cereg E -> ren_ok xi (dctx tau Gamma) Theta -> wf_ctx [] Theta ->
+  gtie Gamma A c (ceval Z E D) ->
+  cper (ty_ren xi (ty_dsubst tau A)) (cenv_id Theta) dvar (ceval (tm_ren xi (tm_dsubst tau c)) (cenv_id Theta) dvar)
+    (ceval (tm_dsubst (dcomp tau D) Z) (cenv_ren xi (cenv_shift tau E)) dvar).
+Proof.
+  intros G Hxi HT Hc.
+  pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
+  pose proof (cereg_ren xi _ (cereg_shift tau _ G)) as Gx.
+  pose proof (cper_r_eq _ _ _ _ _ _ GT (creg_eval Z _ _ Gx) (comp_eq_later Z xi tau E D G) (Hc tau xi Theta Hxi HT)) as P.
+  refine (cper_r_sim _ _ _ _ _ _ GT (creg_eval _ _ _ Gx) (fun m => eval_dsubst_sim m Z _ _ _) _).
+  exact (cper_r_eq _ _ _ _ _ _ GT (creg_eval _ _ _ Gx) (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (dcomp_id_l _))) P).
+Qed.
+
+(** A type equal to a closure moved to the identity stage is equal to the closure at its own. *)
+Lemma cteq_stage j T Theta A Ex Dx : cereg Ex ->
+  cteq j T (cenv_id Theta) dvar (ty_dsubst Dx A) Ex dvar -> cteq j T (cenv_id Theta) dvar A Ex Dx.
+Proof.
+  intros Gx C.
+  pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
+  refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GT Gx GT Gx (ceenv_refl _) (dcomp_id_l dvar) (ceenv_refl _) (dcomp_id_l Dx)
+    (proj1 (cteq_ty_dsubst _ _ _ dvar Dx _ _ _ _ GT Gx) _)).
+  rewrite ty_dsubst_id; exact C.
+Qed.
+
 (** A function type between decodings is related to its closure, given its codes' ties. *)
 Lemma gty_rel_fun_el j X Y E D Gamma a b : cereg E ->
   gtie Gamma (TU j) a (ceval X E D) -> gtie Gamma (TU j) b (ceval Y E D) ->
@@ -23,19 +48,9 @@ Proof.
   intros G Ha Hb tau xi Theta Hxi HT; exists j; rewrite ty_fun_later.
   pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
   pose proof (cereg_ren xi _ (cereg_shift tau _ G)) as Gx.
-  set (Ex := cenv_ren xi (cenv_shift tau E)) in *; set (Dx := dcomp tau D).
-  assert (Mv : forall (Z : tm) c, gtie Gamma (TU j) c (ceval Z E D) ->
-    cper (TU j) (cenv_id Theta) dvar (ceval (tm_ren xi (tm_dsubst tau c)) (cenv_id Theta) dvar) (ceval (tm_dsubst Dx Z) Ex dvar)).
-  { intros Z c Hc.
-    pose proof (cper_r_eq _ _ _ _ _ _ GT (creg_eval Z _ _ Gx) (comp_eq_later Z xi tau E D G) (Hc tau xi Theta Hxi HT)) as P.
-    refine (cper_r_sim _ _ _ _ _ _ GT (creg_eval _ _ _ Gx) (fun m => eval_dsubst_sim m Z _ _ _) _).
-    exact (cper_r_eq _ _ _ _ _ _ GT (creg_eval _ _ _ Gx) (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (dcomp_id_l _))) P). }
-  assert (C : cteq j (TPi (TEl (tm_ren xi (tm_dsubst tau a))) (ty_ren S (TEl (tm_ren xi (tm_dsubst tau b))))) (cenv_id Theta) dvar
-      (TPi (TEl (tm_dsubst Dx X)) (ty_ren S (TEl (tm_dsubst Dx Y)))) Ex dvar).
-  { apply cteq_fun_reached; [exact GT | exact Gx | |]; apply kreach_cteq_el; try assumption; apply Mv; assumption. }
-  refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GT Gx GT Gx (ceenv_refl _) (dcomp_id_l dvar) (ceenv_refl _) (dcomp_id_l Dx)
-    (proj1 (cteq_ty_dsubst _ _ _ dvar Dx _ _ _ _ GT Gx) _)).
-  rewrite ty_dsubst_id; cbn [ty_dsubst]; rewrite ty_dsubst_ren; exact C.
+  apply cteq_stage; [exact Gx |]; cbn [ty_dsubst]; rewrite ty_dsubst_ren.
+  pose proof (gtie_stage _ _ _ _ _ _ _ _ _ G Hxi HT Ha) as Pa; pose proof (gtie_stage _ _ _ _ _ _ _ _ _ G Hxi HT Hb) as Pb.
+  apply cteq_fun_reached; [exact GT | exact Gx | |]; apply kreach_cteq_el; first [exact GT | exact Gx | exact Pa | exact Pb].
 Qed.
 
 Section FunTy.
