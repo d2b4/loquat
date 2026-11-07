@@ -201,9 +201,7 @@ Proof.
   rewrite (ty_subst_ext _ _ _ Ets), (ty_dsubst_ext _ _ _ (dcomp_id_l delta)) in Y0, Q0.
   rewrite (tm_subst_ext _ _ _ Ets), (tm_dsubst_ext _ _ _ (dcomp_id_l delta)) in Y0.
   rewrite dctx_id in Y0, Q0.
-  assert (ET : ty_subst (scons b tau) (ty_dsubst delta C) = ty_subst1 b C0).
-  { unfold ty_subst1; rewrite ty_subst_comp; apply ty_subst_ext; intros [| n]; [reflexivity |].
-    cbn; rewrite tm_subst_ren, <- (tm_subst_id (tau n)) at 1; apply tm_subst_ext; intros m; reflexivity. }
+  assert (ET : ty_subst (scons b tau) (ty_dsubst delta C) = ty_subst1 b C0) by (rewrite ty_subst1_up; reflexivity).
   assert (Etm : tm_subst (scons b tau) (tm_dsubst delta Bv) = bi).
   { cbn [tm_dsubst tm_subst]; f_equal.
     - rewrite ty_dsubst_ren, ty_subst_ren; apply ty_subst_ext; intros [| n]; reflexivity.

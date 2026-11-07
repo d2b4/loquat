@@ -53,19 +53,14 @@ fragment, which has no Kan composition and no Glue types.
         asks the relation of the model at every later stage. Split:
         - (n4d7b3d3b) `s1ind_comt`'s reading under its environment related, at
           the motive at the environment extended by the scrutinee, to the
-          `s1ind` of the variable there. Untested route: `NbeS1indGlue.v`'s
-          `cper_s1ind_hcom` at the extended context, as `NbeS1indSide.v`
-          applies it, and the reading there moved to the reading at the
-          context by a renaming past `s1ind_comt`'s four entries
-          (`csim_eval`) and the scrutinee read through its variable
-          (`ccof_var`, `cle_eval`); may split further;
-        - (n4d7b3d3c) the motive at a stuck composition: `gl_s1ind_comt` moved
-          by `gl_one_model` along `GluingS1indEnd.v`'s `s1com_teq_end` and
-          (n4d7b3d3b) to the motive's closure, and to the `s1ind` of the
-          scrutinee by `E_s1ind_com` and the scrutinee's equation, given its
-          premises at the base (`GluingS1indBase.v`) and along the tube
-          (`GluingS1indTube.v`);
-        - (n4d7b3d3d) the induction on `gs1`, its case `gs1_hcom` read at the
+          `s1ind` of the variable there, `GluingS1indStuckIh.v`'s hypothesis
+          `HP`. Untested route: `NbeS1indGlue.v`'s `cper_s1ind_hcom` at the
+          extended context, as `NbeS1indSide.v` applies it, and the reading
+          there moved to the reading at the context by a renaming past
+          `s1ind_comt`'s four entries (`csim_eval`) and the scrutinee read
+          through its variable (`ccof_var`, `cle_eval`); may split further;
+        - (n4d7b3d3d) the induction on `gs1`, its case `gs1_hcom` by
+          `GluingS1indStuckIh.v`'s `gl_s1ind_stuck`, read at the
           reading's cofibration as `GluingS1Stuck.v`'s `gs1_stuck_parts` reads
           it;
       - (n4d7b3d4) the rule `T_s1ind` in the gluing family, from the

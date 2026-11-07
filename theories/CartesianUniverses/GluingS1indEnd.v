@@ -66,18 +66,16 @@ Proof.
   assert (ET : ty_eq [] Delta (ty_dsubst1 r' A') (ty_subst (scons u tau) (ty_dsubst delta C))).
   { pose proof (genv_wf_ty _ _ _ _ _ _ Hg _ (W_sigma _ _ _ _ (W_s1 _ _ (proj1 (proj2 Hg))) HC)) as HS.
     cbn [ty_dsubst ty_subst] in HS; destruct (wf_sigma_inv _ _ _ _ HS) as (_ & WC0).
-    replace (ty_subst (scons u tau) (ty_dsubst delta C)) with (ty_subst1 u C0).
-    2:{ unfold ty_subst1; rewrite ty_subst_comp; apply ty_subst_ext; intros [| n]; [reflexivity |].
-        unfold up; cbn; rewrite tm_subst_ren; rewrite <- (tm_subst_id (tau n)) at 2; apply tm_subst_ext; intros m; reflexivity. }
-    rewrite ty_dsubst1_motive, fill_dsubst1.
+    rewrite <- ty_subst1_up, ty_dsubst1_motive, fill_dsubst1.
     exact (ty_eq_subst1_both _ _ _ _ _ _ _ (TE_refl _ _ _ WC0) (E_sym _ _ _ _ _ Hu)). }
   destruct (cteq_at_env _ _ _ ET) as (l & K3).
   exists (max k1 (max l k2)); rewrite dsubst_id.
   apply (cteq_trans _ _ _ _ (ty_dsubst1 r' A') (cenv_id Delta) dvar); [exact E1 | exact GI | exact GX | |].
   - exact (cteq_sym _ _ _ _ _ _ _ GI E1 (cteq_cumu _ _ _ _ _ _ _ _ (Nat.le_max_l _ _) K1)).
   - apply (cteq_trans _ _ _ _ (ty_subst (scons u tau) (ty_dsubst delta C)) (cenv_id Delta) dvar);
-      [exact GI | exact GI | exact GX | exact (cteq_cumu _ _ _ _ _ _ _ _ (Nat.le_trans _ _ _ (Nat.le_max_l l k2) (Nat.le_max_r k1 _)) K3) |].
-    exact (cteq_cumu _ _ _ _ _ _ _ _ (Nat.le_trans _ _ _ (Nat.le_max_r l k2) (Nat.le_max_r k1 _)) K2).
+      [exact GI | exact GI | exact GX | |].
+    + exact (cteq_cumu _ _ _ _ _ _ _ _ (Nat.le_trans _ _ _ (Nat.le_max_l l k2) (Nat.le_max_r k1 _)) K3).
+    + exact (cteq_cumu _ _ _ _ _ _ _ _ (Nat.le_trans _ _ _ (Nat.le_max_r l k2) (Nat.le_max_r k1 _)) K2).
 Qed.
 
 End End.

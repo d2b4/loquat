@@ -170,10 +170,8 @@ Proof.
   pose proof (cereg_shift s _ E1) as Es.
   pose proof (cereg_ccons _ _ (creg_shift (dscons x s) _ Rt) (cereg_shift s _ G)) as Gt.
   (* The type and the term at the point. *)
-  assert (ET : ty_subst (scons (ts s x) (taus s)) (ty_dsubst (dcomp s delta) C) = ty_subst1 (ts s x) (ty_dsubst s C0)).
-  { rewrite s1ind_later_ty; unfold ty_subst1; rewrite ty_subst_comp.
-    apply ty_subst_ext; intros [| n]; [reflexivity |].
-    cbn; rewrite tm_subst_ren, <- (tm_subst_id (tm_ren _ _)) at 1; apply tm_subst_ext; intros m; reflexivity. }
+  assert (ET : ty_subst (scons (ts s x) (taus s)) (ty_dsubst (dcomp s delta) C) = ty_subst1 (ts s x) (ty_dsubst s C0))
+    by (rewrite s1ind_later_ty, ty_subst1_up; reflexivity).
   assert (Etm : tm_subst (scons (ts s x) (taus s)) (tm_dsubst (dcomp s delta) Bv) = ci s x).
   { rewrite s1ind_later_ty, s1ind_later_tm, s1ind_later_loop; cbn [tm_dsubst tm_subst]; f_equal.
     - rewrite ty_dsubst_ren, ty_subst_ren; apply ty_subst_ext; intros [| n]; reflexivity.
