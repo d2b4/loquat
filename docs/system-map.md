@@ -769,3 +769,14 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
+- C4's `CheckerUniv.v` states its decodings and lifts twice: `form_el_pointed` repeats `form_el_nil` step for
+  step, and `infer_clift_pointed` repeats `infer_clift_nil`, differing only in the reading called
+  (`CheckerUnivHead.v`'s `read_univ_pointed` for `read_univ`, whose results have one shape at `phi`, `[]` for
+  `read_univ`) and in the levels' uniqueness (`univ_level_cof` at `pointed_sat` for `NbeDistinct.v`'s
+  `ty_eq_U_level`, which `univ_level_cof` gives at `Instances.sat_nil`). Fixing it states each case once over a
+  reading, so the codes of part (e3d3d2) (`docs/plans/c4-dec.md`), which read their domain's or base's closure
+  at its universe head under no and pointed hypotheses, are instances instead of two more copies each. Fix: in
+  `CheckerUniv.v`, state the decoding and the lift once over hypotheses `phi` with a stage that makes them hold
+  and a reading at `phi` of the inferred closure as a universe (`read_univ`'s and `read_univ_pointed`'s common
+  shape, its fuel witness dropped), and define `form_el_nil`, `form_el_pointed`, `infer_clift_nil` and
+  `infer_clift_pointed` as instances with their statements unchanged.
