@@ -10,7 +10,8 @@
     hypotheses every type is equal to every other, and the body is
     checked at the booleans over the booleans. Under hypotheses that
     entail the equations of a face that unification solves, the
-    closure's instance at the face's unifier is read as under none, and
+    closure's instance at the face's unifier is read as under none
+    (CheckerFormer.v's [read_pi_pointed]), and
     the parts it gives are related face by face under the hypotheses
     (CheckerPointed.v), the type's equality to a Π type brought back by
     the unifier's equations (CtxConv.v). Parts (e3d3b3a) and
@@ -129,14 +130,8 @@ Definition check_lam_pointed phi F theta t :
   checks phi t -> checks phi (lam t).
 Proof.
   intros HF Hs He ct D [[A rho] delta] Ex.
-  assert (Ex0 : exists Gamma0 T0, ctx_of [] (map (clo_at theta) D) Gamma0 /\
-    ty_of [] Gamma0 (A, cenv_shift theta rho, dcomp theta delta) T0).
-  { destruct Ex as (Gamma & T & HG & HT); exists (dctx theta Gamma), (ty_dsubst theta T).
-    exact (conj (ctx_of_pointed _ _ _ HF Hs He _ _ HG) (ty_of_pointed _ _ _ HF Hs _ _ _ HT)). }
-  destruct (read_pi _ _ _ _ Ex0) as [[[[[A' B'] rho'] delta'] [Ew Hpi]] | Hn];
-    [| right; intros Gamma T HG HT (X0 & (A0 & B0 & -> & _) & E)%has_ty_inv;
-       exact (Hn _ _ (ctx_of_pointed _ _ _ HF Hs He _ _ HG) (ty_of_pointed _ _ _ HF Hs _ _ _ HT) _ _
-         (ty_eq_inst _ _ _ _ _ E (pointed_sat _ _ _ HF Hs)))].
+  destruct (read_pi_pointed _ _ _ _ _ _ _ HF Hs He Ex) as [[[[[A' B'] rho'] delta'] [Ew Hpi]] | Hn];
+    [| right; intros Gamma T HG HT (X0 & (A0 & B0 & -> & _) & E)%has_ty_inv; exact (Hn _ _ HG HT _ _ E)].
   assert (Ex' : exists Gamma' T', ctx_of phi ((A', rho', delta') :: D) Gamma' /\
     ty_of phi Gamma' (B', ccons (cvar0 A' rho' delta') (cenv_ren S rho'), delta') T').
   { destruct Ex as (Gamma & T & HG & HT), Ew as (m & Ew).

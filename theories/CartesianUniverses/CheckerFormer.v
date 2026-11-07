@@ -6,8 +6,14 @@
     to one with the former at its head (HeadInversion.v), and a search
     over fuels finds one at which the closure unfolds to such a closure
     (CheckerParts.v); otherwise no type related to the closure is equal
-    to one ([read_former]). Its instances at Π and Σ are the heads
-    read by the cases of λ and pairs ([read_pi], [read_sigma]). The
+    to one ([read_former]). Under hypotheses that entail the equations
+    of a face that unification solves, the closure's instance at the
+    face's unifier is read so, and when it is not the former, no type
+    related to the closure is equal under the hypotheses to one with
+    the former at its head (CheckerPointed.v, [read_former_pointed]).
+    Their instances at Π and Σ are the heads read by the cases of λ,
+    pairs, applications and projections ([read_pi], [read_sigma] and
+    their [_pointed] forms). The
     domain and family of a closure unfolded to a former are related to
     the parts of a type equal to one, the family at the value of each
     term of the domain ([former_parts]), for the cases of pairs,
@@ -106,6 +112,34 @@ Proof.
     exists m, (A', B', rho', delta'); rewrite Ew; cbn; rewrite (proj2 (HKof _ _ _) eq_refl); reflexivity. }
   destruct (fuel_search _ Exh) as [[[[A' B'] rho'] delta'] Hh]; left; exists (A', B', rho', delta'); split; [| exact Hs].
   destruct Hh as (m & Hm); exists m; exact (former_of_some _ _ _ _ _ Hm).
+Defined. (* computes: a decider, run by reduction *)
+
+(** A former whose instances at a stage are instances of the former. *)
+Hypothesis HKd : forall s A B, ty_dsubst s (K A B) = K (ty_dsubst s A) (ty_dsubst s B).
+
+(** Under hypotheses that entail a solved face's equations, a closure
+    related to a type is read at the face's unifier: its instance there
+    unfolds at a fuel to a closure with the former at its head, and
+    every type related to the instance is equal to one with the former
+    at its head; or no type related to the closure is equal under the
+    hypotheses to one that has it. *)
+Definition read_former_pointed phi F theta D A rho delta :
+  In F (choices (map nf phi)) -> solve dvar F = Some theta -> (forall e, In e F -> entails phi (eqc e)) ->
+  (exists Gamma T, ctx_of phi D Gamma /\ ty_of phi Gamma (A, rho, delta) T) ->
+  {p : ty * ty * cenv * stage | let '(A', B', rho', delta') := p in
+    (exists m, cwhd m A (cenv_shift theta rho) (dcomp theta delta) = (K A' B', rho', delta')) /\
+    forall Gamma0 T0, ctx_of [] (map (clo_at theta) D) Gamma0 ->
+      ty_of [] Gamma0 (A, cenv_shift theta rho, dcomp theta delta) T0 -> exists X Y, ty_eq [] Gamma0 T0 (K X Y)}
+  + {forall Gamma T, ctx_of phi D Gamma -> ty_of phi Gamma (A, rho, delta) T -> forall X Y, ~ ty_eq phi Gamma (K X Y) T}.
+Proof.
+  intros HF Hs He Ex.
+  assert (Ex0 : exists Gamma0 T0, ctx_of [] (map (clo_at theta) D) Gamma0 /\
+    ty_of [] Gamma0 (A, cenv_shift theta rho, dcomp theta delta) T0).
+  { destruct Ex as (Gamma & T & HG & HT); exists (dctx theta Gamma), (ty_dsubst theta T).
+    exact (conj (ctx_of_pointed _ _ _ HF Hs He _ _ HG) (ty_of_pointed _ _ _ HF Hs _ _ _ HT)). }
+  destruct (read_former _ _ _ _ Ex0) as [p | Hn]; [left; exact p | right].
+  intros Gamma T HG HT X Y E; pose proof (ty_eq_inst _ _ _ _ _ E (pointed_sat _ _ _ HF Hs)) as E0.
+  rewrite HKd in E0; exact (Hn _ _ (ctx_of_pointed _ _ _ HF Hs He _ _ HG) (ty_of_pointed _ _ _ HF Hs _ _ _ HT) _ _ E0).
 Defined. (* computes: a decider, run by reduction *)
 
 End Former.
@@ -209,6 +243,14 @@ Proof. destruct T; cbn; split; intros E; try discriminate; injection E as -> ->;
 Definition read_pi := read_former TPi pi_ty_of pi_ty_of_iff nbety_pi_inv nbety_pi_head crel_pi.
 
 Definition read_sigma := read_former TSigma sigma_ty_of sigma_ty_of_iff nbety_sigma_inv nbety_sigma_head crel_sigma.
+
+(** The same, at the unifier of a face that hypotheses entail. *)
+Definition read_pi_pointed :=
+  read_former_pointed TPi pi_ty_of pi_ty_of_iff nbety_pi_inv nbety_pi_head crel_pi (fun _ _ _ => eq_refl).
+
+Definition read_sigma_pointed :=
+  read_former_pointed TSigma sigma_ty_of sigma_ty_of_iff nbety_sigma_inv nbety_sigma_head crel_sigma
+    (fun _ _ _ => eq_refl).
 
 (** * Examples *)
 

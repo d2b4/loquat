@@ -13,7 +13,8 @@
     every type is equal to every other, and the components are checked
     at the booleans. Under hypotheses that entail the equations of a
     face that unification solves, the closure's instance at the face's
-    unifier is read as under none (CheckerPointed.v), and the second
+    unifier is read as under none (CheckerFormer.v's
+    [read_sigma_pointed]), and the second
     component is checked against the family at the value of the first's
     instance there, whose type is equal under the hypotheses to the
     family's instance at the first component (DimConv.v). Parts
@@ -33,7 +34,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Import GluingEnvModel Presupposition TermInversion CheckerCtx CheckerHead
-  CheckerConvFaces CheckerCases CheckerSyn CheckerBool CheckerFormer CheckerPointed.
+  CheckerConvFaces CheckerCases CheckerSyn CheckerBool CheckerFormer.
 Import ListNotations.
 
 (** * The parts of a Σ closure *)
@@ -132,14 +133,8 @@ Definition check_pair_pointed phi F theta u v :
   checks phi u -> checks phi v -> checks phi (pair u v).
 Proof.
   intros HF Hs He cu cv D [[A rho] delta] Ex.
-  assert (Ex0 : exists Gamma0 T0, ctx_of [] (map (clo_at theta) D) Gamma0 /\
-    ty_of [] Gamma0 (A, cenv_shift theta rho, dcomp theta delta) T0).
-  { destruct Ex as (Gamma & T & HG & HT); exists (dctx theta Gamma), (ty_dsubst theta T).
-    exact (conj (ctx_of_pointed _ _ _ HF Hs He _ _ HG) (ty_of_pointed _ _ _ HF Hs _ _ _ HT)). }
-  destruct (read_sigma _ _ _ _ Ex0) as [[[[[A' B'] rho'] delta'] [Ew Hsg]] | Hn];
-    [| right; intros Gamma T HG HT (X0 & (A0 & B0 & -> & _) & E)%has_ty_inv;
-       exact (Hn _ _ (ctx_of_pointed _ _ _ HF Hs He _ _ HG) (ty_of_pointed _ _ _ HF Hs _ _ _ HT) _ _
-         (ty_eq_inst _ _ _ _ _ E (pointed_sat _ _ _ HF Hs)))].
+  destruct (read_sigma_pointed _ _ _ _ _ _ _ HF Hs He Ex) as [[[[[A' B'] rho'] delta'] [Ew Hsg]] | Hn];
+    [| right; intros Gamma T HG HT (X0 & (A0 & B0 & -> & _) & E)%has_ty_inv; exact (Hn _ _ HG HT _ _ E)].
   assert (Ex1 : exists Gamma X, ctx_of phi D Gamma /\ ty_of phi Gamma (A', rho', delta') X).
   { destruct Ex as (Gamma & T & HG & HT), Ew as (m & Ew).
     destruct (pair_parts_pointed _ _ _ _ _ _ _ _ _ _ _ _ _ _ HF Hs He HG HT Hsg Ew) as (X & _ & _ & H1 & _).

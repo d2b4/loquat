@@ -1,8 +1,8 @@
 (** The cases of applications and projections in C4's checker under
     pointed cofibration hypotheses: hypotheses that entail the equations
     of a face that unification solves. The head's inferred closure is
-    read at the face's unifier under no hypotheses (CheckerPointed.v),
-    as under none (CheckerElim.v), and the parts it gives are related
+    read at the face's unifier under no hypotheses, as under none
+    (CheckerFormer.v's [read_pi_pointed] and [read_sigma_pointed]), and the parts it gives are related
     face by face under the hypotheses (CheckerFormer.v's
     [former_parts_pointed]). An application's closure is the family at
     the value of the argument's instance at the unifier, and a second
@@ -25,7 +25,7 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Import GluingEnvModel Presupposition TermInversion
   InjectivityFaces CheckerCtx CheckerHead CheckerParts CheckerConvFaces CheckerCases CheckerFormer CheckerPair
-  CheckerBool CheckerPointed CheckerElim.
+  CheckerBool CheckerElim.
 Import ListNotations.
 
 (** * The parts of a Π closure at the unifier *)
@@ -46,20 +46,6 @@ Proof.
 Qed.
 
 (** * The parts of an inferred closure at the unifier *)
-
-(** A closure inferred for a term under hypotheses that entail a solved
-    face's equations has its instance at the face's unifier related to
-    a type at a context related to the closures' instances there. *)
-Lemma ex_ty_of_inferred_pointed phi F theta D t C :
-  In F (choices (map nf phi)) -> solve dvar F = Some theta -> (forall e, In e F -> entails phi (eqc e)) ->
-  (exists Gamma, ctx_of phi D Gamma) ->
-  (forall Gamma, ctx_of phi D Gamma -> exists T, principal phi Gamma t T /\ crel_ty_cof phi Gamma T C) ->
-  exists Gamma0 T0, ctx_of [] (map (clo_at theta) D) Gamma0 /\ ty_of [] Gamma0 (clo_at theta C) T0.
-Proof.
-  intros HF Hs He Ex HC; destruct (ex_ty_of_inferred _ _ _ _ Ex HC) as (Gamma & T & HG & HT).
-  exists (dctx theta Gamma), (ty_dsubst theta T).
-  exact (conj (ctx_of_pointed _ _ _ HF Hs He _ _ HG) (ty_of_pointed _ _ _ HF Hs _ _ _ HT)).
-Qed.
 
 Section Pointed.
 
@@ -113,13 +99,11 @@ Proof.
   intros HF Hs He it cu D Ex.
   destruct (it _ Ex) as [[[[A rho] delta] HC] | N];
     [| right; intros Gamma HG X (Y & (A0 & B0 & Ht & _) & _)%has_ty_inv; exact (N _ HG _ Ht)].
-  destruct (read_pi _ _ _ _ (ex_ty_of_inferred_pointed _ _ _ _ _ _ HF Hs He Ex HC))
+  destruct (read_pi_pointed _ _ _ _ _ _ _ HF Hs He (ex_ty_of_inferred _ _ _ _ Ex HC))
     as [[[[[A' B'] rho'] delta'] [Ew Hpi]] | Hn];
     [| right; intros Gamma HG X (Y & (A0 & B0 & Ht & _) & _)%has_ty_inv;
        destruct (HC _ HG) as (T & (HT & Hp) & H);
-       exact (Hn _ _ (ctx_of_pointed _ _ _ HF Hs He _ _ HG)
-         (ty_of_pointed _ _ _ HF Hs _ _ _ (conj (has_ty_wf_ty _ _ _ _ HT) H)) _ _
-         (TE_sym _ _ _ _ (ty_eq_inst _ _ _ _ _ (Hp _ Ht) (pointed_sat _ _ _ HF Hs))))].
+       exact (Hn _ _ HG (conj (has_ty_wf_ty _ _ _ _ HT) H) _ _ (TE_sym _ _ _ _ (Hp _ Ht)))].
   pose proof (inferred_parts_pointed _ app_parts_pointed _ _ _ _ _ _ _ _ _ _ _ _ HF Hs He HC Hpi Ew) as Hq.
   assert (Ex1 : exists Gamma X, ctx_of phi D Gamma /\ ty_of phi Gamma (A', rho', delta') X).
   { destruct Ex as (Gamma & HG); destruct (Hq _ HG) as (T & X & Y & _ & _ & H1 & _).
@@ -150,13 +134,11 @@ Proof.
   intros HF Hs He it D Ex.
   destruct (it _ Ex) as [[[[A rho] delta] HC] | N];
     [| right; intros Gamma HG X (Y & (B0 & Ht) & _)%has_ty_inv; exact (N _ HG _ Ht)].
-  destruct (read_sigma _ _ _ _ (ex_ty_of_inferred_pointed _ _ _ _ _ _ HF Hs He Ex HC))
+  destruct (read_sigma_pointed _ _ _ _ _ _ _ HF Hs He (ex_ty_of_inferred _ _ _ _ Ex HC))
     as [[[[[A' B'] rho'] delta'] [Ew Hsg]] | Hn];
     [| right; intros Gamma HG X (Y & (B0 & Ht) & _)%has_ty_inv;
        destruct (HC _ HG) as (T & (HT & Hp) & H);
-       exact (Hn _ _ (ctx_of_pointed _ _ _ HF Hs He _ _ HG)
-         (ty_of_pointed _ _ _ HF Hs _ _ _ (conj (has_ty_wf_ty _ _ _ _ HT) H)) _ _
-         (TE_sym _ _ _ _ (ty_eq_inst _ _ _ _ _ (Hp _ Ht) (pointed_sat _ _ _ HF Hs))))].
+       exact (Hn _ _ HG (conj (has_ty_wf_ty _ _ _ _ HT) H) _ _ (TE_sym _ _ _ _ (Hp _ Ht)))].
   pose proof (inferred_parts_pointed _ pair_parts_pointed _ _ _ _ _ _ _ _ _ _ _ _ HF Hs He HC Hsg Ew) as Hq.
   left; exists (A', rho', delta'); intros Gamma HG.
   destruct (Hq _ HG) as (T & X & Y & (HT & Hp) & E & H1 & _).
@@ -177,13 +159,11 @@ Proof.
   intros HF Hs He it D Ex.
   destruct (it _ Ex) as [[[[A rho] delta] HC] | N];
     [| right; intros Gamma HG X (Y & (A0 & B0 & Ht & _) & _)%has_ty_inv; exact (N _ HG _ Ht)].
-  destruct (read_sigma _ _ _ _ (ex_ty_of_inferred_pointed _ _ _ _ _ _ HF Hs He Ex HC))
+  destruct (read_sigma_pointed _ _ _ _ _ _ _ HF Hs He (ex_ty_of_inferred _ _ _ _ Ex HC))
     as [[[[[A' B'] rho'] delta'] [Ew Hsg]] | Hn];
     [| right; intros Gamma HG X (Y & (A0 & B0 & Ht & _) & _)%has_ty_inv;
        destruct (HC _ HG) as (T & (HT & Hp) & H);
-       exact (Hn _ _ (ctx_of_pointed _ _ _ HF Hs He _ _ HG)
-         (ty_of_pointed _ _ _ HF Hs _ _ _ (conj (has_ty_wf_ty _ _ _ _ HT) H)) _ _
-         (TE_sym _ _ _ _ (ty_eq_inst _ _ _ _ _ (Hp _ Ht) (pointed_sat _ _ _ HF Hs))))].
+       exact (Hn _ _ HG (conj (has_ty_wf_ty _ _ _ _ HT) H) _ _ (TE_sym _ _ _ _ (Hp _ Ht)))].
   pose proof (inferred_parts_pointed _ pair_parts_pointed _ _ _ _ _ _ _ _ _ _ _ _ HF Hs He HC Hsg Ew) as Hq.
   left; exists (B', ccons (ceval (tm_dsubst theta (fst t)) (senv (map (clo_at theta) D) (fun k => k)) dvar) rho',
     delta').

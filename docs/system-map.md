@@ -769,26 +769,14 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- C4's checker reads a closure's head at the unifier of the face that pointed hypotheses entail five times:
-  `CheckerLam.v`'s `check_lam_pointed`, `CheckerPair.v`'s `check_pair_pointed` and `CheckerElimPointed.v`'s
-  `infer_app_pointed`, `infer_fst_pointed` and `infer_snd_pointed` each build the instances of the context and of
-  the type at the unifier by `ctx_of_pointed` and `ty_of_pointed` (in the last three through
-  `ex_ty_of_inferred_pointed`), call `read_pi` or `read_sigma` on them, and refute the case where the head is not
-  the former by the same instance of a type equality, `ty_eq_inst` at `pointed_sat`. Fixing it states the reading
-  once in `CheckerFormer.v`, as a decider over a former, `read_former_pointed`: from a closure related under the
-  hypotheses to a type at a context related to the closures, either the instance unfolds at a fuel to the former
-  and every type related to it is equal to one with it at its head, or no type related to the closure under the
-  hypotheses is equal under them to one with the former at its head. The five cases then read it in one step.
-  Builds on it: the open parts (e3d3c) and (e3d3d) of `docs/plans/c4-dec.md`, whose paths and Glue types read a
-  head under pointed hypotheses too, and the next entry.
 - C4's checker reads the head of an inferred closure six times: `CheckerElim.v`'s `infer_app_nil`,
   `infer_fst_nil` and `infer_snd_nil`, and `CheckerElimPointed.v`'s three `_pointed` cases, each destruct the
-  head's inference, refute the case where it infers nothing, call `read_pi` or `read_sigma` on
-  `ex_ty_of_inferred` or `ex_ty_of_inferred_pointed`, refute the case where the head is not the former, and apply
+  head's inference, refute the case where it infers nothing, call `read_pi` or `read_pi_pointed`, `read_sigma` or
+  `read_sigma_pointed` on `ex_ty_of_inferred`, refute the case where the head is not the former, and apply
   `inferred_parts` or `inferred_parts_pointed`; both refutations end in the same fact, that the term has no type
   with the former at its head, and both applications repeat the step that relates the domain to a type
-  (`Ex1`). Fixing it, after the previous entry, states the reading once under no hypotheses and once under
+  (`Ex1`). Fixing it states the reading once under no hypotheses and once under
   pointed ones, as deciders over a former (`read_inferred` and `read_inferred_pointed`) that return the
   closure's parts with `inferred_parts`'s conclusion, or that at every context related to the closures the term
-  has no type `K X Y`; `ex_ty_of_inferred`, `inferred_parts` and their `_pointed` forms fold into them. Builds on
+  has no type `K X Y`; `ex_ty_of_inferred`, `inferred_parts` and `inferred_parts_pointed` fold into them. Builds on
   it: the eliminations of the open parts (e3d3c) and (e3d3d), path application and `unglue` among them.
