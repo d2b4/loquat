@@ -58,7 +58,7 @@ Lemma cteq_of_form l X E D : cereg E ->
 Proof.
   intros G H E1 E1' D1 K.
   destruct (kreach_reg _ _ _ _ _ _ G G K) as (G1 & G1').
-  destruct (kreach_form _ _ _ _ _ _ G G K) as (xi & s & H1 & H2 & H3).
+  destruct (kreach_norm _ _ _ _ _ _ G G K) as (xi & s & H1 & H2 & H3).
   pose proof (cereg_ren xi _ (cereg_shift s _ G)) as Gx.
   exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gx Gx G1 G1' (ceenv_sym _ _ H1) (seq_sym _ _ H3) (ceenv_sym _ _ H2) (seq_sym _ _ H3) (H xi s)).
 Qed.

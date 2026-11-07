@@ -26,7 +26,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeKanGlue NbeKanIcomKan NbeEquivParts.
-From Loquat.CartesianUniverses Require Import NbeKanLineEl NbeKanLineGlueAll NbeReach NbeSemDsubst NbeAbsKripke
+From Loquat.CartesianUniverses Require Import NbeKanLineEl NbeKanLineGlueAll NbeReach NbeSemDsubst
   Equivalences.
 Import ListNotations.
 
@@ -46,29 +46,6 @@ Proof.
   intros Ea Ea' X; inversion X; subst; try congruence.
   split; [exact H9 | split; [intros s; exists (RB s); exact (H11 s) |]].
   intros s Hs; exists (RE s); split; [exact (H25 s Hs) | exact (H26 s Hs)].
-Qed.
-
-(** Every pair reached is a renaming of a later stage. *)
-Lemma kreach_norm E E' D E1 E1' D1 : cereg E -> cereg E' -> kreach E E' D E1 E1' D1 ->
-  exists xi sigma, ceenv E1 (cenv_ren xi (cenv_shift sigma E)) /\
-    ceenv E1' (cenv_ren xi (cenv_shift sigma E')) /\ seq D1 (dcomp sigma D).
-Proof.
-  intros G G' K; induction K as [| xi s E1 E1' D1 K (xi0 & s0 & H1 & H1' & HD) |
-    s E1 E1' D1 K (xi0 & s0 & H1 & H1' & HD)].
-  - exists (fun n => n), dvar; split; [| split].
-    + exact (ceenv_sym _ _ (ceenv_trans _ _ _ (ceenv_ren_id _) (ceenv_shift_dvar _ G))).
-    + exact (ceenv_sym _ _ (ceenv_trans _ _ _ (ceenv_ren_id _) (ceenv_shift_dvar _ G'))).
-    + exact (seq_sym _ _ (dcomp_id_l D)).
-  - exists (fun n => xi (xi0 n)), (dcomp s s0); split; [| split].
-    + exact (ceenv_trans _ _ _ (ceenv_kripke xi s _ _ H1) (ceenv_kripke2 xi0 s0 xi s E G)).
-    + exact (ceenv_trans _ _ _ (ceenv_kripke xi s _ _ H1') (ceenv_kripke2 xi0 s0 xi s E' G')).
-    + exact (seq_trans _ _ _ (dcomp_seq _ _ _ _ (seq_refl s) HD) (seq_sym _ _ (dcomp_assoc s s0 D))).
-  - exists (fun n => xi0 n), (dcomp s s0); split; [| split].
-    + refine (ceenv_trans _ _ _ (ceenv_sym _ _ (ceenv_ren_id _)) _).
-      exact (ceenv_trans _ _ _ (ceenv_kripke (fun n => n) s _ _ H1) (ceenv_kripke2 xi0 s0 (fun n => n) s E G)).
-    + refine (ceenv_trans _ _ _ (ceenv_sym _ _ (ceenv_ren_id _)) _).
-      exact (ceenv_trans _ _ _ (ceenv_kripke (fun n => n) s _ _ H1') (ceenv_kripke2 xi0 s0 (fun n => n) s E' G')).
-    + exact (seq_trans _ _ _ (dcomp_seq _ _ _ _ (seq_refl s) HD) (seq_sym _ _ (dcomp_assoc s s0 D))).
 Qed.
 
 (** * Stages *)

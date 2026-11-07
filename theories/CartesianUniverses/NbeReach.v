@@ -6,15 +6,16 @@
     of NbeContrEq.v ask their types to be equal at every pair reached.
     Here: the relation is transitive, keeps environments regular and
     cofibrations satisfied, has its right environments reached from the
-    right one and any right environment in its place, and keeps two
-    related evaluations related where the type is equal at the pairs
-    reached.
+    right one and any right environment in its place, is a renaming of a
+    later stage at every pair reached, and keeps two related evaluations
+    related where the type is equal at the pairs reached.
 
     Source: Written here, following C3's NbeReach.v (CartesianCircle),
-    unchanged but for its last lemma: C4's relations move along a
-    renaming by [cper_kripke], which asks the type's equality at the
-    renamed environment, so [kreach_cper_eval] takes it at every pair
-    reached, where C3 moves them by [cper_ren]. C3's file follows C2's
+    unchanged but for its last two lemmas: [kreach_norm] is new here,
+    and C4's relations move along a renaming by [cper_kripke], which
+    asks the type's equality at the renamed environment, so
+    [kreach_cper_eval] takes it at every pair reached, where C3 moves
+    them by [cper_ren]. C3's file follows C2's
     NbeReach.v (CartesianGlue), written for the definitions of Angiuli,
     Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and
     models of Cartesian cubical type theory, Mathematical Structures in
@@ -27,7 +28,7 @@
 
 From Loquat.CartesianInterval Require Import Stages.
 From Loquat.CartesianUniverses Require Export NbeKanContr.
-From Loquat.CartesianUniverses Require Import NbeCperStat.
+From Loquat.CartesianUniverses Require Import NbeCperStat NbeAbsKripke.
 
 (** [kreach E E' D E1 E1' D1]: the pair of environments [E1], [E1'] at
     [D1] is reached from [E], [E'] at [D] by renamings after later
@@ -82,6 +83,29 @@ Proof.
   - exists E'; apply kreach_refl.
   - exists (cenv_ren xi (cenv_shift sigma E1')); apply kreach_ren, IH.
   - exists (cenv_shift s E1'); apply kreach_shift, IH.
+Qed.
+
+(** Every pair reached is a renaming of a later stage. *)
+Lemma kreach_norm E E' D E1 E1' D1 : cereg E -> cereg E' -> kreach E E' D E1 E1' D1 ->
+  exists xi sigma, ceenv E1 (cenv_ren xi (cenv_shift sigma E)) /\
+    ceenv E1' (cenv_ren xi (cenv_shift sigma E')) /\ seq D1 (dcomp sigma D).
+Proof.
+  intros G G' K; induction K as [| xi s E1 E1' D1 K (xi0 & s0 & H1 & H1' & HD) |
+    s E1 E1' D1 K (xi0 & s0 & H1 & H1' & HD)].
+  - exists (fun n => n), dvar; split; [| split].
+    + exact (ceenv_sym _ _ (ceenv_trans _ _ _ (ceenv_ren_id _) (ceenv_shift_dvar _ G))).
+    + exact (ceenv_sym _ _ (ceenv_trans _ _ _ (ceenv_ren_id _) (ceenv_shift_dvar _ G'))).
+    + exact (seq_sym _ _ (dcomp_id_l D)).
+  - exists (fun n => xi (xi0 n)), (dcomp s s0); split; [| split].
+    + exact (ceenv_trans _ _ _ (ceenv_kripke xi s _ _ H1) (ceenv_kripke2 xi0 s0 xi s E G)).
+    + exact (ceenv_trans _ _ _ (ceenv_kripke xi s _ _ H1') (ceenv_kripke2 xi0 s0 xi s E' G')).
+    + exact (seq_trans _ _ _ (dcomp_seq _ _ _ _ (seq_refl s) HD) (seq_sym _ _ (dcomp_assoc s s0 D))).
+  - exists (fun n => xi0 n), (dcomp s s0); split; [| split].
+    + refine (ceenv_trans _ _ _ (ceenv_sym _ _ (ceenv_ren_id _)) _).
+      exact (ceenv_trans _ _ _ (ceenv_kripke (fun n => n) s _ _ H1) (ceenv_kripke2 xi0 s0 (fun n => n) s E G)).
+    + refine (ceenv_trans _ _ _ (ceenv_sym _ _ (ceenv_ren_id _)) _).
+      exact (ceenv_trans _ _ _ (ceenv_kripke (fun n => n) s _ _ H1') (ceenv_kripke2 xi0 s0 (fun n => n) s E' G')).
+    + exact (seq_trans _ _ _ (dcomp_seq _ _ _ _ (seq_refl s) HD) (seq_sym _ _ (dcomp_assoc s s0 D))).
 Qed.
 
 (** Two terms related at a pair of environments stay so at the pairs

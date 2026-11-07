@@ -17,30 +17,6 @@ From Loquat.CartesianUniverses Require Export GluingKanBound.
 From Loquat.CartesianUniverses Require Import GluingPathConst NbeKanPiLaws NbeNeApp NbeRenLaws GluingReflectVar GluingPathParts NbeSemComplete.
 Import ListNotations.
 
-(** * The environments reached *)
-
-Lemma kreach_form E E' D E1 E1' D1 : cereg E -> cereg E' -> kreach E E' D E1 E1' D1 ->
-  exists xi s, ceenv E1 (cenv_ren xi (cenv_shift s E)) /\ ceenv E1' (cenv_ren xi (cenv_shift s E')) /\ seq D1 (dcomp s D).
-Proof.
-  intros G G' K; induction K as [| xi sigma E1 E1' D1 K (x & s & H1 & H2 & H3) | s0 E1 E1' D1 K (x & s & H1 & H2 & H3)].
-  - exists (fun n => n), dvar; split; [exact (ceenv_sym _ _ (ceenv_ren_id_shift _ G)) |].
-    split; [exact (ceenv_sym _ _ (ceenv_ren_id_shift _ G')) | exact (seq_sym _ _ (dcomp_id_l _))].
-  - exists (fun n => xi (x n)), (dcomp sigma s); split; [| split].
-    + refine (ceenv_trans _ _ _ (ceenv_ren _ _ _ (ceenv_shift _ _ _ H1)) _).
-      refine (ceenv_trans _ _ _ (ceenv_ren _ _ _ (ceenv_sym _ _ (ceenv_ren_shift x sigma s E G))) _).
-      exact (ceenv_ren_comp _ _ _).
-    + refine (ceenv_trans _ _ _ (ceenv_ren _ _ _ (ceenv_shift _ _ _ H2)) _).
-      refine (ceenv_trans _ _ _ (ceenv_ren _ _ _ (ceenv_sym _ _ (ceenv_ren_shift x sigma s E' G'))) _).
-      exact (ceenv_ren_comp _ _ _).
-    + exact (seq_trans _ _ _ (dcomp_seq _ _ _ _ (seq_refl _) H3) (seq_sym _ _ (dcomp_assoc _ _ _))).
-  - exists x, (dcomp s0 s); split; [| split].
-    + refine (ceenv_trans _ _ _ (ceenv_shift _ _ _ H1) _).
-      exact (ceenv_sym _ _ (ceenv_ren_shift x s0 s E G)).
-    + refine (ceenv_trans _ _ _ (ceenv_shift _ _ _ H2) _).
-      exact (ceenv_sym _ _ (ceenv_ren_shift x s0 s E' G')).
-    + exact (seq_trans _ _ _ (dcomp_seq _ _ _ _ (seq_refl _) H3) (seq_sym _ _ (dcomp_assoc _ _ _))).
-Qed.
-
 (** * A function type's parts at every environment reached *)
 
 Lemma cteq_fun_at l T B Tc Bc E D E' D' : cereg E -> cereg E' ->
@@ -85,7 +61,7 @@ Let at_reached (X Xc : ty)
   forall E1 E1' D1, kreach E E' dvar E1 E1' D1 -> cteq l X E1 D1 (ty_dsubst D' Xc) E1' D1.
 Proof.
   intros E1 E1' D1 K.
-  destruct (kreach_form _ _ _ _ _ _ G G' K) as (xi & s & H1 & H2 & H3).
+  destruct (kreach_norm _ _ _ _ _ _ G G' K) as (xi & s & H1 & H2 & H3).
   destruct (kreach_reg _ _ _ _ _ _ G G' K) as (G1 & G1').
   apply (cteq_dsubst_r _ _ _ _ _ _ _ _ G1 G1').
   exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (cereg_ren _ _ (cereg_shift _ _ G)) (cereg_ren _ _ (cereg_shift _ _ G')) G1 G1'
