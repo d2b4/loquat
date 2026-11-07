@@ -11,21 +11,29 @@
     domain and family of a closure unfolded to a former are related to
     the parts of a type equal to one, the family at the value of each
     term of the domain ([former_parts]), for the cases of pairs,
-    applications and projections.
+    applications and projections; and under hypotheses that entail the
+    equations of a face that unification solves, when the closure's
+    instance at the face's unifier unfolds to the former, the parts it
+    gives are related face by face under the hypotheses, the family at
+    the value of a term's instance at the unifier
+    ([former_parts_pointed], CheckerPointed.v).
 
     Source: Written here, for C4's model, after CheckerParts.v's
     section [Former], which states the parts of a closure unfolded to
     a former once for Π and Σ, and the steps that CheckerLam.v's case
     of λ and CheckerPair.v's case of pairs took each at its former, the
-    latter's [pair_parts] stated here for every former.
+    latter's [pair_parts] and [pair_parts_pointed] stated here for
+    every former.
 
     System: CartesianUniverses. Layer: algorithms.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianUniverses Require Import GluingParts Presupposition HeadInversion CheckerCtx CheckerHead
-  CheckerParts CheckerFamily CheckerConv CheckerCtxCof CheckerCases.
+From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianUniverses Require Import CtxConv GluingEnvModel GluingParts Presupposition HeadInversion
+  CheckerCtx CheckerHead CheckerParts CheckerFamily CheckerConv CheckerCtxCof CheckerConvFaces CheckerCases
+  CheckerPointed.
 Import ListNotations.
 
 (** * A former's head *)
@@ -107,14 +115,16 @@ End Former.
 Section Parts.
 
 (** A former as in CheckerParts.v's section [Former], whose valid types
-    have valid parts. *)
+    have valid parts and whose instances at a stage are instances of
+    the former. *)
 Variable K : ty -> ty -> ty.
 Hypothesis HK : forall A B rho delta, lhead (K A B) rho delta.
 Hypothesis Hp : forall l A B rho delta A1 B1 rho1 delta1, cereg rho -> cereg rho1 ->
   cteq l (K A B) rho delta (K A1 B1) rho1 delta1 ->
   cteq l A rho delta A1 rho1 delta1 /\
   forall a a', cper A rho delta a a' -> cteq l B (ccons a rho) delta B1 (ccons a' rho1) delta1.
-Hypothesis HI : forall Gamma A B, wf_ty [] Gamma (K A B) -> wf_ty [] Gamma A /\ wf_ty [] (A :: Gamma) B.
+Hypothesis HI : forall phi Gamma A B, wf_ty phi Gamma (K A B) -> wf_ty phi Gamma A /\ wf_ty phi (A :: Gamma) B.
+Hypothesis HKd : forall s A B, ty_dsubst s (K A B) = K (ty_dsubst s A) (ty_dsubst s B).
 
 (** Under no hypotheses, from a closure unfolded at a fuel to some
     [K A' B'], a type related to it and equal to [K X Y] has its domain
@@ -130,12 +140,55 @@ Theorem former_parts D A rho delta Gamma T m A' B' rho' delta' :
 Proof.
   intros (HG & HD) (WT & HT) (X & Y & E) Ew; exists X, Y; split; [exact E |].
   pose proof (crel_ty_of_cof_nil _ _ _ HT) as HC.
-  destruct (HI _ _ _ (proj2 (ty_eq_wf_ty _ _ _ _ E))) as [WX WY].
+  destruct (HI _ _ _ _ (proj2 (ty_eq_wf_ty _ _ _ _ E))) as [WX WY].
   split; [split; [exact WX |] |].
   - exact (crel_ty_cof_nil _ _ _ (proj1 (crel_former_at K HK Hp _ _ _ _ _ _ _ _ _ _ _ _ HC (TE_sym _ _ _ _ E) Ew))).
   - intros u Hu; split; [exact (wf_ty_subst1 _ _ _ _ _ HG WY Hu) |].
-    exact (crel_ty_cof_nil _ _ _ (crel_former_fst K HK Hp (fun Gamma0 A0 B0 W => proj2 (HI Gamma0 A0 B0 W))
+    exact (crel_ty_cof_nil _ _ _ (crel_former_fst K HK Hp (fun Gamma0 A0 B0 W => proj2 (HI _ Gamma0 A0 B0 W))
       _ _ _ _ _ _ _ _ _ _ _ _ _ _ (crel_ctx_of_cof_nil _ _ HD) HC (TE_sym _ _ _ _ E) Ew Hu)).
+Qed.
+
+(** Under hypotheses that entail a solved face's equations, from a
+    closure unfolded at a fuel to some [K A' B'] from the instance at
+    the face's unifier, every type related to the instance being equal
+    to one with the former at its head: the type is equal under the
+    hypotheses to some [K X Y] whose domain is related to the closure's
+    domain, and whose family at each term of the domain is equal to its
+    instance at the term's instance at the unifier, to which the
+    closure's family is related at that instance's value in the
+    environment of the context's closures there. *)
+Theorem former_parts_pointed phi F theta D A rho delta Gamma T m A' B' rho' delta' :
+  In F (choices (map nf phi)) -> solve dvar F = Some theta -> (forall e, In e F -> entails phi (eqc e)) ->
+  ctx_of phi D Gamma -> ty_of phi Gamma (A, rho, delta) T ->
+  (forall Gamma0 T0, ctx_of [] (map (clo_at theta) D) Gamma0 ->
+    ty_of [] Gamma0 (A, cenv_shift theta rho, dcomp theta delta) T0 -> exists X Y, ty_eq [] Gamma0 T0 (K X Y)) ->
+  cwhd m A (cenv_shift theta rho) (dcomp theta delta) = (K A' B', rho', delta') ->
+  exists X Y, ty_eq phi Gamma T (K X Y) /\ ty_of phi Gamma (A', rho', delta') X /\
+    forall u, has_ty phi Gamma u X -> ty_eq phi Gamma (ty_subst1 u Y) (ty_subst1 (tm_dsubst theta u) Y) /\
+      ty_of phi Gamma (B', ccons (ceval (tm_dsubst theta u) (senv (map (clo_at theta) D) (fun k => k)) dvar) rho',
+        delta') (ty_subst1 (tm_dsubst theta u) Y).
+Proof.
+  intros HF Hs He HG HT HKh Ew; pose proof (pointed_unifier _ _ _ HF Hs He) as Hun.
+  pose proof (ctx_of_pointed _ _ _ HF Hs He _ _ HG) as HG0; pose proof (ty_of_pointed _ _ _ HF Hs _ _ _ HT) as HT0.
+  destruct (HKh _ _ HG0 HT0) as (X0 & Y0 & E0).
+  pose proof (ty_eq_inst _ _ _ _ theta E0 (Instances.sat_nil theta)) as E; rewrite HKd in E.
+  rewrite (dctx_pointed _ _ Hs), (ty_dsubst_pointed _ _ Hs) in E.
+  set (X := ty_dsubst theta X0) in E; set (Y := ty_dsubst theta Y0) in E; exists X, Y.
+  destruct (HI _ _ _ _ (proj2 (ty_eq_wf_ty _ _ _ _ E))) as [WX WY].
+  pose proof (crel_ty_of_cof_nil _ _ _ (proj2 HT0)) as HC.
+  pose proof (proj1 (crel_former_at K HK Hp _ _ _ _ _ _ _ _ _ _ _ _ HC (TE_sym _ _ _ _ E) Ew)) as HX.
+  destruct (crel_ty_cof_unifier _ _ _ HF Hs He _ _ (A', rho', delta') (proj1 HX) (proj1 HG) WX HX) as [WX' HX'].
+  pose proof (TE_trans _ _ _ _ _ (ty_eq_dsubst_conv _ _ _ _ (proj1 HT) Hun) (ty_eq_unifier _ _ _ _ _ Hun (proj1 HG) E))
+    as ET.
+  split; [exact ET |]; split; [exact (conj WX' HX') |]; intros u Hu.
+  pose proof (has_ty_inst _ _ _ _ _ Hu (pointed_sat _ _ _ HF Hs)) as Hu0.
+  unfold X in Hu0; rewrite (ty_dsubst_pointed _ _ Hs) in Hu0; fold X in Hu0; split.
+  - destruct (HI _ _ _ _ (proj2 (ty_eq_wf_ty _ _ _ _ ET))) as [_ WY'].
+    exact (ty_eq_subst1_arg _ _ _ _ _ _ (proj1 HG) WY' Hu (proj1 (proj2 (proj2 judg_dsubst_conv)) _ _ _ _ Hu _ Hun)).
+  - pose proof (crel_former_fst K HK Hp (fun Gamma0 A0 B0 W => proj2 (HI _ Gamma0 A0 B0 W))
+      _ _ _ _ _ _ _ _ _ _ _ _ _ _ (crel_ctx_of_cof_nil _ _ (proj2 HG0)) HC (TE_sym _ _ _ _ E) Ew Hu0) as Hf.
+    exact (crel_ty_cof_unifier _ _ _ HF Hs He _ _ (B', _, _) (proj1 Hf) (proj1 HG)
+      (wf_ty_subst1 _ _ _ _ _ (proj1 HG0) WY Hu0) Hf).
 Qed.
 
 End Parts.

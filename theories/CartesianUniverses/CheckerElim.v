@@ -40,7 +40,7 @@ Theorem app_parts D A rho delta Gamma T m A' B' rho' delta' :
     forall u, has_ty [] Gamma u X ->
       ty_of [] Gamma (B', ccons (ceval u (senv D (fun k => k)) dvar) rho', delta') (ty_subst1 u Y).
 Proof.
-  apply former_parts; [intros; exact I | exact cteq_pi_dom_parts | intros Gamma0 A0 B0; apply wf_pi_inv].
+  apply former_parts; [intros; exact I | exact cteq_pi_dom_parts | exact wf_pi_inv].
 Qed.
 
 (** A closure inferred for a term is related to a type at a context

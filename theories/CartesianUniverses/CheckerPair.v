@@ -32,9 +32,8 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Import CtxConv GluingEnvModel Presupposition TermInversion CheckerCtx CheckerHead
-  CheckerParts CheckerFamily CheckerCtxCof CheckerConvFaces CheckerCases CheckerSyn CheckerBool CheckerFormer
-  CheckerPointed.
+From Loquat.CartesianUniverses Require Import GluingEnvModel Presupposition TermInversion CheckerCtx CheckerHead
+  CheckerConvFaces CheckerCases CheckerSyn CheckerBool CheckerFormer CheckerPointed.
 Import ListNotations.
 
 (** * The parts of a Σ closure *)
@@ -49,8 +48,7 @@ Theorem pair_parts D A rho delta Gamma T m A' B' rho' delta' :
     forall u, has_ty [] Gamma u X ->
       ty_of [] Gamma (B', ccons (ceval u (senv D (fun k => k)) dvar) rho', delta') (ty_subst1 u Y).
 Proof.
-  apply former_parts;
-    [intros; exact I | exact cteq_sigma_parts | intros Gamma0 A0 B0; apply wf_sigma_inv].
+  apply former_parts; [intros; exact I | exact cteq_sigma_parts | exact wf_sigma_inv].
 Qed.
 
 (** Under hypotheses that entail a solved face's equations, from a Σ
@@ -60,7 +58,8 @@ Qed.
     closure's domain, and whose family at each term of the domain is
     equal to its instance at the term's instance at the unifier, to which
     the closure's family is related at that instance's value in the
-    environment of the context's closures there. *)
+    environment of the context's closures there (CheckerFormer.v's
+    [former_parts_pointed]). *)
 Theorem pair_parts_pointed phi F theta D A rho delta Gamma T m A' B' rho' delta' :
   In F (choices (map nf phi)) -> solve dvar F = Some theta -> (forall e, In e F -> entails phi (eqc e)) ->
   ctx_of phi D Gamma -> ty_of phi Gamma (A, rho, delta) T ->
@@ -72,27 +71,8 @@ Theorem pair_parts_pointed phi F theta D A rho delta Gamma T m A' B' rho' delta'
       ty_of phi Gamma (B', ccons (ceval (tm_dsubst theta u) (senv (map (clo_at theta) D) (fun k => k)) dvar) rho',
         delta') (ty_subst1 (tm_dsubst theta u) Y).
 Proof.
-  intros HF Hs He HG HT Hsg Ew; pose proof (pointed_unifier _ _ _ HF Hs He) as Hun.
-  pose proof (ctx_of_pointed _ _ _ HF Hs He _ _ HG) as HG0; pose proof (ty_of_pointed _ _ _ HF Hs _ _ _ HT) as HT0.
-  destruct (Hsg _ _ HG0 HT0) as (X0 & Y0 & E0).
-  pose proof (ty_eq_inst _ _ _ _ theta E0 (Instances.sat_nil theta)) as E; cbn [ty_dsubst] in E.
-  rewrite (dctx_pointed _ _ Hs), (ty_dsubst_pointed _ _ Hs) in E.
-  set (X := ty_dsubst theta X0) in E; set (Y := ty_dsubst theta Y0) in E; exists X, Y.
-  destruct (wf_sigma_inv _ _ _ _ (proj2 (ty_eq_wf_ty _ _ _ _ E))) as [WX WY].
-  pose proof (crel_ty_of_cof_nil _ _ _ (proj2 HT0)) as HC.
-  pose proof (proj1 (crel_sigma_at _ _ _ _ _ _ _ _ _ _ _ _ HC (TE_sym _ _ _ _ E) Ew)) as HX.
-  destruct (crel_ty_cof_unifier _ _ _ HF Hs He _ _ (A', rho', delta') (proj1 HX) (proj1 HG) WX HX) as [WX' HX'].
-  pose proof (TE_trans _ _ _ _ _ (ty_eq_dsubst_conv _ _ _ _ (proj1 HT) Hun) (ty_eq_unifier _ _ _ _ _ Hun (proj1 HG) E))
-    as ET.
-  split; [exact ET |]; split; [exact (conj WX' HX') |]; intros u Hu.
-  pose proof (has_ty_inst _ _ _ _ _ Hu (pointed_sat _ _ _ HF Hs)) as Hu0.
-  unfold X in Hu0; rewrite (ty_dsubst_pointed _ _ Hs) in Hu0; fold X in Hu0; split.
-  - destruct (wf_sigma_inv _ _ _ _ (proj2 (ty_eq_wf_ty _ _ _ _ ET))) as [_ WY'].
-    exact (ty_eq_subst1_arg _ _ _ _ _ _ (proj1 HG) WY' Hu (proj1 (proj2 (proj2 judg_dsubst_conv)) _ _ _ _ Hu _ Hun)).
-  - pose proof (crel_sigma_fst _ _ _ _ _ _ _ _ _ _ _ _ _ _ (crel_ctx_of_cof_nil _ _ (proj2 HG0)) HC
-      (TE_sym _ _ _ _ E) Ew Hu0) as Hf.
-    exact (crel_ty_cof_unifier _ _ _ HF Hs He _ _ (B', _, _) (proj1 Hf) (proj1 HG)
-      (wf_ty_subst1 _ _ _ _ _ (proj1 HG0) WY Hu0) Hf).
+  apply former_parts_pointed;
+    [intros; exact I | exact cteq_sigma_parts | exact wf_sigma_inv | reflexivity].
 Qed.
 
 (** * Pairs *)

@@ -31,15 +31,6 @@ and C3's `FaceDecision.v`.
     checker with C4-SNe's cases of codes, decodings, universes and
     lifts, its terms that read a type's head under absurd or pointed
     hypotheses. Split into:
-    - (e3d3b) Booleans, Π and Σ: λ and pairs checked, applications and
-      projections inferred, reading the head of the inferred closure
-      (`CheckerParts.v`), using `Injectivity.v` and
-      `InjectivityFaces.v` for the cases that fail. Split into:
-      - (e3d3b4) Applications and projections inferred. Split into:
-        - (e3d3b4b) Under pointed hypotheses, after `CheckerPair.v`'s
-          `check_pair_pointed` and `CheckerElim.v`'s cases under none:
-          the head's closure read at the unifier, and the argument's or
-          first projection's value taken at its instance there.
     - (e3d3c) Paths, compositions, systems and the circle.
     - (e3d3d) Glue types, `glue` and `unglue`, codes, decodings,
       universes and lifts.
