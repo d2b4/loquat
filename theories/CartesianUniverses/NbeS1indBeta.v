@@ -111,15 +111,20 @@ Proof.
   apply H; [apply env_sim_refl | intros [| j]; reflexivity].
 Qed.
 
-Lemma creg_s1w C b x l rho delta : cereg rho -> creg (cs1w C b x rho delta (s1wl l rho delta)).
+Lemma creg_s1wl l rho delta : cereg rho -> creg (s1wl l rho delta).
 Proof.
-  intros G; apply creg_cs1w; [exact G | |].
+  intros G; split.
   - intros [| n] [| n'] Hn s; [exact I | exact I | lia |]; intros r; cbn [s1wl].
     apply eval_le; [lia | apply env_le_venv, cat_le; [exact G | lia]].
   - intros [| n] s s' Hs; [reflexivity |]; intros r; cbn [s1wl].
     assert (R : erel (cat rho (S (S n))) (cat rho (S (S n)))) by (intros k; exact (proj2 (G k) _)).
     apply (proj1 (eval_vrel n)); [apply erel_venv; [exact R | exact Hs] | | apply seq_refl].
     intros [| [| i]]; [reflexivity | reflexivity | apply dcomp_seq; [exact Hs | apply seq_refl]].
+Qed.
+
+Lemma creg_s1w C b x l rho delta : cereg rho -> creg (cs1w C b x rho delta (s1wl l rho delta)).
+Proof.
+  intros G; destruct (creg_s1wl l rho delta G) as (M & V); exact (creg_cs1w C b x rho delta _ G M V).
 Qed.
 
 (** It is cofinal with the value of the redex's path abstraction. *)

@@ -54,11 +54,15 @@ fragment, which has no Kan composition and no Glue types.
         - (n4d7b3d3b) `s1ind_comt`'s reading under its environment related, at
           the motive at the environment extended by the scrutinee, to the
           `s1ind` of the variable there, `GluingS1indStuckIh.v`'s hypothesis
-          `HP`. Untested route: `NbeS1indGlue.v`'s `cper_s1ind_hcom` at the
-          extended context, as `NbeS1indSide.v` applies it, and the reading
-          there moved to the reading at the context by a renaming past
-          `s1ind_comt`'s four entries (`csim_eval`) and the scrutinee read
-          through its variable (`ccof_var`, `cle_eval`); may split further;
+          `HP`. Split:
+          - (n4d7b3d3b3) `HP`, by NbeS1indSideTerm.v's `s1ind_side_term` at the
+            context extended by the circle, the identity substitution, the
+            environment extended by the scrutinee and the weakened motive and
+            branches, its weakened typings read in the model by `cfundamental`
+            and `csem_tm_eq_of`; its evaluation moved to `HP`'s along cofinal
+            environments at the scrutinee (`ccof_var`, the tube and base by
+            NbeCofS1.v's `vle_tube_base`) and similar ones past the four entries
+            (`csim_eval`, renaming `s1ind_comt` by `up_ren` four times over);
         - (n4d7b3d3d) the induction on `gs1`, its case `gs1_hcom` by
           `GluingS1indStuckIh.v`'s `gl_s1ind_stuck`, read at the
           reading's cofibration as `GluingS1Stuck.v`'s `gs1_stuck_parts` reads

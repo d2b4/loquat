@@ -19,6 +19,21 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-07: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"; the owner may overturn it), on part (n4d7b3d3b) of
+  [c4-norm.md](../plans/c4-norm.md): how to prove `GluingS1indStuckIh.v`'s hypothesis `HP`, the
+  `s1ind` of the variable related in the model to `s1ind_comt`'s reading. Options: (i) the plan's
+  untested route, NbeS1indGlue.v's `cper_s1ind_hcom` applied to `HP`'s reading directly, which
+  asks its premises along trivial directions and at the stuck stages afresh, as NbeS1indSide.v
+  proves them for `s1var` from NbeS1indCom.v's instances; (ii) the model's own result for
+  `s1var`, NbeS1indSides.v's `s1v_sides_one`, with its inductive hypotheses discharged by
+  `s1vrel_hcom_holds`, read at NbeSemS1indCong.v's `s1bsub` as `csem_s1ind` reads `s1var_rule`,
+  and moved to `HP`'s reading along cofinal and similar environments. Chosen: (ii), since every
+  premise of (i) is already proved inside the model's induction, and what (ii) adds is only
+  moves of computations, which the collection has lemmas for. Reversing it costs the two
+  lemmas `s1var_side` and `s1ind_side_term` and the move of part (n4d7b3d3b3), none of which
+  a headline theorem states; it stops being cheap once (n4d7b3d3b3) lands on it.
+- 2026-11-07: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"; the owner may overturn it), on part (n4e7e6c2) of
   [c4-norm.md](../plans/c4-norm.md): where the validity of a line comes from in the induction on
   the level that gives C4's Kan predicate at every closure. Options: (i) from a composition's

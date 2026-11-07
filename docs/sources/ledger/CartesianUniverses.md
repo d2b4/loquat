@@ -432,7 +432,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeS1indStuckSrc.v` | written | C3's `NbeS1indStuckSrc.v`, its premise at the source, with levels |
 | `CartesianUniverses/NbeS1indSide.v` | written | C3's `NbeS1indSide.v`, one side of the case `s1per_hcom`, relations by `cper_trans` at regular environments |
 | `CartesianUniverses/NbeS1indSides.v` | written | C3's `NbeS1indSides.v`, both sides of the case, moving along the motives by `cper_teq` at each level |
-| `CartesianUniverses/NbeS1indVarRule.v` | written | C3's `NbeS1indVarRule.v`, `s1var_rule`, the motive's level from `s1v_lvl` |
+| `CartesianUniverses/NbeS1indVarRule.v` | written | C3's `NbeS1indVarRule.v`, `s1var_rule`, the motive's level from `s1v_lvl`; here, `s1var_side`, `s1v_sides_one` without its inductive hypotheses |
 | `CartesianUniverses/NbeSemS1indCong.v` | written | C3's `NbeSemS1indCong.v`, unchanged but for its imports |
 | `CartesianUniverses/NbeS1indTermSyntax.v` | written | C3's `NbeS1indTermSyntax.v`, the right side of `E_s1ind_com` read past the four entries, `s1ind_com` from `KanEquations.v` |
 | `CartesianUniverses/NbeS1indTermLine.v` | written | C3's `NbeS1indTermLine.v`, the line against a filler of terms, equal at the motive's level |
@@ -583,6 +583,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingS1indTube.v` | written | here, after C4's `GluingS1indBase.v` and C3's `GluingS1indHcomCase.v`: the tube's `s1ind` at a stuck composition glued and tied to `s1ind_comt`'s tube `s1ind` at each point where the cofibration holds, from the motive of the induction on `gs1` at the tube |
 | `CartesianUniverses/GluingS1indEnd.v` | written | here, after C4's `GluingS1indCom.v`: the end of `s1ind_comt`'s line at a stuck composition equal in the model to the motive at the environment extended by the scrutinee, from the relations of both closures to the context's environment |
 | `CartesianUniverses/GluingS1indStuckIh.v` | written | here, after C3's `GluingS1indHcom.v`: the motive of the induction on `gs1` at a stuck composition, given its premises at the base and the tube and `s1ind_comt`'s reading related to the `s1ind` of the variable, by `gl_s1ind_comt` moved along the model |
+| `CartesianUniverses/NbeS1indSideTerm.v` | written | here, after C4's `NbeSemS1indCong.v`: the `s1ind` of terms at a stuck scrutinee related to the evaluation of `s1ind_comt` it reads, by `s1var_side` at `s1bsub`, the loop branch's redex moved along cofinal and similar environments |
 | `CartesianUniverses/GluingEnvModel.v` | written | here, following C3's `GluingEnv.v`: judgments at an instance, and a term glued along the model |
 | `CartesianUniverses/GluingEnv.v` | written | here, following C3's `GluingEnv.v`: glued substitutions, holding the relation of `GluingTie.v` beside gluing |
 | `CartesianUniverses/GluingEnvExtend.v` | written | here, following C3's `GluingEnv.v`: extending a glued substitution, and judgments at one |
