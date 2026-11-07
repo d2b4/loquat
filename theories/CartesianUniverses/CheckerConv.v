@@ -91,6 +91,21 @@ Proof.
     rewrite (crel_ty_eq _ _ _ _ _ _ _ W1 W2 H1 H2 E1 E2); exact E.
 Defined. (* computes: a decider, run by reduction *)
 
+(** Whether two closures with regular environments, each of which reads
+    back at some fuel, share a reading, decided by comparing the readings
+    the searches find. *)
+Definition clo_read_dec C1 C2 : (let '(_, r, _) := C1 in cereg r) -> (let '(_, r, _) := C2 in cereg r) ->
+  (exists m N, clo_read m C1 = Some N) -> (exists m N, clo_read m C2 = Some N) ->
+  {exists N, (exists m, clo_read m C1 = Some N) /\ (exists m, clo_read m C2 = Some N)}
+  + {~ exists N, (exists m, clo_read m C1 = Some N) /\ (exists m, clo_read m C2 = Some N)}.
+Proof.
+  intros G1 G2 X1 X2.
+  destruct (fuel_search _ X1) as [N1 E1], (fuel_search _ X2) as [N2 E2].
+  destruct (ty_dec N1 N2) as [<- | NE]; [left; exists N1; exact (conj E1 E2) | right].
+  intros (N & F1 & F2); apply NE; destruct C1 as [[A1 r1] d1], C2 as [[A2 r2] d2].
+  rewrite (crbty_unique _ _ _ _ _ G1 E1 F1), (crbty_unique _ _ _ _ _ G2 E2 F2); reflexivity.
+Defined. (* computes: a decider, run by reduction *)
+
 (** * Examples *)
 
 (** The booleans and the circle, read at the closures of the empty

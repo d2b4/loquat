@@ -1419,11 +1419,20 @@ Print Assumptions Loquat.CartesianUniverses.CheckerConv.crel_read.
 Print Assumptions Loquat.CartesianUniverses.CheckerConv.crel_ty_eq.
 Print Assumptions Loquat.CartesianUniverses.CheckerConv.crel_ty_eq_read.
 Print Assumptions Loquat.CartesianUniverses.CheckerConv.clo_eq_dec.
+Print Assumptions Loquat.CartesianUniverses.CheckerConv.clo_read_dec.
 
 From Loquat.CartesianUniverses Require CheckerConvFaces.
 
 Print Assumptions Loquat.CartesianUniverses.CheckerConvFaces.crel_ty_eq_cof.
 Print Assumptions Loquat.CartesianUniverses.CheckerConvFaces.clo_eq_dec_cof.
+
+From Loquat.CartesianUniverses Require CheckerCtxCof CheckerCases.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerCtxCof.crel_lookup.
+Print Assumptions Loquat.CartesianUniverses.CheckerCtxCof.crel_lookup_cof.
+Print Assumptions Loquat.CartesianUniverses.CheckerCtxCof.crel_ctx_cof_nil.
+Print Assumptions Loquat.CartesianUniverses.CheckerCases.infer_var.
+Print Assumptions Loquat.CartesianUniverses.CheckerCases.check_inferred.
 
 (** * CartesianUniverses_SNe (C4-SNe) *)
 

@@ -23,16 +23,23 @@ and C3's `FaceDecision.v`.
   and `glue` stand in checking positions) with the cases of codes,
   decodings, universes and lifts after C4-SNe's `Checker.v`, proved
   sound and complete. Split into:
-  - (e3d) The checker and its soundness, on closures of the
-    completeness model (decisions.md, 2026-11-07, part (e3c)). Split
-    into:
-    - (e3d3) The checker on closures: the fragment of C3's checker with
-      C4-SNe's cases of codes, decodings, universes and lifts, its
-      terms that read a type's head under absurd or pointed
-      hypotheses.
-    - (e3d4) Its soundness.
-  - (e3e) Its completeness, from `Injectivity.v` and
-    `InjectivityFaces.v`, and the deciders of typing, after C3's
+  - (e3d) The checker on closures of the completeness model
+    (decisions.md, 2026-11-07, part (e3c)), as C3's: deciders by
+    recursion on the syntax, each case sound and complete at once, its
+    searches over fuels justified by the closures' relations
+    (decisions.md, 2026-11-07, part (e3d)). The fragment of C3's
+    checker with C4-SNe's cases of codes, decodings, universes and
+    lifts, its terms that read a type's head under absurd or pointed
+    hypotheses. Split into:
+    - (e3d3b) Booleans, Π and Σ: λ and pairs checked, applications and
+      projections inferred, reading the head of the inferred closure
+      (`CheckerParts.v`), using `Injectivity.v` and
+      `InjectivityFaces.v` for the cases that fail.
+    - (e3d3c) Paths, compositions, systems and the circle.
+    - (e3d3d) Glue types, `glue` and `unglue`, codes, decodings,
+      universes and lifts.
+  - (e3e) The recursion on the syntax over the fragment, and the
+    deciders of typing, after C3's `Checker.v` and
     `CheckerDecision.v`.
 - (e4) The certificate under `theories/Certificates/`, after
   `DecCircle.v`, and the cell.

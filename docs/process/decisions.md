@@ -19,6 +19,33 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-07: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"; the owner may overturn it), on part (e3d) of
+  [c4-dec.md](../plans/c4-dec.md): the form of C4's checker on
+  closures. Options: (i) as C3's checker (`CartesianCircle/Checker*.v`),
+  deciders by recursion on the syntax, each case deciding a judgment
+  (well-formedness, an inferred principal type, a checked type), so
+  soundness and completeness are proved case by case at once, and each
+  search over fuels, to read a closure back or unfold it, runs only on
+  closures whose relation to a type of a typed subterm the recursion
+  has already established, which is what makes the search end; (ii) a
+  function over fuels with separate soundness and completeness, as
+  C4-SNe's `Checker.v`, `CheckerSound.v` and `CheckerComplete.v`, the
+  plan's earlier split into (e3d3) the checker, (e3d4) its soundness and
+  (e3e) its completeness. Chosen: (i). Why: under (ii) a run out of fuel
+  cannot be told from a term that has no type, since a closure's reading
+  needs a fuel that no bound computes, so the decider of typing would need
+  a further proof that some fuel settles every input, typed or not, while
+  under (i) the relations justify each search; C3, whose cases (i) follows,
+  is the nearest system. Unlike C3's, the deciders take a context of
+  closures, not of types, since a λ's domain read off a closure has no
+  syntactic form to extend a context with, and each answers for every
+  context and type related to its closures: a term has the type for all
+  of them, or for none, with their existence a hypothesis that justifies
+  the searches. Reversing it costs the checker's case files; it
+  stops being cheap once part (e3e)'s recursion and the certificate (e4)
+  build on them.
+- 2026-11-07: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"; the owner may overturn it), on part (e3c) of
   [c4-dec.md](../plans/c4-dec.md): how C4's checker reads the head of a
   type it infers and gets parts it can compute with, such as the domain
