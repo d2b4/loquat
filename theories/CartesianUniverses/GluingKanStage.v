@@ -19,7 +19,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingKanFill.
-From Loquat.CartesianUniverses Require Import FillTyping NbeKanIcomX.
+From Loquat.CartesianUniverses Require Import FillTyping NbeKanExt NbeKanIcomX.
 Import ListNotations.
 
 (** * An instance read at the stage that extends a stage by its value *)
@@ -138,15 +138,15 @@ Qed.
 
 Theorem gfill_gl l A rho delta Delta A' r r' a t b T B : cereg rho ->
   gcom_prem l A rho delta Delta A' r r' a t b T B ->
-  ckan_at l (ty_dsubst (dup dshift) A) (ty_dsubst (dup dshift) A) (cenv_shift dshift rho) (cenv_shift dshift rho) (dup delta) ->
   (forall s, gkan l (ty_dsubst (dup dshift) A) (cenv_shift s (cenv_shift dshift rho)) (dcomp s (dup delta))) ->
   (forall s, ckan_at l (ty_dsubst (dup dshift) A) (ty_dsubst (dup dshift) A)
     (cenv_shift s (cenv_shift dshift rho)) (cenv_shift s (cenv_shift dshift rho)) (dcomp s (dup delta))) ->
   gl l (ty_dsubst (dup dshift) A) (cenv_shift dshift rho) (dscons (dvar 0) (dup delta)) (dshift_ctx Delta) A'
     (fill A' (dsubst delta r) (csubst delta a) t b) (ceval (fill A r a T B) (cenv_shift dshift rho) (dup delta)).
 Proof.
-  intros G H K0 K KM.
-  pose proof (gcom_gl _ _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) K KM (gcom_prem_fill _ _ _ _ _ _ _ _ _ _ _ _ _ G H K0)) as Hg.
+  intros G H K KM.
+  pose proof (cereg_shift dshift _ G) as GE.
+  pose proof (gcom_gl _ _ _ _ _ _ _ _ _ _ _ _ _ GE K KM (gcom_prem_fill _ _ _ _ _ _ _ _ _ _ _ _ _ G H (ckan_at_dvar _ _ _ _ _ _ GE GE (KM dvar)))) as Hg.
   rewrite fill_dims, fill_cof in Hg; cbn [dsubst dup dscons] in Hg.
   rewrite ty_dsubst1_fill in Hg; exact Hg.
 Qed.

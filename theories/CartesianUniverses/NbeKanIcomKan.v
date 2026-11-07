@@ -98,8 +98,7 @@ Theorem ic_kan_widened :
   ic_kan l a T f B a' T' f' B' rho rho' delta r r1 r' r1' (cor c (call a)) (cor c' (call a')) W W' b b'.
 Proof.
   split; [exact KB |]; split.
-  { exact (ckan_at_ext _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G') G G'
-      (ceenv_shift_dvar _ G) (ceenv_shift_dvar _ G') (dcomp_id_l _) (KB0 dvar)). }
+  { exact (ckan_at_dvar _ _ _ _ _ _ G G' (KB0 dvar)). }
   split; [exact KB0 |]; split; [exact ick_fiber |]; split.
   - exact (icc_fiber_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' HW KB HTr HBr).
   - exact (icc_contr _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' HW KB HTr HBr).

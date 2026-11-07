@@ -768,16 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `gl_icom_at` (`GluingIcomAt.v`), `gl_com_glue_at` (`GluingComGlueAt.v`), `GluingIcomFiberAt.v`'s and
-  `GluingIcomFiberPoint.v`'s sections hold `KB0`, the base's Kan predicate at `rho` and `delta`, beside `KB`, the same at
-  every later stage, and `gfill_gl` (`GluingKanStage.v`) holds `K0` beside `KM`, likewise; each follows from the later
-  one at `dvar` by `NbeKanExt.v`'s `ckan_at_ext`, the sibling of the finding fixed in da753d3. Copies of
-  `GluingIcomFiberPoint.v` and `GluingIcomAt.v` deriving `KB0`, and of `GluingKanStage.v` importing `NbeKanExt` and
-  deriving `K0`, compile, each alone. That same call at `dvar` is spelled out in full eight times (`GluingWglueAt.v`,
-  `GluingIcomAt.v`, `GluingKanSigmaFill.v`, `NbeKanIcomKan.v`, and twice each in `GluingComGlueAt.v` and `GluingKanPiLine.v`).
-  Fixing it gains two hypotheses fewer for (n4e5f2) and (n4e7), which call these, and one lemma for the call. `gfill_tie`,
-  `gglue_unglue_prem` and `gtie_fill_at` hold no later predicate and keep theirs. Fix, one batch: state the call as one
-  lemma in `NbeKanExt.v`, read it at each of the eight, derive `KB0` and `K0`, and drop them from the statements.
 - `gl_one_conv` is stated in `GluingKanPathEnd.v`, among the path lines, and `gty_one_conv` and `gl_one_ty` in
   `GluingFillAt.v`, though `gty_one` and `gl_one` are `GluingKan.v`'s, and a copy of `GluingKan.v` holding all three
   compiles. `GluingWglueHcom.v`, `GluingGlueToFiber.v` and `GluingIcomTubeAt.v` import `GluingKanPathEnd`, which loads

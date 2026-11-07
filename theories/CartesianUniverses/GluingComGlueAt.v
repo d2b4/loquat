@@ -60,8 +60,7 @@ Let GD s : cereg (cenv_shift dshift (Es s)) := cereg_shift _ _ (GS s).
 Let Hh : ic_hyps l c0 T0 f0 B0 c0 T0 f0 B0 rho rho delta r r r' r' a a T T B B := gu_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Hoff H.
 
 Let KL0 s (Ha : Semantics.sat (Ds s) (call c0)) : ckan_at l L L (cenv_shift dshift (Es s)) (cenv_shift dshift (Es s)) (dup (Ds s)) :=
-  ckan_at_ext _ _ _ _ _ _ _ _ _ (cereg_shift dvar _ (GD s)) (cereg_shift dvar _ (GD s)) (GD s) (GD s)
-    (ceenv_shift_dvar _ (GD s)) (ceenv_shift_dvar _ (GD s)) (dcomp_id_l _) (KL s Ha dvar).
+  ckan_at_dvar _ _ _ _ _ _ (GD s) (GD s) (KL s Ha dvar).
 
 Let KT s (Ha : Semantics.sat (Ds s) (call c0)) sigma y :
   ckan_at l L L (cenv_shift sigma (Es s)) (cenv_shift sigma (Es s)) (dscons y (dcomp sigma (Ds s))) :=
@@ -164,7 +163,7 @@ Proof.
   pose proof (ics_fill _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G Hh KT s x Ha) as (Pf & _).
   assert (Pv : cper T0 (Es s) (dscons x (Ds s)) (ceval Fc (Es s) (dscons x (Ds s))) (ceval Fc (Es s) (dscons x (Ds s))))
     by exact (proj1 (cper_glue_on _ _ _ _ _ _ _ _ (GS s) (decide_call_point _ _ x Hc)) Pf).
-  pose proof (gl_fill_at _ _ _ _ _ _ _ _ _ _ _ _ _ x (GS s) P3 (KL0 s Ha) (GKL s Ha) (KL s Ha) Pv) as (P & E & D & He).
+  pose proof (gl_fill_at _ _ _ _ _ _ _ _ _ _ _ _ _ x (GS s) P3 (GKL s Ha) (KL s Ha) Pv) as (P & E & D & He).
   pose proof (gtie_fill_at _ _ _ _ _ _ _ _ _ _ _ _ _ x (GS s) P3 (KL0 s Ha) (TKL s Ha)) as Y.
   assert (Sq : seq (dcomp (dscons x dvar) (dup s)) (dscons x s)) by exact (seq_point_dup_comp _ _ _ _ (seq_sym _ _ (dcomp_id_l _))).
   assert (ET : ty_dsubst1 x (ty_dsubst (dup s) T') = ty_dsubst (dscons x s) T').
@@ -195,7 +194,7 @@ Proof.
     (proj1 (ica_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G Hh KT)) _).
   - intros s x [Ha | Ha]; [exact (proj1 (tube_on s x Ha)) | exact (proj1 (tube_fill s x Ha))].
   - intros s x [Ha | Ha]; [exact (proj2 (tube_on s x Ha)) | exact (proj2 (tube_fill s x Ha))].
-  - exact (ckan_at_ext _ _ _ _ _ _ _ _ _ (GS dvar) (GS dvar) G G (ceenv_shift_dvar _ G) (ceenv_shift_dvar _ G) (dcomp_id_l _) (KA dvar)).
+  - exact (ckan_at_dvar _ _ _ _ _ _ G G (KA dvar)).
 Qed.
 
 (** * The aligned composition *)
@@ -214,7 +213,6 @@ Hypotheses (DB : forall s, glu l B0 (cenv_shift s (cenv_shift dshift rho)) (dcom
   (DF : forall s, decide [] (csubst (dcomp s (dup delta)) c0) = true ->
      glu l (equiv T0 B0) (cenv_shift s (cenv_shift dshift rho)) (dcomp s (dup delta)) (PF s) (EF s))
   (Pa : gglue_parts c0 T0 f0 B0 (cenv_shift dshift rho) (dup delta) PB PT EF (dshift_ctx Delta) a' T' f' B')
-  (KB0 : ckan_at l B0 B0 rho rho delta)
   (KB : forall s, ckan_at l B0 B0 (Es s) (Es s) (Ds s))
   (GK : forall s, gkan l B0 (Es s) (Ds s))
   (TK : gkan_tie B0 rho delta)
@@ -232,7 +230,7 @@ Theorem gl_com_glue_at :
     (ceval (com_glue c0 T0 f0 B0 r r' a T B) rho delta).
 Proof.
   exact (gl_icom_at l c0 T0 f0 B0 rho delta Delta A' r r' (cor a (call c0)) Wi b Wc B G Hoff gcom_prem_widen
-    T' f' B' PB EB PT ET PF EF DB DT DF QL Pa KB0 KB GK TK KF HP TF KW KG KX).
+    T' f' B' PB EB PT ET PF EF DB DT DF QL Pa KB GK TK KF HP TF KW KG KX).
 Qed.
 
 End ComGlue.

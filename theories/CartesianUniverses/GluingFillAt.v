@@ -91,7 +91,7 @@ Theorem gl_fill_at : (forall s, gkan l (ty_dsubst (dup dshift) A) (cenv_shift s 
   gl_one l A rho (dscons x delta) Delta (ty_dsubst1 x A') (tm_dsubst1 x Fi) (ceval F rho (dscons x delta)).
 Proof.
   intros K KM P.
-  pose proof (gl_dsubst l th _ _ _ _ _ _ _ GE RF (gfill_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G H K0 K KM)) as G1.
+  pose proof (gl_dsubst l th _ _ _ _ _ _ _ GE RF (gfill_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G H K KM)) as G1.
   pose proof (gl_one_of_gl _ _ _ _ _ _ _ _ Gt (creg_shift _ _ RF) G1) as O.
   rewrite dctx_dscons_dshift, dctx_id in O.
   pose proof (fill_cteq _ _ _ _ _ _ _ _ _ _ _ _ _ G H th x) as C.

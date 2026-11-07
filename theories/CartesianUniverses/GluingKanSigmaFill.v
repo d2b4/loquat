@@ -106,8 +106,7 @@ Qed.
 
 Lemma ss_K0 : ckan_at l FL FL Eg Eg (dup delta).
 Proof.
-  exact (ckan_at_ext _ _ _ _ _ _ _ _ _ (cereg_shift _ _ GE0) (cereg_shift _ _ GE0) GE0 GE0
-    (ceenv_shift_dvar _ GE0) (ceenv_shift_dvar _ GE0) (dcomp_id_l _) (KF dvar)).
+  exact (ckan_at_dvar _ _ _ _ _ _ GE0 GE0 (KF dvar)).
 Qed.
 
 Lemma ss_fill_eq s x : comp_eq (comp_shift (dscons x s) (ceval F Eg (dup delta))) (Fx s x).
@@ -143,7 +142,7 @@ Proof. exact (cper_eenv _ _ _ _ _ _ _ (GS s) (GC s x) (ceenv_sym _ _ (Env s x)) 
 Theorem ss_fill_gl_at s x : gl l A1 (Cl s x) (Dk s x) (dctx s Delta) (ty_dsubst (dscons x s) L1)
   (tm_dsubst (dscons x s) Fl) (Fx s x).
 Proof.
-  pose proof (gfill_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G P1 ss_K0 GF KF) as FG.
+  pose proof (gfill_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G P1 GF KF) as FG.
   pose proof (gl_dsubst l (dscons x s) _ _ _ _ _ _ _ GE0 (creg_eval _ _ _ GE0) FG) as Gm.
   rewrite dctx_dscons_dshift in Gm.
   assert (Gs : cereg (cenv_shift (dscons x s) Eg)) by apply cereg_shift, GE0.

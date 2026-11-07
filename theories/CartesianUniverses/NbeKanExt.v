@@ -83,6 +83,15 @@ Proof.
       (creg_eval _ _ _ G2) (creg_eval _ _ _ G2') (C3 Hr)).
 Qed.
 
+(** The predicate at the identity's later stage is the predicate here. *)
+Lemma ckan_at_dvar l A A' rho rho' delta : cereg rho -> cereg rho' ->
+  ckan_at l A A' (cenv_shift dvar rho) (cenv_shift dvar rho') (dcomp dvar delta) -> ckan_at l A A' rho rho' delta.
+Proof.
+  intros G G'.
+  exact (ckan_at_ext _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G') G G'
+    (ceenv_shift_dvar _ G) (ceenv_shift_dvar _ G') (dcomp_id_l _)).
+Qed.
+
 (** * The Kan hypotheses of [T] at later stages *)
 
 (** The Kan predicate along the line where [∀z.α] holds, at the later

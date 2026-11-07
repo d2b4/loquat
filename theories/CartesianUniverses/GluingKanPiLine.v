@@ -203,14 +203,12 @@ Hypotheses (KAs : forall s, ckan_at l AS AS (cenv_shift s Ee) (cenv_shift s Ee) 
 
 Lemma pl_KA : ckan_at l AS AS Ee Ee D0.
 Proof.
-  exact (ckan_at_ext _ _ _ _ _ _ _ _ _ (pl_GE dvar) (pl_GE dvar) pl_Ge pl_Ge
-    (ceenv_shift_dvar _ pl_Ge) (ceenv_shift_dvar _ pl_Ge) (dcomp_id_l _) (KAs dvar)).
+  exact (ckan_at_dvar _ _ _ _ _ _ pl_Ge pl_Ge (KAs dvar)).
 Qed.
 
 Lemma pl_K0 : ckan_at l FL FL E0 E0 (dup D0).
 Proof.
-  exact (ckan_at_ext _ _ _ _ _ _ _ _ _ (cereg_shift _ _ pl_GE0) (cereg_shift _ _ pl_GE0) pl_GE0 pl_GE0
-    (ceenv_shift_dvar _ pl_GE0) (ceenv_shift_dvar _ pl_GE0) (dcomp_id_l _) (KF dvar)).
+  exact (ckan_at_dvar _ _ _ _ _ _ pl_GE0 pl_GE0 (KF dvar)).
 Qed.
 
 
@@ -223,7 +221,7 @@ Qed.
 
 Theorem pl_fill_gl : gl l FL E0 (dscons (dvar 0) (dup D0)) (dshift_ctx Delta') (ty_ren xi L1) Fl (ceval Fv E0 (dup D0)).
 Proof.
-  pose proof (gfill_gl _ _ _ _ _ _ _ _ _ _ _ _ _ pl_Ge (pl_coe_prem pl_KA) pl_K0 GF KF) as Hg.
+  pose proof (gfill_gl _ _ _ _ _ _ _ _ _ _ _ _ _ pl_Ge (pl_coe_prem pl_KA) GF KF) as Hg.
   rewrite pl_dim in Hg; exact Hg.
 Qed.
 

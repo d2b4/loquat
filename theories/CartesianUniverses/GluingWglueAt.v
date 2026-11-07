@@ -88,7 +88,7 @@ Hypotheses (G : cereg rho) (WG : wf_ty [] Delta X)
 Let GS s : cereg (Es s) := cereg_shift s _ G.
 Let Rv : creg v := creg_eval _ _ _ G.
 Let K0 : ckan_at l (ty_dshift Bc) (ty_dshift Bc) rho rho delta :=
-  ckan_at_ext _ _ _ _ _ _ _ _ _ (GS dvar) (GS dvar) G G (ceenv_shift_dvar _ G) (ceenv_shift_dvar _ G) (dcomp_id_l _) (K dvar).
+  ckan_at_dvar _ _ _ _ _ _ G G (K dvar).
 Let Tb : has_ty [] Delta b B := gl_typed _ _ _ _ _ _ _ _ Gb.
 Let Tu : has_ty [] Delta u X := has_ty_wglue _ _ _ _ _ _ _ _ _ _ WG Hh Tb Hg Ev Eh.
 Let Hk := kan_ok_wglue _ _ _ _ _ _ _ _ _ _ WG Hh Tb Hg Ev Eh.

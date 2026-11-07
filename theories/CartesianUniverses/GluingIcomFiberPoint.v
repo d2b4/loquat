@@ -18,7 +18,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Export GluingIcomTubeAt GluingEquivPoint.
-From Loquat.CartesianUniverses Require Import GluingGlueStage GluingPathParts GluingTieUnglue NbeKanGlueEl NbeSemComplete.
+From Loquat.CartesianUniverses Require Import GluingGlueStage GluingPathParts GluingTieUnglue NbeKanGlueEl NbeKanExt NbeSemComplete.
 Import ListNotations.
 
 (** * A closure at a point, read at its instance *)
@@ -83,10 +83,10 @@ Hypotheses (DB : forall s, glu l B0 (cenv_shift s Eg) (dcomp s Dg) (PB s) (EB s)
      glu l (equiv T0 B0) (cenv_shift s Eg) (dcomp s Dg) (PF s) (EF s))
   (QL : ty_eq [] Gg A' (TGlue a' T' f' B'))
   (Pa : gglue_parts c0 T0 f0 B0 Eg Dg PB PT EF Gg a' T' f' B').
-Hypotheses (KB0 : ckan_at l B0 B0 rho rho delta)
-  (KB : forall s, ckan_at l B0 B0 (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta))
+Hypotheses (KB : forall s, ckan_at l B0 B0 (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta))
   (GK : forall s, gkan l B0 (cenv_shift s rho) (dcomp s delta))
   (TK : gkan_tie B0 rho delta).
+Let KB0 : ckan_at l B0 B0 rho rho delta := ckan_at_dvar _ _ _ _ _ _ G G (KB dvar).
 Variable (s : stage).
 Hypothesis (Hon : decide [] (csubst (dcomp s delta) (csubst1 r' c0)) = true).
 
