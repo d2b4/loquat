@@ -207,6 +207,7 @@ also goes into its standards.
 - C3's terms pass between `cper TS1 _ dvar` and `cper TS1 _ (dscons _ dvar)` by conversion, since its relation at the circle ignores its stage; C4's goes through `cper_s1_iff` both ways. (2026-11-05)
 - `in_here Gamma A` concludes `in_ctx (A :: Gamma) 0 (ty_ren S A)`. At `TBool` or `TS1` that passes as `A` by conversion, but a lemma generalized to an abstract `A` needs `ty_ren S A = A` as a hypothesis. (2026-11-06)
 - C4 has no inversion of type equality, so a type built by hand (`hfiber`, `contractible`, at an instance's parts) is not read from its shape: relate it to its closure (`gty_rel_fiber`) and read each former (`gpath_of`, `gsigma_of`, `gpi_of`). `teq_ren` gives no derivation at a renamed closure; take the parts at a renaming from the Π clause (`cteq_fun_at`). (2026-11-06)
+- `gl_eval_stage` at `gfill_gl`'s result: "expected to have type ... (ceval ?t E0 (dscons (dvar 0) D0))". It reads the value at the closure's own stage, and a filler's value is read at `dup delta`, one dimension short of its closure's. Fix: `gl_dsubst`, and move `comp_shift` of the value by `comp_eq_shift_eval`, as `GluingFillAt.v` does (2026-11-06).
 
 ## C3's completeness model at the circle
 

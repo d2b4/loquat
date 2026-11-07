@@ -138,6 +138,32 @@ Proof. intros He; apply sat_later_iff, sat_later, He. Qed.
 (** Where [β ∨ ∀z.α] holds, the widened tubes are related: both are
     related to the other tube where [β] holds, and to the other filler
     where [∀z.α] does. *)
+Lemma ics_left sigma x : Semantics.sat (dcomp sigma delta) c ->
+  cper GL (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
+    (ctube W rho delta sigma x) (ctube t' rho' delta sigma x).
+Proof.
+  pose proof H as ((_ & _ & _ & _ & _ & Ht & _) & _).
+  assert (GS : forall S, cereg (cenv_shift S rho)) by (intros; apply cereg_shift, G).
+  intros Hc.
+  apply (cper_split_tube _ _ _ _ _ _ _ _ _ _ _ G G (fun s => comp_eq_ctube_shift _ _ _ _ _ _ G') (cper_refl_r _ _ _ _ _ (GS _) (Ht sigma x Hc))).
+  - intros s Hs; exact (Ht _ _ Hs).
+  - intros s Hs; exfalso; exact (Hs (later _ _ _ Hc)).
+Qed.
+
+(** Where [∀z.α] holds, the widened tube is related to the other filler. *)
+Lemma ics_right sigma x : Semantics.sat (dcomp sigma delta) (call a) ->
+  cper GL (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
+    (ctube W rho delta sigma x) (ctube F' rho' delta sigma x).
+Proof.
+  pose proof H as ((_ & _ & _ & _ & _ & Ht & _) & _).
+  assert (GS : forall S, cereg (cenv_shift S rho)) by (intros; apply cereg_shift, G).
+  intros Ha.
+  apply (cper_split_tube _ _ _ _ _ _ _ _ _ _ _ G G (fun s => comp_eq_ctube_shift _ _ _ _ _ _ G') (cper_refl_r _ _ _ _ _ (GS _) (proj1 (ics_fill sigma x Ha)))).
+  - intros s Hs; destruct (ics_fill (dcomp s sigma) (dsubst s x) (later _ _ _ Ha)) as (F1 & F2 & _).
+    exact (cper_trans _ _ _ _ _ _ (GS _) (Ht _ _ Hs) (cper_trans _ _ _ _ _ _ (GS _) (cper_sym _ _ _ _ _ (GS _) (F2 Hs)) F1)).
+  - intros s _; exact (proj1 (ics_fill _ _ (later _ _ _ Ha))).
+Qed.
+
 Theorem ics_tube sigma x : Semantics.sat (dcomp sigma delta) (cor c (call a)) ->
   cper GL (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
     (ctube W rho delta sigma x) (ctube W' rho' delta sigma x).
@@ -155,9 +181,7 @@ Proof.
   intros [Hc | Ha].
   - pose proof (cper_refl_r _ _ _ _ _ (GS _) (Ht sigma x Hc)) as VV.
     apply (Two (ctube t' rho' delta sigma x)).
-    + apply (cper_split_tube _ _ _ _ _ _ _ _ _ _ _ G G (VS t') VV).
-      * intros s Hs; exact (Ht _ _ Hs).
-      * intros s Hs; exfalso; exact (Hs (later _ _ _ Hc)).
+    + exact (ics_left _ _ Hc).
     + apply (cper_split_tube _ _ _ _ _ _ _ _ _ _ _ G G' (VS t') VV).
       * intros s Hs; exact (cper_refl_r _ _ _ _ _ (GS _) (Ht _ _ (proj2 (Ec _) Hs))).
       * intros s Hs; exfalso; exact (Hs (proj1 (Ec _) (later _ _ _ Hc))).
@@ -169,9 +193,7 @@ Proof.
     { intros s Hs; destruct (ics_fill (dcomp s sigma) (dsubst s x) (later _ _ _ Ha)) as (F1 & F2 & _).
       exact (cper_trans _ _ _ _ _ _ (GS _) (cper_sym _ _ _ _ _ (GS _) (F2 Hs)) F1). }
     apply (Two (ctube F' rho' delta sigma x)).
-    + apply (cper_split_tube _ _ _ _ _ _ _ _ _ _ _ G G (VS F') VV).
-      * intros s Hs; exact (cper_trans _ _ _ _ _ _ (GS _) (Ht _ _ Hs) (TF s Hs)).
-      * intros s _; exact (proj1 (ics_fill _ _ (later _ _ _ Ha))).
+    + exact (ics_right _ _ Ha).
     + apply (cper_split_tube _ _ _ _ _ _ _ _ _ _ _ G G' (VS F') VV).
       * intros s Hs; exact (TF s (proj2 (Ec _) Hs)).
       * intros s _; exact (cper_refl_r _ _ _ _ _ (GS _) (proj1 (ics_fill _ _ (later _ _ _ Ha)))).

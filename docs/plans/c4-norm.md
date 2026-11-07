@@ -46,9 +46,11 @@ fragment, which has no Kan composition and no Glue types.
       Where `∀z.α` holds, `GluingKanGlueOn.v`'s `gkan_glue_on`; off it, the line's parts are
       `GluingKanGlueLine.v`'s and the premises of the composition of the `unglue`s
       `GluingKanGlueUnglue.v`'s. Split, off it, each part may split further:
-      - (n4e5f) `com_glue`'s tube and the case, after C3's `GluingComGlueAt.v`. `GluingIcomAt.v`'s `gl_icom_at`
-        takes the line at the code's cofibration, `csubst (dup delta) c0`, so the case first moves `gglue_line_parts`'s
-        `a'` there by `TE_glue`, and supplies its Kan predicates at the constant lines of the fiber and of the base;
+      - (n4e5f2) the case off `∀z.α`, after C3's `GluingComAtGlue.v`: `gl_com_glue_at`, at the line at the code's
+        cofibration, so the case first moves `gglue_line_parts`'s `a'` there by `TE_glue` and `gglue_parts`; then
+        `com` at the line to `com_glue` by `E_com_glue` and the value along the model, as `NbeKanGlue.v`'s `gk_left_l`.
+        It supplies the Kan predicates `gl_com_glue_at` holds as hypotheses: at the Glue line, at the filler's line of
+        `T` where `∀z.α` holds, and at the constant lines of the fiber and of the base;
     - (n4e6) universes, at `com_u`, which C3 has no case for;
     - (n4e8) `gkan_tie` (`GluingKanStage.v`), by the decision of 2026-11-06 on an argument's
       tie: from the closure's Kan predicate against any right side (`ckan_at_el_any`,
