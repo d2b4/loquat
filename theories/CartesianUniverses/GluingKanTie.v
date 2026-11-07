@@ -84,6 +84,10 @@ Proof.
   exact (proj1 (ty_eq_wf_ty _ _ _ _ (ty_eq_later _ _ _ _ _ _ Rd (proj1 judg_dsubst _ _ HT dshift) (TE_refl _ _ _ W0)))).
 Qed.
 
+(** The instance's line is typed at each later context. *)
+Lemma gcom_later_wf : wf_ty [] (dshift_ctx Theta) L.
+Proof. exact WL. Qed.
+
 Let WY sigma x : wf_ty [] (dctx sigma Theta) (ty_dsubst (dscons x sigma) L).
 Proof.
   pose proof (ty_eq_dsubst (dscons x sigma) _ _ _ (TE_refl _ _ _ WL)) as Q; rewrite dctx_dscons_dshift in Q.

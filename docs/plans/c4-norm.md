@@ -37,13 +37,16 @@ fragment, which has no Kan composition and no Glue types.
     line's size (decision of 2026-11-06 in
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
+    - (n4e7c) `GluingKanTieValid.v`'s `gkan_tie_all` holds at every closure, so the `gkan_tie` hypotheses
+      of the 19 files that hold them go, in the parts' predicates and the sections' hypotheses. No import
+      cycle stands in the way.
+    - (n4e7d) `gcom_prem`'s `gp_com`, `gp_com_tube` and `gp_com_base` follow from its other fields
+      (`gcom_self` shows the first; the other two by the instance's `E_com_tube` and `E_com_refl`, untested).
+      Out of the record, the producers stop asking `ckan_at`, so the parts' predicates lose theirs, and
+      `gkan_el_code`'s `ckan_at` and `el_code_cper` read the instance too, untested (decision of 2026-11-06
+      in [decisions.md](../process/decisions.md)).
     - (n4e7) the induction, and with it the rule `T_com`, by `GluingComRule.v`'s `gsem_com_of_kan`.
-      `gkan_tie` and the model's Kan predicate at a line of the rule come from `NbeKanValidWf.v`'s
-      `cvalid_line`, by `gkan_tie_line` and `ckan_at_line`; at a part of a line, the induction has to carry
-      `cvalid` down by `cvalid_sb`, untested.
-      `GluingKan.v`'s `gcom_prem` asks the model's relations of a composition's parts and of the
-      composition; at a part of a line they should come from the line's `ckv` (`NbeKanLineAll.v`),
-      untested. The cases at Π, Σ and path lines take their parts' predicates as
+      The cases at Π, Σ and path lines take their parts' predicates as
       `gpi_parts_kan`, `gsig_parts_kan` and `gpath_parts_kan`, at the swapped or
       lifted line, at every later stage of the environment, so the induction has to
       read a part at those stages.

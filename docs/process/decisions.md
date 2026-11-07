@@ -19,6 +19,23 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-06: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"; the owner may overturn it), on where C4's gluing gets a
+  composition's relations in the model, part (n4e7) of
+  [c4-norm.md](../plans/c4-norm.md). Commit 86d8a8c7 left `cvalid` of the closure as a
+  hypothesis for the induction to supply. Options: (a) carry `cvalid` of the closure down the
+  induction, for which no supply was found at a decoding's abstraction: its closure comes from a
+  code's value, the premises of `teq_el_l` and the fields of `urel` were read and relate no code inside
+  it at a universe, and the Kan clause `ucl` speaks of the whole abstraction, not its parts, so it seems
+  to need a hereditary clause in the universe's relation, reopening the model's code rules, not tried; (b) read them from the composition's instance, whose line is
+  typed, so `cvalid_wf` makes it valid and Kan against any closure on the right, as
+  `gtie_com_of_ckan` asks. Chosen (b). Tested: `gkan_tie_all` holds at every regular closure, and
+  `gcom_self` gives `gp_com` from the fields the tie reads. Untested: `gp_com_tube` and
+  `gp_com_base` by the same route, dropping the `ckan_at` of the parts' predicates, and `gkan_el_code`'s
+  `ckan_at` and `el_code_cper` through the instance; `el_rel`'s `unat` is not touched by this. Reversing
+  costs `gkan_tie_all` and `gcom_self`, and later the removals built on them. It stops being cheap once
+  the parts' predicates lose their `ckan_at`, (n4e7d) of the plan.
+- 2026-11-06: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"; the owner may overturn it), on how `coe_is_equiv` in C4's
   gluing (part (n4e6c) of `docs/plans/c4-norm.md`) meets the coercion at
   `is_equiv`'s line. Options: unfold the line and compose `gkan_pi`,
