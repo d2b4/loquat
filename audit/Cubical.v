@@ -1460,6 +1460,14 @@ Print Assumptions Loquat.CartesianUniverses.CheckerLam.check_lam_nil.
 Print Assumptions Loquat.CartesianUniverses.CheckerLam.check_lam_absurd.
 Print Assumptions Loquat.CartesianUniverses.CheckerLam.check_lam.
 
+From Loquat.CartesianUniverses Require CheckerPair.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerPair.crel_sigma_fst.
+Print Assumptions Loquat.CartesianUniverses.CheckerPair.pair_parts.
+Print Assumptions Loquat.CartesianUniverses.CheckerPair.check_pair_nil.
+Print Assumptions Loquat.CartesianUniverses.CheckerPair.check_pair_absurd.
+Print Assumptions Loquat.CartesianUniverses.CheckerPair.check_pair.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction

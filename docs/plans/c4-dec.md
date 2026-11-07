@@ -37,8 +37,6 @@ and C3's `FaceDecision.v`.
       `InjectivityFaces.v` for the cases that fail. Split into:
       - (e3d3b3) λ and pairs checked against a closure's head. Split
         into:
-        - (e3d3b3b) Pairs under no or absurd hypotheses, the family's
-          closure at the first component.
         - (e3d3b3c) λ and pairs under pointed hypotheses, read at the
           stage of the face's unifier.
       - (e3d3b4) Applications and projections inferred.

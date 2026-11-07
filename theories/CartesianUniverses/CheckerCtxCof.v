@@ -10,7 +10,7 @@
     ([crel_ctx_cof]); a variable's closure is then related to its type
     face by face ([crel_lookup_cof]). Under no hypotheses, a closure is
     related to a type face by face exactly when it is related to it
-    ([crel_ty_cof_nil]). Part (e3d3a) of C4's Dec
+    ([crel_ty_cof_nil]), and likewise a context ([crel_ctx_cof_nil]). Part (e3d3a) of C4's Dec
     (docs/plans/c4-dec.md).
 
     Source: Written here, for C4's model, after C3's CheckerCases.v
@@ -192,6 +192,15 @@ Proof.
       [exact I |]; destruct H as [H HC]; split; [exact (IH _ H) |].
     pose proof (Forall_inv (crel_ty_cof_nil _ _ _ HC)) as HF; unfold crel_face in HF; cbn [solve] in HF.
     rewrite dctx_id, ty_dsubst_id in HF; exact HF.
+Qed.
+
+(** And conversely. *)
+Theorem crel_ctx_of_cof_nil Gamma D : crel_ctx_cof [] Gamma D -> crel_ctx Gamma D.
+Proof.
+  intros (_ & HR & HF); apply Forall_inv in HF; unfold crel_ctx_face in HF; cbn [solve] in HF; rewrite dctx_id in HF.
+  revert D HR HF; induction Gamma as [| A Gamma IH]; intros [| [[B rho] delta] D] HR HF; try contradiction; [exact I |].
+  destruct HF as [HF HC]; inversion HR as [| ? ? G HR']; split; [exact (IH _ HR' HF) |].
+  exact (crel_ty_eenv _ _ _ _ _ _ _ G (ceenv_shift_dvar _ G) (dcomp_id_l _) HC).
 Qed.
 
 (** * Examples *)
