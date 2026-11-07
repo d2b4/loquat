@@ -114,6 +114,33 @@ End Family.
 
 (** * A Π or Σ type *)
 
+(** The parts of a Π or Σ type, from each part glued at its later stages. *)
+Lemma gfam_of l A B rho delta PA EA PB EB Gamma T1 T2 : cereg rho ->
+  (forall xi s, glu l A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) (PA xi s) (EA xi s)) ->
+  (forall xi s x, cper A (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) x x ->
+     glu l B (ccons x (cenv_ren xi (cenv_shift s rho))) (dcomp s delta) (PB xi s x) (EB xi s x)) ->
+  gty_rel Gamma T1 A rho delta ->
+  (forall sigma xi Delta, ren_ok xi (dctx sigma Gamma) Delta -> wf_ctx [] Delta ->
+     gty_one l A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) Delta (ty_ren xi (ty_dsubst sigma T1))) ->
+  (forall sigma xi Delta, ren_ok xi (dctx sigma Gamma) Delta -> wf_ctx [] Delta -> forall b x,
+     cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) x x ->
+     gl l A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) Delta (ty_ren xi (ty_dsubst sigma T1)) b x ->
+     gtie Delta (ty_ren xi (ty_dsubst sigma T1)) b x ->
+     gty_one l B (ccons x (cenv_ren xi (cenv_shift sigma rho))) (dcomp sigma delta) Delta
+       (ty_subst1 b (ty_ren (up_ren xi) (ty_dsubst sigma T2)))) ->
+  gfam A rho delta PA EA PB Gamma T1 T2.
+Proof.
+  intros Gr DA DB Rd PT PF.
+  assert (GX : forall xi s, cereg (cenv_ren xi (cenv_shift s rho))) by (intros; apply cereg_ren, cereg_shift, Gr).
+  split; [exact Rd |]; intros sigma xi Delta Hxi HD; split.
+  - exact (gty_one_read _ _ _ _ _ _ _ _ (GX _ _) (DA xi sigma) (PT sigma xi Delta Hxi HD)).
+  - intros b x Hx Hb Hy.
+    pose proof (gl_of_gout _ _ _ _ _ _ _ _ _ _ _ _ Gr DA Hb) as Gb.
+    exact (gty_one_read _ _ _ _ _ _ _ _ (cereg_ccons _ _ (proj1 (cper_reg _ _ _ _ _ Hx)) (GX _ _)) (DB xi sigma x Hx)
+      (PF sigma xi Delta Hxi HD b x Hx Gb Hy)).
+Qed.
+
+
 Section Bind.
 Variables (K : ty -> ty -> ty) (A B : ty).
 Hypothesis K_inv : forall l rho delta P E, glu l (K A B) rho delta P E ->
@@ -147,13 +174,7 @@ Proof.
   intros Gr WF Wc Rel Rd PT PF D.
   destruct (K_inv _ _ _ _ _ D) as (PA & EA & PB & EB & DA & DB & SP).
   assert (GX : forall xi s, cereg (cenv_ren xi (cenv_shift s rho))) by (intros; apply cereg_ren, cereg_shift, Gr).
-  assert (Hf : gfam A rho delta PA EA PB Gamma T1 T2).
-  { split; [exact Rd |]; intros sigma xi Delta Hxi HD; split.
-    - exact (gty_one_read _ _ _ _ _ _ _ _ (GX _ _) (DA xi sigma) (PT sigma xi Delta Hxi HD)).
-    - intros b x Hx Hb Hy.
-      pose proof (gl_of_gout _ _ _ _ _ _ _ _ _ _ _ _ Gr DA Hb) as Gb.
-      exact (gty_one_read _ _ _ _ _ _ _ _ (cereg_ccons _ _ (proj1 (cper_reg _ _ _ _ _ Hx)) (GX _ _)) (DB xi sigma x Hx)
-        (PF sigma xi Delta Hxi HD b x Hx Gb Hy)). }
+  pose proof (gfam_of _ _ _ _ _ _ _ _ _ _ _ _ Gr DA DB Rd PT PF) as Hf.
   apply (proj2 (SP _ _)); split; [| do 2 eexists; exact (conj (TE_refl _ _ _ WF) Hf)].
   pose proof (wf_ty_wf_ctx _ _ _ WF) as Wd.
   destruct (gty_rel_id _ _ _ _ _ Gr Wd Rel) as (k & C0).

@@ -208,6 +208,8 @@ also goes into its standards.
 - `in_here Gamma A` concludes `in_ctx (A :: Gamma) 0 (ty_ren S A)`. At `TBool` or `TS1` that passes as `A` by conversion, but a lemma generalized to an abstract `A` needs `ty_ren S A = A` as a hypothesis. (2026-11-06)
 - C4 has no inversion of type equality, so a type built by hand (`hfiber`, `contractible`, at an instance's parts) is not read from its shape: relate it to its closure (`gty_rel_fiber`) and read each former (`gpath_of`, `gsigma_of`, `gpi_of`). `teq_ren` gives no derivation at a renamed closure; take the parts at a renaming from the Π clause (`cteq_fun_at`). (2026-11-06)
 - `gl_eval_stage` at `gfill_gl`'s result: "expected to have type ... (ceval ?t E0 (dscons (dvar 0) D0))". It reads the value at the closure's own stage, and a filler's value is read at `dup delta`, one dimension short of its closure's. Fix: `gl_dsubst`, and move `comp_shift` of the value by `comp_eq_shift_eval`, as `GluingFillAt.v` does (2026-11-06).
+- `cper_univ_iff _ _ _ _ _` or `cteq_ty_ren_r _ _ _ _ _ _ _ _ G1 G2`, "Cannot infer" or a closure placeholder left open: the universe and the renamed type are not read from the goal once it is unfolded. Give `j E D`, and `(TEl Y) S`, explicitly. (2026-11-06)
+- `dsubst_comp` to rewrite `dsubst (dcomp s D) q`, "found no subterm": it reads `dsubst s (dsubst t r) = dsubst (fun n => dsubst s (t n)) r`, and `dcomp` is not folded in it. `unfold dcomp; rewrite <- !dsubst_comp`. (2026-11-06)
 
 ## C3's completeness model at the circle
 

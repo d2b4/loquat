@@ -17,9 +17,9 @@
     direction, [cper_coe_line_refl]) and NbeIsEquivEq.v's
     [cteq_is_equiv] equates the types from their parts.
 
-    Source: Written here, following NbeKanIsEquivFun.v's
-    [cper_coe_line] and [cper_coe_fun_line]. C3 (CartesianCircle) has
-    no universes.
+    Source: Written here, following NbeKanCoeFun.v's [cper_coe_line]
+    and NbeKanIsEquivFun.v's [cper_coe_fun_line]. C3 (CartesianCircle)
+    has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
 

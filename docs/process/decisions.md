@@ -19,6 +19,20 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-06: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"; the owner may overturn it), on how `coe_is_equiv` in C4's
+  gluing (part (n4e6c) of `docs/plans/c4-norm.md`) meets the coercion at
+  `is_equiv`'s line. Options: unfold the line and compose `gkan_pi`,
+  `gkan_sigma` and `gkan_path`'s parts, as the plan said; or read the
+  coercion from the predicate at the level below, `GK` of (n4e6), since
+  the line is glued at level `j`. Choice: the second. Why: `is_equiv` is a
+  type at level `j`, so `GK` gives `gkan` at it directly, and `gl_coe_fun`
+  takes the same hypothesis, so the case needs no parts of the formers'
+  cases. Tested on `coe_fun` (`GluingCoeFun.v`, whose coercions read
+  `gcoe_line` from `GK`); not tested at `is_equiv`'s line, parts (n4e6c2)
+  and (n4e6c3). Reversing costs those two parts' proofs of the coercion.
+  It stops being cheap once (n4e6d)'s `com_u` case reads them.
+- 2026-11-06: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"; the owner may overturn it), on how `icom_glue` in C4's gluing
   (part (n4e5e) of `docs/plans/c4-norm.md`) meets a line whose cofibration
   `a'` only entails the code's both ways. Options: carry `a'` in the term
