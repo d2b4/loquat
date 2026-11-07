@@ -36,8 +36,8 @@ Proof.
   intros G G' Q S W xi sigma.
   assert (G1 : cereg (cenv_ren xi (cenv_shift sigma rho))) by reg.
   assert (G2 : cereg (cenv_ren xi (cenv_shift sigma rho'))) by reg.
-  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G1 G1 G2 G2 (ceenv_kripke _ _ _ _ Q) (seq_dcomp_r _ _ _ S)
-    (ceenv_kripke _ _ _ _ Q) (seq_dcomp_r _ _ _ S) (W xi sigma)).
+  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G1 G1 G2 G2 (ceenv_kripke _ _ _ _ Q) (dcomp_seq _ _ _ _ (seq_refl _) S)
+    (ceenv_kripke _ _ _ _ Q) (dcomp_seq _ _ _ _ (seq_refl _) S) (W xi sigma)).
 Qed.
 
 (** The motive over valid lines: every valid syntactic line equal in the model to the closure

@@ -19,11 +19,7 @@
 From Loquat.CartesianUniverses Require Import NbeElAbsRen NbeKanGlueAny NbeRenLaws NbeRegularRead NbeCofLevels
   NbeSigmaRen.
 
-(** * Stages and environments *)
-
-(** A stage composed with pointwise equal stages. *)
-Lemma seq_dcomp_r s a b : seq a b -> seq (dcomp s a) (dcomp s b).
-Proof. intros S n; unfold dcomp; rewrite S; reflexivity. Qed.
+(** * Environments *)
 
 (** A shift and a renaming of an environment commute. *)
 Lemma ceenv_shift_ren s xi R : ceenv (cenv_shift s (cenv_ren xi R)) (cenv_ren xi (cenv_shift s R)).
@@ -138,7 +134,7 @@ Proof.
     destruct (N2 s A2 d2' K2') as (R' & D').
     exists R'; apply (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D' ltac:(reg) ltac:(reg)));
       [reg | reg | exact (el_env_at xi sigma s) | exact (seq_sym _ _ S2) | exact (el_env_shift xi sigma s)
-      | exact (seq_dcomp_r _ _ _ (seq_sym _ _ S1))].
+      | exact (dcomp_seq _ _ _ _ (seq_refl _) (seq_sym _ _ S1))].
   - intros xi sigma s A1 d1 e K1 Ke.
     destruct (Coh xi sigma A1 d1 K1) as (d1' & S1 & _ & _ & _ & _ & N3).
     destruct (el_ne_at xi sigma s e Ke) as (e' & Ke').
@@ -147,7 +143,7 @@ Proof.
                    A1 (cenv_ren xi (cenv_shift s (ccode_env c sigma))) (dcomp s d1) R').
     { apply (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D' ltac:(reg) ltac:(reg)));
         [reg | reg | apply ceenv_refl | apply seq_refl | exact (el_env_shift xi sigma s)
-        | exact (seq_dcomp_r _ _ _ (seq_sym _ _ S1))]. }
+        | exact (dcomp_seq _ _ _ _ (seq_refl _) (seq_sym _ _ S1))]. }
     assert (GF : cereg (fun _ : nat => cren xi (comp_shift (dcomp s sigma) c)))
       by exact (fun _ => creg_ren _ _ (creg_shift _ _ Gc)).
     exists R'.
