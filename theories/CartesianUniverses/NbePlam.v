@@ -20,7 +20,7 @@
 
 From Stdlib Require Import Arith Lia.
 From Loquat.CartesianUniverses Require Export NbeSemPath.
-From Loquat.CartesianUniverses Require Import NbePathEnds NbeShiftLaws NbeBeta EvalSimilar
+From Loquat.CartesianUniverses Require Import NbePathEnds NbeShiftLaws EvalSimilar
   EvalStage StageLaws Fuel NbeSimClo.
 
 (** * Path abstractions applied at a dimension *)

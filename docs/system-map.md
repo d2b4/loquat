@@ -767,11 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- Fourteen imports in C4 compile out one at a time and are a sole route to the modules they load: `EvalSubstOrder.v`'s
-  `Induction`; `NbeBeta` in `NbeComRead.v`, `NbeHcomS1ind.v`, `NbeNeIfStuck.v`, `NbeNeS1indStuck.v`, `NbePlam.v` and
-  `NbeSplit.v`; `NbeKanPath.v`'s `NbeSemPi`; `NbeKanSelf.v`'s `NbeKanIcomPrem`, 70 modules; `NbeNeLayers.v`'s
-  `NbeKanBool`, 6; `NbeSemComBool.v`'s `NbeSemMotive`; `NbeSemComPrem.v`'s `NbeSemPath`; and `NbeNeApp` in
-  `NbeSemElCodes.v` and `NbeUrbCodes.v`, 3 each. Fixing it spares those loads, and shows the files' real order.
-  Several together may fail where one alone compiles, and a file above may need the import itself. Fix, one batch:
-  take them out, rebuild, and give any such file the import it reads.

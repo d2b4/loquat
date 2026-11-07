@@ -16,7 +16,7 @@
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianUniverses Require Export NbeSemCodes.
-From Loquat.CartesianUniverses Require Import NbePerLaws NbeNeApp NbeSubst.
+From Loquat.CartesianUniverses Require Import NbePerLaws NbeSubst.
 Import ListNotations.
 
 (** Readback at a universe reads neither its environment nor its

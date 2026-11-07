@@ -22,7 +22,7 @@
 
 From Stdlib Require Import Arith Lia.
 From Loquat.CartesianUniverses Require Export NbeNeS1ind NbePerS1.
-From Loquat.CartesianUniverses Require Import NbeCofS1 NbeSbS1 ComLaws NbeBeta FuelOrder Fuel.
+From Loquat.CartesianUniverses Require Import NbeCofS1 NbeSbS1 ComLaws FuelOrder Fuel.
 
 (** The right side of [E_s1ind_com] that [vs1ind] evaluates at a
     stuck composition: the motive [C] under the base, the tube, and the

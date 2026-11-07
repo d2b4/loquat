@@ -26,7 +26,7 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Faces Semantics StageCases.
 From Loquat.CartesianInterval Require Instances InstanceLaws.
 From Loquat.CartesianUniverses Require Export NbeSemComPrem.
-From Loquat.CartesianUniverses Require Import NbeCperStat NbeSemPath NbeSemMotive SubstLaws.
+From Loquat.CartesianUniverses Require Import NbeCperStat NbeSemPath SubstLaws.
 Import ListNotations.
 
 (** * The rules *)

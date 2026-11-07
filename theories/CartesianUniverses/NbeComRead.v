@@ -26,7 +26,7 @@ From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Faces Semantics StageCases.
 From Loquat.CartesianInterval Require InstanceLaws.
 From Loquat.CartesianUniverses Require Export NbeComStage.
-From Loquat.CartesianUniverses Require Import NbeNeIf NbeBeta.
+From Loquat.CartesianUniverses Require Import NbeNeIf.
 Import ListNotations.
 
 (** * One composition *)

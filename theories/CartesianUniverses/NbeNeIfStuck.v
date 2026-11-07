@@ -16,7 +16,7 @@
 
 From Stdlib Require Import Arith Lia.
 From Loquat.CartesianUniverses Require Export NbeNeIf.
-From Loquat.CartesianUniverses Require Import NbeBeta NbeShiftLaws Fuel FuelOrder.
+From Loquat.CartesianUniverses Require Import NbeShiftLaws Fuel FuelOrder.
 
 (** * A scrutinee reading a neutral *)
 

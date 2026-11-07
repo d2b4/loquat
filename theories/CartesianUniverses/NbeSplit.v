@@ -20,7 +20,7 @@
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Export NbeNeIf.
-From Loquat.CartesianUniverses Require Import NbeBeta Fuel.
+From Loquat.CartesianUniverses Require Import Fuel.
 Import ListNotations.
 
 (** * Readings of an evaluated split *)

@@ -19,7 +19,7 @@
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianUniverses Require Export NbeSemCodes.
-From Loquat.CartesianUniverses Require Import NbePerLaws NbeNeApp NbeCofReadings NbeCofLevels
+From Loquat.CartesianUniverses Require Import NbePerLaws NbeCofReadings NbeCofLevels
   NbeShiftNat NbeRegularRead.
 Import ListNotations.
 

@@ -25,7 +25,7 @@
 From Stdlib Require Import List Bool Lia.
 From Loquat.CartesianInterval Require Import Faces Decision.
 From Loquat.CartesianUniverses Require Export SubstOrderLaws EvalStageExt.
-From Loquat.CartesianUniverses Require Import Abstraction Induction ComGlueLaws ComLaws ComU SubstLaws
+From Loquat.CartesianUniverses Require Import Abstraction ComGlueLaws ComLaws ComU SubstLaws
   SyntaxLaws Fuel.
 Import ListNotations.
 

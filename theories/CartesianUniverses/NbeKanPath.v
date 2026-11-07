@@ -34,7 +34,7 @@ From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Semantics Decision.
 From Loquat.CartesianInterval Require InstanceLaws.
 From Loquat.CartesianUniverses Require Export NbeKanPathLaws.
-From Loquat.CartesianUniverses Require Import KanTyping NbePlam NbeSplit NbeSemPi NbeBeta
+From Loquat.CartesianUniverses Require Import KanTyping NbePlam NbeSplit NbeBeta
   EvalSimilar NbePathEnds NbeKanFill NbeSemPath NbeSemDsubst.
 Import ListNotations.
 

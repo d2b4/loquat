@@ -26,7 +26,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianUniverses Require Import NbeKan NbeKanIcomPrem NbeKanFill NbeSemDsubst NbeCperStat.
+From Loquat.CartesianUniverses Require Import NbeKan NbeKanFill NbeSemDsubst NbeCperStat.
 Import ListNotations.
 
 (** * The premises as a relation *)
