@@ -167,6 +167,7 @@ also goes into its standards.
 - `rocq_step_multi`, `rocq_start` at a position, and `Show Existentials` print every goal or evar with its full context, over 20,000 characters on an induction over `teq_`. Focus one goal first (`- idtac.`), clear what the step does not use, or `Show` one by number. (2026-10-31)
 - `rocq_start` with a proof in its preamble: a failing proof there still returns `success: true`, and the lemma is accepted unproved, which only `Print Assumptions` shows (a probe of `False` by `exact I`). Keep proofs out of a preamble, or run them with `rocq_check`, which reports the failure. (2026-11-06)
 - `rocq_query`, reason `crashed`, with several commands in one `command`: it fails whole at the first name not in scope, or at `Print Instances.sat` (`Print Instances` is a command). Add the imports to its preamble, and `Check` under the qualifier `Instances`. (2026-11-05)
+- A script filtering a review's import check by load closures, reporting every import as sparing a module: it dropped the module from the whole graph, which always spares that module. Remove only the edge from the file to the import: a module is spared when no other import of the file reaches it. Over C4 this took 1220 removals that compile to 14 that spare a load. (2026-11-06)
 
 ## C1c's evaluation model
 

@@ -767,3 +767,21 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `gl_wglue_at` in `GluingWglueAt.v` takes `K0`, the Kan predicate at `rho` and `delta`, beside `K`, the same at
+  every later stage, and `K0` follows from `K dvar` by `NbeKanExt.v`'s `ckan_at_ext`. A copy deriving it compiles.
+  Fixing it gains one hypothesis fewer for (n4e5e), `gl_wglue_at`'s reader, not yet written. `cper_wglue` in
+  `NbeKanWeak.v` keeps its own, since `ckan_at_ext` lies above that file. Fix, one batch: derive `K0` in the section.
+- `gtie_along`, a lemma on ties at any type, is stated in `GluingIcomTubeAt.v`, and `GluingWglueHcom.v` and
+  `GluingWglueAt.v` import that file for it alone, which loads `GluingKanGlueLine` and `GluingKanGlueUnglue` by no
+  other route. It reads only `cper_rel_later`, which `GluingTieUnglue.v` has held since (n4e5d2). A copy of
+  `GluingWglueHcom.v` importing `GluingTieUnglue` instead, with the lemma stated, compiles. Fixing it gains the lemma
+  a place with its subject, and those three modules fewer for both files. Builds on it: `GluingIcomFiberPoint.v` reads
+  it too. Fix, one batch: move it beside `cper_rel_later`, and change the two imports.
+- Fourteen imports in C4 compile out one at a time and are a sole route to the modules they load: `EvalSubstOrder.v`'s
+  `Induction`; `NbeBeta` in `NbeComRead.v`, `NbeHcomS1ind.v`, `NbeNeIfStuck.v`, `NbeNeS1indStuck.v`, `NbePlam.v` and
+  `NbeSplit.v`; `NbeKanPath.v`'s `NbeSemPi`; `NbeKanSelf.v`'s `NbeKanIcomPrem`, 70 modules; `NbeNeLayers.v`'s
+  `NbeKanBool`, 6; `NbeSemComBool.v`'s `NbeSemMotive`; `NbeSemComPrem.v`'s `NbeSemPath`; and `NbeNeApp` in
+  `NbeSemElCodes.v` and `NbeUrbCodes.v`, 3 each. Fixing it spares those loads, and shows the files' real order.
+  Several together may fail where one alone compiles, and a file above may need the import itself. Fix, one batch:
+  take them out, rebuild, and give any such file the import it reads.
