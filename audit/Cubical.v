@@ -1590,6 +1590,23 @@ From Loquat.CartesianUniverses Require CheckerCom.
 
 Print Assumptions Loquat.CartesianUniverses.CheckerCom.infer_com.
 
+From Loquat.CartesianUniverses Require CheckerUnivHead CheckerUniv.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerUnivHead.cwhd_univ.
+Print Assumptions Loquat.CartesianUniverses.CheckerUnivHead.crel_univ_at.
+Print Assumptions Loquat.CartesianUniverses.CheckerUnivHead.read_univ.
+Print Assumptions Loquat.CartesianUniverses.CheckerUnivHead.read_univ_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerUniv.univ_level_cof.
+Print Assumptions Loquat.CartesianUniverses.CheckerUniv.form_univ.
+Print Assumptions Loquat.CartesianUniverses.CheckerUniv.form_el_nil.
+Print Assumptions Loquat.CartesianUniverses.CheckerUniv.form_el_absurd.
+Print Assumptions Loquat.CartesianUniverses.CheckerUniv.form_el_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerUniv.form_el.
+Print Assumptions Loquat.CartesianUniverses.CheckerUniv.infer_clift_nil.
+Print Assumptions Loquat.CartesianUniverses.CheckerUniv.infer_clift_absurd.
+Print Assumptions Loquat.CartesianUniverses.CheckerUniv.infer_clift_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerUniv.infer_clift.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction

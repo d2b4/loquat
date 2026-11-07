@@ -1,0 +1,128 @@
+(** The head of a closure read as a universe, for C4's checker. A
+    closure related to a type equal to a universe unfolds at some fuel
+    to that universe ([crel_univ_ty]), and at every fuel at which it
+    unfolds to a universe, to the type's ([crel_univ_at]), since a
+    closure equal to a universe at its head is that universe
+    (NbeReflectU.v's [teq_univ_head]). A type whose normal type is a
+    universe is equal to it, and a type equal to a universe has that
+    universe for its normal type ([nbety_univ_inv], [nbety_univ_head]).
+    The head of a closure is read as a universe under no hypotheses
+    ([read_univ]), and at the unifier of a face that hypotheses entail
+    ([read_univ_pointed]), by CheckerReadHead.v's [read_head] and
+    [read_head_pointed] at universes, whose part is a level; the types
+    related to it are equal to the universe at the closure's level.
+    Part (e3d3d1) of C4's Dec (docs/plans/c4-dec.md).
+
+    Source: Written here, for C4's model, after CheckerPathHead.v's
+    reading of path types and HeadInversion.v's inversion of them.
+
+    System: CartesianUniverses. Layer: algorithms.
+
+    License: MIT. *)
+
+From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianUniverses Require Import CtxConv NbeReflectU NfOfNbe HeadInversion CheckerCtx CheckerHead
+  CheckerParts CheckerCtxCof CheckerCases CheckerPointed CheckerReadHead.
+Import ListNotations.
+
+(** * Closures equal to a universe *)
+
+(** A closure equal to a universe unfolds, at some fuel, to it. *)
+Theorem cwhd_univ l j rho0 delta0 R C rho delta : cereg rho -> teq l (TU j) rho0 delta0 C rho delta R ->
+  exists m rho' delta', cwhd m C rho delta = (TU j, rho', delta').
+Proof.
+  intros Gr D; destruct (cwhd_lhead _ (TU j) _ _ _ _ _ _ Gr I D) as (m & Hl).
+  pose proof (cwhd_teq _ (TU j) _ _ _ m _ _ _ Gr I D) as Dm.
+  destruct (cwhd m C rho delta) as [[A1 r1] d1] eqn:E.
+  destruct (teq_univ_head l (uels l) _ _ _ _ _ _ _ Dm Hl) as (-> & _).
+  exists m, r1, d1; exact E.
+Qed.
+
+(** A closure related to a type equal to a universe unfolds to a
+    universe at some fuel. *)
+Lemma crel_univ_ty Gamma T p A rho delta : crel_ty Gamma T (A, rho, delta) -> ty_eq [] Gamma (TU p) T ->
+  exists m q rho' delta', cwhd m A rho delta = (TU q, rho', delta').
+Proof.
+  intros HC E; destruct (crel_ty_id _ _ _ _ _ (crel_ty_conv _ _ _ _ HC E)) as (Gr & l0 & R0 & D0).
+  destruct (cwhd_univ _ _ _ _ _ _ _ _ Gr D0) as (m & rho' & delta' & Ew); exists m, p, rho', delta'; exact Ew.
+Qed.
+
+(** At every fuel at which it unfolds to a universe, to the type's. *)
+Theorem crel_univ_at Gamma T p A rho delta m j rho' delta' : crel_ty Gamma T (A, rho, delta) ->
+  ty_eq [] Gamma (TU p) T -> cwhd m A rho delta = (TU j, rho', delta') -> p = j.
+Proof.
+  intros HC E Ew; pose proof (crel_cwhd _ _ _ _ _ _ m HC E (fun _ _ => I)) as H; rewrite Ew in H.
+  destruct (crel_ty_id _ _ _ _ _ H) as (_ & l & R & D).
+  destruct (teq_univ_head l (uels l) _ _ _ _ _ _ _ D I) as (Ej & _); injection Ej as ->; reflexivity.
+Qed.
+
+(** * The universe as a head *)
+
+(** The universe as a head whose part is its level, and the hypotheses
+    of CheckerReadHead.v's section [Head] at it. *)
+Definition univ_ty_of (T : ty) : option nat := match T with TU j => Some j | _ => None end.
+
+Lemma univ_ty_of_iff T p : univ_ty_of T = Some p <-> T = TU p.
+Proof. destruct T; cbn; split; intros E; try discriminate; try injection E as ->; now try injection E. Qed.
+
+Lemma nbety_univ Gamma j : nbety Gamma (TU j) (TU j).
+Proof. exists 1; reflexivity. Qed.
+
+Lemma nbety_univ_inv Gamma T q : wf_ty [] Gamma T -> nbety Gamma T (TU q) -> exists p, ty_eq [] Gamma T (TU p).
+Proof. intros W R; destruct (nbety_root _ _ _ W R) as (C0 & (-> & _) & E); exists q; exact (TE_sym _ _ _ _ E). Qed.
+
+Lemma nbety_univ_head Gamma T p N : ty_eq [] Gamma T (TU p) -> nbety Gamma T N -> exists q, N = TU q.
+Proof. intros E R; exists p; exact (nbety_unique _ _ _ _ _ E R (nbety_univ _ _)). Qed.
+
+Lemma univ_dsubst s p : exists q, ty_dsubst s (TU p) = TU q.
+Proof. exists p; reflexivity. Qed.
+
+(** * Reading the head *)
+
+(** Under no hypotheses, a closure related to a type at a context
+    related to closures unfolds at some fuel to a universe, to which
+    every type related to it is equal; or no type related to it is equal
+    to a universe. *)
+Definition read_univ D A rho delta :
+  (exists Gamma T, ctx_of [] D Gamma /\ ty_of [] Gamma (A, rho, delta) T) ->
+  {p : nat * cenv * stage | let '(j, rho', delta') := p in
+    (exists m, cwhd m A rho delta = (TU j, rho', delta')) /\
+    forall Gamma T, ctx_of [] D Gamma -> ty_of [] Gamma (A, rho, delta) T -> ty_eq [] Gamma T (TU j)}
+  + {forall Gamma T, ctx_of [] D Gamma -> ty_of [] Gamma (A, rho, delta) T -> forall j, ~ ty_eq [] Gamma (TU j) T}.
+Proof.
+  intros Ex; destruct (read_head _ _ _ univ_ty_of_iff nbety_univ_inv nbety_univ_head crel_univ_ty _ _ _ _ Ex)
+    as [[[[j rho'] delta'] [Ew Hs]] | Hn]; [left; exists (j, rho', delta'); split; [exact Ew |] | right; exact Hn].
+  intros Gamma T HG HT; destruct (Hs _ _ HG HT) as (p & E), Ew as (m & Ew).
+  rewrite (crel_univ_at _ _ _ _ _ _ _ _ _ _ (crel_ty_of_cof_nil _ _ _ (proj2 HT)) (TE_sym _ _ _ _ E) Ew) in E; exact E.
+Defined. (* computes: a decider, run by reduction *)
+
+(** Under hypotheses that entail a solved face's equations, a closure
+    related to a type is read at the face's unifier: its instance there
+    unfolds at a fuel to a universe, to which every type related to the
+    closure is equal under the hypotheses; or no type related to the
+    closure is equal under them to a universe. *)
+Definition read_univ_pointed phi F theta D A rho delta :
+  In F (choices (map nf phi)) -> solve dvar F = Some theta -> (forall e, In e F -> entails phi (eqc e)) ->
+  (exists Gamma T, ctx_of phi D Gamma /\ ty_of phi Gamma (A, rho, delta) T) ->
+  {p : nat * cenv * stage | let '(j, rho', delta') := p in
+    (exists m, cwhd m A (cenv_shift theta rho) (dcomp theta delta) = (TU j, rho', delta')) /\
+    forall Gamma T, ctx_of phi D Gamma -> ty_of phi Gamma (A, rho, delta) T -> ty_eq phi Gamma T (TU j)}
+  + {forall Gamma T, ctx_of phi D Gamma -> ty_of phi Gamma (A, rho, delta) T -> forall j, ~ ty_eq phi Gamma (TU j) T}.
+Proof.
+  intros HF Hs He Ex.
+  destruct (read_head_pointed _ _ _ univ_ty_of_iff nbety_univ_inv nbety_univ_head crel_univ_ty univ_dsubst
+    _ _ _ _ _ _ _ HF Hs He Ex) as [[[[j rho'] delta'] [Ew Hp]] | Hn];
+    [left; exists (j, rho', delta'); split; [exact Ew |] | right; exact Hn].
+  intros Gamma T HG HT; pose proof (pointed_unifier _ _ _ HF Hs He) as Hun.
+  pose proof (ty_of_pointed _ _ _ HF Hs _ _ _ HT) as HT0.
+  destruct (Hp _ _ (ctx_of_pointed _ _ _ HF Hs He _ _ HG) HT0) as (p & E0), Ew as (m & Ew).
+  rewrite (crel_univ_at _ _ _ _ _ _ _ _ _ _ (crel_ty_of_cof_nil _ _ _ (proj2 HT0)) (TE_sym _ _ _ _ E0) Ew) in E0.
+  exact (TE_trans _ _ _ _ _ (ty_eq_dsubst_conv _ _ _ _ (proj1 HT) Hun) (ty_eq_unifier _ _ _ _ _ Hun (proj1 HG) E0)).
+Defined. (* computes: a decider, run by reduction *)
+
+(** * Examples *)
+
+(** The universe's closure unfolds to itself at once. *)
+Example cwhd_univ_now j rho delta : cwhd 0 (TU j) rho delta = (TU j, rho, delta).
+Proof. reflexivity. Qed.

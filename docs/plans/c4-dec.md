@@ -32,7 +32,11 @@ and C3's `FaceDecision.v`.
     lifts, its terms that read a type's head under absurd or pointed
     hypotheses. Split into:
     - (e3d3d) Glue types, `glue` and `unglue`, codes, decodings,
-      universes and lifts.
+      universes and lifts. Split into:
+      - (e3d3d2) Codes: `cU`, `cbool` and `cs1` at their levels, and
+        `cpi`, `csigma`, `cpath` and `cglue`, their domain's or base's
+        closure read at its universe head (CheckerUnivHead.v).
+      - (e3d3d3) Glue types, `glue` and `unglue`.
   - (e3e) The recursion on the syntax over the fragment, and the
     deciders of typing, after C3's `Checker.v` and
     `CheckerDecision.v`.

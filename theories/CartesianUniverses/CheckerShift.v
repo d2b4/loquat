@@ -33,8 +33,8 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision Unifiers InstanceLaws.
-From Loquat.CartesianUniverses Require Import DimStability NbeRegular CtxConv GluingEnvModel Presupposition CheckerCtx CheckerConvFaces CheckerCtxCof
-  CheckerCases CheckerPointed.
+From Loquat.CartesianUniverses Require Import DimStability NbeRegular CtxConv GluingEnvModel Presupposition CheckerCtx
+  CheckerConvFaces CheckerCtxCof CheckerCases CheckerPointed.
 Import ListNotations.
 
 (** * Stages that make the hypotheses hold *)
