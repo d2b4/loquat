@@ -21,28 +21,19 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Import NfOfNbe Soundness GluingParts
-  Presupposition Injectivity HeadInversion TermInversion CheckerCtx CheckerHead CheckerParts CheckerConv
+From Loquat.CartesianUniverses Require Import NfOfNbe GluingParts
+  Presupposition HeadInversion TermInversion CheckerCtx CheckerHead CheckerParts CheckerConv
   CheckerCtxCof CheckerConvFaces CheckerCases CheckerSyn CheckerBool.
 Import ListNotations.
 
 (** * The head of a closure's reading *)
 
-(** Every reading of a closure related to a type is the type's normal
-    type. *)
-Lemma crel_nbety Gamma T C N : crel_ty Gamma T C -> (exists m, clo_read m C = Some N) -> nbety Gamma T N.
-Proof.
-  destruct C as [[A rho] delta]; intros HC HN; destruct (crel_read _ _ _ _ _ HC) as (N' & HN' & R).
-  rewrite (crbty_unique _ _ _ _ _ (proj1 HC) HN HN'); exact R.
-Qed.
-
 (** A type whose normal type is not a Π type is equal to no Π type. *)
 Lemma nbety_not_pi Gamma T N : nbety Gamma T N -> (forall NA NB, N <> TPi NA NB) ->
   forall A B, ~ ty_eq [] Gamma (TPi A B) T.
 Proof.
-  intros R HN A B E; destruct (wf_pi_inv _ _ _ _ (proj1 (ty_eq_wf_ty _ _ _ _ E))) as [HA HB].
-  destruct (nfty_of_normty _ _ HA) as (NA & RA & _), (nfty_of_normty _ _ HB) as (NB & RB & _).
-  exact (HN _ _ (eq_sym (nbety_unique _ _ _ _ _ E (nbety_pi _ _ _ _ _ RA RB) R))).
+  intros R HN A B E; destruct (nbety_pi_head _ _ _ _ _ (TE_sym _ _ _ _ E) R) as (NA & NB & -> & _).
+  exact (HN _ _ eq_refl).
 Qed.
 
 (** The parts of a Π closure. *)

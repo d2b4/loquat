@@ -769,10 +769,3 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- C4's checker (`CartesianUniverses/`) re-derives two facts of normal types. `CheckerLam.v`'s `crel_nbety`, every reading of a closure
-  related to a type being the type's normal type, is derived inline twice in `CheckerConv.v`'s `crel_ty_eq`, by
-  `crel_read` and `crbty_unique`; and `CheckerLam.v`'s `nbety_not_pi` repeats the proof of `HeadInversion.v`'s
-  `nbety_pi_head` (`wf_pi_inv`, `nfty_of_normty` twice, `nbety_unique` at `nbety_pi`) instead of applying it. The
-  open parts (e3d3b3b) to (e3d3d), whose cases fail when a closure reads no Σ or Π head, would copy both. Fix: move
-  `crel_nbety` to `CheckerConv.v` after `crel_read` and use it in `crel_ty_eq`; prove `nbety_not_pi` from
-  `nbety_pi_head` and `TE_sym`.

@@ -38,6 +38,14 @@ Proof.
   exists N; split; [exact HN | exact (nbety_of_cteq _ _ _ _ _ _ _ Gr D HN)].
 Qed.
 
+(** Every reading of a closure related to a type is the type's normal
+    type. *)
+Lemma crel_nbety Gamma T C N : crel_ty Gamma T C -> (exists m, clo_read m C = Some N) -> nbety Gamma T N.
+Proof.
+  destruct C as [[A rho] delta]; intros HC HN; destruct (crel_read _ _ _ _ _ HC) as (N' & HN' & R).
+  rewrite (crbty_unique _ _ _ _ _ (proj1 HC) HN HN'); exact R.
+Qed.
+
 (** A closure related to a type has a regular environment and reads
     back at some fuel. *)
 Lemma crel_ty_reads Gamma T C : crel_ty Gamma T C -> clo_reg C /\ exists m N, clo_read m C = Some N.
@@ -70,13 +78,10 @@ Theorem crel_ty_eq Gamma T1 T2 C1 C2 N1 N2 : wf_ty [] Gamma T1 -> wf_ty [] Gamma
   (exists m, clo_read m C1 = Some N1) -> (exists m, clo_read m C2 = Some N2) ->
   ty_eq [] Gamma T1 T2 <-> N1 = N2.
 Proof.
-  destruct C1 as [[A1 rho1] delta1], C2 as [[A2 rho2] delta2].
-  intros W1 W2 H1 H2 E1 E2.
-  destruct (crel_read _ _ _ _ _ H1) as (M1 & F1 & B1), (crel_read _ _ _ _ _ H2) as (M2 & F2 & B2).
-  rewrite (crbty_unique _ _ _ _ _ (proj1 H1) E1 F1), (crbty_unique _ _ _ _ _ (proj1 H2) E2 F2).
-  split.
+  intros W1 W2 H1 H2 E1 E2; pose proof (crel_nbety _ _ _ _ H1 E1) as B1.
+  pose proof (crel_nbety _ _ _ _ H2 E2) as B2; split.
   - intros E; exact (nbety_unique _ _ _ _ _ E B1 B2).
-  - intros <-; apply (ty_eq_normty _ _ _ W1 W2); exists M1; exact (conj B1 B2).
+  - intros <-; apply (ty_eq_normty _ _ _ W1 W2); exists N1; exact (conj B1 B2).
 Qed.
 
 (** The same, as one reading shared by the two closures. *)
