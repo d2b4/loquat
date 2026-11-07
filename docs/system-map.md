@@ -768,4 +768,14 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
+- C4's gluing files at `s1ind` (`CartesianUniverses/`) reprove two of `SubstLaws.v`'s laws. `GluingS1indIh.v`'s
+  `ty_subst1_up_wk` is `ty_ren_subst1` at `S` read backwards, used by six rewrites in `GluingS1indIh.v` and
+  `GluingS1indBase.v`; and `GluingS1indBase.v` (`s1base_typed`), `GluingS1indIh.v` (before its `R`) and
+  `GluingS1indStuckRel.v` (`EC`) prove `ty_subst1 (var 0) (ty_ren (up_ren S) C) = C` inline by
+  `ty_subst_ren`, `ty_subst_ext` and `ty_subst_id`, which is `ty_subst1_var0_shift`. Fixing it removes a lemma and
+  three inline proofs and points readers to the shared law; the open parts (n4d7b3d3d) and (n4d7b3d4) of C4's Norm
+  will rewrite the motive at the same terms and would copy the inline form. Fix: delete `ty_subst1_up_wk`, rewrite
+  by `ty_ren_subst1` from right to left, and replace the inline proofs by `ty_subst1_var0_shift`, after grepping
+  section 7 for the same inline proof (`unfold ty_subst1; rewrite ty_subst_ren`).
+
 
