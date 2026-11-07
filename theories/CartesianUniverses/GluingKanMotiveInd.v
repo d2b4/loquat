@@ -2,13 +2,13 @@
     [glu_] of the closure: the motive over valid lines holds at the closure of every derivation,
     given the predicate at every closure at each level below ([glu_kan_motv]). At a Π, Σ or path
     closure, or a Glue closure off its cofibration, a valid line at its head equal to it is of the
-    same former ([cteq_head_pi], [cteq_head_sigma], [cteq_head_path], [cteq_head_glue]), so
-    Kan by the case at that former, from its parts' predicates, which
-    GluingKanMotiveValidPi.v, GluingKanMotiveValidSigma.v and GluingKanMotiveValidGlue.v give
-    from the motive at the closure's parts, which the induction holds. At a decoding of a code
-    and at a Glue type on its cofibration, the motive is the motive at the decoding or at its
-    [T] ([gkan_motv_el_code], [gkan_motv_glue_on]), and GluingKanMotiveValid.v gives the leaves.
-    Part (n4e7e6c1) of C4's Norm (docs/plans/c4-norm.md).
+    same former (NbeCanon.v's [teq_pi_chead], [teq_sigma_chead], [teq_path_chead] and
+    [teq_glue_off_chead], the sides swapped by NbeCtx.v's [cteq_sym]), so Kan by the case at that
+    former, from its parts' predicates, which GluingKanMotiveValidPi.v, GluingKanMotiveValidSigma.v
+    and GluingKanMotiveValidGlue.v give from the motive at the closure's parts, which the induction
+    holds. At a decoding of a code and at a Glue type on its cofibration, the motive is the motive
+    at the decoding or at its [T] ([gkan_motv_el_code], [gkan_motv_glue_on]), and
+    GluingKanMotiveValid.v gives the leaves. Part (n4e7e6c1) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here. C3 (CartesianCircle) goes by the size of the line and has no universes.
 
@@ -18,40 +18,8 @@
 
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export GluingKanMotiveValidGlue.
-From Loquat.CartesianUniverses Require Import NbeRegularRead.
+From Loquat.CartesianUniverses Require Import NbeCanon NbeRegularRead.
 Import List.ListNotations.
-
-(** * Lines at their head *)
-
-(** A line at its head equal to a Π, Σ or path closure, or to a Glue closure off its
-    cofibration, is of the same former. *)
-Lemma cteq_head_pi l A rho delta X Y E D : chead A delta -> cteq l A rho delta (TPi X Y) E D ->
-  exists A1 B1, A = TPi A1 B1.
-Proof.
-  intros Hh (R & H); unfold teq in H.
-  inversion H; subst; cbn [chead] in Hh; solve [eauto | contradiction | congruence].
-Qed.
-
-Lemma cteq_head_sigma l A rho delta X Y E D : chead A delta -> cteq l A rho delta (TSigma X Y) E D ->
-  exists A1 B1, A = TSigma A1 B1.
-Proof.
-  intros Hh (R & H); unfold teq in H.
-  inversion H; subst; cbn [chead] in Hh; solve [eauto | contradiction | congruence].
-Qed.
-
-Lemma cteq_head_path l A rho delta X b0 b1 E D : chead A delta -> cteq l A rho delta (TPath X b0 b1) E D ->
-  exists A1 a0 a1, A = TPath A1 a0 a1.
-Proof.
-  intros Hh (R & H); unfold teq in H.
-  inversion H; subst; cbn [chead] in Hh; solve [eauto | contradiction | congruence].
-Qed.
-
-Lemma cteq_head_glue l A rho delta a T f B E D : chead A delta -> decide [] (csubst D a) = false ->
-  cteq l A rho delta (TGlue a T f B) E D -> exists c0 T0 f0 B0, A = TGlue c0 T0 f0 B0.
-Proof.
-  intros Hh Ha (R & H); unfold teq in H.
-  inversion H; subst; cbn [chead] in Hh; solve [eauto 6 | contradiction | congruence].
-Qed.
 
 (** * Decodings of codes and Glue types on their cofibrations *)
 
@@ -96,24 +64,28 @@ Proof.
   - exact (gkan_motv_s1 l rho delta GE).
   - exact (gkan_motv_univ l j rho delta GE (K j Hj)).
   - apply (gkan_motv_head_unfold l _ _ _ GE); intros A0 rho0 delta0 G0 Hh W C.
-    destruct (cteq_head_pi _ _ _ _ _ _ _ _ Hh C) as (A1 & B1 & ->).
+    destruct (cteq_sym _ _ _ _ _ _ _ (cereg_shift _ _ G0) GE C) as (R & C').
+    destruct (teq_pi_chead _ _ _ _ _ _ _ _ _ _ Hh C') as (A1 & B1 & ->).
     apply (gkan_pi _ _ _ _ _ G0), (gkan_motv_pi_parts l A1 B1 A B rho0 delta0 rho delta G0 GE); [| | exact C].
     + intros xi sigma; apply IA; [reg | exact K].
     + intros xi sigma c Hc; apply IB; [exact Hc | | exact K].
       apply cereg_ccons; [exact (proj1 (cper_reg _ _ _ _ _ Hc)) | reg].
   - apply (gkan_motv_head_unfold l _ _ _ GE); intros A0 rho0 delta0 G0 Hh W C.
-    destruct (cteq_head_sigma _ _ _ _ _ _ _ _ Hh C) as (A1 & B1 & ->).
+    destruct (cteq_sym _ _ _ _ _ _ _ (cereg_shift _ _ G0) GE C) as (R & C').
+    destruct (teq_sigma_chead _ _ _ _ _ _ _ _ _ _ Hh C') as (A1 & B1 & ->).
     apply (gkan_sigma _ _ _ _ _ G0), (gkan_motv_sigma_parts l A1 B1 A B rho0 delta0 rho delta G0 GE); [| | exact W | exact C].
     + intros xi sigma; apply IA; [reg | exact K].
     + intros xi sigma c Hc; apply IB; [exact Hc | | exact K].
       apply cereg_ccons; [exact (proj1 (cper_reg _ _ _ _ _ Hc)) | reg].
   - apply (gkan_motv_head_unfold l _ _ _ GE); intros A0 rho0 delta0 G0 Hh W C.
-    destruct (cteq_head_path _ _ _ _ _ _ _ _ _ Hh C) as (A1 & c0 & c1 & ->).
+    destruct (cteq_sym _ _ _ _ _ _ _ (cereg_shift _ _ G0) GE C) as (R & C').
+    destruct (teq_path_chead _ _ _ _ _ _ _ _ _ _ _ Hh C') as (A1 & c0 & c1 & ->).
     apply (gkan_path _ _ _ _ _ _ G0), (gkan_motv_path_parts l A1 c0 c1 A a0 a1 rho0 delta0 rho delta G0 GE);
       [| exact W | exact C].
     intros sigma r; apply IA; [reg | exact K].
   - apply (gkan_motv_head_unfold l _ _ _ GE); intros A0 rho0 delta0 G0 Hh W C.
-    destruct (cteq_head_glue _ _ _ _ _ _ _ _ _ _ Hh Ha C) as (c0 & T0 & f0 & B0 & ->).
+    destruct (cteq_sym _ _ _ _ _ _ _ (cereg_shift _ _ G0) GE C) as (R & C').
+    destruct (teq_glue_off_chead _ _ _ _ _ _ _ _ _ _ _ _ Ha Hh C') as (c0 & T0 & f0 & B0 & -> & _).
     cbn [chead] in Hh.
     apply (gkan_glue_off l c0 T0 f0 B0 rho0 delta0 G0 (eq_trans (decide_call_generic c0 delta0) Hh)).
     apply (gkan_motv_glue_parts l c0 T0 f0 B0 a T f B rho0 delta0 rho delta G0 GE Hh Ha); [| | exact W | exact C].

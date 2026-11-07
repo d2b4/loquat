@@ -769,11 +769,3 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- C4's `GluingKanMotiveInd.v` (`CartesianUniverses/`) declares `cteq_head_pi`, `cteq_head_sigma`, `cteq_head_path`
-  and `cteq_head_glue`, a line at its head equal to a Π, Σ or path closure, or to a Glue closure off its cofibration,
-  is of the same former, each by inversion of `teq_`. `NbeCanon.v` already states each with the sides swapped
-  (`teq_pi_chead`, `teq_sigma_chead`, `teq_path_chead`, `teq_glue_off_chead`, the last also giving the cofibration's
-  failure), and `NbeCtx.v`'s `cteq_sym` swaps a `cteq` between regular environments, which `glu_kan_motv` holds at
-  each use (`G0` and `GE`). Fixing it gains the inversion stated once. What builds on it: one use of each in
-  `glu_kan_motv`. Fix: at each use, swap `C` by `cteq_sym` and destruct its relation with the `NbeCanon.v` lemma, and
-  remove the four; check `GluingKanMotiveLeaves.v`'s `cteq_head_closed` for a sibling in `NbeCanon.v` the same way.
