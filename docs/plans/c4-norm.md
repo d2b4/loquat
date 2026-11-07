@@ -51,15 +51,13 @@ fragment, which has no Kan composition and no Glue types.
       `gkan_mot_sigma_parts` and `gkan_mot_path_parts` give `gpi_parts_kan`,
       `gsig_parts_kan` and `gpath_parts_kan` from it, and `GluingKanMotiveGlue.v`'s
       `gkan_mot_glue_parts` gives `gglue_parts_kan` at a Glue line and a Glue closure both off
-      their cofibrations. Split, each part may split further:
-      - (n4e7e5) lines whose head is not their derivation's. `GluingKanMotiveHeads.v` unfolds a
-        derivation at a decoding or at a Glue type on its cofibration (`gkan_mot_el_code`,
-        `gkan_mot_glue_on`), and a Glue line on its cofibration by induction on the line
-        (`gkan_mot_glue_unfold`). `GluingKanMotiveEl.v` takes a decoding line of a natural code
-        to the abstraction of the code's decoding, at its head (`gkan_el_line`), so the motive
-        follows from the predicate at lines at their head and at decoding lines reading no
-        natural code (`gkan_mot_head_unfold`). Left:
-        - (n4e7e5c) the leaves at bool, the circle, a universe and a neutral decoding;
+      their cofibrations. `GluingKanMotiveHeads.v` unfolds a derivation at a decoding or at a
+      Glue type on its cofibration (`gkan_mot_el_code`, `gkan_mot_glue_on`), and
+      `GluingKanMotiveEl.v`'s `gkan_mot_head_unfold` gives the motive from the predicate at lines
+      at their head and at decoding lines reading no natural code. `GluingKanMotiveLeaves.v`
+      gives the motive at the leaves, at bool, the circle and a universe given the naturality of
+      the codes that decoding lines equal to the closure read (`gkan_mot_code_nat`), and at a
+      neutral decoding with no hypothesis (`gkan_mot_ne`). Left:
       - (n4e7e6) the induction on the line's derivation, and the rule `T_com`;
   - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
     `GluingS1ind*.v`, which reads composition at every line;
