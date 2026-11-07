@@ -769,10 +769,6 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- The headers of C4's `GluingKan.v` and `GluingKanAll.v` (`CartesianUniverses/`) name parts (n4e7e6c2a) and
-  (n4e7e6c2b) of C4's Norm, which `docs/plans/c4-norm.md` never had and no commit names: the batch 13dd62f0 landed
-  both files as part (n4e7e6c2). No other label in section 7's headers is missing from the history. Fixing it lets a
-  reader find each file's batch by its label in `git log`; nothing builds on it. Fix: name (n4e7e6c2) in both headers.
 - C4's `GluingKan.v` (`CartesianUniverses/`) has 263 lines, over the guideline since 13dd62f0 moved `kvalid` and
   `gkanv` into it, and splits by subject: its last 70 lines are the predicate's leaves at `bool` and the circle
   (`gty_one_tyof_bool`, `gl_one_bool`, `tyof_eq_bool`, `gkan_bool`, the same four at `TS1`, and the example

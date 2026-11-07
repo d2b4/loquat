@@ -11,7 +11,7 @@
     Kripke in renamings, so the premises give no line's validity, and the
     predicate is asked at the levels below only at valid lines ([gkanv]). Its
     cases at [bool] and the circle, where the instance's line need only equal
-    the type. Parts (n4e2) and (n4e7e6c2a) of C4's Norm (docs/plans/c4-norm.md).
+    the type. Parts (n4e2) and (n4e7e6c2) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingComAtLine.v (CartesianCircle),
     whose [glued_com_at] is this at a line's size, and the completeness model's

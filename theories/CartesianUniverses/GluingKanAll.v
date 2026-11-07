@@ -4,7 +4,7 @@
     given the predicate at the levels below, which a universe's case asks; the line, valid and
     equal to itself there ([gp_self]), is then Kan. So the rule [T_com] holds in the gluing family
     with no hypothesis on its line ([gsem_T_com]), by GluingComRule.v's [gsem_com_of_kan]. Part
-    (n4e7e6c2b) of C4's Norm (docs/plans/c4-norm.md).
+    (n4e7e6c2) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here. C3 (CartesianCircle) goes by the size of the line and has no universes.
 
