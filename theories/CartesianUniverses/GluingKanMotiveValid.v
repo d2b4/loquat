@@ -18,7 +18,7 @@
 
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export GluingKanMotiveLeaves.
-From Loquat.CartesianUniverses Require Import GluingKanCode GluingKanGlueOn GluingKanUniv NbeUnatOfTeq
+From Loquat.CartesianUniverses Require Import GluingKanLeaves GluingKanCode GluingKanGlueOn GluingKanUniv NbeUnatOfTeq
   NbeElAbsRen NbeKanGlueAny NbeComEl NbeElPrem.
 Import List.ListNotations.
 

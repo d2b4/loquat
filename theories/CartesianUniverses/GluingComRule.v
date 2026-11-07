@@ -15,7 +15,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import InstanceLaws.
 From Loquat.CartesianUniverses Require Export GluingPathParts.
-From Loquat.CartesianUniverses Require Import GluingGlueAt Presupposition GluingIcomFiberPoint NbeKanValidWf.
+From Loquat.CartesianUniverses Require Import GluingKanLeaves GluingGlueAt Presupposition GluingIcomFiberPoint NbeKanValidWf.
 Import ListNotations.
 
 (** * A level from the line *)

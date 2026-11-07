@@ -14,7 +14,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingKanPathTube.
-From Loquat.CartesianUniverses Require Import NbePlam Presupposition GluingKanTieValid.
+From Loquat.CartesianUniverses Require Import GluingKanLeaves NbePlam Presupposition GluingKanTieValid.
 Import ListNotations.
 
 (** * What the case reads of the line *)

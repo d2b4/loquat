@@ -769,13 +769,3 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- C4's `GluingKan.v` (`CartesianUniverses/`) has 263 lines, over the guideline since 13dd62f0 moved `kvalid` and
-  `gkanv` into it, and splits by subject: its last 70 lines are the predicate's leaves at `bool` and the circle
-  (`gty_one_tyof_bool`, `gl_one_bool`, `tyof_eq_bool`, `gkan_bool`, the same four at `TS1`, and the example
-  `gkan_bool_bot`), which only `gkan_bool` and `gkan_s1` leave, read by `GluingComRule.v`, `GluingKanSigmaSnd.v`,
-  `GluingKanGlueOn.v`, `GluingKanMotiveValid.v`, `GluingKanStage.v`, `GluingKanPath.v` and `GluingS1indFill.v`.
-  Fixing it brings the file under the guideline, one subject, the predicate, and spares the files that read only
-  the predicate (`GluingKanBound.v` and the other importers) the leaves' proofs. Each later file at the predicate
-  waits on it. Fix: move the leaves to a new `GluingKanLeaves.v` that imports `GluingKan.v`, with its header and
-  ledger row, import it in the seven readers that no other import reaches it from, and drop any import of
-  `GluingKan.v` that only the leaves used.

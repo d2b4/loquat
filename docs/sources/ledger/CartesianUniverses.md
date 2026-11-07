@@ -480,7 +480,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingS1Rules.v` | written | here, following C3's `GluingS1Rules.v`: the circle's formation, `base` and `loop` in the semantic judgments |
 | `CartesianUniverses/GluingComBase.v` | written | here, following C3's `GluingS1Rules.v`: composition at the circle in its clause's relation, stage by stage |
 | `CartesianUniverses/GluingComBool.v` | written | here, following C3's `GluingComBool.v`: composition at `bool` in its clause's relation, stage by stage |
-| `CartesianUniverses/GluingKan.v` | written | here, following C3's `GluingComAtLine.v` and the model's `ckan_rel`: the Kan predicate of gluing at one closure, with its cases at `bool` and the circle |
+| `CartesianUniverses/GluingKan.v` | written | here, following C3's `GluingComAtLine.v` and the model's `ckan_rel`: the Kan predicate of gluing at one closure, and its lines valid at every renaming and stage |
+| `CartesianUniverses/GluingKanLeaves.v` | written | here, following C3's `GluingComAtLine.v`: the Kan predicate of gluing at `bool` and the circle; split from `GluingKan.v` |
 | `CartesianUniverses/GluingKanBound.v` | written | here: a term of C4's gluing family related along the model; split from `GluingKanEl.v` |
 | `CartesianUniverses/GluingKanOff.v` | written | here, following C4's `NbeComElNe.v`: the Kan predicate of gluing along a trivial direction and where the cofibration holds, by the composition's relations from its tie; split from `GluingKanBound.v` |
 | `CartesianUniverses/GluingKanEl.v` | written | here, following C4's `NbeComElNe.v`: the Kan predicate of gluing at a decoding of a neutral code |

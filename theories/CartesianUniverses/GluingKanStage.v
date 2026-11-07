@@ -14,7 +14,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingKanFill.
-From Loquat.CartesianUniverses Require Import FillTyping NbeKanIcomX.
+From Loquat.CartesianUniverses Require Import GluingKanLeaves FillTyping NbeKanIcomX.
 Import ListNotations.
 
 (** * An instance read at the stage that extends a stage by its value *)

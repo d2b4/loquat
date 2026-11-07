@@ -17,7 +17,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export GluingKanBound.
-From Loquat.CartesianUniverses Require Import GluingUnglue NbeSemComplete GluingKanTieValid.
+From Loquat.CartesianUniverses Require Import GluingKanLeaves GluingUnglue NbeSemComplete GluingKanTieValid.
 Import ListNotations.
 
 (** * One stage on the cofibration *)

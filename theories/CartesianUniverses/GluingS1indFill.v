@@ -16,7 +16,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Export GluingS1Stuck GluingFillAt NbeFillS1.
-From Loquat.CartesianUniverses Require Import NbeSemComplete NbeSemS1 NbeKanS1Read GluingS1Rules
+From Loquat.CartesianUniverses Require Import GluingKanLeaves NbeSemComplete NbeSemS1 NbeKanS1Read GluingS1Rules
   NbeSbS1 Presupposition.
 Import ListNotations.
 
