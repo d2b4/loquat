@@ -17,7 +17,7 @@ From Loquat.MLTT Require Import LogicalRelation.
 From Loquat.MLTT.LogicalRelation Require Import Properties.
 From Loquat.MLTT.LogicalRelation.Introductions Require Import Universe.
 From Loquat.MLTT.Validity Require Import Validity Induction Irrelevance
-  IrrelevancePER Properties Escape.
+  IrrelevancePER Properties.
 
 Set Universe Polymorphism.
 Set Printing Primitive Projection Parameters.

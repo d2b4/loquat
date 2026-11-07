@@ -19,7 +19,7 @@
 From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericTyping GenericTypingProperties GenericTypingBundle
-  GenericTypingRenToWk GenericConsequences.
+  GenericConsequences.
 From Loquat.LibLogRel Require Export GenericDeterminism.
 
 #[export] Instance WhRedLaws_term : WhRedLaws isType whnf whne RedClosureAlg :=

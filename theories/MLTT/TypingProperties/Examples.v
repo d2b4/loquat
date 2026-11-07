@@ -14,8 +14,7 @@ From Stdlib Require Import ssreflect.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericTyping DeclarativeTyping
   DeclarativeInstances Examples.
-From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
-  WeakDeclarativeInstance.
+From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties.
 Import DeclarativeTypingData.
 
 (** Substituting zero for the one variable of [ε ,, ℕ] is a well-typed

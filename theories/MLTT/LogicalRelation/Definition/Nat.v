@@ -17,7 +17,7 @@ From Stdlib Require Import CRelationClasses.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTT Require Import GenericAll.
-From Loquat.MLTT.LogicalRelation.Definition Require Import Prelude Ne.
+From Loquat.MLTT.LogicalRelation.Definition Require Import Prelude.
 From Loquat.LibLogRel Require Export LogRelNat.
 
 Set Primitive Projections.

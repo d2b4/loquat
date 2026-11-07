@@ -22,7 +22,7 @@ From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstance
   DeclarativeInduction.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
   DeclarativeBoundaries PropertiesDefinition SubstConsequences Stability
-  Boundary ConvCtx TypeInjectivity.
+  Boundary ConvCtx.
 
 Set Printing Primitive Projection Parameters.
 

@@ -22,7 +22,7 @@ From Loquat.MLTT Require Import LogicalRelation.
 From Loquat.MLTT.LogicalRelation Require Import Properties.
 From Loquat.MLTT.Validity Require Import Validity Induction Irrelevance
   IrrelevancePER Properties Escape.
-From Loquat.MLTT.Validity.Introductions Require Import Poly Pi Application Var.
+From Loquat.MLTT.Validity.Introductions Require Import Poly Pi.
 From Loquat.MLTT.Validity Require Import ValidityTactics.
 
 Set Universe Polymorphism.

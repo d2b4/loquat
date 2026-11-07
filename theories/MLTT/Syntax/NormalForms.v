@@ -18,7 +18,6 @@ From Equations Require Import Equations. (* for depelim *)
 From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTT.AutoSubst Require Import Extra.
 From Loquat.LibLogRel.Syntax Require Import BasicAst.
-From Loquat.MLTT.Syntax Require Import Context.
 
 (** ** Weak-head normal forms and neutrals. *)
 

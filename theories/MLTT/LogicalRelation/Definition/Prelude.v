@@ -17,7 +17,6 @@
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTT.Syntax Require Import All.
-From Loquat.MLTT Require Import GenericAll.
 From Loquat.LibLogRel Require Export LogRelPrelude.
 
 Set Primitive Projections.

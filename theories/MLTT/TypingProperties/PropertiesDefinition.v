@@ -24,8 +24,7 @@
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericTyping.
-From Loquat.MLTT.TypingProperties Require Import NormalisationDefinition
-  DeepNormDefinition.
+From Loquat.MLTT.TypingProperties Require Import DeepNormDefinition.
 From Loquat.LibLogRel Require Export PropertiesDefinition.
 
 Section Properties.

@@ -17,7 +17,7 @@ From Loquat.MLTT Require Import LogicalRelation.
 From Loquat.MLTT.LogicalRelation Require Import Properties.
 From Loquat.MLTT.Validity Require Import Validity Induction Irrelevance
   IrrelevancePER Properties Escape.
-From Loquat.MLTT.Validity.Introductions Require Import Pi Application Lambda Var.
+From Loquat.MLTT.Validity.Introductions Require Import Pi Application Var.
 
 Set Universe Polymorphism.
 Set Printing Primitive Projection Parameters.

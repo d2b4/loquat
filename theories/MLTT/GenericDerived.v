@@ -15,8 +15,7 @@
 From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericTyping GenericTypingProperties GenericTypingBundle
-  GenericTypingRenToWk
-  GenericConsequences.
+  GenericTypingRenToWk.
 From Loquat.LibLogRel Require SigIdGenericDerived.
 
 Notation wft_wk1 := SigIdGenericDerived.wft_wk1.

@@ -22,7 +22,7 @@ From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
   ConvCtx TypeInjectivity SubjectReduction WhClassification NeutralConv
   DeclarativeInstance.
 From Loquat.MLTT.Algorithmic Require Import BundledInstances BundledConv
-  ConvProperties ConvConvAlgo.
+  ConvProperties.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.

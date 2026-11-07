@@ -15,7 +15,7 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll.
 From Loquat.MLTT Require Import LogicalRelation.
 From Loquat.MLTT.LogicalRelation Require Import Properties.
-From Loquat.MLTT.LogicalRelation.Introductions Require Import Universe SimpleArr Application Nat.
+From Loquat.MLTT.LogicalRelation.Introductions Require Import Universe Application Nat.
 From Loquat.MLTT.Validity Require Import Validity Induction Irrelevance
   IrrelevancePER Properties Escape.
 From Loquat.MLTT.Validity.Introductions Require Import Universe Pi SimpleArr Var Application.

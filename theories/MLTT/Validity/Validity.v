@@ -17,7 +17,6 @@ From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTT Require Import GenericAll LogicalRelation.
-From Loquat.MLTT.LogicalRelation Require Import Properties.
 From Equations Require Import Equations.
 
 Set Primitive Projections.
