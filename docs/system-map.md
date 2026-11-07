@@ -767,11 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `CartesianUniverses/NbeKanGlueParts.v` (section 7) has 312 lines, over the guideline, and splits by subject: what a
-  derivation between two Glue types off their cofibrations says at the points of the line, and the Kan predicate from it.
-  Splitting gains two files within the guideline, and the first needs no `ckan_reach`. Nothing waits on it, though each
-  reader of the second loads both. Fix: `teq_glue_glue_inv`, the stage lemmas, `gen_point`, `gen_off`, `parts_at` and
-  `reached_parts` in a new `NbeKanGlueClauses.v`, whose section lacks `KT` and `KB`; `ckan_reach`, `cglue_parts`, `ic_at` and
-  `ckan_at_glue_parts` stay, passing `gen_off`, `gen_point` and `reached_parts` their arguments. Both parts compile so on
-  copies, of 167 and 148 lines; the readers were not recompiled.

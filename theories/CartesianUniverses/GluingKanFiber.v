@@ -12,7 +12,7 @@
     License: MIT. *)
 
 From Loquat.CartesianUniverses Require Export GluingKanPath GluingKanSigma.
-From Loquat.CartesianUniverses Require Import FiberTyping NbeKanExt NbeKanGlueParts.
+From Loquat.CartesianUniverses Require Import FiberTyping NbeKanExt NbeKanGlueClauses.
 
 (** * The parts *)
 
