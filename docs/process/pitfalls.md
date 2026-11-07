@@ -147,6 +147,7 @@ also goes into its standards.
 
 ### Shell, scripts and scratch files
 
+- Bash tool, `run_in_background` with `( make verify > log ) &` inside: the task reports completed at once, while the build goes on untracked. Give the tool the command itself, or wait on the log's own last line with `until grep -q '^exit ' log`. To stop such a build, stop its `make`, `timeout` and `dune` by PID, after reading `/proc/<pid>/cwd`, since another repository's may be running (2026-11-06).
 - "Unknown interpretation for notation _ / _", or a `Prop` "has type Prop while it is expected to have type nat", after a scripted edit: `/\` at the end of a line, in an unquoted heredoc or a non-raw Python string, loses its backslash and newline, and the conjunction becomes `/`. Use `<<'EOF'` or `r'''...'''` for Rocq text, and grep for a lone `/` before spaces. (2026-11-06)
 - `mkdir -p /tmp/d2 && ...` fails on a plain file another session left, silently skipping the chain. Use `mktemp -d`. (2026-11-05)
 - "contains library <Name> and not library Loquat.<System>.<Name>": a scratch file compiled with only `-R <repository>/_build/default/theories Loquat` gets a bare name. Compile each with `-Q <scratch dir> Loquat.<System>` beside the `-R`; a copy of a module already in `_build` is then ambiguous, so draft only new modules this way. (2026-10-31)

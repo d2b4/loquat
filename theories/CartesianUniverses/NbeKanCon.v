@@ -24,7 +24,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeKanGlueAny.
-From Loquat.CartesianUniverses Require Import NbeKanGlueOn NbeKanElNe NbeKanLineEl NbeKanSelf NbeKanSame NbeKanRel
+From Loquat.CartesianUniverses Require Import NbeKanPiAny NbeKanSigmaAny NbeKanPathAny NbeKanGlueOn NbeKanElNe NbeKanLineEl NbeKanSelf NbeKanSame NbeKanRel
   NbeKanBool NbeKanS1 NbeKanUniv NbeKanUGlueOff NbeSemCodes NbeSubst NbePerLaws NbeRegularRead.
 Import ListNotations.
 
@@ -109,6 +109,50 @@ Proof.
 Qed.
 
 (** * Examples *)
+
+(** Formers whose parts are not decodings are Kan against every right side, from
+    their parts' predicate. *)
+Lemma ckan_at_bool_any l A' rho rho' delta : cereg rho -> cereg rho' -> ckan_at l TBool A' rho rho' delta.
+Proof.
+  intros G G'; apply ckan_at_con_any; [reflexivity | reflexivity | con_inv | | exact G | exact G'].
+  intros E E' D GE GE'; exact (ckan_at_bool _ _ _ _ GE GE').
+Qed.
+
+Example cpi_parts_bool l rho delta : cereg rho -> cpi_parts l TBool TBool rho delta.
+Proof.
+  intros G; split.
+  - intros xi sigma z e He s x A1 E1 GE; destruct (cper_reg _ _ _ _ _ He) as (R & _).
+    apply ckan_at_bool_any; [| exact GE].
+    apply cereg_shift, cereg_ccons; [exact R | apply cereg_ren, cereg_shift, G].
+  - intros xi sigma z e He u _ B1 E1 GE; destruct (cper_reg _ _ _ _ _ He) as (R & _).
+    apply ckan_at_bool_any; [| exact GE].
+    apply cereg_ccons; [exact R | apply cereg_ren, cereg_shift, G].
+Qed.
+
+Example ckan_at_pi_bool_any l A' rho rho' delta : cereg rho -> cereg rho' -> ckan_at l (TPi TBool TBool) A' rho rho' delta.
+Proof.
+  intros G G'; apply ckan_at_pi_parts_any; [exact G | exact G' | apply cpi_parts_bool, G |].
+  intros sigma; apply cpi_parts_bool, cereg_shift, G.
+Qed.
+
+Example ckan_at_sigma_bool_any l A' rho rho' delta : cereg rho -> cereg rho' -> ckan_at l (TSigma TBool TBool) A' rho rho' delta.
+Proof.
+  assert (KP : forall E D, cereg E -> csigma_parts l TBool TBool E D).
+  { intros E D GE; split; [| split].
+    - intros A1 E1 G1; exact (ckan_at_bool_any _ _ _ _ _ GE G1).
+    - intros s y A1 E1 G1; exact (ckan_at_bool_any _ _ _ _ _ (cereg_shift _ _ GE) G1).
+    - intros u _ B1 E1 G1; exact (ckan_at_bool_any _ _ _ _ _ GE G1). }
+  intros G G'; apply ckan_at_sigma_parts_any; [exact G | exact G' | apply KP, G |].
+  intros sigma; apply KP, cereg_shift, G.
+Qed.
+
+Example ckan_at_path_bool_any l a0 a1 A' rho rho' delta : cereg rho -> cereg rho' -> ckan_at l (TPath TBool a0 a1) A' rho rho' delta.
+Proof.
+  assert (KP : forall E D, cereg E -> cpath_parts l TBool E D).
+  { intros E D GE s y A1 E1 G1; exact (ckan_at_bool_any _ _ _ _ _ (cereg_shift _ _ GE) G1). }
+  intros G G'; apply ckan_at_path_parts_any; [exact G | exact G' | apply KP, G |].
+  intros sigma; apply KP, cereg_shift, G.
+Qed.
 
 (** The code of [bool] is Kan against any decoding of it. *)
 Example ckan_at_bool_el l c rho rho' delta : cereg rho -> cereg rho' -> ckan_at l TBool (TEl c) rho rho' delta.

@@ -41,8 +41,18 @@ fragment, which has no Kan composition and no Glue types.
       tie: `GluingKanTie.v`'s `gtie_com_of_ckan` reads it from the Kan predicate between the instance's
       line in the context's environment and the closure's line, at every level, as `GluingKanUniv.v`'s
       `gkan_tie_univ` does at a universe. What is left is that predicate at each other former, from the
-      closure's Kan predicate against any right side (`ckan_at_el_any`, `ckan_at_con_any` and the case at
-      each former, generalising `NbeKanPiAny.v` beyond parts that are decodings);
+      closure's Kan predicate against any right side. Π, Σ and path types have it from their parts'
+      (`cpi_parts`, `csigma_parts`, `cpath_parts` in `NbeKanPiAny.v`, `NbeKanSigmaAny.v`,
+      `NbeKanPathAny.v`), at the closure and at each instance at the identity stage. Split:
+      - (n4e8b) a Glue type, the same way, generalising `NbeKanGlueAny.v`'s `ckan_at_glue_any`, whose
+        parts are decodings and whose cofibration stays off along the line;
+      - (n4e8c) the parts' predicates supplied at every closure, untested. These three ask a part at its
+        weakened and swapped instances and a family at a term's instance, and `ckan_at` moves neither
+        side alone along such an instance, since a composition's tube and base are read at that side's
+        environment. Decodings have it from the code's relation at `TU j` (`cpi_parts_el`), which moves
+        along instances by evaluation, so the likely form is an induction on the closure's size, as
+        `NbeKanLineAll.v`'s `ckan_line_ckv_gen`, under a validity whose only leaf is that relation;
+      - (n4e8d) `gkan_tie` at each former from (n4e8c), by `gtie_com_of_ckan`;
     - (n4e7) the induction, and with it the rule `T_com`, by `GluingComRule.v`'s `gsem_com_of_kan`.
       `GluingKan.v`'s `gcom_prem` asks the model's relations of a composition's parts and of the
       composition; at a part of a line they should come from the line's `ckv` (`NbeKanLineAll.v`),
