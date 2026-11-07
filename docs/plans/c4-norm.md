@@ -47,7 +47,9 @@ fragment, which has no Kan composition and no Glue types.
           `GluingCoeEquiv.v`'s line where `α` holds and the base where `r = r'`, which gives `gv_ty`, `gv_equiv` and
           `gv_rel`, the model's relations from `NbeKanUEquiv.v`'s `cuhyps_equiv_bundle`; `gv_fun` and `gv_tie` by the pair
           of `GluingCoeEquiv.v` where `α` holds, by `GluingEquivCodes.v`'s `id_equiv` where `r = r'`, each moved to the
-          split by `tsplit`'s equations;
+          split by `tsplit`'s equations. The part's typing comes from `has_ty_com_u` by `cglue_inv_lvl` and
+          `has_ty_cof_cut`; a tube is a `gcode_line` where `α` holds, field by field; along `r = r'`,
+          `cper_univ_part_base` relates the part to the base;
       - (n4e6d4) the case `gkan_univ` by `GluingKanBound.v`'s `gkan_of_off`, off the cofibration `com`'s value read as
         `com_u`'s, whose instance `E_com_u` equates to `com` at `TU j`;
     - (n4e8) `gkan_tie` (`GluingKanStage.v`), by the decision of 2026-11-06 on an argument's

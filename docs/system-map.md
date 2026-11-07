@@ -767,3 +767,12 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `Session/RenamingSteps.v` (section 5) imports `Progress`, which no other import of the file loads: it names nothing of
+  that module, and a copy without the import, compiled outside the repository, passes. Removing it spares the file
+  `Progress.v` and takes an edge out of the import graph, and `Hereditary.v` and `Normalization.v`, which import
+  `RenamingSteps.v`, name `Progress` themselves, so nothing builds on the edge and waiting costs nothing. Fix: take
+  `Progress` out of the file's import line, then rebuild.
+- `Session/Contexts.v`'s `upd_0` is used nowhere: its name occurs only at its declaration, over `theories/`, `audit/`
+  and `scripts/`, and it is no headline theorem. Removing it gains one declaration fewer to keep, and nothing builds on
+  it. Fix: delete the lemma, then rebuild.
