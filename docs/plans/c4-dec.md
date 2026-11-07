@@ -38,7 +38,10 @@ and C3's `FaceDecision.v`.
       - (e3d3b3) λ and pairs checked against a closure's head. Split
         into:
         - (e3d3b3c) λ and pairs under pointed hypotheses, read at the
-          stage of the face's unifier.
+          stage of the face's unifier. Split into:
+          - (e3d3b3c2) λ and pairs checked under pointed hypotheses,
+            the closure's head read at the face's unifier
+            (`CheckerPointed.v`).
       - (e3d3b4) Applications and projections inferred.
     - (e3d3c) Paths, compositions, systems and the circle.
     - (e3d3d) Glue types, `glue` and `unglue`, codes, decodings,

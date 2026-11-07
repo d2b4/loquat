@@ -1468,6 +1468,12 @@ Print Assumptions Loquat.CartesianUniverses.CheckerPair.check_pair_nil.
 Print Assumptions Loquat.CartesianUniverses.CheckerPair.check_pair_absurd.
 Print Assumptions Loquat.CartesianUniverses.CheckerPair.check_pair.
 
+From Loquat.CartesianUniverses Require CheckerPointed.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerPointed.crel_ty_at.
+Print Assumptions Loquat.CartesianUniverses.CheckerPointed.crel_ty_cof_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerPointed.crel_ctx_cof_pointed.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction
