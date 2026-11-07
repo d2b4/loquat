@@ -166,8 +166,8 @@ also goes into its standards.
 
 ## C1c's evaluation model
 
-- `apply`/`rle` at `vshift τ v σ`: that is `v (dcomp σ τ)`, so an eliminator at `σ` reads its scrutinee at `dcomp dvar σ`, and `vshift σ v` reads at the identity stage as `v (dcomp dvar σ)`. They agree only pointwise (`dsubst_id`), and with no functional extensionality a reading at one is not one at the other. Compare by `rrel_req` on a regular computation; take a hypothesis stated at `v θ` at `θ := dcomp dvar σ`, and move context and term with `dctx_ext` and `tm_dsubst_ext`. (2026-10-31)
-- `Stability.entails_cshift_bot` goes from `phi` to its shift, not back: the converse is `entails_unshift`. (2026-10-22)
+- `apply` or `exact` of a reading at `vshift τ v σ` where one at `v (dcomp σ τ)` is wanted, or the reverse: the two agree only pointwise (`vshift τ v σ` is `v (dcomp σ τ)`, and `vshift σ v` at the identity stage is `v (dcomp dvar σ)`, equal to `v σ` only by `dsubst_id`), and with no functional extensionality one does not unify with the other. Compare by `rrel_req` on a regular computation; take a hypothesis stated at `v θ` at `θ := dcomp dvar σ`, and move context and term with `dctx_ext` and `tm_dsubst_ext`. (2026-10-31)
+- `apply Stability.entails_cshift_bot` to go from an entailment of `cbot` under `cshift_ctx phi` back to one under `phi`: it goes from `phi` to its shift, not back; the converse is `Stability.entails_unshift`. (2026-10-22)
 
 ## C2's completeness model and open computability
 
