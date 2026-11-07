@@ -7,7 +7,9 @@
     ([gtie_s1base]), by the tie of the [s1ind] of the variable under the extended substitution
     moved along the same relation. Its type is the composition's line at its source, by
     [E_com_refl], and the rule's branch at [loop], abstracted, is the path that
-    GluingS1indCom.v's [Tp] asks ([s1ind_loop_path]). Part (n4d7b3d2b2) of C4's Norm (docs/plans/c4-norm.md).
+    GluingS1indCom.v's [Tp] asks ([s1ind_loop_path]). The rule's motive and branches under a
+    substitution, at a later stage, are those under the substitution moved there
+    ([s1ind_later_ty], [s1ind_later_tm] and [s1ind_later_loop]). Part (n4d7b3d2b2) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, after C3's GluingS1indHcomCase.v ([glued_s1ind_comt_base_ih],
     CartesianCircle), whose motive takes the branches as glued values; here the motive reads
@@ -38,6 +40,30 @@ Proof.
     exact (E_sym _ _ _ _ _ (E_loop_end _ _ _ HG (Entailment.E_or_l _ _ _ (Entailment.E_refl _ _)))).
   - refine (E_conv _ _ _ _ _ _ E1 (ty_eq_subst1_both _ _ _ _ _ _ _ (TE_refl _ _ _ HC) _)).
     exact (E_sym _ _ _ _ _ (E_loop_end _ _ _ HG (Entailment.E_or_r _ _ _ (Entailment.E_refl _ _)))).
+Qed.
+
+(** * The rule's parts at a later stage *)
+
+(** The motive and the branches of [s1ind] under a substitution, at a later stage, are
+    those under the substitution moved to that stage, as GluingS1indExt.v moves it. *)
+Lemma s1ind_later_ty sigma tau delta C : ty_dsubst sigma (ty_subst (up tau) (ty_dsubst delta C)) =
+  ty_subst (up (fun n => tm_ren (fun k => k) (tm_dsubst sigma (tau n)))) (ty_dsubst (dcomp sigma delta) C).
+Proof.
+  rewrite (ty_dsubst_subst_up sigma tau delta _ C (seq_refl _)); apply ty_subst_ext; intros [| n]; [reflexivity |].
+  unfold up, scons; cbn; rewrite tm_ren_id; reflexivity.
+Qed.
+
+Lemma s1ind_later_tm sigma tau delta b : tm_dsubst sigma (tm_subst tau (tm_dsubst delta b)) =
+  tm_subst (fun n => tm_ren (fun k => k) (tm_dsubst sigma (tau n))) (tm_dsubst (dcomp sigma delta) b).
+Proof. rewrite tm_dsubst_subst, tm_dsubst_comp; apply tm_subst_ext; intros n; rewrite tm_ren_id; reflexivity. Qed.
+
+Lemma s1ind_later_loop sigma tau delta l : tm_dsubst (dup sigma) (tm_subst (dlift tau) (tm_dsubst (dup delta) l)) =
+  tm_subst (dlift (fun n => tm_ren (fun k => k) (tm_dsubst sigma (tau n)))) (tm_dsubst (dup (dcomp sigma delta)) l).
+Proof.
+  rewrite tm_dsubst_subst, tm_dsubst_comp.
+  rewrite (tm_dsubst_ext _ _ (dup (dcomp sigma delta)) (dcomp_dup_dup_seq sigma delta)).
+  apply tm_subst_ext; intros n; unfold dlift, tm_dshift; rewrite tm_ren_id, !tm_dsubst_comp.
+  apply tm_dsubst_ext; intros m; reflexivity.
 Qed.
 
 Section Base.
@@ -101,18 +127,7 @@ Proof.
   refine (glu_tm_comp _ _ _ _ _ _ _ _ _ _ _ D1 GE (creg_shift _ _ (creg_eval _ _ _ G0)) _ _).
   { apply comp_eq_sym; refine (comp_eq_trans _ _ _ (comp_eq_shift_eval _ _ _ _ G0) _).
     exact (comp_eq_eval _ _ _ _ _ (ceenv_sym _ _ (ceenv_s1base sigma)) (seq_sym _ _ Sd)). }
-  (* The motive's instance and the base's [s1ind] at the stage. *)
-  assert (EM : ty_dsubst sigma C0 = ty_subst (up (taus sigma)) (ty_dsubst (dcomp sigma delta) C)).
-  { rewrite (ty_dsubst_subst_up sigma tau delta _ C (seq_refl _)); apply ty_subst_ext; intros [| n]; [reflexivity |].
-    unfold up, scons; cbn; rewrite tm_ren_id; reflexivity. }
-  assert (Eb : tm_dsubst sigma b0' = tm_subst (taus sigma) (tm_dsubst (dcomp sigma delta) b0)).
-  { rewrite tm_dsubst_subst, tm_dsubst_comp; apply tm_subst_ext; intros n; rewrite tm_ren_id; reflexivity. }
-  assert (El : tm_dsubst (dup sigma) l0' = tm_subst (dlift (taus sigma)) (tm_dsubst (dup (dcomp sigma delta)) l0)).
-  { rewrite tm_dsubst_subst, tm_dsubst_comp.
-    rewrite (tm_dsubst_ext _ _ (dup (dcomp sigma delta)) (dcomp_dup_dup_seq sigma delta)).
-    apply tm_subst_ext; intros n; unfold dlift, tm_dshift; rewrite tm_ren_id, !tm_dsubst_comp.
-    apply tm_dsubst_ext; intros m; reflexivity. }
-  rewrite ty_dsubst_subst1; cbn [tm_dsubst]; rewrite EM, Eb, El; exact R.
+  rewrite ty_dsubst_subst1; cbn [tm_dsubst]; rewrite s1ind_later_ty, s1ind_later_tm, s1ind_later_loop; exact R.
 Qed.
 
 (** * At [s1ind_comt]'s environment *)

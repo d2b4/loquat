@@ -46,16 +46,10 @@ fragment, which has no Kan composition and no Glue types.
       reads the rule at the context extended by the scrutinee
       (`GluingS1indIh.v`'s `s1ind_ih`, with its case at a normal form).
       Split:
-      - (n4d7b3d2c) the motive at a tube point gives `GluingS1indCom.v`'s
-        premises `GT` and `YT`: the tube's `s1ind` glued and tied at `TT`
-        under `s1ind_comt`'s environment, moved along the model
-        (`NbeS1indTubeVar.v`'s `s1tube_teq` and `s1tube_var`) from the motive
-        at `GluingS1indExt.v`'s `genv_stuck_tube`, as `GluingS1indBase.v`
-        does at the base. Split:
-        - (n4d7b3d2c2) `GT` by the motive at `genv_stuck_tube` and
-          `gl_one_model`, `YT` by `genv_tm_tie` and `gtie_along`;
       - (n4d7b3d3) the motive at a stuck composition, from `gl_s1ind_comt`,
-        `rcof_s1ind_hcom` and `E_s1ind_com`, and so the induction on `gs1`;
+        `rcof_s1ind_hcom` and `E_s1ind_com`, given its premises at the base
+        (`GluingS1indBase.v`) and along the tube (`GluingS1indTube.v`), and so
+        the induction on `gs1`;
       - (n4d7b3d4) the rule `T_s1ind` in the gluing family, from the
         induction at the scrutinee's glued computation.
   - (n4f) the fundamental lemma and soundness, after C3's

@@ -4,10 +4,11 @@
     variable with the rule weakened, read at the environment extended by the tube there, as
     GluingS1indIh.v's motive reads it, related at the motive to the [s1ind] that [s1ind_comt]
     (NbeHcomS1ind.v) reads along the tube, at the type of NbeS1indVar.v's [s1var] there
-    ([s1tube_var]), and the two closures equal ([s1tube_teq]). Both come from NbeS1indSub.v's
-    substitution along the tube, related to itself, with its right side moved to the terms
-    its entries evaluate ([s1tube_sub], by NbeS1indBaseVar.v's [csub_per_r_move]), the
-    variable to the tube at the point by NbeFillS1.v's [ccof_tube_cs1envp].
+    ([s1tube_var]), and the two closures equal, at one level over the points
+    ([s1tube_teq]). Both come from NbeS1indSub.v's substitution along the tube, related to
+    itself, with its right side moved to the terms its entries evaluate ([s1tube_sub], by
+    NbeS1indBaseVar.v's [csub_per_r_move]), the variable to the tube at the point by
+    NbeFillS1.v's [ccof_tube_cs1envp].
 
     Source: Written here, after C4's NbeS1indBaseVar.v, at the tube's stages.
 
@@ -22,11 +23,11 @@ From Loquat.CartesianUniverses Require Import NbeFundamentalEnv NbeKanLeftSubst 
 Section Tube.
 
 Variables (phi : list cof) (Gamma : list ty) (delta : stage) (rho : cenv) (C : ty) (b l : tm)
-  (X : comp) (r : dim) (a : cof) (s : stage) (y : dim).
+  (X : comp) (r : dim) (a : cof).
 Hypotheses (Hs : Instances.sat delta phi) (G : cereg rho) (E : csub_per Gamma delta var rho var rho)
   (HC : wf_ty phi (TS1 :: Gamma) C) (Hb : has_ty phi Gamma b (ty_subst1 tbase C))
   (Hp : has_ty phi Gamma (plam l) (TPath (ty_subst1 (tloop (dvar 0)) (ty_dshift C)) b b))
-  (RX : creg X) (PS : s1parts X r a (chtube X) (chbase X) a) (Ha : Semantics.sat (dcomp s dvar) a).
+  (RX : creg X) (PS : s1parts X r a (chtube X) (chbase X) a).
 
 (** As in GluingS1indCom.v: the base's and the line's stages, the branches and the
     environment of [s1ind_comt], the type of the instance of [s1var] along the tube and the
@@ -42,9 +43,9 @@ Local Notation tube := (papp (var 1) (dvar 0)).
 Local Notation TT := (ty_subst (scons tube (s1sub tube zeta var)) (ty_ren (up_ren (fun k => 3 + k)) (ty_dsubst zeta C))).
 Local Notation Tt := (s1ind (ty_dshift (ty_ren (up_ren (fun k => 4 + k)) (ty_dsubst d C))) (tm_dshift (var 2))
   (tm_dsubst (dup dshift) (papp (var 3) (dvar 0))) tube).
-Local Notation Es := (cenv_shift s env).
-Local Notation Dy := (dscons y (dcomp s dvar)).
-Local Notation Et := (ccons (comp_shift (dscons y s) (chtube X)) (cenv_shift s rho)).
+Local Notation Es s := (cenv_shift s env).
+Local Notation Dy s y := (dscons y (dcomp s dvar)).
+Local Notation Et s y := (ccons (comp_shift (dscons y s) (chtube X)) (cenv_shift s%function rho)).
 Local Notation Bv := (s1ind (ty_ren (up_ren S) C) (tm_ren S b) (tm_ren S l) (var 0)).
 Local Notation tauR := (scons (var 0) (scons (tm_dsubst zeta (tm_ren S (plam l)))
   (scons (tm_dsubst zeta (tm_ren S b)) (fun k => var (S k))))).
@@ -59,7 +60,18 @@ Let Rt : creg (chtube X) := proj1 (creg_tube_base _ RX).
 Let Ru : creg (chbase X) := proj2 (creg_tube_base _ RX).
 Let Rb : creg wb := creg_shift _ _ (creg_eval _ _ _ G).
 Let Rl : creg wl := creg_shift _ _ (creg_eval _ _ _ G).
-Let E1 : cereg Es := cereg_shift _ _ (cereg_cs1env _ _ _ _ RX Rb Rl (cereg_shift _ _ G)).
+Let E0 : cereg env := cereg_cs1env _ _ _ _ RX Rb Rl (cereg_shift _ _ G).
+
+Section Point.
+
+Variables (s : stage) (y : dim).
+Hypothesis (Ha : Semantics.sat (dcomp s dvar) a).
+
+Local Notation Es := (Es s).
+Local Notation Dy := (Dy s y).
+Local Notation Et := (Et s y).
+
+Let E1 : cereg Es := cereg_shift _ _ E0.
 Let Gt : cereg Et := cereg_ccons _ _ (creg_shift _ _ Rt) (cereg_shift _ _ G).
 
 (** The point's stage, read through the line's. *)
@@ -128,13 +140,18 @@ Proof.
   apply ty_subst_ext; intros [| k]; reflexivity.
 Qed.
 
-(** The motive at the environment extended by the tube at the point, equal to the type of the
-    instance of [s1var] along the tube there. *)
-Theorem s1tube_teq : exists k, cteq k C Et (dcomp s delta) TT Es Dy.
+End Point.
+
+(** The motive at the environment extended by the tube at each point where the cofibration
+    holds, equal to the type of the instance of [s1var] along the tube there, at one level. *)
+Theorem s1tube_teq : exists k, forall s y, Semantics.sat (dcomp s dvar) a ->
+  cteq k C (Et s y) (dcomp s delta) TT (Es s) (Dy s y).
 Proof.
-  pose proof s1tube_sub as (((R3 & _) & _) & P0).
-  destruct (HCv zeta) as (_ & k & Kl); exists k.
-  pose proof (Kl Dy (scons tube (s1line_rest zeta var)) Es (scons (var 0) (fun k => var (S k))) Et
+  destruct (HCv zeta) as (_ & k & Kl); exists k; intros s y Ha.
+  pose proof (cereg_shift s _ E0) as E1.
+  pose proof (cereg_ccons _ _ (creg_shift (dscons y s) _ Rt) (cereg_shift s _ G)) as Gt.
+  pose proof (s1tube_sub s y Ha) as (((R3 & _) & _) & P0).
+  pose proof (Kl (Dy s y) (scons tube (s1line_rest zeta var)) (Es s) (scons (var 0) (fun k => var (S k))) (Et s y)
     (s1line_sat phi delta dvar Hs s y) E1 Gt (conj R3 P0)) as K.
   rewrite <- (s1var_ty tube zeta var C) in K.
   rewrite (ty_subst_ext _ (scons (var 0) (fun k => var (S k))) var), ty_subst_id in K
@@ -142,7 +159,7 @@ Proof.
   apply (cteq_sym k _ _ _ _ _ _ E1 Gt) in K.
   rewrite <- (ty_dsubst_id TT) in K.
   apply (proj1 (cteq_ty_dsubst _ _ _ _ _ _ _ _ _ Gt E1)) in K.
-  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gt E1 Gt E1 (ceenv_refl _) s1tube_seq (ceenv_refl _) (dcomp_id_r _) K).
+  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gt E1 Gt E1 (ceenv_refl _) (s1tube_seq s y) (ceenv_refl _) (dcomp_id_r _) K).
 Qed.
 
 End Tube.
