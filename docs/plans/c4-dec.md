@@ -34,7 +34,12 @@ and C3's `FaceDecision.v`.
     - (e3d3b) Booleans, Π and Σ: λ and pairs checked, applications and
       projections inferred, reading the head of the inferred closure
       (`CheckerParts.v`), using `Injectivity.v` and
-      `InjectivityFaces.v` for the cases that fail.
+      `InjectivityFaces.v` for the cases that fail. Split into:
+      - (e3d3b2) Closures read from syntax under hypotheses, contexts of
+        closures extended, the deciders' types over closures, booleans,
+        `if`, and the formation of Π and Σ types.
+      - (e3d3b3) λ and pairs checked against a closure's head.
+      - (e3d3b4) Applications and projections inferred.
     - (e3d3c) Paths, compositions, systems and the circle.
     - (e3d3d) Glue types, `glue` and `unglue`, codes, decodings,
       universes and lifts.

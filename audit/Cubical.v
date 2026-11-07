@@ -1435,6 +1435,12 @@ Print Assumptions Loquat.CartesianUniverses.CheckerCtxCof.crel_ctx_cof_nil.
 Print Assumptions Loquat.CartesianUniverses.CheckerCases.infer_var.
 Print Assumptions Loquat.CartesianUniverses.CheckerCases.check_inferred.
 
+From Loquat.CartesianUniverses Require TermInversion.
+
+Print Assumptions Loquat.CartesianUniverses.TermInversion.has_ty_inv.
+Print Assumptions Loquat.CartesianUniverses.TermInversion.lam_inv_cof.
+Print Assumptions Loquat.CartesianUniverses.TermInversion.pair_inv_cof.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction
