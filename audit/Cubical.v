@@ -1556,11 +1556,14 @@ Print Assumptions Loquat.CartesianUniverses.CheckerPathHead.crel_path.
 Print Assumptions Loquat.CartesianUniverses.CheckerPathHead.crel_path_dim.
 Print Assumptions Loquat.CartesianUniverses.CheckerPathHead.crel_path_line.
 Print Assumptions Loquat.CartesianUniverses.CheckerPathHead.read_path.
+Print Assumptions Loquat.CartesianUniverses.CheckerPathHead.read_path_pointed.
 Print Assumptions Loquat.CartesianUniverses.CheckerPathHead.papp_parts.
 Print Assumptions Loquat.CartesianUniverses.CheckerPath.form_path.
 Print Assumptions Loquat.CartesianUniverses.CheckerPath.infer_papp_nil.
 Print Assumptions Loquat.CartesianUniverses.CheckerPath.infer_papp_absurd.
 Print Assumptions Loquat.CartesianUniverses.CheckerPath.infer_papp.
+Print Assumptions Loquat.CartesianUniverses.CheckerPath.papp_parts_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerPath.infer_papp_pointed.
 
 From Loquat.CartesianUniverses Require CheckerPlam.
 

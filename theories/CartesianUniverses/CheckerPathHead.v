@@ -11,23 +11,29 @@
     type, every type related to the closure is equal to a path type
     (HeadInversion.v), and a search over fuels finds one at which the
     closure unfolds to a path closure; otherwise no type related to the
-    closure is equal to one ([read_path]). Part (e3d3c4a) of C4's Dec
+    closure is equal to one ([read_path]); under hypotheses that entail
+    the equations of a face that unification solves, the closure's
+    instance at the face's unifier is read so ([read_path_pointed],
+    CheckerPointed.v). Part (e3d3c4a) of C4's Dec
     (docs/plans/c4-dec.md), with CheckerParts.v's former section on the
-    parts of a path type (part (e3d1c)), and [crel_path_line] of part
-    (e3d3c4b).
+    parts of a path type (part (e3d1c)), [crel_path_line] of part
+    (e3d3c4b) and [read_path_pointed] of part (e3d3c4c1).
 
     Source: Written here, for C4's model, from NbeSemPath.v's
     [cteq_path_line] and [cteq_path_end], CheckerPointed.v's
     [crel_ty_at] for the line moved past a dimension, and after
-    CheckerFormer.v's [read_former], which reads a former's head so.
+    CheckerFormer.v's [read_former] and [read_former_pointed], which read
+    a former's head so.
 
     System: CartesianUniverses. Layer: algorithms.
 
     License: MIT. *)
 
 From Stdlib Require Import List PeanoNat.
-From Loquat.CartesianUniverses Require Import NbeSemComplete GluingEnvStage NbeUnatOfTeq NbePathEnds
-  NbeSemPath Presupposition HeadInversion CheckerCtx CheckerHead CheckerParts CheckerConv CheckerCtxCof CheckerCases.
+From Loquat.CartesianInterval Require Import Decision.
+From Loquat.CartesianUniverses Require Import NbeSemComplete GluingEnvStage GluingEnvModel NbeUnatOfTeq NbePathEnds
+  NbeSemPath Presupposition HeadInversion CheckerCtx CheckerHead CheckerParts CheckerConv CheckerConvFaces
+  CheckerCtxCof CheckerCases CheckerPointed.
 Import ListNotations.
 
 (** A closure related to a type equal to a path type, unfolded at a
@@ -168,6 +174,32 @@ Proof.
   destruct (fuel_search _ Exh) as [[[[[A' b0] b1] rho'] delta'] Hh]; left; exists (A', b0, b1, rho', delta').
   split; [| exact Hs].
   destruct Hh as (m & Hm); exists m; exact (path_of_some _ _ _ _ _ _ Hm).
+Defined. (* computes: a decider, run by reduction *)
+
+(** Under hypotheses that entail a solved face's equations, a closure
+    related to a type is read at the face's unifier: its instance there
+    unfolds at a fuel to a path closure, and every type related to the
+    instance is equal to a path type; or no type related to the closure
+    is equal under the hypotheses to a path type. *)
+Definition read_path_pointed phi F theta D A rho delta :
+  In F (choices (map nf phi)) -> solve dvar F = Some theta -> (forall e, In e F -> entails phi (eqc e)) ->
+  (exists Gamma T, ctx_of phi D Gamma /\ ty_of phi Gamma (A, rho, delta) T) ->
+  {p : ty * tm * tm * cenv * stage | let '(A', b0, b1, rho', delta') := p in
+    (exists m, cwhd m A (cenv_shift theta rho) (dcomp theta delta) = (TPath A' b0 b1, rho', delta')) /\
+    forall Gamma0 T0, ctx_of [] (map (clo_at theta) D) Gamma0 ->
+      ty_of [] Gamma0 (A, cenv_shift theta rho, dcomp theta delta) T0 ->
+      exists X x0 x1, ty_eq [] Gamma0 T0 (TPath X x0 x1)}
+  + {forall Gamma T, ctx_of phi D Gamma -> ty_of phi Gamma (A, rho, delta) T ->
+      forall X x0 x1, ~ ty_eq phi Gamma (TPath X x0 x1) T}.
+Proof.
+  intros HF Hs He Ex.
+  assert (Ex0 : exists Gamma0 T0, ctx_of [] (map (clo_at theta) D) Gamma0 /\
+    ty_of [] Gamma0 (A, cenv_shift theta rho, dcomp theta delta) T0).
+  { destruct Ex as (Gamma & T & HG & HT); exists (dctx theta Gamma), (ty_dsubst theta T).
+    exact (conj (ctx_of_pointed _ _ _ HF Hs He _ _ HG) (ty_of_pointed _ _ _ HF Hs _ _ _ HT)). }
+  destruct (read_path _ _ _ _ Ex0) as [p | Hn]; [left; exact p | right].
+  intros Gamma T HG HT X x0 x1 E; pose proof (ty_eq_inst _ _ _ _ _ E (pointed_sat _ _ _ HF Hs)) as E0.
+  exact (Hn _ _ (ctx_of_pointed _ _ _ HF Hs He _ _ HG) (ty_of_pointed _ _ _ HF Hs _ _ _ HT) _ _ _ E0).
 Defined. (* computes: a decider, run by reduction *)
 
 (** A closure related to a type equal to a path type, unfolded at a fuel
