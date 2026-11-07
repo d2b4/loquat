@@ -15,8 +15,7 @@
     License: MIT. *)
 
 From Stdlib Require Import Arith Bool Relations.
-From Loquat.Session Require Import Syntax Typing Contexts Renaming Safety
-  Progress.
+From Loquat.Session Require Import Syntax Typing Contexts Renaming Safety.
 
 (** * Renamings compose *)
 
