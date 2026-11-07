@@ -49,10 +49,11 @@ fragment, which has no Kan composition and no Glue types.
       `gglue_parts_kan` the induction supplies at the parts.
       Its motive is `GluingKanMotive.v`'s `gkan_mot`; `gkan_mot_pi_parts`,
       `gkan_mot_sigma_parts` and `gkan_mot_path_parts` give `gpi_parts_kan`,
-      `gsig_parts_kan` and `gpath_parts_kan` from it. Split, each part may split further:
-      - (n4e7e4) the cases at Glue lines, `gglue_parts_kan` from the motive, and `gkan_glue_on`;
+      `gsig_parts_kan` and `gpath_parts_kan` from it, and `GluingKanMotiveGlue.v`'s
+      `gkan_mot_glue_parts` gives `gglue_parts_kan` at a Glue line and a Glue closure both off
+      their cofibrations. Split, each part may split further:
       - (n4e7e5) lines whose head is not their derivation's: a decoding of a code, through
-        `gkan_el_code`, a Glue line on its cofibration, and a derivation at a decoding or at a
+        `gkan_el_code`, a Glue line on its cofibration (`cteq_glue_on_l` makes it equal to its `T`), and a derivation at a decoding or at a
         Glue type on its cofibration, as `teq_el_l`, `teq_glue_l` and their right forms unfold
         them; and the leaves at bool, the circle, a universe and a neutral decoding. Untested:
         that the unfoldings of a line end, since a code's decoding has any size;
