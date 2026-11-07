@@ -137,6 +137,6 @@ the work it names lands or its question is answered. Not here:
   PACMPL 3, POPL 2019, 1:1–1:27, doi:10.1145/3290314, as the
   publication of its Part II. That published version is not in the
   library and is unread.
-- 2026-11-06: check `CartesianUniverses/GluingComGlueAt.v` (262 lines) against the line guideline. The message of the
-  review 3ec35c8d says "no clean split seen", but nothing was looked at; the file has two headed subjects, the widened
-  tube and the aligned composition, in one section, so a split may exist. The next review of section 7 tests one on copies.
+- 2026-11-06: `reviewing.md`'s units are the map's sections, the systems of section 6 and `LibLogRel`, and they name no
+  directory of `Certificates` or `LibCert`, so no review counts their commits or looks at them (13 and 5 commits since
+  2026-10-20). Open: which unit takes them.

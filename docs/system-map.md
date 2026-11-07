@@ -767,3 +767,16 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `CartesianUniverses/NbeKanPathAny.v`'s `seq_swap_point` and `NbeKanInst.v`'s `csb_eval_inst` (section 7) have no reader:
+  5e8fe2bb, which restated `ckan_at_path_any` and its neighbours by `ckan_at_valid`, removed the proofs that read them, and
+  neither has a counterpart in C3 for a later part to adapt. Deleting them gains the two files a statement nobody reads;
+  nothing builds on them. Fix: delete both, with `NbeKanPathAny.v`'s heading "Two path types" and the comment above
+  `csb_eval_inst`. Both files compile on copies without them; nothing else reads them, by a token count over
+  `CartesianUniverses*` and `audit/`.
+- `CartesianUniverses/GluingComGlueAt.v` (section 7) has 257 lines, over the guideline, and two headed subjects in one
+  section: the widened tube, and two theorems, `gl_com_glue_at` and `ic_kan_com_glue`, that apply `GluingIcomAt.v` to it.
+  The split gains a file under the guideline; only `GluingKanGlueOff.v` reads those two theorems. Fix: move them to a new
+  `GluingComGlueAligned.v`, in a section repeating the variables and the hypotheses `QL`, `KA`, `KL` and `GKL`, reading
+  `gcom_prem_widen` by a `Let`, importing `GluingComGlueAt` and `GluingKanFiber`; import it in `GluingKanGlueOff.v`. Both
+  halves compile on copies, 216 and 80 lines, the second before its header; `GluingKanGlueOff.v` was not recompiled.
