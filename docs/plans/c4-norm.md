@@ -32,24 +32,19 @@ fragment, which has no Kan composition and no Glue types.
   cannot carry reflection; and C3's relation to normal forms for its
   equations, since a normal Glue type is not well typed.
   Left, which may split further:
-  - (n4f) the fundamental lemma and soundness, after C3's
-    `GluingFundamental.v` and C4-SNe's `CompFundamental.v` and
-    `Soundness.v`, and normal trees, after C2's `NormalTrees.v`. Its
-    motive at `wf_ty` holds, at a Glue type, its parts' judgments too, which
-    `gsem_T_glue` and `gsem_T_unglue` read.
+  - (n4f) soundness and normal trees, from the fundamental lemma
+    (`GluingFundamental.v`):
+    - (n4f2) the identity glued substitution, each variable reflected at
+      its type (`cenv_ctx`, `gtie_var`, `genv_cons`, after C3's
+      `glued_subst_id`), and soundness at no hypotheses: a typed term is
+      related by `nf_of` to its normalization (`gl_reify`), a valid type
+      by `nfty_of` to its, and so terms or types normalizing alike are
+      equal (`NfOfUnique.v`), after C4-SNe's `Soundness.v`.
+    - (n4f3) normal trees under hypotheses, after C2's `NormalTrees.v`,
+      and the cell.
 
 ## Open
 
-- Untested, from the decision of 2026-10-22: that gluing needs no
-  inversion of type equality at `TEl`. `nf_of_unique_all` needs none,
-  given a reading in each clause reading a type's parts (decision of
-  2026-11-05 revising the relation's form), and `Gluing.v`'s clauses
-  hold such a reading in `tyof` at every stage. `GluingEnv.v`'s `genv_ty_rel`
-  relates an instance of a type to its closure, which gives `nbety`
-  (`GluingPiParts.v`'s `genv_nbety`), and the semantic rules of the type
-  formers and the codes supply `tyof` so. What is left to show is that the
-  fundamental lemma of (n4f) can read them, composition's rule
-  `gsem_T_com` (`GluingKanAll.v`) included.
 - C2's (d6) and (d7) were stated for plain terms, whose `if` motives
   have no Glue type (decision of 2026-10-23 on plain terms), and (n4),
   restating C2's (d6), meets the same `if` motives. C2 has since

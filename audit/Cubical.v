@@ -1331,6 +1331,10 @@ From Loquat.CartesianUniverses Require GluingS1indRule.
 
 Print Assumptions Loquat.CartesianUniverses.GluingS1indRule.gsem_T_s1ind.
 
+From Loquat.CartesianUniverses Require GluingFundamental.
+
+Print Assumptions Loquat.CartesianUniverses.GluingFundamental.gsem_fundamental.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction
