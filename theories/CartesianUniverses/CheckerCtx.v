@@ -19,7 +19,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianUniverses Require Import Typing NbeSemComplete NbePerLeft GluingTieEval.
+From Loquat.CartesianUniverses Require Import Typing NbeSemComplete NbePerLeft GluingTieEval NbeRenLaws.
 Import ListNotations.
 
 (** * Closures and their contexts *)
@@ -111,9 +111,6 @@ Qed.
 
 (** * Renaming *)
 
-Lemma ceenv_ren_ren xi zeta rho : ceenv (cenv_ren xi (cenv_ren zeta rho)) (cenv_ren (fun k => xi (zeta k)) rho).
-Proof. intros k m sigma; apply rd_ren_comp. Qed.
-
 (** The environment of a context of closures, renamed, is the one
     whose names are renamed. *)
 Lemma senv_ren Gamma D : crel_ctx Gamma D ->
@@ -123,7 +120,7 @@ Proof.
   - exact (cenv_ctx_ren xi [] zeta).
   - destruct H as (H & Gr & _); intros [| k]; [| exact (IH _ H xi _ k)].
     eapply comp_eq_trans; [apply comp_eq_ren_reflect |].
-    apply creflect_ext; [apply ceenv_ren_ren | apply seq_refl].
+    apply creflect_ext; [apply ceenv_ren_comp | apply seq_refl].
 Qed.
 
 (** A valid type read at the context's closures is a closure related

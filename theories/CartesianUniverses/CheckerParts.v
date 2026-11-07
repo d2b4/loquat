@@ -20,7 +20,7 @@
 From Stdlib Require Import List Arith.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Import NbeSemComplete NbePerLeft GluingPiParts NbeKanPiLaws
-  ReadingOrder NbeRegularRead CheckerCtx CheckerHead.
+  ReadingOrder NbeRegularRead NbeRenLaws CheckerCtx CheckerHead.
 Import ListNotations.
 
 (** * Unfolding under renaming *)
@@ -159,8 +159,8 @@ Proof.
     + apply cereg_ren, cereg_ccons; [apply creg_reflect |]; apply cereg_ren, Gr'.
     + intros [| k].
       * apply comp_eq_sym; eapply comp_eq_trans; [apply comp_eq_ren_reflect |].
-        apply creflect_ext; [apply ceenv_ren_ren | apply seq_refl].
-      * exact (comp_eq_sym _ _ (ceenv_ren_ren zeta S rho' k)).
+        apply creflect_ext; [apply ceenv_ren_comp | apply seq_refl].
+      * exact (comp_eq_sym _ _ (ceenv_ren_comp zeta S rho' k)).
 Qed.
 
 End Former.
