@@ -37,9 +37,6 @@ fragment, which has no Kan composition and no Glue types.
     line's size (decision of 2026-11-06 in
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
-    - (n4e7d3b3) `gk_left_l`, which `gkan_glue_off` reads with `ic_kan`, `KT` and `KTs`, and through them
-      every `ckan_at` field of `gglue_parts_kan`, untested (decision of 2026-11-06 in
-      [decisions.md](../process/decisions.md)).
     - (n4e7) the induction, and with it the rule `T_com`, by `GluingComRule.v`'s `gsem_com_of_kan`.
       The cases at Π, Σ and path lines take their parts' predicates as
       `gpi_parts_kan`, `gsig_parts_kan` and `gpath_parts_kan`, at the swapped or
@@ -49,7 +46,7 @@ fragment, which has no Kan composition and no Glue types.
       `GluingKanUniv.v`'s `gkan_univ` asks the predicate at the level below at every closure, which the
       induction holds by an outer induction on the level, untested.
       At a Glue line, `gkan_glue_on` where `∀z.α` holds, and `gkan_glue_off` elsewhere, whose
-      `gglue_parts_kan` the induction supplies at the parts and the model's Kan predicates;
+      `gglue_parts_kan` the induction supplies at the parts;
   - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
     `GluingS1ind*.v`, which reads composition at every line;
   - (n4f) the fundamental lemma and soundness, after C3's

@@ -80,10 +80,8 @@ Variables (l : nat) (a a' c c' : cof) (T T' B B' : ty) (f f' t t' b b' : tm)
   (r r1 r' r1' : dim) (rho rho' : cenv) (delta : stage).
 Hypotheses (G : cereg rho) (G' : cereg rho')
   (H : ic_hyps l a T f B a' T' f' B' rho rho' delta r r1 r' r1' c c' t t' b b')
-  (KT : forall s, Semantics.sat (dcomp s delta) (call a) ->
-     forall sigma y, ckan_at l (ty_dsubst (dup dshift) T) (ty_dsubst (dup dshift) T')
-       (cenv_shift sigma (cenv_shift s rho)) (cenv_shift sigma (cenv_shift s rho'))
-       (dscons y (dcomp sigma (dcomp s delta)))).
+  (FK : forall s, Semantics.sat (dcomp s delta) (call a) ->
+     fill_rel T T' r r1 c c' t t' b b' (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta)).
 
 Let F := fill T r c t b.
 Let F' := fill T' r1 c' t' b'.
@@ -104,8 +102,7 @@ Lemma ics_fill S y : Semantics.sat (dcomp S delta) (call a) ->
    cper GL (cenv_shift S rho) (dscons y (dcomp S delta))
      (ctube F rho delta S y) (comp_shift S (ceval b' rho' delta))).
 Proof.
-  intros Ha; destruct (ica_fill _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H S Ha (KT S Ha) dvar y)
-    as (F1 & F2 & F3).
+  intros Ha; destruct (FK S Ha dvar y) as (F1 & F2 & F3).
   assert (GS : forall E, cereg E -> cereg (cenv_shift S E)) by (intros; apply cereg_shift; assumption).
   assert (G2 : cereg (cenv_shift dvar (cenv_shift S rho))) by (do 2 apply cereg_shift; exact G).
   assert (Mv : forall X w w',

@@ -17,7 +17,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Export GluingIcomAt.
-From Loquat.CartesianUniverses Require Import NbeKanPiAny NbeKanExt GluingKanGlueOn GluingFillAt GluingTieUnglue Presupposition.
+From Loquat.CartesianUniverses Require Import NbeKanPiAny GluingKanGlueOn GluingKanTieValid GluingFillAt GluingTieUnglue Presupposition.
 Import ListNotations.
 
 (** * The widened tube *)
@@ -46,9 +46,7 @@ Local Notation Wi := (tsplit (cshift ci) t (cshift (call a')) Fi).
 Local Notation Wc := (tsplit (cshift a) T (cshift (call c0)) Fc).
 
 (** [T]'s Kan predicate at the filler's line, where [∀z.α] holds. *)
-Hypotheses (KL : forall s, Semantics.sat (Ds s) (call c0) -> forall s',
-     ckan_at l L L (cenv_shift s' (cenv_shift dshift (Es s))) (cenv_shift s' (cenv_shift dshift (Es s))) (dcomp s' (dup (Ds s))))
-  (GKL : forall s, Semantics.sat (Ds s) (call c0) -> forall s',
+Hypotheses (GKL : forall s, Semantics.sat (Ds s) (call c0) -> forall s',
      gkan l L (cenv_shift s' (cenv_shift dshift (Es s))) (dcomp s' (dup (Ds s)))).
 
 Let GS s : cereg (Es s) := cereg_shift s _ G.
@@ -56,10 +54,14 @@ Let GD s : cereg (cenv_shift dshift (Es s)) := cereg_shift _ _ (GS s).
 Let Hh : ic_hyps l c0 T0 f0 B0 c0 T0 f0 B0 rho rho delta r r r' r' a a T T B B := gu_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Hoff H.
 
 
-Let KT s (Ha : Semantics.sat (Ds s) (call c0)) sigma y :
-  ckan_at l L L (cenv_shift sigma (Es s)) (cenv_shift sigma (Es s)) (dscons y (dcomp sigma (Ds s))) :=
-  ckan_at_ext _ _ _ _ _ _ _ _ _ (cereg_shift _ _ (GD s)) (cereg_shift _ _ (GD s)) (cereg_shift _ _ (GS s)) (cereg_shift _ _ (GS s))
-    (gu_env _ (GS s) sigma y) (gu_env _ (GS s) sigma y) (gu_seq _ sigma y) (KL s Ha (dscons y sigma)).
+(** The filler's relations, from the composition's premises at [T], where [∀z.α] holds. *)
+Let FK s (Ha : Semantics.sat (Ds s) (call c0)) : fill_rel T0 T0 r r a a T T B B (Es s) (Es s) (Ds s).
+Proof.
+  intros sigma y.
+  exact (gfill_rel l T0 (Es s) (Ds s) _ _ r r' a _ _ T B (GS s)
+    (gcom_prem_glue_on l c0 T0 f0 B0 (Es s) (Ds s) (GS s) (proj2 (decide_csubst _ _) Ha) _ _ _ _ _ _ _ _ _
+      (gcom_prem_later l Ac rho delta s Delta A' r r' a t b T B G H)) sigma y).
+Qed.
 
 (** The line is [T'] where [∀z.α] holds. *)
 Let Qf tau (Ht : decide [] (csubst (dcomp tau (dup delta)) c0) = true) :
@@ -150,7 +152,7 @@ Proof.
   pose proof (gcom_prem_conv _ _ _ _ _ _ _ _ _ _ _ _ _ _ (GS s)
     (gcom_prem_glue_on l c0 T0 f0 B0 (Es s) (Ds s) (GS s) Hc _ _ _ _ _ _ _ _ _
       (gcom_prem_later l Ac rho delta s Delta A' r r' a t b T B G H)) (Qd s Hc)) as P3.
-  pose proof (ics_fill _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G Hh KT s x Ha) as (Pf & _).
+  pose proof (ics_fill c0 a a T0 T0 B0 f0 T T B B r r rho rho delta G G FK s x Ha) as (Pf & _).
   assert (Pv : cper T0 (Es s) (dscons x (Ds s)) (ceval Fc (Es s) (dscons x (Ds s))) (ceval Fc (Es s) (dscons x (Ds s))))
     by exact (proj1 (cper_glue_on _ _ _ _ _ _ _ _ (GS s) (decide_call_point _ _ x Hc)) Pf).
   pose proof (gl_fill_at _ _ _ _ _ _ _ _ _ _ _ _ _ x (GS s) P3 (GKL s Ha) Pv) as (P & E & D & He).
@@ -172,7 +174,7 @@ Proof.
   - refine (gl_one_conv _ _ _ _ _ _ _ _ _ _ (GS s) (ex_intro _ P (ex_intro _ E (conj _ He))) Q Eu).
     exact (glu_glue_on _ _ _ _ _ _ _ _ _ _ (decide_call_point _ _ x Hc) D).
   - exact (gtie_conv _ _ _ _ _ _ Q Eu Y).
-  - exact (cper_sym _ _ _ _ _ (GS s) (ics_right _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G Hh KT s x Ha)).
+  - exact (cper_sym _ _ _ _ _ (GS s) (ics_right _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G Hh FK s x Ha)).
 Qed.
 
 (** The composition's premises hold of the widened tube. *)
@@ -181,7 +183,7 @@ Theorem gcom_prem_widen :
 Proof.
   refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H) (gp_line _ _ _ _ _ _ _ _ _ _ _ _ _ H) Hk _ _
     (gp_base _ _ _ _ _ _ _ _ _ _ _ _ _ H) (gp_base_tie _ _ _ _ _ _ _ _ _ _ _ _ _ H)
-    (proj1 (ica_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G Hh KT))).
+    (proj1 (ica_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G Hh FK))).
   - intros s x [Ha | Ha]; [exact (proj1 (tube_on s x Ha)) | exact (proj1 (tube_fill s x Ha))].
   - intros s x [Ha | Ha]; [exact (proj2 (tube_on s x Ha)) | exact (proj2 (tube_fill s x Ha))].
 Qed.
@@ -196,13 +198,9 @@ Example gcom_prem_widen_bool l c0 f0 B0 rho delta Delta A' r r' a t b T B T' f' 
   gcom_prem l (TGlue c0 TBool f0 B0) rho delta Delta A' r r' a t b T B ->
   ty_eq [] (dshift_ctx Delta) A' (TGlue (csubst (dup delta) c0) T' f' B') ->
   (forall s, Semantics.sat (dcomp s delta) (call c0) -> forall s',
-     ckan_at l (ty_dsubst (dup dshift) TBool) (ty_dsubst (dup dshift) TBool)
-       (cenv_shift s' (cenv_shift dshift (cenv_shift s rho))) (cenv_shift s' (cenv_shift dshift (cenv_shift s rho)))
-       (dcomp s' (dup (dcomp s delta)))) ->
-  (forall s, Semantics.sat (dcomp s delta) (call c0) -> forall s',
      gkan l (ty_dsubst (dup dshift) TBool) (cenv_shift s' (cenv_shift dshift (cenv_shift s rho))) (dcomp s' (dup (dcomp s delta)))) ->
   gcom_prem l (TGlue c0 TBool f0 B0) rho delta Delta A' r r' (cor a (call c0))
     (tsplit (cshift (csubst delta a)) t (cshift (call (csubst (dup delta) c0)))
        (fill T' (dsubst delta r) (csubst delta a) t b)) b
     (tsplit (cshift a) T (cshift (call c0)) (fill TBool r a T B)) B.
-Proof. intros G Hoff H QL KL GKL; exact (gcom_prem_widen _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Hoff H _ _ _ QL KL GKL). Qed.
+Proof. intros G Hoff H QL GKL; exact (gcom_prem_widen _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Hoff H _ _ _ QL GKL). Qed.

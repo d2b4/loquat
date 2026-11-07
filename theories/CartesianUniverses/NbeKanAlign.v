@@ -175,7 +175,7 @@ Theorem cper_com_glue_on : Semantics.sat delta (call a) ->
     (ceval (com T r r' c t b) rho delta).
 Proof.
   intros Ha; pose proof (ica_call0 Ha) as Ha'.
-  pose proof (ica_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H KT) as HW.
+  pose proof (ica_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H (fun s Hs => ica_fill _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H s Hs (KT s Hs))) as HW.
   refine (cper_trans _ _ _ _ _ _ G
     (cper_icom_tube_kan _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' HW Kic (or_introl (or_intror Ha))) _).
   refine (cper_l_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G') (ccof_sym _ _ (ccof_split_l _ _ _ _ _ _ G'

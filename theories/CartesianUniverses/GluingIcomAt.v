@@ -18,7 +18,7 @@ From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Export GluingIcomFiberAt GluingWglueAt.
 From Loquat.CartesianUniverses Require Import GluingKanTieValid GluingGlueAt GluingEquivContr GluingKanFiber GluingTieUnglue GluingGlueStage
-  NbeKanIcom NbeKanExt GluingTeq Presupposition.
+  NbeKanIcom GluingTeq Presupposition.
 Import ListNotations.
 
 (** * The incoherent composition *)
@@ -42,8 +42,7 @@ Hypotheses (DB : forall s, glu l B0 (cenv_shift s Eg) (dcomp s Dg) (PB s) (EB s)
      glu l (equiv T0 B0) (cenv_shift s Eg) (dcomp s Dg) (PF s) (EF s))
   (QL : ty_eq [] Gg A' (TGlue a' T' f' B'))
   (Pa : gglue_parts c0 T0 f0 B0 Eg Dg PB PT EF Gg a' T' f' B').
-Hypotheses (KB : forall s, ckan_at l B0 B0 (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta))
-  (GK : forall s, gkan l B0 (cenv_shift s rho) (dcomp s delta)).
+Hypotheses (GK : forall s, gkan l B0 (cenv_shift s rho) (dcomp s delta)).
 
 Local Notation Es s := (cenv_shift s rho).
 Local Notation Ds s := (dcomp s delta).
@@ -71,10 +70,7 @@ Local Notation hc := (contr_extend Ac (app (snd Fc) Vc) d (glue_to_fiber ac Fc g
 Local Notation hi := (contr_extend Ai (app (snd Fi) vi) (csubst delta d) (glue_to_fiber a1 Fi gi)).
 
 (** The Kan predicates of the constant lines of the fiber and of the base. *)
-Hypotheses
-  (KF : forall s, decide [] (csubst (Ds s) ac) = true -> ckan_at l (ty_dshift Ac) (ty_dshift Ac) (Es s) (Es s) (Ds s))
-  (HP : forall s, decide [] (csubst (Ds s) ac) = true -> gfiber_parts_kan l (ty_dshift Tc) (ty_dshift Bc) (Es s) (Ds s))
-  (KW : forall s, ckan_at l (ty_dshift Bc) (ty_dshift Bc) (Es s) (Es s) (Ds s))
+Hypotheses (HP : forall s, decide [] (csubst (Ds s) ac) = true -> gfiber_parts_kan l (ty_dshift Tc) (ty_dshift Bc) (Es s) (Ds s))
   (KG : gkan l (ty_dshift Bc) rho delta).
 
 Let GS s : cereg (Es s) := cereg_shift s _ G.
@@ -264,8 +260,6 @@ Proof.
 Qed.
 
 (** The premises of the model's [icom_glue]. *)
-Let KA s (Hs : Semantics.sat (Ds s) ac) := KF s (proj2 (decide_csubst _ _) Hs).
-
 Let HA s (Hs : Semantics.sat (Ds s) ac) sigma :
   cteq l Ac (cenv_shift sigma (Es s)) (dcomp sigma (Ds s)) Ac (cenv_shift sigma (Es s)) (dcomp sigma (Ds s)) :=
   cteq_fiber_point _ _ _ _ _ _ _ _ _ _ _ _ (GS s) (Point s (proj2 (decide_csubst _ _) Hs)) _ _ _
@@ -282,13 +276,6 @@ Let KC s (Hs : Semantics.sat (Ds s) ac) :=
   gic_ce_rel l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H a' T' f' B' PB EB PT ET PF EF DB DT DF QL Pa GK s (proj2 (decide_csubst _ _) Hs).
 
 Let W := icom_wt l c0 c0 a a T0 T0 B0 B0 f0 f0 T T B B r r r' r' rho rho delta G G Hh KBr HA HK KC.
-
-Let KW0 : ckan_at l (ty_dshift Bc) (ty_dshift Bc) rho rho delta :=
-  ckan_at_dvar _ _ _ _ _ _ G G (KW dvar).
-
-(** The premises of the model's [icom_glue], as NbeKanGlue.v reads them. *)
-Theorem ic_kan_at : ic_kan l c0 T0 f0 B0 c0 T0 f0 B0 rho rho delta r r r' r' a a T T B B.
-Proof. exact (conj KB (conj KW0 (conj KW (conj KA (conj HA HK))))). Qed.
 
 (** [icom_glue] is glued and tied to its value at the target. *)
 Theorem gl_icom_at :

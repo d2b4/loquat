@@ -17,6 +17,19 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-07: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"; the owner may overturn it), on how `gkan_glue_off` in C4's gluing
+  (part (n4e7d3b3) of [c4-norm.md](../plans/c4-norm.md)) relates a composition's value
+  to the value of `com_glue`. It revises the route of the entry of 2026-11-06 on a composition
+  at a Glue line off its cofibration, which moved the value along the model by `gk_left_l`.
+  Options: (a) keep `gk_left_l` and restate what it reads (`ic_kan`, the composition in `T` at the
+  on-stages) as relations; (b) read it from the ties, since `gcom_tie` ties the composition and
+  `gl_com_glue_at` ties `com_glue` to terms equal by `E_com_glue`, so `gtie_cper` relates the values.
+  Choice: (b). Why: it asks no model predicate, as `gcom_rel_base` already does. Tested:
+  `gkan_glue_off` holds so, with `gglue_parts_kan` holding gluing's predicates only. Reversing costs
+  restating `gk_left_l`'s premises as relations; it stops being cheap once (n4e7) supplies the
+  record.
 - 2026-11-06: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"; the owner may overturn it), on where C4's gluing gets a

@@ -187,6 +187,5 @@ Example gcontr_extend_prem_bool l A c C x X b rho delta Delta : cereg rho -> wf_
      gtie (dctx s Delta) (ty_dsubst s A) (tm_dsubst s x) (ceval X (cenv_shift s rho) (dcomp s delta))) ->
   (forall s, Semantics.sat (dcomp s delta) b -> cper TBool (cenv_shift s rho) (dcomp s delta)
      (ceval X (cenv_shift s rho) (dcomp s delta)) (ceval X (cenv_shift s rho) (dcomp s delta))) ->
-  ckan_at l (ty_dshift TBool) (ty_dshift TBool) rho rho delta ->
   gcom_prem l (ty_dshift TBool) rho delta Delta (ty_dshift A) d0 d1 b (contr_tube c x) (fst c) (contr_tube C X) (fst C).
 Proof. intros; eapply gcontr_extend_prem; eassumption. Qed.

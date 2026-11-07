@@ -25,6 +25,19 @@ From Loquat.CartesianUniverses Require Export NbeKanIcomPrem.
 From Loquat.CartesianUniverses Require Import NbeUnglueCross NbeKanFill.
 Import ListNotations.
 
+(** * The filler's relations *)
+
+(** What the aligned composition reads of the filler of [T] at a stage: at each later point it is
+    related to the other, to the other tube where [β] holds, and to the other base at [r]. *)
+Definition fill_rel (T T' : ty) (r r1 : dim) (c c' : cof) (t t' b b' : tm) (E E' : cenv) (D : stage) : Prop :=
+  forall sigma y, let E1 := cenv_shift sigma E in let E1' := cenv_shift sigma E' in
+  let D1 := dscons y (dcomp sigma D) in
+  cper T E1 D1 (ceval (fill T r c t b) E1 D1) (ceval (fill T' r1 c' t' b') E1' D1) /\
+  (Semantics.sat (dcomp sigma D) c ->
+   cper T E1 D1 (ceval (fill T r c t b) E1 D1) (ctube t' E' D sigma y)) /\
+  (dsubst (dcomp sigma D) r = y ->
+   cper T E1 D1 (ceval (fill T r c t b) E1 D1) (comp_shift sigma (ceval b' E' D))).
+
 (** * A Glue line on its cofibration *)
 
 (** Two Glue types on their cofibrations are equal as their [T]s
@@ -108,16 +121,7 @@ Theorem ica_fill s : Semantics.sat (dcomp s delta) (call a) ->
   (forall sigma y, ckan_at l (ty_dsubst (dup dshift) T) (ty_dsubst (dup dshift) T')
      (cenv_shift sigma (cenv_shift s rho)) (cenv_shift sigma (cenv_shift s rho'))
      (dscons y (dcomp sigma (dcomp s delta)))) ->
-  forall sigma y, let E := cenv_shift sigma (cenv_shift s rho) in
-  let E' := cenv_shift sigma (cenv_shift s rho') in
-  let D := dscons y (dcomp sigma (dcomp s delta)) in
-  cper T E D (ceval (fill T r c t b) E D) (ceval (fill T' r1 c' t' b') E' D) /\
-  (Semantics.sat (dcomp sigma (dcomp s delta)) c ->
-   cper T E D (ceval (fill T r c t b) E D)
-     (ctube t' (cenv_shift s rho') (dcomp s delta) sigma y)) /\
-  (dsubst (dcomp sigma (dcomp s delta)) r = y ->
-   cper T E D (ceval (fill T r c t b) E D)
-     (comp_shift sigma (ceval b' (cenv_shift s rho') (dcomp s delta)))).
+  fill_rel T T' r r1 c c' t t' b b' (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta).
 Proof.
   intros Hs K sigma y; destruct (ica_prem s Hs) as (Er & _ & Ec & HL & Hb & Ht & Htb).
   exact (fill_kan l T T' r r1 c c' t t' b b' _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G')

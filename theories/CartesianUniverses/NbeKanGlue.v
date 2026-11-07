@@ -83,7 +83,7 @@ Hypotheses (G : cereg rho) (G' : cereg rho')
 
 Lemma gk_hyps :
   ic_hyps l a T f B a' T' f' B' rho rho' delta r r1 r' r1' (cor c (call a)) (cor c' (call a')) W W' b b'.
-Proof. exact (ica_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H KT). Qed.
+Proof. exact (ica_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H (fun s Hs => ica_fill _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H s Hs (KT s Hs))). Qed.
 
 (** The two aligned compositions, as incoherent compositions. *)
 Lemma gk_rel : cper X rho delta (ceval gL rho delta) (ceval gR rho' delta).
