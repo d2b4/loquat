@@ -767,3 +767,20 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `MLTTUniverses/Fundamental/Definitions.v` and `MLTTTarget/Fundamental/Definitions.v` (D3 and D5, an identical pair)
+  declare the tactic `fund_intros`, which no file reads: its name has one token in each directory and none in
+  `Certificates/` or `audit/`. The unused-declaration scan of the last review of D5 took lemmas and definitions, not
+  tactics. Deleting it gains one fewer tactic to read past, and nothing builds on it. Fix: delete its comment and its
+  seven lines from both files; each file compiles so on a copy outside the repository.
+- 14 imports in 13 files of D5 that the file does not need, each sparing it a module it loads by no other route. Each
+  compiles out on a copy against the built tree; `Syntax/Weakening.v`'s two compile out together. Fixing them gains
+  smaller load closures, and what builds on them is only what a file above loads through one of them, which a full build
+  shows. Fix: remove them, rebuild, and give any file above that loaded a module through one of them the import itself.
+  Each is named as file, then import: `AlgorithmicJudgments.v`, `GenericAll`; `AutoSubst/AstLaws.v`, `AstCompSubst`;
+  `AxiomsTyping.v`, `GenericConsequences`; `Checker/ConvInvariantsNeu.v`, `ConvTransitivityBasics`;
+  `GenericDeterminism.v`, `GenericTypingRenToWk`; `GenericTypingProperties.v`, `GenericTyping`;
+  `LogicalRelation/Introductions/Sum.v`, `Neutral`; `Syntax/NormalForms.v`, `Context`;
+  `Syntax/NormalFormsCanonical.v`, `NormalForms`; `Syntax/UntypedReduction.v`, `WeakeningSimpl`;
+  `Syntax/Weakening.v`, `Notations` and `NormalFormsRen`; `TypingProperties/WeakeningCases.v`,
+  `GenericConsequences`; `Validity/Substitution.v`, `Escape`.
