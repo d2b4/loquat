@@ -45,10 +45,8 @@ Local Notation Fc := (fill T0 r a T B).
 Local Notation Wi := (tsplit (cshift ci) t (cshift (call a')) Fi).
 Local Notation Wc := (tsplit (cshift a) T (cshift (call c0)) Fc).
 
-(** The composition's Kan predicate at the Glue line, and [T]'s at the filler's line, where [∀z.α]
-    holds. *)
-Hypotheses (KA : forall s, ckan_at l Ac Ac (Es s) (Es s) (Ds s))
-  (KL : forall s, Semantics.sat (Ds s) (call c0) -> forall s',
+(** [T]'s Kan predicate at the filler's line, where [∀z.α] holds. *)
+Hypotheses (KL : forall s, Semantics.sat (Ds s) (call c0) -> forall s',
      ckan_at l L L (cenv_shift s' (cenv_shift dshift (Es s))) (cenv_shift s' (cenv_shift dshift (Es s))) (dcomp s' (dup (Ds s))))
   (GKL : forall s, Semantics.sat (Ds s) (call c0) -> forall s',
      gkan l L (cenv_shift s' (cenv_shift dshift (Es s))) (dcomp s' (dup (Ds s)))).
@@ -57,8 +55,6 @@ Let GS s : cereg (Es s) := cereg_shift s _ G.
 Let GD s : cereg (cenv_shift dshift (Es s)) := cereg_shift _ _ (GS s).
 Let Hh : ic_hyps l c0 T0 f0 B0 c0 T0 f0 B0 rho rho delta r r r' r' a a T T B B := gu_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Hoff H.
 
-Let KL0 s (Ha : Semantics.sat (Ds s) (call c0)) : ckan_at l L L (cenv_shift dshift (Es s)) (cenv_shift dshift (Es s)) (dup (Ds s)) :=
-  ckan_at_dvar _ _ _ _ _ _ (GD s) (GD s) (KL s Ha dvar).
 
 Let KT s (Ha : Semantics.sat (Ds s) (call c0)) sigma y :
   ckan_at l L L (cenv_shift sigma (Es s)) (cenv_shift sigma (Es s)) (dscons y (dcomp sigma (Ds s))) :=
@@ -153,12 +149,12 @@ Proof.
   pose proof (Wt s x (or_intror Ha)) as Tw.
   pose proof (gcom_prem_conv _ _ _ _ _ _ _ _ _ _ _ _ _ _ (GS s)
     (gcom_prem_glue_on l c0 T0 f0 B0 (Es s) (Ds s) (GS s) Hc _ _ _ _ _ _ _ _ _
-      (gcom_prem_later l Ac rho delta s Delta A' r r' a t b T B G H (KA s))) (Qd s Hc)) as P3.
+      (gcom_prem_later l Ac rho delta s Delta A' r r' a t b T B G H)) (Qd s Hc)) as P3.
   pose proof (ics_fill _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G Hh KT s x Ha) as (Pf & _).
   assert (Pv : cper T0 (Es s) (dscons x (Ds s)) (ceval Fc (Es s) (dscons x (Ds s))) (ceval Fc (Es s) (dscons x (Ds s))))
     by exact (proj1 (cper_glue_on _ _ _ _ _ _ _ _ (GS s) (decide_call_point _ _ x Hc)) Pf).
-  pose proof (gl_fill_at _ _ _ _ _ _ _ _ _ _ _ _ _ x (GS s) P3 (GKL s Ha) (KL s Ha) Pv) as (P & E & D & He).
-  pose proof (gtie_fill_at _ _ _ _ _ _ _ _ _ _ _ _ _ x (GS s) P3 (KL0 s Ha)) as Y.
+  pose proof (gl_fill_at _ _ _ _ _ _ _ _ _ _ _ _ _ x (GS s) P3 (GKL s Ha) Pv) as (P & E & D & He).
+  pose proof (gtie_fill_at _ _ _ _ _ _ _ _ _ _ _ _ _ x (GS s) P3) as Y.
   assert (Sq : seq (dcomp (dscons x dvar) (dup s)) (dscons x s)) by exact (seq_point_dup_comp _ _ _ _ (seq_sym _ _ (dcomp_id_l _))).
   assert (ET : ty_dsubst1 x (ty_dsubst (dup s) T') = ty_dsubst (dscons x s) T').
   { unfold ty_dsubst1; rewrite ty_dsubst_comp; exact (ty_dsubst_ext _ _ _ Sq). }
@@ -199,7 +195,6 @@ Example gcom_prem_widen_bool l c0 f0 B0 rho delta Delta A' r r' a t b T B T' f' 
   decide [] (csubst delta (call c0)) = false ->
   gcom_prem l (TGlue c0 TBool f0 B0) rho delta Delta A' r r' a t b T B ->
   ty_eq [] (dshift_ctx Delta) A' (TGlue (csubst (dup delta) c0) T' f' B') ->
-  (forall s, ckan_at l (TGlue c0 TBool f0 B0) (TGlue c0 TBool f0 B0) (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta)) ->
   (forall s, Semantics.sat (dcomp s delta) (call c0) -> forall s',
      ckan_at l (ty_dsubst (dup dshift) TBool) (ty_dsubst (dup dshift) TBool)
        (cenv_shift s' (cenv_shift dshift (cenv_shift s rho))) (cenv_shift s' (cenv_shift dshift (cenv_shift s rho)))
@@ -210,4 +205,4 @@ Example gcom_prem_widen_bool l c0 f0 B0 rho delta Delta A' r r' a t b T B T' f' 
     (tsplit (cshift (csubst delta a)) t (cshift (call (csubst (dup delta) c0)))
        (fill T' (dsubst delta r) (csubst delta a) t b)) b
     (tsplit (cshift a) T (cshift (call c0)) (fill TBool r a T B)) B.
-Proof. intros G Hoff H QL KA KL GKL; exact (gcom_prem_widen _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Hoff H _ _ _ QL KA KL GKL). Qed.
+Proof. intros G Hoff H QL KL GKL; exact (gcom_prem_widen _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Hoff H _ _ _ QL KL GKL). Qed.

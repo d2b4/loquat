@@ -2,14 +2,13 @@
     code line reads a code: off the direction and the cofibration, the composition
     is related to the composition at the abstraction of the code's decoding, under
     [vcom_el]'s environment (Evaluation.v), which reads a tube as a path and a base
-    as variables. So it holds given the predicate and the model's Kan predicate at
+    as variables, each being tied to one term ([gcom_tie]). So it holds given the predicate at
     the abstraction ([gkan_el_code]), for a code line natural in [unat]'s sense, which
     carries the line's relation to its closure to the abstraction ([el_rel]; the decision
     of 2026-11-06 on that relation). Part (n4e3b) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C4's NbeElPrem.v, whose [ckan_prem_el_abs] gives
-    the premises at the abstraction in the completeness model, and NbeKanEl.v, whose
-    [el_code_cper] relates the two compositions there; C3 (CartesianCircle) has no
+    the premises at the abstraction in the completeness model; C3 (CartesianCircle) has no
     universes.
 
     System: CartesianUniverses. Layer: algorithms.
@@ -19,7 +18,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Semantics.
 From Loquat.CartesianUniverses Require Export GluingKanEl.
-From Loquat.CartesianUniverses Require Import NbeKanEl NbeKanSelf NbeElAbsRen NbeComEl NbeSemComplete.
+From Loquat.CartesianUniverses Require Import NbeKanEl NbeKanSelf NbeElAbsRen NbeComEl NbeSemComplete GluingKanTieValid GluingContrTy Presupposition.
 Import ListNotations.
 
 (** * At the abstraction *)
@@ -136,14 +135,12 @@ Proof.
   apply dsubst_ext; intros j0; reflexivity.
 Qed.
 
-(** The premises at the abstraction, off the direction and the cofibration, where
-    the model's Kan predicate holds there. *)
+(** The premises at the abstraction, off the direction and the cofibration. *)
 Theorem el_prem :
   dsubst delta r <> dsubst delta r' -> ~ Semantics.sat delta a ->
-  ckan_at l X (ty_dsubst (dup d) (TEl u)) Ecl E0 dvar ->
   gcom_prem l X Ecl dvar Delta A' (dsubst d r) (dsubst d r') (csubst d a) t b T' B'.
 Proof.
-  intros Er Sa K.
+  intros Er Sa.
   pose proof el_G0 as G0; pose proof el_GX as GX.
   pose proof (ckan_prem_el_abs _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G0 G0 el_PS Hc) as PA.
   assert (GD : forall sigma, cereg (cenv_shift sigma Ecl)) by (intros sigma; apply cereg_shift, GX).
@@ -179,16 +176,16 @@ Qed.
 (** Off the direction and the cofibration, through the abstraction. *)
 Theorem gcom_el_code :
   dsubst delta r <> dsubst delta r' -> ~ Semantics.sat delta a ->
-  ckan_at l X (ty_dsubst (dup d) (TEl u)) Ecl E0 dvar -> gkan l X Ecl dvar ->
+  gkan l X Ecl dvar ->
   gl_one l (TEl u) rho (dscons (dsubst delta r') delta) Delta (ty_dsubst1 (dsubst delta r') A')
     (com A' (dsubst delta r) (dsubst delta r') (csubst delta a) t b)
     (ceval (com (TEl u) r r' a T B) rho delta).
 Proof.
-  intros Er Sa K IH.
+  intros Er Sa IH.
   pose proof el_G0 as G0; pose proof el_GX as GX.
-  pose proof (IH _ _ _ _ _ _ _ _ _ (el_prem Er Sa K)) as Ig.
+  pose proof (el_prem Er Sa) as P.
+  pose proof (IH _ _ _ _ _ _ _ _ _ P) as Ig.
   rewrite !el_dims, el_cof in Ig.
-  pose proof (el_code_cper _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G (gp_model _ _ _ _ _ _ _ _ _ _ _ _ _ H) dvar A1 delta1 Hc K) as C.
   pose proof (creg_eval (com (TEl u) r r' a T B) _ delta G) as Rc.
   assert (Cl : cteq l X Ecl (dscons (dsubst delta r') dvar) (TEl u) rho (dscons (dsubst delta r') delta)).
   { pose proof (el_line_at dvar (dsubst delta r')) as (R & D).
@@ -198,31 +195,27 @@ Proof.
     - intros [| i]; [reflexivity | exact (dcomp_id_l dvar i)].
     - exact (ceenv_shift_dvar _ G).
     - intros [| i]; [reflexivity | exact (dcomp_id_l delta i)]. }
-  assert (Pc : cper (TEl u) rho (dscons (dsubst delta r') delta)
-      (ceval (com X (dsubst d r) (dsubst d r') (csubst d a) T' B') Ecl dvar)
-      (ceval (com (TEl u) r r' a T B) rho delta)).
-  { refine (cper_move _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) G (ceenv_shift_dvar _ G) _ (comp_eq_refl _) (comp_eq_shift_dvar _ Rc)
-      (creg_eval _ _ _ GX) Rc C).
-    exact (dcomp_id_l _). }
+  pose proof (gp_kan _ _ _ _ _ _ _ _ _ _ _ _ _ H) as (_ & _ & Hb & _).
+  pose proof (gcom_tie _ _ _ _ _ _ _ _ _ _ _ _ _ GX P) as Yl.
+  rewrite !el_dims, el_cof in Yl.
+  pose proof (gtie_cper _ _ _ _ _ _ _ _ G (has_ty_wf_ctx _ _ _ _ Hb) (creg_eval _ _ _ GX) Rc
+    (gty_rel_end _ _ _ _ _ _ G (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H)) Yl (gcom_tie _ _ _ _ _ _ _ _ _ _ _ _ _ G H)) as Pc.
   exact (gl_one_model _ _ _ _ _ _ _ _ _ _ _ _ GX G Cl Pc Ig).
 Qed.
 
 End ElCode.
 
-(** A decoding whose code line reads a code is Kan, given the predicate and the
-    model's Kan predicate at the abstraction of its decoding, under any base and tube. *)
+(** A decoding whose code line reads a code is Kan, given the predicate at the abstraction of its
+    decoding, under any base and tube. *)
 Theorem gkan_el_code l j u rho delta A1 delta1 : cereg rho ->
   ccode (ceval u (cenv_shift dshift (cenv_shift dvar rho)) (dup (dcomp dvar delta))) dvar A1 delta1 ->
   unat (teq j) (ceval u (cenv_shift dshift (cenv_shift dvar rho)) (dup (dcomp dvar delta))) ->
-  (forall T B, ckan_at l (ty_abs [] 2 (ty_dsubst delta1 A1)) (ty_dsubst (dup (dcomp dvar delta)) (TEl u))
-       (el_env u T B (cenv_shift dvar rho) (dcomp dvar delta) A1 delta1) (cenv_shift dvar rho) dvar /\
-     gkan l (ty_abs [] 2 (ty_dsubst delta1 A1))
+  (forall T B, gkan l (ty_abs [] 2 (ty_dsubst delta1 A1))
        (el_env u T B (cenv_shift dvar rho) (dcomp dvar delta) A1 delta1) dvar) ->
   gkan l (TEl u) rho delta.
 Proof.
   intros G Hc Hn IH; apply gkan_of_off; [exact G |]; intros Delta A' r r' a t b T B H Er Sa.
-  destruct (IH T B) as (K & I).
-  exact (gcom_el_code _ j _ _ _ _ _ _ _ _ _ _ _ _ _ _ G H Hc Hn Er Sa K I).
+  exact (gcom_el_code _ j _ _ _ _ _ _ _ _ _ _ _ _ _ _ G H Hc Hn Er Sa (IH T B)).
 Qed.
 
 (** * Examples *)

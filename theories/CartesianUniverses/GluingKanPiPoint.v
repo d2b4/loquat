@@ -53,9 +53,8 @@ Local Notation Fv := (fill AS r' cbot abort (var 0)).
 Local Notation Fl := (fill (ty_ren xi L1) y cbot abort b0).
 Local Notation BF := (ty_subst (scons Fv (fun n => var (S n))) B1).
 
-(** The Kan predicates of the domain and of the filler's line. *)
-Hypotheses (KAs : forall s, ckan_at l AS AS (cenv_shift s Ee) (cenv_shift s Ee) (dcomp s D0))
-  (KF : forall s, ckan_at l FL FL (cenv_shift s E0) (cenv_shift s E0) (dcomp s (dup D0)))
+(** The Kan predicates of the filler's line. *)
+Hypotheses (KF : forall s, ckan_at l FL FL (cenv_shift s E0) (cenv_shift s E0) (dcomp s (dup D0)))
   (GF : forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0))).
 
 Let Re := pl_Re A1 rho delta r' xi e He.
@@ -68,10 +67,9 @@ Let Sq s x := line_seq delta s x.
 Let LR s x := pl_line_ren l A1 B1 rho delta Delta A' r r' a t b T B G H xi e He s x.
 Let Ge := pl_Ge A1 rho delta r' G xi e He.
 Let CP := pl_coe_prem l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb.
-Let KA := pl_KA l A1 rho delta r' G xi e He KAs.
 Let GE0 := pl_GE0 A1 rho delta r' G xi e He.
-Let FG := pl_fill_gl l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb KAs KF GF.
-Let FT := pl_fill_tie l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb KAs KF.
+Let FG := pl_fill_gl l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb GF.
+Let FT := pl_fill_tie l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb.
 
 (** * The filler at a point of the line *)
 
@@ -112,7 +110,7 @@ Lemma pl_fl_cl s x : cteq l FL (cenv_shift (dscons x s) E0) (dcomp (dscons x s) 
   A1 (Cl s x) (dcomp (dscons x s) Dg).
 Proof.
   assert (Gs : cereg (cenv_shift (dscons x s) E0)) by (apply cereg_shift, GE0).
-  pose proof (fill_cteq l AS Ee D0 Delta' (ty_ren xi L1) r' r cbot abort b0 abort (var 0) Ge (CP KA) (dscons x s) x) as C.
+  pose proof (fill_cteq l AS Ee D0 Delta' (ty_ren xi L1) r' r cbot abort b0 abort (var 0) Ge CP (dscons x s) x) as C.
   assert (GL : cereg (cenv_shift (dcomp (dscons x s) dshift) Ee)) by (apply cereg_shift, Ge).
   refine (cteq_trans _ _ _ _ _ _ _ _ _ _ Gs (GE s) (pl_GC s x) _ (pl_line_cl s x)).
   refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gs GL Gs (GE s) (ceenv_refl _) _ (ceenv_shift_seq _ _ _ Ge _) _

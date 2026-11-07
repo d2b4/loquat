@@ -128,7 +128,7 @@ Proof.
     by exact (conj (Hy _) (conj (Hy _) Pr)).
   (* the parts *)
   destruct K as [KA KL GKL KB GK KF HP KW KG].
-  pose proof (gl_com_glue_at l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H T' f' B' QL KA KL GKL
+  pose proof (gl_com_glue_at l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H T' f' B' QL KL GKL
     PB EB PT ET PF EF DB DT DF Pa2 KB GK (KF _ _ _ _ _) (HP _) (KW _) (KG _)) as (O & _).
   (* the composition, as [com_glue] *)
   pose proof (gp_kan _ _ _ _ _ _ _ _ _ _ _ _ _ H) as HK.
@@ -140,7 +140,7 @@ Proof.
   pose proof (gl_one_conv _ _ _ _ _ _ _ _ _ _ G O (TE_refl _ _ _ (proj1 (ty_eq_wf_ty _ _ _ _ QS))) (E_sym _ _ _ _ _ Ec)) as O1.
   (* its value, along the model *)
   pose proof (gu_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Hoff H) as Hh.
-  pose proof (ic_kan_com_glue l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H T' f' B' QL KA KL GKL
+  pose proof (ic_kan_com_glue l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H T' f' B' QL KL GKL
     PB EB PT ET PF EF DB DT DF Pa2 KB GK (KF _ _ _ _ _) (KW _)) as Kic.
   pose proof (gk_left_l l c0 c0 a a T0 T0 B0 B0 f0 f0 T T B B r r r' r' rho rho delta G G Hh KT KTs Kic
     (fun s _ => ic_kan_later _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G Kic)) as P.

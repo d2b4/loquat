@@ -116,10 +116,9 @@ Proof.
   exact (gtie_ccof _ _ _ _ _ Rd Cd (gtie_fst _ _ _ _ _ _ Q Rc Tu)).
 Qed.
 
-Theorem gsig_fst_prem : ckan_at l A1 A1 rho rho delta ->
+Theorem gsig_fst_prem :
   gcom_prem l A1 rho delta Delta L1 r r' a (fst t) (fst b) (fst T) (fst B).
 Proof.
-  intros K.
   destruct (gp_model _ _ _ _ _ _ _ _ _ _ _ _ _ H) as (_ & _ & _ & _ & Mb & Mt & Mtb).
   assert (Mo : ckan_prem l A1 A1 rho rho delta r r r' r' a a (fst T) (fst T) (fst B) (fst B)).
   { refine (conj eq_refl (conj eq_refl (conj (fun _ => iff_refl _) (conj _ (conj _ (conj _ _)))))).
@@ -161,6 +160,5 @@ Example gsig_fst_prem_bool l rho delta Delta A' r r' a t b T B L1 L2 PA EA PB :
   (forall xi s, glu l TBool (cenv_ren xi (cenv_shift s (cenv_shift dshift rho))) (dcomp s (dscons (dvar 0) (dcomp dshift delta))) (PA xi s) (EA xi s)) ->
   ty_eq [] (dshift_ctx Delta) A' (TSigma L1 L2) ->
   gfam TBool (cenv_shift dshift rho) (dscons (dvar 0) (dcomp dshift delta)) PA EA PB (dshift_ctx Delta) L1 L2 ->
-  ckan_at l TBool TBool rho rho delta ->
   gcom_prem l TBool rho delta Delta L1 r r' a (fst t) (fst b) (fst T) (fst B).
 Proof. intros G H DA QL Hf; exact (gsig_fst_prem _ _ _ _ _ _ _ _ _ _ _ _ _ _ G H _ _ _ _ _ DA QL Hf). Qed.

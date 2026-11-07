@@ -45,9 +45,8 @@ Local Notation BF := (ty_subst1 F B1).
 Local Notation Tq := (ty_subst1 Fl L2).
 Local Notation Fx s x := (ceval F (Es s) (Dp s x)).
 
-(** The Kan predicates of the first components' line and of the filler's. *)
-Hypotheses (K1 : ckan_at l A1 A1 rho rho delta)
-  (KF : forall s, ckan_at l FL FL (cenv_shift s Eg) (cenv_shift s Eg) (dcomp s (dup delta)))
+(** The Kan predicates of the filler's line. *)
+Hypotheses (KF : forall s, ckan_at l FL FL (cenv_shift s Eg) (cenv_shift s Eg) (dcomp s (dup delta)))
   (GF : forall s, gkan l FL (cenv_shift s Eg) (dcomp s (dup delta))).
 
 Let self := gp_self l (TSigma A1 B1) rho delta Delta A' r r' a t b T B H.
@@ -58,7 +57,7 @@ Let Mb := proj1 (proj2 (proj2 (proj2 (proj2 Mo)))).
 Let Mt := proj1 (proj2 (proj2 (proj2 (proj2 (proj2 Mo))))).
 Let Mtb := proj2 (proj2 (proj2 (proj2 (proj2 (proj2 Mo))))).
 Let Ea s := iff_refl (Semantics.sat (dcomp s delta) a).
-Let P1 := gsig_fst_prem l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf K1.
+Let P1 := gsig_fst_prem l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf.
 Let Env s x := gs_env rho G s x.
 Let Sq s x := gs_seq delta s x.
 Let Wf s := gs_wf _ _ _ _ _ _ _ _ _ _ _ _ _ _ H s.
@@ -103,11 +102,6 @@ Qed.
 
 (** * The filler at a point of the line *)
 
-Lemma ss_K0 : ckan_at l FL FL Eg Eg (dup delta).
-Proof.
-  exact (ckan_at_dvar _ _ _ _ _ _ GE0 GE0 (KF dvar)).
-Qed.
-
 Lemma ss_fill_eq s x : comp_eq (comp_shift (dscons x s) (ceval F Eg (dup delta))) (Fx s x).
 Proof.
   refine (comp_eq_trans _ _ _ (comp_eq_shift_eval _ _ _ _ GE0) (comp_eq_eval _ _ _ _ _ _ (dcomp_dup_r_seq _ _))).
@@ -141,7 +135,7 @@ Proof. exact (cper_eenv _ _ _ _ _ _ _ (GS s) (GC s x) (ceenv_sym _ _ (Env s x)) 
 Theorem ss_fill_gl_at s x : gl l A1 (Cl s x) (Dk s x) (dctx s Delta) (ty_dsubst (dscons x s) L1)
   (tm_dsubst (dscons x s) Fl) (Fx s x).
 Proof.
-  pose proof (gfill_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G P1 GF KF) as FG.
+  pose proof (gfill_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G P1 GF) as FG.
   pose proof (gl_dsubst l (dscons x s) _ _ _ _ _ _ _ GE0 (creg_eval _ _ _ GE0) FG) as Gm.
   rewrite dctx_dscons_dshift in Gm.
   assert (Gs : cereg (cenv_shift (dscons x s) Eg)) by apply cereg_shift, GE0.
@@ -153,7 +147,7 @@ Qed.
 
 (** The filler's tie, on the generic line. *)
 Lemma ss_fill_tie : gtie (dshift_ctx Delta) L1 Fl (ceval F Eg (dup delta)).
-Proof. exact (gfill_tie _ _ _ _ _ _ _ _ _ _ _ _ _ G P1 ss_K0). Qed.
+Proof. exact (gfill_tie _ _ _ _ _ _ _ _ _ _ _ _ _ G P1). Qed.
 
 Theorem ss_fill_tie_at s x : gtie (dctx s Delta) (ty_dsubst (dscons x s) L1) (tm_dsubst (dscons x s) Fl) (Fx s x).
 Proof.

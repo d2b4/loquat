@@ -47,9 +47,8 @@ Local Notation BF := (ty_subst1 F B1).
 Local Notation Tq := (ty_subst1 Fl L2).
 Local Notation Fx s x := (ceval F (Es s) (Dp s x)).
 
-(** The Kan predicates of the first components' line and of the filler's. *)
-Hypotheses (K1 : ckan_at l A1 A1 rho rho delta)
-  (KF : forall s, ckan_at l FL FL (cenv_shift s Eg) (cenv_shift s Eg) (dcomp s (dup delta)))
+(** The Kan predicates of the filler's line. *)
+Hypotheses (KF : forall s, ckan_at l FL FL (cenv_shift s Eg) (cenv_shift s Eg) (dcomp s (dup delta)))
   (GF : forall s, gkan l FL (cenv_shift s Eg) (dcomp s (dup delta))).
 
 Let GS s : cereg (Es s) := cereg_shift s _ G.
@@ -58,8 +57,8 @@ Let MB := proj1 (proj2 (proj2 (proj2 (proj2 Mo2)))).
 Let MT := proj1 (proj2 (proj2 (proj2 (proj2 (proj2 Mo2))))).
 Let Fk s y := ss_fk l A1 B1 rho delta Delta A' r r' a t b T B G H KF s y.
 Let Fc s x W := ss_fam_cteq l A1 B1 rho delta Delta A' r r' a t b T B G H KF s x W.
-Let Fm := ss_fam l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf K1 KF GF.
-Let Gt := ss_gty l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf K1 KF GF.
+Let Fm := ss_fam l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf KF GF.
+Let Gt := ss_gty l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf KF GF.
 
 (** * A second projection at the family *)
 
@@ -108,7 +107,7 @@ Proof.
   destruct (Hr tau z Theta Hz HT) as (k & C); cbn [ty_dsubst ty_ren] in C.
   pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
   assert (Gr : cereg (cenv_ren z (cenv_shift tau Eg))) by (apply cereg_ren, cereg_shift, cereg_shift, G).
-  pose proof (ss_fill_tie l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf K1 KF tau z Theta Hz HT) as Hy.
+  pose proof (ss_fill_tie l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf tau z Theta Hz HT) as Hy.
   apply (cper_r_eq _ _ _ _ _ _ GT (creg_eval _ _ _ Gr) (comp_eq_eval_kripke _ _ _ _ _ (cereg_shift _ _ G))) in Hy.
   pose proof (proj2 (cteq_sigma_parts _ _ _ _ _ _ _ _ _ GT Gr C) _ _ Hy) as C2.
   exists k; rewrite ty_dsubst_subst1, ty_ren_subst1.
@@ -163,10 +162,9 @@ Proof.
   exact (kan_ok_sigma_snd _ _ _ _ _ _ _ _ _ (has_ty_wf_ctx _ _ _ _ Hb0) K).
 Qed.
 
-Theorem gsig_snd_prem : ckan_at l BF BF rho rho delta ->
+Theorem gsig_snd_prem :
   gcom_prem l BF rho delta Delta Tq r r' a (snd t) (snd b) (snd T) (snd B).
 Proof.
-  intros K.
   refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ ss_rel Fm ss_kan _ _ (proj1 ss_base) (proj2 ss_base) Mo2).
   - intros s x Ha.
     exact (gl_one_of_gl _ _ _ _ _ _ _ _ (GS s) (creg_eval _ _ _ (GS s)) (proj1 (ss_tube s x Ha))).
@@ -194,6 +192,5 @@ Proof.
   intros G H DA DB QL Hf.
   assert (Gs : forall s, cereg (cenv_shift s (cenv_shift dshift rho))) by (intros; apply cereg_shift, cereg_shift, G).
   refine (gsig_snd_prem l TBool TBool rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf
-    (ckan_at_bool _ _ _ _ G G) (fun s => ckan_at_bool _ _ _ _ (Gs s) (Gs s)) (fun s => gkan_bool _ _ _ (Gs s))
-    (ckan_at_bool _ _ _ _ G G)).
+    (fun s => ckan_at_bool _ _ _ _ (Gs s) (Gs s)) (fun s => gkan_bool _ _ _ (Gs s))).
 Qed.

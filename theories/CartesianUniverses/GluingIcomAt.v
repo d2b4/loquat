@@ -81,7 +81,7 @@ Let GS s : cereg (Es s) := cereg_shift s _ G.
 Let Hh : ic_hyps l c0 T0 f0 B0 c0 T0 f0 B0 rho rho delta r r r' r' a a T T B B := gu_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Hoff H.
 Let Parts := icom_glue_parts _ _ _ _ _ _ _ _ _ _ _ (kan_ok_conv _ _ _ _ _ _ _ _ (gp_kan _ _ _ _ _ _ _ _ _ _ _ _ _ H) QL).
 Let Wl := icw_later _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G Hh KB.
-Let Prem := gglue_unglue_prem l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H a' T' f' B' PB EB PT ET PF EF DB DT DF QL Pa (ckan_at_dvar _ _ _ _ _ _ G G (KB dvar)).
+Let Prem := gglue_unglue_prem l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H a' T' f' B' PB EB PT ET PF EF DB DT DF QL Pa.
 
 Let Ea : csubst1 r2 a' = a1.
 Proof.
@@ -91,7 +91,7 @@ Proof.
 Qed.
 
 Let Point s (Hon : decide [] (csubst (Ds s) ac) = true) :=
-  gequiv_point_target l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H a' T' f' B' PB EB PT ET PF EF DB DT DF QL Pa KB GK s Hon.
+  gequiv_point_target l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H a' T' f' B' PB EB PT ET PF EF DB DT DF QL Pa GK s Hon.
 
 (** The stages of the target. *)
 Let SZ s : seq (dscons (dsubst (Ds s) r') (Ds s)) (dcomp s Z).
@@ -189,7 +189,7 @@ Let Yh s (Hs : Semantics.sat (Ds s) ac) :
 (** The composition of the [unglue]s. *)
 Let Gb : gl l Bc rho delta Delta Bi vi (ceval Vc rho delta) :=
   gl_point_ty1 _ _ _ _ _ _ _ _ _ _ G CBZ (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ G Prem)
-    (gcom_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G GK KB Prem).
+    (gcom_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G GK Prem).
 Let Yb : gtie Delta Bi vi (ceval Vc rho delta) := gcom_tie _ _ _ _ _ _ _ _ _ _ _ _ _ G Prem.
 Let Pb : cper Bc rho delta (ceval Vc rho delta) (ceval Vc rho delta) :=
   proj2 (cper_ty1 _ _ _ _ _ _ G) (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ G Prem).

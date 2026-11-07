@@ -84,10 +84,7 @@ Proof.
   rewrite Nat.max_id, ty_El_point_ren in Hb1.
   rewrite ty_El_point_ren in Hy.
   pose proof (gtie_ccof _ _ _ _ _ (creg_eval _ _ _ Gc) Pvar Hy) as Hy1.
-  assert (KM : ckan_at j (TEl (tm_ren S U)) (TEl (tm_ren S U)) (ccons x (cenv_ren xi (cenv_shift dvar E)))
-      (ccons x (cenv_ren xi (cenv_shift dvar E))) (dcomp dvar D)).
-  { exact (cuniv_all_el j _ _ _ G G (ceq (dvar 0) (dvar 0)) U U (fun s0 z _ => Pu s0 z) xi dvar x x Rx Rx ltac:(cbn; reflexivity)). }
-  pose proof (gcoe_line _ _ _ _ _ _ _ q p b (var 0) Gc Hw GK KM) as Gv.
+  pose proof (gcoe_line _ _ _ _ _ _ _ q p b (var 0) Gc Hw GK) as Gv.
   rewrite !Eq0 in Gv.
   specialize (Gv Hb1 Hy1 Pb).
   (* The target's closure. *)

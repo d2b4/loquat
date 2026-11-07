@@ -156,17 +156,17 @@ Qed.
 
 (** A coercion along the line of decodings, given its base at the source. *)
 Theorem gcoe_line l j U E D Delta u q p b B : cereg E -> gcode_line l j U E D Delta u ->
-  (forall X rho delta, cereg rho -> gkan j X rho delta) -> ckan_at j (TEl U) (TEl U) E E D ->
+  (forall X rho delta, cereg rho -> gkan j X rho delta) ->
   gl j (TEl U) E (dscons (dsubst D q) D) Delta (TEl (tm_dsubst1 (dsubst D q) u)) b (ceval B E D) ->
   gtie Delta (TEl (tm_dsubst1 (dsubst D q) u)) b (ceval B E D) ->
   cper (TEl U) E (dscons (dsubst D q) D) (ceval B E D) (ceval B E D) ->
   gl_one j (TEl U) E (dscons (dsubst D p) D) Delta (TEl (tm_dsubst1 (dsubst D p) u))
     (coe (TEl u) (dsubst D q) (dsubst D p) b) (ceval (coe (TEl U) q p B) E D).
 Proof.
-  intros G H GK KM Hb Hy Pb.
+  intros G H GK Hb Hy Pb.
   exact (GK _ _ _ G _ _ _ _ _ _ _ _ _ (gcom_prem_coe j (TEl U) E D Delta (TEl u) q p b B (gcl_rel _ _ _ _ _ _ _ G H)
     (gcl_el _ _ _ _ _ _ _ G H) (gcl_cteq _ _ _ _ _ _ _ G H) (gcl_wf_line _ _ _ _ _ _ _ H)
-    (gl_typed _ _ _ _ _ _ _ _ Hb) Hb Hy Pb KM)).
+    (gl_typed _ _ _ _ _ _ _ _ Hb) Hb Hy Pb)).
 Qed.
 Section Point.
 Variables (l j : nat) (U : tm) (E : cenv) (D : stage) (Delta : list ty) (u : tm).

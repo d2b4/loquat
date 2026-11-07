@@ -63,10 +63,9 @@ Lemma gcom_prem_coe l A rho delta Delta A' r r' u U :
   gl l A rho (dscons (dsubst delta r) delta) Delta (ty_dsubst1 (dsubst delta r) A') u (ceval U rho delta) ->
   gtie Delta (ty_dsubst1 (dsubst delta r) A') u (ceval U rho delta) ->
   cper A rho (dscons (dsubst delta r) delta) (ceval U rho delta) (ceval U rho delta) ->
-  ckan_at l A A rho rho delta ->
   gcom_prem l A rho delta Delta A' r r' cbot abort u abort U.
 Proof.
-  intros Hr HL HT Hw Hu Hb Hbt Pb K.
+  intros Hr HL HT Hw Hu Hb Hbt Pb.
   refine (gcom_prem_of l A rho delta Delta A' r r' cbot abort u abort U Hr HL (kan_ok_coe [] Delta A' _ _ u Hw Hu) _ _ Hb Hbt _).
   1, 2: intros sigma x F; exfalso; exact (Semantics.sat_cbot_any _ F).
   split; [reflexivity | split; [reflexivity | split; [reflexivity | split; [exact HT | split; [exact Pb | split]]]]];
@@ -175,11 +174,10 @@ Lemma fill_sat sigma : Semantics.sat (dcomp sigma D0) (cshift a) -> Semantics.sa
 Proof. exact (proj1 (InstanceLaws.sat_line_stage sigma dshift (dvar 0) delta a)). Qed.
 
 (** The composition's premises at the filler's line. *)
-Theorem gcom_prem_fill : ckan_at l A0 A0 E0 E0 D0 ->
+Theorem gcom_prem_fill :
   gcom_prem l A0 E0 D0 (dshift_ctx Delta) (ty_dsubst Z A') (dshift_dim r) (dvar 0) (cshift a)
     (tm_dsubst Z t) (tm_dshift b) (tm_dsubst Z T) (tm_dshift B).
 Proof.
-  intros K.
   pose proof fill_model as PM.
   pose proof PM as (_ & _ & _ & _ & Pb & Pt & _).
   assert (GE : cereg E0) by (apply cereg_shift, G).
@@ -234,6 +232,5 @@ Example gcom_prem_coe_bool l rho delta Delta A' r r' u U :
   gl l TBool rho (dscons (dsubst delta r) delta) Delta (ty_dsubst1 (dsubst delta r) A') u (ceval U rho delta) ->
   gtie Delta (ty_dsubst1 (dsubst delta r) A') u (ceval U rho delta) ->
   cper TBool rho (dscons (dsubst delta r) delta) (ceval U rho delta) (ceval U rho delta) ->
-  ckan_at l TBool TBool rho rho delta ->
   gcom_prem l TBool rho delta Delta A' r r' cbot abort u abort U.
 Proof. exact (gcom_prem_coe l TBool rho delta Delta A' r r' u U). Qed.

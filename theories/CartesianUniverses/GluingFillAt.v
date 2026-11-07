@@ -43,8 +43,7 @@ Qed.
 Section FillAt.
 Variables (l : nat) (A : ty) (rho : cenv) (delta : stage) (Delta : list ty) (A' : ty)
   (r r' : dim) (a : cof) (t b T B : tm) (x : dim).
-Hypotheses (G : cereg rho) (H : gcom_prem l A rho delta Delta A' r r' a t b T B)
-  (K0 : ckan_at l (ty_dsubst (dup dshift) A) (ty_dsubst (dup dshift) A) (cenv_shift dshift rho) (cenv_shift dshift rho) (dup delta)).
+Hypotheses (G : cereg rho) (H : gcom_prem l A rho delta Delta A' r r' a t b T B).
 
 Local Notation E0 := (cenv_shift dshift rho).
 Local Notation D0 := (dup delta).
@@ -69,12 +68,11 @@ Qed.
 
 (** The filler at a point, glued to its value there, given that value related to itself. *)
 Theorem gl_fill_at : (forall s, gkan l (ty_dsubst (dup dshift) A) (cenv_shift s E0) (dcomp s D0)) ->
-  (forall s, ckan_at l (ty_dsubst (dup dshift) A) (ty_dsubst (dup dshift) A) (cenv_shift s E0) (cenv_shift s E0) (dcomp s D0)) ->
   cper A rho (dscons x delta) (ceval F rho (dscons x delta)) (ceval F rho (dscons x delta)) ->
   gl_one l A rho (dscons x delta) Delta (ty_dsubst1 x A') (tm_dsubst1 x Fi) (ceval F rho (dscons x delta)).
 Proof.
-  intros K KM P.
-  pose proof (gl_dsubst l th _ _ _ _ _ _ _ GE RF (gfill_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G H K KM)) as G1.
+  intros K P.
+  pose proof (gl_dsubst l th _ _ _ _ _ _ _ GE RF (gfill_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G H K)) as G1.
   pose proof (gl_one_of_gl _ _ _ _ _ _ _ _ Gt (creg_shift _ _ RF) G1) as O.
   rewrite dctx_dscons_dshift, dctx_id in O.
   pose proof (fill_cteq _ _ _ _ _ _ _ _ _ _ _ _ _ G H th x) as C.
@@ -86,7 +84,7 @@ Qed.
 
 Theorem gtie_fill_at : gtie Delta (ty_dsubst1 x A') (tm_dsubst1 x Fi) (ceval F rho (dscons x delta)).
 Proof.
-  pose proof (gtie_dsubst th _ _ _ _ RF (gfill_tie _ _ _ _ _ _ _ _ _ _ _ _ _ G H K0)) as Y.
+  pose proof (gtie_dsubst th _ _ _ _ RF (gfill_tie _ _ _ _ _ _ _ _ _ _ _ _ _ G H)) as Y.
   rewrite dctx_dscons_dshift, dctx_id in Y.
   exact (gtie_ext _ _ _ _ _ (creg_eval _ _ _ G) Ec Y).
 Qed.

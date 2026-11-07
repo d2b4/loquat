@@ -189,11 +189,10 @@ Qed.
 
 (** * The premises *)
 
-Theorem gpath_inner_prem : ckan_at l X X Eg Eg Dg ->
+Theorem gpath_inner_prem :
   gcom_prem l X Eg Dg (dshift_ctx Delta) Lx (dshift_dim r) (dshift_dim r') (com_path_cof a) tube_i (com_path_base b)
     tube_c (com_path_base B).
 Proof.
-  intros K.
   destruct (gp_model _ _ _ _ _ _ _ _ _ _ _ _ _ H) as (Er & Er' & Ea & HL & Mb & Mt & Mtb).
   refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _
     (gx_rel l A1 a0 a1 rho delta Delta A' r r' a t b T B G H L c0 c1 QL)
@@ -219,6 +218,5 @@ Example gpath_inner_prem_bool l a0 a1 rho delta Delta A' r r' a t b T B L c0 c1 
     (com_path_tube a0 a1 a T) (com_path_base B).
 Proof.
   intros G H DA QL Hp.
-  exact (gpath_inner_prem l TBool a0 a1 rho delta Delta A' r r' a t b T B G H L c0 c1 PA EA DA QL Hp
-    (ckan_at_bool _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G))).
+  exact (gpath_inner_prem l TBool a0 a1 rho delta Delta A' r r' a t b T B G H L c0 c1 PA EA DA QL Hp).
 Qed.

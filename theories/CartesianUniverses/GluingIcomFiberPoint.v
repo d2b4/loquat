@@ -18,7 +18,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Export GluingIcomTubeAt GluingEquivPoint.
-From Loquat.CartesianUniverses Require Import GluingKanTieValid GluingGlueStage GluingPathParts GluingTieUnglue NbeKanGlueClauses NbeKanExt NbeSemComplete.
+From Loquat.CartesianUniverses Require Import GluingKanTieValid GluingGlueStage GluingPathParts GluingTieUnglue NbeKanGlueClauses NbeSemComplete.
 Import ListNotations.
 
 (** * A closure at a point, read at its instance *)
@@ -83,9 +83,7 @@ Hypotheses (DB : forall s, glu l B0 (cenv_shift s Eg) (dcomp s Dg) (PB s) (EB s)
      glu l (equiv T0 B0) (cenv_shift s Eg) (dcomp s Dg) (PF s) (EF s))
   (QL : ty_eq [] Gg A' (TGlue a' T' f' B'))
   (Pa : gglue_parts c0 T0 f0 B0 Eg Dg PB PT EF Gg a' T' f' B').
-Hypotheses (KB : forall s, ckan_at l B0 B0 (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta))
-  (GK : forall s, gkan l B0 (cenv_shift s rho) (dcomp s delta)).
-Let KB0 : ckan_at l B0 B0 rho rho delta := ckan_at_dvar _ _ _ _ _ _ G G (KB dvar).
+Hypothesis (GK : forall s, gkan l B0 (cenv_shift s rho) (dcomp s delta)).
 Variable (s : stage).
 Hypothesis (Hon : decide [] (csubst (dcomp s delta) (csubst1 r' c0)) = true).
 
@@ -119,7 +117,7 @@ Qed.
 Let CB : cteq l B0 E Z B0 E Z.
 Proof. pose proof Hh as (_ & M & _); exact (M s _). Qed.
 
-Let Prem := gglue_unglue_prem l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H a' T' f' B' PB EB PT ET PF EF DB DT DF QL Pa KB0.
+Let Prem := gglue_unglue_prem l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H a' T' f' B' PB EB PT ET PF EF DB DT DF QL Pa.
 
 Let SZ : seq (dcomp s (dscons r2 delta)) Z.
 Proof. intros [| i]; [symmetry; exact Eq0 | reflexivity]. Qed.
@@ -198,7 +196,7 @@ Proof.
     + exact (gtie_along _ _ _ _ _ _ _ _ GE Rf PF1 Yf).
   - apply (gl_point_ty1 _ _ _ _ _ _ _ _ _ _ GE CB PV).
     exact (gl_ext _ _ _ _ _ _ _ _ _ _ _ GE GE (ceenv_refl _) SZ (creg_eval _ _ _ GE) (comp_eq_shift_eval _ _ _ _ G)
-      (gl_dsubst _ s _ _ _ _ _ _ _ G (creg_eval _ _ _ G) (gcom_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G GK KB Prem))).
+      (gl_dsubst _ s _ _ _ _ _ _ _ G (creg_eval _ _ _ G) (gcom_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G GK Prem))).
   - exact (gtie_eval_stage _ _ _ _ _ _ s G (gcom_tie _ _ _ _ _ _ _ _ _ _ _ _ _ G Prem)).
   - exact (proj2 (cper_ty1 _ _ _ _ _ _ GE) PV).
 Qed.

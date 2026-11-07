@@ -142,7 +142,7 @@ Definition gsig_parts_kan (l : nat) (A1 B1 : ty) (rho : cenv) (delta : stage) : 
   (forall s, gkan l FL (cenv_shift s Eg) (dcomp s (dup delta))) /\
   forall u, (forall s x, let E := cenv_shift s rho in let D := dscons x (dcomp s delta) in
       cper A1 E D (ceval u E D) (ceval u E D)) ->
-    ckan_at l (ty_subst1 u B1) (ty_subst1 u B1) rho rho delta /\ gkan l (ty_subst1 u B1) rho delta.
+    gkan l (ty_subst1 u B1) rho delta.
 
 Theorem gkan_sigma l A1 B1 rho delta : cereg rho -> gsig_parts_kan l A1 B1 rho delta -> gkan l (TSigma A1 B1) rho delta.
 Proof.
@@ -164,9 +164,9 @@ Proof.
   pose proof (gk_cof_snd A1 B1 rho delta r r' a T B Gr) as Cs.
   pose proof (gk_creg A1 B1 rho delta r r' a T B Gr) as Rc.
   (* The compositions of the components. *)
-  pose proof (GK1 _ _ _ _ _ _ _ _ _ (gsig_fst_prem l A1 B1 rho delta Delta A' r r' a t b T B Gr H L1 L2 PA EA PB DA QL Hf K1)) as G1.
-  destruct (KB (fill A1 r a (fst T) (fst B)) (fun s x => proj1 (ss_fk l A1 B1 rho delta Delta A' r r' a t b T B Gr H KF s x))) as (Kb & Gb).
-  pose proof (Gb _ _ _ _ _ _ _ _ _ (gsig_snd_prem l A1 B1 rho delta Delta A' r r' a t b T B Gr H L1 L2 PA EA PB EB DA DB QL Hf K1 KF GF Kb)) as G2.
+  pose proof (GK1 _ _ _ _ _ _ _ _ _ (gsig_fst_prem l A1 B1 rho delta Delta A' r r' a t b T B Gr H L1 L2 PA EA PB DA QL Hf)) as G1.
+  pose proof (KB (fill A1 r a (fst T) (fst B)) (fun s x => proj1 (ss_fk l A1 B1 rho delta Delta A' r r' a t b T B Gr H KF s x))) as Gb.
+  pose proof (Gb _ _ _ _ _ _ _ _ _ (gsig_snd_prem l A1 B1 rho delta Delta A' r r' a t b T B Gr H L1 L2 PA EA PB EB DA DB QL Hf KF GF)) as G2.
   split; [exact (conj Rc (conj Hu Ty)) |].
   exists T1, T2; split; [exact Q | split; [exact Hf' |]].
   split; [intros xi; exact (proj1 (cper_sigma_ren _ _ _ _ _ xi Gr Pc)) |].

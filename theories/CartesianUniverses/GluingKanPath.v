@@ -21,9 +21,6 @@ Import ListNotations.
 
 (** The predicates at the line with its two dimensions exchanged, at every stage. *)
 Definition gpath_parts_kan (l : nat) (A1 : ty) (rho : cenv) (delta : stage) : Prop :=
-  ckan_at l (ty_dsubst dswap A1) (ty_dsubst dswap A1) (cenv_shift dshift rho) (cenv_shift dshift rho) (dup delta) /\
-  (forall s, ckan_at l (ty_dsubst dswap A1) (ty_dsubst dswap A1) (cenv_shift s (cenv_shift dshift rho))
-     (cenv_shift s (cenv_shift dshift rho)) (dcomp s (dup delta))) /\
   (forall s, gkan l (ty_dsubst dswap A1) (cenv_shift s (cenv_shift dshift rho)) (dcomp s (dup delta))).
 
 (** * The composition, applied *)
@@ -78,7 +75,7 @@ End Case.
 
 Theorem gkan_path l A1 a0 a1 rho delta : cereg rho -> gpath_parts_kan l A1 rho delta -> gkan l (TPath A1 a0 a1) rho delta.
 Proof.
-  intros Gr (K0 & KX & GX) Delta A' r r' a t b T B H.
+  intros Gr GX Delta A' r r' a t b T B H.
   destruct (gpath_line_parts l A1 a0 a1 rho delta Delta A' r r' a t b T B H) as (L & c0 & c1 & PA & EA & DA & QL & Hl).
   destruct (gty_one_end _ _ _ _ _ _ (dsubst delta r') Gr (gp_line _ _ _ _ _ _ _ _ _ _ _ _ _ H dvar _)) as (P & E & D & Hp).
   destruct (glu_path_inv _ _ _ _ _ _ _ _ _ D) as (PA' & EA' & DA' & SP & SE).
@@ -95,8 +92,8 @@ Proof.
   set (q' := dsubst delta r') in *.
   set (s := dscons y dvar).
   (* The inner composition, at the dimension. *)
-  pose proof (gcom_gl _ _ _ _ _ _ _ _ _ _ _ _ _ GE GX KX
-    (gpath_inner_prem l A1 a0 a1 rho delta Delta A' r r' a t b T B Gr H L c0 c1 PA EA DA QL Hl K0)) as Gl.
+  pose proof (gcom_gl _ _ _ _ _ _ _ _ _ _ _ _ _ GE GX
+    (gpath_inner_prem l A1 a0 a1 rho delta Delta A' r r' a t b T B Gr H L c0 c1 PA EA DA QL Hl)) as Gl.
   rewrite (gx_dim delta r), (gx_dim delta r'), (gx_cof delta a) in Gl.
   destruct (Gl s) as (P2 & E2 & D2 & He2).
   assert (Ec : dctx s (dshift_ctx Delta) = Delta) by (unfold s; rewrite dctx_dscons_dshift, dctx_id; reflexivity).
@@ -147,6 +144,5 @@ Example gkan_path_bool l a0 a1 rho delta : cereg rho -> gkan l (TPath TBool a0 a
 Proof.
   intros G; assert (GE : cereg (cenv_shift dshift rho)) by apply cereg_shift, G.
   apply gkan_path; [exact G |].
-  refine (conj (ckan_at_bool _ _ _ _ GE GE) (conj (fun s => ckan_at_bool _ _ _ _ (cereg_shift _ _ GE) (cereg_shift _ _ GE))
-    (fun s => gkan_bool _ _ _ (cereg_shift _ _ GE)))).
+  exact (fun s => gkan_bool _ _ _ (cereg_shift _ _ GE)).
 Qed.

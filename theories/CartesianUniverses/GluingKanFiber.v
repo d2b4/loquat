@@ -12,7 +12,7 @@
     License: MIT. *)
 
 From Loquat.CartesianUniverses Require Export GluingKanPath GluingKanSigma.
-From Loquat.CartesianUniverses Require Import FiberTyping NbeKanExt NbeKanGlueClauses.
+From Loquat.CartesianUniverses Require Import FiberTyping.
 
 (** * The parts *)
 
@@ -33,13 +33,7 @@ Proof.
   intros Gr HK; cbv zeta in HK; destruct HK as (K1 & G1 & KF & GF & KP).
   unfold hfiber; apply gkan_sigma; [exact Gr |].
   refine (conj K1 (conj G1 (conj KF (conj GF _)))).
-  intros u _; rewrite hfiber_path_ty; split; [| exact (gkan_path _ _ _ _ _ _ Gr KP)].
-  apply ckan_at_path; [exact Gr | exact Gr |]; intros s y.
-  destruct KP as (_ & KP & _).
-  pose proof (cereg_shift s _ Gr) as GS.
-  assert (Gs : cereg (cenv_shift (dscons y s) (cenv_shift dshift rho))) by (apply cereg_shift, cereg_shift, Gr).
-  pose proof (proj1 (gen_point delta rho s y Gr)) as E1.
-  exact (ckan_at_ext _ _ _ _ _ _ _ _ _ Gs Gs GS GS E1 E1 (dcomp_dup_r_seq _ _) (KP (dscons y s))).
+  intros u _; rewrite hfiber_path_ty; exact (gkan_path _ _ _ _ _ _ Gr KP).
 Qed.
 
 (** * Examples *)

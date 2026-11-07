@@ -17,7 +17,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export GluingKanGlueLine.
-From Loquat.CartesianUniverses Require Import ComGlueTyping GluingTieGlue GluingUnglue NbeGlueEval NbeKanIcomX Presupposition.
+From Loquat.CartesianUniverses Require Import GluingTieGlue GluingUnglue NbeGlueEval NbeKanIcomX Presupposition.
 Import ListNotations.
 
 Section Unglue.
@@ -163,12 +163,11 @@ Qed.
 
 (** * The premises *)
 
-Theorem gglue_unglue_prem : ckan_at l B0 B0 rho rho delta ->
+Theorem gglue_unglue_prem :
   gcom_prem l B0 rho delta Delta B' r r' a (unglue a' f' t)
     (unglue (csubst1 (dsubst delta r) a') (tm_dsubst1 (dsubst delta r) f') b)
     (unglue c0 f0 T) (unglue (csubst1 r c0) (tm_dsubst1 r f0) B).
 Proof.
-  intros K.
   pose proof Hh0 as Hh; pose proof Hh as ((Er & Er' & Ea & HA & _ & Ht & _) & HB & Da & HE).
   pose proof (icom_glue_parts _ _ _ _ _ _ _ _ _ _ _ (kan_ok_conv _ _ _ _ _ _ _ _ (gp_kan _ _ _ _ _ _ _ _ _ _ _ _ _ H) QL)) as (Kan & _).
   assert (Rel : gty_rel Gg B' B0 Eg Dg) by (eapply gu_rel; eassumption).
@@ -198,8 +197,7 @@ Example gglue_unglue_prem_bool l c0 T0 f0 rho delta Delta A' r r' a t b T B a' T
      glu l (equiv T0 TBool) (cenv_shift s (cenv_shift dshift rho)) (dcomp s (dup delta)) (PF s) (EF s)) ->
   ty_eq [] (dshift_ctx Delta) A' (TGlue a' T' f' B') ->
   gglue_parts c0 T0 f0 TBool (cenv_shift dshift rho) (dup delta) PB PT EF (dshift_ctx Delta) a' T' f' B' ->
-  ckan_at l TBool TBool rho rho delta ->
   gcom_prem l TBool rho delta Delta B' r r' a (unglue a' f' t)
     (unglue (csubst1 (dsubst delta r) a') (tm_dsubst1 (dsubst delta r) f') b)
     (unglue c0 f0 T) (unglue (csubst1 r c0) (tm_dsubst1 r f0) B).
-Proof. intros G Hoff H DB DT DF QL Pa K; exact (gglue_unglue_prem _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Hoff H _ _ _ _ _ _ _ _ _ _ DB DT DF QL Pa K). Qed.
+Proof. intros G Hoff H DB DT DF QL Pa; exact (gglue_unglue_prem _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Hoff H _ _ _ _ _ _ _ _ _ _ DB DT DF QL Pa). Qed.

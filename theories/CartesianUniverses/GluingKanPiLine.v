@@ -18,7 +18,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingKanAt.
-From Loquat.CartesianUniverses Require Import GluingKanTieValid NbeSemComplete NbeKanGlueClauses Presupposition NbeKanExt
+From Loquat.CartesianUniverses Require Import GluingKanTieValid NbeSemComplete NbeKanGlueClauses Presupposition
   NbeNeApp.
 Import ListNotations.
 
@@ -170,14 +170,13 @@ Proof.
   - exact (pl_stage_up tau).
 Qed.
 
-Theorem pl_coe_prem : ckan_at l AS AS Ee Ee D0 ->
+Theorem pl_coe_prem :
   gcom_prem l AS Ee D0 Delta' (ty_ren xi L1) r' r cbot abort b0 abort (var 0).
 Proof.
-  intros K.
   pose proof pl_arg_cper as Pe.
   assert (Hs : forall s x, cteq l AS (cenv_shift s Ee) (dscons x (dcomp s D0)) AS (cenv_shift s Ee) (dscons x (dcomp s D0))).
   { intros s x; refine (cteq_refl _ _ _ _ _ _ _ (pl_GE s) (pl_GX s) (cteq_sym _ _ _ _ _ _ _ (pl_GX s) (pl_GE s) (pl_line_ren s x))). }
-  refine (gcom_prem_coe l AS Ee D0 Delta' (ty_ren xi L1) r' r b0 (var 0) pl_rel pl_dom Hs pl_wf_L1 _ _ _ _ K); rewrite pl_dim.
+  refine (gcom_prem_coe l AS Ee D0 Delta' (ty_ren xi L1) r' r b0 (var 0) pl_rel pl_dom Hs pl_wf_L1 _ _ _ _); rewrite pl_dim.
   - rewrite <- ty_ren_dsubst1; exact (gl_typed _ _ _ _ _ _ _ _ Gb).
   - rewrite <- ty_ren_dsubst1.
     pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ pl_G0 pl_Ge pl_line_cteq Pe Gb) as Hg.
@@ -194,38 +193,26 @@ Local Notation Fv := (fill AS r' cbot abort (var 0)).
 Local Notation Fl := (fill (ty_ren xi L1) y cbot abort b0).
 Local Notation BF := (ty_subst (scons Fv (fun n => var (S n))) B1).
 
-(** The Kan predicates of the domain and of the filler's line. *)
-Hypotheses (KAs : forall s, ckan_at l AS AS (cenv_shift s Ee) (cenv_shift s Ee) (dcomp s D0))
-  (KF : forall s, ckan_at l FL FL (cenv_shift s E0) (cenv_shift s E0) (dcomp s (dup D0)))
-  (GF : forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0))).
-
-Lemma pl_KA : ckan_at l AS AS Ee Ee D0.
-Proof.
-  exact (ckan_at_dvar _ _ _ _ _ _ pl_Ge pl_Ge (KAs dvar)).
-Qed.
-
-Lemma pl_K0 : ckan_at l FL FL E0 E0 (dup D0).
-Proof.
-  exact (ckan_at_dvar _ _ _ _ _ _ pl_GE0 pl_GE0 (KF dvar)).
-Qed.
+(** The Kan predicate of the filler's line. *)
+Hypothesis (GF : forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0))).
 
 
 Theorem pl_coe_tie : gtie Delta' (ty_dsubst1 (dsubst delta r) (ty_ren xi L1))
   (coe (ty_ren xi L1) y (dsubst delta r) b0) (ceval (coe AS r' r (var 0)) Ee D0).
 Proof.
-  pose proof (gcoe_tie _ _ _ _ _ _ _ _ _ _ pl_Ge (pl_coe_prem pl_KA)) as Hg.
+  pose proof (gcoe_tie _ _ _ _ _ _ _ _ _ _ pl_Ge pl_coe_prem) as Hg.
   rewrite !pl_dim in Hg; exact Hg.
 Qed.
 
 Theorem pl_fill_gl : gl l FL E0 (dscons (dvar 0) (dup D0)) (dshift_ctx Delta') (ty_ren xi L1) Fl (ceval Fv E0 (dup D0)).
 Proof.
-  pose proof (gfill_gl _ _ _ _ _ _ _ _ _ _ _ _ _ pl_Ge (pl_coe_prem pl_KA) GF KF) as Hg.
+  pose proof (gfill_gl _ _ _ _ _ _ _ _ _ _ _ _ _ pl_Ge pl_coe_prem GF) as Hg.
   rewrite pl_dim in Hg; exact Hg.
 Qed.
 
 Theorem pl_fill_tie : gtie (dshift_ctx Delta') (ty_ren xi L1) Fl (ceval Fv E0 (dup D0)).
 Proof.
-  pose proof (gfill_tie _ _ _ _ _ _ _ _ _ _ _ _ _ pl_Ge (pl_coe_prem pl_KA) pl_K0) as Hg.
+  pose proof (gfill_tie _ _ _ _ _ _ _ _ _ _ _ _ _ pl_Ge pl_coe_prem) as Hg.
   rewrite pl_dim in Hg; exact Hg.
 Qed.
 

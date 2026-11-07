@@ -42,12 +42,11 @@ Proof. exact (gcom_tie _ _ _ _ _ _ _ _ _ _ _ _ _). Qed.
 
 Theorem gfill_tie l A rho delta Delta A' r r' a t b T B : cereg rho ->
   gcom_prem l A rho delta Delta A' r r' a t b T B ->
-  ckan_at l (ty_dsubst (dup dshift) A) (ty_dsubst (dup dshift) A) (cenv_shift dshift rho) (cenv_shift dshift rho) (dup delta) ->
   gtie (dshift_ctx Delta) A' (fill A' (dsubst delta r) (csubst delta a) t b)
     (ceval (fill A r a T B) (cenv_shift dshift rho) (dup delta)).
 Proof.
-  intros G H K0.
-  pose proof (gcom_tie _ _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (gcom_prem_fill _ _ _ _ _ _ _ _ _ _ _ _ _ G H K0)) as Hg.
+  intros G H.
+  pose proof (gcom_tie _ _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (gcom_prem_fill _ _ _ _ _ _ _ _ _ _ _ _ _ G H)) as Hg.
   rewrite fill_dims, fill_cof in Hg; cbn [dsubst dup dscons] in Hg.
   rewrite ty_dsubst1_fill in Hg; exact Hg.
 Qed.

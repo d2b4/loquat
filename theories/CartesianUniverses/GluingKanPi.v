@@ -1,6 +1,6 @@
 (** A composition at a Π line in C4's gluing family: [gkan] at [TPi] ([gkan_pi]), given
-    the predicates at the domain renamed past the argument, at the line of its filler
-    and at the family at the filler ([gpi_parts_kan]). The composition at the end is
+    the predicates at the line of the argument's filler and at the family at the filler
+    ([gpi_parts_kan]). The composition at the end is
     [com_pi]'s [λ]: at each renaming and argument, by [com_pi_app], the composition that
     [gpi_fam_prem] gives the premises of, moved along the model from the family at the
     filler to the family at the argument. Part (n4e4c2b) of C4's Norm
@@ -114,8 +114,7 @@ End Target.
 (** * The predicate at Π *)
 
 (** What the case at Π reads of a line's parts: at each argument at the target, the
-    predicates at the domain renamed past it, at its filler's line and at the family at
-    its filler. *)
+    predicates at its filler's line and at the family at its filler. *)
 Definition gpi_parts_kan (l : nat) (A1 B1 : ty) (rho : cenv) (delta : stage) : Prop :=
   forall r' xi e, cper A1 (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar (dscons (dsubst delta r') delta)) e e ->
   let Ee := ccons e (cenv_ren xi (cenv_shift dvar rho)) in
@@ -124,10 +123,9 @@ Definition gpi_parts_kan (l : nat) (A1 B1 : ty) (rho : cenv) (delta : stage) : P
   let FL := ty_dsubst (dup dshift) AS in
   let E0 := cenv_shift dshift Ee in
   let BF := ty_subst (scons (fill AS r' cbot abort (var 0)) (fun n => var (S n))) B1 in
-  (forall s, ckan_at l AS AS (cenv_shift s Ee) (cenv_shift s Ee) (dcomp s D0)) /\
   (forall s, ckan_at l FL FL (cenv_shift s E0) (cenv_shift s E0) (dcomp s (dup D0))) /\
   (forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0))) /\
-  ckan_at l BF BF Ee Ee D0 /\ gkan l BF Ee D0.
+  gkan l BF Ee D0.
 
 Theorem gkan_pi l A1 B1 rho delta : cereg rho -> gpi_parts_kan l A1 B1 rho delta -> gkan l (TPi A1 B1) rho delta.
 Proof.
@@ -142,7 +140,7 @@ Proof.
   split; [exact (conj (creg_eval _ _ _ G) (conj (has_ty_kan _ _ _ _ _ _ _ _ Kan) Ty)) |].
   exists T1, T2; split; [exact Q | split; [exact Hf' |]].
   intros xi Delta1 Hxi HD b0 e He Go Te.
-  pose proof (HK r' xi e He) as K; cbv zeta in K; destruct K as (KAs & KF & GF & KB & GB).
+  pose proof (HK r' xi e He) as K; cbv zeta in K; destruct K as (KF & GF & GB).
   pose proof (pl_G0 rho G xi) as Gx.
   pose proof (pl_Ge A1 rho delta r' G xi e He) as Ge.
   assert (H0 : ren_ok xi (dctx dvar Delta) Delta1) by (rewrite dctx_id; exact Hxi).
@@ -159,7 +157,7 @@ Proof.
   pose proof (gl_conv _ _ _ _ _ _ _ _ _ _ Gx Gl EY (Typing.E_refl _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ Gl))) as Gb.
   pose proof (gtie_ty _ _ _ _ _ EY Te) as Tb.
   pose proof (gpi_fam_prem l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf xi Delta1 e b0
-    Hxi HD He Gb Tb KAs KF GF KB) as Prem.
+    Hxi HD He Gb Tb KF GF) as Prem.
   pose proof (GB _ _ _ _ _ _ _ _ _ Prem) as Gc.
   pose proof (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ Ge Prem) as Pc.
   rewrite !(pl_dim delta), pf_cof in Gc.

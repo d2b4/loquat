@@ -40,15 +40,13 @@ Local Notation Fc := (fill T0 r a T B).
 Local Notation Wi := (tsplit (cshift ci) t (cshift (call a')) Fi).
 Local Notation Wc := (tsplit (cshift a) T (cshift (call c0)) Fc).
 
-(** The composition's Kan predicate at the Glue line, and [T]'s at the filler's line, where [∀z.α]
-    holds. *)
-Hypotheses (KA : forall s, ckan_at l Ac Ac (Es s) (Es s) (Ds s))
-  (KL : forall s, Semantics.sat (Ds s) (call c0) -> forall s',
+(** [T]'s Kan predicate at the filler's line, where [∀z.α] holds. *)
+Hypotheses (KL : forall s, Semantics.sat (Ds s) (call c0) -> forall s',
      ckan_at l L L (cenv_shift s' (cenv_shift dshift (Es s))) (cenv_shift s' (cenv_shift dshift (Es s))) (dcomp s' (dup (Ds s))))
   (GKL : forall s, Semantics.sat (Ds s) (call c0) -> forall s',
      gkan l L (cenv_shift s' (cenv_shift dshift (Es s))) (dcomp s' (dup (Ds s)))).
 
-Let Pw := gcom_prem_widen l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H T' f' B' QL KA KL GKL.
+Let Pw := gcom_prem_widen l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H T' f' B' QL KL GKL.
 
 Local Notation Tc := (ty_dsubst1 r' T0).
 Local Notation Bc := (ty_dsubst1 r' B0).

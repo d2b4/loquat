@@ -91,7 +91,7 @@ Let Hs s := ic_hyps_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G Hh.
 Let Parts := icom_glue_parts _ _ _ _ _ _ _ _ _ _ _ (kan_ok_conv _ _ _ _ _ _ _ _ (gp_kan _ _ _ _ _ _ _ _ _ _ _ _ _ H) QL).
 
 Let Point s (Hon : decide [] (csubst (Ds s) (csubst1 r' c0)) = true) :=
-  gequiv_point_target l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H a' T' f' B' PB EB PT ET PF EF DB DT DF QL Pa KB GK s Hon.
+  gequiv_point_target l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H a' T' f' B' PB EB PT ET PF EF DB DT DF QL Pa GK s Hon.
 
 Let cut s : Semantics.sat (Ds s) d -> entails [] (csubst s (cor (csubst delta a) (ceq r1 r2))).
 Proof.

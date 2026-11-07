@@ -12,7 +12,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
-From Loquat.CartesianUniverses Require Import GluingComUParts GluingKanStage GluingGlueAt GluingUniv NbeKanUGlueOff NbeKanIcomX.
+From Loquat.CartesianUniverses Require Import GluingComUParts GluingKanStage GluingGlueAt GluingUniv NbeKanIcomX.
 Import ListNotations.
 
 (** * The parts as a record *)
@@ -34,8 +34,7 @@ Let GS z : cereg (cenv_shift z rho) := cereg_shift z _ G.
 
 (** The premises at a later stage. *)
 Let Pm z : gcom_prem l (TU j) (cenv_shift z rho) (dcomp z delta) (dctx z Delta) (TU j) r r' a (tm_dsubst (dup z) t) (tm_dsubst z b) T B :=
-  gcom_prem_later _ _ _ _ z _ _ _ _ _ _ _ _ _ G H
-    (ckan_at_univ _ _ _ _ _ (GS z) (GS z) (cuniv_all_el _ _ _ _ (GS z) (GS z)) (cuhyps_kan_all _ _ _ _ (GS z) (GS z))).
+  gcom_prem_later _ _ _ _ z _ _ _ _ _ _ _ _ _ G H.
 
 Lemma tm_dsubst_com_u_part z : tm_dsubst z Pi =
   (tsplit (csubst (dcomp z delta) a) (tm_dsubst1 (dsubst (dcomp z delta) r') (tm_dsubst (dup z) t))

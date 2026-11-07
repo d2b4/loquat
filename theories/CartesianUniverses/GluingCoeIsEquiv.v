@@ -124,8 +124,7 @@ Proof.
     (fun s x => gty_one_is_equiv_line _ _ _ _ _ _ _ q G H s x GK)
     (cteq_line_is_equiv j q q a0 U U E E D G G eq_refl Pu (sat_a0 D))
     (is_equiv_line_wf [] _ _ _ Wl)
-    (gl_typed _ _ _ _ _ _ _ _ gl_id_base) gl_id_base gtie_id_base cper_id_base_line
-    (ckan_at_line_coe_is_equiv j q q a0 U U E E D G G eq_refl Pu (sat_a0 D) j))).
+    (gl_typed _ _ _ _ _ _ _ _ gl_id_base) gl_id_base gtie_id_base cper_id_base_line)).
 Qed.
 
 End Base.

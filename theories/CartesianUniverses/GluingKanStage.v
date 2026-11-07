@@ -1,15 +1,12 @@
 (** A composition's premises in C4's gluing family at a later stage: [gcom_prem]
     (GluingKan.v) moves along a stage ([gcom_prem_later]), with its line's relation to
-    its closure ([gty_rel_line_later], and at one point [gty_rel_line_point]), given the model's Kan predicate there, so that the Kan predicate of gluing at every later stage
+    its closure ([gty_rel_line_later], and at one point [gty_rel_line_point]), so that the Kan predicate of gluing at every later stage
     relates a composition ([gcom_gl]) and a filler ([gfill_gl]) at every stage, as [gout] and [gl] ask of a Π or Σ line's
     argument and family. An instance at the stage extended by its value ([ty_dsubst_at], [tm_dsubst_at], [csubst_at]). Parts (n4e4b) and (n4e4c1) of C4's Norm
     (docs/plans/c4-norm.md).
 
     Source: Written here, after NbeKanIcomPrem.v's [ckan_prem_shift], which moves
-    the model's part. Departure from that lemma: what [gcom_prem] holds of the
-    composition where the cofibration holds or the direction is trivial cannot
-    move, since it is asked at one stage and a later stage may satisfy more, so
-    the model's Kan predicate at the later stage gives it again.
+    the model's part.
 
     System: CartesianUniverses. Layer: algorithms.
 
@@ -17,7 +14,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingKanFill.
-From Loquat.CartesianUniverses Require Import FillTyping NbeKanExt NbeKanIcomX.
+From Loquat.CartesianUniverses Require Import FillTyping NbeKanIcomX.
 Import ListNotations.
 
 (** * An instance read at the stage that extends a stage by its value *)
@@ -98,10 +95,9 @@ Hypotheses (G : cereg rho) (H : gcom_prem l A rho delta Delta A' r r' a t b T B)
 Local Notation E0 := (cenv_shift s rho).
 Local Notation D0 := (dcomp s delta).
 
-Theorem gcom_prem_later : ckan_at l A A E0 E0 D0 ->
+Theorem gcom_prem_later :
   gcom_prem l A E0 D0 (dctx s Delta) (ty_dsubst (dup s) A') r r' a (tm_dsubst (dup s) t) (tm_dsubst s b) T B.
 Proof.
-  intros K.
   assert (G1 : forall z, cereg (cenv_shift z rho)) by (intros; apply cereg_shift, G).
   assert (GS : forall z, cereg (cenv_shift z E0)) by (intros; apply cereg_shift, G1).
   pose proof (creg_eval B _ delta G) as RB.
@@ -136,15 +132,14 @@ End Later.
 
 Theorem gcom_gl l A rho delta Delta A' r r' a t b T B : cereg rho ->
   (forall s, gkan l A (cenv_shift s rho) (dcomp s delta)) ->
-  (forall s, ckan_at l A A (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta)) ->
   gcom_prem l A rho delta Delta A' r r' a t b T B ->
   gl l A rho (dscons (dsubst delta r') delta) Delta (ty_dsubst1 (dsubst delta r') A')
     (com A' (dsubst delta r) (dsubst delta r') (csubst delta a) t b)
     (ceval (com A r r' a T B) rho delta).
 Proof.
-  intros G K KM H s.
+  intros G K H s.
   assert (GS : cereg (cenv_shift s rho)) by (apply cereg_shift, G).
-  pose proof (K s _ _ _ _ _ _ _ _ _ (gcom_prem_later _ _ _ _ s _ _ _ _ _ _ _ _ _ G H (KM s))) as (P & E & D & He).
+  pose proof (K s _ _ _ _ _ _ _ _ _ (gcom_prem_later _ _ _ _ s _ _ _ _ _ _ _ _ _ G H)) as (P & E & D & He).
   assert (D' := glu_ext _ _ _ _ _ _ _ _ GS GS (ceenv_refl _) (seq_sym _ _ (seq_shift_cons s delta r')) D).
   exists P, E; split; [exact D' |].
   rewrite ty_dsubst_dsubst1; cbn [tm_dsubst]; rewrite <- !dsubst_dcomp, csubst_comp.
@@ -157,14 +152,12 @@ Qed.
 Theorem gfill_gl l A rho delta Delta A' r r' a t b T B : cereg rho ->
   gcom_prem l A rho delta Delta A' r r' a t b T B ->
   (forall s, gkan l (ty_dsubst (dup dshift) A) (cenv_shift s (cenv_shift dshift rho)) (dcomp s (dup delta))) ->
-  (forall s, ckan_at l (ty_dsubst (dup dshift) A) (ty_dsubst (dup dshift) A)
-    (cenv_shift s (cenv_shift dshift rho)) (cenv_shift s (cenv_shift dshift rho)) (dcomp s (dup delta))) ->
   gl l (ty_dsubst (dup dshift) A) (cenv_shift dshift rho) (dscons (dvar 0) (dup delta)) (dshift_ctx Delta) A'
     (fill A' (dsubst delta r) (csubst delta a) t b) (ceval (fill A r a T B) (cenv_shift dshift rho) (dup delta)).
 Proof.
-  intros G H K KM.
+  intros G H K.
   pose proof (cereg_shift dshift _ G) as GE.
-  pose proof (gcom_gl _ _ _ _ _ _ _ _ _ _ _ _ _ GE K KM (gcom_prem_fill _ _ _ _ _ _ _ _ _ _ _ _ _ G H (ckan_at_dvar _ _ _ _ _ _ GE GE (KM dvar)))) as Hg.
+  pose proof (gcom_gl _ _ _ _ _ _ _ _ _ _ _ _ _ GE K (gcom_prem_fill _ _ _ _ _ _ _ _ _ _ _ _ _ G H)) as Hg.
   rewrite fill_dims, fill_cof in Hg; cbn [dsubst dup dscons] in Hg.
   rewrite ty_dsubst1_fill in Hg; exact Hg.
 Qed.
@@ -173,7 +166,6 @@ Qed.
 
 (** A composition along a line of booleans, at every stage. *)
 Example gcom_gl_bool l rho delta Delta A' r r' a t b T B : cereg rho ->
-  (forall s, ckan_at l TBool TBool (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta)) ->
   gcom_prem l TBool rho delta Delta A' r r' a t b T B ->
   gl l TBool rho (dscons (dsubst delta r') delta) Delta (ty_dsubst1 (dsubst delta r') A')
     (com A' (dsubst delta r) (dsubst delta r') (csubst delta a) t b) (ceval (com TBool r r' a T B) rho delta).
