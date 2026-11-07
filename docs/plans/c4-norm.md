@@ -40,9 +40,6 @@ fragment, which has no Kan composition and no Glue types.
     - (n4e6) universes, at `com_u`, which C3 has no case for. A line `TU j` has no subderivation in `glu`, so the
       case reads a decoding's composition from the predicate at the level below, which the induction of (n4e7) holds
       by an outer induction on the level, untested. Split, each part may split further:
-      - (n4e6c2) `is_equiv`'s line glued at each stage of the closure and related to its closure, from
-        `GluingEquivTy.v`'s `gsem_equiv_fam` at a glued substitution of the line's ends and `gl_coe_fun`, lowered to
-        level `j` by `glu_of_teq`, `glu_cumu` and `glu_irrel`;
       - (n4e6c3) `coe_is_equiv` glued and tied where the tube's cofibration holds, after `NbeKanCoeIsEquiv.v`, the
         coercion at `is_equiv`'s line read from the predicate at the level below by the decision of 2026-11-06 on that
         coercion, the base by `gsem_id_is_equiv` at a glued substitution;
