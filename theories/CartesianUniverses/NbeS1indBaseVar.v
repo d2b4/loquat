@@ -6,8 +6,9 @@
     there ([s1base_var]), and the two closures equal ([s1base_teq]). Both come from
     NbeS1indSub.v's substitution at the base, related to itself, with its right side moved to
     the terms its entries evaluate ([s1base_sub], by [csub_per_r_move]): [s1var_rule] relates
-    the two instances of [s1var], the right one's branch at [loop] a redex
-    (NbeS1indBeta.v), and the motive's validity relates the two closures.
+    the two instances of [s1var], the right one the [s1ind] of the variable with its branch
+    at [loop] a redex ([s1var_wk_eq], NbeS1indBeta.v), and the motive's validity relates the
+    two closures.
 
     Source: Written here, after C4's NbeS1indTermInst.v ([s1t_sub_base], [s1t_inst_base]),
     which moves the other side to terms read past the four entries of [s1ind_comt]'s
@@ -33,6 +34,21 @@ Proof.
   intros H; revert tau tau' tau'' H; induction Gamma as [| A Gamma IH]; intros tau tau' tau'' H Hp; [exact I |].
   destruct Hp as (H1 & H2); split; [| exact (H 0 _ _ H2)].
   exact (IH (stl tau) (stl tau') (stl tau'') (fun n => H (S n)) H1).
+Qed.
+
+(** * [s1var] under terms read past one entry *)
+
+(** [s1var] under a substitution of its branches by terms read past one entry is the [s1ind]
+    of the variable with the rule weakened, at a stage, its branch at [loop] a redex. *)
+Lemma s1var_wk_eq z C b l :
+  tm_subst (scons (var 0) (scons (tm_dsubst z (tm_ren S (plam l))) (scons (tm_dsubst z (tm_ren S b))
+    (fun k => var (S k))))) (s1var (ty_dsubst z C)) =
+  s1ind (ty_dsubst z (ty_ren (up_ren S) C)) (tm_dsubst z (tm_ren S b))
+    (papp (tm_dshift (plam (tm_dsubst (dup z) (tm_ren S l)))) (dvar 0)) (var 0).
+Proof.
+  unfold s1var; cbn [tm_subst]; f_equal.
+  rewrite ty_subst_ren, ty_dsubst_ren, <- (ty_subst_id (ty_ren _ _)), ty_subst_ren.
+  apply ty_subst_ext; intros [| k]; reflexivity.
 Qed.
 
 Section Base.
@@ -109,24 +125,13 @@ Qed.
 
 (** * The two [s1ind]s and their closures *)
 
-(** [s1var] under the substitution moved to the terms is the [s1ind] of the variable with the
-    rule weakened, read at the base's stage, its branch at [loop] a redex. *)
-Lemma s1base_var_eq : tm_subst tauR (s1var (ty_dsubst d C)) =
-  s1ind (ty_dsubst d (ty_ren (up_ren S) C)) (tm_dsubst d (tm_ren S b))
-    (papp (tm_dshift (plam (tm_dsubst (dup d) (tm_ren S l)))) (dvar 0)) (var 0).
-Proof.
-  unfold s1var; cbn [tm_subst]; f_equal.
-  rewrite ty_subst_ren, ty_dsubst_ren, <- (ty_subst_id (ty_ren _ _)), ty_subst_ren.
-  apply ty_subst_ext; intros [| k]; reflexivity.
-Qed.
-
 (** The [s1ind] of the variable at the environment extended by the base, related to the
     [s1ind] that [s1ind_comt] reads at the base. *)
 Theorem s1base_var : cper TB env dvar (ceval Bv E0 d) (ceval Bt env dvar).
 Proof.
   pose proof (s1var_rule _ _ _ _ (csv_dsubst d _ _ _ _ HCv) (ckanv_dsubst d _ _ _ _ KC) _ _ _ _ _
     (s1var_sat phi delta dvar Hs) E1 G0 s1base_sub) as P.
-  rewrite s1base_var_eq in P.
+  rewrite s1var_wk_eq in P.
   apply (cper_r_s1ind_beta _ _ _ _ _ _ _ _ _ _ E1 G0) in P.
   replace (s1ind (ty_dsubst d (ty_ren (up_ren S) C)) (tm_dsubst d (tm_ren S b)) (tm_dsubst (dup d) (tm_ren S l))
     (var 0)) with (tm_dsubst d Bv) in P by reflexivity.
