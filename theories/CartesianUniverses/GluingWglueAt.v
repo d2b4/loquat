@@ -15,7 +15,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Export GluingWglueHcom.
-From Loquat.CartesianUniverses Require Import GluingGlueStage GluingKanGlueLine GluingTieUnglue NbeGlueEval NbeKanExt Presupposition.
+From Loquat.CartesianUniverses Require Import GluingGlueStage GluingKanGlueLine GluingTieUnglue NbeGlueEval Presupposition.
 Import ListNotations.
 
 (** * A fiber's first component *)
@@ -82,13 +82,10 @@ Hypotheses (G : cereg rho) (WG : wf_ty [] Delta X)
   (Yu : forall s, Semantics.sat (Ds s) cc ->
      gtie (dctx s Delta) (ty_dsubst s B) (tm_dsubst s (unglue a1 f g)) (ceval (unglue ac Fc G0) (Es s) (Ds s)))
   (W : wt_hyps l Bc Bc Tc ac ac cc Fc Fc H H G0 G0 Bb rho rho delta)
-  (K : forall s, ckan_at l (ty_dshift Bc) (ty_dshift Bc) (Es s) (Es s) (Ds s))
   (KG : gkan l (ty_dshift Bc) rho delta).
 
 Let GS s : cereg (Es s) := cereg_shift s _ G.
 Let Rv : creg v := creg_eval _ _ _ G.
-Let K0 : ckan_at l (ty_dshift Bc) (ty_dshift Bc) rho rho delta :=
-  ckan_at_dvar _ _ _ _ _ _ G G (K dvar).
 Let Tb : has_ty [] Delta b B := gl_typed _ _ _ _ _ _ _ _ Gb.
 Let Tu : has_ty [] Delta u X := has_ty_wglue _ _ _ _ _ _ _ _ _ _ WG Hh Tb Hg Ev Eh.
 Let Hk := kan_ok_wglue _ _ _ _ _ _ _ _ _ _ WG Hh Tb Hg Ev Eh.
@@ -104,13 +101,15 @@ Let Hfun s (Hs : decide [] (csubst (Ds s) ac) = true) :=
 Let RB : gty_rel Delta B Bc rho delta :=
   gty_rel_glue_base _ _ _ _ _ _ _ _ _ _ _ G (proj1 Pa) (proj1 (proj2 Pa)) RX (fun s Hs => proj1 (Hfun s Hs)).
 
-Let Hc := gl_wglue_hcom l ac cc Tc Fc Bc H Bb G0 rho delta Delta T B f h b g G WG Hh Hg Ev Eh GB RB Gh Yh Gb Yb Pb Gu Yu W K0 KG.
+Let Hc := gl_wglue_hcom l ac cc Tc Fc Bc H Bb G0 rho delta Delta T B f h b g G WG Hh Hg Ev Eh GB RB Gh Yh Gb Yb Pb Gu Yu W KG.
+Let K0 := gwg_rel l ac cc Tc Fc Bc H Bb G0 rho delta Delta T B f h b g G WG Hh Hg Ev Eh GB RB Gh Yh Gb Yb Pb Gu Yu W.
+Let K := gwg_rel_later l ac cc Tc Fc Bc H Bb G0 rho delta Delta T B f h b g G WG Hh Hg Ev Eh GB RB Gh Yh Gb Yb Pb Gu Yu W.
 
 Let Pv : cper Xc rho delta v v :=
-  cper_wglue l ac ac cc cc Tc Bc Bc Fc Fc H H Bb Bb G0 G0 rho rho delta G G W (fun _ => iff_refl _) HG HF Pb K0 K.
+  cper_wglue l ac ac cc cc Tc Bc Bc Fc Fc H H Bb Bb G0 G0 rho rho delta G G W HG HF K0 K.
 
 Let Ph : cper Bc rho delta hv hv :=
-  proj1 (wglue_hcom l ac ac cc cc Tc Bc Bc Fc Fc H H Bb Bb G0 G0 rho rho delta G G W (fun _ => iff_refl _) Pb K0).
+  proj1 (wglue_hcom l ac ac cc cc Tc Bc Bc Fc Fc H H Bb Bb G0 G0 rho rho delta G G W K0).
 
 Let BB : cteq l Bc rho delta Bc rho delta :=
   cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (GS _) (GS _) G G (ceenv_shift_dvar _ G) (dcomp_id_l _) (ceenv_shift_dvar _ G) (dcomp_id_l _) (proj1 W dvar).
@@ -120,7 +119,7 @@ Let beta : cper Bc rho delta (cunglue ac rho delta Fv v) hv.
 Proof.
   rewrite wglue_unfold.
   refine (cper_unglue_glue l Bc rho delta ac ac Fc rho (fst H) hc rho hv G G G BB Ph (fun _ => eq_refl) _ _).
-  - exact (wglue_fus l ac ac cc cc Tc Bc Bc Fc Fc H H Bb Bb G0 G0 rho rho delta G G W (fun _ => iff_refl _) Pb K).
+  - exact (wglue_fus l ac ac cc cc Tc Bc Bc Fc Fc H H Bb Bb G0 G0 rho rho delta G G W K).
   - intros s _; exact (cper_shift _ _ _ _ _ s G Ph).
 Qed.
 
@@ -204,10 +203,10 @@ Proof.
   exact (gtie_ty _ _ _ _ _ Q Y3).
 Qed.
 
-(** [wglue] is glued and tied to its value. *)
-Theorem gl_wglue_at : gl_one l Xc rho delta Delta X u v /\ gtie Delta X u v.
+(** [wglue] is glued and tied to its value, which is related to itself. *)
+Theorem gl_wglue_at : gl_one l Xc rho delta Delta X u v /\ gtie Delta X u v /\ cper Xc rho delta v v.
 Proof.
-  split.
+  refine (conj _ (conj _ Pv)).
   - pose proof gl_on as On; pose proof gl_off as Off.
     destruct (decide [] (csubst delta ac)); [exact (On eq_refl) | exact (Off eq_refl)].
   - refine (gtie_of_unglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Rv Tu (TE_refl _ _ _ WG) (proj1 Pa) (proj1 (proj2 Pa))

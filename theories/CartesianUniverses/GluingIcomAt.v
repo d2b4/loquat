@@ -170,7 +170,7 @@ Let Fb s (Hon : decide [] (csubst (Ds s) ac) = true) :
   gtie (dctx s Delta) (ty_dsubst s Ai) (tm_dsubst s hi) (ceval hc (Es s) (Ds s)).
 Proof.
   pose proof (gl_icom_fiber_at l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H a' T' f' B' PB EB PT ET PF EF
-    DB DT DF QL Pa KB GK s Hon (KF s Hon) (HP s Hon)) as F.
+    DB DT DF QL Pa KB GK s Hon (HP s Hon)) as F.
   rewrite Ea in F; exact F.
 Qed.
 
@@ -282,10 +282,6 @@ Let W := icom_wt l c0 c0 a a T0 T0 B0 B0 f0 f0 T T B B r r r' r' rho rho delta G
 Let KW0 : ckan_at l (ty_dshift Bc) (ty_dshift Bc) rho rho delta :=
   ckan_at_dvar _ _ _ _ _ _ G G (KW dvar).
 
-Let Pv : cper (TGlue c0 T0 f0 B0) rho Z (ceval (icom_glue c0 T0 f0 B0 r r' a T B) rho delta)
-  (ceval (icom_glue c0 T0 f0 B0 r r' a T B) rho delta) :=
-  proj1 (cper_ty1 _ _ _ _ _ _ G) (cper_icom l c0 c0 a a T0 T0 B0 B0 f0 f0 T T B B r r r' r' rho rho delta G G Hh KB KW0 KW KA HA HK).
-
 (** The premises of the model's [icom_glue], as NbeKanGlue.v reads them. *)
 Theorem ic_kan_at : ic_kan l c0 T0 f0 B0 c0 T0 f0 B0 rho rho delta r r r' r' a a T T B B.
 Proof. exact (conj KB (conj KW0 (conj KW (conj KA (conj HA HK))))). Qed.
@@ -304,9 +300,11 @@ Proof.
     (gsta l (equiv Tc Bc) rho delta) (gste l (equiv Tc Bc) rho delta)
     G WG Hhi Hg Eu Ehi DB1 (fun s Hs => proj1 (DT1 s Hs)) DF1 Pa1 Ty RX
     (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (GS dvar) (GS dvar) G G (ceenv_shift_dvar _ G) (dcomp_id_l _) (ceenv_shift_dvar _ G) (dcomp_id_l _) (W4 dvar))
-    W5 Gh Yh Gb Yb Pb Gu Yu W KW KG) as (O1 & Y1).
+    W5 Gh Yh Gb Yb Pb Gu Yu W KG) as (O1 & Y1 & P1).
   assert (U : icom_glue a' T' f' B' r1 r2 (csubst delta a) t b = wglue a1 Fi Bi hi vi (csubst delta d) gi).
   { unfold icom_glue; cbv zeta; rewrite Ea; reflexivity. }
+  assert (Pv : cper (TGlue c0 T0 f0 B0) rho Z (ceval (icom_glue c0 T0 f0 B0 r r' a T B) rho delta)
+    (ceval (icom_glue c0 T0 f0 B0 r r' a T B) rho delta)) by (apply (proj1 (cper_ty1 _ _ _ _ _ _ G)); exact P1).
   rewrite U.
   pose proof (TE_sym _ _ _ _ QX) as QS.
   pose proof (gl_one_conv _ _ _ _ _ _ _ _ _ _ G O1 QS (Typing.E_refl _ _ _ _ (has_ty_wglue _ _ _ _ _ _ _ _ _ _ WG Hhi (gl_typed _ _ _ _ _ _ _ _ Gb) Hg Eu Ehi))) as O2.
@@ -339,13 +337,12 @@ Example gl_icom_at_bool l c0 T0 f0 rho delta Delta A' r r' a t b T B T' f' B' PB
      ckan_at l (ty_dshift Ac) (ty_dshift Ac) (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta)) ->
   (forall s, decide [] (csubst (dcomp s delta) (csubst1 r' c0)) = true ->
      gfiber_parts_kan l (ty_dshift (ty_dsubst1 r' T0)) (ty_dshift TBool) (cenv_shift s rho) (dcomp s delta)) ->
-  (forall s, ckan_at l (ty_dshift TBool) (ty_dshift TBool) (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta)) ->
   gkan l (ty_dshift TBool) rho delta ->
   gtie Delta (ty_dsubst1 (dsubst delta r') A')
     (icom_glue (csubst (dup delta) c0) T' f' B' (dsubst delta r) (dsubst delta r') (csubst delta a) t b)
     (ceval (icom_glue c0 T0 f0 TBool r r' a T B) rho delta).
 Proof.
-  intros G Hoff H DB DT DF QL Pa KB GK Ac KF HP KW KG.
+  intros G Hoff H DB DT DF QL Pa KB GK Ac KF HP KG.
   exact (proj2 (gl_icom_at l c0 T0 f0 TBool rho delta Delta A' r r' a t b T B G Hoff H T' f' B' PB EB PT ET PF EF
-    DB DT DF QL Pa KB GK KF HP KW KG)).
+    DB DT DF QL Pa KB GK KF HP KG)).
 Qed.

@@ -34,17 +34,22 @@ Import ListNotations.
 
 (** * The [hcom] *)
 
-(** Weak glue's [hcom] in [B] is related to another, and where [α]
-    holds it is related to what the other fiber's path at [0] is. *)
-Lemma wglue_hcom l a a' c c' T B B' f f' h h' b b' g g' E E' D : cereg E -> cereg E' ->
+(** What weak glue reads of its [hcom] in [B]: it is related to the other, and, where the tube's
+    cofibration holds, to the other tube at [0]. *)
+Definition wg_rel (B B' : ty) (a a' c c' : cof) (f f' h h' g g' b b' : tm) (E E' : cenv) (D : stage) : Prop :=
+  cper (ty_dshift B) E (dscons d0 D) (ceval (hcom B d1 d0 (cor a c) (wglue_tube a f h c g) b) E D)
+    (ceval (hcom B' d1 d0 (cor a' c') (wglue_tube a' f' h' c' g') b') E' D) /\
+  (Semantics.sat D (cor a c) ->
+   cper (ty_dshift B) E (dscons d0 D) (ceval (hcom B d1 d0 (cor a c) (wglue_tube a f h c g) b) E D)
+     (ceval (wglue_tube a' f' h' c' g') E' (dscons d0 D))).
+
+(** The relations, from the model's Kan predicate at the constant line. *)
+Lemma wg_rel_of_kan l a a' c c' T B B' f f' h h' b b' g g' E E' D : cereg E -> cereg E' ->
   wt_hyps l B B' T a a' c f f' h h' g g' b E E' D ->
   (forall s, Semantics.sat (dcomp s D) c <-> Semantics.sat (dcomp s D) c') ->
   cper B E D (ceval b E D) (ceval b' E' D) ->
   ckan_at l (ty_dshift B) (ty_dshift B') E E' D ->
-  cper B E D (ceval (hcom B d1 d0 (cor a c) (wglue_tube a f h c g) b) E D)
-    (ceval (hcom B' d1 d0 (cor a' c') (wglue_tube a' f' h' c' g') b') E' D) /\
-  (Semantics.sat D a -> forall Z, cper B E D (cpapp (csnd (ceval h' E' D)) d0) Z ->
-   cper B E D (ceval (hcom B d1 d0 (cor a c) (wglue_tube a f h c g) b) E D) Z).
+  wg_rel B B' a a' c c' f f' h h' g g' b b' E E' D.
 Proof.
   intros GE GE' HW Ec Hb KE.
   destruct (wglue_tube_prem l B B' T a a' c c' f f' h h' g g' b E E' D GE GE' HW) as (Ht & Htb).
@@ -60,7 +65,36 @@ Proof.
     by (apply (cper_dshift _ _ _ _ _ _ GE), Hb).
   destruct (KE d1 d1 d0 d0 (cor a c) (cor a' c') (wglue_tube a f h c g) (wglue_tube a' f' h' c' g')
     b b' eq_refl eq_refl Eac HA Hb2 Ht Htb) as (P & Q & _).
-  cbn [dsubst] in P, Q; split; [exact (proj1 (cper_dshift _ _ _ _ _ _ GE) P) |].
+  exact (conj P Q).
+Qed.
+
+(** At a later stage. *)
+Lemma wg_rel_of_kan_later l a a' c c' T B B' f f' h h' b b' g g' E E' D s : cereg E -> cereg E' ->
+  wt_hyps l B B' T a a' c f f' h h' g g' b E E' D ->
+  (forall s, Semantics.sat (dcomp s D) c <-> Semantics.sat (dcomp s D) c') ->
+  cper B E D (ceval b E D) (ceval b' E' D) ->
+  ckan_at l (ty_dshift B) (ty_dshift B') (cenv_shift s E) (cenv_shift s E') (dcomp s D) ->
+  wg_rel B B' a a' c c' f f' h h' g g' b b' (cenv_shift s E) (cenv_shift s E') (dcomp s D).
+Proof.
+  intros GE GE' HW Ec Hb K.
+  refine (wg_rel_of_kan _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ GE) (cereg_shift _ _ GE')
+    (wt_hyps_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s GE GE' HW) _ (cper_shift_eval _ _ _ _ _ _ _ _ _ s GE GE GE' Hb) K).
+  intros s0; rewrite !(Semantics.sat_ext _ _ _ (fun n => eq_sym (dcomp_assoc s0 s D n))); apply Ec.
+Qed.
+
+(** Weak glue's [hcom] in [B] is related to another, and where [α]
+    holds it is related to what the other fiber's path at [0] is. *)
+Lemma wglue_hcom l a a' c c' T B B' f f' h h' b b' g g' E E' D : cereg E -> cereg E' ->
+  wt_hyps l B B' T a a' c f f' h h' g g' b E E' D ->
+  wg_rel B B' a a' c c' f f' h h' g g' b b' E E' D ->
+  cper B E D (ceval (hcom B d1 d0 (cor a c) (wglue_tube a f h c g) b) E D)
+    (ceval (hcom B' d1 d0 (cor a' c') (wglue_tube a' f' h' c' g') b') E' D) /\
+  (Semantics.sat D a -> forall Z, cper B E D (cpapp (csnd (ceval h' E' D)) d0) Z ->
+   cper B E D (ceval (hcom B d1 d0 (cor a c) (wglue_tube a f h c g) b) E D) Z).
+Proof.
+  intros GE GE' HW (P & Q).
+  destruct HW as (HB & Ea & _).
+  split; [exact (proj1 (cper_dshift _ _ _ _ _ _ GE) P) |].
   (* where [α] holds, the [hcom] is the other tube at [0], the other fiber's path *)
   intros Ha Z PZ.
   assert (Ha' : Semantics.sat D a').
@@ -77,27 +111,13 @@ Qed.
     [unglue], by the tube's [β]-face at [0]. *)
 Lemma wglue_hcom_ung l a a' c c' T B B' f f' h h' b b' g g' E E' D : cereg E -> cereg E' ->
   wt_hyps l B B' T a a' c f f' h h' g g' b E E' D ->
-  (forall s, Semantics.sat (dcomp s D) c <-> Semantics.sat (dcomp s D) c') ->
-  cper B E D (ceval b E D) (ceval b' E' D) ->
-  ckan_at l (ty_dshift B) (ty_dshift B') E E' D -> Semantics.sat D c ->
+  wg_rel B B' a a' c c' f f' h h' g g' b b' E E' D -> Semantics.sat D c ->
   cper B E D (ceval (hcom B d1 d0 (cor a c) (wglue_tube a f h c g) b) E D)
     (ceval (unglue a f g) E D).
 Proof.
-  intros GE GE' HW Ec Hb KE Hc.
-  destruct (wglue_tube_prem l B B' T a a' c c' f f' h h' g g' b E E' D GE GE' HW) as (Ht & Htb).
+  intros GE GE' HW (_ & Q) Hc.
   pose proof HW as (HB & Ea & Hh & Hu & Hpu & _).
-  assert (HA : forall sigma x, cteq l (ty_dshift B) (cenv_shift sigma E) (dscons x (dcomp sigma D))
-                 (ty_dshift B') (cenv_shift sigma E') (dscons x (dcomp sigma D)))
-    by (intros sigma x; exact (cteq_dshift _ _ _ _ _ _ _ (cereg_shift _ _ GE) (cereg_shift _ _ GE')
-          (HB sigma))).
-  assert (Eac : forall sigma, Semantics.sat (dcomp sigma D) (cor a c) <->
-                  Semantics.sat (dcomp sigma D) (cor a' c'))
-    by (intros sigma; cbn [Semantics.sat]; rewrite (Ea sigma), (Ec sigma); reflexivity).
-  assert (Hb2 : cper (ty_dshift B) E (dscons (dsubst D d1) D) (ceval b E D) (ceval b' E' D))
-    by (apply (cper_dshift _ _ _ _ _ _ GE), Hb).
-  destruct (KE d1 d1 d0 d0 (cor a c) (cor a' c') (wglue_tube a f h c g) (wglue_tube a' f' h' c' g')
-    b b' eq_refl eq_refl Eac HA Hb2 Ht Htb) as (_ & Q & _).
-  cbn [dsubst] in Q; specialize (Q (or_intror Hc)); apply (proj1 (cper_dshift _ _ _ _ _ _ GE)) in Q.
+  specialize (Q (or_intror Hc)); apply (proj1 (cper_dshift _ _ _ _ _ _ GE)) in Q.
   (* the other tube at [0] is the [unglue], shifted past the line *)
   pose proof (fun s y Ha => proj1 (proj2 (cper_hfiber_parts _ _ _ _ _ _ _ _
     (cereg_shift s _ GE) (Hh s Ha))) y) as Hp.
@@ -125,17 +145,14 @@ Variables (l : nat) (a a' c c' : cof) (T B B' : ty) (f f' h h' b b' g g' : tm) (
   (delta : stage).
 Hypotheses (G : cereg rho) (G' : cereg rho')
   (W : wt_hyps l B B' T a a' c f f' h h' g g' b rho rho' delta)
-  (Ec : forall s, Semantics.sat (dcomp s delta) c <-> Semantics.sat (dcomp s delta) c')
   (HG : cteq l (TGlue a T f B) rho delta (TGlue a T f B) rho delta)
   (HF : forall s, decide [] (csubst (dcomp s delta) a) = true -> forall x x',
      cper T (cenv_shift s rho) (dcomp s delta) x x' ->
      cper B (cenv_shift s rho) (dcomp s delta)
        (capp (cfst (ceval f (cenv_shift s rho) (dcomp s delta))) x)
        (capp (cfst (ceval f (cenv_shift s rho) (dcomp s delta))) x'))
-  (Hb : cper B rho delta (ceval b rho delta) (ceval b' rho' delta))
-  (K0 : ckan_at l (ty_dshift B) (ty_dshift B') rho rho' delta)
-  (K : forall s, ckan_at l (ty_dshift B) (ty_dshift B') (cenv_shift s rho) (cenv_shift s rho')
-     (dcomp s delta)).
+  (K0 : wg_rel B B' a a' c c' f f' h h' g g' b b' rho rho' delta)
+  (K : forall s, wg_rel B B' a a' c c' f f' h h' g g' b b' (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta)).
 
 (** Where [α] holds, the [hcom] is the function at the first
     component, by the [hcom] at the later stage. *)
@@ -149,16 +166,8 @@ Proof.
   assert (GS' : forall s, cereg (cenv_shift s rho')) by (intros; apply cereg_shift, G').
   assert (Hs' : Semantics.sat (dcomp s delta) a) by (apply InstanceLaws.decide_csubst, Hs).
   pose proof (cper_hfiber_parts _ _ _ _ _ _ _ _ (GS s) (Hh s Hs')) as Parts.
-  assert (Ecs : forall s0, Semantics.sat (dcomp s0 (dcomp s delta)) c <->
-                  Semantics.sat (dcomp s0 (dcomp s delta)) c').
-  { intros s0; rewrite !(Semantics.sat_ext _ _ _ (fun n => eq_sym (dcomp_assoc s0 s delta n))).
-    apply Ec. }
-  assert (Hbs : cper B (cenv_shift s rho) (dcomp s delta)
-                  (ceval b (cenv_shift s rho) (dcomp s delta))
-                  (ceval b' (cenv_shift s rho') (dcomp s delta))).
-  { exact (cper_shift_eval _ _ _ _ _ _ _ _ _ s G G G' Hb). }
   destruct (wglue_hcom l a a' c c' T B B' f f' h h' b b' g g' _ _ _ (GS s) (GS' s)
-    (wt_hyps_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G' W) Ecs Hbs (K s)) as (_ & Q).
+    (wt_hyps_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G' W) (K s)) as (_ & Q).
   apply (cper_r_eq _ _ _ _ (ceval (hcom B d1 d0 (cor a c) (wglue_tube a f h c g) b)
     (cenv_shift s rho) (dcomp s delta)));
     [apply GS | apply creg_shift, creg_eval, G | apply comp_eq_sym, comp_eq_shift_eval, G |].
@@ -206,7 +215,7 @@ Proof.
     apply (cper_r_ccof _ _ _ _ _ _ (GS s) (creg_eval _ _ _ (GS' s))
       (ccof_sym _ _ (ccof_eval_fst _ _ _ (GS' s)))).
     exact (proj1 (Parts s Hs)).
-  - exact (proj1 (wglue_hcom l a a' c c' T B B' f f' h h' b b' g g' rho rho' delta G G' W Ec Hb K0)).
+  - exact (proj1 (wglue_hcom l a a' c c' T B B' f f' h h' b b' g g' rho rho' delta G G' W K0)).
   - exact HF.
   - exact wglue_fus.
 Qed.

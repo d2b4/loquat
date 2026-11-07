@@ -16,7 +16,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import InstanceLaws.
 From Loquat.CartesianUniverses Require Export GluingContrExtend.
-From Loquat.CartesianUniverses Require Import GluingKanAt Presupposition GluingTieUnglue.
+From Loquat.CartesianUniverses Require Import GluingKanAt GluingKanTieValid Presupposition GluingTieUnglue.
 Import ListNotations.
 
 (** * A fiber's path, at the base *)
@@ -53,6 +53,16 @@ Qed.
 
 (** * The premises *)
 
+(** A composition's premises give what the model's weak glue reads of it. *)
+Lemma wg_rel_of_prem l Bc ac cc Fc H G0 Bb rho delta Delta A' t b : cereg rho ->
+  gcom_prem l (ty_dshift Bc) rho delta Delta A' d1 d0 (cor ac cc) t b (wglue_tube ac Fc H cc G0) Bb ->
+  wg_rel Bc Bc ac ac cc cc Fc Fc H H G0 G0 Bb Bb rho rho delta.
+Proof.
+  intros GE P; split.
+  - exact (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ GE P).
+  - intros Hs; exact (gcom_rel_tube _ _ _ _ _ _ _ _ _ _ _ _ _ GE P Hs).
+Qed.
+
 Section Hcom.
 Variables (l : nat) (ac cc : cof) (Tc : ty) (Fc : tm) (Bc : ty) (H Bb G0 : tm) (rho : cenv) (delta : stage) (Delta : list ty)
   (T B : ty) (f h b g : tm).
@@ -80,8 +90,7 @@ Hypotheses (G : cereg rho) (WG : wf_ty [] Delta (TGlue a1 T f B))
      gl l Bc (Es s) (Ds s) (dctx s Delta) (ty_dsubst s B) (tm_dsubst s (unglue a1 f g)) (ceval (unglue ac Fc G0) (Es s) (Ds s)))
   (Yu : forall s, Semantics.sat (Ds s) cc ->
      gtie (dctx s Delta) (ty_dsubst s B) (tm_dsubst s (unglue a1 f g)) (ceval (unglue ac Fc G0) (Es s) (Ds s)))
-  (W : wt_hyps l Bc Bc Tc ac ac cc Fc Fc H H G0 G0 Bb rho rho delta)
-  (K : ckan_at l (ty_dshift Bc) (ty_dshift Bc) rho rho delta).
+  (W : wt_hyps l Bc Bc Tc ac ac cc Fc Fc H H G0 G0 Bb rho rho delta).
 
 Let GS s : cereg (Es s) := cereg_shift s _ G.
 Let Hk := kan_ok_wglue _ _ _ _ _ _ _ _ _ _ WG Hh (gl_typed _ _ _ _ _ _ _ _ Gb) Hg Ev Eh.
@@ -191,8 +200,16 @@ Theorem gl_wglue_hcom : gkan l (ty_dshift Bc) rho delta ->
   gtie Delta B (hcom B d1 d0 (cor a1 c1) ti b) (ceval (hcom Bc d1 d0 (cor ac cc) tc Bb) rho delta).
 Proof.
   intros KG.
-  exact (gl_const_end _ _ _ _ _ _ _ _ _ _ _ _ _ G HB KG gwglue_prem
-    (proj1 (wglue_hcom l ac ac cc cc Tc Bc Bc Fc Fc H H Bb Bb G0 G0 rho rho delta G G W (fun _ => iff_refl _) Pb K))).
+  exact (gl_const_end _ _ _ _ _ _ _ _ _ _ _ _ _ G HB KG gwglue_prem).
+Qed.
+
+(** What the model's weak glue reads of the composition, at the stage itself and at each later one. *)
+Theorem gwg_rel : wg_rel Bc Bc ac ac cc cc Fc Fc H H G0 G0 Bb Bb rho rho delta.
+Proof. exact (wg_rel_of_prem _ _ _ _ _ _ _ _ _ _ _ _ _ _ G gwglue_prem). Qed.
+
+Theorem gwg_rel_later s : wg_rel Bc Bc ac ac cc cc Fc Fc H H G0 G0 Bb Bb (Es s) (Es s) (Ds s).
+Proof.
+  exact (wg_rel_of_prem _ _ _ _ _ _ _ _ _ _ _ _ _ _ (GS s) (gcom_prem_later _ _ _ _ s _ _ _ _ _ _ _ _ _ G gwglue_prem)).
 Qed.
 
 End Hcom.

@@ -123,8 +123,10 @@ Theorem cper_icom :
 Proof.
   destruct (icw_later _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H K)
     as (_ & _ & Wd & _ & WF & _).
-  exact (cper_wglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' icom_wt Wd
-    (icw_G _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H) WF icom_base KW0 KW).
+  exact (cper_wglue _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' icom_wt
+    (icw_G _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H) WF
+    (wg_rel_of_kan _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' icom_wt Wd icom_base KW0)
+    (fun s => wg_rel_of_kan_later _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G' icom_wt Wd icom_base (KW s))).
 Qed.
 
 (** Where [β ∨ r = r'] holds, the incoherent composition is related
@@ -172,8 +174,10 @@ Proof.
   - (* weak glue's [hcom], this tube's [unglue] *)
     apply (cper_r_ccof _ _ _ _ (ceval (unglue (csubst1 r' a) (tm_dsubst1 r' f) g) rho delta));
       [exact G | apply creg_unglue; apply creg_eval, G | apply ccof_eval_unglue, G |].
-    exact (wglue_hcom_ung _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' icom_wt Wd icom_base KW0 Hd).
-  - exact (wglue_fus _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' icom_wt Wd icom_base KW).
+    exact (wglue_hcom_ung _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' icom_wt
+      (wg_rel_of_kan _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' icom_wt Wd icom_base KW0) Hd).
+  - exact (wglue_fus _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' icom_wt
+      (fun s => wg_rel_of_kan_later _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G' icom_wt Wd icom_base (KW s))).
 Qed.
 
 End Icom.

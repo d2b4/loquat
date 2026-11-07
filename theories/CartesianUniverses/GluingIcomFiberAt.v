@@ -180,10 +180,9 @@ Proof.
 Qed.
 
 (** Where the Glue line's cofibration holds at the target, the extension of the fiber over the
-    composition of the [unglue]s is glued and tied to its value, given the Kan predicates of the
-    fiber's constant line. *)
+    composition of the [unglue]s is glued and tied to its value, given the parts' Kan predicates of
+    gluing at the fiber's constant line. *)
 Theorem gl_icom_fiber_at s : decide [] (csubst (Ds s) (csubst1 r' c0)) = true ->
-  ckan_at l (ty_dshift Ac) (ty_dshift Ac) (Es s) (Es s) (Ds s) ->
   gfiber_parts_kan l (ty_dshift Tc) (ty_dshift Bc) (Es s) (Ds s) ->
   gl_one l Ac (Es s) (Ds s) (dctx s Delta) (ty_dsubst s Ai)
     (tm_dsubst s (contr_extend Ai (app (snd Fi) vi) (csubst delta d) Xi))
@@ -192,7 +191,7 @@ Theorem gl_icom_fiber_at s : decide [] (csubst (Ds s) (csubst1 r' c0)) = true ->
     (tm_dsubst s (contr_extend Ai (app (snd Fi) vi) (csubst delta d) Xi))
     (ceval (contr_extend Ac (app (snd Fc) Vc) d Xc) (Es s) (Ds s)).
 Proof.
-  intros Hon KF HP.
+  intros Hon HP.
   pose proof (Point s Hon) as P.
   pose proof (GS s) as GE.
   assert (Eb : csubst s (csubst delta d) = csubst (Ds s) d) by apply csubst_comp.
@@ -202,7 +201,7 @@ Proof.
   { rewrite ty_dsubst_hfiber; exact (gl_equiv_contr _ _ _ _ _ _ _ _ _ _ _ _ GE P). }
   assert (GK2 : gkan l (ty_dshift Ac) (Es s) (Ds s)).
   { unfold ty_dshift at 1; rewrite ty_dsubst_hfiber; exact (gkan_hfiber _ _ _ _ _ _ _ GE HP). }
-  refine (gl_contr_extend l (ty_dsubst s Ai) Ac _ (app (snd Fc) Vc) (tm_dsubst s Xi) Xc d (Es s) (Ds s) (dctx s Delta) GE _ _ _ _ Gc _ _ _ _ _ _ KF GK2).
+  refine (gl_contr_extend l (ty_dsubst s Ai) Ac _ (app (snd Fc) Vc) (tm_dsubst s Xi) Xc d (Es s) (Ds s) (dctx s Delta) GE _ _ _ _ Gc _ _ _ _ _ _ GK2).
   - destruct (wf_sigma_inv _ _ _ _ (has_ty_wf_ty _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ Gc))) as (WX & _); exact WX.
   - rewrite ty_dsubst_hfiber; exact (gty_fiber_point _ _ _ _ _ _ _ _ _ _ _ _ GE P).
   - rewrite ty_dsubst_hfiber; exact (proj1 (gty_rel_fiber_point _ _ _ _ _ _ _ _ _ _ _ _ GE P)).

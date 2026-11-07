@@ -57,12 +57,12 @@ Lemma gl_const_end l Ac rho delta Delta A r r' a t b T B : cereg rho ->
   (forall s, cteq l Ac (cenv_shift s rho) (dcomp s delta) Ac (cenv_shift s rho) (dcomp s delta)) ->
   gkan l (ty_dshift Ac) rho delta ->
   gcom_prem l (ty_dshift Ac) rho delta Delta (ty_dshift A) r r' a t b T B ->
-  cper Ac rho delta (ceval (hcom Ac r r' a T B) rho delta) (ceval (hcom Ac r r' a T B) rho delta) ->
   gl_one l Ac rho delta Delta A (hcom A (dsubst delta r) (dsubst delta r') (csubst delta a) t b) (ceval (hcom Ac r r' a T B) rho delta) /\
   gtie Delta A (hcom A (dsubst delta r) (dsubst delta r') (csubst delta a) t b) (ceval (hcom Ac r r' a T B) rho delta).
 Proof.
-  intros G HA KG Pr Pm.
+  intros G HA KG Pr.
   pose proof (KG _ _ _ _ _ _ _ _ _ Pr) as G1.
+  pose proof (proj1 (cper_dshift _ _ _ _ _ _ G) (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ G Pr)) as Pm.
   pose proof (gcom_tie _ _ _ _ _ _ _ _ _ _ _ _ _ G Pr) as Y1.
   rewrite ty_dsubst1_shift in G1, Y1.
   split; [| exact Y1].
@@ -85,8 +85,7 @@ Hypotheses (G : cereg rho) (WA : wf_ty [] Delta A) (GA : gty l Ac rho delta Delt
      gl l Ac (Es s) (Ds s) (dctx s Delta) (ty_dsubst s A) (tm_dsubst s x) (ceval X (Es s) (Ds s)))
   (Yx : forall s, Semantics.sat (Ds s) b ->
      gtie (dctx s Delta) (ty_dsubst s A) (tm_dsubst s x) (ceval X (Es s) (Ds s)))
-  (Px : forall s, Semantics.sat (Ds s) b -> cper Ac (Es s) (Ds s) (ceval X (Es s) (Ds s)) (ceval X (Es s) (Ds s)))
-  (K : ckan_at l (ty_dshift Ac) (ty_dshift Ac) rho rho delta).
+  (Px : forall s, Semantics.sat (Ds s) b -> cper Ac (Es s) (Ds s) (ceval X (Es s) (Ds s)) (ceval X (Es s) (Ds s))).
 
 Let GS s : cereg (Es s) := cereg_shift s _ G.
 Let RC : creg (ceval C rho delta) := creg_eval _ _ _ G.
@@ -165,8 +164,7 @@ Theorem gl_contr_extend : gkan l (ty_dshift Ac) rho delta ->
   gtie Delta A (contr_extend A c (csubst delta b) x) (ceval (contr_extend Ac C b X) rho delta).
 Proof.
   intros KG.
-  exact (gl_const_end _ _ _ _ _ _ _ _ _ _ _ _ _ G HA KG gcontr_extend_prem
-    (proj1 (cper_contr_extend _ _ _ _ _ _ _ _ _ _ _ _ G G K HA Pc (fun _ => iff_refl _) Px))).
+  exact (gl_const_end _ _ _ _ _ _ _ _ _ _ _ _ _ G HA KG gcontr_extend_prem).
 Qed.
 
 End Extend.
