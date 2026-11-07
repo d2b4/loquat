@@ -767,3 +767,27 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `MLTT/AutoSubst/Extra.v` (D1), and `MLTTUniverses/AutoSubst/Extra.v` and `MLTTTarget/AutoSubst/Extra.v` (D3 and D5, an
+  identical pair), declare the notations `comp` and `idterm`, kept from LogRel-Coq, which no file reads: the token
+  `idterm` occurs nowhere else, and `comp` elsewhere only as C4's own type of computations. The unused-declaration scans
+  of earlier reviews took lemmas and definitions, not these. Deleting them gains two fewer names to read past at `arr`, and
+  nothing builds on them. Fix: delete both lines from the three files. D1's and D3's copies compile so outside the
+  repository; D5's is the same text.
+- D1 (`MLTT/`) has 34 imports in 27 files that the file does not need and that spare it modules loaded by no other route,
+  as `docs/process/reviewing.md` asks. By file: `Algorithmic/ConvTransitivity.v` `ConvConvAlgo`;
+  `AlgorithmicJudgments.v` and `LogicalRelation/Definition/Prelude.v` `GenericAll`; `GenericDerived.v` `GenericConsequences`;
+  `GenericDeterminism.v` `GenericTypingRenToWk`; `LogicalRelation/Definition/Nat.v` `Ne`; `LogicalRelation/Definition/Pi.v`
+  `Prelude` and `Poly`; `LogicalRelation/InstKripke.v` `Weakening`; `LogicalRelation/Introductions/Empty.v`,
+  `Validity/Introductions/Empty.v` and `Validity/Introductions/Nat.v` `SimpleArr`; `LogicalRelation/Irrelevance.v`,
+  `Validity/Introductions/Universe.v` and `Validity/ValidityTactics.v` `Escape`; `LogicalRelation/NormalRed.v` `Weakening`,
+  `Neutral` and `Reduction`; `Syntax/NormalForms.v` `Context`; `Syntax/UntypedReduction.v` `WeakeningSimpl`;
+  `Syntax/Weakening.v` `Notations` and `NormalFormsRen`; `TypingProperties/Examples.v` `WeakDeclarativeInstance`;
+  `TypingProperties/NeutralConv.v` `TypeInjectivity`; `TypingProperties/PropertiesDefinition.v` `NormalisationDefinition`;
+  `Validity/Introductions/Lambda.v` `Application` and `Var`; `Validity/Introductions/Pi.v` `Introductions.Pi` of
+  `LogicalRelation` and `Poly` of `Validity`; `Validity/Introductions/Poly.v` `Universe`;
+  `Validity/Introductions/SimpleArr.v` `Lambda`; `Validity/Introductions/Var.v` `Universe` of `LogicalRelation` and `Escape`;
+  `Validity/Validity.v` `Properties`. Taking them out gains each file the imports it uses, and a shorter rebuild. What
+  builds on it: only files above that may load a module through one of them, each of which then gets the import itself.
+  Fix: remove them, rebuild, and give any such file its import. Each file compiles on a copy with all of its removals
+  together; the files above were not recompiled.
