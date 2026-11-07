@@ -3,8 +3,8 @@
     clause reduces to the predicate at the abstraction of the code's own
     decoding ([ucl_code], by NbeKanSame.v's [ckan_rel_abs_same]). That
     abstraction is a Π or Σ type of decodings of its slots, Kan against
-    every right side by NbeKanPiAny.v's [ckan_at_pi_any] and
-    NbeKanSigmaAny.v's [ckan_at_sigma_any] where each slot, at every pair
+    every right side by NbeKanElAny.v's [ckan_at_pi_any] and
+    [ckan_at_sigma_any] where each slot, at every pair
     reached along the line, is related at [TU l]. A slot at such a pair
     computes as its part at a pair reached from the code's environment
     ([slots_reach]; NbeSlotCof.v), where the part's judgment relates it.
@@ -20,7 +20,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Stages.
 From Loquat.CartesianUniverses Require Export NbeKanSigmaAny.
-From Loquat.CartesianUniverses Require Import NbeSlotCof NbeAbsSlots NbeAbsMove NbeReach NbeKanSame NbeKanRel NbeKanCof NbeKanU
+From Loquat.CartesianUniverses Require Import NbeKanElAny NbeSlotCof NbeAbsSlots NbeAbsMove NbeReach NbeKanSame NbeKanRel NbeKanCof NbeKanU
   NbeKanBool NbeKanLeftSubst NbeKanFill NbeCtx NbeSemCodes NbeSemElCodes NbeSemForm NbeSubst NbeSubstWk NbePerLaws
   NbeNeApp NbeSemDsubst NbeRegularRead.
 Import ListNotations.

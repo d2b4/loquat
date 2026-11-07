@@ -5,11 +5,7 @@
     head along the line (NbeKanGlueOn.v's [ckan_at_head_r]). At a Π type it is
     [ckan_at_pi]. At a decoding it is NbeKanElNe.v's [ckan_at_el_any] with the
     sides swapped, each code read, at its head, being a Π type ([teq_pi_chead]).
-    Another head relates to no Π type ([ckan_at_pi_off_l]). At parts that are
-    decodings of codes related at [TU j] ([ckan_at_pi_any], part (n3d8h3c6a)),
-    the parts are Kan against every right side by NbeKanLineEl.v's [ckan_at_el];
-    the family's instance at a term is related at [TU j] up to [csb], by
-    NbeKanInst.v's [csb_eval_inst].
+    Another head relates to no Π type ([ckan_at_pi_off_l]).
 
     Source: Written here, after NbeKanGlueAny.v's [ckan_at_glue_any]; C3
     (CartesianCircle) has no universes.
@@ -21,8 +17,8 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export NbeKanGlueAny.
-From Loquat.CartesianUniverses Require Import NbeKanPi NbeKanInst NbeKanSb NbeKanElNe
-  NbeKanLineEl NbeCanon NbeKanSelf SyntaxLaws
+From Loquat.CartesianUniverses Require Import NbeKanPi NbeKanElNe
+  NbeCanon NbeKanSelf
   NbeRegularRead.
 Import ListNotations.
 
@@ -61,38 +57,6 @@ Proof.
     intros s x; exact (cper_refl _ _ _ _ _ (cereg_shift s _ (cereg_ccons _ _ R GX)) (Hu s x)).
 Qed.
 
-(** At parts that are decodings of codes related at [TU j]. *)
-Lemma cpi_parts_el l j u w rho delta : cereg rho ->
-  (forall E1 D1 x, kreach rho rho delta E1 E1 D1 ->
-     exists c, cper (TU j) rho delta (ceval u E1 (dscons x D1)) c) ->
-  (forall E1 D1 x a, kreach rho rho delta E1 E1 D1 -> cper (TEl u) E1 (dscons x D1) a a ->
-     exists c, cper (TU j) rho delta (ceval w (ccons a E1) (dscons x D1)) c) ->
-  cpi_parts l (TEl u) (TEl w) rho delta.
-Proof.
-  intros G UA UW; split; intros xi sigma z e He; destruct (cper_reg _ _ _ _ _ He) as (R & _);
-    assert (GX : cereg (cenv_ren xi (cenv_shift sigma rho))) by (apply cereg_ren, cereg_shift, G).
-  - intros s x A1 E1 GE; cbn [ty_ren ty_dsubst].
-    apply (ckan_at_el l j); [apply cereg_shift, cereg_ccons; assumption | exact GE |].
-    intros s2 x2.
-    destruct (UA _ _ x2 (kreach_shift _ _ _ s2 _ _ _ (kreach_shift _ _ _ s _ _ _ (kreach_ren1 rho rho delta xi sigma))))
-      as (c & Hc).
-    exists c; apply (cper_univ_move j rho delta).
-    refine (cper_l_sim _ _ _ _ _ _ G (creg_eval _ _ _ (cereg_shift _ _ (cereg_shift _ _ (cereg_ccons _ _ R GX)))) _ Hc).
-    apply csim_eval; intros m; exists S, (dup dshift).
-    split; [apply tm_dsubst_ren | split; [intros [| n]; reflexivity | intros k; apply vsim_refl]].
-  - intros u0 Hu B1 E1 GE; cbn [ty_subst].
-    assert (GC : cereg (ccons e (cenv_ren xi (cenv_shift sigma rho)))) by (apply cereg_ccons; assumption).
-    apply (ckan_at_el l j); [exact GC | exact GE |].
-    intros s x.
-    pose proof (Hu s x) as Hs; cbn zeta in Hs.
-    pose proof (cereg_shift s _ GC) as GS.
-    pose proof (cper_refl _ _ _ _ _ GS Hs) as Ha.
-    apply (proj1 (cper_ty_ren _ _ _ _ _ _ GS)) in Ha.
-    destruct (UW _ _ x _ (kreach_shift _ _ _ s _ _ _ (kreach_ren1 rho rho delta xi sigma)) Ha) as (c & Hc).
-    exists c; apply (cper_univ_move j rho delta).
-    exact (cper_l_sb _ _ _ _ _ _ G (creg_eval _ _ _ GS) (csb_eval_inst S u0 w _ _ GS) Hc).
-Qed.
-
 (** * Another head *)
 
 Lemma ckan_at_pi_off_l l A' A B rho rho' delta :
@@ -108,32 +72,7 @@ Proof.
   destruct A'; try contradiction; try (rewrite decide_call_generic in HA0); inversion D; subst; congruence.
 Qed.
 
-(** * Reaching from the identity stage *)
-
-(** A pair reached from the identity stage is reached from every stage,
-    at that stage composed. *)
-Lemma kreach_from_id E E' D' E1 E1' D1 : kreach E E' dvar E1 E1' D1 ->
-  exists D2, kreach E E' D' E1 E1' D2 /\ seq D2 (dcomp D1 D').
-Proof.
-  intros K; induction K as [| xi sigma E1 E1' D1 _ (D2 & K2 & Q) | s E1 E1' D1 _ (D2 & K2 & Q)].
-  - exists D'; split; [apply kreach_refl | exact (seq_sym _ _ (dcomp_id_l _))].
-  - exists (dcomp sigma D2); split; [apply kreach_ren, K2 |].
-    exact (seq_trans _ _ _ (dcomp_seq _ _ _ _ (seq_refl _) Q) (seq_sym _ _ (dcomp_assoc _ _ _))).
-  - exists (dcomp s D2); split; [apply kreach_shift, K2 |].
-    exact (seq_trans _ _ _ (dcomp_seq _ _ _ _ (seq_refl _) Q) (seq_sym _ _ (dcomp_assoc _ _ _))).
-Qed.
-
 (** * Against every right side *)
-
-(** A pair reached from a later stage of the line, at the identity stage,
-    is reached from the line, at a stage equal to its own composed with
-    the later stage. *)
-Lemma reach_later rho delta sigma E1 D1 : kreach (cenv_shift sigma rho) (cenv_shift sigma rho) dvar E1 E1 D1 ->
-  exists D2, kreach rho rho delta E1 E1 D2 /\ seq D2 (dcomp D1 (dcomp sigma delta)).
-Proof.
-  intros K; destruct (kreach_from_id _ _ (dcomp sigma delta) _ _ _ K) as (D2 & K2 & Q).
-  exists D2; split; [exact (kreach_trans _ _ _ _ _ _ _ _ _ (kreach_shift _ _ _ sigma _ _ _ (kreach_refl _ _ _)) K2) | exact Q].
-Qed.
 
 Section PiAny.
 
@@ -169,36 +108,6 @@ Proof.
 Qed.
 
 End PiAny.
-
-(** At decodings of codes related at [TU j]: each instance's codes are read
-    at a stage reached from the line. *)
-Theorem ckan_at_pi_any l j u w rho rho' delta : cereg rho -> cereg rho' ->
-  (forall E1 D1 x, kreach rho rho delta E1 E1 D1 ->
-     exists c, cper (TU j) rho delta (ceval u E1 (dscons x D1)) c) ->
-  (forall E1 D1 x a, kreach rho rho delta E1 E1 D1 -> cper (TEl u) E1 (dscons x D1) a a ->
-     exists c, cper (TU j) rho delta (ceval w (ccons a E1) (dscons x D1)) c) ->
-  forall A', ckan_at l (TPi (TEl u) (TEl w)) A' rho rho' delta.
-Proof.
-  intros G G' UA UW A'; apply ckan_at_pi_parts_any; [exact G | exact G' | exact (cpi_parts_el _ _ _ _ _ _ G UA UW) |].
-  intros sigma; pose proof (cereg_shift sigma _ G) as Gs; cbn [ty_dsubst].
-  apply (cpi_parts_el _ j _ _ _ _ Gs).
-  - intros E1 D1 x K; destruct (reach_later rho delta _ _ _ K) as (D3 & K3 & Q).
-    destruct (UA _ _ x K3) as (c0 & H0); exists c0; apply (cper_univ_move j rho delta).
-    destruct (kreach_reg _ _ _ _ _ _ Gs Gs K) as (G1 & _).
-    refine (cper_l_sim _ _ _ _ _ _ G (creg_eval _ _ _ G1) (csim_dsubst_at _ _ _ _) _).
-    refine (cper_l_eq _ _ _ _ _ _ G (creg_eval _ _ _ G1) _ H0).
-    exact (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (seq_point_dup_comp _ _ _ _ Q))).
-  - intros E1 D1 x a K Ha; destruct (reach_later rho delta _ _ _ K) as (D3 & K3 & Q).
-    destruct (kreach_reg _ _ _ _ _ _ Gs Gs K) as (G1 & _).
-    destruct (cper_reg _ _ _ _ _ Ha) as (Ra & _).
-    assert (Ha3 : cper (TEl u) E1 (dscons x D3) a a).
-    { exact (proj1 (cper_ty_dsubst_seq (TEl u) (dup (dcomp sigma delta)) _ _ _ _ _ G1 (seq_point_dup_comp _ _ _ _ Q)) Ha). }
-    destruct (UW _ _ x _ K3 Ha3) as (c0 & H0); exists c0; apply (cper_univ_move j rho delta).
-    pose proof (cereg_ccons _ _ Ra G1) as G2.
-    refine (cper_l_sim _ _ _ _ _ _ G (creg_eval _ _ _ G2) (csim_dsubst_at _ _ _ _) _).
-    refine (cper_l_eq _ _ _ _ _ _ G (creg_eval _ _ _ G2) _ H0).
-    exact (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (seq_point_dup_comp _ _ _ _ Q))).
-Qed.
 
 (** * Examples *)
 

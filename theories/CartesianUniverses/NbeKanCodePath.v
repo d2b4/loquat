@@ -1,7 +1,7 @@
 (** The Kan clause at the codes of path types in C4's completeness model
     (C4's Norm, part (n3d8h3d1), docs/plans/c4-norm.md): the predicate at
     the abstraction of the code's decoding, a path type whose line is the
-    decoding of a slot, is NbeKanPathAny.v's [ckan_at_path_any]. The slot
+    decoding of a slot, is NbeKanElAny.v's [ckan_at_path_any]. The slot
     at a point of the line and of the path computes as the line's code
     there (NbeKanCodePi.v's [slots_reach_at], NbeSlotCof.v's
     [slot_cof_plam]), which its judgment relates at [TU l]; the endpoints
@@ -16,7 +16,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export NbeKanCodePi.
-From Loquat.CartesianUniverses Require Import NbeKanPathAny NbeSlotCof NbeSemDsubst NbeKanU.
+From Loquat.CartesianUniverses Require Import NbeKanElAny NbeSlotCof NbeSemDsubst NbeKanU.
 Import ListNotations.
 
 Theorem csem_kan_cpath phi Gamma l a a0 a1 : csem_ctx phi Gamma ->

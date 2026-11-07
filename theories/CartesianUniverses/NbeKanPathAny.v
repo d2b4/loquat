@@ -6,11 +6,9 @@
     [ckan_at_path]; the endpoints ask nothing. At a decoding it is NbeKanElNe.v's
     [ckan_at_el_any] with the sides swapped, each code read, at its head, being a
     path type ([teq_path_chead]). Another head relates to no path type
-    ([ckan_at_path_off_l]). At a line that is the decoding of a code related at
-    [TU j] ([ckan_at_path_any], part (n3d8h3d1)), the line is Kan against every
-    right side by NbeKanLineEl.v's [ckan_at_el].
+    ([ckan_at_path_off_l]).
 
-    Source: Written here, after NbeKanPiAny.v's [ckan_at_pi_any]; C3
+    Source: Written here, after NbeKanPiAny.v's [ckan_at_pi_parts_any]; C3
     (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
@@ -20,7 +18,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export NbeKanPiAny.
-From Loquat.CartesianUniverses Require Import NbeKanPath NbeKanElNe NbeKanLineEl
+From Loquat.CartesianUniverses Require Import NbeKanPath NbeKanElNe
   NbeCanon NbeKanSelf NbeRegularRead.
 Import ListNotations.
 
@@ -42,23 +40,6 @@ Theorem ckan_at_path_parts l A A1 a0 a1 b0 b1 rho rho' delta : cereg rho -> cere
   cpath_parts l A rho delta -> ckan_at l (TPath A a0 a1) (TPath A1 b0 b1) rho rho' delta.
 Proof.
   intros G G' K; apply ckan_at_path; [exact G | exact G' |]; intros sigma y; apply K, cereg_shift, G'.
-Qed.
-
-(** At a line that is a decoding of a code related at [TU j]. *)
-Lemma cpath_parts_el l j u rho delta : cereg rho ->
-  (forall E1 D1 x r, kreach rho rho delta E1 E1 D1 ->
-     exists c, cper (TU j) rho delta (ceval u E1 (dscons r (dscons x D1))) c) ->
-  cpath_parts l (TEl u) rho delta.
-Proof.
-  intros G UA sigma y A1 E1 GE; cbn [ty_dsubst].
-  apply (ckan_at_el l j); [apply cereg_shift, G | exact GE |]; intros s x.
-  pose proof (cereg_shift s _ (cereg_shift sigma _ G)) as GS.
-  destruct (UA _ _ x (dsubst s y) (kreach_shift _ _ _ s _ _ _ (kreach_shift _ _ _ sigma _ _ _ (kreach_refl _ _ _))))
-    as (c & Hc).
-  exists c; apply (cper_univ_move j rho delta).
-  refine (cper_l_sim _ _ _ _ _ _ G (creg_eval _ _ _ GS) (csim_dsubst_at _ _ _ _) _).
-  refine (cper_l_eq _ _ _ _ _ _ G (creg_eval _ _ _ GS) _ Hc).
-  exact (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (seq_swap_point _ _ _ _))).
 Qed.
 
 (** * Another head *)
@@ -111,26 +92,6 @@ Proof.
 Qed.
 
 End PathAny.
-
-(** At a line that is a decoding of a code related at [TU j]: each instance's
-    code is read at a stage reached from the line. *)
-Theorem ckan_at_path_any l j u a0 a1 rho rho' delta : cereg rho -> cereg rho' ->
-  (forall E1 D1 x r, kreach rho rho delta E1 E1 D1 ->
-     exists c, cper (TU j) rho delta (ceval u E1 (dscons r (dscons x D1))) c) ->
-  forall A', ckan_at l (TPath (TEl u) a0 a1) A' rho rho' delta.
-Proof.
-  intros G G' UA A'; apply ckan_at_path_parts_any; [exact G | exact G' | exact (cpath_parts_el _ _ _ _ _ G UA) |].
-  intros sigma; pose proof (cereg_shift sigma _ G) as Gs; cbn [ty_dsubst].
-  apply (cpath_parts_el _ j _ _ _ Gs).
-  intros E1 D1 x y K; destruct (reach_later rho delta _ _ _ K) as (D3 & K3 & Q).
-  destruct (UA _ _ x y K3) as (c0 & H0); exists c0; apply (cper_univ_move j rho delta).
-  destruct (kreach_reg _ _ _ _ _ _ Gs Gs K) as (G1 & _).
-  refine (cper_l_sim _ _ _ _ _ _ G (creg_eval _ _ _ G1) (csim_dsubst_at _ _ _ _) _).
-  refine (cper_l_eq _ _ _ _ _ _ G (creg_eval _ _ _ G1) _ H0).
-  refine (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (seq_point_dup_comp _ _ _ _ _))).
-  exact (seq_sym _ _ (seq_point_dup_comp _ _ _ _ Q)).
-Qed.
-
 
 (** * Examples *)
 

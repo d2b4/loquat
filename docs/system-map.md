@@ -768,17 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `CartesianUniverses/NbeKanPiAny.v`'s `ckan_at_pi_any`, `NbeKanSigmaAny.v`'s `ckan_at_sigma_any` and `NbeKanPathAny.v`'s
-  `ckan_at_path_any` (section 7) are special cases of `NbeKanValidAny.v`'s `ckan_at_valid`, at parts that are decodings,
-  yet each file keeps its own proof, by `cpi_parts_el`, `csigma_parts_el` or `cpath_parts_el` at the closure and again at
-  each instance at the identity stage, through `reach_later` and `kreach_from_id`. Removing them gains about a hundred
-  lines of moves along instances that `cvalid_sb` now does once. Only `NbeKanCodePi.v` and `NbeKanCodePath.v` read the
-  three theorems, and neither is loaded by `NbeKanValidAny.v`, so they can read them from above it. `ckan_at_glue_any`
-  cannot follow: `NbeKanUGlueOff.v` reads it and `NbeKanValidAny.v` loads that file, through `NbeKanCon.v`. Fix: state the
-  three, unchanged, in a new `NbeKanElAny.v` above `NbeKanValidAny.v`, by `ckan_at_valid`, with a decoding's type related
-  to itself from its code's relation by `teq_decode_urel` and `tself_of`; delete the three `_el` lemmas, `reach_later` and
-  `kreach_from_id`; import the new file in the two readers. All three statements compile so on a copy above the built tree;
-  the readers were not recompiled.
 - `CartesianUniverses/NbeKanGlueOn.v`'s `ckan_at_glue_cases` (section 7) has no reader, only mentions in the headers of
   `NbeKanGlueAny.v` and `NbeKanLineGlue.v`, and `NbeKanGlueAny.v`'s `ckan_at_glue_parts_any` covers what it leaves out, a
   decoding at the head. Nothing builds on it. Fix: delete it, and have `NbeKanGlueAny.v`'s header credit
