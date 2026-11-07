@@ -525,6 +525,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingCoeFun.v` | written | here, following C4's `gsem_T_lam` (`GluingPiRules.v`), at one closure instead of a rule's instance, and `NbeKanCoeFun.v`, the same function in the model; C3 has no universes |
 | `CartesianUniverses/GluingIsEquivPoint.v` | written | here, following C4's `gsem_equiv_fam` (`GluingEquivTy.v`), at a glued substitution of a line's points, and `ckan_at_line_coe_is_equiv` (`NbeKanIsEquivFun.v`), the same line in the model; C3 has no universes |
 | `CartesianUniverses/GluingIsEquivLine.v` | written | here, following `ckan_at_line_coe_is_equiv` (`NbeKanIsEquivFun.v`), the same line in the model; C3 has no universes |
+| `CartesianUniverses/GluingCoeIsEquiv.v` | written | here, following `NbeKanCoeIsEquiv.v`, the same coercion in the model, and `gl_coe_fun` and `gtie_coe_fun` (`GluingCoeFun.v`); C3 has no universes |
 | `CartesianUniverses/GluingKanSigma.v` | written | here, following C3's `GluingComAtSigma.v`: a composition at a Σ line in gluing, at the pair of the compositions of its components |
 | `CartesianUniverses/GluingKanCode.v` | written | here, following C4's `NbeElPrem.v` and `NbeKanEl.v`: the Kan predicate of gluing at a decoding of a code, through its abstraction |
 | `CartesianUniverses/GluingUniv.v` | written | here, following C4-SNe's `CompRules.v` and `CompCodes.v`: the formation of universes and decodings, what a code whose decoding is a glued type asks, and the codes `cU`, `cbool` and `cs1`, in the semantic judgments |

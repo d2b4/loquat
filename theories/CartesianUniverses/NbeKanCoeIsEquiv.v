@@ -146,6 +146,28 @@ Proof.
   intros [| n]; [| reflexivity]; unfold x; cbn; unfold dcomp; rewrite <- !dsubst_comp, Er'; reflexivity.
 Qed.
 
+(** At the source, the line's type of proofs is the type over the
+    identity. *)
+Lemma cteq_line_id sigma :
+  cteq j (is_equiv (TEl X0) (TEl t) F0) (cenv_shift sigma rho) (dscons (dsubst (dcomp sigma delta) r') (dcomp sigma delta))
+    (is_equiv (TEl X0) (TEl X0) id_fun) (cenv_shift sigma rho) (dscons (dsubst (dcomp sigma delta) r') (dcomp sigma delta)).
+Proof.
+  assert (Gs : cereg (cenv_shift sigma rho)) by reg.
+  set (x := dsubst (dcomp sigma delta) r').
+  pose proof (Ht sigma x (sat_later _ _ _ Ha)) as Hx.
+  pose proof (cper_line_src j r' r1' a t t' rho rho' delta G G' Er' Ht sigma x (sat_later _ _ _ Ha)) as HX.
+  assert (HT : cper (TU j) (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
+    (ceval X0 (cenv_shift sigma rho) (dscons x (dcomp sigma delta)))
+    (ceval X0 (cenv_shift sigma rho) (dscons x (dcomp sigma delta)))) by exact (cper_refl _ _ _ _ _ Gs HX).
+  assert (HB : cper (TU j) (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
+    (ceval t (cenv_shift sigma rho) (dscons x (dcomp sigma delta)))
+    (ceval X0 (cenv_shift sigma rho) (dscons x (dcomp sigma delta)))).
+  { apply (cper_univ_line_src j t r' rho delta sigma x _ _ _ G), (cper_refl _ _ _ _ _ Gs Hx). }
+  exact (cteq_is_equiv j (TEl X0) (TEl t) F0 (TEl X0) (TEl X0) id_fun _ _ _ Gs Gs
+    (kreach_cteq_el _ _ _ _ _ _ Gs Gs HT) (kreach_cteq_el _ _ _ _ _ _ Gs Gs HB)
+    (cper_coe_fun_src sigma x eq_refl)).
+Qed.
+
 (** At the source, the identity equivalences of the tube's codes are
     related at the line's type of proofs that its function is an
     equivalence. *)
@@ -162,19 +184,36 @@ Proof.
   pose proof (proj2 (cper_ty_dsubst_seq _ dshift _ (dscons x (dcomp sigma delta)) _ _ _ Gs
     ltac:(intros n; reflexivity)) H0) as H1.
   rewrite ty_dsubst_is_equiv in H1; cbn [ty_dsubst tm_dsubst id_fun] in H1.
-  pose proof (Ht sigma x (sat_later _ _ _ Ha)) as Hx.
-  pose proof (cper_line_src j r' r1' a t t' rho rho' delta G G' Er' Ht sigma x (sat_later _ _ _ Ha)) as HX.
-  assert (HT : cper (TU j) (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
-    (ceval X0 (cenv_shift sigma rho) (dscons x (dcomp sigma delta)))
-    (ceval X0 (cenv_shift sigma rho) (dscons x (dcomp sigma delta)))) by exact (cper_refl _ _ _ _ _ Gs HX).
-  assert (HB : cper (TU j) (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
-    (ceval t (cenv_shift sigma rho) (dscons x (dcomp sigma delta)))
-    (ceval X0 (cenv_shift sigma rho) (dscons x (dcomp sigma delta)))).
-  { apply (cper_univ_line_src j t r' rho delta sigma x _ _ _ G), (cper_refl _ _ _ _ _ Gs Hx). }
-  pose proof (cteq_is_equiv j (TEl X0) (TEl t) F0 (TEl X0) (TEl X0) id_fun _ _ _ Gs Gs
-    (kreach_cteq_el _ _ _ _ _ _ Gs Gs HT) (kreach_cteq_el _ _ _ _ _ _ Gs Gs HB)
-    (cper_coe_fun_src sigma x eq_refl)) as T.
-  exact (proj2 (cper_teq _ _ _ _ _ _ _ _ _ Gs Gs T) H1).
+  exact (proj2 (cper_teq _ _ _ _ _ _ _ _ _ Gs Gs (cteq_line_id sigma)) H1).
+Qed.
+
+(** The line's types are related at each later stage and point. *)
+Lemma cteq_line_is_equiv sigma x :
+  cteq j (is_equiv (TEl X0) (TEl t) F0) (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
+    (is_equiv (TEl (tm_dshift (tm_dsubst1 r1' t'))) (TEl t')
+       (coe_fun (tm_dsubst (dup dshift) t') (dshift_dim r1') (dvar 0)))
+    (cenv_shift sigma rho') (dscons x (dcomp sigma delta)).
+Proof.
+  assert (Gs : cereg (cenv_shift sigma rho)) by reg.
+  assert (Gs' : cereg (cenv_shift sigma rho')) by reg.
+  apply (cteq_is_equiv _ _ _ _ _ _ _ _ _ _ Gs Gs').
+  - exact (kreach_cteq_el _ _ _ _ _ _ Gs Gs'
+      (cper_line_src j r' r1' a t t' rho rho' delta G G' Er' Ht sigma x (sat_later _ _ _ Ha))).
+  - exact (kreach_cteq_el _ _ _ _ _ _ Gs Gs' (Ht sigma x (sat_later _ _ _ Ha))).
+  - exact (cper_coe_fun_line j r' r1' a t t' rho rho' delta G G' Er' Ht Ha sigma x).
+Qed.
+
+(** The coercions' base: the identity equivalences at the line's type at [r']. *)
+Lemma cper_id_base :
+  cper (is_equiv (TEl X0) (TEl t) F0) rho (dscons (dsubst delta r') delta)
+    (ceval (id_is_equiv (TEl (tm_dsubst1 r' t))) rho delta)
+    (ceval (id_is_equiv (TEl (tm_dsubst1 r1' t'))) rho' delta).
+Proof.
+  refine (cper_move _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) G (ceenv_shift_dvar _ G) _
+    (comp_eq_eval _ _ _ _ _ (ceenv_shift_dvar _ G) (dcomp_id_l delta))
+    (comp_eq_eval _ _ _ _ _ (ceenv_shift_dvar _ G') (dcomp_id_l delta))
+    (creg_eval _ _ _ G) (creg_eval _ _ _ G') (cper_id_src dvar)).
+  rewrite (dsubst_seq _ _ r' (dcomp_id_l delta)); exact (dscons_seq _ _ _ (dcomp_id_l delta)).
 Qed.
 
 (** Where [α] holds, the coercions of the identity equivalences along
@@ -189,29 +228,8 @@ Lemma cper_coe_is_equiv_clauses :
      (ceval (coe_is_equiv t r r') rho delta) (ceval (id_is_equiv (TEl (tm_dsubst1 r1' t'))) rho' delta)).
 Proof.
   pose proof (ckan_at_line_coe_is_equiv j r' r1' a t t' rho rho' delta G G' Er' Ht Ha j) as K.
-  assert (HA : forall sigma x,
-    cteq j (is_equiv (TEl X0) (TEl t) F0) (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
-      (is_equiv (TEl (tm_dshift (tm_dsubst1 r1' t'))) (TEl t')
-         (coe_fun (tm_dsubst (dup dshift) t') (dshift_dim r1') (dvar 0)))
-      (cenv_shift sigma rho') (dscons x (dcomp sigma delta))).
-  { intros sigma x.
-    assert (Gs : cereg (cenv_shift sigma rho)) by reg.
-    assert (Gs' : cereg (cenv_shift sigma rho')) by reg.
-    apply (cteq_is_equiv _ _ _ _ _ _ _ _ _ _ Gs Gs').
-    - exact (kreach_cteq_el _ _ _ _ _ _ Gs Gs'
-        (cper_line_src j r' r1' a t t' rho rho' delta G G' Er' Ht sigma x (sat_later _ _ _ Ha))).
-    - exact (kreach_cteq_el _ _ _ _ _ _ Gs Gs' (Ht sigma x (sat_later _ _ _ Ha))).
-    - exact (cper_coe_fun_line j r' r1' a t t' rho rho' delta G G' Er' Ht Ha sigma x). }
-  assert (Hb : cper (is_equiv (TEl X0) (TEl t) F0) rho (dscons (dsubst delta r') delta)
-    (ceval (id_is_equiv (TEl (tm_dsubst1 r' t))) rho delta)
-    (ceval (id_is_equiv (TEl (tm_dsubst1 r1' t'))) rho' delta)).
-  { refine (cper_move _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) G (ceenv_shift_dvar _ G) _
-      (comp_eq_eval _ _ _ _ _ (ceenv_shift_dvar _ G) (dcomp_id_l delta))
-      (comp_eq_eval _ _ _ _ _ (ceenv_shift_dvar _ G') (dcomp_id_l delta))
-      (creg_eval _ _ _ G) (creg_eval _ _ _ G') (cper_id_src dvar)).
-    rewrite (dsubst_seq _ _ r' (dcomp_id_l delta)); exact (dscons_seq _ _ _ (dcomp_id_l delta)). }
   destruct (K r' r1' r r1 cbot cbot abort abort (id_is_equiv (TEl (tm_dsubst1 r' t)))
-              (id_is_equiv (TEl (tm_dsubst1 r1' t'))) Er' Er (fun _ => iff_refl _) HA Hb
+              (id_is_equiv (TEl (tm_dsubst1 r1' t'))) Er' Er (fun _ => iff_refl _) cteq_line_is_equiv cper_id_base
               ltac:(intros ? ? F; discriminate F) ltac:(intros ? F; discriminate F)) as (K1 & _ & K3).
   exact (conj K1 K3).
 Qed.

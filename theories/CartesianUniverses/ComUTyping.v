@@ -92,19 +92,27 @@ Qed.
 
 (** The paper's [e], typed: the identity's proof coerced along the line
     of [isEquiv(λx.coe^{z:r'→z}_T(x))] from [r'] to [r]. *)
+(** The line of [is_equiv] types along which [coe_is_equiv] coerces. *)
+Lemma is_equiv_line_wf psi Gamma t r' :
+  wf_ty (cshift_ctx psi) (dshift_ctx Gamma) (TEl t) ->
+  wf_ty (cshift_ctx psi) (dshift_ctx Gamma)
+    (is_equiv (TEl (tm_dshift (tm_dsubst1 r' t))) (TEl t)
+       (coe_fun (tm_dsubst (dup dshift) t) (dshift_dim r') (dvar 0))).
+Proof.
+  intros Ht; pose proof (wf_ty_dsubst1 _ _ _ r' Ht) as HA.
+  apply is_equiv_wf; [exact (wf_ty_dshift _ _ _ HA) | exact Ht |].
+  eapply has_ty_at;
+    [exact (coe_fun_typed _ _ _ (dshift_dim r') (dvar 0) (line_El_wf _ _ _ Ht)) |].
+  rewrite tm_dsubst1_fill_tube; do 2 f_equal; dext.
+Qed.
+
 Lemma coe_is_equiv_typed psi Gamma t r r' :
   wf_ty (cshift_ctx psi) (dshift_ctx Gamma) (TEl t) ->
   has_ty psi Gamma (coe_is_equiv t r r')
     (is_equiv (TEl (tm_dsubst1 r' t)) (TEl (tm_dsubst1 r t)) (coe_fun t r' r)).
 Proof.
   intros Ht; pose proof (wf_ty_dsubst1 _ _ _ r' Ht) as HA.
-  assert (HL : wf_ty (cshift_ctx psi) (dshift_ctx Gamma)
-    (is_equiv (TEl (tm_dshift (tm_dsubst1 r' t))) (TEl t)
-       (coe_fun (tm_dsubst (dup dshift) t) (dshift_dim r') (dvar 0)))).
-  { apply is_equiv_wf; [exact (wf_ty_dshift _ _ _ HA) | exact Ht |].
-    eapply has_ty_at;
-      [exact (coe_fun_typed _ _ _ (dshift_dim r') (dvar 0) (line_El_wf _ _ _ Ht)) |].
-    rewrite tm_dsubst1_fill_tube; do 2 f_equal; dext. }
+  pose proof (is_equiv_line_wf _ _ _ r' Ht) as HL.
   unfold coe_is_equiv; eapply has_ty_at;
     [apply (has_ty_coe _ _ _ r' r _ HL) | apply ty_dsubst1_is_equiv_line].
   rewrite ty_dsubst1_is_equiv_line.

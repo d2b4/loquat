@@ -163,44 +163,43 @@ Proof.
   refine (comp_eq_trans _ _ _ (comp_eq_eval _ _ _ _ _ (ceenv_ren_id _) (seq_refl _)) (comp_eq_sym _ _ (comp_eq_shift_eval _ _ _ _ G))).
 Qed.
 
+(** The tube of a line of codes, in the environment of its context, against the closure moved to the
+    identity stage. *)
+Lemma gcl_tube_id l j U Ex Dx Theta u1 : cereg Ex -> wf_ctx [] Theta -> gcode_line l j U Ex Dx Theta u1 ->
+  forall s z, cper (TU j) (cenv_shift s (cenv_id Theta)) (dscons z (dcomp s dvar))
+    (ctube u1 (cenv_id Theta) dvar s z) (ctube (tm_dsubst (dup Dx) U) Ex dvar s z).
+Proof.
+  intros Gx HT Hl s z.
+  pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
+  pose proof (cereg_shift s _ GT) as GS.
+  pose proof (cereg_shift s _ Gx) as GX.
+  pose proof (cereg_cenv_ctx (dctx s Theta) (fun n => n)) as GI.
+  pose proof (proj1 judg_dsubst _ _ HT s) as Ws.
+  pose proof (gtie_id _ _ _ _ Ws (creg_eval _ _ _ GX) (gcl_tie _ _ _ _ _ _ _ Hl s z)) as Pt.
+  pose proof (cper_env_stage s Theta _ _ HT (gcl_typed _ _ _ _ _ _ _ Hl s z)) as Pe.
+  pose proof (cper_trans _ _ _ _ _ _ GI (cper_sym _ _ _ _ _ GI Pe) Pt) as P.
+  apply (cper_univ_move _ (cenv_id (dctx s Theta)) dvar).
+  refine (cper_r_sim _ _ _ _ _ _ GI (creg_eval _ _ _ GX) (csim_dsubst_at (dup Dx) U _ _) _).
+  refine (cper_r_eq _ _ _ _ _ _ GI (creg_eval _ _ _ GX) (comp_eq_eval U _ _ _ _ (ceenv_refl _) _) _).
+  2: refine (cper_l_eq _ _ _ _ _ _ GI (creg_eval _ _ _ GS) (comp_eq_eval u1 _ _ _ _ (ceenv_refl _) _) _).
+  3: exact (cper_csim_r _ _ _ _ _ _ _ GI (creg_eval _ _ _ GS) (creg_eval _ _ _ GX) (csim_dsubst_at _ u1 _ dvar) (csim_refl _) P).
+  - intros [| i]; [reflexivity |]; unfold dcomp, dup; cbn [dscons]; rewrite dsubst_comp.
+    apply (eq_trans (eq_sym (dsubst_seq _ _ (Dx i) (dcomp_id_r s)))); apply dsubst_ext; intros n; reflexivity.
+  - intros [| i]; [exact (dcomp_id_l (dscons z s) 0) | exact (eq_trans (dcomp_id_l (dscons z s) (S i)) (eq_sym (dcomp_id_r s i)))].
+Qed.
+
 (** [coe_fun]'s tie: its term in the environment of the context against the closure's value. *)
 Theorem gtie_coe_fun l j U E D Delta u q p : cereg E -> gcode_line l j U E D Delta u ->
   gtie Delta (TPi (TEl (tm_dsubst1 (dsubst D q) u)) (ty_ren S (TEl (tm_dsubst1 (dsubst D p) u))))
     (coe_fun u (dsubst D q) (dsubst D p)) (ceval (coe_fun U q p) E D).
 Proof.
-  intros G H tau xi Theta Hxi HT.
+  intros G H; apply gtie_of_stage; [exact G |]; intros tau xi Theta Hxi HT.
   pose proof (gcode_line_later _ _ _ _ _ _ _ _ _ _ G H Hxi HT) as Hl.
   pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
   pose proof (cereg_ren xi _ (cereg_shift tau _ G)) as Gx.
   rewrite ty_fun_later, tm_dsubst_coe_fun, tm_ren_coe_fun; cbn [ty_ren ty_dsubst]; rewrite !tm_point_later, !dsubst_comp.
-  set (u1 := tm_ren xi (tm_dsubst (dup tau) u)) in *.
-  set (Ex := cenv_ren xi (cenv_shift tau E)) in *.
-  change (fun n => dsubst tau (D n)) with (dcomp tau D).
-  set (Dx := dcomp tau D) in *.
-  refine (cper_r_eq _ _ _ _ _ _ GT (creg_ren _ _ (creg_shift _ _ (creg_eval _ _ _ G))) (comp_eq_sym _ _ (comp_eq_later _ _ _ _ _ G)) _).
-  (* The closure's side at the identity stage. *)
-  assert (Hu : forall s z, cper (TU j) (cenv_shift s (cenv_id Theta)) (dscons z (dcomp s dvar))
-      (ctube u1 (cenv_id Theta) dvar s z) (ctube (tm_dsubst (dup Dx) U) Ex dvar s z)).
-  { intros s z.
-    pose proof (cereg_shift s _ GT) as GS.
-    pose proof (cereg_shift s _ Gx) as GX.
-    pose proof (cereg_cenv_ctx (dctx s Theta) (fun n => n)) as GI.
-    pose proof (proj1 judg_dsubst _ _ HT s) as Ws.
-    pose proof (gtie_id _ _ _ _ Ws (creg_eval _ _ _ GX) (gcl_tie _ _ _ _ _ _ _ Hl s z)) as Pt.
-    pose proof (cper_env_stage s Theta _ _ HT (gcl_typed _ _ _ _ _ _ _ Hl s z)) as Pe.
-    pose proof (cper_trans _ _ _ _ _ _ GI (cper_sym _ _ _ _ _ GI Pe) Pt) as P.
-    apply (cper_univ_move _ (cenv_id (dctx s Theta)) dvar).
-    refine (cper_r_sim _ _ _ _ _ _ GI (creg_eval _ _ _ GX) (csim_dsubst_at (dup Dx) U _ _) _).
-    refine (cper_r_eq _ _ _ _ _ _ GI (creg_eval _ _ _ GX) (comp_eq_eval U _ _ _ _ (ceenv_refl _) _) _).
-    2: refine (cper_l_eq _ _ _ _ _ _ GI (creg_eval _ _ _ GS) (comp_eq_eval u1 _ _ _ _ (ceenv_refl _) _) _).
-    3: exact (cper_csim_r _ _ _ _ _ _ _ GI (creg_eval _ _ _ GS) (creg_eval _ _ _ GX) (csim_dsubst_at _ u1 _ dvar) (csim_refl _) P).
-    - intros [| i]; [reflexivity |]; unfold dcomp, dup; cbn [dscons]; rewrite dsubst_comp.
-      apply (eq_trans (eq_sym (dsubst_seq _ _ (Dx i) (dcomp_id_r s)))); apply dsubst_ext; intros n; reflexivity.
-    - intros [| i]; [exact (dcomp_id_l (dscons z s) 0) | exact (eq_trans (dcomp_id_l (dscons z s) (S i)) (eq_sym (dcomp_id_r s i)))]. }
-  pose proof (cper_coe_fun j u1 (tm_dsubst (dup Dx) U) (cenv_id Theta) Ex dvar (dsubst Dx q) (dsubst Dx q) (dsubst Dx p) (dsubst Dx p) GT Gx Hu eq_refl eq_refl) as Pm.
-  rewrite <- tm_dsubst_coe_fun in Pm.
-  pose proof (cper_csim_r _ _ _ _ _ _ _ GT (creg_eval _ _ _ GT) (creg_eval _ _ _ Gx) (csim_refl _) (csim_dsubst_at Dx (coe_fun U q p) Ex dvar) Pm) as P1.
-  exact (cper_r_eq _ _ _ _ _ _ GT (creg_eval _ _ _ Gx) (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (dcomp_id_l Dx)) P1).
+  rewrite tm_dsubst_coe_fun.
+  exact (cper_coe_fun j _ _ (cenv_id Theta) _ dvar _ _ _ _ GT Gx (gcl_tube_id _ _ _ _ _ _ _ Gx HT Hl) eq_refl eq_refl).
 Qed.
 
 (** * Examples *)

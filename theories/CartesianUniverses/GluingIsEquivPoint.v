@@ -45,6 +45,13 @@ Proof.
   apply cteq_is_equiv; [exact GT | exact Gx | apply kreach_cteq_el; first [exact GT | exact Gx | exact Pa] | apply kreach_cteq_el; first [exact GT | exact Gx | exact Pb] | exact Pf].
 Qed.
 
+(** The empty substitution, at any closure. *)
+Lemma genv_nil_at Delta E D : wf_ctx [] Delta -> cereg E -> genv [] [] Delta var E D.
+Proof.
+  intros HD G; split; [apply Instances.sat_nil | split; [apply C_nil | split; [exact HD | split; [exact G | split; [exact I |]]]]].
+  intros n A Hn; inversion Hn.
+Qed.
+
 Section Point.
 Variables (l j : nat) (U : tm) (E : cenv) (D : stage) (Delta : list ty) (u : tm) (q p : dim).
 Hypotheses (G : cereg E) (H : gcode_line l j U E D Delta u)
@@ -110,15 +117,9 @@ Proof.
 Qed.
 
 (** The closure and the instance of the generic function of the family. *)
-Let genv_base : genv [] [] Delta var E D.
-Proof.
-  split; [apply Instances.sat_nil | split; [apply C_nil | split; [exact HD | split; [exact G | split; [exact I |]]]]].
-  intros n A Hn; inversion Hn.
-Qed.
-
 Let genv_two : genv [] [TU j; TU j] Delta (scons y0 (scons x0 var)) (ccons cY (ccons cX E)) D.
 Proof.
-  pose proof (genv_cons _ _ _ _ _ _ (TU j) x0 cX l genv_base (W_U _ _ _ (C_nil _)) (Pself q _ _) Ctie_X (gcl_point_any q _ _ G)) as H1.
+  pose proof (genv_cons _ _ _ _ _ _ (TU j) x0 cX l (genv_nil_at _ _ D HD G) (W_U _ _ _ (C_nil _)) (Pself q _ _) Ctie_X (gcl_point_any q _ _ G)) as H1.
   exact (genv_cons _ _ _ _ _ _ (TU j) y0 cY l H1 (W_U _ _ _ (C_cons _ _ _ (C_nil _) (W_U _ _ _ (C_nil _)))) (Pself p _ _) Ctie_Y (gcl_point_any p _ _ G1)).
 Qed.
 
