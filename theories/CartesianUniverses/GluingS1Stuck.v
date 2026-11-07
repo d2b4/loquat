@@ -1,6 +1,7 @@
 (** A term glued at the circle (GluingS1.v's [gs1]) to a stuck composition [RHcom] and tied to
-    it (GluingTie.v's [gtie]) equals a composition whose tube and base are glued to the reading's
-    ([gs1_stuck_parts]), as in C3. Here they are also tied to the reading's
+    it (GluingTie.v's [gtie]) equals a composition at the reading's cofibration, which the term's
+    equals up to entailment ([com_s1_cof_swap]); its tube and base are glued to the reading's
+    by [gs1_hcom], as in C3, and here also tied to the reading's
     ([gtie_stuck_base], [gtie_stuck_tube]): the term's tie at the identity stage relates the
     composition's reading to the term's, both stuck there, since a composition whose directions
     agree is related at the circle to nothing ([s1per_hcom_diag]); so the parts' readings are
@@ -49,6 +50,23 @@ Proof.
     apply (proj2 (cper_s1_iff _ _ _ _ G)); exact (conj Rc (conj Rc' S)).
 Qed.
 
+(** A term equal to a composition in the circle equals the composition at a cofibration
+    equivalent to its own, and that composition's premises hold. *)
+Lemma com_s1_cof_swap Delta u r r' a a0 t b : entails [a] a0 -> entails [a0] a ->
+  tm_eq [] Delta u (com TS1 r r' a0 t b) TS1 ->
+  tm_eq [] Delta u (com TS1 r r' a t b) TS1 /\ kan_ok [] Delta TS1 r r' a t b.
+Proof.
+  intros Ea1 Ea0 Hu.
+  pose proof (proj2 (tm_eq_has_ty _ _ _ _ _ Hu)) as Hcom.
+  destruct (com_inv _ _ _ _ _ _ _ _ _ Hcom) as (HA & Ht0 & Hb0 & Htb0).
+  pose proof (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Ht0 _ (cof_le_swap_shift [] _ _ Ea1)) as Ht1.
+  pose proof (proj2 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ _ Htb0 _ (cof_le_swap [] _ _ Ea1)) as Htb1.
+  split; [| exact (conj HA (conj Ht1 (conj Hb0 Htb1)))].
+  refine (E_trans _ _ _ _ _ _ Hu _).
+  exact (E_com _ _ _ _ _ _ _ _ _ _ _ _ _ _ Hcom (TE_refl _ _ _ HA) (Entailment.E_refl _ _) (Entailment.E_refl _ _)
+    Ea0 Ea1 (Typing.E_refl _ _ _ _ Ht0) (Typing.E_refl _ _ _ _ Hb0)).
+Qed.
+
 (** * A stuck composition *)
 
 Section Stuck.
@@ -65,30 +83,6 @@ Proof.
   destruct (proj1 (cper_s1_iff _ _ _ _ G) (gtie_id _ _ _ _ HD RX Y)) as (_ & _ & S).
   pose proof (S dvar) as S0.
   exact (s1per_hcom_diag _ _ _ _ (s1per_trans _ _ _ (s1per_sym _ _ S0) S0) Hc).
-Qed.
-
-Hypothesis (H : gs1 Delta u X).
-
-(** The term equals a composition whose tube and base are glued to the reading's. *)
-Theorem gs1_stuck_parts : exists t b,
-  decide [] a = false /\ tm_eq [] Delta u (com TS1 r r' a t b) TS1 /\ kan_ok [] Delta TS1 r r' a t b /\
-  (forall theta, decide [] (csubst theta (cshift a)) = true ->
-     gs1 (dctx theta (dshift_ctx Delta)) (tm_dsubst theta t) (comp_shift theta (chtube X))) /\
-  (forall sigma, gs1 (dctx sigma Delta) (tm_dsubst sigma b) (comp_shift sigma (chbase X))).
-Proof.
-  inversion H as [? ? ? t0 Hn | ? ? ? r1 r1' a1 a0 t b Hc1 Ha Ea1 Ea0 Hu Ht Hb]; subst.
-  - destruct (crnf_chcom _ _ _ _ _ Hn Hc).
-  - destruct (chcom_unique _ _ _ _ _ _ _ Hc1 Hc) as (-> & -> & ->).
-    (* The composition's cofibration [a0] is the reading's [a] up to entailment. *)
-    pose proof (proj2 (tm_eq_has_ty _ _ _ _ _ Hu)) as Hcom.
-    destruct (com_inv _ _ _ _ _ _ _ _ _ Hcom) as (HA & Ht0 & Hb0 & Htb0).
-    pose proof (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Ht0 _ (cof_le_swap_shift [] _ _ Ea1)) as Ht1.
-    pose proof (proj2 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ _ Htb0 _ (cof_le_swap [] _ _ Ea1)) as Htb1.
-    assert (HK : kan_ok [] Delta TS1 r r' a t b) by exact (conj HA (conj Ht1 (conj Hb0 Htb1))).
-    exists t, b; split; [exact Ha | split; [| split; [exact HK | split; [exact Ht | exact Hb]]]].
-    refine (E_trans _ _ _ _ _ _ Hu _).
-    exact (E_com _ _ _ _ _ _ _ _ _ _ _ _ _ _ Hcom (TE_refl _ _ _ HA) (Entailment.E_refl _ _) (Entailment.E_refl _ _)
-      Ea0 Ea1 (Typing.E_refl _ _ _ _ Ht0) (Typing.E_refl _ _ _ _ Hb0)).
 Qed.
 
 Variables (t b : tm).

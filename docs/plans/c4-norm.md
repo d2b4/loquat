@@ -45,13 +45,7 @@ fragment, which has no Kan composition and no Glue types.
     - (n4d7b3d) the induction on `gs1` and the rule `T_s1ind`. Its motive
       reads the rule at the context extended by the scrutinee
       (`GluingS1indIh.v`'s `s1ind_ih`, with its case at a normal form).
-      Split:
-      - (n4d7b3d3) the motive at a stuck composition, and so the induction on
-        `gs1`. Split:
-        - (n4d7b3d3d) the induction on `gs1`, its case `gs1_hcom` by
-          `GluingS1indStuckIh.v`'s `gl_s1ind_stuck`, read at the
-          reading's cofibration as `GluingS1Stuck.v`'s `gs1_stuck_parts` reads
-          it;
+      The induction on `gs1` satisfies it (`GluingS1indInd.v`). Left:
       - (n4d7b3d4) the rule `T_s1ind` in the gluing family, from the
         induction at the scrutinee's glued computation.
   - (n4f) the fundamental lemma and soundness, after C3's
