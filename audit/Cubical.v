@@ -1526,7 +1526,20 @@ Print Assumptions Loquat.CartesianUniverses.CheckerTmConv.tm_read_dec.
 Print Assumptions Loquat.CartesianUniverses.CheckerTmConv.crel_tm_eq_read.
 Print Assumptions Loquat.CartesianUniverses.CheckerTmConv.crel_tm_eq_cof.
 Print Assumptions Loquat.CartesianUniverses.CheckerTmConv.tm_read_face_dec.
+Print Assumptions Loquat.CartesianUniverses.CheckerTmConv.ty_of_eq.
 Print Assumptions Loquat.CartesianUniverses.CheckerTmConv.tm_eq_closed.
+
+From Loquat.CartesianUniverses Require CheckerShift CheckerS1.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerShift.sat_face.
+Print Assumptions Loquat.CartesianUniverses.CheckerShift.crel_ctx_cof_sat.
+Print Assumptions Loquat.CartesianUniverses.CheckerShift.crel_ctx_comp.
+Print Assumptions Loquat.CartesianUniverses.CheckerShift.ctx_of_dshift.
+Print Assumptions Loquat.CartesianUniverses.CheckerS1.form_s1.
+Print Assumptions Loquat.CartesianUniverses.CheckerS1.infer_point.
+Print Assumptions Loquat.CartesianUniverses.CheckerS1.wf_motive_loop.
+Print Assumptions Loquat.CartesianUniverses.CheckerS1.has_ty_loop_end.
+Print Assumptions Loquat.CartesianUniverses.CheckerS1.infer_s1ind.
 
 (** * CartesianUniverses_SNe (C4-SNe) *)
 

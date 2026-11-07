@@ -33,9 +33,6 @@ and C3's `FaceDecision.v`.
     hypotheses. Split into:
     - (e3d3c) Paths, compositions, systems and the circle, which
       compare terms by CheckerTmConv.v's `tm_eq_closed`. Split into:
-      - (e3d3c2) The circle: its formation, `base` and `loop`, and
-        `s1ind`, its loop branch checked at a fresh dimension and its
-        endpoints compared with the base branch.
       - (e3d3c3) Systems: `abort` and `tsplit`, the branches compared
         where their cofibrations overlap.
       - (e3d3c4) Paths: their formation, path abstractions checked and

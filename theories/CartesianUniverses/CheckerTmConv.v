@@ -142,6 +142,16 @@ Defined. (* computes: a decider, run by reduction *)
 
 (** * The decision at closures *)
 
+(** Two types related to one closure are equal, since the closure reads
+    alike as itself on every solved face. *)
+Lemma ty_of_eq phi Gamma C A B : ty_of phi Gamma C A -> ty_of phi Gamma C B -> ty_eq phi Gamma A B.
+Proof.
+  intros (WA & HA) (WB & HB); apply (proj2 (crel_ty_eq_cof _ _ _ _ _ _ WA WB HA HB)).
+  refine (Forall_impl _ _ HA); intros F; unfold crel_face, clo_read_face; destruct (solve dvar F) as [theta |];
+    [| intros _; exact I].
+  intros H; destruct (crel_ty_reads _ _ _ H) as (_ & m & N & E); exists N; split; exists m; exact E.
+Qed.
+
 (** Whether two terms that have, in every context and type related to
     the closures, each such type, are equal in all of them or in none:
     the readings compared on each solved face compute on the closures
