@@ -47,22 +47,7 @@ fragment, which has no Kan composition and no Glue types.
       (`GluingS1indIh.v`'s `s1ind_ih`, with its case at a normal form).
       Split:
       - (n4d7b3d3) the motive at a stuck composition, and so the induction on
-        `gs1`. `NbeHcomS1ind.v`'s `rcof_s1ind_hcom` relates the `s1ind` of the
-        variable to `s1ind_comt`'s reading at the scrutinee's stage only, where
-        the composition is stuck, and moving `gl_s1ind_comt` to the motive
-        asks the relation of the model at every later stage. Split:
-        - (n4d7b3d3b) `s1ind_comt`'s reading under its environment related, at
-          the motive at the environment extended by the scrutinee, to the
-          `s1ind` of the variable there, `GluingS1indStuckIh.v`'s hypothesis
-          `HP`. Split:
-          - (n4d7b3d3b3) `HP`, by NbeS1indSideTerm.v's `s1ind_side_term` at the
-            context extended by the circle, the identity substitution, the
-            environment extended by the scrutinee and the weakened motive and
-            branches, its weakened typings read in the model by `cfundamental`
-            and `csem_tm_eq_of`; its evaluation moved to `HP`'s along cofinal
-            environments at the scrutinee (`ccof_var`, the tube and base by
-            NbeCofS1.v's `vle_tube_base`) and similar ones past the four entries
-            (`csim_eval`, renaming `s1ind_comt` by `up_ren` four times over);
+        `gs1`. Split:
         - (n4d7b3d3d) the induction on `gs1`, its case `gs1_hcom` by
           `GluingS1indStuckIh.v`'s `gl_s1ind_stuck`, read at the
           reading's cofibration as `GluingS1Stuck.v`'s `gs1_stuck_parts` reads

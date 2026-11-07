@@ -18,7 +18,7 @@
 
 From Stdlib Require Import Lia.
 From Loquat.CartesianUniverses Require Export NbeSemS1indCong.
-From Loquat.CartesianUniverses Require Import NbeSimClo ContextLaws.
+From Loquat.CartesianUniverses Require Import NbeSimClo NbeCofS1 ContextLaws.
 
 (** * Environments read one fuel later *)
 
@@ -49,7 +49,7 @@ Qed.
 Lemma csim_s1wl_next l rho delta : csim (s1wl l rho delta) (ceval (plam l) (cenv_next rho) delta).
 Proof. intros m; exact (s1wl_sim l rho delta m). Qed.
 
-(** * The environment of [s1ind_comt] at another branch at [loop] *)
+(** * The environment of [s1ind_comt] at another scrutinee or branch at [loop] *)
 
 Lemma ccof_cs1env_wl t y wb wl wl' R : creg y -> creg wb -> creg wl -> creg wl' -> cereg R -> ccof wl wl' ->
   ccof (ceval t (cs1env y wb wl R) dvar) (ceval t (cs1env y wb wl' R) dvar).
@@ -59,6 +59,33 @@ Proof.
   split; apply cle_eval; [exact (cereg_mono _ E2) | | exact (cereg_mono _ E1) |];
     unfold cs1env, cs1envp; repeat apply cenv_le_ccons;
     first [apply cle_refl | apply cenv_le_refl | exact L1 | exact L2
+      | exact (cereg_mono _ E1 0) | exact (cereg_mono _ E1 1) | exact (cereg_mono _ E1 2) | exact (cereg_mono _ E1 3)
+      | exact (cereg_mono _ E2 0) | exact (cereg_mono _ E2 1) | exact (cereg_mono _ E2 2) | exact (cereg_mono _ E2 3)
+      | intros k; exact (cereg_mono _ E1 (S k)) | intros k; exact (cereg_mono _ E1 (S (S k)))
+      | intros k; exact (cereg_mono _ E1 (S (S (S k)))) | intros k; exact (cereg_mono _ E1 (S (S (S (S k)))))
+      | intros k; exact (cereg_mono _ E2 (S k)) | intros k; exact (cereg_mono _ E2 (S (S k)))
+      | intros k; exact (cereg_mono _ E2 (S (S (S k)))) | intros k; exact (cereg_mono _ E2 (S (S (S (S k)))))].
+Qed.
+
+(** The tube and the base of a stuck composition move along the order. *)
+Lemma cle_tube_base c d : cle c d -> cle (chtube c) (chtube d) /\ cle (chbase c) (chbase d).
+Proof.
+  intros L; split; intros m; destruct (L m) as (m' & V); exists m'; intros s; apply (vle_tube_base _ _ (V dvar)).
+Qed.
+
+Lemma ccof_cs1env_y t y y' wb wl R : creg y -> creg y' -> creg wb -> creg wl -> cereg R -> ccof y y' ->
+  ccof (ceval t (cs1env y wb wl R) dvar) (ceval t (cs1env y' wb wl R) dvar).
+Proof.
+  intros Ry Ry' Rb Rl GR (L1 & L2).
+  pose proof (cereg_cs1env y wb wl R Ry Rb Rl GR) as E1; pose proof (cereg_cs1env y' wb wl R Ry' Rb Rl GR) as E2.
+  destruct (cle_tube_base _ _ L1) as (T1 & B1); destruct (cle_tube_base _ _ L2) as (T2 & B2).
+  assert (V1 : cle (fun m => vtube (chtube y m)) (fun m => vtube (chtube y' m)))
+    by (intros m; destruct (T1 m) as (m' & V); exists m'; apply vle_vtube, V).
+  assert (V2 : cle (fun m => vtube (chtube y' m)) (fun m => vtube (chtube y m)))
+    by (intros m; destruct (T2 m) as (m' & V); exists m'; apply vle_vtube, V).
+  split; apply cle_eval; [exact (cereg_mono _ E2) | | exact (cereg_mono _ E1) |];
+    unfold cs1env, cs1envp; repeat apply cenv_le_ccons;
+    first [apply cle_refl | apply cenv_le_refl | exact B1 | exact B2 | exact V1 | exact V2
       | exact (cereg_mono _ E1 0) | exact (cereg_mono _ E1 1) | exact (cereg_mono _ E1 2) | exact (cereg_mono _ E1 3)
       | exact (cereg_mono _ E2 0) | exact (cereg_mono _ E2 1) | exact (cereg_mono _ E2 2) | exact (cereg_mono _ E2 3)
       | intros k; exact (cereg_mono _ E1 (S k)) | intros k; exact (cereg_mono _ E1 (S (S k)))

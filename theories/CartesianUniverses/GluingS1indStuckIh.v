@@ -1,14 +1,14 @@
 (** The motive of the induction on [gs1] (GluingS1indIh.v's [s1ind_ih]) at a stuck
-    composition in the circle, given its premises at the base and along the tube and the
-    reading of [s1ind_comt] (NbeHcomS1ind.v) under its environment related, at the motive at
-    the environment extended by the scrutinee, to the [s1ind] of the variable there ([HP]):
-    under a glued substitution extended by the scrutinee, the scrutinee's [s1ind] is glued at
-    every closure of the motive there ([gl_s1ind_stuck]). GluingS1indCom.v's [gl_s1ind_comt]
-    glues the composition at the end of its line, from GluingS1indTube.v's and
-    GluingS1indBase.v's premises; GluingEquivFun.v's [glu_along] moves it to the motive along
-    GluingS1indEnd.v's [s1com_teq_end] and [HP]; and the composition equals the scrutinee's
-    [s1ind] by [E_s1ind_com] and the scrutinee's equation. Part (n4d7b3d3c) of C4's Norm
-    (docs/plans/c4-norm.md).
+    composition in the circle, given its premises at the base and along the tube: under a
+    glued substitution extended by the scrutinee, the scrutinee's [s1ind] is glued at every
+    closure of the motive there ([gl_s1ind_stuck]). GluingS1indCom.v's [gl_s1ind_comt] glues
+    the composition at the end of its line, from GluingS1indTube.v's and GluingS1indBase.v's
+    premises; GluingEquivFun.v's [glu_along] moves it to the motive along GluingS1indEnd.v's
+    [s1com_teq_end] and the reading of [s1ind_comt] (NbeHcomS1ind.v) related to the [s1ind]
+    of the variable there (GluingS1indStuckRel.v's [s1stuck_rel], [HP]); and the composition
+    equals the scrutinee's [s1ind] by [E_s1ind_com] and the scrutinee's equation. Part
+    (n4d7b3d3c) of C4's Norm (docs/plans/c4-norm.md), its hypothesis [HP] discharged in part
+    (n4d7b3d3b3).
 
     Source: Written here, after C3's GluingS1indHcom.v ([s1ind_ih_gs1], CartesianCircle), its
     case at a stuck composition, which glues to the value of [s1ind] by [rglued_s1ind_comt]
@@ -20,7 +20,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Export GluingS1indTube GluingS1indEnd.
+From Loquat.CartesianUniverses Require Export GluingS1indTube GluingS1indEnd GluingS1indStuckRel.
 From Loquat.CartesianUniverses Require Import GluingWeaken Presupposition SysLaws.
 Import ListNotations.
 
@@ -64,10 +64,11 @@ Let GX : cereg (ccons X rho) := proj1 (proj2 (proj2 (proj2 Hx))).
 Let RX : creg X := GX 0.
 Let Y : gtie Delta TS1 u X := proj1 (proj2 (proj2 (proj2 (proj2 (proj2 Hx)))) 0 TS1 (in_here _ _)).
 
-(** The relation of part (n4d7b3d3b): [s1ind_comt]'s reading related, at the motive at the
-    environment extended by the scrutinee, to the [s1ind] of the variable there. *)
-Hypothesis (HP : cper C (ccons X rho) delta (ceval (s1ind_comt (ty_dsubst d C) r r' a) env dvar)
-  (ceval Bv (ccons X rho) delta)).
+(** [s1ind_comt]'s reading related, at the motive at the environment extended by the
+    scrutinee, to the [s1ind] of the variable there (GluingS1indStuckRel.v). *)
+Let HP : cper C (ccons X rho) delta (ceval (s1ind_comt (ty_dsubst d C) r r' a) env dvar)
+  (ceval Bv (ccons X rho) delta) :=
+  s1stuck_rel phi Gamma C b0 l0 tau delta Delta u X rho r r' a HC Tb Tl Tl0 Tl1 Hx Hc.
 
 (** * The motive at a stuck composition *)
 
