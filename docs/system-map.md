@@ -767,3 +767,23 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `gl_icom_at` (`GluingIcomAt.v`), `gl_com_glue_at` (`GluingComGlueAt.v`), `GluingIcomFiberAt.v`'s and
+  `GluingIcomFiberPoint.v`'s sections hold `KB0`, the base's Kan predicate at `rho` and `delta`, beside `KB`, the same at
+  every later stage, and `gfill_gl` (`GluingKanStage.v`) holds `K0` beside `KM`, likewise; each follows from the later
+  one at `dvar` by `NbeKanExt.v`'s `ckan_at_ext`, the sibling of the finding fixed in da753d3. Copies of
+  `GluingIcomFiberPoint.v` and `GluingIcomAt.v` deriving `KB0`, and of `GluingKanStage.v` importing `NbeKanExt` and
+  deriving `K0`, compile, each alone. That same call at `dvar` is spelled out in full eight times (`GluingWglueAt.v`,
+  `GluingIcomAt.v`, `GluingKanSigmaFill.v`, `NbeKanIcomKan.v`, and twice each in `GluingComGlueAt.v` and `GluingKanPiLine.v`).
+  Fixing it gains two hypotheses fewer for (n4e5f2) and (n4e7), which call these, and one lemma for the call. `gfill_tie`,
+  `gglue_unglue_prem` and `gtie_fill_at` hold no later predicate and keep theirs. Fix, one batch: state the call as one
+  lemma in `NbeKanExt.v`, read it at each of the eight, derive `KB0` and `K0`, and drop them from the statements.
+- `gl_one_conv` is stated in `GluingKanPathEnd.v`, among the path lines, and `gty_one_conv` and `gl_one_ty` in
+  `GluingFillAt.v`, though `gty_one` and `gl_one` are `GluingKan.v`'s, and a copy of `GluingKan.v` holding all three
+  compiles. `GluingWglueHcom.v`, `GluingGlueToFiber.v` and `GluingIcomTubeAt.v` import `GluingKanPathEnd`, which loads
+  `GluingKanPathLine` and `GluingKanPathTie` by no other route; a copy of `GluingWglueHcom.v` importing `GluingKanAt`
+  instead, with `gl_one_conv` stated, compiles, and the other two were not tried. `GluingConv.v`'s `gty_conv` and `gl_conv` lie below
+  `GluingKan.v` and restate no `gl_one` lemma, so they stay. Also in `GluingFillAt.v`: `gcom_prem_conv_bool`'s conclusion is
+  its own hypothesis, so it tests nothing. Fixing it gains the lemmas a place with their definition, three modules fewer for
+  those files, and an example that crosses a line. Builds on it: nine files read `gl_one_conv`. Fix, one batch: move the
+  three to `GluingKan.v`, change the imports, and state the example along a line equal to the booleans.
