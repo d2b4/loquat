@@ -6,17 +6,14 @@
     closure unfolds to one whose domain is related to the type's domain
     and whose family, at the variable reflected at that domain, is
     related to its family in the context extended by the domain, at
-    every fuel at which it unfolds to one. So the
-    checker can extend its context by the domain it reads off an
-    inferred type. When that type equals a path type, the closure
-    unfolds to a path type whose line is related to the type's line at
-    every stage and dimension, and whose ends are related to its ends.
-    Parts (e3d1b) and (e3d1c) of C4's Dec (docs/plans/c4-dec.md).
+    every fuel at which it unfolds to one. So the checker can extend
+    its context by the domain it reads off an inferred type. The parts
+    of a path closure are in CheckerPath.v. Parts (e3d1b) and (e3d1c)
+    of C4's Dec (docs/plans/c4-dec.md).
 
     Source: Written here, for C4's model, from NbeKanPiLaws.v's
-    [cteq_pi_fam] and [cteq_pi_parts], NbeKanSigmaLaws.v's
-    [cteq_sigma_parts] and NbeSemPath.v's [cteq_path_line] and
-    [cteq_path_end].
+    [cteq_pi_fam] and [cteq_pi_parts] and NbeKanSigmaLaws.v's
+    [cteq_sigma_parts].
 
     System: CartesianUniverses. Layer: algorithms.
 
@@ -25,7 +22,7 @@
 From Stdlib Require Import List Arith.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Import NbeSemComplete NbePerLeft GluingPiParts NbeKanPiLaws
-  ReadingOrder NbeRegularRead NbeRenLaws NbePathEnds NbeSemPath CheckerCtx CheckerHead.
+  ReadingOrder NbeRegularRead NbeRenLaws CheckerCtx CheckerHead.
 Import ListNotations.
 
 (** * Unfolding under renaming *)
@@ -224,32 +221,6 @@ Theorem crel_sigma_at Gamma T X Y A rho delta m A' B' rho' delta' : crel_ty Gamm
   crel_ty (X :: Gamma) Y (B', ccons (cvar0 A' rho' delta') (cenv_ren S rho'), delta').
 Proof. apply crel_former_at; [intros; exact I | exact cteq_sigma_parts]. Qed.
 
-(** * The parts of a path type *)
-
-(** A closure related to a type equal to a path type unfolds to a path
-    type whose line is related to the type's line at every stage and
-    dimension, and whose ends are related to its ends. *)
-Theorem crel_path Gamma T X x0 x1 A rho delta : crel_ty Gamma T (A, rho, delta) ->
-  ty_eq [] Gamma (TPath X x0 x1) T ->
-  exists m A' b0 b1 rho' delta', cwhd m A rho delta = (TPath A' b0 b1, rho', delta') /\ cereg rho' /\
-    exists l, forall zeta,
-      (forall sigma s, cteq l X (cenv_shift sigma (cenv_ctx Gamma zeta)) (dscons s (dcomp sigma dvar))
-        A' (cenv_shift sigma (cenv_ren zeta rho')) (dscons s (dcomp sigma delta'))) /\
-      forall b, cper X (cenv_ctx Gamma zeta) (dscons (dend b) dvar) (ceval (tend b x0 x1) (cenv_ctx Gamma zeta) dvar)
-        (ceval (tend b b0 b1) (cenv_ren zeta rho') delta').
-Proof.
-  intros HC E; destruct (crel_ty_id _ _ _ _ _ (crel_ty_conv _ _ _ _ HC E)) as (Gr & l0 & R0 & D0).
-  destruct (cwhd_path _ _ _ _ _ _ _ _ _ _ Gr D0) as (m & A' & b0 & b1 & rho' & delta' & Ew & _).
-  pose proof (crel_cwhd _ _ _ _ _ _ m HC E (fun _ _ => I)) as Hc; rewrite Ew in Hc; destruct Hc as (Gr' & l & Hz).
-  exists m, A', b0, b1, rho', delta'; split; [exact Ew | split; [exact Gr' |]]; exists l; intros zeta.
-  pose proof (cereg_cenv_ctx Gamma zeta) as GL; pose proof (cereg_ren zeta _ Gr') as GR.
-  split.
-  - intros sigma s; apply (cteq_path_line _ _ x0 x1 _ _ _ b0 b1); [apply cereg_shift, GL | apply cereg_shift, GR |].
-    exact (cteq_shift _ _ _ _ _ _ _ sigma GL GR (Hz zeta)).
-  - intros b; exact (cteq_path_end b _ _ _ _ _ _ _ _ _ _ _ GL GR (Hz zeta)).
-Qed.
-
-
 (** * Examples *)
 
 (** The booleans, read at the closures of a valid context, are related
@@ -259,18 +230,4 @@ Example crel_bool_conv Gamma T : wf_ctx [] Gamma -> ty_eq [] Gamma T TBool ->
 Proof.
   intros HG E; apply crel_ty_conv with TBool; [| exact E].
   exact (crel_ty_wf _ _ _ (W_bool _ _ HG) (crel_ctx_clo _ HG)).
-Qed.
-
-(** A valid path type, read at the closures of a valid context,
-    unfolds to itself, so its line is related to its own line at the
-    identity stage and the first dimension, under every renaming. *)
-Example crel_path_wf Gamma X x0 x1 : wf_ctx [] Gamma -> wf_ty [] Gamma (TPath X x0 x1) ->
-  exists l, forall zeta, cteq l X (cenv_shift dvar (cenv_ctx Gamma zeta)) (dscons (dvar 0) (dcomp dvar dvar))
-    X (cenv_shift dvar (cenv_ren zeta (senv (ctx_clo Gamma) (fun k => k)))) (dscons (dvar 0) (dcomp dvar dvar)).
-Proof.
-  intros HG HT.
-  destruct (crel_path _ _ X x0 x1 _ _ _ (crel_ty_wf _ _ _ HT (crel_ctx_clo _ HG)) (TE_refl _ _ _ HT))
-    as (m & A' & b0 & b1 & rho' & delta' & Ew & _ & l & H).
-  cbn [cwhd] in Ew; injection Ew as <- <- <- <- <-.
-  exists l; intros zeta; exact (proj1 (H zeta) dvar (dvar 0)).
 Qed.

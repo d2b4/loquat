@@ -182,7 +182,7 @@ also goes into its standards.
 
 ## C3's and C4's evaluation
 
-- `vm_compute` of a C4 checker case that compares closures (`check_inferred`, and so `chk_of_inf`), killed by the memory cap: `fuel_search` recurses on its existence proof, which the cases take from `Qed` lemmas, so the reduction is stuck and its normal form huge. Run in examples only cases with no search (`infer_var`, `infer_bool`, the formation of types). (2026-11-07)
+- `vm_compute` of a C4 checker case that compares closures (`check_inferred`, and so `chk_of_inf`) or reads a closure's head (`read_former`, `read_path`), killed by the memory cap: `fuel_search` recurses on its existence proof, which the cases take from `Qed` lemmas, so the reduction is stuck and its normal form huge. Run in examples only cases with no search (`infer_var`, `infer_bool`, the formation of types other than path types, whose ends are checked). (2026-11-07)
 - `dcomp dvar t` does not convert to `t`, and needs `dcomp_id_l`; `dcomp t dvar` converts, by η, so a law at `dcomp sigma2 sigma` applies at `sigma := dvar` with no rewriting. (2026-11-05)
 - `exists P' E', ...` as an induction hypothesis of an inductive family with its relations as indices gives no function of the stage, where a clause holds derivations with no renaming quantifier of its own (paths, Glue types). Give the parts as total relations, `gtot` and `etot`, by `glu_total`. (2026-11-05)
 - `ckan_at ... δ`, a Kan predicate at stage `δ`, cannot coerce to a point `x` of a line over `δ`: no dimension at `δ` names `x`. Take it at `dscons x δ` for the line with the point skipped (`tm_dsubst (dup dshift) t`). (2026-11-05)

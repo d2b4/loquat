@@ -1412,7 +1412,6 @@ Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_cwhd.
 Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_former.
 Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_pi.
 Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_sigma.
-Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_path.
 Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_pi_at.
 Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_sigma_at.
 
@@ -1549,6 +1548,18 @@ From Loquat.CartesianUniverses Require CheckerSplit.
 Print Assumptions Loquat.CartesianUniverses.CheckerSplit.check_abort.
 Print Assumptions Loquat.CartesianUniverses.CheckerSplit.ex_ctx_ty_cons.
 Print Assumptions Loquat.CartesianUniverses.CheckerSplit.check_split.
+
+From Loquat.CartesianUniverses Require CheckerPathHead CheckerPath.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerPathHead.crel_path_at.
+Print Assumptions Loquat.CartesianUniverses.CheckerPathHead.crel_path.
+Print Assumptions Loquat.CartesianUniverses.CheckerPathHead.crel_path_dim.
+Print Assumptions Loquat.CartesianUniverses.CheckerPathHead.read_path.
+Print Assumptions Loquat.CartesianUniverses.CheckerPathHead.papp_parts.
+Print Assumptions Loquat.CartesianUniverses.CheckerPath.form_path.
+Print Assumptions Loquat.CartesianUniverses.CheckerPath.infer_papp_nil.
+Print Assumptions Loquat.CartesianUniverses.CheckerPath.infer_papp_absurd.
+Print Assumptions Loquat.CartesianUniverses.CheckerPath.infer_papp.
 
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
