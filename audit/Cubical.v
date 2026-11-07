@@ -1540,6 +1540,7 @@ From Loquat.CartesianUniverses Require CheckerShift CheckerS1.
 Print Assumptions Loquat.CartesianUniverses.CheckerShift.crel_ctx_cof_sat.
 Print Assumptions Loquat.CartesianUniverses.CheckerShift.crel_ctx_comp.
 Print Assumptions Loquat.CartesianUniverses.CheckerShift.ctx_of_dshift.
+Print Assumptions Loquat.CartesianUniverses.CheckerShift.crel_ty_cof_unifier_dshift.
 Print Assumptions Loquat.CartesianUniverses.CheckerShift.crel_ty_cof_sat.
 Print Assumptions Loquat.CartesianUniverses.CheckerShift.ctx_of_le.
 Print Assumptions Loquat.CartesianUniverses.CheckerShift.ty_of_le.
@@ -1579,6 +1580,11 @@ Print Assumptions Loquat.CartesianUniverses.CheckerPlam.plam_parts.
 Print Assumptions Loquat.CartesianUniverses.CheckerPlam.check_plam_nil.
 Print Assumptions Loquat.CartesianUniverses.CheckerPlam.check_plam_absurd.
 Print Assumptions Loquat.CartesianUniverses.CheckerPlam.check_plam.
+
+From Loquat.CartesianUniverses Require CheckerPlamPointed.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerPlamPointed.plam_parts_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerPlamPointed.check_plam_pointed.
 
 (** * CartesianUniverses_SNe (C4-SNe) *)
 

@@ -14,7 +14,13 @@
     face of the shifted hypotheses gives a stage of [φ], and the shifted
     context is related to the closures moved along the shift; the cases
     whose premises stand at a fresh dimension, [s1ind]'s loop branch
-    first, check them there. Part (e3d3c2) of C4's Dec
+    first, check them there. Under hypotheses that entail a solved
+    face's equations, the lifted unifier is one of the shifted
+    hypotheses, through which each of their solved faces' unifiers
+    factors, so a type related past a fresh dimension to a closure at
+    the unifier's instance is related to it under them
+    ([crel_ty_cof_unifier_dshift]), for path abstractions checked under
+    such hypotheses. Parts (e3d3c2) and (e3d3c4c2) of C4's Dec
     (docs/plans/c4-dec.md).
 
     Source: Written here, for C4's model, after CheckerPointed.v's
@@ -27,7 +33,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision Unifiers InstanceLaws.
-From Loquat.CartesianUniverses Require Import DimStability NbeRegular GluingEnvModel CheckerCtx CheckerConvFaces CheckerCtxCof
+From Loquat.CartesianUniverses Require Import DimStability NbeRegular CtxConv GluingEnvModel Presupposition CheckerCtx CheckerConvFaces CheckerCtxCof
   CheckerCases CheckerPointed.
 Import ListNotations.
 
@@ -89,6 +95,14 @@ Proof.
   exact (ceenv_sym _ _ (ceenv_shift_comp _ _ _ Gr)).
 Qed.
 
+(** A stage that makes the shifted hypotheses hold makes them hold
+    after the shift. *)
+Lemma sat_dshift phi s : Instances.sat s (cshift_ctx phi) -> Instances.sat (dcomp s dshift) phi.
+Proof.
+  intros H c Hc; pose proof (H (cshift c) (in_map _ _ _ Hc)) as H'.
+  unfold cshift in H'; rewrite csubst_comp in H'; exact H'.
+Qed.
+
 (** A context related to closures under [φ], shifted past a fresh
     dimension, is related under the shifted hypotheses to the closures
     moved along the shift. *)
@@ -100,9 +114,31 @@ Proof.
   - apply Forall_map; refine (Forall_impl _ _ HR); intros [[A rho] delta] Gr; exact (cereg_shift _ _ Gr).
   - rewrite Forall_forall; intros F HF; unfold crel_ctx_face.
     pose proof (face_solve _ F HF) as Hf; destruct (solve dvar F) as [theta |]; [| exact I].
-    assert (Hs : Instances.sat (dcomp theta dshift) phi).
-    { intros c Hc; pose proof (proj1 Hf (cshift c) (in_map _ _ _ Hc)) as H.
-      unfold cshift in H; rewrite csubst_comp in H; exact H. }
     rewrite <- dctx_dshift, dctx_comp.
-    exact (crel_ctx_comp _ _ _ _ HR (crel_ctx_cof_sat _ _ _ _ HG HD Hs)).
+    exact (crel_ctx_comp _ _ _ _ HR (crel_ctx_cof_sat _ _ _ _ HG HD (sat_dshift _ _ (proj1 Hf)))).
+Qed.
+
+(** A type related, past a fresh dimension, to a closure at the unifier
+    of a solved face whose equations hypotheses entail, under no
+    hypotheses, is related to it under the shifted hypotheses at a type
+    valid under them: the lifted unifier is one for them, and each of
+    their solved faces' unifiers factors through it. *)
+Theorem crel_ty_cof_unifier_dshift phi F theta Gamma X A rho delta :
+  In F (choices (map nf phi)) -> solve dvar F = Some theta -> (forall e, In e F -> entails phi (eqc e)) ->
+  cereg rho -> wf_ctx phi Gamma -> wf_ty [] (dshift_ctx (dctx theta Gamma)) X ->
+  crel_ty (dshift_ctx (dctx theta Gamma)) X (A, rho, delta) ->
+  wf_ty (cshift_ctx phi) (dshift_ctx Gamma) X /\ crel_ty_cof (cshift_ctx phi) (dshift_ctx Gamma) X (A, rho, delta).
+Proof.
+  intros HF Hs He Gr HG W H; rewrite dshift_ctx_dsubst in W, H.
+  pose proof (unifier_shift _ _ (pointed_unifier _ _ _ HF Hs He)) as Hun.
+  pose proof (proj1 (ty_eq_wf_ty _ _ _ _ (ty_eq_unifier _ _ _ _ _ Hun (wf_ctx_dshift _ _ HG) (TE_refl _ _ _ W)))) as W'.
+  split; [exact W' | split; [exact Gr |]]; rewrite Forall_forall; intros F' HF'; unfold crel_face.
+  pose proof (face_solve _ F' HF') as Hf; destruct (solve dvar F') as [s |]; [| exact I].
+  apply (crel_ty_later _ _ _ _ _ (dup theta) s Gr).
+  - exact (wf_ty_inst _ _ _ _ W' (Instances.sat_up _ _ (pointed_sat _ _ _ HF Hs))).
+  - intros [| k]; [reflexivity |]; cbn [dup dscons]; rewrite dsubst_comp.
+    exact (pointed_later _ _ _ _ HF Hs He (sat_dshift _ _ (proj1 Hf)) k).
+  - pose proof (crel_ty_at (dup theta) _ _ _ _ _ W H) as H'; rewrite dctx_comp in H'.
+    rewrite (map_ext _ _ (fun Y => ty_dsubst_ext Y _ _ (fun k => eq_trans (dup_comp _ _ k)
+      (dup_ext _ _ (pointed_idem _ _ Hs) k)))) in H'; exact H'.
 Qed.
