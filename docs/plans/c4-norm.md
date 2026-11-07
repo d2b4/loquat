@@ -69,8 +69,15 @@ fragment, which has no Kan composition and no Glue types.
         `gkan_motv_path_parts` (`GluingKanMotiveValidSigma.v`) and `gkan_motv_glue_parts`
         (`GluingKanMotiveValidGlue.v`) give the parts' predicates from the motive over valid
         lines, the parts' lines valid from the line's validity, or at Π by the Π clauses with no
-        hypothesis on it. Left: the induction on the line's derivation, with validity carried
-        to the parts, and the rule `T_com`.
+        hypothesis on it. `GluingKanMotiveInd.v`'s `glu_kan_motv` gives `gkan_motv` at the
+        closure of every derivation in `glu_`, by induction on it, given `gkan` at every closure
+        at each level below, which `gkan_univ` asks. Left:
+        - (n4e7e6c2) the levels and the rule `T_com`: `gkan` at every closure at each level, by
+          induction on the level, from `glu_kan_motv` at the derivation `gp_line` gives of the
+          line. Untested: the line's validity there, which `gkan_motv` asks; `gp_self` gives the
+          line equal to itself at every stage but under no renaming, and `gp_rel` relates it at
+          the renamings into well-formed contexts only, at some level. If neither suffices,
+          `gkan_univ` might ask `gkan` only at valid lines.
   - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
     `GluingS1ind*.v`, which reads composition at every line;
   - (n4f) the fundamental lemma and soundness, after C3's
