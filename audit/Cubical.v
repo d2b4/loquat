@@ -1370,8 +1370,12 @@ From Loquat.CartesianUniverses Require Injectivity.
 Print Assumptions Loquat.CartesianUniverses.Injectivity.pi_inj.
 Print Assumptions Loquat.CartesianUniverses.Injectivity.sigma_inj.
 Print Assumptions Loquat.CartesianUniverses.Injectivity.path_inj.
-Print Assumptions Loquat.CartesianUniverses.Injectivity.pi_inj_cof.
-Print Assumptions Loquat.CartesianUniverses.Injectivity.sigma_inj_cof.
+
+From Loquat.CartesianUniverses Require InjectivityFaces.
+
+Print Assumptions Loquat.CartesianUniverses.InjectivityFaces.pi_inj_cof.
+Print Assumptions Loquat.CartesianUniverses.InjectivityFaces.sigma_inj_cof.
+Print Assumptions Loquat.CartesianUniverses.InjectivityFaces.path_inj_cof.
 
 (** * CartesianUniverses_SNe (C4-SNe) *)
 

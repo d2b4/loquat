@@ -23,11 +23,6 @@ and C3's `FaceDecision.v`.
   and `glue` stand in checking positions) with the cases of codes,
   decodings, universes and lifts after C4-SNe's `Checker.v`, proved
   sound and complete. Split into:
-  - (e3b) Path types injective under hypotheses: the line under the
-    shifted hypotheses and the ends, face by face, as `Injectivity.v`'s
-    `pi_inj_cof`; the line's faces are those of `cshift_ctx φ` in
-    `dshift_ctx Γ`, so this needs the faces of shifted hypotheses
-    related to the faces of `φ`.
   - (e3c) Decide how the checker reads the head of a type it infers,
     under the reversible-decision rule, with an entry in
     `docs/process/decisions.md`. C3 reads it by `whd` and inversion of
@@ -46,7 +41,8 @@ and C3's `FaceDecision.v`.
     unfolds decodings of code formers, with a fragment that keeps the
     codes in types canonical. To be split again once decided.
   - (e3d) The checker and its soundness.
-  - (e3e) Its completeness, from `Injectivity.v`, and the deciders of
-    typing, after C3's `CheckerDecision.v`.
+  - (e3e) Its completeness, from `Injectivity.v` and
+    `InjectivityFaces.v`, and the deciders of typing, after C3's
+    `CheckerDecision.v`.
 - (e4) The certificate under `theories/Certificates/`, after
   `DecCircle.v`, and the cell.

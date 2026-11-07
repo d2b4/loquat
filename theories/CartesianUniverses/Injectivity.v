@@ -1,4 +1,4 @@
-(** Injectivity of C4's Π, Σ and path types up to judgmental equality:
+(** Injectivity of C4's Π, Σ and path types up to judgmental equality,
     equal Π or Σ types have equal domains and families, and equal path
     types equal lines and ends. Under no cofibration hypotheses this
     comes from normalization by evaluation, with no inversion of type
@@ -8,8 +8,8 @@
     (NfOfNbe.v), so their parts read alike and are equal
     (Soundness.v's [ty_eq_normty]); a path type's ends are related by
     the completeness model at every pair of related environments, and
-    so normalize alike. Under hypotheses, Π and Σ types are compared
-    face by face (FaceDecision.v). Part (e3a) of C4's Dec
+    so normalize alike. Under hypotheses, InjectivityFaces.v. Part
+    (e3a) of C4's Dec
     (docs/plans/c4-dec.md), toward the completeness of its checker.
 
     Source: Written here, following C4-SNe's Injectivity.v
@@ -27,9 +27,8 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Import Presupposition NfOfNbe Soundness NbeRbSigma
-  NbeSemComplete NbeSemPath NbePathEnds GluingTieEval GluingParts FaceDecision.
+  NbeSemComplete NbeSemPath NbePathEnds GluingTieEval GluingParts.
 Import ListNotations.
 
 (** * Readings of type formers *)
@@ -157,55 +156,6 @@ Proof.
   - apply (tm_eq_norm _ _ _ _ Ha1 (T_conv _ _ _ _ _ Hb1 (ty_eq_dsubst1 [] _ _ _ d1 EA'))).
     exact (csem_complete _ _ _ _ (path_end_sem _ _ _ _ _ _ _ true E)).
 Qed.
-
-(** * Under hypotheses, face by face *)
-
-Section Faces.
-
-Variables (phi : list cof) (Gamma : list ty).
-
-(** A family's equality on every face, read off its former's. *)
-Lemma fam_eq_faces (K : ty -> ty -> ty) A B A' B' :
-  (forall Gamma0 X Y X' Y', ty_eq [] Gamma0 (K X Y) (K X' Y') ->
-     ty_eq [] Gamma0 X X' /\ ty_eq [] (X :: Gamma0) Y Y') ->
-  (forall theta X Y, ty_dsubst theta (K X Y) = K (ty_dsubst theta X) (ty_dsubst theta Y)) ->
-  (forall X Y, wf_ty phi Gamma (K X Y) -> wf_ty phi Gamma X /\ wf_ty phi (X :: Gamma) Y) ->
-  ty_eq phi Gamma (K A B) (K A' B') -> ty_eq phi Gamma A A' /\ ty_eq phi (A :: Gamma) B B'.
-Proof.
-  intros Inj Hd Inv E; destruct (ty_eq_wf_ty _ _ _ _ E) as [HP HP'].
-  destruct (Inv _ _ HP) as [HA HB], (Inv _ _ HP') as [HA' HB'].
-  pose proof (proj1 (ty_eq_on_faces _ _ _ _ HP HP') E) as F; rewrite Forall_forall in F.
-  assert (Fc : forall C, In C (choices (map nf phi)) -> match solve dvar C with
-    | Some theta => ty_eq [] (dctx theta Gamma) (ty_dsubst theta A) (ty_dsubst theta A') /\
-        ty_eq [] (ty_dsubst theta A :: dctx theta Gamma) (ty_dsubst theta B) (ty_dsubst theta B')
-    | None => True end).
-  { intros C HC; specialize (F C HC); unfold face_ty in F.
-    destruct (solve dvar C) as [theta |]; [| exact I].
-    rewrite !Hd in F; exact (Inj _ _ _ _ _ F). }
-  assert (EA : ty_eq phi Gamma A A').
-  { apply (ty_eq_on_faces _ _ _ _ HA HA'); rewrite Forall_forall; intros C HC.
-    specialize (Fc C HC); unfold face_ty; destruct (solve dvar C); [exact (proj1 Fc) | exact I]. }
-  split; [exact EA |].
-  pose proof (wf_ty_wf_ctx _ _ _ HA) as HG.
-  apply (ty_eq_on_faces _ _ _ _ HB (wf_ty_binder _ _ _ _ HG HA EA _ HB')); rewrite Forall_forall.
-  intros C HC; specialize (Fc C HC); unfold face_ty; destruct (solve dvar C); [exact (proj2 Fc) | exact I].
-Qed.
-
-Theorem pi_inj_cof A B A' B' :
-  ty_eq phi Gamma (TPi A B) (TPi A' B') -> ty_eq phi Gamma A A' /\ ty_eq phi (A :: Gamma) B B'.
-Proof.
-  apply fam_eq_faces; [exact pi_inj | reflexivity |].
-  intros X Y; apply wf_pi_inv.
-Qed.
-
-Theorem sigma_inj_cof A B A' B' :
-  ty_eq phi Gamma (TSigma A B) (TSigma A' B') -> ty_eq phi Gamma A A' /\ ty_eq phi (A :: Gamma) B B'.
-Proof.
-  apply fam_eq_faces; [exact sigma_inj | reflexivity |].
-  intros X Y; apply wf_sigma_inv.
-Qed.
-
-End Faces.
 
 (** * Examples *)
 
