@@ -65,6 +65,19 @@ Proof.
   - intros <-; apply (ty_eq_normty _ _ _ W1 W2); exists M1; exact (conj B1 B2).
 Qed.
 
+(** The same, as one reading shared by the two closures. *)
+Theorem crel_ty_eq_read Gamma T1 T2 C1 C2 : wf_ty [] Gamma T1 -> wf_ty [] Gamma T2 ->
+  crel_ty Gamma T1 C1 -> crel_ty Gamma T2 C2 ->
+  ty_eq [] Gamma T1 T2 <-> exists N, (exists m, clo_read m C1 = Some N) /\ (exists m, clo_read m C2 = Some N).
+Proof.
+  intros W1 W2 H1 H2; destruct C1 as [[A1 rho1] delta1], C2 as [[A2 rho2] delta2].
+  destruct (crel_read _ _ _ _ _ H1) as (N1 & E1 & _), (crel_read _ _ _ _ _ H2) as (N2 & E2 & _).
+  split.
+  - intros E; exists N1; split; [exact E1 |].
+    rewrite (proj1 (crel_ty_eq _ _ _ _ _ _ _ W1 W2 H1 H2 E1 E2) E); exact E2.
+  - intros (N & F1 & F2); exact (proj2 (crel_ty_eq _ _ _ _ _ _ _ W1 W2 H1 H2 F1 F2) eq_refl).
+Qed.
+
 (** The equality of the types of two related closures, decided by
     comparing their readings: the search and the comparison compute on
     the closures, and the types only justify that the search ends. *)

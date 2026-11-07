@@ -1417,7 +1417,13 @@ From Loquat.CartesianUniverses Require CheckerConv.
 
 Print Assumptions Loquat.CartesianUniverses.CheckerConv.crel_read.
 Print Assumptions Loquat.CartesianUniverses.CheckerConv.crel_ty_eq.
+Print Assumptions Loquat.CartesianUniverses.CheckerConv.crel_ty_eq_read.
 Print Assumptions Loquat.CartesianUniverses.CheckerConv.clo_eq_dec.
+
+From Loquat.CartesianUniverses Require CheckerConvFaces.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerConvFaces.crel_ty_eq_cof.
+Print Assumptions Loquat.CartesianUniverses.CheckerConvFaces.clo_eq_dec_cof.
 
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
