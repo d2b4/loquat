@@ -150,6 +150,7 @@ also goes into its standards.
 - A script filtering a review's import check by load closures, reporting every import as sparing a module: it dropped the module from the whole graph, which always spares that module. Remove only the edge from the file to the import: a module is spared when no other import of the file reaches it. Over C4 this took 1220 removals that compile to 14 that spare a load. (2026-11-06)
 - A script removing a review's listed imports by module name alone: "The variable escape_RedTyEq was not found" in D3's `Validity/Substitution.v`, which imports both `LogicalRelation`'s `Escape` and `Validity`'s, and lost the wrong one. Match the `From` prefix with the name. (2026-11-07)
 - PDF rendering by the editor's reader fails: `pdftoppm` and `pdftotext` are not installed. Use `pypdfium2` through `uv run --with pypdfium2` until poppler is. (2026-10-21)
+- A copy compiling with an import "removed", where the import is needed: the script deleted the module's first occurrence, which was its name in the header's credit (`NbeSemDsubst.v`'s), and left the import. Edit only the lines from the first `Require` to `Import ListNotations.` (2026-11-07)
 
 ### The MCP server
 

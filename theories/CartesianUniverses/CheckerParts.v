@@ -5,7 +5,8 @@
     type equal to that type, and when that type equals a Π or Σ type the
     closure unfolds to one whose domain is related to the type's domain
     and whose family, at the variable reflected at that domain, is
-    related to its family in the context extended by the domain. So the
+    related to its family in the context extended by the domain, at
+    every fuel at which it unfolds to one. So the
     checker can extend its context by the domain it reads off an
     inferred type. When that type equals a path type, the closure
     unfolds to a path type whose line is related to the type's line at
@@ -137,18 +138,17 @@ Hypothesis Hp : forall l A B rho delta A1 B1 rho1 delta1, cereg rho -> cereg rho
   cteq l A rho delta A1 rho1 delta1 /\
   forall a a', cper A rho delta a a' -> cteq l B (ccons a rho) delta B1 (ccons a' rho1) delta1.
 
-(** A closure related to a type equal to [K X Y] unfolds to some
-    [K A' B'] whose domain is related to [X], and whose family, at the
-    variable reflected at that domain, to [Y]. *)
-Theorem crel_former Gamma T X Y A rho delta : crel_ty Gamma T (A, rho, delta) -> ty_eq [] Gamma (K X Y) T ->
-  exists m A' B' rho' delta', cwhd m A rho delta = (K A' B', rho', delta') /\
-    crel_ty Gamma X (A', rho', delta') /\
-    crel_ty (X :: Gamma) Y (B', ccons (cvar0 A' rho' delta') (cenv_ren S rho'), delta').
+(** A closure related to a type equal to [K X Y], unfolded at a fuel
+    to some [K A' B']: its domain is related to [X], and its family, at
+    the variable reflected at that domain, to [Y]. *)
+Theorem crel_former_at Gamma T X Y A rho delta m A' B' rho' delta' : crel_ty Gamma T (A, rho, delta) ->
+  ty_eq [] Gamma (K X Y) T -> cwhd m A rho delta = (K A' B', rho', delta') ->
+  crel_ty Gamma X (A', rho', delta') /\
+  crel_ty (X :: Gamma) Y (B', ccons (cvar0 A' rho' delta') (cenv_ren S rho'), delta').
 Proof.
-  intros HC E; destruct (crel_ty_id _ _ _ _ _ (crel_ty_conv _ _ _ _ HC E)) as (Gr & l0 & R0 & D0).
-  destruct (Hw _ _ _ _ _ _ _ _ _ Gr D0) as (m & A' & B' & rho' & delta' & Ew & _).
+  intros HC E Ew.
   pose proof (crel_cwhd _ _ _ _ _ _ m HC E (HK X Y)) as Hc; rewrite Ew in Hc; destruct Hc as (Gr' & l & Hz).
-  exists m, A', B', rho', delta'; split; [exact Ew | split].
+  split.
   - split; [exact Gr' |]; exists l; intros zeta.
     exact (proj1 (Hp _ _ _ _ _ _ _ _ _ (cereg_cenv_ctx _ _) (cereg_ren _ _ Gr') (Hz zeta))).
   - split; [exact (cereg_ccons _ _ (creg_reflect _ _ _ _ (cereg_ren _ _ Gr')) (cereg_ren _ _ Gr')) |].
@@ -174,17 +174,34 @@ Proof.
       * exact (comp_eq_sym _ _ (ceenv_ren_comp zeta S rho' k)).
 Qed.
 
+(** Such a closure unfolds, at some fuel, to some [K A' B']. *)
+Theorem crel_former Gamma T X Y A rho delta : crel_ty Gamma T (A, rho, delta) -> ty_eq [] Gamma (K X Y) T ->
+  exists m A' B' rho' delta', cwhd m A rho delta = (K A' B', rho', delta') /\
+    crel_ty Gamma X (A', rho', delta') /\
+    crel_ty (X :: Gamma) Y (B', ccons (cvar0 A' rho' delta') (cenv_ren S rho'), delta').
+Proof.
+  intros HC E; destruct (crel_ty_id _ _ _ _ _ (crel_ty_conv _ _ _ _ HC E)) as (Gr & l0 & R0 & D0).
+  destruct (Hw _ _ _ _ _ _ _ _ _ Gr D0) as (m & A' & B' & rho' & delta' & Ew & _).
+  exists m, A', B', rho', delta'; split; [exact Ew | exact (crel_former_at _ _ _ _ _ _ _ _ _ _ _ _ HC E Ew)].
+Qed.
+
 End Former.
+
+(** Equal Π types have equal domains, and families equal at related
+    computations. *)
+Lemma cteq_pi_dom_parts l A B rho delta A1 B1 rho1 delta1 : cereg rho -> cereg rho1 ->
+  cteq l (TPi A B) rho delta (TPi A1 B1) rho1 delta1 ->
+  cteq l A rho delta A1 rho1 delta1 /\
+  forall a a', cper A rho delta a a' -> cteq l B (ccons a rho) delta B1 (ccons a' rho1) delta1.
+Proof.
+  intros G G1 C; exact (conj (cteq_pi_dom _ _ _ _ _ _ _ _ _ G G1 C) (cteq_pi_parts _ _ _ _ _ _ _ _ _ G G1 C)).
+Qed.
 
 Theorem crel_pi Gamma T X Y A rho delta : crel_ty Gamma T (A, rho, delta) -> ty_eq [] Gamma (TPi X Y) T ->
   exists m A' B' rho' delta', cwhd m A rho delta = (TPi A' B', rho', delta') /\
     crel_ty Gamma X (A', rho', delta') /\
     crel_ty (X :: Gamma) Y (B', ccons (cvar0 A' rho' delta') (cenv_ren S rho'), delta').
-Proof.
-  apply crel_former; [intros; exact I | exact cwhd_pi |].
-  intros l A0 B0 r d A1 B1 r1 d1 G G1 C.
-  exact (conj (cteq_pi_dom _ _ _ _ _ _ _ _ _ G G1 C) (cteq_pi_parts _ _ _ _ _ _ _ _ _ G G1 C)).
-Qed.
+Proof. apply crel_former; [intros; exact I | exact cwhd_pi | exact cteq_pi_dom_parts]. Qed.
 
 Theorem crel_sigma Gamma T X Y A rho delta : crel_ty Gamma T (A, rho, delta) -> ty_eq [] Gamma (TSigma X Y) T ->
   exists m A' B' rho' delta', cwhd m A rho delta = (TSigma A' B', rho', delta') /\
@@ -193,6 +210,19 @@ Theorem crel_sigma Gamma T X Y A rho delta : crel_ty Gamma T (A, rho, delta) -> 
 Proof.
   apply crel_former; [intros; exact I | exact cwhd_sigma | exact cteq_sigma_parts].
 Qed.
+
+(** At every fuel at which the closure unfolds to a Π or Σ type. *)
+Theorem crel_pi_at Gamma T X Y A rho delta m A' B' rho' delta' : crel_ty Gamma T (A, rho, delta) ->
+  ty_eq [] Gamma (TPi X Y) T -> cwhd m A rho delta = (TPi A' B', rho', delta') ->
+  crel_ty Gamma X (A', rho', delta') /\
+  crel_ty (X :: Gamma) Y (B', ccons (cvar0 A' rho' delta') (cenv_ren S rho'), delta').
+Proof. apply crel_former_at; [intros; exact I | exact cteq_pi_dom_parts]. Qed.
+
+Theorem crel_sigma_at Gamma T X Y A rho delta m A' B' rho' delta' : crel_ty Gamma T (A, rho, delta) ->
+  ty_eq [] Gamma (TSigma X Y) T -> cwhd m A rho delta = (TSigma A' B', rho', delta') ->
+  crel_ty Gamma X (A', rho', delta') /\
+  crel_ty (X :: Gamma) Y (B', ccons (cvar0 A' rho' delta') (cenv_ren S rho'), delta').
+Proof. apply crel_former_at; [intros; exact I | exact cteq_sigma_parts]. Qed.
 
 (** * The parts of a path type *)
 

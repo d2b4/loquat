@@ -35,7 +35,12 @@ and C3's `FaceDecision.v`.
       projections inferred, reading the head of the inferred closure
       (`CheckerParts.v`), using `Injectivity.v` and
       `InjectivityFaces.v` for the cases that fail. Split into:
-      - (e3d3b3) λ and pairs checked against a closure's head.
+      - (e3d3b3) λ and pairs checked against a closure's head. Split
+        into:
+        - (e3d3b3b) Pairs under no or absurd hypotheses, the family's
+          closure at the first component.
+        - (e3d3b3c) λ and pairs under pointed hypotheses, read at the
+          stage of the face's unifier.
       - (e3d3b4) Applications and projections inferred.
     - (e3d3c) Paths, compositions, systems and the circle.
     - (e3d3d) Glue types, `glue` and `unglue`, codes, decodings,

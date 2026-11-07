@@ -1412,6 +1412,8 @@ Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_former.
 Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_pi.
 Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_sigma.
 Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_path.
+Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_pi_at.
+Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_sigma_at.
 
 From Loquat.CartesianUniverses Require CheckerConv.
 
@@ -1450,6 +1452,13 @@ Print Assumptions Loquat.CartesianUniverses.CheckerBool.form_pi.
 Print Assumptions Loquat.CartesianUniverses.CheckerBool.form_sigma.
 Print Assumptions Loquat.CartesianUniverses.CheckerBool.infer_bool.
 Print Assumptions Loquat.CartesianUniverses.CheckerBool.infer_if.
+
+From Loquat.CartesianUniverses Require CheckerLam.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerLam.lam_parts.
+Print Assumptions Loquat.CartesianUniverses.CheckerLam.check_lam_nil.
+Print Assumptions Loquat.CartesianUniverses.CheckerLam.check_lam_absurd.
+Print Assumptions Loquat.CartesianUniverses.CheckerLam.check_lam.
 
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
