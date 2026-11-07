@@ -73,12 +73,15 @@ Proof. intros n; unfold dcomp; destruct (d n); try destruct n0; reflexivity. Qed
 
 (** * The parts at a later stage *)
 
+Lemma seq_point_dup_comp x D1 D2 D : seq D2 (dcomp D1 D) -> seq (dcomp (dscons x D1) (dup D)) (dscons x D2).
+Proof.
+  intros Q [| n]; [reflexivity |]; unfold dcomp, dup; cbn.
+  rewrite <- !dsubst_dcomp; exact (eq_sym (Q n)).
+Qed.
+
 Lemma seq_point_later delta s sigma x :
   seq (dcomp (dscons x (dcomp s dvar)) (dup (dcomp sigma delta))) (dscons x (dcomp (dcomp s sigma) delta)).
-Proof.
-  intros [| n]; [reflexivity |]; unfold dcomp, dup; cbn.
-  rewrite <- !dsubst_dcomp; reflexivity.
-Qed.
+Proof. apply seq_point_dup_comp; intros n; unfold dcomp; rewrite <- !dsubst_dcomp; reflexivity. Qed.
 
 (** The predicate at the points reached moves to a later stage,
     substituted by the stage. *)

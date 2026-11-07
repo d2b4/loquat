@@ -118,6 +118,19 @@ Proof.
   intros E E' D GE GE'; exact (ckan_at_bool _ _ _ _ GE GE').
 Qed.
 
+Lemma ckan_at_s1_any l A' rho rho' delta : cereg rho -> cereg rho' -> ckan_at l TS1 A' rho rho' delta.
+Proof.
+  intros G G'; apply ckan_at_con_any; [reflexivity | reflexivity | con_inv | | exact G | exact G'].
+  intros E E' D GE GE'; exact (ckan_at_s1 _ _ _ _ GE GE').
+Qed.
+
+Lemma ckan_at_univ_any l j A' rho rho' delta : cereg rho -> cereg rho' -> ckan_at l (TU j) A' rho rho' delta.
+Proof.
+  intros G G'; apply ckan_at_con_any; [reflexivity | reflexivity | con_inv | | exact G | exact G'].
+  intros E E' D GE GE'.
+  exact (ckan_at_univ _ _ _ _ _ GE GE' (cuniv_all_el _ _ _ _ GE GE') (cuhyps_kan_all _ _ _ _ GE GE')).
+Qed.
+
 Example cpi_parts_bool l rho delta : cereg rho -> cpi_parts l TBool TBool rho delta.
 Proof.
   intros G; split.

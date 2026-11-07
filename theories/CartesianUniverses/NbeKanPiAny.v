@@ -123,12 +123,6 @@ Proof.
     exact (seq_trans _ _ _ (dcomp_seq _ _ _ _ (seq_refl _) Q) (seq_sym _ _ (dcomp_assoc _ _ _))).
 Qed.
 
-Lemma seq_point_dup_comp x D1 D2 D : seq D2 (dcomp D1 D) -> seq (dcomp (dscons x D1) (dup D)) (dscons x D2).
-Proof.
-  intros Q [| n]; [reflexivity |]; unfold dcomp, dup; cbn.
-  rewrite <- !dsubst_dcomp; exact (eq_sym (Q n)).
-Qed.
-
 (** * Against every right side *)
 
 (** A pair reached from a later stage of the line, at the identity stage,

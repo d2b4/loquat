@@ -37,23 +37,11 @@ fragment, which has no Kan composition and no Glue types.
     line's size (decision of 2026-11-06 in
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
-    - (n4e8) `gkan_tie` (`GluingKanStage.v`), by the decision of 2026-11-06 on an argument's
-      tie: `GluingKanTie.v`'s `gtie_com_of_ckan` reads it from the Kan predicate between the instance's
-      line in the context's environment and the closure's line, at every level, as `GluingKanUniv.v`'s
-      `gkan_tie_univ` does at a universe. What is left is that predicate at each other former, from the
-      closure's Kan predicate against any right side. Π, Σ and path types have it from their parts'
-      (`cpi_parts`, `csigma_parts`, `cpath_parts` in `NbeKanPiAny.v`, `NbeKanSigmaAny.v`,
-      `NbeKanPathAny.v`), at the closure and at each instance at the identity stage, and a Glue type from
-      `NbeKanGlueParts.v`'s `cglue_parts` at the closure, which holds its parts at every point reached
-      (`ckan_at_glue_parts_any` in `NbeKanGlueAny.v`). Split:
-      - (n4e8c) the parts' predicates supplied at every closure, untested. These four ask a part at its
-        weakened and swapped instances and a family at a term's instance, and `ckan_at` moves neither
-        side alone along such an instance, since a composition's tube and base are read at that side's
-        environment. Decodings have it from the code's relation at `TU j` (`cpi_parts_el`), which moves
-        along instances by evaluation, so the likely form is an induction on the closure's size, as
-        `NbeKanLineAll.v`'s `ckan_line_ckv_gen`, under a validity whose only leaf is that relation;
-      - (n4e8d) `gkan_tie` at each former from (n4e8c), by `gtie_com_of_ckan`;
     - (n4e7) the induction, and with it the rule `T_com`, by `GluingComRule.v`'s `gsem_com_of_kan`.
+      `gkan_tie` at a closure comes from `GluingKanTieValid.v`'s `gkan_tie_valid`, which asks
+      `NbeKanValidParts.v`'s `cvalid` at the points the closure reaches: each decoding's code related at
+      one universe, and each binder's type related to itself. The induction has to supply it, untested;
+      `NbeKanValid.v`'s `ckv` has the same leaves, over contexts.
       `GluingKan.v`'s `gcom_prem` asks the model's relations of a composition's parts and of the
       composition; at a part of a line they should come from the line's `ckv` (`NbeKanLineAll.v`),
       untested. The cases at Π, Σ and path lines take their parts' predicates as

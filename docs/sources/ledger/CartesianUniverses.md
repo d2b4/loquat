@@ -292,6 +292,9 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanUGlueOff.v` | written | `NbeNeLayers.v`'s `nlay_el_abs` for the move from a code's closure to its abstraction, with `NbeKanGlueAny.v`'s `ckan_at_glue_any`; C3 has no universes |
 | `CartesianUniverses/NbeKanGlueAny.v` | written | `NbeKanGlueOn.v`'s `ckan_at_glue_cases`, supplying its excluded case of a decoding at the head, with `NbeCanon.v`'s `teq_glue_off_chead` and `NbeKanGlueParts.v`'s `ckan_at_glue_parts`; C3 has no universes |
 | `CartesianUniverses/NbeKanCon.v` | written | `NbeKanGlueAny.v`'s `ckan_at_glue_any`, at the type formers without parts; C3 has no universes |
+| `CartesianUniverses/NbeKanValidParts.v` | written | `NbeKanValid.v`'s `ckv`, over points of the model where it is over contexts; C3 has no universes |
+| `CartesianUniverses/NbeKanValidAny.v` | written | `NbeKanLineAll.v`'s `ckan_line_ckv_gen`; C3 has no universes |
+| `CartesianUniverses/GluingKanTieValid.v` | written | `GluingKanUniv.v`'s `gtie_com_univ`; C3 has no such relation |
 | `CartesianUniverses/NbeAbsKripke.v` | written | the clauses of C4's `teq_` (`NbePer.v`) under every renaming and shift, with the moves of `NbeAbsCong.v`, `teq_ext_lvl` (`NbePerLaws.v`), `teq_sim_lvl` (`NbeSimLevels.v`) and `cclo_sim_ren_r` (`NbeSubstWk.v`); C3 has no universes |
 | `CartesianUniverses/NbeAbsMove.v` | written | C4's `teq_cof` (`NbePerCof.v`), by induction on the type through the moves of `NbeAbsCong.v` and `amov_equiv` (`NbeAbsEquiv.v`); C3 has no universes |
 | `CartesianUniverses/NbeSlotCof.v` | written | C4's abstraction (`Abstraction.v`), whose slots it reads as spines, with C4's laws of cofinality under renamings, shifts and β (`NbeCofReadings.v`, `NbeBeta.v`, `NbePlam.v`); C3 has no universes |
