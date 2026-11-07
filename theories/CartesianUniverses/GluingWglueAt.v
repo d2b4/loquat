@@ -15,7 +15,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Export GluingWglueHcom.
-From Loquat.CartesianUniverses Require Import GluingGlueStage GluingTieUnglue NbeGlueEval Presupposition GluingKanPathEnd GluingIcomTubeAt.
+From Loquat.CartesianUniverses Require Import GluingGlueStage GluingTieUnglue NbeGlueEval NbeKanExt Presupposition GluingKanPathEnd GluingIcomTubeAt.
 Import ListNotations.
 
 (** * A fiber's first component *)
@@ -82,12 +82,13 @@ Hypotheses (G : cereg rho) (WG : wf_ty [] Delta X)
   (Yu : forall s, Semantics.sat (Ds s) cc ->
      gtie (dctx s Delta) (ty_dsubst s B) (tm_dsubst s (unglue a1 f g)) (ceval (unglue ac Fc G0) (Es s) (Ds s)))
   (W : wt_hyps l Bc Bc Tc ac ac cc Fc Fc H H G0 G0 Bb rho rho delta)
-  (K0 : ckan_at l (ty_dshift Bc) (ty_dshift Bc) rho rho delta)
   (K : forall s, ckan_at l (ty_dshift Bc) (ty_dshift Bc) (Es s) (Es s) (Ds s))
   (KG : gkan l (ty_dshift Bc) rho delta) (KT : gkan_tie (ty_dshift Bc) rho delta).
 
 Let GS s : cereg (Es s) := cereg_shift s _ G.
 Let Rv : creg v := creg_eval _ _ _ G.
+Let K0 : ckan_at l (ty_dshift Bc) (ty_dshift Bc) rho rho delta :=
+  ckan_at_ext _ _ _ _ _ _ _ _ _ (GS dvar) (GS dvar) G G (ceenv_shift_dvar _ G) (ceenv_shift_dvar _ G) (dcomp_id_l _) (K dvar).
 Let Tb : has_ty [] Delta b B := gl_typed _ _ _ _ _ _ _ _ Gb.
 Let Tu : has_ty [] Delta u X := has_ty_wglue _ _ _ _ _ _ _ _ _ _ WG Hh Tb Hg Ev Eh.
 Let Hk := kan_ok_wglue _ _ _ _ _ _ _ _ _ _ WG Hh Tb Hg Ev Eh.

@@ -768,10 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `gl_wglue_at` in `GluingWglueAt.v` takes `K0`, the Kan predicate at `rho` and `delta`, beside `K`, the same at
-  every later stage, and `K0` follows from `K dvar` by `NbeKanExt.v`'s `ckan_at_ext`. A copy deriving it compiles.
-  Fixing it gains one hypothesis fewer for (n4e5e), `gl_wglue_at`'s reader, not yet written. `cper_wglue` in
-  `NbeKanWeak.v` keeps its own, since `ckan_at_ext` lies above that file. Fix, one batch: derive `K0` in the section.
 - `gtie_along`, a lemma on ties at any type, is stated in `GluingIcomTubeAt.v`, and `GluingWglueHcom.v` and
   `GluingWglueAt.v` import that file for it alone, which loads `GluingKanGlueLine` and `GluingKanGlueUnglue` by no
   other route. It reads only `cper_rel_later`, which `GluingTieUnglue.v` has held since (n4e5d2). A copy of
