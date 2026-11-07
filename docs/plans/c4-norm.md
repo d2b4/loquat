@@ -55,11 +55,10 @@ fragment, which has no Kan composition and no Glue types.
       - (n4e7e5) lines whose head is not their derivation's. `GluingKanMotiveHeads.v` unfolds a
         derivation at a decoding or at a Glue type on its cofibration (`gkan_mot_el_code`,
         `gkan_mot_glue_on`), and a Glue line on its cofibration by induction on the line
-        (`gkan_mot_glue_unfold`). Split, each part may split further:
-        - (n4e7e5b) a decoding line of a code, through `gkan_el_code`, at the abstraction of the
-          code's decoding; a code reads a type at its head (`cheads`), neither a decoding nor a
-          Glue type on its cofibration, so the unfoldings of a line end if the abstraction keeps
-          that head, untested;
+        (`gkan_mot_glue_unfold`). `GluingKanMotiveEl.v` takes a decoding line of a natural code
+        to the abstraction of the code's decoding, at its head (`gkan_el_line`), so the motive
+        follows from the predicate at lines at their head and at decoding lines reading no
+        natural code (`gkan_mot_head_unfold`). Left:
         - (n4e7e5c) the leaves at bool, the circle, a universe and a neutral decoding;
       - (n4e7e6) the induction on the line's derivation, and the rule `T_com`;
   - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
