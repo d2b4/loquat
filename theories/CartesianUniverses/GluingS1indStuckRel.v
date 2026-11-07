@@ -59,8 +59,7 @@ Proof.
     (csem_tm_eq_of _ _ _ _ _ (Typing.E_refl _ _ _ _ Tp)) (csem_tm_eq_of _ _ _ _ _ (Typing.E_refl _ _ _ _ Tx))
     delta var (ccons X rho) dvar r r' a Hs GX EX HY) as P.
   assert (EC : ty_subst1 (var 0) (ty_ren (up_ren S) C) = C)
-    by (unfold ty_subst1; rewrite ty_subst_ren, (ty_subst_ext _ _ var), ty_subst_id by (intros [| n]; reflexivity);
-        reflexivity).
+    by apply ty_subst1_var0_shift.
   rewrite ty_subst_id, EC, ty_subst_up_var, !tm_subst_id in P.
   (* Moved to the environment and the stage themselves. *)
   pose proof (creg_eval Bv _ delta GX) as RB.

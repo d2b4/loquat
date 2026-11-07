@@ -56,12 +56,6 @@ Proof.
   exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gt Gt Gt Gu (ceenv_refl _) (seq_refl _) Eu (seq_refl _) (Hk _ _ _ _ Ht)).
 Qed.
 
-(** The motive weakened under its binder, at a weakened term. *)
-Lemma ty_subst1_up_wk u C : ty_subst1 (tm_ren S u) (ty_ren (up_ren S) C) = ty_ren S (ty_subst1 u C).
-Proof.
-  unfold ty_subst1; rewrite ty_subst_ren, ty_ren_subst; apply ty_subst_ext; intros [| n]; reflexivity.
-Qed.
-
 Section Ih.
 
 Variables (phi : list cof) (Gamma : list ty) (C : ty) (b l : tm).
@@ -108,17 +102,16 @@ Proof.
   pose proof (gsem_tm_wk _ _ TS1 _ _ Tl Il) as Il1.
   pose proof (gsem_ty_up_wk _ _ _ HC IC) as IC1.
   pose proof (gs1ind_nf phi (TS1 :: Gamma) C1 b1 l1 (var 0) HC1) as H.
-  rewrite (ty_subst1_up_wk tbase C : ty_subst1 tbase C1 = _) in H.
+  rewrite <- (ty_ren_subst1 S tbase C : _ = ty_subst1 tbase C1) in H.
   assert (E2 : ty_subst1 (tloop (dvar 0)) (ty_dshift C1) = ty_ren S (ty_subst1 (tloop (dvar 0)) (ty_dshift C)))
-    by (unfold ty_dshift; rewrite ty_dsubst_ren; exact (ty_subst1_up_wk (tloop (dvar 0)) _)).
+    by (unfold ty_dshift; rewrite ty_dsubst_ren; exact (eq_sym (ty_ren_subst1 S (tloop (dvar 0)) _))).
   assert (E3 : forall r, tm_dsubst1 r l1 = tm_ren S (tm_dsubst1 r l)) by (intros r; unfold tm_dsubst1; apply tm_dsubst_ren).
   rewrite E2, !E3 in H.
   (* The scrutinee, the variable [0], reads what [X] reads. *)
   assert (Hx : crnf (ceval (var 0) (ccons X rho) delta) t)
     by (destruct Ht as (m0 & Hm); exists (S m0); intros [| m] Hm'; [inversion Hm' | apply Hm; lia]).
   assert (D1 : glu L (ty_subst1 (var 0) C1) (ccons X rho) delta P E).
-  { unfold ty_subst1; rewrite ty_subst_ren, (ty_subst_ext _ _ var), ty_subst_id by (intros [| n]; reflexivity).
-    exact D. }
+  { rewrite ty_subst1_var0_shift; exact D. }
   pose proof (H Tb1 Tl' Tl0' Tl1' (T_var _ _ _ _ HG1 (in_here _ _)) IC1 Ib1 Il1 (gsem_var _ _ _ _ (in_here _ _))
     _ _ _ _ Hg t L P E Hx Hh Nu D1) as R.
   assert (EC : ty_subst (up (scons u tau)) (ty_dsubst delta C1) = ty_subst (up tau) (ty_dsubst delta C))

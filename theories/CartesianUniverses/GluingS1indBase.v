@@ -172,18 +172,17 @@ Proof.
   pose proof (wf_ctx_cons_s1 _ _ HG) as HG1.
   pose proof (wf_ctx_cons_s1 _ _ HG') as HG1'.
   replace C with (ty_subst1 (var 0) (ty_ren (up_ren S) C)) at 2
-    by (unfold ty_subst1; rewrite ty_subst_ren, (ty_subst_ext _ _ var), ty_subst_id by (intros [| n]; reflexivity);
-        reflexivity).
+    by apply ty_subst1_var0_shift.
   apply T_s1ind.
   - exact (wf_ty_ren _ _ _ _ _ (ren_ok_up _ _ _ TS1 (ren_ok_shift _ TS1)) (wf_ctx_cons_s1 _ _ HG1) HC).
-  - rewrite (ty_subst1_up_wk tbase C : ty_subst1 tbase (ty_ren (up_ren S) C) = _).
+  - rewrite <- (ty_ren_subst1 S tbase C : _ = ty_subst1 tbase (ty_ren (up_ren S) C)).
     exact (has_ty_ren _ _ _ _ _ _ (ren_ok_shift _ TS1) HG1 Tb).
   - unfold ty_dshift; rewrite ty_dsubst_ren,
-      (ty_subst1_up_wk (tloop (dvar 0)) _ : ty_subst1 (tloop (dvar 0)) (ty_ren (up_ren S) _) = _).
+      <- (ty_ren_subst1 S (tloop (dvar 0)) _ : _ = ty_subst1 (tloop (dvar 0)) (ty_ren (up_ren S) _)).
     exact (has_ty_ren _ _ _ _ _ _ (ren_ok_shift _ TS1) HG1' Tl).
-  - unfold tm_dsubst1; rewrite tm_dsubst_ren, (ty_subst1_up_wk tbase C : ty_subst1 tbase (ty_ren (up_ren S) C) = _).
+  - unfold tm_dsubst1; rewrite tm_dsubst_ren, <- (ty_ren_subst1 S tbase C : _ = ty_subst1 tbase (ty_ren (up_ren S) C)).
     exact (tm_eq_ren _ _ _ _ _ _ _ (ren_ok_shift _ TS1) HG1 Tl0).
-  - unfold tm_dsubst1; rewrite tm_dsubst_ren, (ty_subst1_up_wk tbase C : ty_subst1 tbase (ty_ren (up_ren S) C) = _).
+  - unfold tm_dsubst1; rewrite tm_dsubst_ren, <- (ty_ren_subst1 S tbase C : _ = ty_subst1 tbase (ty_ren (up_ren S) C)).
     exact (tm_eq_ren _ _ _ _ _ _ _ (ren_ok_shift _ TS1) HG1 Tl1).
   - exact (T_var _ _ _ _ HG1 (in_here _ _)).
 Qed.
