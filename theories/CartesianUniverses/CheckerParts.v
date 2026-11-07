@@ -7,11 +7,15 @@
     and whose family, at the variable reflected at that domain, is
     related to its family in the context extended by the domain. So the
     checker can extend its context by the domain it reads off an
-    inferred type. Part (e3d1b) of C4's Dec (docs/plans/c4-dec.md).
+    inferred type. When that type equals a path type, the closure
+    unfolds to a path type whose line is related to the type's line at
+    every stage and dimension, and whose ends are related to its ends.
+    Parts (e3d1b) and (e3d1c) of C4's Dec (docs/plans/c4-dec.md).
 
     Source: Written here, for C4's model, from NbeKanPiLaws.v's
-    [cteq_pi_fam] and [cteq_pi_parts] and NbeKanSigmaLaws.v's
-    [cteq_sigma_parts].
+    [cteq_pi_fam] and [cteq_pi_parts], NbeKanSigmaLaws.v's
+    [cteq_sigma_parts] and NbeSemPath.v's [cteq_path_line] and
+    [cteq_path_end].
 
     System: CartesianUniverses. Layer: algorithms.
 
@@ -20,7 +24,7 @@
 From Stdlib Require Import List Arith.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Import NbeSemComplete NbePerLeft GluingPiParts NbeKanPiLaws
-  ReadingOrder NbeRegularRead NbeRenLaws CheckerCtx CheckerHead.
+  ReadingOrder NbeRegularRead NbeRenLaws NbePathEnds NbeSemPath CheckerCtx CheckerHead.
 Import ListNotations.
 
 (** * Unfolding under renaming *)
@@ -88,6 +92,24 @@ Proof.
   exists R1; exact (teq_trans_lvl _ _ _ _ _ _ _ _ D1 M M _ _ _ _ D2 M').
 Qed.
 
+(** A closure related to a type equal to one at its head is related to
+    that type once unfolded, at every fuel. *)
+Theorem crel_cwhd Gamma T Z A rho delta m : crel_ty Gamma T (A, rho, delta) -> ty_eq [] Gamma Z T ->
+  (forall rho0 delta0, lhead Z rho0 delta0) ->
+  let '(A', rho', delta') := cwhd m A rho delta in crel_ty Gamma Z (A', rho', delta').
+Proof.
+  intros HC E HZ; destruct (crel_ty_conv _ _ _ _ HC E) as (Gr & l & HP).
+  pose proof (cereg_cwhd m A rho delta Gr) as Gr'.
+  destruct (cwhd m A rho delta) as [[A' rho'] delta'] eqn:Ew.
+  split; [exact Gr' |]; exists l; intros zeta; destruct (HP zeta) as (R & D).
+  pose proof (cwhd_teq _ Z _ _ _ m _ _ _ (cereg_ren _ _ Gr) (HZ _ _) D) as Dm.
+  pose proof (cwhd_ren m A rho delta zeta Gr) as Hr; rewrite Ew in Hr.
+  pose proof (cereg_cwhd m A (cenv_ren zeta rho) delta (cereg_ren _ _ Gr)) as Gz.
+  destruct (cwhd m A (cenv_ren zeta rho) delta) as [[A2 r2] q2]; destruct Hr as (-> & Er & Eq).
+  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (cereg_cenv_ctx _ _) Gz (cereg_cenv_ctx _ _) (cereg_ren _ _ Gr')
+    (fun k => comp_eq_refl _) (seq_refl _) Er Eq (ex_intro _ R Dm)).
+Qed.
+
 (** Equal Π types have equal domains. *)
 Lemma cteq_pi_dom l A B rho delta A1 B1 rho1 delta1 : cereg rho -> cereg rho1 ->
   cteq l (TPi A B) rho delta (TPi A1 B1) rho1 delta1 -> cteq l A rho delta A1 rho1 delta1.
@@ -123,20 +145,12 @@ Theorem crel_former Gamma T X Y A rho delta : crel_ty Gamma T (A, rho, delta) ->
     crel_ty Gamma X (A', rho', delta') /\
     crel_ty (X :: Gamma) Y (B', ccons (cvar0 A' rho' delta') (cenv_ren S rho'), delta').
 Proof.
-  intros HC E; destruct (crel_ty_conv _ _ _ _ HC E) as (Gr & l & HP).
+  intros HC E; destruct (crel_ty_conv _ _ _ _ HC E) as (Gr & l0 & HP).
   pose proof (cereg_cenv_ctx Gamma (fun k => k)) as G0.
   destruct (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G0 (cereg_ren _ _ Gr) G0 Gr (fun k => comp_eq_refl _) (seq_refl _)
     (ceenv_ren_id _) (seq_refl _) (HP (fun k => k))) as (R0 & D0).
   destruct (Hw _ _ _ _ _ _ _ _ _ Gr D0) as (m & A' & B' & rho' & delta' & Ew & _).
-  pose proof (cereg_cwhd m A rho delta Gr) as Gr'; rewrite Ew in Gr'.
-  assert (Hz : forall zeta, cteq l (K X Y) (cenv_ctx Gamma zeta) dvar (K A' B') (cenv_ren zeta rho') delta').
-  { intros zeta; destruct (HP zeta) as (R & D).
-    pose proof (cwhd_teq _ (K X Y) _ _ _ m _ _ _ (cereg_ren _ _ Gr) (HK _ _ _ _) D) as Dm.
-    pose proof (cwhd_ren m A rho delta zeta Gr) as Hr; rewrite Ew in Hr.
-    pose proof (cereg_cwhd m A (cenv_ren zeta rho) delta (cereg_ren _ _ Gr)) as Gz.
-    destruct (cwhd m A (cenv_ren zeta rho) delta) as [[A2 r2] q2]; destruct Hr as (-> & Er & Eq).
-    exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (cereg_cenv_ctx _ _) Gz (cereg_cenv_ctx _ _) (cereg_ren _ _ Gr')
-      (fun k => comp_eq_refl _) (seq_refl _) Er Eq (ex_intro _ R Dm)). }
+  pose proof (crel_cwhd _ _ _ _ _ _ m HC E (HK X Y)) as Hc; rewrite Ew in Hc; destruct Hc as (Gr' & l & Hz).
   exists m, A', B', rho', delta'; split; [exact Ew | split].
   - split; [exact Gr' |]; exists l; intros zeta.
     exact (proj1 (Hp _ _ _ _ _ _ _ _ _ (cereg_cenv_ctx _ _) (cereg_ren _ _ Gr') (Hz zeta))).
@@ -183,6 +197,34 @@ Proof.
   apply crel_former; [intros; exact I | exact cwhd_sigma | exact cteq_sigma_parts].
 Qed.
 
+(** * The parts of a path type *)
+
+(** A closure related to a type equal to a path type unfolds to a path
+    type whose line is related to the type's line at every stage and
+    dimension, and whose ends are related to its ends. *)
+Theorem crel_path Gamma T X x0 x1 A rho delta : crel_ty Gamma T (A, rho, delta) ->
+  ty_eq [] Gamma (TPath X x0 x1) T ->
+  exists m A' b0 b1 rho' delta', cwhd m A rho delta = (TPath A' b0 b1, rho', delta') /\ cereg rho' /\
+    exists l, forall zeta,
+      (forall sigma s, cteq l X (cenv_shift sigma (cenv_ctx Gamma zeta)) (dscons s (dcomp sigma dvar))
+        A' (cenv_shift sigma (cenv_ren zeta rho')) (dscons s (dcomp sigma delta'))) /\
+      forall b, cper X (cenv_ctx Gamma zeta) (dscons (dend b) dvar) (ceval (tend b x0 x1) (cenv_ctx Gamma zeta) dvar)
+        (ceval (tend b b0 b1) (cenv_ren zeta rho') delta').
+Proof.
+  intros HC E; destruct (crel_ty_conv _ _ _ _ HC E) as (Gr & l0 & HP).
+  pose proof (cereg_cenv_ctx Gamma (fun k => k)) as G0.
+  destruct (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G0 (cereg_ren _ _ Gr) G0 Gr (fun k => comp_eq_refl _) (seq_refl _)
+    (ceenv_ren_id _) (seq_refl _) (HP (fun k => k))) as (R0 & D0).
+  destruct (cwhd_path _ _ _ _ _ _ _ _ _ _ Gr D0) as (m & A' & b0 & b1 & rho' & delta' & Ew & _).
+  pose proof (crel_cwhd _ _ _ _ _ _ m HC E (fun _ _ => I)) as Hc; rewrite Ew in Hc; destruct Hc as (Gr' & l & Hz).
+  exists m, A', b0, b1, rho', delta'; split; [exact Ew | split; [exact Gr' |]]; exists l; intros zeta.
+  pose proof (cereg_cenv_ctx Gamma zeta) as GL; pose proof (cereg_ren zeta _ Gr') as GR.
+  split.
+  - intros sigma s; apply (cteq_path_line _ _ x0 x1 _ _ _ b0 b1); [apply cereg_shift, GL | apply cereg_shift, GR |].
+    exact (cteq_shift _ _ _ _ _ _ _ sigma GL GR (Hz zeta)).
+  - intros b; exact (cteq_path_end b _ _ _ _ _ _ _ _ _ _ _ GL GR (Hz zeta)).
+Qed.
+
 
 (** * Examples *)
 
@@ -193,4 +235,18 @@ Example crel_bool_conv Gamma T : wf_ctx [] Gamma -> ty_eq [] Gamma T TBool ->
 Proof.
   intros HG E; apply crel_ty_conv with TBool; [| exact E].
   exact (crel_ty_wf _ _ _ (W_bool _ _ HG) (crel_ctx_clo _ HG)).
+Qed.
+
+(** A valid path type, read at the closures of a valid context,
+    unfolds to itself, so its line is related to its own line at the
+    identity stage and the first dimension, under every renaming. *)
+Example crel_path_wf Gamma X x0 x1 : wf_ctx [] Gamma -> wf_ty [] Gamma (TPath X x0 x1) ->
+  exists l, forall zeta, cteq l X (cenv_shift dvar (cenv_ctx Gamma zeta)) (dscons (dvar 0) (dcomp dvar dvar))
+    X (cenv_shift dvar (cenv_ren zeta (senv (ctx_clo Gamma) (fun k => k)))) (dscons (dvar 0) (dcomp dvar dvar)).
+Proof.
+  intros HG HT.
+  destruct (crel_path _ _ X x0 x1 _ _ _ (crel_ty_wf _ _ _ HT (crel_ctx_clo _ HG)) (TE_refl _ _ _ HT))
+    as (m & A' & b0 & b1 & rho' & delta' & Ew & _ & l & H).
+  cbn [cwhd] in Ew; injection Ew as <- <- <- <- <-.
+  exists l; intros zeta; exact (proj1 (H zeta) dvar (dvar 0)).
 Qed.

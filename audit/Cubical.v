@@ -1407,9 +1407,11 @@ From Loquat.CartesianUniverses Require CheckerParts.
 
 Print Assumptions Loquat.CartesianUniverses.CheckerParts.cwhd_ren.
 Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_ty_conv.
+Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_cwhd.
 Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_former.
 Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_pi.
 Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_sigma.
+Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_path.
 
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
