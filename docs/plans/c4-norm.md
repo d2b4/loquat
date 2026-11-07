@@ -40,9 +40,6 @@ fragment, which has no Kan composition and no Glue types.
     - (n4e6) universes, at `com_u`, which C3 has no case for. A line `TU j` has no subderivation in `glu`, so the
       case reads a decoding's composition from the predicate at the level below, which the induction of (n4e7) holds
       by an outer induction on the level, untested. Split, each part may split further:
-      - (n4e6d2) a code of a Glue type glued at the universe at one closure, off its cofibration, from `gglue_given`
-        (`GluingGlueAt.v`) and `gty_glue_given` (`GluingGlueClosure.v`), after `GluingCodeGlue.v`'s `gcode_glue_read`
-        and `gsem_T_cglue`, at one closure instead of a rule's instance;
       - (n4e6d3) `com_u`'s parts as `gglue_given` where its cofibration holds: where `α` holds, the tube at `r'` and
         `pair (coe_fun t r' r) (coe_is_equiv t r r')` by `GluingCoeFun.v` and `GluingCoeIsEquiv.v`, along the line of
         codes the tube gives at each stage where `α` holds; where `r = r'`, the base and `id_equiv` by
