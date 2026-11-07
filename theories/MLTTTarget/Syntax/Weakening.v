@@ -22,10 +22,9 @@
 
 From Stdlib Require Import Lia ssrbool.
 From Loquat.LibLogRel Require Import Utils Tactics.
-From Loquat.MLTTTarget Require Import Notations.
 From Loquat.MLTTTarget.AutoSubst Require Import Extra.
 From Loquat.MLTTTarget.Syntax Require Import Context NormalForms
-  NormalFormsCanonical NormalFormsRen.
+  NormalFormsCanonical.
 From Loquat.LibLogRel.Syntax Require Export RawWeakening RenamingSections
   RenamingLaws WellWeakening.
 

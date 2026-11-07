@@ -15,8 +15,7 @@
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTTarget.Syntax Require Import All.
-From Loquat.MLTTTarget Require Import GenericConsequences DeclarativeTyping
-  DeclarativeInstances.
+From Loquat.MLTTTarget Require Import DeclarativeTyping DeclarativeInstances.
 
 Import DeclarativeTypingData.
 

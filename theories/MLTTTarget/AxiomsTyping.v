@@ -16,7 +16,7 @@
 
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericTyping GenericTypingProperties
-  GenericTypingBundle GenericConsequences.
+  GenericTypingBundle.
 From Loquat.LibLogRel Require Import SigIdGenericDerived.
 From Loquat.MLTTTarget Require Import Axioms.
 From Loquat.LibLogRel Require UnivalenceAxiomsTyping.

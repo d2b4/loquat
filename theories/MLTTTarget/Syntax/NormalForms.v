@@ -20,7 +20,6 @@ From Stdlib Require Import ssrbool.
 From Equations Require Import Equations. (* for depelim *)
 From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTTTarget.AutoSubst Require Import Extra.
-From Loquat.MLTTTarget.Syntax Require Import Context.
 From Loquat.LibLogRel Require Import TermFormers.
 From Loquat.LibLogRel.Syntax Require Import Lifts.
 

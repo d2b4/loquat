@@ -21,8 +21,7 @@ From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.LogicalRelation Require Import Escape
   Irrelevance Conversion Neutral.
-From Loquat.MLTTTarget.Validity Require Import Validity Properties
-  Escape Structural.
+From Loquat.MLTTTarget.Validity Require Import Validity Properties Structural.
 
 Section Substitution.
   Context `{GenericTypingProperties}.

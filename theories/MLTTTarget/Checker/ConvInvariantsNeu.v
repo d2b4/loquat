@@ -30,8 +30,8 @@ From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping
 From Loquat.MLTTTarget.TypingProperties Require Import
   DeclarativeBoundaries Substitution SubstitutionConv Boundary
   TypeConstructors SubjectReduction Stability ConvCtx TypeUniqueness.
-From Loquat.MLTTTarget.Algorithmic Require Import ConvSoundness
-  ConvConvBasics NeuElimFacts ConvTransitivityBasics.
+From Loquat.MLTTTarget.Algorithmic Require Import ConvSoundness ConvConvBasics
+  NeuElimFacts.
 
 Import DeclarativeTypingData AlgorithmicTypedConvData.
 

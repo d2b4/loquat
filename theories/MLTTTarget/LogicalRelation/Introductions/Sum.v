@@ -16,7 +16,7 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.LogicalRelation Require Import Escape Symmetry
-  Transitivity Reduction Neutral Conversion Irrelevance Inversion.
+  Transitivity Reduction Conversion Irrelevance Inversion.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Universe.
 

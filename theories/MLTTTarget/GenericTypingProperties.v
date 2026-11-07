@@ -27,7 +27,6 @@
 
 From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTTTarget.Syntax Require Import All.
-From Loquat.MLTTTarget Require Import GenericTyping.
 From Loquat.LibLogRel Require Export GenericProperties TypingBaseProperties
   ConvTypeBaseProperties ConvTermBaseProperties SigIdTypeProperties
   SigIdTypingProperties SigIdConvTermProperties.
