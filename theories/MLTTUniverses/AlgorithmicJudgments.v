@@ -26,7 +26,6 @@
 
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTUniverses.Syntax Require Import All.
-From Loquat.MLTTUniverses Require Import GenericAll.
 
 Section Definitions.
 

@@ -769,15 +769,3 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- 13 imports in 12 files of D3 (`MLTTUniverses/`) that the file does not need, each sparing it a module it loads by no
-  other route. Each compiles out on a copy against the built tree; `Syntax/Weakening.v`'s two compile out together.
-  Twelve are the imports the fix of D5's finding (8c8b3cfb) removed from D5's copies, so removing them also brings
-  those copies back in line. Fixing them gains smaller load closures, and what builds on them is only what a file above
-  loads through one of them, which a full build shows. Fix: remove them, rebuild, and give any file above that loaded a
-  module through one of them the import itself. Each is named as file, then import: `AlgorithmicJudgments.v`,
-  `GenericAll`; `AutoSubst/AstLaws.v`, `AstCompSubst`; `Checker/ConvInvariantsNeu.v`, `ConvTransitivityBasics`;
-  `GenericDeterminism.v`, `GenericTypingRenToWk`; `GenericTypingProperties.v`, `GenericTyping`;
-  `Syntax/NormalForms.v`, `Context`; `Syntax/NormalFormsCanonical.v`, `NormalForms`; `Syntax/UntypedReduction.v`,
-  `WeakeningSimpl`; `Syntax/Weakening.v`, `Notations` and `NormalFormsRen`; `TypingProperties/Examples.v`,
-  `WeakDeclarativeInstance`; `TypingProperties/WeakeningCases.v`, `GenericConsequences`; `Validity/Substitution.v`,
-  `Escape`.

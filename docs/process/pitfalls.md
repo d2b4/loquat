@@ -156,6 +156,7 @@ also goes into its standards.
 - "contains library <Name> and not library Loquat.<System>.<Name>": a scratch file compiled with only `-R <repository>/_build/default/theories Loquat` gets a bare name. Compile each with `-Q <scratch dir> Loquat.<System>` beside the `-R`; a copy of a module already in `_build` is then ambiguous, so draft only new modules this way. (2026-10-31)
 - "Compiled library <Name> makes inconsistent assumptions" in a scratch compile, after a lower file's refactor: the scratch flags read `_build`, which still holds the old build. Rebuild the changed file's importers with dune first. (2026-11-06)
 - A script filtering a review's import check by load closures, reporting every import as sparing a module: it dropped the module from the whole graph, which always spares that module. Remove only the edge from the file to the import: a module is spared when no other import of the file reaches it. Over C4 this took 1220 removals that compile to 14 that spare a load. (2026-11-06)
+- A script removing a review's listed imports by module name alone: "The variable escape_RedTyEq was not found" in D3's `Validity/Substitution.v`, which imports both `LogicalRelation`'s `Escape` and `Validity`'s, and lost the wrong one. Match the `From` prefix with the name. (2026-11-07)
 - PDF rendering by the editor's reader fails: `pdftoppm` and `pdftotext` are not installed. Use `pypdfium2` through `uv run --with pypdfium2` until poppler is. (2026-10-21)
 
 ### The MCP server

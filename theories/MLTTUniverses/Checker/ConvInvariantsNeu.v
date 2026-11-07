@@ -26,8 +26,8 @@ From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
 From Loquat.MLTTUniverses.TypingProperties Require Import
   DeclarativeBoundaries Substitution SubstitutionConv Boundary
   TypeConstructors SubjectReduction Stability ConvCtx TypeUniqueness.
-From Loquat.MLTTUniverses.Algorithmic Require Import ConvSoundness
-  ConvConvBasics NeuElimFacts ConvTransitivityBasics.
+From Loquat.MLTTUniverses.Algorithmic Require Import ConvSoundness ConvConvBasics
+  NeuElimFacts.
 
 Import DeclarativeTypingData AlgorithmicTypedConvData.
 

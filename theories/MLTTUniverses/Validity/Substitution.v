@@ -17,8 +17,7 @@ From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Escape
   Irrelevance Conversion Neutral.
-From Loquat.MLTTUniverses.Validity Require Import Validity Properties
-  Escape Structural.
+From Loquat.MLTTUniverses.Validity Require Import Validity Properties Structural.
 
 Section Substitution.
   Context `{GenericTypingProperties}.
