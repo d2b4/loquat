@@ -769,3 +769,10 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
+- C4's `NbeKanFill.v` (`CartesianUniverses/`) imports `NbeSemPath`, which it does not need and which no other import of
+  it loads: a copy without it compiles against the built tree. Its siblings in C1c, C2 and C3 import `NbeSemPath` too,
+  but reach it through their other imports, so removing theirs spares nothing. Fixing it gains a smaller load closure
+  for `NbeKanFill.v` and the files above it. What builds on it: ten files above load `NbeSemPath` only through it
+  (`NbeKanSigma.v`, `NbeKanSigmaLaws.v`, `NbeKanPiBody.v`, `NbeKanPi.v`, `NbeKanPiLaws.v`, `NbeLineInstance.v`,
+  `NbeEquivParts.v`, `NbeKanRel.v`, `NbeKanSelf.v`, `NbeKanInst.v`); a full build shows whether one of them reads it.
+  Fix: remove the import, rebuild, and give any file above that needs `NbeSemPath` the import itself.
