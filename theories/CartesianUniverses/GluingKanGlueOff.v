@@ -1,7 +1,7 @@
 (** A composition at a Glue line off its cofibration in C4's gluing family (Gluing.v): where
     [∀z.α] fails at the composition's stage, the line is moved to the code's cofibration, the
     composition along it to [com_glue] by [E_com_glue], and its value along the model to the value
-    of [com_glue] (NbeKanGlue.v's [gk_left_l]), where GluingComGlueAt.v's [gl_com_glue_at] glues it
+    of [com_glue] (NbeKanGlue.v's [gk_left_l]), where GluingComGlueAligned.v's [gl_com_glue_at] glues it
     ([gkan_glue_off]). Part (n4e5f2) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingComAtGlue.v (CartesianCircle), [glued_com_at_glue].
@@ -16,7 +16,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
-From Loquat.CartesianUniverses Require Export GluingComGlueAt.
+From Loquat.CartesianUniverses Require Export GluingComGlueAligned.
 From Loquat.CartesianUniverses Require Import GluingKanFiber NbeKanSelf NbeKanExt Presupposition.
 Import ListNotations.
 
