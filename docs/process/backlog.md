@@ -128,8 +128,7 @@ the work it names lands or its question is answered. Not here:
   as two parameterized definitions (consistency, canonicity), and Norm
   as "closed terms halt" and "equal to a normal form", with named
   variants.
-- 2026-10-22: C4's Norm, parts (n4e) and (n4f)
-  left: plan in
+- 2026-10-22: what is left of C4's Norm: plan in
   [`../plans/c4-norm.md`](../plans/c4-norm.md).
 - 2026-10-23: check the published version of the C6 candidate's
   reference. arXiv 1801.01568v3 has now been read at the locators the

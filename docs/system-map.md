@@ -767,7 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `docs/process/backlog.md`'s line of 2026-10-22 on C4's Norm says parts (n4e) and (n4f) are left, while
-  `docs/plans/c4-norm.md` also holds (n4d7b3). The line misstates what is open, and nothing builds on it. Fix: name
-  the plan alone, without its parts, so that the line stays true as parts land.
