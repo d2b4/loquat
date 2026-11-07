@@ -14,7 +14,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingCoeFun.
-From Loquat.CartesianUniverses Require Import GluingEquivCodes GluingEquivTy NbeKanIsEquivFun NbeIsEquivEq GluingUniv GluingTeq NbeSemComplete Presupposition GluingPathConst EvalSimilar.
+From Loquat.CartesianUniverses Require Import GluingEquivCodes GluingEquivTy NbeKanIsEquivFun NbeIsEquivEq GluingUniv NbeSemComplete Presupposition GluingPathConst EvalSimilar.
 Import ListNotations.
 
 (** The type of proofs that a function between decodings is an

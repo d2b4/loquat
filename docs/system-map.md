@@ -768,10 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `GluingIsEquivPoint.v` (C4) imports `GluingTeq`, which it needed only for `gty_one_lower`, moved out by f2ea8de7: it
-  names nothing of that module, and a copy without the import, compiled outside the repository, passes. Removing it
-  spares no module, since `GluingEquivCodes.v` loads it, but the file then imports exactly what it needs. Nothing
-  builds on it, so waiting costs nothing. Fix: take `GluingTeq` out of the file's import line.
 - `docs/process/backlog.md`'s line of 2026-10-22 on C4's Norm says parts (n4e) and (n4f) are left, while
   `docs/plans/c4-norm.md` also holds (n4d7b3). The line misstates what is open, and nothing builds on it. Fix: name
   the plan alone, without its parts, so that the line stays true as parts land.
