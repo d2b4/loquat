@@ -296,6 +296,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanValidParts.v` | written | `NbeKanValid.v`'s `ckv`, over points of the model where it is over contexts; C3 has no universes |
 | `CartesianUniverses/NbeKanValidAny.v` | written | `NbeKanLineAll.v`'s `ckan_line_ckv_gen`; C3 has no universes |
 | `CartesianUniverses/NbeKanElAny.v` | written | C4's `NbeKanValidAny.v`; C3 has no universes |
+| `CartesianUniverses/NbeKanValidWf.v` | written | `NbeKanValid.v`'s `ckv`, whose `cuniv_tm` asks this of a decoding's code; C3 has no universes |
 | `CartesianUniverses/GluingKanTieValid.v` | written | `GluingKanUniv.v`'s `gtie_com_univ`; C3 has no such relation |
 | `CartesianUniverses/NbeAbsKripke.v` | written | the clauses of C4's `teq_` (`NbePer.v`) under every renaming and shift, with the moves of `NbeAbsCong.v`, `teq_ext_lvl` (`NbePerLaws.v`), `teq_sim_lvl` (`NbeSimLevels.v`) and `cclo_sim_ren_r` (`NbeSubstWk.v`); C3 has no universes |
 | `CartesianUniverses/NbeAbsMove.v` | written | C4's `teq_cof` (`NbePerCof.v`), by induction on the type through the moves of `NbeAbsCong.v` and `amov_equiv` (`NbeAbsEquiv.v`); C3 has no universes |

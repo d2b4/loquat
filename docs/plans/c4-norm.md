@@ -38,10 +38,9 @@ fragment, which has no Kan composition and no Glue types.
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
     - (n4e7) the induction, and with it the rule `T_com`, by `GluingComRule.v`'s `gsem_com_of_kan`.
-      `gkan_tie` at a closure comes from `GluingKanTieValid.v`'s `gkan_tie_valid`, which asks
-      `NbeKanValidParts.v`'s `cvalid` at the points the closure reaches: each decoding's code related at
-      one universe, and each binder's type related to itself. The induction has to supply it, untested;
-      `NbeKanValid.v`'s `ckv` has the same leaves, over contexts.
+      `gkan_tie` and the model's Kan predicate at a line of the rule come from `NbeKanValidWf.v`'s
+      `cvalid_line`, by `gkan_tie_line` and `ckan_at_line`; at a part of a line, the induction has to carry
+      `cvalid` down by `cvalid_sb`, untested.
       `GluingKan.v`'s `gcom_prem` asks the model's relations of a composition's parts and of the
       composition; at a part of a line they should come from the line's `ckv` (`NbeKanLineAll.v`),
       untested. The cases at Π, Σ and path lines take their parts' predicates as
