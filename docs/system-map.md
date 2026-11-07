@@ -769,3 +769,14 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
+- C4's checker reads the head of a closure under no hypotheses twice, once per former: `CheckerLam.v`'s
+  `check_lam_nil` and `CheckerPair.v`'s `check_pair_nil` repeat the same steps at `TPi` and at `TSigma` (search a
+  fuel for the closure's reading, fail when it is not the former, take every related type equal to the former by
+  `nbety_pi_inv` or `nbety_sigma_inv`, search a fuel at which the closure unfolds to it by `pi_of` or `sigma_of`),
+  with `nbety_not_pi` and `nbety_not_sigma`, `pi_of_some` and `sigma_of_some` the same lemmas at the two formers.
+  The open parts (e3d3b3c2), λ and pairs under pointed hypotheses, and (e3d3b4), applications and projections
+  reading the head of the inferred closure (`docs/plans/c4-dec.md`), would copy the steps four times more. Fixing
+  it states the reading once over a former, as `CheckerParts.v`'s section `Former` states `crel_former`. Fix: a
+  decider over a former `K`, given its matcher on types and its `nbety` inversion and head lemmas, that returns
+  either a `K` closure at a fuel with every related type equal to some `K X Y`, or that no related type equals
+  one; `check_lam_nil` and `check_pair_nil` take their heads from its instances at `TPi` and `TSigma`.

@@ -42,7 +42,11 @@ and C3's `FaceDecision.v`.
           - (e3d3b3c2) λ and pairs checked under pointed hypotheses,
             the closure's head read at the face's unifier
             (`CheckerPointed.v`).
-      - (e3d3b4) Applications and projections inferred.
+      - (e3d3b4) Applications and projections inferred. The type of an
+        application is the family at the argument's value, which
+        `CheckerPair.v`'s `crel_sigma_fst` proves for Σ by a proof that
+        uses of Σ only `cteq_sigma_parts` and `wf_sigma_inv`: state it
+        once over `CheckerParts.v`'s section `Former` rather than copy it.
     - (e3d3c) Paths, compositions, systems and the circle.
     - (e3d3d) Glue types, `glue` and `unglue`, codes, decodings,
       universes and lifts.
