@@ -13,7 +13,7 @@
 
     License: MIT. *)
 
-From Loquat.CartesianUniverses Require Export NbeKanValidAny.
+From Loquat.CartesianUniverses Require Import NbeKanValidAny.
 From Loquat.CartesianUniverses Require Import NbeDecode NbeKanU NbeReach NbeRegular NbeSemDsubst
   NbeSemEl NbeSubstWk.
 

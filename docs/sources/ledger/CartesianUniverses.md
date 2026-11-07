@@ -290,7 +290,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeEquivParts.v` | written | C4's `teq_sigma` and `teq_pi` clauses (`NbePer.v`) read by inversion, as `NbeNeUnglue.v`'s `teq_glue_off_inv` reads `teq_glue`, and `NbeKanPiLaws.v`'s `cteq_ty_ren`; C3 has no clause at the equivalences in its Glue relation |
 | `CartesianUniverses/NbeKanGlueParts.v` | written | `NbeKanLineGlueOff.v`'s `ckan_at_glue_glue_valid` and `NbeKanLineGlueAll.v`'s `ic_kan_line`, with the premises read off the `teq_glue` derivation at the line's generic point; C3 has no universes |
 | `CartesianUniverses/NbeKanUGlueOff.v` | written | `NbeNeLayers.v`'s `nlay_el_abs` for the move from a code's closure to its abstraction, with `NbeKanGlueAny.v`'s `ckan_at_glue_any`; C3 has no universes |
-| `CartesianUniverses/NbeKanGlueAny.v` | written | `NbeKanGlueOn.v`'s `ckan_at_glue_cases`, supplying its excluded case of a decoding at the head, with `NbeCanon.v`'s `teq_glue_off_chead` and `NbeKanGlueParts.v`'s `ckan_at_glue_parts`; C3 has no universes |
+| `CartesianUniverses/NbeKanGlueAny.v` | written | `NbeKanGlueOn.v`'s `ckan_at_glue_on_l` and `ckan_at_head_r`, supplying the case of a decoding at the head, with `NbeCanon.v`'s `teq_glue_off_chead` and `NbeKanGlueParts.v`'s `ckan_at_glue_parts`; C3 has no universes |
 | `CartesianUniverses/NbeKanCon.v` | written | `NbeKanGlueAny.v`'s `ckan_at_glue_any`, at the type formers without parts; C3 has no universes |
 | `CartesianUniverses/NbeKanValidParts.v` | written | `NbeKanValid.v`'s `ckv`, over points of the model where it is over contexts; C3 has no universes |
 | `CartesianUniverses/NbeKanValidAny.v` | written | `NbeKanLineAll.v`'s `ckan_line_ckv_gen`; C3 has no universes |

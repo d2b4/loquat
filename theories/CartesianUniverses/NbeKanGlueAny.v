@@ -18,9 +18,9 @@
     (n3d8h2b)). At parts that are decodings of codes related at [TU j],
     [cglue_parts_el] gives the parts' predicates ([ckan_at_glue_any]).
 
-    Source: Written here, after NbeKanGlueOn.v's [ckan_at_glue_cases],
-    whose excluded case of a decoding at the head it supplies at these
-    Glue types; C3 (CartesianCircle) has no universes.
+    Source: Written here, after NbeKanGlueOn.v's [ckan_at_glue_on_l] and
+    [ckan_at_head_r], supplying the case of a decoding at the head at
+    these Glue types; C3 (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
 

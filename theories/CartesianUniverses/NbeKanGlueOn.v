@@ -7,11 +7,9 @@
     the line, which strips the Glue types whose cofibration holds along
     it; and a left side whose cofibration fails at the line's generic
     point is related only to a right side whose head along the line is
-    a Glue type, or the decoding of a code. So the predicate at a Glue
-    type reduces to its case at two Glue types whose cofibrations fail
-    along the line, where composition is [com_glue] on both sides, and
-    to the right sides at [TEl], which wait for the predicate at [TEl]
-    (part (n3d8g6)).
+    a Glue type, or the decoding of a code. NbeKanGlueAny.v's
+    [ckan_at_glue_parts_any] reads these for the predicate at a Glue
+    type.
 
     Source: Written here, following C3's NbeKanGlueOn.v
     (CartesianCircle), with a level on [ckan_at], unchanged but for
@@ -19,10 +17,9 @@
     [ty_head] inside [cteq], C4 inverts [teq_glue_l]
     (NbePerUnfold.v's [teq_glue_l_inv]), and a left side off its
     cofibration is related to no right side of another head by
-    inversion of [teq_] at the line's generic point. Departure: the
-    reduction to two Glue types asks the right side's head along the
-    line not a decoding [TEl], by the decision of 2026-11-01 on the Kan
-    predicate's level and right sides. C3's file follows C2's
+    inversion of [teq_] at the line's generic point; and C3's
+    [ckan_at_glue_cases] is left out, since NbeKanGlueAny.v's
+    [ckan_at_glue_parts_any] covers it. C3's file follows C2's
     NbeKanGlueOn.v (CartesianGlue) and C2's OpenKanGlue.v, whose
     [ocomp_com] reduces [com] at a Glue type whose cofibration holds
     along the line to [com] at its [T] by [E_com_glue_face].
@@ -32,7 +29,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
+From Loquat.CartesianInterval Require Import Decision StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeKan.
 From Loquat.CartesianUniverses Require Import NbeUnglueCross NbePerUnfold.
 Import ListNotations.
@@ -121,23 +118,4 @@ Proof.
   destruct (HA dshift (dvar 0)) as (R & D).
   rewrite decide_call_generic in Hc.
   destruct A'; try contradiction; inversion D; subst; congruence.
-Qed.
-
-(** So the predicate at a Glue type reduces to its case at two Glue
-    types off their cofibrations along the line, where the right side's
-    head along the line is not a decoding. *)
-Theorem ckan_at_glue_cases l A' c T f B rho rho' delta : cereg rho -> cereg rho' ->
-  match ty_head_line A' delta with TEl _ => False | _ => True end ->
-  (decide [] (csubst delta (call c)) = true -> ckan_at l T A' rho rho' delta) ->
-  (forall c' T' f' B', decide [] (csubst delta (call c)) = false ->
-     decide [] (csubst delta (call c')) = false ->
-     ckan_at l (TGlue c T f B) (TGlue c' T' f' B') rho rho' delta) ->
-  ckan_at l (TGlue c T f B) A' rho rho' delta.
-Proof.
-  intros G G' HE Kon Koff; destruct (decide [] (csubst delta (call c))) eqn:Hc.
-  - exact (ckan_at_glue_on_l _ _ _ _ _ _ _ _ _ G G' Hc (Kon eq_refl)).
-  - apply ckan_at_head_r; [exact G | exact G' |].
-    destruct (ty_head_line A' delta) eqn:Eh;
-      try (apply ckan_at_glue_off_l; [exact Hc | exact I]); [| contradiction].
-    exact (Koff _ _ _ _ eq_refl (ty_head_line_off _ _ _ _ _ _ Eh)).
 Qed.
