@@ -26,14 +26,10 @@ and C3's `FaceDecision.v`.
   - (e3d) The checker and its soundness, on closures of the
     completeness model (decisions.md, 2026-11-07, part (e3c)). Split
     into:
-    - (e3d1b) The parts of a closure's head related at every renaming:
-      unfolding (`CheckerHead.v`'s `cwhd`) commuting with renaming the
-      closure's environment, so that a closure related to a valid type
-      that reads as a Π, Σ or path type (`HeadInversion.v`) unfolds to
-      one whose parts are related (`crel_ty`) to the parts of a type of
-      that former equal to it, a Π's domain extending the related
-      contexts. It tests the route: if the relation does not carry
-      through the extension, (e3c) is decided again.
+    - (e3d1c) The parts of a path type's head: a closure related to a
+      type equal to a path type unfolds to one whose line is related to
+      the type's line at every dimension and whose ends are related to
+      its ends, after `CheckerParts.v`'s `crel_former` for Π and Σ.
     - (e3d2) Closures compared by reading them back at found fuels:
       two related to valid types read alike exactly when the types are
       equal; under hypotheses face by face, at the stages of the faces'

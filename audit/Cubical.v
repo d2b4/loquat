@@ -1403,6 +1403,14 @@ Print Assumptions Loquat.CartesianUniverses.CheckerHead.cwhd_pi.
 Print Assumptions Loquat.CartesianUniverses.CheckerHead.cwhd_sigma.
 Print Assumptions Loquat.CartesianUniverses.CheckerHead.cwhd_path.
 
+From Loquat.CartesianUniverses Require CheckerParts.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerParts.cwhd_ren.
+Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_ty_conv.
+Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_former.
+Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_pi.
+Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_sigma.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction
