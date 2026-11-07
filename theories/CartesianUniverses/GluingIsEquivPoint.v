@@ -1,8 +1,8 @@
 (** The type of proofs that the coercion between two points of a line of codes (GluingCodeLine.v) is an
     equivalence, in C4's gluing family: given the Kan predicate at the level below, it is glued at level [j]
     ([gty_one_is_equiv], from GluingEquivTy.v's [gsem_equiv_fam] at the glued substitution of the points and
-    of GluingCoeFun.v's [gl_coe_fun], lowered by [gty_one_lower]), and related to the closure's from the ties
-    of its parts ([gty_rel_is_equiv]). Part (n4e6c2) of C4's Norm (docs/plans/c4-norm.md).
+    of GluingCoeFun.v's [gl_coe_fun], lowered by GluingEquivCodes.v's [gty_one_lower]), and related to the
+    closure's from the ties of its parts ([gty_rel_is_equiv]). Part (n4e6c2) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C4's GluingEquivTy.v's [gsem_equiv_fam], and NbeKanIsEquivFun.v's
     [ckan_at_line_coe_is_equiv], the same line in the completeness model. C3 (CartesianCircle) has no
@@ -14,20 +14,8 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingCoeFun.
-From Loquat.CartesianUniverses Require Import GluingEquivTy NbeKanIsEquivFun NbeIsEquivEq GluingUniv GluingTeq NbeSemComplete Presupposition GluingPathConst EvalSimilar.
+From Loquat.CartesianUniverses Require Import GluingEquivCodes GluingEquivTy NbeKanIsEquivFun NbeIsEquivEq GluingUniv GluingTeq NbeSemComplete Presupposition GluingPathConst EvalSimilar.
 Import ListNotations.
-
-(** A universe's level is a bound on a type related to itself at it. *)
-Lemma gty_one_lower j l A E D Gamma T : cereg E -> cteq j A E D A E D ->
-  gty_one l A E D Gamma T -> gty_one j A E D Gamma T.
-Proof.
-  intros G (R & T0) (P & Q & Dg & He).
-  destruct (glu_of_teq _ _ _ _ _ _ _ _ T0 G G) as (P1 & Q1 & D1).
-  exists P1, Q1; split; [exact D1 |].
-  pose proof (glu_cumu _ _ _ _ _ _ _ (Nat.le_max_l j l) D1) as D2.
-  pose proof (glu_cumu _ _ _ _ _ _ _ (Nat.le_max_r j l) Dg) as D3.
-  exact (proj1 (proj1 (glu_irrel _ _ _ _ _ _ _ _ D3 D2 G) _ _) He).
-Qed.
 
 (** The type of proofs that a function between decodings is an
     equivalence, against the closure's, from the ties of its parts. *)
@@ -110,11 +98,8 @@ Proof.
 Qed.
 
 (** The closure and the instance of the generic function of the family. *)
-Let genv_two : genv [] [TU j; TU j] Delta (scons y0 (scons x0 var)) (ccons cY (ccons cX E)) D.
-Proof.
-  pose proof (genv_cons _ _ _ _ _ _ (TU j) x0 cX l (genv_nil_at _ _ D HD G) (W_U _ _ _ (C_nil _)) (Pself q _ _) Ctie_X (gcl_point_any q _ _ G)) as H1.
-  exact (genv_cons _ _ _ _ _ _ (TU j) y0 cY l H1 (W_U _ _ _ (C_cons _ _ _ (C_nil _) (W_U _ _ _ (C_nil _)))) (Pself p _ _) Ctie_Y (gcl_point_any p _ _ G1)).
-Qed.
+Let genv_two : genv [] [TU j; TU j] Delta (scons y0 (scons x0 var)) (ccons cY (ccons cX E)) D :=
+  genv_two_codes l j X Y E D Delta x0 y0 G HD Ctie_X Ctie_Y (fun rho Gr => gcl_point_any q rho D Gr) (fun rho Gr => gcl_point_any p rho D Gr).
 
 Let HG2 : wf_ctx [] [TU j; TU j] := C_cons _ _ _ (C_cons _ _ _ (C_nil _) (W_U _ _ _ (C_nil _))) (W_U _ _ _ (C_cons _ _ _ (C_nil _) (W_U _ _ _ (C_nil _)))).
 Let Tv1 : has_ty [] [TU j; TU j] (var 1) (TU j) := T_var _ _ _ _ HG2 (in_there _ _ _ _ (in_here _ _)).

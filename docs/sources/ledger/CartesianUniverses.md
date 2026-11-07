@@ -526,6 +526,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingCoeFun.v` | written | here, following C4's `gsem_T_lam` (`GluingPiRules.v`), at one closure instead of a rule's instance, and `NbeKanCoeFun.v`, the same function in the model; C3 has no universes |
 | `CartesianUniverses/GluingIsEquivPoint.v` | written | here, following C4's `gsem_equiv_fam` (`GluingEquivTy.v`), at a glued substitution of a line's points, and `ckan_at_line_coe_is_equiv` (`NbeKanIsEquivFun.v`), the same line in the model; C3 has no universes |
 | `CartesianUniverses/GluingIsEquivLine.v` | written | here, following `ckan_at_line_coe_is_equiv` (`NbeKanIsEquivFun.v`), the same line in the model; C3 has no universes |
+| `CartesianUniverses/GluingEquivCodes.v` | written | here, following `GluingIsEquivPoint.v` and C4's `NbeSemIdEquiv.v`: the type of equivalences between two codes and the identity equivalence of a code, at one closure |
 | `CartesianUniverses/GluingCoeIsEquiv.v` | written | here, following `NbeKanCoeIsEquiv.v`, the same coercion in the model, and `gl_coe_fun` and `gtie_coe_fun` (`GluingCoeFun.v`); C3 has no universes |
 | `CartesianUniverses/GluingGlueClosure.v` | written | here, following C3's `GluingGlue.v`, at one closure instead of a rule's instance |
 | `CartesianUniverses/GluingKanSigma.v` | written | here, following C3's `GluingComAtSigma.v`: a composition at a Σ line in gluing, at the pair of the compositions of its components |

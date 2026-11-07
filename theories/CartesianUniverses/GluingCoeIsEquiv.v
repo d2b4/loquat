@@ -14,7 +14,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingIsEquivLine.
-From Loquat.CartesianUniverses Require Import GluingIdEquiv NbeKanCoeIsEquiv NbeSemIdEquiv GluingTieUnglue GluingKanStage NbeSemComplete Presupposition.
+From Loquat.CartesianUniverses Require Import GluingEquivCodes GluingIdEquiv NbeKanCoeIsEquiv NbeSemIdEquiv GluingTieUnglue GluingKanStage NbeSemComplete Presupposition.
 Import ListNotations.
 
 (** A cofibration that holds at every stage, for the model's lemmas, which read a line where one holds. *)
@@ -49,8 +49,7 @@ Let Pu s z (_ : Semantics.sat (dcomp s D) a0) : cper (TU j) (cenv_shift s E) (ds
 Let Ytx : gtie Delta (TU j) x0 cX := gcl_point_tie _ _ _ _ _ _ _ G H q.
 
 Let genv_src : genv [] [TU j] Delta (scons x0 var) (ccons cX E) D :=
-  genv_cons _ _ _ _ _ _ (TU j) x0 cX l (genv_nil_at _ _ D HD G) (W_U _ _ _ (C_nil _)) (gcl_point_per _ _ _ _ _ _ _ G H q _ _) Ytx
-    (gcl_point_any _ _ _ _ _ _ _ G H q _ _ G).
+  genv_one_code l j X E D Delta x0 G HD Ytx (fun rho Gr => gcl_point_any _ _ _ _ _ _ _ G H q rho D Gr).
 
 (** The identity equivalence's type equals the line's at its source. *)
 Lemma ty_eq_id_line : ty_eq [] Delta (is_equiv (TEl x0) (TEl x0) id_fun) (ty_dsubst1 q0 L0).
