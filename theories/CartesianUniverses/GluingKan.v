@@ -64,11 +64,9 @@ Qed.
     related where the cofibration holds, at the stages [ctube] reads it. Each has
     its tie to its evaluation in the model ([gtie]), since reification reads it.
     In the model, the premises of the Kan predicate ([ckan_prem]), which relate
-    the composition's parts, and what it gives: the composition related to
-    itself, to its tube where the cofibration holds, and to its base along a
-    trivial direction, as the semantic rule of [com] has them (NbeSemCom.v). The
-    instance's line is related to its closure ([gty_rel]), from which a tube of a
-    path's endpoints reads their ties. *)
+    the composition's parts; the composition's own relations follow, by its tie
+    (GluingKanTieValid.v). The instance's line is related to its closure
+    ([gty_rel]), from which a tube of a path's endpoints reads their ties. *)
 Record gcom_prem (l : nat) (A : ty) (rho : cenv) (delta : stage) (Delta : list ty) (A' : ty)
     (r r' : dim) (a : cof) (t b T B : tm) : Prop := {
   gp_line : forall sigma x, gty_one l A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
@@ -83,12 +81,6 @@ Record gcom_prem (l : nat) (A : ty) (rho : cenv) (delta : stage) (Delta : list t
   gp_base : gl l A rho (dscons (dsubst delta r) delta) Delta (ty_dsubst1 (dsubst delta r) A') b (ceval B rho delta);
   gp_base_tie : gtie Delta (ty_dsubst1 (dsubst delta r) A') b (ceval B rho delta);
   gp_model : ckan_prem l A A rho rho delta r r r' r' a a T T B B;
-  gp_com : cper A rho (dscons (dsubst delta r') delta) (ceval (com A r r' a T B) rho delta)
-    (ceval (com A r r' a T B) rho delta);
-  gp_com_tube : Semantics.sat delta a -> cper A rho (dscons (dsubst delta r') delta)
-    (ceval (com A r r' a T B) rho delta) (ceval T rho (dscons (dsubst delta r') delta));
-  gp_com_base : dsubst delta r = dsubst delta r' -> cper A rho (dscons (dsubst delta r') delta)
-    (ceval (com A r r' a T B) rho delta) (ceval B rho delta);
   gp_rel : gty_rel (dshift_ctx Delta) A' A (cenv_shift dshift rho) (dup delta)
 }.
 
@@ -143,7 +135,7 @@ Lemma gcom_line_closed l C rho delta Delta A' r r' a t b T B :
   wf_ctx [] Delta /\ ty_eq [] (dshift_ctx Delta) A' C /\
   kan_ok [] Delta C (dsubst delta r) (dsubst delta r') (csubst delta a) t b.
 Proof.
-  intros HC [HL HK _ _ _ _ _ _ _ _ _].
+  intros HC [HL HK _ _ _ _ _ _].
   pose proof HK as (_ & _ & Hb0 & _).
   pose proof (has_ty_wf_ctx _ _ _ _ Hb0) as HD.
   pose proof (proj1 judg_dsubst _ _ HD dshift) as HDs; cbn [map] in HDs.
@@ -171,7 +163,7 @@ Proof.
   intros G Delta A' r r' a t b T B H.
   destruct (gcom_line_closed l TBool _ _ _ _ _ _ _ _ _ _ _
     (fun _ _ _ _ HW Hg => tyof_eq_bool _ _ _ _ HW (gty_one_tyof_bool _ _ _ _ _ Hg)) H) as (HD & Q & HK').
-  destruct H as [HL HK Ht _ Hb _ _ _ _ _ _].
+  destruct H as [HL HK Ht _ Hb _ _ _].
   pose proof (gty_one_tyof_bool _ _ _ _ _ (gty_one_end _ _ _ _ _ _ (dsubst delta r') G (HL dvar _))) as Ty.
   pose proof (creg_eval (com TBool r r' a T B) _ delta G) as Rc.
   eexists; eexists; split; [apply glu_bool; [apply gty_same_refl | apply gtm_same_refl] |].
@@ -204,7 +196,7 @@ Proof.
   intros G Delta A' r r' a t b T B H.
   destruct (gcom_line_closed l TS1 _ _ _ _ _ _ _ _ _ _ _
     (fun _ _ _ _ HW Hg => tyof_eq_s1 _ _ _ _ HW (gty_one_tyof_s1 _ _ _ _ _ Hg)) H) as (HD & Q & HK').
-  destruct H as [HL HK Ht _ Hb _ _ _ _ _ _].
+  destruct H as [HL HK Ht _ Hb _ _ _].
   pose proof (gty_one_tyof_s1 _ _ _ _ _ (gty_one_end _ _ _ _ _ _ (dsubst delta r') G (HL dvar _))) as Ty.
   pose proof (creg_eval (com TS1 r r' a T B) _ delta G) as Rc.
   eexists; eexists; split; [apply glu_s1; [apply gty_same_refl | apply gtm_same_refl] |].

@@ -17,7 +17,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export GluingKanBound.
-From Loquat.CartesianUniverses Require Import GluingUnglue NbeSemComplete.
+From Loquat.CartesianUniverses Require Import GluingUnglue NbeSemComplete GluingKanTieValid.
 Import ListNotations.
 
 (** * One stage on the cofibration *)
@@ -65,12 +65,6 @@ Proof.
     + exact (proj1 (cper_glue_on _ _ _ _ _ _ _ _ G (decide_call_point _ _ _ Hc)) M5).
     + intros s x Hs; exact (proj1 (cper_glue_on _ _ _ _ _ _ _ _ (GS s) (decide_call_at _ _ s x Hc)) (M6 s x Hs)).
     + intros s Hs; exact (proj1 (cper_glue_on _ _ _ _ _ _ _ _ (GS s) (decide_call_at _ _ s _ Hc)) (M7 s Hs)).
-  - pose proof (proj1 (cper_glue_on _ _ _ _ _ _ _ _ G Hr') (gp_com _ _ _ _ _ _ _ _ _ _ _ _ _ H)) as P.
-    exact (cper_r_ccof _ _ _ _ _ _ G Rc Hcof (cper_l_ccof _ _ _ _ _ _ G Rc Hcof P)).
-  - intros Hs; pose proof (proj1 (cper_glue_on _ _ _ _ _ _ _ _ G Hr') (gp_com_tube _ _ _ _ _ _ _ _ _ _ _ _ _ H Hs)) as P.
-    exact (cper_l_ccof _ _ _ _ _ _ G Rc Hcof P).
-  - intros E; pose proof (proj1 (cper_glue_on _ _ _ _ _ _ _ _ G Hr') (gp_com_base _ _ _ _ _ _ _ _ _ _ _ _ _ H E)) as P.
-    exact (cper_l_ccof _ _ _ _ _ _ G Rc Hcof P).
   - intros tau xi Del Hx HD.
     destruct (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H tau xi Del Hx HD) as (k & C).
     exists k.
@@ -94,7 +88,7 @@ Proof.
   exists P, E; split; [exact (glu_glue_on _ _ _ _ _ _ _ _ _ _ Hr' D) |].
   refine (gl_one_along _ _ _ _ _ _ _ _ _ _ _ _ G (cper_r_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G)
     (ccof_sym _ _ (ccof_com_glue_on c0 T0 f0 B0 r r' a T B rho delta G Hc))
-    (gp_com _ _ _ _ _ _ _ _ _ _ _ _ _ H0)) D (ex_intro _ P (ex_intro _ E (conj D He)))).
+    (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ G H0)) D (ex_intro _ P (ex_intro _ E (conj D He)))).
 Qed.
 
 End On.

@@ -185,10 +185,9 @@ Theorem gcom_prem_widen :
 Proof.
   refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H) (gp_line _ _ _ _ _ _ _ _ _ _ _ _ _ H) Hk _ _
     (gp_base _ _ _ _ _ _ _ _ _ _ _ _ _ H) (gp_base_tie _ _ _ _ _ _ _ _ _ _ _ _ _ H)
-    (proj1 (ica_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G Hh KT)) _).
+    (proj1 (ica_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G Hh KT))).
   - intros s x [Ha | Ha]; [exact (proj1 (tube_on s x Ha)) | exact (proj1 (tube_fill s x Ha))].
   - intros s x [Ha | Ha]; [exact (proj2 (tube_on s x Ha)) | exact (proj2 (tube_fill s x Ha))].
-  - exact (ckan_at_dvar _ _ _ _ _ _ G G (KA dvar)).
 Qed.
 
 End ComGlue.

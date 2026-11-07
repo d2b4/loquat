@@ -1,4 +1,4 @@
-(** The Kan predicate of C4's gluing family (GluingKanBound.v) at a decoding whose
+(** The Kan predicate of C4's gluing family (GluingKanOff.v) at a decoding whose
     code line reads a neutral code: the reflection of the neutral composition of the
     readbacks of its tube on the faces of its cofibration and of its base, by
     reification and [no_com_el] ([gcom_el_ne], [gkan_el_ne]). Part (n4e3a) of C4's
@@ -15,8 +15,8 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Faces.
 From Loquat.CartesianInterval Require Entailment InstanceLaws Semantics.
-From Loquat.CartesianUniverses Require Export GluingKanBound.
-From Loquat.CartesianUniverses Require Import KanTyping GluingReflect NbeComElNe NbeRbEl.
+From Loquat.CartesianUniverses Require Export GluingKanOff.
+From Loquat.CartesianUniverses Require Import KanTyping GluingReflect NbeComElNe NbeRbEl GluingKanTieValid.
 Import ListNotations.
 
 (** * A decoding of a neutral code *)
@@ -107,7 +107,7 @@ Proof.
   pose proof (ceenv_shift_dvar _ G) as Erho.
   pose proof (creg_eval (com (TEl u) r r' a T B) _ delta G) as Rc.
   pose proof (cper_move _ _ _ _ _ _ _ _ _ G Gs (ceenv_sym _ _ Erho) (seq_sym _ _ Qd) (comp_eq_refl _) (comp_eq_refl _) Rc Rc
-    (gp_com _ _ _ _ _ _ _ _ _ _ _ _ _ H)) as Per.
+    (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ G H)) as Per.
   pose proof (glu_reflect _ _ _ _ _ _ _ _ _ _ _ D Gs Hp Ne Per Hrc) as Hg.
   exists P, E; split; [exact (glu_ext _ _ _ _ _ _ _ _ Gs G Erho Qd D) | exact Hg].
 Qed.

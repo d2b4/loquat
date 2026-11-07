@@ -106,7 +106,7 @@ Proof.
   assert (GS : forall z, cereg (cenv_shift z E0)) by (intros; apply cereg_shift, G1).
   pose proof (creg_eval B _ delta G) as RB.
   refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-    (ckan_prem_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G (gp_model _ _ _ _ _ _ _ _ _ _ _ _ _ H)) K).
+    (ckan_prem_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G (gp_model _ _ _ _ _ _ _ _ _ _ _ _ _ H))).
   - exact (gty_rel_line_later _ _ _ _ s _ G (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H)).
   - intros sigma x; rewrite dctx_comp, ty_dsubst_dup_dscons.
     exact (gty_one_ext _ _ _ _ _ _ _ _ (G1 _) (GS _) (ceenv_later _ _ _ G) (seq_later_cons _ _ _ _)

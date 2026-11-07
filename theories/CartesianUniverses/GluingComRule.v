@@ -13,7 +13,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List PeanoNat.
-From Loquat.CartesianInterval Require Import Decision InstanceLaws.
+From Loquat.CartesianInterval Require Import InstanceLaws.
 From Loquat.CartesianUniverses Require Export GluingPathParts.
 From Loquat.CartesianUniverses Require Import GluingGlueAt Presupposition GluingIcomFiberPoint.
 Import ListNotations.
@@ -156,31 +156,6 @@ Proof.
   rewrite Hid, Hmd, tm_subst_id in M; exact M.
 Qed.
 
-(** The composition in the model. *)
-Let Pc : cper (ty_dsubst1 r' A) rho delta (ceval (com A r r' a t b) rho delta) (ceval (com A r r' a t b) rho delta) :=
-  genv_tm_cper _ _ _ _ _ _ _ _ Hc Hg.
-
-Let Hweak c0 : has_ty (c0 :: phi) Gamma (com A r r' a t b) (ty_dsubst1 r' A) := has_ty_cof_weaken _ c0 _ _ _ Hc.
-
-Let ComTube (Hs : Semantics.sat delta a) :
-  cper A rho (dscons r2 delta) (ceval (com A r r' a t b) rho delta) (ceval t rho (dscons r2 delta)).
-Proof.
-  pose proof (genv_cof a _ _ _ _ _ _ Hg (proj2 (decide_csubst _ _) Hs)) as Ha.
-  pose proof (genv_tm_eq_cper _ _ _ _ _ _ _ _ _ (E_com_tube _ _ _ _ _ _ _ _ (Hweak a) (Entailment.entails_head _ _)) Ha) as P.
-  apply (proj1 (cper_r_dsubst _ _ _ _ _ _ _ _ (dscons r2 delta) G G (creg_eval _ _ _ G) (seq_sym _ _ (seq_dsubst1 delta r')))) in P.
-  exact (proj1 (cper_ty1 _ _ _ _ _ _ G) P).
-Qed.
-
-Let ComBase (Hr : dsubst delta r = dsubst delta r') :
-  cper A rho (dscons r2 delta) (ceval (com A r r' a t b) rho delta) (ceval b rho delta).
-Proof.
-  assert (Hd : decide [] (csubst delta (ceq r r')) = true).
-  { apply decide_complete; cbn [csubst]; rewrite Hr; apply Entailment.E_refl. }
-  pose proof (genv_cof _ _ _ _ _ _ _ Hg Hd) as Ha.
-  pose proof (genv_tm_eq_cper _ _ _ _ _ _ _ _ _ (E_com_refl _ _ _ _ _ _ _ _ (Hweak _) (Entailment.entails_head _ _)) Ha) as P.
-  exact (proj1 (cper_ty1 _ _ _ _ _ _ G) P).
-Qed.
-
 (** The line's generic instance, related to its closure. *)
 Let Rel : gty_rel (dshift_ctx Delta) A' A (cenv_shift dshift rho) (dup delta).
 Proof.
@@ -198,8 +173,7 @@ Qed.
 Theorem gsem_com_prem : gcom_prem l A rho delta Delta A' r r' a ti bi t b.
 Proof.
   constructor;
-    [exact Line1 | exact HK | exact Tube | exact TubeTie | exact Base | exact BaseTie | exact Model
-    | exact (proj1 (cper_ty1 _ _ _ _ _ _ G) Pc) | exact ComTube | exact ComBase | exact Rel].
+    [exact Line1 | exact HK | exact Tube | exact TubeTie | exact Base | exact BaseTie | exact Model | exact Rel].
 Qed.
 
 End Prem.

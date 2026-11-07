@@ -15,7 +15,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
-From Loquat.CartesianUniverses Require Import GluingKanTieValid GluingCodeGlue GluingCoeFunTy GluingComUGiven GluingComUParts GluingFillAt GluingPathConst GluingTieMove NbeSemCodesGlue NfOfUnique Presupposition.
+From Loquat.CartesianUniverses Require Import GluingKanTieValid GluingKanOff GluingCodeGlue GluingCoeFunTy GluingComUGiven GluingComUParts GluingFillAt GluingPathConst GluingTieMove NbeSemCodesGlue NfOfUnique Presupposition.
 Import ListNotations.
 
 (** * The case *)
@@ -83,7 +83,7 @@ Qed.
 Theorem gcom_univ_off :
   gl_one l (TU j) rho (dscons r2 delta) Delta (TU j) (com (TU j) r1 r2 a1 t b) (ceval (com (TU j) r r' a T B) rho delta).
 Proof.
-  pose proof H as [L _ _ _ _ _ _ _ _ _ _].
+  pose proof H as [L _ _ _ _ _ _ _].
   destruct (L dvar r2) as (P0 & E0 & D0 & _).
   assert (Hj : j < l) by (inversion D0; subst; assumption).
   pose proof (gcode_glue_given j j (cor a (ceq r r')) (tsplit a (tm_dsubst1 r' T) (ceq r r') B)

@@ -188,11 +188,11 @@ Let Yh s (Hs : Semantics.sat (Ds s) ac) :
 
 (** The composition of the [unglue]s. *)
 Let Gb : gl l Bc rho delta Delta Bi vi (ceval Vc rho delta) :=
-  gl_point_ty1 _ _ _ _ _ _ _ _ _ _ G CBZ (gp_com _ _ _ _ _ _ _ _ _ _ _ _ _ Prem)
+  gl_point_ty1 _ _ _ _ _ _ _ _ _ _ G CBZ (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ G Prem)
     (gcom_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G GK KB Prem).
 Let Yb : gtie Delta Bi vi (ceval Vc rho delta) := gcom_tie _ _ _ _ _ _ _ _ _ _ _ _ _ G Prem.
 Let Pb : cper Bc rho delta (ceval Vc rho delta) (ceval Vc rho delta) :=
-  proj2 (cper_ty1 _ _ _ _ _ _ G) (gp_com _ _ _ _ _ _ _ _ _ _ _ _ _ Prem).
+  proj2 (cper_ty1 _ _ _ _ _ _ G) (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ G Prem).
 
 Let Ev s (Hd : Semantics.sat (Ds s) d) :
   tm_eq [] (dctx s Delta) (tm_dsubst s (unglue a1 Fi gi)) (tm_dsubst s vi) (ty_dsubst s Bi).

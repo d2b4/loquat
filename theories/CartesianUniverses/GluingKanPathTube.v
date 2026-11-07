@@ -200,7 +200,7 @@ Proof.
     (gx_line l A1 a0 a1 rho delta Delta A' r r' a t b T B G H L c0 c1 PA EA DA Hp)
     (gx_kan l A1 a0 a1 rho delta Delta A' r r' a t b T B H L c0 c1 QL)
     (fun s x Hs => proj1 (gt_tube s x Hs)) (fun s x Hs => proj2 (gt_tube s x Hs))
-    (proj1 gt_base) (proj2 gt_base) _ K).
+    (proj1 gt_base) (proj2 gt_base) _).
   exact (inner_prem l A1 A1 a0 a1 a0 a1 r r r' r' a a T T B B rho rho delta G G Er Er' Ea HL Mb Mt Mtb dshift (dvar 0)).
 Qed.
 

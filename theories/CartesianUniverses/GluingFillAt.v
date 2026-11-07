@@ -35,9 +35,6 @@ Proof.
   - exact (gl_conv _ _ _ _ _ _ _ _ _ _ G (gp_base _ _ _ _ _ _ _ _ _ _ _ _ _ H) Q0 (Typing.E_refl _ _ _ _ Tb)).
   - exact (gtie_ty _ _ _ _ _ Q0 (gp_base_tie _ _ _ _ _ _ _ _ _ _ _ _ _ H)).
   - exact (gp_model _ _ _ _ _ _ _ _ _ _ _ _ _ H).
-  - exact (gp_com _ _ _ _ _ _ _ _ _ _ _ _ _ H).
-  - exact (gp_com_tube _ _ _ _ _ _ _ _ _ _ _ _ _ H).
-  - exact (gp_com_base _ _ _ _ _ _ _ _ _ _ _ _ _ H).
   - exact (gty_rel_conv _ _ _ _ _ _ (cereg_shift _ _ G) Q (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H)).
 Qed.
 

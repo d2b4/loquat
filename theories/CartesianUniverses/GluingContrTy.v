@@ -40,15 +40,20 @@ Proof.
   now rewrite ty_dsubst_up_shift, ty_dsubst_ren, tm_dsubst_ren, ty_ren_dshift, ty_ren_up_shift, tm_ren_up_shift.
 Qed.
 
-Lemma gtie_self Delta Y u c A E D : cereg E -> wf_ctx [] Delta -> creg c -> gty_rel Delta Y A E D ->
-  gtie Delta Y u c -> cper A E D c c.
+Lemma gtie_cper Delta Y u c c' A E D : cereg E -> wf_ctx [] Delta -> creg c -> creg c' -> gty_rel Delta Y A E D ->
+  gtie Delta Y u c -> gtie Delta Y u c' -> cper A E D c c'.
 Proof.
-  intros Gr Wd Rc Rel Hy.
+  intros Gr Wd Rc Rc' Rel Hy Hy'.
   destruct (gty_rel_id _ _ _ _ _ Gr Wd Rel) as (k & C).
   pose proof (cereg_cenv_ctx Delta (fun k => k)) as GE.
   pose proof (gtie_id _ _ _ _ Wd Rc Hy) as P.
-  exact (proj1 (cper_teq _ _ _ _ _ _ _ _ _ GE Gr C) (cper_trans _ _ _ _ _ _ GE (cper_sym _ _ _ _ _ GE P) P)).
+  pose proof (gtie_id _ _ _ _ Wd Rc' Hy') as P'.
+  exact (proj1 (cper_teq _ _ _ _ _ _ _ _ _ GE Gr C) (cper_trans _ _ _ _ _ _ GE (cper_sym _ _ _ _ _ GE P) P')).
 Qed.
+
+Lemma gtie_self Delta Y u c A E D : cereg E -> wf_ctx [] Delta -> creg c -> gty_rel Delta Y A E D ->
+  gtie Delta Y u c -> cper A E D c c.
+Proof. intros Gr Wd Rc Rel Hy; exact (gtie_cper _ _ _ _ _ _ _ _ Gr Wd Rc Rc Rel Hy Hy). Qed.
 
 Lemma gcontr_path l Xc E D Delta X2 b1 b2 c1 c2 E2 P Q : cereg E -> cereg E2 -> creg c1 -> creg c2 -> wf_ctx [] Delta ->
   ceenv (fun k => E2 (S (S k))) E -> comp_eq (E2 1) c1 -> comp_eq (E2 0) c2 ->

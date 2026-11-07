@@ -17,7 +17,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingKanPiFam.
-From Loquat.CartesianUniverses Require Import NbeKanPiBody ComPiSigmaSteps Functionality.
+From Loquat.CartesianUniverses Require Import NbeKanPiBody ComPiSigmaSteps Functionality GluingKanTieValid.
 Import ListNotations.
 
 (** * The composition at [com_pi]'s body *)
@@ -161,7 +161,7 @@ Proof.
   pose proof (gpi_fam_prem l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf xi Delta1 e b0
     Hxi HD He Gb Tb KAs KF GF KB) as Prem.
   pose proof (GB _ _ _ _ _ _ _ _ _ Prem) as Gc.
-  pose proof (gp_com _ _ _ _ _ _ _ _ _ _ _ _ _ Prem) as Pc.
+  pose proof (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ Ge Prem) as Pc.
   rewrite !(pl_dim delta), pf_cof in Gc.
   (* The composition applied, at the family at the argument. *)
   pose proof (pi_to_fam l A1 B1 A1 B1 r' r' rho rho delta G G eq_refl (gp_self _ _ _ _ _ _ _ _ _ _ _ _ _ H) xi dvar e e He

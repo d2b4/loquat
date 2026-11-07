@@ -173,12 +173,6 @@ Proof.
     exact (gl_one_model _ _ _ _ _ _ _ _ _ _ _ _ (G1 _) (GD _) Cl Pb1 Gb).
   - rewrite el_dims; exact (gtie_ccof _ _ _ _ _ (creg_eval _ _ _ GX) el_ccof_base (gp_base_tie _ _ _ _ _ _ _ _ _ _ _ _ _ H)).
   - exact PM.
-  - pose proof PA as (E1 & E2 & E3 & E4 & E5 & E6 & E7).
-    destruct (K _ _ _ _ _ _ _ _ _ _ E1 E2 E3 E4 E5 E6 E7) as (C1 & _).
-    exact (cper_trans _ _ _ _ _ _ GX C1 (cper_sym _ _ _ _ _ GX C1)).
-  - intros Hs; exfalso; apply Sa; apply Semantics.sat_csubst in Hs.
-    refine (proj1 (Semantics.sat_ext _ _ _ _) Hs); intros i; unfold dcomp; rewrite !dsubst_id; reflexivity.
-  - rewrite !el_dims; intros E; contradiction.
   - exact el_rel.
 Qed.
 

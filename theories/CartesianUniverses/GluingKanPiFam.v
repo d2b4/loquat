@@ -233,7 +233,7 @@ Theorem gpi_fam_prem : ckan_at l BF BF Ee Ee D0 ->
     (app (tm_ren xi b) (coe (ty_ren xi L1) y q b0)) Tm Bm.
 Proof.
   intros K.
-  refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ pf_rel Fam pf_kan _ pf_tube_tie _ _ Mo K).
+  refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ pf_rel Fam pf_kan _ pf_tube_tie _ _ Mo).
   - intros s x Ha; exact (gl_one_of_gl _ _ _ _ _ _ _ _ (GE s) (creg_eval _ _ _ (GE s)) (pf_tube_gl s x Ha)).
   - rewrite (pl_dim delta); exact pf_base_gl.
   - rewrite (pl_dim delta); exact pf_base_tie.

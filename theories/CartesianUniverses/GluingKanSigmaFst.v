@@ -131,7 +131,7 @@ Proof.
   assert (RB : creg (ceval B rho delta)) by apply creg_eval, G.
   assert (RfB : creg (ceval (fst B) rho delta)) by apply creg_eval, G.
   assert (CB : ccof (cfst (ceval B rho delta)) (ceval (fst B) rho delta)) by exact (ccof_sym _ _ (ccof_eval_fst _ _ _ G)).
-  refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ (proj1 Hf) gs_line Kan _ _ _ _ Mo K).
+  refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ (proj1 Hf) gs_line Kan _ _ _ _ Mo).
   - intros s x Ha; cbn [tm_dsubst].
     assert (Rc : creg (ctube T rho delta s x)) by apply creg_eval, GS.
     assert (Rd : creg (ctube (fst T) rho delta s x)) by apply creg_eval, GS.

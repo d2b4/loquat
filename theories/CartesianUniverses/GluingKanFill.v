@@ -31,10 +31,9 @@ Proof.
     (csim_refl _) (fun m s => rsim_ren xi _ _ (C m _)) P).
 Qed.
 
-(** * Premises from the model's Kan predicate *)
+(** * The premises *)
 
-(** The premises of [gcom_prem], given the model's Kan predicate for what it asks of
-    the composition. *)
+(** The premises of [gcom_prem], the line's relation first. *)
 Lemma gcom_prem_of l A rho delta Delta A' r r' a t b T B :
   gty_rel (dshift_ctx Delta) A' A (cenv_shift dshift rho) (dup delta) ->
   (forall sigma x, gty_one l A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
@@ -49,14 +48,8 @@ Lemma gcom_prem_of l A rho delta Delta A' r r' a t b T B :
   gl l A rho (dscons (dsubst delta r) delta) Delta (ty_dsubst1 (dsubst delta r) A') b (ceval B rho delta) ->
   gtie Delta (ty_dsubst1 (dsubst delta r) A') b (ceval B rho delta) ->
   ckan_prem l A A rho rho delta r r r' r' a a T T B B ->
-  ckan_at l A A rho rho delta ->
   gcom_prem l A rho delta Delta A' r r' a t b T B.
-Proof.
-  intros Hr HL HK Ht Htt Hb Hbt PM K.
-  pose proof PM as (E1 & E2 & E3 & E4 & E5 & E6 & E7).
-  destruct (K _ _ _ _ _ _ _ _ _ _ E1 E2 E3 E4 E5 E6 E7) as (C1 & C2 & C3).
-  constructor; assumption.
-Qed.
+Proof. intros Hr HL HK Ht Htt Hb Hbt PM; constructor; assumption. Qed.
 
 (** * The coercion *)
 
@@ -74,7 +67,7 @@ Lemma gcom_prem_coe l A rho delta Delta A' r r' u U :
   gcom_prem l A rho delta Delta A' r r' cbot abort u abort U.
 Proof.
   intros Hr HL HT Hw Hu Hb Hbt Pb K.
-  refine (gcom_prem_of l A rho delta Delta A' r r' cbot abort u abort U Hr HL (kan_ok_coe [] Delta A' _ _ u Hw Hu) _ _ Hb Hbt _ K).
+  refine (gcom_prem_of l A rho delta Delta A' r r' cbot abort u abort U Hr HL (kan_ok_coe [] Delta A' _ _ u Hw Hu) _ _ Hb Hbt _).
   1, 2: intros sigma x F; exfalso; exact (Semantics.sat_cbot_any _ F).
   split; [reflexivity | split; [reflexivity | split; [reflexivity | split; [exact HT | split; [exact Pb | split]]]]];
     intros sigma; [intros x |]; intros F; exfalso; exact (Semantics.sat_cbot_any _ F).
@@ -193,7 +186,7 @@ Proof.
   assert (GS : forall sigma, cereg (cenv_shift sigma E0)) by (intros; apply cereg_shift, GE).
   assert (G1 : forall sigma, cereg (cenv_shift sigma rho)) by (intros; apply cereg_shift, G).
   pose proof (creg_eval B _ delta G) as RB.
-  refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ PM K).
+  refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ PM).
   - exact (gty_rel_fill _ _ _ _ _ G (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H)).
   - intros sigma x; rewrite fill_gctx, ty_dsubst_dup_dscons.
     exact (gty_one_model _ _ _ _ _ _ _ _ _ (G1 _) (GS _) (fill_cteq _ _) (gp_line _ _ _ _ _ _ _ _ _ _ _ _ _ H _ x)).

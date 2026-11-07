@@ -37,11 +37,10 @@ fragment, which has no Kan composition and no Glue types.
     line's size (decision of 2026-11-06 in
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
-    - (n4e7d) `gcom_prem`'s `gp_com`, `gp_com_tube` and `gp_com_base` follow from its other fields
-      (`gcom_self` shows the first; the other two by the instance's `E_com_tube` and `E_com_refl`, untested).
-      Out of the record, the producers stop asking `ckan_at`, so the parts' predicates lose theirs, and
-      `gkan_el_code`'s `ckan_at` and `el_code_cper` read the instance too, untested (decision of 2026-11-06
-      in [decisions.md](../process/decisions.md)).
+    - (n4e7d2) `gcom_prem`'s producers no longer read a `ckan_at`, since (n4e7d1): `gcom_prem_coe`,
+      `gcom_prem_fill`, `gcom_prem_later` and those above them lose theirs, so the parts' predicates lose
+      theirs, and `gkan_el_code`'s `ckan_at` and `el_code_cper` read the instance too, untested (decision of
+      2026-11-06 in [decisions.md](../process/decisions.md)).
     - (n4e7) the induction, and with it the rule `T_com`, by `GluingComRule.v`'s `gsem_com_of_kan`.
       The cases at Π, Σ and path lines take their parts' predicates as
       `gpi_parts_kan`, `gsig_parts_kan` and `gpath_parts_kan`, at the swapped or

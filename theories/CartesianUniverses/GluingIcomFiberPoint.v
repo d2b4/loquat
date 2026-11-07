@@ -127,7 +127,7 @@ Proof. intros [| i]; [symmetry; exact Eq0 | reflexivity]. Qed.
 Let PV : cper B0 E Z (ceval Vc E D) (ceval Vc E D).
 Proof.
   exact (cper_eenv _ _ _ _ _ _ _ GE GE (ceenv_refl _) SZ
-    (cper_shift_eval _ _ _ _ _ _ _ _ _ s G G G (gp_com _ _ _ _ _ _ _ _ _ _ _ _ _ Prem))).
+    (cper_shift_eval _ _ _ _ _ _ _ _ _ s G G G (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ G Prem))).
 Qed.
 
 Let PF0 : cper (equiv T0 B0) E Z (ceval f0 E Z) (ceval f0 E Z).

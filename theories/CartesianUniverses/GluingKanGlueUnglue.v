@@ -173,7 +173,7 @@ Proof.
   pose proof (icom_glue_parts _ _ _ _ _ _ _ _ _ _ _ (kan_ok_conv _ _ _ _ _ _ _ _ (gp_kan _ _ _ _ _ _ _ _ _ _ _ _ _ H) QL)) as (Kan & _).
   assert (Rel : gty_rel Gg B' B0 Eg Dg) by (eapply gu_rel; eassumption).
   refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ Rel _ Kan (fun s x Hs => proj1 (gu_tube s x Hs)) (fun s x Hs => proj2 (gu_tube s x Hs))
-    (proj1 gu_base) (proj2 gu_base) _ K).
+    (proj1 gu_base) (proj2 gu_base) _).
   - intros s x; exists (PB (dscons x s)), (EB (dscons x s)); split.
     + exact (glu_ext _ _ _ _ _ _ _ _ (cereg_shift _ _ GE) (cereg_shift s _ G) (gu_env rho G s x) (gu_seq delta s x) (DB _)).
     + pose proof Pa as (_ & _ & P3 & _); pose proof (P3 (dscons x s)) as Pb.

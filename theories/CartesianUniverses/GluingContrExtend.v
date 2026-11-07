@@ -143,7 +143,7 @@ Qed.
 Theorem gcontr_extend_prem : gcom_prem l (ty_dshift Ac) rho delta Delta (ty_dshift A) d0 d1 b (contr_tube c x) (fst c) (contr_tube C X) (fst C).
 Proof.
   refine (gcom_prem_of l (ty_dshift Ac) rho delta Delta (ty_dshift A) d0 d1 b (contr_tube c x) (fst c) (contr_tube C X) (fst C) (gty_rel_dshift _ _ _ _ _ G RA) _ (kan_ok_contr_extend _ _ _ _ _ _ WA Tc Tx) _ _ _ _
-    (ckan_prem_contr _ _ _ _ _ _ _ _ _ _ _ _ G G HA Pc (fun _ => iff_refl _) Px) K).
+    (ckan_prem_contr _ _ _ _ _ _ _ _ _ _ _ _ G G HA Pc (fun _ => iff_refl _) Px)).
   - intros s y; rewrite ty_dsubst_dscons_dshift.
     exact (gty_one_model _ _ _ _ _ _ _ _ _ (GS s) (GS s) (cteq_const_line _ _ _ _ _ _ _ (GS s) (GS s) (HA s))
       (gty_at _ _ _ _ _ _ (GS s) (gty_dsubst _ s _ _ _ _ _ G GA))).

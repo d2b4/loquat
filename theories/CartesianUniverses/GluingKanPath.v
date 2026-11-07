@@ -14,7 +14,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingKanPathTube.
-From Loquat.CartesianUniverses Require Import NbePlam Presupposition.
+From Loquat.CartesianUniverses Require Import NbePlam Presupposition GluingKanTieValid.
 Import ListNotations.
 
 (** * What the case reads of the line *)
@@ -46,7 +46,7 @@ Let GE : cereg Eg := cereg_shift dshift _ G.
 Lemma gk_value y : cper A1 rho (dscons y (dscons q' delta))
   (cpapp (ceval (com (TPath A1 a0 a1) r r' a T B) rho delta) y) (ceval Kc rho (dscons y delta)).
 Proof.
-  pose proof (cper_path_at _ _ _ _ _ _ _ y G (gp_com _ _ _ _ _ _ _ _ _ _ _ _ _ H)) as P.
+  pose proof (cper_path_at _ _ _ _ _ _ _ y G (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ G H)) as P.
   pose proof (ccof_com_path A1 a0 a1 r r' a T B rho delta G) as C.
   rewrite com_path_parts in C.
   assert (Rv : creg (ceval (com (TPath A1 a0 a1) r r' a T B) rho delta)) by apply creg_eval, G.

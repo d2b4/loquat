@@ -18,7 +18,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingKanSigmaSnd.
-From Loquat.CartesianUniverses Require Import ComPiSigmaSteps GluingReflectSigma NbeGlueCodes NbeKanInst NbeRbSigma Presupposition.
+From Loquat.CartesianUniverses Require Import ComPiSigmaSteps GluingReflectSigma NbeGlueCodes NbeKanInst NbeRbSigma Presupposition GluingKanTieValid.
 Import ListNotations.
 
 (** * The projections of the composition *)
@@ -155,7 +155,7 @@ Proof.
   exists P, E; split; [exact D |].
   apply (proj2 (SE _ _ _ _)).
   pose proof (gp_kan _ _ _ _ _ _ _ _ _ _ _ _ _ H) as Kan.
-  pose proof (gp_com _ _ _ _ _ _ _ _ _ _ _ _ _ H) as Pc.
+  pose proof (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ Gr H) as Pc.
   pose proof (has_ty_kan _ _ _ _ _ _ _ _ Kan) as Hu.
   pose proof (has_ty_wf_ctx _ _ _ _ Hu) as HW.
   destruct (gsig_com_eq _ _ _ _ _ _ _ _ _ Kan QL) as (Ef & Es).

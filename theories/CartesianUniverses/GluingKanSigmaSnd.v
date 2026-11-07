@@ -167,7 +167,7 @@ Theorem gsig_snd_prem : ckan_at l BF BF rho rho delta ->
   gcom_prem l BF rho delta Delta Tq r r' a (snd t) (snd b) (snd T) (snd B).
 Proof.
   intros K.
-  refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ ss_rel Fm ss_kan _ _ (proj1 ss_base) (proj2 ss_base) Mo2 K).
+  refine (gcom_prem_of _ _ _ _ _ _ _ _ _ _ _ _ _ ss_rel Fm ss_kan _ _ (proj1 ss_base) (proj2 ss_base) Mo2).
   - intros s x Ha.
     exact (gl_one_of_gl _ _ _ _ _ _ _ _ (GS s) (creg_eval _ _ _ (GS s)) (proj1 (ss_tube s x Ha))).
   - intros s x Ha; exact (proj2 (ss_tube s x Ha)).

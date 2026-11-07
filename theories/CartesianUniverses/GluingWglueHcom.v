@@ -171,7 +171,7 @@ Let tube_prem := wglue_tube_prem l Bc Bc Tc ac ac cc cc Fc Fc H H G0 G0 Bb rho r
 (** The premises of the composition at the constant line of the base. *)
 Theorem gwglue_prem : gcom_prem l (ty_dshift Bc) rho delta Delta (ty_dshift B) d1 d0 (cor ac cc) ti b tc Bb.
 Proof.
-  refine (gcom_prem_of l (ty_dshift Bc) rho delta Delta (ty_dshift B) d1 d0 (cor ac cc) ti b tc Bb (gty_rel_dshift _ _ _ _ _ G RB) _ Hk _ _ _ _ _ K).
+  refine (gcom_prem_of l (ty_dshift Bc) rho delta Delta (ty_dshift B) d1 d0 (cor ac cc) ti b tc Bb (gty_rel_dshift _ _ _ _ _ G RB) _ Hk _ _ _ _ _).
   - intros s y; rewrite ty_dsubst_dscons_dshift.
     exact (gty_one_model _ _ _ _ _ _ _ _ _ (GS s) (GS s) (cteq_const_line _ _ _ _ _ _ _ (GS s) (GS s) (HB s))
       (gty_at _ _ _ _ _ _ (GS s) (gty_dsubst _ s _ _ _ _ _ G GB))).
