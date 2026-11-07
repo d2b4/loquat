@@ -769,13 +769,6 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- C4's checker files (`CartesianUniverses/`) derive one instance of `crel_ty` three times. `CheckerConv.v`'s
-  `crel_read` and `CheckerParts.v`'s `crel_former` and `crel_path` each open with the same `cteq_eenv` step, with
-  `ceenv_ren_id`, taking a closure related to a type at the identity renaming to a `cteq` between the type at
-  `cenv_ctx Gamma (fun k => k)` and the closure's own environment. Fixing it gives the step a name and shortens
-  three proofs; the open parts (e3d3b) to (e3d3d) of C4's Dec (`docs/plans/c4-dec.md`) open closures of inferred
-  types the same way and would copy it again. Fix: one lemma in `CheckerCtx.v`, a closure related to a type giving
-  a regular environment and a `cteq` at one level at the identity renaming, used at the three places.
 - C4's checker files decide twice whether two closures read alike at a solved face's unifier.
   `CheckerConvFaces.v`'s `clo_eq_dec_cof` decides it inside its proof through `clo_eq_dec` and `crel_ty_eq_read`,
   and `CheckerCases.v`'s `check_inferred` again through `clo_read_dec`; and `clo_read_dec`'s hypotheses spell out

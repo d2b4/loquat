@@ -145,10 +145,7 @@ Theorem crel_former Gamma T X Y A rho delta : crel_ty Gamma T (A, rho, delta) ->
     crel_ty Gamma X (A', rho', delta') /\
     crel_ty (X :: Gamma) Y (B', ccons (cvar0 A' rho' delta') (cenv_ren S rho'), delta').
 Proof.
-  intros HC E; destruct (crel_ty_conv _ _ _ _ HC E) as (Gr & l0 & HP).
-  pose proof (cereg_cenv_ctx Gamma (fun k => k)) as G0.
-  destruct (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G0 (cereg_ren _ _ Gr) G0 Gr (fun k => comp_eq_refl _) (seq_refl _)
-    (ceenv_ren_id _) (seq_refl _) (HP (fun k => k))) as (R0 & D0).
+  intros HC E; destruct (crel_ty_id _ _ _ _ _ (crel_ty_conv _ _ _ _ HC E)) as (Gr & l0 & R0 & D0).
   destruct (Hw _ _ _ _ _ _ _ _ _ Gr D0) as (m & A' & B' & rho' & delta' & Ew & _).
   pose proof (crel_cwhd _ _ _ _ _ _ m HC E (HK X Y)) as Hc; rewrite Ew in Hc; destruct Hc as (Gr' & l & Hz).
   exists m, A', B', rho', delta'; split; [exact Ew | split].
@@ -211,10 +208,7 @@ Theorem crel_path Gamma T X x0 x1 A rho delta : crel_ty Gamma T (A, rho, delta) 
       forall b, cper X (cenv_ctx Gamma zeta) (dscons (dend b) dvar) (ceval (tend b x0 x1) (cenv_ctx Gamma zeta) dvar)
         (ceval (tend b b0 b1) (cenv_ren zeta rho') delta').
 Proof.
-  intros HC E; destruct (crel_ty_conv _ _ _ _ HC E) as (Gr & l0 & HP).
-  pose proof (cereg_cenv_ctx Gamma (fun k => k)) as G0.
-  destruct (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G0 (cereg_ren _ _ Gr) G0 Gr (fun k => comp_eq_refl _) (seq_refl _)
-    (ceenv_ren_id _) (seq_refl _) (HP (fun k => k))) as (R0 & D0).
+  intros HC E; destruct (crel_ty_id _ _ _ _ _ (crel_ty_conv _ _ _ _ HC E)) as (Gr & l0 & R0 & D0).
   destruct (cwhd_path _ _ _ _ _ _ _ _ _ _ Gr D0) as (m & A' & b0 & b1 & rho' & delta' & Ew & _).
   pose proof (crel_cwhd _ _ _ _ _ _ m HC E (fun _ _ => I)) as Hc; rewrite Ew in Hc; destruct Hc as (Gr' & l & Hz).
   exists m, A', b0, b1, rho', delta'; split; [exact Ew | split; [exact Gr' |]]; exists l; intros zeta.

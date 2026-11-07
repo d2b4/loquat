@@ -123,6 +123,16 @@ Proof.
     apply creflect_ext; [apply ceenv_ren_comp | apply seq_refl].
 Qed.
 
+(** A closure related to a type, at the identity renaming: its own
+    environment, regular, against the type at the context's. *)
+Lemma crel_ty_id Gamma T A rho delta : crel_ty Gamma T (A, rho, delta) ->
+  cereg rho /\ exists l, cteq l T (cenv_ctx Gamma (fun k => k)) dvar A rho delta.
+Proof.
+  intros (Gr & l & HP); split; [exact Gr |]; exists l; pose proof (cereg_cenv_ctx Gamma (fun k => k)) as G0.
+  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G0 (cereg_ren _ _ Gr) G0 Gr (fun k => comp_eq_refl _) (seq_refl _)
+    (ceenv_ren_id _) (seq_refl _) (HP (fun k => k))).
+Qed.
+
 (** A valid type read at the context's closures is a closure related
     to it, so it extends the related contexts. *)
 Theorem crel_ty_wf Gamma D T : wf_ty [] Gamma T -> crel_ctx Gamma D ->

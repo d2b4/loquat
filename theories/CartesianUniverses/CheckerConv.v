@@ -33,9 +33,7 @@ Definition clo_read (m : nat) (C : clo) : option ty :=
 Theorem crel_read Gamma T A rho delta : crel_ty Gamma T (A, rho, delta) ->
   exists N, (exists m, clo_read m (A, rho, delta) = Some N) /\ nbety Gamma T N.
 Proof.
-  intros (Gr & l & HP); pose proof (cereg_cenv_ctx Gamma (fun k => k)) as G0.
-  pose proof (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G0 (cereg_ren _ _ Gr) G0 Gr (fun k => comp_eq_refl _)
-    (seq_refl _) (ceenv_ren_id _) (seq_refl _) (HP (fun k => k))) as D.
+  intros (Gr & l & D)%crel_ty_id; pose proof (cereg_cenv_ctx Gamma (fun k => k)) as G0.
   destruct (cteq_crbty _ _ _ _ _ _ _ G0 Gr D) as (N & _ & HN).
   exists N; split; [exact HN | exact (nbety_of_cteq _ _ _ _ _ _ _ Gr D HN)].
 Qed.
