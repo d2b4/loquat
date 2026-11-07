@@ -1586,6 +1586,10 @@ From Loquat.CartesianUniverses Require CheckerPlamPointed.
 Print Assumptions Loquat.CartesianUniverses.CheckerPlamPointed.plam_parts_pointed.
 Print Assumptions Loquat.CartesianUniverses.CheckerPlamPointed.check_plam_pointed.
 
+From Loquat.CartesianUniverses Require CheckerCom.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerCom.infer_com.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction
