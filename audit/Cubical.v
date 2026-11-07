@@ -1356,6 +1356,15 @@ From Loquat.CartesianUniverses Require Consistency.
 
 Print Assumptions Loquat.CartesianUniverses.Consistency.consistency.
 
+From Loquat.CartesianUniverses Require Decision FaceDecision.
+
+Print Assumptions Loquat.CartesianUniverses.Decision.tm_eq_dec.
+Print Assumptions Loquat.CartesianUniverses.Decision.ty_eq_dec.
+Print Assumptions Loquat.CartesianUniverses.FaceDecision.tm_eq_on_faces.
+Print Assumptions Loquat.CartesianUniverses.FaceDecision.ty_eq_on_faces.
+Print Assumptions Loquat.CartesianUniverses.FaceDecision.tm_eq_dec_cof.
+Print Assumptions Loquat.CartesianUniverses.FaceDecision.ty_eq_dec_cof.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction

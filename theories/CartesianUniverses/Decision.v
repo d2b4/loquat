@@ -1,0 +1,86 @@
+(** Decision of C4's judgmental equality of terms and of types, under
+    no cofibration hypotheses: a typed term is related by [nf_of]
+    (NfOf.v) to its normalization by evaluation, and terms related to one
+    normal form are equal (Soundness.v's [tm_eq_norm]), so two typed
+    terms are equal exactly when they normalize alike; since a typed
+    term normalizes at some fuel (NbeCompleteness.v), searching the fuels
+    decides equality. Types are compared by their normal types the same
+    way ([ty_eq_normty]), Glue types and decodings of codes included,
+    with no inversion of type equality. Part (e1) of C4's Dec
+    (docs/plans/c4-dec.md).
+
+    Source: Written here, following C2-Plain's Decision.v
+    (CartesianGlue_Plain), after Sterling and Angiuli, Normalization for
+    Cubical Type Theory, LICS 2021, arXiv 2101.11479v2, Corollary 47
+    (decidability of equality: judgmental equality of types and terms in
+    atomic contexts is decidable), p. 12. Difference: decided for terms
+    typed at the type compared and for valid types, in contexts under no
+    cofibration hypotheses, by a decider proved correct rather than a
+    recursive function tracking the normalization function.
+
+    System: CartesianUniverses. Layer: algorithms.
+
+    License: MIT. *)
+
+From Stdlib Require Import List.
+From Loquat.CartesianUniverses Require Import Typing SyntaxDec NbeCompleteness Soundness.
+Import ListNotations.
+
+(** * Normal forms found by search *)
+
+Definition norm_found Gamma A t : has_ty [] Gamma t A ->
+  {v | exists n, norm n Gamma A t = Some v}.
+Proof.
+  intros H; apply fuel_search.
+  destruct (nbe_norm _ _ _ H) as (v & n & E); now exists n, v.
+Defined. (* computes: a search, run by reduction *)
+
+Definition normty_found Gamma A : wf_ty [] Gamma A ->
+  {T | exists n, normty n Gamma A = Some T}.
+Proof.
+  intros H; apply fuel_search.
+  destruct (nbe_norm_ty _ _ H) as (T & n & E); now exists n, T.
+Defined. (* computes: a search, run by reduction *)
+
+(** * Decision of equality *)
+
+Theorem tm_eq_dec Gamma t u A :
+  has_ty [] Gamma t A -> has_ty [] Gamma u A ->
+  {tm_eq [] Gamma t u A} + {~ tm_eq [] Gamma t u A}.
+Proof.
+  intros Ht Hu.
+  destruct (norm_found _ _ _ Ht) as [v Ev], (norm_found _ _ _ Hu) as [w Ew].
+  destruct (tm_dec v w) as [<- | Hne]; [left | right].
+  - apply (tm_eq_norm _ _ _ _ Ht Hu); exists v; exact (conj Ev Ew).
+  - intros H; apply (tm_eq_norm _ _ _ _ Ht Hu) in H.
+    destruct H as (x & (n & En) & (m & Em)), Ev as (n' & Ev), Ew as (m' & Ew); apply Hne.
+    rewrite (norm_fuel_irrel _ _ _ _ _ _ _ Ev En), (norm_fuel_irrel _ _ _ _ _ _ _ Ew Em).
+    reflexivity.
+Defined. (* computes: a decider, run by reduction *)
+
+Theorem ty_eq_dec Gamma A B :
+  wf_ty [] Gamma A -> wf_ty [] Gamma B ->
+  {ty_eq [] Gamma A B} + {~ ty_eq [] Gamma A B}.
+Proof.
+  intros HA HB.
+  destruct (normty_found _ _ HA) as [T ET], (normty_found _ _ HB) as [T' ET'].
+  destruct (ty_dec T T') as [<- | Hne]; [left | right].
+  - apply (ty_eq_normty _ _ _ HA HB); exists T; exact (conj ET ET').
+  - intros H; apply (ty_eq_normty _ _ _ HA HB) in H.
+    destruct H as (X & (n & En) & (m & Em)), ET as (n' & ET), ET' as (m' & ET'); apply Hne.
+    rewrite (normty_fuel_irrel _ _ _ _ _ _ ET En), (normty_fuel_irrel _ _ _ _ _ _ ET' Em).
+    reflexivity.
+Defined. (* computes: a decider, run by reduction *)
+
+(** * Examples *)
+
+(** [true] and [false] are not equal: their normal forms differ. *)
+Example true_false_neq : ~ tm_eq [] [] ttrue tfalse TBool.
+Proof.
+  intros H; apply tm_eq_norm in H; [| apply T_true, C_nil | apply T_false, C_nil].
+  destruct H as (v & (n & En) & (m & Em)).
+  assert (E1 : norm 5 [] TBool ttrue = Some ttrue) by (vm_compute; reflexivity).
+  assert (E2 : norm 5 [] TBool tfalse = Some tfalse) by (vm_compute; reflexivity).
+  pose proof (norm_fuel_irrel _ _ _ _ _ _ _ En E1); pose proof (norm_fuel_irrel _ _ _ _ _ _ _ Em E2).
+  congruence.
+Qed.
