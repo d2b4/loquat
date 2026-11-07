@@ -767,3 +767,15 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `GluingCoeFunTy.v`'s `gty_rel_fun_el` and `GluingIsEquivLine.v`'s `gty_rel_is_equiv` (C4) state one step
+  twice: the same assert `Mv`, moving a tie at a closure to the relation at the context's own environment against
+  `tm_dsubst (dcomp tau D) Z`, and the same last step, from `cteq` at that closure back to `gty_rel`'s, by `cteq_eenv` and
+  `cteq_ty_dsubst`. Nothing else has the pair. Fixing it gains one statement of the move, and any further type built
+  from a line's ties would otherwise take a third copy. Fix: state the two steps as lemmas beside
+  `gty_rel_el`, `GluingCodeLine.v`, or in `GluingTyRel.v`, read by both; no headline statement changes.
+- `GluingIsEquivLine.v` (C4) has 273 lines and splits by subject: `gty_one_is_equiv` and its section at two points of
+  a line, and from `gcode_line_skip` on the line of `is_equiv` types at a further dimension. Its section's
+  `Let cteq_fun_at` has the name of `GluingFiberRel.v`'s lemma, with another statement, and shadows it. Fixing it
+  gains a file within the guideline and one meaning of the name; `(n4e6c3)` will read the second half and has not
+  been written. Fix: move the second half to a new file, with its header and ledger row, and rename the `Let`.
