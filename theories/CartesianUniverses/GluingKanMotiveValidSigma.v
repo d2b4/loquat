@@ -1,14 +1,14 @@
 (** The cases at Σ and path lines of the Kan predicate's induction over valid lines
-    (GluingKanMotiveValid.v): GluingKanMotive.v's [gkan_mot_sigma_parts] and
-    [gkan_mot_path_parts] restated over [gkan_motv], so each part's line is valid. Unlike a Π
-    line's parts (GluingKanMotiveValidPi.v), these sit at the line's own environment, at a later
-    stage or under a dimension substitution, so their validity is read from the line's: validity
-    holds at a later stage ([kvalid_shift]) and passes through a dimension substitution
-    ([kvalid_ty_dsubst]); a valid Σ line has a valid domain and a valid family at each term
-    related along its domain ([kvalid_sigma_dom], [kvalid_sigma_fam]), the term related at every
-    renaming by NbeSubst.v's [cper_kripke] ([cper_sigma_arg]); and a valid path line has a valid
-    line at every dimension ([kvalid_path_line]). Part (n4e7e6b3) of C4's Norm
-    (docs/plans/c4-norm.md).
+    (GluingKanMotiveValid.v): GluingKanSigma.v's [gsig_parts_kan] and GluingKanPath.v's
+    [gpath_parts_kan] from the motive over valid lines at the closure's parts
+    ([gkan_motv_sigma_parts], [gkan_motv_path_parts]), each part's line valid. Unlike a Π line's
+    parts (GluingKanMotiveValidPi.v), these sit at the line's own environment, at a later stage or
+    under a dimension substitution, so their validity is read from the line's: validity holds at a
+    later stage ([kvalid_shift]) and passes through a dimension substitution ([kvalid_ty_dsubst]); a
+    valid Σ line has a valid domain and a valid family at each term related along its domain
+    ([kvalid_sigma_dom], [kvalid_sigma_fam]), the term related at every renaming by NbeSubst.v's
+    [cper_kripke] ([cper_sigma_arg]); and a valid path line has a valid line at every dimension
+    ([kvalid_path_line]). Part (n4e7e6b3) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here. C3 (CartesianCircle) goes by the size of the line and has no universes.
 

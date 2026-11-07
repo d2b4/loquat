@@ -1,11 +1,11 @@
-(** The case at Glue lines off their cofibrations of the Kan predicate's induction over valid
-    lines (GluingKanMotiveValid.v): GluingKanMotiveGlue.v's [gkan_mot_glue_parts] restated over
-    [gkan_motv], so each part's line is valid. A valid Glue line off its cofibration has a valid
-    base at every later stage, and a valid [T] at every later stage where its cofibration holds
-    ([kvalid_glue_parts]), by GluingKanMotiveGlue.v's [cteq_glue_parts] at each renaming of the
-    line's environment; the parts' lines read under a stage and a dimension substitution are then
-    valid by GluingKanMotiveValidSigma.v's [kvalid_shift] and [kvalid_ty_dsubst]
-    ([gkan_motv_line]). Part (n4e7e6b4) of C4's Norm (docs/plans/c4-norm.md).
+(** The case at Glue lines off their cofibrations of the Kan predicate's induction over valid lines
+    (GluingKanMotiveValid.v): GluingKanGlueOff.v's [gglue_parts_kan] from the motive over valid
+    lines at the closure's parts ([gkan_motv_glue_parts]), each part's line valid. A valid Glue line
+    off its cofibration has a valid base at every later stage, and a valid [T] at every later stage
+    where its cofibration holds ([kvalid_glue_parts]), by GluingKanMotiveGlue.v's [cteq_glue_parts]
+    at each renaming of the line's environment; the parts' lines read under a stage and a dimension
+    substitution are then valid by GluingKanMotiveValidSigma.v's [kvalid_shift] and
+    [kvalid_ty_dsubst] ([gkan_motv_line]). Part (n4e7e6b4) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here. C3 (CartesianCircle) goes by the size of the line and has no universes.
 

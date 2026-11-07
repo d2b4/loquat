@@ -49,12 +49,8 @@ fragment, which has no Kan composition and no Glue types.
       induction holds by an outer induction on the level, untested.
       At a Glue line, `gkan_glue_on` where `∀z.α` holds, and `gkan_glue_off` elsewhere, whose
       `gglue_parts_kan` the induction supplies at the parts.
-      Its motive is `GluingKanMotive.v`'s `gkan_mot`; `gkan_mot_pi_parts`,
-      `gkan_mot_sigma_parts` and `gkan_mot_path_parts` give `gpi_parts_kan`,
-      `gsig_parts_kan` and `gpath_parts_kan` from it, and `GluingKanMotiveGlue.v`'s
-      `gkan_mot_glue_parts` gives `gglue_parts_kan` at a Glue line and a Glue closure both off
-      their cofibrations. `GluingKanMotiveHeads.v` unfolds a derivation at a decoding or at a
-      Glue type on its cofibration (`gkan_mot_el_code`, `gkan_mot_glue_on`), and
+      Its motive is `GluingKanMotive.v`'s `gkan_mot`, which (n4e7e6) restricts to valid lines.
+      `GluingKanMotiveHeads.v` unfolds it at a Glue line on its cofibration, and
       `GluingKanMotiveEl.v`'s `gkan_mot_head_unfold` gives the motive from the predicate at lines
       at their head and at decoding lines reading no natural code. `GluingKanMotiveLeaves.v`
       gives the motive given the naturality of the codes that decoding lines equal to the closure

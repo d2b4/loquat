@@ -769,21 +769,6 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- C4's Kan motive over all lines (`CartesianUniverses/`) keeps eleven declarations that its restatement over valid
-  lines, which the induction `GluingKanMotiveInd.v`'s `glu_kan_motv` reads, superseded (decision of 2026-11-07 on
-  part (n4e7e6b) in `docs/process/decisions.md`), and that nothing now reads: in `GluingKanMotive.v`,
-  `gkan_mot_eenv`, `gkan_mot_pi_fill`, `gkan_mot_pi_fam`, `gkan_mot_pi_parts`, `gkan_mot_sigma_parts` and
-  `gkan_mot_path_parts`; in `GluingKanMotiveGlue.v`, `gkan_mot_line`, `gkan_mot_after` and `gkan_mot_glue_parts`; in
-  `GluingKanMotiveHeads.v`, `gkan_mot_el_code` and `gkan_mot_glue_on`. Each case of the induction is so stated twice,
-  and `GluingKanMotive.v` is over the line guideline (274 lines). Still read, and kept: `gkan_mot`,
-  `ceenv_fill_shift`, `cteq_pi_fill_line`, `cteq_pi_fam_line`, `cteq_line_at`, `cteq_glue_parts`, the tactics of
-  `GluingKanMotiveGlue.v`, and the chain `gkan_mot_glue_unfold`, `gkan_mot_head_unfold`, `gkan_mot_code_nat` and
-  `gkan_mot_ne` that `GluingKanMotiveValid.v`'s `gkan_motv_ne` reads. Fixing it gains each case stated once. What
-  builds on it: nothing; that decision's reversal stopped being cheap once (n4e7e6c) built on it, as (n4e7e6c1)
-  now does, and git keeps the old lemmas. The restated files' headers and `docs/plans/c4-norm.md` name the old lemmas. Fix: remove
-  the eleven, rescan for declarations the removal orphans, and reword the headers of `GluingKanMotive.v`,
-  `GluingKanMotiveGlue.v`, `GluingKanMotiveHeads.v` and `GluingKanMotiveValidPi.v`, their ledger rows, and the plan's
-  account of the motive.
 - C4's `GluingKanMotiveInd.v` (`CartesianUniverses/`) declares `cteq_head_pi`, `cteq_head_sigma`, `cteq_head_path`
   and `cteq_head_glue`, a line at its head equal to a Π, Σ or path closure, or to a Glue closure off its cofibration,
   is of the same former, each by inversion of `teq_`. `NbeCanon.v` already states each with the sides swapped

@@ -1,13 +1,13 @@
 (** The case at Π lines of the Kan predicate's induction over valid lines (GluingKanMotiveValid.v):
-    GluingKanMotive.v's [gkan_mot_pi_fill], [gkan_mot_pi_fam] and [gkan_mot_pi_parts] restated
-    over [gkan_motv], so each part's line is valid. A line equal to some closure at every renaming
-    of its environment is valid ([kvalid_of]), since the model's equality is a PER preserved by
-    stages. A Π line's clauses quantify over renamings and arguments, and a part's line renamed
-    is the part's line at the composite renaming and the renamed argument
-    ([ceenv_fill_ren], [ceenv_arg_ren]), so each part is valid by the equality the line already
-    has, with no hypothesis on the Π line's own validity. The renamed argument is related by
-    NbeSubst.v's [cper_kripke] at the renamed domain ([cper_ren_at]). Part (n4e7e6b2) of C4's Norm
-    (docs/plans/c4-norm.md).
+    the predicate at the filler's line and at the family at the filler from the motive over valid
+    lines at the closure's parts ([gkan_motv_pi_fill], [gkan_motv_pi_fam]), so GluingKanPi.v's
+    [gpi_parts_kan] ([gkan_motv_pi_parts]), each part's line valid. A line equal to some closure at
+    every renaming of its environment is valid ([kvalid_of]), since the model's equality is a PER
+    preserved by stages. A Π line's clauses quantify over renamings and arguments, and a part's line
+    renamed is the part's line at the composite renaming and the renamed argument ([ceenv_fill_ren],
+    [ceenv_arg_ren]), so each part is valid by the equality the line already has, with no hypothesis
+    on the Π line's own validity. The renamed argument is related by NbeSubst.v's [cper_kripke] at
+    the renamed domain ([cper_ren_at]). Part (n4e7e6b2) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here. C3 (CartesianCircle) goes by the size of the line and has no universes.
 
