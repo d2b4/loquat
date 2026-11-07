@@ -52,11 +52,15 @@ fragment, which has no Kan composition and no Glue types.
       `gsig_parts_kan` and `gpath_parts_kan` from it, and `GluingKanMotiveGlue.v`'s
       `gkan_mot_glue_parts` gives `gglue_parts_kan` at a Glue line and a Glue closure both off
       their cofibrations. Split, each part may split further:
-      - (n4e7e5) lines whose head is not their derivation's: a decoding of a code, through
-        `gkan_el_code`, a Glue line on its cofibration (`cteq_glue_on_l` makes it equal to its `T`), and a derivation at a decoding or at a
-        Glue type on its cofibration, as `teq_el_l`, `teq_glue_l` and their right forms unfold
-        them; and the leaves at bool, the circle, a universe and a neutral decoding. Untested:
-        that the unfoldings of a line end, since a code's decoding has any size;
+      - (n4e7e5) lines whose head is not their derivation's. `GluingKanMotiveHeads.v` unfolds a
+        derivation at a decoding or at a Glue type on its cofibration (`gkan_mot_el_code`,
+        `gkan_mot_glue_on`), and a Glue line on its cofibration by induction on the line
+        (`gkan_mot_glue_unfold`). Split, each part may split further:
+        - (n4e7e5b) a decoding line of a code, through `gkan_el_code`, at the abstraction of the
+          code's decoding; a code reads a type at its head (`cheads`), neither a decoding nor a
+          Glue type on its cofibration, so the unfoldings of a line end if the abstraction keeps
+          that head, untested;
+        - (n4e7e5c) the leaves at bool, the circle, a universe and a neutral decoding;
       - (n4e7e6) the induction on the line's derivation, and the rule `T_com`;
   - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
     `GluingS1ind*.v`, which reads composition at every line;
