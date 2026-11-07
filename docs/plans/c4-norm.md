@@ -31,23 +31,7 @@ fragment, which has no Kan composition and no Glue types.
   completeness model's `teq_`, replacing a step-indexed form, which
   cannot carry reflection; and C3's relation to normal forms for its
   equations, since a normal Glue type is not well typed.
-  Split, each part may split further:
-  - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
-    `GluingS1ind*.v`, which reads composition at every line. A term glued
-    and tied to a stuck composition has its tube and base glued and tied
-    to the reading's (`GluingS1Stuck.v`), and so the premises at the
-    circle in `s1ind_comt`'s environment and its filler glued and tied
-    at every point (`GluingS1indFill.v`); the motive is glued and valid
-    along `s1ind_comt`'s line (`GluingS1indLine.v`), and its composition's
-    premises hold in the model (`NbeS1indComPrem.v`), so that, given the
-    `s1ind`s of its tube and base glued and tied, the composition is glued
-    by `gkan_all` (`GluingS1indCom.v`). Split:
-    - (n4d7b3d) the induction on `gs1` and the rule `T_s1ind`. Its motive
-      reads the rule at the context extended by the scrutinee
-      (`GluingS1indIh.v`'s `s1ind_ih`, with its case at a normal form).
-      The induction on `gs1` satisfies it (`GluingS1indInd.v`). Left:
-      - (n4d7b3d4) the rule `T_s1ind` in the gluing family, from the
-        induction at the scrutinee's glued computation.
+  Left, which may split further:
   - (n4f) the fundamental lemma and soundness, after C3's
     `GluingFundamental.v` and C4-SNe's `CompFundamental.v` and
     `Soundness.v`, and normal trees, after C2's `NormalTrees.v`. Its
