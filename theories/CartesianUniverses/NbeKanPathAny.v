@@ -22,11 +22,6 @@ From Loquat.CartesianUniverses Require Import NbeKanPath NbeKanElNe
   NbeCanon NbeKanSelf NbeRegularRead.
 Import ListNotations.
 
-(** * Two path types *)
-
-Lemma seq_swap_point x y s D : seq (dcomp (dscons x (dcomp s (dscons y D))) dswap) (dscons (dsubst s y) (dscons x (dcomp s D))).
-Proof. intros [| [| n]]; reflexivity. Qed.
-
 (** * Parts against every right side *)
 
 (** What [ckan_at_path] asks of a line, against every right side. *)

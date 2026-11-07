@@ -53,17 +53,6 @@ Proof.
     [apply env_sub_inst | apply env_sup_inst].
 Qed.
 
-(** A term so substituted, and that environment. *)
-Lemma csb_eval_inst (xi : nat -> nat) u t E D : cereg E ->
-  csb (ceval (tm_subst (scons u (fun n => var (xi n))) t) E D)
-    (ceval t (ccons (ceval u E D) (fun k => E (xi k))) D).
-Proof.
-  intros G; apply csb_eval; [exact G | apply cereg_inst, G | |]; intros m;
-    exists (scons u (fun n => var (xi n))), dvar, m;
-    (split; [rewrite tm_dsubst_id; reflexivity | split; [apply dcomp_id_r |]]);
-    [apply env_sub_inst | apply env_sup_inst].
-Qed.
-
 (** A type's equality with itself at the value's environment gives the
     substituted type's equality with it. *)
 Lemma cteq_inst l (xi : nat -> nat) u B E D : cereg E ->
