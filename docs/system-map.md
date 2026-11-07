@@ -769,3 +769,8 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
+- C4's `NbeUnatOfTeq.v` (`CartesianUniverses/`) declares `seq_dcomp_r` (`seq a b -> seq (dcomp s a) (dcomp s b)`), the
+  case at `seq_refl s` of `dcomp_seq` (`CartesianInterval/Stages.v`), which the collection already applies so in 82
+  places. A search of every built module finds no other lemma of its statement. Fixing it gains one notion stated once.
+  What builds on it: two uses in `NbeUnatOfTeq.v` and two in `GluingKanMotiveValid.v`. Fix: replace each
+  `seq_dcomp_r _ _ _ S` by `dcomp_seq _ _ _ _ (seq_refl _) S` and remove the lemma.
