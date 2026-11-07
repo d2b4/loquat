@@ -1413,6 +1413,12 @@ Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_pi.
 Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_sigma.
 Print Assumptions Loquat.CartesianUniverses.CheckerParts.crel_path.
 
+From Loquat.CartesianUniverses Require CheckerConv.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerConv.crel_read.
+Print Assumptions Loquat.CartesianUniverses.CheckerConv.crel_ty_eq.
+Print Assumptions Loquat.CartesianUniverses.CheckerConv.clo_eq_dec.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction

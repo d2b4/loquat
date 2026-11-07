@@ -26,10 +26,9 @@ and C3's `FaceDecision.v`.
   - (e3d) The checker and its soundness, on closures of the
     completeness model (decisions.md, 2026-11-07, part (e3c)). Split
     into:
-    - (e3d2) Closures compared by reading them back at found fuels:
-      two related to valid types read alike exactly when the types are
-      equal; under hypotheses face by face, at the stages of the faces'
-      unifiers.
+    - (e3d2b) Closures compared under hypotheses, face by face, at
+      the stages of the faces' unifiers, as `CheckerConv.v` compares
+      them under none.
     - (e3d3) The checker on closures: the fragment of C3's checker with
       C4-SNe's cases of codes, decodings, universes and lifts, its
       terms that read a type's head under absurd or pointed
