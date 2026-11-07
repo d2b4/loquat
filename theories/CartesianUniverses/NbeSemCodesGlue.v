@@ -262,21 +262,20 @@ Qed.
 (** A code of a Glue type decodes to the Glue type of the decodings:
     on its cofibration, to its part's decoding, which the Glue type
     unfolds to, and off it, to the Glue type it reads. *)
-Corollary csem_el_glue phi Gamma l c t f b : csem_has_ty phi Gamma (cglue c t f b) (TU l) ->
-  csem_ty_eq phi Gamma (TEl (cglue c t f b)) (TGlue c (TEl t) f (TEl b)).
+Lemma cteq_el_glue l X c t f b rho rho' delta : cereg rho -> cereg rho' ->
+  cper (TU l) rho delta (ceval X rho delta) (ceval (cglue c t f b) rho' delta) ->
+  cteq l (TEl X) rho delta (TGlue c (TEl t) f (TEl b)) rho' delta.
 Proof.
-  intros ((HG & _) & H); split; [exact HG |]; exists l.
-  intros delta tau rho tau' rho' Hs G G' E; cbn [ty_subst].
-  pose proof (proj1 (cper_univ_iff _ _ _ _ _) (H _ _ _ _ _ Hs G G' E)) as U; cbn [tm_subst] in U.
+  intros G G' Hu; pose proof (proj1 (cper_univ_iff _ _ _ _ _) Hu) as U.
   destruct (teq_decode_urel l _ _ _ _ _ _ G G' U) as (R & D).
-  pose proof (creg_cglue c (tm_subst tau' t) (tm_subst tau' f) (tm_subst tau' b) rho' delta G') as CX'.
+  pose proof (creg_cglue c t f b rho' delta G') as CX'.
   destruct (teq_sym_lvl _ _ _ _ _ _ _ _ D (cereg_mono _ G) (cereg_mono _ G')) as (Ds & _).
   exists R; destruct (decide [] (csubst (dcomp dvar delta) c)) eqn:Ed.
   - assert (Ed0 : decide [] (csubst delta c) = true)
       by (rewrite <- Ed; f_equal; apply csubst_seq, seq_sym, dcomp_id_l).
-    pose proof (creg_eval (tm_subst tau' t) _ delta G') as CT'.
-    assert (F : ccof (ceval (tm_subst tau' t) rho' delta)
-                  (ceval (cglue c (tm_subst tau' t) (tm_subst tau' f) (tm_subst tau' b)) rho' delta)).
+    pose proof (creg_eval t _ delta G') as CT'.
+    assert (F : ccof (ceval t rho' delta)
+                  (ceval (cglue c t f b) rho' delta)).
     { refine (ccof_trans _ _ _ (ccof_comp_eq _ _ (comp_eq_sym _ _ (comp_eq_shift_dvar _ CT'))) _).
       refine (ccof_trans _ _ _ (ccof_sym _ _ (ccof_cglue_on c _ _ _ rho' delta G' dvar Ed)) _).
       exact (ccof_comp_eq _ _ (comp_eq_shift_dvar _ CX')). }
@@ -291,6 +290,15 @@ Proof.
                   (cenv_cof_refl _) (cenv_cof_cglue_off c _ _ _ rho' delta G' dvar Ed)) as D3.
     exact (proj1 (teq_ext_lvl _ _ _ _ _ _ _ _ D3 G (cereg_shift dvar _ G')) _ _ _ _ G G'
              (ceenv_refl _) (seq_refl _) (ceenv_shift_dvar _ G') (dcomp_id_l delta)).
+Qed.
+
+
+Corollary csem_el_glue phi Gamma l c t f b : csem_has_ty phi Gamma (cglue c t f b) (TU l) ->
+  csem_ty_eq phi Gamma (TEl (cglue c t f b)) (TGlue c (TEl t) f (TEl b)).
+Proof.
+  intros ((HG & _) & H); split; [exact HG |]; exists l.
+  intros delta tau rho tau' rho' Hs G G' E; cbn [ty_subst].
+  exact (cteq_el_glue _ _ _ _ _ _ _ _ _ G G' (H _ _ _ _ _ Hs G G' E)).
 Qed.
 
 (** The lift of a code of a Glue type is the code of the lifted part

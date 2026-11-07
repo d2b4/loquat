@@ -138,17 +138,25 @@ Definition gcode_nf l t rho delta Gamma u : Prop :=
   exists n, urb l (ceval t rho delta) n /\ nf_of Gamma (TU l) u n.
 
 (** A term glued at a universe reads back there, as a normal form of it. *)
+Lemma gl_gcode_nf k l t rho delta E D Gamma T u : cereg E -> cereg rho ->
+  gl k (TU l) E D Gamma T u (ceval t rho delta) -> cper (TU l) rho delta (ceval t rho delta) (ceval t rho delta) ->
+  gcode_nf l t rho delta Gamma u.
+Proof.
+  intros GE Gr Gl Pc.
+  pose proof (proj1 (cper_univ_iff _ _ _ _ _) Pc) as ((C & _ & _) & U & _).
+  destruct (urb_rel_id _ _ _ C C U) as (n & (m & Hm) & _).
+  destruct (gl_univ _ _ _ _ _ _ _ _ GE (creg_eval _ _ _ Gr) Gl) as (_ & _ & Hr & _ & _).
+  exists n; split; [exists m; exact Hm |].
+  apply (Hr m); rewrite (readback_univ_any m l (cat E m) D (fun _ => vbot) dvar); exact Hm.
+Qed.
+
 Lemma gsem_univ_read phi Gamma t l Delta tau rho delta : has_ty phi Gamma t (TU l) -> gsem_tm phi Gamma t (TU l) ->
   genv phi Gamma Delta tau rho delta ->
   gcode_nf l t rho delta Delta (tm_subst tau (tm_dsubst delta t)).
 Proof.
   intros Ht H Hg; pose proof Hg as (_ & _ & _ & Gr & _).
   destruct (H _ _ _ _ Hg) as (k & T & Gl).
-  pose proof (proj1 (cper_univ_iff _ _ _ _ _) (genv_tm_cper _ _ _ _ _ _ _ _ Ht Hg)) as ((C & _ & _) & U & _).
-  destruct (urb_rel_id _ _ _ C C U) as (n & (m & Hm) & _).
-  destruct (gl_univ _ _ _ _ _ _ _ _ Gr (creg_eval _ _ _ Gr) Gl) as (_ & _ & Hr & _ & _).
-  exists n; split; [exists m; exact Hm |].
-  apply (Hr m); rewrite (readback_univ_any m l (cat rho m) delta (fun _ => vbot) dvar); exact Hm.
+  exact (gl_gcode_nf _ _ _ _ _ _ _ _ _ _ Gr Gr Gl (genv_tm_cper _ _ _ _ _ _ _ _ Ht Hg)).
 Qed.
 
 (** * The closed codes *)

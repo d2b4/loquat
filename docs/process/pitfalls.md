@@ -52,6 +52,7 @@ also goes into its standards.
 - `pose proof (cereg_code _ _ (creg_eval t _ delta Gr))`, "Cannot infer this placeholder of type stage", or `pose proof` of `glu_laws`'s `gtm_same` with holes: what fixes the hole is only in the conclusion, so state it, `assert (Ge : cereg (ccode_env (ceval t rho delta) dvar)) by exact (cereg_code _ _ (creg_eval _ _ _ Gr))`, or `assert (S := ...)` and apply `S _ _ _ _`. (2026-11-05)
 - `exact (E_lift_path _ _ _ _ _ _ Ha ...)` with `Ha : has_ty [] (dshift_ctx Gamma) a _`, "expected to have type has_ty (cshift_ctx ?phi) ...": `cshift_ctx` does not invert, so `[]` does not solve `?phi`. Give `phi` explicitly: `E_lift_path [] ...`. And `eq_refl` at `former_head ?X = Some ?n` fails until `X` is given. (2026-11-06)
 - `refine (L ... (proj2 (cteq_ty_ren_r ...) H) ...)`, with the iff's term in an argument, "has type ... while it is expected to have type `cteq l Bc E D Bc (fun k => ccons x E (?xi k)) ?delta'`": the renamed side is read against the argument's type before the renaming is known, and the type is unfolded. Assert the `cteq` with `ty_ren S Bc` written out, then `apply (proj2 (cteq_ty_ren_r ...)); exact H`. (2026-11-06)
+- `gcode_glue_given`, or any lemma over `cglue (csubst delta c) ...`, given `Ti : has_ty [] Delta (com_u r1 r2 a1 t b) (TU j)`, "Unable to unify": `com_u` unfolds by conversion, but unification cannot guess `c` from `cor a1 (ceq r1 r2)` under `csubst`. Give `c` and the parts explicitly. (2026-11-06)
 
 ## Rocq: `rewrite`, `destruct`, `simpl` and selectors
 
@@ -166,6 +167,7 @@ also goes into its standards.
 - `rocq_start` with a proof in its preamble: a failing proof there still returns `success: true`, and the lemma is accepted unproved, which only `Print Assumptions` shows (a probe of `False` by `exact I`). Keep proofs out of a preamble, or run them with `rocq_check`, which reports the failure. (2026-11-06)
 - `rocq_query`, reason `crashed`, with several commands in one `command`: it fails whole at the first name not in scope, or at `Print Instances.sat` (`Print Instances` is a command). Add the imports to its preamble, and `Check` under the qualifier `Instances`. (2026-11-05)
 - A script filtering a review's import check by load closures, reporting every import as sparing a module: it dropped the module from the whole graph, which always spares that module. Remove only the edge from the file to the import: a module is spared when no other import of the file reaches it. Over C4 this took 1220 removals that compile to 14 that spare a load. (2026-11-06)
+- `make verify` with a trailing `&` inside a Bash tool call marked as background: the task reports done at once while the build goes on, so its notification says nothing. Leave the `&` out, or wait on the log's last line. (2026-11-06)
 
 ## C1c's evaluation model
 

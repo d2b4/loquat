@@ -37,17 +37,11 @@ fragment, which has no Kan composition and no Glue types.
     line's size (decision of 2026-11-06 in
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
-    - (n4e6) universes, at `com_u`, which C3 has no case for. A line `TU j` has no subderivation in `glu`, so the
-      case reads a decoding's composition from the predicate at the level below, which the induction of (n4e7) holds
-      by an outer induction on the level, untested. Split, each part may split further:
-      - (n4e6d4) the case `gkan_univ` by `GluingKanBound.v`'s `gkan_of_off`, off the cofibration `com`'s value read as
-        `com_u`'s, whose instance `E_com_u` equates to `com` at `TU j`, its parts by `GluingComUGiven.v`'s
-        `gglue_given_com_u`, whose premises ask the line's instance to be `TU j` itself, so convert it by `gcom_prem_conv`;
     - (n4e8) `gkan_tie` (`GluingKanStage.v`), by the decision of 2026-11-06 on an argument's
       tie: from the closure's Kan predicate against any right side (`ckan_at_el_any`,
       `ckan_at_con_any` and the case at each former, generalising `NbeKanPiAny.v` beyond
       parts that are decodings), at the instance's line, which `gcom_prem`'s `gp_rel` relates to the
-      closure;
+      closure, as `GluingKanUniv.v`'s `gkan_tie_univ` does at a universe;
     - (n4e7) the induction, and with it the rule `T_com`, by `GluingComRule.v`'s `gsem_com_of_kan`.
       `GluingKan.v`'s `gcom_prem` asks the model's relations of a composition's parts and of the
       composition; at a part of a line they should come from the line's `ckv` (`NbeKanLineAll.v`),
@@ -56,6 +50,8 @@ fragment, which has no Kan composition and no Glue types.
       lifted line, at every later stage of the environment, so the induction has to
       read a part at those stages.
       `gkan_el_code`'s `unat` of the code line from the universe's `urel`, untested.
+      `GluingKanUniv.v`'s `gkan_univ` asks the predicate at the level below at every closure, which the
+      induction holds by an outer induction on the level, untested.
       At a Glue line, `gkan_glue_on` where `∀z.α` holds, and `gkan_glue_off` elsewhere, whose
       `gglue_parts_kan` the induction supplies at the parts and the model's Kan predicates;
   - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's

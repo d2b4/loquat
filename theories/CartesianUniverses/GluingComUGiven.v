@@ -12,7 +12,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
-From Loquat.CartesianUniverses Require Import GluingComUParts GluingKanStage GluingGlueAt NbeKanUGlueOff NbeKanIcomX.
+From Loquat.CartesianUniverses Require Import GluingComUParts GluingKanStage GluingGlueAt GluingUniv NbeKanUGlueOff NbeKanIcomX.
 Import ListNotations.
 
 (** * The parts as a record *)
@@ -89,6 +89,18 @@ Proof.
   - exact (cper_com_u_equiv _ _ _ _ _ _ _ _ _ _ _ _ (GS s) (Pm s) Hs).
   - rewrite ty_dsubst_com_u_equiv.
     exact (gty_rel_com_u_equiv _ _ _ _ _ _ _ _ _ _ _ _ (GS s) (Pm s) Hs).
+Qed.
+
+(** The base's decoding is glued at the closure. *)
+Theorem gty_com_u_base : gty j (TEl B) rho delta Delta (TEl b).
+Proof. intros s; exact (gty_one_com_u_base _ _ _ _ _ _ _ _ _ _ _ _ (GS s) (Pm s)). Qed.
+
+(** The part reads back where the cofibration holds. *)
+Theorem gcode_nf_com_u_given s : decide [] (csubst (dcomp s delta) (cor a (ceq r r'))) = true ->
+  gcode_nf j Pc (cenv_shift s rho) (dcomp s delta) (dctx s Delta) (tm_dsubst s Pi).
+Proof.
+  intros Hd; rewrite tm_dsubst_com_u_part.
+  exact (gcode_nf_com_u_part _ _ _ _ _ _ _ _ _ _ _ _ (GS s) (Pm s) (proj1 (decide_csubst _ _) Hd)).
 Qed.
 
 End Given.

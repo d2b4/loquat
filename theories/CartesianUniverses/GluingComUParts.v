@@ -16,7 +16,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import InstanceLaws.
-From Loquat.CartesianUniverses Require Import ComUTyping NfOfUnique GluingCoeEquiv GluingEquivCodes GluingIsEquivPoint GluingTieUnglue NbeKanUEquiv NbeSemComplete NbeSplit GluingKanAt.
+From Loquat.CartesianUniverses Require Import ComUTyping GluingUniv NfOfUnique GluingCoeEquiv GluingEquivCodes GluingIsEquivPoint GluingTieUnglue NbeKanUEquiv NbeSemComplete NbeSplit GluingKanAt.
 Import ListNotations.
 
 
@@ -130,6 +130,16 @@ Qed.
 (** So is the type of equivalences to the base, related to its closure. *)
 Theorem gty_one_com_u_equiv : gty_one j (equiv (TEl Pc) (TEl B)) E D Delta (equiv (TEl Pi) (TEl b)).
 Proof. exact (gty_one_equiv l j Pc B E D Delta Pi b G HD Yp Yb Gp Gb). Qed.
+
+(** The base's decoding is glued, and the base and the part read back as normal forms. *)
+Theorem gty_one_com_u_base : gty_one j (TEl B) E D Delta (TEl b).
+Proof. exact (gty_one_el _ _ _ _ _ _ _ G HD (gl_one_of_gl _ _ _ _ _ _ _ _ G (creg_eval _ _ _ G) (Gb E G)) Yb (PB _ _)). Qed.
+
+Theorem gcode_nf_com_u_base : gcode_nf j B E D Delta b.
+Proof. exact (gl_gcode_nf _ _ _ _ _ _ _ _ _ _ G G (Gb E G) (PB _ _)). Qed.
+
+Theorem gcode_nf_com_u_part : gcode_nf j Pc E D Delta Pi.
+Proof. exact (gl_gcode_nf _ _ _ _ _ _ _ _ _ _ G G (Gp E G) (gtie_self_univ _ _ _ _ _ _ HD (creg_eval _ _ _ G) Yp)). Qed.
 
 Theorem gty_rel_com_u_equiv : gty_rel Delta (equiv (TEl Pi) (TEl b)) (equiv (TEl Pc) (TEl B)) E D.
 Proof. exact (gty_rel_equiv _ _ _ _ _ _ _ _ G Yp Yb). Qed.
