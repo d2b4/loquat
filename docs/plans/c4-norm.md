@@ -37,20 +37,6 @@ fragment, which has no Kan composition and no Glue types.
     line's size (decision of 2026-11-06 in
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
-    - (n4e5) Glue lines, after C3's `GluingComAtGlue.v` and what it reads. A line's instance
-      is glued to its closure, so off the cofibration its parts are the clause's at the
-      generic stage, read through `gglue_parts_dsubst` at every other stage; `gglue_tm`
-      asks only the `unglue`, in `B`, and at a stage where the cofibration holds, `T`.
-      The composition is moved along the model to `com_glue`, as `NbeKanGlue.v`'s
-      `gk_left_l`, so C3's split by stage in `GluingComAtGlue.v` is not needed, untested.
-      Where `∀z.α` holds, `GluingKanGlueOn.v`'s `gkan_glue_on`; off it, the line's parts are
-      `GluingKanGlueLine.v`'s and the premises of the composition of the `unglue`s
-      `GluingKanGlueUnglue.v`'s. Split, off it, each part may split further:
-      - (n4e5f2) the case off `∀z.α`, after C3's `GluingComAtGlue.v`: `gl_com_glue_at`, at the line at the code's
-        cofibration, so the case first moves `gglue_line_parts`'s `a'` there by `TE_glue` and `gglue_parts`; then
-        `com` at the line to `com_glue` by `E_com_glue` and the value along the model, as `NbeKanGlue.v`'s `gk_left_l`.
-        It supplies the Kan predicates `gl_com_glue_at` holds as hypotheses: at the Glue line, at the filler's line of
-        `T` where `∀z.α` holds, and at the constant lines of the fiber and of the base;
     - (n4e6) universes, at `com_u`, which C3 has no case for;
     - (n4e8) `gkan_tie` (`GluingKanStage.v`), by the decision of 2026-11-06 on an argument's
       tie: from the closure's Kan predicate against any right side (`ckan_at_el_any`,
@@ -66,7 +52,9 @@ fragment, which has no Kan composition and no Glue types.
       lifted line, at every later stage of the environment, so the induction has to
       read a part at those stages.
       `gp_rel` comes from the rule's `genv_line` and `genv_ty_rel`,
-      `gkan_el_code`'s `unat` of the code line from the universe's `urel`, untested;
+      `gkan_el_code`'s `unat` of the code line from the universe's `urel`, untested.
+      At a Glue line, `gkan_glue_on` where `∀z.α` holds, and `gkan_glue_off` elsewhere, whose
+      `gglue_parts_kan` the induction supplies at the parts and the model's Kan predicates;
   - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
     `GluingS1ind*.v`, which reads composition at every line;
   - (n4f) the fundamental lemma and soundness, after C3's

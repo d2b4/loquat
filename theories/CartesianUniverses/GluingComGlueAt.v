@@ -233,6 +233,14 @@ Proof.
     T' f' B' PB EB PT ET PF EF DB DT DF QL Pa KB GK TK KF HP TF KW KG KX).
 Qed.
 
+(** The premises of the model's [icom_glue] at the widened tube. *)
+Theorem ic_kan_com_glue :
+  ic_kan l c0 T0 f0 B0 c0 T0 f0 B0 rho rho delta r r r' r' (cor a (call c0)) (cor a (call c0)) Wc Wc B B.
+Proof.
+  exact (ic_kan_at l c0 T0 f0 B0 rho delta Delta A' r r' (cor a (call c0)) Wi b Wc B G Hoff gcom_prem_widen
+    T' f' B' PB EB PT ET PF EF DB DT DF QL Pa KB GK TK KF KW).
+Qed.
+
 End ComGlue.
 
 (** * Examples *)

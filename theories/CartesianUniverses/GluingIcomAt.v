@@ -288,6 +288,10 @@ Let Pv : cper (TGlue c0 T0 f0 B0) rho Z (ceval (icom_glue c0 T0 f0 B0 r r' a T B
   (ceval (icom_glue c0 T0 f0 B0 r r' a T B) rho delta) :=
   proj1 (cper_ty1 _ _ _ _ _ _ G) (cper_icom l c0 c0 a a T0 T0 B0 B0 f0 f0 T T B B r r r' r' rho rho delta G G Hh KB KW0 KW KA HA HK).
 
+(** The premises of the model's [icom_glue], as NbeKanGlue.v reads them. *)
+Theorem ic_kan_at : ic_kan l c0 T0 f0 B0 c0 T0 f0 B0 rho rho delta r r r' r' a a T T B B.
+Proof. exact (conj KB (conj KW0 (conj KW (conj KA (conj HA HK))))). Qed.
+
 (** [icom_glue] is glued and tied to its value at the target. *)
 Theorem gl_icom_at :
   gl_one l (TGlue c0 T0 f0 B0) rho Z Delta (ty_dsubst1 r2 A') (icom_glue a' T' f' B' r1 r2 (csubst delta a) t b)
