@@ -1387,6 +1387,22 @@ Print Assumptions Loquat.CartesianUniverses.HeadInversion.nbety_pi_head.
 Print Assumptions Loquat.CartesianUniverses.HeadInversion.nbety_sigma_head.
 Print Assumptions Loquat.CartesianUniverses.HeadInversion.nbety_path_head.
 
+From Loquat.CartesianUniverses Require CheckerCtx.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerCtx.senv_per.
+Print Assumptions Loquat.CartesianUniverses.CheckerCtx.crel_wf.
+Print Assumptions Loquat.CartesianUniverses.CheckerCtx.crel_has.
+Print Assumptions Loquat.CartesianUniverses.CheckerCtx.crel_ty_wf.
+Print Assumptions Loquat.CartesianUniverses.CheckerCtx.crel_ctx_clo.
+
+From Loquat.CartesianUniverses Require CheckerHead.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerHead.cwhd_teq.
+Print Assumptions Loquat.CartesianUniverses.CheckerHead.cwhd_lhead.
+Print Assumptions Loquat.CartesianUniverses.CheckerHead.cwhd_pi.
+Print Assumptions Loquat.CartesianUniverses.CheckerHead.cwhd_sigma.
+Print Assumptions Loquat.CartesianUniverses.CheckerHead.cwhd_path.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction
