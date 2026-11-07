@@ -14,7 +14,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import InstanceLaws Semantics.
-From Loquat.CartesianUniverses Require Import GluingCoeFunTy GluingEnvStage GluingFiberRel GluingKanStage GluingPathParts NbeKanLeftSubst NbeNeApp NbeSemComplete NbeSimClo Presupposition.
+From Loquat.CartesianUniverses Require Import GluingEnvStage GluingFiberRel GluingKanStage GluingPathConst GluingPathParts NbeKanLeftSubst NbeNeApp NbeSemComplete NbeSimClo Presupposition.
 Import ListNotations.
 
 (** * The instance's line at a later stage *)

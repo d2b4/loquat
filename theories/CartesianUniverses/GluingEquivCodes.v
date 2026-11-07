@@ -14,7 +14,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List PeanoNat.
-From Loquat.CartesianUniverses Require Import GluingKan GluingCodeLine GluingCoeFunTy GluingEnvExtend GluingEnvModel GluingEquivTy GluingIdEquiv GluingTeq GluingTieUnglue GluingUniv NbeKanCoeEquivPair NbeSemComplete NbeSemIdEquiv Presupposition.
+From Loquat.CartesianUniverses Require Import GluingKan GluingCodeLine GluingCoeFunTy GluingEnvExtend GluingEnvModel GluingEquivTy GluingIdEquiv GluingPathConst GluingTeq GluingTieUnglue GluingUniv NbeKanCoeEquivPair NbeSemComplete NbeSemIdEquiv Presupposition.
 Import ListNotations.
 
 (** A universe's level is a bound on a type related to itself at it. *)

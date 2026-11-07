@@ -768,12 +768,3 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `CartesianUniverses/GluingCoeFunTy.v`'s `gtie_stage` and `gtie_of_stage`, and `GluingCodeLine.v`'s `tm_inst_later` and
-  `comp_eq_tube_later` (section 7), are general laws of ties and instances in files on one type former's function and on a
-  code's line. `GluingKanTie.v` imports `GluingCoeFunTy`, which exports `GluingCodeLine`, for these four alone, which
-  loads 15 modules by no other route, the glued rules at Π, paths and the circle and the Kan cases at Σ among them. Moving
-  them spares the tie those modules, and (n4e8)'s cases build on the tie. Fix: move the four to `GluingPathConst.v` beside `comp_eq_later`, adding the
-  imports `NbeSemComplete`, `NbeSimClo`, `NbeKanLeftSubst` and `NbeNeApp` there at most, all four already in its closure;
-  import it directly in `GluingCoeIsEquiv.v`, `GluingEquivCodes.v` and `GluingKanTie.v`, which only load it now; take
-  `GluingCoeFunTy` out of `GluingKanTie.v`'s imports. The four compile in a copy of `GluingPathConst.v` and the tie compiles
-  on that copy; the other readers were not recompiled.

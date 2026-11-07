@@ -12,37 +12,8 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingCodeLine.
-From Loquat.CartesianUniverses Require Import GluingPathConst NbeKanCoeFun GluingTeq NbeSemComplete Presupposition NbeSimClo NbeKanLeftSubst.
+From Loquat.CartesianUniverses Require Import GluingPathConst NbeKanCoeFun GluingTeq NbeSemComplete Presupposition.
 Import ListNotations.
-
-(** A tie read in the environment of a later context, against the closure moved to that stage. *)
-Lemma gtie_stage Gamma A c (Z : tm) E D tau xi Theta : cereg E -> ren_ok xi (dctx tau Gamma) Theta -> wf_ctx [] Theta ->
-  gtie Gamma A c (ceval Z E D) ->
-  cper (ty_ren xi (ty_dsubst tau A)) (cenv_id Theta) dvar (ceval (tm_ren xi (tm_dsubst tau c)) (cenv_id Theta) dvar)
-    (ceval (tm_dsubst (dcomp tau D) Z) (cenv_ren xi (cenv_shift tau E)) dvar).
-Proof.
-  intros G Hxi HT Hc.
-  pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
-  pose proof (cereg_ren xi _ (cereg_shift tau _ G)) as Gx.
-  pose proof (cper_r_eq _ _ _ _ _ _ GT (creg_eval Z _ _ Gx) (comp_eq_later Z xi tau E D G) (Hc tau xi Theta Hxi HT)) as P.
-  refine (cper_r_sim _ _ _ _ _ _ GT (creg_eval _ _ _ Gx) (fun m => eval_dsubst_sim m Z _ _ _) _).
-  exact (cper_r_eq _ _ _ _ _ _ GT (creg_eval _ _ _ Gx) (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (dcomp_id_l _))) P).
-Qed.
-
-(** Conversely, a tie from its reading in the environment of each later context. *)
-Lemma gtie_of_stage Gamma A c (Z : tm) E D : cereg E ->
-  (forall tau xi Theta, ren_ok xi (dctx tau Gamma) Theta -> wf_ctx [] Theta ->
-    cper (ty_ren xi (ty_dsubst tau A)) (cenv_id Theta) dvar (ceval (tm_ren xi (tm_dsubst tau c)) (cenv_id Theta) dvar)
-      (ceval (tm_dsubst (dcomp tau D) Z) (cenv_ren xi (cenv_shift tau E)) dvar)) ->
-  gtie Gamma A c (ceval Z E D).
-Proof.
-  intros G K tau xi Theta Hxi HT.
-  pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
-  pose proof (cereg_ren xi _ (cereg_shift tau _ G)) as Gx.
-  refine (cper_r_eq _ _ _ _ _ _ GT (creg_ren _ _ (creg_shift _ _ (creg_eval _ _ _ G))) (comp_eq_sym _ _ (comp_eq_later _ _ _ _ _ G)) _).
-  pose proof (cper_csim_r _ _ _ _ _ _ _ GT (creg_eval _ _ _ GT) (creg_eval _ _ _ Gx) (csim_refl _) (csim_dsubst_at (dcomp tau D) Z (cenv_ren xi (cenv_shift tau E)) dvar) (K tau xi Theta Hxi HT)) as P1.
-  exact (cper_r_eq _ _ _ _ _ _ GT (creg_eval _ _ _ Gx) (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (dcomp_id_l _)) P1).
-Qed.
 
 (** A type equal to a closure moved to the identity stage is equal to the closure at its own. *)
 Lemma cteq_stage j T Theta A Ex Dx : cereg Ex ->

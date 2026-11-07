@@ -15,7 +15,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingKanFill.
-From Loquat.CartesianUniverses Require Import GluingUniv GluingPathConst GluingEquivTy GluingKanSigma NbeSemComplete NbeRbEl NbeRenLaws NbeNeApp NbeSimClo.
+From Loquat.CartesianUniverses Require Import GluingUniv GluingPathConst GluingEquivTy GluingKanSigma NbeSemComplete NbeRbEl NbeSimClo.
 Import ListNotations.
 
 (** * A decoding at a closure *)
@@ -116,22 +116,6 @@ Qed.
 End Line.
 
 (** * The line at a later stage and renaming *)
-
-Lemma tm_inst_later (x : dim) s s0 xi u :
-  tm_dsubst (dscons x s) (tm_ren xi (tm_dsubst (dup s0) u)) = tm_ren xi (tm_dsubst (dscons x (dcomp s s0)) u).
-Proof.
-  rewrite tm_dsubst_ren, tm_dsubst_comp; f_equal; apply tm_dsubst_ext.
-  intros [| n]; [reflexivity |]; unfold dcomp, dup; cbn [dscons].
-  rewrite dsubst_comp; apply dsubst_ext; intros i; reflexivity.
-Qed.
-
-Lemma comp_eq_tube_later U E D xi s s0 x : cereg E ->
-  comp_eq (cren xi (ctube U E D (dcomp s s0) x)) (ctube U (cenv_ren xi (cenv_shift s0 E)) (dcomp s0 D) s x).
-Proof.
-  intros G; unfold ctube; refine (comp_eq_trans _ _ _ (comp_eq_ren_eval _ _ _ _) _).
-  apply comp_eq_eval; [exact (ceenv_ren_shift xi s s0 E G) |].
-  intros [| i]; [reflexivity | exact (dcomp_assoc _ _ _ i)].
-Qed.
 
 Theorem gcode_line_later l j U E D Delta u xi s0 Theta : cereg E -> gcode_line l j U E D Delta u ->
   ren_ok xi (dctx s0 Delta) Theta -> wf_ctx [] Theta ->

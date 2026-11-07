@@ -1,7 +1,8 @@
 (** Tools for reading a fiber in C4's gluing family (Gluing.v): the application of a glued function
     at its own stage ([gl_app_id]) and into a constant family ([gl_app_const]), the path type at a constant line ([gpath_const]), and
     what a glued type, term and function become at a later stage ([gl_eval_stage],
-    [gtie_eval_stage], [gl_later], [gty_later], [ty_fun_later]). Part (n4e5c1) of C4's Norm (docs/plans/c4-norm.md).
+    [gtie_eval_stage], [gl_later], [gty_later], [ty_fun_later]), and a tie read in the environment of a later context and back
+    ([gtie_stage], [gtie_of_stage]). Part (n4e5c1) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingContrAt.v (CartesianCircle). Departure: the path type
     is read through its relation to the closure, by GluingFormTy.v.
@@ -12,7 +13,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingFormTy.
-From Loquat.CartesianUniverses Require Import GluingKanPiApp GluingPathParts GluingTeq NbeGlueCodes NbeRenLaws.
+From Loquat.CartesianUniverses Require Import GluingKanPiApp GluingPathParts GluingTeq NbeGlueCodes NbeKanLeftSubst NbeNeApp NbeRenLaws NbeSemComplete NbeSimClo.
 Import ListNotations.
 
 (** * An application at its own stage, and at a function into a constant family *)
@@ -118,6 +119,52 @@ End Const.
 Lemma comp_eq_later t xi sigma E0 D0 : cereg E0 ->
   comp_eq (cren xi (comp_shift sigma (ceval t E0 D0))) (ceval t (cenv_ren xi (cenv_shift sigma E0)) (dcomp sigma D0)).
 Proof. intros Gr; exact (comp_eq_trans _ _ _ (comp_eq_ren xi _ _ (comp_eq_shift_eval _ _ _ _ Gr)) (comp_eq_ren_eval _ _ _ _)). Qed.
+
+(** A tie read in the environment of a later context, against the closure moved to that stage. *)
+Lemma gtie_stage Gamma A c (Z : tm) E D tau xi Theta : cereg E -> ren_ok xi (dctx tau Gamma) Theta -> wf_ctx [] Theta ->
+  gtie Gamma A c (ceval Z E D) ->
+  cper (ty_ren xi (ty_dsubst tau A)) (cenv_id Theta) dvar (ceval (tm_ren xi (tm_dsubst tau c)) (cenv_id Theta) dvar)
+    (ceval (tm_dsubst (dcomp tau D) Z) (cenv_ren xi (cenv_shift tau E)) dvar).
+Proof.
+  intros G Hxi HT Hc.
+  pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
+  pose proof (cereg_ren xi _ (cereg_shift tau _ G)) as Gx.
+  pose proof (cper_r_eq _ _ _ _ _ _ GT (creg_eval Z _ _ Gx) (comp_eq_later Z xi tau E D G) (Hc tau xi Theta Hxi HT)) as P.
+  refine (cper_r_sim _ _ _ _ _ _ GT (creg_eval _ _ _ Gx) (fun m => eval_dsubst_sim m Z _ _ _) _).
+  exact (cper_r_eq _ _ _ _ _ _ GT (creg_eval _ _ _ Gx) (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (seq_sym _ _ (dcomp_id_l _))) P).
+Qed.
+
+(** Conversely, a tie from its reading in the environment of each later context. *)
+Lemma gtie_of_stage Gamma A c (Z : tm) E D : cereg E ->
+  (forall tau xi Theta, ren_ok xi (dctx tau Gamma) Theta -> wf_ctx [] Theta ->
+    cper (ty_ren xi (ty_dsubst tau A)) (cenv_id Theta) dvar (ceval (tm_ren xi (tm_dsubst tau c)) (cenv_id Theta) dvar)
+      (ceval (tm_dsubst (dcomp tau D) Z) (cenv_ren xi (cenv_shift tau E)) dvar)) ->
+  gtie Gamma A c (ceval Z E D).
+Proof.
+  intros G K tau xi Theta Hxi HT.
+  pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
+  pose proof (cereg_ren xi _ (cereg_shift tau _ G)) as Gx.
+  refine (cper_r_eq _ _ _ _ _ _ GT (creg_ren _ _ (creg_shift _ _ (creg_eval _ _ _ G))) (comp_eq_sym _ _ (comp_eq_later _ _ _ _ _ G)) _).
+  pose proof (cper_csim_r _ _ _ _ _ _ _ GT (creg_eval _ _ _ GT) (creg_eval _ _ _ Gx) (csim_refl _) (csim_dsubst_at (dcomp tau D) Z (cenv_ren xi (cenv_shift tau E)) dvar) (K tau xi Theta Hxi HT)) as P1.
+  exact (cper_r_eq _ _ _ _ _ _ GT (creg_eval _ _ _ Gx) (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (dcomp_id_l _)) P1).
+Qed.
+
+(** An instance's term and its tube at a later stage and renaming. *)
+Lemma tm_inst_later (x : dim) s s0 xi u :
+  tm_dsubst (dscons x s) (tm_ren xi (tm_dsubst (dup s0) u)) = tm_ren xi (tm_dsubst (dscons x (dcomp s s0)) u).
+Proof.
+  rewrite tm_dsubst_ren, tm_dsubst_comp; f_equal; apply tm_dsubst_ext.
+  intros [| n]; [reflexivity |]; unfold dcomp, dup; cbn [dscons].
+  rewrite dsubst_comp; apply dsubst_ext; intros i; reflexivity.
+Qed.
+
+Lemma comp_eq_tube_later U E D xi s s0 x : cereg E ->
+  comp_eq (cren xi (ctube U E D (dcomp s s0) x)) (ctube U (cenv_ren xi (cenv_shift s0 E)) (dcomp s0 D) s x).
+Proof.
+  intros G; unfold ctube; refine (comp_eq_trans _ _ _ (comp_eq_ren_eval _ _ _ _) _).
+  apply comp_eq_eval; [exact (ceenv_ren_shift xi s s0 E G) |].
+  intros [| i]; [reflexivity | exact (dcomp_assoc _ _ _ i)].
+Qed.
 
 Lemma gl_eval_stage l A E0 D0 Gamma T u t s : cereg E0 ->
   gl l A E0 D0 Gamma T u (ceval t E0 D0) ->

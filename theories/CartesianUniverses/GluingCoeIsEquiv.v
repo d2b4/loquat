@@ -14,7 +14,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingIsEquivLine.
-From Loquat.CartesianUniverses Require Import GluingEquivCodes GluingIdEquiv NbeKanCoeIsEquiv NbeSemIdEquiv GluingTieUnglue GluingKanStage NbeSemComplete Presupposition.
+From Loquat.CartesianUniverses Require Import GluingEquivCodes GluingIdEquiv GluingPathConst NbeKanCoeIsEquiv NbeSemIdEquiv GluingTieUnglue GluingKanStage NbeSemComplete Presupposition.
 Import ListNotations.
 
 (** A cofibration that holds at every stage, for the model's lemmas, which read a line where one holds. *)
