@@ -33,15 +33,9 @@ and C3's `FaceDecision.v`.
     hypotheses. Split into:
     - (e3d3c) Paths, compositions, systems and the circle, which
       compare terms by CheckerTmConv.v's `tm_eq_closed`. Split into:
-      - (e3d3c4) Paths. Split into:
-        - (e3d3c4b) Path abstractions checked under no hypotheses or
-          absurd ones: the closure's head read as a path closure
-          (CheckerPath.v's `read_path`), the body checked against its
-          line at the closures moved past a fresh dimension, and its
-          ends compared with the closure's ends by reading both back.
-        - (e3d3c4c) Path abstractions and applications under pointed
-          hypotheses, the head read at the unifier of the face they
-          entail.
+      - (e3d3c4c) Path abstractions and applications under pointed
+        hypotheses, the head read at the unifier of the face they
+        entail.
       - (e3d3c5) Compositions.
     - (e3d3d) Glue types, `glue` and `unglue`, codes, decodings,
       universes and lifts.

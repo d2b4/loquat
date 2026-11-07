@@ -4,27 +4,30 @@
     type's line at every stage and dimension, and whose ends are related
     to its ends, at every fuel at which it unfolds to one
     ([crel_path_at]); its line at the stage that sends its dimension to
-    [r] is related to the type's line at [r] ([crel_path_dim]). A
-    closure related to a type reads back, at some fuel, to the type's
-    normal type (CheckerConv.v): when that is a path type, every type
-    related to the closure is equal to a path type (HeadInversion.v),
-    and a search over fuels finds one at which the closure unfolds to a
-    path closure; otherwise no type related to the closure is equal to
-    one ([read_path]). Part (e3d3c4a) of C4's Dec
+    [r] is related to the type's line at [r] ([crel_path_dim]), and its
+    line moved past a fresh dimension to the type's line there
+    ([crel_path_line]). A closure related to a type reads back, at some
+    fuel, to the type's normal type (CheckerConv.v): when that is a path
+    type, every type related to the closure is equal to a path type
+    (HeadInversion.v), and a search over fuels finds one at which the
+    closure unfolds to a path closure; otherwise no type related to the
+    closure is equal to one ([read_path]). Part (e3d3c4a) of C4's Dec
     (docs/plans/c4-dec.md), with CheckerParts.v's former section on the
-    parts of a path type (part (e3d1c)).
+    parts of a path type (part (e3d1c)), and [crel_path_line] of part
+    (e3d3c4b).
 
     Source: Written here, for C4's model, from NbeSemPath.v's
-    [cteq_path_line] and [cteq_path_end], and after CheckerFormer.v's
-    [read_former], which reads a former's head so.
+    [cteq_path_line] and [cteq_path_end], CheckerPointed.v's
+    [crel_ty_at] for the line moved past a dimension, and after
+    CheckerFormer.v's [read_former], which reads a former's head so.
 
     System: CartesianUniverses. Layer: algorithms.
 
     License: MIT. *)
 
-From Stdlib Require Import List.
-From Loquat.CartesianUniverses Require Import NbeSemComplete NbeS1indSides NbePathEnds NbeSemPath Presupposition
-  HeadInversion CheckerCtx CheckerHead CheckerParts CheckerConv CheckerCtxCof CheckerCases.
+From Stdlib Require Import List PeanoNat.
+From Loquat.CartesianUniverses Require Import NbeSemComplete GluingEnvStage NbeUnatOfTeq NbePathEnds
+  NbeSemPath Presupposition HeadInversion CheckerCtx CheckerHead CheckerParts CheckerConv CheckerCtxCof CheckerCases.
 Import ListNotations.
 
 (** A closure related to a type equal to a path type, unfolded at a
@@ -79,6 +82,36 @@ Proof.
     (ceenv_shift_dvar _ GL) _ (ceenv_shift_dvar _ GR) _ Hl).
   - intros [| k]; cbn; [destruct r; reflexivity | reflexivity].
   - intros [| k]; cbn; [reflexivity | apply dsubst_id].
+Qed.
+
+(** A closure related to a type equal to a path type, unfolded at a fuel
+    to a path closure: its line, moved past a fresh dimension, is related
+    there to the type's line. *)
+Theorem crel_path_line Gamma T X x0 x1 A rho delta m A' b0 b1 rho' delta' : crel_ty Gamma T (A, rho, delta) ->
+  ty_eq [] Gamma (TPath X x0 x1) T -> cwhd m A rho delta = (TPath A' b0 b1, rho', delta') ->
+  crel_ty (dshift_ctx Gamma) X (A', cenv_shift dshift rho', dscons (dvar 0) (dcomp dshift delta')).
+Proof.
+  intros HC E Ew; destruct (crel_path_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ HC E Ew) as (Gr & l & H).
+  pose proof (proj1 (ty_eq_wf_ty _ _ _ _ E)) as WP; pose proof (wf_ty_wf_ctx _ _ _ WP) as HG.
+  pose proof (proj1 (wf_path_inv _ _ _ _ _ WP)) as WX.
+  split; [exact (cereg_shift _ _ Gr) |].
+  destruct (csem_of_wf _ _ WX) as (_ & lW & Hl); exists (max lW l); intros xi.
+  pose proof (cereg_cenv_ctx (dshift_ctx Gamma) xi) as G0.
+  pose proof (cereg_shift dshift _ (cereg_cenv_ctx Gamma xi)) as G1.
+  pose proof (cereg_shift dshift _ (cereg_ren xi _ Gr)) as G2.
+  pose proof (cenv_per_stage dshift _ HG xi) as P; rewrite dctx_dshift in P.
+  pose proof (Hl _ _ _ _ _ (Instances.sat_nil dvar) G0 G1 (csub_per_cenv _ _ _ _ G0 G1 (fun k => k) P)) as D1.
+  rewrite !ty_subst_id in D1.
+  assert (D3 : cteq l X (cenv_shift dshift (cenv_ctx Gamma xi)) dvar A' (cenv_shift dshift (cenv_ren xi rho'))
+    (dscons (dvar 0) (dcomp dshift delta'))).
+  { refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G1 G2 G1 G2 (fun k => comp_eq_refl _) _ (fun k => comp_eq_refl _)
+      (seq_refl _) (proj1 (H xi) dshift (dvar 0))).
+    intros [| k]; reflexivity. }
+  pose proof (cereg_ren xi _ (cereg_shift dshift _ Gr)) as G3.
+  refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G0 G2 G0 G3 (fun k => comp_eq_refl _) (seq_refl _)
+    (ceenv_shift_ren _ _ _) (seq_refl _) _).
+  exact (cteq_trans _ _ _ _ _ _ _ _ _ _ G0 G1 G2 (cteq_cumu _ _ _ _ _ _ _ _ (Nat.le_max_l _ _) D1)
+    (cteq_cumu _ _ _ _ _ _ _ _ (Nat.le_max_r _ _) D3)).
 Qed.
 
 Definition path_ty_of (T : ty) : option (ty * tm * tm) :=
