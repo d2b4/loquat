@@ -1322,6 +1322,11 @@ Print Assumptions Loquat.CartesianUniverses.GluingConv.gl_conv.
 Print Assumptions Loquat.CartesianUniverses.GluingS1Per.gs1_per.
 Print Assumptions Loquat.CartesianUniverses.GluingAgreeFamily.glu_agree.
 
+From Loquat.CartesianUniverses Require GluingKanAll.
+
+Print Assumptions Loquat.CartesianUniverses.GluingKanAll.gkan_all.
+Print Assumptions Loquat.CartesianUniverses.GluingKanAll.gsem_T_com.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction

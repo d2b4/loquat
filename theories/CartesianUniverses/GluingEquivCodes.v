@@ -81,7 +81,7 @@ Proof.
 Qed.
 
 (** And, given the Kan predicate at the level below, glued. *)
-Theorem gl_id_equiv : (forall A rho delta, cereg rho -> gkan j A rho delta) ->
+Theorem gl_id_equiv : (forall A rho delta, cereg rho -> gkanv j A rho delta) ->
   exists k, gl k (equiv (TEl X) (TEl X)) E D Delta (equiv (TEl x0) (TEl x0)) (id_equiv (TEl x0)) (ceval (id_equiv (TEl X)) E D).
 Proof.
   intros GK.

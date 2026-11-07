@@ -1,8 +1,8 @@
 (** The rule of composition in C4's gluing family (Gluing.v), given the Kan predicate at the line:
     an instance of a composition of the rule [T_com] holds the premises [gcom_prem] (GluingKan.v),
     read from the glued judgments of its line, its tube and its base, and from the model
-    ([gsem_com_prem]); so the composition is glued where the predicate holds at each instance
-    ([gsem_com_of_kan]). Part (n4e6a) of C4's Norm (docs/plans/c4-norm.md).
+    ([gsem_com_prem]), and its line is valid ([genv_kvalid]); so the composition is glued where the
+    predicate holds at each valid instance ([gsem_com_of_kan]). Part (n4e6a) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C4's NbeSemCom.v, the premises in the completeness model, and
     C3's GluingComGlueRule.v (CartesianCircle), [glued_com_rule_glue_of], which reads a rule's
@@ -15,7 +15,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import InstanceLaws.
 From Loquat.CartesianUniverses Require Export GluingPathParts.
-From Loquat.CartesianUniverses Require Import GluingGlueAt Presupposition GluingIcomFiberPoint.
+From Loquat.CartesianUniverses Require Import GluingGlueAt Presupposition GluingIcomFiberPoint NbeKanValidWf.
 Import ListNotations.
 
 (** * A level from the line *)
@@ -178,6 +178,23 @@ Qed.
 
 End Prem.
 
+(** * The line's validity *)
+
+(** A line of the rule is valid at each instance, by its completeness. *)
+Lemma genv_kvalid l phi Gamma A Delta tau rho delta : csem_ty_lvl (cshift_ctx phi) (dshift_ctx Gamma) l A A ->
+  genv phi Gamma Delta tau rho delta -> kvalid l A (cenv_shift dshift rho) (dup delta).
+Proof.
+  intros CA (Hs & HG & _ & G & Hp & _).
+  apply (kvalid_of_lines _ _ _ _ G); intros xi s sigma x.
+  assert (GE : cereg (cenv_shift sigma (cenv_ren xi (cenv_shift s rho)))) by reg.
+  assert (Hq : NbeKanValidParts.preach rho delta (cenv_shift sigma (cenv_ren xi (cenv_shift s rho)))
+    (dscons x (dcomp sigma (dcomp s delta)))).
+  { exists (cenv_shift sigma (cenv_ren xi (cenv_shift s rho))), (dcomp sigma (dcomp s delta)), x.
+    exact (conj (kreach_shift _ _ _ _ _ _ _ (kreach_ren _ _ _ _ _ _ _ _ (kreach_refl _ _ _))) (conj GE (conj (ceenv_refl _) (seq_refl _)))). }
+  destruct (pts_ctx_preach _ _ _ _ _ _ HG G Hs Hp Hq) as (_ & Hs' & Hp').
+  pose proof (CA _ _ _ _ _ Hs' GE GE Hp') as C; rewrite ty_subst_id in C; exact C.
+Qed.
+
 (** * The rule *)
 
 (** The composition of the rule [T_com] is glued where the Kan predicate holds at each instance of
@@ -189,13 +206,13 @@ Theorem gsem_com_at l phi Gamma A r r' a t b :
   csem_ty_lvl (cshift_ctx phi) (dshift_ctx Gamma) l A A ->
   gsem_tm (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t A ->
   gsem_tm phi Gamma b (ty_dsubst1 r A) ->
-  (forall Delta tau rho delta, genv phi Gamma Delta tau rho delta -> gkan l A rho delta) ->
+  (forall Delta tau rho delta, genv phi Gamma Delta tau rho delta -> gkanv l A rho delta) ->
   gsem_tm phi Gamma (com A r r' a t b) (ty_dsubst1 r' A).
 Proof.
   intros Hc IA CA It Ib K.
   apply (gsem_tm_intro _ _ _ _ l); intros Delta tau rho delta Hg.
   pose proof Hg as (_ & _ & _ & G & _).
-  pose proof (K _ _ _ _ Hg _ _ _ _ _ _ _ _ _ (gsem_com_prem _ _ _ _ _ _ _ _ _ _ _ _ _ Hc IA CA It Ib Hg)) as Gc.
+  pose proof (K _ _ _ _ Hg (genv_kvalid _ _ _ _ _ _ _ _ CA Hg) _ _ _ _ _ _ _ _ _ (gsem_com_prem _ _ _ _ _ _ _ _ _ _ _ _ _ Hc IA CA It Ib Hg)) as Gc.
   pose proof (genv_line (dsubst delta r') _ _ _ _ _ _ Hg) as Hz; pose proof Hz as (Hs & _ & _ & _ & Hp & _).
   pose proof (CA _ _ _ _ _ Hs G G Hp) as C; rewrite ty_subst_id in C.
   pose proof (proj1 (cper_ty1 _ _ _ _ _ _ G) (genv_tm_cper _ _ _ _ _ _ _ _ Hc Hg)) as P.
@@ -211,7 +228,7 @@ Theorem gsem_com_of_kan phi Gamma A r r' a t b :
   gsem_ty (cshift_ctx phi) (dshift_ctx Gamma) A ->
   gsem_tm (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t A ->
   gsem_tm phi Gamma b (ty_dsubst1 r A) ->
-  (forall l Delta tau rho delta, genv phi Gamma Delta tau rho delta -> gkan l A rho delta) ->
+  (forall l Delta tau rho delta, genv phi Gamma Delta tau rho delta -> gkanv l A rho delta) ->
   gsem_tm phi Gamma (com A r r' a t b) (ty_dsubst1 r' A).
 Proof.
   intros Hc (l0 & IA) It Ib K.
@@ -232,5 +249,5 @@ Example gsem_com_bool phi Gamma r r' a t b :
 Proof.
   intros Hc It Ib.
   apply (gsem_com_of_kan phi Gamma TBool r r' a t b Hc (gsem_W_bool _ _) It Ib).
-  intros l Delta tau rho delta (_ & _ & _ & G & _); exact (gkan_bool _ _ _ G).
+  intros l Delta tau rho delta (_ & _ & _ & G & _) _; exact (gkan_bool _ _ _ G).
 Qed.

@@ -19,6 +19,21 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-07: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"; the owner may overturn it), on part (n4e7e6c2) of
+  [c4-norm.md](../plans/c4-norm.md): where the validity of a line comes from in the induction on
+  the level that gives C4's Kan predicate at every closure. Options: (i) from a composition's
+  premises, `gp_self` and `gp_rel`; (ii) the predicate at the levels below asked only at valid
+  lines (`gkanv`), each site that applies it showing its line valid; (iii) a field of validity in
+  `gcom_prem`. Choice: (ii), the plan's fallback. Why: (i) fails, since `gp_self` relates the line
+  under no renaming and `gp_rel` only at renamings into well-formed contexts, and C4's model is not
+  Kripke in renamings (NbePerRen.v), so neither gives the equality at every renaming that `kvalid`
+  asks; (ii) has three sites, a line of codes' decodings and its `is_equiv` line, valid from the
+  codes' relation at the universe, which is Kripke in renamings, and a rule's line, valid by its
+  completeness; (iii) would ask validity at every premise the Kan cases build for a former's parts.
+  Reversing costs the hypotheses of fourteen files and the three sites; it stops being cheap once
+  the fundamental lemma (n4f) builds on `gsem_T_com`.
+- 2026-11-07: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"; the owner may overturn it), on part (n4e7e6b) of
   [c4-norm.md](../plans/c4-norm.md): how the Kan predicate's induction in C4's gluing gives a
   decoding line its equality at every renaming and stage, which `unat_of_teq` asks. Options:

@@ -20,7 +20,7 @@ Import ListNotations.
 Section Given.
 Variables (l j : nat) (rho : cenv) (delta : stage) (Delta : list ty) (r r' : dim) (a : cof) (t b T B : tm).
 Hypotheses (G : cereg rho) (H : gcom_prem l (TU j) rho delta Delta (TU j) r r' a t b T B)
-  (GK : forall X rho delta, cereg rho -> gkan j X rho delta).
+  (GK : forall X rho delta, cereg rho -> gkanv j X rho delta).
 
 Local Notation r1 := (dsubst delta r).
 Local Notation r2 := (dsubst delta r').
@@ -109,7 +109,7 @@ End Given.
 (** Along a trivial direction the parts form the record, whatever the tube's cofibration. *)
 Example gglue_given_com_u_refl l j rho delta Delta r a t b T B : cereg rho ->
   gcom_prem l (TU j) rho delta Delta (TU j) r r a t b T B ->
-  (forall X rho delta, cereg rho -> gkan j X rho delta) ->
+  (forall X rho delta, cereg rho -> gkanv j X rho delta) ->
   gglue_given j (cor a (ceq r r)) (TEl (tsplit a (tm_dsubst1 r T) (ceq r r) B))
     (tsplit a (pair (coe_fun T r r) (coe_is_equiv T r r)) (ceq r r) (id_equiv (TEl B))) (TEl B) rho delta Delta
     (TEl (tsplit (csubst delta a) (tm_dsubst1 (dsubst delta r) t) (ceq (dsubst delta r) (dsubst delta r)) b))

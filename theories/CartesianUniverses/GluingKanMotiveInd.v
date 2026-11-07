@@ -49,7 +49,7 @@ Qed.
 (** The motive over valid lines at the closure of every derivation, given the predicate at every
     closure at each level below. *)
 Theorem glu_kan_motv l G X E D P Q : glu_ l G X E D P Q -> cereg E ->
-  (forall j, j < l -> forall Y rho delta, cereg rho -> gkan j Y rho delta) -> gkan_motv l X E D.
+  (forall j, j < l -> forall Y rho delta, cereg rho -> gkanv j Y rho delta) -> gkan_motv l X E D.
 Proof.
   intros Dg; induction Dg as
     [ rho delta P Q | rho delta P Q | j rho delta P Q Hj _ _

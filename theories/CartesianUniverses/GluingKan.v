@@ -4,9 +4,14 @@
     dimensions and cofibration, given the instance's line glued at each stage
     of the closure, its tube where its cofibration holds and its base, and their
     relations in the completeness model ([gcom_prem]). Each is
-    read at one stage ([gty_one], [gl_one]), as GluingComBase.v reads them. Its
+    read at one stage ([gty_one], [gl_one]), as GluingComBase.v reads them. A
+    line is valid when it is equal to itself in the model at every renaming and
+    stage of its environment ([kvalid]), as each line equal to itself at each point
+    of each later renaming and stage is ([kvalid_of_lines]); the model is not
+    Kripke in renamings, so the premises give no line's validity, and the
+    predicate is asked at the levels below only at valid lines ([gkanv]). Its
     cases at [bool] and the circle, where the instance's line need only equal
-    the type. Part (n4e2) of C4's Norm (docs/plans/c4-norm.md).
+    the type. Parts (n4e2) and (n4e7e6c2a) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingComAtLine.v (CartesianCircle),
     whose [glued_com_at] is this at a line's size, and the completeness model's
@@ -95,6 +100,46 @@ Definition gkan (l : nat) (A : ty) (rho : cenv) (delta : stage) : Prop :=
   gl_one l A rho (dscons (dsubst delta r') delta) Delta (ty_dsubst1 (dsubst delta r') A')
     (com A' (dsubst delta r) (dsubst delta r') (csubst delta a) t b)
     (ceval (com A r r' a T B) rho delta).
+
+(** * Valid lines *)
+
+(** A closure equal to itself at every renaming and stage of its environment. *)
+Definition kvalid (l : nat) (A : ty) (rho : cenv) (delta : stage) : Prop :=
+  forall xi sigma, cteq l A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)
+    A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta).
+
+(** At equal environments and stages. *)
+Lemma kvalid_eenv l A rho delta rho' delta' : cereg rho -> cereg rho' -> ceenv rho rho' -> seq delta delta' ->
+  kvalid l A rho delta -> kvalid l A rho' delta'.
+Proof.
+  intros G G' Q S W xi sigma.
+  assert (G1 : cereg (cenv_ren xi (cenv_shift sigma rho))) by reg.
+  assert (G2 : cereg (cenv_ren xi (cenv_shift sigma rho'))) by reg.
+  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G1 G1 G2 G2 (ceenv_ren _ _ _ (ceenv_shift _ _ _ Q)) (dcomp_seq _ _ _ _ (seq_refl _) S)
+    (ceenv_ren _ _ _ (ceenv_shift _ _ _ Q)) (dcomp_seq _ _ _ _ (seq_refl _) S) (W xi sigma)).
+Qed.
+
+(** A line valid at its closure, given the line at each point of each later renaming and stage. *)
+Lemma kvalid_of_lines l A E D : cereg E ->
+  (forall xi s sigma x, cteq l A (cenv_shift sigma (cenv_ren xi (cenv_shift s E))) (dscons x (dcomp sigma (dcomp s D)))
+     A (cenv_shift sigma (cenv_ren xi (cenv_shift s E))) (dscons x (dcomp sigma (dcomp s D)))) ->
+  kvalid l A (cenv_shift dshift E) (dup D).
+Proof.
+  intros GE H xi sigma.
+  pose proof (H xi (dcomp sigma dshift) dvar (sigma 0)) as C.
+  assert (G1 : cereg (cenv_shift dvar (cenv_ren xi (cenv_shift (dcomp sigma dshift) E)))) by reg.
+  assert (G2 : cereg (cenv_ren xi (cenv_shift sigma (cenv_shift dshift E)))) by reg.
+  assert (G3 : cereg (cenv_ren xi (cenv_shift (dcomp sigma dshift) E))) by reg.
+  pose proof (ceenv_trans _ _ _ (ceenv_shift_dvar _ G3) (ceenv_ren xi _ _ (ceenv_sym _ _ (ceenv_shift_comp sigma dshift E GE))))
+    as Q.
+  assert (S : seq (dscons (sigma 0) (dcomp dvar (dcomp (dcomp sigma dshift) D))) (dcomp sigma (dup D))).
+  { intros [| n]; [reflexivity |]; unfold dcomp, dup; cbn; rewrite dsubst_id, dsubst_comp; reflexivity. }
+  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G1 G1 G2 G2 Q S Q S C).
+Qed.
+
+(** The predicate at a valid line. *)
+Definition gkanv (l : nat) (A : ty) (rho : cenv) (delta : stage) : Prop :=
+  kvalid l A (cenv_shift dshift rho) (dup delta) -> gkan l A rho delta.
 
 (** * A composition along an equality of lines *)
 

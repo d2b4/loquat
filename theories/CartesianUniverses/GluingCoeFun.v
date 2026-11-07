@@ -30,7 +30,7 @@ Proof. cbn [ty_ren]; unfold tm_dsubst1; rewrite tm_dsubst_ren; reflexivity. Qed.
 Section CoeFun.
 Variables (l j : nat) (U : tm) (E : cenv) (D : stage) (Delta : list ty) (u : tm) (q p : dim).
 Hypotheses (G : cereg E) (H : gcode_line l j U E D Delta u)
-  (GK : forall X rho delta, cereg rho -> gkan j X rho delta).
+  (GK : forall X rho delta, cereg rho -> gkanv j X rho delta).
 
 Local Notation q0 := (dsubst D q).
 Local Notation p0 := (dsubst D p).
@@ -142,7 +142,7 @@ End CoeFun.
 
 (** [coe_fun] glued at every later stage. *)
 Theorem gl_coe_fun l j U E D Delta u q p : cereg E -> gcode_line l j U E D Delta u ->
-  (forall X rho delta, cereg rho -> gkan j X rho delta) ->
+  (forall X rho delta, cereg rho -> gkanv j X rho delta) ->
   gl j (TPi (TEl (tm_dsubst1 q U)) (ty_ren S (TEl (tm_dsubst1 p U)))) E D Delta
     (TPi (TEl (tm_dsubst1 (dsubst D q) u)) (ty_ren S (TEl (tm_dsubst1 (dsubst D p) u))))
     (coe_fun u (dsubst D q) (dsubst D p)) (ceval (coe_fun U q p) E D).

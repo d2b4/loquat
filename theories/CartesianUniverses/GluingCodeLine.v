@@ -2,8 +2,9 @@
     j U E D Δ u] says that the instance's line [u] is glued and tied to the closure's line [U] at the
     universe [TU j] at every later stage and point, as a tube is where its cofibration holds. Such a
     line's decodings are glued ([gty_one_el], [gcl_el]), it moves along later stages and renamings
-    ([gcode_line_later]), and a coercion along it is glued given the Kan predicate at the level below
-    ([gcoe_line]). Part (n4e6c1) of C4's Norm (docs/plans/c4-norm.md).
+    ([gcode_line_later]), its decodings are a valid line, from its codes at every later renaming
+    ([gcl_valid]), and a coercion along it is glued given the Kan predicate at the level below at
+    valid lines ([gcoe_line]). Part (n4e6c1) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following GluingUniv.v's [gsem_el_at], at one closure instead of a rule's
     instance, and C4's NbeKanIsEquivFun.v, the same line in the completeness model. C3
@@ -95,6 +96,27 @@ Proof. exact (gtie_self_univ _ _ _ _ _ _ (gcl_wf s) (creg_eval _ _ _ (GS s)) (gc
 Lemma gcl_cteq s x : cteq j (TEl U) (cenv_shift s E) (dscons x (dcomp s D)) (TEl U) (cenv_shift s E) (dscons x (dcomp s D)).
 Proof. apply teq_decode_urel; [exact (GS s) | exact (GS s) |]; exact (proj1 (cper_univ_iff _ _ _ _ _) (gcl_per s x E D)). Qed.
 
+(** The line's codes at each later renaming and stage. *)
+Lemma gcl_per_ren xi s sigma x rho delta :
+  cper (TU j) rho delta (ctube U (cenv_ren xi (cenv_shift s E)) (dcomp s D) sigma x)
+    (ctube U (cenv_ren xi (cenv_shift s E)) (dcomp s D) sigma x).
+Proof.
+  assert (Gx : cereg (cenv_shift sigma (cenv_ren xi (cenv_shift s E)))) by reg.
+  pose proof (comp_eq_tube_later U E D xi sigma s x G) as Q.
+  apply (cper_univ_move _ E D).
+  refine (cper_r_eq _ _ _ _ _ _ G (creg_eval _ _ _ Gx) Q _).
+  exact (cper_l_eq _ _ _ _ _ _ G (creg_eval _ _ _ Gx) Q (cper_univ_ren j E D E D _ _ xi G G (gcl_per (dcomp sigma s) x E D))).
+Qed.
+
+(** The line of decodings is valid. *)
+Lemma gcl_valid : kvalid j (TEl U) (cenv_shift dshift E) (dup D).
+Proof.
+  apply (kvalid_of_lines _ _ _ _ G); intros xi s sigma x.
+  assert (Gx : cereg (cenv_shift sigma (cenv_ren xi (cenv_shift s E)))) by reg.
+  apply teq_decode_urel; [exact Gx | exact Gx |].
+  exact (proj1 (cper_univ_iff _ _ _ _ _) (gcl_per_ren xi s sigma x E D)).
+Qed.
+
 Lemma gcl_el s x : gty_one j (TEl U) (cenv_shift s E) (dscons x (dcomp s D)) (dctx s Delta) (TEl (tm_dsubst (dscons x s) u)).
 Proof. exact (gty_one_el _ _ _ _ _ _ _ (GS s) (gcl_wf s) (gcl_gl _ _ _ _ _ _ _ H s x) (gcl_tie _ _ _ _ _ _ _ H s x) (gcl_per s x _ _)). Qed.
 
@@ -156,7 +178,7 @@ Qed.
 
 (** A coercion along the line of decodings, given its base at the source. *)
 Theorem gcoe_line l j U E D Delta u q p b B : cereg E -> gcode_line l j U E D Delta u ->
-  (forall X rho delta, cereg rho -> gkan j X rho delta) ->
+  (forall X rho delta, cereg rho -> gkanv j X rho delta) ->
   gl j (TEl U) E (dscons (dsubst D q) D) Delta (TEl (tm_dsubst1 (dsubst D q) u)) b (ceval B E D) ->
   gtie Delta (TEl (tm_dsubst1 (dsubst D q) u)) b (ceval B E D) ->
   cper (TEl U) E (dscons (dsubst D q) D) (ceval B E D) (ceval B E D) ->
@@ -164,7 +186,7 @@ Theorem gcoe_line l j U E D Delta u q p b B : cereg E -> gcode_line l j U E D De
     (coe (TEl u) (dsubst D q) (dsubst D p) b) (ceval (coe (TEl U) q p B) E D).
 Proof.
   intros G H GK Hb Hy Pb.
-  exact (GK _ _ _ G _ _ _ _ _ _ _ _ _ (gcom_prem_coe j (TEl U) E D Delta (TEl u) q p b B (gcl_rel _ _ _ _ _ _ _ G H)
+  exact (GK _ _ _ G (gcl_valid _ _ _ _ _ _ _ G H) _ _ _ _ _ _ _ _ _ (gcom_prem_coe j (TEl U) E D Delta (TEl u) q p b B (gcl_rel _ _ _ _ _ _ _ G H)
     (gcl_el _ _ _ _ _ _ _ G H) (gcl_cteq _ _ _ _ _ _ _ G H) (gcl_wf_line _ _ _ _ _ _ _ H)
     (gl_typed _ _ _ _ _ _ _ _ Hb) Hb Hy Pb)).
 Qed.

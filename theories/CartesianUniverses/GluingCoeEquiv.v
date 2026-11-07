@@ -19,7 +19,7 @@ Import ListNotations.
 Section Line.
 Variables (l j : nat) (U : tm) (E : cenv) (D : stage) (Delta : list ty) (u : tm) (q p : dim).
 Hypotheses (G : cereg E) (H : gcode_line l j U E D Delta u)
-  (GK : forall X rho delta, cereg rho -> gkan j X rho delta).
+  (GK : forall X rho delta, cereg rho -> gkanv j X rho delta).
 
 Local Notation X := (tm_dsubst1 q U).
 Local Notation Y := (tm_dsubst1 p U).
@@ -89,7 +89,7 @@ End Line.
 
 (** A point's coercion to itself gives a pair tied to its value. *)
 Example gtie_coe_equiv_here l j U E D Delta u q : cereg E -> gcode_line l j U E D Delta u ->
-  (forall X rho delta, cereg rho -> gkan j X rho delta) ->
+  (forall X rho delta, cereg rho -> gkanv j X rho delta) ->
   gtie Delta (equiv (TEl (tm_dsubst1 (dsubst D q) u)) (TEl (tm_dsubst1 (dsubst D q) u)))
     (pair (coe_fun u (dsubst D q) (dsubst D q)) (coe_is_equiv u (dsubst D q) (dsubst D q)))
     (ceval (pair (coe_fun U q q) (coe_is_equiv U q q)) E D).

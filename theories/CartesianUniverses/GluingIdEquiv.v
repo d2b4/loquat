@@ -17,7 +17,7 @@ Import ListNotations.
 
 Section Id.
 Variables (j : nat) (phi : list cof) (Gamma : list ty) (n : nat).
-Hypotheses (GK : forall X rho delta, cereg rho -> gkan j X rho delta)
+Hypotheses (GK : forall X rho delta, cereg rho -> gkanv j X rho delta)
   (HC : in_ctx Gamma n (TU j)) (HG : wf_ctx phi Gamma).
 
 Local Notation A := (TEl (var n)).
@@ -123,7 +123,7 @@ End Id.
 (** * Examples *)
 
 (** At the first variable of a universe. *)
-Example gsem_id_equiv_var j : (forall X rho delta, cereg rho -> gkan j X rho delta) ->
+Example gsem_id_equiv_var j : (forall X rho delta, cereg rho -> gkanv j X rho delta) ->
   gsem_tm [] [TU j] (id_equiv (TEl (var 0))) (equiv (TEl (var 0)) (TEl (var 0))).
 Proof.
   intros GK; refine (gsem_id_equiv j [] [TU j] 0 GK (in_here _ _) _).

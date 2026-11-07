@@ -22,7 +22,7 @@ Import ListNotations.
 
 Section Sq.
 Variable (j : nat).
-Hypothesis GK : forall X rho delta, cereg rho -> gkan j X rho delta.
+Hypothesis GK : forall X rho delta, cereg rho -> gkanv j X rho delta.
 
 Record gidf (psi : list cof) (Delta : list ty) (n : nat) : Prop := {
   gf_ctx : fib_ctx psi Delta (TEl (var n));
@@ -134,6 +134,6 @@ End Sq.
 (** * Examples *)
 
 (** The square at the end where its tube is the point. *)
-Example gsem_sq_at_d0 j psi Delta n k : (forall X rho delta, cereg rho -> gkan j X rho delta) ->
+Example gsem_sq_at_d0 j psi Delta n k : (forall X rho delta, cereg rho -> gkanv j X rho delta) ->
   gidf j psi Delta n -> gsem_tm psi Delta (sq_at (TEl (var n)) d0 k) (TEl (var n)).
 Proof. intros GK H; exact (gsem_sq_at j GK _ _ _ _ _ H). Qed.

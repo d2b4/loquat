@@ -51,7 +51,7 @@ Qed.
 Section Stage.
 Variables (l j : nat) (E : cenv) (D : stage) (Delta : list ty) (r r' : dim) (a : cof) (t b T B : tm).
 Hypotheses (G : cereg E) (H : gcom_prem l (TU j) E D Delta (TU j) r r' a t b T B)
-  (GK : forall X rho delta, cereg rho -> gkan j X rho delta)
+  (GK : forall X rho delta, cereg rho -> gkanv j X rho delta)
   (Hs : Semantics.sat D (cor a (ceq r r'))).
 
 Local Notation r1 := (dsubst D r).

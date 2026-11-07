@@ -71,7 +71,7 @@ Lemma dsubst_skip s x : dsubst (dscons x (dcomp s D)) (dshift_dim r) = dsubst s 
 Proof. unfold dshift_dim, dcomp; rewrite !dsubst_comp; reflexivity. Qed.
 
 (** The line of [is_equiv] types is glued at each later stage and point. *)
-Theorem gty_one_is_equiv_line s x : (forall X rho delta, cereg rho -> gkan j X rho delta) ->
+Theorem gty_one_is_equiv_line s x : (forall X rho delta, cereg rho -> gkanv j X rho delta) ->
   gty_one j (is_equiv_line T r) (cenv_shift s E) (dscons x (dcomp s D)) (dctx s Delta)
     (ty_dsubst (dscons x s) (is_equiv_line u (dsubst D r))).
 Proof.
@@ -95,7 +95,7 @@ End Line.
 
 (** The line at the identity stage and at the source point. *)
 Example gty_one_is_equiv_line_here l j T E D Delta u r : cereg E -> gcode_line l j T E D Delta u ->
-  (forall X rho delta, cereg rho -> gkan j X rho delta) ->
+  (forall X rho delta, cereg rho -> gkanv j X rho delta) ->
   gty_one j (is_equiv_line T r) (cenv_shift dvar E) (dscons (dsubst D r) (dcomp dvar D)) (dctx dvar Delta)
     (ty_dsubst (dscons (dsubst D r) dvar) (is_equiv_line u (dsubst D r))).
 Proof. intros G H GK; exact (gty_one_is_equiv_line _ _ _ _ _ _ _ r G H dvar (dsubst D r) GK). Qed.

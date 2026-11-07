@@ -1,7 +1,7 @@
 (** The coercion [coe_is_equiv] (ComU.v) along a line of codes (GluingCodeLine.v) in C4's gluing family:
     its base, the identity equivalence of the line's source, is glued at the line's type there
     ([gl_id_base], from GluingIdEquiv.v's [gsem_id_is_equiv] at a glued substitution of the source) and
-    tied to its value ([gtie_id_base]); and the coercion is glued at every later stage ([gl_coe_is_equiv]),
+    tied to its value ([gtie_id_base]); the line is valid ([is_equiv_line_valid]); and the coercion is glued at every later stage ([gl_coe_is_equiv]),
     given the Kan predicate at the level below, and tied to its value ([gtie_coe_is_equiv]) by the
     completeness model's [cper_coe_is_equiv_line]. Part (n4e6c3) of C4's Norm (docs/plans/c4-norm.md).
 
@@ -26,7 +26,7 @@ Proof. cbn; reflexivity. Qed.
 Section Base.
 Variables (l j : nat) (U : tm) (E : cenv) (D : stage) (Delta : list ty) (u : tm) (q : dim).
 Hypotheses (G : cereg E) (H : gcode_line l j U E D Delta u)
-  (GK : forall X rho delta, cereg rho -> gkan j X rho delta).
+  (GK : forall X rho delta, cereg rho -> gkanv j X rho delta).
 
 Local Notation q0 := (dsubst D q).
 Local Notation X := (tm_dsubst1 q U).
@@ -114,12 +114,21 @@ Proof.
   exact (gl_lower _ _ _ _ _ _ _ _ _ _ G Pb gty_line_src Gm2).
 Qed.
 
+(** The line is valid. *)
+Lemma is_equiv_line_valid : kvalid j L (cenv_shift dshift E) (dup D).
+Proof.
+  apply (kvalid_of_lines _ _ _ _ G); intros xi s sigma x.
+  assert (Gr : cereg (cenv_ren xi (cenv_shift s E))) by reg.
+  exact (cteq_line_is_equiv j q q a0 U U _ _ (dcomp s D) Gr Gr eq_refl
+    (fun sigma0 x0 _ => gcl_per_ren _ _ _ _ _ _ _ G H xi s sigma0 x0 _ _) (sat_a0 _) sigma x).
+Qed.
+
 (** The coercion, at one stage. *)
 Theorem gl_one_coe_is_equiv p :
   gl_one j L E (dscons (dsubst D p) D) Delta (ty_dsubst1 (dsubst D p) L0)
     (coe_is_equiv u (dsubst D p) q0) (ceval (coe_is_equiv U p q) E D).
 Proof.
-  exact (GK _ _ _ G _ _ _ _ _ _ _ _ _ (gcom_prem_coe j L E D Delta L0 q p b B
+  exact (GK _ _ _ G is_equiv_line_valid _ _ _ _ _ _ _ _ _ (gcom_prem_coe j L E D Delta L0 q p b B
     (gty_rel_is_equiv_line _ _ _ _ _ _ _ q G H)
     (fun s x => gty_one_is_equiv_line _ _ _ _ _ _ _ q G H s x GK)
     (cteq_line_is_equiv j q q a0 U U E E D G G eq_refl Pu (sat_a0 D))
@@ -131,7 +140,7 @@ End Base.
 
 (** The coercion, glued at every later stage. *)
 Theorem gl_coe_is_equiv l j U E D Delta u q p : cereg E -> gcode_line l j U E D Delta u ->
-  (forall X rho delta, cereg rho -> gkan j X rho delta) ->
+  (forall X rho delta, cereg rho -> gkanv j X rho delta) ->
   gl j (is_equiv_line U q) E (dscons (dsubst D p) D) Delta (ty_dsubst1 (dsubst D p) (is_equiv_line u (dsubst D q)))
     (coe_is_equiv u (dsubst D p) (dsubst D q)) (ceval (coe_is_equiv U p q) E D).
 Proof.

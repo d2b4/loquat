@@ -2,7 +2,7 @@
     tied to its value (GluingKanTieValid.v's [gcom_tie]). Off its cofibration the composition reads as [com_u], whose parts are
     GluingComUGiven.v's [gglue_given_com_u] and whose code GluingCodeGlueGiven.v's [gcode_glue_given] glues,
     the Glue type's relation to its closure coming from the tie ([gcom_univ_off]). So the Kan predicate at a
-    universe holds, given it at the level below ([gkan_univ]). Part (n4e6d4) of C4's Norm
+    universe holds, given it at the valid lines of the level below ([gkan_univ]). Part (n4e6d4) of C4's Norm
     (docs/plans/c4-norm.md).
 
     Source: Written here, following C4's NbeKanUniv.v's [ckan_at_univ], the same case in the completeness
@@ -31,7 +31,7 @@ Qed.
 Section Off.
 Variables (l j : nat) (rho : cenv) (delta : stage) (Delta : list ty) (r r' : dim) (a : cof) (t b T B : tm).
 Hypotheses (G : cereg rho) (H : gcom_prem l (TU j) rho delta Delta (TU j) r r' a t b T B)
-  (GK : forall X rho delta, cereg rho -> gkan j X rho delta)
+  (GK : forall X rho delta, cereg rho -> gkanv j X rho delta)
   (Er : dsubst delta r <> dsubst delta r') (Sa : ~ sat delta a).
 
 Local Notation r1 := (dsubst delta r).
@@ -101,7 +101,7 @@ Qed.
 End Off.
 
 (** The Kan predicate at a universe, given it at the level below. *)
-Theorem gkan_univ l j rho delta : cereg rho -> (forall X rho delta, cereg rho -> gkan j X rho delta) -> gkan l (TU j) rho delta.
+Theorem gkan_univ l j rho delta : cereg rho -> (forall X rho delta, cereg rho -> gkanv j X rho delta) -> gkan l (TU j) rho delta.
 Proof.
   intros G GK; apply gkan_of_off; [exact G |]; intros Delta A' r r' a t b T B H Er Sa.
   destruct (gcom_line_closed l (TU j) _ _ _ _ _ _ _ _ _ _ _ (fun _ _ _ _ HW Hg => gty_one_eq_univ _ _ _ _ _ _ HW Hg) H) as (_ & Q & HK).
@@ -113,6 +113,6 @@ Qed.
 (** * Examples *)
 
 (** At the universe's successor level. *)
-Example gkan_univ_succ j rho delta : cereg rho -> (forall X rho delta, cereg rho -> gkan j X rho delta) ->
+Example gkan_univ_succ j rho delta : cereg rho -> (forall X rho delta, cereg rho -> gkanv j X rho delta) ->
   gkan (S j) (TU j) rho delta.
 Proof. intros G GK; exact (gkan_univ _ _ _ _ G GK). Qed.

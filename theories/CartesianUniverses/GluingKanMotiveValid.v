@@ -1,6 +1,6 @@
 (** The Kan predicate's induction (GluingKanMotive.v) over valid lines, and its leaves. A closure
     is valid when it is equal to itself in the model at every renaming and stage of its
-    environment ([kvalid]), as a line of an instance is; the motive over valid lines
+    environment (GluingKan.v's [kvalid]), as a line of an instance is; the motive over valid lines
     ([gkan_motv]) asks [gkan] at every valid line equal to the closure. A valid decoding line reads
     natural codes (NbeUnatOfTeq.v's [unat_of_teq], [el_line_nat]), and the abstraction of the
     code's decoding is valid (NbeElAbsRen.v's [teq_el_abs_ren], [el_abs_valid]), so the predicate
@@ -22,23 +22,7 @@ From Loquat.CartesianUniverses Require Import GluingKanCode GluingKanGlueOn Glui
   NbeElAbsRen NbeKanGlueAny NbeComEl NbeElPrem.
 Import List.ListNotations.
 
-(** * Valid lines *)
-
-(** A closure equal to itself at every renaming and stage of its environment. *)
-Definition kvalid (l : nat) (A : ty) (rho : cenv) (delta : stage) : Prop :=
-  forall xi sigma, cteq l A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)
-    A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta).
-
-(** At equal environments and stages. *)
-Lemma kvalid_eenv l A rho delta rho' delta' : cereg rho -> cereg rho' -> ceenv rho rho' -> seq delta delta' ->
-  kvalid l A rho delta -> kvalid l A rho' delta'.
-Proof.
-  intros G G' Q S W xi sigma.
-  assert (G1 : cereg (cenv_ren xi (cenv_shift sigma rho))) by reg.
-  assert (G2 : cereg (cenv_ren xi (cenv_shift sigma rho'))) by reg.
-  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G1 G1 G2 G2 (ceenv_kripke _ _ _ _ Q) (dcomp_seq _ _ _ _ (seq_refl _) S)
-    (ceenv_kripke _ _ _ _ Q) (dcomp_seq _ _ _ _ (seq_refl _) S) (W xi sigma)).
-Qed.
+(** * The motive over valid lines *)
 
 (** The motive over valid lines: every valid syntactic line equal in the model to the closure
     [X] at [E] and [D] is Kan. *)
@@ -165,7 +149,7 @@ Proof.
 Qed.
 
 (** At a universe, given the predicate at the level below. *)
-Corollary gkan_motv_univ l k E D : cereg E -> (forall X rho delta, cereg rho -> gkan k X rho delta) ->
+Corollary gkan_motv_univ l k E D : cereg E -> (forall X rho delta, cereg rho -> gkanv k X rho delta) ->
   gkan_motv l (TU k) E D.
 Proof.
   intros GE K; apply (gkan_motv_head_unfold l _ E D GE); intros A rho delta G Hh _ C.

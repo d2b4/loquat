@@ -32,48 +32,6 @@ fragment, which has no Kan composition and no Glue types.
   cannot carry reflection; and C3's relation to normal forms for its
   equations, since a normal Glue type is not well typed.
   Split, each part may split further:
-  - (n4e) composition, after C3's `GluingComAt*.v`, by induction on the
-    line's derivation in `glu_`, since a code's decoding has no bound in the
-    line's size (decision of 2026-11-06 in
-    [decisions.md](../process/decisions.md), which gives the motive). Split,
-    each part may split further:
-    - (n4e7) the induction, and with it the rule `T_com`, by `GluingComRule.v`'s `gsem_com_of_kan`.
-      The cases at Π, Σ and path lines take their parts' predicates as
-      `gpi_parts_kan`, `gsig_parts_kan` and `gpath_parts_kan`, at the swapped or
-      lifted line, at every later stage of the environment, so the induction has to
-      read a part at those stages.
-      `gkan_el_code`'s `unat` of the code line from the line's equality in the model at every
-      renaming and stage of its environment, by `NbeUnatOfTeq.v`'s `unat_of_teq` (decision of
-      2026-11-07 in [decisions.md](../process/decisions.md)).
-      `GluingKanUniv.v`'s `gkan_univ` asks the predicate at the level below at every closure, which the
-      induction holds by an outer induction on the level, untested.
-      At a Glue line, `gkan_glue_on` where `∀z.α` holds, and `gkan_glue_off` elsewhere, whose
-      `gglue_parts_kan` the induction supplies at the parts.
-      Its motive is `GluingKanMotive.v`'s `gkan_mot`, which (n4e7e6) restricts to valid lines.
-      `GluingKanMotiveHeads.v` unfolds it at a Glue line on its cofibration, and
-      `GluingKanMotiveEl.v`'s `gkan_mot_head_unfold` gives the motive from the predicate at lines
-      at their head and at decoding lines reading no natural code. `GluingKanMotiveLeaves.v`
-      gives the motive given the naturality of the codes that decoding lines equal to the closure
-      read (`gkan_mot_code_nat`), and at a neutral decoding with no hypothesis (`gkan_mot_ne`);
-      `GluingKanMotiveValid.v` gives the motive over valid lines at all the leaves with no
-      hypothesis. Left:
-      - (n4e7e6) the induction on the line's derivation, and the rule `T_com`, over valid lines,
-        by the decision of 2026-11-07 in [decisions.md](../process/decisions.md):
-        `GluingKanMotiveValid.v`'s `gkan_motv` asks `gkan` at lines equal to themselves at every
-        renaming and stage (`kvalid`), and holds at the leaves with no naturality hypothesis.
-        `gkan_motv_pi_parts` (`GluingKanMotiveValidPi.v`), `gkan_motv_sigma_parts` and
-        `gkan_motv_path_parts` (`GluingKanMotiveValidSigma.v`) and `gkan_motv_glue_parts`
-        (`GluingKanMotiveValidGlue.v`) give the parts' predicates from the motive over valid
-        lines, the parts' lines valid from the line's validity, or at Π by the Π clauses with no
-        hypothesis on it. `GluingKanMotiveInd.v`'s `glu_kan_motv` gives `gkan_motv` at the
-        closure of every derivation in `glu_`, by induction on it, given `gkan` at every closure
-        at each level below, which `gkan_univ` asks. Left:
-        - (n4e7e6c2) the levels and the rule `T_com`: `gkan` at every closure at each level, by
-          induction on the level, from `glu_kan_motv` at the derivation `gp_line` gives of the
-          line. Untested: the line's validity there, which `gkan_motv` asks; `gp_self` gives the
-          line equal to itself at every stage but under no renaming, and `gp_rel` relates it at
-          the renamings into well-formed contexts only, at some level. If neither suffices,
-          `gkan_univ` might ask `gkan` only at valid lines.
   - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
     `GluingS1ind*.v`, which reads composition at every line;
   - (n4f) the fundamental lemma and soundness, after C3's
@@ -92,8 +50,8 @@ fragment, which has no Kan composition and no Glue types.
   relates an instance of a type to its closure, which gives `nbety`
   (`GluingPiParts.v`'s `genv_nbety`), and the semantic rules of the type
   formers and the codes supply `tyof` so. What is left to show is that the
-  fundamental lemma of (n4f) can read them, composition's rule of (n4e)
-  included.
+  fundamental lemma of (n4f) can read them, composition's rule
+  `gsem_T_com` (`GluingKanAll.v`) included.
 - C2's (d6) and (d7) were stated for plain terms, whose `if` motives
   have no Glue type (decision of 2026-10-23 on plain terms), and (n4),
   restating C2's (d6), meets the same `if` motives. C2 has since

@@ -127,6 +127,7 @@ also goes into its standards.
 ### Grep and search
 
 - `git ls-files ... | xargs command grep ... 2>/dev/null` or `grep -rn NAME --include=*.v .` finds too little, with no error: `command` is a shell builtin that xargs cannot run, and the redirect hides that; the shell's `grep` wraps ugrep, which missed three of six files using a lemma. Before deleting or renaming, `git grep -lw NAME -- theories audit`, and try a name known to occur before trusting silence. (2026-11-05)
+- `grep -E '... \1 ...'`, "ugrep: error ... invalid escape": the shell's `grep` wraps ugrep, whose `-E` takes no backreference; use `grep -P`, as `sed -E` still does. (2026-11-07)
 - `Search comp_eq (comp_shift _ _)` in the rocq-search skill, "The reference comp_eq was not found": it loads modules with `Require`, not `Import`. Qualify every name, or `rocq_start` a preamble of the system's imports and `rocq_query` from it. (2026-11-05)
 - `Search has_ty ...`, "Abbreviation is not applied enough", which `rocq_query` reports with reason `crashed`: `has_ty`, `dshift_ctx` and `ren_ok` are abbreviations. Search `(dctx (dup _) _)` in parentheses, or by name. (2026-11-06)
 - A count of each name's uses finds a lemma used nowhere, not one used only by such a lemma. Count again after removing one. (2026-10-23)
