@@ -767,9 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `MLTTUniverses/Fundamental/Definitions.v` and `MLTTTarget/Fundamental/Definitions.v` (D3 and D5, an identical pair)
-  declare the tactic `fund_intros`, which no file reads: its name has one token in each directory and none in
-  `Certificates/` or `audit/`. The unused-declaration scan of the last review of D5 took lemmas and definitions, not
-  tactics. Deleting it gains one fewer tactic to read past, and nothing builds on it. Fix: delete its comment and its
-  seven lines from both files; each file compiles so on a copy outside the repository.

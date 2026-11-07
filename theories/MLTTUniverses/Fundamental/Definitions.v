@@ -52,13 +52,3 @@ Ltac fund_up :=
   first
   [ eapply VTyEq_cumu; [|eassumption]; lia
   | eapply VTmEq_cumu; [|eassumption]; lia ].
-
-(** Open the hypotheses of a case of the fundamental lemma. *)
-Ltac fund_intros :=
-  intros;
-  repeat match goal with
-  | h : FundTy _ _ |- _ => destruct h
-  | h : FundTyEq _ _ _ |- _ => destruct h
-  | h : FundTm _ _ _ |- _ => destruct h
-  | h : FundTmEq _ _ _ _ |- _ => destruct h
-  end.
