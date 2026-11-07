@@ -19,6 +19,19 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-07: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"; the owner may overturn it), on where the Kan predicate's induction in C4's gluing
+  (part (n4e7e6) of [c4-norm.md](../plans/c4-norm.md)) gets the naturality (`unat`) of the code a
+  decoding line reads, which `gkan_el_code` asks and `GluingKanMotiveLeaves.v` leaves as a
+  hypothesis. The plan had it from the universe's `urel`, untested. Options: (a) from `urel`, which
+  holds only of a typed code, so the motive would carry the line's typing at every part;
+  (b) from the line's own equality in the completeness model at every renaming and stage of its
+  environment. Choice: (b). Why: it reads only the model's equality, by which the
+  motive already relates its lines, where (a) carries typing through every part. Tested: `NbeUnatOfTeq.v`'s `unat_of_teq`
+  holds so. Untested: how the motive gives the equality at every renaming, part (n4e7e6b), since
+  `teq_` has no law under renamings. Reversing costs that file; it stops being cheap once
+  (n4e7e6c) builds on it.
+- 2026-11-07: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"; the owner may overturn it), on how `gkan_glue_off` in C4's gluing
   (part (n4e7d3b3) of [c4-norm.md](../plans/c4-norm.md)) relates a composition's value
   to the value of `com_glue`. It revises the route of the entry of 2026-11-06 on a composition

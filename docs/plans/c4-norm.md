@@ -42,7 +42,9 @@ fragment, which has no Kan composition and no Glue types.
       `gpi_parts_kan`, `gsig_parts_kan` and `gpath_parts_kan`, at the swapped or
       lifted line, at every later stage of the environment, so the induction has to
       read a part at those stages.
-      `gkan_el_code`'s `unat` of the code line from the universe's `urel`, untested.
+      `gkan_el_code`'s `unat` of the code line from the line's equality in the model at every
+      renaming and stage of its environment, by `NbeUnatOfTeq.v`'s `unat_of_teq` (decision of
+      2026-11-07 in [decisions.md](../process/decisions.md)).
       `GluingKanUniv.v`'s `gkan_univ` asks the predicate at the level below at every closure, which the
       induction holds by an outer induction on the level, untested.
       At a Glue line, `gkan_glue_on` where `∀z.α` holds, and `gkan_glue_off` elsewhere, whose
@@ -58,7 +60,18 @@ fragment, which has no Kan composition and no Glue types.
       gives the motive at the leaves, at bool, the circle and a universe given the naturality of
       the codes that decoding lines equal to the closure read (`gkan_mot_code_nat`), and at a
       neutral decoding with no hypothesis (`gkan_mot_ne`). Left:
-      - (n4e7e6) the induction on the line's derivation, and the rule `T_com`;
+      - (n4e7e6) the induction on the line's derivation, and the rule `T_com`. Split, each part
+        may split further:
+        - (n4e7e6b) a decoding line equal to the closure at every renaming and stage, for
+          `unat_of_teq`, which gives the naturality `GluingKanMotiveLeaves.v`'s leaves ask. The
+          motive's lines are equal to the closure at one stage, and `cteq_shift` moves that to
+          every stage but not to a renaming. Open, by rule 3: (i) `teq_` under renamings, after
+          `NbePerShift.v`'s `teq_shift`, doubtful at `teq_glue`, whose clauses read stages only
+          and quantify over computations not renamed; (ii) the motive asking its lines equal to
+          themselves at every renaming and stage, which an instance's line has from the
+          completeness model, the parts' lemmas of `GluingKanMotive.v` and
+          `GluingKanMotiveGlue.v` passing it to the parts' lines;
+        - (n4e7e6c) the induction on the line's derivation, and the rule `T_com`;
   - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
     `GluingS1ind*.v`, which reads composition at every line;
   - (n4f) the fundamental lemma and soundness, after C3's
