@@ -46,7 +46,21 @@ fragment, which has no Kan composition and no Glue types.
       `GluingKanUniv.v`'s `gkan_univ` asks the predicate at the level below at every closure, which the
       induction holds by an outer induction on the level, untested.
       At a Glue line, `gkan_glue_on` where `∀z.α` holds, and `gkan_glue_off` elsewhere, whose
-      `gglue_parts_kan` the induction supplies at the parts;
+      `gglue_parts_kan` the induction supplies at the parts.
+      Its motive is `GluingKanMotive.v`'s `gkan_mot`; `gkan_mot_pi_fill` gives the first
+      half of `gpi_parts_kan` from it. Split, each part may split further:
+      - (n4e7e2) the family at the filler, the second half of `gpi_parts_kan`: `BF` at its line
+        equal to the family of the derivation's closure at the filler's value, whose relation at
+        the domain comes from gluing at the filler's line, as in `GluingKanPi.v`;
+      - (n4e7e3) the cases at Σ and path lines, `gsig_parts_kan` and `gpath_parts_kan` from the
+        motive at the parts' derivations;
+      - (n4e7e4) the cases at Glue lines, `gglue_parts_kan` from the motive, and `gkan_glue_on`;
+      - (n4e7e5) lines whose head is not their derivation's: a decoding of a code, through
+        `gkan_el_code`, a Glue line on its cofibration, and a derivation at a decoding or at a
+        Glue type on its cofibration, as `teq_el_l`, `teq_glue_l` and their right forms unfold
+        them; and the leaves at bool, the circle, a universe and a neutral decoding. Untested:
+        that the unfoldings of a line end, since a code's decoding has any size;
+      - (n4e7e6) the induction on the line's derivation, and the rule `T_com`;
   - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
     `GluingS1ind*.v`, which reads composition at every line;
   - (n4f) the fundamental lemma and soundness, after C3's
