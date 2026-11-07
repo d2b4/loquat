@@ -768,3 +768,35 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
+- `CartesianUniverses/NbeKanGlueParts.v`'s `kreach_norm` and `GluingFiberRel.v`'s `kreach_form` (section 7) state one lemma,
+  with two proofs: a pair reached is a renaming of a later stage. `NbeKanValidParts.v` loads `NbeKanGlueParts` for
+  `kreach_norm` alone. One statement gains a single place to read it, and the induction of (n4e7) in
+  `docs/plans/c4-norm.md`, which is to supply `cvalid` at the points a closure reaches, is likely to read it. Fix: state
+  `kreach_norm` in `NbeReach.v`, importing `NbeAbsKripke`, which `NbeReach.v` already loads by another route; delete
+  `kreach_form`, and read `kreach_norm` in `GluingFiberRel.v` and `GluingEquivPoint.v`; take `NbeKanGlueParts` out of
+  `NbeKanValidParts.v`'s imports. The lemma compiles on a copy importing only those two modules; its readers were not
+  recompiled.
+- `CartesianUniverses/NbeKanPiAny.v`'s `ckan_at_pi_any`, `NbeKanSigmaAny.v`'s `ckan_at_sigma_any` and `NbeKanPathAny.v`'s
+  `ckan_at_path_any` (section 7) are special cases of `NbeKanValidAny.v`'s `ckan_at_valid`, at parts that are decodings,
+  yet each file keeps its own proof, by `cpi_parts_el`, `csigma_parts_el` or `cpath_parts_el` at the closure and again at
+  each instance at the identity stage, through `reach_later` and `kreach_from_id`. Removing them gains about a hundred
+  lines of moves along instances that `cvalid_sb` now does once. Only `NbeKanCodePi.v` and `NbeKanCodePath.v` read the
+  three theorems, and neither is loaded by `NbeKanValidAny.v`, so they can read them from above it. `ckan_at_glue_any`
+  cannot follow: `NbeKanUGlueOff.v` reads it and `NbeKanValidAny.v` loads that file, through `NbeKanCon.v`. Fix: state the
+  three, unchanged, in a new `NbeKanElAny.v` above `NbeKanValidAny.v`, by `ckan_at_valid`, with a decoding's type related
+  to itself from its code's relation by `teq_decode_urel` and `tself_of`; delete the three `_el` lemmas, `reach_later` and
+  `kreach_from_id`; import the new file in the two readers. All three statements compile so on a copy above the built tree;
+  the readers were not recompiled.
+- `CartesianUniverses/NbeKanGlueOn.v`'s `ckan_at_glue_cases` (section 7) has no reader, only mentions in the headers of
+  `NbeKanGlueAny.v` and `NbeKanLineGlue.v`, and `NbeKanGlueAny.v`'s `ckan_at_glue_parts_any` covers what it leaves out, a
+  decoding at the head. Nothing builds on it. Fix: delete it, and have `NbeKanGlueAny.v`'s header credit
+  `ckan_at_glue_on_l` and `ckan_at_head_r` instead. `NbeKanGlueOn.v` compiles on a copy without it. The mention in
+  `NbeKanLineGlue.v` names C2's lemma and stays.
+- `CartesianUniverses/NbeKanGlueParts.v` (section 7) has 312 lines, over the guideline, and splits by subject: what a
+  derivation between two Glue types off their cofibrations says at the points of the line, and the Kan predicate from it.
+  Splitting gains two files within the guideline, and the first needs no `ckan_reach`. Nothing waits on it, though each
+  reader of the second loads both. Fix: `teq_glue_glue_inv`, the stage lemmas, `gen_point`, `gen_off`, `parts_at` and
+  `reached_parts` in a new `NbeKanGlueClauses.v`, whose section lacks `KT` and `KB`; `ckan_reach`, `cglue_parts`, `ic_at` and
+  `ckan_at_glue_parts` stay, passing `gen_off`, `gen_point` and `reached_parts` their arguments. Both parts compile so on
+  copies, of 167 and 148 lines; the readers were not recompiled. Take the first finding above first, since it moves
+  `kreach_norm` out of this file.
