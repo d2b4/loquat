@@ -1475,6 +1475,8 @@ Print Assumptions Loquat.CartesianUniverses.CheckerPair.pair_parts.
 Print Assumptions Loquat.CartesianUniverses.CheckerPair.check_pair_nil.
 Print Assumptions Loquat.CartesianUniverses.CheckerPair.check_pair_absurd.
 Print Assumptions Loquat.CartesianUniverses.CheckerPair.check_pair.
+Print Assumptions Loquat.CartesianUniverses.CheckerPair.pair_parts_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerPair.check_pair_pointed.
 
 From Loquat.CartesianUniverses Require CheckerPointed.
 
