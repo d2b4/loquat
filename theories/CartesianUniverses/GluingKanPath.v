@@ -30,7 +30,6 @@ Variables (l : nat) (A1 : ty) (a0 a1 : tm) (rho : cenv) (delta : stage) (Delta :
   (r r' : dim) (a : cof) (t b T B : tm).
 Hypotheses (G : cereg rho) (H : gcom_prem l (TPath A1 a0 a1) rho delta Delta A' r r' a t b T B).
 
-Local Notation q := (dsubst delta r).
 Local Notation q' := (dsubst delta r').
 Local Notation Eg := (cenv_shift dshift rho).
 Local Notation Dg := (dup delta).

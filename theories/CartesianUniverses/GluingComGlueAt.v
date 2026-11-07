@@ -50,7 +50,6 @@ Hypotheses (GKL : forall s, Semantics.sat (Ds s) (call c0) -> forall s',
      gkan l L (cenv_shift s' (cenv_shift dshift (Es s))) (dcomp s' (dup (Ds s)))).
 
 Let GS s : cereg (Es s) := cereg_shift s _ G.
-Let GD s : cereg (cenv_shift dshift (Es s)) := cereg_shift _ _ (GS s).
 Let Hh : ic_hyps l c0 T0 f0 B0 c0 T0 f0 B0 rho rho delta r r r' r' a a T T B B := gu_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Hoff H.
 
 

@@ -47,10 +47,8 @@ Qed.
 
 Section Body.
 Variables (L1 L2 : ty) (PA : (nat -> nat) -> stage -> gtype) (EA : (nat -> nat) -> stage -> gterm)
-  (PB : (nat -> nat) -> stage -> comp -> gtype) (EB : (nat -> nat) -> stage -> comp -> gterm).
+  (PB : (nat -> nat) -> stage -> comp -> gtype).
 Hypotheses (DA : forall xi s, glu l A1 (cenv_ren xi (cenv_shift s Eg)) (dcomp s Dg) (PA xi s) (EA xi s))
-  (DB : forall xi s x, cper A1 (cenv_ren xi (cenv_shift s Eg)) (dcomp s Dg) x x ->
-     glu l B1 (ccons x (cenv_ren xi (cenv_shift s Eg))) (dcomp s Dg) (PB xi s x) (EB xi s x))
   (QL : ty_eq [] (dshift_ctx Delta) A' (TPi L1 L2))
   (Hf : gfam A1 Eg Dg PA EA PB (dshift_ctx Delta) L1 L2).
 
@@ -191,7 +189,6 @@ Qed.
 Local Notation FL := (ty_dsubst (dup dshift) AS).
 Local Notation Fv := (fill AS r' cbot abort (var 0)).
 Local Notation Fl := (fill (ty_ren xi L1) y cbot abort b0).
-Local Notation BF := (ty_subst (scons Fv (fun n => var (S n))) B1).
 
 (** The Kan predicate of the filler's line. *)
 Hypothesis (GF : forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0))).

@@ -59,7 +59,6 @@ Hypotheses (G : cereg rho) (G' : cereg rho')
 Local Notation Ex xi sigma := (cenv_ren xi (cenv_shift sigma rho)).
 Local Notation Ex' xi sigma := (cenv_ren xi (cenv_shift sigma rho')).
 Local Notation y := (dsubst delta r').
-Local Notation F := (fill (ty_ren S A) r' cbot abort (var 0)).
 Local Notation F' := (fill (ty_ren S A') r1' cbot abort (var 0)).
 Local Notation C' := (coe (ty_ren S A') r1' r1 (var 0)).
 

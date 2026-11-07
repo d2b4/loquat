@@ -39,7 +39,6 @@ Local Notation Y := (tm_dsubst1 p U).
 Local Notation T1 := (TEl (tm_dsubst1 q0 u)).
 Local Notation T2 := (ty_ren S (TEl (tm_dsubst1 p0 u))).
 
-Let HD : wf_ctx [] Delta := gcl_ctx _ _ _ _ _ _ _ H.
 Let Wl : wf_ty [] (dshift_ctx Delta) (TEl u) := gcl_wf_line _ _ _ _ _ _ _ H.
 Let Tf : has_ty [] Delta (coe_fun u q0 p0) (TPi T1 T2) := coe_fun_typed [] Delta u q0 p0 Wl.
 Let Pu s z : cper (TU j) (cenv_shift s E) (dscons z (dcomp s D)) (ctube U E D s z) (ctube U E D s z) :=

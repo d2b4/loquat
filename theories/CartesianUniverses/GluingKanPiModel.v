@@ -150,7 +150,6 @@ Proof. exact (cteq_pi_inst l A1 B1 rho delta G self xi dvar e u s x Re). Qed.
 
 Local Notation Tm := (app (tm_ren S T) Fv).
 Local Notation Bm := (app (tm_ren S B) C).
-Local Notation q := (dsubst delta r).
 
 Theorem pf_model : ckan_prem l BF BF Ee Ee D0 r r r' r' a a Tm Tm Bm Bm.
 Proof.

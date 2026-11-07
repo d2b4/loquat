@@ -70,8 +70,6 @@ Let W := tsplit (cshift c) t (cshift (call a)) (fill T r c t b).
 Let W' := tsplit (cshift c') t' (cshift (call a')) (fill T' r1 c' t' b').
 Let v := com B r r' (cor c (call a)) (unglue a f W) (unglue (csubst1 r a) (tm_dsubst1 r f) b).
 Let v' := com B' r1 r1' (cor c' (call a')) (unglue a' f' W') (unglue (csubst1 r1 a') (tm_dsubst1 r1 f') b').
-Let F := TPi (ty_dsubst1 r' T) (ty_ren S (ty_dsubst1 r' B)).
-Let F' := TPi (ty_dsubst1 r1' T') (ty_ren S (ty_dsubst1 r1' B')).
 
 Let HW : ic_hyps l a T f B a' T' f' B' rho rho' delta r r1 r' r1' (cor c (call a)) (cor c' (call a'))
   W W' b b'.

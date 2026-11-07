@@ -91,11 +91,9 @@ Hypotheses (Hxi : ren_ok xi Delta Delta') (HD : wf_ctx [] Delta')
   (Gb : gl l A1 Ex (dcomp dvar (dscons y delta)) Delta' (ty_ren xi (ty_dsubst1 y L1)) b0 e)
   (Tb : gtie Delta' (ty_ren xi (ty_dsubst1 y L1)) b0 e).
 
-Let self := gp_self l (TPi A1 B1) rho delta Delta A' r r' a t b T B H.
 Let Re := pl_Re A1 rho delta r' xi e He.
 Let Gx := pl_G0 rho G xi.
 Let Ge := pl_Ge A1 rho delta r' G xi e He.
-Let HF := pf_inst l A1 B1 rho delta Delta A' r r' a t b T B G H xi e He.
 
 (** At the target the filler is the argument, so the family at the filler is the family
     at the argument. *)

@@ -768,12 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Section names with no reader in `CartesianUniverses/` (section 7): the `Let`s `GluingCoeFun.v`'s `HD`,
-  `GluingComGlueAt.v`'s `GD`, `GluingKanPi.v`'s `self` and `HF`, and `NbeKanIcomKan.v`'s `F` and `F'`; the hypothesis
-  `GluingKanPiLine.v`'s `DB` in its section; and the notations `GluingKanPath.v`'s and `GluingKanPiModel.v`'s `q`,
-  `GluingKanPiLine.v`'s `BF` and `NbeKanPi.v`'s `F`. Deleting them gains each section a shorter list of what it reads, and
-  nothing builds on them. Fix: delete them, then scan the changed files again, since a deleted `Let` can leave another
-  unread. Each has no later token in its file. Not compiled on copies.
 - The rows of `CartesianUniverses/GluingComGlueAligned.v` and `GluingKanGlueOff.v` in the ledger file
   `docs/sources/ledger/CartesianUniverses.md` (section 7) are stale since 26dd5a64: the first names the premises of the
   model's `icom_glue`, the second the model's premises at a later stage, and neither file has them now. The fix gains a
