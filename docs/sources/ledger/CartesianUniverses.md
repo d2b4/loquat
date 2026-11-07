@@ -39,7 +39,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/CtxConv.v` | written | C3's `CtxConv.v`; Angiuli et al., MSCS 2021, §2.5 (pp. 440–441); its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
 | `CartesianUniverses/EquivTyping.v` | written | C3's `EquivTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); its lemmas on equivalences proved by LibCubical's `EquivTyping.v` since 2026-11-02 |
 | `CartesianUniverses/IdentitySquare.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityFibers.v` |
-| `CartesianUniverses/IdentityTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityFibers.v` and `IdentityEquiv.v` |
+| `CartesianUniverses/IdentityTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityFibers.v` |
+| `CartesianUniverses/IdentityEquivTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityEquiv.v` |
 | `CartesianUniverses/Inversion.v` | written | C3's `Injectivity.v`, its first two sections |
 | `CartesianUniverses/KanSystems.v` | written | C3's `KanSystems.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02 |
 | `CartesianUniverses/KanTyping.v` | written | C3's `KanTyping.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanTyping.v`'s since 2026-11-02 |
@@ -274,7 +275,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeEquivLower.v` | written | the types of equivalences layer by layer as `NbeAbsEquiv.v` takes them, lowered by `NbeLower.v`, and equal from their parts' by `NbeAbsEquiv.v`'s `kmov_equiv`; C3 has no universes |
 | `CartesianUniverses/NbeSemIdFiber.v` | written | `IdentitySquare.v`'s `id_fun_typed` and `id_fun_beta` and `IdentityTyping.v`'s `fib_ctx_fib`, with the semantic rules; `NbeSemCom.v`'s rules of composition with the Kan predicate along the line for their hypothesis; Angiuli et al., MSCS 2021, §2.12 (p. 450); C3 has no universes |
 | `CartesianUniverses/NbeSemIdSquare.v` | written | `IdentitySquare.v`'s lemmas on `sq_at` and `IdentityTyping.v`'s `pair_sq_typed`, with the semantic rules; Angiuli et al., MSCS 2021, §2.12 (p. 450) |
-| `CartesianUniverses/NbeSemIdEquiv.v` | written | `IdentityTyping.v`'s `centre_typed`, `contraction_typed` and `id_is_equiv_typed`, with the semantic rules; Angiuli et al., MSCS 2021, §2.12 (p. 450) |
+| `CartesianUniverses/NbeSemIdEquiv.v` | written | `IdentityTyping.v`'s `centre_typed` and `contraction_typed` and `IdentityEquivTyping.v`'s `id_is_equiv_typed`, with the semantic rules; Angiuli et al., MSCS 2021, §2.12 (p. 450) |
 | `CartesianUniverses/NbeIsEquivEq.v` | written | C4's `cteq_fam_contr` (`NbeEquivContr.v`), with a function that is a term at the closure's environment where that lemma's is a variable of the family of `equiv`; C3 has no universes |
 | `CartesianUniverses/NbeKanValidEquiv.v` | written | C4's `NbeSemEquiv.v` (`csem_hfiber`, `csem_contr_fam`, `csem_contr_path`), each type's equality there taken at every substitution of dimensions and its components' validity added, for decodings, which stay valid under weakening; C3 has no universes |
 | `CartesianUniverses/NbeKanIsEquiv.v` | written | C4's `csem_univ_inst` (`NbeSemIdEquiv.v`), instantiating the Kan predicate along every line (`ckan_line`) in a context of two codes and a function, where that lemma instantiates a semantic judgment in the context of one code; C3 has no universes |

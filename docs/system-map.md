@@ -767,9 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `IdentityTyping.v` has 330 lines, over the guideline of 250, and splits by subject at its heading "The identity equivalence":
-  the part above builds the centre and the contraction, 242 lines, the part below is 88 lines that state `contractible_wf`,
-  `equiv_wf` and the typing of `id_is_equiv` and `id_equiv`. Fix, one batch: move the part below to a new file, `IdentityEquivTyping.v`, with its header and ledger row,
-  exported by `IsEquivTyping.v` beside `IdentityTyping`, and imported by whichever of `GluingEquivTy.v` and
-  `NbeSemIdFiber.v`, which load `IdentityTyping` directly, read it.

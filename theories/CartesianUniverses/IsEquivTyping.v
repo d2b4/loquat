@@ -17,7 +17,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianUniverses Require Export IdentityTyping Functionality.
+From Loquat.CartesianUniverses Require Export IdentityEquivTyping Functionality.
 Import ListNotations.
 
 (** * Proofs that a function is an equivalence *)

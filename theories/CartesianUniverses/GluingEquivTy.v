@@ -16,7 +16,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingWeaken.
-From Loquat.CartesianUniverses Require Import GluingPathRules GluingPiRules GluingPiSigma ContextLaws EquivTyping Equivalences IdentityTyping
+From Loquat.CartesianUniverses Require Import GluingPathRules GluingPiRules GluingPiSigma ContextLaws EquivTyping Equivalences IdentityEquivTyping
   Inversion Renaming SubstLaws SyntaxLaws.
 Import ListNotations.
 

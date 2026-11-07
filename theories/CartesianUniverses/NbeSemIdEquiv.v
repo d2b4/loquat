@@ -11,8 +11,9 @@
     ([cper_id_is_equiv]): [com_u]'s equivalence along a trivial
     direction is the first, and [coe_is_equiv] coerces from the second.
 
-    Source: Written here, following IdentityTyping.v's [centre_typed],
-    [contraction_typed] and [id_is_equiv_typed], with the semantic
+    Source: Written here, following IdentityTyping.v's [centre_typed]
+    and [contraction_typed] and IdentityEquivTyping.v's
+    [id_is_equiv_typed], with the semantic
     rules, for the paper's [e'] (Angiuli, Brunerie, Coquand,
     Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian
     cubical type theory, Mathematical Structures in Computer Science

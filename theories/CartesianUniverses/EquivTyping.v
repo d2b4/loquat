@@ -3,7 +3,7 @@
     function at a typed point is a type; with the context that a
     judgment presupposes, and weakening of an equality of types by a
     term variable and by a dimension. For the typing of the identity
-    equivalence (IdentityTyping.v).
+    equivalence (IdentityEquivTyping.v).
 
     Source: Written here, for the definitions of Angiuli, Brunerie,
     Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
