@@ -79,6 +79,7 @@ also goes into its standards.
 
 ## Rocq: induction names, statements and records
 
+- `let '(A1, r1, d1) := ...` in a cubical system's statement, "The term has type stage while it is expected to have type dim": `d0` and `d1` are the dimension constants, so a pattern variable of that name is the constant. Name stages `q1`, `q2`. And `destruct ... as [| | A1 r1 d1 |]` beside a goal already binding `r1`, "r1 is already used": pick fresh names. (2026-11-07)
 - `induction` on `teq_`, wrong hypothesis names: a premise under no binder is `IHteq_` (`IHteq_1`, ... when several) after `induction 1`, placed after the `H`s; after `induction D` it is `D` with `IHD`; `unfold teq at 1; induction 1` keeps the first. So names copied from Π to Σ are off by one, and two premises appended last, one a derivation, add three names to an induction case, shifting an `inversion`'s names inside it by three. List them with `all: (idtac "--"; try (match reverse goal with H : _ |- _ => idtac H; fail end))` in a scratch copy, or read them with the MCP. (2026-11-05)
 - `[> eapply ... ]` in a copied proof listing the typing rules, goals out of step: insert new constructors in `Typing.v`'s order, and keep a slot such as `idtac` for `T_var` in `Substitution.v`. (2026-10-22)
 - `apply` or `exact` of a `Fixpoint`'s unfolding fails, a branch ignoring its first inductive argument (`bin T (bexact A)`) not reducing: over two inductive arguments with a body matching on the second, it picks the first as structural when both are guarded. Give `{struct B}`, and check with `Print`. (2026-10-21)
