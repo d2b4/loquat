@@ -33,7 +33,15 @@ fragment, which has no Kan composition and no Glue types.
   equations, since a normal Glue type is not well typed.
   Split, each part may split further:
   - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
-    `GluingS1ind*.v`, which reads composition at every line;
+    `GluingS1ind*.v`, which reads composition at every line. A term glued
+    and tied to a stuck composition has its tube and base glued and tied
+    to the reading's (`GluingS1Stuck.v`). Split:
+    - (n4d7b3b) the filler glued and tied (`GluingFillAt.v` at a premise
+      at the circle) and the motive glued and valid along `s1ind_comt`'s
+      line;
+    - (n4d7b3c) the premises of `s1ind_comt`'s composition from glued
+      `s1ind`s at its tube and base, so glued by `gkan_all`;
+    - (n4d7b3d) the induction on `gs1` and the rule `T_s1ind`;
   - (n4f) the fundamental lemma and soundness, after C3's
     `GluingFundamental.v` and C4-SNe's `CompFundamental.v` and
     `Soundness.v`, and normal trees, after C2's `NormalTrees.v`. Its

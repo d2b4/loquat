@@ -458,6 +458,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingTieLaws.v` | written | here, the laws of `GluingTie.v`; its variable after `NfOfNbe.v`'s `cenv_per_ren` |
 | `CartesianUniverses/GluingTieGlue.v` | written | here, a Glue type's `unglue` under the relation of `GluingTie.v`, over `NbeUnglueCross.v`'s `cper_cung_glue_l` |
 | `CartesianUniverses/GluingEnvStage.v` | written | here, by the decisions of 2026-11-05 in `decisions.md`, split out of `GluingTieGlue.v`: a stage's context's environment and the context's environment shifted to that stage are related |
+| `CartesianUniverses/GluingTieEval.v` | written | here: a well-typed term tied to its evaluation at its context's environment |
 | `CartesianUniverses/GluingTieUnglue.v` | written | here, by the decisions of 2026-11-05 in `decisions.md`: a term's tie at a Glue type from its parts and its `unglue`, the converse of `gtie_unglue`, and a tie along the model |
 | `CartesianUniverses/GluingEquivNf.v` | written | here, what a Glue type's parts hold of its equivalence's normal form, and its moves |
 | `CartesianUniverses/GluingTieMove.v` | written | here, what moving the relation of `GluingTie.v` along `glu_agree` asks |
@@ -568,6 +569,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingS1indParts.v` | written | here, following C3's `GluingS1indNf.v`: normal forms at the circle, a selected normal form at later stages, the motive's binder and its line |
 | `CartesianUniverses/GluingS1indBranch.v` | written | here, following C3's `GluingS1indNf.v` and C4's `NbeSemS1indNe.v`: the branch at `loop` at the fresh dimension |
 | `CartesianUniverses/GluingS1indNf.v` | written | here, following C3's `GluingS1indNf.v` and C4's `GluingIf.v`: `s1ind` under a glued substitution, at a scrutinee reading a normal form |
+| `CartesianUniverses/GluingS1Stuck.v` | written | here, after C3's `GluingS1indFill.v`, which has no ties: a term glued and tied at the circle to a stuck composition, its tube and base glued and tied to the reading's |
 | `CartesianUniverses/GluingEnvModel.v` | written | here, following C3's `GluingEnv.v`: judgments at an instance, and a term glued along the model |
 | `CartesianUniverses/GluingEnv.v` | written | here, following C3's `GluingEnv.v`: glued substitutions, holding the relation of `GluingTie.v` beside gluing |
 | `CartesianUniverses/GluingEnvExtend.v` | written | here, following C3's `GluingEnv.v`: extending a glued substitution, and judgments at one |
