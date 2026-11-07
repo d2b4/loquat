@@ -57,7 +57,7 @@ Hypotheses (Gr : cereg rho) (Hv : gglue_given l a T f B rho delta Delta T' f' B'
 Let HD : wf_ctx [] Delta := wf_ty_wf_ctx _ _ _ HW.
 
 (** On the cofibration, the type is its part. *)
-Lemma gty_one_glue_on : decide [] (csubst delta a) = true ->
+Lemma gty_one_given_on : decide [] (csubst delta a) = true ->
   gty_one l (TGlue a T f B) rho delta Delta (TGlue (csubst delta a) T' f' B').
 Proof.
   intros Hd.
@@ -72,7 +72,7 @@ Proof.
 Qed.
 
 (** Off it, the clause of its parts. *)
-Lemma gty_one_glue_off : decide [] (csubst delta a) = false ->
+Lemma gty_one_given_off : decide [] (csubst delta a) = false ->
   gty_one l (TGlue a T f B) rho delta Delta (TGlue (csubst delta a) T' f' B').
 Proof.
   intros Hd.
@@ -89,7 +89,7 @@ Qed.
 
 Lemma gty_one_glue_given : gty_one l (TGlue a T f B) rho delta Delta (TGlue (csubst delta a) T' f' B').
 Proof.
-  destruct (decide [] (csubst delta a)) eqn:Hd; [exact (gty_one_glue_on Hd) | exact (gty_one_glue_off Hd)].
+  destruct (decide [] (csubst delta a)) eqn:Hd; [exact (gty_one_given_on Hd) | exact (gty_one_given_off Hd)].
 Qed.
 
 End Closure.
