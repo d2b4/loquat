@@ -41,10 +41,13 @@ fragment, which has no Kan composition and no Glue types.
       case reads a decoding's composition from the predicate at the level below, which the induction of (n4e7) holds
       by an outer induction on the level, untested. Split, each part may split further:
       - (n4e6d3) `com_u`'s parts as `gglue_given` where its cofibration holds, split, each part may split further:
-        - (n4e6d3c) the record: where `α` holds, the tube at `r'` and `pair (coe_fun t r' r) (coe_is_equiv t r r')` by
-          `GluingEquivPair.v`, `GluingCoeFun.v` and `GluingCoeIsEquiv.v`, along the line of codes the tube gives at each stage
-          where `α` holds; where `r = r'`, the base and `id_equiv` by `GluingEquivCodes.v`; the model's relations from
-          `NbeKanUEquiv.v`; each moved to the split by `tsplit`'s equations;
+        - (n4e6d3c1) the pair of `coe_fun` and `coe_is_equiv` along a line of codes (`GluingCodeLine.v`), glued and tied at
+          `equiv` at one closure, by `GluingEquivPair.v`;
+        - (n4e6d3c2) the record: `tsplit`'s part glued and tied at `TU j` at each stage where the cofibration holds, by
+          `GluingCoeEquiv.v`'s line where `α` holds and the base where `r = r'`, which gives `gv_ty`, `gv_equiv` and
+          `gv_rel`, the model's relations from `NbeKanUEquiv.v`'s `cuhyps_equiv_bundle`; `gv_fun` and `gv_tie` by the pair
+          of `GluingCoeEquiv.v` where `α` holds, by `GluingEquivCodes.v`'s `id_equiv` where `r = r'`, each moved to the
+          split by `tsplit`'s equations;
       - (n4e6d4) the case `gkan_univ` by `GluingKanBound.v`'s `gkan_of_off`, off the cofibration `com`'s value read as
         `com_u`'s, whose instance `E_com_u` equates to `com` at `TU j`;
     - (n4e8) `gkan_tie` (`GluingKanStage.v`), by the decision of 2026-11-06 on an argument's

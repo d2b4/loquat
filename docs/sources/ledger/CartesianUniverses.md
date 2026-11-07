@@ -529,6 +529,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingEquivCodes.v` | written | here, following `GluingIsEquivPoint.v` and C4's `NbeSemIdEquiv.v`: the type of equivalences between two codes and the identity equivalence of a code, at one closure |
 | `CartesianUniverses/GluingEquivPair.v` | written | here, following `GluingEquivCodes.v`: a function and a proof between two codes, at one closure, and their pair glued and tied at the type of equivalences |
 | `CartesianUniverses/GluingCoeIsEquiv.v` | written | here, following `NbeKanCoeIsEquiv.v`, the same coercion in the model, and `gl_coe_fun` and `gtie_coe_fun` (`GluingCoeFun.v`); C3 has no universes |
+| `CartesianUniverses/GluingCoeEquiv.v` | written | here, following C4's `NbeKanCoeEquivPair.v`: the pair of `coe_fun` and `coe_is_equiv` along a line of codes, glued and tied at the type of equivalences |
 | `CartesianUniverses/GluingGlueClosure.v` | written | here, following C3's `GluingGlue.v`, at one closure instead of a rule's instance |
 | `CartesianUniverses/GluingKanSigma.v` | written | here, following C3's `GluingComAtSigma.v`: a composition at a Σ line in gluing, at the pair of the compositions of its components |
 | `CartesianUniverses/GluingKanCode.v` | written | here, following C4's `NbeElPrem.v` and `NbeKanEl.v`: the Kan predicate of gluing at a decoding of a code, through its abstraction |
