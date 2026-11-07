@@ -768,12 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `MLTT/AutoSubst/Extra.v` (D1), and `MLTTUniverses/AutoSubst/Extra.v` and `MLTTTarget/AutoSubst/Extra.v` (D3 and D5, an
-  identical pair), declare the notations `comp` and `idterm`, kept from LogRel-Coq, which no file reads: the token
-  `idterm` occurs nowhere else, and `comp` elsewhere only as C4's own type of computations. The unused-declaration scans
-  of earlier reviews took lemmas and definitions, not these. Deleting them gains two fewer names to read past at `arr`, and
-  nothing builds on them. Fix: delete both lines from the three files. D1's and D3's copies compile so outside the
-  repository; D5's is the same text.
 - D1 (`MLTT/`) has 34 imports in 27 files that the file does not need and that spare it modules loaded by no other route,
   as `docs/process/reviewing.md` asks. By file: `Algorithmic/ConvTransitivity.v` `ConvConvAlgo`;
   `AlgorithmicJudgments.v` and `LogicalRelation/Definition/Prelude.v` `GenericAll`; `GenericDerived.v` `GenericConsequences`;

@@ -50,8 +50,6 @@ Ltac refold_step ::= first [ progress change_autosubst | progress fold_autosubst
 Arguments Ren_term _ _ /.
 
 Notation arr A B := (tProd A B⟨↑⟩).
-Notation comp A f g := (tLambda A (tApp f⟨↑⟩ (tApp g⟨↑⟩ (tRel 0)))).
-Notation idterm A  := (tLambda A (tRel 0)).
 
 Lemma subst_arr A B σ : (arr A B)[σ] = arr A[σ] B[σ].
 Proof. now asimpl. Qed.
