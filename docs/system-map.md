@@ -768,7 +768,3 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- The rows of `CartesianUniverses/GluingComGlueAligned.v` and `GluingKanGlueOff.v` in the ledger file
-  `docs/sources/ledger/CartesianUniverses.md` (section 7) are stale since 26dd5a64: the first names the premises of the
-  model's `icom_glue`, the second the model's premises at a later stage, and neither file has them now. The fix gains a
-  ledger that says what the files hold, and nothing builds on it. Fix: reword both rows to the files' headers.
