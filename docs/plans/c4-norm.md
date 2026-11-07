@@ -38,10 +38,11 @@ fragment, which has no Kan composition and no Glue types.
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
     - (n4e8) `gkan_tie` (`GluingKanStage.v`), by the decision of 2026-11-06 on an argument's
-      tie: from the closure's Kan predicate against any right side (`ckan_at_el_any`,
-      `ckan_at_con_any` and the case at each former, generalising `NbeKanPiAny.v` beyond
-      parts that are decodings), at the instance's line, which `gcom_prem`'s `gp_rel` relates to the
-      closure, as `GluingKanUniv.v`'s `gkan_tie_univ` does at a universe;
+      tie: `GluingKanTie.v`'s `gtie_com_of_ckan` reads it from the Kan predicate between the instance's
+      line in the context's environment and the closure's line, at every level, as `GluingKanUniv.v`'s
+      `gkan_tie_univ` does at a universe. What is left is that predicate at each other former, from the
+      closure's Kan predicate against any right side (`ckan_at_el_any`, `ckan_at_con_any` and the case at
+      each former, generalising `NbeKanPiAny.v` beyond parts that are decodings);
     - (n4e7) the induction, and with it the rule `T_com`, by `GluingComRule.v`'s `gsem_com_of_kan`.
       `GluingKan.v`'s `gcom_prem` asks the model's relations of a composition's parts and of the
       composition; at a part of a line they should come from the line's `ckv` (`NbeKanLineAll.v`),

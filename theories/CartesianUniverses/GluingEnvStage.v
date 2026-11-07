@@ -68,6 +68,35 @@ Proof.
   rewrite ty_subst_id, !tm_subst_id in P; exact P.
 Qed.
 
+(** The relation at a type of a later stage moves from that stage's environment to the context's shifted. *)
+Lemma cper_type_stage s Delta Y c c' : wf_ctx [] Delta -> wf_ty [] (dctx s Delta) Y ->
+  cper Y (cenv_id (dctx s Delta)) dvar c c' -> cper Y (cenv_shift s (cenv_id Delta)) dvar c c'.
+Proof.
+  intros HD HY P.
+  pose proof (cereg_cenv_ctx (dctx s Delta) (fun k => k)) as Gr.
+  pose proof (cereg_shift s _ (cereg_cenv_ctx Delta (fun k => k))) as Gx.
+  destruct (cteq_env_stage s Delta _ HD HY) as (l & R & D).
+  exact (proj2 (cper_iff _ _ _ _ _ _ _ _ _ _ Gx Gr (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ D (cereg_mono _ Gr) (cereg_mono _ Gx))))
+    (proj1 (cper_iff _ _ _ _ _ _ _ _ _ _ Gr Gx D) P)).
+Qed.
+
+(** A term's reading under a stage [ζ] into a later context, from the relation in that context's environment. *)
+Lemma cper_stage_env_at sigma zeta Delta Y t g : wf_ctx [] Delta ->
+  has_ty [] (dctx sigma Delta) (tm_dsubst zeta t) (ty_dsubst zeta Y) ->
+  cper (ty_dsubst zeta Y) (cenv_id (dctx sigma Delta)) dvar (ceval (tm_dsubst zeta t) (cenv_id (dctx sigma Delta)) dvar) g ->
+  cper Y (cenv_shift sigma (cenv_id Delta)) (dcomp dvar zeta) (ceval t (cenv_shift sigma (cenv_id Delta)) (dcomp dvar zeta)) g.
+Proof.
+  intros HD Ht P.
+  pose proof (cereg_cenv_ctx (dctx sigma Delta) (fun k => k)) as Gr.
+  pose proof (cereg_shift sigma _ (cereg_cenv_ctx Delta (fun k => k))) as Gx.
+  pose proof (cper_trans _ _ _ _ _ _ Gr (cper_sym _ _ _ _ _ Gr (cper_env_stage _ _ _ _ HD Ht)) P) as P1.
+  pose proof (cper_type_stage _ _ _ _ _ HD (has_ty_wf_ty _ _ _ _ Ht) P1) as P2.
+  pose proof (proj1 (cper_ty_dsubst _ _ _ _ _ _ Gx) P2) as P3.
+  assert (RE : creg (ceval t (cenv_shift sigma (cenv_id Delta)) (dcomp dvar zeta))) by exact (creg_eval _ _ _ Gx).
+  pose proof (proj2 (cper_reg _ _ _ _ _ P3)) as Rg.
+  exact (cper_csim_r _ _ _ _ _ _ _ Gx RE Rg (csim_dsubst_at zeta t _ dvar) (csim_refl g) P3).
+Qed.
+
 (** A term's reading at a later stage, from the relation in that stage's environment. *)
 Lemma cper_stage_env sigma Delta Y t g : wf_ctx [] Delta ->
   has_ty [] (dctx sigma Delta) (tm_dsubst sigma t) (ty_dsubst sigma Y) ->
@@ -75,19 +104,10 @@ Lemma cper_stage_env sigma Delta Y t g : wf_ctx [] Delta ->
   cper Y (cenv_shift sigma (cenv_id Delta)) (dcomp sigma dvar) (ceval t (cenv_shift sigma (cenv_id Delta)) (dcomp sigma dvar)) g.
 Proof.
   intros HD Ht P.
-  pose proof (cereg_cenv_ctx (dctx sigma Delta) (fun k => k)) as Gr.
   pose proof (cereg_shift sigma _ (cereg_cenv_ctx Delta (fun k => k))) as Gx.
-  destruct (cteq_env_stage sigma Delta _ HD (has_ty_wf_ty _ _ _ _ Ht)) as (l & R & D).
-  pose proof (cper_trans _ _ _ _ _ _ Gr (cper_sym _ _ _ _ _ Gr (cper_env_stage _ _ _ _ HD Ht)) P) as P1.
-  pose proof (proj2 (cper_iff _ _ _ _ _ _ _ _ _ _ Gx Gr (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ D (cereg_mono _ Gr) (cereg_mono _ Gx))))
-    (proj1 (cper_iff _ _ _ _ _ _ _ _ _ _ Gr Gx D) P1)) as P2.
-  pose proof (proj1 (cper_ty_dsubst _ _ _ _ _ _ Gx) P2) as P3.
   assert (Sd : seq (dcomp dvar sigma) (dcomp sigma dvar))
     by exact (seq_trans _ _ _ (dcomp_id_l _) (seq_sym _ _ (dcomp_id_r _))).
-  assert (RE : creg (ceval t (cenv_shift sigma (cenv_id Delta)) (dcomp dvar sigma))) by exact (creg_eval _ _ _ Gx).
-  pose proof (proj2 (cper_reg _ _ _ _ _ P3)) as Rg.
-  pose proof (cper_csim_r _ _ _ _ _ _ _ Gx RE Rg (csim_dsubst_at sigma t _ dvar) (csim_refl g) P3) as P4.
-  pose proof (cper_eenv _ _ _ _ _ _ _ Gx Gx (ceenv_refl _) Sd P4) as P5a.
+  pose proof (cper_eenv _ _ _ _ _ _ _ Gx Gx (ceenv_refl _) Sd (cper_stage_env_at _ _ _ _ _ _ HD Ht P)) as P5a.
   exact (cper_l_eq _ _ _ _ _ _ Gx (creg_eval _ _ _ Gx) (comp_eq_eval t _ _ _ _ (ceenv_refl _) Sd) P5a).
 Qed.
 
