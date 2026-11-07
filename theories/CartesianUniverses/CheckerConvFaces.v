@@ -50,6 +50,23 @@ Definition clo_read_face C1 C2 (F : list eqn) : Prop :=
   | None => True
   end.
 
+(** Whether two closures read alike on the face [F], decided when, if
+    unification solves it, each closure's instance at its unifier is
+    related to some type. *)
+Definition clo_read_face_dec C1 C2 F :
+  match solve dvar F with
+  | Some theta => (exists Gamma T, crel_ty Gamma T (clo_at theta C1)) /\
+      (exists Gamma T, crel_ty Gamma T (clo_at theta C2))
+  | None => True
+  end -> {clo_read_face C1 C2 F} + {~ clo_read_face C1 C2 F}.
+Proof.
+  unfold clo_read_face; destruct (solve dvar F) as [theta |]; [| now left]; intros H; apply clo_read_dec.
+  - destruct H as ((? & ? & H) & _); exact (proj1 (crel_ty_reads _ _ _ H)).
+  - destruct H as (_ & (? & ? & H)); exact (proj1 (crel_ty_reads _ _ _ H)).
+  - destruct H as ((? & ? & H) & _); exact (proj2 (crel_ty_reads _ _ _ H)).
+  - destruct H as (_ & (? & ? & H)); exact (proj2 (crel_ty_reads _ _ _ H)).
+Defined. (* computes: a decider, run by reduction *)
+
 (** * Equality by readings, face by face *)
 
 (** Two closures related under [φ] to valid types read alike on every
@@ -77,12 +94,10 @@ Definition clo_eq_dec_cof phi Gamma T1 T2 C1 C2 : wf_ty phi Gamma T1 -> wf_ty ph
 Proof.
   intros W1 W2 H1 H2.
   assert (D : forall F, In F (choices (map nf phi)) -> {clo_read_face C1 C2 F} + {~ clo_read_face C1 C2 F}).
-  { intros F HF; pose proof (face_solve phi F HF) as Hf.
+  { intros F HF; apply clo_read_face_dec.
     pose proof (proj1 (Forall_forall _ _) H1 F HF) as G1; pose proof (proj1 (Forall_forall _ _) H2 F HF) as G2.
-    unfold crel_face, clo_read_face in *; destruct (solve dvar F) as [theta |]; [| now left].
-    pose proof (wf_ty_inst _ _ _ _ W1 (proj1 Hf)) as V1; pose proof (wf_ty_inst _ _ _ _ W2 (proj1 Hf)) as V2.
-    destruct (clo_eq_dec _ _ _ _ _ V1 V2 G1 G2) as [E | E]; [left | right];
-      rewrite <- (crel_ty_eq_read _ _ _ _ _ V1 V2 G1 G2); exact E. }
+    unfold crel_face in G1, G2; destruct (solve dvar F) as [theta |]; [| exact I].
+    split; eexists _, _; eassumption. }
   destruct (Forall_in_dec _ _ D) as [E | E]; [left | right];
     rewrite (crel_ty_eq_cof _ _ _ _ _ _ W1 W2 H1 H2); exact E.
 Defined. (* computes: a decider, run by reduction *)

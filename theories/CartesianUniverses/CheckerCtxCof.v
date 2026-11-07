@@ -22,7 +22,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Import NbeFiberEq NbeUnatOfTeq NbeRenLaws NbeSemDsubst
-  NbeSemComplete ContextLaws CheckerCtx CheckerConvFaces.
+  NbeSemComplete ContextLaws CheckerCtx CheckerConv CheckerConvFaces.
 Import ListNotations.
 
 (** * Closures of variables *)
@@ -103,9 +103,6 @@ Proof.
 Qed.
 
 (** * Contexts under hypotheses *)
-
-(** A closure's environment is regular. *)
-Definition clo_reg (C : clo) : Prop := let '(_, rho, _) := C in cereg rho.
 
 (** The closures [D] related to the context [Γ] under [φ]: as many, with
     regular environments, and on each face of [φ] that unification

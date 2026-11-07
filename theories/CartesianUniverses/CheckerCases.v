@@ -24,7 +24,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Import NfOfUnique Presupposition SysLaws CheckerCtx
-  CheckerConv CheckerConvFaces CheckerCtxCof.
+  CheckerConvFaces CheckerCtxCof.
 Import ListNotations.
 
 (** * Decisions *)
@@ -78,21 +78,12 @@ Proof.
   intros Ex [[C0 H0] | N]; [| right; intros Gamma A HG _ Ht; exact (N Gamma HG A Ht)].
   assert (Dec : forall F, In F (choices (map nf phi)) ->
     {clo_read_face C0 C F} + {~ clo_read_face C0 C F}).
-  { intros F HF; unfold clo_read_face.
-    destruct (solve dvar F) as [theta |] eqn:Es; [| now left].
-    assert (R : exists Gamma A T, crel_ty (dctx theta Gamma) (ty_dsubst theta T) (clo_at theta C0) /\
-      crel_ty (dctx theta Gamma) (ty_dsubst theta A) (clo_at theta C)).
-    { destruct Ex as (Gamma & A & HG & _ & HA); destruct (H0 Gamma HG) as (T & _ & HT).
-      exists Gamma, A, T; unfold crel_ty_cof in HT, HA; rewrite Forall_forall in HT, HA.
-      specialize (HT F HF); specialize (HA F HF); unfold crel_face in HT, HA; rewrite Es in HT, HA.
-      exact (conj HT HA). }
-    apply clo_read_dec.
-    - destruct R as (Gamma & A & T & H1 & _); destruct (clo_at theta C0) as [[? ?] ?]; exact (proj1 H1).
-    - destruct R as (Gamma & A & T & _ & H2); destruct (clo_at theta C) as [[? ?] ?]; exact (proj1 H2).
-    - destruct R as (Gamma & A & T & H1 & _); destruct (clo_at theta C0) as [[? ?] ?] eqn:EC.
-      destruct (crel_read _ _ _ _ _ H1) as (N & (m & Em) & _); exists m, N; exact Em.
-    - destruct R as (Gamma & A & T & _ & H2); destruct (clo_at theta C) as [[? ?] ?] eqn:EC.
-      destruct (crel_read _ _ _ _ _ H2) as (N & (m & Em) & _); exists m, N; exact Em. }
+  { intros F HF; apply clo_read_face_dec.
+    destruct Ex as (Gamma & A & HG & _ & HA); destruct (H0 Gamma HG) as (T & _ & HT).
+    unfold crel_ty_cof in HT, HA; rewrite Forall_forall in HT, HA.
+    specialize (HT F HF); specialize (HA F HF); unfold crel_face in HT, HA.
+    destruct (solve dvar F) as [theta |]; [| exact I].
+    split; eexists _, _; eassumption. }
   destruct (Forall_in_dec _ _ Dec) as [E | NE]; [left | right]; intros Gamma A HG (WA & HA).
   - destruct (H0 Gamma HG) as (T & (HT & _) & HTC).
     apply (T_conv _ _ _ _ _ HT).

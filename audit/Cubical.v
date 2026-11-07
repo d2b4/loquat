@@ -1425,6 +1425,7 @@ From Loquat.CartesianUniverses Require CheckerConvFaces.
 
 Print Assumptions Loquat.CartesianUniverses.CheckerConvFaces.crel_ty_eq_cof.
 Print Assumptions Loquat.CartesianUniverses.CheckerConvFaces.clo_eq_dec_cof.
+Print Assumptions Loquat.CartesianUniverses.CheckerConvFaces.clo_read_face_dec.
 
 From Loquat.CartesianUniverses Require CheckerCtxCof CheckerCases.
 

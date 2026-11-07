@@ -38,12 +38,31 @@ Proof.
   exists N; split; [exact HN | exact (nbety_of_cteq _ _ _ _ _ _ _ Gr D HN)].
 Qed.
 
-(** The reading of a closure related to a type, found by search. *)
-Definition clo_read_found Gamma T C : crel_ty Gamma T C -> {N | exists m, clo_read m C = Some N}.
+(** A closure's environment is regular. *)
+Definition clo_reg (C : clo) : Prop := let '(_, rho, _) := C in cereg rho.
+
+(** A closure related to a type has a regular environment and reads
+    back at some fuel. *)
+Lemma crel_ty_reads Gamma T C : crel_ty Gamma T C -> clo_reg C /\ exists m N, clo_read m C = Some N.
 Proof.
-  intros H; apply fuel_search; destruct C as [[A rho] delta].
-  destruct (crel_read _ _ _ _ _ H) as (N & (m & E) & _); now exists m, N.
-Defined. (* computes: a search, run by reduction *)
+  destruct C as [[A rho] delta]; intros H; split; [exact (proj1 H) |].
+  destruct (crel_read _ _ _ _ _ H) as (N & (m & E) & _); exists m, N; exact E.
+Qed.
+
+(** Whether two closures with regular environments, each of which reads
+    back at some fuel, share a reading, decided by comparing the readings
+    the searches find. *)
+Definition clo_read_dec C1 C2 : clo_reg C1 -> clo_reg C2 ->
+  (exists m N, clo_read m C1 = Some N) -> (exists m N, clo_read m C2 = Some N) ->
+  {exists N, (exists m, clo_read m C1 = Some N) /\ (exists m, clo_read m C2 = Some N)}
+  + {~ exists N, (exists m, clo_read m C1 = Some N) /\ (exists m, clo_read m C2 = Some N)}.
+Proof.
+  intros G1 G2 X1 X2.
+  destruct (fuel_search _ X1) as [N1 E1], (fuel_search _ X2) as [N2 E2].
+  destruct (ty_dec N1 N2) as [<- | NE]; [left; exists N1; exact (conj E1 E2) | right].
+  intros (N & F1 & F2); apply NE; destruct C1 as [[A1 r1] d1], C2 as [[A2 r2] d2].
+  rewrite (crbty_unique _ _ _ _ _ G1 E1 F1), (crbty_unique _ _ _ _ _ G2 E2 F2); reflexivity.
+Defined. (* computes: a decider, run by reduction *)
 
 (** * Equality by readings *)
 
@@ -83,25 +102,9 @@ Definition clo_eq_dec Gamma T1 T2 C1 C2 : wf_ty [] Gamma T1 -> wf_ty [] Gamma T2
   crel_ty Gamma T1 C1 -> crel_ty Gamma T2 C2 ->
   {ty_eq [] Gamma T1 T2} + {~ ty_eq [] Gamma T1 T2}.
 Proof.
-  intros W1 W2 H1 H2.
-  destruct (clo_read_found _ _ _ H1) as [N1 E1], (clo_read_found _ _ _ H2) as [N2 E2].
-  destruct (ty_dec N1 N2) as [E | E]; [left | right];
-    rewrite (crel_ty_eq _ _ _ _ _ _ _ W1 W2 H1 H2 E1 E2); exact E.
-Defined. (* computes: a decider, run by reduction *)
-
-(** Whether two closures with regular environments, each of which reads
-    back at some fuel, share a reading, decided by comparing the readings
-    the searches find. *)
-Definition clo_read_dec C1 C2 : (let '(_, r, _) := C1 in cereg r) -> (let '(_, r, _) := C2 in cereg r) ->
-  (exists m N, clo_read m C1 = Some N) -> (exists m N, clo_read m C2 = Some N) ->
-  {exists N, (exists m, clo_read m C1 = Some N) /\ (exists m, clo_read m C2 = Some N)}
-  + {~ exists N, (exists m, clo_read m C1 = Some N) /\ (exists m, clo_read m C2 = Some N)}.
-Proof.
-  intros G1 G2 X1 X2.
-  destruct (fuel_search _ X1) as [N1 E1], (fuel_search _ X2) as [N2 E2].
-  destruct (ty_dec N1 N2) as [<- | NE]; [left; exists N1; exact (conj E1 E2) | right].
-  intros (N & F1 & F2); apply NE; destruct C1 as [[A1 r1] d1], C2 as [[A2 r2] d2].
-  rewrite (crbty_unique _ _ _ _ _ G1 E1 F1), (crbty_unique _ _ _ _ _ G2 E2 F2); reflexivity.
+  intros W1 W2 H1 H2; destruct (crel_ty_reads _ _ _ H1) as (G1 & X1), (crel_ty_reads _ _ _ H2) as (G2 & X2).
+  destruct (clo_read_dec _ _ G1 G2 X1 X2) as [E | E]; [left | right];
+    rewrite (crel_ty_eq_read _ _ _ _ _ W1 W2 H1 H2); exact E.
 Defined. (* computes: a decider, run by reduction *)
 
 (** * Examples *)

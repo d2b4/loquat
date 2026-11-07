@@ -769,10 +769,3 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- C4's checker files decide twice whether two closures read alike at a solved face's unifier.
-  `CheckerConvFaces.v`'s `clo_eq_dec_cof` decides it inside its proof through `clo_eq_dec` and `crel_ty_eq_read`,
-  and `CheckerCases.v`'s `check_inferred` again through `clo_read_dec`; and `clo_read_dec`'s hypotheses spell out
-  `CheckerCtxCof.v`'s `clo_reg` inline. Fixing it states the face's decision once, where the open parts (e3d3b)
-  to (e3d3d) of C4's Dec, which compare closures face by face, would use it. Fix: move `clo_reg` to
-  `CheckerConv.v` and state `clo_read_dec` with it; add to `CheckerConvFaces.v` one decider of `clo_read_face C1 C2
-  F`, given on a solved face that each closure's instance is related to some type, used by both proofs.
