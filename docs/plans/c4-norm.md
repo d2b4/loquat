@@ -38,8 +38,9 @@ fragment, which has no Kan composition and no Glue types.
     to the reading's (`GluingS1Stuck.v`), and so the premises at the
     circle in `s1ind_comt`'s environment and its filler glued and tied
     at every point (`GluingS1indFill.v`); the motive is glued and valid
-    along `s1ind_comt`'s line (`GluingS1indLine.v`). Split:
-    - (n4d7b3c) the premises of `s1ind_comt`'s composition from glued
+    along `s1ind_comt`'s line (`GluingS1indLine.v`), and its composition's
+    premises hold in the model (`NbeS1indComPrem.v`). Split:
+    - (n4d7b3c2) the premises of `s1ind_comt`'s composition from glued
       `s1ind`s at its tube and base, so glued by `gkan_all`;
     - (n4d7b3d) the induction on `gs1` and the rule `T_s1ind`;
   - (n4f) the fundamental lemma and soundness, after C3's
