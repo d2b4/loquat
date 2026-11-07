@@ -767,9 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `GluingEnv.v`'s `genv_nil` (C4), an `Example` that thirteen lines across the gluing files read, is `GluingIsEquivPoint.v`'s
-  `genv_nil_at` at the empty context and the identity stage, restating its proof. `genv_nil_at` is a law of `genv`
-  and sits in a file about a line's points. Fixing it gains one proof
-  and the law beside the notion. Fix: move `genv_nil_at` to `GluingEnv.v` and prove `genv_nil` by it; no statement
-  changes.

@@ -38,6 +38,13 @@ Definition genv (phi : list cof) (Gamma Delta : list ty) (tau : nat -> tm) (rho 
     gtie Delta (ty_subst tau (ty_dsubst delta A)) (tau n) (rho n) /\
     exists l, gl l A rho delta Delta (ty_subst tau (ty_dsubst delta A)) (tau n) (rho n).
 
+(** The empty substitution, at any closure. *)
+Lemma genv_nil_at Delta E D : wf_ctx [] Delta -> cereg E -> genv [] [] Delta var E D.
+Proof.
+  intros HD G; split; [apply Instances.sat_nil | split; [apply C_nil | split; [exact HD | split; [exact G | split; [exact I |]]]]].
+  intros n A Hn; inversion Hn.
+Qed.
+
 (** An instance, at a later stage and renaming. *)
 Lemma ty_later sigma xi tau delta A :
   ty_ren xi (ty_dsubst sigma (ty_subst tau (ty_dsubst delta A))) =
@@ -208,7 +215,4 @@ Qed.
 
 (** The empty substitution is glued at the identity stage. *)
 Example genv_nil rho : cereg rho -> genv [] [] [] var rho dvar.
-Proof.
-  intros Gr; split; [apply Instances.sat_nil | split; [apply C_nil | split; [apply C_nil | split; [exact Gr | split; [exact I |]]]]].
-  intros n A Hn; inversion Hn.
-Qed.
+Proof. intros Gr; exact (genv_nil_at _ _ _ (C_nil _) Gr). Qed.

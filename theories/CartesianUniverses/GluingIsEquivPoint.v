@@ -45,13 +45,6 @@ Proof.
   apply cteq_is_equiv; [exact GT | exact Gx | apply kreach_cteq_el; first [exact GT | exact Gx | exact Pa] | apply kreach_cteq_el; first [exact GT | exact Gx | exact Pb] | exact Pf].
 Qed.
 
-(** The empty substitution, at any closure. *)
-Lemma genv_nil_at Delta E D : wf_ctx [] Delta -> cereg E -> genv [] [] Delta var E D.
-Proof.
-  intros HD G; split; [apply Instances.sat_nil | split; [apply C_nil | split; [exact HD | split; [exact G | split; [exact I |]]]]].
-  intros n A Hn; inversion Hn.
-Qed.
-
 Section Point.
 Variables (l j : nat) (U : tm) (E : cenv) (D : stage) (Delta : list ty) (u : tm) (q p : dim).
 Hypotheses (G : cereg E) (H : gcode_line l j U E D Delta u)
