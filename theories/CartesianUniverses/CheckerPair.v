@@ -1,16 +1,16 @@
 (** The case of pairs in C4's checker, under no cofibration hypotheses
     or absurd ones. Under none, a pair is checked against a closure by
     reading the closure back: when its normal type is a Σ type, the
-    types related to it are Σ types (HeadInversion.v), and a search over
-    fuels finds one at which the closure unfolds to a Σ closure; the
-    first component is checked against its domain, and the second
-    against its family at the first component's value in the context's
-    environment, which is related to the family's instance at the first
-    component ([crel_sigma_fst]). When the normal type is not a Σ type,
-    no type related to it is a Σ type, and the pair has none of them
-    (TermInversion.v). Under absurd hypotheses every type is equal to
-    every other, and the components are checked at the booleans. Part
-    (e3d3b3b) of C4's Dec (docs/plans/c4-dec.md).
+    types related to it are Σ types, and a search over fuels finds
+    one at which the closure unfolds to a Σ closure (CheckerFormer.v's
+    [read_sigma]); the first component is checked against its domain,
+    and the second against its family at the first component's value in
+    the context's environment, which is related to the family's
+    instance at the first component ([crel_sigma_fst]). When the normal
+    type is not a Σ type, no type related to it is a Σ type, and the
+    pair has none of them (TermInversion.v). Under absurd hypotheses
+    every type is equal to every other, and the components are checked
+    at the booleans. Part (e3d3b3b) of C4's Dec (docs/plans/c4-dec.md).
 
     Source: Written here, following C3's CheckerIntro.v
     (CartesianCircle), its [check_pair], whose Σ head is read off the
@@ -25,26 +25,9 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Import SubstOrder NbeRenLaws NbeSemComplete NbeSemMotive GluingParts
-  Presupposition HeadInversion TermInversion CheckerCtx CheckerHead CheckerParts CheckerConv
-  CheckerCtxCof CheckerCases CheckerSyn CheckerBool.
+  Presupposition TermInversion CheckerCtx CheckerHead CheckerParts CheckerCtxCof CheckerCases CheckerSyn
+  CheckerBool CheckerFormer.
 Import ListNotations.
-
-(** * The head of a closure's reading *)
-
-(** A type whose normal type is not a Σ type is equal to no Σ type. *)
-Lemma nbety_not_sigma Gamma T N : nbety Gamma T N -> (forall NA NB, N <> TSigma NA NB) ->
-  forall A B, ~ ty_eq [] Gamma (TSigma A B) T.
-Proof.
-  intros R HN A B E; destruct (nbety_sigma_head _ _ _ _ _ (TE_sym _ _ _ _ E) R) as (NA & NB & -> & _).
-  exact (HN _ _ eq_refl).
-Qed.
-
-(** The parts of a Σ closure. *)
-Definition sigma_of (C : clo) : option (ty * ty * cenv * stage) :=
-  match C with (TSigma A B, rho, delta) => Some (A, B, rho, delta) | _ => None end.
-
-Lemma sigma_of_some C A B rho delta : sigma_of C = Some (A, B, rho, delta) -> C = (TSigma A B, rho, delta).
-Proof. destruct C as [[[] r] d]; cbn; try discriminate; intros E; injection E as -> -> -> ->; reflexivity. Qed.
 
 (** * The family at the first component *)
 
@@ -113,27 +96,8 @@ Qed.
 Definition check_pair_nil u v : checks [] u -> checks [] v -> checks [] (pair u v).
 Proof.
   intros cu cv D [[A rho] delta] Ex.
-  assert (Hr : exists m N, clo_read m (A, rho, delta) = Some N)
-    by (destruct Ex as (Gamma & T & _ & _ & HT); exact (proj2 (crel_ty_reads _ _ _ (crel_ty_of_cof_nil _ _ _ HT)))).
-  destruct (fuel_search _ Hr) as [N HN].
-  assert (Nt : (forall NA NB, N <> TSigma NA NB) -> forall Gamma T, ctx_of [] D Gamma ->
-    ty_of [] Gamma (A, rho, delta) T -> ~ has_ty [] Gamma (pair u v) T).
-  { intros HNp Gamma T _ (_ & HT) (X0 & (A0 & B0 & -> & _) & E)%has_ty_inv.
-    exact (nbety_not_sigma _ _ _ (crel_nbety _ _ _ _ (crel_ty_of_cof_nil _ _ _ HT) HN) HNp _ _ E). }
-  destruct N as [| | NA NB | | | | |]; try (right; apply Nt; intros ? ? ?; discriminate).
-  assert (Hs : forall Gamma T, ctx_of [] D Gamma -> ty_of [] Gamma (A, rho, delta) T ->
-    exists X Y, ty_eq [] Gamma T (TSigma X Y)).
-  { intros Gamma T _ (WT & HT).
-    destruct (nbety_sigma_inv _ _ _ _ WT (crel_nbety _ _ _ _ (crel_ty_of_cof_nil _ _ _ HT) HN)) as (X & Y & E & _).
-    exists X, Y; exact E. }
-  assert (Exh : exists m v, sigma_of (cwhd m A rho delta) = Some v).
-  { destruct Ex as (Gamma & T & HG & HT); destruct (Hs _ _ HG HT) as (X & Y & E).
-    destruct (crel_sigma _ _ _ _ _ _ _ (crel_ty_of_cof_nil _ _ _ (proj2 HT)) (TE_sym _ _ _ _ E))
-      as (m & A' & B' & rho' & delta' & Ew & _).
-    exists m, (A', B', rho', delta'); rewrite Ew; reflexivity. }
-  destruct (fuel_search _ Exh) as [[[[A' B'] rho'] delta'] Hh].
-  assert (Ew : exists m, cwhd m A rho delta = (TSigma A' B', rho', delta'))
-    by (destruct Hh as (m & Hm); exists m; exact (sigma_of_some _ _ _ _ _ Hm)).
+  destruct (read_sigma _ _ _ _ Ex) as [[[[[A' B'] rho'] delta'] [Ew Hs]] | Hn];
+    [| right; intros Gamma T HG HT (X0 & (A0 & B0 & -> & _) & E)%has_ty_inv; exact (Hn _ _ HG HT _ _ E)].
   assert (Ex1 : exists Gamma X, ctx_of [] D Gamma /\ ty_of [] Gamma (A', rho', delta') X).
   { destruct Ex as (Gamma & T & HG & HT), Ew as (m & Ew).
     destruct (pair_parts _ _ _ _ _ _ _ _ _ _ _ HG HT (Hs _ _ HG HT) Ew) as (X & _ & _ & H1 & _).
@@ -182,10 +146,3 @@ Proof.
   destruct phi as [| c phi']; [exact (check_pair_nil _ _ cu cv) |].
   exfalso; destruct Hf as [E | Hb]; [discriminate | exact (Nb Hb)].
 Defined. (* computes: a decider, run by reduction *)
-
-(** * Examples *)
-
-(** The booleans read back to themselves, so they are equal to no Σ
-    type. *)
-Example bool_not_sigma A B : ~ ty_eq [] [] (TSigma A B) TBool.
-Proof. apply (nbety_not_sigma _ _ TBool); [exists 1; reflexivity | intros ? ? ?; discriminate]. Qed.

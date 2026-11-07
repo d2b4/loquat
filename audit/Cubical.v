@@ -1453,6 +1453,12 @@ Print Assumptions Loquat.CartesianUniverses.CheckerBool.form_sigma.
 Print Assumptions Loquat.CartesianUniverses.CheckerBool.infer_bool.
 Print Assumptions Loquat.CartesianUniverses.CheckerBool.infer_if.
 
+From Loquat.CartesianUniverses Require CheckerFormer.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerFormer.read_former.
+Print Assumptions Loquat.CartesianUniverses.CheckerFormer.read_pi.
+Print Assumptions Loquat.CartesianUniverses.CheckerFormer.read_sigma.
+
 From Loquat.CartesianUniverses Require CheckerLam.
 
 Print Assumptions Loquat.CartesianUniverses.CheckerLam.lam_parts.

@@ -1,10 +1,10 @@
 (** The case of [λ] in C4's checker, under no cofibration hypotheses or
     absurd ones. Under none, a [λ] is checked against a closure by
     reading the closure back: when its normal type is a Π type, the
-    types related to it are Π types (HeadInversion.v), and a search over
-    fuels finds one at which the closure unfolds to a Π closure, whose
-    domain extends the context and whose family, at the variable
-    reflected at the domain, the body is checked against
+    types related to it are Π types, and a search over fuels finds
+    one at which the closure unfolds to a Π closure (CheckerFormer.v's
+    [read_pi]), whose domain extends the context and whose family, at
+    the variable reflected at the domain, the body is checked against
     (CheckerParts.v); when it is not, no type related to it is a Π type,
     and the [λ] has none of them (TermInversion.v). Under absurd
     hypotheses every type is equal to every other, and the body is
@@ -21,27 +21,11 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Import NfOfNbe GluingParts
-  Presupposition HeadInversion TermInversion CheckerCtx CheckerHead CheckerParts CheckerConv
-  CheckerCtxCof CheckerConvFaces CheckerCases CheckerSyn CheckerBool.
+From Loquat.CartesianUniverses Require Import GluingParts Presupposition TermInversion CheckerHead
+  CheckerParts CheckerCtxCof CheckerCases CheckerSyn CheckerBool CheckerFormer.
 Import ListNotations.
 
-(** * The head of a closure's reading *)
-
-(** A type whose normal type is not a Π type is equal to no Π type. *)
-Lemma nbety_not_pi Gamma T N : nbety Gamma T N -> (forall NA NB, N <> TPi NA NB) ->
-  forall A B, ~ ty_eq [] Gamma (TPi A B) T.
-Proof.
-  intros R HN A B E; destruct (nbety_pi_head _ _ _ _ _ (TE_sym _ _ _ _ E) R) as (NA & NB & -> & _).
-  exact (HN _ _ eq_refl).
-Qed.
-
-(** The parts of a Π closure. *)
-Definition pi_of (C : clo) : option (ty * ty * cenv * stage) :=
-  match C with (TPi A B, rho, delta) => Some (A, B, rho, delta) | _ => None end.
-
-Lemma pi_of_some C A B rho delta : pi_of C = Some (A, B, rho, delta) -> C = (TPi A B, rho, delta).
-Proof. destruct C as [[[] r] d]; cbn; try discriminate; intros E; injection E as -> -> -> ->; reflexivity. Qed.
+(** * The parts of a Π closure *)
 
 (** A closure related to a type equal to a Π type, unfolded at a fuel to
     a Π closure: the context extended by its domain, and its family at
@@ -65,27 +49,8 @@ Qed.
 Definition check_lam_nil t : checks [] t -> checks [] (lam t).
 Proof.
   intros ct D [[A rho] delta] Ex.
-  assert (Hr : exists m N, clo_read m (A, rho, delta) = Some N)
-    by (destruct Ex as (Gamma & T & _ & _ & HT); exact (proj2 (crel_ty_reads _ _ _ (crel_ty_of_cof_nil _ _ _ HT)))).
-  destruct (fuel_search _ Hr) as [N HN].
-  assert (Nt : (forall NA NB, N <> TPi NA NB) -> forall Gamma T, ctx_of [] D Gamma ->
-    ty_of [] Gamma (A, rho, delta) T -> ~ has_ty [] Gamma (lam t) T).
-  { intros HNp Gamma T _ (_ & HT) (X0 & (A0 & B0 & -> & _) & E)%has_ty_inv.
-    exact (nbety_not_pi _ _ _ (crel_nbety _ _ _ _ (crel_ty_of_cof_nil _ _ _ HT) HN) HNp _ _ E). }
-  destruct N as [| NA NB | | | | | |]; try (right; apply Nt; intros ? ? ?; discriminate).
-  assert (Hpi : forall Gamma T, ctx_of [] D Gamma -> ty_of [] Gamma (A, rho, delta) T ->
-    exists X Y, ty_eq [] Gamma T (TPi X Y)).
-  { intros Gamma T _ (WT & HT).
-    destruct (nbety_pi_inv _ _ _ _ WT (crel_nbety _ _ _ _ (crel_ty_of_cof_nil _ _ _ HT) HN)) as (X & Y & E & _).
-    exists X, Y; exact E. }
-  assert (Exh : exists m v, pi_of (cwhd m A rho delta) = Some v).
-  { destruct Ex as (Gamma & T & HG & HT); destruct (Hpi _ _ HG HT) as (X & Y & E).
-    destruct (crel_pi _ _ _ _ _ _ _ (crel_ty_of_cof_nil _ _ _ (proj2 HT)) (TE_sym _ _ _ _ E))
-      as (m & A' & B' & rho' & delta' & Ew & _).
-    exists m, (A', B', rho', delta'); rewrite Ew; reflexivity. }
-  destruct (fuel_search _ Exh) as [[[[A' B'] rho'] delta'] Hh].
-  assert (Ew : exists m, cwhd m A rho delta = (TPi A' B', rho', delta'))
-    by (destruct Hh as (m & Hm); exists m; exact (pi_of_some _ _ _ _ _ Hm)).
+  destruct (read_pi _ _ _ _ Ex) as [[[[[A' B'] rho'] delta'] [Ew Hpi]] | Hn];
+    [| right; intros Gamma T HG HT (X0 & (A0 & B0 & -> & _) & E)%has_ty_inv; exact (Hn _ _ HG HT _ _ E)].
   assert (Ex' : exists Gamma' T', ctx_of [] ((A', rho', delta') :: D) Gamma' /\
     ty_of [] Gamma' (B', ccons (cvar0 A' rho' delta') (cenv_ren S rho'), delta') T').
   { destruct Ex as (Gamma & T & HG & HT), Ew as (m & Ew).
@@ -123,10 +88,3 @@ Proof.
   destruct phi as [| c phi']; [exact (check_lam_nil _ ct) |].
   exfalso; destruct Hf as [E | Hb]; [discriminate | exact (Nb Hb)].
 Defined. (* computes: a decider, run by reduction *)
-
-(** * Examples *)
-
-(** The booleans read back to themselves, so they are equal to no Π
-    type. *)
-Example bool_not_pi A B : ~ ty_eq [] [] (TPi A B) TBool.
-Proof. apply (nbety_not_pi _ _ TBool); [exists 1; reflexivity | intros ? ? ?; discriminate]. Qed.
