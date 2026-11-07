@@ -19,6 +19,21 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-06: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"; the owner may overturn it), on how `icom_glue` in C4's gluing
+  (part (n4e5e) of `docs/plans/c4-norm.md`) meets a line whose cofibration
+  `a'` only entails the code's both ways. Options: carry `a'` in the term
+  and cross to `csubst delta (csubst1 r' c0)` by `E_glue`, `E_com`,
+  `E_split` and `E_unglue`, as the plan said; or state `gl_icom_at` at the
+  line with `a' := csubst (dup delta) c0`, as C3's `glued_icom_glue_eval`
+  does, leaving the case one step by `TE_glue`. Choice: the second. Why:
+  `gglue_parts` holds `a'` only in its two entailments, which hold
+  trivially at that cofibration, and the substitution law then makes the
+  term's cofibration the closure's, so the theorem needs no congruence of
+  the terms. Not tested: the move in the case, part (n4e5f), which also has
+  to bring `com` at `a'` to `com` at the code's cofibration. Reversing costs
+  one file's theorem. It stops being cheap once (n4e5f)'s case reads it.
+- 2026-11-06: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on what a Glue type's parts hold of its equivalence, C4's Norm part
   (n4e5c4) ([c4-norm.md](../plans/c4-norm.md)), found planning it. It revises
   the entry of 2026-11-05 on what those parts hold for `gtie`, and overturns its

@@ -1,8 +1,9 @@
 (** The equivalence and the point of the extension of the fiber in the incoherent composition at a
     Glue line ([icom_glue], ComGlue.v), in C4's gluing family (Gluing.v): at a stage where the line's
     cofibration holds at the target, the instance's equivalence at the target and the composition of
-    the [unglue]s hold [gequiv_point] against the closure's ([gequiv_point_target]). Part (n4e5c5a) of
-    C4's Norm (docs/plans/c4-norm.md).
+    the [unglue]s hold [gequiv_point] against the closure's ([gequiv_point_target]), and the equivalence
+    has its normal form at the closure at the target ([gequiv_nf_target]). Part (n4e5c5a) of C4's Norm
+    (docs/plans/c4-norm.md).
 
     Source: Written here, following the opening of C3's GluingIcomFiberAt.v (CartesianCircle),
     [rglued_icom_fiber_at], which reads the same parts from the Glue line's shape. Departure: a line's
@@ -201,6 +202,19 @@ Proof.
       (gl_dsubst _ s _ _ _ _ _ _ _ G (creg_eval _ _ _ G) (gcom_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G GK KB Prem))).
   - exact (gtie_eval_stage _ _ _ _ _ _ s G (TK _ _ _ _ _ _ _ _ _ _ Prem)).
   - exact (proj2 (cper_ty1 _ _ _ _ _ _ GE) PV).
+Qed.
+
+(** The equivalence's normal form at the closure at the target. *)
+Theorem gequiv_nf_target : gequiv_nf (ty_dsubst1 r' T0) (tm_dsubst1 r' f0) (ty_dsubst1 r' B0) E D (dctx s Delta)
+  (equiv (ty_dsubst s (ty_dsubst1 r2 T')) (ty_dsubst s (ty_dsubst1 r2 B'))) (tm_dsubst s (tm_dsubst1 r2 f')).
+Proof.
+  pose proof Pa as (_ & _ & _ & P4).
+  destruct (P4 _ HonG) as (_ & _ & _ & Yn).
+  rewrite Ei, ctx_at, <- (tm_dsubst_at s _ r2 _ Eq0) in Yn.
+  pose proof (gequiv_nf_eenv _ _ _ _ _ _ _ _ _ _ Er Ed Yn) as N.
+  pose proof (cteq_point_ty1 _ _ _ _ _ GE CE) as (R & DR).
+  rewrite <- Eeq in DR.
+  exact (proj1 (gequiv_nf_agree _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ GE GE DR (proj1 (cper_iff _ _ _ _ _ _ _ _ _ _ GE GE DR) PF1)) N).
 Qed.
 
 End Point.
