@@ -38,9 +38,6 @@ Proof.
   exists N; split; [exact HN | exact (nbety_of_cteq _ _ _ _ _ _ _ Gr D HN)].
 Qed.
 
-(** A closure's environment is regular. *)
-Definition clo_reg (C : clo) : Prop := let '(_, rho, _) := C in cereg rho.
-
 (** A closure related to a type has a regular environment and reads
     back at some fuel. *)
 Lemma crel_ty_reads Gamma T C : crel_ty Gamma T C -> clo_reg C /\ exists m N, clo_read m C = Some N.

@@ -55,12 +55,22 @@ Fixpoint crel_ctx (Gamma : list ty) (D : list clo) : Prop :=
   | _, _ => False
   end.
 
-Lemma cereg_senv Gamma D : crel_ctx Gamma D -> forall xi, cereg (senv D xi).
+(** A closure's environment is regular. *)
+Definition clo_reg (C : clo) : Prop := let '(_, rho, _) := C in cereg rho.
+
+(** The closures related to a context of types have regular
+    environments. *)
+Lemma crel_ctx_reg Gamma D : crel_ctx Gamma D -> Forall clo_reg D.
 Proof.
-  revert D; induction Gamma as [| A Gamma IH]; intros [| [[B rho] delta] D] H xi; try contradiction.
-  - apply cereg_cenv_ctx.
-  - destruct H as (H & Gr & _).
-    apply cereg_ccons; [apply creg_reflect, cereg_ren, Gr | exact (IH _ H _)].
+  revert D; induction Gamma as [| A Gamma IH]; intros [| [[B rho] delta] D] H; try contradiction;
+    constructor; [exact (proj1 (proj2 H)) | exact (IH _ (proj1 H))].
+Qed.
+
+(** The environment of closures with regular environments is regular. *)
+Lemma cereg_senv_reg D : Forall clo_reg D -> forall xi, cereg (senv D xi).
+Proof.
+  induction D as [| [[A rho] delta] D IH]; intros HD xi; [apply cereg_cenv_ctx |].
+  apply cereg_ccons; [apply creg_reflect, cereg_ren, (Forall_inv HD) | exact (IH (Forall_inv_tail HD) _)].
 Qed.
 
 (** The environment of the context of types is related to that of the
@@ -84,7 +94,7 @@ Lemma csub_senv Gamma D : crel_ctx Gamma D ->
   forall xi, csub_per Gamma dvar var (cenv_ctx Gamma xi) var (senv D xi).
 Proof.
   intros H xi.
-  exact (csub_per_cenv _ _ _ _ (cereg_cenv_ctx _ _) (cereg_senv _ _ H _) (fun k => k) (senv_per _ _ H xi)).
+  exact (csub_per_cenv _ _ _ _ (cereg_cenv_ctx _ _) (cereg_senv_reg _ (crel_ctx_reg _ _ H) _) (fun k => k) (senv_per _ _ H xi)).
 Qed.
 
 (** * Judgments at the closures *)
@@ -94,7 +104,7 @@ Theorem crel_wf Gamma D T : wf_ty [] Gamma T -> crel_ctx Gamma D ->
   exists l, forall xi, cteq l T (cenv_ctx Gamma xi) dvar T (senv D xi) dvar.
 Proof.
   intros HT H; destruct (csem_of_wf _ _ HT) as (_ & l & Hl); exists l; intros xi.
-  pose proof (Hl _ _ _ _ _ (Instances.sat_nil dvar) (cereg_cenv_ctx _ _) (cereg_senv _ _ H _)
+  pose proof (Hl _ _ _ _ _ (Instances.sat_nil dvar) (cereg_cenv_ctx _ _) (cereg_senv_reg _ (crel_ctx_reg _ _ H) _)
     (csub_senv _ _ H xi)) as D'.
   rewrite ty_subst_id in D'; exact D'.
 Qed.
@@ -104,7 +114,7 @@ Theorem crel_has Gamma D t T : has_ty [] Gamma t T -> crel_ctx Gamma D ->
   forall xi, cper T (cenv_ctx Gamma xi) dvar (ceval t (cenv_ctx Gamma xi) dvar) (ceval t (senv D xi) dvar).
 Proof.
   intros Ht H xi; pose proof (proj2 (csem_of_has _ _ _ Ht)) as Hs.
-  pose proof (Hs _ _ _ _ _ (Instances.sat_nil dvar) (cereg_cenv_ctx _ _) (cereg_senv _ _ H _)
+  pose proof (Hs _ _ _ _ _ (Instances.sat_nil dvar) (cereg_cenv_ctx _ _) (cereg_senv_reg _ (crel_ctx_reg _ _ H) _)
     (csub_senv _ _ H xi)) as P.
   rewrite ty_subst_id, tm_subst_id in P; exact P.
 Qed.
@@ -138,10 +148,10 @@ Qed.
 Theorem crel_ty_wf Gamma D T : wf_ty [] Gamma T -> crel_ctx Gamma D ->
   crel_ty Gamma T (T, senv D (fun k => k), dvar).
 Proof.
-  intros HT H; split; [apply cereg_senv with Gamma; exact H |].
+  intros HT H; split; [exact (cereg_senv_reg _ (crel_ctx_reg _ _ H) _) |].
   destruct (crel_wf _ _ _ HT H) as (l & Hl); exists l; intros xi.
-  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (cereg_cenv_ctx _ _) (cereg_senv _ _ H _) (cereg_cenv_ctx _ _)
-    (cereg_ren _ _ (cereg_senv _ _ H _)) (fun k => comp_eq_refl _) (seq_refl _)
+  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (cereg_cenv_ctx _ _) (cereg_senv_reg _ (crel_ctx_reg _ _ H) _) (cereg_cenv_ctx _ _)
+    (cereg_ren _ _ (cereg_senv_reg _ (crel_ctx_reg _ _ H) _)) (fun k => comp_eq_refl _) (seq_refl _)
     (ceenv_sym _ _ (senv_ren _ _ H xi (fun k => k))) (seq_refl _) (Hl xi)).
 Qed.
 

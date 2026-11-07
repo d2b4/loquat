@@ -769,14 +769,7 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- C4's checker files prove twice that a context of closures has a regular environment. `CheckerCtx.v`'s
-  `cereg_senv`, from `crel_ctx Gamma D`, and `CheckerSyn.v`'s `cereg_senv_reg`, from `Forall clo_reg D`, are the
-  same induction, and the first is the second after `crel_ctx Gamma D -> Forall clo_reg D`, which
-  `CheckerCtxCof.v`'s `crel_ctx_cof_nil` proves inline by a third induction. Fixing it leaves one lemma of
-  regularity for the checker's contexts, which every case that extends a context reads. Fix: move `clo_reg` from
-  `CheckerConv.v` to `CheckerCtx.v`, state there `crel_ctx_reg` and `cereg_senv_reg`, replace `cereg_senv` at its
-  five uses in `CheckerCtx.v`, and use `crel_ctx_reg` in `crel_ctx_cof_nil`.
-- C4's checker re-derives two facts of normal types. `CheckerLam.v`'s `crel_nbety`, every reading of a closure
+- C4's checker (`CartesianUniverses/`) re-derives two facts of normal types. `CheckerLam.v`'s `crel_nbety`, every reading of a closure
   related to a type being the type's normal type, is derived inline twice in `CheckerConv.v`'s `crel_ty_eq`, by
   `crel_read` and `crbty_unique`; and `CheckerLam.v`'s `nbety_not_pi` repeats the proof of `HeadInversion.v`'s
   `nbety_pi_head` (`wf_pi_inv`, `nfty_of_normty` twice, `nbety_unique` at `nbety_pi`) instead of applying it. The

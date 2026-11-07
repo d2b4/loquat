@@ -186,8 +186,7 @@ Qed.
 Theorem crel_ctx_cof_nil Gamma D : crel_ctx Gamma D -> crel_ctx_cof [] Gamma D.
 Proof.
   intros H; split; [exact (crel_ctx_length _ _ H) | split].
-  - revert D H; induction Gamma as [| A Gamma IH]; intros [| [[B rho] delta] D] H; try contradiction;
-      constructor; [exact (proj1 (proj2 H)) | exact (IH _ (proj1 H))].
+  - exact (crel_ctx_reg _ _ H).
   - constructor; [| constructor]; unfold crel_ctx_face; cbn [solve]; rewrite dctx_id.
     revert D H; induction Gamma as [| A Gamma IH]; intros [| [[B rho] delta] D] H; try contradiction;
       [exact I |]; destruct H as [H HC]; split; [exact (IH _ H) |].

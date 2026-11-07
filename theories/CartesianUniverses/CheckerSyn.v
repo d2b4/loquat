@@ -39,13 +39,6 @@ Proof.
     (fun k => comp_eq_refl _) (seq_refl _) H).
 Qed.
 
-(** The environment of closures with regular environments is regular. *)
-Lemma cereg_senv_reg D : Forall clo_reg D -> forall xi, cereg (senv D xi).
-Proof.
-  induction D as [| [[A rho] delta] D IH]; intros HD xi; [apply cereg_cenv_ctx |].
-  apply cereg_ccons; [apply creg_reflect, cereg_ren, (Forall_inv HD) | exact (IH (Forall_inv_tail HD) _)].
-Qed.
-
 (** The environment of closures, shifted to a stage, is that of their
     instances there. *)
 Lemma senv_shift s D : Forall clo_reg D ->
