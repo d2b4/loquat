@@ -121,6 +121,7 @@ Qed.
 
 (** * Completeness *)
 
+(** A choice takes an equation from each disjunction. *)
 Lemma choices_pick Ds C D :
   In C (choices Ds) -> In D Ds -> exists e, In e C /\ In e D.
 Proof.
