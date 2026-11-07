@@ -1442,6 +1442,7 @@ From Loquat.CartesianUniverses Require TermInversion.
 Print Assumptions Loquat.CartesianUniverses.TermInversion.has_ty_inv.
 Print Assumptions Loquat.CartesianUniverses.TermInversion.lam_inv_cof.
 Print Assumptions Loquat.CartesianUniverses.TermInversion.pair_inv_cof.
+Print Assumptions Loquat.CartesianUniverses.TermInversion.plam_inv_cof.
 
 From Loquat.CartesianUniverses Require CheckerSyn CheckerBool.
 
@@ -1574,7 +1575,6 @@ From Loquat.CartesianUniverses Require CheckerPlam.
 
 Print Assumptions Loquat.CartesianUniverses.CheckerPlam.path_end_read.
 Print Assumptions Loquat.CartesianUniverses.CheckerPlam.end_read_dec.
-Print Assumptions Loquat.CartesianUniverses.CheckerPlam.plam_inv_cof.
 Print Assumptions Loquat.CartesianUniverses.CheckerPlam.plam_parts.
 Print Assumptions Loquat.CartesianUniverses.CheckerPlam.check_plam_nil.
 Print Assumptions Loquat.CartesianUniverses.CheckerPlam.check_plam_absurd.

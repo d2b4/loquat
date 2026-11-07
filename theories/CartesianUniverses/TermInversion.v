@@ -1,15 +1,19 @@
 (** Inversion of C4's typing of terms: a derivation of [t : B] ends, up
     to equality of types, in the rule of [t]'s head ([has_ty_inv]); and
     a [λ] or a pair typed under cofibration hypotheses at a Π or Σ type
-    has its body or components typed at that type's parts, from the
-    injectivity of Π and Σ types face by face (InjectivityFaces.v). The
+    has its body or components typed at that type's parts, and a path
+    abstraction at a path type its body at the line, past a fresh
+    dimension, and its ends equal to the type's, from the injectivity
+    of Π, Σ and path types face by face (InjectivityFaces.v). The
     cases of C4's checker that invert a typing derivation read these.
     Part (e3d3b1) of C4's Dec (docs/plans/c4-dec.md).
 
     Source: Written here, following C3's Inversion.v (CartesianCircle),
     its [typed_as] and [has_ty_inv], with the rules of codes and lifts,
-    and C3's CheckerIntro.v, its [lam_inv_hyp] and [pair_inv_hyp], whose
-    injectivity under hypotheses is here InjectivityFaces.v's.
+    and C3's CheckerIntro.v, its [lam_inv_hyp], [pair_inv_hyp] and
+    [plam_inv_hyp], whose injectivity under hypotheses is here
+    InjectivityFaces.v's; [plam_inv_cof] moved from CheckerPlam.v
+    (review 9e43a4fd).
 
     System: CartesianUniverses. Layer: syntactic metatheory.
 
@@ -114,6 +118,18 @@ Proof.
   intros H; destruct (has_ty_inv _ _ _ _ H) as (X & (A' & B' & -> & HA' & HB' & Hu & Hv) & E).
   destruct (sigma_inj_cof _ _ _ _ _ _ E) as [EA EB]; split; [exact (T_conv _ _ _ _ _ Hu EA) |].
   exact (T_conv _ _ _ _ _ Hv (ty_eq_subst1 _ _ _ _ _ _ (wf_ty_wf_ctx _ _ _ HA') EB Hu)).
+Qed.
+
+(** A path abstraction at a path type has its body at the line, past a
+    fresh dimension, and the body's ends equal to the type's. *)
+Theorem plam_inv_cof phi Gamma t A a0 a1 : has_ty phi Gamma (plam t) (TPath A a0 a1) ->
+  has_ty (cshift_ctx phi) (dshift_ctx Gamma) t A /\ tm_eq phi Gamma (tm_dsubst1 d0 t) a0 (ty_dsubst1 d0 A) /\
+  tm_eq phi Gamma (tm_dsubst1 d1 t) a1 (ty_dsubst1 d1 A).
+Proof.
+  intros H; destruct (has_ty_inv _ _ _ _ H) as (X & (A' & a0' & a1' & -> & _ & Ht & E0 & E1) & E).
+  destruct (path_inj_cof _ _ _ _ _ _ _ _ E) as (EA & F0 & F1).
+  split; [exact (T_conv _ _ _ _ _ Ht EA) |].
+  split; refine (E_conv _ _ _ _ _ _ (E_trans _ _ _ _ _ _ _ _) (ty_eq_dsubst1 _ _ _ _ _ EA)); eassumption.
 Qed.
 
 (** * Examples *)

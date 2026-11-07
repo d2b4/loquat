@@ -769,8 +769,3 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- C4's `CheckerPlam.v` (layer algorithms) proves `plam_inv_cof`, the inversion of a path abstraction typed at a
-  path type under hypotheses, a fact of syntactic metatheory whose siblings `lam_inv_cof` and `pair_inv_cof`
-  are in `TermInversion.v`, whose header names the inversions the checker reads. Fixing it keeps the
-  inversions in one file, where part (e3d3c4c2), path abstractions under pointed hypotheses, will look for it.
-  Fix: move `plam_inv_cof` to `TermInversion.v` after `pair_inv_cof` and name it in that header.

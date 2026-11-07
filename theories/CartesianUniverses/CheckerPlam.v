@@ -30,7 +30,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Import SyntaxDec NbeSemComplete GluingEnvStage NbePathEnds
-  Presupposition TermInversion InjectivityFaces CheckerCtx CheckerHead CheckerConvFaces CheckerCtxCof CheckerCases
+  Presupposition TermInversion CheckerCtx CheckerHead CheckerConvFaces CheckerCtxCof CheckerCases
   CheckerSyn CheckerBool CheckerTmConv CheckerShift CheckerPathHead.
 Import ListNotations.
 
@@ -97,18 +97,6 @@ Proof.
 Defined. (* computes: a decider, run by reduction *)
 
 (** * Path abstractions at a path type *)
-
-(** A path abstraction at a path type has its body at the line, past a
-    fresh dimension, and the body's ends equal to the type's. *)
-Theorem plam_inv_cof phi Gamma t A a0 a1 : has_ty phi Gamma (plam t) (TPath A a0 a1) ->
-  has_ty (cshift_ctx phi) (dshift_ctx Gamma) t A /\ tm_eq phi Gamma (tm_dsubst1 d0 t) a0 (ty_dsubst1 d0 A) /\
-  tm_eq phi Gamma (tm_dsubst1 d1 t) a1 (ty_dsubst1 d1 A).
-Proof.
-  intros H; destruct (has_ty_inv _ _ _ _ H) as (X & (A' & a0' & a1' & -> & _ & Ht & E0 & E1) & E).
-  destruct (path_inj_cof _ _ _ _ _ _ _ _ E) as (EA & F0 & F1).
-  split; [exact (T_conv _ _ _ _ _ Ht EA) |].
-  split; refine (E_conv _ _ _ _ _ _ (E_trans _ _ _ _ _ _ _ _) (ty_eq_dsubst1 _ _ _ _ _ EA)); eassumption.
-Qed.
 
 (** A closure related to a type equal to a path type, unfolded at a fuel
     to a path closure: the type is equal to a path type whose line is
