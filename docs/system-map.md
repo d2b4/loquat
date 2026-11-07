@@ -768,12 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `GluingCodeGlueGiven.v`'s `gcode_nf` (C4) states `GluingUniv.v`'s `gsem_univ_read`'s conclusion again, at a closure,
-  so C4 has two statements of a code's reading and normal form. `GluingCodeGlue.v` feeds the one to the other, and its
-  other readers, `GluingCodeBind.v`, `GluingCodeLift.v` and `GluingCodePath.v`, destruct the conclusion. Fixing it gains
-  one statement; (n4e6d3c) and (n4e6d4) will produce `gcode_nf` for `gcode_glue_given`, so waiting adds readers. Fix:
-  move `gcode_nf` to `GluingUniv.v` and have `gsem_univ_read` conclude it, which leaves its readers' patterns as they
-  are, since `destruct` unfolds the definition (not yet compiled); only `gsem_univ_read`'s stated form changes.
 - `GluingIsEquivPoint.v` (C4) imports `GluingTeq`, which it needed only for `gty_one_lower`, moved out by f2ea8de7: it
   names nothing of that module, and a copy without the import, compiled outside the repository, passes. Removing it
   spares no module, since `GluingEquivCodes.v` loads it, but the file then imports exactly what it needs. Nothing

@@ -20,10 +20,6 @@ From Loquat.CartesianUniverses Require Export GluingUniv GluingGlueClosure.
 From Loquat.CartesianUniverses Require Import GluingConv GluingPartsGlue NbeGlueReadings NbePerLaws NbeRbGlue NbeSemCodesGlue NbeUrbCodes Presupposition.
 Import ListNotations.
 
-(** A code's reading at a closure, and that it is a normal form of its instance. *)
-Definition gcode_nf l t rho delta Gamma u : Prop :=
-  exists n, urb l (ceval t rho delta) n /\ nf_of Gamma (TU l) u n.
-
 (** A decoding's code read back at a face is a reading of the term there. *)
 Lemma urb_of_code_el l t rho sigma delta m u : cereg rho ->
   readback_code m l (TEl t) (venv sigma (cat rho (S m))) delta = Some u ->
@@ -115,11 +111,3 @@ Proof.
 Qed.
 
 End Closure.
-
-(** * Examples *)
-
-(** The code of the booleans reads as itself at any closure. *)
-Example gcode_nf_cbool l rho delta Gamma : wf_ctx [] Gamma -> gcode_nf l (cbool l) rho delta Gamma (cbool l).
-Proof.
-  intros HG; exists (cbool l); split; [exists 2; reflexivity | apply nf_cbool, Typing.E_refl, T_cbool, HG].
-Qed.

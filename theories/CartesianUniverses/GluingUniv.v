@@ -133,10 +133,14 @@ Proof.
     (cenv_cof_ccon _ _ _ _ _ Gr Hc) (gty_conv _ _ _ _ _ _ _ Gr (IA _ _ _ _ Hg) Ei) (Hn _ _ _ _ Hg)).
 Qed.
 
+(** A code's reading at a closure, and that it is a normal form of its instance. *)
+Definition gcode_nf l t rho delta Gamma u : Prop :=
+  exists n, urb l (ceval t rho delta) n /\ nf_of Gamma (TU l) u n.
+
 (** A term glued at a universe reads back there, as a normal form of it. *)
 Lemma gsem_univ_read phi Gamma t l Delta tau rho delta : has_ty phi Gamma t (TU l) -> gsem_tm phi Gamma t (TU l) ->
   genv phi Gamma Delta tau rho delta ->
-  exists n, urb l (ceval t rho delta) n /\ nf_of Delta (TU l) (tm_subst tau (tm_dsubst delta t)) n.
+  gcode_nf l t rho delta Delta (tm_subst tau (tm_dsubst delta t)).
 Proof.
   intros Ht H Hg; pose proof Hg as (_ & _ & _ & Gr & _).
   destruct (H _ _ _ _ Hg) as (k & T & Gl).
@@ -176,3 +180,9 @@ Qed.
 (** The decoding of the code of [bool] is a glued type at the empty context. *)
 Example gsem_El_bool : gsem_ty [] [] (TEl (cbool 0)).
 Proof. exact (gsem_W_El _ _ _ 0 (T_cbool _ _ _ (C_nil _)) (gsem_T_cbool _ _ _ (C_nil _))). Qed.
+
+(** The code of the booleans reads as itself at any closure. *)
+Example gcode_nf_cbool l rho delta Gamma : wf_ctx [] Gamma -> gcode_nf l (cbool l) rho delta Gamma (cbool l).
+Proof.
+  intros HG; exists (cbool l); split; [exists 2; reflexivity | apply nf_cbool, Typing.E_refl, T_cbool, HG].
+Qed.
