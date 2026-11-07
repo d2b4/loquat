@@ -123,6 +123,7 @@ also goes into its standards.
 - A definition's old shape in an error, compiling a scratch module that shadows a repository one: the repository file imported after it exports the original. Once a draft imports anything that builds on the changed module, edit it in `theories/` and build with dune. (2026-11-05)
 - `Notation "[ _ | _ ||- _ : _ ]" is already defined at level 0 ... while it is now required to be at level 0 with arguments constr, constr, constr`, or a `Syntax error` at such a notation, in a file above one whose `Import` was removed: the lower file declares the notation and lost the import of its `Reserved Notation` (`LibLogRel.NotationsLogRel`). It still compiled, at default levels. Restore the import there. (2026-11-06)
 - `The reference ... was not found` after removing imports that each compiled away alone: several may load the same module, so removals tested one at a time need not hold together. Remove them together, rebuild, and restore one. (2026-11-06)
+- A review's finding that a file imports a module "for these lemmas alone", with a count of modules spared: a closure script counts what dropping the import would spare, not what the file reads, and an `Export` hides further readers. Before recording it, compile a copy of the file without the import, with the moved lemmas in a copy of their target, and add each name reported missing to the finding.
 - `Dependency cycle` from dune, using a lemma low in the import graph. Compute the target's import closure from the `Require` lines first (a short script over `theories/<Dir>/*.v`), and move the few lemmas that close the cycle. (2026-11-04)
 - `E_refl` or `sat` breaks in every later proof: a C1a file that C1b's or C1c's files export (`Instances.v`, `Unifiers.v`) must `Import`, not `Export`, C1a's `Stability`, `Decision` or `Semantics`, and be exported after the system's own modules. (2026-10-21)
 - A type error at a name that an import shadows: `fst`, `snd`, `inl`, `inr` in NumFuzz are term constructors, so write `Datatypes.fst`; importing `OpenInstances` brings `NormalForms.v`'s `nf_base` and `nf_loop` over `NfOf.v`'s, so write `NfOf.nf_base`. (2026-10-31)
@@ -134,7 +135,7 @@ also goes into its standards.
 
 - `git ls-files ... | xargs command grep ... 2>/dev/null` or `grep -rn NAME --include=*.v .` finds too little, with no error: `command` is a shell builtin that xargs cannot run, and the redirect hides that; the shell's `grep` wraps ugrep, which missed three of six files using a lemma. Before deleting or renaming, `git grep -lw NAME -- theories audit`, and try a name known to occur before trusting silence. (2026-11-05)
 - `Search comp_eq (comp_shift _ _)` in the rocq-search skill, "The reference comp_eq was not found": it loads modules with `Require`, not `Import`. Qualify every name, or `rocq_start` a preamble of the system's imports and `rocq_query` from it. (2026-11-05)
-- `Search has_ty ...`, "Abbreviation is not applied enough": `has_ty` and `dshift_ctx` are abbreviations. Search `(dctx (dup _) _)` in parentheses, or by name. (2026-10-31)
+- `Search has_ty ...`, "Abbreviation is not applied enough", which `rocq_query` reports with reason `crashed`: `has_ty`, `dshift_ctx` and `ren_ok` are abbreviations. Search `(dctx (dup _) _)` in parentheses, or by name. (2026-11-06)
 - A count of each name's uses finds a lemma used nowhere, not one used only by such a lemma. Count again after removing one. (2026-10-23)
 
 ### The standards script and `make verify`
@@ -150,6 +151,7 @@ also goes into its standards.
 - `mkdir -p /tmp/d2 && ...` fails on a plain file another session left, silently skipping the chain. Use `mktemp -d`. (2026-11-05)
 - "contains library <Name> and not library Loquat.<System>.<Name>": a scratch file compiled with only `-R <repository>/_build/default/theories Loquat` gets a bare name. Compile each with `-Q <scratch dir> Loquat.<System>` beside the `-R`; a copy of a module already in `_build` is then ambiguous, so draft only new modules this way. (2026-10-31)
 - "Compiled library <Name> makes inconsistent assumptions" in a scratch compile, after a lower file's refactor: the scratch flags read `_build`, which still holds the old build. Rebuild the changed file's importers with dune first. (2026-11-06)
+- A script filtering a review's import check by load closures, reporting every import as sparing a module: it dropped the module from the whole graph, which always spares that module. Remove only the edge from the file to the import: a module is spared when no other import of the file reaches it. Over C4 this took 1220 removals that compile to 14 that spare a load. (2026-11-06)
 - PDF rendering by the editor's reader fails: `pdftoppm` and `pdftotext` are not installed. Use `pypdfium2` through `uv run --with pypdfium2` until poppler is. (2026-10-21)
 
 ### The MCP server
@@ -166,8 +168,6 @@ also goes into its standards.
 - `rocq_step_multi`, `rocq_start` at a position, and `Show Existentials` print every goal or evar with its full context, over 20,000 characters on an induction over `teq_`. Focus one goal first (`- idtac.`), clear what the step does not use, or `Show` one by number. (2026-10-31)
 - `rocq_start` with a proof in its preamble: a failing proof there still returns `success: true`, and the lemma is accepted unproved, which only `Print Assumptions` shows (a probe of `False` by `exact I`). Keep proofs out of a preamble, or run them with `rocq_check`, which reports the failure. (2026-11-06)
 - `rocq_query`, reason `crashed`, with several commands in one `command`: it fails whole at the first name not in scope, or at `Print Instances.sat` (`Print Instances` is a command). Add the imports to its preamble, and `Check` under the qualifier `Instances`. (2026-11-05)
-- A script filtering a review's import check by load closures, reporting every import as sparing a module: it dropped the module from the whole graph, which always spares that module. Remove only the edge from the file to the import: a module is spared when no other import of the file reaches it. Over C4 this took 1220 removals that compile to 14 that spare a load. (2026-11-06)
-- `make verify` with a trailing `&` inside a Bash tool call marked as background: the task reports done at once while the build goes on, so its notification says nothing. Leave the `&` out, or wait on the log's last line. (2026-11-06)
 
 ## C1c's evaluation model
 
