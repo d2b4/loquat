@@ -83,6 +83,7 @@ also goes into its standards.
 - `erewrite (L _ _ E)` whose placeholders are proofs leaves them shelved, and the bullets miscount. Write `unshelve erewrite`, whose shelved goals come first. (2026-10-21)
 - `dnorm` (`DimStability.v`) rewrites every hypothesis too, so `refine (rule ... K ...)` fails on premises brought in before it. Run `dnorm` on the goal first. A rule asking the first form takes it after `rewrite <- cshift_ctx_dsubst, <- dshift_ctx_dsubst in H`, run after `dnorm`, which undoes it. (2026-10-31)
 - `match F with end`, "Non exhaustive pattern-matching", at a premise `Semantics.sat _ cbot`: that is an equation of two distinct dimensions, not `False`. Discharge with `ltac:(intros ? ? F; discriminate F)`. (2026-11-04)
+- `The term "Ed" has type "decide [] a = true" while it is expected to have type "true = true"` after `destruct (decide [] a) eqn:Ed` in a section: the `destruct` rewrites the `Let`s the goal's context holds too. `pose proof` the `Let`s first and apply them at `eq_refl`. (2026-11-06)
 
 ## Rocq: induction names, statements and records
 

@@ -65,6 +65,21 @@ Section Parts.
     gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' -> gty l B rho delta Gamma B'.
   Proof. intros (_ & _ & H & _) s; exists (PB s), (EB s); split; [exact (HB s) | exact (H s)]. Qed.
 
+  (** The part at every stage where the cofibration holds. *)
+  Lemma gglue_parts_part Gamma a' T' f' B' tau :
+    gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' ->
+    decide [] (csubst (dcomp tau delta) a) = true ->
+    gty l T (cenv_shift tau rho) (dcomp tau delta) (dctx tau Gamma) (ty_dsubst tau T').
+  Proof.
+    intros (_ & _ & _ & H) Hon s.
+    assert (Hs : decide [] (csubst (dcomp (dcomp s tau) delta) a) = true)
+      by exact (decide_comp_on _ _ _ _ (decide_later _ _ s Hon)).
+    destruct (H _ Hs) as (Ht & _).
+    exists (PT (dcomp s tau)), (ET (dcomp s tau)).
+    split; [exact (glu_ext _ _ _ _ _ _ _ _ (Rs tau s) (Rs' tau s) (Er tau s) (Sd tau s) (HT _ Hs)) |].
+    rewrite dctx_comp, ty_dsubst_comp; exact Ht.
+  Qed.
+
   (** The equivalence at every stage where the cofibration holds. *)
   Lemma gglue_parts_equiv Gamma a' T' f' B' tau :
     gglue_parts a T f B rho delta PB PT EF Gamma a' T' f' B' ->

@@ -17,7 +17,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Export GluingKanGlueUnglue.
-From Loquat.CartesianUniverses Require Import NbeKanIcomTube NbeSemComplete NbeSplit Presupposition GluingKanPathEnd GluingPathConst.
+From Loquat.CartesianUniverses Require Import GluingTieUnglue NbeKanIcomTube NbeSemComplete NbeSplit Presupposition GluingKanPathEnd GluingPathConst.
 Import ListNotations.
 
 (** * A tie along the model *)
@@ -29,16 +29,7 @@ Theorem gtie_along Gamma T A rho delta u c c' : cereg rho ->
 Proof.
   intros Gr Ht P H tau xi Delta Hxi HD.
   pose proof (cereg_cenv_ctx Delta (fun n => n)) as GE.
-  pose proof (cereg_shift tau _ Gr) as Gs.
-  pose proof (cereg_ren xi _ Gs) as Gx.
-  destruct (Ht tau xi Delta Hxi HD) as (l & C).
-  refine (cper_trans _ _ _ _ _ _ GE (H tau xi Delta Hxi HD) (proj2 (cper_teq _ _ _ _ _ _ _ _ _ GE Gx C) _)).
-  destruct (cper_shift _ _ _ _ _ tau Gr P) as (k & R1 & D1 & H1).
-  pose proof (cteq_trans _ _ _ _ _ _ _ _ _ _ Gx GE Gx (cteq_sym _ _ _ _ _ _ _ GE Gx C) C) as Cs.
-  destruct (cteq_cumu _ (max k l) _ _ _ _ _ _ (Nat.le_max_r k l) Cs) as (R2 & D2).
-  apply (proj2 (cper_iff _ _ _ _ _ _ _ _ _ _ Gx Gx D2)).
-  exact (teq_rel_ren_move _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (teq_cumu_max_l _ _ _ _ _ _ _ _ _ D1) D2 Gs Gs Gx Gx
-    (fun _ => comp_eq_refl _) (seq_refl _) (fun _ => comp_eq_refl _) (seq_refl _) H1).
+  exact (cper_trans _ _ _ _ _ _ GE (H tau xi Delta Hxi HD) (cper_rel_later _ _ _ _ _ _ _ tau xi Delta Gr Ht P Hxi HD)).
 Qed.
 
 (** * The tube at the target *)

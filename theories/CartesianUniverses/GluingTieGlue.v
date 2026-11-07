@@ -2,10 +2,9 @@
     ([gtie], GluingTie.v). Off the cofibration [unglue] reads [vunglue] of its
     argument at any closure (NbeUnglueCross.v), so crossing from the context's
     environment to the closure asks only the equivalence's function related
-    where the cofibration holds. A relation there is at that stage's context,
-    while the crossing reads the context's environment shifted to that stage:
-    here those two environments are related. Part (n4d2) of C4's Norm
-    (docs/plans/c4-norm.md).
+    where the cofibration holds, which reads GluingEnvStage.v's relation between a
+    stage's context and the context's environment shifted to that stage. Part (n4d2)
+    of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, by the decisions of 2026-11-05 in
     docs/process/decisions.md on how gluing supplies a type's reading and on
@@ -16,64 +15,10 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision FacesCanon StageDecisions.
-From Loquat.CartesianUniverses Require Export GluingTieLaws.
-From Loquat.CartesianUniverses Require Import ContextLaws DimStability GluingGlueStage Inversion NbeKanGlueUng NbeKanLeftSubst NbeNeApp NbeSemComplete
-  NbeSemDsubst NbeSemSigmaRel NbeSimClo NbeSimLevels NbeSubst NbeSubstWk NbePerLeft Presupposition ReadingLaws
-  NbeGlueEval NbeRenLaws NbeShiftCodes NbeUnglueCross.
+From Loquat.CartesianInterval Require Import FacesCanon.
+From Loquat.CartesianUniverses Require Export GluingEnvStage.
+From Loquat.CartesianUniverses Require Import GluingGlueStage NbeNeApp NbeSemComplete Presupposition NbeGlueEval NbeRenLaws.
 Import ListNotations.
-
-(** * The environment of a context at a later stage *)
-
-Theorem cenv_per_stage s Gamma : wf_ctx [] Gamma -> forall xi,
-  cenv_per (dctx s Gamma) dvar (cenv_ctx (dctx s Gamma) xi) (cenv_shift s (cenv_ctx Gamma xi)).
-Proof.
-  induction Gamma as [| A Gamma IH]; intros HG xi; [exact I |].
-  inversion HG as [| ? ? ? HG' HA]; subst.
-  set (rho := cenv_ctx (dctx s Gamma) (fun k => xi (S k))).
-  set (rho' := cenv_shift s (cenv_ctx Gamma (fun k => xi (S k)))).
-  assert (Gr : cereg rho) by apply cereg_cenv_ctx.
-  assert (Gr' : cereg rho') by exact (cereg_shift _ _ (cereg_cenv_ctx _ _)).
-  pose proof (IH HG' (fun k => xi (S k))) as E.
-  split; [exact E |].
-  change (cper (ty_dsubst s A) rho dvar (creflect (ty_dsubst s A) rho dvar (var (xi 0)))
-    (comp_shift s (creflect A (cenv_ctx Gamma (fun k => xi (S k))) dvar (var (xi 0))))).
-  destruct (csem_of_wf _ _ (wf_ty_dsubst s _ _ HA)) as (_ & l & Hl).
-  assert (Ec : csub_per (dctx s Gamma) dvar var rho var rho')
-    by exact (csub_per_cenv _ _ _ _ Gr Gr' (fun k => k) E).
-  destruct (Hl _ _ _ _ _ (Instances.sat_nil dvar) Gr Gr' Ec) as (R & D); rewrite !ty_subst_id in D.
-  assert (D1 : teq l (ty_dsubst s A) rho dvar A rho' (dcomp dvar s) R)
-    by exact (proj1 (teq_sim_lvl _ _ _ _ _ _ _ _ D Gr Gr') false _ _ _ _ _ _ Gr Gr'
-                (cclo_sim_refl _ _ _) (cclo_sim_dsubst_r _ _ _ _)).
-  pose proof (proj2 (cper_iff _ _ _ _ _ _ _ _ _ _ Gr Gr' D1) (creflect_rel_lvl _ _ _ _ _ _ _ _ (var (xi 0)) Gr Gr' (nterm_var _) D1)) as P.
-  refine (cper_r_eq _ _ _ _ _ _ Gr (creg_shift _ _ (cereg_cenv_ctx (A :: Gamma) xi 0)) _ P).
-  eapply comp_eq_trans; [| exact (comp_eq_sym _ _ (comp_eq_shift_reflect s A _ dvar (var (xi 0)) (cereg_cenv_ctx _ _)))].
-  intros m t; unfold creflect, vreflect; apply req_reflect;
-    [intros k u; apply req_refl | apply dcomp_seq; [apply seq_refl | exact (seq_trans _ _ _ (dcomp_id_l _) (seq_sym _ _ (dcomp_id_r _)))]].
-Qed.
-
-(** A term of a context at a later stage reads alike in that stage's
-    environment and in the context's shifted; so does a type. *)
-Lemma cteq_env_stage s Delta Y : wf_ctx [] Delta -> wf_ty [] (dctx s Delta) Y ->
-  exists l, cteq l Y (cenv_id (dctx s Delta)) dvar Y (cenv_shift s (cenv_id Delta)) dvar.
-Proof.
-  intros HD HY; pose proof (cereg_cenv_ctx (dctx s Delta) (fun k => k)) as Gr.
-  pose proof (cereg_shift s _ (cereg_cenv_ctx Delta (fun k => k))) as Gr'.
-  destruct (csem_of_wf _ _ HY) as (_ & l & Hl).
-  pose proof (Hl _ _ _ _ _ (Instances.sat_nil dvar) Gr Gr' (csub_per_cenv _ _ _ _ Gr Gr' (fun k => k) (cenv_per_stage s _ HD _))) as D.
-  rewrite !ty_subst_id in D; exists l; exact D.
-Qed.
-
-Lemma cper_env_stage s Delta t Y : wf_ctx [] Delta -> has_ty [] (dctx s Delta) t Y ->
-  cper Y (cenv_id (dctx s Delta)) dvar (ceval t (cenv_id (dctx s Delta)) dvar)
-    (ceval t (cenv_shift s (cenv_id Delta)) dvar).
-Proof.
-  intros HD Ht; pose proof (cereg_cenv_ctx (dctx s Delta) (fun k => k)) as Gr.
-  pose proof (cereg_shift s _ (cereg_cenv_ctx Delta (fun k => k))) as Gr'.
-  pose proof (proj2 (csem_of_has _ _ _ Ht) _ _ _ _ _ (Instances.sat_nil dvar) Gr Gr'
-    (csub_per_cenv _ _ _ _ Gr Gr' (fun k => k) (cenv_per_stage s _ HD _))) as P.
-  rewrite ty_subst_id, !tm_subst_id in P; exact P.
-Qed.
 
 (** * The function of an equivalence at a later stage *)
 
@@ -86,21 +31,9 @@ Lemma cper_fun_stage sigma Delta T1 B1 f1 g x x' : wf_ctx [] Delta ->
     (capp (cfst (ceval f1 (cenv_shift sigma (cenv_id Delta)) (dcomp sigma dvar))) x) (capp g x').
 Proof.
   intros HD Ht P Hx.
-  pose proof (cereg_cenv_ctx (dctx sigma Delta) (fun k => k)) as Gr.
   pose proof (cereg_shift sigma _ (cereg_cenv_ctx Delta (fun k => k))) as Gx.
-  destruct (cteq_env_stage sigma Delta _ HD (has_ty_wf_ty _ _ _ _ Ht)) as (l & R & D).
-  pose proof (cper_trans _ _ _ _ _ _ Gr (cper_sym _ _ _ _ _ Gr (cper_env_stage _ _ _ _ HD Ht)) P) as P1.
-  pose proof (proj2 (cper_iff _ _ _ _ _ _ _ _ _ _ Gx Gr (proj1 (teq_sym_lvl _ _ _ _ _ _ _ _ D (cereg_mono _ Gr) (cereg_mono _ Gx))))
-    (proj1 (cper_iff _ _ _ _ _ _ _ _ _ _ Gr Gx D) P1)) as P2.
-  pose proof (proj1 (cper_ty_dsubst _ _ _ _ _ _ Gx) P2) as P3.
-  assert (Sd : seq (dcomp dvar sigma) (dcomp sigma dvar))
-    by exact (seq_trans _ _ _ (dcomp_id_l _) (seq_sym _ _ (dcomp_id_r _))).
+  pose proof (cper_stage_env _ _ _ _ _ HD Ht P) as P5.
   pose proof (cper_reg _ _ _ _ _ Hx) as (Rx & Rx').
-  assert (RE : creg (ceval (fst f1) (cenv_shift sigma (cenv_id Delta)) (dcomp dvar sigma))) by exact (creg_eval _ _ _ Gx).
-  pose proof (proj2 (cper_reg _ _ _ _ _ P3)) as Rg.
-  pose proof (cper_csim_r _ _ _ _ _ _ _ Gx RE Rg (csim_dsubst_at sigma (fst f1) _ dvar) (csim_refl g) P3) as P4.
-  pose proof (cper_eenv _ _ _ _ _ _ _ Gx Gx (ceenv_refl _) Sd P4) as P5a.
-  pose proof (cper_l_eq _ _ _ _ _ _ Gx (creg_eval _ _ _ Gx) (comp_eq_eval (fst f1) _ _ _ _ (ceenv_refl _) Sd) P5a) as P5.
   pose proof (cper_l_ccof _ _ _ _ _ _ Gx (creg_fst _ (creg_eval _ _ _ Gx)) (ccof_eval_fst _ _ _ Gx) P5) as P6.
   exact (proj1 (cper_ty_ren B1 S _ _ _ _ (cereg_ccons _ _ Rx Gx)) (cper_pi_app _ _ _ _ _ _ _ _ Gx P6 Hx)).
 Qed.
@@ -160,37 +93,62 @@ Proof.
   exact (gequiv_tie_fun _ _ _ _ _ _ _ _ _ (cereg_shift _ _ Gr) WX Ht).
 Qed.
 
-Theorem gtie_unglue Gamma X a' T' f' B' u a f rho delta c : cereg rho -> creg c ->
-  ty_eq [] Gamma X (TGlue a' T' f' B') ->
+(** A Glue type's cofibration and its closure's hold at the same later stages. *)
+Lemma decide_glue_stage tau sigma delta a a' : entails [a'] (csubst delta a) -> entails [csubst delta a] a' ->
+  decide [] (csubst (dcomp sigma dvar) (csubst tau a')) = decide [] (csubst (dcomp sigma (dcomp tau delta)) a).
+Proof.
+  intros Ha1 Ha2.
+  pose proof (entails1_csubst (dcomp sigma tau) _ _ Ha1) as E1; pose proof (entails1_csubst (dcomp sigma tau) _ _ Ha2) as E2.
+  rewrite (csubst_seq _ _ _ (dcomp_id_r sigma)); rewrite <- (csubst_seq _ _ a (dcomp_assoc sigma tau delta)).
+  rewrite csubst_comp; rewrite csubst_comp in E1, E2; exact (decide_agree _ _ E1 E2).
+Qed.
+
+(** [unglue] in a context's environment respects the relation at a Glue type. *)
+Lemma cung_at_env a1 T1 f1 B1 Delta x y : wf_ty [] Delta (TGlue a1 T1 f1 B1) ->
+  cper (TGlue a1 T1 f1 B1) (cenv_id Delta) dvar x y ->
+  cper B1 (cenv_id Delta) dvar (cunglue a1 (cenv_id Delta) dvar (ceval f1 (cenv_id Delta) dvar) x)
+    (cunglue a1 (cenv_id Delta) dvar (ceval f1 (cenv_id Delta) dvar) y).
+Proof.
+  intros WGd P.
+  pose proof (cereg_cenv_ctx Delta (fun k => k)) as GE.
+  destruct (wf_glue_inv _ _ _ _ _ _ WGd) as (_ & _ & Hf1).
+  pose proof P as (l0 & R0 & D0 & _).
+  refine (cper_cung_rel l0 _ _ _ _ _ _ _ _ _ _ _ _ _ GE GE (ex_intro _ R0 D0) eq_refl _ P).
+  intros Hon; rewrite csubst_id in Hon.
+  exact (csem_at_env _ _ _ _ (Typing.E_refl _ _ _ _ (has_ty_cof_cut _ _ _ _ _ (decide_sound _ _ Hon) Hf1))).
+Qed.
+
+(** The [unglue] by a Glue type's equivalence and the [unglue] by its closure's agree at a
+    computation that the type relates to itself, in a later context's environment. *)
+Lemma cung_tie_cross Gamma a' T' f' B' a f rho delta c tau xi Delta : cereg rho -> creg c ->
+  wf_ty [] Gamma (TGlue a' T' f' B') ->
   entails [a'] (csubst delta a) -> entails [csubst delta a] a' ->
   (forall s, decide [] (csubst (dcomp s delta) a) = true ->
     gtie (dctx s Gamma) (ty_dsubst s (TPi T' (ty_ren S B'))) (tm_dsubst s (fst f'))
       (cfst (ceval f (cenv_shift s rho) (dcomp s delta)))) ->
-  gtie Gamma X u c ->
-  gtie Gamma B' (unglue a' f' u) (cunglue a rho delta (ceval f rho delta) c).
+  ren_ok xi (dctx tau Gamma) Delta -> wf_ctx [] Delta ->
+  cper (TGlue (csubst tau a') (ty_ren xi (ty_dsubst tau T')) (tm_ren xi (tm_dsubst tau f')) (ty_ren xi (ty_dsubst tau B')))
+    (cenv_id Delta) dvar (cren xi (comp_shift tau c)) (cren xi (comp_shift tau c)) ->
+  cper (ty_ren xi (ty_dsubst tau B')) (cenv_id Delta) dvar
+    (cunglue (csubst tau a') (cenv_id Delta) dvar (ceval (tm_ren xi (tm_dsubst tau f')) (cenv_id Delta) dvar)
+       (cren xi (comp_shift tau c)))
+    (cren xi (comp_shift tau (cunglue a rho delta (ceval f rho delta) c))).
 Proof.
-  intros Gr Rc EX Ha1 Ha2 Hf H tau xi Delta Hxi HD.
+  intros Gr Rc WGl Ha1 Ha2 Hf Hxi HD Pc.
   pose proof (cereg_cenv_ctx Delta (fun k => k)) as GE.
-  pose proof (proj2 (ty_eq_wf_ty _ _ _ _ EX)) as WGl.
-  pose proof (ty_eq_later _ _ _ _ _ _ Hxi HD EX) as EXl.
-  pose proof (cper_at_env_conv _ _ _ _ _ EXl (H tau xi Delta Hxi HD)) as P.
+  pose proof (ty_eq_later _ _ _ _ _ _ Hxi HD (TE_refl _ _ _ WGl)) as EXl.
   pose proof (proj2 (ty_eq_wf_ty _ _ _ _ EXl)) as WGd.
-  cbn [ty_dsubst ty_ren] in P, WGd.
+  cbn [ty_dsubst ty_ren] in WGd.
   destruct (wf_glue_inv _ _ _ _ _ _ WGd) as (WB1 & _ & Hf1).
   pose proof (cereg_ren xi _ (cereg_shift tau _ Gr)) as GE'.
   pose proof (creg_ren xi _ (creg_shift tau _ Rc)) as Rc2.
-  cbn [tm_dsubst tm_ren].
+  pose proof (cung_at_env _ _ _ _ _ _ _ WGd Pc) as Q3.
   set (a1 := csubst tau a') in *; set (T1 := ty_ren xi (ty_dsubst tau T')) in *;
     set (B1 := ty_ren xi (ty_dsubst tau B')) in *; set (f1 := tm_ren xi (tm_dsubst tau f')) in *;
-    set (u1 := tm_ren xi (tm_dsubst tau u)) in *; set (E := cenv_ctx Delta (fun k => k)) in *;
+    set (E := cenv_ctx Delta (fun k => k)) in *;
     set (E' := cenv_ren xi (cenv_shift tau rho)) in *; set (D' := dcomp tau delta) in *;
     set (c2 := cren xi (comp_shift tau c)) in *.
-  (* The cofibrations agree at every later stage. *)
-  assert (Dd : forall sigma, decide [] (csubst (dcomp sigma dvar) a1) = decide [] (csubst (dcomp sigma D') a)).
-  { intros sigma.
-    pose proof (entails1_csubst (dcomp sigma tau) _ _ Ha1) as E1; pose proof (entails1_csubst (dcomp sigma tau) _ _ Ha2) as E2.
-    rewrite (csubst_seq _ _ _ (dcomp_id_r sigma)); unfold D'; rewrite <- (csubst_seq _ _ a (dcomp_assoc sigma tau delta)).
-    unfold a1; rewrite csubst_comp; rewrite csubst_comp in E1, E2; exact (decide_agree _ _ E1 E2). }
+  pose proof (fun sigma => decide_glue_stage tau sigma delta a a' Ha1 Ha2) as Dd.
   (* The functions, where the cofibration holds. *)
   assert (FF : forall sigma, decide [] (csubst (dcomp sigma dvar) a1) = true -> forall x x',
      cper T1 (cenv_shift sigma E) (dcomp sigma dvar) x x' ->
@@ -221,27 +179,43 @@ Proof.
     refine (comp_eq_trans _ _ _ (comp_eq_ren_fst _ _) (comp_eq_fst _ _ _)).
     refine (comp_eq_trans _ _ _ (comp_eq_ren_eval _ _ _ _) _).
     exact (comp_eq_eval _ _ _ _ _ (ceenv_ren_shift xi sigma tau rho Gr) (dcomp_assoc _ _ _)). }
-  (* One closure: the [unglue]s of the two sides. *)
-  assert (Q2 : cper B1 E dvar (cunglue a1 E dvar (ceval f1 E dvar) (ceval u1 E dvar)) (cunglue a1 E dvar (ceval f1 E dvar) c2)).
-  { pose proof P as (l0 & R0 & D0 & _).
-    refine (cper_cung_rel l0 _ _ _ _ _ _ _ _ _ _ _ _ _ GE GE (ex_intro _ R0 D0) eq_refl _ P).
-    intros Hon; rewrite csubst_id in Hon.
-    exact (csem_at_env _ _ _ _ (Typing.E_refl _ _ _ _ (has_ty_cof_cut _ _ _ _ _ (decide_sound _ _ Hon) Hf1))). }
-  pose proof (cper_trans _ _ _ _ _ _ GE (cper_sym _ _ _ _ _ GE Q2) Q2) as Q3.
-  pose proof (cper_trans _ _ _ _ _ _ GE (cper_sym _ _ _ _ _ GE P) P) as Pc.
   destruct (cteq_at_env _ _ _ (TE_refl _ _ _ WB1)) as (l & BB).
   pose proof (cper_cung_glue_l l a1 f1 a f T1 B1 E dvar E' D' GE GE' BB Dd FF c2 Rc2
     (fun s Hs => proj1 (cper_glue_on _ _ _ _ _ _ _ _ (cereg_shift s _ GE) Hs) (cper_shift _ _ _ _ _ s GE Pc)) Q3) as Q4.
-  pose proof (cper_trans _ _ _ _ _ _ GE Q2 (cper_sym _ _ _ _ _ GE Q4)) as Q5.
-  refine (cper_l_ccof _ _ _ _ _ _ GE (creg_eval _ _ _ GE) (ccof_sym _ _ (ccof_eval_unglue _ _ _ _ _ GE)) _).
-  refine (cper_r_eq _ _ _ _ _ _ GE (creg_ren _ _ (creg_shift _ _ (creg_unglue _ _ _ _ _ (creg_eval _ _ _ Gr) Rc))) _ Q5).
+  refine (cper_r_eq _ _ _ _ _ _ GE (creg_ren _ _ (creg_shift _ _ (creg_unglue _ _ _ _ _ (creg_eval _ _ _ Gr) Rc))) _
+    (cper_sym _ _ _ _ _ GE Q4)).
   refine (comp_eq_sym _ _ (comp_eq_trans _ _ _ (comp_eq_ren xi _ _ (comp_eq_unglue_shift _ _ _ _ _ _ Gr Rc)) _)).
   exact (comp_eq_ren_unglue _ _ _ _ _ _).
 Qed.
 
+Theorem gtie_unglue Gamma X a' T' f' B' u a f rho delta c : cereg rho -> creg c ->
+  ty_eq [] Gamma X (TGlue a' T' f' B') ->
+  entails [a'] (csubst delta a) -> entails [csubst delta a] a' ->
+  (forall s, decide [] (csubst (dcomp s delta) a) = true ->
+    gtie (dctx s Gamma) (ty_dsubst s (TPi T' (ty_ren S B'))) (tm_dsubst s (fst f'))
+      (cfst (ceval f (cenv_shift s rho) (dcomp s delta)))) ->
+  gtie Gamma X u c ->
+  gtie Gamma B' (unglue a' f' u) (cunglue a rho delta (ceval f rho delta) c).
+Proof.
+  intros Gr Rc EX Ha1 Ha2 Hf H tau xi Delta Hxi HD.
+  pose proof (cereg_cenv_ctx Delta (fun k => k)) as GE.
+  pose proof (proj2 (ty_eq_wf_ty _ _ _ _ EX)) as WGl.
+  pose proof (ty_eq_later _ _ _ _ _ _ Hxi HD EX) as EXl.
+  pose proof (cper_at_env_conv _ _ _ _ _ EXl (H tau xi Delta Hxi HD)) as P.
+  pose proof (proj2 (ty_eq_wf_ty _ _ _ _ EXl)) as WGd.
+  cbn [ty_dsubst ty_ren] in P, WGd.
+  pose proof (cung_tie_cross _ _ _ _ _ _ _ _ _ _ tau xi Delta Gr Rc WGl Ha1 Ha2 Hf Hxi HD
+    (cper_trans _ _ _ _ _ _ GE (cper_sym _ _ _ _ _ GE P) P)) as Q.
+  cbn [tm_dsubst tm_ren].
+  refine (cper_l_ccof _ _ _ _ _ _ GE (creg_eval _ _ _ GE) (ccof_sym _ _ (ccof_eval_unglue _ _ _ _ _ GE)) _).
+  exact (cper_trans _ _ _ _ _ _ GE (cung_at_env _ _ _ _ _ _ _ WGd P) Q).
+Qed.
+
 (** * Examples *)
 
-(** A closed type reads alike in both environments of the empty context. *)
-Example cteq_env_stage_bool s :
-  exists l, cteq l TBool (cenv_id (dctx s [])) dvar TBool (cenv_shift s (cenv_id [])) dvar.
-Proof. exact (cteq_env_stage s [] TBool (C_nil _) (W_bool _ _ (C_nil _))). Qed.
+(** A cofibration of the closure's own instance reads alike at both stages. *)
+Example decide_glue_stage_true tau sigma delta a : decide [] (csubst (dcomp sigma dvar) (csubst tau (csubst delta a))) =
+  decide [] (csubst (dcomp sigma (dcomp tau delta)) a).
+Proof.
+  apply decide_glue_stage; apply Entailment.E_hyp; now left.
+Qed.

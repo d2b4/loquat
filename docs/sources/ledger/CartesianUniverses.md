@@ -449,6 +449,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingTyRel.v` | written | here, for the relation of a type under its context's environment to a closure |
 | `CartesianUniverses/GluingTieLaws.v` | written | here, the laws of `GluingTie.v`; its variable after `NfOfNbe.v`'s `cenv_per_ren` |
 | `CartesianUniverses/GluingTieGlue.v` | written | here, a Glue type's `unglue` under the relation of `GluingTie.v`, over `NbeUnglueCross.v`'s `cper_cung_glue_l` |
+| `CartesianUniverses/GluingEnvStage.v` | written | here, by the decisions of 2026-11-05 in `decisions.md`, split out of `GluingTieGlue.v`: a stage's context's environment and the context's environment shifted to that stage are related |
+| `CartesianUniverses/GluingTieUnglue.v` | written | here, by the decisions of 2026-11-05 in `decisions.md`: a term's tie at a Glue type from its parts and its `unglue`, the converse of `gtie_unglue` |
 | `CartesianUniverses/GluingEquivNf.v` | written | here, what a Glue type's parts hold of its equivalence's normal form, and its moves |
 | `CartesianUniverses/GluingTieMove.v` | written | here, what moving the relation of `GluingTie.v` along `glu_agree` asks |
 | `CartesianUniverses/GluingPiParts.v` | written | here, following C3's `GluingPiSigma.v`: the readings of the parts of Π and Σ types at a glued substitution, at their total relations |
@@ -507,6 +509,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingIcomFiberPoint.v` | written | here, following the opening of C3's `GluingIcomFiberAt.v` (`rglued_icom_fiber_at`): where a Glue line's cofibration holds at the target, its equivalence there and the composition of the `unglue`s hold `gequiv_point` |
 | `CartesianUniverses/GluingIcomFiberAt.v` | written | here, following C3's `GluingIcomFiberAt.v` (`rglued_icom_fiber_at`): where a Glue line's cofibration holds at the target, the extension of the fiber over the composition of the `unglue`s glued and tied to its value |
 | `CartesianUniverses/GluingWglueHcom.v` | written | here, following C3's `GluingWglueAt.v` (`glued_wglue_hcom`): the composition in the base of `wglue` that adjusts a base by the fibers' paths, its premises, and glued and tied to its value |
+| `CartesianUniverses/GluingWglueAt.v` | written | here, following C3's `GluingWglueAt.v` (`glued_wglue_eval`): `wglue` glued and tied to its value, at the fiber's first component where the cofibration holds and at the clause's parts elsewhere |
 | `CartesianUniverses/GluingKanSigma.v` | written | here, following C3's `GluingComAtSigma.v`: a composition at a Σ line in gluing, at the pair of the compositions of its components |
 | `CartesianUniverses/GluingKanCode.v` | written | here, following C4's `NbeElPrem.v` and `NbeKanEl.v`: the Kan predicate of gluing at a decoding of a code, through its abstraction |
 | `CartesianUniverses/GluingUniv.v` | written | here, following C4-SNe's `CompRules.v` and `CompCodes.v`: the formation of universes and decodings, what a code whose decoding is a glued type asks, and the codes `cU`, `cbool` and `cs1`, in the semantic judgments |
