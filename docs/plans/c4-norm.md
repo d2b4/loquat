@@ -46,19 +46,11 @@ fragment, which has no Kan composition and no Glue types.
       reads the rule at the context extended by the scrutinee
       (`GluingS1indIh.v`'s `s1ind_ih`, with its case at a normal form).
       Split:
-      - (n4d7b3d2) the motive at a tube point and at the base gives
-        `GluingS1indCom.v`'s premises: the `s1ind`s of the tube and the base
-        glued and tied at their types under `s1ind_comt`'s environment,
-        moved along the model from the motive at the extended substitution
-        (`GluingS1indExt.v`'s `genv_stuck_base` and `genv_stuck_tube`).
-        Split:
-        - (n4d7b3d2b) at the base: `GB` and `YB`, the motive's closure at the
-          environment extended by the base equal to `TB` under `s1ind_comt`'s
-          environment and the two `s1ind`s' evaluations related there
-          (`NbeS1indBaseVar.v`'s `s1base_teq` and `s1base_var`). Split:
-          - (n4d7b3d2b2) `GB` by the motive at `genv_stuck_base` at each
-            stage and `gl_model`, `YB` by `genv_tm_tie` and `gtie_along`;
-        - (n4d7b3d2c) at a tube point: `GT` and `YT`, likewise at `TT`;
+      - (n4d7b3d2c) the motive at a tube point gives `GluingS1indCom.v`'s
+        premises `GT` and `YT`: the tube's `s1ind` glued and tied at `TT`
+        under `s1ind_comt`'s environment, moved along the model from the
+        motive at `GluingS1indExt.v`'s `genv_stuck_tube`, as
+        `GluingS1indBase.v` does at the base by `NbeS1indBaseVar.v`'s model;
       - (n4d7b3d3) the motive at a stuck composition, from `gl_s1ind_comt`,
         `rcof_s1ind_hcom` and `E_s1ind_com`, and so the induction on `gs1`;
       - (n4d7b3d4) the rule `T_s1ind` in the gluing family, from the
