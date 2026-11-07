@@ -577,6 +577,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingS1indCom.v` | written | here, after C3's `GluingS1indHcomCase.v`: the premises of `s1ind_comt`'s composition from the glued `s1ind`s of its tube and base, and the composition glued by `gkan_all` |
 | `CartesianUniverses/GluingS1indIh.v` | written | here, after C3's `GluingS1indHcomCase.v`: the motive of the induction on `gs1` that glues `s1ind`, at a scrutinee of `Δ` read through the rule at the context extended by it, and its case at a normal form |
 | `CartesianUniverses/GluingS1indExt.v` | written | here, after C3's `GluingS1indHcomCase.v`: a glued substitution extended by a scrutinee glued at the circle at every stage and tied, and so at a stuck composition by its base at each stage and by its tube at each point where the cofibration holds |
+| `CartesianUniverses/NbeS1indBaseVar.v` | written | here, after C4's `NbeS1indTermInst.v`: the `s1ind` of the variable at the environment extended by a stuck composition's base, related to `s1ind_comt`'s base `s1ind`, with the closures equal, by `s1var_rule` |
 | `CartesianUniverses/GluingEnvModel.v` | written | here, following C3's `GluingEnv.v`: judgments at an instance, and a term glued along the model |
 | `CartesianUniverses/GluingEnv.v` | written | here, following C3's `GluingEnv.v`: glued substitutions, holding the relation of `GluingTie.v` beside gluing |
 | `CartesianUniverses/GluingEnvExtend.v` | written | here, following C3's `GluingEnv.v`: extending a glued substitution, and judgments at one |
