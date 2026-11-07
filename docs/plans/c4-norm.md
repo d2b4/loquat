@@ -57,20 +57,19 @@ fragment, which has no Kan composition and no Glue types.
       Glue type on its cofibration (`gkan_mot_el_code`, `gkan_mot_glue_on`), and
       `GluingKanMotiveEl.v`'s `gkan_mot_head_unfold` gives the motive from the predicate at lines
       at their head and at decoding lines reading no natural code. `GluingKanMotiveLeaves.v`
-      gives the motive at the leaves, at bool, the circle and a universe given the naturality of
-      the codes that decoding lines equal to the closure read (`gkan_mot_code_nat`), and at a
-      neutral decoding with no hypothesis (`gkan_mot_ne`). Left:
+      gives the motive given the naturality of the codes that decoding lines equal to the closure
+      read (`gkan_mot_code_nat`), and at a neutral decoding with no hypothesis (`gkan_mot_ne`);
+      `GluingKanMotiveValid.v` gives the motive over valid lines at all the leaves with no
+      hypothesis. Left:
       - (n4e7e6) the induction on the line's derivation, and the rule `T_com`. Split, each part
         may split further:
-        - (n4e7e6b) a decoding line equal to the closure at every renaming and stage, for
-          `unat_of_teq`, which gives the naturality `GluingKanMotiveLeaves.v`'s leaves ask. The
-          motive's lines are equal to the closure at one stage, and `cteq_shift` moves that to
-          every stage but not to a renaming. Open, by rule 3: (i) `teq_` under renamings, after
-          `NbePerShift.v`'s `teq_shift`, doubtful at `teq_glue`, whose clauses read stages only
-          and quantify over computations not renamed; (ii) the motive asking its lines equal to
-          themselves at every renaming and stage, which an instance's line has from the
-          completeness model, the parts' lemmas of `GluingKanMotive.v` and
-          `GluingKanMotiveGlue.v` passing it to the parts' lines;
+        - (n4e7e6b) the motive over valid lines, by the decision of 2026-11-07 in
+          [decisions.md](../process/decisions.md): `GluingKanMotiveValid.v`'s `gkan_motv` asks
+          `gkan` at lines equal to themselves at every renaming and stage (`kvalid`), and holds at
+          the leaves with no naturality hypothesis. Left: the parts' lemmas of
+          `GluingKanMotive.v` and `GluingKanMotiveGlue.v` (`gkan_mot_pi_parts`,
+          `gkan_mot_sigma_parts`, `gkan_mot_path_parts`, `gkan_mot_glue_parts`) restated over
+          `gkan_motv`, each showing the parts' lines valid from the line's validity;
         - (n4e7e6c) the induction on the line's derivation, and the rule `T_com`;
   - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
     `GluingS1ind*.v`, which reads composition at every line;

@@ -19,6 +19,20 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-07: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"; the owner may overturn it), on part (n4e7e6b) of
+  [c4-norm.md](../plans/c4-norm.md): how the Kan predicate's induction in C4's gluing gives a
+  decoding line its equality at every renaming and stage, which `unat_of_teq` asks. Options:
+  (i) `teq_` under renamings, after `teq_shift`; (ii) the motive asking its lines equal to
+  themselves at every renaming and stage. Choice: (ii). Why: (i) fails by induction at
+  `teq_glue`, whose clauses quantify over stages and over computations at the closure's own
+  environment, not renamed ones, so a renamed derivation's clauses are not the original's; under
+  (ii) an instance's line is valid by the completeness model, and the parts' lines are valid
+  from the line's, the type formers' clauses quantifying over renamings and stages. Tested:
+  `GluingKanMotiveValid.v`'s motive holds at the leaves with no hypothesis. Untested: the parts'
+  lemmas over valid lines. Reversing costs that file and the restated parts' lemmas; it stops
+  being cheap once (n4e7e6c) builds on it.
+- 2026-11-07: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"; the owner may overturn it), on where the Kan predicate's induction in C4's gluing
   (part (n4e7e6) of [c4-norm.md](../plans/c4-norm.md)) gets the naturality (`unat`) of the code a
   decoding line reads, which `gkan_el_code` asks and `GluingKanMotiveLeaves.v` leaves as a
