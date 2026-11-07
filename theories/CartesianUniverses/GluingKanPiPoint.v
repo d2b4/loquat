@@ -56,8 +56,7 @@ Local Notation BF := (ty_subst (scons Fv (fun n => var (S n))) B1).
 (** The Kan predicates of the domain and of the filler's line. *)
 Hypotheses (KAs : forall s, ckan_at l AS AS (cenv_shift s Ee) (cenv_shift s Ee) (dcomp s D0))
   (KF : forall s, ckan_at l FL FL (cenv_shift s E0) (cenv_shift s E0) (dcomp s (dup D0)))
-  (GF : forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0)))
-  (TF : gkan_tie FL E0 (dup D0)).
+  (GF : forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0))).
 
 Let Re := pl_Re A1 rho delta r' xi e He.
 Let GX s := pl_GX rho G xi s.
@@ -72,7 +71,7 @@ Let CP := pl_coe_prem l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA 
 Let KA := pl_KA l A1 rho delta r' G xi e He KAs.
 Let GE0 := pl_GE0 A1 rho delta r' G xi e He.
 Let FG := pl_fill_gl l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb KAs KF GF.
-Let FT := pl_fill_tie l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb KAs KF TF.
+Let FT := pl_fill_tie l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb KAs KF.
 
 (** * The filler at a point of the line *)
 

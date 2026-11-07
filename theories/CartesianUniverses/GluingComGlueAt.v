@@ -52,8 +52,7 @@ Hypotheses (KA : forall s, ckan_at l Ac Ac (Es s) (Es s) (Ds s))
   (KL : forall s, Semantics.sat (Ds s) (call c0) -> forall s',
      ckan_at l L L (cenv_shift s' (cenv_shift dshift (Es s))) (cenv_shift s' (cenv_shift dshift (Es s))) (dcomp s' (dup (Ds s))))
   (GKL : forall s, Semantics.sat (Ds s) (call c0) -> forall s',
-     gkan l L (cenv_shift s' (cenv_shift dshift (Es s))) (dcomp s' (dup (Ds s))))
-  (TKL : forall s, Semantics.sat (Ds s) (call c0) -> gkan_tie L (cenv_shift dshift (Es s)) (dup (Ds s))).
+     gkan l L (cenv_shift s' (cenv_shift dshift (Es s))) (dcomp s' (dup (Ds s)))).
 
 Let GS s : cereg (Es s) := cereg_shift s _ G.
 Let GD s : cereg (cenv_shift dshift (Es s)) := cereg_shift _ _ (GS s).
@@ -160,7 +159,7 @@ Proof.
   assert (Pv : cper T0 (Es s) (dscons x (Ds s)) (ceval Fc (Es s) (dscons x (Ds s))) (ceval Fc (Es s) (dscons x (Ds s))))
     by exact (proj1 (cper_glue_on _ _ _ _ _ _ _ _ (GS s) (decide_call_point _ _ x Hc)) Pf).
   pose proof (gl_fill_at _ _ _ _ _ _ _ _ _ _ _ _ _ x (GS s) P3 (GKL s Ha) (KL s Ha) Pv) as (P & E & D & He).
-  pose proof (gtie_fill_at _ _ _ _ _ _ _ _ _ _ _ _ _ x (GS s) P3 (KL0 s Ha) (TKL s Ha)) as Y.
+  pose proof (gtie_fill_at _ _ _ _ _ _ _ _ _ _ _ _ _ x (GS s) P3 (KL0 s Ha)) as Y.
   assert (Sq : seq (dcomp (dscons x dvar) (dup s)) (dscons x s)) by exact (seq_point_dup_comp _ _ _ _ (seq_sym _ _ (dcomp_id_l _))).
   assert (ET : ty_dsubst1 x (ty_dsubst (dup s) T') = ty_dsubst (dscons x s) T').
   { unfold ty_dsubst1; rewrite ty_dsubst_comp; exact (ty_dsubst_ext _ _ _ Sq). }
@@ -211,12 +210,10 @@ Hypotheses (DB : forall s, glu l B0 (cenv_shift s (cenv_shift dshift rho)) (dcom
   (Pa : gglue_parts c0 T0 f0 B0 (cenv_shift dshift rho) (dup delta) PB PT EF (dshift_ctx Delta) a' T' f' B')
   (KB : forall s, ckan_at l B0 B0 (Es s) (Es s) (Ds s))
   (GK : forall s, gkan l B0 (Es s) (Ds s))
-  (TK : gkan_tie B0 rho delta)
   (KF : forall s, decide [] (csubst (Ds s) (csubst1 r' c0)) = true -> ckan_at l (ty_dshift Fib) (ty_dshift Fib) (Es s) (Es s) (Ds s))
   (HP : forall s, decide [] (csubst (Ds s) (csubst1 r' c0)) = true -> gfiber_parts_kan l (ty_dshift Tc) (ty_dshift Bc) (Es s) (Ds s))
-  (TF : forall s, decide [] (csubst (Ds s) (csubst1 r' c0)) = true -> gkan_tie (ty_dshift Fib) (Es s) (Ds s))
   (KW : forall s, ckan_at l (ty_dshift Bc) (ty_dshift Bc) (Es s) (Es s) (Ds s))
-  (KG : gkan l (ty_dshift Bc) rho delta) (KX : gkan_tie (ty_dshift Bc) rho delta).
+  (KG : gkan l (ty_dshift Bc) rho delta).
 
 (** [com_glue] is glued and tied to its value at the target. *)
 Theorem gl_com_glue_at :
@@ -226,7 +223,7 @@ Theorem gl_com_glue_at :
     (ceval (com_glue c0 T0 f0 B0 r r' a T B) rho delta).
 Proof.
   exact (gl_icom_at l c0 T0 f0 B0 rho delta Delta A' r r' (cor a (call c0)) Wi b Wc B G Hoff gcom_prem_widen
-    T' f' B' PB EB PT ET PF EF DB DT DF QL Pa KB GK TK KF HP TF KW KG KX).
+    T' f' B' PB EB PT ET PF EF DB DT DF QL Pa KB GK KF HP KW KG).
 Qed.
 
 (** The premises of the model's [icom_glue] at the widened tube. *)
@@ -234,7 +231,7 @@ Theorem ic_kan_com_glue :
   ic_kan l c0 T0 f0 B0 c0 T0 f0 B0 rho rho delta r r r' r' (cor a (call c0)) (cor a (call c0)) Wc Wc B B.
 Proof.
   exact (ic_kan_at l c0 T0 f0 B0 rho delta Delta A' r r' (cor a (call c0)) Wi b Wc B G Hoff gcom_prem_widen
-    T' f' B' PB EB PT ET PF EF DB DT DF QL Pa KB GK TK KF KW).
+    T' f' B' PB EB PT ET PF EF DB DT DF QL Pa KB GK KF KW).
 Qed.
 
 End ComGlue.
@@ -253,10 +250,8 @@ Example gcom_prem_widen_bool l c0 f0 B0 rho delta Delta A' r r' a t b T B T' f' 
        (dcomp s' (dup (dcomp s delta)))) ->
   (forall s, Semantics.sat (dcomp s delta) (call c0) -> forall s',
      gkan l (ty_dsubst (dup dshift) TBool) (cenv_shift s' (cenv_shift dshift (cenv_shift s rho))) (dcomp s' (dup (dcomp s delta)))) ->
-  (forall s, Semantics.sat (dcomp s delta) (call c0) ->
-     gkan_tie (ty_dsubst (dup dshift) TBool) (cenv_shift dshift (cenv_shift s rho)) (dup (dcomp s delta))) ->
   gcom_prem l (TGlue c0 TBool f0 B0) rho delta Delta A' r r' (cor a (call c0))
     (tsplit (cshift (csubst delta a)) t (cshift (call (csubst (dup delta) c0)))
        (fill T' (dsubst delta r) (csubst delta a) t b)) b
     (tsplit (cshift a) T (cshift (call c0)) (fill TBool r a T B)) B.
-Proof. intros G Hoff H QL KA KL GKL TKL; exact (gcom_prem_widen _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Hoff H _ _ _ QL KA KL GKL TKL). Qed.
+Proof. intros G Hoff H QL KA KL GKL; exact (gcom_prem_widen _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Hoff H _ _ _ QL KA KL GKL). Qed.

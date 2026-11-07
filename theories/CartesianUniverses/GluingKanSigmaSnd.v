@@ -50,8 +50,7 @@ Local Notation Fx s x := (ceval F (Es s) (Dp s x)).
 (** The Kan predicates of the first components' line and of the filler's. *)
 Hypotheses (K1 : ckan_at l A1 A1 rho rho delta)
   (KF : forall s, ckan_at l FL FL (cenv_shift s Eg) (cenv_shift s Eg) (dcomp s (dup delta)))
-  (GF : forall s, gkan l FL (cenv_shift s Eg) (dcomp s (dup delta)))
-  (TF : gkan_tie FL Eg (dup delta)).
+  (GF : forall s, gkan l FL (cenv_shift s Eg) (dcomp s (dup delta))).
 
 Let GS s : cereg (Es s) := cereg_shift s _ G.
 Let Mo2 := ss_model l A1 B1 rho delta Delta A' r r' a t b T B G H KF.
@@ -59,8 +58,8 @@ Let MB := proj1 (proj2 (proj2 (proj2 (proj2 Mo2)))).
 Let MT := proj1 (proj2 (proj2 (proj2 (proj2 (proj2 Mo2))))).
 Let Fk s y := ss_fk l A1 B1 rho delta Delta A' r r' a t b T B G H KF s y.
 Let Fc s x W := ss_fam_cteq l A1 B1 rho delta Delta A' r r' a t b T B G H KF s x W.
-Let Fm := ss_fam l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf K1 KF GF TF.
-Let Gt := ss_gty l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf K1 KF GF TF.
+Let Fm := ss_fam l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf K1 KF GF.
+Let Gt := ss_gty l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf K1 KF GF.
 
 (** * A second projection at the family *)
 
@@ -109,7 +108,7 @@ Proof.
   destruct (Hr tau z Theta Hz HT) as (k & C); cbn [ty_dsubst ty_ren] in C.
   pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
   assert (Gr : cereg (cenv_ren z (cenv_shift tau Eg))) by (apply cereg_ren, cereg_shift, cereg_shift, G).
-  pose proof (ss_fill_tie l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf K1 KF TF tau z Theta Hz HT) as Hy.
+  pose proof (ss_fill_tie l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf K1 KF tau z Theta Hz HT) as Hy.
   apply (cper_r_eq _ _ _ _ _ _ GT (creg_eval _ _ _ Gr) (comp_eq_eval_kripke _ _ _ _ _ (cereg_shift _ _ G))) in Hy.
   pose proof (proj2 (cteq_sigma_parts _ _ _ _ _ _ _ _ _ GT Gr C) _ _ Hy) as C2.
   exists k; rewrite ty_dsubst_subst1, ty_ren_subst1.
@@ -189,13 +188,12 @@ Example gsig_snd_prem_bool l rho delta Delta A' r r' a t b T B L1 L2 PA EA PB EB
        (dcomp s (dscons (dvar 0) (dcomp dshift delta))) (PB xi s x) (EB xi s x)) ->
   ty_eq [] (dshift_ctx Delta) A' (TSigma L1 L2) ->
   gfam TBool (cenv_shift dshift rho) (dscons (dvar 0) (dcomp dshift delta)) PA EA PB (dshift_ctx Delta) L1 L2 ->
-  gkan_tie TBool (cenv_shift dshift rho) (dup delta) ->
   gcom_prem l TBool rho delta Delta (ty_subst1 (fill L1 (dsubst delta r) (csubst delta a) (fst t) (fst b)) L2)
     r r' a (snd t) (snd b) (snd T) (snd B).
 Proof.
-  intros G H DA DB QL Hf TF.
+  intros G H DA DB QL Hf.
   assert (Gs : forall s, cereg (cenv_shift s (cenv_shift dshift rho))) by (intros; apply cereg_shift, cereg_shift, G).
   refine (gsig_snd_prem l TBool TBool rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf
-    (ckan_at_bool _ _ _ _ G G) (fun s => ckan_at_bool _ _ _ _ (Gs s) (Gs s)) (fun s => gkan_bool _ _ _ (Gs s)) TF
+    (ckan_at_bool _ _ _ _ G G) (fun s => ckan_at_bool _ _ _ _ (Gs s) (Gs s)) (fun s => gkan_bool _ _ _ (Gs s))
     (ckan_at_bool _ _ _ _ G G)).
 Qed.

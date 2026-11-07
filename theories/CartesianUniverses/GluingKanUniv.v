@@ -1,6 +1,5 @@
 (** A composition at a universe in C4's gluing family. Given a composition's premises at [TU j], it is
-    tied to its value at the closure ([gtie_com_univ], so [gkan_tie_univ]), by GluingKanTie.v, from the
-    completeness model's Kan predicate at the universe. Off its cofibration the composition reads as [com_u], whose parts are
+    tied to its value (GluingKanTieValid.v's [gcom_tie]). Off its cofibration the composition reads as [com_u], whose parts are
     GluingComUGiven.v's [gglue_given_com_u] and whose code GluingCodeGlueGiven.v's [gcode_glue_given] glues,
     the Glue type's relation to its closure coming from the tie ([gcom_univ_off]). So the Kan predicate at a
     universe holds, given it at the level below ([gkan_univ]). Part (n4e6d4) of C4's Norm
@@ -16,22 +15,8 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
-From Loquat.CartesianUniverses Require Import GluingKanTie GluingCodeGlue GluingCoeFunTy GluingComUGiven GluingComUParts GluingFillAt GluingPathConst GluingTieMove NbeKanUGlueOff NbeSemCodesGlue NbeSemComplete NfOfUnique Presupposition.
+From Loquat.CartesianUniverses Require Import GluingKanTieValid GluingCodeGlue GluingCoeFunTy GluingComUGiven GluingComUParts GluingFillAt GluingPathConst GluingTieMove NbeSemCodesGlue NfOfUnique Presupposition.
 Import ListNotations.
-
-(** * The tie *)
-
-(** A composition at [TU j] is tied to its value. *)
-Theorem gtie_com_univ l j rho delta Delta r r' a t b T B : cereg rho ->
-  gcom_prem l (TU j) rho delta Delta (TU j) r r' a t b T B ->
-  gtie Delta (TU j) (com (TU j) (dsubst delta r) (dsubst delta r') (csubst delta a) t b)
-    (ceval (com (TU j) r r' a T B) rho delta).
-Proof.
-  intros G H; refine (gtie_com_of_ckan _ _ _ _ _ _ _ _ _ _ _ _ _ G H _); intros tau xi Theta _ _ k.
-  pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
-  pose proof (cereg_ren xi _ (cereg_shift tau _ G)) as Gx.
-  exact (ckan_at_univ _ _ _ _ _ GT Gx (cuniv_all_el _ _ _ _ GT Gx) (cuhyps_kan_all _ _ _ _ GT Gx)).
-Qed.
 
 (** * The case *)
 
@@ -41,16 +26,6 @@ Proof.
   intros HD (P & E & D & Hp).
   destruct (proj1 (proj1 (glu_univ_inv _ _ _ _ _ _ _ D) _ _) Hp) as (N & ([| m] & Hm) & HN & _); cbn in Hm; try discriminate.
   injection Hm as <-; exact (nfty_of_unique _ _ _ _ HN (nt_U _ _ HD)).
-Qed.
-
-(** The tie of a composition at a universe, along any line glued there. *)
-Theorem gkan_tie_univ j rho delta : cereg rho -> gkan_tie (TU j) rho delta.
-Proof.
-  intros G l Delta A' r r' a t b T B H.
-  destruct (gcom_line_closed l (TU j) _ _ _ _ _ _ _ _ _ _ _ (fun _ _ _ _ HW Hg => gty_one_eq_univ _ _ _ _ _ _ HW Hg) H) as (_ & Q & HK).
-  pose proof (gcom_prem_conv _ _ _ _ _ _ _ _ _ _ _ _ _ _ G H Q) as H0.
-  exact (gtie_conv _ _ _ _ _ _ (ty_eq_dsubst1 [] _ _ _ _ (TE_sym _ _ _ _ Q)) (kan_ok_com_eq _ _ _ _ _ _ _ _ HK (TE_sym _ _ _ _ Q))
-    (gtie_com_univ _ _ _ _ _ _ _ _ _ _ _ _ G H0)).
 Qed.
 
 Section Off.
@@ -76,7 +51,7 @@ Proof. apply ccof_unfold; [exact G | intros n e sigma; reflexivity]. Qed.
 
 Let Yu : gtie Delta (TU j) Zi (ceval Zc rho delta) :=
   gtie_conv _ _ _ _ _ _ (TE_refl _ _ _ (W_U _ _ _ HD)) Eq
-    (gtie_ccof _ _ _ _ _ (creg_eval _ _ _ G) Cc (gtie_com_univ _ _ _ _ _ _ _ _ _ _ _ _ G H)).
+    (gtie_ccof _ _ _ _ _ (creg_eval _ _ _ G) Cc (gcom_tie _ _ _ _ _ _ _ _ _ _ _ _ _ G H)).
 
 Let Pz E0 D0 : cper (TU j) E0 D0 (ceval Zc rho delta) (ceval Zc rho delta) :=
   gtie_self_univ _ _ _ _ _ _ HD (creg_eval _ _ _ G) Yu.
@@ -141,9 +116,3 @@ Qed.
 Example gkan_univ_succ j rho delta : cereg rho -> (forall X rho delta, cereg rho -> gkan j X rho delta) ->
   gkan (S j) (TU j) rho delta.
 Proof. intros G GK; exact (gkan_univ _ _ _ _ G GK). Qed.
-
-(** A coercion in a universe is tied to its value. *)
-Example gcoe_tie_univ l j rho delta Delta A' r r' u U : cereg rho ->
-  gcom_prem l (TU j) rho delta Delta A' r r' cbot abort u abort U ->
-  gtie Delta (ty_dsubst1 (dsubst delta r') A') (coe A' (dsubst delta r) (dsubst delta r') u) (ceval (coe (TU j) r r' U) rho delta).
-Proof. intros G H; exact (gcoe_tie _ _ _ _ _ _ _ _ _ _ (gkan_tie_univ _ _ _ G) H). Qed.

@@ -9,8 +9,8 @@
     [glued_pi_fam_at] and the coercion and filler in [glued_com_at_pi] these are.
     Departures: C3 reads a line's parts from its shape; here they are the generic
     instance's, by the clause at Π, which holds them at every later stage. An
-    argument also has its tie to its computation ([gkan_tie], GluingKanStage.v), by
-    the decision of 2026-11-06 in docs/process/decisions.md.
+    argument also has its tie to its computation (GluingKanTieValid.v's [gcoe_tie] and
+    [gfill_tie]), by the decision of 2026-11-06 in docs/process/decisions.md.
 
     System: CartesianUniverses. Layer: algorithms.
 
@@ -18,7 +18,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingKanAt.
-From Loquat.CartesianUniverses Require Import NbeSemComplete NbeKanGlueClauses Presupposition NbeKanExt
+From Loquat.CartesianUniverses Require Import GluingKanTieValid NbeSemComplete NbeKanGlueClauses Presupposition NbeKanExt
   NbeNeApp.
 Import ListNotations.
 
@@ -196,10 +196,8 @@ Local Notation BF := (ty_subst (scons Fv (fun n => var (S n))) B1).
 
 (** The Kan predicates of the domain and of the filler's line. *)
 Hypotheses (KAs : forall s, ckan_at l AS AS (cenv_shift s Ee) (cenv_shift s Ee) (dcomp s D0))
-  (TA : gkan_tie AS Ee D0)
   (KF : forall s, ckan_at l FL FL (cenv_shift s E0) (cenv_shift s E0) (dcomp s (dup D0)))
-  (GF : forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0)))
-  (TF : gkan_tie FL E0 (dup D0)).
+  (GF : forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0))).
 
 Lemma pl_KA : ckan_at l AS AS Ee Ee D0.
 Proof.
@@ -215,7 +213,7 @@ Qed.
 Theorem pl_coe_tie : gtie Delta' (ty_dsubst1 (dsubst delta r) (ty_ren xi L1))
   (coe (ty_ren xi L1) y (dsubst delta r) b0) (ceval (coe AS r' r (var 0)) Ee D0).
 Proof.
-  pose proof (gcoe_tie _ _ _ _ _ _ _ _ _ _ TA (pl_coe_prem pl_KA)) as Hg.
+  pose proof (gcoe_tie _ _ _ _ _ _ _ _ _ _ pl_Ge (pl_coe_prem pl_KA)) as Hg.
   rewrite !pl_dim in Hg; exact Hg.
 Qed.
 
@@ -227,7 +225,7 @@ Qed.
 
 Theorem pl_fill_tie : gtie (dshift_ctx Delta') (ty_ren xi L1) Fl (ceval Fv E0 (dup D0)).
 Proof.
-  pose proof (gfill_tie _ _ _ _ _ _ _ _ _ _ _ _ _ pl_Ge (pl_coe_prem pl_KA) pl_K0 TF) as Hg.
+  pose proof (gfill_tie _ _ _ _ _ _ _ _ _ _ _ _ _ pl_Ge (pl_coe_prem pl_KA) pl_K0) as Hg.
   rewrite pl_dim in Hg; exact Hg.
 Qed.
 

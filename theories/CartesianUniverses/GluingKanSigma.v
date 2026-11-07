@@ -139,7 +139,7 @@ Definition gsig_parts_kan (l : nat) (A1 B1 : ty) (rho : cenv) (delta : stage) : 
   let Eg := cenv_shift dshift rho in
   ckan_at l A1 A1 rho rho delta /\ gkan l A1 rho delta /\
   (forall s, ckan_at l FL FL (cenv_shift s Eg) (cenv_shift s Eg) (dcomp s (dup delta))) /\
-  (forall s, gkan l FL (cenv_shift s Eg) (dcomp s (dup delta))) /\ gkan_tie FL Eg (dup delta) /\
+  (forall s, gkan l FL (cenv_shift s Eg) (dcomp s (dup delta))) /\
   forall u, (forall s x, let E := cenv_shift s rho in let D := dscons x (dcomp s delta) in
       cper A1 E D (ceval u E D) (ceval u E D)) ->
     ckan_at l (ty_subst1 u B1) (ty_subst1 u B1) rho rho delta /\ gkan l (ty_subst1 u B1) rho delta.
@@ -147,7 +147,7 @@ Definition gsig_parts_kan (l : nat) (A1 B1 : ty) (rho : cenv) (delta : stage) : 
 Theorem gkan_sigma l A1 B1 rho delta : cereg rho -> gsig_parts_kan l A1 B1 rho delta -> gkan l (TSigma A1 B1) rho delta.
 Proof.
   intros Gr HK Delta A' r r' a t b T B H.
-  cbv zeta in HK; destruct HK as (K1 & GK1 & KF & GF & TF & KB).
+  cbv zeta in HK; destruct HK as (K1 & GK1 & KF & GF & KB).
   destruct (gsig_line_parts l A1 B1 rho delta Delta A' r r' a t b T B H) as (L1 & L2 & PA & EA & PB & EB & DA & DB & QL & Hf).
   destruct (gty_one_end _ _ _ _ _ _ (dsubst delta r') Gr (gp_line _ _ _ _ _ _ _ _ _ _ _ _ _ H dvar _)) as (P & E & D & Hp).
   destruct (glu_sigma_inv _ _ _ _ _ _ _ _ D) as (PA' & EA' & PB' & EB' & DA' & DB' & SP & SE).
@@ -166,7 +166,7 @@ Proof.
   (* The compositions of the components. *)
   pose proof (GK1 _ _ _ _ _ _ _ _ _ (gsig_fst_prem l A1 B1 rho delta Delta A' r r' a t b T B Gr H L1 L2 PA EA PB DA QL Hf K1)) as G1.
   destruct (KB (fill A1 r a (fst T) (fst B)) (fun s x => proj1 (ss_fk l A1 B1 rho delta Delta A' r r' a t b T B Gr H KF s x))) as (Kb & Gb).
-  pose proof (Gb _ _ _ _ _ _ _ _ _ (gsig_snd_prem l A1 B1 rho delta Delta A' r r' a t b T B Gr H L1 L2 PA EA PB EB DA DB QL Hf K1 KF GF TF Kb)) as G2.
+  pose proof (Gb _ _ _ _ _ _ _ _ _ (gsig_snd_prem l A1 B1 rho delta Delta A' r r' a t b T B Gr H L1 L2 PA EA PB EB DA DB QL Hf K1 KF GF Kb)) as G2.
   split; [exact (conj Rc (conj Hu Ty)) |].
   exists T1, T2; split; [exact Q | split; [exact Hf' |]].
   split; [intros xi; exact (proj1 (cper_sigma_ren _ _ _ _ _ xi Gr Pc)) |].

@@ -22,7 +22,7 @@ Definition gfiber_parts_kan (l : nat) (T B : ty) (rho : cenv) (delta : stage) : 
   let Eg := cenv_shift dshift rho in
   ckan_at l T T rho rho delta /\ gkan l T rho delta /\
   (forall s, ckan_at l FL FL (cenv_shift s Eg) (cenv_shift s Eg) (dcomp s (dup delta))) /\
-  (forall s, gkan l FL (cenv_shift s Eg) (dcomp s (dup delta))) /\ gkan_tie FL Eg (dup delta) /\
+  (forall s, gkan l FL (cenv_shift s Eg) (dcomp s (dup delta))) /\
   gpath_parts_kan l (ty_dshift B) rho delta.
 
 (** * The case *)
@@ -30,9 +30,9 @@ Definition gfiber_parts_kan (l : nat) (T B : ty) (rho : cenv) (delta : stage) : 
 Theorem gkan_hfiber l T B F v rho delta : cereg rho -> gfiber_parts_kan l T B rho delta ->
   gkan l (hfiber T B F v) rho delta.
 Proof.
-  intros Gr HK; cbv zeta in HK; destruct HK as (K1 & G1 & KF & GF & TF & KP).
+  intros Gr HK; cbv zeta in HK; destruct HK as (K1 & G1 & KF & GF & KP).
   unfold hfiber; apply gkan_sigma; [exact Gr |].
-  refine (conj K1 (conj G1 (conj KF (conj GF (conj TF _))))).
+  refine (conj K1 (conj G1 (conj KF (conj GF _)))).
   intros u _; rewrite hfiber_path_ty; split; [| exact (gkan_path _ _ _ _ _ _ Gr KP)].
   apply ckan_at_path; [exact Gr | exact Gr |]; intros s y.
   destruct KP as (_ & KP & _).

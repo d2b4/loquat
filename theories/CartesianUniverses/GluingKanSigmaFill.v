@@ -14,7 +14,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianUniverses Require Export GluingKanSigmaFst.
-From Loquat.CartesianUniverses Require Import NbeKanInst NbeKanGlueClauses NbeKanExt.
+From Loquat.CartesianUniverses Require Import GluingKanTieValid NbeKanInst NbeKanGlueClauses NbeKanExt.
 Import ListNotations.
 
 Section Fill.
@@ -48,8 +48,7 @@ Local Notation Fx s x := (ceval F (Es s) (Dp s x)).
 (** The Kan predicates of the first components' line and of the filler's. *)
 Hypotheses (K1 : ckan_at l A1 A1 rho rho delta)
   (KF : forall s, ckan_at l FL FL (cenv_shift s Eg) (cenv_shift s Eg) (dcomp s (dup delta)))
-  (GF : forall s, gkan l FL (cenv_shift s Eg) (dcomp s (dup delta)))
-  (TF : gkan_tie FL Eg (dup delta)).
+  (GF : forall s, gkan l FL (cenv_shift s Eg) (dcomp s (dup delta))).
 
 Let self := gp_self l (TSigma A1 B1) rho delta Delta A' r r' a t b T B H.
 Let GS s : cereg (Es s) := cereg_shift s _ G.
@@ -154,7 +153,7 @@ Qed.
 
 (** The filler's tie, on the generic line. *)
 Lemma ss_fill_tie : gtie (dshift_ctx Delta) L1 Fl (ceval F Eg (dup delta)).
-Proof. exact (gfill_tie _ _ _ _ _ _ _ _ _ _ _ _ _ G P1 ss_K0 TF). Qed.
+Proof. exact (gfill_tie _ _ _ _ _ _ _ _ _ _ _ _ _ G P1 ss_K0). Qed.
 
 Theorem ss_fill_tie_at s x : gtie (dctx s Delta) (ty_dsubst (dscons x s) L1) (tm_dsubst (dscons x s) Fl) (Fx s x).
 Proof.

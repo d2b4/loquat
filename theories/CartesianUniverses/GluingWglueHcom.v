@@ -186,12 +186,12 @@ Qed.
 
 (** Where the Kan predicate of gluing holds at the constant line of the base, the composition that
     adjusts the base by the fibers' paths is glued and tied to its value. *)
-Theorem gl_wglue_hcom : gkan l (ty_dshift Bc) rho delta -> gkan_tie (ty_dshift Bc) rho delta ->
+Theorem gl_wglue_hcom : gkan l (ty_dshift Bc) rho delta ->
   gl_one l Bc rho delta Delta B (hcom B d1 d0 (cor a1 c1) ti b) (ceval (hcom Bc d1 d0 (cor ac cc) tc Bb) rho delta) /\
   gtie Delta B (hcom B d1 d0 (cor a1 c1) ti b) (ceval (hcom Bc d1 d0 (cor ac cc) tc Bb) rho delta).
 Proof.
-  intros KG KT.
-  exact (gl_const_end _ _ _ _ _ _ _ _ _ _ _ _ _ G HB KG KT gwglue_prem
+  intros KG.
+  exact (gl_const_end _ _ _ _ _ _ _ _ _ _ _ _ _ G HB KG gwglue_prem
     (proj1 (wglue_hcom l ac ac cc cc Tc Bc Bc Fc Fc H H Bb Bb G0 G0 rho rho delta G G W (fun _ => iff_refl _) Pb K))).
 Qed.
 

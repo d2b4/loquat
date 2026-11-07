@@ -13,7 +13,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingKanStage.
-From Loquat.CartesianUniverses Require Import NbeKanPiAny GluingKanAt.
+From Loquat.CartesianUniverses Require Import GluingKanTieValid NbeKanPiAny GluingKanAt.
 Import ListNotations.
 
 (** * Premises along equal lines *)
@@ -87,11 +87,9 @@ Proof.
   intros [| i]; reflexivity.
 Qed.
 
-Theorem gtie_fill_at : gkan_tie (ty_dsubst (dup dshift) A) E0 D0 ->
-  gtie Delta (ty_dsubst1 x A') (tm_dsubst1 x Fi) (ceval F rho (dscons x delta)).
+Theorem gtie_fill_at : gtie Delta (ty_dsubst1 x A') (tm_dsubst1 x Fi) (ceval F rho (dscons x delta)).
 Proof.
-  intros K.
-  pose proof (gtie_dsubst th _ _ _ _ RF (gfill_tie _ _ _ _ _ _ _ _ _ _ _ _ _ G H K0 K)) as Y.
+  pose proof (gtie_dsubst th _ _ _ _ RF (gfill_tie _ _ _ _ _ _ _ _ _ _ _ _ _ G H K0)) as Y.
   rewrite dctx_dscons_dshift, dctx_id in Y.
   exact (gtie_ext _ _ _ _ _ (creg_eval _ _ _ G) Ec Y).
 Qed.

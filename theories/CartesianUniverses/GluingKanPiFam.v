@@ -59,10 +59,8 @@ Local Notation Fl := (fill (ty_ren xi L1) y cbot abort b0).
 Local Notation BF := (ty_subst (scons Fv (fun n => var (S n))) B1).
 
 Hypotheses (KAs : forall s, ckan_at l AS AS (cenv_shift s Ee) (cenv_shift s Ee) (dcomp s D0))
-  (TA : gkan_tie AS Ee D0)
   (KF : forall s, ckan_at l FL FL (cenv_shift s E0) (cenv_shift s E0) (dcomp s (dup D0)))
-  (GF : forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0)))
-  (TF : gkan_tie FL E0 (dup D0)).
+  (GF : forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0))).
 
 Local Notation Es s := (cenv_shift s Ee).
 Local Notation Dp s x := (dscons x (dcomp s D0)).
@@ -77,13 +75,13 @@ Let GE s := pl_GE A1 rho delta r' G xi e He s.
 Let GX s := pl_GX rho G xi s.
 Let Kf := pl_Kf l A1 rho delta r' G xi e He KF.
 Let Fam := pl_fam l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf xi Delta' e b0
-  Hxi HD He Gb Tb KAs KF GF TF.
+  Hxi HD He Gb Tb KAs KF GF.
 Let Ft := pl_fill_tie_at l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0
-  Hxi HD He Gb Tb KAs KF TF.
+  Hxi HD He Gb Tb KAs KF.
 Let Cg := pl_coe_tie l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0
-  Hxi HD He Gb Tb KAs TA.
+  Hxi HD He Gb Tb KAs.
 Let Fp := pf_fill_per l A1 B1 rho delta Delta A' r r' a t b T B G H xi e He KF.
-Let Gg := pf_gl l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf xi Delta' e b0 Hxi HD He Gb Tb KAs KF GF TF.
+Let Gg := pf_gl l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf xi Delta' e b0 Hxi HD He Gb Tb KAs KF GF.
 Let Tg := pf_tie l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0 Hxi HD He Gb Tb KAs KF GF.
 Let Mo := pf_model l A1 B1 rho delta Delta A' r r' a t b T B G H xi e He KF.
 Let HF := pf_inst l A1 B1 rho delta Delta A' r r' a t b T B G H xi e He.
@@ -91,7 +89,7 @@ Let Ge0 := pl_Ge A1 rho delta r' G xi e He.
 Let Tail tau z := pl_tail rho G xi tau z.
 Let Sup tau := pl_stage_up delta tau.
 Let Ftie := pl_fill_tie l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta' e b0
-  Hxi HD He Gb Tb KAs KF TF.
+  Hxi HD He Gb Tb KAs KF.
 
 Local Notation Tm := (app (tm_ren S T) Fv).
 Local Notation Bm := (app (tm_ren S B) C).

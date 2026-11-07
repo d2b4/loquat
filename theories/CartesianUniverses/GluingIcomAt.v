@@ -17,7 +17,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Export GluingIcomFiberAt GluingWglueAt.
-From Loquat.CartesianUniverses Require Import GluingGlueAt GluingEquivContr GluingKanFiber GluingTieUnglue GluingGlueStage
+From Loquat.CartesianUniverses Require Import GluingKanTieValid GluingGlueAt GluingEquivContr GluingKanFiber GluingTieUnglue GluingGlueStage
   NbeKanIcom NbeKanExt GluingTeq Presupposition.
 Import ListNotations.
 
@@ -43,8 +43,7 @@ Hypotheses (DB : forall s, glu l B0 (cenv_shift s Eg) (dcomp s Dg) (PB s) (EB s)
   (QL : ty_eq [] Gg A' (TGlue a' T' f' B'))
   (Pa : gglue_parts c0 T0 f0 B0 Eg Dg PB PT EF Gg a' T' f' B').
 Hypotheses (KB : forall s, ckan_at l B0 B0 (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta))
-  (GK : forall s, gkan l B0 (cenv_shift s rho) (dcomp s delta))
-  (TK : gkan_tie B0 rho delta).
+  (GK : forall s, gkan l B0 (cenv_shift s rho) (dcomp s delta)).
 
 Local Notation Es s := (cenv_shift s rho).
 Local Notation Ds s := (dcomp s delta).
@@ -75,9 +74,8 @@ Local Notation hi := (contr_extend Ai (app (snd Fi) vi) (csubst delta d) (glue_t
 Hypotheses
   (KF : forall s, decide [] (csubst (Ds s) ac) = true -> ckan_at l (ty_dshift Ac) (ty_dshift Ac) (Es s) (Es s) (Ds s))
   (HP : forall s, decide [] (csubst (Ds s) ac) = true -> gfiber_parts_kan l (ty_dshift Tc) (ty_dshift Bc) (Es s) (Ds s))
-  (TF : forall s, decide [] (csubst (Ds s) ac) = true -> gkan_tie (ty_dshift Ac) (Es s) (Ds s))
   (KW : forall s, ckan_at l (ty_dshift Bc) (ty_dshift Bc) (Es s) (Es s) (Ds s))
-  (KG : gkan l (ty_dshift Bc) rho delta) (KT : gkan_tie (ty_dshift Bc) rho delta).
+  (KG : gkan l (ty_dshift Bc) rho delta).
 
 Let GS s : cereg (Es s) := cereg_shift s _ G.
 Let Hh : ic_hyps l c0 T0 f0 B0 c0 T0 f0 B0 rho rho delta r r r' r' a a T T B B := gu_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Hoff H.
@@ -93,7 +91,7 @@ Proof.
 Qed.
 
 Let Point s (Hon : decide [] (csubst (Ds s) ac) = true) :=
-  gequiv_point_target l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H a' T' f' B' PB EB PT ET PF EF DB DT DF QL Pa KB GK TK s Hon.
+  gequiv_point_target l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H a' T' f' B' PB EB PT ET PF EF DB DT DF QL Pa KB GK s Hon.
 
 (** The stages of the target. *)
 Let SZ s : seq (dscons (dsubst (Ds s) r') (Ds s)) (dcomp s Z).
@@ -172,7 +170,7 @@ Let Fb s (Hon : decide [] (csubst (Ds s) ac) = true) :
   gtie (dctx s Delta) (ty_dsubst s Ai) (tm_dsubst s hi) (ceval hc (Es s) (Ds s)).
 Proof.
   pose proof (gl_icom_fiber_at l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H a' T' f' B' PB EB PT ET PF EF
-    DB DT DF QL Pa KB GK TK s Hon (KF s Hon) (HP s Hon) (TF s Hon)) as F.
+    DB DT DF QL Pa KB GK s Hon (KF s Hon) (HP s Hon)) as F.
   rewrite Ea in F; exact F.
 Qed.
 
@@ -192,7 +190,7 @@ Let Yh s (Hs : Semantics.sat (Ds s) ac) :
 Let Gb : gl l Bc rho delta Delta Bi vi (ceval Vc rho delta) :=
   gl_point_ty1 _ _ _ _ _ _ _ _ _ _ G CBZ (gp_com _ _ _ _ _ _ _ _ _ _ _ _ _ Prem)
     (gcom_gl _ _ _ _ _ _ _ _ _ _ _ _ _ G GK KB Prem).
-Let Yb : gtie Delta Bi vi (ceval Vc rho delta) := TK _ _ _ _ _ _ _ _ _ _ Prem.
+Let Yb : gtie Delta Bi vi (ceval Vc rho delta) := gcom_tie _ _ _ _ _ _ _ _ _ _ _ _ _ G Prem.
 Let Pb : cper Bc rho delta (ceval Vc rho delta) (ceval Vc rho delta) :=
   proj2 (cper_ty1 _ _ _ _ _ _ G) (gp_com _ _ _ _ _ _ _ _ _ _ _ _ _ Prem).
 
@@ -306,7 +304,7 @@ Proof.
     (gsta l (equiv Tc Bc) rho delta) (gste l (equiv Tc Bc) rho delta)
     G WG Hhi Hg Eu Ehi DB1 (fun s Hs => proj1 (DT1 s Hs)) DF1 Pa1 Ty RX
     (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (GS dvar) (GS dvar) G G (ceenv_shift_dvar _ G) (dcomp_id_l _) (ceenv_shift_dvar _ G) (dcomp_id_l _) (W4 dvar))
-    W5 Gh Yh Gb Yb Pb Gu Yu W KW KG KT) as (O1 & Y1).
+    W5 Gh Yh Gb Yb Pb Gu Yu W KW KG) as (O1 & Y1).
   assert (U : icom_glue a' T' f' B' r1 r2 (csubst delta a) t b = wglue a1 Fi Bi hi vi (csubst delta d) gi).
   { unfold icom_glue; cbv zeta; rewrite Ea; reflexivity. }
   rewrite U.
@@ -335,22 +333,19 @@ Example gl_icom_at_bool l c0 T0 f0 rho delta Delta A' r r' a t b T B T' f' B' PB
     (csubst (dup delta) c0) T' f' B' ->
   (forall s, ckan_at l TBool TBool (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta)) ->
   (forall s, gkan l TBool (cenv_shift s rho) (dcomp s delta)) ->
-  gkan_tie TBool rho delta ->
   let Ac := hfiber (ty_dsubst1 r' T0) TBool (equiv_fun (tm_dsubst1 r' f0))
     (com TBool r r' a (unglue c0 f0 T) (unglue (csubst1 r c0) (tm_dsubst1 r f0) B)) in
   (forall s, decide [] (csubst (dcomp s delta) (csubst1 r' c0)) = true ->
      ckan_at l (ty_dshift Ac) (ty_dshift Ac) (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta)) ->
   (forall s, decide [] (csubst (dcomp s delta) (csubst1 r' c0)) = true ->
      gfiber_parts_kan l (ty_dshift (ty_dsubst1 r' T0)) (ty_dshift TBool) (cenv_shift s rho) (dcomp s delta)) ->
-  (forall s, decide [] (csubst (dcomp s delta) (csubst1 r' c0)) = true ->
-     gkan_tie (ty_dshift Ac) (cenv_shift s rho) (dcomp s delta)) ->
   (forall s, ckan_at l (ty_dshift TBool) (ty_dshift TBool) (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta)) ->
-  gkan l (ty_dshift TBool) rho delta -> gkan_tie (ty_dshift TBool) rho delta ->
+  gkan l (ty_dshift TBool) rho delta ->
   gtie Delta (ty_dsubst1 (dsubst delta r') A')
     (icom_glue (csubst (dup delta) c0) T' f' B' (dsubst delta r) (dsubst delta r') (csubst delta a) t b)
     (ceval (icom_glue c0 T0 f0 TBool r r' a T B) rho delta).
 Proof.
-  intros G Hoff H DB DT DF QL Pa KB GK TK Ac KF HP TF KW KG KT.
+  intros G Hoff H DB DT DF QL Pa KB GK Ac KF HP KW KG.
   exact (proj2 (gl_icom_at l c0 T0 f0 TBool rho delta Delta A' r r' a t b T B G Hoff H T' f' B' PB EB PT ET PF EF
-    DB DT DF QL Pa KB GK TK KF HP TF KW KG KT)).
+    DB DT DF QL Pa KB GK KF HP KW KG)).
 Qed.

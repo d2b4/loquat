@@ -83,7 +83,7 @@ Hypotheses (G : cereg rho) (WG : wf_ty [] Delta X)
      gtie (dctx s Delta) (ty_dsubst s B) (tm_dsubst s (unglue a1 f g)) (ceval (unglue ac Fc G0) (Es s) (Ds s)))
   (W : wt_hyps l Bc Bc Tc ac ac cc Fc Fc H H G0 G0 Bb rho rho delta)
   (K : forall s, ckan_at l (ty_dshift Bc) (ty_dshift Bc) (Es s) (Es s) (Ds s))
-  (KG : gkan l (ty_dshift Bc) rho delta) (KT : gkan_tie (ty_dshift Bc) rho delta).
+  (KG : gkan l (ty_dshift Bc) rho delta).
 
 Let GS s : cereg (Es s) := cereg_shift s _ G.
 Let Rv : creg v := creg_eval _ _ _ G.
@@ -104,7 +104,7 @@ Let Hfun s (Hs : decide [] (csubst (Ds s) ac) = true) :=
 Let RB : gty_rel Delta B Bc rho delta :=
   gty_rel_glue_base _ _ _ _ _ _ _ _ _ _ _ G (proj1 Pa) (proj1 (proj2 Pa)) RX (fun s Hs => proj1 (Hfun s Hs)).
 
-Let Hc := gl_wglue_hcom l ac cc Tc Fc Bc H Bb G0 rho delta Delta T B f h b g G WG Hh Hg Ev Eh GB RB Gh Yh Gb Yb Pb Gu Yu W K0 KG KT.
+Let Hc := gl_wglue_hcom l ac cc Tc Fc Bc H Bb G0 rho delta Delta T B f h b g G WG Hh Hg Ev Eh GB RB Gh Yh Gb Yb Pb Gu Yu W K0 KG.
 
 Let Pv : cper Xc rho delta v v :=
   cper_wglue l ac ac cc cc Tc Bc Bc Fc Fc H H Bb Bb G0 G0 rho rho delta G G W (fun _ => iff_refl _) HG HF Pb K0 K.

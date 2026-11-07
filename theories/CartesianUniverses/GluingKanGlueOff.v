@@ -69,22 +69,16 @@ Record gglue_parts_kan (l : nat) (c0 : cof) (T0 : ty) (f0 : tm) (B0 : ty) (rho :
       (dcomp s' (dup (dcomp s delta)));
   gpk_gfill : forall s, Semantics.sat (dcomp s delta) (call c0) -> forall s',
     gkan l (ty_dsubst (dup dshift) T0) (cenv_shift s' (cenv_shift dshift (cenv_shift s rho))) (dcomp s' (dup (dcomp s delta)));
-  gpk_tfill : forall s, Semantics.sat (dcomp s delta) (call c0) ->
-    gkan_tie (ty_dsubst (dup dshift) T0) (cenv_shift dshift (cenv_shift s rho)) (dup (dcomp s delta));
   gpk_base : forall s, ckan_at l B0 B0 (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta);
   gpk_gbase : forall s, gkan l B0 (cenv_shift s rho) (dcomp s delta);
-  gpk_tbase : gkan_tie B0 rho delta;
   gpk_fib : forall r r' a T B s, decide [] (csubst (dcomp s delta) (csubst1 r' c0)) = true ->
     ckan_at l (ty_dshift (gfib c0 T0 f0 B0 r r' a T B)) (ty_dshift (gfib c0 T0 f0 B0 r r' a T B))
       (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta);
   gpk_gfib : forall r' s, decide [] (csubst (dcomp s delta) (csubst1 r' c0)) = true ->
     gfiber_parts_kan l (ty_dshift (ty_dsubst1 r' T0)) (ty_dshift (ty_dsubst1 r' B0)) (cenv_shift s rho) (dcomp s delta);
-  gpk_tfib : forall r r' a T B s, decide [] (csubst (dcomp s delta) (csubst1 r' c0)) = true ->
-    gkan_tie (ty_dshift (gfib c0 T0 f0 B0 r r' a T B)) (cenv_shift s rho) (dcomp s delta);
   gpk_tgt : forall r' s, ckan_at l (ty_dshift (ty_dsubst1 r' B0)) (ty_dshift (ty_dsubst1 r' B0))
     (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta);
-  gpk_gtgt : forall r', gkan l (ty_dshift (ty_dsubst1 r' B0)) rho delta;
-  gpk_ttgt : forall r', gkan_tie (ty_dshift (ty_dsubst1 r' B0)) rho delta
+  gpk_gtgt : forall r', gkan l (ty_dshift (ty_dsubst1 r' B0)) rho delta
 }.
 
 (** * The case *)
@@ -133,9 +127,9 @@ Proof.
   assert (Pa2 : gglue_parts c0 T0 f0 B0 (cenv_shift dshift rho) (dup delta) PB PT EF (dshift_ctx Delta) a2 T' f' B')
     by exact (conj (Hy _) (conj (Hy _) Pr)).
   (* the parts *)
-  destruct K as [KA KL GKL TKL KB GK TK KF HP TF KW KG KX].
-  pose proof (gl_com_glue_at l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H T' f' B' QL KA KL GKL TKL
-    PB EB PT ET PF EF DB DT DF Pa2 KB GK TK (KF _ _ _ _ _) (HP _) (TF _ _ _ _ _) (KW _) (KG _) (KX _)) as (O & _).
+  destruct K as [KA KL GKL KB GK KF HP KW KG].
+  pose proof (gl_com_glue_at l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H T' f' B' QL KA KL GKL
+    PB EB PT ET PF EF DB DT DF Pa2 KB GK (KF _ _ _ _ _) (HP _) (KW _) (KG _)) as (O & _).
   (* the composition, as [com_glue] *)
   pose proof (gp_kan _ _ _ _ _ _ _ _ _ _ _ _ _ H) as HK.
   pose proof (kan_ok_conv _ _ _ _ _ _ _ _ HK QL) as HK'.
@@ -146,8 +140,8 @@ Proof.
   pose proof (gl_one_conv _ _ _ _ _ _ _ _ _ _ G O (TE_refl _ _ _ (proj1 (ty_eq_wf_ty _ _ _ _ QS))) (E_sym _ _ _ _ _ Ec)) as O1.
   (* its value, along the model *)
   pose proof (gu_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Hoff H) as Hh.
-  pose proof (ic_kan_com_glue l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H T' f' B' QL KA KL GKL TKL
-    PB EB PT ET PF EF DB DT DF Pa2 KB GK TK (KF _ _ _ _ _) (KW _)) as Kic.
+  pose proof (ic_kan_com_glue l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H T' f' B' QL KA KL GKL
+    PB EB PT ET PF EF DB DT DF Pa2 KB GK (KF _ _ _ _ _) (KW _)) as Kic.
   pose proof (gk_left_l l c0 c0 a a T0 T0 B0 B0 f0 f0 T T B B r r r' r' rho rho delta G G Hh KT KTs Kic
     (fun s _ => ic_kan_later _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G Kic)) as P.
   pose proof (cper_sym _ _ _ _ _ G (proj1 (cper_ty1 _ _ _ _ _ _ G) P)) as P1.

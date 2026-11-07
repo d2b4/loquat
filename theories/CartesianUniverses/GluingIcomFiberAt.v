@@ -61,8 +61,7 @@ Hypotheses (DB : forall s, glu l B0 (cenv_shift s Eg) (dcomp s Dg) (PB s) (EB s)
   (QL : ty_eq [] Gg A' (TGlue a' T' f' B'))
   (Pa : gglue_parts c0 T0 f0 B0 Eg Dg PB PT EF Gg a' T' f' B').
 Hypotheses (KB : forall s, ckan_at l B0 B0 (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta))
-  (GK : forall s, gkan l B0 (cenv_shift s rho) (dcomp s delta))
-  (TK : gkan_tie B0 rho delta).
+  (GK : forall s, gkan l B0 (cenv_shift s rho) (dcomp s delta)).
 
 Local Notation Es s := (cenv_shift s rho).
 Local Notation Ds s := (dcomp s delta).
@@ -92,7 +91,7 @@ Let Hs s := ic_hyps_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G Hh.
 Let Parts := icom_glue_parts _ _ _ _ _ _ _ _ _ _ _ (kan_ok_conv _ _ _ _ _ _ _ _ (gp_kan _ _ _ _ _ _ _ _ _ _ _ _ _ H) QL).
 
 Let Point s (Hon : decide [] (csubst (Ds s) (csubst1 r' c0)) = true) :=
-  gequiv_point_target l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H a' T' f' B' PB EB PT ET PF EF DB DT DF QL Pa KB GK TK s Hon.
+  gequiv_point_target l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H a' T' f' B' PB EB PT ET PF EF DB DT DF QL Pa KB GK s Hon.
 
 Let cut s : Semantics.sat (Ds s) d -> entails [] (csubst s (cor (csubst delta a) (ceq r1 r2))).
 Proof.
@@ -186,7 +185,6 @@ Qed.
 Theorem gl_icom_fiber_at s : decide [] (csubst (Ds s) (csubst1 r' c0)) = true ->
   ckan_at l (ty_dshift Ac) (ty_dshift Ac) (Es s) (Es s) (Ds s) ->
   gfiber_parts_kan l (ty_dshift Tc) (ty_dshift Bc) (Es s) (Ds s) ->
-  gkan_tie (ty_dshift Ac) (Es s) (Ds s) ->
   gl_one l Ac (Es s) (Ds s) (dctx s Delta) (ty_dsubst s Ai)
     (tm_dsubst s (contr_extend Ai (app (snd Fi) vi) (csubst delta d) Xi))
     (ceval (contr_extend Ac (app (snd Fc) Vc) d Xc) (Es s) (Ds s)) /\
@@ -194,7 +192,7 @@ Theorem gl_icom_fiber_at s : decide [] (csubst (Ds s) (csubst1 r' c0)) = true ->
     (tm_dsubst s (contr_extend Ai (app (snd Fi) vi) (csubst delta d) Xi))
     (ceval (contr_extend Ac (app (snd Fc) Vc) d Xc) (Es s) (Ds s)).
 Proof.
-  intros Hon KF HP TF.
+  intros Hon KF HP.
   pose proof (Point s Hon) as P.
   pose proof (GS s) as GE.
   assert (Eb : csubst s (csubst delta d) = csubst (Ds s) d) by apply csubst_comp.
@@ -204,7 +202,7 @@ Proof.
   { rewrite ty_dsubst_hfiber; exact (gl_equiv_contr _ _ _ _ _ _ _ _ _ _ _ _ GE P). }
   assert (GK2 : gkan l (ty_dshift Ac) (Es s) (Ds s)).
   { unfold ty_dshift at 1; rewrite ty_dsubst_hfiber; exact (gkan_hfiber _ _ _ _ _ _ _ GE HP). }
-  refine (gl_contr_extend l (ty_dsubst s Ai) Ac _ (app (snd Fc) Vc) (tm_dsubst s Xi) Xc d (Es s) (Ds s) (dctx s Delta) GE _ _ _ _ Gc _ _ _ _ _ _ KF GK2 TF).
+  refine (gl_contr_extend l (ty_dsubst s Ai) Ac _ (app (snd Fc) Vc) (tm_dsubst s Xi) Xc d (Es s) (Ds s) (dctx s Delta) GE _ _ _ _ Gc _ _ _ _ _ _ KF GK2).
   - destruct (wf_sigma_inv _ _ _ _ (has_ty_wf_ty _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ Gc))) as (WX & _); exact WX.
   - rewrite ty_dsubst_hfiber; exact (gty_fiber_point _ _ _ _ _ _ _ _ _ _ _ _ GE P).
   - rewrite ty_dsubst_hfiber; exact (proj1 (gty_rel_fiber_point _ _ _ _ _ _ _ _ _ _ _ _ GE P)).

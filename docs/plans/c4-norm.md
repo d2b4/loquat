@@ -37,9 +37,6 @@ fragment, which has no Kan composition and no Glue types.
     line's size (decision of 2026-11-06 in
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
-    - (n4e7c) `GluingKanTieValid.v`'s `gkan_tie_all` holds at every closure, so the `gkan_tie` hypotheses
-      of the 19 files that hold them go, in the parts' predicates and the sections' hypotheses. No import
-      cycle stands in the way.
     - (n4e7d) `gcom_prem`'s `gp_com`, `gp_com_tube` and `gp_com_base` follow from its other fields
       (`gcom_self` shows the first; the other two by the instance's `E_com_tube` and `E_com_refl`, untested).
       Out of the record, the producers stop asking `ckan_at`, so the parts' predicates lose theirs, and
