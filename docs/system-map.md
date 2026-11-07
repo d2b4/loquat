@@ -769,3 +769,17 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
+- C4 states the reading of a closure's head twice: `CheckerPathHead.v`'s `read_path` and `read_path_pointed`
+  repeat, step for step, `CheckerFormer.v`'s `read_former` and `read_former_pointed` (with `path_ty_of`,
+  `path_of` and `path_of_some` for `K_of`, `former_of` and `former_of_some`), only because the section `Former`
+  fixes a former's parts to two types where a path type has a type and two terms. Fixing it states the reading
+  once over a type of parts, so the coming heads (the universes' codes, Glue) are instances. The checker's
+  remaining parts read heads (`docs/plans/c4-dec.md`, from (e3d3c4c2)), so each new head copies the proof again
+  while it waits. Fix: generalize the head-reading half of `Former` (`nbety_not_former` to `read_former_pointed`)
+  over parts `P` with `K : P -> ty`, keep `read_former` and `read_pi` and their kin as instances with their
+  statements unchanged, and define `read_path` and `read_path_pointed` as instances at `ty * tm * tm`.
+- C4's `CheckerPlam.v` (layer algorithms) proves `plam_inv_cof`, the inversion of a path abstraction typed at a
+  path type under hypotheses, a fact of syntactic metatheory whose siblings `lam_inv_cof` and `pair_inv_cof`
+  are in `TermInversion.v`, whose header names the inversions the checker reads. Fixing it keeps the
+  inversions in one file, where part (e3d3c4c2), path abstractions under pointed hypotheses, will look for it.
+  Fix: move `plam_inv_cof` to `TermInversion.v` after `pair_inv_cof` and name it in that header.
