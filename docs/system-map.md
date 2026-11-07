@@ -767,7 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `Session/Contexts.v`'s `upd_0` is used nowhere: its name occurs only at its declaration, over `theories/`, `audit/`
-  and `scripts/`, and it is no headline theorem. Removing it gains one declaration fewer to keep, and nothing builds on
-  it. Fix: delete the lemma, then rebuild.

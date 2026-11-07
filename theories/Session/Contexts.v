@@ -70,8 +70,5 @@ Qed.
 Lemma upd_scons b G x a n : upd (scons b G) (S x) a n = scons b (upd G x a) n.
 Proof. destruct n; reflexivity. Qed.
 
-Lemma upd_0 G a n : upd G 0 a n = scons a (tail G) n.
-Proof. destruct n; reflexivity. Qed.
-
 Lemma scons_tail G n : G 0 = None -> G n = scons None (tail G) n.
 Proof. destruct n; auto. Qed.
