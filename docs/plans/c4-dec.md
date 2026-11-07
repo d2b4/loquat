@@ -26,7 +26,12 @@ and C3's `FaceDecision.v`.
   - (e3c) Decide how the checker reads the head of a type it infers,
     under the reversible-decision rule, with an entry in
     `docs/process/decisions.md`. C3 reads it by `whd` and inversion of
-    type equality; C4 has none. Obstacles found by part (e3a): normal
+    type equality; C4 has none. `HeadInversion.v` (part (e3c0)) reads
+    an inferred type's head off its normal type, found by search, with
+    the parts known to exist but not computed; what is left to decide
+    is how the checker gets parts it can compute with, such as the
+    domain that extends the context when it checks a λ against an
+    inferred Π type. Obstacles found by part (e3a): normal
     types are not typed (a normal Glue type's chain and a neutral
     `unglue`'s placeholder, `NfOf.v`'s header), so C4-SNe's reading of
     the inferred type's normal type does not carry over; a decoding of

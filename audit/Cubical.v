@@ -1377,6 +1377,16 @@ Print Assumptions Loquat.CartesianUniverses.InjectivityFaces.pi_inj_cof.
 Print Assumptions Loquat.CartesianUniverses.InjectivityFaces.sigma_inj_cof.
 Print Assumptions Loquat.CartesianUniverses.InjectivityFaces.path_inj_cof.
 
+From Loquat.CartesianUniverses Require HeadInversion.
+
+Print Assumptions Loquat.CartesianUniverses.HeadInversion.nbety_root.
+Print Assumptions Loquat.CartesianUniverses.HeadInversion.nbety_pi_inv.
+Print Assumptions Loquat.CartesianUniverses.HeadInversion.nbety_sigma_inv.
+Print Assumptions Loquat.CartesianUniverses.HeadInversion.nbety_path_inv.
+Print Assumptions Loquat.CartesianUniverses.HeadInversion.nbety_pi_head.
+Print Assumptions Loquat.CartesianUniverses.HeadInversion.nbety_sigma_head.
+Print Assumptions Loquat.CartesianUniverses.HeadInversion.nbety_path_head.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction
