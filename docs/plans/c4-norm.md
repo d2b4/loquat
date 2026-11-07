@@ -47,10 +47,9 @@ fragment, which has no Kan composition and no Glue types.
       induction holds by an outer induction on the level, untested.
       At a Glue line, `gkan_glue_on` where `∀z.α` holds, and `gkan_glue_off` elsewhere, whose
       `gglue_parts_kan` the induction supplies at the parts.
-      Its motive is `GluingKanMotive.v`'s `gkan_mot`; `gkan_mot_pi_parts` gives
-      `gpi_parts_kan` from it. Split, each part may split further:
-      - (n4e7e3) the cases at Σ and path lines, `gsig_parts_kan` and `gpath_parts_kan` from the
-        motive at the parts' derivations;
+      Its motive is `GluingKanMotive.v`'s `gkan_mot`; `gkan_mot_pi_parts`,
+      `gkan_mot_sigma_parts` and `gkan_mot_path_parts` give `gpi_parts_kan`,
+      `gsig_parts_kan` and `gpath_parts_kan` from it. Split, each part may split further:
       - (n4e7e4) the cases at Glue lines, `gglue_parts_kan` from the motive, and `gkan_glue_on`;
       - (n4e7e5) lines whose head is not their derivation's: a decoding of a code, through
         `gkan_el_code`, a Glue line on its cofibration, and a derivation at a decoding or at a
