@@ -16,7 +16,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export GluingEquivPoint.
-From Loquat.CartesianUniverses Require Import GluingElParts GluingGlueStage GluingKanPathEnd GluingPiParts GluingReflectSigma
+From Loquat.CartesianUniverses Require Import GluingElParts GluingGlueStage GluingKanAt GluingPiParts GluingReflectSigma
   NbeKanIcomFib NbePlam NbeRenLaws NbeSemComplete Presupposition.
 Import ListNotations.
 

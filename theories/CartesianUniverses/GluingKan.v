@@ -35,6 +35,28 @@ Definition gl_one (l : nat) (A : ty) (rho : cenv) (delta : stage) (Gamma : list 
     (u : tm) (c : comp) : Prop :=
   exists P E, glu l A rho delta P E /\ E Gamma T u c.
 
+(** Along equal types and terms. *)
+Lemma gty_one_conv l A rho delta Gamma T T' : cereg rho ->
+  gty_one l A rho delta Gamma T -> ty_eq [] Gamma T T' -> gty_one l A rho delta Gamma T'.
+Proof.
+  intros Gr (P & E & D & Hp) Q; exists P, E; split; [exact D |].
+  exact (proj1 (glu_conv l (gels l) (fun k _ => gels_conv l k) _ _ _ _ _ D Gr) _ _ _ Hp Q).
+Qed.
+
+Lemma gl_one_conv k Y E D Gamma Z Z' u u' c : cereg E -> gl_one k Y E D Gamma Z u c -> ty_eq [] Gamma Z Z' ->
+  tm_eq [] Gamma u u' Z -> gl_one k Y E D Gamma Z' u' c.
+Proof.
+  intros GY (P & Q & Dg & He) EZ Eu.
+  exact (ex_intro _ P (ex_intro _ Q (conj Dg (glu_tm_conv _ _ _ _ _ _ _ _ _ _ _ _ Dg GY He EZ Eu)))).
+Qed.
+
+Lemma gl_one_ty l A rho delta Gamma T T' u c : cereg rho ->
+  gl_one l A rho delta Gamma T u c -> ty_eq [] Gamma T T' -> gl_one l A rho delta Gamma T' u c.
+Proof.
+  intros Gr (P & E & D & He) Q; exists P, E; split; [exact D |].
+  exact (glu_tm_ty _ _ _ _ _ _ _ _ _ _ _ D Gr He Q).
+Qed.
+
 (** * The predicate *)
 
 (** What a composition's relation reads. The base is related at every stage of

@@ -140,13 +140,6 @@ Proof.
   exact (eq_trans (dsubst_dscons_shift _ _ _) (dsubst_id _)).
 Qed.
 
-Lemma gl_one_conv k Y E D Gamma Z Z' u u' c : cereg E -> gl_one k Y E D Gamma Z u c -> ty_eq [] Gamma Z Z' ->
-  tm_eq [] Gamma u u' Z -> gl_one k Y E D Gamma Z' u' c.
-Proof.
-  intros GY (P & Q & Dg & He) EZ Eu.
-  exact (ex_intro _ P (ex_intro _ Q (conj Dg (glu_tm_conv _ _ _ _ _ _ _ _ _ _ _ _ Dg GY He EZ Eu)))).
-Qed.
-
 (** The line's clause at a point glues its endpoint under a name of its own; a filler
     of the line equates that name with the instance's. *)
 Lemma gt_end_gl s x bb : s 0 = dend bb ->

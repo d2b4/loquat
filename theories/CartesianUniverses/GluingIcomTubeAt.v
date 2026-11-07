@@ -17,7 +17,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Export GluingKanGlueUnglue.
-From Loquat.CartesianUniverses Require Import GluingTieUnglue NbeKanIcomTube NbeSplit Presupposition GluingKanPathEnd GluingPathConst.
+From Loquat.CartesianUniverses Require Import GluingTieUnglue NbeKanIcomTube NbeSplit Presupposition GluingPathConst.
 Import ListNotations.
 
 (** * The tube at the target *)

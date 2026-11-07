@@ -18,20 +18,6 @@ Import ListNotations.
 
 (** * Premises along equal lines *)
 
-Lemma gty_one_conv l A rho delta Gamma T T' : cereg rho ->
-  gty_one l A rho delta Gamma T -> ty_eq [] Gamma T T' -> gty_one l A rho delta Gamma T'.
-Proof.
-  intros Gr (P & E & D & Hp) Q; exists P, E; split; [exact D |].
-  exact (proj1 (glu_conv l (gels l) (fun k _ => gels_conv l k) _ _ _ _ _ D Gr) _ _ _ Hp Q).
-Qed.
-
-Lemma gl_one_ty l A rho delta Gamma T T' u c : cereg rho ->
-  gl_one l A rho delta Gamma T u c -> ty_eq [] Gamma T T' -> gl_one l A rho delta Gamma T' u c.
-Proof.
-  intros Gr (P & E & D & He) Q; exists P, E; split; [exact D |].
-  exact (glu_tm_ty _ _ _ _ _ _ _ _ _ _ _ D Gr He Q).
-Qed.
-
 Theorem gcom_prem_conv l A rho delta Delta A1 A2 r r' a t b T B : cereg rho ->
   gcom_prem l A rho delta Delta A1 r r' a t b T B -> ty_eq [] (dshift_ctx Delta) A1 A2 ->
   gcom_prem l A rho delta Delta A2 r r' a t b T B.
@@ -114,8 +100,8 @@ End FillAt.
 
 (** * Examples *)
 
-(** A composition's premises along the same line of booleans. *)
+(** A composition's premises along a line equal to the booleans. *)
 Example gcom_prem_conv_bool l rho delta Delta A' r r' a t b T B : cereg rho ->
-  gcom_prem l TBool rho delta Delta A' r r' a t b T B -> wf_ty [] (dshift_ctx Delta) A' ->
-  gcom_prem l TBool rho delta Delta A' r r' a t b T B.
-Proof. intros G H W; exact (gcom_prem_conv _ _ _ _ _ _ _ _ _ _ _ _ _ _ G H (TE_refl _ _ _ W)). Qed.
+  gcom_prem l TBool rho delta Delta A' r r' a t b T B -> ty_eq [] (dshift_ctx Delta) A' TBool ->
+  gcom_prem l TBool rho delta Delta TBool r r' a t b T B.
+Proof. intros G H Q; exact (gcom_prem_conv _ _ _ _ _ _ _ _ _ _ _ _ _ _ G H Q). Qed.
