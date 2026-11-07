@@ -35,10 +35,10 @@ fragment, which has no Kan composition and no Glue types.
   - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
     `GluingS1ind*.v`, which reads composition at every line. A term glued
     and tied to a stuck composition has its tube and base glued and tied
-    to the reading's (`GluingS1Stuck.v`). Split:
-    - (n4d7b3b) the filler glued and tied (`GluingFillAt.v` at a premise
-      at the circle) and the motive glued and valid along `s1ind_comt`'s
-      line;
+    to the reading's (`GluingS1Stuck.v`), and so the premises at the
+    circle in `s1ind_comt`'s environment and its filler glued and tied
+    at every point (`GluingS1indFill.v`). Split:
+    - (n4d7b3b2) the motive glued and valid along `s1ind_comt`'s line;
     - (n4d7b3c) the premises of `s1ind_comt`'s composition from glued
       `s1ind`s at its tube and base, so glued by `gkan_all`;
     - (n4d7b3d) the induction on `gs1` and the rule `T_s1ind`;

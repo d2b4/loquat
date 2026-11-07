@@ -570,6 +570,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingS1indBranch.v` | written | here, following C3's `GluingS1indNf.v` and C4's `NbeSemS1indNe.v`: the branch at `loop` at the fresh dimension |
 | `CartesianUniverses/GluingS1indNf.v` | written | here, following C3's `GluingS1indNf.v` and C4's `GluingIf.v`: `s1ind` under a glued substitution, at a scrutinee reading a normal form |
 | `CartesianUniverses/GluingS1Stuck.v` | written | here, after C3's `GluingS1indFill.v`, which has no ties: a term glued and tied at the circle to a stuck composition, its tube and base glued and tied to the reading's |
+| `CartesianUniverses/GluingS1indFill.v` | written | here, after C3's `GluingS1indFill.v`: a stuck composition's premises at the circle in `s1ind_comt`'s environment, and its filler glued and tied at every point |
 | `CartesianUniverses/GluingEnvModel.v` | written | here, following C3's `GluingEnv.v`: judgments at an instance, and a term glued along the model |
 | `CartesianUniverses/GluingEnv.v` | written | here, following C3's `GluingEnv.v`: glued substitutions, holding the relation of `GluingTie.v` beside gluing |
 | `CartesianUniverses/GluingEnvExtend.v` | written | here, following C3's `GluingEnv.v`: extending a glued substitution, and judgments at one |
