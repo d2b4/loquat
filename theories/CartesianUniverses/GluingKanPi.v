@@ -122,7 +122,8 @@ End Target.
 (** * The predicate at Π *)
 
 (** What the case at Π reads of a line's parts: at each argument at the target, the
-    predicates at its filler's line and at the family at its filler. *)
+    predicates at its filler's line and, the filler related to itself, at the family at its
+    filler. *)
 Definition gpi_parts_kan (l : nat) (A1 B1 : ty) (rho : cenv) (delta : stage) : Prop :=
   forall r' xi e, cper A1 (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar (dscons (dsubst delta r') delta)) e e ->
   let Ee := ccons e (cenv_ren xi (cenv_shift dvar rho)) in
@@ -130,9 +131,10 @@ Definition gpi_parts_kan (l : nat) (A1 B1 : ty) (rho : cenv) (delta : stage) : P
   let AS := ty_ren S A1 in
   let FL := ty_dsubst (dup dshift) AS in
   let E0 := cenv_shift dshift Ee in
-  let BF := ty_subst (scons (fill AS r' cbot abort (var 0)) (fun n => var (S n))) B1 in
+  let Fv := fill AS r' cbot abort (var 0) in
+  let BF := ty_subst (scons Fv (fun n => var (S n))) B1 in
   (forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0))) /\
-  gkan l BF Ee D0.
+  (cper AS E0 (dup D0) (ceval Fv E0 (dup D0)) (ceval Fv E0 (dup D0)) -> gkan l BF Ee D0).
 
 Theorem gkan_pi l A1 B1 rho delta : cereg rho -> gpi_parts_kan l A1 B1 rho delta -> gkan l (TPi A1 B1) rho delta.
 Proof.
@@ -165,7 +167,8 @@ Proof.
   pose proof (gtie_ty _ _ _ _ _ EY Te) as Tb.
   pose proof (gpi_fam_prem l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB EB DA DB QL Hf xi Delta1 e b0
     Hxi HD He Gb Tb GF) as Prem.
-  pose proof (GB _ _ _ _ _ _ _ _ _ Prem) as Gc.
+  pose proof (GB (pl_fill_self l A1 B1 rho delta Delta A' r r' a t b T B G H L1 L2 PA EA PB DA QL Hf xi Delta1 e b0
+    Hxi HD He Gb Tb dshift (dvar 0)) _ _ _ _ _ _ _ _ _ Prem) as Gc.
   pose proof (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ Ge Prem) as Pc.
   rewrite !(pl_dim delta), pf_cof in Gc.
   (* The composition applied, at the family at the argument. *)
