@@ -78,6 +78,14 @@ List a module's statements instead of reading it, as in any batch.
 - A map row whose notes break the map's "Notes" rule.
 - A map cell whose state no longer matches its files, or a ledger row
   or backlog line that is stale.
+- A citation that overstates its formal statement: a header or comment
+  citing a numbered result of a paper, book or development, where the
+  statement proved is not that result and the difference is not named
+  (an added hypothesis, or a proof step taken as one; a weaker
+  conclusion; a special case; one step of a proof), or a map cell
+  counting the result as present beyond what is proved. Read the cited
+  statement in the source, not from memory (owner request of
+  2026-11-07).
 
 Two systems stating a notion differently is not a finding: that is how
 variants compare techniques ([`../vision.md`](../vision.md),

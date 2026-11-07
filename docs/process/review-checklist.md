@@ -13,6 +13,14 @@ Before a commit to `main`:
   2026-11-06). When in doubt, remove the import and compile. A new file,
   or a new rung's copy of a file, starts from the imports it fails
   without, not from a sibling's list.
+- Each new or changed `.v` file whose header or comments cite a
+  numbered result (a theorem, lemma, proposition, corollary, remark or
+  definition of a paper, book or development such as LogRel-Coq)
+  states the same result, or names each difference: an added
+  hypothesis, or a proof step taken as one; a weaker conclusion; a
+  special case; one step of a proof. The cited statement is read in
+  the source, not recalled, and the map cell's state covers only what
+  the formal statement proves (owner request of 2026-11-07).
 - Each new judgment has an `Example`.
 - Each new headline theorem is in its audit file (`audit/Assumptions.v`,
   `audit/Dependent.v`, `audit/DependentDec.v` or `audit/Cubical.v`).

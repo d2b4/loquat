@@ -17,6 +17,19 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-07: owner request (relayed by another session working for the
+  owner), after a sibling repository was found with a header citing a
+  textbook theorem whose formal statement proved only one step of its
+  proof, at a single point, with hypotheses the book derives: "This is
+  very concerning and we need to schedule a wholistic review to detect
+  similar cases." For this repository the owner chose a permanent review
+  check now (`reviewing.md`, `review-checklist.md`): a header or comment
+  that cites a numbered result states the same result or names each
+  difference, the cited statement read in the source, and a map cell's
+  state covers only what the formal statement proves. New and changed
+  files get the check from now on; the sweep of the files already
+  citing numbered results waits until the sibling's high-risk files are
+  swept, and uses what that sweep learns (one backlog line).
 - 2026-11-07: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"; the owner may overturn it), on part (n4f3) of
