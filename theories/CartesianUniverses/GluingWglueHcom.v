@@ -29,7 +29,7 @@ Proof.
   intros Gr Rc HB Pc GY Hf Yf.
   pose proof (cereg_ccons _ _ (creg_fst _ Rc) Gr) as G1.
   destruct (gl_snd_id _ _ _ _ _ _ _ _ _ Gr Rc Hf Yf) as (T2 & H1).
-  destruct (GluingContrParts.gl_papp_id _ _ _ _ _ _ _ _ _ _ x G1 (creg_snd _ Rc) H1) as (T4 & H3).
+  destruct (gl_papp_id _ _ _ _ _ _ _ _ _ _ x G1 (creg_snd _ Rc) H1) as (T4 & H3).
   pose proof (proj1 (proj2 (cper_hfiber_parts _ _ _ _ _ _ _ _ Gr Pc)) x) as Pp.
   assert (Hm : cteq l (ty_dshift (ty_ren S B)) (ccons (cfst c) E) (dscons x D) B E D).
   { apply (cteq_sym _ _ _ _ _ _ _ Gr G1); apply (cteq_const_line _ _ _ _ _ _ _ Gr G1).

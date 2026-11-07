@@ -270,7 +270,7 @@ Qed.
 
 (** Every derivation from [bool], at a monotone environment, has the
     relation at [bool]. *)
-Example teq_bool_rel l A' rho delta rho' delta' R :
+Example teq_bool_rel_mono l A' rho delta rho' delta' R :
   cenv_mono rho -> cenv_mono rho' -> teq l TBool rho delta A' rho' delta' R -> releq R bool_rel.
 Proof.
   intros Hr Hr' H.

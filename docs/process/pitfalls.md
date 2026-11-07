@@ -127,7 +127,6 @@ also goes into its standards.
 - `Dependency cycle` from dune, using a lemma low in the import graph. Compute the target's import closure from the `Require` lines first (a short script over `theories/<Dir>/*.v`), and move the few lemmas that close the cycle. (2026-11-04)
 - `E_refl` or `sat` breaks in every later proof: a C1a file that C1b's or C1c's files export (`Instances.v`, `Unifiers.v`) must `Import`, not `Export`, C1a's `Stability`, `Decision` or `Semantics`, and be exported after the system's own modules. (2026-10-21)
 - A type error at a name that an import shadows: `fst`, `snd`, `inl`, `inr` in NumFuzz are term constructors, so write `Datatypes.fst`; importing `OpenInstances` brings `NormalForms.v`'s `nf_base` and `nf_loop` over `NfOf.v`'s, so write `NfOf.nf_base`. (2026-10-31)
-- `The term "x" has type "dim" while it is expected to have type "ty"` at `gl_papp_id` in C4: `GluingContrParts.v` and `GluingPartsElim.v` both declare it, with different arguments, so which one a file sees depends on its imports (2026-11-06). Qualify it, as `GluingContrParts.gl_papp_id`, or check with `About`.
 - `cbool`, `cs1`, `cglue`, `ccanon` and other C3 or C1a names clash when restated in C4: C4's `Syntax.v` names its codes `cU`, `cbool`, `cs1`, `cpi`, `csigma`, `cpath`, `cglue`, `clift`, so C3's predicates are `cboolean` and `s1per`; `ccanon` is `FacesCanon.v`'s, which `Evaluation.v` uses. First `grep -rnw <name> theories/CartesianInterval theories/CartesianUniverses`. (2026-11-05)
 
 ## Grep and tooling

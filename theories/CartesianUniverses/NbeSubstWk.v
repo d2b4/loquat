@@ -201,6 +201,6 @@ Qed.
 
 (** The identity substitution relates environments related at the
     context. *)
-Example csub_per_var Gamma delta rho rho' : cereg rho -> cereg rho' ->
+Example csub_per_var_id Gamma delta rho rho' : cereg rho -> cereg rho' ->
   cenv_per Gamma delta rho rho' -> csub_per Gamma delta var rho var rho'.
 Proof. intros G G' H; exact (csub_per_cenv _ _ _ _ G G' (fun k => k) H). Qed.

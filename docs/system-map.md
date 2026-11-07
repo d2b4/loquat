@@ -767,10 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- Three `Example`s take the name of a lemma in another file of C4: `gl_papp_id` (`GluingPartsElim.v`, lemma in
-  `GluingContrParts.v`), `csub_per_var` (`NbeSubstWk.v`, lemma in `NbeSemJudg.v`) and `teq_bool_rel`
-  (`NbePerIrrel.v`, lemma in `NbeReflectBool.v`), so which a file sees depends on its imports, and
-  `GluingWglueHcom.v` qualifies `GluingContrParts.gl_papp_id` for it (`pitfalls.md`). Fixing it removes the
-  trap, and that pitfall's entry. Fix, one batch: rename the three `Example`s, none of which is read, with
-  a `_example` or a type's suffix, drop the qualifier, and remove the entry.

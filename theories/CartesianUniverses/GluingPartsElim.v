@@ -229,7 +229,7 @@ Qed.
 
 (** A term glued at a path type is glued at the line at a dimension, at the
     identity stage. *)
-Example gl_papp_id l A a0 a1 rho delta PA EA Gamma T S1 s0 s1 u c r : cereg rho -> creg c ->
+Example gl_papp_id_parts l A a0 a1 rho delta PA EA Gamma T S1 s0 s1 u c r : cereg rho -> creg c ->
   (forall s r, glu l A (cenv_shift s rho) (dscons r (dcomp s delta)) (PA s r) (EA s r)) ->
   gpath_parts a0 a1 rho delta PA EA Gamma S1 s0 s1 ->
   gl l (TPath A a0 a1) rho delta Gamma T u c ->
