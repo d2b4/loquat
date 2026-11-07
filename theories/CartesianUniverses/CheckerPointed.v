@@ -10,8 +10,12 @@
     that face's ([pointed_later]), so a closure is related to a type
     face by face exactly when its instance at that unifier is related to
     the type's ([crel_ty_cof_pointed]), and likewise contexts
-    ([crel_ctx_cof_pointed]). Part (e3d3b3c1) of C4's Dec
-    (docs/plans/c4-dec.md).
+    ([crel_ctx_cof_pointed]). The hypotheses entail the unifier's
+    equations ([pointed_unifier]), so the checker's contexts and types
+    related under them are related at the unifier under none
+    ([ctx_of_pointed], [ty_of_pointed]), and a closure related there to
+    a type is related to it under them ([crel_ty_cof_unifier]). Parts
+    (e3d3b3c1) and (e3d3b3c2a) of C4's Dec (docs/plans/c4-dec.md).
 
     Source: Written here, for C4's model, after CheckerSyn.v's
     [crel_ty_syn], which relates a syntactic type face by face at each
@@ -25,7 +29,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision Unify Unifiers Stability InstanceLaws.
 From Loquat.CartesianUniverses Require Import GluingEnvModel GluingEnvStage NbeSemDsubst NbeS1indSides
-  NbeUnatOfTeq NbeSemComplete CheckerCtx CheckerConvFaces CheckerCtxCof.
+  NbeUnatOfTeq NbeSemComplete Presupposition CtxConv CheckerCtx CheckerConvFaces CheckerCtxCof CheckerCases.
 Import ListNotations.
 
 (** * Closures at a stage *)
@@ -128,6 +132,70 @@ Proof.
     pose proof (face_solve phi F HF) as Hf; rewrite Hs in Hf.
     exact (crel_ctx_later _ _ _ _ _ HG HR (proj1 Hf) (pointed_later _ _ _ _ HF Hs He (proj1 Hf')) H).
 Qed.
+
+(** * At the unifier *)
+
+Section Unifier.
+
+(** Hypotheses that entail the equations of a face that unification
+    solves. *)
+Variables (phi : list cof) (F : list eqn) (theta : nat -> dim).
+Hypothesis HF : In F (choices (map nf phi)).
+Hypothesis Hs : solve dvar F = Some theta.
+Hypothesis He : forall e, In e F -> entails phi (eqc e).
+
+(** The hypotheses entail the unifier's equations, which make them
+    hold, and the unifier is idempotent. *)
+Lemma pointed_unifier : entails_unifier phi theta.
+Proof.
+  intros k; pose proof (face_solve phi F HF) as Hf; rewrite Hs in Hf; destruct Hf as [_ Hun].
+  apply (entails_cut_all _ _ (Hun k)); intros c Hc; apply in_app_iff in Hc as [Hc | Hc]; [| now apply E_hyp].
+  apply in_map_iff in Hc as (e & <- & Hi); exact (He e Hi).
+Qed.
+
+Lemma pointed_sat : Instances.sat theta phi.
+Proof. pose proof (face_solve phi F HF) as Hf; rewrite Hs in Hf; exact (proj1 Hf). Qed.
+
+Lemma pointed_idem : forall k, dsubst theta (theta k) = theta k.
+Proof. exact (proj1 (solve_unifies F dvar theta (fun k => eq_refl) Hs)). Qed.
+
+Lemma ty_dsubst_pointed X : ty_dsubst theta (ty_dsubst theta X) = ty_dsubst theta X.
+Proof. rewrite ty_dsubst_comp; apply ty_dsubst_ext, pointed_idem. Qed.
+
+Lemma dctx_pointed Gamma : dctx theta (dctx theta Gamma) = dctx theta Gamma.
+Proof. rewrite dctx_comp; apply map_ext; intros X; apply ty_dsubst_ext, pointed_idem. Qed.
+
+(** A context and a type related to closures under the hypotheses are
+    related to their instances at the unifier under none. *)
+Theorem ctx_of_pointed D Gamma : ctx_of phi D Gamma -> ctx_of [] (map (clo_at theta) D) (dctx theta Gamma).
+Proof.
+  intros (HG & HD); split.
+  - exact (proj1 judg_cof_le _ _ (proj1 judg_dsubst _ _ HG theta) _ (Instances.sat_le _ _ pointed_sat)).
+  - exact (crel_ctx_cof_nil _ _ (proj1 (crel_ctx_cof_pointed _ _ _ _ _ HG (proj1 HD) (proj1 (proj2 HD)) HF Hs He) HD)).
+Qed.
+
+Theorem ty_of_pointed Gamma C T : ty_of phi Gamma C T -> ty_of [] (dctx theta Gamma) (clo_at theta C) (ty_dsubst theta T).
+Proof.
+  intros (W & H); split; [exact (wf_ty_inst _ _ _ _ W pointed_sat) |].
+  apply crel_ty_cof_nil; unfold crel_ty_cof in H; rewrite Forall_forall in H; specialize (H F HF).
+  unfold crel_face in H; rewrite Hs in H; exact H.
+Qed.
+
+(** A closure related to a type at the unifier, under no hypotheses,
+    is related to it face by face under the hypotheses, at a type valid
+    under them. *)
+Theorem crel_ty_cof_unifier Gamma X C : cereg (let '(_, r, _) := C in r) -> wf_ctx phi Gamma ->
+  wf_ty [] (dctx theta Gamma) X -> crel_ty (dctx theta Gamma) X C ->
+  wf_ty phi Gamma X /\ crel_ty_cof phi Gamma X C.
+Proof.
+  intros Gr HG W H; destruct C as [[A rho] delta].
+  pose proof (proj1 (ty_eq_wf_ty _ _ _ _ (ty_eq_unifier _ _ _ _ _ pointed_unifier HG (TE_refl _ _ _ W)))) as W'.
+  split; [exact W' |].
+  apply (proj2 (crel_ty_cof_pointed _ _ _ _ _ _ _ _ Gr W' HF Hs He)).
+  pose proof (crel_ty_at theta _ _ _ _ _ W H) as H'; rewrite dctx_pointed in H'; exact H'.
+Qed.
+
+End Unifier.
 
 (** * Examples *)
 

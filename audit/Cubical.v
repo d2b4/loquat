@@ -1465,6 +1465,8 @@ Print Assumptions Loquat.CartesianUniverses.CheckerLam.lam_parts.
 Print Assumptions Loquat.CartesianUniverses.CheckerLam.check_lam_nil.
 Print Assumptions Loquat.CartesianUniverses.CheckerLam.check_lam_absurd.
 Print Assumptions Loquat.CartesianUniverses.CheckerLam.check_lam.
+Print Assumptions Loquat.CartesianUniverses.CheckerLam.lam_parts_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerLam.check_lam_pointed.
 
 From Loquat.CartesianUniverses Require CheckerPair.
 
@@ -1479,6 +1481,9 @@ From Loquat.CartesianUniverses Require CheckerPointed.
 Print Assumptions Loquat.CartesianUniverses.CheckerPointed.crel_ty_at.
 Print Assumptions Loquat.CartesianUniverses.CheckerPointed.crel_ty_cof_pointed.
 Print Assumptions Loquat.CartesianUniverses.CheckerPointed.crel_ctx_cof_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerPointed.ctx_of_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerPointed.ty_of_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerPointed.crel_ty_cof_unifier.
 
 (** * CartesianUniverses_SNe (C4-SNe) *)
 

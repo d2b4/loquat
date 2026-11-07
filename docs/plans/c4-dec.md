@@ -41,7 +41,11 @@ and C3's `FaceDecision.v`.
           stage of the face's unifier. Split into:
           - (e3d3b3c2) λ and pairs checked under pointed hypotheses,
             the closure's head read at the face's unifier
-            (`CheckerPointed.v`).
+            (`CheckerPointed.v`). Split into:
+            - (e3d3b3c2b) Pairs, after `CheckerLam.v`'s
+              `check_lam_pointed`: the first component's value taken
+              at the unifier's instance of the term, in the context of
+              the closures' instances there.
       - (e3d3b4) Applications and projections inferred. The type of an
         application is the family at the argument's value, which
         `CheckerPair.v`'s `crel_sigma_fst` proves for Σ by a proof that
