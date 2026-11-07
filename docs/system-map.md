@@ -768,9 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `GluingIdEquiv.v`'s `Example gidf_var` has the name of `GluingIdSquare.v`'s `Lemma gidf_var`, which it exports and so shadows
-  in any file importing `GluingIdEquiv.v`, like the Examples renamed in 8cc635d. Fixing it gains one meaning for the name; nothing reads the
-  example. Fix, one batch: rename the example, and grep C4's other Examples for the same clash.
 - `gsem_pair_sq` (`GluingIdSquare.v`) holds `wf_ty psi Delta (fiberTy (TEl (var n)) (var 1))`, which `gidf`'s `gf_ctx` gives by
   `EquivTyping.v`'s `hfiber_wf`, since `hfiber` at `id_fun` is `fiberTy` by conversion; a copy of the file deriving it compiles, and
   its one caller, `gsem_contraction` (`GluingIdEquiv.v`), rewrites to supply it. Fixing it gains a hypothesis fewer for (n4e6d),

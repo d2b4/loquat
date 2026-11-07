@@ -132,5 +132,5 @@ Proof.
 Qed.
 
 (** The context of a fiber over the first variable of a universe. *)
-Example gidf_var j : gidf j [] [fibX (TEl (var 0)); TEl (var 0); TU j] 2.
+Example gidf_fib_var0 j : gidf j [] [fibX (TEl (var 0)); TEl (var 0); TU j] 2.
 Proof. exact (gidf_fib j [] [TU j] 0 (in_here _ _) (C_cons _ _ _ (C_nil _) (W_U _ _ _ (C_nil _)))). Qed.
