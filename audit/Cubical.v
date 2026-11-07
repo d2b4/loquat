@@ -1352,6 +1352,10 @@ Print Assumptions Loquat.CartesianUniverses.FaceNormalization.face_complete.
 Print Assumptions Loquat.CartesianUniverses.FaceNormalization.face_nf_ty.
 Print Assumptions Loquat.CartesianUniverses.FaceNormalization.face_complete_ty.
 
+From Loquat.CartesianUniverses Require Consistency.
+
+Print Assumptions Loquat.CartesianUniverses.Consistency.consistency.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction
