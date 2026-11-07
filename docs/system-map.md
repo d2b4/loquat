@@ -768,9 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `GluingWglueHcom.v`'s hypothesis `Hb` follows from `Gb` by `gl_typed`, which a copy without it shows,
-  compiling. Fixing it gains one premise fewer at (n4e5d2) and (n4e5e), which have not been written. Fix, one
-  batch: drop it.
 - Three `Example`s take the name of a lemma in another file of C4: `gl_papp_id` (`GluingPartsElim.v`, lemma in
   `GluingContrParts.v`), `csub_per_var` (`NbeSubstWk.v`, lemma in `NbeSemJudg.v`) and `teq_bool_rel`
   (`NbePerIrrel.v`, lemma in `NbeReflectBool.v`), so which a file sees depends on its imports, and

@@ -65,7 +65,7 @@ Local Notation Fib := (hfiber T B (equiv_fun f) b).
 Local Notation Fibc := (hfiber Tc Bc (equiv_fun Fc) Bb).
 
 Hypotheses (G : cereg rho) (WG : wf_ty [] Delta (TGlue a1 T f B))
-  (Hh : has_ty [a1] Delta h Fib) (Hb : has_ty [] Delta b B)
+  (Hh : has_ty [a1] Delta h Fib)
   (Hg : has_ty [c1] Delta g (TGlue a1 T f B))
   (Ev : tm_eq [c1] Delta (unglue a1 f g) b B)
   (Eh : tm_eq [c1; a1] Delta h (glue_to_fiber a1 f g) Fib)
@@ -84,7 +84,7 @@ Hypotheses (G : cereg rho) (WG : wf_ty [] Delta (TGlue a1 T f B))
   (K : ckan_at l (ty_dshift Bc) (ty_dshift Bc) rho rho delta).
 
 Let GS s : cereg (Es s) := cereg_shift s _ G.
-Let Hk := kan_ok_wglue _ _ _ _ _ _ _ _ _ _ WG Hh Hb Hg Ev Eh.
+Let Hk := kan_ok_wglue _ _ _ _ _ _ _ _ _ _ WG Hh (gl_typed _ _ _ _ _ _ _ _ Gb) Hg Ev Eh.
 Let HB s : cteq l Bc (Es s) (Ds s) Bc (Es s) (Ds s) := proj1 W s.
 
 Let cof_line s x e : csubst (dscons x s) (cshift (csubst delta e)) = csubst (Ds s) e.
