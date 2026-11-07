@@ -1441,6 +1441,16 @@ Print Assumptions Loquat.CartesianUniverses.TermInversion.has_ty_inv.
 Print Assumptions Loquat.CartesianUniverses.TermInversion.lam_inv_cof.
 Print Assumptions Loquat.CartesianUniverses.TermInversion.pair_inv_cof.
 
+From Loquat.CartesianUniverses Require CheckerSyn CheckerBool.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerSyn.crel_ty_syn.
+Print Assumptions Loquat.CartesianUniverses.CheckerSyn.ctx_of_cons.
+Print Assumptions Loquat.CartesianUniverses.CheckerBool.chk_of_inf.
+Print Assumptions Loquat.CartesianUniverses.CheckerBool.form_pi.
+Print Assumptions Loquat.CartesianUniverses.CheckerBool.form_sigma.
+Print Assumptions Loquat.CartesianUniverses.CheckerBool.infer_bool.
+Print Assumptions Loquat.CartesianUniverses.CheckerBool.infer_if.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction
