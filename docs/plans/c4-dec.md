@@ -23,29 +23,28 @@ and C3's `FaceDecision.v`.
   and `glue` stand in checking positions) with the cases of codes,
   decodings, universes and lifts after C4-SNe's `Checker.v`, proved
   sound and complete. Split into:
-  - (e3c) Decide how the checker reads the head of a type it infers,
-    under the reversible-decision rule, with an entry in
-    `docs/process/decisions.md`. C3 reads it by `whd` and inversion of
-    type equality; C4 has none. `HeadInversion.v` (part (e3c0)) reads
-    an inferred type's head off its normal type, found by search, with
-    the parts known to exist but not computed; what is left to decide
-    is how the checker gets parts it can compute with, such as the
-    domain that extends the context when it checks a λ against an
-    inferred Π type. Obstacles found by part (e3a): normal
-    types are not typed (a normal Glue type's chain and a neutral
-    `unglue`'s placeholder, `NfOf.v`'s header), so C4-SNe's reading of
-    the inferred type's normal type does not carry over; a decoding of
-    a code that is not a code former (a redex, or a system of codes)
-    equals a former without being one; and under hypotheses a decoding
-    of a system of codes may have a different head on each face. Routes
-    to weigh: inferred types as closures `(A, ρ, δ)` read by evaluation
-    (Evaluation.v's `readback_ty` already reads the head of `TEl c`
-    from `c`'s value, a closure of its decoding), specified by the
-    completeness model at the identity environment (`cteq`, as
-    `GluingPiParts.v`'s `nbety_of_cteq`); or a syntactic `whd` that
-    unfolds decodings of code formers, with a fragment that keeps the
-    codes in types canonical. To be split again once decided.
-  - (e3d) The checker and its soundness.
+  - (e3d) The checker and its soundness, on closures of the
+    completeness model (decisions.md, 2026-11-07, part (e3c)). Split
+    into:
+    - (e3d1) Contexts of closures: their environments of reflected
+      variables, and a syntactic context related to one, each type by
+      `cteq` at the identity environment; the head of a closure by
+      evaluation at a found fuel, a decoding read through its code's
+      value; and a closure related to a valid type that reads as a Π,
+      Σ or path type giving parts related to the parts of a type of
+      that former equal to it (`HeadInversion.v`), a Π's domain
+      extending the related contexts. It tests the route: if the
+      relation does not carry through the extension, (e3c) is decided
+      again.
+    - (e3d2) Closures compared by reading them back at found fuels:
+      two related to valid types read alike exactly when the types are
+      equal; under hypotheses face by face, at the stages of the faces'
+      unifiers.
+    - (e3d3) The checker on closures: the fragment of C3's checker with
+      C4-SNe's cases of codes, decodings, universes and lifts, its
+      terms that read a type's head under absurd or pointed
+      hypotheses.
+    - (e3d4) Its soundness.
   - (e3e) Its completeness, from `Injectivity.v` and
     `InjectivityFaces.v`, and the deciders of typing, after C3's
     `CheckerDecision.v`.

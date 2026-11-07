@@ -17,6 +17,53 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-07: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"; the owner may overturn it), on part (e3c) of
+  [c4-dec.md](../plans/c4-dec.md): how C4's checker reads the head of a
+  type it infers and gets parts it can compute with, such as the domain
+  that extends the context when it checks a λ against an inferred Π
+  type. Options: (i) types as closures `(A, ρ, δ)` of the completeness
+  model (`NbeCtx.v`'s `cteq`), the form a code's value already takes
+  (`Domain.v`'s `RCode`): the checker's contexts are lists of closures,
+  a context extended by the variable reflected at one (`GluingParts.v`'s
+  `cvar0`), its inferred types closures, a decoding's head read through
+  its code's value at a fuel found by search, closures compared by
+  reading them back, and soundness and completeness stated for every
+  syntactic context and type related by `cteq` at the identity
+  environment, as `GluingPiParts.v`'s `nbety_of_cteq` reads them; (ii)
+  a syntactic `whd` that unfolds decodings of code formers, with a
+  fragment that keeps the codes in types canonical; (iii) normal types
+  as the checker's types, as C4-SNe's checker and McTT's take them;
+  (iv) C3's checker with syntactic types, its head views replaced by a
+  search for the parts over an enumeration of types, each candidate
+  judged by the decision of type equality. Chosen: (i). Why: (ii)'s
+  completeness, a decoding equal to a former unfolding to one, needs
+  the normalization of C4's reduction, which C4 lacks (its Safe is
+  subject reduction and determinism, its Norm by evaluation), and no
+  fragment of canonical codes is closed under the substitution that
+  gives an application's type, which makes redexes of code variables;
+  (iii) fails since normal Glue types and neutral `unglue`s are not
+  typed (`NfOf.v`'s header), so a context of normal types is no context
+  of the typing judgments that soundness states; (iv) judges each
+  candidate only once its well-formedness is decided, the checker's
+  own question, on candidates outside the recursion on the input. Under
+  hypotheses, a decoding of a system of codes may have a different head
+  on each face, and a type that is a Π on every face need not equal one
+  Π whose parts are types, since types have no systems: so a term that
+  reads the head of a type (an elimination, and a λ, pair, path
+  abstraction or `glue` checked against a type) is in the fragment only
+  under absurd hypotheses, as C3's checker takes them, or pointed ones
+  (`Pointed.v`), read at the stage of their face's unifier
+  (`CtxConv.v`'s `has_ty_unifier`); others, compared face by face,
+  stand under any. This narrows C3's fragment, whose types have no
+  decodings and whose heads `whd` reads under any hypotheses. The
+  decider of inference then says whether a term has a type, not which
+  syntactic one, since an application's type exists only as a closure;
+  the certificate reads only the deciders of well-formedness and of
+  typing (`DecCircle.v`). Reversing it costs the checker of part (e3d)
+  and its soundness; it stops being cheap once part (e3e)'s
+  completeness builds on the checker's closures.
 - 2026-11-07: owner request (relayed by another session working for the
   owner), after a sibling repository was found with a header citing a
   textbook theorem whose formal statement proved only one step of its
