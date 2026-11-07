@@ -1,8 +1,7 @@
 (** The type of proofs that the coercion between two points of a line of codes (GluingCodeLine.v) is an
     equivalence, in C4's gluing family: given the Kan predicate at the level below, it is glued at level [j]
-    ([gty_one_is_equiv], from GluingEquivTy.v's [gsem_equiv_fam] at the glued substitution of the points and
-    of GluingCoeFun.v's [gl_coe_fun], lowered by GluingEquivCodes.v's [gty_one_lower]), and related to the
-    closure's from the ties of its parts ([gty_rel_is_equiv]). Part (n4e6c2) of C4's Norm (docs/plans/c4-norm.md).
+    ([gty_one_is_equiv], from GluingEquivPair.v's [gty_one_is_equiv_given] at the points and GluingCoeFun.v's
+    [gl_coe_fun]), and related to the closure's from the ties of its parts ([gty_rel_is_equiv]). Part (n4e6c2) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C4's GluingEquivTy.v's [gsem_equiv_fam], and NbeKanIsEquivFun.v's
     [ckan_at_line_coe_is_equiv], the same line in the completeness model. C3 (CartesianCircle) has no
@@ -12,9 +11,9 @@
 
     License: MIT. *)
 
-From Stdlib Require Import List PeanoNat.
+From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingCoeFun.
-From Loquat.CartesianUniverses Require Import GluingEquivCodes GluingEquivTy NbeKanIsEquivFun NbeIsEquivEq GluingUniv NbeSemComplete Presupposition GluingPathConst EvalSimilar.
+From Loquat.CartesianUniverses Require Import GluingEquivPair NbeKanIsEquivFun NbeIsEquivEq NbeSemComplete GluingPathConst EvalSimilar.
 Import ListNotations.
 
 (** The type of proofs that a function between decodings is an
@@ -49,12 +48,6 @@ Local Notation cY := (ceval Y E D).
 Local Notation cF := (ceval F E D).
 
 Let HD : wf_ctx [] Delta := gcl_ctx _ _ _ _ _ _ _ H.
-Let RX : creg cX := creg_eval _ _ _ G.
-Let RY : creg cY := creg_eval _ _ _ G.
-Let RF : creg cF := creg_eval _ _ _ G.
-Let G1 : cereg (ccons cX E) := cereg_ccons _ _ RX G.
-Let G2 : cereg (ccons cY (ccons cX E)) := cereg_ccons _ _ RY G1.
-Let G3 : cereg (ccons cF (ccons cY (ccons cX E))) := cereg_ccons _ _ RF G2.
 
 (** A point of the line, at every later stage of any closure. *)
 Lemma gcl_point_any r rho delta : cereg rho ->
@@ -74,75 +67,18 @@ Proof.
   intros [| n]; [reflexivity | reflexivity].
 Qed.
 
-(** The function type, at any closure reading the line's ends. *)
-Let cteq_fun_ends E' v w : cereg E' ->
-  cper (TU j) E D cX (ceval v E' D) -> cper (TU j) E D cY (ceval w E' D) ->
-  cteq j (TPi (TEl X) (ty_ren S (TEl Y))) E D (TPi (TEl v) (ty_ren S (TEl w))) E' D.
-Proof.
-  intros G' Hv Hw; apply cteq_fun_reached; [exact G | exact G' | |]; apply kreach_cteq_el; assumption.
-Qed.
-
 Let Ctie_X : gtie Delta (TU j) x0 cX := gcl_point_tie _ _ _ _ _ _ _ G H q.
 Let Ctie_Y : gtie Delta (TU j) y0 cY := gcl_point_tie _ _ _ _ _ _ _ G H p.
-Let Pself r rho delta := gcl_point_per _ _ _ _ _ _ _ G H r rho delta.
 
 Let Pfun : cper (TPi (TEl X) (ty_ren S (TEl Y))) E D cF cF :=
   cper_coe_fun j U U E E D q q p p G G (fun s z => gcl_per _ _ _ _ _ _ _ G H s z _ _) eq_refl eq_refl.
-
-Let Cfun2 : cteq j (TPi (TEl X) (ty_ren S (TEl Y))) E D
-    (TPi (TEl (var 1)) (ty_ren S (TEl (var 0)))) (ccons cY (ccons cX E)) D.
-Proof.
-  apply cteq_fun_ends; [exact G2 | |].
-  - exact (cper_r_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G2) (ccof_sym _ _ (ccof_var 1 _ _ G2)) (Pself q _ _)).
-  - exact (cper_r_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G2) (ccof_sym _ _ (ccof_var 0 _ _ G2)) (Pself p _ _)).
-Qed.
-
-(** The closure and the instance of the generic function of the family. *)
-Let genv_two : genv [] [TU j; TU j] Delta (scons y0 (scons x0 var)) (ccons cY (ccons cX E)) D :=
-  genv_two_codes l j X Y E D Delta x0 y0 G HD Ctie_X Ctie_Y (fun rho Gr => gcl_point_any q rho D Gr) (fun rho Gr => gcl_point_any p rho D Gr).
-
-Let HG2 : wf_ctx [] [TU j; TU j] := C_cons _ _ _ (C_cons _ _ _ (C_nil _) (W_U _ _ _ (C_nil _))) (W_U _ _ _ (C_cons _ _ _ (C_nil _) (W_U _ _ _ (C_nil _)))).
-Let Tv1 : has_ty [] [TU j; TU j] (var 1) (TU j) := T_var _ _ _ _ HG2 (in_there _ _ _ _ (in_here _ _)).
-Let Tv0 : has_ty [] [TU j; TU j] (var 0) (TU j) := T_var _ _ _ _ HG2 (in_here _ _).
-Let Wv1 : wf_ty [] [TU j; TU j] (TEl (var 1)) := W_El _ _ _ _ Tv1.
-Let Wv0 : wf_ty [] [TU j; TU j] (TEl (var 0)) := W_El _ _ _ _ Tv0.
-
-Let genv_three : genv [] [TPi (TEl (var 1)) (ty_ren S (TEl (var 0))); TU j; TU j] Delta
-    (scons f0 (scons y0 (scons x0 var))) (ccons cF (ccons cY (ccons cX E))) D.
-Proof.
-  destruct (wf_sigma_inv _ _ _ _ (equiv_wf _ _ _ _ Wv1 Wv0)) as (WP & _).
-  refine (genv_cons _ _ _ _ _ _ _ f0 cF j genv_two WP (proj1 (cper_teq _ _ _ _ _ _ _ _ _ G G2 Cfun2) Pfun) (gtie_coe_fun _ _ _ _ _ _ _ _ _ G H) _).
-  pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ G G2 Cfun2 (proj1 (cper_teq _ _ _ _ _ _ _ _ _ G G2 Cfun2) Pfun) (gl_coe_fun _ _ _ _ _ _ _ q p G H GK)) as Gm.
-  rewrite Nat.max_id in Gm; exact Gm.
-Qed.
-
-(** The family at the generic function, against the closure's. *)
-Let cteq_generic : cteq j (is_equiv (TEl (var 2)) (TEl (var 1)) (var 0)) (ccons cF (ccons cY (ccons cX E))) D
-    (is_equiv (TEl X) (TEl Y) F) E D.
-Proof.
-  apply cteq_is_equiv; [exact G3 | exact G | apply kreach_cteq_el; [exact G3 | exact G |] | apply kreach_cteq_el; [exact G3 | exact G |] |].
-  - exact (cper_l_ccof _ _ _ _ _ _ G3 (creg_eval _ _ _ G3) (ccof_sym _ _ (ccof_var 2 _ _ G3)) (Pself q _ _)).
-  - exact (cper_l_ccof _ _ _ _ _ _ G3 (creg_eval _ _ _ G3) (ccof_sym _ _ (ccof_var 1 _ _ G3)) (Pself p _ _)).
-  - assert (C : cteq j (TPi (TEl X) (ty_ren S (TEl Y))) E D (TPi (TEl (var 2)) (ty_ren S (TEl (var 1))))
-        (ccons cF (ccons cY (ccons cX E))) D).
-    { apply cteq_fun_ends; [exact G3 | |].
-      - exact (cper_r_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G3) (ccof_sym _ _ (ccof_var 2 _ _ G3)) (Pself q _ _)).
-      - exact (cper_r_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G3) (ccof_sym _ _ (ccof_var 1 _ _ G3)) (Pself p _ _)). }
-    pose proof (proj1 (cper_teq _ _ _ _ _ _ _ _ _ G G3 C) Pfun) as P.
-    exact (cper_l_ccof _ _ _ _ _ _ G3 (creg_eval _ _ _ G3) (ccof_sym _ _ (ccof_var 0 _ _ G3)) P).
-Qed.
 
 (** The type of proofs that the coercion between the line's points is
     an equivalence is glued. *)
 Theorem gty_one_is_equiv : gty_one j (is_equiv (TEl X) (TEl Y) F) E D Delta (is_equiv (TEl x0) (TEl y0) f0).
 Proof.
-  destruct (gsem_equiv_fam [] [TU j; TU j] (TEl (var 1)) (TEl (var 0)) Wv1 Wv0
-    (gsem_W_El _ _ _ _ Tv1 (gsem_var _ _ _ _ (in_there _ _ _ _ (in_here _ _))))
-    (gsem_W_El _ _ _ _ Tv0 (gsem_var _ _ _ _ (in_here _ _)))) as (k & Ik).
-  pose proof (gty_at _ _ _ _ _ _ G3 (Ik _ _ _ _ genv_three)) as Gt.
-  rewrite ty_dsubst_is_equiv, ty_subst_is_equiv in Gt; cbn [ty_dsubst tm_dsubst ty_subst tm_subst ty_ren tm_ren] in Gt.
-  pose proof (gty_one_lower _ _ _ _ _ _ _ G3 (cteq_refl _ _ _ _ _ _ _ G3 G cteq_generic) Gt) as Gl.
-  exact (gty_one_model _ _ _ _ _ _ _ _ _ G3 G cteq_generic Gl).
+  exact (gty_one_is_equiv_given l j j X Y F E D Delta x0 y0 f0 G HD Ctie_X Ctie_Y (fun rho Gr => gcl_point_any q rho D Gr) (fun rho Gr => gcl_point_any p rho D Gr)
+    Pfun (gtie_coe_fun _ _ _ _ _ _ _ _ _ G H) (gl_coe_fun _ _ _ _ _ _ _ q p G H GK)).
 Qed.
 
 (** And related to the closure's. *)

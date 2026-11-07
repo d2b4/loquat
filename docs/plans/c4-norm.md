@@ -41,11 +41,8 @@ fragment, which has no Kan composition and no Glue types.
       case reads a decoding's composition from the predicate at the level below, which the induction of (n4e7) holds
       by an outer induction on the level, untested. Split, each part may split further:
       - (n4e6d3) `com_u`'s parts as `gglue_given` where its cofibration holds, split, each part may split further:
-        - (n4e6d3b) the pair of a function and a proof between two codes, glued and tied at `equiv` at one closure,
-          by `GluingSigmaRules.v`'s `gsem_T_pair` at a glued substitution of a context holding the two codes, the
-          function and the proof, extending `GluingEquivCodes.v`'s `genv_two_codes`;
         - (n4e6d3c) the record: where `α` holds, the tube at `r'` and `pair (coe_fun t r' r) (coe_is_equiv t r r')` by
-          (n4e6d3b), `GluingCoeFun.v` and `GluingCoeIsEquiv.v`, along the line of codes the tube gives at each stage
+          `GluingEquivPair.v`, `GluingCoeFun.v` and `GluingCoeIsEquiv.v`, along the line of codes the tube gives at each stage
           where `α` holds; where `r = r'`, the base and `id_equiv` by `GluingEquivCodes.v`; the model's relations from
           `NbeKanUEquiv.v`; each moved to the split by `tsplit`'s equations;
       - (n4e6d4) the case `gkan_univ` by `GluingKanBound.v`'s `gkan_of_off`, off the cofibration `com`'s value read as
