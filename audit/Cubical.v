@@ -1453,11 +1453,18 @@ Print Assumptions Loquat.CartesianUniverses.CheckerBool.form_sigma.
 Print Assumptions Loquat.CartesianUniverses.CheckerBool.infer_bool.
 Print Assumptions Loquat.CartesianUniverses.CheckerBool.infer_if.
 
+From Loquat.CartesianUniverses Require CheckerFamily.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerFamily.crel_former_fst.
+Print Assumptions Loquat.CartesianUniverses.CheckerFamily.crel_pi_fst.
+Print Assumptions Loquat.CartesianUniverses.CheckerFamily.crel_sigma_fst.
+
 From Loquat.CartesianUniverses Require CheckerFormer.
 
 Print Assumptions Loquat.CartesianUniverses.CheckerFormer.read_former.
 Print Assumptions Loquat.CartesianUniverses.CheckerFormer.read_pi.
 Print Assumptions Loquat.CartesianUniverses.CheckerFormer.read_sigma.
+Print Assumptions Loquat.CartesianUniverses.CheckerFormer.former_parts.
 
 From Loquat.CartesianUniverses Require CheckerLam.
 
@@ -1470,13 +1477,26 @@ Print Assumptions Loquat.CartesianUniverses.CheckerLam.check_lam_pointed.
 
 From Loquat.CartesianUniverses Require CheckerPair.
 
-Print Assumptions Loquat.CartesianUniverses.CheckerPair.crel_sigma_fst.
 Print Assumptions Loquat.CartesianUniverses.CheckerPair.pair_parts.
 Print Assumptions Loquat.CartesianUniverses.CheckerPair.check_pair_nil.
 Print Assumptions Loquat.CartesianUniverses.CheckerPair.check_pair_absurd.
 Print Assumptions Loquat.CartesianUniverses.CheckerPair.check_pair.
 Print Assumptions Loquat.CartesianUniverses.CheckerPair.pair_parts_pointed.
 Print Assumptions Loquat.CartesianUniverses.CheckerPair.check_pair_pointed.
+
+From Loquat.CartesianUniverses Require CheckerElim.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerElim.app_parts.
+Print Assumptions Loquat.CartesianUniverses.CheckerElim.ex_ty_of_inferred.
+Print Assumptions Loquat.CartesianUniverses.CheckerElim.inferred_parts.
+Print Assumptions Loquat.CartesianUniverses.CheckerElim.infer_app_nil.
+Print Assumptions Loquat.CartesianUniverses.CheckerElim.infer_app_absurd.
+Print Assumptions Loquat.CartesianUniverses.CheckerElim.infer_app.
+Print Assumptions Loquat.CartesianUniverses.CheckerElim.infer_fst_nil.
+Print Assumptions Loquat.CartesianUniverses.CheckerElim.infer_snd_nil.
+Print Assumptions Loquat.CartesianUniverses.CheckerElim.infer_proj_absurd.
+Print Assumptions Loquat.CartesianUniverses.CheckerElim.infer_fst.
+Print Assumptions Loquat.CartesianUniverses.CheckerElim.infer_snd.
 
 From Loquat.CartesianUniverses Require CheckerPointed.
 

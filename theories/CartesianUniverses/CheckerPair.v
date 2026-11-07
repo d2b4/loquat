@@ -6,7 +6,8 @@
     [read_sigma]); the first component is checked against its domain,
     and the second against its family at the first component's value in
     the context's environment, which is related to the family's
-    instance at the first component ([crel_sigma_fst]). When the normal
+    instance at the first component (CheckerFamily.v's
+    [crel_sigma_fst]). When the normal
     type is not a Σ type, no type related to it is a Σ type, and the
     pair has none of them (TermInversion.v). Under absurd hypotheses
     every type is equal to every other, and the components are checked
@@ -29,57 +30,18 @@
 
     License: MIT. *)
 
-From Stdlib Require Import List PeanoNat.
+From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Import SubstOrder NbeRenLaws NbeSemComplete NbeSemMotive GluingParts
-  CtxConv GluingEnvModel Presupposition TermInversion CheckerCtx CheckerHead CheckerParts CheckerCtxCof
-  CheckerConvFaces CheckerCases CheckerSyn CheckerBool CheckerFormer CheckerPointed.
+From Loquat.CartesianUniverses Require Import CtxConv GluingEnvModel Presupposition TermInversion CheckerCtx CheckerHead
+  CheckerParts CheckerFamily CheckerCtxCof CheckerConvFaces CheckerCases CheckerSyn CheckerBool CheckerFormer
+  CheckerPointed.
 Import ListNotations.
 
-(** * The family at the first component *)
+(** * The parts of a Σ closure *)
 
-(** A closure related to a type equal to [Σ X Y], unfolded at a fuel to
-    a Σ closure: its family, at the value of a term of [X] in the
-    environment of the context's closures, is related to [Y]'s instance
-    at that term. *)
-Theorem crel_sigma_fst Gamma D T X Y A rho delta m A' B' rho' delta' u : crel_ctx Gamma D ->
-  crel_ty Gamma T (A, rho, delta) -> ty_eq [] Gamma (TSigma X Y) T ->
-  cwhd m A rho delta = (TSigma A' B', rho', delta') -> has_ty [] Gamma u X ->
-  crel_ty Gamma (ty_subst1 u Y) (B', ccons (ceval u (senv D (fun k => k)) dvar) rho', delta').
-Proof.
-  intros HD HC E Ew Hu.
-  pose proof (crel_cwhd _ _ _ _ _ _ m HC E (fun _ _ => I)) as Hc; rewrite Ew in Hc; destruct Hc as (Gr' & l & Hz).
-  pose proof (cereg_senv_reg _ (crel_ctx_reg _ _ HD)) as GD.
-  destruct (wf_sigma_inv _ _ _ _ (proj1 (ty_eq_wf_ty _ _ _ _ E))) as [_ WY].
-  pose proof (cereg_ccons _ _ (creg_eval u _ dvar (GD (fun k => k))) Gr') as GI.
-  split; [exact GI |].
-  pose proof (proj1 (csem_of_wf _ _ (proj1 (ty_eq_wf_ty _ _ _ _ E)))) as HG.
-  destruct (csem_motive _ _ _ _ _ (csem_of_wf _ _ WY)) as (lM & M); exists (max lM l); intros zeta.
-  set (E0 := cenv_ctx Gamma zeta); pose proof (cereg_cenv_ctx Gamma zeta) as G0.
-  pose proof (cereg_ren zeta _ Gr') as G1; pose proof (crel_has _ _ _ _ Hu HD zeta) as Ha.
-  pose proof (csub_per_refl_l _ _ _ _ _ _ (csem_ctx_csctx _ _ _ HG (Instances.sat_nil dvar)) G0 (GD zeta)
-    (csub_senv _ _ HD zeta)) as El.
-  pose proof (proj2 (cteq_sigma_parts _ _ _ _ _ _ _ _ _ G0 G1 (Hz zeta)) _ _ Ha) as Hf.
-  assert (Ha0 : cper (ty_subst var X) E0 dvar (ceval u E0 dvar) (ceval u E0 dvar))
-    by (rewrite ty_subst_id; exact (cper_refl _ _ _ _ _ G0 Ha)).
-  pose proof (M _ _ _ _ _ _ _ (Instances.sat_nil dvar) G0 G0 El Ha0) as Mo.
-  rewrite <- ty_subst1_up, !ty_subst_up_var in Mo.
-  assert (Ee : ceenv (ccons (ceval u (senv D zeta) dvar) (cenv_ren zeta rho'))
-    (cenv_ren zeta (ccons (ceval u (senv D (fun k => k)) dvar) rho'))).
-  { intros [| k]; [| apply comp_eq_refl]; apply comp_eq_sym; eapply comp_eq_trans; [apply comp_eq_ren_eval |].
-    exact (comp_eq_eval _ _ _ _ _ (senv_ren _ _ HD zeta (fun k => k)) (seq_refl _)). }
-  pose proof (cereg_ccons _ _ (creg_eval u E0 dvar G0) G0) as Ga.
-  pose proof (cereg_ccons _ _ (creg_eval u _ dvar (GD zeta)) G1) as Ga'.
-  refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G0 Ga' G0 (cereg_ren _ _ GI) (fun k => comp_eq_refl _) (seq_refl _) Ee
-    (seq_refl _) _).
-  exact (cteq_trans _ _ _ _ _ _ _ _ _ _ G0 Ga Ga'
-    (cteq_cumu _ _ _ _ _ _ _ _ (Nat.le_max_l _ _) (cteq_sym _ _ _ _ _ _ _ Ga G0 Mo))
-    (cteq_cumu _ _ _ _ _ _ _ _ (Nat.le_max_r _ _) Hf)).
-Qed.
-
-(** The same under no hypotheses, for the checker: the domain is
-    related to [X], and the family at each term of [X] to [Y]'s
-    instance at it. *)
+(** Under no hypotheses, for the checker: the domain is related to
+    [X], and the family at each term of [X] to [Y]'s instance at it
+    (CheckerFormer.v's [former_parts]). *)
 Theorem pair_parts D A rho delta Gamma T m A' B' rho' delta' :
   ctx_of [] D Gamma -> ty_of [] Gamma (A, rho, delta) T -> (exists X Y, ty_eq [] Gamma T (TSigma X Y)) ->
   cwhd m A rho delta = (TSigma A' B', rho', delta') ->
@@ -87,14 +49,8 @@ Theorem pair_parts D A rho delta Gamma T m A' B' rho' delta' :
     forall u, has_ty [] Gamma u X ->
       ty_of [] Gamma (B', ccons (ceval u (senv D (fun k => k)) dvar) rho', delta') (ty_subst1 u Y).
 Proof.
-  intros (HG & HD) (WT & HT) (X & Y & E) Ew; exists X, Y; split; [exact E |].
-  pose proof (crel_ty_of_cof_nil _ _ _ HT) as HC.
-  destruct (wf_sigma_inv _ _ _ _ (proj2 (ty_eq_wf_ty _ _ _ _ E))) as [WX WY].
-  split; [split; [exact WX |] |].
-  - exact (crel_ty_cof_nil _ _ _ (proj1 (crel_sigma_at _ _ _ _ _ _ _ _ _ _ _ _ HC (TE_sym _ _ _ _ E) Ew))).
-  - intros u Hu; split; [exact (wf_ty_subst1 _ _ _ _ _ HG WY Hu) |].
-    exact (crel_ty_cof_nil _ _ _
-      (crel_sigma_fst _ _ _ _ _ _ _ _ _ _ _ _ _ _ (crel_ctx_of_cof_nil _ _ HD) HC (TE_sym _ _ _ _ E) Ew Hu)).
+  apply former_parts;
+    [intros; exact I | exact cteq_sigma_parts | intros Gamma0 A0 B0; apply wf_sigma_inv].
 Qed.
 
 (** Under hypotheses that entail a solved face's equations, from a Σ

@@ -7,20 +7,25 @@
     over fuels finds one at which the closure unfolds to such a closure
     (CheckerParts.v); otherwise no type related to the closure is equal
     to one ([read_former]). Its instances at Π and Σ are the heads
-    read by the cases of λ and pairs ([read_pi], [read_sigma]).
+    read by the cases of λ and pairs ([read_pi], [read_sigma]). The
+    domain and family of a closure unfolded to a former are related to
+    the parts of a type equal to one, the family at the value of each
+    term of the domain ([former_parts]), for the cases of pairs,
+    applications and projections.
 
     Source: Written here, for C4's model, after CheckerParts.v's
     section [Former], which states the parts of a closure unfolded to
     a former once for Π and Σ, and the steps that CheckerLam.v's case
-    of λ and CheckerPair.v's case of pairs took each at its former.
+    of λ and CheckerPair.v's case of pairs took each at its former, the
+    latter's [pair_parts] stated here for every former.
 
     System: CartesianUniverses. Layer: algorithms.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianUniverses Require Import GluingParts HeadInversion CheckerCtx CheckerHead
-  CheckerParts CheckerConv CheckerCtxCof CheckerCases.
+From Loquat.CartesianUniverses Require Import GluingParts Presupposition HeadInversion CheckerCtx CheckerHead
+  CheckerParts CheckerFamily CheckerConv CheckerCtxCof CheckerCases.
 Import ListNotations.
 
 (** * A former's head *)
@@ -96,6 +101,44 @@ Proof.
 Defined. (* computes: a decider, run by reduction *)
 
 End Former.
+
+(** * The parts of a former, for the checker *)
+
+Section Parts.
+
+(** A former as in CheckerParts.v's section [Former], whose valid types
+    have valid parts. *)
+Variable K : ty -> ty -> ty.
+Hypothesis HK : forall A B rho delta, lhead (K A B) rho delta.
+Hypothesis Hp : forall l A B rho delta A1 B1 rho1 delta1, cereg rho -> cereg rho1 ->
+  cteq l (K A B) rho delta (K A1 B1) rho1 delta1 ->
+  cteq l A rho delta A1 rho1 delta1 /\
+  forall a a', cper A rho delta a a' -> cteq l B (ccons a rho) delta B1 (ccons a' rho1) delta1.
+Hypothesis HI : forall Gamma A B, wf_ty [] Gamma (K A B) -> wf_ty [] Gamma A /\ wf_ty [] (A :: Gamma) B.
+
+(** Under no hypotheses, from a closure unfolded at a fuel to some
+    [K A' B'], a type related to it and equal to [K X Y] has its domain
+    related to the closure's domain, and its family at each term of [X]
+    related to the closure's family at that term's value in the
+    environment of the context's closures. *)
+Theorem former_parts D A rho delta Gamma T m A' B' rho' delta' :
+  ctx_of [] D Gamma -> ty_of [] Gamma (A, rho, delta) T -> (exists X Y, ty_eq [] Gamma T (K X Y)) ->
+  cwhd m A rho delta = (K A' B', rho', delta') ->
+  exists X Y, ty_eq [] Gamma T (K X Y) /\ ty_of [] Gamma (A', rho', delta') X /\
+    forall u, has_ty [] Gamma u X ->
+      ty_of [] Gamma (B', ccons (ceval u (senv D (fun k => k)) dvar) rho', delta') (ty_subst1 u Y).
+Proof.
+  intros (HG & HD) (WT & HT) (X & Y & E) Ew; exists X, Y; split; [exact E |].
+  pose proof (crel_ty_of_cof_nil _ _ _ HT) as HC.
+  destruct (HI _ _ _ (proj2 (ty_eq_wf_ty _ _ _ _ E))) as [WX WY].
+  split; [split; [exact WX |] |].
+  - exact (crel_ty_cof_nil _ _ _ (proj1 (crel_former_at K HK Hp _ _ _ _ _ _ _ _ _ _ _ _ HC (TE_sym _ _ _ _ E) Ew))).
+  - intros u Hu; split; [exact (wf_ty_subst1 _ _ _ _ _ HG WY Hu) |].
+    exact (crel_ty_cof_nil _ _ _ (crel_former_fst K HK Hp (fun Gamma0 A0 B0 W => proj2 (HI Gamma0 A0 B0 W))
+      _ _ _ _ _ _ _ _ _ _ _ _ _ _ (crel_ctx_of_cof_nil _ _ HD) HC (TE_sym _ _ _ _ E) Ew Hu)).
+Qed.
+
+End Parts.
 
 (** * Π and Σ *)
 
