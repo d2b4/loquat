@@ -39,6 +39,46 @@ Local Notation F := (tsplit a (pair (coe_fun t r' r) (coe_is_equiv t r r')) (ceq
 Local Notation F' :=
   (tsplit a' (pair (coe_fun t' r1' r1) (coe_is_equiv t' r1 r1')) (ceq r1 r1') (id_equiv (TEl b'))).
 
+(** Along a trivial direction, the identity equivalences of the two bases
+    are related at the type of equivalences from the part to the base. *)
+Lemma cper_id_equiv_part : dsubst delta r = dsubst delta r' ->
+  cper (equiv (TEl P) (TEl b)) rho delta (ceval (id_equiv (TEl b)) rho delta) (ceval (id_equiv (TEl b')) rho' delta).
+Proof.
+  intros Ed.
+  pose proof (cper_univ_bases _ _ _ _ _ _ _ _ _ _ _ _ _ _ H) as UB.
+  pose proof (cper_sym _ _ _ _ _ G (cper_univ_part_base _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H Ed)) as BP.
+  pose proof (cteq_equiv_el j b P b b rho rho delta G G BP (cper_refl _ _ _ _ _ G BP)) as Tb.
+  exact (proj1 (cper_teq _ _ _ _ _ _ _ _ _ G G Tb) (cper_id_equiv j b b' rho rho' delta G G' UB)).
+Qed.
+
+(** An evaluation at a later stage, moved from that stage's closure. *)
+Lemma cper_equiv_part_moved s u u' E E' : cereg E -> cereg E' ->
+  cper (equiv (TEl P) (TEl b)) (cenv_shift s rho) (dcomp s delta)
+    (ceval u (cenv_shift s E) (dcomp s delta)) (ceval u' (cenv_shift s E') (dcomp s delta)) ->
+  cper (equiv (TEl P) (TEl b)) (cenv_shift s rho) (dcomp s delta)
+    (comp_shift s (ceval u E delta)) (comp_shift s (ceval u' E' delta)).
+Proof.
+  intros GE GE' X.
+  refine (cper_l_eq _ _ _ _ _ _ (cereg_shift s _ G) (creg_shift _ _ (creg_eval _ _ _ GE))
+            (comp_eq_sym _ _ (comp_eq_shift_eval _ _ _ _ GE)) _).
+  exact (cper_r_eq _ _ _ _ _ _ (cereg_shift s _ G) (creg_shift _ _ (creg_eval _ _ _ GE'))
+           (comp_eq_sym _ _ (comp_eq_shift_eval _ _ _ _ GE')) X).
+Qed.
+
+(** Along a trivial direction, the left split equivalence is related to its
+    base's identity equivalence. *)
+Lemma cper_split_id_equiv : dsubst delta r = dsubst delta r' ->
+  cper (equiv (TEl P) (TEl b)) rho delta (ceval F rho delta) (ceval (id_equiv (TEl b)) rho delta).
+Proof.
+  intros Ed.
+  pose proof (cper_id_equiv_part Ed) as I.
+  apply (cper_split _ _ _ _ _ _ _ _ _ G G (cper_refl _ _ _ _ _ G I)).
+  - intros s Ha; apply (cper_equiv_part_moved _ _ _ _ _ G G).
+    refine (cper_coe_equiv_id _ _ _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift s _ G) (cereg_shift s _ G') (cuhyps_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G' H) (entails_nil_sat _ _ Ha) _).
+    rewrite !dsubst_dcomp, Ed; reflexivity.
+  - intros s _; exact (cper_shift _ _ _ _ _ s G (cper_refl _ _ _ _ _ G I)).
+Qed.
+
 (** Along a trivial direction, the two split equivalences are related
     at the type of equivalences from the part to the base, and the two
     types are equal. *)
@@ -49,33 +89,14 @@ Proof.
   intros Ed.
   pose proof (cper_univ_bases _ _ _ _ _ _ _ _ _ _ _ _ _ _ H) as UB.
   pose proof (cuhyps_part _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H (or_intror Ed)) as UP.
-  pose proof (cper_sym _ _ _ _ _ G (cper_univ_part_base _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H Ed)) as BP.
   split; [exact (cteq_equiv_el _ _ _ _ _ _ _ _ G G' UP UB) |].
-  (* the two identity equivalences related at the type *)
-  pose proof (cteq_equiv_el j b P b b rho rho delta G G BP (cper_refl _ _ _ _ _ G BP)) as Tb.
-  pose proof (proj1 (cper_teq _ _ _ _ _ _ _ _ _ G G Tb) (cper_id_equiv j b b' rho rho' delta G G' UB)) as I.
+  pose proof (cper_id_equiv_part Ed) as I.
   assert (Gs : forall s, cereg (cenv_shift s rho)) by (intros s; apply cereg_shift, G).
   assert (Gs' : forall s, cereg (cenv_shift s rho')) by (intros s; apply cereg_shift, G').
   assert (Eds : forall s, dsubst (dcomp s delta) r = dsubst (dcomp s delta) r')
     by (intros s; rewrite !dsubst_dcomp, Ed; reflexivity).
   pose proof (fun s => cuhyps_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G' H) as Hs.
-  (* moved from a later stage's evaluation *)
-  assert (Mv : forall s u u' E E', cereg E -> cereg E' ->
-    cper (equiv (TEl P) (TEl b)) (cenv_shift s rho) (dcomp s delta)
-      (ceval u (cenv_shift s E) (dcomp s delta)) (ceval u' (cenv_shift s E') (dcomp s delta)) ->
-    cper (equiv (TEl P) (TEl b)) (cenv_shift s rho) (dcomp s delta)
-      (comp_shift s (ceval u E delta)) (comp_shift s (ceval u' E' delta))).
-  { intros s u u' E E' GE GE' X.
-    refine (cper_l_eq _ _ _ _ _ _ (Gs s) (creg_shift _ _ (creg_eval _ _ _ GE))
-              (comp_eq_sym _ _ (comp_eq_shift_eval _ _ _ _ GE)) _).
-    exact (cper_r_eq _ _ _ _ _ _ (Gs s) (creg_shift _ _ (creg_eval _ _ _ GE'))
-             (comp_eq_sym _ _ (comp_eq_shift_eval _ _ _ _ GE')) X). }
-  (* each split related to its side's identity equivalence *)
-  assert (L : cper (equiv (TEl P) (TEl b)) rho delta (ceval F rho delta) (ceval (id_equiv (TEl b)) rho delta)).
-  { apply (cper_split _ _ _ _ _ _ _ _ _ G G (cper_refl _ _ _ _ _ G I)).
-    - intros s Ha; apply (Mv _ _ _ _ _ G G).
-      exact (cper_coe_equiv_id _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs s) (Gs' s) (Hs s) (entails_nil_sat _ _ Ha) (Eds s)).
-    - intros s _; exact (cper_shift _ _ _ _ _ s G (cper_refl _ _ _ _ _ G I)). }
+  pose proof (cper_split_id_equiv Ed) as L.
   assert (R : cper (equiv (TEl P) (TEl b)) rho delta (ceval F' rho' delta) (ceval (id_equiv (TEl b')) rho' delta)).
   { apply (cper_split _ _ _ _ _ _ _ _ _ G G' (cper_refl_r _ _ _ _ _ G I)).
     - intros s Ha'.
@@ -83,7 +104,7 @@ Proof.
       pose proof (proj2 (Ea s) (entails_nil_sat _ _ Ha')) as Ha.
       pose proof (cper_coe_equiv_pair _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs s) (Gs' s) (Hs s) Ha) as X1.
       pose proof (cper_coe_equiv_id _ _ _ _ _ _ _ _ _ _ _ _ _ _ (Gs s) (Gs' s) (Hs s) Ha (Eds s)) as X2.
-      pose proof (Mv _ _ _ _ _ G G' X1) as Y1; pose proof (Mv _ _ _ _ _ G G X2) as Y2.
+      pose proof (cper_equiv_part_moved _ _ _ _ _ G G' X1) as Y1; pose proof (cper_equiv_part_moved _ _ _ _ _ G G X2) as Y2.
       pose proof (cper_shift _ _ _ _ _ s G I) as Y3.
       exact (cper_trans _ _ _ _ _ _ (Gs s) (cper_sym _ _ _ _ _ (Gs s) Y1) (cper_trans _ _ _ _ _ _ (Gs s) Y2 Y3)).
     - intros s _; exact (cper_shift _ _ _ _ _ s G (cper_refl_r _ _ _ _ _ G I)). }

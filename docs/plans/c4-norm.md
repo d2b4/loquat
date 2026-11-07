@@ -40,18 +40,9 @@ fragment, which has no Kan composition and no Glue types.
     - (n4e6) universes, at `com_u`, which C3 has no case for. A line `TU j` has no subderivation in `glu`, so the
       case reads a decoding's composition from the predicate at the level below, which the induction of (n4e7) holds
       by an outer induction on the level, untested. Split, each part may split further:
-      - (n4e6d3) `com_u`'s parts as `gglue_given` where its cofibration holds, split, each part may split further:
-        - (n4e6d3c1) the pair of `coe_fun` and `coe_is_equiv` along a line of codes (`GluingCodeLine.v`), glued and tied at
-          `equiv` at one closure, by `GluingEquivPair.v`;
-        - (n4e6d3c2) the record: `tsplit`'s part glued and tied at `TU j` at each stage where the cofibration holds, by
-          `GluingCoeEquiv.v`'s line where `α` holds and the base where `r = r'`, which gives `gv_ty`, `gv_equiv` and
-          `gv_rel`, the model's relations from `NbeKanUEquiv.v`'s `cuhyps_equiv_bundle`; `gv_fun` and `gv_tie` by the pair
-          of `GluingCoeEquiv.v` where `α` holds, by `GluingEquivCodes.v`'s `id_equiv` where `r = r'`, each moved to the
-          split by `tsplit`'s equations. The part's typing comes from `has_ty_com_u` by `cglue_inv_lvl` and
-          `has_ty_cof_cut`; a tube is a `gcode_line` where `α` holds, field by field; along `r = r'`,
-          `cper_univ_part_base` relates the part to the base;
       - (n4e6d4) the case `gkan_univ` by `GluingKanBound.v`'s `gkan_of_off`, off the cofibration `com`'s value read as
-        `com_u`'s, whose instance `E_com_u` equates to `com` at `TU j`;
+        `com_u`'s, whose instance `E_com_u` equates to `com` at `TU j`, its parts by `GluingComUGiven.v`'s
+        `gglue_given_com_u`, whose premises ask the line's instance to be `TU j` itself, so convert it by `gcom_prem_conv`;
     - (n4e8) `gkan_tie` (`GluingKanStage.v`), by the decision of 2026-11-06 on an argument's
       tie: from the closure's Kan predicate against any right side (`ckan_at_el_any`,
       `ckan_at_con_any` and the case at each former, generalising `NbeKanPiAny.v` beyond
