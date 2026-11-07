@@ -68,12 +68,12 @@ fragment, which has no Kan composition and no Glue types.
           `gkan` at lines equal to themselves at every renaming and stage (`kvalid`), and holds at
           the leaves with no naturality hypothesis. `GluingKanMotiveValidPi.v` restates
           `gkan_mot_pi_parts` over `gkan_motv` (`gkan_motv_pi_parts`), the parts' lines valid by
-          the Π clauses, Kripke in renamings, with no hypothesis on the line's own validity. Left,
-          the other parts' lemmas restated over `gkan_motv`, each showing the parts' lines valid
-          from the line's validity:
-          - (n4e7e6b3) `gkan_mot_sigma_parts` and `gkan_mot_path_parts` (`GluingKanMotive.v`),
-            the parts at the line's own environment renamed;
-          - (n4e7e6b4) `gkan_mot_glue_parts` (`GluingKanMotiveGlue.v`);
+          the Π clauses, Kripke in renamings, with no hypothesis on the line's own validity.
+          `GluingKanMotiveValidSigma.v` restates `gkan_mot_sigma_parts` and
+          `gkan_mot_path_parts` (`gkan_motv_sigma_parts`, `gkan_motv_path_parts`), the parts'
+          lines valid from the line's validity. Left:
+          - (n4e7e6b4) `gkan_mot_glue_parts` (`GluingKanMotiveGlue.v`) restated over
+            `gkan_motv`, the parts' lines valid from the line's validity;
         - (n4e7e6c) the induction on the line's derivation, and the rule `T_com`;
   - (n4d7b3) `s1ind` at a stuck composition and the rule `T_s1ind`, after C3's
     `GluingS1ind*.v`, which reads composition at every line;
