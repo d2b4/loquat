@@ -768,4 +768,12 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
+- C4's checker files (`CartesianUniverses/`) restate a law of `NbeRenLaws.v`. `CheckerCtx.v`'s `ceenv_ren_ren`
+  is `NbeRenLaws.v`'s `ceenv_ren_comp`, statement for statement, and `NbeRenLaws` is already loaded through
+  `CheckerCtx.v`'s imports, required there but not imported. It has three uses, `senv_ren` in `CheckerCtx.v` and
+  `cwhd_ren` in `CheckerParts.v`. Fixing it removes a lemma and points readers to the shared law; the open parts
+  (e3d1c) to (e3d4) of C4's Dec (`docs/plans/c4-dec.md`) rename closures at the same environments and would use
+  the copy. Fix: delete `ceenv_ren_ren`, import `NbeRenLaws` in `CheckerCtx.v`, and use `ceenv_ren_comp` at its
+  three uses.
+
 
