@@ -31,7 +31,17 @@ and C3's `FaceDecision.v`.
     checker with C4-SNe's cases of codes, decodings, universes and
     lifts, its terms that read a type's head under absurd or pointed
     hypotheses. Split into:
-    - (e3d3c) Paths, compositions, systems and the circle.
+    - (e3d3c) Paths, compositions, systems and the circle, which
+      compare terms by CheckerTmConv.v's `tm_eq_closed`. Split into:
+      - (e3d3c2) The circle: its formation, `base` and `loop`, and
+        `s1ind`, its loop branch checked at a fresh dimension and its
+        endpoints compared with the base branch.
+      - (e3d3c3) Systems: `abort` and `tsplit`, the branches compared
+        where their cofibrations overlap.
+      - (e3d3c4) Paths: their formation, path abstractions checked and
+        applications inferred, the head read under absurd or pointed
+        hypotheses.
+      - (e3d3c5) Compositions.
     - (e3d3d) Glue types, `glue` and `unglue`, codes, decodings,
       universes and lifts.
   - (e3e) The recursion on the syntax over the fragment, and the

@@ -1519,6 +1519,15 @@ Print Assumptions Loquat.CartesianUniverses.CheckerPointed.ctx_of_pointed.
 Print Assumptions Loquat.CartesianUniverses.CheckerPointed.ty_of_pointed.
 Print Assumptions Loquat.CartesianUniverses.CheckerPointed.crel_ty_cof_unifier.
 
+From Loquat.CartesianUniverses Require CheckerTmConv.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerTmConv.crel_tm_read.
+Print Assumptions Loquat.CartesianUniverses.CheckerTmConv.tm_read_dec.
+Print Assumptions Loquat.CartesianUniverses.CheckerTmConv.crel_tm_eq_read.
+Print Assumptions Loquat.CartesianUniverses.CheckerTmConv.crel_tm_eq_cof.
+Print Assumptions Loquat.CartesianUniverses.CheckerTmConv.tm_read_face_dec.
+Print Assumptions Loquat.CartesianUniverses.CheckerTmConv.tm_eq_closed.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction
