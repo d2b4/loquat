@@ -49,7 +49,13 @@ fragment, which has no Kan composition and no Glue types.
       - (n4d7b3d2) the motive at a tube point and at the base gives
         `GluingS1indCom.v`'s premises: the `s1ind`s of the tube and the base
         glued and tied at their types under `s1ind_comt`'s environment,
-        moved along the model from the motive at the extended substitution;
+        moved along the model from the motive at the extended substitution
+        (`GluingS1indExt.v`'s `genv_stuck_base` and `genv_stuck_tube`).
+        Split:
+        - (n4d7b3d2b) at the base: `GB` and `YB`, by the model's relation
+          of the motive at the extended substitution to `TB` under
+          `s1ind_comt`'s environment, and of the two `s1ind`s' evaluations;
+        - (n4d7b3d2c) at a tube point: `GT` and `YT`, likewise at `TT`;
       - (n4d7b3d3) the motive at a stuck composition, from `gl_s1ind_comt`,
         `rcof_s1ind_hcom` and `E_s1ind_com`, and so the induction on `gs1`;
       - (n4d7b3d4) the rule `T_s1ind` in the gluing family, from the
