@@ -769,14 +769,3 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- C4's checker reads the head of an inferred closure six times: `CheckerElim.v`'s `infer_app_nil`,
-  `infer_fst_nil` and `infer_snd_nil`, and `CheckerElimPointed.v`'s three `_pointed` cases, each destruct the
-  head's inference, refute the case where it infers nothing, call `read_pi` or `read_pi_pointed`, `read_sigma` or
-  `read_sigma_pointed` on `ex_ty_of_inferred`, refute the case where the head is not the former, and apply
-  `inferred_parts` or `inferred_parts_pointed`; both refutations end in the same fact, that the term has no type
-  with the former at its head, and both applications repeat the step that relates the domain to a type
-  (`Ex1`). Fixing it states the reading once under no hypotheses and once under
-  pointed ones, as deciders over a former (`read_inferred` and `read_inferred_pointed`) that return the
-  closure's parts with `inferred_parts`'s conclusion, or that at every context related to the closures the term
-  has no type `K X Y`; `ex_ty_of_inferred`, `inferred_parts` and `inferred_parts_pointed` fold into them. Builds on
-  it: the eliminations of the open parts (e3d3c) and (e3d3d), path application and `unglue` among them.

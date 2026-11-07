@@ -1492,7 +1492,7 @@ From Loquat.CartesianUniverses Require CheckerElim.
 
 Print Assumptions Loquat.CartesianUniverses.CheckerElim.app_parts.
 Print Assumptions Loquat.CartesianUniverses.CheckerElim.ex_ty_of_inferred.
-Print Assumptions Loquat.CartesianUniverses.CheckerElim.inferred_parts.
+Print Assumptions Loquat.CartesianUniverses.CheckerElim.read_inferred.
 Print Assumptions Loquat.CartesianUniverses.CheckerElim.infer_app_nil.
 Print Assumptions Loquat.CartesianUniverses.CheckerElim.infer_app_absurd.
 Print Assumptions Loquat.CartesianUniverses.CheckerElim.infer_app.
@@ -1505,7 +1505,7 @@ Print Assumptions Loquat.CartesianUniverses.CheckerElim.infer_snd.
 From Loquat.CartesianUniverses Require CheckerElimPointed.
 
 Print Assumptions Loquat.CartesianUniverses.CheckerElimPointed.app_parts_pointed.
-Print Assumptions Loquat.CartesianUniverses.CheckerElimPointed.inferred_parts_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerElimPointed.read_inferred_pointed.
 Print Assumptions Loquat.CartesianUniverses.CheckerElimPointed.infer_app_pointed.
 Print Assumptions Loquat.CartesianUniverses.CheckerElimPointed.infer_fst_pointed.
 Print Assumptions Loquat.CartesianUniverses.CheckerElimPointed.infer_snd_pointed.
