@@ -769,3 +769,18 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
+- C1a states one fact about the choices of a list of disjunctions twice: `Unifiers.v`'s `choices_hit` and
+  `Decision.v`'s `choices_pick` both say that a choice from `choices Ds` meets every `D` of `Ds`, with the
+  conjuncts of the conclusion swapped. Each has one reader in its own file (`unifier_holds`, `models_decide`), and
+  `Unifiers.v` imports `Decision.v`. Fixing it keeps the fact once, so a later lemma over faces finds one name.
+  Every cubical row imports C1a, so the duplicate stays visible to all of them while it waits. Fix: delete
+  `choices_hit` and prove `unifier_holds` by `choices_pick`.
+- C4's `CheckerShift.v` reproves a C1a fact and states one of C1a's in C4: `sat_face`, that a stage making `φ` hold
+  factors through the unifier of a solved face of `φ`, mentions only C1a's notions (`Instances.sat`, `choices`,
+  `nf`, `solve`), and its first assertion reproves the forward half of `Unifiers.v`'s `instances_sat_iff`, which
+  nothing else reads. The file's header still describes only the shift, though its section on stronger hypotheses
+  (`ctx_of_le`, `ty_of_le`) serves `CheckerTmConv.v`'s `tm_eq_closed` and `CheckerSplit.v`. Fixing it puts the fact
+  where every cubical row's checker can use it and gives `instances_sat_iff` its reader. What builds on it:
+  `crel_ctx_cof_sat` and `crel_ty_cof_sat`, and through them the cases of parts (e3d3c4) and (e3d3c5) of
+  `docs/plans/c4-dec.md`. Fix: move `sat_face` to `Unifiers.v`, after `unifier_holds`, its first assertion replaced by
+  `instances_sat_iff`, and name the stronger hypotheses in `CheckerShift.v`'s header.
