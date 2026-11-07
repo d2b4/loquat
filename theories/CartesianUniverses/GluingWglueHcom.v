@@ -191,14 +191,8 @@ Theorem gl_wglue_hcom : gkan l (ty_dshift Bc) rho delta -> gkan_tie (ty_dshift B
   gtie Delta B (hcom B d1 d0 (cor a1 c1) ti b) (ceval (hcom Bc d1 d0 (cor ac cc) tc Bb) rho delta).
 Proof.
   intros KG KT.
-  pose proof gwglue_prem as Pr.
-  pose proof (KG _ _ _ _ _ _ _ _ _ Pr) as G1.
-  pose proof (KT _ _ _ _ _ _ _ _ _ _ Pr) as Y1.
-  cbn [dsubst] in G1, Y1; rewrite ty_dsubst1_shift in G1, Y1.
-  split; [| exact Y1].
-  pose proof (proj1 (wglue_hcom l ac ac cc cc Tc Bc Bc Fc Fc H H Bb Bb G0 G0 rho rho delta G G W (fun _ => iff_refl _) Pb K)) as Pm.
-  pose proof (cteq_const_line _ _ _ _ _ _ d0 G G (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (GS dvar) (GS dvar) G G (ceenv_shift_dvar _ G) (dcomp_id_l _) (ceenv_shift_dvar _ G) (dcomp_id_l _) (HB dvar))) as C1.
-  exact (gl_one_model _ _ _ _ _ _ _ _ _ _ _ _ G G (cteq_sym _ _ _ _ _ _ _ G G C1) Pm G1).
+  exact (gl_const_end _ _ _ _ _ _ _ _ _ _ _ _ _ G HB KG KT gwglue_prem
+    (proj1 (wglue_hcom l ac ac cc cc Tc Bc Bc Fc Fc H H Bb Bb G0 G0 rho rho delta G G W (fun _ => iff_refl _) Pb K))).
 Qed.
 
 End Hcom.

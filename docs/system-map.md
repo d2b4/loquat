@@ -768,13 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `gl_contr_extend` in `GluingContrExtend.v` and `gl_wglue_hcom` in `GluingWglueHcom.v` end alike: apply the
-  Kan predicate and its tie to the premises, drop the constant line by `ty_dsubst1_shift`, and move the
-  value by `cteq_const_line` and `gl_one_model`, eight lines each. A scratch lemma `gl_const_end` compiles
-  and proves the shape of `gl_wglue_hcom`'s conclusion in one line; neither theorem was recompiled against it.
-  Fixing it gains one statement of a composition at a constant line. Builds on it: `GluingIcomFiberAt.v` reads
-  `gl_contr_extend`'s statement, which stays. Fix, one batch:
-  state it in `GluingContrExtend.v`, read both from it, and rebuild.
 - `GluingWglueHcom.v`'s hypothesis `Hb` follows from `Gb` by `gl_typed`, which a copy without it shows,
   compiling. Fixing it gains one premise fewer at (n4e5d2) and (n4e5e), which have not been written. Fix, one
   batch: drop it.

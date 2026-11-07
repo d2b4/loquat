@@ -1,7 +1,7 @@
 (** [contr_extend] in C4's gluing family (Gluing.v): a glued contraction, tied to its closure, and an
     element glued and tied where [b] holds give the premises of the composition at the constant
     line ([gcontr_extend_prem]), and so the glued extension where the Kan predicate of gluing holds
-    there ([gl_contr_extend]). Part (n4e5c2) of C4's Norm (docs/plans/c4-norm.md).
+    there ([gl_contr_extend]), by a composition at any constant line ([gl_const_end]). Part (n4e5c2) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingContrAt.v (CartesianCircle), [glued_contr_extend_eval].
     Departure: the premises are a record whose model part is NbeKanContr.v's [ckan_prem_contr],
@@ -48,6 +48,28 @@ Proof.
 Qed.
 
 (** * The premises *)
+
+(** * A composition at a constant line *)
+
+(** The Kan predicate of gluing and its tie at a constant line give a composition glued and tied
+    at the line's own type. *)
+Lemma gl_const_end l Ac rho delta Delta A r r' a t b T B : cereg rho ->
+  (forall s, cteq l Ac (cenv_shift s rho) (dcomp s delta) Ac (cenv_shift s rho) (dcomp s delta)) ->
+  gkan l (ty_dshift Ac) rho delta -> gkan_tie (ty_dshift Ac) rho delta ->
+  gcom_prem l (ty_dshift Ac) rho delta Delta (ty_dshift A) r r' a t b T B ->
+  cper Ac rho delta (ceval (hcom Ac r r' a T B) rho delta) (ceval (hcom Ac r r' a T B) rho delta) ->
+  gl_one l Ac rho delta Delta A (hcom A (dsubst delta r) (dsubst delta r') (csubst delta a) t b) (ceval (hcom Ac r r' a T B) rho delta) /\
+  gtie Delta A (hcom A (dsubst delta r) (dsubst delta r') (csubst delta a) t b) (ceval (hcom Ac r r' a T B) rho delta).
+Proof.
+  intros G HA KG KT Pr Pm.
+  pose proof (KG _ _ _ _ _ _ _ _ _ Pr) as G1.
+  pose proof (KT _ _ _ _ _ _ _ _ _ _ Pr) as Y1.
+  rewrite ty_dsubst1_shift in G1, Y1.
+  split; [| exact Y1].
+  pose proof (cereg_shift dvar _ G) as G2.
+  pose proof (cteq_const_line _ _ _ _ _ _ (dsubst delta r') G G (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G2 G2 G G (ceenv_shift_dvar _ G) (dcomp_id_l _) (ceenv_shift_dvar _ G) (dcomp_id_l _) (HA dvar))) as C1.
+  exact (gl_one_model _ _ _ _ _ _ _ _ _ _ _ _ G G (cteq_sym _ _ _ _ _ _ _ G G C1) Pm G1).
+Qed.
 
 Section Extend.
 Variables (l : nat) (A Ac : ty) (c C x X : tm) (b : cof) (rho : cenv) (delta : stage) (Delta : list ty).
@@ -143,14 +165,8 @@ Theorem gl_contr_extend : gkan l (ty_dshift Ac) rho delta -> gkan_tie (ty_dshift
   gtie Delta A (contr_extend A c (csubst delta b) x) (ceval (contr_extend Ac C b X) rho delta).
 Proof.
   intros KG KT.
-  pose proof gcontr_extend_prem as H.
-  pose proof (KG _ _ _ _ _ _ _ _ _ H) as G1.
-  pose proof (KT _ _ _ _ _ _ _ _ _ _ H) as Y1.
-  cbn [dsubst] in G1, Y1; rewrite ty_dsubst1_shift in G1, Y1.
-  split; [| exact Y1].
-  pose proof (proj1 (cper_contr_extend _ _ _ _ _ _ _ _ _ _ _ _ G G K HA Pc (fun _ => iff_refl _) Px)) as Pm.
-  pose proof (cteq_const_line _ _ _ _ _ _ d1 G G (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (GS dvar) (GS dvar) G G (ceenv_shift_dvar _ G) (dcomp_id_l _) (ceenv_shift_dvar _ G) (dcomp_id_l _) (HA dvar))) as C1.
-  exact (gl_one_model _ _ _ _ _ _ _ _ _ _ _ _ G G (cteq_sym _ _ _ _ _ _ _ G G C1) Pm G1).
+  exact (gl_const_end _ _ _ _ _ _ _ _ _ _ _ _ _ G HA KG KT gcontr_extend_prem
+    (proj1 (cper_contr_extend _ _ _ _ _ _ _ _ _ _ _ _ G G K HA Pc (fun _ => iff_refl _) Px))).
 Qed.
 
 End Extend.
