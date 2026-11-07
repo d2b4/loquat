@@ -17,7 +17,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Export GluingIcomTubeAt GluingEquivPoint.
-From Loquat.CartesianUniverses Require Import GluingGlueStage GluingPathParts NbeKanGlueEl NbeSemComplete.
+From Loquat.CartesianUniverses Require Import GluingGlueStage GluingPathParts GluingTieUnglue NbeKanGlueEl NbeSemComplete.
 Import ListNotations.
 
 (** * A closure at a point, read at its instance *)

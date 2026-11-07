@@ -8,7 +8,7 @@
     [rglued_icom_tube_at]. Departure: C3 reads the value's branch at every fuel; here the value
     is moved along the model, from the tube at the target by [ccof_split_l] and from the base by
     [ict_base], since where only [r = r'] holds the value may read the tube at a later stage, so
-    that no [ccof] holds; the tie moves by [gtie_along].
+    that no [ccof] holds; the tie moves by GluingTieUnglue.v's [gtie_along].
 
     System: CartesianUniverses. Layer: algorithms.
 
@@ -17,20 +17,8 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Export GluingKanGlueUnglue.
-From Loquat.CartesianUniverses Require Import GluingTieUnglue NbeKanIcomTube NbeSemComplete NbeSplit Presupposition GluingKanPathEnd GluingPathConst.
+From Loquat.CartesianUniverses Require Import GluingTieUnglue NbeKanIcomTube NbeSplit Presupposition GluingKanPathEnd GluingPathConst.
 Import ListNotations.
-
-(** * A tie along the model *)
-
-(** Along one relation in the model: the instance's relation to its closure gives the closure at
-    each renaming the tie reads, so no family over every renaming is asked, as [gtie_move] asks. *)
-Theorem gtie_along Gamma T A rho delta u c c' : cereg rho ->
-  gty_rel Gamma T A rho delta -> cper A rho delta c c' -> gtie Gamma T u c -> gtie Gamma T u c'.
-Proof.
-  intros Gr Ht P H tau xi Delta Hxi HD.
-  pose proof (cereg_cenv_ctx Delta (fun n => n)) as GE.
-  exact (cper_trans _ _ _ _ _ _ GE (H tau xi Delta Hxi HD) (cper_rel_later _ _ _ _ _ _ _ tau xi Delta Gr Ht P Hxi HD)).
-Qed.
 
 (** * The tube at the target *)
 

@@ -15,7 +15,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Export GluingWglueHcom.
-From Loquat.CartesianUniverses Require Import GluingGlueStage GluingTieUnglue NbeGlueEval NbeKanExt Presupposition GluingKanPathEnd GluingIcomTubeAt.
+From Loquat.CartesianUniverses Require Import GluingGlueStage GluingKanGlueLine GluingTieUnglue NbeGlueEval NbeKanExt Presupposition GluingKanPathEnd.
 Import ListNotations.
 
 (** * A fiber's first component *)

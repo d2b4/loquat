@@ -450,7 +450,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingTieLaws.v` | written | here, the laws of `GluingTie.v`; its variable after `NfOfNbe.v`'s `cenv_per_ren` |
 | `CartesianUniverses/GluingTieGlue.v` | written | here, a Glue type's `unglue` under the relation of `GluingTie.v`, over `NbeUnglueCross.v`'s `cper_cung_glue_l` |
 | `CartesianUniverses/GluingEnvStage.v` | written | here, by the decisions of 2026-11-05 in `decisions.md`, split out of `GluingTieGlue.v`: a stage's context's environment and the context's environment shifted to that stage are related |
-| `CartesianUniverses/GluingTieUnglue.v` | written | here, by the decisions of 2026-11-05 in `decisions.md`: a term's tie at a Glue type from its parts and its `unglue`, the converse of `gtie_unglue` |
+| `CartesianUniverses/GluingTieUnglue.v` | written | here, by the decisions of 2026-11-05 in `decisions.md`: a term's tie at a Glue type from its parts and its `unglue`, the converse of `gtie_unglue`, and a tie along the model |
 | `CartesianUniverses/GluingEquivNf.v` | written | here, what a Glue type's parts hold of its equivalence's normal form, and its moves |
 | `CartesianUniverses/GluingTieMove.v` | written | here, what moving the relation of `GluingTie.v` along `glu_agree` asks |
 | `CartesianUniverses/GluingPiParts.v` | written | here, following C3's `GluingPiSigma.v`: the readings of the parts of Π and Σ types at a glued substitution, at their total relations |
