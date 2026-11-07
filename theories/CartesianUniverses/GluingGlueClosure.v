@@ -4,8 +4,8 @@
     and by the clause its parts make off it. Part (n4e6d1) of C4's Norm (docs/plans/c4-norm.md), for a
     composition in a universe, whose equivalence is known at one closure and not at a rule's instance.
 
-    Source: Written here, following C4's GluingGlueForm.v's [gsem_W_glue], at one closure instead of a
-    rule's instance.
+    Source: Written here, following C3's GluingGlue.v (CartesianCircle), at one closure instead of a
+    rule's instance. GluingGlueForm.v's [gsem_W_glue] reads it.
 
     System: CartesianUniverses. Layer: algorithms.
 

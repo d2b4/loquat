@@ -1,7 +1,7 @@
-(** The semantic formation rule of C4's Glue types (GluingSemantic.v). Under a
-    glued substitution off the cofibration, the type's clause holds the parts of
-    GluingGlueAt.v. On the cofibration the type is its [T]. Part (n4d6c) of C4's
-    Norm (docs/plans/c4-norm.md).
+(** The semantic formation rule of C4's Glue types (GluingSemantic.v). A glued
+    substitution gives the type's parts at its closure (GluingGlueGenv.v), and these
+    glue the instance there (GluingGlueClosure.v). Part (n4d6c) of C4's Norm
+    (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingGlue.v (CartesianCircle).
     Departures: levels stand where C3 has shapes, and the parts are relations
@@ -15,7 +15,7 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export GluingGlueGenv.
-From Loquat.CartesianUniverses Require Import GluingReflect GluingTeq.
+From Loquat.CartesianUniverses Require Import GluingGlueClosure.
 Import ListNotations.
 
 (** * Formation *)
@@ -29,24 +29,10 @@ Proof.
   destruct (Hl l (Nat.le_refl l)) as (Ib & It' & Ie').
   apply (gsem_ty_intro _ _ _ l); intros Delta tau rho delta Hg.
   pose proof Hg as (_ & _ & _ & Gr & _).
-  pose proof (genv_wf_ty _ _ _ _ _ _ Hg _ HT) as HX; cbn [ty_dsubst ty_subst] in HX |- *.
-  destruct (decide [] (csubst delta a)) eqn:Hd.
-  - (* On the cofibration, the type is its [T]. *)
-    pose proof (It' _ _ _ _ (genv_cof _ _ _ _ _ _ _ Hg Hd)) as H.
-    destruct (gty_at _ _ _ _ _ _ Gr H) as (P & E & D & Hp).
-    exists P, E; split; [exact (glu_glue_on _ _ _ _ _ _ _ _ _ _ Hd D) |].
-    refine (proj1 (glu_conv l (gels l) (fun k _ => gels_conv l k) _ _ _ _ _ D Gr) _ _ _ Hp _).
-    exact (TE_sym _ _ _ _ (TE_glue_face _ _ _ _ _ _ HX (decide_sound _ _ Hd))).
-  - (* Off it, its parts' total relations. *)
-    destruct (gglue_given_clause _ _ _ _ _ _ _ _ _ _ _ Gr (gglue_given_genv _ _ _ _ _ _ _ Tf It' Ie' IF _ _ _ _ Hg) (Ib _ _ _ _ Hg)) as (DB & DT & _ & Hp & Dg).
-    eexists; eexists; split.
-    + exact (Dg Hd).
-    + split; [| do 4 eexists; split; [exact (TE_refl _ _ _ HX) | exact Hp]].
-      destruct (genv_cteq _ _ _ _ _ _ _ _ (TE_refl _ _ _ HT) Hg) as (k & C).
-      destruct (cteq_crbty _ _ _ _ _ _ _ Gr Gr C) as (N & Rn & _).
-      destruct (gglue_parts_read _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Hd DB DT HX Rn Hp) as (S' & s & X & E & Ng).
-      subst N; eexists; split; [exact Rn | split; [exact (nt_glue _ _ _ _ _ _ _ _ _ Ng) |]].
-      exact (genv_nbety _ _ _ _ _ _ _ _ HT Hg Rn).
+  pose proof (genv_wf_ty _ _ _ _ _ _ Hg _ HT) as HX.
+  pose proof (genv_ty_rel _ _ _ _ _ _ _ HT Hg) as HR.
+  cbn [ty_dsubst ty_subst] in HX, HR |- *.
+  exact (gty_one_glue_given _ _ _ _ _ _ _ _ _ _ _ Gr (gglue_given_genv _ _ _ _ _ _ _ Tf It' Ie' IF _ _ _ _ Hg) (Ib _ _ _ _ Hg) HX HR).
 Qed.
 
 (** * Examples *)

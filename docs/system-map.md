@@ -768,12 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `GluingGlueClosure.v`'s `gty_one_given_on` and `gty_one_given_off` (C4) restate the two branches of
-  `GluingGlueForm.v`'s `gsem_W_glue`, at one closure. `gsem_W_glue` can read them: a draft outside the repository,
-  importing `GluingGlueClosure` and ending in `gty_one_glue_given` at `gglue_given_genv` and `genv_ty_rel`, compiles,
-  and spares its two branches. No import cycle: `GluingKan`, which `GluingGlueClosure.v` imports for
-  `gty_one`, reaches neither file. Fixing it gains one proof of the clause's reading. Fix: that draft; `gsem_W_glue`'s
-  statement does not change.
 - `GluingEnv.v`'s `genv_nil` (C4), an `Example` that thirteen lines across the gluing files read, is `GluingIsEquivPoint.v`'s
   `genv_nil_at` at the empty context and the identity stage, restating its proof. `genv_nil_at` is a law of `genv`
   and sits in a file about a line's points. Fixing it gains one proof
