@@ -54,10 +54,12 @@ Proof.
   apply (proj2 (glu_univ_inv _ _ _ _ _ _ _ D)); exact He.
 Qed.
 
-Theorem gsem_W_El phi Gamma a j : has_ty phi Gamma a (TU j) -> gsem_tm phi Gamma a (TU j) ->
-  gsem_ty phi Gamma (TEl a).
+(** The decoding of a code is a type at the code's universe's level. *)
+Lemma gsem_el_at phi Gamma a j : has_ty phi Gamma a (TU j) -> gsem_tm phi Gamma a (TU j) ->
+  forall Delta tau rho delta, genv phi Gamma Delta tau rho delta ->
+    gty j (TEl a) rho delta Delta (ty_subst tau (ty_dsubst delta (TEl a))).
 Proof.
-  intros Ha H; apply (gsem_ty_intro _ _ _ j); intros Delta tau rho delta Hg.
+  intros Ha H; apply gty_of_at; intros Delta tau rho delta Hg.
   pose proof Hg as (_ & _ & _ & Gr & _).
   destruct (H _ _ _ _ Hg) as (l & T & Hl).
   pose proof (cread_cper_univ _ _ _ _ _ (genv_tm_cper _ _ _ _ _ _ _ _ Ha Hg)) as Hc.
@@ -72,6 +74,10 @@ Proof.
     exists (TEl (unlift e)); split; [exact Rd | split; [exact (Hn _ He) |]].
     exact (genv_nbety _ _ _ _ _ _ _ _ W Hg Rd).
 Qed.
+
+Theorem gsem_W_El phi Gamma a j : has_ty phi Gamma a (TU j) -> gsem_tm phi Gamma a (TU j) ->
+  gsem_ty phi Gamma (TEl a).
+Proof. intros Ha H; exists j; exact (gsem_el_at _ _ _ _ Ha H). Qed.
 
 (** * The codes *)
 

@@ -207,7 +207,31 @@ End Prem.
 (** * The rule *)
 
 (** The composition of the rule [T_com] is glued where the Kan predicate holds at each instance of
-    its line. *)
+    its line, at a level of the line. *)
+Theorem gsem_com_at l phi Gamma A r r' a t b :
+  has_ty phi Gamma (com A r r' a t b) (ty_dsubst1 r' A) ->
+  (forall Delta tau rho delta, genv (cshift_ctx phi) (dshift_ctx Gamma) Delta tau rho delta ->
+     gty l A rho delta Delta (ty_subst tau (ty_dsubst delta A))) ->
+  csem_ty_lvl (cshift_ctx phi) (dshift_ctx Gamma) l A A ->
+  gsem_tm (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t A ->
+  gsem_tm phi Gamma b (ty_dsubst1 r A) ->
+  (forall Delta tau rho delta, genv phi Gamma Delta tau rho delta -> gkan l A rho delta) ->
+  gsem_tm phi Gamma (com A r r' a t b) (ty_dsubst1 r' A).
+Proof.
+  intros Hc IA CA It Ib K.
+  apply (gsem_tm_intro _ _ _ _ l); intros Delta tau rho delta Hg.
+  pose proof Hg as (_ & _ & _ & G & _).
+  pose proof (K _ _ _ _ Hg _ _ _ _ _ _ _ _ _ (gsem_com_prem _ _ _ _ _ _ _ _ _ _ _ _ _ Hc IA CA It Ib Hg)) as Gc.
+  pose proof (genv_line (dsubst delta r') _ _ _ _ _ _ Hg) as Hz; pose proof Hz as (Hs & _ & _ & _ & Hp & _).
+  pose proof (CA _ _ _ _ _ Hs G G Hp) as C; rewrite ty_subst_id in C.
+  pose proof (proj1 (cper_ty1 _ _ _ _ _ _ G) (genv_tm_cper _ _ _ _ _ _ _ _ Hc Hg)) as P.
+  cbn [tm_dsubst tm_subst]; rewrite ty_dsubst_dsubst1, ty_subst_dsubst1.
+  destruct (gl_one_model _ _ _ _ _ _ _ _ _ _ _ _ G G (cteq_point_ty1 _ _ _ _ _ G C) (proj2 (cper_ty1 _ _ _ _ _ _ G) P) Gc)
+    as (P1 & E1 & D1 & He).
+  exists P1, E1; exact (conj D1 He).
+Qed.
+
+(** At any level of the line, when the predicate holds at every level. *)
 Theorem gsem_com_of_kan phi Gamma A r r' a t b :
   has_ty phi Gamma (com A r r' a t b) (ty_dsubst1 r' A) ->
   gsem_ty (cshift_ctx phi) (dshift_ctx Gamma) A ->
@@ -219,21 +243,9 @@ Proof.
   intros Hc (l0 & IA) It Ib K.
   pose proof (proj1 (com_inv _ _ _ _ _ _ _ _ _ Hc)) as WA.
   destruct (csem_ty_eq_of _ _ _ _ (TE_refl _ _ _ WA)) as (_ & k & CA).
-  pose proof (csem_ty_lvl_cumu _ _ _ _ _ _ (Nat.le_max_r l0 k) CA) as CA1.
-  assert (IA1 : forall Delta tau rho delta, genv (cshift_ctx phi) (dshift_ctx Gamma) Delta tau rho delta ->
-    gty (max l0 k) A rho delta Delta (ty_subst tau (ty_dsubst delta A))).
-  { intros Delta tau rho delta Hg s; destruct (IA _ _ _ _ Hg s) as (P & E & D & Hp).
-    exists P, E; exact (conj (glu_cumu _ _ _ _ _ _ _ (Nat.le_max_l l0 k) D) Hp). }
-  apply (gsem_tm_intro _ _ _ _ (max l0 k)); intros Delta tau rho delta Hg.
-  pose proof Hg as (_ & _ & _ & G & _).
-  pose proof (K _ _ _ _ _ Hg _ _ _ _ _ _ _ _ _ (gsem_com_prem _ _ _ _ _ _ _ _ _ _ _ _ _ Hc IA1 CA1 It Ib Hg)) as Gc.
-  pose proof (genv_line (dsubst delta r') _ _ _ _ _ _ Hg) as Hz; pose proof Hz as (Hs & _ & _ & _ & Hp & _).
-  pose proof (CA1 _ _ _ _ _ Hs G G Hp) as C; rewrite ty_subst_id in C.
-  pose proof (proj1 (cper_ty1 _ _ _ _ _ _ G) (genv_tm_cper _ _ _ _ _ _ _ _ Hc Hg)) as P.
-  cbn [tm_dsubst tm_subst]; rewrite ty_dsubst_dsubst1, ty_subst_dsubst1.
-  destruct (gl_one_model _ _ _ _ _ _ _ _ _ _ _ _ G G (cteq_point_ty1 _ _ _ _ _ G C) (proj2 (cper_ty1 _ _ _ _ _ _ G) P) Gc)
-    as (P1 & E1 & D1 & He).
-  exists P1, E1; exact (conj D1 He).
+  refine (gsem_com_at (max l0 k) _ _ _ _ _ _ _ _ Hc _ (csem_ty_lvl_cumu _ _ _ _ _ _ (Nat.le_max_r l0 k) CA) It Ib (K _)).
+  intros Delta tau rho delta Hg s; destruct (IA _ _ _ _ Hg s) as (P & E & D & Hp).
+  exists P, E; exact (conj (glu_cumu _ _ _ _ _ _ _ (Nat.le_max_l l0 k) D) Hp).
 Qed.
 
 (** * Examples *)

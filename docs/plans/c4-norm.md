@@ -40,12 +40,11 @@ fragment, which has no Kan composition and no Glue types.
     - (n4e6) universes, at `com_u`, which C3 has no case for. A line `TU j` has no subderivation in `glu`, so the
       case reads a decoding's composition from the predicate at the level below, which the induction of (n4e7) holds
       by an outer induction on the level, untested. Split, each part may split further:
-      - (n4e6b) `id_equiv` at a decoding glued and tied, from the semantic rules at the context `[TU j]`, after
-        `NbeSemIdEquiv.v`, with `GluingComRule.v`'s `gsem_com_of_kan` at `sq_at`'s `hcom`;
       - (n4e6c) `coe_fun` and `coe_is_equiv` glued and tied where the tube's cofibration holds, after
         `NbeKanCoeIsEquiv.v`, the coercion at `is_equiv`'s line by `gkan_pi`, `gkan_sigma` and `gkan_path`'s parts;
       - (n4e6d) `com_u` glued at the universe from its parts, after `GluingCodeGlue.v`'s `gcode_glue_read`, at one
-        closure instead of a rule's instance, and the case `gkan_univ`;
+        closure instead of a rule's instance, with `GluingIdEquiv.v`'s `gsem_id_equiv` at a glued substitution for a
+        context holding `TU j`, whose hypothesis `GK` is the predicate at the level below, and the case `gkan_univ`;
     - (n4e8) `gkan_tie` (`GluingKanStage.v`), by the decision of 2026-11-06 on an argument's
       tie: from the closure's Kan predicate against any right side (`ckan_at_el_any`,
       `ckan_at_con_any` and the case at each former, generalising `NbeKanPiAny.v` beyond

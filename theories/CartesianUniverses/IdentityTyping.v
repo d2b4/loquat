@@ -136,11 +136,65 @@ Proof.
   fold (ty_dsubst1 r (ty_dshift A)); now rewrite ty_dsubst1_shift.
 Qed.
 
-Lemma contraction_typed phi Gamma A :
+(** The contraction's path, with its body and its two ends. *)
+Lemma contraction_path_wf phi Gamma A :
   wf_ty phi Gamma A ->
-  has_ty phi (A :: Gamma) (contraction (ty_ren S A))
-    (TPi (fibX A)
-       (TPath (ty_dshift (ty_ren S (fibX A))) (pair (var 1) (plam (var 1))) (var 0))).
+  wf_ty phi (fibX A :: A :: Gamma)
+    (TPath (ty_dshift (ty_ren S (fibX A))) (pair (var 1) (plam (var 1))) (var 0)).
+Proof.
+  intros HA.
+  pose proof (fibX_wf _ _ _ HA) as HX.
+  assert (HG2 : wf_ctx phi (fibX A :: A :: Gamma))
+    by (apply C_cons; [exact (wf_ty_wf_ctx _ _ _ HX) | exact HX]).
+  assert (HX2 : wf_ty phi (fibX A :: A :: Gamma) (ty_ren S (fibX A)))
+    by now apply wf_ty_weaken.
+  assert (Hv : has_ty phi (fibX A :: A :: Gamma) (var 0) (ty_ren S (fibX A)))
+    by (apply T_var; [exact HG2 | apply in_here]).
+  apply W_path; rewrite ?ty_dsubst1_shift; [exact (wf_ty_dshift _ _ _ HX2) | | exact Hv].
+  exact (has_ty_weaken _ _ _ _ _ (centre_typed _ _ _ HA) HG2).
+Qed.
+
+Local Notation sq_pair A :=
+  (pair (sq_at (ty_dshift (ty_ren S (ty_ren S A))) (dvar 0) d0)
+     (plam (sq_at (ty_dshift (ty_dshift (ty_ren S (ty_ren S A)))) (dvar 1) (dvar 0)))).
+
+Lemma contraction_body_typed phi Gamma A :
+  wf_ty phi Gamma A ->
+  has_ty (cshift_ctx phi) (dshift_ctx (fibX A :: A :: Gamma)) (sq_pair A) (ty_dshift (ty_ren S (fibX A))).
+Proof.
+  intros HA.
+  pose proof (fib_ctx_dshift _ _ _ (fib_ctx_fib _ _ _ HA)) as HF'.
+  pose proof (fibX_wf _ _ _ HA) as HX.
+  assert (HX2 : wf_ty phi (fibX A :: A :: Gamma) (ty_ren S (fibX A))).
+  { apply wf_ty_weaken; [exact HX | apply C_cons; [exact (wf_ty_wf_ctx _ _ _ HX) | exact HX]]. }
+  rewrite fibX_dshift; apply pair_sq_typed; [exact HF' |].
+  rewrite <- fibX_dshift; exact (wf_ty_dshift _ _ _ HX2).
+Qed.
+
+(** At [i = 0], the centre. *)
+Lemma contraction_end0 phi Gamma A :
+  wf_ty phi Gamma A ->
+  tm_eq phi (fibX A :: A :: Gamma) (tm_dsubst1 d0 (sq_pair A)) (pair (var 1) (plam (var 1)))
+    (ty_dsubst1 d0 (ty_dshift (ty_ren S (fibX A)))).
+Proof.
+  intros HA.
+  pose proof (fib_ctx_fib _ _ _ HA) as HF; pose proof (fib_ctx_dshift _ _ _ HF) as HF'.
+  pose proof (fibX_wf _ _ _ HA) as HX.
+  assert (HX2 : wf_ty phi (fibX A :: A :: Gamma) (ty_ren S (fibX A))).
+  { apply wf_ty_weaken; [exact HX | apply C_cons; [exact (wf_ty_wf_ctx _ _ _ HX) | exact HX]]. }
+  pose proof HX2 as HW; rewrite fibX_ren in HW; unfold fiberTy in HW.
+  inversion HW as [| | ? ? ? ? HA2 HP | | | | | ]; subst.
+  rewrite pair_sq_dsubst1, ty_dsubst1_shift, fibX_ren.
+  apply E_pair; [exact HA2 | exact HP | now apply sq_at_i0 |].
+  rewrite fiberTy_subst1; apply E_plam; [exact (plam_sq_typed _ _ _ d0 HF) |].
+  now apply sq_at_i0.
+Qed.
+
+(** At [i = 1], the element [y], by η for pairs and for paths. *)
+Lemma contraction_end1 phi Gamma A :
+  wf_ty phi Gamma A ->
+  tm_eq phi (fibX A :: A :: Gamma) (tm_dsubst1 d1 (sq_pair A)) (var 0)
+    (ty_dsubst1 d1 (ty_dshift (ty_ren S (fibX A)))).
 Proof.
   intros HA.
   pose proof (fib_ctx_fib _ _ _ HA) as HF; pose proof (fib_ctx_dshift _ _ _ HF) as HF'.
@@ -153,32 +207,37 @@ Proof.
     by (apply T_var; [exact HG2 | apply in_here]).
   pose proof HX2 as HW; rewrite fibX_ren in HW; unfold fiberTy in HW.
   inversion HW as [| | ? ? ? ? HA2 HP | | | | | ]; subst.
-  unfold contraction; apply T_lam; [exact HX | | apply T_plam].
-  - apply W_path; rewrite ?ty_dsubst1_shift; [exact (wf_ty_dshift _ _ _ HX2) | | exact Hv].
-    exact (has_ty_weaken _ _ _ _ _ (centre_typed _ _ _ HA) HG2).
+  rewrite pair_sq_dsubst1, ty_dsubst1_shift; rewrite fibX_ren in Hv |- *.
+  eapply E_trans; [| apply E_sym, E_pair_eta, Hv].
+  apply E_pair; [exact HA2 | exact HP | now apply sq_at_fst |].
+  rewrite fiberTy_subst1; pose proof HF as (_ & Hb & _ & Hy).
+  pose proof HF' as (HA2d & _ & _ & _).
+  eapply E_trans;
+    [apply E_plam; [exact (plam_sq_typed _ _ _ d1 HF) | now apply sq_at_i1] |].
+  apply E_sym; eapply E_conv; [exact (E_path_eta _ _ _ _ _ _ Hy) |].
+  apply TE_path; [now apply TE_refl | rewrite ty_dsubst1_shift
+    | rewrite ty_dsubst1_shift; now apply Typing.E_refl].
+  eapply tm_eq_at; [apply (E_app _ _ (ty_ren S (ty_ren S A))
+    (ty_ren S (ty_ren S (ty_ren S A))));
+    [apply Typing.E_refl, id_fun_typed, HA2 | apply E_sym, sq_at_fst, HF]
+    | apply ty_subst1_shift].
+Qed.
+
+Lemma contraction_typed phi Gamma A :
+  wf_ty phi Gamma A ->
+  has_ty phi (A :: Gamma) (contraction (ty_ren S A))
+    (TPi (fibX A)
+       (TPath (ty_dshift (ty_ren S (fibX A))) (pair (var 1) (plam (var 1))) (var 0))).
+Proof.
+  intros HA.
+  pose proof (fibX_wf _ _ _ HA) as HX.
+  assert (HX2 : wf_ty phi (fibX A :: A :: Gamma) (ty_ren S (fibX A))).
+  { apply wf_ty_weaken; [exact HX | apply C_cons; [exact (wf_ty_wf_ctx _ _ _ HX) | exact HX]]. }
+  unfold contraction; apply T_lam; [exact HX | exact (contraction_path_wf _ _ _ HA) | apply T_plam].
   - exact (wf_ty_dshift _ _ _ HX2).
-  - rewrite fibX_dshift; apply pair_sq_typed; [exact HF' |].
-    rewrite <- fibX_dshift; exact (wf_ty_dshift _ _ _ HX2).
-  - (* At [i = 0], the centre. *)
-    rewrite pair_sq_dsubst1, ty_dsubst1_shift, fibX_ren.
-    apply E_pair; [exact HA2 | exact HP | now apply sq_at_i0 |].
-    rewrite fiberTy_subst1; apply E_plam; [exact (plam_sq_typed _ _ _ d0 HF) |].
-    now apply sq_at_i0.
-  - (* At [i = 1], the element [y], by η for pairs and for paths. *)
-    rewrite pair_sq_dsubst1, ty_dsubst1_shift; rewrite fibX_ren in Hv |- *.
-    eapply E_trans; [| apply E_sym, E_pair_eta, Hv].
-    apply E_pair; [exact HA2 | exact HP | now apply sq_at_fst |].
-    rewrite fiberTy_subst1; pose proof HF as (_ & Hb & _ & Hy).
-    pose proof HF' as (HA2d & _ & _ & _).
-    eapply E_trans;
-      [apply E_plam; [exact (plam_sq_typed _ _ _ d1 HF) | now apply sq_at_i1] |].
-    apply E_sym; eapply E_conv; [exact (E_path_eta _ _ _ _ _ _ Hy) |].
-    apply TE_path; [now apply TE_refl | rewrite ty_dsubst1_shift
-      | rewrite ty_dsubst1_shift; now apply Typing.E_refl].
-    eapply tm_eq_at; [apply (E_app _ _ (ty_ren S (ty_ren S A))
-      (ty_ren S (ty_ren S (ty_ren S A))));
-      [apply Typing.E_refl, id_fun_typed, HA2 | apply E_sym, sq_at_fst, HF]
-      | apply ty_subst1_shift].
+  - exact (contraction_body_typed _ _ _ HA).
+  - exact (contraction_end0 _ _ _ HA).
+  - exact (contraction_end1 _ _ _ HA).
 Qed.
 
 (** * The identity equivalence *)
@@ -197,18 +256,33 @@ Proof.
   - rewrite ty_dsubst1_shift; apply T_var; [exact HG2 | apply in_here].
 Qed.
 
-Lemma id_is_equiv_typed phi Gamma A :
-  wf_ty phi Gamma A -> has_ty phi Gamma (id_is_equiv A) (is_equiv A A id_fun).
+(** The contraction's type is the family of [contractible] at the centre. *)
+Lemma contraction_type_eq A :
+  TPi (fibX A) (TPath (ty_dshift (ty_ren S (fibX A))) (pair (var 1) (plam (var 1))) (var 0))
+  = ty_subst1 centre (TPi (ty_ren S (fibX A))
+      (TPath (ty_dshift (ty_ren S (ty_ren S (fibX A)))) (var 1) (var 0))).
+Proof.
+  unfold ty_subst1; cbn [ty_subst tm_subst]; rewrite ty_subst_dshift, ty_subst_up_shift.
+  fold (ty_subst1 centre (ty_ren S (fibX A))); now rewrite ty_subst1_shift.
+Qed.
+
+Lemma id_is_equiv_body_typed phi Gamma A :
+  wf_ty phi Gamma A ->
+  has_ty phi (A :: Gamma) (pair centre (contraction (ty_ren S A))) (contractible (fibX A)).
 Proof.
   intros HA; pose proof (fibX_wf _ _ _ HA) as HX.
   pose proof (contractible_wf _ _ _ HX) as HC; unfold contractible in HC.
   inversion HC as [| | ? ? ? ? _ HP | | | | | ]; subst.
-  unfold id_is_equiv, is_equiv; apply T_lam; [exact HA | exact (contractible_wf _ _ _ HX) |].
-  change (hfiber (ty_ren S A) (ty_ren S A) (tm_ren S id_fun) (var 0)) with (fibX A).
   unfold contractible; apply T_pair; [exact HX | exact HP | now apply centre_typed |].
-  eapply has_ty_at; [now apply contraction_typed |].
-  unfold ty_subst1; cbn [ty_subst tm_subst]; rewrite ty_subst_dshift, ty_subst_up_shift.
-  fold (ty_subst1 centre (ty_ren S (fibX A))); now rewrite ty_subst1_shift.
+  rewrite <- contraction_type_eq; now apply contraction_typed.
+Qed.
+
+Lemma id_is_equiv_typed phi Gamma A :
+  wf_ty phi Gamma A -> has_ty phi Gamma (id_is_equiv A) (is_equiv A A id_fun).
+Proof.
+  intros HA; pose proof (fibX_wf _ _ _ HA) as HX.
+  unfold id_is_equiv, is_equiv; apply T_lam; [exact HA | exact (contractible_wf _ _ _ HX) |].
+  exact (id_is_equiv_body_typed _ _ _ HA).
 Qed.
 
 Lemma equiv_wf phi Gamma T B :
@@ -235,14 +309,22 @@ Proof.
     repeat (apply wf_ty_weaken; [| assumption]); assumption.
 Qed.
 
+(** The type of the proof that the identity is an equivalence is the family of [equiv] at the
+    identity. *)
+Lemma is_equiv_id_eq A :
+  is_equiv A A id_fun = ty_subst1 id_fun (is_equiv (ty_ren S A) (ty_ren S A) (var 0)).
+Proof.
+  unfold ty_subst1, is_equiv; cbn [ty_subst].
+  rewrite ty_subst_contractible, ty_subst_hfiber, !ty_subst_up_shift.
+  fold (ty_subst1 id_fun (ty_ren S A)); now rewrite ty_subst1_shift.
+Qed.
+
 Lemma id_equiv_typed phi Gamma A :
   wf_ty phi Gamma A -> has_ty phi Gamma (id_equiv A) (equiv A A).
 Proof.
   intros HA; pose proof (equiv_wf _ _ _ _ HA HA) as HE; unfold equiv in HE |- *.
   inversion HE as [| | ? ? ? ? HP HF | | | | | ]; subst.
   unfold id_equiv; apply T_pair; [exact HP | exact HF | now apply id_fun_typed |].
-  eapply has_ty_at; [now apply id_is_equiv_typed |].
-  unfold ty_subst1, is_equiv; cbn [ty_subst].
-  rewrite ty_subst_contractible, ty_subst_hfiber, !ty_subst_up_shift.
-  fold (ty_subst1 id_fun (ty_ren S A)); now rewrite ty_subst1_shift.
+  eapply has_ty_at; [now apply id_is_equiv_typed | exact (is_equiv_id_eq A)].
 Qed.
+

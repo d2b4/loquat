@@ -37,12 +37,13 @@ Definition gsem_tm (phi : list cof) (Gamma : list ty) (t : tm) (A : ty) : Prop :
 
 (** Each judgment need only be shown at the identity stage, a term's at its
     instance type, since glued substitutions are closed under later stages. *)
-Lemma gsem_ty_intro phi Gamma A l :
+Lemma gty_of_at phi Gamma A l :
   (forall Delta tau rho delta, genv phi Gamma Delta tau rho delta ->
      exists P E, glu l A rho delta P E /\ P Delta (ty_subst tau (ty_dsubst delta A))) ->
-  gsem_ty phi Gamma A.
+  forall Delta tau rho delta, genv phi Gamma Delta tau rho delta ->
+    gty l A rho delta Delta (ty_subst tau (ty_dsubst delta A)).
 Proof.
-  intros H; exists l; intros Delta tau rho delta Hg sigma.
+  intros H Delta tau rho delta Hg sigma.
   pose proof (genv_stage sigma _ _ _ _ _ _ Hg) as Hg'.
   pose proof (proj1 (proj2 (proj2 (proj2 Hg)))) as Gr.
   destruct (H _ _ _ _ Hg') as (P & E & D & Hp).
@@ -50,6 +51,12 @@ Proof.
   exists P, E; split; [exact (glu_ext _ _ _ _ _ _ _ _ (cereg_ren _ _ Gs) Gs (ceenv_ren_id _) (seq_refl _) D) |].
   rewrite <- ty_later, ty_ren_id in Hp; exact Hp.
 Qed.
+
+Lemma gsem_ty_intro phi Gamma A l :
+  (forall Delta tau rho delta, genv phi Gamma Delta tau rho delta ->
+     exists P E, glu l A rho delta P E /\ P Delta (ty_subst tau (ty_dsubst delta A))) ->
+  gsem_ty phi Gamma A.
+Proof. intros H; exists l; exact (gty_of_at _ _ _ _ H). Qed.
 
 Lemma gsem_tm_intro phi Gamma t A l :
   (forall Delta tau rho delta, genv phi Gamma Delta tau rho delta ->

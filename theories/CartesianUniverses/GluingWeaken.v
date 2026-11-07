@@ -140,6 +140,20 @@ Proof.
   exact (gty_model _ _ _ _ _ _ _ _ _ _ Gr Gr (cteq_dshift_at _ _ _ _ Gr (Hk _ _ _ _ Hg)) (IX _ _ _ _ Ht)).
 Qed.
 
+Theorem gsem_tm_dshift phi Gamma t X : has_ty phi Gamma t X -> gsem_tm phi Gamma t X ->
+  gsem_tm (cshift_ctx phi) (dshift_ctx Gamma) (tm_dshift t) (ty_dshift X).
+Proof.
+  intros Tt It Delta tau rho delta Hg.
+  pose proof Hg as (_ & _ & _ & Gr & _).
+  pose proof (has_ty_dshift _ _ _ _ Tt) as Tt'.
+  destruct (genv_cteq _ _ _ _ _ _ _ _ (TE_refl _ _ _ (has_ty_wf_ty _ _ _ _ Tt')) Hg) as (k & C).
+  destruct (It _ _ _ _ (genv_dshift _ _ _ _ _ _ (has_ty_wf_ctx _ _ _ _ Tt) Hg)) as (l & T & G).
+  pose proof (genv_tm_cper _ _ _ _ _ _ _ _ Tt' Hg) as P.
+  apply (proj1 (cper_l_dsubst _ _ _ _ _ _ _ _ _ Gr Gr (creg_eval _ _ _ Gr) (seq_refl _))) in P.
+  exists (max l k), T; unfold tm_dshift at 1; rewrite tm_dsubst_comp.
+  exact (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr (cteq_dshift_at _ _ _ _ Gr C) P G).
+Qed.
+
 (** * Examples *)
 
 (** [bool] weakened by a variable and a dimension stays judged. *)

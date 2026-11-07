@@ -151,6 +151,7 @@ also goes into its standards.
 - "Unknown interpretation for notation _ / _", or a `Prop` "has type Prop while it is expected to have type nat", after a scripted edit: `/\` at the end of a line, in an unquoted heredoc or a non-raw Python string, loses its backslash and newline, and the conjunction becomes `/`. Use `<<'EOF'` or `r'''...'''` for Rocq text, and grep for a lone `/` before spaces. (2026-11-06)
 - `mkdir -p /tmp/d2 && ...` fails on a plain file another session left, silently skipping the chain. Use `mktemp -d`. (2026-11-05)
 - "contains library <Name> and not library Loquat.<System>.<Name>": a scratch file compiled with only `-R <repository>/_build/default/theories Loquat` gets a bare name. Compile each with `-Q <scratch dir> Loquat.<System>` beside the `-R`; a copy of a module already in `_build` is then ambiguous, so draft only new modules this way. (2026-10-31)
+- "Compiled library <Name> makes inconsistent assumptions" in a scratch compile, after a lower file's refactor: the scratch flags read `_build`, which still holds the old build. Rebuild the changed file's importers with dune first. (2026-11-06)
 - PDF rendering by the editor's reader fails: `pdftoppm` and `pdftotext` are not installed. Use `pypdfium2` through `uv run --with pypdfium2` until poppler is. (2026-10-21)
 
 ### The MCP server
