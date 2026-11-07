@@ -34,6 +34,7 @@ Print Assumptions Loquat.CartesianInterval.Faces.faces_sound.
 Print Assumptions Loquat.CartesianInterval.Faces.faces_cover.
 Print Assumptions Loquat.CartesianInterval.FacesCanon.faces_equiv.
 Print Assumptions Loquat.CartesianInterval.Unifiers.face_unifier.
+Print Assumptions Loquat.CartesianInterval.Unifiers.sat_face.
 
 (** * CartesianPaths (C1b) *)
 
@@ -1531,7 +1532,6 @@ Print Assumptions Loquat.CartesianUniverses.CheckerTmConv.tm_eq_closed.
 
 From Loquat.CartesianUniverses Require CheckerShift CheckerS1.
 
-Print Assumptions Loquat.CartesianUniverses.CheckerShift.sat_face.
 Print Assumptions Loquat.CartesianUniverses.CheckerShift.crel_ctx_cof_sat.
 Print Assumptions Loquat.CartesianUniverses.CheckerShift.crel_ctx_comp.
 Print Assumptions Loquat.CartesianUniverses.CheckerShift.ctx_of_dshift.

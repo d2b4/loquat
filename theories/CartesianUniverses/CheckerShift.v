@@ -1,19 +1,25 @@
-(** Contexts of closures past a fresh dimension, for C4's checker, which
-    reads types as closures of the completeness model (decisions.md,
-    2026-11-07, part (e3c)) over contexts related to closures face by
-    face (CheckerCtxCof.v). A stage that makes the hypotheses hold
-    factors through the unifier of one of their solved faces, so a
-    context related to closures under [φ] is related at every such stage
-    (CheckerPointed.v's [crel_ctx_later]); in particular, past a fresh
-    dimension, each solved face of the shifted hypotheses gives a stage
-    of [φ], and the shifted context is related to the closures moved
-    along the shift. The cases whose premises stand at a fresh
-    dimension, [s1ind]'s loop branch first, check them there. Part
-    (e3d3c2) of C4's Dec (docs/plans/c4-dec.md).
+(** Contexts of closures under stronger hypotheses and past a fresh
+    dimension, for C4's checker, which reads types as closures of the
+    completeness model (decisions.md, 2026-11-07, part (e3c)) over
+    contexts related to closures face by face (CheckerCtxCof.v). A stage
+    that makes the hypotheses hold factors through the unifier of one of
+    their solved faces (C1a's Unifiers.v), so a context related to
+    closures under [φ] is related at every such stage
+    (CheckerPointed.v's [crel_ctx_later]). Hence the context, and a type
+    related to a closure, stay related under hypotheses that entail
+    [φ], each of whose solved faces gives a stage of [φ]; the cases
+    whose premises stand under stronger hypotheses, [split]'s branches
+    and the comparison of terms where they agree (CheckerTmConv.v),
+    check them there. Past a fresh dimension, likewise, each solved
+    face of the shifted hypotheses gives a stage of [φ], and the shifted
+    context is related to the closures moved along the shift; the cases
+    whose premises stand at a fresh dimension, [s1ind]'s loop branch
+    first, check them there. Part (e3d3c2) of C4's Dec
+    (docs/plans/c4-dec.md).
 
     Source: Written here, for C4's model, after CheckerPointed.v's
     [crel_ctx_cof_pointed], with C1a's unification (Unifiers.v's
-    [face_solve] and [unifier_sat]).
+    [sat_face] and [face_solve]).
 
     System: CartesianUniverses. Layer: algorithms.
 
@@ -26,30 +32,6 @@ From Loquat.CartesianUniverses Require Import DimStability NbeRegular GluingEnvM
 Import ListNotations.
 
 (** * Stages that make the hypotheses hold *)
-
-(** A stage that makes [φ] hold factors through the unifier of a solved
-    face of [φ]. *)
-Lemma sat_face phi sigma : Instances.sat sigma phi ->
-  exists F theta, In F (choices (map nf phi)) /\ solve dvar F = Some theta /\
-    forall k, dsubst sigma (theta k) = sigma k.
-Proof.
-  intros Hs.
-  assert (Hm : forall c, In c phi -> Semantics.sat sigma c).
-  { intros c Hc; pose proof (entails_sound _ _ (Hs c Hc) dvar (fun c' (H : In c' []) => match H with end)) as H.
-    apply sat_csubst in H; exact (proj1 (sat_ext _ _ _ (fun n => dsubst_id _)) H). }
-  assert (HF : exists F, In F (choices (map nf phi)) /\ forall e, In e F -> Semantics.sat sigma (eqc e)).
-  { clear Hs; induction phi as [| c phi IH]; [exists []; split; [left; reflexivity | intros _ []] |].
-    destruct (proj1 (sat_nf sigma c) (Hm c (or_introl eq_refl))) as (e & He & Hse).
-    destruct IH as (F & HF & HFs); [intros c' Hc'; apply Hm; right; exact Hc' |].
-    exists (e :: F); split; [exact (choices_cons _ _ _ _ He HF) | intros e' [<- | He']; auto]. }
-  destruct HF as (F & HF & HFs); pose proof (face_solve phi F HF) as Hf.
-  assert (Hall : forall c, In c (map eqc F ++ phi) -> Semantics.sat sigma c).
-  { intros c Hc; apply in_app_iff in Hc as [Hc | Hc]; [| exact (Hm c Hc)].
-    apply in_map_iff in Hc as (e & <- & He); exact (HFs e He). }
-  destruct (solve dvar F) as [theta |] eqn:E.
-  - exists F, theta; split; [exact HF | split; [exact E | exact (unifier_sat _ _ _ (proj2 Hf) Hall)]].
-  - exfalso; exact (sat_cbot_any sigma (entails_sound _ _ Hf sigma Hall)).
-Qed.
 
 (** A context related to closures under [φ] is related to them at every
     stage that makes [φ] hold. *)

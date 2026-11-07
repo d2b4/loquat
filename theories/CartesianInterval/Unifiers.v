@@ -7,7 +7,8 @@
     a consistent equation has one that makes it hold, and so does a
     face of the normal forms of a list for that list, and the unifier
     of a face of a cofibration (Faces.v) for that face weakened by a
-    direction; and the empty list is below every list. Inserting a
+    direction; a stage that makes a list hold factors through the
+    unifier of one of its faces; and the empty list is below every list. Inserting a
     variable at index 1 and then giving it a value is swapping and then
     pinning it. Instances.v's satisfaction of a list at
     an instance is that of each of its cofibrations in the cube model
@@ -25,7 +26,8 @@
     NormalSystems.v, Restriction.v, NormalTrees.v and GluingComBool.v
     (CartesianPaths), and from C1c's NormalTrees.v and ComFaces.v
     (CartesianPiSigma), so that C1c states
-    them once with C1b. Entailment of a cofibration and of its image is transported
+    them once with C1b, and [sat_face] from C4's CheckerShift.v
+    (CartesianUniverses), as a fact of C1a's cofibrations alone. Entailment of a cofibration and of its image is transported
     through the completeness of entailment for the cube model
     (Decision.v).
 
@@ -181,6 +183,27 @@ Proof.
   destruct (solve_unifies C dvar theta ltac:(intros k; reflexivity) Hsolve)
     as (_ & Hun & _).
   split; [exact (unifier_holds phi C theta HC Hun) | exact Hs].
+Qed.
+
+(** A stage that makes [φ] hold factors through the unifier of a solved
+    face of [φ]. *)
+Lemma sat_face phi sigma : Instances.sat sigma phi ->
+  exists F theta, In F (choices (map nf phi)) /\ solve dvar F = Some theta /\
+    forall k, dsubst sigma (theta k) = sigma k.
+Proof.
+  intros Hs; pose proof (proj1 (instances_sat_iff _ _) Hs) as Hm.
+  assert (HF : exists F, In F (choices (map nf phi)) /\ forall e, In e F -> sat sigma (eqc e)).
+  { clear Hs; induction phi as [| c phi IH]; [exists []; split; [left; reflexivity | intros _ []] |].
+    destruct (proj1 (sat_nf sigma c) (Hm c (or_introl eq_refl))) as (e & He & Hse).
+    destruct IH as (F & HF & HFs); [intros c' Hc'; apply Hm; right; exact Hc' |].
+    exists (e :: F); split; [exact (choices_cons _ _ _ _ He HF) | intros e' [<- | He']; auto]. }
+  destruct HF as (F & HF & HFs); pose proof (face_solve phi F HF) as Hf.
+  assert (Hall : forall c, In c (map eqc F ++ phi) -> sat sigma c).
+  { intros c Hc; apply in_app_iff in Hc as [Hc | Hc]; [| exact (Hm c Hc)].
+    apply in_map_iff in Hc as (e & <- & He); exact (HFs e He). }
+  destruct (solve dvar F) as [theta |] eqn:E.
+  - exists F, theta; split; [exact HF | split; [exact E | exact (unifier_sat _ _ _ (proj2 Hf) Hall)]].
+  - exfalso; exact (sat_cbot_any sigma (entails_sound _ _ Hf sigma Hall)).
 Qed.
 
 (** On a face of the hypotheses, a most general unifier that makes the

@@ -769,12 +769,3 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- C4's `CheckerShift.v` reproves a C1a fact and states one of C1a's in C4: `sat_face`, that a stage making `φ` hold
-  factors through the unifier of a solved face of `φ`, mentions only C1a's notions (`Instances.sat`, `choices`,
-  `nf`, `solve`), and its first assertion reproves the forward half of `Unifiers.v`'s `instances_sat_iff`, which
-  nothing else reads. The file's header still describes only the shift, though its section on stronger hypotheses
-  (`ctx_of_le`, `ty_of_le`) serves `CheckerTmConv.v`'s `tm_eq_closed` and `CheckerSplit.v`. Fixing it puts the fact
-  where every cubical row's checker can use it and gives `instances_sat_iff` its reader. What builds on it:
-  `crel_ctx_cof_sat` and `crel_ty_cof_sat`, and through them the cases of parts (e3d3c4) and (e3d3c5) of
-  `docs/plans/c4-dec.md`. Fix: move `sat_face` to `Unifiers.v`, after `unifier_holds`, its first assertion replaced by
-  `instances_sat_iff`, and name the stronger hypotheses in `CheckerShift.v`'s header.
