@@ -769,14 +769,6 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
-- C4's checker files (`CartesianUniverses/`) take a closure related to a type to its instance at the identity
-  stage twice by the same `crel_ty_eenv` step, with `ceenv_shift_dvar` and `dcomp_id_l`: in `CheckerLam.v`'s
-  `crel_ty_cof_nil` and inside `CheckerCtxCof.v`'s `crel_ctx_cof_nil`, whose type-by-type relation under no
-  hypotheses is `crel_ty_cof_nil` at each closure. `crel_ty_cof_nil` and its converse `crel_ty_of_cof_nil` state a
-  fact of `crel_ty_cof` alone, which the open parts (e3d3b3b) to (e3d3d) of C4's Dec (`docs/plans/c4-dec.md`) use
-  for pairs and eliminations under no hypotheses. Fixing it states the step once, beside `crel_ctx_cof_nil`. Fix:
-  move the two lemmas to `CheckerCtxCof.v`, after `crel_ty_eenv`, and prove `crel_ctx_cof_nil`'s face case by
-  `crel_ty_cof_nil`.
 - C4's checker files prove twice that a context of closures has a regular environment. `CheckerCtx.v`'s
   `cereg_senv`, from `crel_ctx Gamma D`, and `CheckerSyn.v`'s `cereg_senv_reg`, from `Forall clo_reg D`, are the
   same induction, and the first is the second after `crel_ctx Gamma D -> Forall clo_reg D`, which

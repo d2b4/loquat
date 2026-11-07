@@ -8,7 +8,9 @@
     regular environments, and on each face of [φ] that unification
     solves, their instances at its unifier related to the context's
     ([crel_ctx_cof]); a variable's closure is then related to its type
-    face by face ([crel_lookup_cof]). Part (e3d3a) of C4's Dec
+    face by face ([crel_lookup_cof]). Under no hypotheses, a closure is
+    related to a type face by face exactly when it is related to it
+    ([crel_ty_cof_nil]). Part (e3d3a) of C4's Dec
     (docs/plans/c4-dec.md).
 
     Source: Written here, for C4's model, after C3's CheckerCases.v
@@ -159,6 +161,26 @@ Proof.
     clear -Hn E; induction Hn; cbn in E; [inversion E | apply IHHn, le_S_n, E].
 Qed.
 
+(** * Under no hypotheses *)
+
+(** Under no hypotheses, a closure is related to a type face by face
+    exactly when it is related to it. *)
+Lemma crel_ty_cof_nil Gamma T C : crel_ty Gamma T C -> crel_ty_cof [] Gamma T C.
+Proof.
+  destruct C as [[A rho] delta]; intros HC; constructor; [| constructor].
+  unfold crel_face; cbn [solve]; rewrite dctx_id, ty_dsubst_id.
+  exact (crel_ty_eenv _ _ _ _ _ _ _ (cereg_shift _ _ (proj1 HC)) (ceenv_sym _ _ (ceenv_shift_dvar _ (proj1 HC)))
+    (seq_sym _ _ (dcomp_id_l _)) HC).
+Qed.
+
+Lemma crel_ty_of_cof_nil Gamma T C : crel_ty_cof [] Gamma T C -> crel_ty Gamma T C.
+Proof.
+  destruct C as [[A rho] delta]; intros HC; apply Forall_inv in HC.
+  unfold crel_face in HC; cbn [solve] in HC; rewrite dctx_id, ty_dsubst_id in HC.
+  assert (G : cereg rho) by exact (proj1 HC).
+  exact (crel_ty_eenv _ _ _ _ _ _ _ G (ceenv_shift_dvar _ G) (dcomp_id_l _) HC).
+Qed.
+
 (** Under no hypotheses, contexts related to closures are related face
     by face. *)
 Theorem crel_ctx_cof_nil Gamma D : crel_ctx Gamma D -> crel_ctx_cof [] Gamma D.
@@ -169,8 +191,8 @@ Proof.
   - constructor; [| constructor]; unfold crel_ctx_face; cbn [solve]; rewrite dctx_id.
     revert D H; induction Gamma as [| A Gamma IH]; intros [| [[B rho] delta] D] H; try contradiction;
       [exact I |]; destruct H as [H HC]; split; [exact (IH _ H) |].
-    exact (crel_ty_eenv _ _ _ _ _ _ _ (cereg_shift _ _ (proj1 HC)) (ceenv_sym _ _ (ceenv_shift_dvar _ (proj1 HC)))
-      (seq_sym _ _ (dcomp_id_l _)) HC).
+    pose proof (Forall_inv (crel_ty_cof_nil _ _ _ HC)) as HF; unfold crel_face in HF; cbn [solve] in HF.
+    rewrite dctx_id, ty_dsubst_id in HF; exact HF.
 Qed.
 
 (** * Examples *)
