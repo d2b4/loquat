@@ -1335,6 +1335,14 @@ From Loquat.CartesianUniverses Require GluingFundamental.
 
 Print Assumptions Loquat.CartesianUniverses.GluingFundamental.gsem_fundamental.
 
+From Loquat.CartesianUniverses Require Soundness.
+
+Print Assumptions Loquat.CartesianUniverses.Soundness.genv_vars.
+Print Assumptions Loquat.CartesianUniverses.Soundness.nf_of_norm.
+Print Assumptions Loquat.CartesianUniverses.Soundness.nfty_of_normty.
+Print Assumptions Loquat.CartesianUniverses.Soundness.tm_eq_norm.
+Print Assumptions Loquat.CartesianUniverses.Soundness.ty_eq_normty.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction

@@ -32,14 +32,8 @@ fragment, which has no Kan composition and no Glue types.
   cannot carry reflection; and C3's relation to normal forms for its
   equations, since a normal Glue type is not well typed.
   Left, which may split further:
-  - (n4f) soundness and normal trees, from the fundamental lemma
-    (`GluingFundamental.v`):
-    - (n4f2) the identity glued substitution, each variable reflected at
-      its type (`cenv_ctx`, `gtie_var`, `genv_cons`, after C3's
-      `glued_subst_id`), and soundness at no hypotheses: a typed term is
-      related by `nf_of` to its normalization (`gl_reify`), a valid type
-      by `nfty_of` to its, and so terms or types normalizing alike are
-      equal (`NfOfUnique.v`), after C4-SNe's `Soundness.v`.
+  - (n4f) normal trees, the soundness at no hypotheses being
+    `Soundness.v`:
     - (n4f3) normal trees under hypotheses, after C2's `NormalTrees.v`,
       and the cell.
 
