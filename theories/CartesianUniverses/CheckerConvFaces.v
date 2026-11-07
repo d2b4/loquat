@@ -2,7 +2,8 @@
     C4's checker, which reads types as closures of the completeness
     model (decisions.md, 2026-11-07, part (e3c)). A closure moves to a
     later stage by shifting its environment and composing its stage
-    ([clo_at]); it is related to a type under [φ] when, on each face of
+    ([clo_at]); it is related to a type under [φ] when its environment
+    is regular, which moving it needs, and, on each face of
     [φ] that C1a's unification solves, its instance at the face's
     unifier is related ([crel_ty], CheckerCtx.v) to the type's instance
     there. Two closures so related to valid types read alike on every
@@ -38,8 +39,10 @@ Definition crel_face Gamma T C (F : list eqn) : Prop :=
   | None => True
   end.
 
-(** [C] related to [T] under [φ], face by face. *)
-Definition crel_ty_cof phi Gamma T C : Prop := Forall (crel_face Gamma T C) (choices (map nf phi)).
+(** [C] related to [T] under [φ]: its environment regular, and face by
+    face. *)
+Definition crel_ty_cof phi Gamma T C : Prop :=
+  clo_reg C /\ Forall (crel_face Gamma T C) (choices (map nf phi)).
 
 (** On the face [F], if unification solves it, the two closures'
     instances at its unifier read alike. *)
@@ -75,7 +78,7 @@ Theorem crel_ty_eq_cof phi Gamma T1 T2 C1 C2 : wf_ty phi Gamma T1 -> wf_ty phi G
   crel_ty_cof phi Gamma T1 C1 -> crel_ty_cof phi Gamma T2 C2 ->
   ty_eq phi Gamma T1 T2 <-> Forall (clo_read_face C1 C2) (choices (map nf phi)).
 Proof.
-  intros W1 W2 H1 H2; rewrite (ty_eq_on_faces _ _ _ _ W1 W2); unfold crel_ty_cof in H1, H2.
+  intros W1 W2 (_ & H1) (_ & H2); rewrite (ty_eq_on_faces _ _ _ _ W1 W2).
   rewrite Forall_forall in H1, H2; rewrite !Forall_forall.
   split; intros H F HF; specialize (H F HF); specialize (H1 F HF); specialize (H2 F HF);
     pose proof (face_solve phi F HF) as Hf; unfold face_ty, crel_face, clo_read_face in *;
@@ -95,7 +98,7 @@ Proof.
   intros W1 W2 H1 H2.
   assert (D : forall F, In F (choices (map nf phi)) -> {clo_read_face C1 C2 F} + {~ clo_read_face C1 C2 F}).
   { intros F HF; apply clo_read_face_dec.
-    pose proof (proj1 (Forall_forall _ _) H1 F HF) as G1; pose proof (proj1 (Forall_forall _ _) H2 F HF) as G2.
+    pose proof (proj1 (Forall_forall _ _) (proj2 H1) F HF) as G1; pose proof (proj1 (Forall_forall _ _) (proj2 H2) F HF) as G2.
     unfold crel_face in G1, G2; destruct (solve dvar F) as [theta |]; [| exact I].
     split; eexists _, _; eassumption. }
   destruct (Forall_in_dec _ _ D) as [E | E]; [left | right];
@@ -110,7 +113,7 @@ Example clo_absurd_eq : ty_eq [cbot] [] TBool TS1.
 Proof.
   set (C := (TBool, senv [] (fun k => k), dvar)).
   assert (H : forall T, crel_ty_cof [cbot] [] T C).
-  { intros T; apply Forall_forall; intros F HF; vm_compute in HF; destruct HF as [<- | []].
+  { intros T; split; [exact (cereg_senv_reg [] (Forall_nil _) _) |]; apply Forall_forall; intros F HF; vm_compute in HF; destruct HF as [<- | []].
     unfold crel_face; vm_compute; exact I. }
   apply (crel_ty_eq_cof _ _ _ _ C C (W_bool _ _ (C_nil _)) (W_s1 _ _ (C_nil _)) (H _) (H _)).
   apply Forall_forall; intros F HF; vm_compute in HF; destruct HF as [<- | []].

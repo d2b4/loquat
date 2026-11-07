@@ -47,7 +47,7 @@ Proof.
   destruct (crel_pi_at _ _ _ _ _ _ _ _ _ _ _ _ (crel_ty_of_cof_nil _ _ _ HT) (TE_sym _ _ _ _ E) Ew) as [HX HY].
   destruct (wf_pi_inv _ _ _ _ (proj2 (ty_eq_wf_ty _ _ _ _ E))) as [WX WY].
   split; [split; [exact (C_cons _ _ _ HG WX) |] | split; [exact WY | exact (crel_ty_cof_nil _ _ _ HY)]].
-  exact (crel_ctx_cof_cons _ _ _ _ (A', rho', delta') HD (proj1 HX) (crel_ty_cof_nil _ _ _ HX)).
+  exact (crel_ctx_cof_cons _ _ _ _ (A', rho', delta') HD (crel_ty_cof_nil _ _ _ HX)).
 Qed.
 
 (** * [λ] *)
@@ -118,7 +118,7 @@ Proof.
   destruct (crel_ty_cof_unifier _ _ _ HF Hs He _ _ (A', rho', delta') (proj1 HX) (proj1 HG) WX HX) as [WX' HX'].
   split; [exact (TE_trans _ _ _ _ _ (ty_eq_dsubst_conv _ _ _ _ (proj1 HT) Hun) (ty_eq_unifier _ _ _ _ _ Hun (proj1 HG) E)) |].
   pose proof (C_cons _ _ _ (proj1 HG) WX') as HG'.
-  split; [exact (conj HG' (crel_ctx_cof_cons _ _ _ _ (A', rho', delta') (proj2 HG) (proj1 HX) HX')) |].
+  split; [exact (conj HG' (crel_ctx_cof_cons _ _ _ _ (A', rho', delta') (proj2 HG) HX')) |].
   rewrite <- Ec in WY, HY; exact (crel_ty_cof_unifier _ _ _ HF Hs He _ _ (B', _, _) (proj1 HY) HG' WY HY).
 Qed.
 

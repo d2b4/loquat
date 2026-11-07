@@ -99,8 +99,8 @@ Theorem crel_ty_cof_pointed phi Gamma T A rho delta F theta :
   crel_ty (dctx theta Gamma) (ty_dsubst theta T) (clo_at theta (A, rho, delta)).
 Proof.
   intros Gr W HF Hs He; unfold crel_ty_cof; rewrite Forall_forall; split.
-  - intros H; specialize (H F HF); unfold crel_face in H; rewrite Hs in H; exact H.
-  - intros H F' HF'; unfold crel_face.
+  - intros (_ & H); specialize (H F HF); unfold crel_face in H; rewrite Hs in H; exact H.
+  - intros H; split; [exact Gr |]; intros F' HF'; unfold crel_face.
     pose proof (face_solve phi F' HF') as Hf'; destruct (solve dvar F') as [theta' |]; [| exact I].
     pose proof (face_solve phi F HF) as Hf; rewrite Hs in Hf.
     exact (crel_ty_later _ _ _ _ _ _ _ Gr (wf_ty_inst _ _ _ _ W (proj1 Hf))
@@ -177,7 +177,7 @@ Qed.
 Theorem ty_of_pointed Gamma C T : ty_of phi Gamma C T -> ty_of [] (dctx theta Gamma) (clo_at theta C) (ty_dsubst theta T).
 Proof.
   intros (W & H); split; [exact (wf_ty_inst _ _ _ _ W pointed_sat) |].
-  apply crel_ty_cof_nil; unfold crel_ty_cof in H; rewrite Forall_forall in H; specialize (H F HF).
+  apply crel_ty_cof_nil; destruct H as (_ & H); rewrite Forall_forall in H; specialize (H F HF).
   unfold crel_face in H; rewrite Hs in H; exact H.
 Qed.
 

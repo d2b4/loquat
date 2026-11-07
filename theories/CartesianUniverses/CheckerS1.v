@@ -89,10 +89,10 @@ Proof.
   { intros e He Gamma A HG HA; split; [| exact (Hb _ _ HG HA)].
     apply (T_conv _ _ _ _ _ (has_ty_loop_end _ _ _ _ e (proj1 HG) (WM _ HG) He (Hl _ HG))).
     exact (ty_of_eq _ _ _ _ _ (ty_of_syn _ _ _ _ HG (Wb _ HG)) HA). }
-  destruct (tm_eq_closed _ _ _ _ _ (ex_ty_of_syn _ _ _ Ex Wb) (Hle d0 (Entailment.E_or_l _ _ _ (Entailment.E_refl _ _)))) as [H0 | N];
+  destruct (tm_eq_closed _ _ _ _ _ _ (cof_le_refl _) (ex_ty_of_syn _ _ _ Ex Wb) (Hle d0 (Entailment.E_or_l _ _ _ (Entailment.E_refl _ _)))) as [H0 | N];
     [| right; intros Gamma HG X (Y & HY & _)%has_ty_inv;
        exact (N _ _ HG (ty_of_syn _ _ _ _ HG (Wb _ HG)) (proj1 (proj2 (proj2 (proj2 HY)))))].
-  destruct (tm_eq_closed _ _ _ _ _ (ex_ty_of_syn _ _ _ Ex Wb) (Hle d1 (Entailment.E_or_r _ _ _ (Entailment.E_refl _ _)))) as [H1 | N];
+  destruct (tm_eq_closed _ _ _ _ _ _ (cof_le_refl _) (ex_ty_of_syn _ _ _ Ex Wb) (Hle d1 (Entailment.E_or_r _ _ _ (Entailment.E_refl _ _)))) as [H1 | N];
     [| right; intros Gamma HG X (Y & HY & _)%has_ty_inv;
        exact (N _ _ HG (ty_of_syn _ _ _ _ HG (Wb _ HG)) (proj1 (proj2 (proj2 (proj2 (proj2 HY))))))].
   destruct (cx _ _ (ex_ty_of_syn _ _ _ Ex WS)) as [Hx | N];

@@ -25,7 +25,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision Unifiers.
 From Loquat.CartesianUniverses Require Import SyntaxDec Soundness NbeSemComplete
-  FaceDecision GluingEnvModel CheckerCtx CheckerConv CheckerConvFaces CheckerCtxCof CheckerCases.
+  FaceDecision GluingEnvModel CheckerCtx CheckerConv CheckerConvFaces CheckerCtxCof CheckerCases CheckerShift.
 Import ListNotations.
 
 (** * Reading a term at closures *)
@@ -110,7 +110,7 @@ Theorem crel_tm_eq_cof phi Gamma D T C t u : has_ty phi Gamma t T -> has_ty phi 
   crel_ctx_cof phi Gamma D -> crel_ty_cof phi Gamma T C ->
   tm_eq phi Gamma t u T <-> Forall (tm_read_face D C t u) (choices (map nf phi)).
 Proof.
-  intros Ht Hu (_ & _ & HD) HC; rewrite (tm_eq_on_faces _ _ _ _ _ Ht Hu); unfold crel_ty_cof in HC.
+  intros Ht Hu (_ & _ & HD) (_ & HC); rewrite (tm_eq_on_faces _ _ _ _ _ Ht Hu).
   rewrite Forall_forall in HD, HC; rewrite !Forall_forall.
   split; intros H F HF; specialize (H F HF); specialize (HD F HF); specialize (HC F HF);
     pose proof (face_solve phi F HF) as Hf; unfold face_tm, crel_ctx_face, crel_face, tm_read_face in *;
@@ -147,33 +147,38 @@ Defined. (* computes: a decider, run by reduction *)
 Lemma ty_of_eq phi Gamma C A B : ty_of phi Gamma C A -> ty_of phi Gamma C B -> ty_eq phi Gamma A B.
 Proof.
   intros (WA & HA) (WB & HB); apply (proj2 (crel_ty_eq_cof _ _ _ _ _ _ WA WB HA HB)).
-  refine (Forall_impl _ _ HA); intros F; unfold crel_face, clo_read_face; destruct (solve dvar F) as [theta |];
+  refine (Forall_impl _ _ (proj2 HA)); intros F; unfold crel_face, clo_read_face; destruct (solve dvar F) as [theta |];
     [| intros _; exact I].
   intros H; destruct (crel_ty_reads _ _ _ H) as (_ & m & N & E); exists N; split; exists m; exact E.
 Qed.
 
 (** Whether two terms that have, in every context and type related to
-    the closures, each such type, are equal in all of them or in none:
-    the readings compared on each solved face compute on the closures
+    the closures under [φ], each such type under hypotheses [ψ] that
+    entail [φ], are equal under [ψ] in all of them or in none: the
+    contexts and types are related under [ψ] too (CheckerShift.v), the
+    readings compared on each solved face of [ψ] compute on the closures
     and the terms alone, and one related context justifies the
     searches. *)
-Definition tm_eq_closed phi D C t u : (exists Gamma A, ctx_of phi D Gamma /\ ty_of phi Gamma C A) ->
-  (forall Gamma A, ctx_of phi D Gamma -> ty_of phi Gamma C A -> has_ty phi Gamma t A /\ has_ty phi Gamma u A) ->
-  {forall Gamma A, ctx_of phi D Gamma -> ty_of phi Gamma C A -> tm_eq phi Gamma t u A}
-  + {forall Gamma A, ctx_of phi D Gamma -> ty_of phi Gamma C A -> ~ tm_eq phi Gamma t u A}.
+Definition tm_eq_closed psi phi D C t u : cof_le psi phi ->
+  (exists Gamma A, ctx_of phi D Gamma /\ ty_of phi Gamma C A) ->
+  (forall Gamma A, ctx_of phi D Gamma -> ty_of phi Gamma C A -> has_ty psi Gamma t A /\ has_ty psi Gamma u A) ->
+  {forall Gamma A, ctx_of phi D Gamma -> ty_of phi Gamma C A -> tm_eq psi Gamma t u A}
+  + {forall Gamma A, ctx_of phi D Gamma -> ty_of phi Gamma C A -> ~ tm_eq psi Gamma t u A}.
 Proof.
-  intros Ex Hh.
-  assert (Dec : forall F, In F (choices (map nf phi)) -> {tm_read_face D C t u F} + {~ tm_read_face D C t u F}).
+  intros Hle Ex Hh.
+  assert (Dec : forall F, In F (choices (map nf psi)) -> {tm_read_face D C t u F} + {~ tm_read_face D C t u F}).
   { intros F HF; apply tm_read_face_dec.
     destruct Ex as (Gamma & A & HG & HA); destruct (Hh _ _ HG HA) as (Ht & Hu).
-    destruct HG as (_ & _ & _ & HD), HA as (_ & HA); unfold crel_ty_cof in HA; rewrite Forall_forall in HD, HA.
-    specialize (HD F HF); specialize (HA F HF); pose proof (face_solve phi F HF) as Hf.
-    unfold crel_ctx_face, crel_face in HD, HA; destruct (solve dvar F) as [theta |]; [| exact I].
-    exists (dctx theta Gamma), (ty_dsubst theta A); split; [exact HD | split; [exact HA | split]];
-      apply has_ty_inst with (phi := phi); [exact Ht | exact (proj1 Hf) | exact Hu | exact (proj1 Hf)]. }
-  destruct (Forall_in_dec _ _ Dec) as [E | NE]; [left | right]; intros Gamma A (HG & HD) (WA & HA);
-    destruct (Hh _ _ (conj HG HD) (conj WA HA)) as (Ht & Hu);
-    rewrite (crel_tm_eq_cof _ _ _ _ _ _ _ Ht Hu HD HA); [exact E | exact NE].
+    destruct (ctx_of_le _ _ _ _ Hle HG) as (_ & _ & _ & HD), (ty_of_le _ _ _ _ _ Hle HA) as (_ & _ & HA').
+    rewrite Forall_forall in HD, HA'; specialize (HD F HF); specialize (HA' F HF).
+    pose proof (face_solve psi F HF) as Hf; unfold crel_ctx_face, crel_face in HD, HA'.
+    destruct (solve dvar F) as [theta |]; [| exact I].
+    exists (dctx theta Gamma), (ty_dsubst theta A); split; [exact HD | split; [exact HA' | split]];
+      apply has_ty_inst with (phi := psi); [exact Ht | exact (proj1 Hf) | exact Hu | exact (proj1 Hf)]. }
+  destruct (Forall_in_dec _ _ Dec) as [E | NE]; [left | right]; intros Gamma A HG HA;
+    destruct (Hh _ _ HG HA) as (Ht & Hu);
+    destruct (ctx_of_le _ _ _ _ Hle HG) as (_ & HD), (ty_of_le _ _ _ _ _ Hle HA) as (_ & HA');
+    rewrite (crel_tm_eq_cof _ _ _ _ _ _ _ Ht Hu HD HA'); [exact E | exact NE].
 Defined. (* computes: a decider, run by reduction *)
 
 (** * Examples *)

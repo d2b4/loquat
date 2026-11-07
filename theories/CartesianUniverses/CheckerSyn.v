@@ -62,7 +62,7 @@ Definition syn_clo (D : list clo) (T : ty) : clo := (T, senv D (fun k => k), dva
 Theorem crel_ty_syn phi Gamma D T : wf_ty phi Gamma T -> crel_ctx_cof phi Gamma D ->
   crel_ty_cof phi Gamma T (syn_clo D T).
 Proof.
-  intros W (HL & HR & HF); unfold crel_ty_cof; rewrite Forall_forall in HF |- *; intros F HFi.
+  intros W (HL & HR & HF); split; [exact (cereg_senv_reg _ HR _) |]; rewrite Forall_forall in HF |- *; intros F HFi.
   specialize (HF F HFi); pose proof (face_solve phi F HFi) as Hf; unfold crel_ctx_face, crel_face in *.
   destruct (solve dvar F) as [theta |]; [| exact I].
   pose proof (crel_ty_dsubst _ _ _ _ _ _ (crel_ty_wf _ _ _ (wf_ty_inst _ _ _ _ W (proj1 Hf)) HF)) as H.
@@ -75,11 +75,11 @@ Proof. intros (_ & HD) W; split; [exact W | exact (crel_ty_syn _ _ _ _ W HD)]. Q
 
 (** * Contexts of closures extended *)
 
-Lemma crel_ctx_cof_cons phi Gamma D A C : crel_ctx_cof phi Gamma D -> clo_reg C -> crel_ty_cof phi Gamma A C ->
+Lemma crel_ctx_cof_cons phi Gamma D A C : crel_ctx_cof phi Gamma D -> crel_ty_cof phi Gamma A C ->
   crel_ctx_cof phi (A :: Gamma) (C :: D).
 Proof.
-  intros (HL & HR & HF) GC HC; split; [cbn; rewrite HL; reflexivity | split; [constructor; assumption |]].
-  unfold crel_ty_cof in HC; rewrite Forall_forall in HF, HC |- *; intros F HFi.
+  intros (HL & HR & HF) (GC & HC); split; [cbn; rewrite HL; reflexivity | split; [constructor; assumption |]].
+  rewrite Forall_forall in HF, HC |- *; intros F HFi.
   specialize (HF F HFi); specialize (HC F HFi); unfold crel_ctx_face, crel_face in *.
   destruct (solve dvar F) as [theta |]; [| exact I].
   split; assumption.
@@ -91,8 +91,7 @@ Theorem ctx_of_cons phi D Gamma T : ctx_of phi D Gamma -> wf_ty phi Gamma T ->
   ctx_of phi (syn_clo D T :: D) (T :: Gamma).
 Proof.
   intros (HG & HD) W; split; [exact (C_cons _ _ _ HG W) |].
-  exact (crel_ctx_cof_cons _ _ _ _ (syn_clo D T) HD (cereg_senv_reg _ (proj1 (proj2 HD)) _)
-    (crel_ty_syn _ _ _ _ W HD)).
+  exact (crel_ctx_cof_cons _ _ _ _ (syn_clo D T) HD (crel_ty_syn _ _ _ _ W HD)).
 Qed.
 
 (** * Examples *)

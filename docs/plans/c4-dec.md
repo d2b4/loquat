@@ -33,8 +33,6 @@ and C3's `FaceDecision.v`.
     hypotheses. Split into:
     - (e3d3c) Paths, compositions, systems and the circle, which
       compare terms by CheckerTmConv.v's `tm_eq_closed`. Split into:
-      - (e3d3c3) Systems: `abort` and `tsplit`, the branches compared
-        where their cofibrations overlap.
       - (e3d3c4) Paths: their formation, path abstractions checked and
         applications inferred, the head read under absurd or pointed
         hypotheses.

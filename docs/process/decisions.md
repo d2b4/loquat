@@ -19,6 +19,28 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-07: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"; the owner may overturn it), on part (e3d3c3) of
+  [c4-dec.md](../plans/c4-dec.md): where C4's checker gets the
+  regularity of a closure related to a type, which moving the relation
+  to stronger hypotheses needs (a `tsplit`'s branches are checked under
+  them), since a stage that makes the stronger hypotheses hold reaches
+  the closure through two shifts, which compose only at a regular
+  environment (`NbeRegular.v`'s `comp_eq_shift_comp`), and the faces of
+  the relation give the regularity only of the closure's instances.
+  Options: (i) in `CheckerConvFaces.v`'s `crel_ty_cof`, as
+  `CheckerCtxCof.v`'s `crel_ctx_cof` already holds it of a context's
+  closures; (ii) in `CheckerCases.v`'s `ty_of`; (iii) a hypothesis of
+  `CheckerBool.v`'s `checks`, which every caller supplies. Chosen: (i).
+  Why: every site that builds the relation already has the regularity
+  (from `crel_ty`, a context's closures or a hypothesis of
+  `crel_ty_cof_pointed`), so (i) changes only the patterns that read the
+  relation, about twenty, where (ii) changes about ninety of `ty_of` and
+  (iii) every call of a check; and (i) drops the regularity hypothesis
+  of `CheckerSyn.v`'s `crel_ctx_cof_cons`. Reversing it costs those
+  patterns; it stops being cheap once part (e3e)'s recursion builds on
+  the checker's statements.
+- 2026-11-07: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"; the owner may overturn it), on part (e3d) of
   [c4-dec.md](../plans/c4-dec.md): the form of C4's checker on
   closures. Options: (i) as C3's checker (`CartesianCircle/Checker*.v`),

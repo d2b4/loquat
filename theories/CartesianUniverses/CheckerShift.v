@@ -20,8 +20,8 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision Unifiers.
-From Loquat.CartesianUniverses Require Import DimStability NbeRegular CheckerCtx CheckerConvFaces CheckerCtxCof
+From Loquat.CartesianInterval Require Import Decision Unifiers InstanceLaws.
+From Loquat.CartesianUniverses Require Import DimStability NbeRegular GluingEnvModel CheckerCtx CheckerConvFaces CheckerCtxCof
   CheckerCases CheckerPointed.
 Import ListNotations.
 
@@ -60,6 +60,38 @@ Proof.
   rewrite Forall_forall in HD; specialize (HD F HF); unfold crel_ctx_face in HD; rewrite E in HD.
   pose proof (face_solve phi F HF) as Hf; rewrite E in Hf.
   exact (crel_ctx_later _ _ _ _ _ HG HR (proj1 Hf) Ht HD).
+Qed.
+
+(** A type related to a closure under [φ], likewise. *)
+Theorem crel_ty_cof_sat phi Gamma T C sigma : wf_ty phi Gamma T -> crel_ty_cof phi Gamma T C ->
+  Instances.sat sigma phi -> crel_ty (dctx sigma Gamma) (ty_dsubst sigma T) (clo_at sigma C).
+Proof.
+  destruct C as [[A rho] delta]; intros W (Gr & H) Hs; destruct (sat_face _ _ Hs) as (F & theta & HF & E & Ht).
+  rewrite Forall_forall in H; specialize (H F HF); unfold crel_face in H; rewrite E in H.
+  pose proof (face_solve phi F HF) as Hf; rewrite E in Hf.
+  exact (crel_ty_later _ _ _ _ _ _ _ Gr (wf_ty_inst _ _ _ _ W (proj1 Hf)) Ht H).
+Qed.
+
+(** * Under stronger hypotheses *)
+
+(** A context related to closures under [φ] is related to them under
+    hypotheses that entail [φ], each of whose solved faces' unifiers
+    makes [φ] hold. *)
+Theorem ctx_of_le psi phi D Gamma : cof_le psi phi -> ctx_of phi D Gamma -> ctx_of psi D Gamma.
+Proof.
+  intros Hle (HG & HD); pose proof HD as (HL & HR & _); split; [exact (proj1 judg_cof_le _ _ HG _ Hle) |].
+  split; [exact HL | split; [exact HR |]]; rewrite Forall_forall; intros F HF; unfold crel_ctx_face.
+  pose proof (face_solve _ F HF) as Hf; destruct (solve dvar F) as [theta |]; [| exact I].
+  exact (crel_ctx_cof_sat _ _ _ _ HG HD (sat_cof_le _ _ _ Hle (proj1 Hf))).
+Qed.
+
+(** A type related to a closure, likewise. *)
+Theorem ty_of_le psi phi Gamma C A : cof_le psi phi -> ty_of phi Gamma C A -> ty_of psi Gamma C A.
+Proof.
+  intros Hle (W & H); split; [exact (proj1 (proj2 judg_cof_le) _ _ _ W _ Hle) | split; [exact (proj1 H) |]].
+  rewrite Forall_forall; intros F HF; unfold crel_face.
+  pose proof (face_solve _ F HF) as Hf; destruct (solve dvar F) as [theta |]; [| exact I].
+  exact (crel_ty_cof_sat _ _ _ _ _ W H (sat_cof_le _ _ _ Hle (proj1 Hf))).
 Qed.
 
 (** * Past a fresh dimension *)

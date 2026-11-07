@@ -149,7 +149,7 @@ Theorem crel_lookup_cof phi Gamma D n T : crel_ctx_cof phi Gamma D -> in_ctx Gam
 Proof.
   intros (HL & HR & HF) Hn.
   destruct (clo_lookup D n) as [C |] eqn:E.
-  - exists C; split; [reflexivity |]; unfold crel_ty_cof; rewrite Forall_forall in HF |- *.
+  - exists C; split; [reflexivity | split; [exact (clo_reg_lookup _ _ _ HR E) |]]; rewrite Forall_forall in HF |- *.
     intros F HFi; specialize (HF F HFi); unfold crel_ctx_face, crel_face in *.
     destruct (solve dvar F) as [theta |]; [| exact I].
     destruct (crel_lookup _ _ _ _ HF (in_ctx_dsubst theta _ _ _ Hn)) as (C' & E' & HC').
@@ -167,7 +167,7 @@ Qed.
     exactly when it is related to it. *)
 Lemma crel_ty_cof_nil Gamma T C : crel_ty Gamma T C -> crel_ty_cof [] Gamma T C.
 Proof.
-  destruct C as [[A rho] delta]; intros HC; constructor; [| constructor].
+  destruct C as [[A rho] delta]; intros HC; split; [exact (proj1 HC) |]; constructor; [| constructor].
   unfold crel_face; cbn [solve]; rewrite dctx_id, ty_dsubst_id.
   exact (crel_ty_eenv _ _ _ _ _ _ _ (cereg_shift _ _ (proj1 HC)) (ceenv_sym _ _ (ceenv_shift_dvar _ (proj1 HC)))
     (seq_sym _ _ (dcomp_id_l _)) HC).
@@ -175,7 +175,7 @@ Qed.
 
 Lemma crel_ty_of_cof_nil Gamma T C : crel_ty_cof [] Gamma T C -> crel_ty Gamma T C.
 Proof.
-  destruct C as [[A rho] delta]; intros HC; apply Forall_inv in HC.
+  destruct C as [[A rho] delta]; intros (_ & HC); apply Forall_inv in HC.
   unfold crel_face in HC; cbn [solve] in HC; rewrite dctx_id, ty_dsubst_id in HC.
   assert (G : cereg rho) by exact (proj1 HC).
   exact (crel_ty_eenv _ _ _ _ _ _ _ G (ceenv_shift_dvar _ G) (dcomp_id_l _) HC).
@@ -190,7 +190,7 @@ Proof.
   - constructor; [| constructor]; unfold crel_ctx_face; cbn [solve]; rewrite dctx_id.
     revert D H; induction Gamma as [| A Gamma IH]; intros [| [[B rho] delta] D] H; try contradiction;
       [exact I |]; destruct H as [H HC]; split; [exact (IH _ H) |].
-    pose proof (Forall_inv (crel_ty_cof_nil _ _ _ HC)) as HF; unfold crel_face in HF; cbn [solve] in HF.
+    pose proof (Forall_inv (proj2 (crel_ty_cof_nil _ _ _ HC))) as HF; unfold crel_face in HF; cbn [solve] in HF.
     rewrite dctx_id, ty_dsubst_id in HF; exact HF.
 Qed.
 

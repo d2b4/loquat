@@ -80,7 +80,7 @@ Proof.
     {clo_read_face C0 C F} + {~ clo_read_face C0 C F}).
   { intros F HF; apply clo_read_face_dec.
     destruct Ex as (Gamma & A & HG & _ & HA); destruct (H0 Gamma HG) as (T & _ & HT).
-    unfold crel_ty_cof in HT, HA; rewrite Forall_forall in HT, HA.
+    destruct HT as (_ & HT), HA as (_ & HA); rewrite Forall_forall in HT, HA.
     specialize (HT F HF); specialize (HA F HF); unfold crel_face in HT, HA.
     destruct (solve dvar F) as [theta |]; [| exact I].
     split; eexists _, _; eassumption. }
