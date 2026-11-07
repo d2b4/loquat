@@ -63,11 +63,8 @@ Qed.
 Lemma gty_rel_target s :
   gty_rel (dctx s Delta) (ty_dsubst s (ty_dsubst1 r2 A')) Ac (Es s) (Dt s).
 Proof.
-  rewrite (ty_dsubst_at s _ r2 A' eq_refl).
-  pose proof (gty_rel_dsubst (dscons (dsubst s r2) s) _ _ _ _ _ (cereg_shift dshift _ G) (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H)) as H1.
-  rewrite dctx_dscons_dshift in H1.
-  refine (gty_rel_eenv _ _ _ _ _ _ _ (cereg_shift _ _ (cereg_shift _ _ G)) (GS s) (gu_env rho G s _) _ H1).
-  rewrite <- dsubst_dcomp; exact (gu_seq delta s _).
+  rewrite (ty_dsubst_at s _ r2 A' eq_refl), <- dsubst_dcomp.
+  exact (gty_rel_line_point _ _ _ _ _ _ _ G (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H)).
 Qed.
 
 Let finish s X u c : gl_one l Ac (Es s) (Dt s) (dctx s Delta) X u c -> gtie (dctx s Delta) X u c ->

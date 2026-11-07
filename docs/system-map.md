@@ -768,24 +768,11 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `CartesianUniverses/GluingComGlueAt.v`'s `Let Rl` and `GluingIcomTubeAt.v`'s `gty_rel_target` (section 7) each state a
-  composition's line related to its closure at one point, by `gty_rel_dsubst` of `gp_rel`, `gu_env` and `gu_seq`, and
-  `GluingKanTie.v`'s `Let Ln` starts the same way with `gu_env` and its own stage equation. `gu_env` and `gu_seq` are
-  section lemmas of `GluingKanGlueLine.v`, a file on Glue lines; `GluingKanTie.v` reads `gu_env` alone from it, which loads
-  that one module by no other route, and `gu_seq` is also `NbeKanPiAny.v`'s `seq_point_dup_comp` at `seq_refl`. One
-  statement gains a single place to read the point's relation, which (n4e8) of `docs/plans/c4-norm.md` builds on at each
-  former, so each case added meanwhile may repeat it. Fix: state `gu_env`, `gu_seq` and
-  `gty_rel_line_point Delta A' A rho s delta x` in `GluingKanStage.v` beside `gty_rel_line_later`, outside any section, so
-  readers in `GluingKanGlueLine.v`'s section gain the arguments `rho G` and `delta`; read the point lemma in `Rl` and
-  `gty_rel_target`; take `GluingKanGlueLine` out of `GluingKanTie.v`'s imports. All three prove in a copy of
-  `GluingKanStage.v` with its imports as they stand, and the tie compiles on the moved `gu_env`. Whether `Ln` can also
-  read the point lemma was not tried.
 - `CartesianUniverses/GluingCoeFunTy.v`'s `gtie_stage` and `gtie_of_stage`, and `GluingCodeLine.v`'s `tm_inst_later` and
   `comp_eq_tube_later` (section 7), are general laws of ties and instances in files on one type former's function and on a
   code's line. `GluingKanTie.v` imports `GluingCoeFunTy`, which exports `GluingCodeLine`, for these four alone, which
   loads 15 modules by no other route, the glued rules at Π, paths and the circle and the Kan cases at Σ among them. Moving
-  them spares the tie those modules, and (n4e8)'s cases build on the tie; with the previous entry's fix, 17 modules go, as
-  `GluingKanAt` is loaded by both routes. Fix: move the four to `GluingPathConst.v` beside `comp_eq_later`, adding the
+  them spares the tie those modules, and (n4e8)'s cases build on the tie. Fix: move the four to `GluingPathConst.v` beside `comp_eq_later`, adding the
   imports `NbeSemComplete`, `NbeSimClo`, `NbeKanLeftSubst` and `NbeNeApp` there at most, all four already in its closure;
   import it directly in `GluingCoeIsEquiv.v`, `GluingEquivCodes.v` and `GluingKanTie.v`, which only load it now; take
   `GluingCoeFunTy` out of `GluingKanTie.v`'s imports. The four compile in a copy of `GluingPathConst.v` and the tie compiles

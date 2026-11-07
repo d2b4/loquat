@@ -111,15 +111,6 @@ Hypotheses (DB : forall s, glu l B0 (cenv_shift s Eg) (dcomp s Dg) (PB s) (EB s)
 
 (** * The model *)
 
-Lemma gu_env s x : ceenv (cenv_shift (dscons x s) Eg) (Es s).
-Proof. exact (ceenv_trans _ _ _ (ceenv_shift_comp _ _ _ G) (fun k => comp_eq_refl _)). Qed.
-
-Lemma gu_seq s x : seq (dcomp (dscons x s) Dg) (Dp s x).
-Proof.
-  intros [| i]; [reflexivity |]; unfold dcomp, dup; cbn [dscons].
-  rewrite dsubst_comp; apply dsubst_ext; intros j; reflexivity.
-Qed.
-
 Lemma gu_on s x : decide [] (csubst (dcomp (dscons x s) Dg) c0) = decide [] (csubst (Dp s x) c0).
 Proof. f_equal; apply csubst_ext, gu_seq. Qed.
 
@@ -141,11 +132,11 @@ Proof.
   destruct gu_gen as (HB & HE).
   refine (conj (gp_model _ _ _ _ _ _ _ _ _ _ _ _ _ H) (conj _ (conj (fun _ _ => eq_refl) _))).
   - intros s x; pose proof (cereg_shift (dscons x s) _ GE) as Gx.
-    exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gx Gx (cereg_shift s _ G) (cereg_shift s _ G) (gu_env s x) (gu_seq s x) (gu_env s x) (gu_seq s x) (HB _)).
+    exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gx Gx (cereg_shift s _ G) (cereg_shift s _ G) (gu_env rho G s x) (gu_seq delta s x) (gu_env rho G s x) (gu_seq delta s x) (HB _)).
   - intros s x Hd; rewrite <- gu_on in Hd.
     pose proof (cereg_shift (dscons x s) _ GE) as Gx; pose proof (cereg_shift s _ G) as Gs.
-    pose proof (cper_eenv _ _ _ _ _ _ _ Gx Gs (gu_env s x) (gu_seq s x) (HE _ Hd)) as P.
-    pose proof (comp_eq_eval f0 _ _ _ _ (gu_env s x) (gu_seq s x)) as Ec.
+    pose proof (cper_eenv _ _ _ _ _ _ _ Gx Gs (gu_env rho G s x) (gu_seq delta s x) (HE _ Hd)) as P.
+    pose proof (comp_eq_eval f0 _ _ _ _ (gu_env rho G s x) (gu_seq delta s x)) as Ec.
     exact (cper_l_eq _ _ _ _ _ _ Gs (creg_eval _ _ _ Gs) Ec (cper_r_eq _ _ _ _ _ _ Gs (creg_eval _ _ _ Gs) Ec P)).
 Qed.
 

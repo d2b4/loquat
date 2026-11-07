@@ -1,6 +1,6 @@
 (** A composition's premises in C4's gluing family at a later stage: [gcom_prem]
     (GluingKan.v) moves along a stage ([gcom_prem_later]), with its line's relation to
-    its closure ([gty_rel_line_later]), given the model's Kan predicate there, so that the Kan predicate of gluing at every later stage
+    its closure ([gty_rel_line_later], and at one point [gty_rel_line_point]), given the model's Kan predicate there, so that the Kan predicate of gluing at every later stage
     relates a composition ([gcom_gl]) and a filler ([gfill_gl]) at every stage, as [gout] and [gl] ask of a Π or Σ line's
     argument and family. The tie of a composition to its evaluation, as a
     predicate at the closure ([gkan_tie]), which gives a coercion's and a filler's
@@ -70,6 +70,26 @@ Proof.
     intros i; reflexivity.
   - intros [| i]; [reflexivity |]; unfold dcomp, dup; cbn [dscons]; unfold dshift_dim.
     rewrite !dsubst_comp; apply dsubst_ext; intros j; reflexivity.
+Qed.
+
+(** The line at one point of a later stage, related to its closure. *)
+Lemma gu_env rho (G : cereg rho) s x : ceenv (cenv_shift (dscons x s) (cenv_shift dshift rho)) (cenv_shift s rho).
+Proof. exact (ceenv_trans _ _ _ (ceenv_shift_comp _ _ _ G) (fun k => comp_eq_refl _)). Qed.
+
+Lemma gu_seq delta s x : seq (dcomp (dscons x s) (dup delta)) (dscons x (dcomp s delta)).
+Proof.
+  intros [| i]; [reflexivity |]; unfold dcomp, dup; cbn [dscons].
+  rewrite dsubst_comp; apply dsubst_ext; intros j; reflexivity.
+Qed.
+
+Lemma gty_rel_line_point Delta A' A rho s delta x : cereg rho ->
+  gty_rel (dshift_ctx Delta) A' A (cenv_shift dshift rho) (dup delta) ->
+  gty_rel (dctx s Delta) (ty_dsubst (dscons x s) A') A (cenv_shift s rho) (dscons x (dcomp s delta)).
+Proof.
+  intros G Hr.
+  pose proof (gty_rel_dsubst (dscons x s) _ _ _ _ _ (cereg_shift dshift _ G) Hr) as H1.
+  rewrite dctx_dscons_dshift in H1.
+  exact (gty_rel_eenv _ _ _ _ _ _ _ (cereg_shift _ _ (cereg_shift _ _ G)) (cereg_shift s _ G) (gu_env rho G s x) (gu_seq delta s x) H1).
 Qed.
 
 Section Later.

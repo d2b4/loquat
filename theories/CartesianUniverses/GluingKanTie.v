@@ -14,7 +14,7 @@
 
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import InstanceLaws Semantics.
-From Loquat.CartesianUniverses Require Import GluingCoeFunTy GluingEnvStage GluingFiberRel GluingKanGlueLine GluingPathParts NbeKanLeftSubst NbeNeApp NbeSemComplete NbeSimClo Presupposition.
+From Loquat.CartesianUniverses Require Import GluingCoeFunTy GluingEnvStage GluingFiberRel GluingKanStage GluingPathParts NbeKanLeftSubst NbeNeApp NbeSemComplete NbeSimClo Presupposition.
 Import ListNotations.
 
 (** * The instance's line at a later stage *)
@@ -105,9 +105,7 @@ Qed.
 Let Ln sigma x : exists k, cteq k L (cenv_shift sigma GE) (dscons x (dcomp sigma dvar))
     (ty_dsubst (dup Ds) A) (cenv_shift sigma Ex) (dscons x (dcomp sigma dvar)).
 Proof.
-  pose proof (cereg_shift dshift _ G) as G1.
-  pose proof (gty_rel_dsubst (dscons x (dcomp sigma tau)) _ _ _ _ _ G1 (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H)) as H1.
-  rewrite dctx_dscons_dshift in H1.
+  pose proof (gty_rel_line_point _ _ _ _ (dcomp sigma tau) _ x G (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H)) as H1.
   assert (H0 : ren_ok xi (dctx dvar (dctx (dcomp sigma tau) Delta)) (dctx sigma Theta)) by (rewrite dctx_id; exact (Hs sigma)).
   destruct (H1 dvar xi _ H0 (HTs sigma)) as (k & C).
   rewrite ty_dsubst_id, <- ty_inst_later in C.
@@ -115,17 +113,16 @@ Proof.
   pose proof (cereg_cenv_ctx (dctx sigma Theta) (fun n => n)) as GS.
   pose proof (cereg_shift sigma _ GT) as Gs.
   pose proof (cereg_shift sigma _ Gx) as Gv.
-  pose proof (cereg_ren xi _ (cereg_shift dvar _ (cereg_shift (dscons x (dcomp sigma tau)) _ G1))) as Gy.
-  assert (Ee : ceenv (cenv_ren xi (cenv_shift dvar (cenv_shift (dscons x (dcomp sigma tau)) (cenv_shift dshift rho)))) (cenv_shift sigma Ex)).
-  { refine (ceenv_trans _ _ _ (ceenv_ren xi _ _ (ceenv_trans _ _ _ (ceenv_shift_dvar _ (cereg_shift _ _ G1)) (gu_env rho G (dcomp sigma tau) x))) _).
-    exact (ceenv_ren_shift xi sigma tau rho G). }
-  assert (Qs : seq (dcomp dvar (dcomp (dscons x (dcomp sigma tau)) (dup delta))) (dcomp (dscons x (dcomp sigma dvar)) (dup Ds))).
+  pose proof (cereg_ren xi _ (cereg_shift dvar _ (cereg_shift (dcomp sigma tau) _ G))) as Gy.
+  assert (Ee : ceenv (cenv_ren xi (cenv_shift dvar (cenv_shift (dcomp sigma tau) rho))) (cenv_shift sigma Ex)).
+  { exact (ceenv_trans _ _ _ (ceenv_ren xi _ _ (ceenv_shift_dvar _ (cereg_shift _ _ G))) (ceenv_ren_shift xi sigma tau rho G)). }
+  assert (Qs : seq (dcomp dvar (dscons x (dcomp (dcomp sigma tau) delta))) (dcomp (dscons x (dcomp sigma dvar)) (dup Ds))).
   { refine (seq_trans _ _ _ (dcomp_id_l _) _).
+    intros [| i]; [reflexivity |].
+    change (dsubst (dcomp sigma tau) (delta i) = dsubst (dscons x (dcomp sigma dvar)) (dsubst dshift (dsubst tau (delta i)))).
     assert (Hd : forall (y : dim) s d, dsubst (dscons y s) (dsubst dshift d) = dsubst s d)
       by (intros y s d; rewrite dsubst_comp; apply dsubst_ext; intros j; reflexivity).
-    intros [| i]; [reflexivity |].
-    change (dsubst (dscons x (dcomp sigma tau)) (dsubst dshift (delta i)) = dsubst (dscons x (dcomp sigma dvar)) (dsubst dshift (dsubst tau (delta i)))).
-    rewrite !Hd, !dsubst_dcomp, dsubst_id; reflexivity. }
+    rewrite Hd, !dsubst_dcomp, dsubst_id; reflexivity. }
   pose proof (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GS Gy GS Gv (ceenv_refl _) (seq_refl _) Ee Qs C) as C1.
   assert (C2 : cteq (max k k') (ty_dsubst (dscons x sigma) L) (cenv_shift sigma GE) dvar A (cenv_shift sigma Ex) (dcomp (dscons x (dcomp sigma dvar)) (dup Ds))).
   { refine (cteq_trans _ _ _ _ _ _ _ _ _ _ Gs GS Gv (cteq_cumu _ _ _ _ _ _ _ _ _ (cteq_sym _ _ _ _ _ _ _ GS Gs C')) (cteq_cumu _ _ _ _ _ _ _ _ _ C1));

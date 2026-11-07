@@ -116,12 +116,8 @@ Proof.
   rewrite Ecs; exact (sat_entails_nil _ _ Hs).
 Qed.
 
-Let Rl s x : gty_rel (dctx s Delta) (ty_dsubst (dscons x s) A') Ac (Es s) (dscons x (Ds s)).
-Proof.
-  pose proof (gty_rel_dsubst (dscons x s) _ _ _ _ _ (cereg_shift dshift _ G) (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H)) as H1.
-  rewrite dctx_dscons_dshift in H1.
-  exact (gty_rel_eenv _ _ _ _ _ _ _ (cereg_shift _ _ (cereg_shift _ _ G)) (GS s) (gu_env rho G s _) (gu_seq delta s _) H1).
-Qed.
+Let Rl s x : gty_rel (dctx s Delta) (ty_dsubst (dscons x s) A') Ac (Es s) (dscons x (Ds s)) :=
+  gty_rel_line_point _ _ _ _ _ _ _ G (gp_rel _ _ _ _ _ _ _ _ _ _ _ _ _ H).
 
 Let finish s x u c :
   gl_one l Ac (Es s) (dscons x (Ds s)) (dctx s Delta) (ty_dsubst (dscons x s) A') u c ->
