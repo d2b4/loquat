@@ -37,21 +37,27 @@ fragment, which has no Kan composition and no Glue types.
     line's size (decision of 2026-11-06 in
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
-    - (n4e6) universes, at `com_u`, which C3 has no case for;
+    - (n4e6) universes, at `com_u`, which C3 has no case for. A line `TU j` has no subderivation in `glu`, so the
+      case reads a decoding's composition from the predicate at the level below, which the induction of (n4e7) holds
+      by an outer induction on the level, untested. Split, each part may split further:
+      - (n4e6b) `id_equiv` at a decoding glued and tied, from the semantic rules at the context `[TU j]`, after
+        `NbeSemIdEquiv.v`, with `GluingComRule.v`'s `gsem_com_of_kan` at `sq_at`'s `hcom`;
+      - (n4e6c) `coe_fun` and `coe_is_equiv` glued and tied where the tube's cofibration holds, after
+        `NbeKanCoeIsEquiv.v`, the coercion at `is_equiv`'s line by `gkan_pi`, `gkan_sigma` and `gkan_path`'s parts;
+      - (n4e6d) `com_u` glued at the universe from its parts, after `GluingCodeGlue.v`'s `gcode_glue_read`, at one
+        closure instead of a rule's instance, and the case `gkan_univ`;
     - (n4e8) `gkan_tie` (`GluingKanStage.v`), by the decision of 2026-11-06 on an argument's
       tie: from the closure's Kan predicate against any right side (`ckan_at_el_any`,
       `ckan_at_con_any` and the case at each former, generalising `NbeKanPiAny.v` beyond
       parts that are decodings), at the instance's line, which `gcom_prem`'s `gp_rel` relates to the
       closure;
-    - (n4e7) the induction, and the rule `T_com`. `GluingKan.v`'s `gcom_prem` asks
-      the model's relations of a composition's parts and of the composition, which
-      `NbeSemCom.v`'s `csem_com_prem` and `csem_com_at` give at the rule's line; at a
-      part of a line they should come from the line's `ckv` (`NbeKanLineAll.v`),
+    - (n4e7) the induction, and with it the rule `T_com`, by `GluingComRule.v`'s `gsem_com_of_kan`.
+      `GluingKan.v`'s `gcom_prem` asks the model's relations of a composition's parts and of the
+      composition; at a part of a line they should come from the line's `ckv` (`NbeKanLineAll.v`),
       untested. The cases at Π, Σ and path lines take their parts' predicates as
       `gpi_parts_kan`, `gsig_parts_kan` and `gpath_parts_kan`, at the swapped or
       lifted line, at every later stage of the environment, so the induction has to
       read a part at those stages.
-      `gp_rel` comes from the rule's `genv_line` and `genv_ty_rel`,
       `gkan_el_code`'s `unat` of the code line from the universe's `urel`, untested.
       At a Glue line, `gkan_glue_on` where `∀z.α` holds, and `gkan_glue_off` elsewhere, whose
       `gglue_parts_kan` the induction supplies at the parts and the model's Kan predicates;
