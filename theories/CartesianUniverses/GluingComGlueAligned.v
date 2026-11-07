@@ -77,7 +77,7 @@ Theorem gl_com_glue_at :
     (ceval (com_glue c0 T0 f0 B0 r r' a T B) rho delta).
 Proof.
   exact (gl_icom_at l c0 T0 f0 B0 rho delta Delta A' r r' (cor a (call c0)) Wi b Wc B G Hoff Pw
-    T' f' B' PB EB PT ET PF EF DB DT DF QL Pa KB GK KF HP KG).
+    T' f' B' PB EB PT ET PF EF DB DT DF QL Pa GK HP KG).
 Qed.
 
 (** The premises of the model's [icom_glue] at the widened tube. *)

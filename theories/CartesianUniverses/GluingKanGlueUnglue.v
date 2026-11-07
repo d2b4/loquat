@@ -17,8 +17,18 @@
 From Stdlib Require Import List PeanoNat.
 From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Export GluingKanGlueLine.
-From Loquat.CartesianUniverses Require Import GluingTieGlue GluingUnglue NbeGlueEval NbeKanIcomX Presupposition.
+From Loquat.CartesianUniverses Require Import GluingKanTieValid GluingTieGlue GluingUnglue NbeGlueEval NbeKanIcomX Presupposition.
 Import ListNotations.
+
+(** A composition's premises give what the incoherent composition reads of it. *)
+Lemma ic_brel_of_prem l B0 rho delta Delta A' r r' a t b c0 f0 T B : cereg rho ->
+  gcom_prem l B0 rho delta Delta A' r r' a t b (unglue c0 f0 T) (unglue (csubst1 r c0) (tm_dsubst1 r f0) B) ->
+  ic_brel B0 B0 c0 c0 a a f0 f0 T T B B r r r' r' rho rho delta.
+Proof.
+  intros G P; refine (conj (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ G P) (conj _ _)).
+  - intros Hs; exact (gcom_rel_tube _ _ _ _ _ _ _ _ _ _ _ _ _ G P Hs).
+  - intros Er; exact (gcom_rel_base _ _ _ _ _ _ _ _ _ _ _ _ _ G P Er).
+Qed.
 
 Section Unglue.
 Variables (l : nat) (c0 : cof) (T0 : ty) (f0 : tm) (B0 : ty) (rho : cenv) (delta : stage) (Delta : list ty) (A' : ty)
@@ -180,6 +190,13 @@ Proof.
   - exact (conj Er (conj Er' (conj Ea (conj HB (conj (icb_base _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G Hh)
       (conj (cper_unglue_tube _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G HA Da HE Ht)
         (icb_tube_base _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G Hh))))))).
+Qed.
+
+(** What the incoherent composition reads of the composition, at each later stage. *)
+Theorem gic_brel s : ic_brel B0 B0 c0 c0 a a f0 f0 T T B B r r r' r' (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta).
+Proof.
+  exact (ic_brel_of_prem _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift s _ G)
+    (gcom_prem_later _ _ _ _ s _ _ _ _ _ _ _ _ _ G gglue_unglue_prem)).
 Qed.
 
 End Unglue.

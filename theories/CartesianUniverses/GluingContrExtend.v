@@ -1,7 +1,7 @@
 (** [contr_extend] in C4's gluing family (Gluing.v): a glued contraction, tied to its closure, and an
     element glued and tied where [b] holds give the premises of the composition at the constant
     line ([gcontr_extend_prem]), and so the glued extension where the Kan predicate of gluing holds
-    there ([gl_contr_extend]), by a composition at any constant line ([gl_const_end]). Part (n4e5c2) of C4's Norm (docs/plans/c4-norm.md).
+    there, by a composition at any constant line ([gl_const_end]). Part (n4e5c2) of C4's Norm (docs/plans/c4-norm.md).
 
     Source: Written here, following C3's GluingContrAt.v (CartesianCircle), [glued_contr_extend_eval].
     Departure: the premises are a record whose model part is NbeKanContr.v's [ckan_prem_contr],
@@ -69,6 +69,16 @@ Proof.
   pose proof (cereg_shift dvar _ G) as G2.
   pose proof (cteq_const_line _ _ _ _ _ _ (dsubst delta r') G G (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G2 G2 G G (ceenv_shift_dvar _ G) (dcomp_id_l _) (ceenv_shift_dvar _ G) (dcomp_id_l _) (HA dvar))) as C1.
   exact (gl_one_model _ _ _ _ _ _ _ _ _ _ _ _ G G (cteq_sym _ _ _ _ _ _ _ G G C1) Pm G1).
+Qed.
+
+(** A composition's premises give what the extension's readers ask of it. *)
+Lemma ce_rel_of_prem l Ac rho delta Delta A' b t u C X : cereg rho ->
+  gcom_prem l (ty_dshift Ac) rho delta Delta A' d0 d1 b t u (contr_tube C X) (fst C) ->
+  ce_rel Ac Ac b b C C X X rho rho delta.
+Proof.
+  intros G P; split.
+  - exact (gcom_self _ _ _ _ _ _ _ _ _ _ _ _ _ G P).
+  - intros Hs; exact (gcom_rel_tube _ _ _ _ _ _ _ _ _ _ _ _ _ G P Hs).
 Qed.
 
 Section Extend.
@@ -156,15 +166,6 @@ Proof.
   - cbn [dsubst]; rewrite ty_dsubst1_shift.
     exact (gtie_ccof _ _ _ _ _ (creg_eval _ _ _ G) (ccof_sym _ _ (ccof_eval_fst _ _ _ G))
       (gtie_fst _ _ _ _ _ _ (TE_refl _ _ _ (contractible_wf _ _ _ WA)) RC Yc)).
-Qed.
-
-(** Where the Kan predicate of gluing holds at the constant line, the extension is glued and tied. *)
-Theorem gl_contr_extend : gkan l (ty_dshift Ac) rho delta ->
-  gl_one l Ac rho delta Delta A (contr_extend A c (csubst delta b) x) (ceval (contr_extend Ac C b X) rho delta) /\
-  gtie Delta A (contr_extend A c (csubst delta b) x) (ceval (contr_extend Ac C b X) rho delta).
-Proof.
-  intros KG.
-  exact (gl_const_end _ _ _ _ _ _ _ _ _ _ _ _ _ G HA KG gcontr_extend_prem).
 Qed.
 
 End Extend.

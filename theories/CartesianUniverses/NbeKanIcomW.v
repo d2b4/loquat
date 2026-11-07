@@ -142,25 +142,24 @@ End W.
 Corollary icw_b l a a' c c' T T' B B' f f' t t' b b' r r1 r' r1' rho rho' delta :
   cereg rho -> cereg rho' ->
   ic_hyps l a T f B a' T' f' B' rho rho' delta r r1 r' r1' c c' t t' b b' ->
-  ckan_at l B B' rho rho' delta ->
+  ic_brel B B' a a' c c' f f' t t' b b' r r1 r' r1' rho rho' delta ->
   cper (ty_dsubst1 r' B) rho delta
     (ceval (com B r r' c (unglue a f t) (unglue (csubst1 r a) (tm_dsubst1 r f) b)) rho delta)
     (ceval (com B' r1 r1' c' (unglue a' f' t') (unglue (csubst1 r1 a') (tm_dsubst1 r1 f') b'))
        rho' delta).
 Proof.
-  intros G G' H KB; apply (cper_ty1 _ _ _ _ _ _ G).
-  exact (proj1 (icb_com _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H KB)).
+  intros G G' H KB; apply (cper_ty1 _ _ _ _ _ _ G); exact (proj1 KB).
 Qed.
 
 (** * The premises at every later stage *)
 
 (** The premises of [cper_wglue] for the incoherent composition, all
-    but those of the fiber's extension, at every later stage, with [B]
-    Kan at each. *)
+    but those of the fiber's extension, at every later stage, with the
+    compositions in [B] related at each. *)
 Theorem icw_later l a a' c c' T T' B B' f f' t t' b b' r r1 r' r1' rho rho' delta :
   cereg rho -> cereg rho' ->
   ic_hyps l a T f B a' T' f' B' rho rho' delta r r1 r' r1' c c' t t' b b' ->
-  (forall s, ckan_at l B B' (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta)) ->
+  (forall s, ic_brel B B' a a' c c' f f' t t' b b' r r1 r' r1' (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta)) ->
   let g := tsplit c (tm_dsubst1 r' t) (ceq r r') b in
   let g' := tsplit c' (tm_dsubst1 r1' t') (ceq r1 r1') b' in
   (forall s, cteq l (ty_dsubst1 r' B) (cenv_shift s rho) (dcomp s delta)

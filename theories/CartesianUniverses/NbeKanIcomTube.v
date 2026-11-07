@@ -142,7 +142,7 @@ Variables (l : nat) (a a' c c' : cof) (T T' B B' : ty) (f f' t t' b b' : tm)
   (r r1 r' r1' : dim) (rho rho' : cenv) (delta : stage).
 Hypotheses (G : cereg rho) (G' : cereg rho')
   (H : ic_hyps l a T f B a' T' f' B' rho rho' delta r r1 r' r1' c c' t t' b b')
-  (KB : ckan_at l B B' rho rho' delta).
+  (KB : ic_brel B B' a a' c c' f f' t t' b b' r r1 r' r1' rho rho' delta).
 
 Let g := tsplit c (tm_dsubst1 r' t) (ceq r r') b.
 Let g' := tsplit c' (tm_dsubst1 r1' t') (ceq r1 r1') b'.
@@ -167,7 +167,7 @@ Theorem ict_unglue_com : Semantics.sat delta (cor c (ceq r r')) ->
     (ceval (com B r r' c (unglue a f t) (unglue (csubst1 r a) (tm_dsubst1 r f) b)) rho delta).
 Proof.
   intros Hd; pose proof H as ((Er & Er' & _) & _).
-  destruct (icb_com _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H KB) as (_ & Q & R).
+  destruct KB as (_ & Q & R).
   apply (cper_ty1 _ _ _ _ _ _ G), cper_l_unglue1; [exact G | exact G |].
   destruct Hd as [Hc | Hr].
   - (* where [β] holds, both are the other tube's [unglue] at [r'] *)

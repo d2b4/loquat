@@ -49,12 +49,10 @@ Let k' := app (snd (tm_dsubst1 r1' f')) v'.
 
 Hypotheses (G : cereg rho) (G' : cereg rho')
   (H : ic_hyps l a T f B a' T' f' B' rho rho' delta r r1 r' r1' c c' t t' b b')
-  (K : forall s, ckan_at l B B' (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta))
+  (K : forall s, ic_brel B B' a a' c c' f f' t t' b b' r r1 r' r1' (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta))
   (KW0 : ckan_at l (ty_dshift (ty_dsubst1 r' B)) (ty_dshift (ty_dsubst1 r1' B')) rho rho' delta)
   (KW : forall s, ckan_at l (ty_dshift (ty_dsubst1 r' B)) (ty_dshift (ty_dsubst1 r1' B'))
      (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta))
-  (KA : forall s, Semantics.sat (dcomp s delta) (csubst1 r' a) ->
-     ckan_at l (ty_dshift A) (ty_dshift A') (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta))
   (HA : forall s, Semantics.sat (dcomp s delta) (csubst1 r' a) -> forall sigma,
      cteq l A (cenv_shift sigma (cenv_shift s rho)) (dcomp sigma (dcomp s delta))
        A' (cenv_shift sigma (cenv_shift s rho')) (dcomp sigma (dcomp s delta)))
@@ -67,6 +65,27 @@ Let d := cor c (ceq r r').
 Let d' := cor c' (ceq r1 r1').
 Let h := contr_extend A k d (glue_to_fiber (csubst1 r' a) (tm_dsubst1 r' f) g).
 Let h' := contr_extend A' k' d' (glue_to_fiber (csubst1 r1' a') (tm_dsubst1 r1' f') g').
+Let gt := glue_to_fiber (csubst1 r' a) (tm_dsubst1 r' f) g.
+Let gt' := glue_to_fiber (csubst1 r1' a') (tm_dsubst1 r1' f') g'.
+
+(** The extension's readings, at each later stage where [α⟨r'/z⟩] holds, from the model's Kan predicate at the fiber's constant line. *)
+Lemma icom_ce_of_kan s : Semantics.sat (dcomp s delta) (csubst1 r' a) ->
+  ckan_at l (ty_dshift A) (ty_dshift A') (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta) ->
+  ce_rel A A' d d' k k' gt gt' (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta).
+Proof.
+  intros Hs KF.
+  assert (GS : forall E sigma, cereg E -> cereg (cenv_shift sigma (cenv_shift s E)))
+    by (intros; do 2 apply cereg_shift; assumption).
+  destruct (icw_later _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H K) as (_ & _ & Wd & _).
+  refine (ce_rel_of_kan _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G')
+    (HA s Hs) (HK s Hs) _
+    (icx_gtf_later _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H K s Hs
+      (fun sigma => cteq_refl _ _ _ _ _ _ _ (GS _ sigma G) (GS _ sigma G') (HA s Hs sigma))) KF).
+  intros sigma; rewrite !sat_later_iff; apply Wd.
+Qed.
+
+Hypothesis (KA : forall s, Semantics.sat (dcomp s delta) (csubst1 r' a) ->
+  ce_rel A A' d d' k k' gt gt' (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta)).
 
 (** The fiber's extension, where [α⟨r'/z⟩] holds, is related to the
     other, and, where [β ∨ r = r'] holds, to the other tube's fiber. *)
@@ -81,12 +100,11 @@ Proof.
   intros Hs.
   assert (GS : forall E sigma, cereg E -> cereg (cenv_shift sigma (cenv_shift s E)))
     by (intros; do 2 apply cereg_shift; assumption).
-  destruct (icw_later _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H K) as (_ & _ & Wd & _).
-  refine (cper_contr_extend _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G')
-    (KA s Hs) (HA s Hs) (HK s Hs) _
+  exact (cper_contr_extend _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G')
+    (HK s Hs)
     (icx_gtf_later _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H K s Hs
-      (fun sigma => cteq_refl _ _ _ _ _ _ _ (GS _ sigma G) (GS _ sigma G') (HA s Hs sigma)))).
-  intros sigma; rewrite !sat_later_iff; apply Wd.
+      (fun sigma => cteq_refl _ _ _ _ _ _ _ (GS _ sigma G) (GS _ sigma G') (HA s Hs sigma)))
+    (KA s Hs)).
 Qed.
 
 (** The premises of weak glue's tube. *)

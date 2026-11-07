@@ -62,6 +62,20 @@ Qed.
 
 End Ung.
 
+(** What the incoherent composition reads of the composition [b'] of the [unglue]s in [B]: it is
+    related to the other, where [β] holds to the other tube's [unglue] at [r'], and where [r = r'] to
+    the other base's [unglue]. *)
+Definition ic_brel (B B' : ty) (a a' c c' : cof) (f f' t t' b b' : tm) (r r1 r' r1' : dim) (E E' : cenv) (D : stage) : Prop :=
+  cper B E (dscons (dsubst D r') D)
+    (ceval (com B r r' c (unglue a f t) (unglue (csubst1 r a) (tm_dsubst1 r f) b)) E D)
+    (ceval (com B' r1 r1' c' (unglue a' f' t') (unglue (csubst1 r1 a') (tm_dsubst1 r1 f') b')) E' D) /\
+  (Semantics.sat D c -> cper B E (dscons (dsubst D r') D)
+     (ceval (com B r r' c (unglue a f t) (unglue (csubst1 r a) (tm_dsubst1 r f) b)) E D)
+     (ceval (unglue a' f' t') E' (dscons (dsubst D r') D))) /\
+  (dsubst D r = dsubst D r' -> cper B E (dscons (dsubst D r') D)
+     (ceval (com B r r' c (unglue a f t) (unglue (csubst1 r a) (tm_dsubst1 r f) b)) E D)
+     (ceval (unglue (csubst1 r1 a') (tm_dsubst1 r1 f') b') E' D)).
+
 Section Com.
 
 Variables (l : nat) (a a' c c' : cof) (T T' B B' : ty) (f f' t t' b b' : tm)
@@ -104,17 +118,7 @@ Qed.
 (** The composition [b'] in [B] of the [unglue]s of the tube and base:
     related, equal where [β] holds to the other tube's [unglue] at
     [r'], and where [r = r'] to the other base's [unglue]. *)
-Theorem icb_com :
-  cper B rho (dscons (dsubst delta r') delta)
-    (ceval (com B r r' c (unglue a f t) (unglue (csubst1 r a) (tm_dsubst1 r f) b)) rho delta)
-    (ceval (com B' r1 r1' c' (unglue a' f' t') (unglue (csubst1 r1 a') (tm_dsubst1 r1 f') b'))
-       rho' delta) /\
-  (Semantics.sat delta c -> cper B rho (dscons (dsubst delta r') delta)
-     (ceval (com B r r' c (unglue a f t) (unglue (csubst1 r a) (tm_dsubst1 r f) b)) rho delta)
-     (ceval (unglue a' f' t') rho' (dscons (dsubst delta r') delta))) /\
-  (dsubst delta r = dsubst delta r' -> cper B rho (dscons (dsubst delta r') delta)
-     (ceval (com B r r' c (unglue a f t) (unglue (csubst1 r a) (tm_dsubst1 r f) b)) rho delta)
-     (ceval (unglue (csubst1 r1 a') (tm_dsubst1 r1 f') b') rho' delta)).
+Theorem icb_com : ic_brel B B' a a' c c' f f' t t' b b' r r1 r' r1' rho rho' delta.
 Proof.
   pose proof H as ((Er & Er' & Ec & HA & _ & Ht & _) & HB & Da & HE).
   exact (KB r r1 r' r1' c c' _ _ _ _ Er Er' Ec HB
@@ -123,3 +127,14 @@ Proof.
 Qed.
 
 End Com.
+
+(** At a later stage. *)
+Corollary ic_brel_of_kan_later l a a' c c' T T' B B' f f' t t' b b' r r1 r' r1' rho rho' delta s : cereg rho -> cereg rho' ->
+  ic_hyps l a T f B a' T' f' B' rho rho' delta r r1 r' r1' c c' t t' b b' ->
+  ckan_at l B B' (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta) ->
+  ic_brel B B' a a' c c' f f' t t' b b' r r1 r' r1' (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta).
+Proof.
+  intros G G' H K.
+  exact (icb_com _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G')
+    (ic_hyps_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G' H) K).
+Qed.

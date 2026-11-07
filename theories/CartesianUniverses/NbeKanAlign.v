@@ -65,7 +65,9 @@ Lemma cper_icom_kan l a T f B a' T' f' B' rho rho' delta r r1 r' r1' c c' t t' b
     (ceval (icom_glue a' T' f' B' r1 r1' c' t' b') rho' delta).
 Proof.
   intros G G' H (K & KW0 & KW & KA & HA & HK).
-  exact (cper_icom _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H K KW0 KW KA HA HK).
+  pose proof (fun s => ic_brel_of_kan_later _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G' H (K s)) as Kb.
+  exact (cper_icom _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H Kb KW0 KW HA HK
+    (fun s Hs => icom_ce_of_kan _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H Kb HA HK s Hs (KA s Hs))).
 Qed.
 
 Lemma cper_icom_tube_kan l a T f B a' T' f' B' rho rho' delta r r1 r' r1' c c' t t' b b' :
@@ -77,7 +79,9 @@ Lemma cper_icom_tube_kan l a T f B a' T' f' B' rho rho' delta r r1 r' r1' c c' t
     (ceval (tsplit c' (tm_dsubst1 r1' t') (ceq r1 r1') b') rho' delta).
 Proof.
   intros G G' H (K & KW0 & KW & KA & HA & HK).
-  exact (cper_icom_tube _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H K KW0 KW KA HA HK).
+  pose proof (fun s => ic_brel_of_kan_later _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G' H (K s)) as Kb.
+  exact (cper_icom_tube _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H Kb KW0 KW HA HK
+    (fun s Hs => icom_ce_of_kan _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' H Kb HA HK s Hs (KA s Hs))).
 Qed.
 
 (** * The aligned composition on the cofibration *)

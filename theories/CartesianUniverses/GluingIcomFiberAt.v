@@ -60,8 +60,7 @@ Hypotheses (DB : forall s, glu l B0 (cenv_shift s Eg) (dcomp s Dg) (PB s) (EB s)
      glu l (equiv T0 B0) (cenv_shift s Eg) (dcomp s Dg) (PF s) (EF s))
   (QL : ty_eq [] Gg A' (TGlue a' T' f' B'))
   (Pa : gglue_parts c0 T0 f0 B0 Eg Dg PB PT EF Gg a' T' f' B').
-Hypotheses (KB : forall s, ckan_at l B0 B0 (cenv_shift s rho) (cenv_shift s rho) (dcomp s delta))
-  (GK : forall s, gkan l B0 (cenv_shift s rho) (dcomp s delta)).
+Hypothesis (GK : forall s, gkan l B0 (cenv_shift s rho) (dcomp s delta)).
 
 Local Notation Es s := (cenv_shift s rho).
 Local Notation Ds s := (dcomp s delta).
@@ -86,6 +85,7 @@ Local Notation Xi := (glue_to_fiber ai Fi gi).
 Local Notation Xc := (glue_to_fiber (csubst1 r' c0) Fc gc).
 
 Let GS s : cereg (Es s) := cereg_shift s _ G.
+Let KB := gic_brel l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H a' T' f' B' PB EB PT ET PF EF DB DT DF QL Pa.
 Let Hh : ic_hyps l c0 T0 f0 B0 c0 T0 f0 B0 rho rho delta r r r' r' a a T T B B := gu_hyps _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G Hoff H.
 Let Hs s := ic_hyps_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G Hh.
 Let Parts := icom_glue_parts _ _ _ _ _ _ _ _ _ _ _ (kan_ok_conv _ _ _ _ _ _ _ _ (gp_kan _ _ _ _ _ _ _ _ _ _ _ _ _ H) QL).
@@ -179,29 +179,20 @@ Proof.
       (cper_glue_to_fiber_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ (GS s) P Hon PU PE))).
 Qed.
 
-(** Where the Glue line's cofibration holds at the target, the extension of the fiber over the
-    composition of the [unglue]s is glued and tied to its value, given the parts' Kan predicates of
-    gluing at the fiber's constant line. *)
-Theorem gl_icom_fiber_at s : decide [] (csubst (Ds s) (csubst1 r' c0)) = true ->
-  gfiber_parts_kan l (ty_dshift Tc) (ty_dshift Bc) (Es s) (Ds s) ->
-  gl_one l Ac (Es s) (Ds s) (dctx s Delta) (ty_dsubst s Ai)
-    (tm_dsubst s (contr_extend Ai (app (snd Fi) vi) (csubst delta d) Xi))
-    (ceval (contr_extend Ac (app (snd Fc) Vc) d Xc) (Es s) (Ds s)) /\
-  gtie (dctx s Delta) (ty_dsubst s Ai)
-    (tm_dsubst s (contr_extend Ai (app (snd Fi) vi) (csubst delta d) Xi))
-    (ceval (contr_extend Ac (app (snd Fc) Vc) d Xc) (Es s) (Ds s)).
+(** Where the Glue line's cofibration holds at the target, the premises of the composition that
+    extends the fiber. *)
+Let fiber_prem s (Hon : decide [] (csubst (Ds s) (csubst1 r' c0)) = true) :
+  gcom_prem l (ty_dshift Ac) (Es s) (Ds s) (dctx s Delta) (ty_dshift (ty_dsubst s Ai)) d0 d1 d
+    (contr_tube (tm_dsubst s (app (snd Fi) vi)) (tm_dsubst s Xi)) (fst (tm_dsubst s (app (snd Fi) vi)))
+    (contr_tube (app (snd Fc) Vc) Xc) (fst (app (snd Fc) Vc)).
 Proof.
-  intros Hon HP.
   pose proof (Point s Hon) as P.
   pose proof (GS s) as GE.
   assert (Eb : csubst s (csubst delta d) = csubst (Ds s) d) by apply csubst_comp.
-  rewrite tm_dsubst_contr_extend, Eb.
   assert (Gc : gl l (contractible Ac) (Es s) (Ds s) (dctx s Delta) (contractible (ty_dsubst s Ai))
     (tm_dsubst s (app (snd Fi) vi)) (ceval (app (snd Fc) Vc) (Es s) (Ds s))).
   { rewrite ty_dsubst_hfiber; exact (gl_equiv_contr _ _ _ _ _ _ _ _ _ _ _ _ GE P). }
-  assert (GK2 : gkan l (ty_dshift Ac) (Es s) (Ds s)).
-  { unfold ty_dshift at 1; rewrite ty_dsubst_hfiber; exact (gkan_hfiber _ _ _ _ _ _ _ GE HP). }
-  refine (gl_contr_extend l (ty_dsubst s Ai) Ac _ (app (snd Fc) Vc) (tm_dsubst s Xi) Xc d (Es s) (Ds s) (dctx s Delta) GE _ _ _ _ Gc _ _ _ _ _ _ GK2).
+  refine (gcontr_extend_prem l (ty_dsubst s Ai) Ac _ (app (snd Fc) Vc) (tm_dsubst s Xi) Xc d (Es s) (Ds s) (dctx s Delta) GE _ _ _ _ Gc _ _ _ _ _ _).
   - destruct (wf_sigma_inv _ _ _ _ (has_ty_wf_ty _ _ _ _ (gl_typed _ _ _ _ _ _ _ _ Gc))) as (WX & _); exact WX.
   - rewrite ty_dsubst_hfiber; exact (gty_fiber_point _ _ _ _ _ _ _ _ _ _ _ _ GE P).
   - rewrite ty_dsubst_hfiber; exact (proj1 (gty_rel_fiber_point _ _ _ _ _ _ _ _ _ _ _ _ GE P)).
@@ -226,6 +217,34 @@ Proof.
   - intros s' Hs'.
     pose proof (proj2 (proj2 (fib (dcomp s' s) (decide_comp_on _ _ _ _ (decide_later _ _ s' Hon)) (proj1 (sat_later_iff _ _ _ _) Hs')))) as F.
     exact (cper_eval_later _ _ _ _ _ _ _ _ G G F).
+Qed.
+
+(** What the incoherent composition reads of the extension, there. *)
+Theorem gic_ce_rel s : decide [] (csubst (Ds s) (csubst1 r' c0)) = true ->
+  ce_rel Ac Ac d d (app (snd Fc) Vc) (app (snd Fc) Vc) Xc Xc (Es s) (Es s) (Ds s).
+Proof. intros Hon; exact (ce_rel_of_prem _ _ _ _ _ _ _ _ _ _ _ (GS s) (fiber_prem s Hon)). Qed.
+
+(** The extension is glued and tied to its value, given the parts' Kan predicates of gluing at the
+    fiber's constant line. *)
+Theorem gl_icom_fiber_at s : decide [] (csubst (Ds s) (csubst1 r' c0)) = true ->
+  gfiber_parts_kan l (ty_dshift Tc) (ty_dshift Bc) (Es s) (Ds s) ->
+  gl_one l Ac (Es s) (Ds s) (dctx s Delta) (ty_dsubst s Ai)
+    (tm_dsubst s (contr_extend Ai (app (snd Fi) vi) (csubst delta d) Xi))
+    (ceval (contr_extend Ac (app (snd Fc) Vc) d Xc) (Es s) (Ds s)) /\
+  gtie (dctx s Delta) (ty_dsubst s Ai)
+    (tm_dsubst s (contr_extend Ai (app (snd Fi) vi) (csubst delta d) Xi))
+    (ceval (contr_extend Ac (app (snd Fc) Vc) d Xc) (Es s) (Ds s)).
+Proof.
+  intros Hon HP.
+  pose proof (Point s Hon) as P.
+  pose proof (GS s) as GE.
+  assert (Eb : csubst s (csubst delta d) = csubst (Ds s) d) by apply csubst_comp.
+  rewrite tm_dsubst_contr_extend, Eb.
+  assert (GK2 : gkan l (ty_dshift Ac) (Es s) (Ds s)).
+  { unfold ty_dshift at 1; rewrite ty_dsubst_hfiber; exact (gkan_hfiber _ _ _ _ _ _ _ GE HP). }
+  exact (gl_const_end _ _ _ _ _ _ _ _ _ _ _ _ _ GE
+    (fun s' => cteq_fiber_point _ _ _ _ _ _ _ _ _ _ _ _ GE P _ _ _ (kreach_shift _ _ _ _ _ _ _ (kreach_refl _ _ _)))
+    GK2 (fiber_prem s Hon)).
 Qed.
 
 End Fiber.

@@ -33,7 +33,7 @@
 
 From Loquat.CartesianInterval Require Import Stages InstanceLaws.
 From Loquat.CartesianUniverses Require Export NbeEquivContr NbeKanIcomB.
-From Loquat.CartesianUniverses Require Import NbeKanExt ComGlueLaws.
+From Loquat.CartesianUniverses Require Import ComGlueLaws.
 
 (** * Along the environments reached *)
 
@@ -69,7 +69,7 @@ Variables (l : nat) (a a' c c' : cof) (T T' B B' : ty) (f f' t t' b b' : tm) (r 
   (rho rho' : cenv) (delta : stage).
 Hypotheses (G : cereg rho) (G' : cereg rho')
   (H : ic_hyps l a T f B a' T' f' B' rho rho' delta r r1 r' r1' c c' t t' b b')
-  (KB : forall s, ckan_at l B B' (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta))
+  (KB : forall s, ic_brel B B' a a' c c' f f' t t' b b' r r1 r' r1' (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta))
   (HTr : forall E1 E1' D1, kreach rho rho' delta E1 E1' D1 -> Semantics.sat D1 (csubst1 r' a) ->
      cteq l (ty_dsubst1 r' T) E1 D1 (ty_dsubst1 r1' T') E1' D1)
   (HBr : forall E1 E1' D1, kreach rho rho' delta E1 E1' D1 -> Semantics.sat D1 (csubst1 r' a) ->
@@ -121,13 +121,14 @@ Lemma icc_com s sigma :
     (ceval v' (cenv_shift sigma (cenv_shift s rho')) (dcomp sigma (dcomp s delta))).
 Proof.
   pose proof (GS s sigma _ G) as GE; pose proof (GS s sigma _ G') as GE'.
-  assert (K2 : ckan_at l B B' (cenv_shift sigma (cenv_shift s rho)) (cenv_shift sigma (cenv_shift s rho'))
-    (dcomp sigma (dcomp s delta))).
-  { refine (ckan_at_ext _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G') GE GE'
-      (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G)) (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G'))
-      (dcomp_assoc _ _ _) (KB (dcomp sigma s))). }
-  pose proof (icb_com _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ GE GE' (icc_hyps s sigma) K2) as (P & _).
-  apply (cper_ty1 _ _ _ _ _ _ GE); exact P.
+  assert (Q : seq (dscons (dsubst (dcomp (dcomp sigma s) delta) r') (dcomp (dcomp sigma s) delta))
+    (dscons (dsubst (dcomp sigma (dcomp s delta)) r') (dcomp sigma (dcomp s delta)))).
+  { intros [| i]; cbn [dscons]; [apply dsubst_ext, dcomp_assoc | apply dcomp_assoc]. }
+  apply (cper_ty1 _ _ _ _ _ _ GE).
+  exact (cper_move _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) GE (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G)) Q
+    (comp_eq_eval _ _ _ _ _ (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G)) (dcomp_assoc _ _ _))
+    (comp_eq_eval _ _ _ _ _ (ceenv_sym _ _ (ceenv_shift_comp _ _ _ G')) (dcomp_assoc _ _ _))
+    (creg_eval _ _ _ GE) (creg_eval _ _ _ GE') (proj1 (KB (dcomp sigma s)))).
 Qed.
 
 (** The fibers over the two compositions are equal. *)

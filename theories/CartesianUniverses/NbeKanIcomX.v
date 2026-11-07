@@ -160,7 +160,7 @@ Qed.
 (** With [B] Kan and the fiber type equal to itself, where [α⟨r'/z⟩]
     and [β ∨ r = r'] hold, the paper's [glue_to_fiber] of the tubes is
     related at the fiber over [b']. *)
-Theorem icx_gtf : ckan_at l B B' rho rho' delta ->
+Theorem icx_gtf : ic_brel B B' a a' c c' f f' t t' b b' r r1 r' r1' rho rho' delta ->
   cteq l (hfiber (ty_dsubst1 r' T) (ty_dsubst1 r' B) (equiv_fun (tm_dsubst1 r' f)) v) rho delta
     (hfiber (ty_dsubst1 r' T) (ty_dsubst1 r' B) (equiv_fun (tm_dsubst1 r' f)) v) rho delta ->
   decide [] (csubst delta (csubst1 r' a)) = true -> Semantics.sat delta (cor c (ceq r r')) ->
@@ -201,7 +201,7 @@ End X.
 
 (** * [glue_to_fiber] of the tubes at every later stage *)
 
-(** With [B] Kan at every later stage, and the fiber type equal to
+(** With the compositions in [B] related at every later stage, and the fiber type equal to
     itself at every stage after one where [α⟨r'/z⟩] holds,
     [glue_to_fiber] of the tubes is related at the fiber over [b'] at
     each such stage where [β ∨ r = r'] holds, as the extension of a
@@ -209,7 +209,7 @@ End X.
 Theorem icx_gtf_later l a a' c c' T T' B B' f f' t t' b b' r r1 r' r1' rho rho' delta :
   cereg rho -> cereg rho' ->
   ic_hyps l a T f B a' T' f' B' rho rho' delta r r1 r' r1' c c' t t' b b' ->
-  (forall s, ckan_at l B B' (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta)) ->
+  (forall s, ic_brel B B' a a' c c' f f' t t' b b' r r1 r' r1' (cenv_shift s rho) (cenv_shift s rho') (dcomp s delta)) ->
   let g := tsplit c (tm_dsubst1 r' t) (ceq r r') b in
   let g' := tsplit c' (tm_dsubst1 r1' t') (ceq r1 r1') b' in
   let v := com B r r' c (unglue a f t) (unglue (csubst1 r a) (tm_dsubst1 r f) b) in

@@ -37,11 +37,9 @@ fragment, which has no Kan composition and no Glue types.
     line's size (decision of 2026-11-06 in
     [decisions.md](../process/decisions.md), which gives the motive). Split,
     each part may split further:
-    - (n4e7d3b2) The base and the fiber in `icom_wt`: `ict_unglue_com`, `icw_later`, `icom_base` and `icom_fiber` read
-      `gglue_parts_kan`'s `gpk_base` and `gpk_fib`, for a composition's relations that `gcom_self`, `gcom_rel_tube` and
-      `gcom_rel_base` give, untested (decision of 2026-11-06 in [decisions.md](../process/decisions.md)).
-    - (n4e7d3b3) `gk_left_l`, which `gkan_glue_off` reads with `ic_kan`, `KT` and `KTs`, and the record's fields
-      `gpk_glue`, `gpk_fill` and `gpk_tgt`, untested.
+    - (n4e7d3b3) `gk_left_l`, which `gkan_glue_off` reads with `ic_kan`, `KT` and `KTs`, and through them
+      every `ckan_at` field of `gglue_parts_kan`, untested (decision of 2026-11-06 in
+      [decisions.md](../process/decisions.md)).
     - (n4e7) the induction, and with it the rule `T_com`, by `GluingComRule.v`'s `gsem_com_of_kan`.
       The cases at Π, Σ and path lines take their parts' predicates as
       `gpi_parts_kan`, `gsig_parts_kan` and `gpath_parts_kan`, at the swapped or

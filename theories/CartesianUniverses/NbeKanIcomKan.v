@@ -97,11 +97,12 @@ Qed.
 Theorem ic_kan_widened :
   ic_kan l a T f B a' T' f' B' rho rho' delta r r1 r' r1' (cor c (call a)) (cor c' (call a')) W W' b b'.
 Proof.
+  pose proof (fun s => ic_brel_of_kan_later _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s G G' HW (KB s)) as Kb.
   split; [exact KB |]; split.
   { exact (ckan_at_dvar _ _ _ _ _ _ G G' (KB0 dvar)). }
   split; [exact KB0 |]; split; [exact ick_fiber |]; split.
-  - exact (icc_fiber_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' HW KB HTr HBr).
-  - exact (icc_contr _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' HW KB HTr HBr).
+  - exact (icc_fiber_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' HW Kb HTr HBr).
+  - exact (icc_contr _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' HW Kb HTr HBr).
 Qed.
 
 End IcKan.

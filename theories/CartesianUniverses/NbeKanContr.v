@@ -159,11 +159,17 @@ Proof.
     (seq_sym _ _ (dshift_seq _ _)) (ceenv_refl _) (seq_sym _ _ (dshift_seq _ _)) H).
 Qed.
 
+(** What the extension's readers ask of it: it is related to the other, and, where [b] holds, to the
+    other tube at [1]. *)
+Definition ce_rel (A A' : ty) (b b' : cof) (c c' x x' : tm) (E E' : cenv) (D : stage) : Prop :=
+  cper (ty_dshift A) E (dscons d1 D) (ceval (contr_extend A c b x) E D) (ceval (contr_extend A' c' b' x') E' D) /\
+  (Semantics.sat D b -> cper (ty_dshift A) E (dscons d1 D) (ceval (contr_extend A c b x) E D)
+     (ceval (contr_tube c' x') E' (dscons d1 D))).
+
 Section Extend.
 
 Variables (l : nat) (A A' : ty) (c c' x x' : tm) (b b' : cof) (rho rho' : cenv) (delta : stage).
 Hypotheses (G : cereg rho) (G' : cereg rho')
-  (K : ckan_at l (ty_dshift A) (ty_dshift A') rho rho' delta)
   (HL : forall sigma, cteq l A (cenv_shift sigma rho) (dcomp sigma delta)
      A' (cenv_shift sigma rho') (dcomp sigma delta))
   (Hc : forall sigma, cper (contractible A) (cenv_shift sigma rho) (dcomp sigma delta)
@@ -215,23 +221,28 @@ Proof.
   exact (conj eq_refl (conj eq_refl (conj Eb (conj HA (conj Hb (conj Ht Htb)))))).
 Qed.
 
+(** The relations, from the model's Kan predicate at the constant line. *)
+Lemma ce_rel_of_kan : ckan_at l (ty_dshift A) (ty_dshift A') rho rho' delta ->
+  ce_rel A A' b b' c c' x x' rho rho' delta.
+Proof.
+  intros K; destruct ckan_prem_contr as (_ & _ & _ & HA & Hb & Ht & Htb).
+  destruct (K d0 d0 d1 d1 b b' (contr_tube c x) (contr_tube c' x') (fst c) (fst c') eq_refl eq_refl
+    Eb HA Hb Ht Htb) as (P & Q & _).
+  exact (conj P Q).
+Qed.
+
 (** [contr_extend] is a [com] in the constant line of [A], whose tube,
     where [b] holds, is the contraction's path to [x], and whose base
     is the contraction's centre: the two sides are related, and where
     [b] holds the left one is related to [x']. *)
-Theorem cper_contr_extend :
+Theorem cper_contr_extend : ce_rel A A' b b' c c' x x' rho rho' delta ->
   cper A rho delta (ceval (contr_extend A c b x) rho delta)
     (ceval (contr_extend A' c' b' x') rho' delta) /\
   (Semantics.sat delta b ->
    cper A rho delta (ceval (contr_extend A c b x) rho delta) (ceval x' rho' delta)).
 Proof.
-  pose proof (cper_eval_dvar _ _ _ _ _ _ G G' (Hc dvar)) as Hc0.
-  change (contr_extend A c b x) with (com (ty_dshift A) d0 d1 b (contr_tube c x) (fst c)).
-  change (contr_extend A' c' b' x') with (com (ty_dshift A') d0 d1 b' (contr_tube c' x') (fst c')).
-  destruct ckan_prem_contr as (_ & _ & _ & HA & Hb & Ht & Htb).
-  destruct (K d0 d0 d1 d1 b b' (contr_tube c x) (contr_tube c' x') (fst c) (fst c') eq_refl eq_refl
-    Eb HA Hb Ht Htb) as (P & Q & _).
-  cbn [dsubst] in P, Q; split; [exact (proj1 (cper_dshift _ _ _ _ _ _ G) P) |].
+  intros (P & Q); pose proof (cper_eval_dvar _ _ _ _ _ _ G G' (Hc dvar)) as Hc0.
+  split; [exact (proj1 (cper_dshift _ _ _ _ _ _ G) P) |].
   (* where [b] holds: the tube at [1], the contraction's path's end, is [x] *)
   intros Hs; specialize (Q Hs); apply (proj1 (cper_dshift A rho delta d1 _ _ G)) in Q.
   assert (Hs0 : Semantics.sat (dcomp dvar delta) b)

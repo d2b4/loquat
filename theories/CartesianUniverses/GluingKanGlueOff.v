@@ -129,7 +129,7 @@ Proof.
   (* the parts *)
   destruct K as [KA KL GKL KB GK KF HP KW KG].
   pose proof (gl_com_glue_at l c0 T0 f0 B0 rho delta Delta A' r r' a t b T B G Hoff H T' f' B' QL KL GKL
-    PB EB PT ET PF EF DB DT DF Pa2 KB GK (KF _ _ _ _ _) (HP _) (KG _)) as (O & _).
+    PB EB PT ET PF EF DB DT DF Pa2 GK (HP _) (KG _)) as (O & _).
   (* the composition, as [com_glue] *)
   pose proof (gp_kan _ _ _ _ _ _ _ _ _ _ _ _ _ H) as HK.
   pose proof (kan_ok_conv _ _ _ _ _ _ _ _ HK QL) as HK'.
