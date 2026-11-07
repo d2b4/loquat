@@ -6,8 +6,8 @@
     the closure's domain at a later stage and renaming ([cteq_pi_fill_line]), so the motive at the
     domain's derivations gives the predicate there ([gkan_mot_pi_fill]), the first half of
     GluingKanPi.v's [gpi_parts_kan]. The family at the filler is equal to the closure's family at
-    the filler's value, which is related at the domain, so the motive at the family's derivations
-    gives the second half ([gkan_mot_pi_fam]), and both give [gpi_parts_kan]
+    the filler's value, which is related at the domain ([cteq_pi_fam_line]), so the motive at the
+    family's derivations gives the second half ([gkan_mot_pi_fam]), and both give [gpi_parts_kan]
     ([gkan_mot_pi_parts]). At a Σ line equal to a Σ closure, the first components' line and
     the filler's are equal to the closure's domain, at the same stage and at a later one, and
     the second components' line over a term related along the line to the family at the term's
@@ -111,11 +111,9 @@ Qed.
 
 (** * At a Π line's family *)
 
-(** The motive at the family's derivations, at every renaming, stage and argument, gives the
-    predicate at the family at each argument's filler, the filler related to itself. *)
-Theorem gkan_mot_pi_fam l A1 B1 X1 Y1 rho delta E D : cereg rho -> cereg E ->
-  (forall xi sigma c, cper X1 (cenv_ren xi (cenv_shift sigma E)) (dcomp sigma D) c c ->
-     gkan_mot l Y1 (ccons c (cenv_ren xi (cenv_shift sigma E))) (dcomp sigma D)) ->
+(** The family at an argument's filler, the filler's value related at the domain, is equal to the
+    closure's family at that value, which is related at the closure's domain. *)
+Lemma cteq_pi_fam_line l A1 B1 X1 Y1 rho delta E D : cereg rho -> cereg E ->
   cteq l (TPi A1 B1) (cenv_shift dshift rho) (dup delta) (TPi X1 Y1) E D ->
   forall r' xi e, cper A1 (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar (dscons (dsubst delta r') delta)) e e ->
   let Ee := ccons e (cenv_ren xi (cenv_shift dvar rho)) in
@@ -123,14 +121,16 @@ Theorem gkan_mot_pi_fam l A1 B1 X1 Y1 rho delta E D : cereg rho -> cereg E ->
   let AS := ty_ren S A1 in
   let E0 := cenv_shift dshift Ee in
   let Fv := fill AS r' cbot abort (var 0) in
-  cper AS E0 (dup D0) (ceval Fv E0 (dup D0)) (ceval Fv E0 (dup D0)) ->
-  gkan l (ty_subst (scons Fv (fun n => var (S n))) B1) Ee D0.
+  let v := ceval Fv E0 (dup D0) in
+  cper AS E0 (dup D0) v v ->
+  cper X1 (cenv_ren xi (cenv_shift dvar E)) (dcomp dvar D) v v /\
+  cteq l (ty_subst (scons Fv (fun n => var (S n))) B1) E0 (dup D0)
+    Y1 (ccons v (cenv_ren xi (cenv_shift dvar E))) (dcomp dvar D).
 Proof.
-  intros G GE IH C r' xi e He Ee D0 AS E0 Fv Hv.
+  intros G GE C r' xi e He Ee D0 AS E0 Fv v Hv.
   destruct (cper_reg _ _ _ _ _ He) as (Re & _).
   assert (GEe : cereg Ee) by (unfold Ee; reg).
   assert (GE0 : cereg E0) by (unfold E0; reg).
-  set (v := ceval Fv E0 (dup D0)) in *.
   assert (Rv : creg v) by (apply creg_eval, GE0).
   assert (G1 : cereg (cenv_shift dshift rho)) by reg.
   destruct (cteq_pi_fam _ _ _ _ _ _ _ _ _ xi dvar G1 GE C) as (TA & TB); cbv zeta in TA, TB.
@@ -148,6 +148,7 @@ Proof.
   assert (GE1 : cereg (cenv_ren xi (cenv_shift dvar E))) by reg.
   pose proof (cper_eenv _ _ _ _ _ _ _ GS GE' EE QD (proj1 (cper_ty_ren _ _ _ _ _ _ GE0) Hv)) as Hv'.
   pose proof (proj1 (cper_teq _ _ _ _ _ _ _ v v GE' GE1 TA) Hv') as HX.
+  split; [exact HX |].
   (* The family at the filler's value. *)
   assert (GZ : cereg (ccons v (fun k => E0 (S k)))) by (apply cereg_ccons; [exact Rv | exact GS]).
   assert (GZ' : cereg (ccons v E')) by (apply cereg_ccons; [exact Rv | exact GE']).
@@ -157,8 +158,28 @@ Proof.
   { refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GY GZ' GY GZ (ceenv_refl _) (seq_refl _) _ (seq_sym _ _ QD) K).
     apply ceenv_ccons; [apply comp_eq_refl | exact (ceenv_sym _ _ EE)]. }
   apply (cteq_sym _ _ _ _ _ _ _ GY GZ) in K1.
-  apply (IH xi dvar v HX); [exact GEe |].
   exact (cteq_trans _ _ _ _ _ _ _ _ _ _ GE0 GZ GY (cteq_inst l S Fv B1 E0 (dup D0) GE0 (cteq_refl _ _ _ _ _ _ _ GZ GY K1)) K1).
+Qed.
+
+(** The motive at the family's derivations, at every renaming, stage and argument, gives the
+    predicate at the family at each argument's filler, the filler related to itself. *)
+Theorem gkan_mot_pi_fam l A1 B1 X1 Y1 rho delta E D : cereg rho -> cereg E ->
+  (forall xi sigma c, cper X1 (cenv_ren xi (cenv_shift sigma E)) (dcomp sigma D) c c ->
+     gkan_mot l Y1 (ccons c (cenv_ren xi (cenv_shift sigma E))) (dcomp sigma D)) ->
+  cteq l (TPi A1 B1) (cenv_shift dshift rho) (dup delta) (TPi X1 Y1) E D ->
+  forall r' xi e, cper A1 (cenv_ren xi (cenv_shift dvar rho)) (dcomp dvar (dscons (dsubst delta r') delta)) e e ->
+  let Ee := ccons e (cenv_ren xi (cenv_shift dvar rho)) in
+  let D0 := dcomp dvar delta in
+  let AS := ty_ren S A1 in
+  let E0 := cenv_shift dshift Ee in
+  let Fv := fill AS r' cbot abort (var 0) in
+  cper AS E0 (dup D0) (ceval Fv E0 (dup D0)) (ceval Fv E0 (dup D0)) ->
+  gkan l (ty_subst (scons Fv (fun n => var (S n))) B1) Ee D0.
+Proof.
+  intros G GE IH C r' xi e He Ee D0 AS E0 Fv Hv.
+  destruct (cteq_pi_fam_line _ _ _ _ _ _ _ _ _ G GE C r' xi e He Hv) as (HX & T).
+  destruct (cper_reg _ _ _ _ _ He) as (Re & _).
+  apply (IH xi dvar _ HX); [unfold Ee; reg | exact T].
 Qed.
 
 (** The motive at a Π closure's domain and family gives what the case at Π reads of a line equal
