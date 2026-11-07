@@ -769,3 +769,25 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
+- C4's checker files (`CartesianUniverses/`) take a closure related to a type to its instance at the identity
+  stage twice by the same `crel_ty_eenv` step, with `ceenv_shift_dvar` and `dcomp_id_l`: in `CheckerLam.v`'s
+  `crel_ty_cof_nil` and inside `CheckerCtxCof.v`'s `crel_ctx_cof_nil`, whose type-by-type relation under no
+  hypotheses is `crel_ty_cof_nil` at each closure. `crel_ty_cof_nil` and its converse `crel_ty_of_cof_nil` state a
+  fact of `crel_ty_cof` alone, which the open parts (e3d3b3b) to (e3d3d) of C4's Dec (`docs/plans/c4-dec.md`) use
+  for pairs and eliminations under no hypotheses. Fixing it states the step once, beside `crel_ctx_cof_nil`. Fix:
+  move the two lemmas to `CheckerCtxCof.v`, after `crel_ty_eenv`, and prove `crel_ctx_cof_nil`'s face case by
+  `crel_ty_cof_nil`.
+- C4's checker files prove twice that a context of closures has a regular environment. `CheckerCtx.v`'s
+  `cereg_senv`, from `crel_ctx Gamma D`, and `CheckerSyn.v`'s `cereg_senv_reg`, from `Forall clo_reg D`, are the
+  same induction, and the first is the second after `crel_ctx Gamma D -> Forall clo_reg D`, which
+  `CheckerCtxCof.v`'s `crel_ctx_cof_nil` proves inline by a third induction. Fixing it leaves one lemma of
+  regularity for the checker's contexts, which every case that extends a context reads. Fix: move `clo_reg` from
+  `CheckerConv.v` to `CheckerCtx.v`, state there `crel_ctx_reg` and `cereg_senv_reg`, replace `cereg_senv` at its
+  five uses in `CheckerCtx.v`, and use `crel_ctx_reg` in `crel_ctx_cof_nil`.
+- C4's checker re-derives two facts of normal types. `CheckerLam.v`'s `crel_nbety`, every reading of a closure
+  related to a type being the type's normal type, is derived inline twice in `CheckerConv.v`'s `crel_ty_eq`, by
+  `crel_read` and `crbty_unique`; and `CheckerLam.v`'s `nbety_not_pi` repeats the proof of `HeadInversion.v`'s
+  `nbety_pi_head` (`wf_pi_inv`, `nfty_of_normty` twice, `nbety_unique` at `nbety_pi`) instead of applying it. The
+  open parts (e3d3b3b) to (e3d3d), whose cases fail when a closure reads no Σ or Π head, would copy both. Fix: move
+  `crel_nbety` to `CheckerConv.v` after `crel_read` and use it in `crel_ty_eq`; prove `nbety_not_pi` from
+  `nbety_pi_head` and `TE_sym`.
