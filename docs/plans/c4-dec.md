@@ -22,9 +22,31 @@ and C3's `FaceDecision.v`.
   `Checker*.v` (its fragment of terms whose λ, pairs, `abort`, systems
   and `glue` stand in checking positions) with the cases of codes,
   decodings, universes and lifts after C4-SNe's `Checker.v`, proved
-  sound and complete. Open: how the checker reads the head of a type it
-  infers (C3 reads it by inversion of type equality, `TypeDecision.v`;
-  C4 has none, and may read it from the normal type, by `nfty_of`). To
-  be split before it starts.
+  sound and complete. Split into:
+  - (e3b) Path types injective under hypotheses: the line under the
+    shifted hypotheses and the ends, face by face, as `Injectivity.v`'s
+    `pi_inj_cof`; the line's faces are those of `cshift_ctx φ` in
+    `dshift_ctx Γ`, so this needs the faces of shifted hypotheses
+    related to the faces of `φ`.
+  - (e3c) Decide how the checker reads the head of a type it infers,
+    under the reversible-decision rule, with an entry in
+    `docs/process/decisions.md`. C3 reads it by `whd` and inversion of
+    type equality; C4 has none. Obstacles found by part (e3a): normal
+    types are not typed (a normal Glue type's chain and a neutral
+    `unglue`'s placeholder, `NfOf.v`'s header), so C4-SNe's reading of
+    the inferred type's normal type does not carry over; a decoding of
+    a code that is not a code former (a redex, or a system of codes)
+    equals a former without being one; and under hypotheses a decoding
+    of a system of codes may have a different head on each face. Routes
+    to weigh: inferred types as closures `(A, ρ, δ)` read by evaluation
+    (Evaluation.v's `readback_ty` already reads the head of `TEl c`
+    from `c`'s value, a closure of its decoding), specified by the
+    completeness model at the identity environment (`cteq`, as
+    `GluingPiParts.v`'s `nbety_of_cteq`); or a syntactic `whd` that
+    unfolds decodings of code formers, with a fragment that keeps the
+    codes in types canonical. To be split again once decided.
+  - (e3d) The checker and its soundness.
+  - (e3e) Its completeness, from `Injectivity.v`, and the deciders of
+    typing, after C3's `CheckerDecision.v`.
 - (e4) The certificate under `theories/Certificates/`, after
   `DecCircle.v`, and the cell.

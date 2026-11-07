@@ -1365,6 +1365,14 @@ Print Assumptions Loquat.CartesianUniverses.FaceDecision.ty_eq_on_faces.
 Print Assumptions Loquat.CartesianUniverses.FaceDecision.tm_eq_dec_cof.
 Print Assumptions Loquat.CartesianUniverses.FaceDecision.ty_eq_dec_cof.
 
+From Loquat.CartesianUniverses Require Injectivity.
+
+Print Assumptions Loquat.CartesianUniverses.Injectivity.pi_inj.
+Print Assumptions Loquat.CartesianUniverses.Injectivity.sigma_inj.
+Print Assumptions Loquat.CartesianUniverses.Injectivity.path_inj.
+Print Assumptions Loquat.CartesianUniverses.Injectivity.pi_inj_cof.
+Print Assumptions Loquat.CartesianUniverses.Injectivity.sigma_inj_cof.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction
