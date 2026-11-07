@@ -1343,6 +1343,15 @@ Print Assumptions Loquat.CartesianUniverses.Soundness.nfty_of_normty.
 Print Assumptions Loquat.CartesianUniverses.Soundness.tm_eq_norm.
 Print Assumptions Loquat.CartesianUniverses.Soundness.ty_eq_normty.
 
+From Loquat.CartesianUniverses Require FaceNormalization.
+
+Print Assumptions Loquat.CartesianUniverses.FaceNormalization.nbe_common.
+Print Assumptions Loquat.CartesianUniverses.FaceNormalization.nbe_common_ty.
+Print Assumptions Loquat.CartesianUniverses.FaceNormalization.face_nf.
+Print Assumptions Loquat.CartesianUniverses.FaceNormalization.face_complete.
+Print Assumptions Loquat.CartesianUniverses.FaceNormalization.face_nf_ty.
+Print Assumptions Loquat.CartesianUniverses.FaceNormalization.face_complete_ty.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction

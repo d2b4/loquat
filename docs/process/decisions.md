@@ -19,6 +19,21 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-07: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"; the owner may overturn it), on part (n4f3) of
+  [c4-norm.md](../plans/c4-norm.md), the last: how C4's Norm states normalization under
+  cofibration hypotheses. Options: (i) the plan's normal trees, after C2's and C3's
+  `NormalTrees.v`, a term equal under the hypotheses to a tree of systems with normal forms at
+  its leaves; (ii) face by face, as C2-Plain's `FaceNormalization.v`: on each consistent face of
+  the hypotheses, the instance at the face's unifier related by `nf_of` to its normalization,
+  and shared by equal terms; (iii) a tree related to the term leaf by leaf by `nf_of`, a new
+  relation. Chosen: (ii), since C4's normal forms are related to terms by `nf_of`, not equal to
+  them (a normal Glue type is not well typed), so (i)'s equation does not hold, and C2-Plain met
+  the same obstacle and took (ii); (iii) would add a relation that nothing reads. Reversing it
+  costs `FaceNormalization.v`'s statements and the map's Norm cell for C4, whose wording names
+  faces; a tree of (iii) would build on (ii)'s faces. It stops being cheap once C4's Dec reads
+  the faces.
+- 2026-11-07: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"; the owner may overturn it), on part (n4d7b3d3b) of
   [c4-norm.md](../plans/c4-norm.md): how to prove `GluingS1indStuckIh.v`'s hypothesis `HP`, the
   `s1ind` of the variable related in the model to `s1ind_comt`'s reading. Options: (i) the plan's
