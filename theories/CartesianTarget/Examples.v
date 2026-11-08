@@ -151,6 +151,7 @@ Proof.
   change TNat with (ty_subst1 (pair tzero (trefl tzero)) TNat) at 3.
   apply (T_idJ _ _ _ _ tzero).
   - apply refl_typed.
+  - apply W_nat, C_nil.
   - exact Hs.
   - apply W_nat, C_cons; [apply C_nil | exact Hs].
   - apply T_zero, C_nil.

@@ -231,7 +231,7 @@ with has_ty : list cof -> list ty -> tm -> ty -> Prop :=
     has_ty phi Gamma (idpair a p) (TId A a0 a1)
 | T_idJ phi Gamma A a0 a1 C c p :
     has_ty phi Gamma p (TId A a0 a1) ->
-    wf_ty phi Gamma (singleton A a1) ->
+    wf_ty phi Gamma A -> wf_ty phi Gamma (singleton A a1) ->
     wf_ty phi (singleton A a1 :: Gamma) C ->
     has_ty phi Gamma c (ty_subst1 (pair a1 (trefl a1)) C) ->
     has_ty phi Gamma (idJ A C c p) (ty_subst1 (pair a0 p) C)
