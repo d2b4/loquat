@@ -120,6 +120,13 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeCofReadings.v` | written | C4's `NbeCofReadings.v` |
 | `CartesianTarget/NbeCofS1.v` | written | C4's `NbeCofS1.v` |
 | `CartesianTarget/NbeSimNe.v` | written | C4's `NbeSimNe.v` |
+| `CartesianTarget/NbeSbComp.v` | written | C4's `NbeSbComp.v` |
+| `CartesianTarget/NbeSbClo.v` | written | C4's `NbeSbClo.v` |
+| `CartesianTarget/NbeAgree.v` | written | C4's `NbeAgree.v` |
+| `CartesianTarget/NbeBeta.v` | written | C4's `NbeBeta.v` |
+| `CartesianTarget/NbeLiftReadings.v` | written | C4's `NbeLiftReadings.v` |
+| `CartesianTarget/NbeSimDir.v` | written | C4's `NbeSimDir.v` |
+| `CartesianTarget/NbeSimS1.v` | written | C4's `NbeSimS1.v` |
 | `CartesianTarget/DomainCom.v` | written | C4's `Domain.v`; compositions read as normal forms, with systems over the clauses of C5's `NormalForms.v` |
 | `CartesianTarget/Abstraction.v` | written | C4's `Abstraction.v`, with the parts of sums and identity types |
 | `CartesianTarget/Evaluation.v` | written | C4's `Evaluation.v`; the equations of C5's `Typing.v` for the new types; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455) |
