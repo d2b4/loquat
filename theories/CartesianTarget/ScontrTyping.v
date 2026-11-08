@@ -176,6 +176,25 @@ Proof.
   f_equal; apply tm_subst1_shift.
 Qed.
 
+(** The body of [scontr_path], under its binder. *)
+Lemma scontr_body_typed phi Gamma A a0 a1 a p :
+  sdata phi Gamma A a0 a1 a p -> wf_ty phi Gamma (singleton A a1) ->
+  has_ty (cshift_ctx phi) (dshift_ctx Gamma)
+    (pair (tm_dsubst1 d0 (scontr_line A a p))
+       (idpair (cor (ceq (dvar 0) d0) (cshift a)) (plam (scontr_line A a p))))
+    (ty_dshift (singleton A a1)).
+Proof.
+  intros D HS; pose proof (sdata_shift _ _ _ _ _ _ _ D) as D1.
+  pose proof (wf_ty_dshift _ _ _ HS) as HSd.
+  assert (ES : ty_dshift (singleton A a1) = singleton (ty_dshift A) (tm_dshift a1))
+    by exact (ty_dsubst_singleton dshift A a1).
+  rewrite ES in HSd |- *.
+  destruct (wf_sigma_inv _ _ _ _ HSd) as [HA1 HF1].
+  apply T_pair; [exact HA1 | exact HF1 | |].
+  - rewrite tm_dsubst1_scontr_line; exact (sgen_line_typed _ _ _ _ _ _ _ _ _ D1).
+  - rewrite singleton_fam_subst; exact (idpair_scontr_line_typed _ _ _ _ _ _ _ D).
+Qed.
+
 Theorem scontr_path_typed phi Gamma A a0 a1 a p :
   sdata phi Gamma A a0 a1 a p -> wf_ty phi Gamma (singleton A a1) ->
   has_ty phi Gamma (scontr_path A a p)
@@ -183,16 +202,9 @@ Theorem scontr_path_typed phi Gamma A a0 a1 a p :
 Proof.
   intros D HS; pose proof (sdata_shift _ _ _ _ _ _ _ D) as D1.
   pose proof D as (HA & _ & Ha1 & Hp & _).
-  pose proof (wf_ty_dshift _ _ _ HS) as HSd.
-  assert (ES : ty_dshift (singleton A a1) = singleton (ty_dshift A) (tm_dshift a1))
-    by exact (ty_dsubst_singleton dshift A a1).
-  rewrite ES in HSd.
   destruct (wf_sigma_inv _ _ _ _ HS) as [_ HF].
-  destruct (wf_sigma_inv _ _ _ _ HSd) as [HA1 HF1].
   unfold scontr_path; apply T_plam; [now apply wf_ty_dshift | | |].
-  - rewrite ES; apply T_pair; [exact HA1 | exact HF1 | |].
-    + rewrite tm_dsubst1_scontr_line; exact (sgen_line_typed _ _ _ _ _ _ _ _ _ D1).
-    + rewrite singleton_fam_subst; exact (idpair_scontr_line_typed _ _ _ _ _ _ _ D).
+  - exact (scontr_body_typed _ _ _ _ _ _ _ D HS).
   - (* At [x = 0], the pair [(a1, refl)]. *)
     rewrite ty_dsubst1_shift, tm_dsubst1_pair, tm_dsubst1_scontr_second,
       tm_dsubst1_scontr_line, tm_dsubst1_sgen_first; unfold singleton; apply E_pair; [exact HA | exact HF | |].
