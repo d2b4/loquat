@@ -767,13 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C4 states twice that a cofibration the hypotheses do not entail is not entailed at a unifier of
-  them: `InjectivityGlue.v`'s `glue_inj_unifier` proves it inline (`Off`), and
-  `CheckerPointed.v`'s `pointed_not_entails` again for pointed hypotheses, each from
-  CartesianInterval's `Unifiers.v`'s `entails_csubst_back`. The fact is C1a's alone. In the same
-  file, the examples `glue_base_inj`, `glue_equiv_inj` and `glue_base_inj_cof` prove `~ entails`
-  by `discriminate (decide_complete _ _ H)`, which is `Decision.v`'s `decide_false _ _ eq_refl`.
-  Fix: add `unifier_not_entails phi theta a : entails_unifier phi theta -> ~ entails phi a -> ~
-  entails [] (csubst theta a)` to `Unifiers.v` beside `entails_csubst_back`, use it at both places,
-  use `decide_false` in the three examples, and grep the other rows of section 7 for the same.

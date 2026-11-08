@@ -80,7 +80,7 @@ Proof.
   rewrite (urb_read_eq _ _ _ _ _ _ _ (cmono_eval _ _ _ (cereg_mono _ Gr)) Hn U1).
   destruct (ccanon_entails _ _ (Entailment.entails_head _ _) (Entailment.entails_head _ _) Hd) as [H1 H2].
   apply (nf_cglue _ _ _ _ _ _ _ _ _ _ _ (Typing.E_refl _ _ _ _ Ti)); [| exact H1 | exact H2 | | | exact Nb].
-  - intros H; pose proof (decide_complete _ _ H) as Hx; rewrite Hx in Hd; discriminate.
+  - exact (decide_false _ _ Hd).
   - destruct HS as (m1 & H1').
     refine (rbsys_nfsys _ _ _ _ _ _ (faces_proper _) _ (H1' m1 (S m1) (Nat.le_refl _) (Nat.le_succ_diag_r _))).
     intros e x He Ex; destruct (Ft e He) as (x' & U' & N').

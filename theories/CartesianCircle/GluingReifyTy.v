@@ -121,7 +121,7 @@ Proof.
         apply (entails_cut _ _ _ (faces_sound _ _ Hp)), (entails_weaken _ _ Hac).
         intros y [<- | []]; now left. }
       apply (nt_glue _ _ _ _ _ _ _ _ _ HT); [| exact H1 | exact H2 | | |].
-      { intros H; rewrite (decide_complete _ _ H) in Hc; discriminate. }
+      { exact (decide_false _ _ Hc). }
       + refine (rbsys_ty_nftysys _ _ _ _ _ (faces_proper _) _ ET).
         intros p X Hp EX.
         pose proof (glued_ty_dsubst (face_mgu p) _ _ _ _ _ _ G) as Gp; cbn [ty_dsubst] in Gp.

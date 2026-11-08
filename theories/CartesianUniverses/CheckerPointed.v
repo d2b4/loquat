@@ -159,10 +159,7 @@ Qed.
 (** A cofibration the hypotheses do not entail does not hold at the
     unifier. *)
 Lemma pointed_not_entails c : ~ entails phi c -> decide [] (csubst theta c) = false.
-Proof.
-  intros Nc; apply decide_not_entails; intros H.
-  exact (Nc (entails_csubst_back _ _ _ pointed_unifier (entails_le _ _ _ H (cof_le_nil phi)))).
-Qed.
+Proof. intros Nc; exact (decide_not_entails _ _ (unifier_not_entails _ _ _ pointed_unifier Nc)). Qed.
 
 Lemma pointed_sat : Instances.sat theta phi.
 Proof. pose proof (face_solve phi F HF) as Hf; rewrite Hs in Hf; exact (proj1 Hf). Qed.

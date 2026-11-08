@@ -128,7 +128,7 @@ Proof.
       assert (Hcp : forall p, In p (faces (csubst delta a)) ->
                       decide [] (csubst (face_mgu p) c) = true).
       { intros p Hp; exact (decide_complete _ _ (face_holds _ _ _ H2 Hp (faces_proper _ _ Hp))). }
-      apply (nt_glue _ _ _ _ _ _ _ _ _ _ _ HT (decide_false_not _ _ Hc) H1 H2).
+      apply (nt_glue _ _ _ _ _ _ _ _ _ _ _ HT (decide_false _ _ Hc) H1 H2).
       * refine (rbsys_ty_nftysys _ _ _ _ _ (faces_proper _) _ ET).
         intros p X Hp EX.
         pose proof (glued_ty_dsubst (face_mgu p) _ _ _ _ _ G) as Gp; cbn [ty_dsubst] in Gp.

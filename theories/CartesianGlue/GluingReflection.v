@@ -173,7 +173,7 @@ Proof.
       destruct (ccanon_entails _ _ Hca Hac Hx) as [H1 H2].
       apply (R2 _ _ _ _ _ _ _ Hs2 (glued_ty_glue_base _ _ _ _ _ _ _ _ _ _ _ _ _ _ G)).
       refine (no_unglue _ _ _ _ _ _ _ _ He _ H1 H2).
-      intros H; rewrite (decide_complete _ _ H) in Hc; discriminate.
+      exact (decide_false _ _ Hc).
   - destruct (glued_ty_cof _ _ _ _ _ _ _ _ _ _ _ _ _ _ G) as [Hca Hac].
     pose proof (glued_typed _ _ _ _ _ Hu) as Hu0.
     cbn [readback] in Hr; rewrite <- (decide_agree _ _ Hca Hac) in Hr.
@@ -191,7 +191,7 @@ Proof.
       injection Hr as <-.
       destruct (ccanon_entails _ _ Hca Hac Hx) as [H1 H2].
       apply (NfOf.nf_glue _ _ _ _ _ _ _ _ _ Hu0); [| exact H1 | exact H2 | |].
-      * intros H; rewrite (decide_complete _ _ H) in Hc; discriminate.
+      * exact (decide_false _ _ Hc).
       * refine (rbsys_nfsys _ _ _ _ _ _ (faces_proper _) _ Es).
         intros e n He En.
         assert (Hce : decide [] (csubst (face_mgu e) c) = true).

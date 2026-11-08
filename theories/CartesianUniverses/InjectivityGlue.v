@@ -97,10 +97,9 @@ Theorem glue_inj_unifier phi theta Gamma c T f B c' T' f' B' :
   ty_eq (c :: phi) Gamma (equiv T B) (equiv T' B') /\ tm_eq (c :: phi) Gamma f f' (equiv T B).
 Proof.
   intros Hth Hs Nc Nc' E; destruct (ty_eq_wf_ty _ _ _ _ E) as [HP HP'].
-  assert (Off : forall a, ~ entails phi a -> ~ entails [] (csubst theta a)).
-  { intros a Na H; apply Na, (entails_csubst_back _ theta _ Hth), (entails_weaken _ _ H); intros x []. }
   pose proof (ty_eq_inst _ _ _ _ _ E Hs) as Ei; cbn [ty_dsubst] in Ei.
-  destruct (glue_inj _ _ _ _ _ _ _ _ _ (Off _ Nc) (Off _ Nc') Ei) as (H1 & H2 & EB & ET & _ & Ef).
+  destruct (glue_inj _ _ _ _ _ _ _ _ _ (unifier_not_entails _ _ _ Hth Nc) (unifier_not_entails _ _ _ Hth Nc') Ei)
+    as (H1 & H2 & EB & ET & _ & Ef).
   apply (entails_csubst_hyp _ _ _ _ Hth) in H1; apply (entails_csubst_hyp _ _ _ _ Hth) in H2.
   destruct (wf_glue_inv _ _ _ _ _ _ HP) as (HB & HT & Hf), (wf_glue_inv _ _ _ _ _ _ HP') as (HB' & HT' & Hf').
   assert (Hle : cof_le (c :: phi) (c' :: phi))
@@ -138,7 +137,7 @@ Qed.
 Example glue_base_inj f f' B B' :
   ty_eq [] [] (TGlue (ceq (dvar 0) d0) TBool f B) (TGlue (ceq (dvar 0) d0) TBool f' B') -> ty_eq [] [] B B'.
 Proof.
-  assert (N : ~ entails [] (ceq (dvar 0) d0)) by (intros H; discriminate (decide_complete _ _ H)).
+  assert (N : ~ entails [] (ceq (dvar 0) d0)) by (apply decide_false; reflexivity).
   intros E; exact (proj1 (proj2 (proj2 (glue_inj _ _ _ _ _ _ _ _ _ N N E)))).
 Qed.
 
@@ -147,7 +146,7 @@ Example glue_equiv_inj f f' B B' :
   ty_eq [] [] (TGlue (ceq (dvar 0) d0) TBool f B) (TGlue (ceq (dvar 0) d0) TBool f' B') ->
   tm_eq [ceq (dvar 0) d0] [] f f' (equiv TBool B).
 Proof.
-  assert (N : ~ entails [] (ceq (dvar 0) d0)) by (intros H; discriminate (decide_complete _ _ H)).
+  assert (N : ~ entails [] (ceq (dvar 0) d0)) by (apply decide_false; reflexivity).
   intros E; exact (proj2 (proj2 (proj2 (proj2 (proj2 (glue_inj _ _ _ _ _ _ _ _ _ N N E)))))).
 Qed.
 
@@ -161,6 +160,6 @@ Proof.
   assert (Hth : entails_unifier [ceq (dvar 1) d1] theta)
     by (intros [| [| k]]; [apply Entailment.E_refl | apply Entailment.E_hyp; now left | apply Entailment.E_refl]).
   assert (Hs : Instances.sat theta [ceq (dvar 1) d1]) by (intros c [<- | []]; apply decide_sound; reflexivity).
-  assert (N : ~ entails [ceq (dvar 1) d1] (ceq (dvar 0) d0)) by (intros H; discriminate (decide_complete _ _ H)).
+  assert (N : ~ entails [ceq (dvar 1) d1] (ceq (dvar 0) d0)) by (apply decide_false; reflexivity).
   intros E; exact (proj1 (proj2 (proj2 (glue_inj_unifier _ _ _ _ _ _ _ _ _ _ _ Hth Hs N N E)))).
 Qed.

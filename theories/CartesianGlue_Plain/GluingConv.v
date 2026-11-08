@@ -32,9 +32,6 @@ Fixpoint ty_size (A : ty) : nat :=
   | _ => 1
   end.
 
-Lemma decide_false_not phi a : decide phi a = false -> ~ entails phi a.
-Proof. intros H He; rewrite (decide_complete _ _ He) in H; discriminate. Qed.
-
 (** * The two closures together *)
 
 Theorem rglued_conv_tm_eq n : forall Delta T T' u u' a, ty_size T + ty_size T' <= n ->
@@ -54,14 +51,14 @@ Proof.
     + apply (IH _ TBool T1' u u' a); [cbn in Hn |- *; lia | | exact Eu |].
       * exact (TE_trans _ _ _ _ _ E (TE_glue_face _ _ _ _ _ _ HT' (decide_sound _ _ Hc'))).
       * exact (conj (proj1 G) (proj2 G)).
-    + exfalso; rewrite (whd_glue_out _ _ _ _ _ (decide_false_not _ _ Hc')) in Hh.
+    + exfalso; rewrite (whd_glue_out _ _ _ _ _ (decide_false _ _ Hc')) in Hh.
       exact Hh.
   - destruct G as [Hu G]; destruct (decide [] c) eqn:Hc.
     + pose proof (TE_glue_face _ _ _ _ _ _ HT (decide_sound _ _ Hc)) as EF.
       pose proof (IH _ T1 TBool u u' a ltac:(cbn in Hn |- *; lia)
         (TE_trans _ _ _ _ _ (TE_sym _ _ _ _ EF) E) (E_conv _ _ _ _ _ _ Eu EF) G) as H.
       exact (proj2 H).
-    + exfalso; rewrite (whd_glue_out _ _ _ _ _ (decide_false_not _ _ Hc)) in Hh.
+    + exfalso; rewrite (whd_glue_out _ _ _ _ _ (decide_false _ _ Hc)) in Hh.
       exact Hh.
   - destruct G as [Hu G]; destruct (decide [] c) eqn:Hc.
     + pose proof (TE_glue_face _ _ _ _ _ _ HT (decide_sound _ _ Hc)) as EF.
@@ -73,8 +70,8 @@ Proof.
         pose proof (IH _ (TGlue c T1 e B) T1' u u' a ltac:(cbn in Hn |- *; lia)
           (TE_trans _ _ _ _ _ E EF) Eu) as H.
         apply H; cbn [rglued]; rewrite Hc; exact (conj Hu G).
-      * destruct (glue_eq_inv _ _ _ _ _ _ _ _ _ (decide_false_not _ _ Hc)
-          (decide_false_not _ _ Hc') E) as (Ha & Ha' & EB & _ & f & g & f' & g' & -> & -> & Ef & Eg).
+      * destruct (glue_eq_inv _ _ _ _ _ _ _ _ _ (decide_false _ _ Hc)
+          (decide_false _ _ Hc') E) as (Ha & Ha' & EB & _ & f & g & f' & g' & -> & -> & Ef & Eg).
         refine (IH _ B B' _ _ _ ltac:(cbn in Hn |- *; lia) EB _ G).
         exact (E_unglue _ _ _ _ _ _ _ _ _ _ _ _ HT Hu Ha Ha' Ef Eg Eu).
 Qed.

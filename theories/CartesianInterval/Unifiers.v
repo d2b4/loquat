@@ -96,6 +96,12 @@ Qed.
 Lemma cof_le_nil psi : cof_le psi [].
 Proof. intros c []. Qed.
 
+(** A cofibration the hypotheses do not entail is not entailed at a
+    unifier of them. *)
+Lemma unifier_not_entails phi theta a :
+  entails_unifier phi theta -> ~ entails phi a -> ~ entails [] (csubst theta a).
+Proof. intros H Na Ha; exact (Na (entails_csubst_back _ _ _ H (entails_le _ _ _ Ha (cof_le_nil phi)))). Qed.
+
 (** * Instances in the cube model *)
 
 (** The two satisfactions of C1a agree: a list holds without

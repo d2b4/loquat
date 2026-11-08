@@ -44,7 +44,7 @@ Definition glue_in (T : ty) : bool :=
 Lemma whd_not_in T : glue_in T = false -> whd [] T = T.
 Proof.
   destruct T as [| | | | c T f B |]; cbn [glue_in]; intros H; try reflexivity.
-  apply whd_glue_out; intros Hc; rewrite (decide_complete _ _ Hc) in H; discriminate.
+  exact (whd_glue_out _ _ _ _ _ (decide_false _ _ H)).
 Qed.
 
 (** * Conversion and judgmental equality *)

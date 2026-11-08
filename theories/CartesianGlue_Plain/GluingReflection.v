@@ -155,7 +155,7 @@ Proof.
         cbn [vunglue].
         refine (proj1 (IH B ltac:(cbn in Hm; lia)) _ _ _ _ _ _
           (glued_ty_glue_base _ _ _ _ _ _ _ _ _ _ _ G) _).
-        exact (no_unglue _ _ _ _ _ _ _ _ _ He (decide_false_not _ _ Hc) H1 H2).
+        exact (no_unglue _ _ _ _ _ _ _ _ _ He (decide_false _ _ Hc) H1 H2).
   - intros u v n t G Hu Hv Hr.
     pose proof (glued_ty_base _ _ _ _ _ G) as G0.
     pose proof (glued_typed _ _ _ _ Hu) as Hu0.
@@ -180,7 +180,7 @@ Proof.
         destruct (readback n B' _ _ _) as [b |] eqn:Eb; [| discriminate].
         injection Hr as <-.
         destruct (ccanon_entails _ _ Hca Hac Hx) as [H1 H2].
-        apply (nf_glue _ _ _ _ _ _ _ _ _ _ Hu0 (decide_false_not _ _ Hc) H1 H2).
+        apply (nf_glue _ _ _ _ _ _ _ _ _ _ Hu0 (decide_false _ _ Hc) H1 H2).
         -- refine (rbsys_nfsys _ _ _ _ _ _ (faces_proper _) _ Es).
            intros p k Hp Ek.
            assert (Hcp : decide [] (csubst (face_mgu p) c) = true).
