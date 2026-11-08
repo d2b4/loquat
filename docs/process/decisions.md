@@ -4483,7 +4483,10 @@ or "below", it means the backlog of its date, which
   given the rules, so the open part is the rules. The suggestion came
   from the relaying session. Reversing it costs one line of the map;
   it stops being cheap once the experiment starts. Decided under the
-  reversible-decision rule; the owner may overturn it.
+  reversible-decision rule; the owner may overturn it. Correction of
+  2026-11-07: p. 454 gives four rules, not three: the third that closes
+  cofibrations under conjunction is its formation, `Ψ ⊢ α ∧ β cofib`.
+  The choice is unchanged.
 - 2026-10-23: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"), on the motive of an equality of types in C2's fundamental

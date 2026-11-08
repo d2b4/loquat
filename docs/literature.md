@@ -141,9 +141,10 @@ only.
   section 7. Beyond C1 to C4 it gives strict natural numbers (§2.14,
   p. 451), suspensions (§2.15, p. 452), and identity types with J
   judgmental on `refl`, after Swan and Cohen et al. (§2.16,
-  pp. 453–454). That section alone adds three cofibration rules:
-  interprovable cofibrations are equal, and two that close cofibrations
-  under conjunction. Its Agda formalization postulates them (p. 456).
+  pp. 453–454). That section alone adds four cofibration rules:
+  interprovable cofibrations are equal, and three that close
+  cofibrations under conjunction (formation, introduction and
+  elimination). Its Agda formalization postulates them (p. 456).
 - **Swan**, "Identity Types in Algebraic Model Structures and Cubical
   Sets", arXiv 1808.00915v1. Identity types whose J computes
   definitionally, from a functorial choice of very good path objects

@@ -11,7 +11,7 @@ with conjunction, its rules, and the equality of interprovable
 cofibrations, over C1a's dimension terms and their laws. Written here,
 following C1a, whose rules follow Angiuli, Brunerie, Coquand, Harper,
 Hou (Favonia) and Licata, "Syntax and models of Cartesian cubical type
-theory" (MSCS 31, 2021, published version), with the three rules for
+theory" (MSCS 31, 2021, published version), with the four rules for
 cofibrations of its §2.16 (p. 454). No code is adapted.
 
 | File | Kind | Follows |

@@ -8,10 +8,10 @@ variant C1a-Conj, 2026-11-07.
 
 Angiuli et al. adapt Swan's identity types with judgmental J (arXiv
 1808.00915v1) to Cartesian cubes (MSCS 2021, published version, §2.16,
-pp. 453–455). For that section only they add three rules for
-cofibrations (p. 454): interprovable cofibrations are equal, and two
-that close cofibrations under conjunction, an introduction and an
-elimination into any judgment. C1a's cofibrations have equality,
+pp. 453–455). For that section only they add four rules for
+cofibrations (p. 454): interprovable cofibrations are equal, and three
+that close cofibrations under conjunction, its formation, an
+introduction and an elimination into any judgment. C1a's cofibrations have equality,
 disjunction and ∀, but no conjunction. Can C1a's cofibrations take
 those rules, keeping weakening, substitution, cut, soundness for the
 cube model, and a decision of entailment complete for that model, and
@@ -96,7 +96,7 @@ judgment is entailment, so the rule concludes entailment.
 
 ## Verdict
 
-C1a's cofibrations take the three rules of §2.16 at little cost:
+C1a's cofibrations take the four rules of §2.16 at little cost:
 entailment keeps every property C1a proves, with the same unifier, and
 the equality of cofibrations is decidable. So C5's identity type is
 built by Swan's construction as Angiuli et al. state it. Confidence is

@@ -5,10 +5,10 @@
     follow Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and
     Licata, Syntax and models of Cartesian cubical type theory,
     Mathematical Structures in Computer Science 31, 2021, published
-    version, §2.4 (p. 439), with the three rules for cofibrations of
-    §2.16 (p. 454): the introduction and elimination of conjunction,
-    and "propositional univalence", interprovable cofibrations are
-    equal.
+    version, §2.4 (p. 439), with the four rules for cofibrations of
+    §2.16 (p. 454): the formation of conjunction, which is [Syntax.v]'s
+    constructor [cand], its introduction and elimination, and
+    "propositional univalence", interprovable cofibrations are equal.
 
     The rules are C1a's, with [E_and_intro] and [E_and_elim] added.
     The paper's elimination concludes any judgment [J] from one under

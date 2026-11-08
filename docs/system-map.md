@@ -412,7 +412,7 @@ batch adapts code.
   Cartesian cubical type theory" (ledger file
   `CartesianInterval_Conj.md`): C1a's dimension terms, with
   cofibrations of its own closed under conjunction, C1a's rules, and
-  the three rules of the paper's §2.16 (p. 454). Equality of
+  the four rules of the paper's §2.16 (p. 454). Equality of
   cofibrations is interprovability, its one rule. Its Dec decides
   entailment by normal forms that are disjunctions of conjunctions of
   equations, with C1a's unifier, and equality as entailment both ways.
@@ -707,13 +707,13 @@ runs before the work that depends on it
   after C4's Norm, Dec and Cons, as C5 does. Owner request of
   2026-10-23, relayed by another session. Angiuli et al. already adapt
   the construction to Cartesian cubes (MSCS 2021, §2.16, pp. 453–454),
-  adding for that section three cofibration rules: interprovable
-  cofibrations are equal, and two that close cofibrations under
-  conjunction, which C1a's cofibrations lack. So the experiment starts
+  adding for that section four cofibration rules: interprovable
+  cofibrations are equal, and three that close cofibrations under
+  conjunction (its formation, introduction and elimination), which C1a's cofibrations lack. So the experiment starts
   from §2.16 and asks whether C1a's cofibrations can take those rules
   (decided 2026-10-23, decisions.md). Concluded 2026-11-07 on C1a-Conj
   (`docs/experiments/swan-identity.md`): C1a's cofibrations take the
-  three rules, entailment stays decidable and complete for the cube
+  four rules, entailment stays decidable and complete for the cube
   model, so C5's identity type follows §2.16; whether C1a itself takes
   conjunction, and how C5 reads an element's cofibration, are C5's.
 - **Lifting plainness from C2's Dec.** C2 decides equality only for
@@ -780,19 +780,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- The descriptions of the cofibration rules that Angiuli et al. add for identity types (MSCS 2021,
-  published version, §2.16, p. 454) count them as three; the page gives four: the equality of
-  interprovable cofibrations ("propositional univalence"), the formation of `α ∧ β`, its
-  introduction, and its elimination into any judgment, the paper saying that "the others state
-  that cofibrations are closed under conjunction". The count appears in
-  `CartesianInterval_Conj/Entailment.v`'s header, C1a-Conj's map note and the experiment's line in
-  "Experiments", `docs/experiments/swan-identity.md` (twice), `docs/literature.md`,
-  `docs/sources/ledger/CartesianInterval_Conj.md` and the entry of 2026-10-23 in
-  `docs/process/decisions.md`. Nothing builds on the count, but C5's later cells will cite these
-  rules again. Fixing it makes the description match the page: C1a-Conj does take all four, the
-  formation rule as the constructor `cand` (`Syntax.v`). Fix: say four, or name the formation rule
-  beside the three, in each place; in the dated decisions entry, add a dated correction rather than
-  rewriting it.
 - C1a-Conj's `NormalEquiv.v` states `eshift_down` (`mentions0 e = false -> eshift (edown e) = e`),
   which C1a's `NormalEquiv.v` already states with `eshift` unfolded. It concerns equations of
   dimension terms only, not cofibrations, and C1a-Conj already loads C1a's `Normal.v`, which
