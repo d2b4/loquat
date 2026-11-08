@@ -36,7 +36,17 @@ and C3's `FaceDecision.v`.
       - (e3d3d3d) `glue` checked and `unglue` inferred under no, absurd
         and pointed hypotheses that do not entail their cofibration,
         after C3's `CheckerGlue.v`, the head read by
-        CheckerGlueHead.v's `read_glue` and `read_glue_pointed`.
+        CheckerGlueHead.v's `read_glue` and `read_glue_pointed`, the
+        parts by CheckerGlueParts.v. Split into:
+        - (e3d3d3d2) The equivalence of a Glue closure related to a Glue
+          type: its function applied to a term compared with a term,
+          and the equivalence compared with a term, by their readings
+          face by face under the cofibration, as CheckerPlam.v's
+          `path_end_read` compares a path's ends.
+        - (e3d3d3d3) `glue` checked and `unglue` inferred under no and
+          absurd hypotheses.
+        - (e3d3d3d4) Under pointed hypotheses that do not entail their
+          cofibration, at the face's unifier.
   - (e3e) The recursion on the syntax over the fragment, and the
     deciders of typing, after C3's `Checker.v` and
     `CheckerDecision.v`.

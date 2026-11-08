@@ -48,7 +48,7 @@ Theorem crel_former_fst Gamma D T X Y A rho delta m A' B' rho' delta' u : crel_c
   crel_ty Gamma (ty_subst1 u Y) (B', ccons (ceval u (senv D (fun k => k)) dvar) rho', delta').
 Proof.
   intros HD HC E Ew Hu.
-  pose proof (crel_cwhd _ _ _ _ _ _ m HC E (HK X Y)) as Hc; rewrite Ew in Hc; destruct Hc as (Gr' & l & Hz).
+  pose proof (crel_cwhd _ _ _ _ _ _ m HC E (fun _ => HK X Y _ _)) as Hc; rewrite Ew in Hc; destruct Hc as (Gr' & l & Hz).
   pose proof (cereg_senv_reg _ (crel_ctx_reg _ _ HD)) as GD.
   pose proof (HI _ _ _ (proj1 (ty_eq_wf_ty _ _ _ _ E))) as WY.
   pose proof (cereg_ccons _ _ (creg_eval u _ dvar (GD (fun k => k))) Gr') as GI.

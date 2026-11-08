@@ -1387,8 +1387,15 @@ From Loquat.CartesianUniverses Require CheckerGlueHead.
 
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueHead.cwhd_glue.
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueHead.crel_glue.
+Print Assumptions Loquat.CartesianUniverses.CheckerGlueHead.glue_unfold.
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueHead.read_glue.
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueHead.read_glue_pointed.
+
+From Loquat.CartesianUniverses Require CheckerGlueParts.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerGlueParts.crel_glue_clo.
+Print Assumptions Loquat.CartesianUniverses.CheckerGlueParts.crel_glue_base.
+Print Assumptions Loquat.CartesianUniverses.CheckerGlueParts.crel_glue_fiber.
 
 From Loquat.CartesianUniverses Require HeadInversion.
 

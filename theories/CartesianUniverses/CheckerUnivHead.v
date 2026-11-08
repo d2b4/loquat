@@ -58,7 +58,7 @@ Qed.
 Theorem crel_univ_at Gamma T p A rho delta m j rho' delta' : crel_ty Gamma T (A, rho, delta) ->
   ty_eq [] Gamma (TU p) T -> cwhd m A rho delta = (TU j, rho', delta') -> p = j.
 Proof.
-  intros HC E Ew; pose proof (crel_cwhd _ _ _ _ _ _ m HC E (fun _ _ => I)) as H; rewrite Ew in H.
+  intros HC E Ew; pose proof (crel_cwhd _ _ _ _ _ _ m HC E (fun _ => I)) as H; rewrite Ew in H.
   destruct (crel_ty_id _ _ _ _ _ H) as (_ & l & R & D).
   destruct (teq_univ_head l (uels l) _ _ _ _ _ _ _ D I) as (Ej & _); injection Ej as ->; reflexivity.
 Qed.

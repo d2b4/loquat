@@ -43,7 +43,7 @@ Theorem crel_path_at Gamma T X x0 x1 A rho delta m A' b0 b1 rho' delta' : crel_t
         (ceval (tend b b0 b1) (cenv_ren zeta rho') delta').
 Proof.
   intros HC E Ew.
-  pose proof (crel_cwhd _ _ _ _ _ _ m HC E (fun _ _ => I)) as Hc; rewrite Ew in Hc; destruct Hc as (Gr' & l & Hz).
+  pose proof (crel_cwhd _ _ _ _ _ _ m HC E (fun _ => I)) as Hc; rewrite Ew in Hc; destruct Hc as (Gr' & l & Hz).
   split; [exact Gr' |]; exists l; intros zeta.
   pose proof (cereg_cenv_ctx Gamma zeta) as GL; pose proof (cereg_ren zeta _ Gr') as GR.
   split.

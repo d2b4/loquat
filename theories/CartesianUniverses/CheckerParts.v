@@ -90,17 +90,18 @@ Proof.
   exists R1; exact (teq_trans_lvl _ _ _ _ _ _ _ _ D1 M M _ _ _ _ D2 M').
 Qed.
 
-(** A closure related to a type equal to one at its head is related to
-    that type once unfolded, at every fuel. *)
+(** A closure related to a type equal to one at its head, at the
+    identity stage, is related to that type once unfolded, at every
+    fuel. *)
 Theorem crel_cwhd Gamma T Z A rho delta m : crel_ty Gamma T (A, rho, delta) -> ty_eq [] Gamma Z T ->
-  (forall rho0 delta0, lhead Z rho0 delta0) ->
+  (forall rho0, lhead Z rho0 dvar) ->
   let '(A', rho', delta') := cwhd m A rho delta in crel_ty Gamma Z (A', rho', delta').
 Proof.
   intros HC E HZ; destruct (crel_ty_conv _ _ _ _ HC E) as (Gr & l & HP).
   pose proof (cereg_cwhd m A rho delta Gr) as Gr'.
   destruct (cwhd m A rho delta) as [[A' rho'] delta'] eqn:Ew.
   split; [exact Gr' |]; exists l; intros zeta; destruct (HP zeta) as (R & D).
-  pose proof (cwhd_teq _ Z _ _ _ m _ _ _ (cereg_ren _ _ Gr) (HZ _ _) D) as Dm.
+  pose proof (cwhd_teq _ Z _ _ _ m _ _ _ (cereg_ren _ _ Gr) (HZ _) D) as Dm.
   pose proof (cwhd_ren m A rho delta zeta Gr) as Hr; rewrite Ew in Hr.
   pose proof (cereg_cwhd m A (cenv_ren zeta rho) delta (cereg_ren _ _ Gr)) as Gz.
   destruct (cwhd m A (cenv_ren zeta rho) delta) as [[A2 r2] q2]; destruct Hr as (-> & Er & Eq).
@@ -144,7 +145,7 @@ Theorem crel_former_at Gamma T X Y A rho delta m A' B' rho' delta' : crel_ty Gam
   crel_ty (X :: Gamma) Y (B', ccons (cvar0 A' rho' delta') (cenv_ren S rho'), delta').
 Proof.
   intros HC E Ew.
-  pose proof (crel_cwhd _ _ _ _ _ _ m HC E (HK X Y)) as Hc; rewrite Ew in Hc; destruct Hc as (Gr' & l & Hz).
+  pose proof (crel_cwhd _ _ _ _ _ _ m HC E (fun _ => HK X Y _ _)) as Hc; rewrite Ew in Hc; destruct Hc as (Gr' & l & Hz).
   split.
   - split; [exact Gr' |]; exists l; intros zeta.
     exact (proj1 (Hp _ _ _ _ _ _ _ _ _ (cereg_cenv_ctx _ _) (cereg_ren _ _ Gr') (Hz zeta))).

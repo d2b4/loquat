@@ -3,18 +3,22 @@
     closure equal to such a Glue type is one at its head
     ([teq_glue_head]), so a closure equal to one unfolds at a fuel to
     one ([cwhd_glue], by CheckerHead.v's [cwhd_former]), and a closure
-    related to a type equal to one does ([crel_glue]). Such Glue types, their parts paired with the
-    fact that their cofibration does not hold ([gparts]), are a head of
+    related to a type equal to one does ([crel_glue]). Such Glue types,
+    their parts paired with the fact that their cofibration does not
+    hold ([gparts]), are a head of
     CheckerReadHead.v's section [Head]: a type whose normal type is a
     Glue type is equal to one (NfOfInv.v's [nfty_of_inv]), and a type
     equal to one reads as one (InjectivityGlue.v's
     [nbety_glue_parts]), so [read_head] reads a closure's head as one
-    ([read_glue]). Under hypotheses that entail a solved face's
+    ([read_glue]). [read_head]'s unfolding may stop at a closure whose
+    cofibration holds at its stage, a Glue type only in its syntax, so
+    a second search finds one whose cofibration does not hold there
+    ([glue_unfold]). Under hypotheses that entail a solved face's
     equations and not the cofibration, the cofibration does not hold at
     the face's unifier (CheckerPointed.v's [pointed_not_entails]), so
     [read_head_at] reads the head of the closure's instance there as
-    such a Glue type ([read_glue_pointed]). Parts (e3d3d3c1) and
-    (e3d3d3c2) of C4's Dec (docs/plans/c4-dec.md).
+    such a Glue type ([read_glue_pointed]). Parts (e3d3d3c1),
+    (e3d3d3c2) and (e3d3d3d1) of C4's Dec (docs/plans/c4-dec.md).
 
     Source: Written here, for C4's model, after CheckerHead.v's
     [cwhd_path], NbeNePath.v's [teq_path_head] and CheckerPathHead.v's
@@ -26,7 +30,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import FacesCanon.
-From Loquat.CartesianUniverses Require Import CheckerCtx NbeNePath CheckerHead CheckerParts CheckerCases CheckerConvFaces CheckerPointed CheckerReadHead InjectivityGlue NfOfInv NfOfNbe Soundness Presupposition.
+From Loquat.CartesianUniverses Require Import CheckerCtx NbeNePath CheckerHead CheckerParts CheckerCases CheckerConvFaces CheckerCtxCof CheckerPointed CheckerReadHead InjectivityGlue NfOfInv NfOfNbe Soundness Presupposition.
 Import ListNotations.
 
 (** * Closures equal to a Glue type *)
@@ -136,27 +140,72 @@ Proof.
   exists m, (exist _ (a', T', f', B') Ha), rho', delta'; exact Ew.
 Qed.
 
+(** * Unfolding to a Glue closure *)
+
+(** A closure that is a Glue type whose cofibration does not hold at its
+    stage, and its parts. *)
+Definition glue_clo (C : clo) : option (cof * ty * tm * ty * cenv * stage) :=
+  match C with
+  | (TGlue a T f B, rho, delta) => if decide [] (csubst delta a) then None else Some (a, T, f, B, rho, delta)
+  | _ => None
+  end.
+
+Lemma glue_clo_some C a T f B rho delta : glue_clo C = Some (a, T, f, B, rho, delta) ->
+  C = (TGlue a T f B, rho, delta) /\ decide [] (csubst delta a) = false.
+Proof.
+  destruct C as [[A0 r] d]; unfold glue_clo; destruct A0; try (intros E; discriminate E).
+  destruct (decide [] (csubst d c)) eqn:Hd; intros E; [discriminate E |]; injection E as -> -> -> -> -> ->; auto.
+Qed.
+
+(** A closure related, at a context related to closures, to a type
+    equal to a Glue type whose cofibration does not hold unfolds at a
+    fuel found by search to a Glue closure whose cofibration does not
+    hold at its stage. The unfolding [read_head] finds may stop at one
+    whose cofibration holds there, a Glue type only in its syntax. *)
+Definition glue_unfold D A rho delta :
+  (exists Gamma T, ctx_of [] D Gamma /\ ty_of [] Gamma (A, rho, delta) T /\
+    exists c X f B, ~ entails [] c /\ ty_eq [] Gamma T (TGlue c X f B)) ->
+  {p : cof * ty * tm * ty * cenv * stage | let '(a', T', f', B', rho', delta') := p in
+    decide [] (csubst delta' a') = false /\ exists m, cwhd m A rho delta = (TGlue a' T' f' B', rho', delta')}.
+Proof.
+  intros Ex; assert (Exg : exists m v, glue_clo (cwhd m A rho delta) = Some v).
+  { destruct Ex as (Gamma & T & _ & (_ & HT) & c & X & f & B & Nc & E).
+    destruct (crel_glue _ _ _ _ _ _ _ _ _ (crel_ty_of_cof_nil _ _ _ HT) (TE_sym _ _ _ _ E) (decide_not_entails _ _ Nc))
+      as (m & a' & T' & f' & B' & rho' & delta' & Ew & Hd).
+    exists m, (a', T', f', B', rho', delta'); rewrite Ew; unfold glue_clo; rewrite Hd; reflexivity. }
+  destruct (fuel_search _ Exg) as [[[[[[a' T'] f'] B'] rho'] delta'] Hm].
+  exists (a', T', f', B', rho', delta'); destruct Hm as (m & Hm); destruct (glue_clo_some _ _ _ _ _ _ _ Hm) as (Ew & Hd).
+  exact (conj Hd (ex_intro _ m Ew)).
+Defined. (* computes: a decider, run by reduction *)
+
 (** * Reading a closure's head *)
 
 (** Under no hypotheses, a closure related to a type at a context
     related to closures unfolds at some fuel to a closure of a Glue type
-    whose cofibration does not hold, and every type related to it is
-    equal to such a Glue type; or no type related to it is
-    (CheckerReadHead.v's [read_head] at such Glue types). *)
+    whose cofibration does not hold at its stage, and every type related
+    to it is equal to a Glue type whose cofibration does not hold; or no
+    type related to it is (CheckerReadHead.v's [read_head] at such Glue
+    types, and [glue_unfold]). *)
 Definition read_glue D A rho delta :
   (exists Gamma T, ctx_of [] D Gamma /\ ty_of [] Gamma (A, rho, delta) T) ->
   {p : cof * ty * tm * ty * cenv * stage | let '(a', T', f', B', rho', delta') := p in
-    decide [] a' = false /\ (exists m, cwhd m A rho delta = (TGlue a' T' f' B', rho', delta')) /\
+    decide [] (csubst delta' a') = false /\ (exists m, cwhd m A rho delta = (TGlue a' T' f' B', rho', delta')) /\
     forall Gamma T, ctx_of [] D Gamma -> ty_of [] Gamma (A, rho, delta) T ->
       exists c X f B, ~ entails [] c /\ ty_eq [] Gamma T (TGlue c X f B)}
   + {forall Gamma T, ctx_of [] D Gamma -> ty_of [] Gamma (A, rho, delta) T ->
       forall c X f B, ~ entails [] c -> ~ ty_eq [] Gamma (TGlue c X f B) T}.
 Proof.
   intros Ex; destruct (read_head _ _ _ glue_ty_of_iff nbety_glue_ty_inv nbety_glue_ty_head crel_glue_ty _ _ _ _ Ex)
-    as [[[[[[[[a' T'] f'] B'] Ha] rho'] delta'] [Ew Hs]] | Hn];
-    [left; exists (a', T', f', B', rho', delta'); split; [exact Ha | split; [exact Ew |]] | right].
-  - intros Gamma T HG HT; destruct (Hs _ _ HG HT) as ([[[[c X] f] B] Hc] & E).
-    exists c, X, f, B; exact (conj (decide_false _ _ Hc) E).
+    as [[[[q r0] d0] Hq] | Hn]; [left | right].
+  - assert (Hs' : forall Gamma T, ctx_of [] D Gamma -> ty_of [] Gamma (A, rho, delta) T ->
+      exists c X f B, ~ entails [] c /\ ty_eq [] Gamma T (TGlue c X f B)).
+    { intros Gamma T HG HT; destruct (proj2 Hq _ _ HG HT) as ([[[[c X] f] B] Hc] & E).
+      exists c, X, f, B; exact (conj (decide_false _ _ Hc) E). }
+    assert (Exg : exists Gamma T, ctx_of [] D Gamma /\ ty_of [] Gamma (A, rho, delta) T /\
+      exists c X f B, ~ entails [] c /\ ty_eq [] Gamma T (TGlue c X f B))
+      by (destruct Ex as (Gamma & T & HG & HT); exists Gamma, T; exact (conj HG (conj HT (Hs' _ _ HG HT)))).
+    destruct (glue_unfold _ _ _ _ Exg) as [[[[[[a' T'] f'] B'] rho'] delta'] [Hd Ew]].
+    exists (a', T', f', B', rho', delta'); exact (conj Hd (conj Ew Hs')).
   - intros Gamma T HG HT c X f B Nc.
     exact (Hn _ _ HG HT (exist _ (c, X, f, B) (decide_not_entails _ _ Nc))).
 Defined. (* computes: a decider, run by reduction *)
@@ -164,17 +213,18 @@ Defined. (* computes: a decider, run by reduction *)
 (** Under hypotheses that entail a solved face's equations, a closure
     related to a type is read at the face's unifier: its instance there
     unfolds at some fuel to a closure of a Glue type whose cofibration
-    does not hold, and every type related to the instance is equal to
-    such a Glue type; or no type related to the closure is equal under
-    the hypotheses to a Glue type whose cofibration they do not entail,
-    since its instance at the unifier is one whose cofibration does not
-    hold (CheckerPointed.v's [pointed_not_entails], and
-    CheckerReadHead.v's [read_head_at] at such Glue types). *)
+    does not hold at its stage, and every type related to the instance
+    is equal to a Glue type whose cofibration does not hold; or no type
+    related to the closure is equal under the hypotheses to a Glue type
+    whose cofibration they do not entail, since its instance at the
+    unifier is one whose cofibration does not hold (CheckerPointed.v's
+    [pointed_not_entails], and CheckerReadHead.v's [read_head_at] at
+    such Glue types). *)
 Definition read_glue_pointed phi F theta D A rho delta :
   In F (choices (map nf phi)) -> solve dvar F = Some theta -> (forall e, In e F -> entails phi (eqc e)) ->
   (exists Gamma T, ctx_of phi D Gamma /\ ty_of phi Gamma (A, rho, delta) T) ->
   {p : cof * ty * tm * ty * cenv * stage | let '(a', T', f', B', rho', delta') := p in
-    decide [] a' = false /\
+    decide [] (csubst delta' a') = false /\
     (exists m, cwhd m A (cenv_shift theta rho) (dcomp theta delta) = (TGlue a' T' f' B', rho', delta')) /\
     forall Gamma0 T0, ctx_of [] (map (clo_at theta) D) Gamma0 ->
       ty_of [] Gamma0 (A, cenv_shift theta rho, dcomp theta delta) T0 ->
@@ -183,10 +233,20 @@ Definition read_glue_pointed phi F theta D A rho delta :
       forall c X f B, ~ entails phi c -> ~ ty_eq phi Gamma (TGlue c X f B) T}.
 Proof.
   intros HF Hs He Ex; destruct (read_head_at _ _ _ glue_ty_of_iff nbety_glue_ty_inv nbety_glue_ty_head crel_glue_ty
-    _ _ _ _ _ _ _ HF Hs He Ex) as [[[[[[[[a' T'] f'] B'] Ha] rho'] delta'] [Ew Hs']] | Hn];
-    [left; exists (a', T', f', B', rho', delta'); split; [exact Ha | split; [exact Ew |]] | right].
-  - intros Gamma0 T0 HG HT; destruct (Hs' _ _ HG HT) as ([[[[c X] f] B] Hc] & E).
-    exists c, X, f, B; exact (conj (decide_false _ _ Hc) E).
+    _ _ _ _ _ _ _ HF Hs He Ex) as [[[[q r0] d0] Hq] | Hn]; [left | right].
+  - assert (Hp' : forall Gamma0 T0, ctx_of [] (map (clo_at theta) D) Gamma0 ->
+      ty_of [] Gamma0 (A, cenv_shift theta rho, dcomp theta delta) T0 ->
+      exists c X f B, ~ entails [] c /\ ty_eq [] Gamma0 T0 (TGlue c X f B)).
+    { intros Gamma0 T0 HG HT; destruct (proj2 Hq _ _ HG HT) as ([[[[c X] f] B] Hc] & E).
+      exists c, X, f, B; exact (conj (decide_false _ _ Hc) E). }
+    assert (Exg : exists Gamma0 T0, ctx_of [] (map (clo_at theta) D) Gamma0 /\
+      ty_of [] Gamma0 (A, cenv_shift theta rho, dcomp theta delta) T0 /\
+      exists c X f B, ~ entails [] c /\ ty_eq [] Gamma0 T0 (TGlue c X f B)).
+    { destruct Ex as (Gamma & T & HG & HT).
+      pose proof (ctx_of_pointed _ _ _ HF Hs He _ _ HG) as HG0; pose proof (ty_of_pointed _ _ _ HF Hs _ _ _ HT) as HT0.
+      exists (dctx theta Gamma), (ty_dsubst theta T); exact (conj HG0 (conj HT0 (Hp' _ _ HG0 HT0))). }
+    destruct (glue_unfold _ _ _ _ Exg) as [[[[[[a' T'] f'] B'] rho'] delta'] [Hd Ew]].
+    exists (a', T', f', B', rho', delta'); exact (conj Hd (conj Ew Hp')).
   - intros Gamma T HG HT c X f B Nc.
     exact (Hn _ _ HG HT (TGlue c X f B) (exist _ (csubst theta c, ty_dsubst theta X, tm_dsubst theta f, ty_dsubst theta B)
       (pointed_not_entails _ _ _ HF Hs He _ Nc)) eq_refl).
@@ -200,4 +260,13 @@ Example glue_ty_of_off f B : exists p, glue_ty_of (TGlue (ceq (dvar 0) d0) TBool
 Proof. eexists; reflexivity. Qed.
 
 Example glue_ty_of_on f B : glue_ty_of (TGlue (ceq d0 d0) TBool f B) = None.
+Proof. reflexivity. Qed.
+
+(** The closure of a Glue type at [i = 0] is a Glue closure at the
+    identity stage, and not at the stage that sends [i] to [0], where
+    its cofibration holds. *)
+Example glue_clo_off f B rho : exists p, glue_clo (TGlue (ceq (dvar 0) d0) TBool f B, rho, dvar) = Some p.
+Proof. eexists; reflexivity. Qed.
+
+Example glue_clo_on f B rho : glue_clo (TGlue (ceq (dvar 0) d0) TBool f B, rho, dscons d0 dvar) = None.
 Proof. reflexivity. Qed.
