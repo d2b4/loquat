@@ -33,10 +33,13 @@ and C3's `FaceDecision.v`.
     hypotheses. Split into:
     - (e3d3d3) `glue` and `unglue`, which read a type's head as a Glue
       type. Split into:
-      - (e3d3d3b) Glue types injective: under no hypotheses, at a
-        cofibration that does not hold, from their readings (NfOf.v's
-        `nfglue_of`), after Injectivity.v, and face by face under
-        hypotheses, after InjectivityFaces.v.
+      - (e3d3d3b) Glue types injective. Split into:
+        - (e3d3d3b2) Under no hypotheses, at cofibrations that do not
+          hold, the equivalences equal under the cofibration, from their
+          readings face by face (GluingPartsGlue.v's `crbty_glue_inv`),
+          completing InjectivityGlue.v's `glue_inj` to C3's `glue_eq`.
+        - (e3d3d3b3) Face by face under hypotheses, after
+          InjectivityFaces.v.
       - (e3d3d3c) A closure's head read as a Glue type, under absurd
         hypotheses and pointed ones that do not entail its
         cofibration, after CheckerReadHead.v.

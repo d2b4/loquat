@@ -1378,6 +1378,10 @@ Print Assumptions Loquat.CartesianUniverses.InjectivityFaces.pi_inj_cof.
 Print Assumptions Loquat.CartesianUniverses.InjectivityFaces.sigma_inj_cof.
 Print Assumptions Loquat.CartesianUniverses.InjectivityFaces.path_inj_cof.
 
+From Loquat.CartesianUniverses Require InjectivityGlue.
+
+Print Assumptions Loquat.CartesianUniverses.InjectivityGlue.glue_inj.
+
 From Loquat.CartesianUniverses Require HeadInversion.
 
 Print Assumptions Loquat.CartesianUniverses.HeadInversion.nbety_root.
