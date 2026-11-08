@@ -779,14 +779,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `CartesianTarget/FuelOrder.v`, `SubstOrderLaws.v`, `SubstOrderSup.v` and `LiftOrder.v` each
-  state the same laws of their order: `is_rinl`, `is_rinr` and `is_ridpair` above and below it
-  (six lemmas per order with their `_gap` forms), the head of `RIdPair`, and that
-  `rsucc`, `vpred`, `vout` and `vidpath` keep it. Each file proves them with the same tactic, and
-  the later orders of C5's Norm would restate them again. Fixing it states each law once, over a
-  relation `R` with the head of each reading compatible with its order, in `FuelOrder.v`, and
-  shortens four files; `Fuel.v`, `EvalSubstOrder.v`, `EvalSubstSup.v` and `LiftFuel.v` build on
-  them, as FuelOrder.v's `clauses_forall_le` does already. Fix, in one batch: prove one family of
-  head and component lemmas for such an `R`, instantiate it for `rle`, `rsub g`, `rsup g` and
-  `rlle`, and remove the per-order copies, with no headline statement changed.

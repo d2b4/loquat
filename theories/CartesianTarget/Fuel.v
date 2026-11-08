@@ -193,7 +193,7 @@ Proof.
         [apply Hev; assumption | apply vle_code; assumption].
     + apply rle_lift, Hev; assumption.
     + rle_ok.
-    + apply rle_succ, Hev; assumption.
+    + apply (ord_succ rle_order), Hev; assumption.
     + apply Hnr; [apply env_le_venv, Hr | exact Hsd | apply vle_shift, Hev; assumption
                  | apply vle_shift, Hev; assumption].
     + apply Hem; [apply env_le_venv, Hr | exact Hsd | apply vle_shift, Hev; assumption].
@@ -259,10 +259,10 @@ Proof.
       rewrite (part_ty_ext _ _ A Hd).
       destruct (clauses_forall _ T is_rinl) eqn:E1, (clauses_forall _ T' is_rinl) eqn:E2.
       * simpl; apply Hev; [| apply seq_refl].
-        apply env_le_econs; [apply vle_out, Hw |].
-        apply env_le_econs; [apply vle_vtube, vle_out, HT | exact Hr].
-      * rewrite (clauses_forall_le rle _ _ _ _ HT is_rinl_le E1) in E2; discriminate.
-      * destruct (clauses_forall_gap rle _ _ _ _ HT is_rinl_gap E1 E2) as (C & Hin & Hok & HC).
+        apply env_le_econs; [apply (ord_out rle_order), Hw |].
+        apply env_le_econs; [apply vle_vtube, (ord_out rle_order), HT | exact Hr].
+      * rewrite (clauses_forall_le rle _ _ _ _ HT (is_rinl_le rle_order) E1) in E2; discriminate.
+      * destruct (clauses_forall_gap rle _ _ _ _ HT (is_rinl_gap rle_order) E1 E2) as (C & Hin & Hok & HC).
         destruct (readback_ty n A _ _); [| exact I].
         destruct (readback_ty n B _ _); [| exact I].
         destruct (rsys _ _) eqn:ER; [| exact I].
@@ -272,10 +272,10 @@ Proof.
       rewrite (part_ty_ext _ _ B Hd).
       destruct (clauses_forall _ T is_rinr) eqn:E1, (clauses_forall _ T' is_rinr) eqn:E2.
       * simpl; apply Hev; [| apply seq_refl].
-        apply env_le_econs; [apply vle_out, Hw |].
-        apply env_le_econs; [apply vle_vtube, vle_out, HT | exact Hr].
-      * rewrite (clauses_forall_le rle _ _ _ _ HT is_rinr_le E1) in E2; discriminate.
-      * destruct (clauses_forall_gap rle _ _ _ _ HT is_rinr_gap E1 E2) as (C & Hin & Hok & HC).
+        apply env_le_econs; [apply (ord_out rle_order), Hw |].
+        apply env_le_econs; [apply vle_vtube, (ord_out rle_order), HT | exact Hr].
+      * rewrite (clauses_forall_le rle _ _ _ _ HT (is_rinr_le rle_order) E1) in E2; discriminate.
+      * destruct (clauses_forall_gap rle _ _ _ _ HT (is_rinr_gap rle_order) E1 E2) as (C & Hin & Hok & HC).
         destruct (readback_ty n A _ _); [| exact I].
         destruct (readback_ty n B _ _); [| exact I].
         destruct (rsys _ _) eqn:ER; [| exact I].
@@ -321,12 +321,12 @@ Proof.
       destruct Hw0 as (<- & Hp).
       rewrite (part_ty_ext _ _ A Hd), (part_tm_ext _ _ a0 Hd), (part_tm_ext _ _ a1 Hd).
       destruct (clauses_forall _ T is_ridpair) eqn:E1, (clauses_forall _ T' is_ridpair) eqn:E2.
-      * simpl; split; [exact (vidcof_le rle _ _ _ _ _ _ rle_ridpair_head HT E1) |].
+      * simpl; split; [exact (vidcof_le rle_order _ _ _ _ _ _ HT E1) |].
         apply Hev; [| apply seq_refl].
-        apply env_le_econs; [apply vle_idpath, Hw |].
-        apply env_le_econs; [apply vle_vtube, vle_idpath, HT | exact Hr].
-      * rewrite (clauses_forall_le rle _ _ _ _ HT is_ridpair_le E1) in E2; discriminate.
-      * destruct (clauses_forall_gap rle _ _ _ _ HT is_ridpair_gap E1 E2) as (C & Hin & Hok & HC).
+        apply env_le_econs; [apply (ord_idpath rle_order), Hw |].
+        apply env_le_econs; [apply vle_vtube, (ord_idpath rle_order), HT | exact Hr].
+      * rewrite (clauses_forall_le rle _ _ _ _ HT (is_ridpair_le rle_order) E1) in E2; discriminate.
+      * destruct (clauses_forall_gap rle _ _ _ _ HT (is_ridpair_gap rle_order) E1 E2) as (C & Hin & Hok & HC).
         destruct (readback_ty n A _ _); [| exact I].
         destruct (readback n A _ _ (eval n a0 _ _)); [| exact I].
         destruct (readback n A _ _ (eval n a1 _ _)); [| exact I].
@@ -352,8 +352,8 @@ Proof.
     apply Hev; [| exact Hd]; apply env_le_econs;
       [ intros sigma; apply Hnr;
           [apply env_le_venv, Hr | apply dcomp_seq; [apply seq_refl | exact Hd]
-          | apply vle_shift, Hwz | apply vle_shift, vle_pred, Hx]
-      | apply env_le_econs; [apply vle_pred, Hx | exact Hr]].
+          | apply vle_shift, Hwz | apply vle_shift, (ord_pred rle_order), Hx]
+      | apply env_le_econs; [apply (ord_pred rle_order), Hx | exact Hr]].
   - intros C rho rho' delta delta' x x' Hr Hd Hx; simpl.
     pose proof (Hx dvar) as Hx0; destruct (x dvar) as [e | | | | | | | | | | |];
       simpl in Hx0; rle_other (x' dvar).
@@ -385,9 +385,9 @@ Proof.
            apply Hev; [apply env_le_econs; [apply Hxv | exact HrS] | exact Hd]].
       * intros C' l' r'; apply Hre; [apply env_le_econs; assumption | exact Hd].
     + destruct (x' dvar); try contradiction.
-      apply Hev; [apply env_le_econs; [apply vle_out, Hx | exact Hr] | exact Hd].
+      apply Hev; [apply env_le_econs; [apply (ord_out rle_order), Hx | exact Hr] | exact Hd].
     + destruct (x' dvar); try contradiction.
-      apply Hev; [apply env_le_econs; [apply vle_out, Hx | exact Hr] | exact Hd].
+      apply Hev; [apply env_le_econs; [apply (ord_out rle_order), Hx | exact Hr] | exact Hd].
   - intros A C c rho rho' delta delta' x x' Hr Hd Hx; simpl.
     pose proof (Hx dvar) as Hx0;
       destruct (x dvar) as [e | A0 rho1 d1 e | | | | | | | | | a p |];
@@ -416,7 +416,7 @@ Proof.
     + destruct (x' dvar) as [| | | | | | | | | | a2 p2 |]; try contradiction.
       destruct Hx0 as (<- & _).
       rewrite (ty_dsubst_ext A _ _ Hd), (ty_dsubst_ext C _ _ Hd), (tm_dsubst_ext c _ _ Hd).
-      apply Hev; [apply env_le_econs; [apply vle_idpath, Hx | exact Hr] | apply seq_refl].
+      apply Hev; [apply env_le_econs; [apply (ord_idpath rle_order), Hx | exact Hr] | apply seq_refl].
   - intros a rho rho' delta delta' wf wf' g g' Hr Hd Hwf Hg sigma; simpl.
     rewrite (csubst_ext _ _ a (dcomp_seq sigma _ _ _ (seq_refl sigma) Hd)).
     destruct (decide _ _); [| apply Hug, Hg].
@@ -579,10 +579,10 @@ Proof.
       * destruct (v' dvar); try contradiction; destruct Hv0 as (_ & _ & <- & _); exact E.
       * destruct (v' dvar); try contradiction.
         destruct (readback n A rho delta (vout v)) eqn:E1; [| discriminate].
-        rewrite (Hrb _ _ _ _ _ _ _ _ Hr Hd (vle_out _ _ Hv) E1); exact E.
+        rewrite (Hrb _ _ _ _ _ _ _ _ Hr Hd (ord_out rle_order _ _ Hv) E1); exact E.
       * destruct (v' dvar); try contradiction.
         destruct (readback n B rho delta (vout v)) eqn:E1; [| discriminate].
-        rewrite (Hrb _ _ _ _ _ _ _ _ Hr Hd (vle_out _ _ Hv) E1); exact E.
+        rewrite (Hrb _ _ _ _ _ _ _ _ Hr Hd (ord_out rle_order _ _ Hv) E1); exact E.
     + pose proof (Hv dvar) as Hv0; destruct (v dvar) as [t | A0 r0 d0 e | | | | | | | | | c p |];
         simpl in Hv0; rb_other (v' dvar) E; try discriminate.
       * rewrite Hv0; exact E.
@@ -590,7 +590,7 @@ Proof.
       * destruct (v' dvar); try contradiction; destruct Hv0 as (<- & _).
         destruct (readback n (TPath (ty_dshift A) a0 a1) rho delta (vidpath v)) eqn:E1;
           [| discriminate].
-        rewrite (Hrb _ _ _ _ _ _ _ _ Hr Hd (vle_idpath _ _ Hv) E1); exact E.
+        rewrite (Hrb _ _ _ _ _ _ _ _ Hr Hd (ord_idpath rle_order _ _ Hv) E1); exact E.
   - intros A rho rho' delta delta' X Hr Hd E;
       destruct A as [| A B | A B | A a0 a1 | a T f B | | l | c | | | | A B | A a0 a1];
       simpl in E |- *.

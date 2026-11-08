@@ -167,51 +167,13 @@ Proof. intros H Hd; simpl; repeat split; [left; reflexivity | exact Hd | apply H
 Lemma vlle_ren xi v v' : vlle v v' -> vlle (vren xi v) (vren xi v').
 Proof. intros H sigma; apply rlle_ren, H. Qed.
 
-Lemma rlle_succ a b : rlle a b -> rlle (rsucc a) (rsucc b).
+(** * The order on readings *)
+
+Lemma rlle_order : rd_order rlle.
 Proof.
-  destruct a; intros H; simpl in H;
-    first [exact I | subst; apply rlle_refl | destruct b; try contradiction; apply rlle_refl].
+  constructor; [exact (fun _ => I) | exact rlle_refl |].
+  intros a b; destruct a, b; simpl; first [tauto | intros H; congruence].
 Qed.
-
-Lemma vlle_pred x x' : vlle x x' -> vlle (vpred x) (vpred x').
-Proof.
-  intros H sigma; unfold vpred; specialize (H sigma); destruct (x sigma); simpl in H;
-    first [exact I | rewrite H; destruct t; apply rlle_refl
-          | destruct (x' sigma); try contradiction; apply rlle_refl].
-Qed.
-
-Lemma vlle_out x x' : vlle x x' -> vlle (vout x) (vout x').
-Proof.
-  intros H sigma; unfold vout; specialize (H sigma); destruct (x sigma); simpl in H;
-    first [exact I | rewrite H; apply rlle_refl
-          | destruct (x' sigma); try contradiction; first [exact H | apply rlle_refl]].
-Qed.
-
-Lemma vlle_idpath x x' : vlle x x' -> vlle (vidpath x) (vidpath x').
-Proof.
-  intros H sigma; unfold vidpath; specialize (H sigma); destruct (x sigma); simpl in H;
-    first [exact I | rewrite H; apply rlle_refl
-          | destruct (x' sigma); try contradiction; first [apply H | apply rlle_refl]].
-Qed.
-
-(** * Heads under the order *)
-
-Lemma rlle_ridpair_head c p b : rlle (RIdPair c p) b -> exists p', b = RIdPair c p'.
-Proof. destruct b; simpl; try contradiction; intros (-> & _); eauto. Qed.
-
-Lemma is_rinl_lle a b : rlle a b -> is_rinl a = true -> is_rinl b = true.
-Proof. destruct a; simpl; try discriminate; destruct b; try contradiction; auto. Qed.
-Lemma is_rinr_lle a b : rlle a b -> is_rinr a = true -> is_rinr b = true.
-Proof. destruct a; simpl; try discriminate; destruct b; try contradiction; auto. Qed.
-Lemma is_ridpair_lle a b : rlle a b -> is_ridpair a = true -> is_ridpair b = true.
-Proof. destruct a; simpl; try discriminate; destruct b; try contradiction; auto. Qed.
-
-Lemma is_rinl_lgap a b : rlle a b -> is_rinl b = true -> a = RBot \/ is_rinl a = true.
-Proof. destruct a; simpl; auto; destruct b; try discriminate; intros H; try contradiction; try discriminate; auto. Qed.
-Lemma is_rinr_lgap a b : rlle a b -> is_rinr b = true -> a = RBot \/ is_rinr a = true.
-Proof. destruct a; simpl; auto; destruct b; try discriminate; intros H; try contradiction; try discriminate; auto. Qed.
-Lemma is_ridpair_lgap a b : rlle a b -> is_ridpair b = true -> a = RBot \/ is_ridpair a = true.
-Proof. destruct a; simpl; auto; destruct b; try discriminate; intros H; try contradiction; try discriminate; auto. Qed.
 
 (** * Stuck compositions *)
 

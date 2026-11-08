@@ -1,7 +1,7 @@
 (** An order on C5's readings in which the out-of-fuel reading [RBot]
     is least, and the monotonicity in it of renaming, of the lift of a
-    code, of the projections of the new readings, and of the
-    compositions of DomainCom.v, with their systems over clauses.
+    code, and of the compositions of DomainCom.v, with their systems
+    over clauses.
 
     Source: Written here, following C4's FuelOrder.v
     (CartesianUniverses), whose order this file keeps. Departures for
@@ -16,7 +16,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Import SyntaxLaws.
-From Loquat.CartesianTarget Require Export DomainCom.
+From Loquat.CartesianTarget Require Export ReadingOrder.
 
 (** * The order *)
 
@@ -64,6 +64,12 @@ Definition env_le (rho rho' : nat -> val) : Prop := forall k, vle (rho k) (rho' 
 
 Lemma rle_refl a : rle a a.
 Proof. induction a; simpl; auto. Qed.
+
+Lemma rle_order : rd_order rle.
+Proof.
+  constructor; [exact (fun _ => I) | exact rle_refl |].
+  intros a b; destruct a, b; simpl; first [tauto | intros H; congruence].
+Qed.
 
 Lemma vle_refl v : vle v v.
 Proof. intros sigma; apply rle_refl. Qed.
@@ -131,35 +137,6 @@ Lemma vle_code A rho rho' delta delta' :
 Proof.
   intros H Hd sigma; simpl; repeat split;
     [exact (dcomp_seq _ _ _ _ (seq_refl _) Hd) | apply env_le_venv, H].
-Qed.
-
-(** * Successors and the parts of readings *)
-
-Lemma rle_succ a b : rle a b -> rle (rsucc a) (rsucc b).
-Proof.
-  destruct a; intros H; simpl in H;
-    first [exact I | subst; apply rle_refl | destruct b; try contradiction; apply rle_refl].
-Qed.
-
-Lemma vle_pred x x' : vle x x' -> vle (vpred x) (vpred x').
-Proof.
-  intros H sigma; unfold vpred; specialize (H sigma); destruct (x sigma); simpl in H;
-    first [exact I | rewrite H; destruct t; apply rle_refl
-          | destruct (x' sigma); try contradiction; apply rle_refl].
-Qed.
-
-Lemma vle_out x x' : vle x x' -> vle (vout x) (vout x').
-Proof.
-  intros H sigma; unfold vout; specialize (H sigma); destruct (x sigma); simpl in H;
-    first [exact I | rewrite H; apply rle_refl
-          | destruct (x' sigma); try contradiction; first [exact H | apply rle_refl]].
-Qed.
-
-Lemma vle_idpath x x' : vle x x' -> vle (vidpath x) (vidpath x').
-Proof.
-  intros H sigma; unfold vidpath; specialize (H sigma); destruct (x sigma); simpl in H;
-    first [exact I | rewrite H; apply rle_refl
-          | destruct (x' sigma); try contradiction; first [apply H | apply rle_refl]].
 Qed.
 
 (** * Options found from readings *)
@@ -378,69 +355,6 @@ Lemma rle_stuck_empty r r' a t t' b b' :
   vle t t' -> rle b b' -> rle (rstuck_empty r r' a t b) (rstuck_empty r r' a t' b').
 Proof. intros Ht Hb; apply rle_stuck_empty_nfo; [intros C; apply rnfo_le, Ht | apply rnfo_le, Hb]. Qed.
 
-
-(** * Clauses of a composition at sums and identity types *)
-
-Lemma clauses_forall_le (R : rd -> rd -> Prop) Cs T T' p :
-  (forall sigma, R (T sigma) (T' sigma)) -> (forall a b, R a b -> p a = true -> p b = true) ->
-  clauses_forall Cs T p = true -> clauses_forall Cs T' p = true.
-Proof.
-  intros H Hp; unfold clauses_forall; rewrite !forallb_forall; intros Hall C Hin.
-  specialize (Hall C Hin); destruct (clause_ok C); [| reflexivity].
-  exact (Hp _ _ (H _) Hall).
-Qed.
-
-(** A head that a branch shows above but not below was out of fuel
-    below. *)
-Lemma clauses_forall_gap (R : rd -> rd -> Prop) Cs T T' p :
-  (forall sigma, R (T sigma) (T' sigma)) -> (forall a b, R a b -> p b = true -> a = RBot \/ p a = true) ->
-  clauses_forall Cs T p = false -> clauses_forall Cs T' p = true ->
-  exists C, In C Cs /\ clause_ok C = true /\ T (dcomp dvar (face_mgu C)) = RBot.
-Proof.
-  intros H Hp; unfold clauses_forall; induction Cs as [| C Cs IH]; simpl; [discriminate |].
-  intros Hf Hu; apply andb_prop in Hu as [Hu1 Hu2].
-  destruct (clause_ok C) eqn:Ec; simpl in *.
-  - destruct (p (T (dcomp dvar (face_mgu C)))) eqn:Ep; simpl in Hf.
-    + destruct (IH Hf Hu2) as (C' & Hin & Hc & HT); exists C'; auto.
-    + destruct (Hp _ _ (H (dcomp dvar (face_mgu C))) Hu1) as [HT | HT]; [| congruence].
-      exists C; auto.
-  - destruct (IH Hf Hu2) as (C' & Hin & Hc & HT); exists C'; auto.
-Qed.
-
-(** An element of an identity type above another holds its cofibration. *)
-Lemma rle_ridpair_head c p b : rle (RIdPair c p) b -> exists p', b = RIdPair c p'.
-Proof. destruct b; simpl; try contradiction; intros (-> & _); eauto. Qed.
-
-(** The cofibration of a composition at an identity type is the same
-    when all its branches are pairs, since an order of pairs keeps
-    their cofibrations. *)
-Lemma vidcof_le (R : rd -> rd -> Prop) r r' Cs T T' cb :
-  (forall c p b, R (RIdPair c p) b -> exists p', b = RIdPair c p') ->
-  (forall sigma, R (T sigma) (T' sigma)) -> clauses_forall Cs T is_ridpair = true ->
-  vidcof r r' Cs T cb = vidcof r r' Cs T' cb.
-Proof.
-  intros HR H; unfold clauses_forall, vidcof; induction Cs as [| C Cs IH]; simpl; [reflexivity |].
-  intros Hall; apply andb_prop in Hall as [H1 H2]; rewrite (IH H2).
-  destruct (clause_ok C); [| reflexivity].
-  pose proof (H (dcomp dvar (face_mgu C))) as HC.
-  destruct (T (dcomp dvar (face_mgu C))); simpl in H1; try discriminate.
-  destruct (HR _ _ _ HC) as (p' & ->); reflexivity.
-Qed.
-
-(** The heads that compositions test keep, and that only [RBot] gains. *)
-Lemma is_rinl_le a b : rle a b -> is_rinl a = true -> is_rinl b = true.
-Proof. destruct a; simpl; try discriminate; destruct b; try contradiction; auto. Qed.
-Lemma is_rinr_le a b : rle a b -> is_rinr a = true -> is_rinr b = true.
-Proof. destruct a; simpl; try discriminate; destruct b; try contradiction; auto. Qed.
-Lemma is_ridpair_le a b : rle a b -> is_ridpair a = true -> is_ridpair b = true.
-Proof. destruct a; simpl; try discriminate; destruct b; try contradiction; auto. Qed.
-
-Lemma is_rinl_gap a b : rle a b -> is_rinl b = true -> a = RBot \/ is_rinl a = true.
-Proof. destruct a; simpl; auto; destruct b; try discriminate; intros H; try contradiction; try discriminate; auto. Qed.
-Lemma is_rinr_gap a b : rle a b -> is_rinr b = true -> a = RBot \/ is_rinr a = true.
-Proof. destruct a; simpl; auto; destruct b; try discriminate; intros H; try contradiction; try discriminate; auto. Qed.
-Lemma is_ridpair_gap a b : rle a b -> is_ridpair b = true -> a = RBot \/ is_ridpair a = true.
-Proof. destruct a; simpl; auto; destruct b; try discriminate; intros H; try contradiction; try discriminate; auto. Qed.
 
 (** * The parts of a composition's type *)
 

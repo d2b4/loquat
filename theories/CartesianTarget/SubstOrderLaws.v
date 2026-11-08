@@ -136,52 +136,12 @@ Proof.
     [intros C; apply (rnfo_sub_ole g), Ht | apply (rnfo_sub_ole g), Hb].
 Qed.
 
-(** * Heads under the order *)
+(** * The order on readings *)
 
-Lemma is_rinl_sub g a b : rsub g a b -> is_rinl a = true -> is_rinl b = true.
-Proof. destruct a; try discriminate; destruct b; simpl; intros H; try contradiction; auto. Qed.
-Lemma is_rinr_sub g a b : rsub g a b -> is_rinr a = true -> is_rinr b = true.
-Proof. destruct a; try discriminate; destruct b; simpl; intros H; try contradiction; auto. Qed.
-Lemma is_ridpair_sub g a b : rsub g a b -> is_ridpair a = true -> is_ridpair b = true.
-Proof. destruct a; try discriminate; destruct b; simpl; intros H; try contradiction; auto. Qed.
-
-Lemma is_rinl_sub_gap g a b : rsub g a b -> is_rinl b = true -> a = RBot \/ is_rinl a = true.
-Proof. destruct a; simpl; auto; destruct b; try discriminate; intros H; try contradiction; auto. Qed.
-Lemma is_rinr_sub_gap g a b : rsub g a b -> is_rinr b = true -> a = RBot \/ is_rinr a = true.
-Proof. destruct a; simpl; auto; destruct b; try discriminate; intros H; try contradiction; auto. Qed.
-Lemma is_ridpair_sub_gap g a b : rsub g a b -> is_ridpair b = true -> a = RBot \/ is_ridpair a = true.
-Proof. destruct a; simpl; auto; destruct b; try discriminate; intros H; try contradiction; auto. Qed.
-
-Lemma rsub_ridpair_head g c p b : rsub g (RIdPair c p) b -> exists p', b = RIdPair c p'.
-Proof. destruct b; simpl; try contradiction; intros (-> & _); eauto. Qed.
-
-(** * Components of the new types *)
-
-Lemma rsub_succ g a b : rsub g a b -> rsub g (rsucc a) (rsucc b).
+Lemma rsub_order g : rd_order (rsub g).
 Proof.
-  destruct a; intros H; destruct b; cbn in H; try contradiction; try exact I;
-    simpl; first [exact I | reflexivity | apply rsub_bot | (subst; reflexivity)].
-Qed.
-
-Lemma vsub_pred g x x' : vsub g x x' -> vsub g (vpred x) (vpred x').
-Proof.
-  intros H sigma; unfold vpred; pose proof (H sigma) as H0.
-  destruct (x sigma); destruct (x' sigma); cbn in H0; try contradiction;
-    first [exact I | apply rsub_bot | (subst; apply rsub_refl)].
-Qed.
-
-Lemma vsub_out g x x' : vsub g x x' -> vsub g (vout x) (vout x').
-Proof.
-  intros H sigma; unfold vout; pose proof (H sigma) as H0.
-  destruct (x sigma); destruct (x' sigma); cbn in H0; try contradiction;
-    first [exact I | exact H0 | apply rsub_bot | reflexivity].
-Qed.
-
-Lemma vsub_idpath g x x' : vsub g x x' -> vsub g (vidpath x) (vidpath x').
-Proof.
-  intros H sigma; unfold vidpath; pose proof (H sigma) as H0.
-  destruct (x sigma); destruct (x' sigma); cbn in H0; try contradiction;
-    first [exact I | apply H0 | apply rsub_bot | reflexivity].
+  constructor; [apply rsub_bot | apply rsub_refl |].
+  intros a b; destruct a, b; simpl; first [tauto | intros H; congruence].
 Qed.
 
 Lemma vsub_tube g t t' : vsub g t t' -> vsub g (vtube t) (vtube t').

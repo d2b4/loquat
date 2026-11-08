@@ -95,6 +95,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/LiftOrder.v` | written | C4's `LiftOrder.v`; the readings of injections and of elements of identity types, stuck compositions over clauses and the new components |
 | `CartesianTarget/LiftFuel.v` | written | C4's `LiftFuel.v`; the new types and eliminators from C5's `Fuel.v`, with a neutral's type the same or its lift |
 | `CartesianTarget/LiftReadback.v` | written | C4's `LiftReadback.v`; the new codes |
+| `CartesianTarget/ReadingOrder.v` | written | no source: the laws of an order on C5's readings, stated once; `clauses_forall_le`, `clauses_forall_gap` and `vidcof_le` moved from `FuelOrder.v` |
 | `CartesianTarget/DomainCom.v` | written | C4's `Domain.v`; compositions read as normal forms, with systems over the clauses of C5's `NormalForms.v` |
 | `CartesianTarget/Abstraction.v` | written | C4's `Abstraction.v`, with the parts of sums and identity types |
 | `CartesianTarget/Evaluation.v` | written | C4's `Evaluation.v`; the equations of C5's `Typing.v` for the new types; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455) |

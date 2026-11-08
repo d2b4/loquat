@@ -282,52 +282,12 @@ Proof.
     [intros C; apply (rnfo_sup_ole g), Ht | apply (rnfo_sup_ole g), Hb].
 Qed.
 
-(** * Heads under the order *)
+(** * The order on readings *)
 
-Lemma is_rinl_sup g a b : rsup g a b -> is_rinl a = true -> is_rinl b = true.
-Proof. destruct a; try discriminate; destruct b; simpl; intros H; try contradiction; auto. Qed.
-Lemma is_rinr_sup g a b : rsup g a b -> is_rinr a = true -> is_rinr b = true.
-Proof. destruct a; try discriminate; destruct b; simpl; intros H; try contradiction; auto. Qed.
-Lemma is_ridpair_sup g a b : rsup g a b -> is_ridpair a = true -> is_ridpair b = true.
-Proof. destruct a; try discriminate; destruct b; simpl; intros H; try contradiction; auto. Qed.
-
-Lemma is_rinl_sup_gap g a b : rsup g a b -> is_rinl b = true -> a = RBot \/ is_rinl a = true.
-Proof. destruct a; simpl; auto; destruct b; try discriminate; intros H; try contradiction; auto. Qed.
-Lemma is_rinr_sup_gap g a b : rsup g a b -> is_rinr b = true -> a = RBot \/ is_rinr a = true.
-Proof. destruct a; simpl; auto; destruct b; try discriminate; intros H; try contradiction; auto. Qed.
-Lemma is_ridpair_sup_gap g a b : rsup g a b -> is_ridpair b = true -> a = RBot \/ is_ridpair a = true.
-Proof. destruct a; simpl; auto; destruct b; try discriminate; intros H; try contradiction; auto. Qed.
-
-Lemma rsup_ridpair_head g c p b : rsup g (RIdPair c p) b -> exists p', b = RIdPair c p'.
-Proof. destruct b; simpl; try contradiction; intros (-> & _); eauto. Qed.
-
-(** * Components of the new types *)
-
-Lemma rsup_succ g a b : rsup g a b -> rsup g (rsucc a) (rsucc b).
+Lemma rsup_order g : rd_order (rsup g).
 Proof.
-  destruct a; intros H; destruct b; cbn in H; try contradiction; try exact I;
-    simpl; first [exact I | reflexivity | apply rsup_bot | (subst; reflexivity)].
-Qed.
-
-Lemma vsup_pred g x x' : vsup g x x' -> vsup g (vpred x) (vpred x').
-Proof.
-  intros H sigma; unfold vpred; pose proof (H sigma) as H0.
-  destruct (x sigma); destruct (x' sigma); cbn in H0; try contradiction;
-    first [exact I | apply rsup_bot | (subst; apply rsup_refl)].
-Qed.
-
-Lemma vsup_out g x x' : vsup g x x' -> vsup g (vout x) (vout x').
-Proof.
-  intros H sigma; unfold vout; pose proof (H sigma) as H0.
-  destruct (x sigma); destruct (x' sigma); cbn in H0; try contradiction;
-    first [exact I | exact H0 | apply rsup_bot | reflexivity].
-Qed.
-
-Lemma vsup_idpath g x x' : vsup g x x' -> vsup g (vidpath x) (vidpath x').
-Proof.
-  intros H sigma; unfold vidpath; pose proof (H sigma) as H0.
-  destruct (x sigma); destruct (x' sigma); cbn in H0; try contradiction;
-    first [exact I | apply H0 | apply rsup_bot | reflexivity].
+  constructor; [apply rsup_bot | apply rsup_refl |].
+  intros a b; destruct a, b; simpl; first [tauto | intros H; congruence].
 Qed.
 
 Lemma vsup_tube g t t' : vsup g t t' -> vsup g (vtube t) (vtube t').

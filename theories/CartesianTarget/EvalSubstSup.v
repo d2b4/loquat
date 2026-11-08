@@ -265,7 +265,7 @@ Proof.
         [apply HE | exact (vsup_code g sg tau (TGlue c (TEl t) f (TEl b)) _ _ _ _ Rr Hr Hd sigma)].
     + apply rsup_lift, HE.
     + reflexivity.
-    + apply rsup_succ, HE.
+    + apply (ord_succ (rsup_order _)), HE.
     + apply Hnr; try assumption; try (apply vrel_shift; [apply RE | apply seq_refl]); intros s0; apply HE.
     + apply Hem; try assumption; try (apply vrel_shift; [apply RE | apply seq_refl]); intros s0; apply HE.
     + reflexivity.
@@ -374,9 +374,9 @@ Proof.
       destruct (clauses_forall _ T is_rinl) eqn:E1, (clauses_forall _ T' is_rinl) eqn:E2.
       * simpl; refine (Hev0 (com (part_ty d' A) r r' a (papp (var 1) (dvar 0)) (var 0)) _ _ _ _ _ dvar).
         -- apply erel_econs; [apply vrel_out, Rw | apply erel_econs; [apply vrel_tube, vrel_out, RT | exact Rr]].
-        -- apply env_sup_up; [apply env_sup_up; [exact H0 | apply vsup_tube, vsup_out, HT] | apply vsup_out, Hw].
-      * rewrite (clauses_forall_le (rsup g) _ _ _ _ HT (is_rinl_sup g) E1) in E2; discriminate.
-      * destruct (clauses_forall_gap (rsup g) _ _ _ _ HT (is_rinl_sup_gap g) E1 E2) as (C & Hin & Hok & HC).
+        -- apply env_sup_up; [apply env_sup_up; [exact H0 | apply vsup_tube, (ord_out (rsup_order _)), HT] | apply (ord_out (rsup_order _)), Hw].
+      * rewrite (clauses_forall_le (rsup g) _ _ _ _ HT (is_rinl_le (rsup_order g)) E1) in E2; discriminate.
+      * destruct (clauses_forall_gap (rsup g) _ _ _ _ HT (is_rinl_gap (rsup_order g)) E1 E2) as (C & Hin & Hok & HC).
         destruct (readback_ty n A _ _); [| apply rsup_bot].
         destruct (readback_ty n B _ _); [| apply rsup_bot].
         destruct (rsys _ _) eqn:ER; [| apply rsup_bot].
@@ -387,9 +387,9 @@ Proof.
       destruct (clauses_forall _ T is_rinr) eqn:E1, (clauses_forall _ T' is_rinr) eqn:E2.
       * simpl; refine (Hev0 (com (part_ty d' B) r r' a (papp (var 1) (dvar 0)) (var 0)) _ _ _ _ _ dvar).
         -- apply erel_econs; [apply vrel_out, Rw | apply erel_econs; [apply vrel_tube, vrel_out, RT | exact Rr]].
-        -- apply env_sup_up; [apply env_sup_up; [exact H0 | apply vsup_tube, vsup_out, HT] | apply vsup_out, Hw].
-      * rewrite (clauses_forall_le (rsup g) _ _ _ _ HT (is_rinr_sup g) E1) in E2; discriminate.
-      * destruct (clauses_forall_gap (rsup g) _ _ _ _ HT (is_rinr_sup_gap g) E1 E2) as (C & Hin & Hok & HC).
+        -- apply env_sup_up; [apply env_sup_up; [exact H0 | apply vsup_tube, (ord_out (rsup_order _)), HT] | apply (ord_out (rsup_order _)), Hw].
+      * rewrite (clauses_forall_le (rsup g) _ _ _ _ HT (is_rinr_le (rsup_order g)) E1) in E2; discriminate.
+      * destruct (clauses_forall_gap (rsup g) _ _ _ _ HT (is_rinr_gap (rsup_order g)) E1 E2) as (C & Hin & Hok & HC).
         destruct (readback_ty n A _ _); [| apply rsup_bot].
         destruct (readback_ty n B _ _); [| apply rsup_bot].
         destruct (rsys _ _) eqn:ER; [| apply rsup_bot].
@@ -449,13 +449,13 @@ Proof.
         (part_tm_sub _ _ sg tau a1 Hd), <- ty_subst_dshift.
       fold AL a0L a1L.
       destruct (clauses_forall _ T is_ridpair) eqn:E1, (clauses_forall _ T' is_ridpair) eqn:E2.
-      * simpl; split; [exact (vidcof_le (rsup g) _ _ _ _ _ _ (rsup_ridpair_head g) HT E1) |].
+      * simpl; split; [exact (vidcof_le (rsup_order g) _ _ _ _ _ _ HT E1) |].
         refine (Hev0 (com (TPath (ty_dshift (part_ty d' A)) (part_tm d' a0) (part_tm d' a1)) r r' a
                         (papp (var 1) (dvar 0)) (var 0)) _ _ _ _ _ dvar).
         -- apply erel_econs; [apply vrel_idpath, Rw | apply erel_econs; [apply vrel_tube, vrel_idpath, RT | exact Rr]].
-        -- apply env_sup_up; [apply env_sup_up; [exact H0 | apply vsup_tube, vsup_idpath, HT] | apply vsup_idpath, Hw].
-      * rewrite (clauses_forall_le (rsup g) _ _ _ _ HT (is_ridpair_sup g) E1) in E2; discriminate.
-      * destruct (clauses_forall_gap (rsup g) _ _ _ _ HT (is_ridpair_sup_gap g) E1 E2) as (C & Hin & Hok & HC).
+        -- apply env_sup_up; [apply env_sup_up; [exact H0 | apply vsup_tube, (ord_idpath (rsup_order _)), HT] | apply (ord_idpath (rsup_order _)), Hw].
+      * rewrite (clauses_forall_le (rsup g) _ _ _ _ HT (is_ridpair_le (rsup_order g)) E1) in E2; discriminate.
+      * destruct (clauses_forall_gap (rsup g) _ _ _ _ HT (is_ridpair_gap (rsup_order g)) E1 E2) as (C & Hin & Hok & HC).
         destruct (readback_ty n A _ _); [| apply rsup_bot].
         destruct (readback n A _ _ (eval n a0 _ _)); [| apply rsup_bot].
         destruct (readback n A _ _ (eval n a1 _ _)); [| apply rsup_bot].
@@ -505,11 +505,11 @@ Proof.
         [apply erel_venv; [exact Rr | exact Hs] | apply dcomp_seq; [exact Hs | apply seq_refl]
         | apply vrel_shift; [exact Rwz | exact Hs] | apply vrel_shift; [apply vrel_pred, Rx | exact Hs]]. }
     refine (Hev s (up (up sg)) tau _ _ delta delta' (erel_econs _ _ _ _ RF (erel_econs _ _ _ _ (vrel_pred _ _ Rx) Rr))
-              (env_sup_up _ _ _ _ _ _ _ (env_sup_up _ _ _ _ _ _ _ Hr (vsup_pred _ _ _ Hx)) _) Hd dvar).
+              (env_sup_up _ _ _ _ _ _ _ (env_sup_up _ _ _ _ _ _ _ Hr (ord_pred (rsup_order _) _ _ Hx)) _) Hd dvar).
     intros sigma; apply Hnr;
       [apply erel_venv; [exact Rr | apply seq_refl] | apply env_sup_venv; assumption
       | apply seq_sim_comp, Hd | apply vrel_shift; [exact Rwz | apply seq_refl] | intros s0; apply Hwz
-      | apply vrel_shift; [apply vrel_pred, Rx | apply seq_refl] | intros s0; apply vsup_pred, Hx].
+      | apply vrel_shift; [apply vrel_pred, Rx | apply seq_refl] | intros s0; apply (ord_pred (rsup_order _)), Hx].
   - intros C sg tau rho rho' delta delta' x x' Rr Hr Hd Rx Hx; simpl.
     pose proof (Hx dvar) as Hx0.
     destruct (x dvar) as [e | | | | | | | | | | |]; sup_other (x' dvar) Hx0.
@@ -551,10 +551,10 @@ Proof.
       * intros C' l' r'; apply Hre; [apply erel_econs; assumption | apply env_sup_up; assumption | exact Hd].
     + destruct (x' dvar); cbn in Hx0; try contradiction.
       refine (Hev l (up sg) tau _ _ delta delta' (erel_econs _ _ _ _ (vrel_out _ _ Rx) Rr)
-                (env_sup_up _ _ _ _ _ _ _ Hr (vsup_out _ _ _ Hx)) Hd dvar).
+                (env_sup_up _ _ _ _ _ _ _ Hr (ord_out (rsup_order _) _ _ Hx)) Hd dvar).
     + destruct (x' dvar); cbn in Hx0; try contradiction.
       refine (Hev r (up sg) tau _ _ delta delta' (erel_econs _ _ _ _ (vrel_out _ _ Rx) Rr)
-                (env_sup_up _ _ _ _ _ _ _ Hr (vsup_out _ _ _ Hx)) Hd dvar).
+                (env_sup_up _ _ _ _ _ _ _ Hr (ord_out (rsup_order _) _ _ Hx)) Hd dvar).
   - intros A C c sg tau rho rho' delta delta' x x' Rr Hr Hd Rx Hx; simpl.
     pose proof (Hx dvar) as Hx0; pose proof (vrel_at x' dvar Rx) as Rx0.
     pose proof (erel_renv S _ _ Rr) as RrS; pose proof (env_sup_renv g S _ _ _ _ Hr) as HrS.
@@ -618,7 +618,7 @@ Proof.
         by (rewrite tm_subst_idJ_pair; reflexivity).
       rewrite Ej; apply (Hev0 _ (up (fun k => tm_dsubst delta (sg k))));
         [apply erel_econs; [apply vrel_idpath, Rx | exact Rr]
-        | apply env_sup_up; [exact H0 | apply vsup_idpath, Hx]].
+        | apply env_sup_up; [exact H0 | apply (ord_idpath (rsup_order _)), Hx]].
   - intros sg tau a rho rho' delta delta' wf wf' w w' Rr Hr Hd Rwf Hwf Rw Hw sigma; simpl.
     rewrite (csubst_conj_sim _ _ _ a (seq_sim_comp sigma _ _ _ Hd)).
     destruct (decide _ _); [| apply Hug; [apply vrel_at, Rw | apply Hw]].
@@ -922,10 +922,10 @@ Proof.
       * destruct Hv0 as (<- & _); exact E.
       * rb_some E t1 E1; injection E as <-.
         rewrite (Hrb A sg tau rho rho' delta delta' (vout v) (vout v') t1 Rr Hr Hd
-                   (vrel_out _ _ Rv) (vsup_out _ _ _ Hv) E1); reflexivity.
+                   (vrel_out _ _ Rv) (ord_out (rsup_order _) _ _ Hv) E1); reflexivity.
       * rb_some E t1 E1; injection E as <-.
         rewrite (Hrb B sg tau rho rho' delta delta' (vout v) (vout v') t1 Rr Hr Hd
-                   (vrel_out _ _ Rv) (vsup_out _ _ _ Hv) E1); reflexivity.
+                   (vrel_out _ _ Rv) (ord_out (rsup_order _) _ _ Hv) E1); reflexivity.
     + pose proof (Hv dvar) as Hv0.
       destruct (v dvar) as [t | A0 r0 d0 e | | | | | | | | | c p |];
         [| | | | | | | | | | | discriminate E];
@@ -934,7 +934,7 @@ Proof.
       * destruct Hv0 as (<- & _).
         rb_some E t1 E1; injection E as <-.
         pose proof (Hrb (TPath (ty_dshift A) a0 a1) sg tau rho rho' delta delta' (vidpath v) (vidpath v') t1
-                      Rr Hr Hd (vrel_idpath _ _ Rv) (vsup_idpath _ _ _ Hv) E1) as E2.
+                      Rr Hr Hd (vrel_idpath _ _ Rv) (ord_idpath (rsup_order _) _ _ Hv) E1) as E2.
         cbn [ty_dsubst ty_subst] in E2; rewrite (ty_dshift_sub sg tau A), E2; reflexivity.
   - intros A sg tau rho rho' delta delta' X Rr Hr Hd E;
       destruct A as [| A B | A B | A a0 a1 | a T f B | | l | c | | | | A B | A a0 a1]; simpl in E |- *.
