@@ -29,7 +29,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Unify.
 From Loquat.CartesianTarget Require Import Typing.
-From Loquat.CartesianTarget Require Export Domain Abstraction.
+From Loquat.CartesianTarget Require Export Domain DomainCom Abstraction.
 Import ListNotations.
 
 (** * Systems at faces *)

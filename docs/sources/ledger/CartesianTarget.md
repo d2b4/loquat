@@ -74,7 +74,8 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/ConstSystems.v` | written | C4's `ConstSystems.v` |
 | `CartesianTarget/NormalForms.v` | written | C4's `NormalForms.v` |
 | `CartesianTarget/NormalExamples.v` | written | C4's `NormalForms.v` |
-| `CartesianTarget/Domain.v` | written | C4's `Domain.v`; readings of sums and identity types, and systems over the clauses of C5's `NormalForms.v` |
+| `CartesianTarget/Domain.v` | written | C4's `Domain.v`; readings of sums and identity types |
+| `CartesianTarget/DomainCom.v` | written | C4's `Domain.v`; compositions read as normal forms, with systems over the clauses of C5's `NormalForms.v` |
 | `CartesianTarget/Abstraction.v` | written | C4's `Abstraction.v`, with the parts of sums and identity types |
 | `CartesianTarget/Evaluation.v` | written | C4's `Evaluation.v`; the equations of C5's `Typing.v` for the new types; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455) |
 | `CartesianTarget/EvalExamples.v` | written | C4's `EvalExamples.v`, at C5's new types |

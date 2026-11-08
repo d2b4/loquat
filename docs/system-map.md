@@ -780,10 +780,3 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `CartesianTarget/Domain.v` has 320 lines over the 250 of the line guideline and holds two
-  subjects: the readings, values, constants and codes, and the compositions written as normal
-  forms over the clauses of a canonical cofibration (`rsys`, `sys_forall`, `rcom_stuck`, `rstuck`,
-  `rcom_nat`, `rstuck_nat`, `rstuck_empty`). Fixing it brings the file under the guideline;
-  `Evaluation.v` builds on it, and C5's parts (n3) to (n5). Fix, in one batch: move those
-  compositions to a new `CartesianTarget/DomainCom.v`, which imports the readings, and have
-  `Evaluation.v` export it; no statement changes.
