@@ -769,3 +769,21 @@ differently, that is not a defect: it is how variants compare
 techniques.
 
 
+
+- C4's checker states its dispatch on hypotheses that are none or absurd ten times: `CheckerLam.v`'s
+  `check_lam`, `CheckerPair.v`'s `check_pair`, `CheckerPlam.v`'s `check_plam`, `CheckerElim.v`'s
+  `infer_app`, `infer_fst` and `infer_snd`, `CheckerPath.v`'s `infer_papp`, `CheckerUniv.v`'s `form_el` and
+  `infer_clift`, and `CheckerCodes.v`'s `read_univ_nil_absurd` each take `phi = [] \/ entails phi cbot`,
+  split on `Decision.v`'s `entails_dec phi cbot`, destruct `phi`, and close the cons case by the same
+  `discriminate`, differing only in the case under no hypotheses and the case under absurd ones they call.
+  Fixing it states the dispatch once, so that the cases of parts (e3d3d3) and (e3e) (`docs/plans/c4-dec.md`)
+  under no or absurd hypotheses, `glue`, `unglue` and the recursion on the syntax, are instances instead of
+  more copies. Fix: in `CheckerCases.v`, define once a decider at any `P : list cof -> Type` from `P []` and
+  `forall phi, entails phi cbot -> P phi` at `phi = [] \/ entails phi cbot`, transparent so the deciders still
+  compute, and define the ten as its instances with their statements unchanged.
+- C4's `InjectivityGlue.v` states `ccanon_cut`, that cofibrations that do not hold and share a canonical form
+  are equivalent, a fact about `CartesianInterval`'s `ccanon` alone, true for every system that imports it,
+  beside `FacesCanon.v`'s `faces_equiv`, its converse in faces. Fixing it puts it in the shared library, where
+  C2's and C3's systems can use it for an injectivity of Glue types by normalization as C4's, and where
+  part (e3d3d3b3), Glue types injective face by face, will need it at each face. Fix: move `ccanon_cut` to
+  `FacesCanon.v` after `ccanon_entails`, its statement unchanged, and import `FacesCanon` where it is used.
