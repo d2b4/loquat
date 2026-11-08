@@ -19,6 +19,23 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-08: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"; the owner may overturn it): the normal forms of C5's Norm,
+  part (n1). A composition at `nat`, a sum or an identity type is
+  neutral exactly where no equation of `Typing.v` applies to its normal
+  tube and base. Options: (a) side conditions on the neutral form that
+  exclude those heads, as C4's `ne_com` excludes a constant boolean;
+  (b) a value former of the composition at these types, with
+  eliminators stuck on it, as C4's circle has `nf_fhcom`. Chosen (a):
+  `Typing.v`'s header says the eliminators do not compute on these
+  compositions, as at `bool`, and (a) keeps one neutral form for what
+  is stuck. A system of normal forms ranges over the clauses of
+  C1a-Conj's `Normal.nf`, not C1a's equations, since C5's cofibrations
+  have conjunction; a clause with no satisfying substitution is
+  `entails [conj C] cbot`. Reversing costs `NormalForms.v` and what
+  builds on it; it stops being cheap once part (n2)'s readback builds on
+  these forms.
+- 2026-11-08: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"; the owner may overturn it), extending the entry below:
   `E_idpair` also takes `T_idpair`'s equation under the cofibration,
   which typing its right side needs and which the typing of its left

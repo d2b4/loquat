@@ -70,3 +70,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/Reduction.v` | written | C4's `Reduction.v`; Huber, arXiv 1607.04156v2, §2 (pp. 2–4); Angiuli et al., MSCS 2021, §§2.12, 2.14, 2.16 |
 | `CartesianTarget/SubjectReduction.v` | written | C4's `SubjectReduction.v`; Huber, arXiv 1607.04156v2, §2 (p. 2) |
 | `CartesianTarget/Determinism.v` | written | C4's `SubjectReduction.v`; Huber, arXiv 1607.04156v2, §2 (p. 2) |
+| `CartesianTarget/Shapes.v` | written | C4's `Shapes.v` |
+| `CartesianTarget/ConstSystems.v` | written | C4's `ConstSystems.v` |
+| `CartesianTarget/NormalForms.v` | written | C4's `NormalForms.v` |
+| `CartesianTarget/NormalExamples.v` | written | C4's `NormalForms.v` |

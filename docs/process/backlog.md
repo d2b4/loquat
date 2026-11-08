@@ -144,3 +144,5 @@ the work it names lands or its question is answered. Not here:
   sibling repository's high-risk files are swept and using what that
   sweep learns (owner request of 2026-11-07 in
   [decisions.md](decisions.md)). Not before.
+- 2026-11-08: C5's Norm is split in [`../plans/c5-norm.md`](../plans/c5-norm.md);
+  its parts are open.

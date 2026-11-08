@@ -168,6 +168,10 @@ also goes into its standards.
 - `make verify > log; echo "exit $?"` run as a background task: the task reports exit 0 from the `echo`, so a failing verify looks like a pass. End the command with `s=$?; echo "VERIFY_STATUS=$s"; exit $s` and read that line (2026-11-08).
 - `scripts/check_standards.py`: `lists 'identical X Y', which is no longer a duplicate` stops `make verify` after editing a file listed in `scripts/duplicate-exceptions.txt`. Delete the line and lower its group's count in the `#` header (2026-11-08).
 
+- `git rm` of the last tracked file in `docs/plans/` also removes the directory, so a script
+  that then writes a new plan there fails with `FileNotFoundError`; run `mkdir -p docs/plans` first
+  (2026-11-08).
+
 ## C1c's evaluation model
 
 - `apply` or `exact` of a reading at `vshift τ v σ` where one at `v (dcomp σ τ)` is wanted, or the reverse: the two agree only pointwise (`vshift τ v σ` is `v (dcomp σ τ)`, and `vshift σ v` at the identity stage is `v (dcomp dvar σ)`, equal to `v σ` only by `dsubst_id`), and with no functional extensionality one does not unify with the other. Compare by `rrel_req` on a regular computation; take a hypothesis stated at `v θ` at `θ := dcomp dvar σ`, and move context and term with `dctx_ext` and `tm_dsubst_ext`. (2026-10-31)
