@@ -546,7 +546,7 @@ identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianGlue_Plain/NbeSe
 # C1b-SNe and C4-SNe, top level (1): C4-SNe's terms are C4's, which add Π, Σ, Glue types, the circle and universes to C1b-SNe's (systems-and-layers.md), and its judgments add one universe with its codes; this reaches them through C4-SNe's Reduction, whose rules give no code a step, so the proofs cover them unchanged.
 identical theories/CartesianPaths_SNe/SubjectReduction.v theories/CartesianUniverses_SNe/SubjectReduction.v  imports C4-SNe's Reduction
 
-# C4 and C5, top level (8): C5's terms add natural numbers, the empty type, unit, sums, identity types and their codes to C4's, over C1a-Conj's cofibrations (systems-and-layers.md); these reach them through C5's Syntax, SubstLaws, KanEquations, ComLaws, ComGlue, ComGlueLaws, IdentityEquiv, Typing and IdentityLaws. Four are C3's too, against whose copies the check reports them.
+# C4 and C5, top level (14): C5's terms add natural numbers, the empty type, unit, sums, identity types and their codes to C4's, over C1a-Conj's cofibrations (systems-and-layers.md); these reach them through C5's Syntax, SubstLaws, KanEquations, ComLaws, ComGlue, ComGlueLaws, IdentityEquiv, Typing and IdentityLaws. Four are C3's too, against whose copies the check reports them.
 identical theories/CartesianCircle/ComGlue.v theories/CartesianTarget/ComGlue.v  imports C5's Equivalences
 identical theories/CartesianCircle/ComGlueLaws.v theories/CartesianTarget/ComGlueLaws.v  imports C5's ComLaws and ComGlue
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianTarget/ContextLaws.v  imports C5's SubstLaws

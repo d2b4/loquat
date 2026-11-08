@@ -4,7 +4,7 @@
     base of the [com] under [Λx] in [com_path]; and the typing of the
     line and the tube, which is an endpoint where [x] is one.
 
-    Source: Written here, following C5's KanTyping.v
+    Source: Written here, following C4's KanTyping.v
     (CartesianUniverses), and through it C2's (CartesianGlue) and C1c's
     (CartesianPiSigma), whose statements and proofs hold unchanged over
     C5's judgments, for the equation of Angiuli, Brunerie, Coquand, Harper,

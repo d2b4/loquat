@@ -4,7 +4,7 @@
     is typed, is that endpoint where [e] is one, and equals any path
     that agrees with the first part on [α], applied to [e].
 
-    Source: Written here, following C5's KanSystems.v
+    Source: Written here, following C4's KanSystems.v
     (CartesianUniverses), and through it C2's (CartesianGlue) and C1c's
     (CartesianPiSigma), whose statements and proofs hold unchanged over
     C5's judgments, for the tube of the Kan equation of path types of

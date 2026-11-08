@@ -780,13 +780,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- The headers of `CartesianTarget/KanSystems.v` and `KanTyping.v` say "following C5's
-  KanSystems.v" and "following C5's KanTyping.v" (CartesianUniverses): the source is C4's, as the
-  directory they name says and the ledger's rows record. Likewise the group "C4 and C5, top level
-  (8)" of `scripts/duplicate-exceptions.txt` lists fourteen pairs, as commit `972871e7` added six
-  and left the count. Nothing builds on either, but a credit that names the wrong system misleads
-  a reader tracing a file to its source. Fix: write "C4's" in the two headers and "(14)" in the
-  group's header; grep the other headers of `CartesianTarget/` for the same slip.
 - `CartesianInterval_Conj/Stability.v` is 271 lines, over the guideline of 250, since `4c376347`
   appended the laws of `cof_eq`. They are their own subject (`(** * Equality of cofibrations *)`
   to the end of the file), and C5's later files use them. Fixing it brings the file under the
