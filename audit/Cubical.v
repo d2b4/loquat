@@ -1450,6 +1450,17 @@ From Loquat.CartesianUniverses Require CheckerUngluePointed.
 Print Assumptions Loquat.CartesianUniverses.CheckerUngluePointed.unglue_infer_inv_pointed.
 Print Assumptions Loquat.CartesianUniverses.CheckerUngluePointed.infer_unglue_pointed.
 
+From Loquat.CartesianUniverses Require CheckerView Checker.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerView.find_in.
+Print Assumptions Loquat.CartesianUniverses.CheckerView.find_point.
+Print Assumptions Loquat.CartesianUniverses.CheckerView.head_view.
+Print Assumptions Loquat.CartesianUniverses.CheckerView.glue_view.
+Print Assumptions Loquat.CartesianUniverses.CheckerView.by_head.
+Print Assumptions Loquat.CartesianUniverses.CheckerView.by_glue.
+Print Assumptions Loquat.CartesianUniverses.Checker.form.
+Print Assumptions Loquat.CartesianUniverses.Checker.tc.
+
 From Loquat.CartesianUniverses Require HeadInversion.
 
 Print Assumptions Loquat.CartesianUniverses.HeadInversion.nbety_root.

@@ -23,12 +23,10 @@ and C3's `FaceDecision.v`.
   and `glue` stand in checking positions) with the cases of codes,
   decodings, universes and lifts after C4-SNe's `Checker.v`, proved
   sound and complete. Split into:
-  - (e3e) The recursion on the syntax over the fragment, combining
-    the cases of the checker on closures (decisions.md, 2026-11-07,
-    parts (e3c) and (e3d)), its `glue` and `unglue` where the
-    hypotheses are absurd, or pointed and do not entail their
-    cofibration (no hypotheses are pointed, at the empty face), as
-    C3's `decisiveb`, and the deciders of typing,
-    after C3's `Checker.v` and `CheckerDecision.v`.
+  - (e3e2) The deciders of typing, after C3's `CheckerDecision.v`:
+    from `Checker.v`'s recursion, at a syntactic context whose
+    well-formedness is decided type by type and which is read as
+    closures (`CheckerCtx.v`'s `ctx_clo`), whether a type is well
+    formed and whether a term has it, for terms of the fragment.
 - (e4) The certificate under `theories/Certificates/`, after
   `DecCircle.v`, and the cell.
