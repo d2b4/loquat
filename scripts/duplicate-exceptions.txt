@@ -566,3 +566,4 @@ identical theories/CartesianTarget/IdentityTyping.v theories/CartesianUniverses/
 identical theories/CartesianTarget/IsEquivTyping.v theories/CartesianUniverses/IsEquivTyping.v  instances of LibCubical's, imports C5's IdentityEquivTyping, Functionality and Inversion
 identical theories/CartesianTarget/Computations.v theories/CartesianUniverses/Computations.v  imports C5's ReadingLaws
 identical theories/CartesianTarget/NbePerLevels.v theories/CartesianUniverses/NbePerLevels.v  imports C5's NbePer
+identical theories/CartesianTarget/NbeS1Laws.v theories/CartesianUniverses/NbeS1Laws.v  imports C5's NbePerS1
