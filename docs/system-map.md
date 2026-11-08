@@ -779,3 +779,17 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- Section 7's `Computations.v`, three lemmas with no reader: `readback_ty_cle` is read nowhere in
+  `CartesianPiSigma`, `CartesianGlue`, `CartesianGlue_Plain`, `CartesianCircle`, `CartesianUniverses` or
+  `CartesianTarget`, and `readback_cle` and `readback_comp_unique` are read nowhere in
+  `CartesianGlue_Plain`, `CartesianUniverses` or `CartesianTarget`. Fixing it gains shorter files, and
+  brings `CartesianTarget/Computations.v` to the line guideline. Nothing builds on them. Fix: delete them
+  where they have no reader, checking first that no system outside these uses them.
+- `CartesianTarget/NbePer.v` is 663 lines and `CartesianUniverses/NbePer.v` 561, against a guideline of
+  250, and each holds two subjects: the relations at the types' values and the head and readback predicates
+  they use (lines 54 to 300 of C5's), and the inductive `teq_` with its closure `teq`. Fixing it gains
+  files of a size a reader can take in, and shorter recompiles of what reads only the relations; every
+  later `Nbe*` file of those systems imports `NbePer.v`, so the cost is unchanged by waiting. Fix: move
+  the relations to a new `NbeRelations.v` that `NbePer.v` exports, in C5 and in C4, leaving statements
+  unchanged.
