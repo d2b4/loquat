@@ -1639,6 +1639,10 @@ Print Assumptions Loquat.CartesianUniverses.CheckerCodePath.shift_nil_absurd.
 Print Assumptions Loquat.CartesianUniverses.CheckerCodePath.infer_cpath.
 Print Assumptions Loquat.CartesianUniverses.CheckerCodePath.infer_cpath_pointed.
 
+From Loquat.CartesianUniverses Require CheckerGlue.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerGlue.form_glue.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction

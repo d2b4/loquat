@@ -31,7 +31,17 @@ and C3's `FaceDecision.v`.
     checker with C4-SNe's cases of codes, decodings, universes and
     lifts, its terms that read a type's head under absurd or pointed
     hypotheses. Split into:
-    - (e3d3d3) Glue types, `glue` and `unglue`.
+    - (e3d3d3) `glue` and `unglue`, which read a type's head as a Glue
+      type. Split into:
+      - (e3d3d3b) Glue types injective: under no hypotheses, at a
+        cofibration that does not hold, from their readings (NfOf.v's
+        `nfglue_of`), after Injectivity.v, and face by face under
+        hypotheses, after InjectivityFaces.v.
+      - (e3d3d3c) A closure's head read as a Glue type, under absurd
+        hypotheses and pointed ones that do not entail its
+        cofibration, after CheckerReadHead.v.
+      - (e3d3d3d) `glue` checked and `unglue` inferred under those
+        hypotheses, after C3's `CheckerGlue.v`.
   - (e3e) The recursion on the syntax over the fragment, and the
     deciders of typing, after C3's `Checker.v` and
     `CheckerDecision.v`.
