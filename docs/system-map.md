@@ -779,9 +779,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `CartesianTarget/FuelOrder.v` declares `ole_match2` and `ole_match3`, which nothing uses and
-  which are not headline theorems. Fixing it removes dead statements from a file over the line
-  guideline; nothing builds on them. Fix, in one batch: remove both lemmas; no other statement
-  changes.
-

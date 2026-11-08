@@ -222,26 +222,6 @@ Proof.
   rewrite (Ha x eq_refl), (Hb y eq_refl), (Hc z eq_refl), (Hd w eq_refl), (He v eq_refl); apply Hf.
 Qed.
 
-Lemma ole_match2 {X Y W} (a a' : option X) (b b' : option Y) (f : X -> Y -> W) :
-  ole a a' -> ole b b' ->
-  ole (match a, b with Some x, Some y => Some (f x y) | _, _ => None end)
-      (match a', b' with Some x, Some y => Some (f x y) | _, _ => None end).
-Proof.
-  intros Ha Hb w; destruct a as [x |]; [| discriminate]; destruct b as [y |]; [| discriminate].
-  rewrite (Ha x eq_refl), (Hb y eq_refl); exact id.
-Qed.
-
-Lemma ole_match3 {X Y Z W} (a a' : option X) (b b' : option Y) (c c' : option Z)
-  (f : X -> Y -> Z -> W) :
-  ole a a' -> ole b b' -> ole c c' ->
-  ole (match a, b, c with Some x, Some y, Some z => Some (f x y z) | _, _, _ => None end)
-      (match a', b', c' with Some x, Some y, Some z => Some (f x y z) | _, _, _ => None end).
-Proof.
-  intros Ha Hb Hc w; destruct a as [x |]; [| discriminate]; destruct b as [y |]; [| discriminate];
-    destruct c as [z |]; [| discriminate].
-  rewrite (Ha x eq_refl), (Hb y eq_refl), (Hc z eq_refl); exact id.
-Qed.
-
 Lemma ole_map {X W} (a a' : option X) (f : X -> W) :
   ole a a' ->
   ole (match a with Some x => Some (f x) | None => None end)
