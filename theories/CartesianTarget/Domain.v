@@ -113,9 +113,10 @@ Definition is_rinl (a : rd) : bool := match a with RInl _ => true | _ => false e
 Definition is_rinr (a : rd) : bool := match a with RInr _ => true | _ => false end.
 Definition is_ridpair (a : rd) : bool := match a with RIdPair _ _ => true | _ => false end.
 
-(** The test [p] holds of the tube at every clause that is not absurd. *)
+(** The test [p] holds of the tube at every clause that is not absurd,
+    read at the stage at which readback reads the clause's branch. *)
 Definition clauses_forall (Cs : list (list eqn)) (T : val) (p : rd -> bool) : bool :=
-  forallb (fun C => if clause_ok C then p (T (face_mgu C)) else true) Cs.
+  forallb (fun C => if clause_ok C then p (T (dcomp dvar (face_mgu C))) else true) Cs.
 
 (** The cofibration [E_com_id] gives a composition at an identity type,
     [(α ∧ αt⟨r'/z⟩) ∨ (r = r' ∧ αb)], [α] read by the clauses [Cs] of
@@ -125,7 +126,7 @@ Definition vidcof (r r' : dim) (Cs : list (list eqn)) (T : val) (cb : cof) : cof
   fold_right
     (fun C rest =>
        if clause_ok C then
-         match T (face_mgu C) with
+         match T (dcomp dvar (face_mgu C)) with
          | RIdPair c _ =>
              cor (cand (csubst (dscons r' dvar) (conj C))
                     (csubst (dscons (dsubst (face_mgu C) (dsubst dshift r')) dvar) c))

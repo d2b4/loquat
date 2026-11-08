@@ -1948,8 +1948,10 @@ Print Assumptions Loquat.Certificates.DecUniverses.c4_deciders.
 (** * CartesianTarget (C5) *)
 
 From Loquat.CartesianTarget Require CofStability DimStability Renaming
-  Substitution DimConv SubjectReduction Determinism.
+  Substitution DimConv SubjectReduction Determinism Fuel FuelLaws.
 
+Print Assumptions Loquat.CartesianTarget.Fuel.fuel_mono.
+Print Assumptions Loquat.CartesianTarget.FuelLaws.norm_fuel_irrel.
 Print Assumptions Loquat.CartesianTarget.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianTarget.CofStability.has_ty_cof_cut.
 Print Assumptions Loquat.CartesianTarget.DimStability.judg_dsubst.
