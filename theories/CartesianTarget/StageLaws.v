@@ -241,43 +241,6 @@ Proof.
     first [reflexivity | apply H0].
 Qed.
 
-(** * Matching on readbacks *)
-
-Lemma rrel_match1 {X} (a a' : option X) f f' :
-  a = a' -> (forall x, rrel (f x) (f' x)) ->
-  rrel (match a with Some x => f x | None => RBot end)
-       (match a' with Some x => f' x | None => RBot end).
-Proof. intros -> Hf; destruct a'; first [apply Hf | reflexivity]. Qed.
-
-Lemma rrel_match2 {X Y} (a a' : option X) (b b' : option Y) f f' :
-  a = a' -> b = b' -> (forall x y, rrel (f x y) (f' x y)) ->
-  rrel (match a, b with Some x, Some y => f x y | _, _ => RBot end)
-       (match a', b' with Some x, Some y => f' x y | _, _ => RBot end).
-Proof. intros -> -> Hf; destruct a', b'; first [apply Hf | reflexivity]. Qed.
-
-Lemma rrel_match3 {X Y Z} (a a' : option X) (b b' : option Y) (c c' : option Z) f f' :
-  a = a' -> b = b' -> c = c' -> (forall x y z, rrel (f x y z) (f' x y z)) ->
-  rrel (match a, b, c with Some x, Some y, Some z => f x y z | _, _, _ => RBot end)
-       (match a', b', c' with Some x, Some y, Some z => f' x y z | _, _, _ => RBot end).
-Proof. intros -> -> -> Hf; destruct a', b', c'; first [apply Hf | reflexivity]. Qed.
-
-Lemma rrel_match4 {X Y Z W} (a a' : option X) (b b' : option Y) (c c' : option Z)
-  (d d' : option W) f f' :
-  a = a' -> b = b' -> c = c' -> d = d' -> (forall x y z w, rrel (f x y z w) (f' x y z w)) ->
-  rrel (match a, b, c, d with Some x, Some y, Some z, Some w => f x y z w | _, _, _, _ => RBot end)
-       (match a', b', c', d' with Some x, Some y, Some z, Some w => f' x y z w | _, _, _, _ => RBot end).
-Proof. intros -> -> -> -> Hf; destruct a', b', c', d'; first [apply Hf | reflexivity]. Qed.
-
-Lemma rrel_match5 {X Y Z W V} (a a' : option X) (b b' : option Y) (c c' : option Z)
-  (d d' : option W) (e e' : option V) f f' :
-  a = a' -> b = b' -> c = c' -> d = d' -> e = e' ->
-  (forall x y z w v, rrel (f x y z w v) (f' x y z w v)) ->
-  rrel (match a, b, c, d, e with
-        | Some x, Some y, Some z, Some w, Some v => f x y z w v | _, _, _, _, _ => RBot end)
-       (match a', b', c', d', e' with
-        | Some x, Some y, Some z, Some w, Some v => f' x y z w v | _, _, _, _, _ => RBot end).
-Proof. intros -> -> -> -> -> Hf; destruct a', b', c', d', e'; first [apply Hf | reflexivity]. Qed.
-
 (** * Clauses of a composition *)
 
 Lemma clauses_forall_rrel Cs T T' p :

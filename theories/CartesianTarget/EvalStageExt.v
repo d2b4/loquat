@@ -181,7 +181,7 @@ Proof.
       destruct ca; destruct ca'; simpl in Hca; try contradiction; try discriminate;
       simpl; try reflexivity.
     + injection Hca as ->.
-      apply rrel_match2.
+      apply (opt_match2 rrel eq_refl).
       * apply rsys_ext; intros C _; apply Hrb;
           [apply erel_venv; [apply erel_venv; [exact Hr | apply seq_refl] | apply seq_refl]
           | apply dcomp_seq; [apply seq_refl | exact (dup_ext _ _ Hd)]
@@ -206,7 +206,7 @@ Proof.
           | |- context [clauses_forall ?Cs T' is_rinl] => destruct (clauses_forall Cs T' is_rinl)
           | |- context [clauses_forall ?Cs T' is_rinr] => destruct (clauses_forall Cs T' is_rinr)
           end;
-      try (apply rrel_match4;
+      try (apply (opt_match4 rrel eq_refl);
            [ apply Hrt; assumption | apply Hrt; assumption
            | apply rsys_ext; intros C _; apply Hrb;
                [apply erel_venv; [exact Hrs | apply seq_refl]
@@ -232,7 +232,7 @@ Proof.
           | |- context [clauses_forall ?Cs T' is_ridpair] =>
               destruct (clauses_forall Cs T' is_ridpair)
           end;
-      try (apply rrel_match5;
+      try (apply (opt_match5 rrel eq_refl);
            [ apply Hrt; assumption
            | apply Hrb; [exact Hrs | exact Hu | apply Hev; assumption]
            | apply Hrb; [exact Hrs | exact Hu | apply Hev; assumption]
@@ -256,7 +256,7 @@ Proof.
       try reflexivity.
     injection Hx0 as ->.
     destruct t;
-      try solve [apply rrel_match3;
+      try solve [apply (opt_match3 rrel eq_refl);
         [ apply Hrt; [apply erel_econs; [apply vrel_nf | exact Hrs] | exact Hd]
         | apply Hrb; [apply erel_econs; [apply vrel_nf | exact Hr] | exact Hd | exact Hwz]
         | apply Hrb;
@@ -276,7 +276,7 @@ Proof.
     pose proof (Hx dvar dvar (seq_refl _)) as Hx0.
     destruct (x dvar); destruct (x' dvar); simpl in Hx0; try contradiction; try discriminate;
       try reflexivity.
-    injection Hx0 as ->; apply rrel_match1;
+    injection Hx0 as ->; apply (opt_match1 rrel eq_refl);
       [ apply Hrt; [apply erel_econs; [apply vrel_nf | apply erel_renv, Hr] | exact Hd]
       | intros C'; apply Hre; [apply erel_econs; assumption | exact Hd]].
   - intros C l r rho rho' delta delta' x x' Hr Hd Hx; simpl.
@@ -288,7 +288,7 @@ Proof.
     + destruct Hx0 as (<- & Hd1 & <- & Hr1).
       destruct A0 as [| A B | A B | A a0 a1 | c T f B | | k | c | | | | A B | A a0 a1];
         simpl; try reflexivity.
-      apply rrel_match3.
+      apply (opt_match3 rrel eq_refl).
       * apply Hrt; [apply erel_econs; [apply (Hvr _ _ _ _ _ Hr1 Hd1) | exact Hrs] | exact Hd].
       * apply Hrb;
           [ apply erel_econs; [intros s s' Hs; exact (Hvr A _ _ _ _ Hr1 Hd1 s s' Hs) | exact Hrs]
@@ -312,7 +312,7 @@ Proof.
       destruct A0 as [| A0 B | A0 B | A0 u0 u1 | c0 T f B | | k | c0 | | | | A0 B | A0 u0 u1];
         simpl; try reflexivity.
       pose proof (fun t => Hev t _ _ _ _ Hr1 Hd1) as Hev1.
-      apply rrel_match3.
+      apply (opt_match3 rrel eq_refl).
       * apply Hrt; assumption.
       * apply Hrt; [| exact Hd].
         apply erel_econs; [| exact Hrs].
@@ -350,7 +350,7 @@ Proof.
       try reflexivity.
     injection Hb0 as ->.
     destruct t;
-      try solve [apply rrel_match3;
+      try solve [apply (opt_match3 rrel eq_refl);
         [ apply Hrt; [apply erel_econs; [apply vrel_nf | apply erel_renv, Hr] | exact Hd]
         | apply Hrb; [apply erel_econs; [apply vrel_nf | exact Hr] | exact Hd | exact Hw1]
         | apply Hrb; [apply erel_econs; [apply vrel_nf | exact Hr] | exact Hd | exact Hw2]
@@ -364,7 +364,7 @@ Proof.
     destruct (x dvar); destruct (x' dvar); simpl in Hx0; try contradiction; try discriminate;
       try reflexivity.
     + injection Hx0 as ->.
-      let neu := apply rrel_match3;
+      let neu := apply (opt_match3 rrel eq_refl);
         [ apply Hrt; [apply erel_econs; [apply vrel_nf | apply erel_renv, Hr] | exact Hd]
         | apply Hrb; [apply erel_econs; [apply vrel_nf | exact Hr] | exact Hd | exact Hwb]
         | apply Hrb;

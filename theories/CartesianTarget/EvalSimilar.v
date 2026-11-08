@@ -278,7 +278,7 @@ Proof.
       simpl in Hca |- *.
     + subst ca'; simpl.
       pose proof (seq_sim_cons (dvar 0) _ _ _ (seq_sim_comp dshift _ _ _ Hd)) as Hu.
-      apply rsim_match2;
+      apply (opt_match2 rsim eq_refl);
         [ apply rsys_ext; intros C _;
           exact (Hrb (TEl c) xi (dup tau) _ _ _ _ _ _
                    (env_sim_venv _ _ _ _ (env_sim_venv _ _ _ _ Hr))
@@ -329,7 +329,7 @@ Proof.
           | |- context [clauses_forall ?Cs T' is_rinr] => destruct (clauses_forall Cs T' is_rinr)
           end;
       try reflexivity;
-      try (apply rsim_match4;
+      try (apply (opt_match4 rsim eq_refl);
            [ apply Hrt; assumption | apply Hrt; assumption
            | apply rsys_ext; intros C _;
              exact (Hrb (TSum A B) xi (dup tau) _ _ _ _ _ _
@@ -359,7 +359,7 @@ Proof.
           | |- context [clauses_forall ?Cs T' is_ridpair] => destruct (clauses_forall Cs T' is_ridpair)
           end;
       try reflexivity;
-      try (apply rsim_match5;
+      try (apply (opt_match5 rsim eq_refl);
            [ apply Hrt; assumption
            | exact (Hrb A xi (dup tau) _ _ _ _ _ _ Hrs Hu (Hev a0 xi (dup tau) _ _ _ _ Hrs Hu))
            | exact (Hrb A xi (dup tau) _ _ _ _ _ _ Hrs Hu (Hev a1 xi (dup tau) _ _ _ _ Hrs Hu))
@@ -385,7 +385,7 @@ Proof.
     destruct (x dvar) as [e | | | | | | | | | | |]; simpl in Hx0;
       try (destruct (x' dvar); try contradiction; sim_refl).
     + rewrite Hx0; destruct e;
-        try solve [apply rsim_match3;
+        try solve [apply (opt_match3 rsim eq_refl);
           [ apply (Hrt C (up_ren xi) tau); [apply env_sim_econs; [apply vsim_refl | exact Hrs] | exact Hd]
           | apply (Hrb C (up_ren xi) tau); [apply env_sim_econs; [apply vsim_refl | exact Hr] | exact Hd | exact Hwz]
           | apply (Hrb C (up_ren xi) tau);
@@ -407,7 +407,7 @@ Proof.
     pose proof (Hx dvar) as Hx0.
     destruct (x dvar) as [e | | | | | | | | | | |]; simpl in Hx0;
       try (destruct (x' dvar); try contradiction; sim_refl).
-    + rewrite Hx0; apply rsim_match1;
+    + rewrite Hx0; apply (opt_match1 rsim eq_refl);
         [ apply (Hrt C (up_ren xi) tau);
             [apply env_sim_econs; [apply vsim_refl | apply env_sim_renv, Hr] | exact Hd]
         | intros C'; apply Hre; [apply env_sim_econs; assumption | exact Hd]].
@@ -423,7 +423,7 @@ Proof.
         as (A2 & rho2 & d2 & xi0 & tau0 & E & -> & Hr1 & Hd1); rewrite E.
       destruct A2 as [| A B | A B | A a0 a1 | c T f B | | k | c | | | | A B | A a0 a1];
         simpl; try sim_refl.
-      apply rsim_match3.
+      apply (opt_match3 rsim eq_refl).
       * apply (Hrt C (up_ren xi) tau);
           [apply env_sim_econs; [exact (Hvr (TSum A B) xi0 tau0 _ _ _ _ Hr1 Hd1) | exact Hrs] | exact Hd].
       * apply (Hrb C (up_ren xi) tau);
@@ -459,7 +459,7 @@ Proof.
       destruct A2 as [| A2 B | A2 B | A2 u0 u1 | c1 T f B | | k | c1 | | | | A2 B | A2 u0 u1];
         simpl; try sim_refl.
       pose proof (fun t => Hev t xi0 tau0 _ _ _ _ Hr1 Hd1) as Hev1.
-      apply rsim_match3.
+      apply (opt_match3 rsim eq_refl).
       * apply Hrt; assumption.
       * apply (Hrt C (up_ren xi) tau); [| exact Hd].
         apply env_sim_econs; [| exact Hrs].

@@ -275,54 +275,95 @@ Proof.
   destruct (T (dcomp dvar (face_mgu C))); simpl in HC; req_inv HC; reflexivity.
 Qed.
 
-(** * Reading options, renamed *)
+(** * Matching on readbacks *)
 
-(** Options found under renamed environments are the options renamed,
-    and a reading found from them is the renamed reading. *)
-Lemma req_ren_match1 xi {X} (fa : X -> X) (a a' : option X) f f' :
-  a' = option_map fa a -> (forall x, req (rd_ren xi (f x)) (f' (fa x))) ->
-  req (rd_ren xi (match a with Some x => f x | None => RBot end))
+(** A match on options is related when its scrutinees agree and its
+    branches are related, [RBot] being self-related. *)
+Section OptMatch.
+  Variables (R : rd -> rd -> Prop) (HR : R RBot RBot).
+
+  Lemma opt_match1 {X} (a a' : option X) f f' :
+    a = a' -> (forall x, R (f x) (f' x)) ->
+    R (match a with Some x => f x | None => RBot end)
       (match a' with Some x => f' x | None => RBot end).
-Proof. intros -> Hf; destruct a; simpl; [apply Hf | apply req_refl]. Qed.
+  Proof. intros -> Hf; destruct a'; first [apply Hf | exact HR]. Qed.
 
-Lemma req_ren_match2 xi {X Y} (fa : X -> X) (fb : Y -> Y) (a a' : option X) (b b' : option Y) f f' :
-  a' = option_map fa a -> b' = option_map fb b ->
-  (forall x y, req (rd_ren xi (f x y)) (f' (fa x) (fb y))) ->
-  req (rd_ren xi (match a, b with Some x, Some y => f x y | _, _ => RBot end))
+  Lemma opt_match2 {X Y} (a a' : option X) (b b' : option Y) f f' :
+    a = a' -> b = b' -> (forall x y, R (f x y) (f' x y)) ->
+    R (match a, b with Some x, Some y => f x y | _, _ => RBot end)
       (match a', b' with Some x, Some y => f' x y | _, _ => RBot end).
-Proof. intros -> -> Hf; destruct a, b; simpl; first [apply Hf | apply req_refl]. Qed.
+  Proof. intros -> -> Hf; destruct a', b'; first [apply Hf | exact HR]. Qed.
 
-Lemma req_ren_match3 xi {X Y Z} (fa : X -> X) (fb : Y -> Y) (fc : Z -> Z)
-  (a a' : option X) (b b' : option Y) (c c' : option Z) f f' :
-  a' = option_map fa a -> b' = option_map fb b -> c' = option_map fc c ->
-  (forall x y z, req (rd_ren xi (f x y z)) (f' (fa x) (fb y) (fc z))) ->
-  req (rd_ren xi (match a, b, c with Some x, Some y, Some z => f x y z | _, _, _ => RBot end))
+  Lemma opt_match3 {X Y Z} (a a' : option X) (b b' : option Y) (c c' : option Z) f f' :
+    a = a' -> b = b' -> c = c' -> (forall x y z, R (f x y z) (f' x y z)) ->
+    R (match a, b, c with Some x, Some y, Some z => f x y z | _, _, _ => RBot end)
       (match a', b', c' with Some x, Some y, Some z => f' x y z | _, _, _ => RBot end).
-Proof. intros -> -> -> Hf; destruct a, b, c; simpl; first [apply Hf | apply req_refl]. Qed.
+  Proof. intros -> -> -> Hf; destruct a', b', c'; first [apply Hf | exact HR]. Qed.
 
-Lemma req_ren_match4 xi {X Y Z W} (fa : X -> X) (fb : Y -> Y) (fc : Z -> Z) (fd : W -> W)
-  (a a' : option X) (b b' : option Y) (c c' : option Z) (d d' : option W) f f' :
-  a' = option_map fa a -> b' = option_map fb b -> c' = option_map fc c -> d' = option_map fd d ->
-  (forall x y z w, req (rd_ren xi (f x y z w)) (f' (fa x) (fb y) (fc z) (fd w))) ->
-  req (rd_ren xi (match a, b, c, d with
-                  | Some x, Some y, Some z, Some w => f x y z w | _, _, _, _ => RBot end))
-      (match a', b', c', d' with
-       | Some x, Some y, Some z, Some w => f' x y z w | _, _, _, _ => RBot end).
-Proof. intros -> -> -> -> Hf; destruct a, b, c, d; simpl; first [apply Hf | apply req_refl]. Qed.
+  Lemma opt_match4 {X Y Z W} (a a' : option X) (b b' : option Y) (c c' : option Z)
+    (d d' : option W) f f' :
+    a = a' -> b = b' -> c = c' -> d = d' -> (forall x y z w, R (f x y z w) (f' x y z w)) ->
+    R (match a, b, c, d with Some x, Some y, Some z, Some w => f x y z w | _, _, _, _ => RBot end)
+      (match a', b', c', d' with Some x, Some y, Some z, Some w => f' x y z w | _, _, _, _ => RBot end).
+  Proof. intros -> -> -> -> Hf; destruct a', b', c', d'; first [apply Hf | exact HR]. Qed.
 
-Lemma req_ren_match5 xi {X Y Z W V} (fa : X -> X) (fb : Y -> Y) (fc : Z -> Z) (fd : W -> W)
-  (fe : V -> V) (a a' : option X) (b b' : option Y) (c c' : option Z) (d d' : option W)
-  (e e' : option V) f f' :
-  a' = option_map fa a -> b' = option_map fb b -> c' = option_map fc c -> d' = option_map fd d ->
-  e' = option_map fe e ->
-  (forall x y z w v, req (rd_ren xi (f x y z w v)) (f' (fa x) (fb y) (fc z) (fd w) (fe v))) ->
-  req (rd_ren xi (match a, b, c, d, e with
-                  | Some x, Some y, Some z, Some w, Some v => f x y z w v
-                  | _, _, _, _, _ => RBot end))
+  Lemma opt_match5 {X Y Z W V} (a a' : option X) (b b' : option Y) (c c' : option Z)
+    (d d' : option W) (e e' : option V) f f' :
+    a = a' -> b = b' -> c = c' -> d = d' -> e = e' ->
+    (forall x y z w v, R (f x y z w v) (f' x y z w v)) ->
+    R (match a, b, c, d, e with
+       | Some x, Some y, Some z, Some w, Some v => f x y z w v | _, _, _, _, _ => RBot end)
       (match a', b', c', d', e' with
-       | Some x, Some y, Some z, Some w, Some v => f' x y z w v
-       | _, _, _, _, _ => RBot end).
-Proof. intros -> -> -> -> -> Hf; destruct a, b, c, d, e; simpl; first [apply Hf | apply req_refl]. Qed.
+       | Some x, Some y, Some z, Some w, Some v => f' x y z w v | _, _, _, _, _ => RBot end).
+  Proof. intros -> -> -> -> -> Hf; destruct a', b', c', d', e'; first [apply Hf | exact HR]. Qed.
+
+  (** The same when the options found on the right are the options on the
+      left under given maps. *)
+  Lemma opt_map_match1 {X X'} (fa : X -> X') (a : option X) a' f f' :
+    a' = option_map fa a -> (forall x, R (f x) (f' (fa x))) ->
+    R (match a with Some x => f x | None => RBot end)
+      (match a' with Some x => f' x | None => RBot end).
+  Proof. intros -> Hf; destruct a; simpl; first [apply Hf | exact HR]. Qed.
+
+  Lemma opt_map_match2 {X Y X' Y'} (fa : X -> X') (fb : Y -> Y') (a : option X) (b : option Y)
+    a' b' f f' :
+    a' = option_map fa a -> b' = option_map fb b ->
+    (forall x y, R (f x y) (f' (fa x) (fb y))) ->
+    R (match a, b with Some x, Some y => f x y | _, _ => RBot end)
+      (match a', b' with Some x, Some y => f' x y | _, _ => RBot end).
+  Proof. intros -> -> Hf; destruct a, b; simpl; first [apply Hf | exact HR]. Qed.
+
+  Lemma opt_map_match3 {X Y Z X' Y' Z'} (fa : X -> X') (fb : Y -> Y') (fc : Z -> Z')
+    (a : option X) (b : option Y) (c : option Z) a' b' c' f f' :
+    a' = option_map fa a -> b' = option_map fb b -> c' = option_map fc c ->
+    (forall x y z, R (f x y z) (f' (fa x) (fb y) (fc z))) ->
+    R (match a, b, c with Some x, Some y, Some z => f x y z | _, _, _ => RBot end)
+      (match a', b', c' with Some x, Some y, Some z => f' x y z | _, _, _ => RBot end).
+  Proof. intros -> -> -> Hf; destruct a, b, c; simpl; first [apply Hf | exact HR]. Qed.
+
+  Lemma opt_map_match4 {X Y Z W X' Y' Z' W'} (fa : X -> X') (fb : Y -> Y') (fc : Z -> Z')
+    (fd : W -> W') (a : option X) (b : option Y) (c : option Z) (d : option W) a' b' c' d' f f' :
+    a' = option_map fa a -> b' = option_map fb b -> c' = option_map fc c -> d' = option_map fd d ->
+    (forall x y z w, R (f x y z w) (f' (fa x) (fb y) (fc z) (fd w))) ->
+    R (match a, b, c, d with Some x, Some y, Some z, Some w => f x y z w | _, _, _, _ => RBot end)
+      (match a', b', c', d' with Some x, Some y, Some z, Some w => f' x y z w | _, _, _, _ => RBot end).
+  Proof. intros -> -> -> -> Hf; destruct a, b, c, d; simpl; first [apply Hf | exact HR]. Qed.
+
+  Lemma opt_map_match5 {X Y Z W V X' Y' Z' W' V'} (fa : X -> X') (fb : Y -> Y') (fc : Z -> Z')
+    (fd : W -> W') (fe : V -> V') (a : option X) (b : option Y) (c : option Z) (d : option W)
+    (e : option V) a' b' c' d' e' f f' :
+    a' = option_map fa a -> b' = option_map fb b -> c' = option_map fc c -> d' = option_map fd d ->
+    e' = option_map fe e ->
+    (forall x y z w v, R (f x y z w v) (f' (fa x) (fb y) (fc z) (fd w) (fe v))) ->
+    R (match a, b, c, d, e with
+       | Some x, Some y, Some z, Some w, Some v => f x y z w v | _, _, _, _, _ => RBot end)
+      (match a', b', c', d', e' with
+       | Some x, Some y, Some z, Some w, Some v => f' x y z w v | _, _, _, _, _ => RBot end).
+  Proof. intros -> -> -> -> -> Hf; destruct a, b, c, d, e; simpl; first [apply Hf | exact HR]. Qed.
+End OptMatch.
+
+(** The relation of a reading renamed to another, as these matches take it. *)
+Notation req_under xi := (fun a b => req (rd_ren xi a) b).
 
 (** A system of readback renames the system of branches found. *)
 Lemma rsys_ren_ext xi Cs f f' :

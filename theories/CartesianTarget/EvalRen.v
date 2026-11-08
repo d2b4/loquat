@@ -198,7 +198,7 @@ Proof.
   - intros xi ca ca' c rho rho' d d' r r' a T T' w w' Hca Hr Hd HT Hw;
       destruct ca as [e | | | | | | | A rho0 d0 | | | |]; simpl in Hca |- *; try (req_same Hca).
     + rewrite (req_nf_inv _ _ Hca).
-      apply (req_ren_match2 xi (tm_ren xi) (tm_ren xi)).
+      apply (opt_map_match2 (req_under xi) (req_refl _) (tm_ren xi) (tm_ren xi)).
       * apply rsys_ren_ext; intros C _; apply Hrb;
           [apply env_req_venv, env_req_venv, Hr
           | apply dcomp_seq; [apply seq_refl | exact (dup_ext _ _ Hd)] | intros s; apply HT].
@@ -234,7 +234,7 @@ Proof.
        | Some A', Some B', Some Ts, Some b =>
            RNe (TSum A B) rho' (dscons r' d') (com (TSum A' B') r r' (ccanon a) Ts b)
        | _, _, _, _ => RBot end)).
-    { apply (req_ren_match4 xi (ty_ren xi) (ty_ren xi) (tm_ren xi) (tm_ren xi)).
+    { apply (opt_map_match4 (req_under xi) (req_refl _) (ty_ren xi) (ty_ren xi) (tm_ren xi) (tm_ren xi)).
       - apply Hrt; assumption.
       - apply Hrt; assumption.
       - apply rsys_ren_ext; intros C _; apply Hrb;
@@ -288,7 +288,7 @@ Proof.
        | Some A', Some t0, Some t1, Some Ts, Some b =>
            RNe (TId A a0 a1) rho' (dscons r' d') (com (TId A' t0 t1) r r' (ccanon a) Ts b)
        | _, _, _, _, _ => RBot end)).
-    { apply (req_ren_match5 xi (ty_ren xi) (tm_ren xi) (tm_ren xi) (tm_ren xi) (tm_ren xi)).
+    { apply (opt_map_match5 (req_under xi) (req_refl _) (ty_ren xi) (tm_ren xi) (tm_ren xi) (tm_ren xi) (tm_ren xi)).
       - apply Hrt; assumption.
       - apply Hrb; [exact Hrs | exact Hu | apply (Hev _ xi _ _ _ _ Hrs Hu)].
       - apply Hrb; [exact Hrs | exact Hu | apply (Hev _ xi _ _ _ _ Hrs Hu)].
@@ -320,7 +320,7 @@ Proof.
     pose proof (Hx dvar) as Hx0; unfold vren in Hx0.
     destruct (x dvar) as [e | | | | | | | | | | |]; simpl in Hx0; try (req_same Hx0).
     rewrite (req_nf_inv _ _ Hx0); destruct e;
-      try solve [apply (req_ren_match3 xi (ty_ren (up_ren xi)) (tm_ren xi)
+      try solve [apply (opt_map_match3 (req_under xi) (req_refl _) (ty_ren (up_ren xi)) (tm_ren xi)
                           (tm_ren (up_ren (up_ren xi))));
         [ apply Hrt; [apply env_req_econs; [intros s0; apply req_refl | exact Hru] | exact Hd]
         | apply Hrb; [apply env_req_econs; [intros s0; apply req_refl | exact Hr] | exact Hd | exact Hwz]
@@ -340,7 +340,7 @@ Proof.
   - intros xi C rho rho' delta delta' x x' Hr Hd Hx; simpl.
     pose proof (Hx dvar) as Hx0; unfold vren in Hx0.
     destruct (x dvar) as [e | | | | | | | | | | |]; simpl in Hx0; try (req_same Hx0).
-    rewrite (req_nf_inv _ _ Hx0); apply (req_ren_match1 xi (ty_ren (up_ren xi)));
+    rewrite (req_nf_inv _ _ Hx0); apply (opt_map_match1 (req_under xi) (req_refl _) (ty_ren (up_ren xi)));
       [ apply Hrt; [apply env_req_econs; [intros s0; apply req_refl | apply env_req_up, Hr] | exact Hd]
       | intros C'; apply Hre; [apply env_req_econs; assumption | exact Hd]].
   - intros xi C l r rho rho' delta delta' x x' Hr Hd Hx; simpl.
@@ -356,7 +356,7 @@ Proof.
       pose proof (env_req_up _ _ _ Hr) as Hru.
       destruct A0 as [| A B | A B | A a0 a1 | c T f B | | k | c | | | | A B | A a0 a1]; simpl;
         try apply req_refl.
-      apply (req_ren_match3 xi (ty_ren (up_ren xi)) (tm_ren (up_ren xi)) (tm_ren (up_ren xi))).
+      apply (opt_map_match3 (req_under xi) (req_refl _) (ty_ren (up_ren xi)) (tm_ren (up_ren xi)) (tm_ren (up_ren xi))).
       * apply Hrt; [apply env_req_econs; [apply Hxv | exact Hru] | exact Hd].
       * apply Hrb;
           [apply env_req_econs; [intros sigma; apply req_inl, (Hxv A sigma) | exact Hru] | exact Hd |
@@ -381,7 +381,7 @@ Proof.
       destruct A0 as [| A0 B | A0 B | A0 a0 a1 | c0 T f B | | k | c0 | | | | A0 B | A0 a0 a1]; simpl;
         try apply req_refl.
       rewrite (ty_dsubst_ext A _ _ Hd).
-      apply (req_ren_match3 xi (ty_ren xi) (ty_ren (up_ren xi)) (tm_ren xi)).
+      apply (opt_map_match3 (req_under xi) (req_refl _) (ty_ren xi) (ty_ren (up_ren xi)) (tm_ren xi)).
       * apply Hrt; assumption.
       * apply Hrt; [| exact Hd].
         apply env_req_econs; [| exact Hru].
@@ -428,7 +428,7 @@ Proof.
     destruct (b dvar) as [e | | | | | | | | | | |]; simpl in Hb0; try (req_same Hb0).
     rewrite (req_nf_inv _ _ Hb0).
     destruct e; [| .. ];
-      try solve [apply (req_ren_match3 xi (ty_ren (up_ren xi)) (tm_ren xi) (tm_ren xi));
+      try solve [apply (opt_map_match3 (req_under xi) (req_refl _) (ty_ren (up_ren xi)) (tm_ren xi) (tm_ren xi));
         [ apply Hrt; [apply env_req_econs; [intros s; apply req_refl | apply env_req_up, Hr] | exact Hd]
         | apply Hrb; [apply env_req_econs; [intros s; apply req_refl | exact Hr] | exact Hd | exact Hw1]
         | apply Hrb; [apply env_req_econs; [intros s; apply req_refl | exact Hr] | exact Hd | exact Hw2]
@@ -451,7 +451,7 @@ Proof.
            | Some C', Some b', Some l' =>
                reflect n C (econs x' rho') delta' (s1ind C' b' l' (tm_ren xi e))
            | _, _, _ => RBot end)).
-    { intros e; apply (req_ren_match3 xi (ty_ren (up_ren xi)) (tm_ren xi) (tm_ren xi)).
+    { intros e; apply (opt_map_match3 (req_under xi) (req_refl _) (ty_ren (up_ren xi)) (tm_ren xi) (tm_ren xi)).
       - apply Hrt; [apply env_req_econs; [intros s; apply req_refl | apply env_req_up, Hr] | exact Hd].
       - apply Hrb; [apply env_req_econs; [intros s; apply req_refl | exact Hr] | exact Hd | exact Hwb].
       - apply Hrb;

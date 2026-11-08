@@ -280,43 +280,6 @@ Proof.
   destruct H0 as (-> & _); reflexivity.
 Qed.
 
-(** * Matching on readbacks *)
-
-Lemma rsim_match1 {X} (a a' : option X) f f' :
-  a = a' -> (forall x, rsim (f x) (f' x)) ->
-  rsim (match a with Some x => f x | None => RBot end)
-       (match a' with Some x => f' x | None => RBot end).
-Proof. intros -> Hf; destruct a'; first [apply Hf | reflexivity]. Qed.
-
-Lemma rsim_match2 {X Y} (a a' : option X) (b b' : option Y) f f' :
-  a = a' -> b = b' -> (forall x y, rsim (f x y) (f' x y)) ->
-  rsim (match a, b with Some x, Some y => f x y | _, _ => RBot end)
-       (match a', b' with Some x, Some y => f' x y | _, _ => RBot end).
-Proof. intros -> -> Hf; destruct a', b'; first [apply Hf | reflexivity]. Qed.
-
-Lemma rsim_match3 {X Y Z} (a a' : option X) (b b' : option Y) (c c' : option Z) f f' :
-  a = a' -> b = b' -> c = c' -> (forall x y z, rsim (f x y z) (f' x y z)) ->
-  rsim (match a, b, c with Some x, Some y, Some z => f x y z | _, _, _ => RBot end)
-       (match a', b', c' with Some x, Some y, Some z => f' x y z | _, _, _ => RBot end).
-Proof. intros -> -> -> Hf; destruct a', b', c'; first [apply Hf | reflexivity]. Qed.
-
-Lemma rsim_match4 {X Y Z W} (a a' : option X) (b b' : option Y) (c c' : option Z)
-  (d d' : option W) f f' :
-  a = a' -> b = b' -> c = c' -> d = d' -> (forall x y z w, rsim (f x y z w) (f' x y z w)) ->
-  rsim (match a, b, c, d with Some x, Some y, Some z, Some w => f x y z w | _, _, _, _ => RBot end)
-       (match a', b', c', d' with Some x, Some y, Some z, Some w => f' x y z w | _, _, _, _ => RBot end).
-Proof. intros -> -> -> -> Hf; destruct a', b', c', d'; first [apply Hf | reflexivity]. Qed.
-
-Lemma rsim_match5 {X Y Z W V} (a a' : option X) (b b' : option Y) (c c' : option Z)
-  (d d' : option W) (e e' : option V) f f' :
-  a = a' -> b = b' -> c = c' -> d = d' -> e = e' ->
-  (forall x y z w v, rsim (f x y z w v) (f' x y z w v)) ->
-  rsim (match a, b, c, d, e with
-        | Some x, Some y, Some z, Some w, Some v => f x y z w v | _, _, _, _, _ => RBot end)
-       (match a', b', c', d', e' with
-        | Some x, Some y, Some z, Some w, Some v => f' x y z w v | _, _, _, _, _ => RBot end).
-Proof. intros -> -> -> -> -> Hf; destruct a', b', c', d', e'; first [apply Hf | reflexivity]. Qed.
-
 (** * The tube *)
 
 Lemma vsim_tube t t' : vsim t t' -> vsim (vtube t) (vtube t').
