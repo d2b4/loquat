@@ -18,6 +18,7 @@
     License: MIT. *)
 
 From Stdlib Require Import Bool.
+From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianPiSigma Require Export CheckerRules.
 
 (** * The fragment *)
@@ -47,14 +48,6 @@ with bidir (t : tm) (c : bool) : bool :=
   end.
 
 (** * The decider *)
-
-(** The two sides of a conjunction of booleans, by projections, so
-    that the decider reduces without matching on proofs. *)
-Lemma andb_l {a b : bool} : a && b = true -> a = true.
-Proof. intros H; exact (proj1 (andb_prop _ _ H)). Qed.
-
-Lemma andb_r {a b : bool} : a && b = true -> b = true.
-Proof. intros H; exact (proj2 (andb_prop _ _ H)). Qed.
 
 (** A term's decision in mode [c]: checking if [c], else inference;
     an inferred type is checked by conversion. *)

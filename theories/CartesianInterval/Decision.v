@@ -40,6 +40,14 @@ Proof.
   right; intros H; inversion H; contradiction.
 Defined. (* computes: a decider, run by reduction *)
 
+(** The two sides of a conjunction of booleans, by projections, so
+    that the decider reduces without matching on proofs. *)
+Lemma andb_l {a b : bool} : a && b = true -> a = true.
+Proof. intros H; exact (proj1 (andb_prop _ _ H)). Qed.
+
+Lemma andb_r {a b : bool} : a && b = true -> b = true.
+Proof. intros H; exact (proj2 (andb_prop _ _ H)). Qed.
+
 (** One conjunction entails [a] when it is inconsistent, or when its
     unifier makes an equation of [a]'s normal form trivial. *)
 Definition branch_ok (a : cof) (C : list eqn) : bool :=

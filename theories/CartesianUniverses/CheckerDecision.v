@@ -16,6 +16,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Import Presupposition CheckerCtx CheckerCtxCof CheckerCases
   CheckerConvFaces CheckerSyn.
 From Loquat.CartesianUniverses Require Export Checker.

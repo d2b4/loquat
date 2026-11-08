@@ -18,6 +18,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List Bool.
+From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianGlue Require Export Checker.
 From Loquat.CartesianGlue Require Import Presupposition.
 Import ListNotations.
