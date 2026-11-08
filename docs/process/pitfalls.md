@@ -166,6 +166,8 @@ also goes into its standards.
 - `rocq_step_multi`, `rocq_start` at a position, and `Show Existentials` print every goal or evar with its full context, over 20,000 characters on an induction over `teq_`. Focus one goal first (`- idtac.`), clear what the step does not use, or `Show` one by number. (2026-10-31)
 - `rocq_start` with a proof in its preamble: a failing proof there still returns `success: true`, and the lemma is accepted unproved, which only `Print Assumptions` shows (a probe of `False` by `exact I`). Keep proofs out of a preamble, or run them with `rocq_check`, which reports the failure. (2026-11-06)
 - `rocq_query`, reason `crashed`, with several commands in one `command`: it fails whole at the first name not in scope, or at `Print Instances.sat` (`Print Instances` is a command). Add the imports to its preamble, and `Check` under the qualifier `Instances`. (2026-11-05)
+- `make verify > log; echo "exit $?"` run as a background task: the task reports exit 0 from the `echo`, so a failing verify looks like a pass. End the command with `s=$?; echo "VERIFY_STATUS=$s"; exit $s` and read that line (2026-11-08).
+- `scripts/check_standards.py`: `lists 'identical X Y', which is no longer a duplicate` stops `make verify` after editing a file listed in `scripts/duplicate-exceptions.txt`. Delete the line and lower its group's count in the `#` header (2026-11-08).
 
 ## C1c's evaluation model
 
