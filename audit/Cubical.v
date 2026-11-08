@@ -1398,6 +1398,7 @@ Print Assumptions Loquat.CartesianUniverses.CheckerGlueParts.crel_glue_base.
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueParts.crel_glue_fiber.
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueParts.crel_glue_equiv_at.
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueParts.crel_glue_equiv_ty.
+Print Assumptions Loquat.CartesianUniverses.CheckerGlueParts.crel_glue_equiv_cof.
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueParts.glue_equiv_has_at.
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueParts.crel_glue_equiv_clo.
 
@@ -1421,6 +1422,12 @@ From Loquat.CartesianUniverses Require CheckerGlueCheck.
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueCheck.glue_check_inv.
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueCheck.check_glue_nil.
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueCheck.check_glue_absurd.
+
+From Loquat.CartesianUniverses Require CheckerUnglue.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerUnglue.unglue_infer_inv.
+Print Assumptions Loquat.CartesianUniverses.CheckerUnglue.infer_unglue_nil.
+Print Assumptions Loquat.CartesianUniverses.CheckerUnglue.infer_unglue_absurd.
 
 From Loquat.CartesianUniverses Require HeadInversion.
 

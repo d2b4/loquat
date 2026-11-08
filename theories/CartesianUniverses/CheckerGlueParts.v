@@ -22,8 +22,11 @@
     instance's own environment, by the fundamental lemma there
     (GluingEnvStage.v's [cenv_per_stage], [crel_glue_equiv_at]), where
     it is typed ([glue_equiv_has_at]), and at closures related to the
-    instance's context ([crel_glue_equiv_clo]). Parts
-    (e3d3d3d1) and (e3d3d3d2) of C4's Dec (docs/plans/c4-dec.md).
+    instance's context ([crel_glue_equiv_clo]). There the closure's
+    equivalence type is related to the type's ([crel_glue_equiv_ty]),
+    and so, under hypotheses that entail the type's cofibration, face
+    by face ([crel_glue_equiv_cof]). Parts (e3d3d3d1), (e3d3d3d2) and
+    (e3d3d3d3b) of C4's Dec (docs/plans/c4-dec.md).
 
     Source: Written here, for C4's model, after CheckerPathHead.v's
     [crel_path_at] and [crel_path_line], and GluingTieEval.v's
@@ -193,6 +196,21 @@ Proof.
   intros xi; destruct (H xi) as (R & D0).
   destruct (proj2 (proj2 (teq_glue_glue_inv _ _ _ _ _ _ _ _ _ _ _ _ _ _ Hc Hd D0)) s Hcs) as (RE & DE & _).
   exists RE; exact DE.
+Qed.
+
+(** So, under hypotheses that entail the type's cofibration, the Glue
+    closure's equivalence type is related to the type's, face by face,
+    as [crel_glue_fiber] says of its fiber. *)
+Theorem crel_glue_equiv_cof psi Gamma T c X f B A rho delta m a' T' f' B' rho' delta' : crel_ty Gamma T (A, rho, delta) ->
+  ty_eq [] Gamma (TGlue c X f B) T -> ~ entails [] c -> cwhd m A rho delta = (TGlue a' T' f' B', rho', delta') ->
+  decide [] (csubst delta' a') = false -> entails psi c -> crel_ty_cof psi Gamma (equiv X B) (equiv T' B', rho', delta').
+Proof.
+  intros HC E Nc Ew Hd Hpc; split; [exact (proj1 (crel_glue_clo _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HC E Nc Ew)) |].
+  apply Forall_forall; intros F HF; unfold crel_face.
+  destruct (solve dvar F) as [theta |] eqn:Hs; [| exact I].
+  pose proof (pointed_sat _ _ _ HF Hs) as Hsat; rewrite ty_dsubst_equiv.
+  exact (crel_glue_equiv_ty _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ theta HC E Nc Ew Hd
+    (entails_sound _ _ Hpc theta (proj1 (instances_sat_iff theta psi) Hsat))).
 Qed.
 
 (** And the value of the type's equivalence at closures related to the
