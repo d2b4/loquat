@@ -779,3 +779,23 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `IdentitySquare.v`, `IdentityTyping.v` and `IdentityEquivTyping.v` of `CartesianUniverses/` and
+  `CartesianTarget/` are the same text but for their imports, the width of `inversion` patterns and
+  the qualification of `Entailment.E_refl`; so are `IsEquivTyping.v`, `ComUTyping.v` and `CircleTyping.v`.
+  Each holds unchanged over C5's judgments (their headers say so), and the sibling files of the
+  same layer (`FiberTyping.v`, `ComGlueTyping.v`, `ComPathTyping.v`, `ComPiSigmaTyping.v`) are already
+  `LibCubical`'s, taken at each row's judgments. Fixing it states about 1,100 lines once, and C5's
+  Presupposition and Reduction build on these files next. Fix, in one batch: `IdentitySquare.v`,
+  `IdentityTyping.v` and `IdentityEquivTyping.v` into `LibCubical/`, generic in the same way as
+  `FiberTyping.v`, with C4's and C5's files reduced to instances.
+- The second half of the same copy: `IsEquivTyping.v`, `ComUTyping.v` and `CircleTyping.v` of the two
+  rows. Fix, in one batch after the entry above: the same treatment, over `LibCubical`'s
+  `IdentityEquivTyping.v`.
+- `CartesianInterval/Syntax.v` is 308 lines, over the guideline of 250, and 54482016 added 15 to
+  it. It has two subjects: the terms, cofibrations and their substitutions, and the laws of those
+  substitutions (`dup_ext` on, with `dswap`, `dins1` and `dpin1`). Nineteen files under `theories/`
+  import it directly. Fixing it brings the file under the guideline, by subject. Fix: split the
+  file at "Contexts of cofibrations, and two renamings" into a new `CartesianInterval/SyntaxLaws.v`,
+  with its header and ledger row, exporting `Syntax`, and make the importers that use those
+  declarations load it.
