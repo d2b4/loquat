@@ -767,11 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C4 states the unfolding of a closure equal to a type former four times: `CheckerHead.v`'s `cwhd_pi`,
-  `cwhd_sigma` and `cwhd_path`, and `CheckerGlueHead.v`'s `cwhd_glue` each combine `cwhd_lhead` and
-  `cwhd_teq` at the former and close by the former's head lemma (`teq_pi_head`, `teq_sigma_head`,
-  `teq_path_head`, `teq_glue_head`), in the same six lines. Fixing it gives the next former read in the
-  checker (part (e3d3d3c2), and the universe's) its unfolding as one instance. Fix: state it once in
-  `CheckerHead.v` over a former `Z` at its head and a predicate that the head lemma proves of every
-  closure equal to `Z` at its head, the four as instances with their statements unchanged.

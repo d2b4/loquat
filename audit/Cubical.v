@@ -1411,6 +1411,7 @@ From Loquat.CartesianUniverses Require CheckerHead.
 
 Print Assumptions Loquat.CartesianUniverses.CheckerHead.cwhd_teq.
 Print Assumptions Loquat.CartesianUniverses.CheckerHead.cwhd_lhead.
+Print Assumptions Loquat.CartesianUniverses.CheckerHead.cwhd_former.
 Print Assumptions Loquat.CartesianUniverses.CheckerHead.cwhd_pi.
 Print Assumptions Loquat.CartesianUniverses.CheckerHead.cwhd_sigma.
 Print Assumptions Loquat.CartesianUniverses.CheckerHead.cwhd_path.

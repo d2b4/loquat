@@ -2,8 +2,8 @@
     not hold, for C4's checker, under no cofibration hypotheses. A
     closure equal to such a Glue type is one at its head
     ([teq_glue_head]), so a closure equal to one unfolds at a fuel to
-    one ([cwhd_glue]), and a closure related to a type equal to one
-    does ([crel_glue]). Such Glue types, their parts paired with the
+    one ([cwhd_glue], by CheckerHead.v's [cwhd_former]), and a closure
+    related to a type equal to one does ([crel_glue]). Such Glue types, their parts paired with the
     fact that their cofibration does not hold ([gparts]), are a head of
     CheckerReadHead.v's section [Head]: a type whose normal type is a
     Glue type is equal to one (NfOfInv.v's [nfty_of_inv]), and a type
@@ -49,11 +49,11 @@ Theorem cwhd_glue l a T f B rho0 delta0 R C rho delta : cereg rho -> decide [] (
   exists m a' T' f' B' rho' delta', cwhd m C rho delta = (TGlue a' T' f' B', rho', delta') /\
     decide [] (csubst delta' a') = false /\ teq l (TGlue a T f B) rho0 delta0 (TGlue a' T' f' B') rho' delta' R.
 Proof.
-  intros Gr Ha D; destruct (cwhd_lhead _ (TGlue a T f B) _ _ _ _ _ _ Gr Ha D) as (m & Hl).
-  pose proof (cwhd_teq _ (TGlue a T f B) _ _ _ m _ _ _ Gr Ha D) as Dm.
-  destruct (cwhd m C rho delta) as [[A1 r1] d1] eqn:E.
-  destruct (teq_glue_head _ _ _ _ _ _ _ _ _ _ _ Dm Ha Hl) as (a' & T' & f' & B' & ->).
-  exists m, a', T', f', B', r1, d1; split; [exact E | split; [exact Hl | exact Dm]].
+  intros Gr Ha D; destruct (cwhd_former _ (TGlue a T f B) _ _ _
+    (fun A2 rho2 delta2 => lhead A2 rho2 delta2 /\ exists a' T' f' B', A2 = TGlue a' T' f' B') _ _ _ Gr Ha
+    (fun _ _ _ D Hl => conj Hl (teq_glue_head _ _ _ _ _ _ _ _ _ _ _ D Ha Hl)) D)
+    as (m & A1 & r1 & d1 & E & (Hl & a' & T' & f' & B' & ->) & Dm).
+  exists m, a', T', f', B', r1, d1; exact (conj E (conj Hl Dm)).
 Qed.
 
 (** A closure related to a type equal to a Glue type whose cofibration
