@@ -37,26 +37,27 @@ Import ListNotations.
 
 (** * Closures at a stage *)
 
-(** A closure related to a type is related to the type's instance at a
-    stage, at the closure's instance there. *)
+(** A closure whose instance at a stage is related to a type at the
+    environments of the type's context moved there is related to the
+    type's instance at the stage, at the closure's instance. *)
 
-Lemma crel_ty_at s Gamma T A rho delta : wf_ty [] Gamma T -> crel_ty Gamma T (A, rho, delta) ->
+Lemma crel_ty_stage s Gamma T A rho delta l : wf_ctx [] Gamma -> wf_ty [] (dctx s Gamma) (ty_dsubst s T) ->
+  cereg rho ->
+  (forall xi, cteq l T (cenv_shift s (cenv_ctx Gamma xi)) (dcomp s dvar) A (cenv_shift s (cenv_ren xi rho)) (dcomp s delta)) ->
   crel_ty (dctx s Gamma) (ty_dsubst s T) (A, cenv_shift s rho, dcomp s delta).
 Proof.
-  intros W (Gr & l & H); pose proof (wf_ty_wf_ctx _ _ _ W) as HG.
-  split; [exact (cereg_shift _ _ Gr) |].
-  destruct (csem_of_wf _ _ (wf_ty_dsubst s _ _ W)) as (_ & lW & Hl); exists (max lW l); intros xi.
+  intros HG W Gr H; split; [exact (cereg_shift _ _ Gr) |].
+  destruct (csem_of_wf _ _ W) as (_ & lW & Hl); exists (max lW l); intros xi.
   pose proof (cereg_cenv_ctx (dctx s Gamma) xi) as G0.
   pose proof (cereg_shift s _ (cereg_cenv_ctx Gamma xi)) as G1.
   pose proof (cereg_shift s _ (cereg_ren xi _ Gr)) as G2.
   pose proof (Hl _ _ _ _ _ (Instances.sat_nil dvar) G0 G1
     (csub_per_cenv _ _ _ _ G0 G1 (fun k => k) (cenv_per_stage s _ HG xi))) as D1.
   rewrite !ty_subst_id in D1.
-  pose proof (cteq_shift _ _ _ _ _ _ _ s (cereg_cenv_ctx Gamma xi) (cereg_ren xi _ Gr) (H xi)) as D2.
   assert (D3 : cteq l (ty_dsubst s T) (cenv_shift s (cenv_ctx Gamma xi)) dvar (ty_dsubst dvar A)
     (cenv_shift s (cenv_ren xi rho)) (dcomp s delta)).
   { apply (proj2 (cteq_ty_dsubst _ _ _ _ _ _ _ _ _ G1 G2)).
-    refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G1 G2 G1 G2 (fun k => comp_eq_refl _) _ (fun k => comp_eq_refl _) _ D2).
+    refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G1 G2 G1 G2 (fun k => comp_eq_refl _) _ (fun k => comp_eq_refl _) _ (H xi)).
     - exact (seq_trans _ _ _ (dcomp_id_r _) (seq_sym _ _ (dcomp_id_l _))).
     - exact (seq_sym _ _ (dcomp_id_r _)). }
   rewrite ty_dsubst_id in D3; pose proof (cereg_ren xi _ (cereg_shift s _ Gr)) as G3.
@@ -64,6 +65,15 @@ Proof.
     (ceenv_shift_ren _ _ _) (seq_refl _) _).
   exact (cteq_trans _ _ _ _ _ _ _ _ _ _ G0 G1 G2 (cteq_cumu _ _ _ _ _ _ _ _ (Nat.le_max_l _ _) D1)
     (cteq_cumu _ _ _ _ _ _ _ _ (Nat.le_max_r _ _) D3)).
+Qed.
+
+(** So a closure related to a type is related to the type's instance at
+    a stage, at the closure's instance there. *)
+Lemma crel_ty_at s Gamma T A rho delta : wf_ty [] Gamma T -> crel_ty Gamma T (A, rho, delta) ->
+  crel_ty (dctx s Gamma) (ty_dsubst s T) (A, cenv_shift s rho, dcomp s delta).
+Proof.
+  intros W (Gr & l & H); apply (crel_ty_stage _ _ _ _ _ _ l (wf_ty_wf_ctx _ _ _ W) (wf_ty_dsubst s _ _ W) Gr).
+  intros xi; exact (cteq_shift _ _ _ _ _ _ _ s (cereg_cenv_ctx Gamma xi) (cereg_ren xi _ Gr) (H xi)).
 Qed.
 
 (** * Under pointed hypotheses *)

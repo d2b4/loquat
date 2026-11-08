@@ -167,6 +167,25 @@ Proof.
   exact (cper_trans _ _ _ _ _ _ Ga Q (proj2 (cper_teq _ _ _ _ _ _ _ _ _ Ga Gc DT) Rf1)).
 Qed.
 
+(** And at a stage where the type's cofibration holds, the closure's
+    equivalence type is related to the instance of the type's. *)
+Theorem crel_glue_equiv_ty Gamma T c X f B A rho delta m a' T' f' B' rho' delta' s : crel_ty Gamma T (A, rho, delta) ->
+  ty_eq [] Gamma (TGlue c X f B) T -> ~ entails [] c -> cwhd m A rho delta = (TGlue a' T' f' B', rho', delta') ->
+  decide [] (csubst delta' a') = false -> Semantics.sat s c ->
+  crel_ty (dctx s Gamma) (equiv (ty_dsubst s X) (ty_dsubst s B)) (equiv T' B', cenv_shift s rho', dcomp s delta').
+Proof.
+  intros HC E Nc Ew Hd Hs; destruct (crel_glue_clo _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HC E Nc Ew) as (Gr & l & H).
+  pose proof (decide_not_entails _ _ Nc) as Hc; rewrite <- (csubst_id c) in Hc.
+  assert (Hcs : decide [] (csubst (dcomp s dvar) c) = true)
+    by (apply (proj2 (decide_stage_sat _ _ _)); rewrite csubst_id; exact Hs).
+  pose proof (proj1 (ty_eq_wf_ty _ _ _ _ E)) as W; destruct (wf_glue_inv _ _ _ _ _ _ W) as (_ & _ & Hf).
+  pose proof (has_ty_inst _ _ _ _ _ Hf (Instances.sat_cons _ _ _ (Instances.sat_nil s) (sat_entails_nil _ _ Hs))) as Hf0.
+  rewrite <- ty_dsubst_equiv; refine (crel_ty_stage _ _ _ _ _ _ l (wf_ty_wf_ctx _ _ _ W) (has_ty_wf_ty _ _ _ _ Hf0) Gr _).
+  intros xi; destruct (H xi) as (R & D0).
+  destruct (proj2 (proj2 (teq_glue_glue_inv _ _ _ _ _ _ _ _ _ _ _ _ _ _ Hc Hd D0)) s Hcs) as (RE & DE & _).
+  exists RE; exact DE.
+Qed.
+
 (** * Examples *)
 
 (** Glue closures at [i = 0] and at [j = 0] are not equal in the model:
