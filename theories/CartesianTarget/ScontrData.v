@@ -1,7 +1,7 @@
 (** The data of the paper's singleton contractibility in C5: a path
     [p] from [a0] to [a1] constant under [α], with the facts about it
-    that [ScontrLine.v] and [ScontrTyping.v] use. The hypothesis that [Λ_.a0] is a
-    path from [a0] to [a1] under [α] stands for the presupposition of
+    that [ScontrLine.v], [ScontrIdentity.v] and [ScontrTyping.v] use. The
+    hypothesis that [Λ_.a0] is a path from [a0] to [a1] under [α] stands for the presupposition of
     [T_idpair]'s equation, which is not available at this stage: a
     presupposition proof can discharge it from its induction hypothesis
     on that premise.
