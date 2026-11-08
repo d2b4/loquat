@@ -571,3 +571,5 @@ identical theories/CartesianTarget/NbePerUnfold.v theories/CartesianUniverses/Nb
 identical theories/CartesianTarget/NbeCofS1.v theories/CartesianUniverses/NbeCofS1.v  imports C5's NbeCofReadings
 identical theories/CartesianTarget/NbePerTrans.v theories/CartesianUniverses/NbePerTrans.v  imports C5's NbePerSym
 identical theories/CartesianTarget/NbeSimDir.v theories/CartesianUniverses/NbeSimDir.v  imports C5's NbeSimNe, NbeSimS1, SyntaxLaws, ContextLaws and ComGlueLaws
+identical theories/CartesianTarget/NbeCtx.v theories/CartesianUniverses/NbeCtx.v  imports C5's NbePerLaws
+identical theories/CartesianTarget/NbeSbS1.v theories/CartesianUniverses/NbeSbS1.v  imports C5's NbeSbRead and NbeCofS1

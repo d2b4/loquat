@@ -45,7 +45,7 @@ Proof.
   destruct (c (max m m') dvar); discriminate.
 Qed.
 
-Lemma cinl_cneu e : cinl c -> cneu c e -> False.
+Lemma cinl_cneut e : cinl c -> cneut c e -> False.
 Proof.
   intros (m & H) (m' & A & rho & delta & N); destruct (cmax m m') as [L L'].
   pose proof (is_rinl_le rle_order _ _ L H) as E.
@@ -53,7 +53,7 @@ Proof.
   simpl in L'; contradiction.
 Qed.
 
-Lemma cinr_cneu e : cinr c -> cneu c e -> False.
+Lemma cinr_cneut e : cinr c -> cneut c e -> False.
 Proof.
   intros (m & H) (m' & A & rho & delta & N); destruct (cmax m m') as [L L'].
   pose proof (is_rinr_le rle_order _ _ L H) as E.
@@ -61,7 +61,7 @@ Proof.
   simpl in L'; contradiction.
 Qed.
 
-Lemma cidp_cneu cf e : cidp c cf -> cneu c e -> False.
+Lemma cidp_cneut cf e : cidp c cf -> cneut c e -> False.
 Proof.
   intros (m & p & H) (m' & A & rho & delta & N); destruct (cmax m m') as [L L'].
   rewrite H in L; rewrite N in L'.
@@ -78,7 +78,7 @@ Proof.
   rewrite E in E'; congruence.
 Qed.
 
-Lemma cneu_unique e e' : cneu c e -> cneu c e' -> e = e'.
+Lemma cneut_unique e e' : cneut c e -> cneut c e' -> e = e'.
 Proof.
   intros (m & A & rho & delta & N) (m' & A' & rho' & delta' & N'); destruct (cmax m m') as [L L'].
   rewrite N in L; rewrite N' in L'.
@@ -108,13 +108,13 @@ Proof.
     destruct H' as [(M & M' & Hb) | [(M & M' & Hb) | (e' & P & P')]].
   - left; split; [exact L | split; [exact M' | exact (TA _ _ _ Ha Hb)]].
   - destruct (cinl_cinr _ Mc L' M).
-  - destruct (cinl_cneu _ Mc _ L' P).
+  - destruct (cinl_cneut _ Mc _ L' P).
   - destruct (cinl_cinr _ Mc M L').
   - right; left; split; [exact L | split; [exact M' | exact (TB _ _ _ Ha Hb)]].
-  - destruct (cinr_cneu _ Mc _ L' P).
-  - destruct (cinl_cneu _ Mc _ M N').
-  - destruct (cinr_cneu _ Mc _ M N').
-  - right; right; rewrite (cneu_unique _ Mc _ _ N' P) in N; exists e'; split; assumption.
+  - destruct (cinr_cneut _ Mc _ L' P).
+  - destruct (cinl_cneut _ Mc _ M N').
+  - destruct (cinr_cneut _ Mc _ M N').
+  - right; right; rewrite (cneut_unique _ Mc _ _ N' P) in N; exists e'; split; assumption.
 Qed.
 
 Lemma id_at_sym RP c c' : per RP -> id_at RP c c' -> id_at RP c' c.
@@ -135,9 +135,9 @@ Proof.
   - left; rewrite (cidp_unique _ Mc _ _ L' M) in Hs.
     exists cf, cg'; split; [exact L | split; [exact M' | split; [| exact (TP _ _ _ Ha Hb)]]].
     intros s; rewrite (Hs s); apply Ht.
-  - destruct (cidp_cneu _ Mc _ _ L' P).
-  - destruct (cidp_cneu _ Mc _ _ M N').
-  - right; rewrite (cneu_unique _ Mc _ _ N' P) in N; exists e'; split; assumption.
+  - destruct (cidp_cneut _ Mc _ _ L' P).
+  - destruct (cidp_cneut _ Mc _ _ M N').
+  - right; rewrite (cneut_unique _ Mc _ _ N' P) in N; exists e'; split; assumption.
 Qed.
 
 (** * Examples *)

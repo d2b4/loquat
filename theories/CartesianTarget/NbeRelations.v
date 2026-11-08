@@ -167,7 +167,7 @@ Definition cinr (c : comp) : Prop := exists m, is_rinr (c m dvar) = true.
 Definition cidp (c : comp) (cf : cof) : Prop := exists m p, c m dvar = RIdPair cf p.
 
 (** [c] reads, at the identity stage and some fuel, the neutral [e]. *)
-Definition cneu (c : comp) (e : tm) : Prop := exists m A rho delta, c m dvar = RNe A rho delta e.
+Definition cneut (c : comp) (e : tm) : Prop := exists m A rho delta, c m dvar = RNe A rho delta e.
 
 (** The payload of an injection, and the path of an element of an
     identity type, as computations. *)
@@ -186,7 +186,7 @@ Definition sum_at (RA RB : crel) (c c' : comp) : Prop :=
   cstab c /\ cstab c' /\
   ((cinl c /\ cinl c' /\ RA (cout c) (cout c')) \/
    (cinr c /\ cinr c' /\ RB (cout c) (cout c')) \/
-   (exists e, cneu c e /\ cneu c' e)).
+   (exists e, cneut c e /\ cneut c' e)).
 
 (** At the identity stage, [c] and [c'] are elements of an identity type
     with equal cofibrations and related paths, or the same neutral. *)
@@ -194,7 +194,7 @@ Definition id_at (RP : crel) (c c' : comp) : Prop :=
   cstab c /\ cstab c' /\
   ((exists cf cf', cidp c cf /\ cidp c' cf' /\ (forall sigma, sat sigma cf <-> sat sigma cf') /\
      RP (cidpath c) (cidpath c')) \/
-   (exists e, cneu c e /\ cneu c' e)).
+   (exists e, cneut c e /\ cneut c' e)).
 
 (** The relation at a universe, given the equality [E] of the types its
     codes decode to: at every stage, both sides read the same neutral

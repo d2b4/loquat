@@ -76,7 +76,7 @@ Proof.
   destruct (req_idpair_inv _ _ _ Q) as (p' & Hp & _); exists m, p'; exact Hp.
 Qed.
 
-Lemma cneu_ext c d e : comp_eq c d -> cneu c e -> cneu d e.
+Lemma cneu_ext c d e : comp_eq c d -> cneut c e -> cneut d e.
 Proof.
   intros E (m & A & rho & delta & H); pose proof (E m dvar) as Q; rewrite H in Q.
   destruct (req_ne_inv _ _ _ _ _ Q) as (rho' & delta' & Hd & _); exists m, A, rho', delta'; exact Hd.
