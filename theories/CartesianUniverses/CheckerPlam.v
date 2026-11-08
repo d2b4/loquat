@@ -1,5 +1,8 @@
-(** The case of path abstractions in C4's checker on closures, under
-    no cofibration hypotheses or absurd ones. Under none, a path
+(** The case of path abstractions in C4's checker on closures under
+    absurd cofibration hypotheses, and the comparison of ends and the
+    parts of a path closure that it takes under none, which the case
+    under pointed ones reads at the identity unifier of the empty face
+    (CheckerPlamPointed.v's [check_plam_nil]). Under none, a path
     abstraction is checked against a closure by reading the closure
     back: when its normal type is a path type, a search over fuels finds
     a fuel at which it unfolds to a path closure (CheckerPathHead.v's
@@ -153,63 +156,6 @@ Qed.
 
 (** * Path abstractions *)
 
-(** Under no hypotheses, by the closure's reading and its path head: the
-    body checked against the line past a fresh dimension, and its ends
-    compared with the closure's by their readings. *)
-Definition check_plam_nil t : checks [] t -> checks [] (plam t).
-Proof.
-  intros ct D [[A rho] delta] Ex.
-  destruct (read_path _ _ _ _ Ex) as [[[[[[A' b0] b1] rho'] delta'] [Ew Hp]] | Hn];
-    [| right; intros Gamma T HG HT (X0 & (A0 & a0 & a1 & -> & _) & E)%has_ty_inv; exact (Hn _ _ HG HT _ _ _ E)].
-  assert (Pp : forall Gamma T, ctx_of [] D Gamma -> ty_of [] Gamma (A, rho, delta) T ->
-    exists X x0 x1, ty_eq [] Gamma T (TPath X x0 x1) /\ ctx_of [] (map (clo_at dshift) D) (dshift_ctx Gamma) /\
-      ty_of [] (dshift_ctx Gamma) (A', cenv_shift dshift rho', dscons (dvar 0) (dcomp dshift delta')) X)
-    by (intros Gamma T HG HT; destruct Ew as (m & Ew); exact (plam_parts _ _ _ _ _ _ _ _ _ _ _ _ HG HT (Hp _ _ HG HT) Ew)).
-  assert (Pe : forall Gamma T, ctx_of [] D Gamma -> ty_of [] Gamma (A, rho, delta) T -> forall X x0 x1,
-    ty_eq [] Gamma T (TPath X x0 x1) -> forall b u, has_ty [] Gamma u (ty_dsubst1 (dend b) X) ->
-    tm_eq [] Gamma u (tend b x0 x1) (ty_dsubst1 (dend b) X) <->
-    end_read D A' rho' (dscons (dend b) delta') u (ceval (tend b b0 b1) rho' delta')).
-  { intros Gamma T HG HT X x0 x1 E b u; destruct Ew as (m & Ew).
-    exact (path_end_read _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ b u (crel_ctx_of_cof_nil _ _ (proj2 HG))
-      (crel_ty_of_cof_nil _ _ _ (proj2 HT)) (TE_sym _ _ _ _ E) Ew). }
-  assert (Ex' : exists Gamma' T', ctx_of [] (map (clo_at dshift) D) Gamma' /\
-    ty_of [] Gamma' (A', cenv_shift dshift rho', dscons (dvar 0) (dcomp dshift delta')) T').
-  { destruct Ex as (Gamma & T & HG & HT); destruct (Pp _ _ HG HT) as (X & x0 & x1 & _ & H1 & H2).
-    exists (dshift_ctx Gamma), X; exact (conj H1 H2). }
-  destruct (ct _ _ Ex') as [Hb | Nb];
-    [| right; intros Gamma T HG HT Hl; destruct (Pp _ _ HG HT) as (X & x0 & x1 & E & H1 & H2);
-       exact (Nb _ _ H1 H2 (proj1 (plam_inv_cof _ _ _ _ _ _ (T_conv _ _ _ _ _ Hl E))))].
-  assert (Fx : cereg rho' /\ Forall clo_reg D /\ forall b,
-    (exists k v, tm_read k D (A', rho', dscons (dend b) delta') (tm_dsubst1 (dend b) t) = Some v) /\
-    exists v, crb A' rho' (dscons (dend b) delta') (ceval (tend b b0 b1) rho' delta') v).
-  { destruct Ex as (Gamma & T & HG & HT), Ew as (m & Ew); destruct (Pp _ _ HG HT) as (X & x0 & x1 & E & H1 & H2).
-    pose proof (crel_ctx_of_cof_nil _ _ (proj2 HG)) as HD; pose proof (crel_ty_of_cof_nil _ _ _ (proj2 HT)) as HC.
-    split; [exact (proj1 (crel_path_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ HC (TE_sym _ _ _ _ E) Ew)) |].
-    split; [exact (crel_ctx_reg _ _ HD) |]; intros b.
-    pose proof (wf_path_inv _ _ _ _ _ (proj2 (ty_eq_wf_ty _ _ _ _ E))) as (_ & Hx0 & Hx1).
-    assert (Hx : has_ty [] Gamma (tend b x0 x1) (ty_dsubst1 (dend b) X)) by (destruct b; assumption).
-    split.
-    - destruct (crel_tm_read _ _ _ _ _ (has_ty_dsubst1 [] _ _ _ (dend b) (Hb _ _ H1 H2)) HD
-        (crel_path_dim _ _ _ _ _ _ _ _ _ _ _ _ _ _ (dend b) HC (TE_sym _ _ _ _ E) Ew)) as (v & (k & Ek) & _).
-      exists k, v; exact Ek.
-    - destruct (proj1 (Pe _ _ HG HT _ _ _ E b _ Hx) (Typing.E_refl _ _ _ _ Hx)) as (v & _ & R); exists v; exact R. }
-  pose (Dec := fun b => end_read_dec D A' rho' (dscons (dend b) delta') (tm_dsubst1 (dend b) t)
-    (ceval (tend b b0 b1) rho' delta') (proj1 Fx) (proj1 (proj2 Fx)) (creg_eval _ _ _ (proj1 Fx))
-    (proj1 (proj2 (proj2 Fx) b)) (proj2 (proj2 (proj2 Fx) b))).
-  destruct (Dec false) as [R0 | N0]; [destruct (Dec true) as [R1 | N1] |].
-  - left; intros Gamma T HG HT; destruct (Pp _ _ HG HT) as (X & x0 & x1 & E & H1 & H2).
-    pose proof (Hb _ _ H1 H2) as Ht.
-    refine (T_conv _ _ _ _ _ (T_plam [] _ _ _ _ _ (proj1 H2) Ht _ _) (TE_sym _ _ _ _ E)).
-    + exact (proj2 (Pe _ _ HG HT _ _ _ E false _ (has_ty_dsubst1 [] _ _ _ d0 Ht)) R0).
-    + exact (proj2 (Pe _ _ HG HT _ _ _ E true _ (has_ty_dsubst1 [] _ _ _ d1 Ht)) R1).
-  - right; intros Gamma T HG HT Hl; destruct (Pp _ _ HG HT) as (X & x0 & x1 & E & H1 & H2); apply N1.
-    destruct (plam_inv_cof _ _ _ _ _ _ (T_conv _ _ _ _ _ Hl E)) as (Ht & _ & Ht1).
-    exact (proj1 (Pe _ _ HG HT _ _ _ E true _ (has_ty_dsubst1 [] _ _ _ d1 Ht)) Ht1).
-  - right; intros Gamma T HG HT Hl; destruct (Pp _ _ HG HT) as (X & x0 & x1 & E & H1 & H2); apply N0.
-    destruct (plam_inv_cof _ _ _ _ _ _ (T_conv _ _ _ _ _ Hl E)) as (Ht & Ht0 & _).
-    exact (proj1 (Pe _ _ HG HT _ _ _ E false _ (has_ty_dsubst1 [] _ _ _ d0 Ht)) Ht0).
-Defined. (* computes: a decider, run by reduction *)
-
 (** Under absurd hypotheses, the body at the booleans past a fresh
     dimension. *)
 Definition check_plam_absurd phi t : entails phi cbot -> checks (cshift_ctx phi) t -> checks phi (plam t).
@@ -231,11 +177,6 @@ Proof.
     apply (Nb _ _ HG' (ty_of_syn _ _ _ _ HG' (WB _ HG'))).
     exact (T_conv _ _ _ _ _ Ht0 (TE_absurd _ _ _ _ Hb' WA0 (WB _ HG'))).
 Defined. (* computes: a decider, run by reduction *)
-
-(** A path abstraction checked under no hypotheses or absurd ones. *)
-Definition check_plam phi t : phi = [] \/ entails phi cbot -> checks (cshift_ctx phi) t -> checks phi (plam t) :=
-  nil_or_absurd (fun phi => checks (cshift_ctx phi) t -> checks phi (plam t)) (check_plam_nil t)
-    (fun phi => check_plam_absurd phi t) phi.
 
 (** * Examples *)
 

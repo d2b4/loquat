@@ -3,9 +3,11 @@
     formed, and a lift inferred, from the closure its code infers, whose
     head is read as a universe at the hypotheses (CheckerUnivHead.v's
     [univ_reading]), once for every reading ([form_el_by],
-    [infer_clift_by]): under no hypotheses by its reading, under
-    hypotheses that entail the equations of a face that unification
-    solves by the reading of its instance at the face's unifier, and
+    [infer_clift_by]): under hypotheses that entail the equations of a
+    face that unification solves by the reading of its instance at the
+    face's unifier, and so under none, which entail those of the empty
+    face, whose unifier is the identity ([form_el_nil],
+    [infer_clift_nil]), and
     under absurd hypotheses, where every type is equal to every other,
     as the lowest universe. A lift infers the universe one level above
     its code's, since equal universes have one level under hypotheses
@@ -100,9 +102,6 @@ Proof. intros Hb HG _; exact (TE_absurd _ _ _ _ Hb (W_U _ _ _ HG) (W_U _ _ _ HG)
 
 (** * Decodings *)
 
-(** Under no hypotheses, by the reading of the code's closure. *)
-Definition form_el_nil a : infers [] a -> forms [] (TEl a) := form_el_by [] read_univ_at a.
-
 (** Under absurd hypotheses, at the lowest universe. *)
 Definition form_el_absurd phi a (Hb : entails phi cbot) : infers phi a -> forms phi (TEl a) :=
   form_el_by phi (fun D A rho delta _ => read_univ_absurd phi D A rho delta Hb) a.
@@ -113,17 +112,17 @@ Definition form_el_pointed phi F theta a
   (HF : In F (choices (map nf phi))) (Hs : solve dvar F = Some theta) (He : forall e, In e F -> entails phi (eqc e)) :
   infers phi a -> forms phi (TEl a) := form_el_by phi (fun D A rho delta => read_univ_pointed_at phi F theta D A rho delta HF Hs He) a.
 
+(** Under no hypotheses, as under pointed ones: they entail the
+    equations of the empty face, whose unifier is the identity. *)
+Definition form_el_nil a : infers [] a -> forms [] (TEl a) :=
+  form_el_pointed [] [] dvar a (or_introl eq_refl) eq_refl (fun e H => match H with end).
+
 (** A decoding formed under no hypotheses or absurd ones. *)
 Definition form_el phi a : phi = [] \/ entails phi cbot -> infers phi a -> forms phi (TEl a) :=
   nil_or_absurd (fun phi => infers phi a -> forms phi (TEl a)) (form_el_nil a)
     (fun phi => form_el_absurd phi a) phi.
 
 (** * Lifts *)
-
-(** Under no hypotheses, by the reading of the code's closure: the
-    universe one level above it. *)
-Definition infer_clift_nil a : infers [] a -> infers [] (clift a) :=
-  infer_clift_by [] read_univ_at (fun Gamma j l => univ_succ_cof [] Gamma dvar j l (Instances.sat_nil dvar)) a.
 
 (** Under absurd hypotheses, the universe above the lowest. *)
 Definition infer_clift_absurd phi a (Hb : entails phi cbot) : infers phi a -> infers phi (clift a) :=
@@ -137,6 +136,11 @@ Definition infer_clift_pointed phi F theta a
   infers phi a -> infers phi (clift a) :=
   infer_clift_by phi (fun D A rho delta => read_univ_pointed_at phi F theta D A rho delta HF Hs He)
     (fun Gamma j l => univ_succ_cof phi Gamma theta j l (pointed_sat _ _ _ HF Hs)) a.
+
+(** Under no hypotheses, as under pointed ones: the universe one level
+    above the code's. *)
+Definition infer_clift_nil a : infers [] a -> infers [] (clift a) :=
+  infer_clift_pointed [] [] dvar a (or_introl eq_refl) eq_refl (fun e H => match H with end).
 
 (** A lift inferred under no hypotheses or absurd ones. *)
 Definition infer_clift phi a : phi = [] \/ entails phi cbot -> infers phi a -> infers phi (clift a) :=

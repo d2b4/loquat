@@ -14,13 +14,15 @@
     function applied to the one is compared with the other by their
     readings face by face at the closures moved to the unifier
     (CheckerGluePointed.v's [glue_fun_eq_pointed])
-    ([check_glue_pointed]). Part (e3d3d3d4) of C4's Dec
+    ([check_glue_pointed]). No hypotheses entail the equations of the
+    empty face, whose unifier is the identity, so the case under none is
+    this one there ([check_glue_nil]). Part (e3d3d3d4) of C4's Dec
     (docs/plans/c4-dec.md).
 
     Source: Written here, following C3's CheckerGlue.v
     (CartesianCircle), its [glue_check_inv] and [check_glue], for
-    closures under pointed hypotheses, as CheckerGlueCheck.v's
-    [check_glue_nil] and CheckerPlamPointed.v's [check_plam_pointed].
+    closures under pointed hypotheses, as CheckerPlamPointed.v's
+    [check_plam_pointed].
 
     System: CartesianUniverses. Layer: algorithms.
 
@@ -146,3 +148,10 @@ Proof.
       as (_ & _ & Hq).
     exact (NR (proj1 Hq (proj2 (proj2 (proj2 (proj2 (glue_check_inv_pointed _ _ _ _ _ _ _ _ _ _ _ Hun Hsat Na Nc E0 E H))))))).
 Defined. (* computes: a decider, run by reduction *)
+
+(** * Under no hypotheses *)
+
+(** As under pointed ones: no hypotheses entail the equations of the
+    empty face, whose unifier is the identity. *)
+Definition check_glue_nil a t u : ~ entails [] a -> checks [a] t -> checks [] u -> checks [] (glue a t u) :=
+  check_glue_pointed [] [] dvar a t u (or_introl eq_refl) eq_refl (fun e H => match H with end).

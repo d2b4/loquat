@@ -14,7 +14,10 @@
     (CheckerFormer.v's [read_pi_pointed]), and
     the parts it gives are related face by face under the hypotheses
     (CheckerPointed.v), the type's equality to a Π type brought back by
-    the unifier's equations (CtxConv.v). Parts (e3d3b3a) and
+    the unifier's equations (CtxConv.v). No hypotheses entail the
+    equations of the empty face, whose unifier is the identity, so the
+    case under none is the pointed one there ([check_lam_nil]), and
+    [lam_parts] states its parts directly. Parts (e3d3b3a) and
     (e3d3b3c2a) of C4's Dec (docs/plans/c4-dec.md).
 
     Source: Written here, following C3's CheckerIntro.v
@@ -51,24 +54,6 @@ Proof.
 Qed.
 
 (** * [λ] *)
-
-(** Under no hypotheses, by the closure's reading and its Π head. *)
-Definition check_lam_nil t : checks [] t -> checks [] (lam t).
-Proof.
-  intros ct D [[A rho] delta] Ex.
-  destruct (read_pi _ _ _ _ Ex) as [[[[[A' B'] rho'] delta'] [Ew Hpi]] | Hn];
-    [| right; intros Gamma T HG HT (X0 & (A0 & B0 & -> & _) & E)%has_ty_inv; exact (Hn _ _ HG HT _ _ E)].
-  assert (Ex' : exists Gamma' T', ctx_of [] ((A', rho', delta') :: D) Gamma' /\
-    ty_of [] Gamma' (B', ccons (cvar0 A' rho' delta') (cenv_ren S rho'), delta') T').
-  { destruct Ex as (Gamma & T & HG & HT), Ew as (m & Ew).
-    destruct (lam_parts _ _ _ _ _ _ _ _ _ _ _ HG HT (Hpi _ _ HG HT) Ew) as (X & Y & _ & H1 & H2).
-    exists (X :: Gamma), Y; exact (conj H1 H2). }
-  destruct (ct _ _ Ex') as [Ht | Nb]; [left | right]; intros Gamma T HG HT; destruct Ew as (m & Ew);
-    destruct (lam_parts _ _ _ _ _ _ _ _ _ _ _ HG HT (Hpi _ _ HG HT) Ew) as (X & Y & E & H1 & H2).
-  - destruct (wf_pi_inv _ _ _ _ (proj2 (ty_eq_wf_ty _ _ _ _ E))) as [WX WY].
-    exact (T_conv _ _ _ _ _ (T_lam _ _ _ _ _ WX WY (Ht _ _ H1 H2)) (TE_sym _ _ _ _ E)).
-  - intros Hl; exact (Nb _ _ H1 H2 (lam_inv_cof _ _ _ _ _ (T_conv _ _ _ _ _ Hl E))).
-Defined. (* computes: a decider, run by reduction *)
 
 (** Under absurd hypotheses, at the booleans over the booleans. *)
 Definition check_lam_absurd phi t : entails phi cbot -> checks phi t -> checks phi (lam t).
@@ -143,6 +128,11 @@ Proof.
     exact (T_conv _ _ _ _ _ (T_lam _ _ _ _ _ WX WY (Ht _ _ H1 H2)) (TE_sym _ _ _ _ E)).
   - intros Hl; exact (Nb _ _ H1 H2 (lam_inv_cof _ _ _ _ _ (T_conv _ _ _ _ _ Hl E))).
 Defined. (* computes: a decider, run by reduction *)
+
+(** Under no hypotheses, as under pointed ones: they entail the
+    equations of the empty face, whose unifier is the identity. *)
+Definition check_lam_nil t : checks [] t -> checks [] (lam t) :=
+  check_lam_pointed [] [] dvar t (or_introl eq_refl) eq_refl (fun e H => match H with end).
 
 (** A [λ] checked under no hypotheses or absurd ones. *)
 Definition check_lam phi t : phi = [] \/ entails phi cbot -> checks phi t -> checks phi (lam t) :=

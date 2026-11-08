@@ -26,8 +26,9 @@ and C3's `FaceDecision.v`.
   - (e3e) The recursion on the syntax over the fragment, combining
     the cases of the checker on closures (decisions.md, 2026-11-07,
     parts (e3c) and (e3d)), its `glue` and `unglue` where the
-    hypotheses are none, absurd, or pointed and do not entail their
-    cofibration, as C3's `decisiveb`, and the deciders of typing,
+    hypotheses are absurd, or pointed and do not entail their
+    cofibration (no hypotheses are pointed, at the empty face), as
+    C3's `decisiveb`, and the deciders of typing,
     after C3's `Checker.v` and `CheckerDecision.v`.
 - (e4) The certificate under `theories/Certificates/`, after
   `DecCircle.v`, and the cell.

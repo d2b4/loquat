@@ -12,7 +12,10 @@
     exactly when its instance there is, since the hypotheses entail the
     unifier's equations, and the instance is compared with the
     closure's end by their readings, as under none (CheckerPlam.v's
-    [path_end_read]). Part (e3d3c4c2) of C4's Dec
+    [path_end_read]). No hypotheses entail the equations of the empty
+    face, whose unifier is the identity, so the case under none is this
+    one there ([check_plam_nil]), combined with the one under absurd
+    hypotheses ([check_plam]). Part (e3d3c4c2) of C4's Dec
     (docs/plans/c4-dec.md).
 
     Source: Written here, following C3's CheckerIntro.v
@@ -145,3 +148,15 @@ Proof.
     destruct (plam_inv_cof _ _ _ _ _ _ (T_conv _ _ _ _ _ Hl E)) as (Ht & Ht0 & _).
     exact (proj1 (Pe false _ (has_ty_dsubst1 _ _ _ _ d0 Ht)) Ht0).
 Defined. (* computes: a decider, run by reduction *)
+
+(** * Under no hypotheses *)
+
+(** As under pointed ones: no hypotheses entail the equations of the
+    empty face, whose unifier is the identity. *)
+Definition check_plam_nil t : checks [] t -> checks [] (plam t) :=
+  check_plam_pointed [] [] dvar t (or_introl eq_refl) eq_refl (fun e H => match H with end).
+
+(** A path abstraction checked under no hypotheses or absurd ones. *)
+Definition check_plam phi t : phi = [] \/ entails phi cbot -> checks (cshift_ctx phi) t -> checks phi (plam t) :=
+  nil_or_absurd (fun phi => checks (cshift_ctx phi) t -> checks phi (plam t)) (check_plam_nil t)
+    (fun phi => check_plam_absurd phi t) phi.

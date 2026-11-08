@@ -13,7 +13,10 @@
     unification solves, the head's closure is read at the face's unifier
     (CheckerPathHead.v's [read_path_pointed]), and the line of the path
     closure it gives, at the application's dimension, is related face by
-    face under the hypotheses (CheckerPointed.v). Parts (e3d3c4a) and
+    face under the hypotheses (CheckerPointed.v). No hypotheses entail
+    the equations of the empty face, whose unifier is the identity, so
+    the case under none is the pointed one there ([infer_papp_nil]).
+    Parts (e3d3c4a) and
     (e3d3c4c1) of C4's Dec (docs/plans/c4-dec.md).
 
     Source: Written here, following C3's CheckerTypes.v and
@@ -59,28 +62,6 @@ Defined. (* computes: a decider, run by reduction *)
 
 (** * Applications *)
 
-(** Under no hypotheses, by the reading of the head's closure and its
-    path head: the application infers the line at its dimension. *)
-Definition infer_papp_nil t r : infers [] t -> infers [] (papp t r).
-Proof.
-  intros it D Ex.
-  destruct (it _ Ex) as [[[[A rho] delta] HC] | N];
-    [| right; intros Gamma HG X (Y & (A0 & a0 & a1 & Ht & _) & _)%has_ty_inv; exact (N _ HG _ Ht)].
-  destruct (read_path _ _ _ _ (ex_ty_of_inferred _ _ _ _ Ex HC)) as [[[[[[A' b0] b1] rho'] delta'] [Ew Hp]] | Hn];
-    [| right; intros Gamma HG X (Y & (A0 & a0 & a1 & Ht & _) & _)%has_ty_inv;
-       destruct (HC _ HG) as (T & (HT & Hpr) & H);
-       exact (Hn _ _ HG (conj (has_ty_wf_ty _ _ _ _ HT) H) _ _ _ (TE_sym _ _ _ _ (Hpr _ Ht)))].
-  left; exists (A', rho', dscons r delta'); intros Gamma HG.
-  destruct (HC _ HG) as (T & (HT & Hpr) & H); pose proof (conj (has_ty_wf_ty _ _ _ _ HT) H) as HT'.
-  destruct Ew as (m & Ew); destruct (papp_parts _ _ _ _ _ _ _ _ _ _ _ _ HG HT' (Hp _ _ HG HT') Ew) as (X & x0 & x1 & E & HX).
-  exists (ty_dsubst1 r X); split; [split |].
-  - exact (T_papp _ _ _ _ _ _ r (T_conv _ _ _ _ _ HT E)).
-  - intros Z (Z0 & (A0 & a0 & a1 & Ht & ->) & EZ)%has_ty_inv.
-    destruct (path_inj _ _ _ _ _ _ _ (TE_trans _ _ _ _ _ (TE_sym _ _ _ _ E) (Hpr _ Ht))) as (EA & _).
-    exact (TE_trans _ _ _ _ _ (ty_eq_dsubst1 [] _ _ _ r EA) EZ).
-  - exact (proj2 (HX r)).
-Defined. (* computes: a decider, run by reduction *)
-
 (** Under absurd hypotheses, at the booleans. *)
 Definition infer_papp_absurd phi t r : entails phi cbot -> infers phi t -> infers phi (papp t r).
 Proof.
@@ -94,11 +75,6 @@ Proof.
   split; [split; [exact Ha |] | exact (proj2 (ty_of_syn _ _ _ _ HG (WB _ HG)))].
   intros X HX; exact (TE_absurd _ _ _ _ Hb (WB _ HG) (has_ty_wf_ty _ _ _ _ HX)).
 Defined. (* computes: a decider, run by reduction *)
-
-(** An application inferred under no hypotheses or absurd ones. *)
-Definition infer_papp phi t r : phi = [] \/ entails phi cbot -> infers phi t -> infers phi (papp t r) :=
-  nil_or_absurd (fun phi => infers phi t -> infers phi (papp t r)) (infer_papp_nil t r)
-    (fun phi => infer_papp_absurd phi t r) phi.
 
 (** * Under pointed hypotheses *)
 
@@ -158,6 +134,16 @@ Proof.
     exact (TE_trans _ _ _ _ _ (ty_eq_dsubst1 _ _ _ _ r EA) EZ).
   - exact (proj2 (HX r)).
 Defined. (* computes: a decider, run by reduction *)
+
+(** Under no hypotheses, as under pointed ones: they entail the
+    equations of the empty face, whose unifier is the identity. *)
+Definition infer_papp_nil t r : infers [] t -> infers [] (papp t r) :=
+  infer_papp_pointed [] [] dvar t r (or_introl eq_refl) eq_refl (fun e H => match H with end).
+
+(** An application inferred under no hypotheses or absurd ones. *)
+Definition infer_papp phi t r : phi = [] \/ entails phi cbot -> infers phi t -> infers phi (papp t r) :=
+  nil_or_absurd (fun phi => infers phi t -> infers phi (papp t r)) (infer_papp_nil t r)
+    (fun phi => infer_papp_absurd phi t r) phi.
 
 (** * Examples *)
 

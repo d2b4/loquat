@@ -14,13 +14,14 @@
     [crel_ty_cof_later]) and compared with the type's by their readings
     face by face at the closures moved to the unifier
     ([glue_equiv_eq_pointed]), and the closure's base is inferred
-    ([infer_unglue_pointed]). Part (e3d3d3d4) of C4's Dec
+    ([infer_unglue_pointed]), and so under none, at the empty face,
+    whose unifier is the identity (CheckerUnglue.v's
+    [infer_unglue_nil]). Part (e3d3d3d4) of C4's Dec
     (docs/plans/c4-dec.md).
 
     Source: Written here, following C3's CheckerGlue.v
     (CartesianCircle), its [unglue_infer_inv] and [infer_unglue], for
-    closures under pointed hypotheses, as CheckerUnglue.v's
-    [infer_unglue_nil] and CheckerGlueCheckPointed.v's
+    closures under pointed hypotheses, as CheckerGlueCheckPointed.v's
     [check_glue_pointed].
 
     System: CartesianUniverses. Layer: algorithms.

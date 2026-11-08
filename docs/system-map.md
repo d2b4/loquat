@@ -767,21 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C4 proves each case of its checker on closures under no hypotheses apart from the same case
-  under pointed ones, though no hypotheses are pointed: `choices (map nf [])` is `[[]]` and
-  `solve dvar []` is `Some dvar`, so each `X_nil` has the type of `X_pointed [] [] dvar` applied
-  to `or_introl eq_refl`, `eq_refl` and the empty function (checked with `Check` for each). The
-  eleven are `CheckerLam.v`'s `check_lam_nil`, `CheckerPair.v`'s `check_pair_nil`,
-  `CheckerElim.v`'s `infer_app_nil`, `infer_fst_nil` and `infer_snd_nil`, `CheckerPath.v`'s
-  `infer_papp_nil`, `CheckerPlam.v`'s `check_plam_nil`, `CheckerUniv.v`'s `form_el_nil` and
-  `infer_clift_nil`, `CheckerGlueCheck.v`'s `check_glue_nil` and `CheckerUnglue.v`'s
-  `infer_unglue_nil`, about 310 lines of proof, 75 each for the last two. Fixing it deletes these
-  proofs, and part (e3e) of [c4-dec.md](plans/c4-dec.md), the recursion that builds on them,
-  then dispatches on two kinds of hypotheses, absurd or pointed, not three. Fix: define each
-  `X_nil` as that instance, keeping its name and statement (the audit lists them), and the
-  combinators over `nil_or_absurd` (`CheckerCases.v`) unchanged; then delete what only the old
-  proofs used and the audit does not list, and reword (e3e) in the plan. The readers under no
-  hypotheses (`read_glue`, `read_univ_at` and the like) stay, since the pointed ones read the
-  instance through them. The deciders compute by reduction, so each instance stays a transparent
-  `Definition`, as the proofs it replaces end in `Defined`.

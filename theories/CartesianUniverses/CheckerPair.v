@@ -17,7 +17,10 @@
     [read_sigma_pointed]), and the second
     component is checked against the family at the value of the first's
     instance there, whose type is equal under the hypotheses to the
-    family's instance at the first component (DimConv.v). Parts
+    family's instance at the first component (DimConv.v). No hypotheses
+    entail the equations of the empty face, whose unifier is the
+    identity, so the case under none is the pointed one there
+    ([check_pair_nil]), and [pair_parts] states its parts directly. Parts
     (e3d3b3b) and (e3d3b3c2b) of C4's Dec (docs/plans/c4-dec.md).
 
     Source: Written here, following C3's CheckerIntro.v
@@ -78,33 +81,6 @@ Qed.
 
 (** * Pairs *)
 
-(** Under no hypotheses, by the closure's reading and its Σ head. *)
-Definition check_pair_nil u v : checks [] u -> checks [] v -> checks [] (pair u v).
-Proof.
-  intros cu cv D [[A rho] delta] Ex.
-  destruct (read_sigma _ _ _ _ Ex) as [[[[[A' B'] rho'] delta'] [Ew Hs]] | Hn];
-    [| right; intros Gamma T HG HT (X0 & (A0 & B0 & -> & _) & E)%has_ty_inv; exact (Hn _ _ HG HT _ _ E)].
-  assert (Ex1 : exists Gamma X, ctx_of [] D Gamma /\ ty_of [] Gamma (A', rho', delta') X).
-  { destruct Ex as (Gamma & T & HG & HT), Ew as (m & Ew).
-    destruct (pair_parts _ _ _ _ _ _ _ _ _ _ _ HG HT (Hs _ _ HG HT) Ew) as (X & _ & _ & H1 & _).
-    exists Gamma, X; exact (conj HG H1). }
-  destruct (cu _ _ Ex1) as [Hu | Nu];
-    [| right; intros Gamma T HG HT Hp; destruct Ew as (m & Ew);
-       destruct (pair_parts _ _ _ _ _ _ _ _ _ _ _ HG HT (Hs _ _ HG HT) Ew) as (X & Y & E & H1 & _);
-       exact (Nu _ _ HG H1 (proj1 (pair_inv_cof _ _ _ _ _ _ (T_conv _ _ _ _ _ Hp E))))].
-  assert (Ex2 : exists Gamma Z, ctx_of [] D Gamma /\
-    ty_of [] Gamma (B', ccons (ceval u (senv D (fun k => k)) dvar) rho', delta') Z).
-  { destruct Ex as (Gamma & T & HG & HT), Ew as (m & Ew).
-    destruct (pair_parts _ _ _ _ _ _ _ _ _ _ _ HG HT (Hs _ _ HG HT) Ew) as (X & Y & _ & H1 & H2).
-    exists Gamma, (ty_subst1 u Y); exact (conj HG (H2 _ (Hu _ _ HG H1))). }
-  destruct (cv _ _ Ex2) as [Hv | Nv]; [left | right]; intros Gamma T HG HT; destruct Ew as (m & Ew);
-    destruct (pair_parts _ _ _ _ _ _ _ _ _ _ _ HG HT (Hs _ _ HG HT) Ew) as (X & Y & E & H1 & H2);
-    pose proof (Hu _ _ HG H1) as Hu'.
-  - destruct (wf_sigma_inv _ _ _ _ (proj2 (ty_eq_wf_ty _ _ _ _ E))) as [WX WY].
-    exact (T_conv _ _ _ _ _ (T_pair _ _ _ _ _ _ WX WY Hu' (Hv _ _ HG (H2 _ Hu'))) (TE_sym _ _ _ _ E)).
-  - intros Hp; exact (Nv _ _ HG (H2 _ Hu') (proj2 (pair_inv_cof _ _ _ _ _ _ (T_conv _ _ _ _ _ Hp E)))).
-Defined. (* computes: a decider, run by reduction *)
-
 (** Under absurd hypotheses, at the booleans and the booleans. *)
 Definition check_pair_absurd phi u v : entails phi cbot -> checks phi u -> checks phi v -> checks phi (pair u v).
 Proof.
@@ -157,6 +133,11 @@ Proof.
       (TE_sym _ _ _ _ E)).
   - intros Hp; exact (Nv _ _ HG H2' (T_conv _ _ _ _ _ (proj2 (pair_inv_cof _ _ _ _ _ _ (T_conv _ _ _ _ _ Hp E))) Eu)).
 Defined. (* computes: a decider, run by reduction *)
+
+(** Under no hypotheses, as under pointed ones: they entail the
+    equations of the empty face, whose unifier is the identity. *)
+Definition check_pair_nil u v : checks [] u -> checks [] v -> checks [] (pair u v) :=
+  check_pair_pointed [] [] dvar u v (or_introl eq_refl) eq_refl (fun e H => match H with end).
 
 (** A pair checked under no hypotheses or absurd ones. *)
 Definition check_pair phi u v : phi = [] \/ entails phi cbot -> checks phi u -> checks phi v ->

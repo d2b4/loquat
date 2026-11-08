@@ -11,11 +11,15 @@
     are equal under the hypotheses to the family's instances at the
     argument and at the first projection (DimConv.v), and the types of
     the eliminations to these by the injectivity of Π and Σ under
-    hypotheses (InjectivityFaces.v). Part (e3d3b4b) of C4's Dec
+    hypotheses (InjectivityFaces.v). No hypotheses entail the equations
+    of the empty face, whose unifier is the identity, so the cases under
+    none are the pointed ones there ([infer_app_nil], [infer_fst_nil],
+    [infer_snd_nil]), combined with those under absurd hypotheses
+    ([infer_app], [infer_fst], [infer_snd]). Part (e3d3b4b) of C4's Dec
     (docs/plans/c4-dec.md).
 
-    Source: Written here, following CheckerElim.v's cases under no
-    hypotheses, after CheckerPair.v's [check_pair_pointed], which reads
+    Source: Written here, following CheckerElim.v's parts of a head's
+    closure under no hypotheses, after CheckerPair.v's [check_pair_pointed], which reads
     a Σ head at the unifier the same way.
 
     System: CartesianUniverses. Layer: algorithms.
@@ -185,3 +189,31 @@ Proof.
     exact (TE_trans _ _ _ _ _ (TE_sym _ _ _ _ Eu) (TE_trans _ _ _ _ _ (ty_eq_subst1 _ _ _ _ _ _ (proj1 HG) EB Hf) EZ)).
   - exact (proj2 H2').
 Defined. (* computes: a decider, run by reduction *)
+
+(** * Under no hypotheses *)
+
+(** As under pointed ones: no hypotheses entail the equations of the
+    empty face, whose unifier is the identity. *)
+Definition infer_app_nil t u : infers [] t -> checks [] u -> infers [] (app t u) :=
+  infer_app_pointed [] [] dvar t u (or_introl eq_refl) eq_refl (fun e H => match H with end).
+
+Definition infer_fst_nil t : infers [] t -> infers [] (fst t) :=
+  infer_fst_pointed [] [] dvar t (or_introl eq_refl) eq_refl (fun e H => match H with end).
+
+Definition infer_snd_nil t : infers [] t -> infers [] (snd t) :=
+  infer_snd_pointed [] [] dvar t (or_introl eq_refl) eq_refl (fun e H => match H with end).
+
+(** An application inferred under no hypotheses or absurd ones. *)
+Definition infer_app phi t u : phi = [] \/ entails phi cbot -> infers phi t -> checks phi u ->
+  infers phi (app t u) :=
+  nil_or_absurd (fun phi => infers phi t -> checks phi u -> infers phi (app t u)) (infer_app_nil t u)
+    (fun phi => infer_app_absurd phi t u) phi.
+
+(** Projections inferred under no hypotheses or absurd ones. *)
+Definition infer_fst phi t : phi = [] \/ entails phi cbot -> infers phi t -> infers phi (fst t) :=
+  nil_or_absurd (fun phi => infers phi t -> infers phi (fst t)) (infer_fst_nil t)
+    (fun phi Hb it => Datatypes.fst (infer_proj_absurd phi t Hb it)) phi.
+
+Definition infer_snd phi t : phi = [] \/ entails phi cbot -> infers phi t -> infers phi (snd t) :=
+  nil_or_absurd (fun phi => infers phi t -> infers phi (snd t)) (infer_snd_nil t)
+    (fun phi Hb it => Datatypes.snd (infer_proj_absurd phi t Hb it)) phi.

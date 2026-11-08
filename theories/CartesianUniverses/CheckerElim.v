@@ -1,6 +1,8 @@
-(** The cases of applications and projections in C4's checker, under
-    no cofibration hypotheses or absurd ones. Under none, the head's
-    inferred closure is read back: when its normal type is a Π or Σ
+(** The cases of applications and projections in C4's checker under
+    absurd cofibration hypotheses, and the parts of their head's closure
+    under none, which the cases under pointed ones read at the identity
+    unifier of the empty face (CheckerElimPointed.v's [infer_app_nil]).
+    Under none, the head's inferred closure is read back: when its normal type is a Π or Σ
     type, the head's principal type is equal to one, and a search over
     fuels finds a fuel at which the closure unfolds to a Π or Σ closure
     (CheckerFormer.v's [read_pi] and [read_sigma]), the reading stated
@@ -27,7 +29,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Import GluingParts Presupposition TermInversion Injectivity CheckerCtx
-  CheckerHead CheckerParts CheckerConvFaces CheckerCases CheckerSyn CheckerBool CheckerFormer CheckerPair.
+  CheckerHead CheckerParts CheckerConvFaces CheckerCases CheckerSyn CheckerBool CheckerFormer.
 Import ListNotations.
 
 (** * The parts of an inferred closure *)
@@ -111,28 +113,6 @@ End Former.
 
 (** * Applications *)
 
-(** Under no hypotheses, by the reading of the head's closure and its Π
-    head. *)
-Definition infer_app_nil t u : infers [] t -> checks [] u -> infers [] (app t u).
-Proof.
-  intros it cu D Ex.
-  destruct (read_inferred _ app_parts read_pi _ _ it Ex) as [[[[[A' B'] rho'] delta'] [Ex1 Hq]] | N];
-    [| right; intros Gamma HG X (Y & (A0 & B0 & Ht & _) & _)%has_ty_inv; exact (N _ HG _ _ Ht)].
-  destruct (cu _ _ Ex1) as [Hu | Nu];
-    [| right; intros Gamma HG Z (Z0 & (A0 & B0 & Ht & Hu0 & _) & _)%has_ty_inv;
-       destruct (Hq _ HG) as (T & X & Y & (_ & Hp) & E & H1 & _);
-       destruct (pi_inj _ _ _ _ _ (TE_trans _ _ _ _ _ (TE_sym _ _ _ _ E) (Hp _ Ht))) as [EA _];
-       exact (Nu _ _ HG H1 (T_conv _ _ _ _ _ Hu0 (TE_sym _ _ _ _ EA)))].
-  left; exists (B', ccons (ceval u (senv D (fun k => k)) dvar) rho', delta'); intros Gamma HG.
-  destruct (Hq _ HG) as (T & X & Y & (HT & Hp) & E & H1 & H2); pose proof (Hu _ _ HG H1) as Hu'.
-  exists (ty_subst1 u Y); split; [split |].
-  - exact (T_app _ _ _ _ _ _ (T_conv _ _ _ _ _ HT E) Hu').
-  - intros Z (Z0 & (A0 & B0 & Ht & _ & ->) & EZ)%has_ty_inv.
-    destruct (pi_inj _ _ _ _ _ (TE_trans _ _ _ _ _ (TE_sym _ _ _ _ E) (Hp _ Ht))) as [_ EB].
-    exact (TE_trans _ _ _ _ _ (ty_eq_subst1 _ _ _ _ _ _ (proj1 HG) EB Hu') EZ).
-  - exact (proj2 (H2 _ Hu')).
-Defined. (* computes: a decider, run by reduction *)
-
 (** Under absurd hypotheses, at the booleans. *)
 Definition infer_app_absurd phi t u : entails phi cbot -> infers phi t -> checks phi u -> infers phi (app t u).
 Proof.
@@ -153,47 +133,7 @@ Proof.
   intros X HX; exact (TE_absurd _ _ _ _ Hb (WB _ HG) (has_ty_wf_ty _ _ _ _ HX)).
 Defined. (* computes: a decider, run by reduction *)
 
-(** An application inferred under no hypotheses or absurd ones. *)
-Definition infer_app phi t u : phi = [] \/ entails phi cbot -> infers phi t -> checks phi u ->
-  infers phi (app t u) :=
-  nil_or_absurd (fun phi => infers phi t -> checks phi u -> infers phi (app t u)) (infer_app_nil t u)
-    (fun phi => infer_app_absurd phi t u) phi.
-
 (** * Projections *)
-
-(** Under no hypotheses, by the reading of the head's closure and its Σ
-    head: the first projection infers the domain. *)
-Definition infer_fst_nil t : infers [] t -> infers [] (fst t).
-Proof.
-  intros it D Ex.
-  destruct (read_inferred _ pair_parts read_sigma _ _ it Ex) as [[[[[A' B'] rho'] delta'] [_ Hq]] | N];
-    [| right; intros Gamma HG X (Y & (B0 & Ht) & _)%has_ty_inv; exact (N _ HG _ _ Ht)].
-  left; exists (A', rho', delta'); intros Gamma HG.
-  destruct (Hq _ HG) as (T & X & Y & (HT & Hp) & E & H1 & _).
-  exists X; split; [split |].
-  - exact (T_fst _ _ _ _ _ (T_conv _ _ _ _ _ HT E)).
-  - intros Z (Z0 & (B0 & Ht) & EZ)%has_ty_inv.
-    exact (TE_trans _ _ _ _ _ (proj1 (sigma_inj _ _ _ _ _ (TE_trans _ _ _ _ _ (TE_sym _ _ _ _ E) (Hp _ Ht)))) EZ).
-  - exact (proj2 H1).
-Defined. (* computes: a decider, run by reduction *)
-
-(** The second projection infers the family at the value of the
-    first. *)
-Definition infer_snd_nil t : infers [] t -> infers [] (snd t).
-Proof.
-  intros it D Ex.
-  destruct (read_inferred _ pair_parts read_sigma _ _ it Ex) as [[[[[A' B'] rho'] delta'] [_ Hq]] | N];
-    [| right; intros Gamma HG X (Y & (A0 & B0 & Ht & _) & _)%has_ty_inv; exact (N _ HG _ _ Ht)].
-  left; exists (B', ccons (ceval (fst t) (senv D (fun k => k)) dvar) rho', delta'); intros Gamma HG.
-  destruct (Hq _ HG) as (T & X & Y & (HT & Hp) & E & _ & H2).
-  pose proof (T_conv _ _ _ _ _ HT E) as HT'; pose proof (T_fst _ _ _ _ _ HT') as Hf.
-  exists (ty_subst1 (fst t) Y); split; [split |].
-  - exact (T_snd _ _ _ _ _ HT').
-  - intros Z (Z0 & (A0 & B0 & Ht & ->) & EZ)%has_ty_inv.
-    destruct (sigma_inj _ _ _ _ _ (TE_trans _ _ _ _ _ (TE_sym _ _ _ _ E) (Hp _ Ht))) as [_ EB].
-    exact (TE_trans _ _ _ _ _ (ty_eq_subst1 _ _ _ _ _ _ (proj1 HG) EB Hf) EZ).
-  - exact (proj2 (H2 _ Hf)).
-Defined. (* computes: a decider, run by reduction *)
 
 (** Under absurd hypotheses, at the booleans. *)
 Definition infer_proj_absurd phi t : entails phi cbot -> infers phi t -> infers phi (fst t) * infers phi (snd t).
@@ -210,12 +150,3 @@ Proof.
   - exact (T_fst _ _ _ _ _ HT').
   - exact (T_snd _ _ _ _ _ HT').
 Defined. (* computes: a decider, run by reduction *)
-
-(** Projections inferred under no hypotheses or absurd ones. *)
-Definition infer_fst phi t : phi = [] \/ entails phi cbot -> infers phi t -> infers phi (fst t) :=
-  nil_or_absurd (fun phi => infers phi t -> infers phi (fst t)) (infer_fst_nil t)
-    (fun phi Hb it => Datatypes.fst (infer_proj_absurd phi t Hb it)) phi.
-
-Definition infer_snd phi t : phi = [] \/ entails phi cbot -> infers phi t -> infers phi (snd t) :=
-  nil_or_absurd (fun phi => infers phi t -> infers phi (snd t)) (infer_snd_nil t)
-    (fun phi Hb it => Datatypes.snd (infer_proj_absurd phi t Hb it)) phi.
