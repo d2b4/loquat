@@ -1,7 +1,8 @@
 (** Judgments of C4 at an instance by a unifier: under cofibrations
     that entail [x = θ(x)] for every dimension variable [x], a judgment
     made without hypotheses in the context's image under [θ] holds in
-    the context itself.
+    the context itself, and an equality made under hypotheses that
+    those cofibrations entail likewise ([ty_eq_unifier_le]).
 
     Source: Written here, following C3's CtxConv.v (CartesianCircle),
     and through it C1c's CtxConv.v (CartesianPiSigma), whose
@@ -67,3 +68,13 @@ Theorem tm_eq_unifier psi theta Gamma t u A :
   entails_unifier psi theta -> wf_ctx psi Gamma ->
   tm_eq [] (dctx theta Gamma) t u A -> tm_eq psi Gamma t u A.
 Proof. apply (gen UnifierInst.tm_eq_unifier). Qed.
+
+Theorem ty_eq_unifier_le psi chi theta Gamma A B :
+  entails_unifier psi theta -> wf_ctx psi Gamma -> cof_le psi chi ->
+  ty_eq chi (dctx theta Gamma) A B -> ty_eq psi Gamma A B.
+Proof. apply (gen UnifierInst.ty_eq_unifier_le). Qed.
+
+Theorem tm_eq_unifier_le psi chi theta Gamma t u A :
+  entails_unifier psi theta -> wf_ctx psi Gamma -> cof_le psi chi ->
+  tm_eq chi (dctx theta Gamma) t u A -> tm_eq psi Gamma t u A.
+Proof. apply (gen UnifierInst.tm_eq_unifier_le). Qed.

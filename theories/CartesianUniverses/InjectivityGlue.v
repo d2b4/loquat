@@ -12,13 +12,17 @@
     so the canonical forms agree, which makes the cofibrations
     equivalent (FacesCanon.v's [ccanon_cut]) and their faces the same,
     and parts with the same normal forms are equal (NfOfUnique.v's
-    [nf_of_unique_all]). Parts (e3d3d3b1) and (e3d3d3b2) of C4's Dec
-    (docs/plans/c4-dec.md); the parts under hypotheses are part
-    (e3d3d3b3).
+    [nf_of_unique_all]). Under hypotheses that entail the equations of
+    a unifier that makes them hold, as pointed ones do (Pointed.v), and
+    that entail neither cofibration, the parts are compared at the
+    unifier and the comparison holds under the hypotheses
+    ([glue_inj_unifier], by CtxConv.v's [ty_eq_unifier_le]). Parts
+    (e3d3d3b1) to (e3d3d3b3) of C4's Dec (docs/plans/c4-dec.md).
 
     Source: Written here, following C3's Injectivity.v
-    (CartesianCircle), its [glue_eq], proved there by inversion of type
-    equality (HypInversion.v's [glue_inv_prime]), and C4's
+    (CartesianCircle), its [glue_eq], and HypInversion.v, its
+    [glue_inv_prime], which gives [glue_eq] under prime hypotheses,
+    both proved there by inversion of type equality, and C4's
     Injectivity.v's [pi_inj].
 
     System: CartesianUniverses. Layer: algorithms.
@@ -27,7 +31,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import FacesCanon.
-From Loquat.CartesianUniverses Require Import Presupposition Soundness NfOfUnique GluingPartsGlue GluingGlueGenv GluingFundamental NbeSemComplete.
+From Loquat.CartesianUniverses Require Import CtxConv Presupposition Soundness NfOfUnique GluingPartsGlue GluingGlueGenv GluingFundamental NbeSemComplete.
 Import ListNotations.
 
 (** * Readings of Glue types *)
@@ -84,6 +88,49 @@ Proof.
   repeat split; try assumption; exact (equiv_eq _ _ _ _ _ _ HT HBc ET EBc).
 Qed.
 
+(** * Under hypotheses with a unifier *)
+
+Theorem glue_inj_unifier phi theta Gamma c T f B c' T' f' B' :
+  entails_unifier phi theta -> Instances.sat theta phi -> ~ entails phi c -> ~ entails phi c' ->
+  ty_eq phi Gamma (TGlue c T f B) (TGlue c' T' f' B') ->
+  entails (c :: phi) c' /\ entails (c' :: phi) c /\ ty_eq phi Gamma B B' /\ ty_eq (c :: phi) Gamma T T' /\
+  ty_eq (c :: phi) Gamma (equiv T B) (equiv T' B') /\ tm_eq (c :: phi) Gamma f f' (equiv T B).
+Proof.
+  intros Hth Hs Nc Nc' E; destruct (ty_eq_wf_ty _ _ _ _ E) as [HP HP'].
+  assert (Off : forall a, ~ entails phi a -> ~ entails [] (csubst theta a)).
+  { intros a Na H; apply Na, (entails_csubst_back _ theta _ Hth), (entails_weaken _ _ H); intros x []. }
+  pose proof (ty_eq_inst _ _ _ _ _ E Hs) as Ei; cbn [ty_dsubst] in Ei.
+  destruct (glue_inj _ _ _ _ _ _ _ _ _ (Off _ Nc) (Off _ Nc') Ei) as (H1 & H2 & EB & ET & _ & Ef).
+  apply (entails_csubst_hyp _ _ _ _ Hth) in H1; apply (entails_csubst_hyp _ _ _ _ Hth) in H2.
+  destruct (wf_glue_inv _ _ _ _ _ _ HP) as (HB & HT & Hf), (wf_glue_inv _ _ _ _ _ _ HP') as (HB' & HT' & Hf').
+  assert (Hle : cof_le (c :: phi) (c' :: phi))
+    by (intros x [<- | Hx]; [exact H1 | exact (Entailment.E_hyp _ _ (in_cons _ _ _ Hx))]).
+  assert (Hc : cof_le (c :: phi) [csubst theta c])
+    by (intros x [<- | []]; exact (proj1 (entails_csubst_conv _ _ c Hth))).
+  pose proof (unifier_cons _ _ c Hth) as Hth'.
+  pose proof (wf_ty_wf_ctx _ _ _ HT) as HGc.
+  pose proof (proj1 (proj2 judg_cof_le) _ _ _ HT' _ Hle) as HTc'.
+  pose proof (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Hf' _ Hle) as Hfc'.
+  pose proof (proj1 (proj2 judg_cof_le) _ _ _ HB _ (cof_le_tl phi c)) as HBc.
+  assert (EB' : ty_eq phi Gamma B B').
+  { refine (TE_trans _ _ _ _ _ (ty_eq_dsubst_conv _ _ _ _ HB Hth) (TE_trans _ _ _ _ _ _ _)).
+    - exact (ty_eq_unifier _ _ _ _ _ Hth (wf_ty_wf_ctx _ _ _ HB) EB).
+    - exact (TE_sym _ _ _ _ (ty_eq_dsubst_conv _ _ _ _ HB' Hth)). }
+  assert (ET' : ty_eq (c :: phi) Gamma T T').
+  { refine (TE_trans _ _ _ _ _ (ty_eq_dsubst_conv _ _ _ _ HT Hth') (TE_trans _ _ _ _ _ _ _)).
+    - exact (ty_eq_unifier_le _ _ _ _ _ _ Hth' HGc Hc ET).
+    - exact (TE_sym _ _ _ _ (ty_eq_dsubst_conv _ _ _ _ HTc' Hth')). }
+  pose proof (proj1 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ EB' _ (cof_le_tl phi c)) as EBc.
+  pose proof (equiv_eq _ _ _ _ _ _ HT HBc ET' EBc) as EE.
+  repeat split; try assumption.
+  rewrite <- ty_dsubst_equiv in Ef.
+  pose proof (tm_eq_unifier_le _ _ _ _ _ _ _ Hth' HGc Hc Ef) as Efc.
+  apply (E_trans _ _ _ (tm_dsubst theta f)); [exact (tm_eq_dsubst_conv _ _ _ _ _ Hf Hth') |].
+  apply (E_trans _ _ _ (tm_dsubst theta f')).
+  - exact (E_conv _ _ _ _ _ _ Efc (TE_sym _ _ _ _ (ty_eq_dsubst_conv _ _ _ _ (has_ty_wf_ty _ _ _ _ Hf) Hth'))).
+  - exact (E_sym _ _ _ _ _ (E_conv _ _ _ _ _ _ (tm_eq_dsubst_conv _ _ _ _ _ Hfc' Hth') (TE_sym _ _ _ _ EE))).
+Qed.
+
 (** * Examples *)
 
 (** Glue types of the booleans at [i = 0] are equal only at equal
@@ -102,4 +149,18 @@ Example glue_equiv_inj f f' B B' :
 Proof.
   assert (N : ~ entails [] (ceq (dvar 0) d0)) by (intros H; discriminate (decide_complete _ _ H)).
   intros E; exact (proj2 (proj2 (proj2 (proj2 (proj2 (glue_inj _ _ _ _ _ _ _ _ _ N N E)))))).
+Qed.
+
+(** Under the hypothesis [j = 1], whose unifier sends [j] to [1], they
+    are equal only at bases equal under it. *)
+Example glue_base_inj_cof f f' B B' :
+  ty_eq [ceq (dvar 1) d1] [] (TGlue (ceq (dvar 0) d0) TBool f B) (TGlue (ceq (dvar 0) d0) TBool f' B') ->
+  ty_eq [ceq (dvar 1) d1] [] B B'.
+Proof.
+  set (theta := fun k => match k with 1 => d1 | _ => dvar k end).
+  assert (Hth : entails_unifier [ceq (dvar 1) d1] theta)
+    by (intros [| [| k]]; [apply Entailment.E_refl | apply Entailment.E_hyp; now left | apply Entailment.E_refl]).
+  assert (Hs : Instances.sat theta [ceq (dvar 1) d1]) by (intros c [<- | []]; apply decide_sound; reflexivity).
+  assert (N : ~ entails [ceq (dvar 1) d1] (ceq (dvar 0) d0)) by (intros H; discriminate (decide_complete _ _ H)).
+  intros E; exact (proj1 (proj2 (proj2 (glue_inj_unifier _ _ _ _ _ _ _ _ _ _ _ Hth Hs N N E)))).
 Qed.

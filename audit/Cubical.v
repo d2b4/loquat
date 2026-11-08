@@ -1381,6 +1381,7 @@ Print Assumptions Loquat.CartesianUniverses.InjectivityFaces.path_inj_cof.
 From Loquat.CartesianUniverses Require InjectivityGlue.
 
 Print Assumptions Loquat.CartesianUniverses.InjectivityGlue.glue_inj.
+Print Assumptions Loquat.CartesianUniverses.InjectivityGlue.glue_inj_unifier.
 
 From Loquat.CartesianUniverses Require HeadInversion.
 

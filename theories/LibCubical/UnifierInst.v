@@ -2,10 +2,12 @@
     over the terms and the judgments: under cofibrations that entail
     [x = θ(x)] for every dimension variable [x], a judgment made without
     hypotheses in the context's image under [θ] holds in the context
-    itself. As in [TermSubst.v], each lemma takes the row's operations,
-    judgments and the rules and laws its proof uses as arguments, every
-    one of them in the order of the section below, so that a row takes
-    a lemma as [gen x] with a notation [gen] that supplies them.
+    itself, and an equality made under hypotheses that those
+    cofibrations entail likewise. As in [TermSubst.v], each lemma takes
+    the row's operations, judgments and the rules and laws its proof
+    uses as arguments, every one of them in the order of the section
+    below, so that a row takes a lemma as [gen x] with a notation [gen]
+    that supplies them.
 
     Source: Written here, for the shared cubical library; the statements
     and proofs are those of C1c's to C4's [CtxConv.v] (CartesianPiSigma,
@@ -100,24 +102,36 @@ Section UnifierInst.
     now rewrite tm_subst_id, ty_subst_id in H'.
   Qed.
 
-  Lemma ty_eq_unifier psi theta Gamma A B :
-    entails_unifier psi theta -> wf_ctx psi Gamma ->
-    ty_eq [] (map (ty_dsubst theta) Gamma) A B -> ty_eq psi Gamma A B.
+  (** Likewise for equalities made under hypotheses that those of the
+      context entail. *)
+  Lemma ty_eq_unifier_le psi chi theta Gamma A B :
+    entails_unifier psi theta -> wf_ctx psi Gamma -> cof_le psi chi ->
+    ty_eq chi (map (ty_dsubst theta) Gamma) A B -> ty_eq psi Gamma A B.
   Proof.
-    intros Hth HG H.
-    pose proof (ty_eq_subst _ _ _ _ (ty_eq_cof_le _ _ _ _ H psi (cof_le_nil psi))
+    intros Hth HG Hle H.
+    pose proof (ty_eq_subst _ _ _ _ (ty_eq_cof_le _ _ _ _ H psi Hle)
                   _ _ (subst_ok_unifier _ _ _ Hth HG) HG) as H'.
     now rewrite !ty_subst_id in H'.
   Qed.
 
-  Lemma tm_eq_unifier psi theta Gamma t u A :
-    entails_unifier psi theta -> wf_ctx psi Gamma ->
-    tm_eq [] (map (ty_dsubst theta) Gamma) t u A -> tm_eq psi Gamma t u A.
+  Lemma tm_eq_unifier_le psi chi theta Gamma t u A :
+    entails_unifier psi theta -> wf_ctx psi Gamma -> cof_le psi chi ->
+    tm_eq chi (map (ty_dsubst theta) Gamma) t u A -> tm_eq psi Gamma t u A.
   Proof.
-    intros Hth HG H.
-    pose proof (tm_eq_subst _ _ _ _ _ (tm_eq_cof_le _ _ _ _ _ H psi (cof_le_nil psi))
+    intros Hth HG Hle H.
+    pose proof (tm_eq_subst _ _ _ _ _ (tm_eq_cof_le _ _ _ _ _ H psi Hle)
                   _ _ (subst_ok_unifier _ _ _ Hth HG) HG) as H'.
     now rewrite !tm_subst_id, ty_subst_id in H'.
   Qed.
+
+  Lemma ty_eq_unifier psi theta Gamma A B :
+    entails_unifier psi theta -> wf_ctx psi Gamma ->
+    ty_eq [] (map (ty_dsubst theta) Gamma) A B -> ty_eq psi Gamma A B.
+  Proof. intros Hth HG; exact (ty_eq_unifier_le _ _ _ _ _ _ Hth HG (cof_le_nil psi)). Qed.
+
+  Lemma tm_eq_unifier psi theta Gamma t u A :
+    entails_unifier psi theta -> wf_ctx psi Gamma ->
+    tm_eq [] (map (ty_dsubst theta) Gamma) t u A -> tm_eq psi Gamma t u A.
+  Proof. intros Hth HG; exact (tm_eq_unifier_le _ _ _ _ _ _ _ Hth HG (cof_le_nil psi)). Qed.
 
 End UnifierInst.

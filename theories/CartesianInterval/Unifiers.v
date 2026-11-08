@@ -1,7 +1,9 @@
 (** Laws of entailed unifiers: a substitution of dimensions each of
     whose variables a list of cofibrations entails equal to its image
     (Unify.v's [entails_unifier]) fixes every valuation that satisfies
-    the list, makes each cofibration equivalent to its image, survives
+    the list, makes each cofibration equivalent to its image, so that
+    the list entails a cofibration when it entails its image and the
+    image of an entailment lifts to one under the list, survives
     extension and a binder of a dimension; one that sends a variable to
     a term the list entails equal to it, and fixes the others, is one;
     a consistent equation has one that makes it hold, and so does a
@@ -68,6 +70,20 @@ Lemma unifier_cons phi sigma a :
   entails_unifier phi sigma -> entails_unifier (a :: phi) sigma.
 Proof.
   intros H n; apply (entails_weaken _ _ (H n)); auto using incl_tl, incl_refl.
+Qed.
+
+(** Hypotheses that entail a unifier's equations entail a cofibration
+    when they entail its image, and the image of an entailment. *)
+Lemma entails_csubst_back phi sigma a :
+  entails_unifier phi sigma -> entails phi (csubst sigma a) -> entails phi a.
+Proof. intros H Ha; exact (entails_cut _ _ _ Ha (proj2 (entails_csubst_conv _ _ a H))). Qed.
+
+Lemma entails_csubst_hyp phi sigma a b :
+  entails_unifier phi sigma -> entails [csubst sigma a] (csubst sigma b) -> entails (a :: phi) b.
+Proof.
+  intros H Hab; apply (entails_csubst_back _ sigma); [exact (unifier_cons _ _ a H) |].
+  apply (entails_cut _ _ _ (proj1 (entails_csubst_conv _ _ a H))).
+  apply (entails_weaken _ _ Hab); intros x [<- | []]; now left.
 Qed.
 
 Lemma unifier_shift phi sigma :
