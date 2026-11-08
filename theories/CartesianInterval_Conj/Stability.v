@@ -158,6 +158,14 @@ Proof.
   exact (E_all_elim _ _ (dvar 0) (entails_shift _ _ Ha)).
 Qed.
 
+(** Where [∀z.α] holds, [α] holds at the fresh dimension. *)
+Lemma entails_all_shift a psi : entails (cshift (call a) :: psi) a.
+Proof.
+  pose proof (E_all_elim (cshift (call a) :: psi) (csubst (dup dshift) a) (dvar 0)
+    (E_hyp _ _ (in_eq _ _))) as H.
+  now rewrite csubst1_var0_up_shift in H.
+Qed.
+
 (** * Entailment between formula contexts *)
 
 (** [cof_le ψ φ]: [ψ] entails every cofibration of [φ]. *)
@@ -189,3 +197,12 @@ Qed.
 Lemma cof_le_shift phi psi :
   cof_le psi phi -> cof_le (cshift_ctx psi) (cshift_ctx phi).
 Proof. exact (cof_le_csubst psi phi dshift). Qed.
+
+Lemma cof_le_cons_r psi phi a : cof_le psi phi -> entails psi a -> cof_le psi (a :: phi).
+Proof. intros H Ha c [<- | Hc]; [exact Ha | exact (H c Hc)]. Qed.
+
+Lemma cof_le_cut phi a : entails phi a -> cof_le phi (a :: phi).
+Proof. exact (cof_le_cons_r phi phi a (cof_le_incl _ _ (incl_refl _))). Qed.
+
+Lemma cof_le_swap phi a a' : entails (a' :: phi) a -> cof_le (a' :: phi) (a :: phi).
+Proof. intros H c [<- | Hc]; [exact H | apply E_hyp; now right]. Qed.

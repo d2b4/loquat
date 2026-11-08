@@ -44,3 +44,11 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/CtxConv.v` | written | C4's `CtxConv.v` |
 | `CartesianTarget/TypingInversion.v` | written | C4's `TypingInversion.v` |
 | `CartesianTarget/FillTyping.v` | written | C4's `FillTyping.v` |
+| `CartesianTarget/Functionality.v` | written | C4's `Functionality.v`, with the cases of C5's new rules; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
+| `CartesianTarget/ComPathTyping.v` | written | C4's `ComPathTyping.v`; its proofs are `LibCubical/ComPathTyping.v`'s |
+| `CartesianTarget/ComPiSigmaTyping.v` | written | C4's `ComPiSigmaTyping.v`; its proofs are `LibCubical/ComPiSigmaTyping.v`'s |
+| `CartesianTarget/FiberTyping.v` | written | C4's `FiberTyping.v`; its proofs are `LibCubical/FiberTyping.v`'s |
+| `CartesianTarget/WeakGlueTyping.v` | written | C4's `WeakGlueTyping.v`; the proofs of its lemmas on `wglue` are `LibCubical/WeakGlueTyping.v`'s |
+| `CartesianTarget/IdentitySquare.v` | written | C4's `IdentitySquare.v` |
+| `CartesianTarget/GlueTyping.v` | written | C4's `GlueTyping.v`; its proofs but `glue_inv`'s are `LibCubical/GlueTyping.v`'s |
+| `CartesianTarget/ComGlueTyping.v` | written | C4's `ComGlueTyping.v`; its proofs are `LibCubical/ComGlueTyping.v`'s |

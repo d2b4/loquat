@@ -7,15 +7,11 @@ Delete this file in the batch that lands its last part. Each part
 leaves `make verify` green and may split further.
 Landed parts are in `git log -- theories/CartesianTarget`.
 
-- (s3) The typing of the Kan equations' right sides for paths, Π and Σ,
-  Glue types, the circle and universes (`ComPathTyping.v`,
-  `ComPiSigmaTyping.v`, `Functionality.v`, `WeakGlueTyping.v`,
-  `FiberTyping.v`, `GlueTyping.v`, `ComGlueTyping.v`,
-  `IdentitySquare.v`, `IdentityTyping.v`, `IdentityEquivTyping.v`,
-  `IsEquivTyping.v`, `CircleTyping.v`, `ComUTyping.v`,
-  `CodeInversion.v`), and of the new right sides: `natrec` at a
-  successor, `sumrec` on an injection, J on a pair and the composition
-  in an identity type.
+- (s3b) The typing of the right sides for the circle and universes
+  (`IdentityTyping.v`, `IdentityEquivTyping.v`, `IsEquivTyping.v`,
+  `CircleTyping.v`, `ComUTyping.v`, `CodeInversion.v`) and of the new
+  right sides: `natrec` at a successor, `sumrec` on an injection, J on a
+  pair and the composition in an identity type.
 - (s4) `Presupposition.v`: every judgment presupposes its context and
   types, with the rules of C5.
 - (s5) `Reduction.v` and `SubjectReduction.v`, with `audit/cells.txt`'s
