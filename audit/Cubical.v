@@ -36,6 +36,19 @@ Print Assumptions Loquat.CartesianInterval.FacesCanon.faces_equiv.
 Print Assumptions Loquat.CartesianInterval.Unifiers.face_unifier.
 Print Assumptions Loquat.CartesianInterval.Unifiers.sat_face.
 
+(** * CartesianInterval_Conj (C1a-Conj) *)
+
+From Loquat.CartesianInterval_Conj Require Stability Semantics.
+
+Print Assumptions Loquat.CartesianInterval_Conj.Stability.entails_weaken.
+Print Assumptions Loquat.CartesianInterval_Conj.Stability.entails_subst.
+Print Assumptions Loquat.CartesianInterval_Conj.Stability.entails_cut.
+Print Assumptions Loquat.CartesianInterval_Conj.Stability.cof_eq_entails.
+Print Assumptions Loquat.CartesianInterval_Conj.Stability.cof_eq_hyp.
+Print Assumptions Loquat.CartesianInterval_Conj.Stability.cof_eq_subst.
+Print Assumptions Loquat.CartesianInterval_Conj.Semantics.entails_sound.
+Print Assumptions Loquat.CartesianInterval_Conj.Semantics.consistent.
+
 (** * CartesianPaths (C1b) *)
 
 From Loquat.CartesianPaths Require CofStability DimStability Renaming

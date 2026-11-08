@@ -375,6 +375,7 @@ batch adapts code.
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1a. The Cartesian interval and its cofibrations: dimension terms, cofibrations closed under equality, disjunction and ∀, and entailment (`CartesianInterval/`) | present | present (weakening, dimension substitution, cut) | n/a | n/a | n/a | n/a | present (decision of entailment) |
+| C1a-Conj. Variant of C1a with conjunction of cofibrations and an equality of interprovable ones, the rules Angiuli et al. add for identity types (`CartesianInterval_Conj/`) | present | present (weakening, dimension substitution, cut; equality of cofibrations an equivalence and a congruence, respected by entailment, stable under substitution) | n/a | n/a | n/a | n/a | absent |
 | C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, by a model over two points; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker) |
 | C1b-SNe. Variant of C1b's fragment without Kan composition or cofibrations, normalized with stabilized neutrals (`CartesianPaths_SNe/`) | present | present (dimension substitution, renaming) | present (subject reduction, determinism) | present (every term and type equal to a normal form; stabilized neutrals, pointwise) | present (consistency, from completeness of evaluation; canonicity, from normalization) | n/a | present (decision of equality of terms and of types, by evaluation; of typing, by a bidirectional checker) |
 | C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes (`CartesianPiSigma/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, in a model of closed terms and from Dec's completeness; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose λ, pairs, `abort` and systems stand in checking positions) |
@@ -407,6 +408,13 @@ batch adapts code.
   Dec; the reason is in `Entailment.v`'s header). With it, entailment
   is decidable and complete for the cube model. It has no reduction,
   so Safe, Norm and Cons do not apply.
+- C1a-Conj is the variant of the experiment "Swan's identity type in
+  Cartesian cubical type theory" (ledger file
+  `CartesianInterval_Conj.md`): C1a's dimension terms, with
+  cofibrations of its own closed under conjunction, C1a's rules, and
+  the three rules of the paper's §2.16 (p. 454). Equality of
+  cofibrations is interprovability, its one rule. Its Dec waits on the
+  experiment's part (s2) (`docs/experiments/swan-identity.md`).
 - C1b follows the same paper (§§2.4–2.7, 2.10, 2.13), ledger file
   `CartesianPaths.md`, with a primitive heterogeneous composition `com`.
   Its booleans take the paper's second option, after Cohen et al., so
@@ -703,7 +711,8 @@ runs before the work that depends on it
   cofibrations are equal, and two that close cofibrations under
   conjunction, which C1a's cofibrations lack. So the experiment starts
   from §2.16 and asks whether C1a's cofibrations can take those rules
-  (decided 2026-10-23, decisions.md).
+  (decided 2026-10-23, decisions.md). Running on C1a-Conj
+  (`CartesianInterval_Conj/`), plan in `docs/experiments/swan-identity.md`.
 - **Lifting plainness from C2's Dec.** C2 decides equality only for
   plain terms, whose `if` motives have no Glue type (decisions.md,
   2026-10-23, option (c)); Sterling and Angiuli decide full judgmental

@@ -19,6 +19,26 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-07: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"; the owner may overturn it), on how the experiment "Swan's
+  identity type in Cartesian cubical type theory" starts
+  (`docs/experiments/swan-identity.md`). Options: (a) add conjunction
+  to C1a itself, which every cubical row builds on, so that each
+  rebuilds and its proofs by induction on cofibrations gain a case;
+  (b) a variant, C1a-Conj, over C1a's dimension terms, with
+  cofibrations of its own and C1a's entailment restated with the
+  paper's rules for conjunction (MSCS 2021, §2.16, p. 454), and
+  equality of cofibrations defined as interprovability, its one rule;
+  (c) conjunction only as the comma of hypotheses, as C1a has it,
+  which cannot state the cofibration `(α ∧ αt⟨r'/z⟩) ∨ (r = r' ∧ αb)`
+  of the identity type's Kan operation (p. 455). Chosen: (b), since it
+  answers the question without reopening present cells, and C1a's
+  names for cofibrations are shadowed rather than renamed, so the
+  restated files read as C1a's. Normal forms in (s2) are disjunctions
+  of conjunctions of equations, decided by C1a's unifier on each
+  choice of conjuncts. Cost of reversing: the variant's files; it
+  stops being cheap once C5's Spec builds on the outcome.
+- 2026-11-07: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"; the owner may overturn it), on part (e3d3c3) of
   [c4-dec.md](../plans/c4-dec.md): where C4's checker gets the
   regularity of a closure related to a type, which moving the relation

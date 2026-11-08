@@ -121,6 +121,7 @@ two together.
 | `MLTTSigmaId_WeakJ` | `LibLogRel` |
 | `MLTTSigmaId_WeakJ_to_MLTTSigmaId` | `MLTTSigmaId_WeakJ`, `MLTTSigmaId` and `LibLogRel`, as a translation |
 | `CartesianInterval` | nothing |
+| `CartesianInterval_Conj` | `CartesianInterval` (its dimension terms and their laws) |
 | `LibCubical` | `LibRen` |
 | `CartesianPaths` | `CartesianInterval`, as an extension, `LibCubical` and `LibRen` |
 | `CartesianPaths_SNe` | `CartesianPaths` (its syntax and syntax laws) and `CartesianInterval` |
@@ -187,6 +188,11 @@ translates D2-W into D2, to prove D2-W's consistency from D2's.
 `CartesianInterval` is C1a, the Cartesian interval and its
 cofibrations, the first sub-row of the cubical branch; the later rows
 state their rules over its entailment.
+`CartesianInterval_Conj` is C1a-Conj, the variant that runs the
+experiment "Swan's identity type in Cartesian cubical type theory":
+C1a's cofibrations with conjunction and the equality of interprovable
+cofibrations, over C1a's dimension terms, whose names for cofibrations
+it shadows.
 `LibCubical` holds what the cubical rows restate from each other, made
 generic over the terms and the judgments, which each row takes at its
 own operations, judgments and rules (owner request of 2026-10-22): the
