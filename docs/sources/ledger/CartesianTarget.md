@@ -114,6 +114,12 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSumIdLaws.v` | written | no source for the clauses at sums and identity types; `per`, `per_releq` from C4's `NbePerSym.v` |
 | `CartesianTarget/NbePerExt.v` | written | C4's `NbePerExt.v`; the new types' cases |
 | `CartesianTarget/NbePerSym.v` | written | C4's `NbePerSym.v`, and through it McTT `per_univ_elem_sym` at `2643df3` (MIT); the new types' cases |
+| `CartesianTarget/NbePerTrans.v` | written | C4's `NbePerTrans.v` |
+| `CartesianTarget/NbePerTransitivity.v` | written | C4's `NbePerTransitivity.v`, and through it McTT `per_univ_elem_trans` at `2643df3` (MIT); the new types' cases |
+| `CartesianTarget/NbePerLaws.v` | written | C4's `NbePerLaws.v` |
+| `CartesianTarget/NbeCofReadings.v` | written | C4's `NbeCofReadings.v` |
+| `CartesianTarget/NbeCofS1.v` | written | C4's `NbeCofS1.v` |
+| `CartesianTarget/NbeSimNe.v` | written | C4's `NbeSimNe.v` |
 | `CartesianTarget/DomainCom.v` | written | C4's `Domain.v`; compositions read as normal forms, with systems over the clauses of C5's `NormalForms.v` |
 | `CartesianTarget/Abstraction.v` | written | C4's `Abstraction.v`, with the parts of sums and identity types |
 | `CartesianTarget/Evaluation.v` | written | C4's `Evaluation.v`; the equations of C5's `Typing.v` for the new types; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455) |

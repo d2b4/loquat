@@ -1,0 +1,160 @@
+(** The laws of C5's relation at the circle under the cofinal order
+    of computations (NbeCofReadings.v). A part of C5's Norm
+    (docs/plans/c5-norm.md).
+
+    Source: Written here, following C4's NbeCofS1.v
+    (CartesianUniverses), whose header gives the source and departures.
+
+    System: CartesianTarget. Layer: algorithms.
+
+    License: MIT. *)
+
+From Loquat.CartesianTarget Require Export NbeCofReadings.
+
+(** * The circle *)
+
+Lemma rle_hcom_inv r r' a t u b : rle (RHcom r r' a t u) b ->
+  exists t' u', b = RHcom r r' a t' u' /\ vle t t' /\ vle u u'.
+Proof.
+  destruct b; simpl; try contradiction.
+  intros (<- & <- & <- & Ht & Hu); eexists _, _; repeat split; eassumption.
+Qed.
+
+(** [s1per] reads its computations only at the stage [dvar], and their
+    tubes and bases through those readings, so the order is asked only
+    there: [c0le c d], each reading of [c] at [dvar] is below some
+    reading of [d], and [c0mono d], [d] is monotone at [dvar]. *)
+Definition c0le (c d : comp) : Prop := forall m, exists m', rle (c m dvar) (d m' dvar).
+Definition c0mono (d : comp) : Prop := forall m m', m <= m' -> rle (d m dvar) (d m' dvar).
+
+Lemma crnf_cle c d t : c0mono d -> c0le c d -> crnf c t -> crnf d t.
+Proof.
+  intros Md L (m0 & E); destruct (L m0) as (m1 & V0); exists m1; intros m Hm.
+  rewrite (E m0 (le_n m0)) in V0; simpl in V0.
+  pose proof (Md _ _ Hm) as M; rewrite V0 in M; exact M.
+Qed.
+
+Lemma chcom_cle c d r r' a : c0mono d -> c0le c d -> chcom c r r' a -> chcom d r r' a.
+Proof.
+  intros Md L (m0 & E); destruct (L m0) as (m1 & V0); exists m1; intros m Hm.
+  destruct (E m0 (le_n m0)) as (t & u & E0); rewrite E0 in V0.
+  destruct (rle_hcom_inv _ _ _ _ _ _ V0) as (t1 & u1 & E1 & _).
+  pose proof (Md _ _ Hm) as M; rewrite E1 in M.
+  destruct (rle_hcom_inv _ _ _ _ _ _ M) as (t2 & u2 & E2 & _); eauto.
+Qed.
+
+(** The tubes and the bases of computations in the order are in the
+    order, at every stage, and monotone when the computations are. *)
+Lemma vle_tube_base a b : rle a b ->
+  (forall s, rle (match a with RHcom _ _ _ t _ => t s | _ => RBot end)
+                 (match b with RHcom _ _ _ t _ => t s | _ => RBot end)) /\
+  (forall s, rle (match a with RHcom _ _ _ _ u => u s | _ => RBot end)
+                 (match b with RHcom _ _ _ _ u => u s | _ => RBot end)).
+Proof.
+  intros H; destruct a; simpl; try (split; intros; exact I).
+  destruct (rle_hcom_inv _ _ _ _ _ _ H) as (t' & u' & -> & Ht & Hu); split; assumption.
+Qed.
+
+Lemma cmono_tube_base c : cmono c -> cmono (chtube c) /\ cmono (chbase c).
+Proof. intros M; split; intros m m' Hm s; apply (vle_tube_base _ _ (M _ _ Hm dvar)). Qed.
+
+(** [s1per] asks coherence at the later stages too, so moving it along
+    the order asks the order at every stage: [cle1 c d], each reading
+    of [c] at a stage is below some reading of [d] there. *)
+Definition cle1 (c d : comp) : Prop := forall m sigma, exists m', rle (c m sigma) (d m' sigma).
+
+Lemma cle1_c0le c d : cle1 c d -> c0le c d.
+Proof. intros L m; exact (L m dvar). Qed.
+
+Lemma cmono_c0mono d : cmono d -> c0mono d.
+Proof. intros M m m' Hm; exact (M m m' Hm dvar). Qed.
+
+Lemma cle1_shift s c d : cle1 c d -> cle1 (comp_shift s c) (comp_shift s d).
+Proof. intros L m sigma; exact (L m (dcomp sigma s)). Qed.
+
+Lemma cle1_tube_base c d : cle1 c d -> cle1 (chtube c) (chtube d) /\ cle1 (chbase c) (chbase d).
+Proof.
+  intros L; split; intros m sigma; destruct (L m dvar) as (m' & V); exists m';
+    apply (vle_tube_base _ _ V).
+Qed.
+
+Lemma cs1stab_cle c d t : cmono d -> cle1 c d -> cs1stab c t -> cs1stab d t.
+Proof.
+  intros M L S Ht s; apply (crnf_cle (comp_shift s c));
+    [apply cmono_c0mono, cmono_shift, M | apply cle1_c0le, cle1_shift, L | exact (S Ht s)].
+Qed.
+
+Lemma s1stuck_cle c d r r' a : cmono d -> cle1 c d -> s1stuck c r r' a -> s1stuck d r r' a.
+Proof.
+  intros M L U s E N; destruct (U s E N) as (a1 & C & Ha); exists a1; split; [| exact Ha].
+  apply (chcom_cle (comp_shift s c)); [apply cmono_c0mono, cmono_shift, M | apply cle1_c0le, cle1_shift, L
+    | exact C].
+Qed.
+
+(** The pairs that the coherence of a computation above [c] relates are
+    above those of [c]'s. *)
+Lemma s1coh_cle c d r r' a : cmono d -> cle1 c d ->
+  forall e e', s1coh d r r' a e e' ->
+  exists f f', s1coh c r r' a f f' /\ cle1 f e /\ cle1 f' e' /\ cmono e /\ cmono e'.
+Proof.
+  intros M L e e' K; pose proof (fun s => cle1_shift s _ _ L) as Ls;
+    pose proof (fun s => cmono_shift s _ M) as Ms;
+    pose proof (cmono_tube_base _ M) as (MT & MB); pose proof (cle1_tube_base _ _ L) as (LT & LB).
+  destruct K as [s E | s E Ha | s s' x E Ha Ha' | s s' E Ha].
+  - eexists _, _; split; [apply (s1coh_diag _ _ _ _ s E) |].
+    repeat split; [apply Ls | apply cle1_shift, LB | apply Ms | apply cmono_shift, MB].
+  - eexists _, _; split; [apply (s1coh_tube _ _ _ _ s E Ha) |].
+    repeat split; [apply Ls | apply cle1_shift, LT | apply Ms | apply cmono_shift, MT].
+  - eexists _, _; split; [apply (s1coh_htube _ _ _ _ s s' x E Ha Ha') |].
+    repeat split; [apply cle1_shift, (cle1_tube_base _ _ (Ls s)) | apply cle1_shift, LT
+      | apply cmono_shift, (cmono_tube_base _ (Ms s)) | apply cmono_shift, MT].
+  - eexists _, _; split; [apply (s1coh_hbase _ _ _ _ s s' E Ha) |].
+    repeat split; [apply cle1_shift, (cle1_tube_base _ _ (Ls s)) | apply cle1_shift, LB
+      | apply cmono_shift, (cmono_tube_base _ (Ms s)) | apply cmono_shift, MB].
+Qed.
+
+Lemma s1per_cle0 c c' : s1per c c' ->
+  forall d d', cmono d -> cmono d' -> cle1 c d -> cle1 c' d' -> s1per d d'.
+Proof.
+  induction 1 as [c c' t Hc Hc' S S' | c c' r r' a a' Hc Hc' Ha _ IHt _ IHb _ IHl _ IHr
+    _ IHk Uc _ IHk' Uc']; intros d d' Md Md' L L'.
+  - apply (s1per_nf _ _ t); [apply (crnf_cle c) | apply (crnf_cle c') | apply (cs1stab_cle c)
+      | apply (cs1stab_cle c')]; try apply cmono_c0mono; try apply cle1_c0le; assumption.
+  - pose proof (cle1_tube_base _ _ L) as (LT & LB); pose proof (cle1_tube_base _ _ L') as (LT' & LB').
+    pose proof (cmono_tube_base _ Md) as (MT & MB); pose proof (cmono_tube_base _ Md') as (MT' & MB').
+    apply (s1per_hcom _ _ r r' a a');
+      [apply (chcom_cle c); [apply cmono_c0mono | apply cle1_c0le | ]; assumption
+      | apply (chcom_cle c'); [apply cmono_c0mono | apply cle1_c0le | ]; assumption | exact Ha
+      | intros sigma x H; apply (IHt sigma x H) | intros sigma; apply (IHb sigma)
+      | intros sigma H; apply (IHl sigma H) | intros sigma H; apply (IHr sigma H)
+      | intros e e' K; destruct (s1coh_cle _ _ _ _ _ Md L _ _ K) as (f & f' & K1 & F & F' & Me & Me');
+        exact (IHk _ _ K1 _ _ Me Me' F F')
+      | exact (s1stuck_cle _ _ _ _ _ Md L Uc)
+      | intros e e' K; destruct (s1coh_cle _ _ _ _ _ Md' L' _ _ K) as (f & f' & K1 & F & F' & Me & Me');
+        exact (IHk' _ _ K1 _ _ Me Me' F F')
+      | exact (s1stuck_cle _ _ _ _ _ Md' L' Uc')];
+      first [apply cle1_shift; assumption | apply cmono_shift; assumption].
+Qed.
+
+(** [s1per] moves up the cofinal order. *)
+Lemma s1per_cle c c' : s1per c c' ->
+  forall d d', cmono d -> cmono d' -> cle c d -> cle c' d' -> s1per d d'.
+Proof.
+  intros S d d' Md Md' L L'; apply (s1per_cle0 _ _ S); [exact Md | exact Md'
+    | intros m sigma; destruct (L m) as (m' & V); exists m'; apply V
+    | intros m sigma; destruct (L' m) as (m' & V); exists m'; apply V].
+Qed.
+
+Lemma s1_rel_cof c c' d d' : s1_rel c c' -> ccof c d -> ccof c' d' ->
+  creg d -> creg d' -> s1_rel d d'.
+Proof.
+  intros (_ & _ & H) [L _] [L' _] Rd Rd'; split; [exact Rd | split; [exact Rd' |]].
+  intros sigma; apply (s1per_cle _ _ (H sigma)); [apply cmono_shift, Rd | apply cmono_shift, Rd'
+    | apply cle_shift, L | apply cle_shift, L'].
+Qed.
+
+(** * Examples *)
+
+(** [s1per] moves up the order along a computation and itself. *)
+Example s1per_cle_refl c d : s1per c c -> cmono c -> cmono d -> cle c d -> s1per c d.
+Proof. intros S Mc Md L; exact (s1per_cle _ _ S _ _ Mc Md (cle_refl c) L). Qed.

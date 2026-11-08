@@ -568,3 +568,5 @@ identical theories/CartesianTarget/Computations.v theories/CartesianUniverses/Co
 identical theories/CartesianTarget/NbePerLevels.v theories/CartesianUniverses/NbePerLevels.v  imports C5's NbePer
 identical theories/CartesianTarget/NbeS1Laws.v theories/CartesianUniverses/NbeS1Laws.v  imports C5's NbePerS1
 identical theories/CartesianTarget/NbePerUnfold.v theories/CartesianUniverses/NbePerUnfold.v  imports C5's NbePerIrrel
+identical theories/CartesianTarget/NbeCofS1.v theories/CartesianUniverses/NbeCofS1.v  imports C5's NbeCofReadings
+identical theories/CartesianTarget/NbePerTrans.v theories/CartesianUniverses/NbePerTrans.v  imports C5's NbePerSym
