@@ -10,10 +10,14 @@
     solves, the closure's instance at the face's unifier is read so,
     and when it is not the former, no type related to the closure is
     equal under the hypotheses to one with the former at its head
-    (CheckerPointed.v, [read_head_pointed]). Their instances are
+    (CheckerPointed.v, [read_head_pointed]); more generally, to one
+    whose instance at the unifier has it ([read_head_at]), for formers
+    whose instances at a stage need not keep it at their head, as
+    Glue types whose cofibration does not hold. Their instances are
     CheckerFormer.v's [read_former] and [read_former_pointed], at
-    formers with a domain and a family, and CheckerPathHead.v's
-    [read_path] and [read_path_pointed], at path types.
+    formers with a domain and a family, CheckerPathHead.v's
+    [read_path] and [read_path_pointed], at path types, and
+    CheckerGlueHead.v's [read_glue] and [read_glue_pointed].
 
     Source: Written here, for C4's model, from CheckerFormer.v's
     [read_former] and [read_former_pointed], stated there for formers
@@ -92,15 +96,38 @@ Proof.
   destruct Hh as (m & Hm); exists m; exact (head_of_some _ _ _ _ Hm).
 Defined. (* computes: a decider, run by reduction *)
 
-(** A former whose instances at a stage are instances of the former. *)
-Hypothesis HKd : forall s p, exists q, ty_dsubst s (K p) = K q.
-
 (** Under hypotheses that entail a solved face's equations, a closure
     related to a type is read at the face's unifier: its instance there
     unfolds at a fuel to a closure with the former at its head, and
     every type related to the instance is equal to one with the former
     at its head; or no type related to the closure is equal under the
-    hypotheses to one that has it. *)
+    hypotheses to one whose instance at the unifier has it. *)
+Definition read_head_at phi F theta D A rho delta :
+  In F (choices (map nf phi)) -> solve dvar F = Some theta -> (forall e, In e F -> entails phi (eqc e)) ->
+  (exists Gamma T, ctx_of phi D Gamma /\ ty_of phi Gamma (A, rho, delta) T) ->
+  {p : P * cenv * stage | let '(q, rho', delta') := p in
+    (exists m, cwhd m A (cenv_shift theta rho) (dcomp theta delta) = (K q, rho', delta')) /\
+    forall Gamma0 T0, ctx_of [] (map (clo_at theta) D) Gamma0 ->
+      ty_of [] Gamma0 (A, cenv_shift theta rho, dcomp theta delta) T0 -> exists p, ty_eq [] Gamma0 T0 (K p)}
+  + {forall Gamma T, ctx_of phi D Gamma -> ty_of phi Gamma (A, rho, delta) T ->
+      forall X q, ty_dsubst theta X = K q -> ~ ty_eq phi Gamma X T}.
+Proof.
+  intros HF Hs He Ex.
+  assert (Ex0 : exists Gamma0 T0, ctx_of [] (map (clo_at theta) D) Gamma0 /\
+    ty_of [] Gamma0 (A, cenv_shift theta rho, dcomp theta delta) T0).
+  { destruct Ex as (Gamma & T & HG & HT); exists (dctx theta Gamma), (ty_dsubst theta T).
+    exact (conj (ctx_of_pointed _ _ _ HF Hs He _ _ HG) (ty_of_pointed _ _ _ HF Hs _ _ _ HT)). }
+  destruct (read_head _ _ _ _ Ex0) as [p | Hn]; [left; exact p | right].
+  intros Gamma T HG HT X q Eq E; pose proof (ty_eq_inst _ _ _ _ _ E (pointed_sat _ _ _ HF Hs)) as E0.
+  rewrite Eq in E0.
+  exact (Hn _ _ (ctx_of_pointed _ _ _ HF Hs He _ _ HG) (ty_of_pointed _ _ _ HF Hs _ _ _ HT) _ E0).
+Defined. (* computes: a decider, run by reduction *)
+
+(** A former whose instances at a stage are instances of the former. *)
+Hypothesis HKd : forall s p, exists q, ty_dsubst s (K p) = K q.
+
+(** So no type related to the closure is equal under the hypotheses to
+    one with the former at its head ([read_head_at]). *)
 Definition read_head_pointed phi F theta D A rho delta :
   In F (choices (map nf phi)) -> solve dvar F = Some theta -> (forall e, In e F -> entails phi (eqc e)) ->
   (exists Gamma T, ctx_of phi D Gamma /\ ty_of phi Gamma (A, rho, delta) T) ->
@@ -110,15 +137,8 @@ Definition read_head_pointed phi F theta D A rho delta :
       ty_of [] Gamma0 (A, cenv_shift theta rho, dcomp theta delta) T0 -> exists p, ty_eq [] Gamma0 T0 (K p)}
   + {forall Gamma T, ctx_of phi D Gamma -> ty_of phi Gamma (A, rho, delta) T -> forall p, ~ ty_eq phi Gamma (K p) T}.
 Proof.
-  intros HF Hs He Ex.
-  assert (Ex0 : exists Gamma0 T0, ctx_of [] (map (clo_at theta) D) Gamma0 /\
-    ty_of [] Gamma0 (A, cenv_shift theta rho, dcomp theta delta) T0).
-  { destruct Ex as (Gamma & T & HG & HT); exists (dctx theta Gamma), (ty_dsubst theta T).
-    exact (conj (ctx_of_pointed _ _ _ HF Hs He _ _ HG) (ty_of_pointed _ _ _ HF Hs _ _ _ HT)). }
-  destruct (read_head _ _ _ _ Ex0) as [p | Hn]; [left; exact p | right].
-  intros Gamma T HG HT p E; pose proof (ty_eq_inst _ _ _ _ _ E (pointed_sat _ _ _ HF Hs)) as E0.
-  destruct (HKd theta p) as (q & Eq); rewrite Eq in E0.
-  exact (Hn _ _ (ctx_of_pointed _ _ _ HF Hs He _ _ HG) (ty_of_pointed _ _ _ HF Hs _ _ _ HT) _ E0).
+  intros HF Hs He Ex; destruct (read_head_at _ _ _ _ _ _ _ HF Hs He Ex) as [p | Hn]; [left; exact p | right].
+  intros Gamma T HG HT p; destruct (HKd theta p) as (q & Eq); exact (Hn _ _ HG HT _ _ Eq).
 Defined. (* computes: a decider, run by reduction *)
 
 End Head.

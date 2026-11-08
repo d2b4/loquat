@@ -9,13 +9,16 @@
     Glue type is equal to one (NfOfInv.v's [nfty_of_inv]), and a type
     equal to one reads as one (InjectivityGlue.v's
     [nbety_glue_parts]), so [read_head] reads a closure's head as one
-    ([read_glue]). Part (e3d3d3c1) of C4's Dec (docs/plans/c4-dec.md);
-    under pointed hypotheses, whose unifier may make the cofibration
-    hold, it is part (e3d3d3c2).
+    ([read_glue]). Under hypotheses that entail a solved face's
+    equations and not the cofibration, the cofibration does not hold at
+    the face's unifier (CheckerPointed.v's [pointed_not_entails]), so
+    [read_head_at] reads the head of the closure's instance there as
+    such a Glue type ([read_glue_pointed]). Parts (e3d3d3c1) and
+    (e3d3d3c2) of C4's Dec (docs/plans/c4-dec.md).
 
     Source: Written here, for C4's model, after CheckerHead.v's
     [cwhd_path], NbeNePath.v's [teq_path_head] and CheckerPathHead.v's
-    [read_path].
+    [read_path] and [read_path_pointed].
 
     System: CartesianUniverses. Layer: algorithms.
 
@@ -23,7 +26,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import FacesCanon.
-From Loquat.CartesianUniverses Require Import CheckerCtx NbeNePath CheckerHead CheckerParts CheckerCases CheckerReadHead InjectivityGlue NfOfInv NfOfNbe Soundness Presupposition.
+From Loquat.CartesianUniverses Require Import CheckerCtx NbeNePath CheckerHead CheckerParts CheckerCases CheckerConvFaces CheckerPointed CheckerReadHead InjectivityGlue NfOfInv NfOfNbe Soundness Presupposition.
 Import ListNotations.
 
 (** * Closures equal to a Glue type *)
@@ -156,6 +159,37 @@ Proof.
     exists c, X, f, B; exact (conj (decide_false _ _ Hc) E).
   - intros Gamma T HG HT c X f B Nc.
     exact (Hn _ _ HG HT (exist _ (c, X, f, B) (decide_not_entails _ _ Nc))).
+Defined. (* computes: a decider, run by reduction *)
+
+(** Under hypotheses that entail a solved face's equations, a closure
+    related to a type is read at the face's unifier: its instance there
+    unfolds at some fuel to a closure of a Glue type whose cofibration
+    does not hold, and every type related to the instance is equal to
+    such a Glue type; or no type related to the closure is equal under
+    the hypotheses to a Glue type whose cofibration they do not entail,
+    since its instance at the unifier is one whose cofibration does not
+    hold (CheckerPointed.v's [pointed_not_entails], and
+    CheckerReadHead.v's [read_head_at] at such Glue types). *)
+Definition read_glue_pointed phi F theta D A rho delta :
+  In F (choices (map nf phi)) -> solve dvar F = Some theta -> (forall e, In e F -> entails phi (eqc e)) ->
+  (exists Gamma T, ctx_of phi D Gamma /\ ty_of phi Gamma (A, rho, delta) T) ->
+  {p : cof * ty * tm * ty * cenv * stage | let '(a', T', f', B', rho', delta') := p in
+    decide [] a' = false /\
+    (exists m, cwhd m A (cenv_shift theta rho) (dcomp theta delta) = (TGlue a' T' f' B', rho', delta')) /\
+    forall Gamma0 T0, ctx_of [] (map (clo_at theta) D) Gamma0 ->
+      ty_of [] Gamma0 (A, cenv_shift theta rho, dcomp theta delta) T0 ->
+      exists c X f B, ~ entails [] c /\ ty_eq [] Gamma0 T0 (TGlue c X f B)}
+  + {forall Gamma T, ctx_of phi D Gamma -> ty_of phi Gamma (A, rho, delta) T ->
+      forall c X f B, ~ entails phi c -> ~ ty_eq phi Gamma (TGlue c X f B) T}.
+Proof.
+  intros HF Hs He Ex; destruct (read_head_at _ _ _ glue_ty_of_iff nbety_glue_ty_inv nbety_glue_ty_head crel_glue_ty
+    _ _ _ _ _ _ _ HF Hs He Ex) as [[[[[[[[a' T'] f'] B'] Ha] rho'] delta'] [Ew Hs']] | Hn];
+    [left; exists (a', T', f', B', rho', delta'); split; [exact Ha | split; [exact Ew |]] | right].
+  - intros Gamma0 T0 HG HT; destruct (Hs' _ _ HG HT) as ([[[[c X] f] B] Hc] & E).
+    exists c, X, f, B; exact (conj (decide_false _ _ Hc) E).
+  - intros Gamma T HG HT c X f B Nc.
+    exact (Hn _ _ HG HT (TGlue c X f B) (exist _ (csubst theta c, ty_dsubst theta X, tm_dsubst theta f, ty_dsubst theta B)
+      (pointed_not_entails _ _ _ HF Hs He _ Nc)) eq_refl).
 Defined. (* computes: a decider, run by reduction *)
 
 (** * Examples *)

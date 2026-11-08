@@ -11,11 +11,14 @@
     face by face exactly when its instance at that unifier is related to
     the type's ([crel_ty_cof_pointed]), and likewise contexts
     ([crel_ctx_cof_pointed]). The hypotheses entail the unifier's
-    equations ([pointed_unifier]), so the checker's contexts and types
+    equations ([pointed_unifier]), so a cofibration they do not entail
+    does not hold at the unifier ([pointed_not_entails]), and the
+    checker's contexts and types
     related under them are related at the unifier under none
     ([ctx_of_pointed], [ty_of_pointed]), and a closure related there to
     a type is related to it under them ([crel_ty_cof_unifier]). Parts
-    (e3d3b3c1) and (e3d3b3c2a) of C4's Dec (docs/plans/c4-dec.md).
+    (e3d3b3c1), (e3d3b3c2a) and (e3d3d3c2) of C4's Dec
+    (docs/plans/c4-dec.md).
 
     Source: Written here, for C4's model, after CheckerSyn.v's
     [crel_ty_syn], which relates a syntactic type face by face at each
@@ -151,6 +154,14 @@ Proof.
   intros k; pose proof (face_solve phi F HF) as Hf; rewrite Hs in Hf; destruct Hf as [_ Hun].
   apply (entails_cut_all _ _ (Hun k)); intros c Hc; apply in_app_iff in Hc as [Hc | Hc]; [| now apply E_hyp].
   apply in_map_iff in Hc as (e & <- & Hi); exact (He e Hi).
+Qed.
+
+(** A cofibration the hypotheses do not entail does not hold at the
+    unifier. *)
+Lemma pointed_not_entails c : ~ entails phi c -> decide [] (csubst theta c) = false.
+Proof.
+  intros Nc; apply decide_not_entails; intros H.
+  exact (Nc (entails_csubst_back _ _ _ pointed_unifier (entails_le _ _ _ H (cof_le_nil phi)))).
 Qed.
 
 Lemma pointed_sat : Instances.sat theta phi.

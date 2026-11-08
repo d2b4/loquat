@@ -1388,6 +1388,7 @@ From Loquat.CartesianUniverses Require CheckerGlueHead.
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueHead.cwhd_glue.
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueHead.crel_glue.
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueHead.read_glue.
+Print Assumptions Loquat.CartesianUniverses.CheckerGlueHead.read_glue_pointed.
 
 From Loquat.CartesianUniverses Require HeadInversion.
 
@@ -1476,6 +1477,7 @@ Print Assumptions Loquat.CartesianUniverses.CheckerFamily.crel_sigma_fst.
 From Loquat.CartesianUniverses Require CheckerReadHead.
 
 Print Assumptions Loquat.CartesianUniverses.CheckerReadHead.read_head.
+Print Assumptions Loquat.CartesianUniverses.CheckerReadHead.read_head_at.
 Print Assumptions Loquat.CartesianUniverses.CheckerReadHead.read_head_pointed.
 
 From Loquat.CartesianUniverses Require CheckerFormer.
