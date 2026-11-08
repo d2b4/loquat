@@ -14,11 +14,18 @@
     cofibration, the closure's fiber is related to the type's, face by
     face, at each face's unifier, where both cofibrations hold and the
     model relates Glue types by their fibers (NbeKanIcomAlign.v's
-    [cteq_glue_on]) ([crel_glue_fiber]). Part (e3d3d3d1) of C4's Dec
-    (docs/plans/c4-dec.md).
+    [cteq_glue_on]) ([crel_glue_fiber]). At a stage where the type's
+    cofibration holds, the model's Glue clause relates the type's
+    equivalence, at its context's environment moved to the stage, to
+    the closure's ([crel_glue_equiv], by NbeKanGlueClauses.v's
+    [teq_glue_glue_inv]), and so the equivalence's instance, at the
+    instance's own environment, by the fundamental lemma there
+    (GluingEnvStage.v's [cenv_per_stage], [crel_glue_equiv_at]). Parts
+    (e3d3d3d1) and (e3d3d3d2) of C4's Dec (docs/plans/c4-dec.md).
 
     Source: Written here, for C4's model, after CheckerPathHead.v's
-    [crel_path_at] and [crel_path_line].
+    [crel_path_at] and [crel_path_line], and GluingTieEval.v's
+    [gtie_eval] for the environment of a context at a stage.
 
     System: CartesianUniverses. Layer: algorithms.
 
@@ -27,7 +34,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import InstanceLaws FacesCanon.
 From Loquat.CartesianUniverses Require Import NbeSemComplete NbeSemDsubst NbeKanIcomAlign NbeKanGlueClauses
-  Presupposition CheckerCtx CheckerHead CheckerParts CheckerConvFaces CheckerPointed.
+  Presupposition CheckerCtx CheckerHead CheckerParts CheckerConvFaces CheckerPointed GluingEnvStage GluingEnvModel NbeElPrem.
 Import ListNotations.
 
 (** * Glue closures equal in the model *)
@@ -102,6 +109,62 @@ Proof.
   assert (H2 : decide [] (csubst (dcomp theta delta') a') = true)
     by (rewrite <- Ag; apply (proj2 (decide_stage_sat _ _ _)); rewrite csubst_id; exact Hsc).
   exact (cteq_glue_on _ _ _ _ _ _ _ _ _ _ _ _ _ (cereg_cenv_ctx _ _) (cereg_ren _ _ Gr') H1 H2 (H' xi)).
+Qed.
+
+(** * The equivalence where the cofibration holds *)
+
+(** The equivalence of a Glue closure, at a stage where the type's
+    cofibration holds, related to the type's equivalence there, at the
+    environment of the type's context moved to the stage. *)
+Theorem crel_glue_equiv Gamma T c X f B A rho delta m a' T' f' B' rho' delta' s : crel_ty Gamma T (A, rho, delta) ->
+  ty_eq [] Gamma (TGlue c X f B) T -> ~ entails [] c -> cwhd m A rho delta = (TGlue a' T' f' B', rho', delta') ->
+  decide [] (csubst delta' a') = false -> Semantics.sat s c ->
+  cper (equiv X B) (cenv_shift s (cenv_id Gamma)) (dcomp s dvar)
+    (ceval f (cenv_shift s (cenv_id Gamma)) (dcomp s dvar)) (ceval f' (cenv_shift s rho') (dcomp s delta')).
+Proof.
+  intros HC E Nc Ew Hd Hs; destruct (crel_glue_clo _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HC E Nc Ew) as (Gr & l & H).
+  destruct (H (fun k => k)) as (R & D0).
+  pose proof (decide_not_entails _ _ Nc) as Hc; rewrite <- (csubst_id c) in Hc.
+  destruct (teq_glue_glue_inv _ _ _ _ _ _ _ _ _ _ _ _ _ _ Hc Hd D0) as (_ & _ & HF).
+  assert (Hcs : decide [] (csubst (dcomp s dvar) c) = true)
+    by (apply (proj2 (decide_stage_sat _ _ _)); rewrite csubst_id; exact Hs).
+  destruct (HF s Hcs) as (RE & DE & Rf).
+  pose proof (cereg_shift s _ (cereg_cenv_ctx Gamma (fun k => k))) as G1.
+  pose proof (cereg_shift s _ (cereg_ren (fun k => k) _ Gr)) as G2.
+  apply (proj2 (cper_iff _ _ _ _ _ _ _ _ _ _ G1 G2 DE)) in Rf.
+  refine (cper_r_eq _ _ _ _ _ _ G1 (creg_eval _ _ _ (cereg_shift _ _ Gr)) _ Rf).
+  exact (comp_eq_eval _ _ _ _ _ (ceenv_shift _ _ _ (ceenv_ren_id _)) (seq_refl _)).
+Qed.
+
+(** So the instance of the type's equivalence at the stage, at the
+    environment of the type's context's instance, is related to the
+    closure's equivalence there, by the fundamental lemma at the
+    instance, whose environment is related to the one moved to the
+    stage (GluingEnvStage.v's [cenv_per_stage]). *)
+Theorem crel_glue_equiv_at Gamma T c X f B A rho delta m a' T' f' B' rho' delta' s : crel_ty Gamma T (A, rho, delta) ->
+  ty_eq [] Gamma (TGlue c X f B) T -> ~ entails [] c -> cwhd m A rho delta = (TGlue a' T' f' B', rho', delta') ->
+  decide [] (csubst delta' a') = false -> Semantics.sat s c ->
+  cper (equiv (ty_dsubst s X) (ty_dsubst s B)) (cenv_id (dctx s Gamma)) dvar
+    (ceval (tm_dsubst s f) (cenv_id (dctx s Gamma)) dvar) (ceval f' (cenv_shift s rho') (dcomp s delta')).
+Proof.
+  intros HC E Nc Ew Hd Hs; pose proof (crel_glue_equiv _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HC E Nc Ew Hd Hs) as Rf.
+  pose proof (proj1 (ty_eq_wf_ty _ _ _ _ E)) as W; pose proof (wf_ty_wf_ctx _ _ _ W) as HG.
+  destruct (wf_glue_inv _ _ _ _ _ _ W) as (_ & _ & Hf).
+  pose proof (has_ty_inst _ _ _ _ _ Hf (Instances.sat_cons _ _ _ (Instances.sat_nil s) (sat_entails_nil _ _ Hs))) as Hf0.
+  rewrite ty_dsubst_equiv in Hf0.
+  pose proof (cereg_cenv_ctx (dctx s Gamma) (fun k => k)) as Ga.
+  pose proof (cereg_shift s _ (cereg_cenv_ctx Gamma (fun k => k))) as Gc.
+  pose proof (csub_per_cenv _ _ _ _ Ga Gc (fun k => k) (cenv_per_stage s Gamma HG (fun k => k))) as P.
+  pose proof (proj2 (csem_of_has _ _ _ Hf0) _ _ _ _ _ (Instances.sat_nil dvar) Ga Gc P) as Q.
+  change (fun k : nat => var ((fun k0 : nat => k0) k)) with var in Q; rewrite ty_subst_id, tm_subst_id in Q.
+  destruct (csem_of_wf _ _ (has_ty_wf_ty _ _ _ _ Hf0)) as (_ & lW & Hl).
+  pose proof (Hl _ _ _ _ _ (Instances.sat_nil dvar) Ga Gc P) as DT.
+  change (fun k : nat => var ((fun k0 : nat => k0) k)) with var in DT; rewrite !ty_subst_id in DT.
+  pose proof (cper_eenv _ _ _ _ _ _ _ Gc Gc (ceenv_refl _) (dcomp_id_r s) Rf) as Rf1.
+  apply (cper_l_eq _ _ _ _ _ _ Gc (creg_eval _ _ _ Gc) (comp_eq_eval _ _ _ _ _ (ceenv_refl _) (dcomp_id_r s))) in Rf1.
+  apply (cper_l_sim _ _ _ _ _ _ Gc (creg_eval _ _ _ Gc) (csim_dsubst _ _ _)) in Rf1.
+  apply (proj2 (cper_ty_dsubst_seq (equiv X B) s _ dvar s _ _ Gc (dcomp_id_l s))) in Rf1; rewrite ty_dsubst_equiv in Rf1.
+  exact (cper_trans _ _ _ _ _ _ Ga Q (proj2 (cper_teq _ _ _ _ _ _ _ _ _ Ga Gc DT) Rf1)).
 Qed.
 
 (** * Examples *)

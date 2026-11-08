@@ -768,12 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `CheckerGlueEquiv.v` is 288 lines on two subjects: the Glue closure's equivalence related to the
-  type's at a stage where the cofibration holds (`crel_glue_equiv`, `crel_glue_equiv_at`), which is
-  a part of a Glue closure related to a Glue type, `CheckerGlueParts.v`'s subject (118 lines); and
-  the equivalence's function applied, read back and compared face by face. Fixing it keeps both
-  files under the guideline before part (e3d3d3d2b) adds to the second. Fix: move the two theorems
-  to `CheckerGlueParts.v` with the imports they need, updating both headers and ledger rows.
 - C4 states twice that a cofibration the hypotheses do not entail is not entailed at a unifier of
   them: `InjectivityGlue.v`'s `glue_inj_unifier` proves it inline (`Off`), and
   `CheckerPointed.v`'s `pointed_not_entails` again for pointed hypotheses, each from
