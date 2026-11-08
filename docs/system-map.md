@@ -780,13 +780,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `CartesianTarget/ScontrData.v`'s `has_ty_by_entails` and `tm_eq_cases` are, with their proofs,
-  `CofStability.v`'s `has_ty_cof_cut` and `tm_eq_or`; `ScontrLine.v`'s `sgen_tube` and `sgen_line`
-  state again the paper's `s`, which `KanEquations.v`'s `scontr_line` states, the two tied only by
-  `scontr_line_gen`. Fixing it leaves one statement of each, and C5's Presupposition (part (s4) of
-  `docs/plans/c5-safe.md`) builds on these files next. Fix, in one batch: delete the two lemmas and
-  use the older names; define `scontr_line` through `sgen_line` in `KanEquations.v`, moving the
-  `sgen_` definitions there, and drop `scontr_line_gen`. C5's `E_idJ_pair` keeps its statement.
 - `LibCubical/EquivTyping.v`, `GlueTyping.v`, `IdentityEquivTyping.v`, `IdentityTyping.v` and
   `IsEquivTyping.v` import `Stdlib.List` and `ListNotations` and use neither, and
   `CartesianTarget/ScontrData.v` imports `CartesianInterval_Conj.Entailment`, which it does not use.

@@ -1,7 +1,6 @@
 (** The data of the paper's singleton contractibility in C5: a path
     [p] from [a0] to [a1] constant under [α], with the facts about it
-    that [ScontrLine.v] and [ScontrTyping.v] use, and case analysis on
-    a disjunction of cofibrations. The hypothesis that [Λ_.a0] is a
+    that [ScontrLine.v] and [ScontrTyping.v] use. The hypothesis that [Λ_.a0] is a
     path from [a0] to [a1] under [α] stands for the presupposition of
     [T_idpair]'s equation, which is not available at this stage: a
     presupposition proof can discharge it from its induction hypothesis
@@ -22,23 +21,6 @@ From Loquat.CartesianInterval_Conj Require Import Entailment.
 From Loquat.CartesianTarget Require Export Functionality.
 From Loquat.CartesianTarget Require Import KanSystems.
 Import ListNotations.
-
-(** * Case analysis on a disjunction of cofibrations *)
-
-Lemma tm_eq_cases phi Gamma a b t u A :
-  entails phi (cor a b) -> wf_ty phi Gamma A ->
-  has_ty phi Gamma t A -> has_ty phi Gamma u A ->
-  tm_eq (a :: phi) Gamma t u A -> tm_eq (b :: phi) Gamma t u A -> tm_eq phi Gamma t u A.
-Proof.
-  intros Hc HA Ht Hu Ea Eb.
-  assert (Hta : has_ty (a :: phi) Gamma t A) by now apply has_ty_cof_weaken.
-  assert (Htb : has_ty (b :: phi) Gamma t A) by now apply has_ty_cof_weaken.
-  apply E_trans with (tsplit a t b t); [now apply E_split_eta |].
-  apply E_trans with (tsplit a u b u); [| now apply E_sym, E_split_eta].
-  apply E_split; try assumption; try (apply E_hyp; now left).
-  apply T_split; try assumption.
-  apply Typing.E_refl; now apply has_ty_cof_weaken.
-Qed.
 
 (** * The path's data *)
 
@@ -123,9 +105,3 @@ Proof.
           | exact (tm_eq_incl _ _ _ _ _ _ E Hi2) | exact (has_ty_incl _ _ _ _ _ Hc Hi2)].
 Qed.
 
-Lemma has_ty_by_entails phi Gamma a t A :
-  entails phi a -> has_ty (a :: phi) Gamma t A -> has_ty phi Gamma t A.
-Proof.
-  intros Ha H; apply (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ H).
-  intros c [<- | Hc]; [exact Ha | now apply E_hyp].
-Qed.

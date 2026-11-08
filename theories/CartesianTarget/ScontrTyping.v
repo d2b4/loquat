@@ -22,7 +22,7 @@ Import ListNotations.
 
 Lemma tm_dsubst1_scontr_line r A a p :
   tm_dsubst1 r (scontr_line A a p) = sgen_line (ty_dshift A) (dvar 0) r (cshift a) (tm_dshift p).
-Proof. now rewrite scontr_line_gen, sgen_line_y_sub. Qed.
+Proof. unfold scontr_line; now rewrite sgen_line_y_sub. Qed.
 
 Lemma plam_scontr_line_typed psi Gamma A a0 a1 a p :
   sdata psi Gamma A a0 a1 a p ->
@@ -33,7 +33,7 @@ Proof.
   pose proof (sdata_shift _ _ _ _ _ _ _ D1) as D2.
   apply T_plam.
   - exact (proj1 D2).
-  - rewrite scontr_line_gen; exact (sgen_line_typed _ _ _ _ _ _ _ _ _ D2).
+  - exact (sgen_line_typed _ _ _ _ _ _ _ _ _ D2).
   - rewrite ty_dsubst1_shift; apply Typing.E_refl; rewrite tm_dsubst1_scontr_line.
     exact (sgen_line_typed _ _ _ _ _ _ _ _ _ D1).
   - rewrite ty_dsubst1_shift, tm_dsubst1_scontr_line.
@@ -64,7 +64,7 @@ Proof.
   set (c := cor (ceq (dvar 0) d0) (cshift a)).
   set (psi2 := cshift c :: cshift_ctx (cshift_ctx psi)).
   fold (cshift_ctx (c :: cshift_ctx psi)) psi2.
-  rewrite tm_dsubst1_scontr_line, (scontr_line_gen A a p).
+  rewrite tm_dsubst1_scontr_line; unfold scontr_line.
   change (tm_eq psi2 (dshift_ctx (dshift_ctx Gamma))
     (sgen_line (ty_dshift (ty_dshift A)) (dvar 1) (dvar 0) (cshift (cshift a))
        (tm_dshift (tm_dshift p)))
@@ -80,7 +80,7 @@ Proof.
       (tm_dshift (tm_dshift a0)) (tm_dshift (tm_dshift a1)) (cshift (cshift a))
       (tm_dshift (tm_dshift p)))
     by (apply HD2; intros z Hz; now right).
-  apply (tm_eq_cases _ _ (ceq (dvar 1) d0) (cshift (cshift a)));
+  apply (tm_eq_or _ _ (ceq (dvar 1) d0) (cshift (cshift a)));
     [apply E_hyp; now left | exact (proj1 HDp)
     | exact (sgen_line_typed _ _ _ _ _ _ _ _ _ HDp) | exact (sgen_line_typed _ _ _ _ _ _ _ _ _ HDp)
     | |].
@@ -104,7 +104,7 @@ Lemma tm_dsubst1_scontr_second r A a p :
 Proof.
   pose proof (csubst1_shift r a) as Ec; unfold csubst1 in Ec.
   unfold tm_dsubst1; cbn [tm_dsubst csubst].
-  rewrite Ec, scontr_line_gen, sgen_line_x_sub; reflexivity.
+  rewrite Ec; unfold scontr_line; rewrite sgen_line_x_sub; reflexivity.
 Qed.
 
 Lemma tm_dsubst1_sgen_first r A a p :
@@ -138,7 +138,7 @@ Lemma tm_dsubst1_plam_line r A a p :
   tm_dsubst1 r (plam (scontr_line A a p))
   = plam (sgen_line (ty_dshift A) (dshift_dim r) (dvar 0) (cshift a) (tm_dshift p)).
 Proof.
-  unfold tm_dsubst1; cbn [tm_dsubst]; now rewrite scontr_line_gen, sgen_line_x_sub.
+  unfold tm_dsubst1; cbn [tm_dsubst]; unfold scontr_line; now rewrite sgen_line_x_sub.
 Qed.
 
 Lemma sgen_second_typed phi Gamma A a0 a1 a p r :

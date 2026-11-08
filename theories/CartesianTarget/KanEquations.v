@@ -86,21 +86,27 @@ Definition transport (C : ty) (a : cof) (p b : tm) : tm :=
   com (ty_subst1 (papp (tm_dshift p) (dvar 0)) (ty_dshift C)) d0 d1 a
     (tm_dshift b) b.
 
+(** The last two branches of the paper's tube, at a dimension [x]. *)
+Definition sgen_inner (x : dim) (a : cof) (p : tm) : tm :=
+  tsplit (ceq (dshift_dim x) d1) (papp (tm_dshift p) (dvar 0))
+    (cshift a) (tm_dshift (papp p d1)).
+
+(** The paper's tube, [[x = 0 ↦ _.a1, x = 1 ↦ y.p y, α ↦ _.a1]]. *)
+Definition sgen_tube (x : dim) (a : cof) (p : tm) : tm :=
+  tsplit (ceq (dshift_dim x) d0) (tm_dshift (papp p d1))
+    (cor (ceq (dshift_dim x) d1) (cshift a)) (sgen_inner x a p).
+
 (** The paper's [s], [hcom^{1→y}_A [x = 0 ↦ _.a1, x = 1 ↦ y.p y,
     α ↦ _.a1](a1)] (p. 454), where [a1] is the end [p 1] of the path
-    [p]. Its dimensions are [y], index 0, [x], index 1, then those of
-    [A], [α] and [p]; under the composition's binder they are that
-    binder, [y], [x], then those of [A], [α] and [p]. *)
+    [p], at dimensions [x] and [y]. *)
+Definition sgen_line (A : ty) (x y : dim) (a : cof) (p : tm) : tm :=
+  com (ty_dshift A) d1 y (cor (ceq x d0) (cor (ceq x d1) a)) (sgen_tube x a p) (papp p d1).
+
+(** The paper's [s] with [y] at index 0 and [x] at index 1, followed by
+    the dimensions of [A], [α] and [p]. *)
 Definition scontr_line (A : ty) (a : cof) (p : tm) : tm :=
-  let a1 := papp p d1 in
-  hcom (ty_dshift (ty_dshift A)) d1 (dvar 0)
-    (cor (ceq (dvar 1) d0) (cor (ceq (dvar 1) d1) (cshift (cshift a))))
-    (tsplit (ceq (dvar 2) d0) (tm_dshift (tm_dshift (tm_dshift a1)))
-       (cor (ceq (dvar 2) d1) (cshift (cshift (cshift a))))
-       (tsplit (ceq (dvar 2) d1)
-          (papp (tm_dshift (tm_dshift (tm_dshift p))) (dvar 0))
-          (cshift (cshift (cshift a))) (tm_dshift (tm_dshift (tm_dshift a1)))))
-    (tm_dshift (tm_dshift a1)).
+  sgen_line (ty_dshift (ty_dshift A)) (dvar 1) (dvar 0) (cshift (cshift a))
+    (tm_dshift (tm_dshift p)).
 
 (** The path of the paper's [scontr(a0, (α, p))], [Λx.(s⟨0/y⟩,
     ((x = 0 ∨ α), Λy.s))] (p. 454), from [(a1, refl_{a1})] to

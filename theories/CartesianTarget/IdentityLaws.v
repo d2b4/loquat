@@ -58,25 +58,25 @@ Lemma tm_dsubst_scontr_line sigma A a p :
   tm_dsubst (dup (dup sigma)) (scontr_line A a p)
   = scontr_line (ty_dsubst sigma A) (csubst sigma a) (tm_dsubst sigma p).
 Proof.
-  unfold scontr_line, hcom; cbn [tm_dsubst].
+  unfold scontr_line, sgen_line, sgen_tube, sgen_inner, dshift_dim; cbn [tm_dsubst].
   rewrite !ty_dsubst_up_shift, !tm_dsubst_up_shift, !csubst_up_shift; simpl.
-  now rewrite !csubst_up_shift.
+  now rewrite !tm_dsubst_up_shift, !csubst_up_shift.
 Qed.
 
 Lemma tm_ren_scontr_line xi A a p :
   tm_ren xi (scontr_line A a p)
   = scontr_line (ty_ren xi A) a (tm_ren xi p).
 Proof.
-  unfold scontr_line, hcom; cbn [tm_ren].
-  now rewrite !ty_ren_dshift, !tm_ren_dshift.
+  unfold scontr_line, sgen_line, sgen_tube, sgen_inner, dshift_dim; cbn [tm_ren].
+  rewrite !ty_ren_dshift, !tm_ren_dshift; cbn [tm_ren]; now rewrite !tm_ren_dshift.
 Qed.
 
 Lemma tm_subst_scontr_line tau A a p :
   tm_subst (dlift (dlift tau)) (scontr_line A a p)
   = scontr_line (ty_subst tau A) a (tm_subst tau p).
 Proof.
-  unfold scontr_line, hcom; cbn [tm_subst].
-  now rewrite !ty_subst_dshift, !tm_subst_dshift.
+  unfold scontr_line, sgen_line, sgen_tube, sgen_inner, dshift_dim; cbn [tm_subst].
+  rewrite !ty_subst_dshift, !tm_subst_dshift; cbn [tm_subst]; now rewrite !tm_subst_dshift.
 Qed.
 
 Lemma tm_dsubst_scontr_path sigma A a p :

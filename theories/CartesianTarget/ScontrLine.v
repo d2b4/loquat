@@ -1,8 +1,7 @@
-(** The line [s] of the paper's singleton contractibility in C5, stated
-    generically in its two dimensions as [sgen_line], which
-    [KanEquations.v]'s [scontr_line] instantiates at the dimensions [y]
-    and [x]: its typing, its values where its tube holds and at
-    [y = 1], and its substitutions.
+(** The line [s] of the paper's singleton contractibility in C5,
+    [KanEquations.v]'s [sgen_line], generically in its two dimensions:
+    its typing, its values where its tube holds and at [y = 1], and its
+    substitutions.
 
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
@@ -18,29 +17,6 @@ From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Export ScontrData.
 From Loquat.CartesianTarget Require Import KanSystems.
 Import ListNotations.
-
-(** * The line, generically in its dimensions *)
-
-(** The tube's last two branches. *)
-Definition sgen_inner (x : dim) (a : cof) (p : tm) : tm :=
-  tsplit (ceq (dshift_dim x) d1) (papp (tm_dshift p) (dvar 0))
-    (cshift a) (tm_dshift (papp p d1)).
-
-(** The paper's tube, [[x = 0 ↦ _.a1, x = 1 ↦ y.p y, α ↦ _.a1]]. *)
-Definition sgen_tube (x : dim) (a : cof) (p : tm) : tm :=
-  tsplit (ceq (dshift_dim x) d0) (tm_dshift (papp p d1))
-    (cor (ceq (dshift_dim x) d1) (cshift a)) (sgen_inner x a p).
-
-(** The paper's [s], [hcom^{1→y}_A [x = 0 ↦ _.a1, x = 1 ↦ y.p y,
-    α ↦ _.a1](a1)], for [a1] the end [p 1]. *)
-Definition sgen_line (A : ty) (x y : dim) (a : cof) (p : tm) : tm :=
-  com (ty_dshift A) d1 y (cor (ceq x d0) (cor (ceq x d1) a)) (sgen_tube x a p) (papp p d1).
-
-Lemma scontr_line_gen A a p :
-  scontr_line A a p =
-  sgen_line (ty_dshift (ty_dshift A)) (dvar 1) (dvar 0) (cshift (cshift a))
-    (tm_dshift (tm_dshift p)).
-Proof. reflexivity. Qed.
 
 (** The tube at a dimension, after the substitution. *)
 Lemma tm_dsubst1_sgen_tube r x a p :
@@ -94,7 +70,7 @@ Proof.
     assert (Hin : forall c, has_ty (c :: psi1) (dshift_ctx Gamma) (sgen_inner x a p) (ty_dshift A)).
     { intros c; apply (sgen_inner_typed _ _ _ _ _ _ _ _ _ D); [intros z Hz; right; now apply Hi1 |].
       apply E_hyp; right; now left. }
-    apply (tm_eq_cases _ _ (ceq (dshift_dim x) d1) (cshift a));
+    apply (tm_eq_or _ _ (ceq (dshift_dim x) d1) (cshift a));
       [apply E_hyp; now left | exact (wf_ty_incl _ _ _ _ HAs Hi1) | exact Hta | | |].
     + apply (sgen_inner_typed _ _ _ _ _ _ _ _ _ D); [exact Hi1 | apply E_hyp; now left].
     + (* [x] is both [0] and [1]: the cofibrations are inconsistent. *)
@@ -140,7 +116,7 @@ Proof.
     [now apply wf_ty_dshift | exact Ht | rewrite ty_dsubst1_shift; apply Hd1, incl_refl |].
   rewrite tm_dsubst1_sgen_tube, ty_dsubst1_shift.
   (* The tube at [1] is the base on the cofibration. *)
-  apply (tm_eq_cases _ _ (ceq x d0) (cor (ceq x d1) a));
+  apply (tm_eq_or _ _ (ceq x d0) (cor (ceq x d1) a));
     [apply E_hyp; now left | now apply (wf_ty_incl _ _ _ _ HA); intros z Hz; right | exact H1
     | apply Hd1; intros z Hz; now right | |].
   - apply E_split_l; [now apply has_ty_cof_weaken | apply E_hyp; now left].
@@ -151,7 +127,7 @@ Proof.
       assert (He : entails (cor (ceq x d1) a :: c :: phi) (cor (ceq x d1) a))
         by (apply E_hyp; now left).
       pose proof (sgen_inner_at_typed _ _ _ _ _ _ _ x d1 HD He) as Ht2.
-      apply (tm_eq_cases _ _ (ceq x d1) a);
+      apply (tm_eq_or _ _ (ceq x d1) a);
         [apply E_hyp; now left | exact (proj1 HD) | exact Ht2
         | exact (sdata_papp _ _ _ _ _ _ _ d1 HD) | |].
       * apply E_split_l; [now apply has_ty_cof_weaken | apply E_hyp; now left].
@@ -180,7 +156,7 @@ Proof.
   { apply (sgen_tube_typed _ _ _ _ _ _ _ _ _ D); [intros z Hz; now right | apply E_hyp; now left]. }
   pose proof (has_ty_dsubst1 (c :: phi) Gamma _ _ y Ht) as H.
   rewrite ty_dsubst1_shift, tm_dsubst1_sgen_tube in H.
-  exact (has_ty_by_entails _ _ _ _ _ Hc H).
+  exact (has_ty_cof_cut _ _ _ _ _ Hc H).
 Qed.
 
 Lemma sgen_line_tube phi Gamma A a0 a1 a p x y :
