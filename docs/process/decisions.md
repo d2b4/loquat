@@ -19,6 +19,22 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-07: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"; the owner may overturn it), on the rules of C5 that extend
+  the context by a type their other premises do not show well-formed:
+  `T_sumrec`, `E_sumrec`, `E_natrec`, `T_idJ` and `E_idJ`, which C5's
+  Stab met as goals `wf_ctx` of the binder's type in renaming and
+  substitution. Options: (a) add the premises (`wf_ty` of the summands,
+  of the motive under `nat`, of the singleton), as C4's `T_lam` takes
+  its domain and `E_natrec` has no other source of the motive's
+  well-formedness; (b) derive them by a presupposition lemma, which
+  needs substitution and so cannot come before these inductions.
+  Chosen (a): the added premises are redundant given the
+  presuppositions and the other rules stay as they are. Reversing
+  costs C5's rule premises, the five inductions' hint sets and
+  Examples.v; it stops being cheap once C5's Safe or Norm builds on
+  these rules.
+- 2026-11-07: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"; the owner may overturn it), on two questions that the
   experiment "Swan's identity type in Cartesian cubical type theory"
   left to C5's plan ([c5-spec.md](../plans/c5-spec.md)). First, C5's

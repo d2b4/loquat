@@ -31,3 +31,8 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/Typing.v` | written | C4's `Typing.v`; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455); Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, §4.5 (p. 11); D5's `DeclarativeTyping.v` |
 | `CartesianTarget/Induction.v` | written | C4's `Induction.v` |
 | `CartesianTarget/Examples.v` | written | C4's `Examples.v`; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455) |
+| `CartesianTarget/TypingLaws.v` | written | `Typing.v`'s premises; σ-calculus, as `SubstLaws.v` |
+| `CartesianTarget/CofStability.v` | written | C4's `CofStability.v`; Angiuli et al., MSCS 2021, §2.4 (p. 439) |
+| `CartesianTarget/DimStability.v` | written | C4's `DimStability.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
+| `CartesianTarget/Renaming.v` | written | C4's `Renaming.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
+| `CartesianTarget/Substitution.v` | written | C4's `Substitution.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |

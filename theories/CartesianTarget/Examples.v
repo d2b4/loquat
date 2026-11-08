@@ -101,6 +101,8 @@ Proof.
   change TBool with (ty_subst1 (tinl ttrue) TBool) at 2.
   apply (T_sumrec _ _ TBool TUnit).
   - apply W_bool, C_cons; [apply C_nil | exact Hs].
+  - apply W_bool, C_nil.
+  - apply W_unit, C_nil.
   - apply T_var; [| apply (in_here _ TBool)].
     apply C_cons; [apply C_nil | apply W_bool, C_nil].
   - apply T_false, C_cons; [apply C_nil | apply W_unit, C_nil].
@@ -141,15 +143,16 @@ Qed.
 Example idJ_typed phi :
   has_ty phi [] (idJ TNat TNat tzero (trefl tzero)) TNat.
 Proof.
+  assert (Hs : wf_ty phi [] (singleton TNat tzero)).
+  { apply W_sigma; [apply W_nat, C_nil |].
+    assert (Hc : wf_ctx phi [TNat]) by (apply C_cons; [apply C_nil | apply W_nat, C_nil]).
+    apply W_id; [apply W_nat, Hc | | apply T_zero, Hc].
+    apply T_var; [exact Hc | apply (in_here _ TNat)]. }
   change TNat with (ty_subst1 (pair tzero (trefl tzero)) TNat) at 3.
   apply (T_idJ _ _ _ _ tzero).
   - apply refl_typed.
-  - assert (Hs : wf_ty phi [] (singleton TNat tzero)).
-    { apply W_sigma; [apply W_nat, C_nil |].
-      assert (Hc : wf_ctx phi [TNat]) by (apply C_cons; [apply C_nil | apply W_nat, C_nil]).
-      apply W_id; [apply W_nat, Hc | | apply T_zero, Hc].
-      apply T_var; [exact Hc | apply (in_here _ TNat)]. }
-    apply W_nat, C_cons; [apply C_nil | exact Hs].
+  - exact Hs.
+  - apply W_nat, C_cons; [apply C_nil | exact Hs].
   - apply T_zero, C_nil.
 Qed.
 

@@ -1944,3 +1944,17 @@ Print Assumptions Loquat.Certificates.DecGluePlain.c2_plain_deciders.
 Print Assumptions Loquat.Certificates.DecCircle.c3_deciders.
 Print Assumptions Loquat.Certificates.DecUniversesSNe.c4_sne_deciders.
 Print Assumptions Loquat.Certificates.DecUniverses.c4_deciders.
+
+(** * CartesianTarget (C5) *)
+
+From Loquat.CartesianTarget Require CofStability DimStability Renaming
+  Substitution.
+
+Print Assumptions Loquat.CartesianTarget.CofStability.judg_cof_le.
+Print Assumptions Loquat.CartesianTarget.CofStability.has_ty_cof_cut.
+Print Assumptions Loquat.CartesianTarget.DimStability.judg_dsubst.
+Print Assumptions Loquat.CartesianTarget.DimStability.has_ty_dsubst1.
+Print Assumptions Loquat.CartesianTarget.Renaming.judg_ren.
+Print Assumptions Loquat.CartesianTarget.Renaming.has_ty_weaken.
+Print Assumptions Loquat.CartesianTarget.Substitution.judg_subst.
+Print Assumptions Loquat.CartesianTarget.Substitution.has_ty_subst1.

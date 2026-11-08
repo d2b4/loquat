@@ -54,6 +54,17 @@ Proof.
   symmetry; apply csubst_up_shift.
 Qed.
 
+Lemma cshift_ctx_dsubst sigma phi :
+  cshift_ctx (map (csubst sigma) phi) = map (csubst (dup sigma)) (cshift_ctx phi).
+Proof. apply map_cshift_csubst. Qed.
+
+Lemma cshift_ctx_dsubst1 r phi :
+  map (csubst (dscons r dvar)) (cshift_ctx phi) = phi.
+Proof.
+  unfold cshift_ctx; rewrite map_map; rewrite <- (map_id phi) at 2.
+  apply map_ext, csubst1_shift.
+Qed.
+
 Theorem entails_subst phi a :
   entails phi a ->
   forall sigma, entails (map (csubst sigma) phi) (csubst sigma a).
@@ -152,6 +163,38 @@ Proof.
   exact (E_all_elim _ _ (dvar 0) (entails_shift _ _ Ha)).
 Qed.
 
+(** * Entailment between formula contexts *)
+
+(** [cof_le ψ φ]: [ψ] entails every cofibration of [φ]. *)
+Definition cof_le (psi phi : list cof) : Prop :=
+  forall c, In c phi -> entails psi c.
+
+Lemma cof_le_incl phi psi : incl phi psi -> cof_le psi phi.
+Proof. intros H c Hc; apply E_hyp; auto. Qed.
+
+Lemma entails_le phi psi a : entails phi a -> cof_le psi phi -> entails psi a.
+Proof. intros H Hle; exact (entails_cut_all _ _ H _ Hle). Qed.
+
+Lemma cof_le_cons phi psi a : cof_le psi phi -> cof_le (a :: psi) (a :: phi).
+Proof.
+  intros H c [<- | Hc]; [now apply E_hyp; left|].
+  apply (entails_weaken psi); [now apply H | intros x Hx; now right].
+Qed.
+
+Lemma cof_le_tl phi a : cof_le (a :: phi) phi.
+Proof. apply cof_le_incl, incl_tl, incl_refl. Qed.
+
+Lemma cof_le_csubst psi phi sigma : cof_le psi phi ->
+  cof_le (map (csubst sigma) psi) (map (csubst sigma) phi).
+Proof.
+  intros H c Hc; apply in_map_iff in Hc; destruct Hc as (c0 & <- & Hc).
+  exact (entails_subst _ _ (H _ Hc) sigma).
+Qed.
+
+Lemma cof_le_shift phi psi :
+  cof_le psi phi -> cof_le (cshift_ctx psi) (cshift_ctx phi).
+Proof. exact (cof_le_csubst psi phi dshift). Qed.
+
 (** * Equality of cofibrations *)
 
 Lemma cof_eq_refl phi a : cof_eq phi a a.
@@ -180,6 +223,13 @@ Lemma cof_eq_weaken phi psi a b : cof_eq phi a b -> incl phi psi -> cof_eq psi a
 Proof.
   intros [Hab Hba] Hinc; split; (eapply entails_weaken; [eassumption|]);
     apply incl_cons; [now left | | now left |]; now apply incl_tl.
+Qed.
+
+Lemma cof_eq_le phi psi a b : cof_eq phi a b -> cof_le psi phi -> cof_eq psi a b.
+Proof.
+  intros [Hab Hba] Hle; split;
+    [exact (entails_le _ _ _ Hab (cof_le_cons _ _ _ Hle))
+    | exact (entails_le _ _ _ Hba (cof_le_cons _ _ _ Hle))].
 Qed.
 
 Theorem cof_eq_subst phi a b sigma :

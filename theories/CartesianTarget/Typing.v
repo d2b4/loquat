@@ -37,7 +37,11 @@
     typing of its left side, and of its right side where that is not a
     constructor applied to typed parts; an introduction takes the
     well-formedness of the type it names ([T_inl], [T_inr],
-    [T_idpair]).
+    [T_idpair]), and a rule that extends the context by a type its
+    other premises do not show well-formed takes that type's
+    well-formedness ([T_sumrec], [T_idJ], [E_natrec], [E_sumrec],
+    [E_idJ]), as [T_lam] takes its domain's: renaming and substitution
+    under the binder need it.
 
     System: CartesianTarget. Layer: specification.
 
@@ -215,6 +219,7 @@ with has_ty : list cof -> list ty -> tm -> ty -> Prop :=
     has_ty phi Gamma (tinr t) (TSum A B)
 | T_sumrec phi Gamma A B C l r s :
     wf_ty phi (TSum A B :: Gamma) C ->
+    wf_ty phi Gamma A -> wf_ty phi Gamma B ->
     has_ty phi (A :: Gamma) l (sumrec_inl_ty C) ->
     has_ty phi (B :: Gamma) r (sumrec_inr_ty C) ->
     has_ty phi Gamma s (TSum A B) ->
@@ -226,6 +231,7 @@ with has_ty : list cof -> list ty -> tm -> ty -> Prop :=
     has_ty phi Gamma (idpair a p) (TId A a0 a1)
 | T_idJ phi Gamma A a0 a1 C c p :
     has_ty phi Gamma p (TId A a0 a1) ->
+    wf_ty phi Gamma (singleton A a1) ->
     wf_ty phi (singleton A a1 :: Gamma) C ->
     has_ty phi Gamma c (ty_subst1 (pair a1 (trefl a1)) C) ->
     has_ty phi Gamma (idJ A C c p) (ty_subst1 (pair a0 p) C)
@@ -405,6 +411,7 @@ with tm_eq : list cof -> list ty -> tm -> tm -> ty -> Prop :=
 | E_succ phi Gamma u u' :
     tm_eq phi Gamma u u' TNat -> tm_eq phi Gamma (tsucc u) (tsucc u') TNat
 | E_natrec phi Gamma C C' z z' s s' n n' :
+    wf_ty phi (TNat :: Gamma) C ->
     ty_eq phi (TNat :: Gamma) C C' ->
     tm_eq phi Gamma z z' (ty_subst1 tzero C) ->
     tm_eq phi (C :: TNat :: Gamma) s s' (natrec_step_ty C) ->
@@ -421,6 +428,7 @@ with tm_eq : list cof -> list ty -> tm -> tm -> ty -> Prop :=
     tm_eq phi Gamma (tinr t) (tinr t') (TSum A B)
 | E_sumrec phi Gamma A B C C' l l' r r' s s' :
     ty_eq phi (TSum A B :: Gamma) C C' ->
+    wf_ty phi Gamma A -> wf_ty phi Gamma B ->
     tm_eq phi (A :: Gamma) l l' (sumrec_inl_ty C) ->
     tm_eq phi (B :: Gamma) r r' (sumrec_inr_ty C) ->
     tm_eq phi Gamma s s' (TSum A B) ->
@@ -432,6 +440,7 @@ with tm_eq : list cof -> list ty -> tm -> tm -> ty -> Prop :=
 | E_idJ phi Gamma A A' a0 a1 C C' c c' p p' :
     ty_eq phi Gamma A A' ->
     tm_eq phi Gamma p p' (TId A a0 a1) ->
+    wf_ty phi Gamma (singleton A a1) ->
     ty_eq phi (singleton A a1 :: Gamma) C C' ->
     tm_eq phi Gamma c c' (ty_subst1 (pair a1 (trefl a1)) C) ->
     tm_eq phi Gamma (idJ A C c p) (idJ A' C' c' p') (ty_subst1 (pair a0 p) C)
