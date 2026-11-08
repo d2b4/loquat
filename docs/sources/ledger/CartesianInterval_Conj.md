@@ -20,4 +20,7 @@ cofibrations of its §2.16 (p. 454). No code is adapted.
 | `CartesianInterval_Conj/Entailment.v` | written | C1a's `Entailment.v`, with the rules for conjunction and the equality of cofibrations; Angiuli et al., MSCS 2021, §2.16 (p. 454) |
 | `CartesianInterval_Conj/Stability.v` | written | C1a's `Stability.v`, with the laws of the equality of cofibrations; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4 (p. 439), §2.16 (p. 454) |
 | `CartesianInterval_Conj/Semantics.v` | written | C1a's `Semantics.v`, conjunction read as the intersection of sieves; Angiuli et al., MSCS 2021, §2.4 (pp. 437–439) |
+| `CartesianInterval_Conj/Normal.v` | written | C1a's `Normal.v`, its normal forms disjunctions of conjunctions of equations; Angiuli et al., MSCS 2021, §2.16 (p. 454) |
+| `CartesianInterval_Conj/NormalEquiv.v` | written | C1a's `NormalEquiv.v`, for conjunctions of equations |
+| `CartesianInterval_Conj/Decision.v` | written | C1a's `Decision.v`, a conjunction of the goal's normal form checked under the unifier, and C1a's `Unify.v`'s lemmas that equations entail their unifier, restated; Angiuli et al., MSCS 2021, §2.4 (p. 439), §2.16 (p. 454) |
 | `CartesianInterval_Conj/Examples.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 438) for two equations, §2.16 (p. 455) for the boundary of the Kan operation of identity types |

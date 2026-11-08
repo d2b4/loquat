@@ -20,9 +20,6 @@ the work it names lands or its question is answered. Not here:
 - pitfalls met in proofs or tools, which go in
   [pitfalls.md](pitfalls.md) (owner decision of 2026-10-21).
 
-- 2026-11-07: the experiment "Swan's identity type in Cartesian
-  cubical type theory", parts (s2) and (s3) left: plan in
-  [`../experiments/swan-identity.md`](../experiments/swan-identity.md).
 - 2026-10-20: D4's Cons, and D5's once D5's other cells are done, are
   blocked on the owner's choice of a model in which univalence and
   resizing hold (owner decision of 2026-10-20, in

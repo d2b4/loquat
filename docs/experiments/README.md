@@ -63,6 +63,11 @@ the batch that lands the experiment's last variant. It has five parts:
 - [Uniqueness of (a′)'s normal forms on C2-Plain](plainness-uniqueness.md):
   `CartesianGlue_Plain`, 2026-11-01: unique, Glue types included, so
   (a′) decides C2-Plain's equality; Kan composition untested.
+- [Swan's identity type in Cartesian cubical type
+  theory](swan-identity.md): `CartesianInterval_Conj`, C1a's
+  cofibrations with conjunction, 2026-11-07: they take §2.16's three
+  rules, entailment stays decidable, so C5's identity type follows
+  §2.16.
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).

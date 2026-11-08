@@ -132,7 +132,7 @@ two together.
 | `CartesianUniverses` | `CartesianInterval`, as an extension, `LibCubical` and `LibRen` |
 | `CartesianUniverses_SNe` | `CartesianUniverses` (its syntax and syntax laws), `CartesianInterval` and `LibRen` |
 | `LibCert` | nothing |
-| `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session, D1 to D5 with D2-W, C1a to C1c with C1b-SNe, C2, C2-Plain, C3, C4 and C4-SNe |
+| `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session, D1 to D5 with D2-W, C1a to C1c with C1a-Conj and C1b-SNe, C2, C2-Plain, C3, C4 and C4-SNe |
 
 `LibCert` holds the certificates of the map's columns, a `Decider`
 for Dec (owner request of 2026-10-22). `Certificates` gives one

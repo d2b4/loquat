@@ -1,5 +1,5 @@
-(** Certificates of the Dec cells of map section 7: for C1a a [Decider]
-    of entailment, and for C1b, C1b-SNe and C1c a bundle of one
+(** Certificates of the Dec cells of map section 7: for C1a and
+    C1a-Conj a [Decider] of entailment, and for C1b, C1b-SNe and C1c a bundle of one
     [Decider] for each judgment (LibCert's [PropDeciders.v]), built
     from their decision procedures. The contexts of C1b and C1c pair
     cofibrations with types. C1b and C1b-SNe decide their whole syntax;
@@ -19,6 +19,7 @@
 From Stdlib Require Import List.
 From Loquat.LibCert Require Import PropDeciders.
 From Loquat.CartesianInterval Require Decision.
+From Loquat.CartesianInterval_Conj Require Decision.
 From Loquat.CartesianPaths Require CheckerDecision FaceDecision.
 From Loquat.CartesianPaths_SNe Require CheckerDecision Decision.
 From Loquat.CartesianPiSigma Require CheckerDecision FaceDecision.
@@ -32,6 +33,16 @@ Definition c1a_dec :
      decide_correct '(phi, a) _ :=
        conj (Loquat.CartesianInterval.Decision.decide_sound phi a)
          (Loquat.CartesianInterval.Decision.decide_complete phi a) |}.
+
+(** * C1a-Conj *)
+
+Definition c1a_conj_dec :
+  Decider (fun _ => True)
+    (fun '(phi, a) => Loquat.CartesianInterval_Conj.Entailment.entails phi a) :=
+  {| decide '(phi, a) := Loquat.CartesianInterval_Conj.Decision.decide phi a;
+     decide_correct '(phi, a) _ :=
+       conj (Loquat.CartesianInterval_Conj.Decision.decide_sound phi a)
+         (Loquat.CartesianInterval_Conj.Decision.decide_complete phi a) |}.
 
 (** * C1b *)
 

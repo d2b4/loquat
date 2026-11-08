@@ -38,7 +38,7 @@ Print Assumptions Loquat.CartesianInterval.Unifiers.sat_face.
 
 (** * CartesianInterval_Conj (C1a-Conj) *)
 
-From Loquat.CartesianInterval_Conj Require Stability Semantics.
+From Loquat.CartesianInterval_Conj Require Stability Semantics Decision.
 
 Print Assumptions Loquat.CartesianInterval_Conj.Stability.entails_weaken.
 Print Assumptions Loquat.CartesianInterval_Conj.Stability.entails_subst.
@@ -48,6 +48,11 @@ Print Assumptions Loquat.CartesianInterval_Conj.Stability.cof_eq_hyp.
 Print Assumptions Loquat.CartesianInterval_Conj.Stability.cof_eq_subst.
 Print Assumptions Loquat.CartesianInterval_Conj.Semantics.entails_sound.
 Print Assumptions Loquat.CartesianInterval_Conj.Semantics.consistent.
+Print Assumptions Loquat.CartesianInterval_Conj.Decision.decide_sound.
+Print Assumptions Loquat.CartesianInterval_Conj.Decision.decide_complete.
+Print Assumptions Loquat.CartesianInterval_Conj.Decision.entails_complete.
+Print Assumptions Loquat.CartesianInterval_Conj.Decision.entails_dec.
+Print Assumptions Loquat.CartesianInterval_Conj.Decision.cof_eq_dec.
 
 (** * CartesianPaths (C1b) *)
 
@@ -1930,6 +1935,7 @@ Print Assumptions Loquat.CartesianGlue_Plain.NbeCompleteness.nbe_norm_ty.
 From Loquat.Certificates Require DecCubical DecGlue DecGluePlain DecCircle DecUniversesSNe DecUniverses.
 
 Print Assumptions Loquat.Certificates.DecCubical.c1a_dec.
+Print Assumptions Loquat.Certificates.DecCubical.c1a_conj_dec.
 Print Assumptions Loquat.Certificates.DecCubical.c1b_deciders.
 Print Assumptions Loquat.Certificates.DecCubical.c1b_sne_deciders.
 Print Assumptions Loquat.Certificates.DecCubical.c1c_deciders.

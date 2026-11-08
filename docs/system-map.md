@@ -375,7 +375,7 @@ batch adapts code.
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C1a. The Cartesian interval and its cofibrations: dimension terms, cofibrations closed under equality, disjunction and ∀, and entailment (`CartesianInterval/`) | present | present (weakening, dimension substitution, cut) | n/a | n/a | n/a | n/a | present (decision of entailment) |
-| C1a-Conj. Variant of C1a with conjunction of cofibrations and an equality of interprovable ones, the rules Angiuli et al. add for identity types (`CartesianInterval_Conj/`) | present | present (weakening, dimension substitution, cut; equality of cofibrations an equivalence and a congruence, respected by entailment, stable under substitution) | n/a | n/a | n/a | n/a | absent |
+| C1a-Conj. Variant of C1a with conjunction of cofibrations and an equality of interprovable ones, the rules Angiuli et al. add for identity types (`CartesianInterval_Conj/`) | present | present (weakening, dimension substitution, cut; equality of cofibrations an equivalence and a congruence, respected by entailment, stable under substitution) | n/a | n/a | n/a | n/a | present (decision of entailment, complete for the cube model, and of the equality of cofibrations) |
 | C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, by a model over two points; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker) |
 | C1b-SNe. Variant of C1b's fragment without Kan composition or cofibrations, normalized with stabilized neutrals (`CartesianPaths_SNe/`) | present | present (dimension substitution, renaming) | present (subject reduction, determinism) | present (every term and type equal to a normal form; stabilized neutrals, pointwise) | present (consistency, from completeness of evaluation; canonicity, from normalization) | n/a | present (decision of equality of terms and of types, by evaluation; of typing, by a bidirectional checker) |
 | C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes (`CartesianPiSigma/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (consistency, in a model of closed terms and from Dec's completeness; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose λ, pairs, `abort` and systems stand in checking positions) |
@@ -413,8 +413,9 @@ batch adapts code.
   `CartesianInterval_Conj.md`): C1a's dimension terms, with
   cofibrations of its own closed under conjunction, C1a's rules, and
   the three rules of the paper's §2.16 (p. 454). Equality of
-  cofibrations is interprovability, its one rule. Its Dec waits on the
-  experiment's part (s2) (`docs/experiments/swan-identity.md`).
+  cofibrations is interprovability, its one rule. Its Dec decides
+  entailment by normal forms that are disjunctions of conjunctions of
+  equations, with C1a's unifier, and equality as entailment both ways.
 - C1b follows the same paper (§§2.4–2.7, 2.10, 2.13), ledger file
   `CartesianPaths.md`, with a primitive heterogeneous composition `com`.
   Its booleans take the paper's second option, after Cohen et al., so
@@ -550,9 +551,8 @@ batch adapts code.
   resizing, which no constructive cubical model is known to validate
   (Uemura, arXiv 1803.06649v3). Natural numbers and sums take
   composition as a formal constructor, as C1 treats `com` at `bool` and
-  C3 at the circle. It starts after C4's Norm, Dec and Cons, and the
-  experiment on Swan's identity type runs before its Spec. Other
-  routes: an indexed inductive family (arXiv 1801.01568v3, §7.6, p. 36;
+  C3 at the circle. Its identity type follows §2.16, with C1a-Conj's
+  rules for cofibrations (experiment of 2026-11-07). Other routes: an indexed inductive family (arXiv 1801.01568v3, §7.6, p. 36;
   Cavallo, CMU-CS-21-100, §5.3, p. 106); path types cannot be identity
   types in some univalent models (Swan, arXiv 1808.00920v3, Theorem
   5.3, p. 15). `docs/literature.md` describes these works.
@@ -711,8 +711,11 @@ runs before the work that depends on it
   cofibrations are equal, and two that close cofibrations under
   conjunction, which C1a's cofibrations lack. So the experiment starts
   from §2.16 and asks whether C1a's cofibrations can take those rules
-  (decided 2026-10-23, decisions.md). Running on C1a-Conj
-  (`CartesianInterval_Conj/`), plan in `docs/experiments/swan-identity.md`.
+  (decided 2026-10-23, decisions.md). Concluded 2026-11-07 on C1a-Conj
+  (`docs/experiments/swan-identity.md`): C1a's cofibrations take the
+  three rules, entailment stays decidable and complete for the cube
+  model, so C5's identity type follows §2.16; whether C1a itself takes
+  conjunction, and how C5 reads an element's cofibration, are C5's.
 - **Lifting plainness from C2's Dec.** C2 decides equality only for
   plain terms, whose `if` motives have no Glue type (decisions.md,
   2026-10-23, option (c)); Sterling and Angiuli decide full judgmental
