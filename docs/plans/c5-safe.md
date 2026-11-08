@@ -7,11 +7,13 @@ Delete this file in the batch that lands its last part. Each part
 leaves `make verify` green and may split further.
 Landed parts are in `git log -- theories/CartesianTarget`.
 
-- (s3b) The typing of the right sides for the circle and universes
-  (`IdentityTyping.v`, `IdentityEquivTyping.v`, `IsEquivTyping.v`,
-  `CircleTyping.v`, `ComUTyping.v`, `CodeInversion.v`) and of the new
-  right sides: `natrec` at a successor, `sumrec` on an injection, J on a
-  pair and the composition in an identity type.
+- (s3c) The typing of the right sides of `sumrec` on an injection and of
+  J on a pair. Inverting `tinl t : TSum A B` through `T_conv` gives only
+  `t : A'` with `TSum A' B'` equal to `TSum A B`, and `TSum` has no
+  injectivity at this stage, as `idpair` and `TId` have none; so
+  `E_sumrec_inl`, `E_sumrec_inr` and `E_idJ_pair` should state the
+  premises of their eliminator and constructor, as `E_fst_beta` does,
+  and the stability proofs follow (a decision for that part's batch).
 - (s4) `Presupposition.v`: every judgment presupposes its context and
   types, with the rules of C5.
 - (s5) `Reduction.v` and `SubjectReduction.v`, with `audit/cells.txt`'s

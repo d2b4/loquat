@@ -52,3 +52,10 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/IdentitySquare.v` | written | C4's `IdentitySquare.v` |
 | `CartesianTarget/GlueTyping.v` | written | C4's `GlueTyping.v`; its proofs but `glue_inv`'s are `LibCubical/GlueTyping.v`'s |
 | `CartesianTarget/ComGlueTyping.v` | written | C4's `ComGlueTyping.v`; its proofs are `LibCubical/ComGlueTyping.v`'s |
+| `CartesianTarget/IdentityTyping.v` | written | C4's `IdentityTyping.v` |
+| `CartesianTarget/IdentityEquivTyping.v` | written | C4's `IdentityEquivTyping.v` |
+| `CartesianTarget/IsEquivTyping.v` | written | C4's `IsEquivTyping.v` |
+| `CartesianTarget/CircleTyping.v` | written | C4's `CircleTyping.v` |
+| `CartesianTarget/ComUTyping.v` | written | C4's `ComUTyping.v` |
+| `CartesianTarget/CodeInversion.v` | written | C4's `CodeInversion.v` |
+| `CartesianTarget/NatrecTyping.v` | written | written for C5's rule `E_natrec_succ`; the form of the inversions is C3's `TypingInversion.v` |
