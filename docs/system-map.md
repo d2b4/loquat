@@ -780,3 +780,17 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
+- `CartesianTarget/StageLaws.v` and `Similarity.v` each state `rrel_match1`..`5` and
+  `rsim_match1`..`5`, the same lemma over a relation (a match on options is related when its
+  scrutinees are equal and its branches related, `RBot` being self-related), and
+  `RenLaws.v`'s `req_ren_match1`..`5` is the same shape over `req (rd_ren xi _) _`. Fixing it
+  states the matches once and shortens both files, which are over the line guideline;
+  `EvalStageExt.v`, `EvalSimilar.v` and `EvalRen.v` build on them, and C5's later parts of (n3)
+  to (n5) would add more uses. Fix, in one batch: prove one family `opt_match1`..`5` in
+  `RenLaws.v` for a relation `R` with `R RBot RBot`, restate the three families through it or
+  remove them, with no headline statement changed.
+- `CartesianTarget/FuelOrder.v` declares `ole_match2` and `ole_match3`, which nothing uses and
+  which are not headline theorems. Fixing it removes dead statements from a file over the line
+  guideline; nothing builds on them. Fix, in one batch: remove both lemmas; no other statement
+  changes.
+
