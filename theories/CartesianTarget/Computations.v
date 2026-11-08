@@ -252,17 +252,6 @@ Proof.
   - apply (cle_up d m2); [exact Hd | exact H2' | lia].
 Qed.
 
-Lemma readback_ty_cle A rho rho' delta m X :
-  cenv_mono rho' -> cenv_le rho rho' ->
-  readback_ty m A (cat rho m) delta = Some X ->
-  forall M, exists m', M <= m' /\ readback_ty m' A (cat rho' m') delta = Some X.
-Proof.
-  intros Hr H E M; destruct (H m) as (m1 & H1).
-  exists (Nat.max M (Nat.max m m1)); split; [lia |].
-  revert E; apply readback_ty_le; [lia | | apply seq_refl].
-  apply (cenv_le_up rho' m1); [exact Hr | exact H1 | lia].
-Qed.
-
 (** Two fuels that read back a computation give the same normal form. *)
 Corollary readback_comp_unique A rho delta c m m' x y :
   cenv_mono rho -> cmono c ->

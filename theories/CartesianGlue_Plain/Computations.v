@@ -3,10 +3,8 @@
     in the fuel, and a cofinal order, in which a computation is below
     another when each of its values is below some value of the other;
     evaluation and [unglue] lifted to computations, monotone and
-    preserving the cofinal order; the open terms of an equivalence
-    applied to a computation; and readback of a computation, once
-    defined, the same at every larger fuel and at every computation
-    above.
+    preserving the cofinal order; and the open terms of an equivalence
+    applied to a computation.
 
     Source: Written here, following C2's Computations.v (CartesianGlue)
     for the fragment, after Abel, Normalization by Evaluation: Dependent
@@ -186,44 +184,4 @@ Lemma cle_apply f rho rho' delta x x' : cenv_mono rho' -> cmono x' ->
 Proof.
   intros Hr Hx H1 H2; apply cle_eval; [apply cmono_ccons; assumption |].
   apply cenv_le_ccons; assumption.
-Qed.
-
-(** * Readback *)
-
-(** A normal form read back at some fuel is read back at every larger
-    fuel, and from every computation above. *)
-Lemma readback_cle A rho rho' delta c d m x :
-  cenv_mono rho' -> cmono d -> cenv_le rho rho' -> cle c d ->
-  readback m A (cat rho m) delta (c m) = Some x ->
-  forall M, exists m', M <= m' /\ readback m' A (cat rho' m') delta (d m') = Some x.
-Proof.
-  intros Hr Hd H1 H2 E M; destruct (H1 m) as (m1 & H1'); destruct (H2 m) as (m2 & H2').
-  exists (Nat.max M (Nat.max m (Nat.max m1 m2))); split; [lia |].
-  revert E; apply readback_le; [lia | | apply seq_refl |].
-  - apply (cenv_le_up rho' m1); [exact Hr | exact H1' | lia].
-  - apply (cle_up d m2); [exact Hd | exact H2' | lia].
-Qed.
-
-Lemma readback_ty_cle A rho rho' delta m X :
-  cenv_mono rho' -> cenv_le rho rho' ->
-  readback_ty m A (cat rho m) delta = Some X ->
-  forall M, exists m', M <= m' /\ readback_ty m' A (cat rho' m') delta = Some X.
-Proof.
-  intros Hr H E M; destruct (H m) as (m1 & H1).
-  exists (Nat.max M (Nat.max m m1)); split; [lia |].
-  revert E; apply readback_ty_le; [lia | | apply seq_refl].
-  apply (cenv_le_up rho' m1); [exact Hr | exact H1 | lia].
-Qed.
-
-(** Two fuels that read back a computation give the same normal form. *)
-Corollary readback_comp_unique A rho delta c m m' x y :
-  cenv_mono rho -> cmono c ->
-  readback m A (cat rho m) delta (c m) = Some x ->
-  readback m' A (cat rho m') delta (c m') = Some y -> x = y.
-Proof.
-  intros Hr Hc Ex Ey; destruct (Nat.le_ge_cases m m') as [H | H].
-  - rewrite (readback_le m m' A (cat rho m) (cat rho m') delta delta (c m) (c m') x H
-               (fun k => Hr k m m' H) (seq_refl _) (Hc m m' H) Ex) in Ey; congruence.
-  - rewrite (readback_le m' m A (cat rho m') (cat rho m) delta delta (c m') (c m) y H
-               (fun k => Hr k m' m H) (seq_refl _) (Hc m' m H) Ey) in Ex; congruence.
 Qed.

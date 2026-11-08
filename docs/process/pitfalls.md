@@ -128,6 +128,7 @@ also goes into its standards.
 
 ## Grep and tooling
 
+- A review's scan for declarations with no reader, finding an audited lemma "unused": `Print Assumptions` lines are not declarations, so a scan that only reads the chunks between declarations misses `audit/` as a reader. A lemma an audit file lists is a headline theorem (its header says so), and removing one is the owner's (`selecting-work.md`, rule 4). Grep `audit/` for each candidate name before recording it (2026-11-08).
 - `dune build ... | head` or `| tail` reports the pipe's status, so a failed build reads as exit 0 in a background task's notification. Print the status inside the command, `(dune build 2>&1; echo status $?) | tail`, and read that line. (2026-11-08)
 ### Grep and search
 
