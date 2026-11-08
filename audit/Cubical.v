@@ -1461,6 +1461,15 @@ Print Assumptions Loquat.CartesianUniverses.CheckerView.by_glue.
 Print Assumptions Loquat.CartesianUniverses.Checker.form.
 Print Assumptions Loquat.CartesianUniverses.Checker.tc.
 
+From Loquat.CartesianUniverses Require CheckerDecision.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerDecision.ctx_dec.
+Print Assumptions Loquat.CartesianUniverses.CheckerDecision.wf_ctx_dec.
+Print Assumptions Loquat.CartesianUniverses.CheckerDecision.wf_ty_dec.
+Print Assumptions Loquat.CartesianUniverses.CheckerDecision.has_ty_dec.
+Print Assumptions Loquat.CartesianUniverses.CheckerDecision.infer_dec.
+Print Assumptions Loquat.CartesianUniverses.CheckerDecision.typable_dec.
+
 From Loquat.CartesianUniverses Require HeadInversion.
 
 Print Assumptions Loquat.CartesianUniverses.HeadInversion.nbety_root.

@@ -18,15 +18,5 @@ and C3's `FaceDecision.v`.
 
 ## Parts
 
-- (e3) The checker: a bidirectional checker for C4's terms, after C3's
-  `Checker*.v` (its fragment of terms whose λ, pairs, `abort`, systems
-  and `glue` stand in checking positions) with the cases of codes,
-  decodings, universes and lifts after C4-SNe's `Checker.v`, proved
-  sound and complete. Split into:
-  - (e3e2) The deciders of typing, after C3's `CheckerDecision.v`:
-    from `Checker.v`'s recursion, at a syntactic context whose
-    well-formedness is decided type by type and which is read as
-    closures (`CheckerCtx.v`'s `ctx_clo`), whether a type is well
-    formed and whether a term has it, for terms of the fragment.
 - (e4) The certificate under `theories/Certificates/`, after
   `DecCircle.v`, and the cell.
