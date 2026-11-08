@@ -8,8 +8,7 @@ this file in the batch that lands its last part. Each part leaves
 Landed parts are in `git log -- theories/CartesianTarget`.
 
 - (n3) The laws of evaluation, as C4's:
-  (n3d) similarity under renaming and dimension substitution; (n3e)
-  evaluation under substitutions.
+  (n3e) evaluation under substitutions.
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.
 - (n5) Gluing for soundness, which gives normalization: a term judged
