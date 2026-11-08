@@ -99,6 +99,8 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/Computations.v` | written | C4's `Computations.v`, kept over C5's readings |
 | `CartesianTarget/NbePerS1.v` | written | C4's `NbePerS1.v`; C1a-Conj's cofibrations |
 | `CartesianTarget/NbeKanClause.v` | written | C4's `NbeKanClause.v`; C1a-Conj's cofibrations |
+| `CartesianTarget/NbePer.v` | written | C4's `NbePer.v`; clauses at nat, empty, unit, sums and identity types (decisions.md, 2026-11-08) |
+| `CartesianTarget/NbePerLevels.v` | written | C4's `NbePerLevels.v` |
 | `CartesianTarget/DomainCom.v` | written | C4's `Domain.v`; compositions read as normal forms, with systems over the clauses of C5's `NormalForms.v` |
 | `CartesianTarget/Abstraction.v` | written | C4's `Abstraction.v`, with the parts of sums and identity types |
 | `CartesianTarget/Evaluation.v` | written | C4's `Evaluation.v`; the equations of C5's `Typing.v` for the new types; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455) |

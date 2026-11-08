@@ -18,6 +18,27 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-08: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): the clauses of C5's completeness model at the
+  types C4 lacks, part (n4c) of C5's Norm (`NbePer.v`). `[TNat]` and
+  `[TEmpty]` follow `[TBool]`: the same normal form at each stage, with
+  a numeral's shape persisting at later stages under its predecessors
+  (`nsame`, against (b) a fixpoint on numerals, which would also need a
+  neutral clause); `[TUnit]` asks `tstar` at each stage. `[TSum]` and
+  `[TId]` ask at each renaming and stage the same head with related
+  parts, or the same neutral (`sum_at`, `id_at`), against (c) reading
+  them through normal forms, since evaluation keeps `RInl`, `RInr` and
+  `RIdPair` values; a head persists at later stages (`cstab`). `[TId]`
+  asks, where the pair's cofibration holds, its path constant at `a0`
+  (`T_idpair`'s premise), and both `[TSum]` and `[TId]` relate the
+  closure a neutral reading holds to the type's own, as `teq_sigma`
+  does at a neutral pair's family. Why: each clause is what evaluation
+  reads at that former: `vnatrec` at the predecessors, `vsumrec` at the
+  payloads, `vidJ` at the path and the neutral's closure. Reversing it
+  costs rewriting those constructors and whatever laws of `teq_` have
+  been proved over them; it stops being cheap once C5's laws of the
+  model (symmetry and transitivity of `teq_`) build on them. Decided
+  under the reversible-decision rule; the owner may overturn it.
+- 2026-11-08: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"; the owner may overturn it): the normal forms of C5's Norm,
   part (n1). A composition at `nat`, a sum or an identity type is
