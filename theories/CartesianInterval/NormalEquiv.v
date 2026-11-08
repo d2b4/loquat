@@ -44,14 +44,6 @@ Proof.
   now rewrite csubst1_var0_up_shift in H.
 Qed.
 
-Lemma eshift_down e :
-  mentions0 e = false -> (dshift_dim (ddown (fst e)), dshift_dim (ddown (snd e))) = e.
-Proof.
-  destruct e as [r s]; unfold mentions0; simpl; intros H.
-  apply orb_false_iff in H as [H1 H2].
-  now rewrite !is_var0_false.
-Qed.
-
 Lemma cshift_disj es :
   cshift (disj es)
   = disj (map (fun e => (dshift_dim (fst e), dshift_dim (snd e))) es).
@@ -138,5 +130,6 @@ Proof.
       apply in_map_iff in Hin as (e0 & <- & Hin).
       apply filter_In in Hin as [Hin Hm]; apply negb_true_iff in Hm.
       apply (in_disj _ e0); [exact Hin|].
-      apply E_hyp; left; unfold edown; simpl; now rewrite (eshift_down e0 Hm).
+      apply E_hyp; left; pose proof (eshift_down e0 Hm) as He.
+      unfold eshift, edown in He; simpl in He; unfold edown; simpl; now rewrite He.
 Qed.

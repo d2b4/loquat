@@ -19,15 +19,6 @@ From Loquat.CartesianInterval Require Import Unify.
 From Loquat.CartesianInterval_Conj Require Export Normal.
 Import ListNotations.
 
-Definition eshift (e : eqn) : eqn := (dshift_dim (fst e), dshift_dim (snd e)).
-
-Lemma eshift_down e : mentions0 e = false -> eshift (edown e) = e.
-Proof.
-  destruct e as [r s]; unfold mentions0; simpl; intros H.
-  apply orb_false_iff in H as [H1 H2].
-  unfold eshift, edown; simpl; now rewrite !is_var0_false.
-Qed.
-
 Lemma cshift_conj C : cshift (conj C) = conj (map eshift C).
 Proof. induction C as [|e C IH]; simpl; [reflexivity | now rewrite <- IH]. Qed.
 

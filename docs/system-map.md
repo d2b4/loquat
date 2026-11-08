@@ -779,13 +779,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C1a-Conj's `NormalEquiv.v` states `eshift_down` (`mentions0 e = false -> eshift (edown e) = e`),
-  which C1a's `NormalEquiv.v` already states with `eshift` unfolded. It concerns equations of
-  dimension terms only, not cofibrations, and C1a-Conj already loads C1a's `Normal.v`, which
-  defines `mentions0` and `edown`, through C1a's `Unify.v`; C1a's `NormalEquiv.v` it does not
-  load. Fixing it states the lemma once, for C1a-Conj and any later variant of C1a's cofibrations.
-  Its uses are C1a's `NormalEquiv.v` and C1a-Conj's `NormalEquiv.v`; no audit file lists it. Fix:
-  move `eshift` and `eshift_down` to C1a's `Normal.v`, after `edown`, stating C1a's lemma with
-  `eshift`, and delete C1a-Conj's copy, checking that C1a's proofs that used the unfolded form
-  still go through.

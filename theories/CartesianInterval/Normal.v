@@ -92,6 +92,17 @@ Proof. now destruct r as [| |[|]]. Qed.
 Lemma is_var0_false r : is_var0 r = false -> dshift_dim (ddown r) = r.
 Proof. now destruct r as [| |[|]]. Qed.
 
+(** Weaken an equation past a fresh dimension variable, the inverse of
+    [edown] on one that does not mention index 0. *)
+Definition eshift (e : eqn) : eqn := (dshift_dim (fst e), dshift_dim (snd e)).
+
+Lemma eshift_down e : mentions0 e = false -> eshift (edown e) = e.
+Proof.
+  destruct e as [r s]; unfold mentions0; simpl; intros H.
+  apply orb_false_iff in H as [H1 H2].
+  unfold eshift, edown; simpl; now rewrite !is_var0_false.
+Qed.
+
 Lemma dsubst_up_down sigma r :
   is_var0 r = false ->
   dsubst (dup sigma) r = dshift_dim (dsubst sigma (ddown r)).
