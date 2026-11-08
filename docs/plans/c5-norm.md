@@ -7,10 +7,6 @@ this file in the batch that lands its last part. Each part leaves
 `make verify` green and may split further.
 Landed parts are in `git log -- theories/CartesianTarget`.
 
-- (n2b) The domain with the new types' values and codes, and evaluation,
-  reflection and readback by fuel, reading a system of a composition
-  over the clauses of `Normal.nf` (C1a-Conj) of the canonical
-  cofibration, as `NormalForms.v` does.
 - (n3) The laws of evaluation.
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.

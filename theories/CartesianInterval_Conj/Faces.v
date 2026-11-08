@@ -65,7 +65,7 @@ Proof.
     apply dim_eqb_spec, (Hs e He). }
   exists D; repeat split; [exact HD | | exact HCD].
   destruct (clause_ok D) eqn:E; [reflexivity |].
-  exfalso; apply (clause_ok_not_absurd C Hok), (entails1_trans _ _ _ HCD), clause_absurd, E.
+  exfalso; apply (clause_ok_not_absurd C Hok), (entails1_trans _ _ _ HCD), clause_not_ok, E.
 Qed.
 
 Lemma clause_canon_in C a :
@@ -167,7 +167,7 @@ Proof.
   apply sat_nf in Ha as (D0 & HD0 & HD0s).
   assert (Hok : clause_ok D0 = true).
   { destruct (clause_ok D0) eqn:E; [reflexivity |].
-    pose proof (entails_sound _ _ (clause_absurd D0 E) sigma) as H; simpl in H.
+    pose proof (entails_sound _ _ (clause_not_ok D0 E) sigma) as H; simpl in H.
     enough (d0 = d1) by discriminate.
     apply H; intros c [<- | []]; now apply sat_conj_iff. }
   assert (Hin : In (clause_canon D0) (canon_clauses a)) by now apply clause_canon_in.

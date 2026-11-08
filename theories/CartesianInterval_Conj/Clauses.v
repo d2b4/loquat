@@ -70,7 +70,7 @@ Proof.
   symmetry; apply H; intros c [<- | []]; now apply sat_conj_iff.
 Qed.
 
-Lemma clause_absurd C : clause_ok C = false -> entails [conj C] cbot.
+Lemma clause_not_ok C : clause_ok C = false -> entails [conj C] cbot.
 Proof.
   unfold clause_ok; pose proof (solve_entails [conj C] C dvar (entails_hyp_conj C)
     (fun k => E_refl _ _)) as H.
@@ -221,7 +221,7 @@ Proof.
   intros Hok; assert (Hok' : clause_ok (clause_canon C) = true).
   { destruct (clause_ok (clause_canon C)) eqn:E; [reflexivity |].
     exfalso; apply (clause_ok_not_absurd C Hok).
-    exact (entails1_trans _ _ _ (clause_canon_intro C Hok) (clause_absurd _ E)). }
+    exact (entails1_trans _ _ _ (clause_canon_intro C Hok) (clause_not_ok _ E)). }
   split; [exact Hok' |].
   symmetry; apply clause_canon_equiv; auto using clause_canon_intro, clause_canon_elim.
 Qed.
