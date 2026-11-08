@@ -105,6 +105,11 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbePerIrrel.v` | written | C4's `NbePerIrrel.v`, and through it McTT `per_univ_elem_right_irrel` at `2643df3` (MIT); the new types' cases |
 | `CartesianTarget/NbeRegular.v` | written | C4's `NbeRegular.v`; the new eliminators' clauses of `fuel_mono` and `eval_vrel` |
 | `CartesianTarget/NbeS1Laws.v` | written | C4's `NbeS1Laws.v`; C1a-Conj's cofibrations |
+| `CartesianTarget/NbePerUnfold.v` | written | C4's `NbePerUnfold.v` |
+| `CartesianTarget/NbeRegularRead.v` | written | C4's `NbeRegularRead.v` |
+| `CartesianTarget/NbeExtReadings.v` | written | C4's `NbeExtReadings.v`; the relations at the new types |
+| `CartesianTarget/NbeExtSumId.v` | written | no source for the clauses at sums and identity types; `cresp`, `cext` from C4's `NbePerExt.v` |
+| `CartesianTarget/NbeSimClo.v` | written | C4's `NbeSimClo.v`; the parts of sums and identity types |
 | `CartesianTarget/DomainCom.v` | written | C4's `Domain.v`; compositions read as normal forms, with systems over the clauses of C5's `NormalForms.v` |
 | `CartesianTarget/Abstraction.v` | written | C4's `Abstraction.v`, with the parts of sums and identity types |
 | `CartesianTarget/Evaluation.v` | written | C4's `Evaluation.v`; the equations of C5's `Typing.v` for the new types; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455) |
