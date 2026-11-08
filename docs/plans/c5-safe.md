@@ -7,9 +7,11 @@ Delete this file in the batch that lands its last part. Each part
 leaves `make verify` green and may split further.
 Landed parts are in `git log -- theories/CartesianTarget`.
 
-- (s3c2) The typing of the right side of J on a pair: `scontr_path`
-  from `(a1, refl)` to `(a0, (α, p))` in the singleton type, and
-  transport along it.
+- (s3c2b) Transport along that path and the typing of the right side of
+  J on a pair. `ScontrData.v`'s `sdata` takes that `Λ_.a0` is a path
+  from `a0` to `a1` under `α`, the presupposition of `T_idpair`'s equation,
+  which is not available before (s4); (s4)'s case of `E_idJ_pair` gets it
+  from the induction hypothesis on that premise.
 - (s4) `Presupposition.v`: every judgment presupposes its context and
   types, with the rules of C5.
 - (s5) `Reduction.v` and `SubjectReduction.v`, with `audit/cells.txt`'s

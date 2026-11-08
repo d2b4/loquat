@@ -60,3 +60,6 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/CodeInversion.v` | written | C4's `CodeInversion.v` |
 | `CartesianTarget/NatrecTyping.v` | written | written for C5's rule `E_natrec_succ`; the form of the inversions is C3's `TypingInversion.v` |
 | `CartesianTarget/SumTyping.v` | written | written for C5's rules `E_sumrec_inl` and `E_sumrec_inr`; the form follows `NatrecTyping.v` |
+| `CartesianTarget/ScontrData.v` | written | Angiuli et al., MSCS 2021, §2.16 (p. 454) |
+| `CartesianTarget/ScontrLine.v` | written | Angiuli et al., MSCS 2021, §2.16 (p. 454) |
+| `CartesianTarget/ScontrTyping.v` | written | Angiuli et al., MSCS 2021, §2.16 (p. 454) |
