@@ -779,3 +779,25 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `dpin1`, `dins1_dswap` and `dins1_dpin1` are stated in both `CartesianInterval/Unifiers.v` and
+  `CartesianInterval_Conj/Unifiers.v`, with the same text. They concern dimension terms only, and
+  C1a-Conj's `Syntax.v` already exports C1a's `Syntax.v`, which defines `dins1` and `dswap`. The
+  defect is the one of `eshift_down`, fixed in `f3cc541f`: C5's Safe uses them through
+  `LibCubical.KanTyping`'s parameters, and C5's later files instantiate them again. Fixing it
+  states them once, for C1a, C1a-Conj and any later variant of C1a's cofibrations. Fix: move the
+  three to C1a's `Syntax.v`, after `dswap`, and delete both copies; the instances that name them
+  (`KanTyping.v` of C1c, C2, C3, C4 and C5) find them unchanged.
+- The headers of `CartesianTarget/KanSystems.v` and `KanTyping.v` say "following C5's
+  KanSystems.v" and "following C5's KanTyping.v" (CartesianUniverses): the source is C4's, as the
+  directory they name says and the ledger's rows record. Likewise the group "C4 and C5, top level
+  (8)" of `scripts/duplicate-exceptions.txt` lists fourteen pairs, as commit `972871e7` added six
+  and left the count. Nothing builds on either, but a credit that names the wrong system misleads
+  a reader tracing a file to its source. Fix: write "C4's" in the two headers and "(14)" in the
+  group's header; grep the other headers of `CartesianTarget/` for the same slip.
+- `CartesianInterval_Conj/Stability.v` is 271 lines, over the guideline of 250, since `4c376347`
+  appended the laws of `cof_eq`. They are their own subject (`(** * Equality of cofibrations *)`
+  to the end of the file), and C5's later files use them. Fixing it brings the file under the
+  guideline, by subject. Fix: move that section to a new file `CartesianInterval_Conj/CofEquality.v`
+  that exports `Stability`, with its header and ledger row, and have `CartesianTarget`'s
+  importers of those laws (`CofStability.v`, `DimConv.v` and those above them) load it.
