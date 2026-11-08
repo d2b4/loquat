@@ -64,26 +64,11 @@ Proof. intros c []. Qed.
 
 (** * Unifiers that pin one variable *)
 
-(** Give index 1 the value [c], and fix the others. *)
-Definition dpin1 (c : dim) (n : nat) : dim :=
-  match n with 1 => c | n => dvar n end.
-
 Lemma unifier_pin1 psi c :
   entails psi (ceq (dvar 1) c) -> entails_unifier psi (dpin1 c).
 Proof.
   intros H [|[|k]]; simpl; [apply E_refl | exact H | apply E_refl].
 Qed.
-
-(** Under [z] and [x], inserting [x] under the binder of [z] and then
-    giving it the value [c] is swapping [z] and [x] and then pinning
-    [x] to [c]. The Kan equation of path types uses these at its
-    endpoints (LibCubical.KanTyping). *)
-Lemma dins1_dswap n : dsubst (dscons (dvar 1) dvar) (dup dins1 n) = dswap n.
-Proof. now destruct n as [|[|k]]. Qed.
-
-Lemma dins1_dpin1 c n :
-  dsubst (dscons c dvar) (dup dins1 n) = dsubst (dpin1 c) (dswap n).
-Proof. now destruct n as [|[|k]]. Qed.
 
 Lemma unifier_pin0 psi c :
   entails psi (ceq (dvar 0) c) -> entails_unifier psi (dscons c dshift).

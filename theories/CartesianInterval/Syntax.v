@@ -227,6 +227,21 @@ Definition dswap (n : nat) : dim :=
   | n => dvar n
   end.
 
+(** Give index 1 the value [c], and fix the others. *)
+Definition dpin1 (c : dim) (n : nat) : dim :=
+  match n with 1 => c | n => dvar n end.
+
+(** Under [z] and [x], inserting [x] under the binder of [z] and then
+    giving it the value [c] is swapping [z] and [x] and then pinning
+    [x] to [c]; at [c = x], the pin is the identity. The Kan equation
+    of path types uses these at its endpoints (LibCubical.KanTyping). *)
+Lemma dins1_dswap n : dsubst (dscons (dvar 1) dvar) (dup dins1 n) = dswap n.
+Proof. now destruct n as [|[|k]]. Qed.
+
+Lemma dins1_dpin1 c n :
+  dsubst (dscons c dvar) (dup dins1 n) = dsubst (dpin1 c) (dswap n).
+Proof. now destruct n as [|[|k]]. Qed.
+
 Lemma dswap_comp sigma n :
   dsubst (dup (dup sigma)) (dswap n) = dsubst dswap (dup (dup sigma) n).
 Proof.
