@@ -28,12 +28,5 @@ D5's other type formers and the identity type of Angiuli et al. (MSCS
 
 ## Parts
 
-- (s2) The laws of substitution and of contexts (C4's `SyntaxLaws.v`,
-  `SubstLaws.v`, `ContextLaws.v`), and the right sides of the Kan
-  equations, with transport, singleton contractibility and J's
-  (`KanEquations.v`, `ComLaws.v`).
-- (s3) Equivalences, the composition of Glue types and of the
-  universe (C4's `Equivalences.v`, `ComGlue.v`, `ComGlueLaws.v`,
-  `IdentityEquiv.v`, `ComU.v`).
 - (s4) The judgments (`Typing.v`, `Induction.v`) and an `Example` for
   each judgment and new rule (`Examples.v`); the Spec cell.

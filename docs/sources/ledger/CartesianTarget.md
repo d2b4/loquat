@@ -17,3 +17,14 @@ for the identity type, with D5's empty type, unit and sums
 | File | Kind | Follows |
 | --- | --- | --- |
 | `CartesianTarget/Syntax.v` | written | C4's `Syntax.v`; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455); D5's `DeclarativeTyping.v` |
+| `CartesianTarget/SyntaxLaws.v` | written | C4's `SyntaxLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; the laws derived from its inductions are `LibCubical/DimSubst.v`'s |
+| `CartesianTarget/SubstLaws.v` | written | C4's `SubstLaws.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; the laws derived from its inductions are `LibCubical/TermSubst.v`'s |
+| `CartesianTarget/ContextLaws.v` | written | C4's `ContextLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441); its laws are `LibCubical/Contexts.v`'s |
+| `CartesianTarget/KanEquations.v` | written | C4's `KanEquations.v`; Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447), §2.16 (pp. 454–455); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
+| `CartesianTarget/ComLaws.v` | written | C4's `ComLaws.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
+| `CartesianTarget/IdentityLaws.v` | written | Angiuli et al., MSCS 2021, §2.16 (pp. 454–455); C4's `ComLaws.v`, its form of laws |
+| `CartesianTarget/Equivalences.v` | written | C4's `Equivalences.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
+| `CartesianTarget/ComGlue.v` | written | C4's `ComGlue.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449) |
+| `CartesianTarget/ComGlueLaws.v` | written | C4's `ComGlueLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441), §2.11 (pp. 448–449) |
+| `CartesianTarget/IdentityEquiv.v` | written | C4's `IdentityEquiv.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.12 (p. 450) |
+| `CartesianTarget/ComU.v` | written | C4's `ComU.v`; Angiuli et al., MSCS 2021, §2.12 (p. 450) |
