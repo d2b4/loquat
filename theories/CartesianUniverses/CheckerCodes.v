@@ -11,7 +11,7 @@
     reading, with instances under no hypotheses or absurd ones and under
     pointed ones, as CheckerUniv.v's decodings and lifts. Part (e3d3d2a)
     of C4's Dec (docs/plans/c4-dec.md); codes of path types, whose line
-    stands past a fresh dimension, are part (e3d3d2b).
+    stands past a fresh dimension, are in CheckerCodePath.v.
 
     Source: Written here, after C4-SNe's Checker.v
     (CartesianUniverses_SNe), its case of [cbool], with C4's levels and

@@ -1595,8 +1595,8 @@ From Loquat.CartesianUniverses Require CheckerUnivHead CheckerUniv.
 Print Assumptions Loquat.CartesianUniverses.CheckerUnivHead.cwhd_univ.
 Print Assumptions Loquat.CartesianUniverses.CheckerUnivHead.crel_univ_at.
 Print Assumptions Loquat.CartesianUniverses.CheckerUnivHead.read_univ.
-Print Assumptions Loquat.CartesianUniverses.CheckerUnivHead.read_univ_pointed.
 Print Assumptions Loquat.CartesianUniverses.CheckerUnivHead.read_univ_at.
+Print Assumptions Loquat.CartesianUniverses.CheckerUnivHead.read_univ_unifier.
 Print Assumptions Loquat.CartesianUniverses.CheckerUnivHead.read_univ_pointed_at.
 Print Assumptions Loquat.CartesianUniverses.CheckerUniv.univ_level_cof.
 Print Assumptions Loquat.CartesianUniverses.CheckerUniv.univ_succ_cof.
@@ -1631,6 +1631,13 @@ Print Assumptions Loquat.CartesianUniverses.CheckerCodes.infer_cglue.
 Print Assumptions Loquat.CartesianUniverses.CheckerCodes.infer_cpi_pointed.
 Print Assumptions Loquat.CartesianUniverses.CheckerCodes.infer_csigma_pointed.
 Print Assumptions Loquat.CartesianUniverses.CheckerCodes.infer_cglue_pointed.
+
+From Loquat.CartesianUniverses Require CheckerCodePath.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerCodePath.infer_cpath_by.
+Print Assumptions Loquat.CartesianUniverses.CheckerCodePath.shift_nil_absurd.
+Print Assumptions Loquat.CartesianUniverses.CheckerCodePath.infer_cpath.
+Print Assumptions Loquat.CartesianUniverses.CheckerCodePath.infer_cpath_pointed.
 
 (** * CartesianUniverses_SNe (C4-SNe) *)
 

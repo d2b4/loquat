@@ -31,13 +31,7 @@ and C3's `FaceDecision.v`.
     checker with C4-SNe's cases of codes, decodings, universes and
     lifts, its terms that read a type's head under absurd or pointed
     hypotheses. Split into:
-    - (e3d3d) Glue types, `glue` and `unglue`, codes, decodings,
-      universes and lifts. Split into:
-      - (e3d3d2b) Codes of path types, `cpath`: the line's closure,
-        inferred past a fresh dimension, read at its universe head under
-        the shifted hypotheses, pointed ones at the lifted unifier
-        (CheckerShift.v), and the ends checked against its decodings.
-      - (e3d3d3) Glue types, `glue` and `unglue`.
+    - (e3d3d3) Glue types, `glue` and `unglue`.
   - (e3e) The recursion on the syntax over the fragment, and the
     deciders of typing, after C3's `Checker.v` and
     `CheckerDecision.v`.
