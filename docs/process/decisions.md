@@ -19,6 +19,32 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-07: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"; the owner may overturn it), on two questions that the
+  experiment "Swan's identity type in Cartesian cubical type theory"
+  left to C5's plan ([c5-spec.md](../plans/c5-spec.md)). First, C5's
+  cofibrations. Options: (a) add conjunction and the equality of
+  interprovable cofibrations to C1a, so that C1b to C4 rebuild and every
+  induction on cofibrations there gains a case; (b) C5's terms and
+  judgments over C1a-Conj's cofibrations, C1a's faces, unifiers and
+  face systems restated for them when C5's Norm and Dec need them.
+  Chosen (b): it reopens no present cell, and (a) would touch the
+  proofs of five rows before C5 has a judgment. Second, J. The
+  paper's J is defined by transport and singleton contractibility on
+  an element `(α, p)` (MSCS 2021, §2.16, p. 454), but an element of an
+  identity type has no projections, so J on a variable cannot be a
+  definition. Options: (a) a term former `J_{u.C}(p, c)`, as the
+  paper writes it, whose equation with transport and singleton
+  contractibility takes the identity type's `A` from its premises;
+  (b) the same former carrying `A`, as C4's `com` carries its type,
+  so that the equation's right side, whose composition is in `A`, is
+  a function of its left side, as evaluation and a deterministic
+  reduction need. Chosen (b). The equation applies to pairs only, and
+  J's typing is a rule. The directory is `CartesianTarget`, after
+  D5's `MLTTTarget`.
+  Reversing either costs C5's files only, and stops being cheap once
+  C5's Stab builds on them.
+- 2026-11-07: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"; the owner may overturn it), on how the experiment "Swan's
   identity type in Cartesian cubical type theory" starts
   (`docs/experiments/swan-identity.md`). Options: (a) add conjunction

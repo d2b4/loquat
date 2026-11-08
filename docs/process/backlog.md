@@ -138,6 +138,8 @@ the work it names lands or its question is answered. Not here:
 - 2026-11-06: `reviewing.md`'s units are the map's sections, the systems of section 6 and `LibLogRel`, and they name no
   directory of `Certificates` or `LibCert`, so no review counts their commits or looks at them (13 and 5 commits since
   2026-10-20). Open: which unit takes them.
+- 2026-11-07: C5's Spec, by the parts of
+  [c5-spec.md](../plans/c5-spec.md).
 - 2026-11-07: sweep the files under `theories/` that cite a numbered
   result (264 of 2,769 at that date, by the relaying session's count)
   with the check of `review-checklist.md` on citations, after the

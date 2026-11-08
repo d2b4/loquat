@@ -131,6 +131,7 @@ two together.
 | `CartesianCircle` | `CartesianInterval`, as an extension, `LibCubical` and `LibRen` |
 | `CartesianUniverses` | `CartesianInterval`, as an extension, `LibCubical` and `LibRen` |
 | `CartesianUniverses_SNe` | `CartesianUniverses` (its syntax and syntax laws), `CartesianInterval` and `LibRen` |
+| `CartesianTarget` | `CartesianInterval_Conj`, as an extension, `CartesianInterval` (its dimension terms and their laws), `LibCubical` and `LibRen` |
 | `LibCert` | nothing |
 | `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session, D1 to D5 with D2-W, C1a to C1c with C1a-Conj and C1b-SNe, C2, C2-Plain, C3, C4 and C4-SNe |
 
@@ -226,6 +227,11 @@ restates C3's syntax and judgments in the same way.
 experiment "Injectivity under a cubical universe": C1b-SNe's fragment
 with one universe of codes, over C4's terms with its own judgments, so
 it imports C4's syntax and its laws but not C4's judgments.
+`CartesianTarget` is C5, which extends C4 with natural numbers, the
+empty type, unit, binary sums and an identity type, and restates C4's
+syntax and judgments in the same way, over C1a-Conj's cofibrations,
+whose conjunction the identity type needs; it imports C1a for the
+dimension terms' laws that C1a-Conj does not restate.
 `CartesianGlue_Plain` is C2-Plain, the variant that runs the
 experiment "Lifting plainness from C2's Dec": C2's fragment of
 booleans, `if` and Glue types, over C2's terms with its own judgments,
