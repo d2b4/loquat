@@ -96,12 +96,9 @@ Proof.
 Defined. (* computes: a decider, run by reduction *)
 
 (** An application inferred under no hypotheses or absurd ones. *)
-Definition infer_papp phi t r : phi = [] \/ entails phi cbot -> infers phi t -> infers phi (papp t r).
-Proof.
-  intros Hf it; destruct (entails_dec phi cbot) as [Hb | Nb]; [exact (infer_papp_absurd _ _ _ Hb it) |].
-  destruct phi as [| c phi']; [exact (infer_papp_nil _ _ it) |].
-  exfalso; destruct Hf as [E | Hb]; [discriminate | exact (Nb Hb)].
-Defined. (* computes: a decider, run by reduction *)
+Definition infer_papp phi t r : phi = [] \/ entails phi cbot -> infers phi t -> infers phi (papp t r) :=
+  nil_or_absurd (fun phi => infers phi t -> infers phi (papp t r)) (infer_papp_nil t r)
+    (fun phi => infer_papp_absurd phi t r) phi.
 
 (** * Under pointed hypotheses *)
 

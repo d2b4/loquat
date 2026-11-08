@@ -10,8 +10,10 @@
     term has, in each such context, every type related to a given
     closure, or none. A variable infers its closure in the context, and
     an inferred closure is compared with an expected one by their
-    readings at the faces' unifiers (CheckerConvFaces.v). Part (e3d3a)
-    of C4's Dec (docs/plans/c4-dec.md).
+    readings at the faces' unifiers (CheckerConvFaces.v). A case
+    decided under no hypotheses and under absurd ones is decided under
+    hypotheses that are either ([nil_or_absurd]). Part (e3d3a) of C4's
+    Dec (docs/plans/c4-dec.md).
 
     Source: Written here, following C3's CheckerCases.v
     (CartesianCircle), its [principal], [inferred], [checked],
@@ -90,6 +92,19 @@ Proof.
     exact (proj2 (crel_ty_eq_cof _ _ _ _ _ _ (has_ty_wf_ty _ _ _ _ HT) WA HTC HA) E).
   - intros Ht; destruct (H0 Gamma HG) as (T & (HT & Hp) & HTC); apply NE.
     exact (proj1 (crel_ty_eq_cof _ _ _ _ _ _ (has_ty_wf_ty _ _ _ _ HT) WA HTC HA) (Hp _ Ht)).
+Defined. (* computes: a decider, run by reduction *)
+
+(** * Hypotheses that are none or absurd *)
+
+(** What holds under no hypotheses and under absurd ones holds under
+    hypotheses that are either, by the absurd case when they entail
+    [cbot]. *)
+Definition nil_or_absurd (P : list cof -> Type) (Pn : P []) (Pa : forall phi, entails phi cbot -> P phi) phi :
+  phi = [] \/ entails phi cbot -> P phi.
+Proof.
+  intros Hf; destruct (entails_dec phi cbot) as [Hb | Nb]; [exact (Pa _ Hb) |].
+  destruct phi as [| c phi']; [exact Pn |].
+  exfalso; destruct Hf as [E | Hb]; [discriminate | exact (Nb Hb)].
 Defined. (* computes: a decider, run by reduction *)
 
 (** * Examples *)

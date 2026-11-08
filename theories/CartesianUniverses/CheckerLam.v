@@ -145,9 +145,6 @@ Proof.
 Defined. (* computes: a decider, run by reduction *)
 
 (** A [λ] checked under no hypotheses or absurd ones. *)
-Definition check_lam phi t : phi = [] \/ entails phi cbot -> checks phi t -> checks phi (lam t).
-Proof.
-  intros Hf ct; destruct (entails_dec phi cbot) as [Hb | Nb]; [exact (check_lam_absurd _ _ Hb ct) |].
-  destruct phi as [| c phi']; [exact (check_lam_nil _ ct) |].
-  exfalso; destruct Hf as [E | Hb]; [discriminate | exact (Nb Hb)].
-Defined. (* computes: a decider, run by reduction *)
+Definition check_lam phi t : phi = [] \/ entails phi cbot -> checks phi t -> checks phi (lam t) :=
+  nil_or_absurd (fun phi => checks phi t -> checks phi (lam t)) (check_lam_nil t)
+    (fun phi => check_lam_absurd phi t) phi.

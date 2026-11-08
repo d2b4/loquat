@@ -28,7 +28,6 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Import SyntaxDec NbeSemComplete GluingEnvStage NbePathEnds
   Presupposition TermInversion CheckerCtx CheckerHead CheckerConvFaces CheckerCtxCof CheckerCases
   CheckerSyn CheckerBool CheckerTmConv CheckerShift CheckerPathHead.
@@ -197,12 +196,9 @@ Proof.
 Defined. (* computes: a decider, run by reduction *)
 
 (** A path abstraction checked under no hypotheses or absurd ones. *)
-Definition check_plam phi t : phi = [] \/ entails phi cbot -> checks (cshift_ctx phi) t -> checks phi (plam t).
-Proof.
-  intros Hf ct; destruct (entails_dec phi cbot) as [Hb | Nb]; [exact (check_plam_absurd _ _ Hb ct) |].
-  destruct phi as [| c phi']; [exact (check_plam_nil _ ct) |].
-  exfalso; destruct Hf as [E | Hb]; [discriminate | exact (Nb Hb)].
-Defined. (* computes: a decider, run by reduction *)
+Definition check_plam phi t : phi = [] \/ entails phi cbot -> checks (cshift_ctx phi) t -> checks phi (plam t) :=
+  nil_or_absurd (fun phi => checks (cshift_ctx phi) t -> checks phi (plam t)) (check_plam_nil t)
+    (fun phi => check_plam_absurd phi t) phi.
 
 (** * Examples *)
 

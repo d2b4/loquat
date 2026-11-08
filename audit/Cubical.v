@@ -1440,6 +1440,7 @@ Print Assumptions Loquat.CartesianUniverses.CheckerCtxCof.crel_lookup_cof.
 Print Assumptions Loquat.CartesianUniverses.CheckerCtxCof.crel_ctx_cof_nil.
 Print Assumptions Loquat.CartesianUniverses.CheckerCases.infer_var.
 Print Assumptions Loquat.CartesianUniverses.CheckerCases.check_inferred.
+Print Assumptions Loquat.CartesianUniverses.CheckerCases.nil_or_absurd.
 
 From Loquat.CartesianUniverses Require TermInversion.
 

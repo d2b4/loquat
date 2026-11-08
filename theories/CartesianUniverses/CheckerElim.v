@@ -26,7 +26,6 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Import Decision.
 From Loquat.CartesianUniverses Require Import GluingParts Presupposition TermInversion Injectivity CheckerCtx
   CheckerHead CheckerParts CheckerConvFaces CheckerCases CheckerSyn CheckerBool CheckerFormer CheckerPair.
 Import ListNotations.
@@ -156,12 +155,9 @@ Defined. (* computes: a decider, run by reduction *)
 
 (** An application inferred under no hypotheses or absurd ones. *)
 Definition infer_app phi t u : phi = [] \/ entails phi cbot -> infers phi t -> checks phi u ->
-  infers phi (app t u).
-Proof.
-  intros Hf it cu; destruct (entails_dec phi cbot) as [Hb | Nb]; [exact (infer_app_absurd _ _ _ Hb it cu) |].
-  destruct phi as [| c phi']; [exact (infer_app_nil _ _ it cu) |].
-  exfalso; destruct Hf as [E | Hb]; [discriminate | exact (Nb Hb)].
-Defined. (* computes: a decider, run by reduction *)
+  infers phi (app t u) :=
+  nil_or_absurd (fun phi => infers phi t -> checks phi u -> infers phi (app t u)) (infer_app_nil t u)
+    (fun phi => infer_app_absurd phi t u) phi.
 
 (** * Projections *)
 
@@ -216,16 +212,10 @@ Proof.
 Defined. (* computes: a decider, run by reduction *)
 
 (** Projections inferred under no hypotheses or absurd ones. *)
-Definition infer_fst phi t : phi = [] \/ entails phi cbot -> infers phi t -> infers phi (fst t).
-Proof.
-  intros Hf it; destruct (entails_dec phi cbot) as [Hb | Nb]; [exact (Datatypes.fst (infer_proj_absurd _ _ Hb it)) |].
-  destruct phi as [| c phi']; [exact (infer_fst_nil _ it) |].
-  exfalso; destruct Hf as [E | Hb]; [discriminate | exact (Nb Hb)].
-Defined. (* computes: a decider, run by reduction *)
+Definition infer_fst phi t : phi = [] \/ entails phi cbot -> infers phi t -> infers phi (fst t) :=
+  nil_or_absurd (fun phi => infers phi t -> infers phi (fst t)) (infer_fst_nil t)
+    (fun phi Hb it => Datatypes.fst (infer_proj_absurd phi t Hb it)) phi.
 
-Definition infer_snd phi t : phi = [] \/ entails phi cbot -> infers phi t -> infers phi (snd t).
-Proof.
-  intros Hf it; destruct (entails_dec phi cbot) as [Hb | Nb]; [exact (Datatypes.snd (infer_proj_absurd _ _ Hb it)) |].
-  destruct phi as [| c phi']; [exact (infer_snd_nil _ it) |].
-  exfalso; destruct Hf as [E | Hb]; [discriminate | exact (Nb Hb)].
-Defined. (* computes: a decider, run by reduction *)
+Definition infer_snd phi t : phi = [] \/ entails phi cbot -> infers phi t -> infers phi (snd t) :=
+  nil_or_absurd (fun phi => infers phi t -> infers phi (snd t)) (infer_snd_nil t)
+    (fun phi Hb it => Datatypes.snd (infer_proj_absurd phi t Hb it)) phi.

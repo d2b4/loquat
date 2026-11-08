@@ -160,9 +160,6 @@ Defined. (* computes: a decider, run by reduction *)
 
 (** A pair checked under no hypotheses or absurd ones. *)
 Definition check_pair phi u v : phi = [] \/ entails phi cbot -> checks phi u -> checks phi v ->
-  checks phi (pair u v).
-Proof.
-  intros Hf cu cv; destruct (entails_dec phi cbot) as [Hb | Nb]; [exact (check_pair_absurd _ _ _ Hb cu cv) |].
-  destruct phi as [| c phi']; [exact (check_pair_nil _ _ cu cv) |].
-  exfalso; destruct Hf as [E | Hb]; [discriminate | exact (Nb Hb)].
-Defined. (* computes: a decider, run by reduction *)
+  checks phi (pair u v) :=
+  nil_or_absurd (fun phi => checks phi u -> checks phi v -> checks phi (pair u v)) (check_pair_nil u v)
+    (fun phi => check_pair_absurd phi u v) phi.

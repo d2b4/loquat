@@ -168,12 +168,10 @@ Proof. intros (Y & (l & -> & Ha & Hb) & E)%has_ty_inv; exists l; exact (conj E (
 
 (** A closure read as a universe under no hypotheses or absurd ones. *)
 Definition read_univ_nil_absurd phi : phi = [] \/ entails phi cbot -> forall D A rho delta,
-  (exists Gamma T, ctx_of phi D Gamma /\ ty_of phi Gamma (A, rho, delta) T) -> univ_reading phi D A rho delta.
-Proof.
-  intros Hf D A rho delta Ex; destruct (entails_dec phi cbot) as [Hb | Nb]; [exact (read_univ_absurd _ _ _ _ _ Hb) |].
-  destruct phi as [| c phi']; [exact (read_univ_at _ _ _ _ Ex) |].
-  exfalso; destruct Hf as [E | Hb]; [discriminate | exact (Nb Hb)].
-Defined. (* computes: a decider, run by reduction *)
+  (exists Gamma T, ctx_of phi D Gamma /\ ty_of phi Gamma (A, rho, delta) T) -> univ_reading phi D A rho delta :=
+  nil_or_absurd (fun phi => forall D A rho delta,
+    (exists Gamma T, ctx_of phi D Gamma /\ ty_of phi Gamma (A, rho, delta) T) -> univ_reading phi D A rho delta)
+    read_univ_at (fun phi Hb D A rho delta _ => read_univ_absurd phi D A rho delta Hb) phi.
 
 Definition infer_cpi phi a b (Hf : phi = [] \/ entails phi cbot) : infers phi a -> checks phi b -> infers phi (cpi a b) :=
   infer_cfam_by phi (read_univ_nil_absurd phi Hf) cpi (T_cpi phi) (cpi_inv_univ phi) a b.

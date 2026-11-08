@@ -114,12 +114,9 @@ Definition form_el_pointed phi F theta a
   infers phi a -> forms phi (TEl a) := form_el_by phi (fun D A rho delta => read_univ_pointed_at phi F theta D A rho delta HF Hs He) a.
 
 (** A decoding formed under no hypotheses or absurd ones. *)
-Definition form_el phi a : phi = [] \/ entails phi cbot -> infers phi a -> forms phi (TEl a).
-Proof.
-  intros Hf ia; destruct (entails_dec phi cbot) as [Hb | Nb]; [exact (form_el_absurd _ _ Hb ia) |].
-  destruct phi as [| c phi']; [exact (form_el_nil _ ia) |].
-  exfalso; destruct Hf as [E | Hb]; [discriminate | exact (Nb Hb)].
-Defined. (* computes: a decider, run by reduction *)
+Definition form_el phi a : phi = [] \/ entails phi cbot -> infers phi a -> forms phi (TEl a) :=
+  nil_or_absurd (fun phi => infers phi a -> forms phi (TEl a)) (form_el_nil a)
+    (fun phi => form_el_absurd phi a) phi.
 
 (** * Lifts *)
 
@@ -142,12 +139,9 @@ Definition infer_clift_pointed phi F theta a
     (fun Gamma j l => univ_succ_cof phi Gamma theta j l (pointed_sat _ _ _ HF Hs)) a.
 
 (** A lift inferred under no hypotheses or absurd ones. *)
-Definition infer_clift phi a : phi = [] \/ entails phi cbot -> infers phi a -> infers phi (clift a).
-Proof.
-  intros Hf ia; destruct (entails_dec phi cbot) as [Hb | Nb]; [exact (infer_clift_absurd _ _ Hb ia) |].
-  destruct phi as [| c phi']; [exact (infer_clift_nil _ ia) |].
-  exfalso; destruct Hf as [E | Hb]; [discriminate | exact (Nb Hb)].
-Defined. (* computes: a decider, run by reduction *)
+Definition infer_clift phi a : phi = [] \/ entails phi cbot -> infers phi a -> infers phi (clift a) :=
+  nil_or_absurd (fun phi => infers phi a -> infers phi (clift a)) (infer_clift_nil a)
+    (fun phi => infer_clift_absurd phi a) phi.
 
 (** * Examples *)
 
