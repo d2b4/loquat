@@ -20,9 +20,7 @@
 
     License: MIT. *)
 
-From Stdlib Require Import List.
 From Loquat.LibRen Require Import Renamings.
-Import ListNotations.
 
 #[local] Set Default Proof Using "All".
 

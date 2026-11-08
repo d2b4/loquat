@@ -779,10 +779,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `LibCubical/EquivTyping.v`, `GlueTyping.v`, `IdentityEquivTyping.v`, `IdentityTyping.v` and
-  `IsEquivTyping.v` import `Stdlib.List` and `ListNotations` and use neither, and
-  `CartesianTarget/ScontrData.v` imports `CartesianInterval_Conj.Entailment`, which it does not use.
-  The first four files import nothing else, so `List` reaches them by no other route. Fixing it
-  leaves each file importing what it uses; nothing builds on the lines. Fix, in one batch: take
-  the imports out, and rebuild.

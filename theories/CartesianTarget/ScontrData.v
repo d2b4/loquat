@@ -17,7 +17,6 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval_Conj Require Import Entailment.
 From Loquat.CartesianTarget Require Export Functionality.
 From Loquat.CartesianTarget Require Import KanSystems.
 Import ListNotations.

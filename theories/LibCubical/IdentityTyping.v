@@ -19,9 +19,6 @@
 
     License: MIT. *)
 
-From Stdlib Require Import List.
-Import ListNotations.
-
 #[local] Set Default Proof Using "All".
 
 Section IdentityTyping.

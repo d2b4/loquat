@@ -22,9 +22,6 @@
 
     License: MIT. *)
 
-From Stdlib Require Import List.
-Import ListNotations.
-
 (** Every lemma takes all of the section's variables, in their order. *)
 #[local] Set Default Proof Using "All".
 
