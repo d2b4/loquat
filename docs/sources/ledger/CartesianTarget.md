@@ -82,6 +82,9 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/ReadingLaws.v` | written | C4's `ReadingLaws.v`; the readings of sums and identity types |
 | `CartesianTarget/RenLaws.v` | written | C4's `RenLaws.v`; the compositions over clauses and the readings of sums and identity types |
 | `CartesianTarget/EvalRen.v` | written | C4's `EvalRen.v`; Abel, habilitation thesis, §3.2 (p. 21); the new types and eliminators |
+| `CartesianTarget/StageLaws.v` | written | C4's `StageLaws.v`; the readings of injections and of elements of identity types, the stuck compositions over clauses |
+| `CartesianTarget/EvalStageExt.v` | written | C4's `EvalStageExt.v`; the new types and eliminators |
+| `CartesianTarget/EvalStage.v` | written | C4's `EvalStage.v`; the new types and eliminators |
 | `CartesianTarget/DomainCom.v` | written | C4's `Domain.v`; compositions read as normal forms, with systems over the clauses of C5's `NormalForms.v` |
 | `CartesianTarget/Abstraction.v` | written | C4's `Abstraction.v`, with the parts of sums and identity types |
 | `CartesianTarget/Evaluation.v` | written | C4's `Evaluation.v`; the equations of C5's `Typing.v` for the new types; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455) |
