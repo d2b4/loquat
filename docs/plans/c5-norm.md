@@ -8,7 +8,9 @@ this file in the batch that lands its last part. Each part leaves
 Landed parts are in `git log -- theories/CartesianTarget`.
 
 - (n3) The laws of evaluation, as C4's:
-  (n3e) evaluation under substitutions.
+  (n3e2) evaluation under a substitution above an environment of its values, in
+  the order of C4's `SubstOrderSup.v` and `EvalSubstSup.v`, so that a substituted term and the term
+  under the environment of its values compute cofinally alike.
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.
 - (n5) Gluing for soundness, which gives normalization: a term judged

@@ -50,6 +50,7 @@ also goes into its standards.
 - `apply` of a constructor, "Unable to find an instance for the variable e" (or `RE`): a variable only a premise fixes, or a new binder. `glu_ne`'s neutral is fixed only by its first premise: use `eapply glu_ne; [exact He | …]`. A new binder on `teq_glue`: pass it (`… RT2 _ RE`), and give `inversion … as […]` and `induction 1 as […]` patterns a slot. `l` and `U` count among a constructor's explicit arguments: `teq_glue` needs fourteen underscores before the relations; a wrong count prints the whole context. (2026-11-06)
 - `exact (crel_ty_cof_unifier _ _ _ HF Hs He _ _ _ (proj1 CB) ...)`, "The term proj1 CB has type cereg rho' while it is expected to have type ...": the premise's type is `cereg (let '(_, r, _) := C in r)`, which does not reduce while the closure `C` is a hole. Give `C` explicitly, `(B', rho', delta')`. (2026-11-07)
 
+- `apply L, H` with `H` an unfolded `erel`, as `destruct` of a regularity leaves it (`forall k sigma sigma', …` against L's premise `erel ρ ρ`): "Unable to unify" (2026-11-08). Pass it by conversion: `apply L; exact H`.
 ## Rocq: `rewrite`, `destruct`, `simpl` and selectors
 
 - `rewrite (ty_dsubst_ext A _ tau' H)` after `ty_dsubst_comp`, "Found no subterm matching": `ty_dsubst_comp` leaves `fun n => dsubst sigma (tau n)`, not `dcomp`. Give that function as the lemma's second argument. (2026-11-08)

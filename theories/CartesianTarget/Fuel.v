@@ -211,7 +211,7 @@ Proof.
   - intros ca ca' c rho rho' d d' r r' a T T' w w' Hca Hr Hd HT Hw;
       destruct ca as [e | | | | | | | A rho0 d0 | | | |]; simpl in Hca |- *;
       rle_other ca'.
-    + subst ca'; apply rle_match2.
+    + subst ca'; apply (opt_ole_match2 rle (fun _ => I)).
       * apply rsys_le; intros C y; apply Hrb;
           [apply env_le_venv, env_le_venv, Hr | apply dcomp_seq; [apply seq_refl | exact (dup_ext _ _ Hd)]
           | apply vle_shift, HT].
@@ -245,7 +245,7 @@ Proof.
        | Some A', Some B', Some Ts, Some b =>
            RNe (TSum A B) rho' (dscons r' d') (com (TSum A' B') r r' (ccanon a) Ts b)
        | _, _, _, _ => RBot end)).
-    { apply rle_match4.
+    { apply (opt_ole_match4 rle (fun _ => I)).
       - intros y; apply Hrt; assumption.
       - intros y; apply Hrt; assumption.
       - apply rsys_le; intros C y; apply Hrb;
@@ -261,8 +261,8 @@ Proof.
       * simpl; apply Hev; [| apply seq_refl].
         apply env_le_econs; [apply vle_out, Hw |].
         apply env_le_econs; [apply vle_vtube, vle_out, HT | exact Hr].
-      * rewrite (clauses_forall_le _ _ _ _ HT is_rinl_le E1) in E2; discriminate.
-      * destruct (clauses_forall_gap _ _ _ _ HT is_rinl_gap E1 E2) as (C & Hin & Hok & HC).
+      * rewrite (clauses_forall_le rle _ _ _ _ HT is_rinl_le E1) in E2; discriminate.
+      * destruct (clauses_forall_gap rle _ _ _ _ HT is_rinl_gap E1 E2) as (C & Hin & Hok & HC).
         destruct (readback_ty n A _ _); [| exact I].
         destruct (readback_ty n B _ _); [| exact I].
         destruct (rsys _ _) eqn:ER; [| exact I].
@@ -274,8 +274,8 @@ Proof.
       * simpl; apply Hev; [| apply seq_refl].
         apply env_le_econs; [apply vle_out, Hw |].
         apply env_le_econs; [apply vle_vtube, vle_out, HT | exact Hr].
-      * rewrite (clauses_forall_le _ _ _ _ HT is_rinr_le E1) in E2; discriminate.
-      * destruct (clauses_forall_gap _ _ _ _ HT is_rinr_gap E1 E2) as (C & Hin & Hok & HC).
+      * rewrite (clauses_forall_le rle _ _ _ _ HT is_rinr_le E1) in E2; discriminate.
+      * destruct (clauses_forall_gap rle _ _ _ _ HT is_rinr_gap E1 E2) as (C & Hin & Hok & HC).
         destruct (readback_ty n A _ _); [| exact I].
         destruct (readback_ty n B _ _); [| exact I].
         destruct (rsys _ _) eqn:ER; [| exact I].
@@ -306,7 +306,7 @@ Proof.
        | Some A', Some t0, Some t1, Some Ts, Some b =>
            RNe (TId A a0 a1) rho' (dscons r' d') (com (TId A' t0 t1) r r' (ccanon a) Ts b)
        | _, _, _, _, _ => RBot end)).
-    { apply rle_match5.
+    { apply (opt_ole_match5 rle (fun _ => I)).
       - intros y; apply Hrt; assumption.
       - intros y; apply Hrb; [exact Hrs | exact Hu | apply Hev; assumption].
       - intros y; apply Hrb; [exact Hrs | exact Hu | apply Hev; assumption].
@@ -321,12 +321,12 @@ Proof.
       destruct Hw0 as (<- & Hp).
       rewrite (part_ty_ext _ _ A Hd), (part_tm_ext _ _ a0 Hd), (part_tm_ext _ _ a1 Hd).
       destruct (clauses_forall _ T is_ridpair) eqn:E1, (clauses_forall _ T' is_ridpair) eqn:E2.
-      * simpl; split; [exact (vidcof_le _ _ _ _ _ _ HT E1) |].
+      * simpl; split; [exact (vidcof_le rle _ _ _ _ _ _ rle_ridpair_head HT E1) |].
         apply Hev; [| apply seq_refl].
         apply env_le_econs; [apply vle_idpath, Hw |].
         apply env_le_econs; [apply vle_vtube, vle_idpath, HT | exact Hr].
-      * rewrite (clauses_forall_le _ _ _ _ HT is_ridpair_le E1) in E2; discriminate.
-      * destruct (clauses_forall_gap _ _ _ _ HT is_ridpair_gap E1 E2) as (C & Hin & Hok & HC).
+      * rewrite (clauses_forall_le rle _ _ _ _ HT is_ridpair_le E1) in E2; discriminate.
+      * destruct (clauses_forall_gap rle _ _ _ _ HT is_ridpair_gap E1 E2) as (C & Hin & Hok & HC).
         destruct (readback_ty n A _ _); [| exact I].
         destruct (readback n A _ _ (eval n a0 _ _)); [| exact I].
         destruct (readback n A _ _ (eval n a1 _ _)); [| exact I].
@@ -338,7 +338,7 @@ Proof.
     pose proof (Hx dvar) as Hx0; destruct (x dvar) as [e | | | | | | | | | | |];
       simpl in Hx0; rle_other (x' dvar).
     rewrite Hx0; destruct e;
-      try solve [apply rle_match3;
+      try solve [apply (opt_ole_match3 rle (fun _ => I));
         [ intros y; apply Hrt; [apply env_le_econs; [apply vle_refl | apply env_le_renv, Hr] | exact Hd]
         | intros y; apply Hrb; [apply env_le_econs; [apply vle_refl | exact Hr] | exact Hd | exact Hwz]
         | intros y; apply Hrb;
@@ -357,7 +357,7 @@ Proof.
   - intros C rho rho' delta delta' x x' Hr Hd Hx; simpl.
     pose proof (Hx dvar) as Hx0; destruct (x dvar) as [e | | | | | | | | | | |];
       simpl in Hx0; rle_other (x' dvar).
-    rewrite Hx0; apply rle_match1;
+    rewrite Hx0; apply (opt_ole_match1 rle (fun _ => I));
       [ intros y; apply Hrt; [apply env_le_econs; [apply vle_refl | apply env_le_renv, Hr] | exact Hd]
       | intros C'; apply Hre; [apply env_le_econs; assumption | exact Hd]].
   - intros C l r rho rho' delta delta' x x' Hr Hd Hx; simpl.
@@ -375,7 +375,7 @@ Proof.
       pose proof (env_le_renv S _ _ Hr) as HrS.
       destruct A0 as [| A B | A B | A a0 a1 | c T f B | | k | c | | | | A B | A a0 a1];
         try rle_ok.
-      apply rle_match3.
+      apply (opt_ole_match3 rle (fun _ => I)).
       * intros y; apply Hrt; [apply env_le_econs; [apply Hxv | exact HrS] | exact Hd].
       * intros y; apply Hrb;
           [apply env_le_econs; [intros sigma; exact (Hxv A sigma) | exact HrS] | exact Hd |
@@ -401,7 +401,7 @@ Proof.
         try rle_ok.
       pose proof (Hev a1 _ _ _ _ Hr1e Hd1) as Hva1.
       rewrite (ty_dsubst_ext A _ _ Hd).
-      apply rle_match3.
+      apply (opt_ole_match3 rle (fun _ => I)).
       * intros y; apply Hrt; assumption.
       * intros y; apply Hrt; [| exact Hd].
         apply env_le_econs; [| exact HrS].
@@ -441,7 +441,7 @@ Proof.
     pose proof (Hb dvar) as Hb0; destruct (b dvar) as [e | | | | | | | | | | |];
       simpl in Hb0; rle_other (b' dvar).
     rewrite Hb0; destruct e;
-      try solve [apply rle_match3;
+      try solve [apply (opt_ole_match3 rle (fun _ => I));
         [ intros y; apply Hrt; [apply env_le_econs; [apply vle_refl | apply env_le_renv, Hr] | exact Hd]
         | intros y; apply Hrb; [apply env_le_econs; [apply vle_refl | exact Hr] | exact Hd | exact Hw1]
         | intros y; apply Hrb; [apply env_le_econs; [apply vle_refl | exact Hr] | exact Hd | exact Hw2]
@@ -462,7 +462,7 @@ Proof.
                    (fun sigma => vpapp m (wl' (dcomp sigma dshift)) (sigma 0)) with
            | Some C', Some b', Some l' => reflect m C (econs x' rho') delta' (s1ind C' b' l' e)
            | _, _, _ => RBot end)).
-    { intros e; apply rle_match3.
+    { intros e; apply (opt_ole_match3 rle (fun _ => I)).
       - intros y; apply Hrt; [apply env_le_econs; [apply vle_refl | apply env_le_renv, Hr] | exact Hd].
       - intros y; apply Hrb; [apply env_le_econs; [apply vle_refl | exact Hr] | exact Hd | exact Hwb].
       - intros y; apply Hrb;
