@@ -67,3 +67,6 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/TransportTyping.v` | written | Angiuli et al., MSCS 2021, §2.16 (p. 454) |
 | `CartesianTarget/ElimEqTyping.v` | written | C5's rules `E_natrec`, `E_sumrec` and `E_idJ`; the form follows C4's `Presupposition.v` |
 | `CartesianTarget/Presupposition.v` | written | C4's `Presupposition.v` |
+| `CartesianTarget/Reduction.v` | written | C4's `Reduction.v`; Huber, arXiv 1607.04156v2, §2 (pp. 2–4); Angiuli et al., MSCS 2021, §§2.12, 2.14, 2.16 |
+| `CartesianTarget/SubjectReduction.v` | written | C4's `SubjectReduction.v`; Huber, arXiv 1607.04156v2, §2 (p. 2) |
+| `CartesianTarget/Determinism.v` | written | C4's `SubjectReduction.v`; Huber, arXiv 1607.04156v2, §2 (p. 2) |
