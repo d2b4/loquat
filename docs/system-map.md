@@ -792,10 +792,3 @@ techniques.
 - The second half of the same copy: `IsEquivTyping.v`, `ComUTyping.v` and `CircleTyping.v` of the two
   rows. Fix, in one batch after the entry above: the same treatment, over `LibCubical`'s
   `IdentityEquivTyping.v`.
-- `CartesianInterval/Syntax.v` is 308 lines, over the guideline of 250, and 54482016 added 15 to
-  it. It has two subjects: the terms, cofibrations and their substitutions, and the laws of those
-  substitutions (`dup_ext` on, with `dswap`, `dins1` and `dpin1`). Nineteen files under `theories/`
-  import it directly. Fixing it brings the file under the guideline, by subject. Fix: split the
-  file at "Contexts of cofibrations, and two renamings" into a new `CartesianInterval/SyntaxLaws.v`,
-  with its header and ledger row, exporting `Syntax`, and make the importers that use those
-  declarations load it.

@@ -11,7 +11,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List PeanoNat Lia.
-From Loquat.CartesianInterval Require Import Stages Syntax.
+From Loquat.CartesianInterval Require Import Stages SyntaxLaws.
 From Loquat.CartesianUniverses Require Export GluingFamilyMove.
 From Loquat.CartesianUniverses Require Import NbeRegular ReadingLaws SyntaxLaws
   DimStability NbeCtx.

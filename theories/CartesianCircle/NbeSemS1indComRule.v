@@ -132,7 +132,7 @@ Proof.
   assert (Ed : forall z, dsubst (dcomp dvar delta) z = dsubst delta z)
     by (intros z; rewrite dsubst_dcomp, dsubst_id; reflexivity).
   assert (Ea : csubst (dcomp dvar delta) a = csubst delta a)
-    by (apply Syntax.csubst_ext; intros n; exact (Ed (dvar n))).
+    by (apply SyntaxLaws.csubst_ext; intros n; exact (Ed (dvar n))).
   pose proof (creg_eval (tm_subst tau X) _ delta G) as RX.
   (* The scrutinee reads a stuck composition at every later stage off the
      trivial ones. *)
@@ -144,7 +144,7 @@ Proof.
       rewrite <- !dsubst_dcomp; cbn [tm_subst]; apply s1_chcom.
       + rewrite !dsubst_dcomp; exact Qs.
       + intros H; apply Qas; rewrite <- Ea, Semantics.sat_csubst_dcomp; exact H.
-    - intros sg; rewrite Syntax.csubst_comp; reflexivity. }
+    - intros sg; rewrite SyntaxLaws.csubst_comp; reflexivity. }
   assert (ET : ty_subst tau T = ty_subst (scons (tm_subst tau X) tau) C)
     by (rewrite ty_subst_subst1, ty_subst1_up; reflexivity).
   pose proof (cv_csem _ _ _ _ _ Hl) as Hl'.

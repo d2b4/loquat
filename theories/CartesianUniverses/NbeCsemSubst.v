@@ -26,7 +26,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianInterval Require Syntax.
+From Loquat.CartesianInterval Require SyntaxLaws.
 From Loquat.CartesianUniverses Require Export NbeSemGlueTy.
 From Loquat.CartesianUniverses Require Import ContextLaws.
 Import ListNotations.
@@ -143,7 +143,7 @@ Lemma csem_subst_dc_dlift phi Gamma sigma Delta : csem_subst_dc phi Gamma sigma 
 Proof.
   intros S zeta; set (z := fun n => dsubst zeta (dshift n)).
   assert (Ec : map (csubst zeta) (cshift_ctx phi) = map (csubst z) phi).
-  { unfold cshift_ctx, cshift; rewrite map_map; apply map_ext; intros a; apply Syntax.csubst_comp. }
+  { unfold cshift_ctx, cshift; rewrite map_map; apply map_ext; intros a; apply SyntaxLaws.csubst_comp. }
   rewrite Ec, <- (dctx_dshift Gamma), <- (dctx_dshift Delta), (dctx_comp dshift zeta Gamma),
     (dctx_comp dshift zeta Delta).
   refine (csem_subst_sext _ _ _ _ _ _ (S z)); intros n; unfold dlift, tm_dshift.

@@ -25,7 +25,7 @@ Source: Written here, following C2's NbeKanValidDsubst.v
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision Stability.
-From Loquat.CartesianInterval Require Syntax.
+From Loquat.CartesianInterval Require SyntaxLaws.
 From Loquat.CartesianCircle Require Export NbeKanValid.
 From Loquat.CartesianCircle Require Import ComGlueLaws ContextLaws SyntaxLaws.
 Import ListNotations.
@@ -49,7 +49,7 @@ Lemma csv_dsubst zeta phi Gamma A A' : csv phi Gamma A A' ->
   csv (map (csubst zeta) phi) (dctx zeta Gamma) (ty_dsubst zeta A) (ty_dsubst zeta A').
 Proof.
   intros H z; rewrite dctx_comp, !ty_dsubst_comp, map_map,
-    (map_ext _ _ (Syntax.csubst_comp z zeta)); apply H.
+    (map_ext _ _ (SyntaxLaws.csubst_comp z zeta)); apply H.
 Qed.
 
 (** * Validity, substituted *)
@@ -91,5 +91,5 @@ Proof.
     split; [exact (IHB zeta _ _ _ KB) |].
     intros z; change (csubst zeta a :: map (csubst zeta) phi) with (map (csubst zeta) (a :: phi)).
     rewrite dctx_comp, !tm_dsubst_comp, <- ty_dsubst_equiv, ty_dsubst_comp, map_map,
-      (map_ext _ _ (Syntax.csubst_comp z zeta)); apply Hf.
+      (map_ext _ _ (SyntaxLaws.csubst_comp z zeta)); apply Hf.
 Qed.

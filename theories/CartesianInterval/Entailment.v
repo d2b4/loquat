@@ -33,7 +33,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval Require Export Syntax.
+From Loquat.CartesianInterval Require Export SyntaxLaws.
 Import ListNotations.
 
 (** * The rules *)

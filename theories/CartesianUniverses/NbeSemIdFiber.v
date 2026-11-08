@@ -202,7 +202,7 @@ Lemma cfib_dsubst zeta psi Delta c : cfib psi Delta c ->
   cfib (map (csubst zeta) psi) (dctx zeta Delta) (tm_dsubst zeta c).
 Proof.
   intros (H & K); split; [exact (cuniv_tm_dsubst _ _ _ _ H) |].
-  intros z; rewrite dctx_comp, tm_dsubst_comp, map_map, (map_ext _ _ (Syntax.csubst_comp z zeta)); apply K.
+  intros z; rewrite dctx_comp, tm_dsubst_comp, map_map, (map_ext _ _ (SyntaxLaws.csubst_comp z zeta)); apply K.
 Qed.
 
 Lemma cfib_dshift psi Delta c : cfib psi Delta c -> cfib (cshift_ctx psi) (dshift_ctx Delta) (tm_dshift c).

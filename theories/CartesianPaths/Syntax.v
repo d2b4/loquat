@@ -29,7 +29,7 @@
     License: MIT. *)
 
 From Loquat.LibRen Require Export Renamings.
-From Loquat.CartesianInterval Require Export Syntax.
+From Loquat.CartesianInterval Require Export SyntaxLaws.
 
 (** * Types and terms *)
 

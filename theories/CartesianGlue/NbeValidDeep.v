@@ -136,7 +136,7 @@ Proof.
   split; [exact (ckv_dsubst _ zeta _ _ _ KB) |]; split; [exact (IHB zeta _ _ KB CB) |].
   intros z; change (csubst zeta a :: map (csubst zeta) phi) with (map (csubst zeta) (a :: phi)).
   rewrite dctx_comp, !tm_dsubst_comp, <- ty_dsubst_equiv, ty_dsubst_comp, map_map,
-    (map_ext _ _ (Syntax.csubst_comp z zeta)); apply Hf.
+    (map_ext _ _ (SyntaxLaws.csubst_comp z zeta)); apply Hf.
 Qed.
 
 Lemma cv_ty_dsubst zeta phi Gamma A : cv_ty phi Gamma A ->

@@ -40,7 +40,7 @@ Lemma cv_eq_dsubst zeta phi Gamma t u A : cv_eq phi Gamma t u A ->
   cv_eq (map (csubst zeta) phi) (dctx zeta Gamma) (tm_dsubst zeta t) (tm_dsubst zeta u) (ty_dsubst zeta A).
 Proof.
   intros H z; rewrite dctx_comp, !tm_dsubst_comp, ty_dsubst_comp, map_map,
-    (map_ext _ _ (Syntax.csubst_comp z zeta)); apply H.
+    (map_ext _ _ (SyntaxLaws.csubst_comp z zeta)); apply H.
 Qed.
 
 Lemma cv_eq_le psi phi Gamma t u A : Stability.cof_le psi phi -> cv_eq phi Gamma t u A -> cv_eq psi Gamma t u A.

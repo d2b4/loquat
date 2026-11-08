@@ -16,7 +16,7 @@
 
     License: MIT. *)
 
-From Loquat.CartesianInterval Require Import Syntax.
+From Loquat.CartesianInterval Require Import SyntaxLaws.
 
 Lemma dswap_ins1 theta n :
   dscons (theta 1) (fun m => dsubst theta (dins1 m)) n = dsubst theta (dswap n).

@@ -13,7 +13,8 @@ code is adapted.
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `CartesianInterval/Syntax.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436) and §2.4 (p. 438); σ-calculus of Abadi et al.; `csubst_dscons_cshift` moved from C1b's `VcomLaws.v`, `dsubst_shift_dim` and `csubst_shift2` from C1c's `ModelReducts.v`; `dsubst_dscons_shift` from C1c's `NbeKanPathLaws.v`, `dup_shift_comp` from C1c's `Induction.v` |
+| `CartesianInterval/Syntax.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436) and §2.4 (p. 438); σ-calculus of Abadi et al. |
+| `CartesianInterval/SyntaxLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4 (p. 438), §2.7 (p. 442) and §2.10 (p. 447); σ-calculus of Abadi et al.; `csubst_dscons_cshift` moved from C1b's `VcomLaws.v`, `dsubst_shift_dim` and `csubst_shift2` from C1c's `ModelReducts.v`; `dsubst_dscons_shift` from C1c's `NbeKanPathLaws.v`, `dup_shift_comp` from C1c's `Induction.v` |
 | `CartesianInterval/Entailment.v` | written | Angiuli et al., MSCS 2021, §2.4 (pp. 438–439); transport rule of Riehl and Shulman 2017; fresh-variable rule written here |
 | `CartesianInterval/Stability.v` | written | Angiuli et al., MSCS 2021, admissible rules of §2.3 (p. 436) and §2.4 (p. 439); `entails_cshift_bot`, `entails_bot_cons` and `cof_le_tl2` moved from C1b's `Inversion.v` and `CheckerComplete.v`; `cof_le_cut`, `entails_or_r`, `entails_or_l`, `cof_le_mid` and `entails_unshift` moved from C1b's `TypeSplit.v`, `SplitCheck.v` and `CheckerComplete.v`, `cof_le_swap` and `cof_le_swap_shift` from C1c's `Presupposition.v` |
 | `CartesianInterval/Semantics.v` | written | Angiuli et al., MSCS 2021, §2.4 (pp. 437–439), formulas as sieves on the cube category; `sat_cshift` moved from C1c's `NbeKanPathLaws.v`, `sat_csubst_dcomp` from C3's `NbeKanS1Read.v` |
