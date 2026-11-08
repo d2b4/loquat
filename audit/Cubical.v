@@ -1596,7 +1596,14 @@ Print Assumptions Loquat.CartesianUniverses.CheckerUnivHead.cwhd_univ.
 Print Assumptions Loquat.CartesianUniverses.CheckerUnivHead.crel_univ_at.
 Print Assumptions Loquat.CartesianUniverses.CheckerUnivHead.read_univ.
 Print Assumptions Loquat.CartesianUniverses.CheckerUnivHead.read_univ_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerUnivHead.read_univ_at.
+Print Assumptions Loquat.CartesianUniverses.CheckerUnivHead.read_univ_pointed_at.
 Print Assumptions Loquat.CartesianUniverses.CheckerUniv.univ_level_cof.
+Print Assumptions Loquat.CartesianUniverses.CheckerUniv.univ_succ_cof.
+Print Assumptions Loquat.CartesianUniverses.CheckerUniv.form_el_by.
+Print Assumptions Loquat.CartesianUniverses.CheckerUniv.infer_clift_by.
+Print Assumptions Loquat.CartesianUniverses.CheckerUniv.read_univ_absurd.
+Print Assumptions Loquat.CartesianUniverses.CheckerUniv.univ_succ_absurd.
 Print Assumptions Loquat.CartesianUniverses.CheckerUniv.form_univ.
 Print Assumptions Loquat.CartesianUniverses.CheckerUniv.form_el_nil.
 Print Assumptions Loquat.CartesianUniverses.CheckerUniv.form_el_absurd.

@@ -11,6 +11,8 @@
     ([read_univ_pointed]), by CheckerReadHead.v's [read_head] and
     [read_head_pointed] at universes, whose part is a level; the types
     related to it are equal to the universe at the closure's level.
+    Without their fuel, both are readings at their hypotheses
+    ([univ_reading]), over which CheckerUniv.v states its cases.
     Part (e3d3d1) of C4's Dec (docs/plans/c4-dec.md).
 
     Source: Written here, for C4's model, after CheckerPathHead.v's
@@ -119,6 +121,31 @@ Proof.
   destruct (Hp _ _ (ctx_of_pointed _ _ _ HF Hs He _ _ HG) HT0) as (p & E0), Ew as (m & Ew).
   rewrite (crel_univ_at _ _ _ _ _ _ _ _ _ _ (crel_ty_of_cof_nil _ _ _ (proj2 HT0)) (TE_sym _ _ _ _ E0) Ew) in E0.
   exact (TE_trans _ _ _ _ _ (ty_eq_dsubst_conv _ _ _ _ (proj1 HT) Hun) (ty_eq_unifier _ _ _ _ _ Hun (proj1 HG) E0)).
+Defined. (* computes: a decider, run by reduction *)
+
+(** * A reading at hypotheses *)
+
+(** A closure read as a universe at hypotheses: a level whose universe
+    every type related to the closure is equal to under them, or no
+    type related to it equal under them to a universe. *)
+Definition univ_reading phi D A rho delta : Type :=
+  {j : nat | forall Gamma T, ctx_of phi D Gamma -> ty_of phi Gamma (A, rho, delta) T -> ty_eq phi Gamma T (TU j)}
+  + {forall Gamma T, ctx_of phi D Gamma -> ty_of phi Gamma (A, rho, delta) T -> forall j, ~ ty_eq phi Gamma (TU j) T}.
+
+(** The readings under no hypotheses and at a solved face's unifier as
+    readings at their hypotheses, without the fuel. *)
+Definition read_univ_at D A rho delta :
+  (exists Gamma T, ctx_of [] D Gamma /\ ty_of [] Gamma (A, rho, delta) T) -> univ_reading [] D A rho delta.
+Proof.
+  intros Ex; destruct (read_univ D A rho delta Ex) as [[[[j rho'] delta'] [_ Hu]] | Hn]; [left; exists j; exact Hu | right; exact Hn].
+Defined. (* computes: a decider, run by reduction *)
+
+Definition read_univ_pointed_at phi F theta D A rho delta :
+  In F (choices (map nf phi)) -> solve dvar F = Some theta -> (forall e, In e F -> entails phi (eqc e)) ->
+  (exists Gamma T, ctx_of phi D Gamma /\ ty_of phi Gamma (A, rho, delta) T) -> univ_reading phi D A rho delta.
+Proof.
+  intros HF Hs He Ex; destruct (read_univ_pointed phi F theta D A rho delta HF Hs He Ex) as [[[[j rho'] delta'] [_ Hu]] | Hn];
+    [left; exists j; exact Hu | right; exact Hn].
 Defined. (* computes: a decider, run by reduction *)
 
 (** * Examples *)
