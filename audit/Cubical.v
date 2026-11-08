@@ -1412,6 +1412,12 @@ Print Assumptions Loquat.CartesianUniverses.CheckerGlueEquivEq.glue_equiv_read_a
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueEquivEq.glue_equiv_eq.
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueEquivEq.glue_equiv_reads.
 
+From Loquat.CartesianUniverses Require CheckerGlueCheck.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerGlueCheck.glue_check_inv.
+Print Assumptions Loquat.CartesianUniverses.CheckerGlueCheck.check_glue_nil.
+Print Assumptions Loquat.CartesianUniverses.CheckerGlueCheck.check_glue_absurd.
+
 From Loquat.CartesianUniverses Require HeadInversion.
 
 Print Assumptions Loquat.CartesianUniverses.HeadInversion.nbety_root.
