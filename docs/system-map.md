@@ -779,3 +779,12 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `CartesianTarget/ScontrTyping.v` has 311 lines over the 250 of the line guideline and holds two
+  subjects: the identity element built from the paper's line (`plam_scontr_line_typed`,
+  `plam_scontr_line_eq`, `idpair_scontr_line_typed`) and the path in the singleton type
+  (`sgen_second_typed`, `sgen_second_eq`, `sgen_plam_typed`, `scontr_body_typed`,
+  `scontr_path_typed`). Its length is not context a split would repeat. Fixing it brings the file
+  under the guideline; `TransportTyping.v`, `ElimEqTyping.v` and `Presupposition.v` build on it, and
+  C5's Reduction next. Fix, in one batch: move the identity element's lemmas to a new
+  `ScontrIdentity.v`, leaving `ScontrTyping.v` to import it; no statement changes.
