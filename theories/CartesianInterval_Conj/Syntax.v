@@ -82,6 +82,9 @@ Proof.
   - now rewrite (csubst_ext (dup dvar) dvar a dup_id), IHa.
 Qed.
 
+Lemma map_csubst_id phi : map (csubst dvar) phi = phi.
+Proof. rewrite <- (map_id phi) at 2; apply map_ext, csubst_id. Qed.
+
 Lemma csubst_comp sigma tau a :
   csubst sigma (csubst tau a) = csubst (fun n => dsubst sigma (tau n)) a.
 Proof.

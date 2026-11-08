@@ -555,3 +555,9 @@ identical theories/CartesianTarget/ComLaws.v theories/CartesianUniverses/ComLaws
 identical theories/CartesianTarget/ComU.v theories/CartesianUniverses/ComU.v  imports C5's IdentityEquiv
 identical theories/CartesianTarget/IdentityEquiv.v theories/CartesianUniverses/IdentityEquiv.v  imports C5's ComGlueLaws
 identical theories/CartesianTarget/Induction.v theories/CartesianUniverses/Induction.v  imports C5's Typing, ComGlueLaws and IdentityLaws
+identical theories/CartesianCircle/EquivTyping.v theories/CartesianTarget/EquivTyping.v  imports C5's Substitution
+identical theories/CartesianCircle/KanSystems.v theories/CartesianTarget/KanSystems.v  imports C5's Inversion and CofStability
+identical theories/CartesianCircle/KanTyping.v theories/CartesianTarget/KanTyping.v  imports C5's KanSystems and DimConv
+identical theories/CartesianCircle/TypingInversion.v theories/CartesianTarget/TypingInversion.v  imports C5's DimConv and KanTyping
+identical theories/CartesianTarget/CtxConv.v theories/CartesianUniverses/CtxConv.v  imports C5's DimConv, Substitution and CofStability
+identical theories/CartesianTarget/Inversion.v theories/CartesianUniverses/Inversion.v  imports C5's EquivTyping

@@ -7,9 +7,6 @@ Delete this file in the batch that lands its last part. Each part
 leaves `make verify` green and may split further.
 Landed parts are in `git log -- theories/CartesianTarget`.
 
-- (s2) `Inversion.v`, `EquivTyping.v`, `KanSystems.v`, `KanTyping.v`,
-  `CtxConv.v`, `TypingInversion.v` and `FillTyping.v`: the inversions
-  and the typing of composition's parts that the rest use.
 - (s3) The typing of the Kan equations' right sides for paths, Π and Σ,
   Glue types, the circle and universes (`ComPathTyping.v`,
   `ComPiSigmaTyping.v`, `Functionality.v`, `WeakGlueTyping.v`,

@@ -37,3 +37,10 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/Renaming.v` | written | C4's `Renaming.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 | `CartesianTarget/Substitution.v` | written | C4's `Substitution.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 | `CartesianTarget/DimConv.v` | written | C4's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.5 (pp. 440–441); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianTarget/Inversion.v` | written | C4's `Inversion.v` |
+| `CartesianTarget/EquivTyping.v` | written | C4's `EquivTyping.v` |
+| `CartesianTarget/KanSystems.v` | written | C4's `KanSystems.v` |
+| `CartesianTarget/KanTyping.v` | written | C4's `KanTyping.v` |
+| `CartesianTarget/CtxConv.v` | written | C4's `CtxConv.v` |
+| `CartesianTarget/TypingInversion.v` | written | C4's `TypingInversion.v` |
+| `CartesianTarget/FillTyping.v` | written | C4's `FillTyping.v` |

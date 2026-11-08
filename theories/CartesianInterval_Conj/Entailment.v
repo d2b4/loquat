@@ -66,6 +66,12 @@ Definition cof_eq (phi : list cof) (a b : cof) : Prop :=
 
 (** * Derived rules *)
 
+(** A dimension equal to both endpoints makes the hypotheses
+    inconsistent. *)
+Lemma entails_bot01 psi r :
+  entails psi (ceq r d0) -> entails psi (ceq r d1) -> entails psi cbot.
+Proof. intros H0 H1; exact (E_transport psi (ceq (dvar 0) d1) r d0 H0 H1). Qed.
+
 (** The newest hypothesis is entailed. *)
 Lemma entails_head phi a : entails (a :: phi) a.
 Proof. apply E_hyp; now left. Qed.

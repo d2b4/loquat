@@ -31,6 +31,9 @@ also goes into its standards.
 
 ## Rocq: `apply`, `refine` and unification
 
+- `eauto` over a rule whose first premises are `wf_ty phi Gamma ?A` and `wf_ty phi Gamma ?B` with `A`, `B` determined only by a later premise (2026-11-07, C5's `T_sumrec`): it instantiates both at the first matching hypothesis and the premises that fix them then fail. Put the premise that fixes `A` and `B` first.
+- A double binder (`C :: TNat :: Gamma`, the step of `natrec`) needs `eauto` deeper than one binder's depth: `eauto 8` failed where `eauto 12` or a hint for the two binders together succeeded (2026-11-07, C5's `Renaming.v`, `Substitution.v`).
+
 - `cper_r_ccof` and `cper_l_ccof`, "expected to have type ccof ?d (ceval ...)": the `ccof` runs from the computation in the hypothesis to the one wanted, `cper X c d -> ccof d d' -> cper X c d'`, so a `ccof_sym` copied from a neighbouring use is often the wrong way round. `cteq_eenv`'s four regularity arguments are old left, old right, new left, new right. (2026-11-06)
 - `apply L, H`, "Unable to unify"; `apply L with (x := _)` on a goal `glued s Δ T u v`, or `apply rglued_pi_intro` (a lemma concluding at a former) on a type `ty_dsubst σ (ty_dsubst1 r (TPi A B))`, failing or leaving the fixpoint in every later goal; or `first [ intros r; apply lemma | ... ]` taking the first branch on the wrong goal, with evar goals of types such as `list ty`: `apply` unfolds a definition or a `fix` before unifying, so a premise unfolding to a `forall` (`seq`, `env_le`) is unified with its body. Write `apply L; exact H`; give `L` all its arguments with `refine`, or `change` the type to `TPi (...) (...)` first; use `exact (lemma _)` in such branches. (2026-11-05)
 - `apply H, P` with `H` concluding a conjunction (an iff and two laws), or `apply (L ...) in H` with an iff `L` whose two sides both unify with `H`'s type (`cper_swap`, `cper_dshift`): `apply` tries each conjunct or direction and takes the first whose conclusion unifies, so the error names a later step, or a later dimension "could not be inferred". Name the conjunct or the direction, and the type: `apply (proj1 (H x)), P`, `apply (proj1 (cper_dshift (ty_ren S B) _ D r c c' G)) in H`. (2026-11-01)
@@ -146,6 +149,8 @@ also goes into its standards.
 - A script for a review's import check, wrong with no error of its own. Filtering by load closures, it reported every import as sparing a module: it dropped the module from the whole graph, which always spares it; remove only the edge from the file to the import, since a module is spared when no other import of the file reaches it. Removing imports by module name alone, it lost the wrong one ("The variable escape_RedTyEq was not found" in D3's `Validity/Substitution.v`, which imports two `Escape`s); match the `From` prefix with the name. A copy compiled with an import "removed" that is needed: the script deleted the name's first occurrence, in the header's credit, and left the import; edit only the lines from the first `Require` to `Import ListNotations.`, and diff each copy against its file before trusting a pass. (2026-11-07)
 
 ### The MCP server
+
+- `rocq_step_multi` and `rocq_start` on a mutual-induction proof print every goal with its whole context, tens of thousands of characters per tactic tried (2026-11-07, C5's Renaming). To see which goals remain, compile a scratch copy in which the closing tactic is followed by `all: match goal with |- ?G => idtac "GOAL" G end. Abort.` and read only the conclusions.
 
 - `rocq_check` on a body with `..`, "']' expected": it splits sentences there, though the tactic compiles. Write `apply L; try assumption; exact G`. (2026-10-23)
 - `rocq_check`, "Forbidden command 'Cd'": it rejects the word in any case. Name hypotheses `Rd` or `Hd`. (2026-10-31)
