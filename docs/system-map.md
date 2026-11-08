@@ -767,3 +767,26 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C4 lifts a comparison read at each solved face's unifier to the comparison under the hypotheses
+  twice: `CheckerGlueEquiv.v`'s `glue_fun_eq` and `glue_fun_reads` and `CheckerGlueEquivEq.v`'s
+  `glue_equiv_eq` and `glue_equiv_reads` share their proofs but for the per-unifier lemma they
+  call (`tm_eq_on_faces`, `face_solve`, `entails_sound` at the unifier, `has_ty_inst` and the
+  `Forall` split), and `glue_fun_reads_at` and `glue_equiv_reads_at` both derive that the two
+  sides read back from a `cper` by `crel_tm_read` and `crel_cper_crb`. Part (e3d3d3d3b) of
+  `docs/plans/c4-dec.md`, `unglue`, builds on `glue_equiv_eq`, and every later comparison by
+  readings face by face would be a third copy. Fix: state in `CheckerGlueEquiv.v`, beside
+  `read_face`, the lift over a per-unifier equivalence and the lift of per-unifier readings (each
+  over `ctx_of psi D Gamma`, two terms typed under `psi` and a hypothesis at every unifier that
+  satisfies `psi`), and in `CheckerPlam.v`, beside `end_read_cper`, that both sides of a `cper`
+  read back; the four face lemmas and the two `_reads_at` lemmas their instances, their
+  statements unchanged.
+- C4 types a Glue type's equivalence at a stage where its cofibration holds six times inline
+  (`has_ty_inst` at `Instances.sat_cons ... (sat_entails_nil ...)`, then `ty_dsubst_equiv`):
+  twice each in `CheckerGlueParts.v` (`crel_glue_equiv_at`, `crel_glue_equiv_ty`),
+  `CheckerGlueEquiv.v` (`glue_fun_cper_at`, `glue_fun_read_at`) and `CheckerGlueEquivEq.v`
+  (`glue_equiv_cper_at`, `glue_equiv_read_at`); and `glue_fun_cper_at` and `glue_equiv_cper_at`
+  both relate the type's equivalence's value at the closures to the closure's equivalence by the
+  same three lines (`crel_has`, `crel_glue_equiv_at`, `cper_trans`). Every later Glue part of the
+  checker repeats them. Fix: state both in `CheckerGlueParts.v` beside `crel_glue_equiv_at`, and
+  use them at the eight places, statements unchanged.
