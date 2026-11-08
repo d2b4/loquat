@@ -125,6 +125,7 @@ also goes into its standards.
 - `cbool`, `cs1`, `cglue`, `ccanon` and other C3 or C1a names clash when restated in C4: C4's `Syntax.v` names its codes `cU`, `cbool`, `cs1`, `cpi`, `csigma`, `cpath`, `cglue`, `clift`, so C3's predicates are `cboolean` and `s1per`; `ccanon` is `FacesCanon.v`'s, which `Evaluation.v` uses. First `grep -rnw <name> theories/CartesianInterval theories/CartesianUniverses`. (2026-11-05)
 - `Entailment.E_refl` in a file of `CartesianTarget`, "The term has type ... CartesianInterval.Syntax.cof while it is expected to have type ... cof": C1a's `Entailment` is loaded too and the short module name finds it. Write `CartesianInterval_Conj.Entailment.E_refl` (2026-11-08, C5's copies of C4's files).
 - `inversion H as [...]`, "Expects a disjunctive pattern with 13 branches", in a C5 copy of a C4 file: an inversion of `wf_ty` lists one branch per rule, and C5 has five more than C4 (`W_nat`, `W_empty`, `W_unit`, `W_sum`, `W_id`). Add five `|` before the closing `]` (2026-11-08).
+- `Semantics.sat` over C1a-Conj's cofibrations, "has type cof while it is expected to have type CartesianInterval.Syntax.cof": `From Loquat.CartesianInterval_Conj Require Semantics` does not win the short name, since C1a's `Semantics` is loaded too. `Require Import` Conj's and write `sat` (2026-11-08).
 
 ## Grep and tooling
 
