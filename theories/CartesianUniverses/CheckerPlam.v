@@ -11,9 +11,9 @@
     a term typed at a path type's end is equal to the type's end exactly
     when it reads back as the closure's end does ([path_end_read]), an
     instance of the same for any term whose value is related to a value
-    ([end_read_cper]), and
-    the two readings are compared by searching their fuels
-    ([end_read_dec]). When the normal type is not a path type, no type
+    ([end_read_cper]), which also gives that both read back
+    ([end_reads_cper]), and the two readings are compared by searching
+    their fuels ([end_read_dec]). When the normal type is not a path type, no type
     related to the closure is one, and the abstraction has none of them.
     Under absurd hypotheses every type is equal to every other, and the
     body is checked at the booleans. Part (e3d3c4b) of C4's Dec
@@ -42,6 +42,12 @@ Import ListNotations.
 Definition end_read D A rho delta u c : Prop :=
   exists v, (exists m, tm_read m D (A, rho, delta) u = Some v) /\ crb A rho delta c v.
 
+(** The closure, the closures [D] and the value [c] are regular, and
+    both [u] and [c] read back at the closure, at some fuel. *)
+Definition end_reads D A rho delta u c : Prop :=
+  cereg rho /\ Forall clo_reg D /\ creg c /\ (exists k v, tm_read k D (A, rho, delta) u = Some v) /\
+  exists v, crb A rho delta c v.
+
 (** Two values related at a closure related to a type read back alike
     there. *)
 Lemma crel_cper_crb Gamma T A rho delta c0 c : crel_ty Gamma T (A, rho, delta) -> cper A rho delta c0 c ->
@@ -68,6 +74,17 @@ Proof.
   split; intros (v & Ru & Rv); exists v; split; [exact Ru | | exact Ru |].
   - rewrite (Hm _ _ (proj1 (cper_reg _ _ _ _ _ Hc)) Rx Rv); exact Re.
   - rewrite (Hm _ _ (proj2 (cper_reg _ _ _ _ _ Hc)) Re Rv); exact Rx.
+Qed.
+
+(** And a term typed at the type and a value related at the closure to
+    another both read back there. *)
+Lemma end_reads_cper Gamma D T A rho delta u c0 c : crel_ctx Gamma D -> crel_ty Gamma T (A, rho, delta) ->
+  has_ty [] Gamma u T -> cper A rho delta c0 c -> end_reads D A rho delta u c.
+Proof.
+  intros HD HC Hu Hc; split; [exact (proj1 (crel_ty_id _ _ _ _ _ HC)) |].
+  split; [exact (crel_ctx_reg _ _ HD) | split; [exact (proj2 (cper_reg _ _ _ _ _ Hc)) | split]].
+  - destruct (crel_tm_read _ _ _ _ _ Hu HD HC) as (v & (k & Ek) & _); exists k, v; exact Ek.
+  - destruct (crel_cper_crb _ _ _ _ _ _ _ HC Hc) as (w & _ & Re); exists w; exact Re.
 Qed.
 
 (** A term typed at an end of a path type equal to a type related to a

@@ -1405,6 +1405,8 @@ Print Assumptions Loquat.CartesianUniverses.CheckerGlueEquiv.glue_fun_read_at.
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueEquiv.glue_fun_eq.
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueEquiv.glue_fun_reads.
 Print Assumptions Loquat.CartesianUniverses.CheckerGlueEquiv.read_faces_dec.
+Print Assumptions Loquat.CartesianUniverses.CheckerGlueEquiv.read_faces_eq.
+Print Assumptions Loquat.CartesianUniverses.CheckerGlueEquiv.read_faces_reads.
 
 From Loquat.CartesianUniverses Require CheckerGlueEquivEq.
 
@@ -1619,6 +1621,7 @@ From Loquat.CartesianUniverses Require CheckerPlam.
 
 Print Assumptions Loquat.CartesianUniverses.CheckerPlam.path_end_read.
 Print Assumptions Loquat.CartesianUniverses.CheckerPlam.end_read_cper.
+Print Assumptions Loquat.CartesianUniverses.CheckerPlam.end_reads_cper.
 Print Assumptions Loquat.CartesianUniverses.CheckerPlam.end_read_dec.
 Print Assumptions Loquat.CartesianUniverses.CheckerPlam.plam_parts.
 Print Assumptions Loquat.CartesianUniverses.CheckerPlam.check_plam_nil.

@@ -9,12 +9,14 @@
     [glue_fun_cper_at]), and a term typed at the base is equal to it
     exactly when it reads back alike ([glue_fun_read_at]), by
     CheckerPlam.v's [end_read_cper], as [path_end_read] compares a
-    path's ends. Under hypotheses that entail the type's cofibration
+    path's ends. Under hypotheses that entail the type's cofibration,
     that holds on every solved face ([glue_fun_eq]), both sides read
     back there ([glue_fun_reads]), and the comparison is decided by the
     readings. A term compared with a value given at each face's unifier
-    by their readings there is stated once, for any value ([read_face],
-    [read_face_reads], [read_faces_dec]). Part (e3d3d3d2) of C4's Dec
+    by their readings there is stated once, for any value: the
+    comparison ([read_face], [read_faces_eq]), that both sides read
+    back ([read_face_reads], [read_faces_reads]) and the decision
+    ([read_faces_dec]). Part (e3d3d3d2) of C4's Dec
     (docs/plans/c4-dec.md).
 
     Source: Written here, for C4's model, after CheckerPlam.v's
@@ -97,23 +99,6 @@ Proof.
   split; apply E_sym.
 Qed.
 
-(** And both read back at some fuel. *)
-Theorem glue_fun_reads_at Gamma D T c X f B A rho delta m a' T' f' B' rho' delta' s t u :
-  crel_ctx (dctx s Gamma) (map (clo_at s) D) -> crel_ty Gamma T (A, rho, delta) ->
-  ty_eq [] Gamma (TGlue c X f B) T -> ~ entails [] c -> cwhd m A rho delta = (TGlue a' T' f' B', rho', delta') ->
-  decide [] (csubst delta' a') = false -> Semantics.sat s c ->
-  has_ty [] (dctx s Gamma) t (ty_dsubst s X) -> has_ty [] (dctx s Gamma) u (ty_dsubst s B) ->
-  cereg (cenv_shift s rho') /\ Forall clo_reg (map (clo_at s) D) /\
-  (exists k v, tm_read k (map (clo_at s) D) (B', cenv_shift s rho', dcomp s delta') u = Some v) /\
-  exists v, crb B' (cenv_shift s rho') (dcomp s delta') (glue_fun_val (map (clo_at s) D) f' (cenv_shift s rho') (dcomp s delta') t) v.
-Proof.
-  intros HD HC E Nc Ew Hd Hs Ht Hu.
-  destruct (glue_fun_cper_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HD HC E Nc Ew Hd Hs Ht) as (CB & Hc).
-  split; [exact (proj1 (crel_ty_id _ _ _ _ _ CB)) | split; [exact (crel_ctx_reg _ _ HD) | split]].
-  - destruct (crel_tm_read _ _ _ _ _ Hu HD CB) as (v & (k & Ek) & _); exists k, v; exact Ek.
-  - destruct (crel_cper_crb _ _ _ _ _ _ _ CB Hc) as (w & _ & Re); exists w; exact Re.
-Qed.
-
 (** * Face by face *)
 
 (** On the face [F], if unification solves it, the term [u]'s instance
@@ -130,10 +115,7 @@ Definition read_face D A rho delta u (c : (nat -> dim) -> comp) (F : list eqn) :
     some fuel. *)
 Definition read_face_reads D A rho delta u (c : (nat -> dim) -> comp) (F : list eqn) : Prop :=
   match solve dvar F with
-  | Some theta => cereg (cenv_shift theta rho) /\ Forall clo_reg (map (clo_at theta) D) /\ creg (c theta) /\
-      (exists k v, tm_read k (map (clo_at theta) D) (A, cenv_shift theta rho, dcomp theta delta) (tm_dsubst theta u)
-        = Some v) /\
-      exists v, crb A (cenv_shift theta rho) (dcomp theta delta) (c theta) v
+  | Some theta => end_reads (map (clo_at theta) D) A (cenv_shift theta rho) (dcomp theta delta) (tm_dsubst theta u) (c theta)
   | None => True
   end.
 
@@ -157,6 +139,36 @@ Proof.
   intros H; apply Forall_in_dec; intros F HF; exact (read_face_dec _ _ _ _ _ _ _ (H F HF)).
 Defined. (* computes: a decider, run by reduction *)
 
+(** Two terms typed under [ψ] are equal there exactly when they read
+    alike on every solved face, if at each unifier satisfying [ψ] their
+    instances are equal exactly when they read alike there. *)
+Theorem read_faces_eq psi Gamma D T A rho delta x u c : ctx_of psi D Gamma ->
+  has_ty psi Gamma x T -> has_ty psi Gamma u T ->
+  (forall theta, Instances.sat theta psi -> crel_ctx (dctx theta Gamma) (map (clo_at theta) D) ->
+    tm_eq [] (dctx theta Gamma) (tm_dsubst theta x) (tm_dsubst theta u) (ty_dsubst theta T) <->
+    end_read (map (clo_at theta) D) A (cenv_shift theta rho) (dcomp theta delta) (tm_dsubst theta u) (c theta)) ->
+  tm_eq psi Gamma x u T <-> Forall (read_face D A rho delta u c) (choices (map nf psi)).
+Proof.
+  intros HG Hx Hu H; rewrite (tm_eq_on_faces _ _ _ _ _ Hx Hu), !Forall_forall.
+  assert (Hface : forall F, In F (choices (map nf psi)) -> face_tm Gamma T x u F <-> read_face D A rho delta u c F).
+  { intros F HF; pose proof (face_solve psi F HF) as Hfs; unfold face_tm, read_face.
+    destruct (solve dvar F) as [theta |]; [| reflexivity].
+    exact (H theta (proj1 Hfs) (crel_ctx_cof_sat _ _ _ _ (proj1 HG) (proj2 HG) (proj1 Hfs))). }
+  split; intros H' F HF; [apply (proj1 (Hface F HF)) | apply (proj2 (Hface F HF))]; exact (H' F HF).
+Qed.
+
+(** Both sides read back on every solved face, if they do at each
+    unifier satisfying [ψ]. *)
+Theorem read_faces_reads psi Gamma D A rho delta u c : ctx_of psi D Gamma ->
+  (forall theta, Instances.sat theta psi -> crel_ctx (dctx theta Gamma) (map (clo_at theta) D) ->
+    end_reads (map (clo_at theta) D) A (cenv_shift theta rho) (dcomp theta delta) (tm_dsubst theta u) (c theta)) ->
+  forall F, In F (choices (map nf psi)) -> read_face_reads D A rho delta u c F.
+Proof.
+  intros HG H F HF; pose proof (face_solve psi F HF) as Hfs; unfold read_face_reads.
+  destruct (solve dvar F) as [theta |]; [| exact I].
+  exact (H theta (proj1 Hfs) (crel_ctx_cof_sat _ _ _ _ (proj1 HG) (proj2 HG) (proj1 Hfs))).
+Qed.
+
 (** The closure's function applied to [t], at a unifier. *)
 Definition glue_fun_at D f' rho' delta' t theta : comp :=
   glue_fun_val (map (clo_at theta) D) f' (cenv_shift theta rho') (dcomp theta delta') (tm_dsubst theta t).
@@ -176,16 +188,10 @@ Proof.
   pose proof (proj1 (ty_eq_wf_ty _ _ _ _ E)) as W; destruct (wf_glue_inv _ _ _ _ _ _ W) as (_ & _ & Hf).
   assert (Le : cof_le psi [c]) by (intros x [<- | []]; exact Hpc).
   pose proof (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ Hf _ Le) as Hfp.
-  rewrite (tm_eq_on_faces _ _ _ _ _ (has_ty_equiv_app _ _ _ _ _ _ Hfp Ht) Hu), !Forall_forall.
-  assert (Hface : forall F, In F (choices (map nf psi)) ->
-    face_tm Gamma B (app (equiv_fun f) t) u F <-> read_face D B' rho' delta' u (glue_fun_at D f' rho' delta' t) F).
-  { intros F HF; pose proof (face_solve psi F HF) as Hfs; unfold face_tm, read_face.
-    destruct (solve dvar F) as [theta |]; [| reflexivity].
-    pose proof (proj1 Hfs) as Hsat.
-    pose proof (entails_sound _ _ Hpc theta (proj1 (instances_sat_iff theta psi) Hsat)) as Hsc.
-    exact (glue_fun_read_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (crel_ctx_cof_sat _ _ _ _ (proj1 HG) (proj2 HG) Hsat)
-      HC E Nc Ew Hd Hsc (has_ty_inst _ _ _ _ _ Ht Hsat) (has_ty_inst _ _ _ _ _ Hu Hsat)). }
-  split; intros H F HF; [apply (proj1 (Hface F HF)) | apply (proj2 (Hface F HF))]; exact (H F HF).
+  apply (read_faces_eq _ _ _ _ _ _ _ _ _ _ HG (has_ty_equiv_app _ _ _ _ _ _ Hfp Ht) Hu); intros theta Hsat HD.
+  exact (glue_fun_read_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HD HC E Nc Ew Hd
+    (entails_sound _ _ Hpc theta (proj1 (instances_sat_iff theta psi) Hsat)) (has_ty_inst _ _ _ _ _ Ht Hsat)
+    (has_ty_inst _ _ _ _ _ Hu Hsat)).
 Qed.
 
 (** Under the premises of [glue_fun_eq], both sides read back on every
@@ -196,14 +202,10 @@ Theorem glue_fun_reads psi Gamma D T c X f B A rho delta m a' T' f' B' rho' delt
   has_ty psi Gamma t X -> has_ty psi Gamma u B ->
   forall F, In F (choices (map nf psi)) -> read_face_reads D B' rho' delta' u (glue_fun_at D f' rho' delta' t) F.
 Proof.
-  intros HG HC E Nc Ew Hd Hpc Ht Hu F HF; pose proof (face_solve psi F HF) as Hfs; unfold read_face_reads.
-  destruct (solve dvar F) as [theta |]; [| exact I].
-  pose proof (proj1 Hfs) as Hsat.
-  pose proof (entails_sound _ _ Hpc theta (proj1 (instances_sat_iff theta psi) Hsat)) as Hsc.
-  destruct (glue_fun_reads_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (crel_ctx_cof_sat _ _ _ _ (proj1 HG) (proj2 HG) Hsat)
-    HC E Nc Ew Hd Hsc (has_ty_inst _ _ _ _ _ Ht Hsat) (has_ty_inst _ _ _ _ _ Hu Hsat)) as (Gr & GD & X1 & X2).
-  refine (conj Gr (conj GD (conj _ (conj X1 X2)))).
-  exact (creg_app _ _ (creg_fst _ (creg_eval _ _ _ Gr)) (creg_eval _ _ _ (cereg_senv_reg _ GD _))).
+  intros HG HC E Nc Ew Hd Hpc Ht Hu; apply (read_faces_reads _ _ _ _ _ _ _ _ HG); intros theta Hsat HD.
+  destruct (glue_fun_cper_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HD HC E Nc Ew Hd
+    (entails_sound _ _ Hpc theta (proj1 (instances_sat_iff theta psi) Hsat)) (has_ty_inst _ _ _ _ _ Ht Hsat)) as (CB & Hc).
+  exact (end_reads_cper _ _ _ _ _ _ _ _ _ HD CB (has_ty_inst _ _ _ _ _ Hu Hsat) Hc).
 Qed.
 
 (** * Examples *)
