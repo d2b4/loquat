@@ -54,18 +54,14 @@ Theorem glue_fun_cper_at Gamma D T c X f B A rho delta m a' T' f' B' rho' delta'
     (glue_fun_val (map (clo_at s) D) f' (cenv_shift s rho') (dcomp s delta') t).
 Proof.
   intros HD HC E Nc Ew Hd Hs Ht.
-  pose proof (proj1 (ty_eq_wf_ty _ _ _ _ E)) as W; destruct (wf_glue_inv _ _ _ _ _ _ W) as (HB & _ & Hf).
+  pose proof (proj1 (ty_eq_wf_ty _ _ _ _ E)) as W; destruct (wf_glue_inv _ _ _ _ _ _ W) as (HB & _).
   pose proof (crel_ty_at s _ _ _ _ _ HB (proj1 (crel_glue_base _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HC E Nc Ew Hd))) as CB.
   split; [exact CB |].
-  pose proof (has_ty_inst _ _ _ _ _ Hf (Instances.sat_cons _ _ _ (Instances.sat_nil s) (sat_entails_nil _ _ Hs))) as Hf0.
-  rewrite ty_dsubst_equiv in Hf0.
   destruct (crel_ty_id _ _ _ _ _ CB) as (Gr & l & E1).
   pose proof (cereg_cenv_ctx (dctx s Gamma) (fun k => k)) as GL.
   pose proof (cereg_senv_reg _ (crel_ctx_reg _ _ HD) (fun k => k)) as GD.
-  pose proof (crel_has _ _ _ _ Hf0 HD (fun k => k)) as Hfv.
   pose proof (crel_has _ _ _ _ Ht HD (fun k => k)) as Htv.
-  pose proof (crel_glue_equiv_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HC E Nc Ew Hd Hs) as Heq.
-  pose proof (cper_trans _ _ _ _ _ _ GL (cper_sym _ _ _ _ _ GL Hfv) Heq) as F1.
+  pose proof (crel_glue_equiv_clo _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HD HC E Nc Ew Hd Hs) as F1.
   pose proof (cper_trans _ _ _ _ _ _ GL (cper_sym _ _ _ _ _ GL Htv) Htv) as T1.
   pose proof (cper_equiv_app _ _ _ _ _ _ _ _ GL F1 T1) as A1.
   assert (Cx : ccof (capp (cfst (ceval (tm_dsubst s f) (senv (map (clo_at s) D) (fun k => k)) dvar))
@@ -92,9 +88,7 @@ Theorem glue_fun_read_at Gamma D T c X f B A rho delta m a' T' f' B' rho' delta'
 Proof.
   intros HD HC E Nc Ew Hd Hs Ht Hu.
   destruct (glue_fun_cper_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HD HC E Nc Ew Hd Hs Ht) as (CB & Hc).
-  pose proof (proj1 (ty_eq_wf_ty _ _ _ _ E)) as W; destruct (wf_glue_inv _ _ _ _ _ _ W) as (_ & _ & Hf).
-  pose proof (has_ty_inst _ _ _ _ _ Hf (Instances.sat_cons _ _ _ (Instances.sat_nil s) (sat_entails_nil _ _ Hs))) as Hf0.
-  rewrite ty_dsubst_equiv in Hf0.
+  pose proof (glue_equiv_has_at _ _ _ _ _ s (proj1 (ty_eq_wf_ty _ _ _ _ E)) Hs) as Hf0.
   rewrite <- (end_read_cper _ _ _ _ _ _ _ _ _ HD CB Hu (has_ty_equiv_app _ _ _ _ _ _ Hf0 Ht) Hc).
   split; apply E_sym.
 Qed.

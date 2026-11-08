@@ -20,7 +20,9 @@
     the closure's ([crel_glue_equiv], by NbeKanGlueClauses.v's
     [teq_glue_glue_inv]), and so the equivalence's instance, at the
     instance's own environment, by the fundamental lemma there
-    (GluingEnvStage.v's [cenv_per_stage], [crel_glue_equiv_at]). Parts
+    (GluingEnvStage.v's [cenv_per_stage], [crel_glue_equiv_at]), where
+    it is typed ([glue_equiv_has_at]), and at closures related to the
+    instance's context ([crel_glue_equiv_clo]). Parts
     (e3d3d3d1) and (e3d3d3d2) of C4's Dec (docs/plans/c4-dec.md).
 
     Source: Written here, for C4's model, after CheckerPathHead.v's
@@ -136,6 +138,16 @@ Proof.
   exact (comp_eq_eval _ _ _ _ _ (ceenv_shift _ _ _ (ceenv_ren_id _)) (seq_refl _)).
 Qed.
 
+(** A Glue type's equivalence is typed, at a stage where its
+    cofibration holds, at the instance of its equivalence type. *)
+Lemma glue_equiv_has_at Gamma c X f B s : wf_ty [] Gamma (TGlue c X f B) -> Semantics.sat s c ->
+  has_ty [] (dctx s Gamma) (tm_dsubst s f) (equiv (ty_dsubst s X) (ty_dsubst s B)).
+Proof.
+  intros W Hs; destruct (wf_glue_inv _ _ _ _ _ _ W) as (_ & _ & Hf).
+  pose proof (has_ty_inst _ _ _ _ _ Hf (Instances.sat_cons _ _ _ (Instances.sat_nil s) (sat_entails_nil _ _ Hs))) as Hf0.
+  rewrite ty_dsubst_equiv in Hf0; exact Hf0.
+Qed.
+
 (** So the instance of the type's equivalence at the stage, at the
     environment of the type's context's instance, is related to the
     closure's equivalence there, by the fundamental lemma at the
@@ -149,9 +161,7 @@ Theorem crel_glue_equiv_at Gamma T c X f B A rho delta m a' T' f' B' rho' delta'
 Proof.
   intros HC E Nc Ew Hd Hs; pose proof (crel_glue_equiv _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HC E Nc Ew Hd Hs) as Rf.
   pose proof (proj1 (ty_eq_wf_ty _ _ _ _ E)) as W; pose proof (wf_ty_wf_ctx _ _ _ W) as HG.
-  destruct (wf_glue_inv _ _ _ _ _ _ W) as (_ & _ & Hf).
-  pose proof (has_ty_inst _ _ _ _ _ Hf (Instances.sat_cons _ _ _ (Instances.sat_nil s) (sat_entails_nil _ _ Hs))) as Hf0.
-  rewrite ty_dsubst_equiv in Hf0.
+  pose proof (glue_equiv_has_at _ _ _ _ _ s W Hs) as Hf0.
   pose proof (cereg_cenv_ctx (dctx s Gamma) (fun k => k)) as Ga.
   pose proof (cereg_shift s _ (cereg_cenv_ctx Gamma (fun k => k))) as Gc.
   pose proof (csub_per_cenv _ _ _ _ Ga Gc (fun k => k) (cenv_per_stage s Gamma HG (fun k => k))) as P.
@@ -178,12 +188,29 @@ Proof.
   pose proof (decide_not_entails _ _ Nc) as Hc; rewrite <- (csubst_id c) in Hc.
   assert (Hcs : decide [] (csubst (dcomp s dvar) c) = true)
     by (apply (proj2 (decide_stage_sat _ _ _)); rewrite csubst_id; exact Hs).
-  pose proof (proj1 (ty_eq_wf_ty _ _ _ _ E)) as W; destruct (wf_glue_inv _ _ _ _ _ _ W) as (_ & _ & Hf).
-  pose proof (has_ty_inst _ _ _ _ _ Hf (Instances.sat_cons _ _ _ (Instances.sat_nil s) (sat_entails_nil _ _ Hs))) as Hf0.
-  rewrite <- ty_dsubst_equiv; refine (crel_ty_stage _ _ _ _ _ _ l (wf_ty_wf_ctx _ _ _ W) (has_ty_wf_ty _ _ _ _ Hf0) Gr _).
+  pose proof (proj1 (ty_eq_wf_ty _ _ _ _ E)) as W; pose proof (glue_equiv_has_at _ _ _ _ _ s W Hs) as Hf0.
+  rewrite <- ty_dsubst_equiv in Hf0 |- *; refine (crel_ty_stage _ _ _ _ _ _ l (wf_ty_wf_ctx _ _ _ W) (has_ty_wf_ty _ _ _ _ Hf0) Gr _).
   intros xi; destruct (H xi) as (R & D0).
   destruct (proj2 (proj2 (teq_glue_glue_inv _ _ _ _ _ _ _ _ _ _ _ _ _ _ Hc Hd D0)) s Hcs) as (RE & DE & _).
   exists RE; exact DE.
+Qed.
+
+(** And the value of the type's equivalence at closures related to the
+    context's instance at the stage is related to the closure's
+    equivalence there. *)
+Theorem crel_glue_equiv_clo Gamma D T c X f B A rho delta m a' T' f' B' rho' delta' s :
+  crel_ctx (dctx s Gamma) (map (clo_at s) D) -> crel_ty Gamma T (A, rho, delta) ->
+  ty_eq [] Gamma (TGlue c X f B) T -> ~ entails [] c -> cwhd m A rho delta = (TGlue a' T' f' B', rho', delta') ->
+  decide [] (csubst delta' a') = false -> Semantics.sat s c ->
+  cper (equiv (ty_dsubst s X) (ty_dsubst s B)) (cenv_id (dctx s Gamma)) dvar
+    (ceval (tm_dsubst s f) (senv (map (clo_at s) D) (fun k => k)) dvar) (ceval f' (cenv_shift s rho') (dcomp s delta')).
+Proof.
+  intros HD HC E Nc Ew Hd Hs.
+  pose proof (glue_equiv_has_at _ _ _ _ _ s (proj1 (ty_eq_wf_ty _ _ _ _ E)) Hs) as Hf0.
+  pose proof (cereg_cenv_ctx (dctx s Gamma) (fun k => k)) as GL.
+  pose proof (crel_has _ _ _ _ Hf0 HD (fun k => k)) as Hfv.
+  pose proof (crel_glue_equiv_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HC E Nc Ew Hd Hs) as Heq.
+  exact (cper_trans _ _ _ _ _ _ GL (cper_sym _ _ _ _ _ GL Hfv) Heq).
 Qed.
 
 (** * Examples *)
