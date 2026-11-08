@@ -1440,6 +1440,16 @@ Print Assumptions Loquat.CartesianUniverses.CheckerGluePointed.glue_fun_reads_po
 Print Assumptions Loquat.CartesianUniverses.CheckerGluePointed.glue_equiv_eq_pointed.
 Print Assumptions Loquat.CartesianUniverses.CheckerGluePointed.glue_equiv_reads_pointed.
 
+From Loquat.CartesianUniverses Require CheckerGlueCheckPointed.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerGlueCheckPointed.glue_check_inv_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerGlueCheckPointed.check_glue_pointed.
+
+From Loquat.CartesianUniverses Require CheckerUngluePointed.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerUngluePointed.unglue_infer_inv_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerUngluePointed.infer_unglue_pointed.
+
 From Loquat.CartesianUniverses Require HeadInversion.
 
 Print Assumptions Loquat.CartesianUniverses.HeadInversion.nbety_root.

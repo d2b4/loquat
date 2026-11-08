@@ -26,7 +26,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision.
-From Loquat.CartesianUniverses Require Import Presupposition TermInversion Restriction KanSystems InjectivityGlue CheckerCtx
+From Loquat.CartesianUniverses Require Import Presupposition TermInversion Restriction InjectivityGlue CheckerCtx
   CheckerCtxCof CheckerSyn CheckerCases CheckerBool CheckerShift CheckerElim CheckerGlueHead CheckerGlueParts
   CheckerGlueEquiv CheckerGlueEquivEq.
 Import ListNotations.
