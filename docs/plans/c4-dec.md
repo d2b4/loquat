@@ -33,9 +33,10 @@ and C3's `FaceDecision.v`.
     hypotheses. Split into:
     - (e3d3d) Glue types, `glue` and `unglue`, codes, decodings,
       universes and lifts. Split into:
-      - (e3d3d2) Codes: `cU`, `cbool` and `cs1` at their levels, and
-        `cpi`, `csigma`, `cpath` and `cglue`, their domain's or base's
-        closure read at its universe head (CheckerUnivHead.v).
+      - (e3d3d2b) Codes of path types, `cpath`: the line's closure,
+        inferred past a fresh dimension, read at its universe head under
+        the shifted hypotheses, pointed ones at the lifted unifier
+        (CheckerShift.v), and the ends checked against its decodings.
       - (e3d3d3) Glue types, `glue` and `unglue`.
   - (e3e) The recursion on the syntax over the fragment, and the
     deciders of typing, after C3's `Checker.v` and

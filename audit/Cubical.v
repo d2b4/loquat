@@ -1614,6 +1614,24 @@ Print Assumptions Loquat.CartesianUniverses.CheckerUniv.infer_clift_absurd.
 Print Assumptions Loquat.CartesianUniverses.CheckerUniv.infer_clift_pointed.
 Print Assumptions Loquat.CartesianUniverses.CheckerUniv.infer_clift.
 
+From Loquat.CartesianUniverses Require CheckerCodes.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerCodes.infer_cU.
+Print Assumptions Loquat.CartesianUniverses.CheckerCodes.infer_cbool.
+Print Assumptions Loquat.CartesianUniverses.CheckerCodes.infer_cs1.
+Print Assumptions Loquat.CartesianUniverses.CheckerCodes.inferred_univ.
+Print Assumptions Loquat.CartesianUniverses.CheckerCodes.infer_cfam_by.
+Print Assumptions Loquat.CartesianUniverses.CheckerCodes.infer_cglue_by.
+Print Assumptions Loquat.CartesianUniverses.CheckerCodes.cpi_inv_univ.
+Print Assumptions Loquat.CartesianUniverses.CheckerCodes.csigma_inv_univ.
+Print Assumptions Loquat.CartesianUniverses.CheckerCodes.read_univ_nil_absurd.
+Print Assumptions Loquat.CartesianUniverses.CheckerCodes.infer_cpi.
+Print Assumptions Loquat.CartesianUniverses.CheckerCodes.infer_csigma.
+Print Assumptions Loquat.CartesianUniverses.CheckerCodes.infer_cglue.
+Print Assumptions Loquat.CartesianUniverses.CheckerCodes.infer_cpi_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerCodes.infer_csigma_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerCodes.infer_cglue_pointed.
+
 (** * CartesianUniverses_SNe (C4-SNe) *)
 
 From Loquat.CartesianUniverses_SNe Require Stability Presupposition SubjectReduction
