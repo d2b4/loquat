@@ -767,3 +767,14 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- Five systems of section 7 state the same two lemmas on booleans, `andb_l` and `andb_r` (`a && b
+  = true` gives `a = true`, and gives `b = true`), each proved by a projection of Stdlib's
+  `andb_prop`: the `Checker.v` of C1c (`CartesianPiSigma/`), C2, C2-Plain, C3 and C4. Each
+  system's `Checker.v` and `CheckerDecision.v` use them, so that the decider's recursion projects
+  the fragment's conjunctions. Nothing about them depends on the system's terms. Fixing it states
+  them once, so a later checker (C5's) imports them instead of restating them a sixth time. Fix:
+  move them to `CartesianInterval/Decision.v`, beside its generic `Forall_in_dec`, which all five
+  systems may import (C2-Plain through `CartesianInterval` directly); delete the five copies and
+  import that module in each `Checker.v` where it is not already loaded, testing each import as
+  the review rules ask; the statements and names stay, and no audit file lists them.
