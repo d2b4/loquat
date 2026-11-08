@@ -80,6 +80,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/Computations.v` | written | C3's `Computations.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianUniverses/NbePerS1.v` | written | C3's `NbePerS1.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
 | `CartesianUniverses/NbePer.v` | written | C3's `NbePer.v`; McTT `theories/Core/Semantic/PER/Definitions.v` at `2643df3` (MIT), `per_univ_elem_core` and `per_univ_elem`; at Glue types the equivalences related at `equiv` (`Equivalences.v`) |
+| `CartesianUniverses/NbeRelations.v` | written | split from C4's `NbePer.v`, whose row gives its sources |
 | `CartesianUniverses/NbePerLevels.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3` (MIT), `per_univ_elem_cumu` and `per_univ_elem_cumu_ge` |
 | `CartesianUniverses/NbePerIrrel.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3` (MIT), `per_univ_elem_right_irrel` |
 | `CartesianUniverses/NbePerUnfold.v` | written | none: written here |
