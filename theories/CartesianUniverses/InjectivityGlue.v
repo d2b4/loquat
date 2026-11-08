@@ -7,7 +7,7 @@
     base is its base's reading ([nbety_glue], by GluingPartsGlue.v's
     [crbty_glue_inv]), and equal types read alike, so the canonical
     forms agree, which makes the cofibrations equivalent
-    (FacesCanon.v's [ccanon_entails]), and the bases read alike. Under
+    (FacesCanon.v's [ccanon_cut]), and the bases read alike. Under
     the cofibration each Glue type is its fiber ([TE_glue_face]). Part
     (e3d3d3b1) of C4's Dec (docs/plans/c4-dec.md); the equivalences,
     and the parts under hypotheses, are parts (e3d3d3b2) and
@@ -42,16 +42,6 @@ Proof.
   destruct (crbty_glue_inv _ _ _ _ _ _ _ Hoff R) as (m & S' & s & X & -> & _ & _ & E3).
   rewrite csubst_id in Hoff |- *; split; [exact Hoff |]; exists S', s, X; split; [reflexivity |].
   exists (S m); exact (readback_ty_le _ _ _ _ _ _ _ _ (le_S _ _ (le_n _)) (env_le_refl _) (seq_refl _) E3).
-Qed.
-
-(** Cofibrations that do not hold, with one canonical form, are
-    equivalent. *)
-Lemma ccanon_cut c c' : decide [] c = false -> decide [] c' = false -> ccanon c = ccanon c' -> entails [c] c'.
-Proof.
-  intros Hc Hc' E; pose proof (Entailment.E_hyp _ _ (in_eq c [])) as Hh.
-  pose proof (Entailment.E_hyp _ _ (in_eq c' [])) as Hh'.
-  pose proof (proj1 (ccanon_entails _ _ Hh Hh Hc)) as H1; pose proof (proj2 (ccanon_entails _ _ Hh' Hh' Hc')) as H2.
-  rewrite E in H1; apply (entails_cut_all _ _ H2); intros x [<- | []]; exact H1.
 Qed.
 
 (** * Under no hypotheses *)

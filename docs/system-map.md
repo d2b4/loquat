@@ -767,12 +767,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-
-
-- C4's `InjectivityGlue.v` states `ccanon_cut`, that cofibrations that do not hold and share a canonical form
-  are equivalent, a fact about `CartesianInterval`'s `ccanon` alone, true for every system that imports it,
-  beside `FacesCanon.v`'s `faces_equiv`, its converse in faces. Fixing it puts it in the shared library, where
-  C2's and C3's systems can use it for an injectivity of Glue types by normalization as C4's, and where
-  part (e3d3d3b3), Glue types injective face by face, will need it at each face. Fix: move `ccanon_cut` to
-  `FacesCanon.v` after `ccanon_entails`, its statement unchanged, and import `FacesCanon` where it is used.

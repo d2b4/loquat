@@ -7,7 +7,9 @@
     other (stated first in C2's Domain.v, for the [unglue] off a Glue
     type's cofibration), and one that does not hold entails its
     canonical form and is entailed by it (stated first in C2's
-    GluingReflectionLaws.v).
+    GluingReflectionLaws.v), so two that do not hold and share a
+    canonical form entail each other (stated first in C4's
+    InjectivityGlue.v).
 
     Source: Written here, for C1b's normalization function
     (CartesianPaths' Evaluation.v), which reads the tube of a stuck
@@ -132,4 +134,14 @@ Proof.
     + apply (disj_elim _ _ _ (entails_head _ _)); intros e He.
       apply (entails_weaken _ _ (faces_sound _ _ He)); intros y [<- | []]; now left.
     + apply (entails_weaken _ _ Hxc); intros y [<- | []]; now left.
+Qed.
+
+(** Cofibrations that do not hold, with one canonical form, are
+    equivalent, a converse of [faces_equiv] where they do not hold. *)
+Lemma ccanon_cut c c' : decide [] c = false -> decide [] c' = false -> ccanon c = ccanon c' -> entails [c] c'.
+Proof.
+  intros Hc Hc' E; pose proof (proj1 (ccanon_entails _ _ (entails_head _ _) (entails_head _ _) Hc)) as H1.
+  pose proof (proj2 (ccanon_entails _ _ (entails_head _ _) (entails_head _ _) Hc')) as H2.
+  rewrite E in H1; apply (entails_cut _ _ _ H1); apply (entails_weaken _ _ H2).
+  intros y [<- | []]; now left.
 Qed.
