@@ -38,14 +38,14 @@ Print Assumptions Loquat.CartesianInterval.Unifiers.sat_face.
 
 (** * CartesianInterval_Conj (C1a-Conj) *)
 
-From Loquat.CartesianInterval_Conj Require Stability Semantics Decision.
+From Loquat.CartesianInterval_Conj Require Stability CofEquality Semantics Decision.
 
 Print Assumptions Loquat.CartesianInterval_Conj.Stability.entails_weaken.
 Print Assumptions Loquat.CartesianInterval_Conj.Stability.entails_subst.
 Print Assumptions Loquat.CartesianInterval_Conj.Stability.entails_cut.
-Print Assumptions Loquat.CartesianInterval_Conj.Stability.cof_eq_entails.
-Print Assumptions Loquat.CartesianInterval_Conj.Stability.cof_eq_hyp.
-Print Assumptions Loquat.CartesianInterval_Conj.Stability.cof_eq_subst.
+Print Assumptions Loquat.CartesianInterval_Conj.CofEquality.cof_eq_entails.
+Print Assumptions Loquat.CartesianInterval_Conj.CofEquality.cof_eq_hyp.
+Print Assumptions Loquat.CartesianInterval_Conj.CofEquality.cof_eq_subst.
 Print Assumptions Loquat.CartesianInterval_Conj.Semantics.entails_sound.
 Print Assumptions Loquat.CartesianInterval_Conj.Semantics.consistent.
 Print Assumptions Loquat.CartesianInterval_Conj.Decision.decide_sound.

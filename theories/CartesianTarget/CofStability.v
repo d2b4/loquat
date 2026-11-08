@@ -17,7 +17,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval_Conj Require Export Stability.
+From Loquat.CartesianInterval_Conj Require Export CofEquality.
 From Loquat.CartesianTarget Require Export Induction.
 
 #[local] Hint Resolve cof_le_cons cof_le_shift entails_le cof_eq_le : cofle.

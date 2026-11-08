@@ -779,10 +779,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `CartesianInterval_Conj/Stability.v` is 271 lines, over the guideline of 250, since `4c376347`
-  appended the laws of `cof_eq`. They are their own subject (`(** * Equality of cofibrations *)`
-  to the end of the file), and C5's later files use them. Fixing it brings the file under the
-  guideline, by subject. Fix: move that section to a new file `CartesianInterval_Conj/CofEquality.v`
-  that exports `Stability`, with its header and ledger row, and have `CartesianTarget`'s
-  importers of those laws (`CofStability.v`, `DimConv.v` and those above them) load it.
