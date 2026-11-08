@@ -12,8 +12,9 @@
     typed at the fiber is related at the closure's base to the
     closure's function applied to the term's value ([glue_fun_val],
     [glue_fun_cper_at]), and a term typed at the base is equal to it
-    exactly when it reads back alike ([glue_fun_read_at]), as
-    CheckerPlam.v's [path_end_read] compares a path's ends. Under
+    exactly when it reads back alike ([glue_fun_read_at]), by
+    CheckerPlam.v's [end_read_cper], as [path_end_read] compares a
+    path's ends. Under
     hypotheses that entail the type's cofibration that holds on every
     solved face ([glue_fun_eq]), both sides read back there
     ([glue_fun_reads]), and the comparison is decided by the readings
@@ -151,20 +152,8 @@ Proof.
   pose proof (proj1 (ty_eq_wf_ty _ _ _ _ E)) as W; destruct (wf_glue_inv _ _ _ _ _ _ W) as (_ & _ & Hf).
   pose proof (has_ty_inst _ _ _ _ _ Hf (Instances.sat_cons _ _ _ (Instances.sat_nil s) (sat_entails_nil _ _ Hs))) as Hf0.
   rewrite ty_dsubst_equiv in Hf0.
-  unfold end_read; rewrite (crel_tm_eq_read _ _ _ _ _ _ (has_ty_equiv_app _ _ _ _ _ _ Hf0 Ht) Hu HD CB).
-  destruct (crel_ty_id _ _ _ _ _ CB) as (Gr & l & E1).
-  pose proof (cereg_cenv_ctx (dctx s Gamma) (fun k => k)) as GL.
-  pose proof (cereg_senv_reg _ (crel_ctx_reg _ _ HD) (fun k => k)) as GD.
-  pose proof (cteq_trans _ _ _ _ _ _ _ _ _ _ Gr GL Gr (cteq_sym _ _ _ _ _ _ _ GL Gr E1) E1) as E2.
-  destruct (cper_crb _ _ _ _ _ _ _ _ _ Gr Gr E2 Hc) as (w & Rx & Re).
-  assert (Hm : forall c v, creg c -> crb B' (cenv_shift s rho') (dcomp s delta') c w ->
-    crb B' (cenv_shift s rho') (dcomp s delta') c v -> v = w).
-  { intros c0 v Gc R1 R2; exact (crb_unique _ _ _ _ _ _ (cereg_mono _ Gr) (proj1 Gc) R2 R1). }
-  split; intros (v & Ru & Rv); exists v; split.
-  - exact Rv.
-  - rewrite (Hm _ _ (creg_eval _ _ _ GD) Rx Ru); exact Re.
-  - rewrite (Hm _ v (creg_app _ _ (creg_fst _ (creg_eval _ _ _ Gr)) (creg_eval _ _ _ GD)) Re Rv); exact Rx.
-  - exact Ru.
+  rewrite <- (end_read_cper _ _ _ _ _ _ _ _ _ HD CB Hu (has_ty_equiv_app _ _ _ _ _ _ Hf0 Ht) Hc).
+  split; apply E_sym.
 Qed.
 
 (** And both read back at some fuel. *)
@@ -179,12 +168,9 @@ Theorem glue_fun_reads_at Gamma D T c X f B A rho delta m a' T' f' B' rho' delta
 Proof.
   intros HD HC E Nc Ew Hd Hs Ht Hu.
   destruct (glue_fun_cper_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HD HC E Nc Ew Hd Hs Ht) as (CB & Hc).
-  destruct (crel_ty_id _ _ _ _ _ CB) as (Gr & l & E1).
-  pose proof (cereg_cenv_ctx (dctx s Gamma) (fun k => k)) as GL.
-  pose proof (cteq_trans _ _ _ _ _ _ _ _ _ _ Gr GL Gr (cteq_sym _ _ _ _ _ _ _ GL Gr E1) E1) as E2.
-  split; [exact Gr | split; [exact (crel_ctx_reg _ _ HD) | split]].
+  split; [exact (proj1 (crel_ty_id _ _ _ _ _ CB)) | split; [exact (crel_ctx_reg _ _ HD) | split]].
   - destruct (crel_tm_read _ _ _ _ _ Hu HD CB) as (v & (k & Ek) & _); exists k, v; exact Ek.
-  - destruct (cper_crb _ _ _ _ _ _ _ _ _ Gr Gr E2 Hc) as (w & _ & Re); exists w; exact Re.
+  - destruct (crel_cper_crb _ _ _ _ _ _ _ CB Hc) as (w & _ & Re); exists w; exact Re.
 Qed.
 
 (** * Face by face *)

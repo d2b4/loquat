@@ -768,16 +768,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C4 proves twice that a term typed at a type related to a closure equals a term whose value is
-  related there to a value `c` exactly when it reads back as `c` does: `CheckerPlam.v`'s
-  `path_end_read` and `CheckerGlueEquiv.v`'s `glue_fun_read_at` end in the same twelve lines
-  (`cteq_trans` of `crel_ty_id`'s equation, `cper_crb`, uniqueness by `crb_unique`, and the split
-  of `end_read`), and `glue_fun_reads_at` repeats its `cper_crb` step. Part (e3d3d3d2b) of
-  `docs/plans/c4-dec.md`, which compares an `unglue`'s value the same way, would be a third copy.
-  Fix: state it once in `CheckerPlam.v` beside `end_read`, over `crel_ctx Gamma D`, `crel_ty Gamma
-  T (A, rho, delta)`, two terms typed at `T` and a `cper` at the closure between one's value at `D`
-  and `c`, with a companion giving that `c` reads back; `path_end_read`, `glue_fun_read_at` and
-  `glue_fun_reads_at` its instances, their statements unchanged.
 - `CheckerGlueEquiv.v` is 288 lines on two subjects: the Glue closure's equivalence related to the
   type's at a stage where the cofibration holds (`crel_glue_equiv`, `crel_glue_equiv_at`), which is
   a part of a Glue closure related to a Glue type, `CheckerGlueParts.v`'s subject (118 lines); and

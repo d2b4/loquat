@@ -1605,6 +1605,7 @@ Print Assumptions Loquat.CartesianUniverses.CheckerPath.infer_papp_pointed.
 From Loquat.CartesianUniverses Require CheckerPlam.
 
 Print Assumptions Loquat.CartesianUniverses.CheckerPlam.path_end_read.
+Print Assumptions Loquat.CartesianUniverses.CheckerPlam.end_read_cper.
 Print Assumptions Loquat.CartesianUniverses.CheckerPlam.end_read_dec.
 Print Assumptions Loquat.CartesianUniverses.CheckerPlam.plam_parts.
 Print Assumptions Loquat.CartesianUniverses.CheckerPlam.check_plam_nil.

@@ -9,7 +9,9 @@
     closures moved past the dimension (CheckerShift.v). The body's ends
     are compared with the closure's ends, which are values, not terms:
     a term typed at a path type's end is equal to the type's end exactly
-    when it reads back as the closure's end does ([path_end_read]), and
+    when it reads back as the closure's end does ([path_end_read]), an
+    instance of the same for any term whose value is related to a value
+    ([end_read_cper]), and
     the two readings are compared by searching their fuels
     ([end_read_dec]). When the normal type is not a path type, no type
     related to the closure is one, and the abstraction has none of them.
@@ -40,6 +42,34 @@ Import ListNotations.
 Definition end_read D A rho delta u c : Prop :=
   exists v, (exists m, tm_read m D (A, rho, delta) u = Some v) /\ crb A rho delta c v.
 
+(** Two values related at a closure related to a type read back alike
+    there. *)
+Lemma crel_cper_crb Gamma T A rho delta c0 c : crel_ty Gamma T (A, rho, delta) -> cper A rho delta c0 c ->
+  exists w, crb A rho delta c0 w /\ crb A rho delta c w.
+Proof.
+  intros HC Hc; destruct (crel_ty_id _ _ _ _ _ HC) as (Gr & l & E1).
+  pose proof (cereg_cenv_ctx Gamma (fun k => k)) as GL.
+  pose proof (cteq_trans _ _ _ _ _ _ _ _ _ _ Gr GL Gr (cteq_sym _ _ _ _ _ _ _ GL Gr E1) E1) as E2.
+  exact (cper_crb _ _ _ _ _ _ _ _ _ Gr Gr E2 Hc).
+Qed.
+
+(** A term typed at a type related to a closure is equal there to a
+    term whose value at the closures is related, at the closure, to the
+    value [c] exactly when it reads back as [c] does. *)
+Theorem end_read_cper Gamma D T A rho delta u x c : crel_ctx Gamma D -> crel_ty Gamma T (A, rho, delta) ->
+  has_ty [] Gamma u T -> has_ty [] Gamma x T -> cper A rho delta (ceval x (senv D (fun k => k)) dvar) c ->
+  tm_eq [] Gamma u x T <-> end_read D A rho delta u c.
+Proof.
+  intros HD HC Hu Hx Hc; unfold end_read; rewrite (crel_tm_eq_read _ _ _ _ _ _ Hu Hx HD HC).
+  destruct (crel_ty_id _ _ _ _ _ HC) as (Gr & _).
+  destruct (crel_cper_crb _ _ _ _ _ _ _ HC Hc) as (w & Rx & Re).
+  assert (Hm : forall c v, creg c -> crb A rho delta c w -> crb A rho delta c v -> v = w).
+  { intros c0 v Gc R1 R2; exact (crb_unique _ _ _ _ _ _ (cereg_mono _ Gr) (proj1 Gc) R2 R1). }
+  split; intros (v & Ru & Rv); exists v; split; [exact Ru | | exact Ru |].
+  - rewrite (Hm _ _ (proj1 (cper_reg _ _ _ _ _ Hc)) Rx Rv); exact Re.
+  - rewrite (Hm _ _ (proj2 (cper_reg _ _ _ _ _ Hc)) Re Rv); exact Rx.
+Qed.
+
 (** A term typed at an end of a path type equal to a type related to a
     closure, unfolded at a fuel to a path closure, is equal to the type's
     end exactly when it reads back as the closure's end does. *)
@@ -54,11 +84,9 @@ Proof.
   destruct (crel_path_at _ _ _ _ _ _ _ _ _ _ _ _ _ _ HC E Ew) as (Gr & l0 & H).
   pose proof (wf_path_inv _ _ _ _ _ (proj1 (ty_eq_wf_ty _ _ _ _ E))) as (_ & H0 & H1).
   assert (Hx : has_ty [] Gamma (tend b x0 x1) (ty_dsubst1 (dend b) X)) by (destruct b; assumption).
-  unfold end_read; rewrite (crel_tm_eq_read _ _ _ _ _ _ Hu Hx HD CE).
   destruct (crel_ty_id _ _ _ _ _ CE) as (_ & l & E1).
   pose proof (crel_has _ _ _ _ Hx HD (fun k => k)) as Hxv.
   pose proof (cereg_cenv_ctx Gamma (fun k => k)) as GL.
-  pose proof (cereg_senv_reg _ (crel_ctx_reg _ _ HD) (fun k => k)) as GD.
   assert (He : cper (ty_dsubst1 (dend b) X) (cenv_id Gamma) dvar (ceval (tend b x0 x1) (cenv_id Gamma) dvar)
     (ceval (tend b b0 b1) rho' delta')).
   { apply (proj2 (cper_ty_dsubst _ _ _ _ _ _ GL)).
@@ -66,16 +94,8 @@ Proof.
       (cper_r_eq _ _ _ _ _ _ GL (creg_eval _ _ _ Gr) _ (proj2 (H (fun k => k)) b))).
     - intros [| k]; cbn; [destruct b; reflexivity | reflexivity].
     - exact (comp_eq_eval _ _ _ _ _ (ceenv_ren_id _) (seq_refl _)). }
-  pose proof (proj1 (cper_teq _ _ _ _ _ _ _ _ _ GL Gr E1)
-    (cper_trans _ _ _ _ _ _ GL (cper_sym _ _ _ _ _ GL Hxv) He)) as Hc.
-  pose proof (cteq_trans _ _ _ _ _ _ _ _ _ _ Gr GL Gr (cteq_sym _ _ _ _ _ _ _ GL Gr E1) E1) as E2.
-  destruct (cper_crb _ _ _ _ _ _ _ _ _ Gr Gr E2 Hc) as (w & Rx & Re).
-  assert (Hm : forall c v, creg c -> crb A' rho' (dscons (dend b) delta') c w ->
-    crb A' rho' (dscons (dend b) delta') c v -> v = w).
-  { intros c v Gc R1 R2; exact (crb_unique _ _ _ _ _ _ (cereg_mono _ Gr) (proj1 Gc) R2 R1). }
-  split; intros (v & Ru & Rv); exists v; split; [exact Ru | | exact Ru |].
-  - rewrite (Hm _ _ (creg_eval _ _ _ GD) Rx Rv); exact Re.
-  - rewrite (Hm _ _ (creg_eval _ _ _ Gr) Re Rv); exact Rx.
+  exact (end_read_cper _ _ _ _ _ _ _ _ _ HD CE Hu Hx (proj1 (cper_teq _ _ _ _ _ _ _ _ _ GL Gr E1)
+    (cper_trans _ _ _ _ _ _ GL (cper_sym _ _ _ _ _ GL Hxv) He))).
 Qed.
 
 (** Whether a term and a value read back alike at a closure, decided by
