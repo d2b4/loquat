@@ -35,7 +35,11 @@ and C3's `FaceDecision.v`.
       type. Split into:
       - (e3d3d3c) A closure's head read as a Glue type, under absurd
         hypotheses and pointed ones that do not entail its
-        cofibration, after CheckerReadHead.v.
+        cofibration, after CheckerReadHead.v. Split into:
+        - (e3d3d3c2) Under pointed hypotheses that do not entail the
+          cofibration, after `read_head_pointed`, whose instances'
+          formers stay formers at every stage, which Glue types whose
+          cofibration does not hold do not.
       - (e3d3d3d) `glue` checked and `unglue` inferred under those
         hypotheses, after C3's `CheckerGlue.v`.
   - (e3e) The recursion on the syntax over the fragment, and the

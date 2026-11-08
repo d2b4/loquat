@@ -1383,6 +1383,12 @@ From Loquat.CartesianUniverses Require InjectivityGlue.
 Print Assumptions Loquat.CartesianUniverses.InjectivityGlue.glue_inj.
 Print Assumptions Loquat.CartesianUniverses.InjectivityGlue.glue_inj_unifier.
 
+From Loquat.CartesianUniverses Require CheckerGlueHead.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerGlueHead.cwhd_glue.
+Print Assumptions Loquat.CartesianUniverses.CheckerGlueHead.crel_glue.
+Print Assumptions Loquat.CartesianUniverses.CheckerGlueHead.read_glue.
+
 From Loquat.CartesianUniverses Require HeadInversion.
 
 Print Assumptions Loquat.CartesianUniverses.HeadInversion.nbety_root.
