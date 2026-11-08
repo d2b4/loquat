@@ -1429,6 +1429,17 @@ Print Assumptions Loquat.CartesianUniverses.CheckerUnglue.unglue_infer_inv.
 Print Assumptions Loquat.CartesianUniverses.CheckerUnglue.infer_unglue_nil.
 Print Assumptions Loquat.CartesianUniverses.CheckerUnglue.infer_unglue_absurd.
 
+From Loquat.CartesianUniverses Require CheckerGluePointed.
+
+Print Assumptions Loquat.CartesianUniverses.CheckerGluePointed.dctx_later.
+Print Assumptions Loquat.CartesianUniverses.CheckerGluePointed.crel_ty_cof_later.
+Print Assumptions Loquat.CartesianUniverses.CheckerGluePointed.ctx_of_later.
+Print Assumptions Loquat.CartesianUniverses.CheckerGluePointed.glue_parts_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerGluePointed.glue_fun_eq_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerGluePointed.glue_fun_reads_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerGluePointed.glue_equiv_eq_pointed.
+Print Assumptions Loquat.CartesianUniverses.CheckerGluePointed.glue_equiv_reads_pointed.
+
 From Loquat.CartesianUniverses Require HeadInversion.
 
 Print Assumptions Loquat.CartesianUniverses.HeadInversion.nbety_root.

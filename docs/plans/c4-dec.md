@@ -40,7 +40,10 @@ and C3's `FaceDecision.v`.
         parts by CheckerGlueParts.v, the equivalence's function by
         CheckerGlueEquiv.v. Split into:
         - (e3d3d3d4) Under pointed hypotheses that do not entail their
-          cofibration, at the face's unifier.
+          cofibration, at the face's unifier, by CheckerGlueHead.v's
+          `read_glue_pointed` and CheckerGluePointed.v's
+          `glue_parts_pointed`, `glue_fun_eq_pointed` and
+          `glue_equiv_eq_pointed`.
   - (e3e) The recursion on the syntax over the fragment, and the
     deciders of typing, after C3's `Checker.v` and
     `CheckerDecision.v`.
