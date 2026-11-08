@@ -38,9 +38,9 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/SubjectReduction.v` | written | C3's `SubjectReduction.v`; Huber, arXiv 1607.04156v2, §2 (p. 2) |
 | `CartesianUniverses/CtxConv.v` | written | C3's `CtxConv.v`; Angiuli et al., MSCS 2021, §2.5 (pp. 440–441); its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
 | `CartesianUniverses/EquivTyping.v` | written | C3's `EquivTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); its lemmas on equivalences proved by LibCubical's `EquivTyping.v` since 2026-11-02 |
-| `CartesianUniverses/IdentitySquare.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityFibers.v` |
-| `CartesianUniverses/IdentityTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityFibers.v` |
-| `CartesianUniverses/IdentityEquivTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityEquiv.v` |
+| `CartesianUniverses/IdentitySquare.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityFibers.v`; the proofs are `LibCubical/IdentitySquare.v`'s |
+| `CartesianUniverses/IdentityTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityFibers.v`; the proofs are `LibCubical/IdentityTyping.v`'s |
+| `CartesianUniverses/IdentityEquivTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityEquiv.v`; the proofs are `LibCubical/IdentityEquivTyping.v`'s |
 | `CartesianUniverses/Inversion.v` | written | C3's `Injectivity.v`, its first two sections |
 | `CartesianUniverses/KanSystems.v` | written | C3's `KanSystems.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02 |
 | `CartesianUniverses/KanTyping.v` | written | C3's `KanTyping.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanTyping.v`'s since 2026-11-02 |

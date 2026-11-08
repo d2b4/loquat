@@ -110,6 +110,7 @@ also goes into its standards.
 
 ## Exports and shadowing
 
+- `The reference Syntax.csubst_comp was not found in the current environment` after moving lemmas to another file: files that name them by the old module (`Syntax.x`) need the new one. Before building, replace the qualified form of every moved name across `theories/` and `audit/`, with a word boundary before `Syntax.`, since several directories have a `Syntax` module. (2026-11-08)
 - `The reference NormalForms.ty_size was not found` after moving declarations: a re-export keeps the short name, not the qualified one. First list what is named through the file: `git grep -ohE '\bNormalForms\.[a-z_]+' -- theories audit scripts`, not filtering on `.v`, since each line starts with its path. (2026-11-05)
 - A definition's old shape in an error, compiling a scratch module that shadows a repository one: the repository file imported after it exports the original. Once a draft imports anything that builds on the changed module, edit it in `theories/` and build with dune. (2026-11-05)
 - `Notation "[ _ | _ ||- _ : _ ]" is already defined at level 0 ... while it is now required to be at level 0 with arguments constr, constr, constr`, or a `Syntax error` at such a notation, in a file above one whose `Import` was removed: the lower file declares the notation and lost the import of its `Reserved Notation` (`LibLogRel.NotationsLogRel`). It still compiled, at default levels. Restore the import there. (2026-11-06)
@@ -125,6 +126,7 @@ also goes into its standards.
 
 ## Grep and tooling
 
+- `dune build ... | head` or `| tail` reports the pipe's status, so a failed build reads as exit 0 in a background task's notification. Print the status inside the command, `(dune build 2>&1; echo status $?) | tail`, and read that line. (2026-11-08)
 ### Grep and search
 
 - `git ls-files ... | xargs command grep ... 2>/dev/null` or `grep -rn NAME --include=*.v .` finds too little, with no error: `command` is a shell builtin that xargs cannot run, and the redirect hides that; the shell's `grep` wraps ugrep, which missed three of six files using a lemma. Before deleting or renaming, `git grep -lw NAME -- theories audit`, and try a name known to occur before trusting silence. (2026-11-05)

@@ -780,15 +780,10 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `IdentitySquare.v`, `IdentityTyping.v` and `IdentityEquivTyping.v` of `CartesianUniverses/` and
-  `CartesianTarget/` are the same text but for their imports, the width of `inversion` patterns and
-  the qualification of `Entailment.E_refl`; so are `IsEquivTyping.v`, `ComUTyping.v` and `CircleTyping.v`.
-  Each holds unchanged over C5's judgments (their headers say so), and the sibling files of the
-  same layer (`FiberTyping.v`, `ComGlueTyping.v`, `ComPathTyping.v`, `ComPiSigmaTyping.v`) are already
-  `LibCubical`'s, taken at each row's judgments. Fixing it states about 1,100 lines once, and C5's
-  Presupposition and Reduction build on these files next. Fix, in one batch: `IdentitySquare.v`,
-  `IdentityTyping.v` and `IdentityEquivTyping.v` into `LibCubical/`, generic in the same way as
-  `FiberTyping.v`, with C4's and C5's files reduced to instances.
-- The second half of the same copy: `IsEquivTyping.v`, `ComUTyping.v` and `CircleTyping.v` of the two
-  rows. Fix, in one batch after the entry above: the same treatment, over `LibCubical`'s
-  `IdentityEquivTyping.v`.
+- `IsEquivTyping.v`, `ComUTyping.v` and `CircleTyping.v` of `CartesianUniverses/` and `CartesianTarget/`
+  are the same text but for their imports, the width of `inversion` patterns and the qualification of
+  `Entailment.E_refl`. Each holds unchanged over C5's judgments (their headers say so), and the files
+  they build on (`IdentityEquivTyping.v` and its siblings) are already `LibCubical`'s, taken at each
+  row's judgments. Fixing it states about 520 lines once, and C5's Presupposition and Reduction build
+  on these files next. Fix, in one batch: the same treatment as `LibCubical/IdentityEquivTyping.v`,
+  into `LibCubical/`, with C4's and C5's files reduced to instances.

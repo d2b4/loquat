@@ -49,11 +49,11 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/ComPiSigmaTyping.v` | written | C4's `ComPiSigmaTyping.v`; its proofs are `LibCubical/ComPiSigmaTyping.v`'s |
 | `CartesianTarget/FiberTyping.v` | written | C4's `FiberTyping.v`; its proofs are `LibCubical/FiberTyping.v`'s |
 | `CartesianTarget/WeakGlueTyping.v` | written | C4's `WeakGlueTyping.v`; the proofs of its lemmas on `wglue` are `LibCubical/WeakGlueTyping.v`'s |
-| `CartesianTarget/IdentitySquare.v` | written | C4's `IdentitySquare.v` |
+| `CartesianTarget/IdentitySquare.v` | written | C4's `IdentitySquare.v`; the proofs are `LibCubical/IdentitySquare.v`'s |
 | `CartesianTarget/GlueTyping.v` | written | C4's `GlueTyping.v`; its proofs but `glue_inv`'s are `LibCubical/GlueTyping.v`'s |
 | `CartesianTarget/ComGlueTyping.v` | written | C4's `ComGlueTyping.v`; its proofs are `LibCubical/ComGlueTyping.v`'s |
-| `CartesianTarget/IdentityTyping.v` | written | C4's `IdentityTyping.v` |
-| `CartesianTarget/IdentityEquivTyping.v` | written | C4's `IdentityEquivTyping.v` |
+| `CartesianTarget/IdentityTyping.v` | written | C4's `IdentityTyping.v`; the proofs are `LibCubical/IdentityTyping.v`'s |
+| `CartesianTarget/IdentityEquivTyping.v` | written | C4's `IdentityEquivTyping.v`; the proofs are `LibCubical/IdentityEquivTyping.v`'s |
 | `CartesianTarget/IsEquivTyping.v` | written | C4's `IsEquivTyping.v` |
 | `CartesianTarget/CircleTyping.v` | written | C4's `CircleTyping.v` |
 | `CartesianTarget/ComUTyping.v` | written | C4's `ComUTyping.v` |
