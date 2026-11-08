@@ -15,6 +15,10 @@
     (FillTyping.v's [fill_tube]), the base at [r] ([fill_base]) and the
     composition at [r'] ([ComLaws.v]'s [fill_dsubst1]).
 
+    The proofs of the right sides are LibCubical.CircleTyping's, taken at
+    this row's judgments; the row keeps the inversion and the laws of
+    its syntax that the library takes.
+
     System: CartesianTarget. Layer: syntactic metatheory.
 
     License: MIT. *)
@@ -22,6 +26,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Export FillTyping TypingInversion.
 From Loquat.CartesianTarget Require Import Functionality.
+From Loquat.LibCubical Require CircleTyping.
 Import ListNotations.
 
 (** * Inversion *)
@@ -59,6 +64,24 @@ Proof.
   f_equal; etransitivity; [| apply tm_dsubst_id]; apply tm_dsubst_ext; intros [|n]; reflexivity.
 Qed.
 
+(** The lemmas below are LibCubical.CircleTyping's, taken at this row's
+    syntax, judgments, definitions, rules and lemmas: [gen x] applies
+    the library's [x] to them. *)
+
+Local Notation gen x := (x dim cof d0 d1 dvar dshift dup cshift cshift_ctx ceq cor entails cof_le
+  ty tm ty_dshift tm_dshift tm_dsubst ty_dsubst1 tm_dsubst1 dshift_ctx ty_subst1
+  TS1 tbase tloop s1ind com fill s1ind_com wf_ctx wf_ty has_ty ty_eq tm_eq kan_ok
+  (fun _ _ _ _ _ _ _ _ => eq_refl) (fun _ _ _ _ _ _ _ _ => eq_refl) (fun _ => eq_refl)
+  (fun _ => eq_refl) (fun _ _ _ _ => eq_refl) (fun _ _ => eq_refl) (fun _ => eq_refl)
+  ty_dsubst1_motive tm_dsubst1_s1ind_tube fill_dsubst1
+  CartesianInterval_Conj.Entailment.E_or_l CartesianInterval_Conj.Entailment.E_or_r CartesianInterval_Conj.Entailment.E_refl cof_le_tl
+  T_conv T_base T_loop T_s1ind T_com TE_refl TE_sym TE_trans Typing.E_refl E_sym E_trans E_conv
+  E_loop_end E_s1ind
+  (proj1 (proj2 (proj2 judg_wf_ctx))) wf_ctx_dshift wf_ctx_cof_weaken has_ty_cof_weaken
+  (proj2 (proj2 (proj2 (proj2 judg_cof_le)))) has_ty_dsubst1 tm_eq_dsubst1 has_ty_dshift
+  ty_eq_dshift wf_ty_subst1 ty_eq_subst1 ty_eq_subst1_arg s1ind_inv com_inv
+  has_ty_fill fill_tube fill_base).
+
 (** * The right sides *)
 
 (** [l] and an equal [l'] agree at an endpoint of the loop, at the
@@ -68,12 +91,7 @@ Lemma tm_eq_loop_end phi Gamma C l l' e :
   entails phi (cor (ceq e d0) (ceq e d1)) ->
   tm_eq (cshift_ctx phi) (dshift_ctx Gamma) l l' (ty_subst1 (tloop (dvar 0)) (ty_dshift C)) ->
   tm_eq phi Gamma (tm_dsubst1 e l) (tm_dsubst1 e l') (ty_subst1 tbase C).
-Proof.
-  intros HG HC He Hl; pose proof (tm_eq_dsubst1 _ _ _ _ _ e Hl) as H.
-  rewrite ty_dsubst1_motive in H; change (tm_dsubst1 e (tloop (dvar 0))) with (tloop e) in H.
-  apply E_conv with (ty_subst1 (tloop e) C); [exact H |].
-  exact (ty_eq_subst1_arg _ _ _ _ _ _ HG HC (T_loop _ _ e HG) (E_loop_end _ _ _ HG He)).
-Qed.
+Proof. apply (gen LibCubical.CircleTyping.tm_eq_loop_end). Qed.
 
 (** The right side of the congruence of [s1ind], given its parts
     typed. *)
@@ -85,81 +103,14 @@ Lemma has_ty_s1ind_eq phi Gamma C C' b b' l l' x x' X :
   has_ty (cshift_ctx phi) (dshift_ctx Gamma) l' (ty_subst1 (tloop (dvar 0)) (ty_dshift C)) ->
   tm_eq phi Gamma x x' TS1 -> has_ty phi Gamma x' TS1 ->
   has_ty phi Gamma (s1ind C' b' l' x') (ty_subst1 x C).
-Proof.
-  intros Hs HCC' HC' Hbb Hb2 Hll Hl2 Hxx Hx2.
-  destruct (s1ind_inv _ _ _ _ _ _ _ Hs) as (HC & Hb & _ & H0 & H1 & Hx).
-  pose proof (proj1 (proj2 (proj2 judg_wf_ctx)) _ _ _ _ Hb) as HG.
-  pose proof (wf_ctx_dshift _ _ HG) as HGd.
-  pose proof (ty_eq_subst1 _ _ _ _ _ _ HG HCC' (T_base _ _ HG)) as EB.
-  assert (Hend : forall e, entails phi (cor (ceq e d0) (ceq e d1)) ->
-    tm_eq phi Gamma (tm_dsubst1 e l) b (ty_subst1 tbase C) ->
-    tm_eq phi Gamma (tm_dsubst1 e l') b' (ty_subst1 tbase C')).
-  { intros e He Hlb; apply E_conv with (ty_subst1 tbase C); [| exact EB].
-    exact (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ (tm_eq_loop_end _ _ _ _ _ e HG HC He Hll))
-      (E_trans _ _ _ _ _ _ Hlb Hbb)). }
-  apply T_conv with (ty_subst1 x' C').
-  - apply T_s1ind; [exact HC' | exact (T_conv _ _ _ _ _ Hb2 EB) | |
-      exact (Hend d0 (CartesianInterval_Conj.Entailment.E_or_l _ _ _ (CartesianInterval_Conj.Entailment.E_refl _ _)) H0)
-      | exact (Hend d1 (CartesianInterval_Conj.Entailment.E_or_r _ _ _ (CartesianInterval_Conj.Entailment.E_refl _ _)) H1) | exact Hx2].
-    exact (T_conv _ _ _ _ _ Hl2 (ty_eq_subst1 _ _ _ _ _ _ HGd (ty_eq_dshift _ _ _ _ HCC')
-      (T_loop _ _ (dvar 0) HGd))).
-  - exact (TE_sym _ _ _ _ (TE_trans _ _ _ _ _ (ty_eq_subst1_arg _ _ _ _ _ _ HG HC Hx Hxx)
-      (ty_eq_subst1 _ _ _ _ _ _ HG HCC' Hx2))).
-Qed.
+Proof. apply (gen LibCubical.CircleTyping.has_ty_s1ind_eq). Qed.
 
 Lemma has_ty_s1ind_loop phi Gamma C b l r X :
   has_ty phi Gamma (s1ind C b l (tloop r)) X ->
   has_ty phi Gamma (tm_dsubst1 r l) (ty_subst1 (tloop r) C).
-Proof.
-  intros H; destruct (s1ind_inv _ _ _ _ _ _ _ H) as (_ & _ & Hl & _).
-  pose proof (has_ty_dsubst1 _ _ _ _ r Hl) as Hr.
-  now rewrite ty_dsubst1_motive in Hr.
-Qed.
+Proof. apply (gen LibCubical.CircleTyping.has_ty_s1ind_loop). Qed.
 
 Lemma has_ty_s1ind_com phi Gamma C b l r r' a t u X :
   has_ty phi Gamma (s1ind C b l (com TS1 r r' a t u)) X ->
   has_ty phi Gamma (s1ind_com C b l r r' a t u) (ty_subst1 (com TS1 r r' a t u) C).
-Proof.
-  intros H; destruct (s1ind_inv _ _ _ _ _ _ _ H) as (HC & Hb & Hl & H0 & H1 & Hx).
-  pose proof (com_inv _ _ _ _ _ _ _ _ _ Hx) as Hk; pose proof Hk as (_ & Ht & Hu & Htu).
-  pose proof (proj1 (proj2 (proj2 judg_wf_ctx)) _ _ _ _ Hb) as HG.
-  pose proof (proj1 (proj2 (proj2 judg_wf_ctx)) _ _ _ _ Ht) as HGs.
-  pose proof (wf_ctx_dshift _ _ HG) as HGd; pose proof (wf_ctx_cof_weaken _ a _ HG) as HGa.
-  pose proof (T_s1ind _ _ _ _ _ _ HC Hb Hl H0 H1 Hu) as Hsu.
-  pose proof (has_ty_fill _ _ _ _ _ _ _ _ Hk) as HF.
-  pose proof (fill_tube _ _ _ _ _ _ _ _ Hk) as HFt.
-  pose proof (fill_base _ _ _ _ _ _ _ _ Hk) as HFb.
-  pose proof (proj2 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ _ HFb (a :: phi)
-    (cof_le_tl _ _)) as HFba.
-  set (F := fill TS1 r a t u) in *; set (A := ty_subst1 F (ty_dshift C)).
-  enough (Hc : has_ty phi Gamma (s1ind_com C b l r r' a t u) (ty_dsubst1 r' A))
-    by (unfold A in Hc; rewrite ty_dsubst1_motive in Hc; unfold F in Hc;
-        now rewrite fill_dsubst1 in Hc).
-  (* The premises of [s1ind] weakened past [z], and under [α]. *)
-  pose proof (has_ty_dshift _ _ _ _ Hsu) as Hsd; unfold tm_dshift in Hsd;
-    cbn [tm_dsubst] in Hsd.
-  destruct (s1ind_inv _ _ _ _ _ _ _ Hsd) as (HCd & _).
-  destruct (s1ind_inv _ _ _ _ _ _ _ (has_ty_cof_weaken _ (cshift a) _ _ _ Hsd))
-    as (HCs & Hbs & Hls & H0s & H1s & _).
-  destruct (s1ind_inv _ _ _ _ _ _ _ (has_ty_cof_weaken _ a _ _ _ Hsu))
-    as (HCa & Hba & Hla & H0a & H1a & _).
-  pose proof (has_ty_dsubst1 (a :: phi) Gamma t TS1 r Ht) as Htr.
-  unfold s1ind_com; fold F; fold A; apply T_com.
-  - exact (wf_ty_subst1 _ _ _ _ _ HGd HCd HF).
-  - (* The tube: the motive at [t], which is the filling on [α]. *)
-    apply T_conv with (ty_subst1 t (ty_dsubst dshift C));
-      [exact (T_s1ind _ _ _ _ _ _ HCs Hbs Hls H0s H1s Ht) |].
-    exact (TE_sym _ _ _ _ (ty_eq_subst1_arg _ _ _ _ _ _ HGs HCs
-      (has_ty_cof_weaken _ _ _ _ _ HF) HFt)).
-  - (* The base: the motive at [u], which is the filling at [r]. *)
-    unfold A; rewrite ty_dsubst1_motive.
-    apply T_conv with (ty_subst1 u C); [exact Hsu |].
-    exact (TE_sym _ _ _ _ (ty_eq_subst1_arg _ _ _ _ _ _ HG HC (has_ty_dsubst1 _ _ _ _ r HF) HFb)).
-  - (* The tube at [r] is the base on [α]. *)
-    rewrite tm_dsubst1_s1ind_tube; unfold A; rewrite ty_dsubst1_motive.
-    apply E_conv with (ty_subst1 (tm_dsubst1 r t) C).
-    + exact (E_s1ind _ _ _ _ _ _ _ _ _ _ (T_s1ind _ _ _ _ _ _ HCa Hba Hla H0a H1a Htr)
-        (TE_refl _ _ _ HCa) (Typing.E_refl _ _ _ _ Hba) (Typing.E_refl _ _ _ _ Hla) Htu).
-    + exact (ty_eq_subst1_arg _ _ _ _ _ _ HGa HCa Htr
-        (E_trans _ _ _ _ _ _ Htu (E_sym _ _ _ _ _ HFba))).
-Qed.
+Proof. apply (gen LibCubical.CircleTyping.has_ty_s1ind_com). Qed.

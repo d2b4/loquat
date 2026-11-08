@@ -54,8 +54,8 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/ComGlueTyping.v` | written | C4's `ComGlueTyping.v`; its proofs are `LibCubical/ComGlueTyping.v`'s |
 | `CartesianTarget/IdentityTyping.v` | written | C4's `IdentityTyping.v`; the proofs are `LibCubical/IdentityTyping.v`'s |
 | `CartesianTarget/IdentityEquivTyping.v` | written | C4's `IdentityEquivTyping.v`; the proofs are `LibCubical/IdentityEquivTyping.v`'s |
-| `CartesianTarget/IsEquivTyping.v` | written | C4's `IsEquivTyping.v` |
-| `CartesianTarget/CircleTyping.v` | written | C4's `CircleTyping.v` |
-| `CartesianTarget/ComUTyping.v` | written | C4's `ComUTyping.v` |
+| `CartesianTarget/IsEquivTyping.v` | written | C4's `IsEquivTyping.v`; the proofs are `LibCubical/IsEquivTyping.v`'s |
+| `CartesianTarget/CircleTyping.v` | written | C4's `CircleTyping.v`; the proofs of the right sides are `LibCubical/CircleTyping.v`'s |
+| `CartesianTarget/ComUTyping.v` | written | C4's `ComUTyping.v`; the proofs are `LibCubical/ComUTyping.v`'s |
 | `CartesianTarget/CodeInversion.v` | written | C4's `CodeInversion.v` |
 | `CartesianTarget/NatrecTyping.v` | written | written for C5's rule `E_natrec_succ`; the form of the inversions is C3's `TypingInversion.v` |

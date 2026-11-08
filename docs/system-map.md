@@ -779,11 +779,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `IsEquivTyping.v`, `ComUTyping.v` and `CircleTyping.v` of `CartesianUniverses/` and `CartesianTarget/`
-  are the same text but for their imports, the width of `inversion` patterns and the qualification of
-  `Entailment.E_refl`. Each holds unchanged over C5's judgments (their headers say so), and the files
-  they build on (`IdentityEquivTyping.v` and its siblings) are already `LibCubical`'s, taken at each
-  row's judgments. Fixing it states about 520 lines once, and C5's Presupposition and Reduction build
-  on these files next. Fix, in one batch: the same treatment as `LibCubical/IdentityEquivTyping.v`,
-  into `LibCubical/`, with C4's and C5's files reduced to instances.
