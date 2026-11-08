@@ -171,7 +171,7 @@ also goes into its standards.
 
 ## C4-SNe's evaluation
 
-- A lemma relating `rdepth` to readback at a path type's line (`CartesianUniverses_SNe/`) fails by `reflexivity` or `rewrite`: `rdepth` reads the line at `dscons (dvar 0) dvar`, a contraction, and readback at a fresh variable, and the two agree only along renamings. State the lemma with the hypothesis `tren dvar T T` (`RenameReadings.v`), which `evalty_rren` gives for `evalty A rho delta` when `eren dvar rho rho`. (2026-10-22)
+- `reflexivity` or `rewrite` at a lemma relating `rdepth` to readback at a path type's line fails: `rdepth` reads the line at `dscons (dvar 0) dvar`, a contraction, and readback at a fresh variable, and the two agree only along renamings. State the lemma with the hypothesis `tren dvar T T` (`RenameReadings.v`), which `evalty_rren` gives for `evalty A rho delta` when `eren dvar rho rho`. (2026-10-22)
 
 ## C3's and C4's evaluation
 
