@@ -18,6 +18,21 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-08: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`; the owner may overturn it), extending the entry
+  below: `teq_sum` and `teq_id` (`NbePer.v`) also take the reflections
+  of a neutral at the two closures related, as `teq_sigma` does at its
+  family, and `teq_id` the two ends of the type related, as `teq_path`
+  does. Symmetry (`NbePerSym.v`) must move the relation's clauses from
+  the left closure to the right, and they read only the left, so
+  without these it does not go through; the premises are read by the
+  same transitivity step as at `teq_sigma`. Options: (a) add the
+  premises; (b) state the clauses over both closures, which doubles
+  them and leaves extensionality and irrelevance with more cases.
+  Chosen (a), the precedent of C4's Σ. Reversing costs these two
+  constructors and the cases of `NbePerIrrel.v`, `NbePerExt.v` and
+  `NbePerSym.v`; it stops being cheap once C5's fundamental lemma
+  discharges the premises.
+- 2026-11-08: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): the clauses of C5's completeness model at the
   types C4 lacks, part (n4c) of C5's Norm (`NbePer.v`). `[TNat]` and
   `[TEmpty]` follow `[TBool]`: the same normal form at each stage, with

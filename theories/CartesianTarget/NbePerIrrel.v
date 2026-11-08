@@ -132,9 +132,9 @@ Proof.
   - (* sums *)
     irrel_head K Hr2 I.
     assert (EA : forall xi sigma, releq (RA xi sigma) (RA0 xi sigma))
-      by (intros xi sigma; eapply H0; [mono | apply H7 | mono | exact HUU]).
+      by (intros xi sigma; eapply H0; [mono | apply H9 | mono | exact HUU]).
     assert (EB : forall xi sigma, releq (RB xi sigma) (RB0 xi sigma))
-      by (intros xi sigma; eapply H2; [mono | apply H8 | mono | exact HUU]).
+      by (intros xi sigma; eapply H2; [mono | apply H10 | mono | exact HUU]).
     intros c c'; rewrite (H3 c c'); match goal with HR : releq R2 _ |- _ => rewrite (HR c c') end.
     split; intros (Cc & Cc' & Hs & Hn); (split; [exact Cc | split; [exact Cc' | split]]).
     + intros xi sigma; apply (sum_at_mono _ _ _ _ _ _ (EA xi sigma) (EB xi sigma)), Hs.
@@ -148,21 +148,21 @@ Proof.
   - (* identity types *)
     irrel_head K Hr2 I.
     assert (EA : forall xi sigma, releq (RA xi sigma) (RA0 xi sigma))
-      by (intros xi sigma; eapply H0; [mono | apply H8 | mono | exact HUU]).
+      by (intros xi sigma; eapply H0; [mono | apply H11 | mono | exact HUU]).
     assert (EP : forall xi sigma, releq (RP xi sigma) (RP0 xi sigma))
-      by (intros xi sigma; eapply H2; [mono | apply H15 | mono | exact HUU]).
+      by (intros xi sigma; eapply H2; [mono | apply H12 | mono | exact HUU]).
     intros c c'; rewrite (H3 c c'); match goal with HR : releq R2 _ |- _ => rewrite (HR c c') end.
     split; intros (Cc & Cc' & Hs & Hp & Hn); (split; [exact Cc | split; [exact Cc' | split; [| split]]]).
     + intros xi sigma; apply (id_at_mono _ _ _ _ (EP xi sigma)), Hs.
     + intros d xi sigma cf Hd Hcf s r Hsat; apply EA, (Hp d xi sigma cf Hd Hcf s r Hsat).
     + intros d xi sigma m A1 a01 a11 rho1 delta1 e Hd Hm.
-      destruct (Hn d xi sigma m A1 a01 a11 rho1 delta1 e Hd Hm) as (H01 & H11 & He).
-      split; [apply EA, H01 | split; [apply EA, H11 | intros e' He'; apply EA, He, He']].
+      destruct (Hn d xi sigma m A1 a01 a11 rho1 delta1 e Hd Hm) as (He0 & He1 & He).
+      split; [apply EA, He0 | split; [apply EA, He1 | intros e' He'; apply EA, He, He']].
     + intros xi sigma; apply (id_at_mono _ _ _ _ (releq_sym _ _ (EP xi sigma))), Hs.
     + intros d xi sigma cf Hd Hcf s r Hsat; apply EA, (Hp d xi sigma cf Hd Hcf s r Hsat).
     + intros d xi sigma m A1 a01 a11 rho1 delta1 e Hd Hm.
-      destruct (Hn d xi sigma m A1 a01 a11 rho1 delta1 e Hd Hm) as (H01 & H11 & He).
-      split; [apply EA, H01 | split; [apply EA, H11 | intros e' He'; apply EA, He, He']].
+      destruct (Hn d xi sigma m A1 a01 a11 rho1 delta1 e Hd Hm) as (He0 & He1 & He).
+      split; [apply EA, He0 | split; [apply EA, He1 | intros e' He'; apply EA, He, He']].
   - (* Glue types off their cofibration *)
     irrel_head K Hr2 H.
     assert (EB0 : releq RB0 RB1) by (eapply IHteq_; [exact Hr | exact H26 | exact H18 | exact HUU]).

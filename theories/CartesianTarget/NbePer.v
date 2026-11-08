@@ -29,7 +29,12 @@
     - The neutral readings of a sum and an identity type hold their own
       closures, which [vsumrec] and [vidJ] read to read back the motive,
       so the relations ask those closures related to the type's own, as
-      [teq_sigma] asks of a neutral pair's family.
+      [teq_sigma] asks of a neutral pair's family. As [teq_sigma] does,
+      [teq_sum] and [teq_id] also take the reflections of a neutral at
+      the two sides related, and [teq_id] the two ends, as [teq_path]
+      does: symmetry (NbePerSym.v) moves a clause from the left closure
+      to the right through them, the relation's own clauses reading
+      only the left.
     - [nterm] also excludes the normal forms [tzero], [tsucc _] and
       [tstar], which reflection would otherwise read as canonical.
 
@@ -381,6 +386,12 @@ Inductive teq_ (l : nat) (U : nat -> crel)
           (creflect A1 (cenv_ren xi (cne_env d sigma)) delta1 e') /\
         RB xi sigma (creflect B (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
           (creflect B1 (cenv_ren xi (cne_env d sigma)) delta1 e')) ->
+    (forall xi sigma e', nterm e' ->
+       RA xi sigma (creflect A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
+         (creflect A' (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta') e')) ->
+    (forall xi sigma e', nterm e' ->
+       RB xi sigma (creflect B (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
+         (creflect B' (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta') e')) ->
     teq_ l U (TSum A B) rho delta (TSum A' B') rho' delta' R
 | teq_id A a0 a1 rho delta A' a0' a1' rho' delta' (RA RP : (nat -> nat) -> stage -> crel) R :
     (forall xi sigma,
@@ -406,6 +417,15 @@ Inductive teq_ (l : nat) (U : nat -> crel)
         forall e', nterm e' ->
         RA xi sigma (creflect A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
           (creflect A1 (cenv_ren xi (cne_env d sigma)) delta1 e')) ->
+    (forall xi sigma,
+       RA xi sigma (ceval a0 (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta))
+         (ceval a0' (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta'))) ->
+    (forall xi sigma,
+       RA xi sigma (ceval a1 (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta))
+         (ceval a1' (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta'))) ->
+    (forall xi sigma e', nterm e' ->
+       RA xi sigma (creflect A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
+         (creflect A' (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta') e')) ->
     teq_ l U (TId A a0 a1) rho delta (TId A' a0' a1') rho' delta' R
 | teq_glue a T f B rho delta a' T' f' B' rho' delta' (RB0 : crel) (RB : stage -> crel)
     (RT : stage -> crel) (RT2 : stage -> stage -> crel) R (RE : stage -> crel) :
@@ -594,12 +614,17 @@ Proof. exists tzero; split; reflexivity. Qed.
 Example nsame_zero_one : ~ nsame tzero (tsucc tzero).
 Proof. discriminate. Qed.
 
-(** The sum of two copies of [bool] is a type at every level. *)
+(** The sum of two copies of [bool] is a type at every level, given
+    that neutrals reflect at [bool] to related computations, a fact the
+    fundamental lemma's part on reflection supplies. *)
 Example teq_sum_bool l rho delta rho' delta' :
+  (forall rho1 delta1 rho1' delta1' e, nterm e ->
+     bool_rel (creflect TBool rho1 delta1 e) (creflect TBool rho1' delta1' e)) ->
   exists R, teq l (TSum TBool TBool) rho delta (TSum TBool TBool) rho' delta' R.
 Proof.
-  eexists; eapply (teq_sum _ _ _ _ _ _ _ _ _ _ (fun _ _ => bool_rel) (fun _ _ => bool_rel));
-    [intros; apply teq_bool_any | intros; apply teq_bool_any | apply releq_refl].
+  intros Hr; eexists; eapply (teq_sum _ _ _ _ _ _ _ _ _ _ (fun _ _ => bool_rel) (fun _ _ => bool_rel));
+    [intros; apply teq_bool_any | intros; apply teq_bool_any | apply releq_refl
+    | intros; apply Hr; assumption | intros; apply Hr; assumption].
 Qed.
 
 (** The universe [TU 0] is a type at the level [1], whose elements are
