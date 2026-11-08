@@ -111,6 +111,7 @@ Proof.
     + apply E_plam; [exact (sgen_plam_typed _ _ _ _ _ _ _ r D) |].
       exact (E_trans _ _ _ _ _ _ (sgen_line_cof _ _ _ _ _ _ _ _ _ D1 (entails_shift _ _ Ha))
         (sdata_end1 _ _ _ _ _ _ _ D1)).
+    + exact (sgen_second_eq _ _ _ _ _ _ _ r D).
 Qed.
 
 Theorem has_ty_idJ_pair phi Gamma A a0 a1 a p C c :
@@ -120,10 +121,8 @@ Theorem has_ty_idJ_pair phi Gamma A a0 a1 a p C c :
   has_ty phi Gamma (idJ_pair A C c a p) (ty_subst1 (pair a0 (idpair a p)) C).
 Proof.
   intros D HS HC Hc; pose proof D as (HA & _ & Ha1 & _).
-  destruct (wf_sigma_inv _ _ _ _ HS) as [_ HF].
   assert (Hu : has_ty phi Gamma (pair a1 (trefl a1)) (singleton A a1)).
-  { unfold singleton; apply T_pair; [exact HA | exact HF | exact Ha1 |].
-    rewrite singleton_fam_subst; now apply has_ty_trefl. }
+  { apply has_ty_pair_singleton; [exact HS | exact Ha1 | now apply has_ty_trefl]. }
   unfold idJ_pair;
     apply (has_ty_transport _ _ (singleton A a1) _ _ _ (pair a1 (trefl a1)));
     [exact HC | exact (scontr_path_typed _ _ _ _ _ _ _ D HS) | exact Hu | | exact Hc].

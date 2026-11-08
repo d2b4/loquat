@@ -19,6 +19,19 @@ or "below", it means the backlog of its date, which
 
 - 2026-11-08: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"; the owner may overturn it), extending the entry below:
+  `E_idpair` also takes `T_idpair`'s equation under the cofibration,
+  which typing its right side needs and which the typing of its left
+  side gives only by inverting `idpair a p : TId A a0 a1` through
+  `T_conv`, so through injectivity of `TId`. Options: (a) add the
+  premise; (b) prove injectivity first, which needs a model. Chosen
+  (a), as in the entry below; it costs the premise at the rule's uses
+  (`Functionality.v`, `DimConv.v`, `ScontrTyping.v`,
+  `TransportTyping.v`, `Examples.v`), and the other stability
+  inductions went through unchanged. Reversing costs the rule and those
+  uses; it stops being cheap once C5's Norm builds on the rule.
+- 2026-11-08: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
   undone"; the owner may overturn it), on C5's equations of `sumrec` on
   an injection and of J on a pair, which took the typing of their left
   side. Typing the right sides inverts `tinl t : TSum A B` or

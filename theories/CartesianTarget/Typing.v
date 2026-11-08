@@ -439,6 +439,7 @@ with tm_eq : list cof -> list ty -> tm -> tm -> ty -> Prop :=
 | E_idpair phi Gamma A a0 a1 a a' p p' :
     has_ty phi Gamma (idpair a p) (TId A a0 a1) -> cof_eq phi a a' ->
     tm_eq phi Gamma p p' (TPath (ty_dshift A) a0 a1) ->
+    tm_eq (a :: phi) Gamma p (plam (tm_dshift a0)) (TPath (ty_dshift A) a0 a1) ->
     tm_eq phi Gamma (idpair a p) (idpair a' p') (TId A a0 a1)
 | E_idJ phi Gamma A A' a0 a1 C C' c c' p p' :
     ty_eq phi Gamma A A' ->

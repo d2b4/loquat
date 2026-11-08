@@ -49,6 +49,16 @@ Lemma cglue_inv phi Gamma c t f b X :
     has_ty (c :: phi) Gamma f (equiv (TEl t) (TEl b)).
 Proof. intros H; remember (cglue c t f b) as w eqn:E; induction H; inversion E; subst; eauto. Qed.
 
+Lemma csum_inv phi Gamma a b X :
+  has_ty phi Gamma (csum a b) X ->
+  exists l, has_ty phi Gamma a (TU l) /\ has_ty phi Gamma b (TU l).
+Proof. intros H; remember (csum a b) as w eqn:E; induction H; inversion E; subst; eauto. Qed.
+
+Lemma cid_inv phi Gamma a a0 a1 X :
+  has_ty phi Gamma (cid a a0 a1) X ->
+  exists l, has_ty phi Gamma a (TU l) /\ has_ty phi Gamma a0 (TEl a) /\ has_ty phi Gamma a1 (TEl a).
+Proof. intros H; remember (cid a a0 a1) as w eqn:E; induction H; inversion E; subst; eauto. Qed.
+
 (** * Examples *)
 
 (** The code of [bool → bool] in [U 0] has its domain in a universe. *)

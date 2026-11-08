@@ -336,7 +336,9 @@ Proof.
     pose proof (has_ty_subst _ _ _ _ tau Delta (T_idpair _ _ _ _ _ _ _ HA Hp Heq)
       (subst_eq_ok _ _ _ _ _ Hs) HD) as Hw.
     pose proof (IHp _ _ _ Hs HD) as Hp'.
-    fnorm; apply E_idpair; [exact Hw | apply cof_eq_refl | exact Hp'].
+    pose proof (proj2 (proj2 (proj2 (proj2 judg_subst))) _ _ _ _ _ Heq tau Delta
+      (subst_ok_cof _ a _ _ _ (subst_eq_ok _ _ _ _ _ Hs)) (wf_ctx_cof_weaken _ a _ HD)) as Heq'.
+    fnorm; apply E_idpair; [exact Hw | apply cof_eq_refl | exact Hp' | exact Heq'].
   - (* T_idJ *)
     intros phi Gamma A a0 a1 C c p _ IHp HA IHA Hsg _ HC IHC _ IHc tau tau' Delta Hs HD.
     pose proof (wf_ty_subst _ _ _ _ _ Hsg (subst_eq_ok _ _ _ _ _ Hs) HD) as Hsg'.

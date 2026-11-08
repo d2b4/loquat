@@ -109,7 +109,7 @@ Proof.
   - (* T_sumrec *) eapply E_sumrec; eauto.
   - (* T_idpair *)
     match goal with Hu : entails_unifier _ _ |- _ =>
-      apply E_idpair; [apply T_idpair; auto | exact (entails_csubst_conv phi sigma a Hu) | auto]
+      apply E_idpair; [apply T_idpair; auto | exact (entails_csubst_conv phi sigma a Hu) | auto | assumption]
     end.
   - (* T_idJ *) eapply E_idJ; eauto.
   - (* T_cnat *) apply Typing.E_refl, T_cnat; assumption.

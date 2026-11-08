@@ -135,6 +135,8 @@ Proof.
     + apply (E_and_elim _ ctop ctop); [apply entails_head | apply E_hyp; now left].
   - apply Typing.E_refl, T_plam; [apply W_nat, C_nil | apply T_zero, C_nil | |];
       apply Typing.E_refl, T_zero, C_nil.
+  - apply Typing.E_refl, T_plam; [apply W_nat, C_nil | apply T_zero, C_nil | |];
+      apply Typing.E_refl, T_zero, C_nil.
 Qed.
 
 (** J at a constant motive, on [refl_0]. *)
