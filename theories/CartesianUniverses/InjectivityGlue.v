@@ -57,7 +57,7 @@ Proof.
   assert (Ef : tm_subst (fun n => var n) (tm_dsubst dvar f) = f) by (rewrite tm_dsubst_id, tm_subst_id; reflexivity).
   rewrite ?ty_dsubst_id, ?ty_subst_id in Hv, IB; rewrite EB, Ef in Hv.
   assert (Hoff : decide [] (csubst dvar c) = false)
-    by (rewrite csubst_id; exact (Bool.not_true_is_false _ (fun H => Nc (decide_sound _ _ H)))).
+    by (rewrite csubst_id; exact (decide_not_entails _ _ Nc)).
   destruct (gglue_given_clause _ _ _ _ _ _ _ _ _ _ _ Gr Hv IB) as (DB & DT & _ & Hp & _).
   rewrite csubst_id in Hp.
   destruct (gglue_parts_read _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Hoff DB DT HW R Hp) as (S' & s & X & E & Ng).
@@ -77,8 +77,8 @@ Proof.
   destruct (nbety_glue_parts _ _ _ _ _ _ HP Nc R) as (S1 & s1 & X & -> & G).
   destruct (nbety_glue_parts _ _ _ _ _ _ HP' Nc' R') as (S2 & s2 & X' & EN & G').
   injection EN as Ec <- <- <-.
-  pose proof (Bool.not_true_is_false _ (fun H => Nc (decide_sound _ _ H))) as Hc.
-  pose proof (Bool.not_true_is_false _ (fun H => Nc' (decide_sound _ _ H))) as Hc'.
+  pose proof (decide_not_entails _ _ Nc) as Hc.
+  pose proof (decide_not_entails _ _ Nc') as Hc'.
   rewrite (faces_equiv _ _ (ccanon_cut _ _ Hc' Hc (eq_sym Ec)) (ccanon_cut _ _ Hc Hc' Ec)) in G'.
   destruct (proj1 (proj2 (proj2 (proj2 nf_of_unique_all))) _ _ _ _ _ _ _ _ _ G _ _ _ _ G')
     as (H1 & H2 & EB & ET & Ef & _).

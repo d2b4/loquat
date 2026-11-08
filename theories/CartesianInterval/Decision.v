@@ -153,6 +153,9 @@ Proof. intros H; apply models_decide, entails_sound, H. Qed.
 Lemma decide_false phi a : decide phi a = false -> ~ entails phi a.
 Proof. intros Ha H; rewrite (decide_complete _ _ H) in Ha; discriminate. Qed.
 
+Lemma decide_not_entails phi a : ~ entails phi a -> decide phi a = false.
+Proof. intros Na; apply not_true_is_false; intros H; exact (Na (decide_sound _ _ H)). Qed.
+
 (** The rules are complete for the cube model. *)
 Theorem entails_complete phi a : models phi a -> entails phi a.
 Proof. intros H; apply decide_sound, models_decide, H. Qed.

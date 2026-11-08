@@ -106,7 +106,7 @@ Proof.
   destruct (nfty_of_inv _ _ _ HN) as (C0 & Hr & E); cbn [nfty_root] in Hr.
   destruct Hr as (c & T0 & f0 & B0 & es & -> & _ & Hg).
   assert (Nc : ~ entails [] c) by (inversion Hg; assumption).
-  exists (exist _ (c, T0, f0, B0) (Bool.not_true_is_false _ (fun H => Nc (decide_sound _ _ H)))).
+  exists (exist _ (c, T0, f0, B0) (decide_not_entails _ _ Nc)).
   exact (TE_sym _ _ _ _ E).
 Qed.
 
@@ -118,9 +118,8 @@ Proof.
   rewrite (nbety_unique _ _ _ _ _ E R R0).
   destruct (nbety_glue_parts _ _ _ _ _ _ W (decide_false _ _ Hp) R0) as (S' & s & X' & -> & Hg).
   assert (Hb : entails [ccanon c] c) by (inversion Hg; assumption).
-  assert (Hq : decide [] (ccanon c) = false).
-  { apply Bool.not_true_is_false; intros H.
-    exact (decide_false _ _ Hp (entails_cut _ _ _ (decide_sound _ _ H) Hb)). }
+  assert (Hq : decide [] (ccanon c) = false)
+    by (apply decide_not_entails; intros H; exact (decide_false _ _ Hp (entails_cut _ _ _ H Hb))).
   exists (exist _ (ccanon c, S', s, X') Hq); reflexivity.
 Qed.
 
@@ -129,10 +128,8 @@ Lemma crel_glue_ty Gamma T p A rho delta : crel_ty Gamma T (A, rho, delta) -> ty
 Proof.
   destruct p as [[[[c X] f] B] Hp]; intros HC E.
   destruct (crel_glue _ _ _ _ _ _ _ _ _ HC E Hp) as (m & a' & T' & f' & B' & rho' & delta' & Ew & Hd).
-  assert (Ha : decide [] a' = false).
-  { apply Bool.not_true_is_false; intros H.
-    pose proof (entails_subst _ _ (decide_sound _ _ H) delta') as H'; cbn in H'.
-    rewrite (decide_complete _ _ H') in Hd; discriminate. }
+  assert (Ha : decide [] a' = false)
+    by (apply decide_not_entails; intros H; apply (decide_false _ _ Hd), (entails_subst _ _ H delta')).
   exists m, (exist _ (a', T', f', B') Ha), rho', delta'; exact Ew.
 Qed.
 
@@ -158,7 +155,7 @@ Proof.
   - intros Gamma T HG HT; destruct (Hs _ _ HG HT) as ([[[[c X] f] B] Hc] & E).
     exists c, X, f, B; exact (conj (decide_false _ _ Hc) E).
   - intros Gamma T HG HT c X f B Nc.
-    exact (Hn _ _ HG HT (exist _ (c, X, f, B) (Bool.not_true_is_false _ (fun H => Nc (decide_sound _ _ H))))).
+    exact (Hn _ _ HG HT (exist _ (c, X, f, B) (decide_not_entails _ _ Nc))).
 Defined. (* computes: a decider, run by reduction *)
 
 (** * Examples *)
