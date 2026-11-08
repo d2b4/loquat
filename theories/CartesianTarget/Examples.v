@@ -97,16 +97,14 @@ Example sumrec_inl phi :
 Proof.
   assert (Hs : wf_ty phi [] (TSum TBool TUnit))
     by (apply W_sum; [apply W_bool, C_nil | apply W_unit, C_nil]).
-  apply (E_sumrec_inl _ _ TBool (var 0) tfalse ttrue).
-  change TBool with (ty_subst1 (tinl ttrue) TBool) at 2.
-  apply (T_sumrec _ _ TBool TUnit).
+  apply (E_sumrec_inl _ _ TBool TUnit TBool (var 0) tfalse ttrue).
   - apply W_bool, C_cons; [apply C_nil | exact Hs].
   - apply W_bool, C_nil.
   - apply W_unit, C_nil.
   - apply T_var; [| apply (in_here _ TBool)].
     apply C_cons; [apply C_nil | apply W_bool, C_nil].
   - apply T_false, C_cons; [apply C_nil | apply W_unit, C_nil].
-  - apply inl_typed.
+  - apply T_true, C_nil.
 Qed.
 
 (** * Identity types *)
@@ -162,7 +160,24 @@ Qed.
 Example idJ_refl phi :
   tm_eq phi [] (idJ TNat TNat tzero (trefl tzero))
     (idJ_pair TNat TNat tzero ctop (plam tzero)) TNat.
-Proof. exact (E_idJ_pair phi [] TNat TNat tzero ctop (plam tzero) tzero (idJ_typed phi)). Qed.
+Proof.
+  assert (Hs : wf_ty phi [] (singleton TNat tzero)).
+  { apply W_sigma; [apply W_nat, C_nil |].
+    assert (Hc : wf_ctx phi [TNat]) by (apply C_cons; [apply C_nil | apply W_nat, C_nil]).
+    apply W_id; [apply W_nat, Hc | | apply T_zero, Hc].
+    apply T_var; [exact Hc | apply (in_here _ TNat)]. }
+  assert (Hp : forall psi, has_ty psi [] (plam tzero) (TPath TNat tzero tzero)).
+  { intros psi; apply T_plam; [apply W_nat, C_nil | apply T_zero, C_nil | |];
+      apply Typing.E_refl, T_zero, C_nil. }
+  apply (E_idJ_pair phi [] TNat tzero tzero TNat tzero ctop (plam tzero)).
+  - apply W_id; [apply W_nat, C_nil | apply T_zero, C_nil | apply T_zero, C_nil].
+  - apply Hp.
+  - apply Typing.E_refl, Hp.
+  - apply W_nat, C_nil.
+  - exact Hs.
+  - apply W_nat, C_cons; [apply C_nil | exact Hs].
+  - apply T_zero, C_nil.
+Qed.
 
 (** * Codes *)
 

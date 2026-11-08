@@ -17,6 +17,21 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-08: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`'s "Evidence first, and decide what can be
+  undone"; the owner may overturn it), on C5's equations of `sumrec` on
+  an injection and of J on a pair, which took the typing of their left
+  side. Typing the right sides inverts `tinl t : TSum A B` or
+  `idpair a p : TId A a0 a1` through `T_conv`, and meets injectivity of
+  `TSum` and `TId`, which C5 does not have at this stage. Options:
+  (a) state the premises of the eliminator and the constructor, as
+  `E_fst_beta` does; (b) prove injectivity first, which needs a model.
+  Chosen (a), as `docs/plans/c5-safe.md` anticipated: it costs the three
+  rules' premises and two examples, and the five stability inductions
+  went through unchanged. It makes the equations' premises stronger
+  only until injectivity is available, at which point the left side's
+  typing gives them back. Reversing costs the rules and `Examples.v`;
+  it stops being cheap once C5's Norm builds on these rules.
 - 2026-11-07: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`'s "Evidence first, and decide what can be
   undone"; the owner may overturn it), extending the entry below: `T_idJ`

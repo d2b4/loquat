@@ -41,7 +41,10 @@
     other premises do not show well-formed takes that type's
     well-formedness ([T_sumrec], [T_idJ], [E_natrec], [E_sumrec],
     [E_idJ]), as [T_lam] takes its domain's: renaming and substitution
-    under the binder need it.
+    under the binder need it. The equations of [sumrec] on an injection
+    and of J on a pair take the premises of their eliminator and
+    constructor, as [E_fst_beta] does: inverting the left side through
+    [T_conv] would need injectivity of the type formers.
 
     System: CartesianTarget. Layer: specification.
 
@@ -468,15 +471,28 @@ with tm_eq : list cof -> list ty -> tm -> tm -> ty -> Prop :=
       (tm_subst (scons (natrec C z s n) (scons n var)) s) (ty_subst1 (tsucc n) C)
 | E_unit_eta phi Gamma t :
     has_ty phi Gamma t TUnit -> tm_eq phi Gamma t tstar TUnit
-| E_sumrec_inl phi Gamma C l r t :
-    has_ty phi Gamma (sumrec C l r (tinl t)) (ty_subst1 (tinl t) C) ->
+| E_sumrec_inl phi Gamma A B C l r t :
+    wf_ty phi (TSum A B :: Gamma) C ->
+    wf_ty phi Gamma A -> wf_ty phi Gamma B ->
+    has_ty phi (A :: Gamma) l (sumrec_inl_ty C) ->
+    has_ty phi (B :: Gamma) r (sumrec_inr_ty C) ->
+    has_ty phi Gamma t A ->
     tm_eq phi Gamma (sumrec C l r (tinl t)) (tm_subst1 t l) (ty_subst1 (tinl t) C)
-| E_sumrec_inr phi Gamma C l r t :
-    has_ty phi Gamma (sumrec C l r (tinr t)) (ty_subst1 (tinr t) C) ->
+| E_sumrec_inr phi Gamma A B C l r t :
+    wf_ty phi (TSum A B :: Gamma) C ->
+    wf_ty phi Gamma A -> wf_ty phi Gamma B ->
+    has_ty phi (A :: Gamma) l (sumrec_inl_ty C) ->
+    has_ty phi (B :: Gamma) r (sumrec_inr_ty C) ->
+    has_ty phi Gamma t B ->
     tm_eq phi Gamma (sumrec C l r (tinr t)) (tm_subst1 t r) (ty_subst1 (tinr t) C)
 (* Identity types *)
-| E_idJ_pair phi Gamma A C c a p a0 :
-    has_ty phi Gamma (idJ A C c (idpair a p)) (ty_subst1 (pair a0 (idpair a p)) C) ->
+| E_idJ_pair phi Gamma A a0 a1 C c a p :
+    wf_ty phi Gamma (TId A a0 a1) ->
+    has_ty phi Gamma p (TPath (ty_dshift A) a0 a1) ->
+    tm_eq (a :: phi) Gamma p (plam (tm_dshift a0)) (TPath (ty_dshift A) a0 a1) ->
+    wf_ty phi Gamma A -> wf_ty phi Gamma (singleton A a1) ->
+    wf_ty phi (singleton A a1 :: Gamma) C ->
+    has_ty phi Gamma c (ty_subst1 (pair a1 (trefl a1)) C) ->
     tm_eq phi Gamma (idJ A C c (idpair a p)) (idJ_pair A C c a p)
       (ty_subst1 (pair a0 (idpair a p)) C)
 (* Π and Σ *)
