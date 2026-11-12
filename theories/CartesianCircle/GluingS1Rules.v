@@ -13,11 +13,11 @@
     Source: Written here, beside C2's GluingComBool.v (CartesianGlue)
     and its rules of [bool] in GluingSemantic.v, with the circle's rules
     after Sterling and Angiuli, Normalization for Cubical Type Theory,
-    LICS 2021, arXiv 2101.11479v2, Fig. 11 (p. 21), whose [fhcom] is the
-    stuck composition here. Departure from C2's composition at [bool]:
-    the stuck composition is glued by [gs1]'s clause, through the parts
-    of the [com] itself, not related to a normal form, so no system of
-    normal forms of the tube is read.
+    LICS 2021, arXiv 2101.11479v2, Fig. 2 (p. 4), and their Fig. 10
+    (p. 21), whose [fhcom] is the stuck composition here. Departure
+    from C2's composition at [bool]: the stuck composition is glued by
+    [gs1]'s clause, through the parts of the [com] itself, not related
+    to a normal form, so no system of normal forms of the tube is read.
 
     System: CartesianCircle. Layer: algorithms.
 

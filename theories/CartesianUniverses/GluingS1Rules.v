@@ -6,7 +6,7 @@
 
     Source: Written here, following C3's GluingS1Rules.v (CartesianCircle), with
     the circle's rules after Sterling and Angiuli, Normalization for Cubical Type
-    Theory, LICS 2021, arXiv 2101.11479v2, Fig. 11 (p. 21). Departure: the rule
+    Theory, LICS 2021, arXiv 2101.11479v2, Fig. 2 (p. 4). Departure: the rule
     [T_com] at the line [TS1] that C3's file also holds is left to composition,
     part (n4e).
 

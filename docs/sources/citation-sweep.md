@@ -592,3 +592,15 @@ the version read, the locator, the date, and the verdict.
 | `CartesianCircle/OpenTermsCircle.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 10 (p. 21) | 2026-11-12 | matches: [base] and [loop] elements of [[S1]], [loop] [base] at an endpoint |
 | `CartesianCircle/NfOf.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Figs. 10 and 11 (p. 21) | 2026-11-12 | matches: the normal [fhcom] is the stuck composition, [ind_S1] on it a composition |
 | `CartesianUniverses/NfOf.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Figs. 10 and 11 (p. 21) | 2026-11-12 | matches: through C3's `NfOf.v` |
+| `CartesianCircle/GluingS1Rules.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4); Fig. 10 (p. 21) | 2026-11-12 | wrong locator, fixed: the circle's formation, [base], [loop] and composition in [S1] are Fig. 2's rules, the stuck composition Fig. 10's [fhcom]; it gave Fig. 11, [ind_S1], which the file does not treat |
+| `CartesianUniverses/GluingS1Rules.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4) | 2026-11-12 | wrong locator, fixed: as C3's; the file treats formation, [base] and [loop] only |
+| `CartesianUniverses/GluingComBase.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Figs. 10 and 11 (p. 21) | 2026-11-12 | matches: composition in [S1] read as Fig. 10's [fhcom] holding its tube and base, which [ind_S1] takes apart in Fig. 11 |
+| `CartesianCircle/GluingS1.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Figs. 10 and 11 (p. 21) | 2026-11-12 | matches: [fhcom], the stuck composition, and [ind_S1] on it; departures from C2's clause at [bool] named |
+| `CartesianCircle/GluingReifyS1.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Figs. 10 and 11 (p. 21) | 2026-11-12 | matches: reification of [fhcom] by its tube, Fig. 10's last equation |
+| `CartesianCircle/GluingS1ind.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4); Fig. 11 (p. 21) | 2026-11-12 | matches: the rule of [ind_S1], Fig. 2's, and its cases, Fig. 11's |
+| `CartesianCircle/GluingS1indEnv.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Figs. 10 and 11 (p. 21) | 2026-11-12 | matches: [base] and [loop] as elements, [loop] at an endpoint [base], and [ind_S1] on them |
+| `CartesianCircle/GluingS1indFill.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/GluingS1indHcom.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: in the gluing model, [ind_S1] on the stuck composition, Fig. 11's case on [fhcom] |
+| `CartesianCircle/GluingS1indHcomCase.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: as `GluingS1indHcom.v` |
+| `CartesianCircle/GluingS1indHcomParts.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: as `GluingS1indHcom.v` |
+| `CartesianCircle/GluingS1indLine.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: the line [λi.C(hcom^{r→i}_{S1})] of the composition for [ind_S1] on [fhcom] |
