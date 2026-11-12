@@ -9,11 +9,18 @@
 
     Source: Written here, following Huber, Canonicity for Cubical Type
     Theory, arXiv 1607.04156v2, §3: the predicate [I ⊩ A] (p. 6) and
-    its monotonicity under substitutions [f : J → I] (Lemma 3.6,
+    its monotonicity under substitutions [f : J → I] (Lemma 3.6 (1),
     p. 10); and C1c's OpenTypes.v, whose predicate for open types this
     specializes to closed ones. Departures, as in ClosedComputability.v:
     the predicate recurses on a fuel bounded below by the size of the
     type, and a stage [I] is implicit in the free dimension variables.
+    Departures from the paper's rules Pi-C, Si-C and Pa-C (p. 6): the
+    family's instances are compared at computable, judgmentally equal
+    arguments by judgmental equality of types, where the paper's are
+    forced equal at forced equal arguments; and a path type is over a
+    line, computable at every stage and dimension, with its endpoints
+    computable at the line's ends, where the paper's [Path A a0 a1] is
+    over one type [A].
     Moved from ClosedComputability.v, which held both subjects.
 
     System: CartesianPiSigma. Layer: semantic metatheory.

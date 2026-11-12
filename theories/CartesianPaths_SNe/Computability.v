@@ -163,8 +163,8 @@ Proof.
     + rewrite <- ty_dsubst1_dup; eapply T_papp; exact (has_ty_dsubst rho _ _ _ Hv).
 Qed.
 
-(** Invariance under judgmental equality of types (Huber's Lemma 3.8
-    (1), p. 10). *)
+(** Invariance under judgmental equality of types, which stands for
+    the forced equality of Huber's Lemma 3.8 (1)(a) (p. 10). *)
 Theorem computable_conv Gamma A B u :
   computable Gamma A u -> ty_eq Gamma A B -> computable Gamma B u.
 Proof.

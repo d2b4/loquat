@@ -169,8 +169,9 @@ Proof.
     + rewrite <- ty_dsubst1_dup; eapply T_papp; exact (has_ty_dsubst rho _ _ _ Hv).
 Qed.
 
-(** Invariance under judgmental equality of types (Huber's Lemma 3.8
-    (1), p. 10), by inversion of type equality (Injectivity.v). *)
+(** Invariance under judgmental equality of types, which stands for
+    the forced equality of Huber's Lemma 3.8 (1)(a) (p. 10), by inversion of type equality
+    (Injectivity.v). *)
 Theorem ocomp_conv Gamma A B u :
   ocomp Gamma A u -> ty_eq [] Gamma A B -> ocomp Gamma B u.
 Proof.

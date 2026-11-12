@@ -4,9 +4,10 @@
 
     Source: Written here, following Huber, Canonicity for Cubical Type
     Theory, arXiv 1607.04156v2, §3: the Expansion Lemma (Lemma 3.11,
-    p. 13), and the invariance of forced equality under forced equality
-    of types and its transitivity (Lemma 3.8, p. 10), with symmetry
-    beside them; here for the untyped reduction of
+    p. 13), and Lemma 3.8 (pp. 10–11): the invariance of forced equality
+    of terms under forced equality of types (its (1)(b)), and the
+    transitivity (its (2) and (3)) and symmetry (its (4) and (5)) of
+    forced equality of types and of terms; here for the untyped reduction of
     [ModelReduction.v] and the relations of [Model.v], which need no
     typing, and for types with no reduction, where the paper's induction
     on the derivation of a type is induction on its size.

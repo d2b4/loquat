@@ -34,7 +34,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/DimConv.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.5 (pp. 440–441); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianPaths/Restriction.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1a's `Decision.v`, `Normal.v`, `Unify.v` |
 | `CartesianPaths/Injectivity.v` | written | Huber, arXiv 1607.04156v2, §3, rule Pa-E (p. 7), with its lines compared under the dimension where the paper's `Path` has one type; the rules of `Typing.v` |
-| `CartesianPaths/Computability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 5–13), Lemmas 3.6, 3.8 and 3.11 |
+| `CartesianPaths/Computability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 5–13), Lemmas 3.6 (3), 3.8 (1)(a) and 3.11 (pp. 10, 13), with paths over a line and no typing or endpoints asked at a path type; forced equality as judgmental equality |
 | `CartesianPaths/KanSystems.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); the rules of `Typing.v`; its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02 |
 | `CartesianPaths/KanTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanTyping.v`'s since 2026-11-02 |
 | `CartesianPaths/ComPathTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); the parts of `com_path` at a dimension moved from `GluingCom.v`; the proofs of its two theorems are `LibCubical/ComPathTyping.v`'s since 2026-11-02 |
@@ -44,7 +44,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/Canonicity.v` | written | Huber, arXiv 1607.04156v2, Corollaries 4.21 and 4.22 (p. 29), with `bool` for `N` |
 | `CartesianPaths/NormalForms.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9), Appendix C, Fig. 12 (p. 22); CartesianPaths_SNe's NormalForms.v |
 | `CartesianPaths/DimLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); CartesianPaths_SNe's Stability.v |
-| `CartesianPaths/OpenComputability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 5–13), Lemmas 3.8 (1) and 3.11 (pp. 10, 13); CartesianPaths_SNe's Computability.v |
+| `CartesianPaths/OpenComputability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 5–13), Lemmas 3.8 (1)(a) and 3.11 (pp. 10, 13), under judgmental equality of types; CartesianPaths_SNe's Computability.v |
 | `CartesianPaths/Reflection.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9), Construction 39 (p. 12); CartesianPaths_SNe's Reflection.v |
 | `CartesianPaths/CtxConv.v` | written | Angiuli et al., MSCS 2021, §2.5 (pp. 440–441); its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
 | `CartesianPaths/NormalSystems.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |

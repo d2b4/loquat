@@ -23,7 +23,7 @@ theory" (JFP 33, 2023). Written here; no code is adapted.
 | `CartesianPaths_SNe/Reduction.v` | written | Huber, arXiv 1607.04156v2, §2 (pp. 2–4), its path types dependent over the dimension, where Huber's `Path` is not; C1b's `Reduction.v` |
 | `CartesianPaths_SNe/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2); C1b's `SubjectReduction.v` |
 | `CartesianPaths_SNe/Inversion.v` | written | The rules of `Typing.v` |
-| `CartesianPaths_SNe/Computability.v` | written | C1b's `Computability.v`; Huber, arXiv 1607.04156v2, §3 (pp. 5–13) |
+| `CartesianPaths_SNe/Computability.v` | written | C1b's `Computability.v`; Huber, arXiv 1607.04156v2, §3 (pp. 5–13), Lemmas 3.8 (1)(a) and 3.11 (pp. 10, 13), under judgmental equality of types |
 | `CartesianPaths_SNe/Reflection.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Warning 17 and Definition 18 (p. 8), Fig. 6 (p. 9) |
 | `CartesianPaths_SNe/Normalization.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Construction 39, Theorems 41 and 42 (p. 12), the existence of an equal normal form only; Huber, Theorem 4.3 (p. 17) |
 | `CartesianPaths_SNe/Evaluation.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §5 (pp. 17–23); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9) |

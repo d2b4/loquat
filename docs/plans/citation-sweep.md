@@ -33,13 +33,8 @@ Open parts, high-risk first:
   locator. Split on 2026-11-11, by the files left unswept that day:
   - (5d) §2 (pp. 2–5), §3's predicates, the lemmas of §3 and §4, and
     the files that (5b) missed. Split on 2026-11-11 into five, by the
-    71 files left that day, counted by source and locator; the parts
+    71 files left that day, counted by source and locator; the part
     left:
-    - (5d4) Lemmas 3.6, 3.8 and 3.11 (pp. 10–13), and Corollary 4.21
-      where cited beside them: C1b's `Computability.v` and
-      `OpenComputability.v`, C1b-SNe's `Computability.v`, and C1c's
-      `ClosedConversion.v`, `ClosedTypes.v`, `ModelPer.v`,
-      `OpenStability.v` and `OpenTypeConv.v`: 8 files.
     - (5d5) §4: Definition 4.1, Remark 4.2, Theorem 4.3 and Lemmas
       4.10, 4.13, 4.15 and 4.16 (pp. 16–22): C1b's `Functionality.v`
       and `OpenIf.v`, C1b-SNe's `Normalization.v`, C1c's

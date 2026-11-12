@@ -7,10 +7,13 @@
     presupposition of the equality (Presupposition.v).
 
     Source: Written here, beside Huber, Canonicity for Cubical Type
-    Theory, arXiv 1607.04156v2, Lemma 3.8 (1) (p. 10), which carries
-    the computability of terms along an equality of types; here the
-    computability of the type itself is carried, since C1c's predicates
-    for types are unary.
+    Theory, arXiv 1607.04156v2, Lemma 3.8 (1)(a) (p. 10), which carries
+    the computability of terms along a forced equality of types; here
+    the computability of the type itself is carried along a judgmental
+    equality. The paper has no counterpart: its forced equality of
+    types presupposes both types computable (p. 7), and C1c's predicates
+    for types are unary, with judgmental equality standing for forced
+    equality.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
 

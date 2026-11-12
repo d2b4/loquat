@@ -9,12 +9,15 @@
     OpenTypeConv.v, whose closures for open terms and types these
     restate for closed ones, without renamings, and through them Huber,
     Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §3:
-    invariance under judgmental equality of types (Lemma 3.8 (1),
-    p. 10), and the Expansion Lemma (Lemma 3.11, p. 13), for which
-    closure under judgmental equality stands. Departures, as in
-    OpenConversion.v: conversion is by induction on the sum of the sizes
-    of the two types, and closure under judgmental equality asks the
-    type to be computable.
+    invariance under forced equality of types (Lemma 3.8 (1)(a),
+    p. 10), here under judgmental equality, with no computability of
+    the second type asked, and the Expansion Lemma (Lemma 3.11, p. 13),
+    for which closure under judgmental equality stands. The closure of
+    computable types under judgmental equality has no counterpart in
+    the paper, whose forced equality of types presupposes both types
+    computable (p. 7). Departures, as in OpenConversion.v: conversion is
+    by induction on the sum of the sizes of the two types, and closure
+    under judgmental equality asks the type to be computable.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
 

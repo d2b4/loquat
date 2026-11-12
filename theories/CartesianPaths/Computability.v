@@ -9,8 +9,8 @@
     Source: Written here, following Huber, Canonicity for Cubical Type
     Theory, arXiv 1607.04156v2, §3 (pp. 5–13): the predicates [I ⊩ u : A]
     (pp. 6–8), their monotonicity under substitutions [f : J → I]
-    (Lemma 3.6, p. 10), and their invariance under forced equality of
-    types (Lemma 3.8 (1), p. 10). Departures:
+    (Lemma 3.6 (3), p. 10), and their invariance under forced equality
+    of types (Lemma 3.8 (1)(a), p. 10). Departures:
     - C1b's types are [bool] and path types, and have no reduction, so
       the predicates are defined by recursion on the number of path
       types nested in a type, which substitution preserves, rather than
@@ -22,6 +22,13 @@
       unique by C1b's consistency (Consistency.v). The paper's
       canonicity (Corollary 4.21, p. 29) is stated with judgmental
       equality too.
+    - At a path type the predicate asks neither that the term have the
+      path type nor Case Pa-C's [I ⊩ u 0 = a0 : A] and
+      [I ⊩ u 1 = a1 : A] (p. 8): it reads the term only through its
+      applications, and canonicity takes the typing from the judgment.
+      C1b's path types are over a line, so an application at [r] is
+      computable at the line's instance at [r], where the paper's
+      [Path A a0 a1] is over one type [A].
     - Forced equality of terms is not defined apart: at C1b's types it
       is computability of both sides and judgmental equality, which is
       what closure under judgmental equality gives. Forced equality of
@@ -111,7 +118,7 @@ Proof. intros (c & [-> | ->] & H); auto. Qed.
 (** * Closure *)
 
 (** Monotonicity under substitution of dimensions (the paper's
-    Lemma 3.6 (3)). *)
+    Lemma 3.6 (3), p. 10). *)
 Theorem computable_dsubst A u rho :
   computable A u -> computable (ty_dsubst rho A) (tm_dsubst rho u).
 Proof.
@@ -139,8 +146,8 @@ Proof.
       exact (tm_eq_nil_dsubst rho _ _ _ Huv).
 Qed.
 
-(** Invariance under judgmental equality of types (the paper's
-    Lemma 3.8 (1)). *)
+(** Invariance under judgmental equality of types, which stands for
+    the forced equality of the paper's Lemma 3.8 (1)(a) (p. 10). *)
 Theorem computable_conv A B u :
   computable A u -> ty_eq [] [] A B -> computable B u.
 Proof.
