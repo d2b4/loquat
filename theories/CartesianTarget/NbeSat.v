@@ -2,21 +2,23 @@
     semantic judgments of C5's completeness model (NbeSemJudg.v): each
     cofibration holds at the stage in C1a-Conj's semantics ([csat]); so
     a stage satisfies what its hypotheses entail, by the soundness of
-    entailment, and so one side of each disjunction they entail, with
-    no decision of which; it satisfies them at every later stage and,
-    weakened, at a stage consed with a dimension; and it agrees on the
-    dimensions they equate. A part of C5's Norm (docs/plans/c5-norm.md).
+    entailment, and so one side of each disjunction they entail, the
+    first exactly where it is decided at the stage; what it satisfies
+    is entailed there without hypotheses; it satisfies them at every
+    later stage and, weakened, at a stage consed with a dimension; and
+    it agrees on the dimensions they equate. A part of C5's Norm (docs/plans/c5-norm.md).
 
     Source: Written here, following C4's InstanceLaws.v
     (CartesianInterval), whose [sat] asks each instance entailed
-    without hypotheses, over C1a-Conj's Semantics.v.
+    without hypotheses and whose [split_stage] decides the side, over
+    C1a-Conj's Semantics.v.
 
     System: CartesianTarget. Layer: algorithms.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval_Conj Require Semantics Stability.
+From Loquat.CartesianInterval_Conj Require Semantics Stability Decision.
 From Loquat.CartesianInterval Require Import Stages.
 From Loquat.CartesianInterval_Conj Require Import Entailment.
 Import ListNotations.
@@ -65,6 +67,52 @@ Lemma csat_split delta phi a b : csat delta phi -> entails phi (cor a b) ->
 Proof.
   intros H Hab; destruct (CartesianInterval_Conj.Semantics.entails_sound _ _ Hab delta H) as [Ha | Hb];
     [left | right]; intros c [<- | Hc]; auto.
+Qed.
+
+(** Hypotheses with one more cofibration: their tail, and their
+    extension by a cofibration the stage satisfies. *)
+Lemma csat_tl delta c phi : csat delta (c :: phi) -> csat delta phi.
+Proof. intros H c' Hc; apply H; right; exact Hc. Qed.
+
+Lemma csat_cons delta c phi :
+  csat delta phi -> CartesianInterval_Conj.Semantics.sat delta c -> csat delta (c :: phi).
+Proof. intros H Hc c' [<- | Hc']; [exact Hc | exact (H c' Hc')]. Qed.
+
+(** A stage satisfies what its hypotheses entail, and it satisfies
+    exactly what is entailed, without hypotheses, at the stage. *)
+Lemma csat_entails delta phi a :
+  csat delta phi -> entails phi a -> CartesianInterval_Conj.Semantics.sat delta a.
+Proof. intros H Ha; exact (CartesianInterval_Conj.Semantics.entails_sound _ _ Ha delta H). Qed.
+
+Lemma sat_entails_nil delta a :
+  CartesianInterval_Conj.Semantics.sat delta a -> entails [] (csubst delta a).
+Proof.
+  intros H; apply CartesianInterval_Conj.Decision.entails_complete; intros sigma _.
+  apply CartesianInterval_Conj.Semantics.sat_csubst, CartesianInterval_Conj.Semantics.sat_mono, H.
+Qed.
+
+Lemma entails_nil_sat delta a :
+  entails [] (csubst delta a) -> CartesianInterval_Conj.Semantics.sat delta a.
+Proof.
+  intros H; pose proof (CartesianInterval_Conj.Semantics.entails_sound _ _ H dvar
+                          (fun c (Hc : In c []) => match Hc with end)) as S.
+  apply CartesianInterval_Conj.Semantics.sat_csubst in S.
+  exact (proj1 (CartesianInterval_Conj.Semantics.sat_ext _ _ _ (fun n => dsubst_id (delta n))) S).
+Qed.
+
+(** At a stage where [a ∨ b] holds, [a] is decided true there and
+    holds, or it is decided false and [b] holds. *)
+Lemma csat_split_stage delta phi a b : csat delta phi -> entails phi (cor a b) ->
+  (CartesianInterval_Conj.Decision.decide [] (csubst delta a) = true /\ csat delta (a :: phi)) \/
+  (CartesianInterval_Conj.Decision.decide [] (csubst delta a) = false /\ csat delta (b :: phi)).
+Proof.
+  intros Hs Hab; destruct (CartesianInterval_Conj.Decision.decide [] (csubst delta a)) eqn:E.
+  - left; split; [reflexivity |]; apply csat_cons;
+      [exact Hs | apply entails_nil_sat, CartesianInterval_Conj.Decision.decide_sound, E].
+  - right; split; [reflexivity |]; apply csat_cons; [exact Hs |].
+    destruct (csat_entails _ _ _ Hs Hab) as [Ha | Hb]; [| exact Hb].
+    rewrite (CartesianInterval_Conj.Decision.decide_complete _ _ (sat_entails_nil _ _ Ha)) in E;
+      discriminate.
 Qed.
 
 (** * Examples *)
