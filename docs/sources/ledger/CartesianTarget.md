@@ -157,3 +157,6 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/Abstraction.v` | written | C4's `Abstraction.v`, with the parts of sums and identity types |
 | `CartesianTarget/Evaluation.v` | written | C4's `Evaluation.v`; the equations of C5's `Typing.v` for the new types; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455) |
 | `CartesianTarget/EvalExamples.v` | written | C4's `EvalExamples.v`, at C5's new types |
+| `CartesianTarget/NbePerMove.v` | written | C4's `NbePerMove.v`; the cases of the natural numbers, the empty and unit types, sums and identity types |
+| `CartesianTarget/NbeSimSumId.v` | written | C4's `NbeSimS1.v` and `NbeSimDir.v` at `bool`; the heads and parts of sums and identity types |
+| `CartesianTarget/NbePerSim.v` | written | C4's `NbePerSim.v` |

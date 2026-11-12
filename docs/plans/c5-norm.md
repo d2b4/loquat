@@ -10,15 +10,11 @@ Landed parts are in `git log -- theories/CartesianTarget`.
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.
   - C4's `NbeReflectU.v` waits on C4's `NbeUnatStages.v`, which needs
-    C4's `NbeSubstWk.v`; that needs `NbeSimLevels.v`, which needs C4's
-    `NbePerSim.v` and so `NbePerMove.v`, next. `NbePerMove.v`'s
-    induction on `teq_` takes the laws of a relation of computations
-    and of closures as hypotheses; C5's sum and identity cases need more
-    of them: the heads (`cinl`, `cinr`, `cidp`, `cneut`, `cstab`) and
-    the parts (`cout`, `cidpath`) of related computations, and the
-    parts of related closures at `TSum` and `TId` (C5's `NbeSimClo.v`
-    has those of similarity), each then proved for similarity in
-    `NbeSimDir.v` and for substitutions in `NbeSbClo.v`.
+    C4's `NbeSubstWk.v`; that needs `NbeSimLevels.v`, next, over
+    `NbePerSim.v`. C4's `NbePerSb.v`, later (for the Kan clauses),
+    asks `NbePerMove.v`'s laws of related substitutions (`NbeSbClo.v`),
+    those at the new types too, as `NbeSimSumId.v` has them for
+    similarity.
 - (n5) Gluing for soundness, which gives normalization: a term judged
   under no cofibration hypotheses equals the readback of its value, a
   normal form of `NormalForms.v`, and under hypotheses a normal tree;
