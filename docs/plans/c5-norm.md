@@ -9,6 +9,15 @@ Landed parts are in `git log -- theories/CartesianTarget`.
 
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.
+  - C4's `NbePerShift.v`, next: its induction on `teq_` needs the
+    cases of C5's new types, with shift laws for `nat_rel`,
+    `empty_rel`, `unit_rel`, `sum_at` and `id_at` (C5's
+    `NbeShiftLaws.v` has those of bool, the circle and the universes),
+    and C1a-Conj forms of C1a's `decide_dcomp` and `decide_assoc`
+    (`StageDecisions.v`), its only lemmas from C1a's `InstanceLaws.v`
+    and `StageDecisions.v`. C4's `NbeReflectU.v` waits on it through
+    `NbeUnatStages.v`, which also needs `NbeSubstWk.v` and
+    `NbeElUniv.v`.
 - (n5) Gluing for soundness, which gives normalization: a term judged
   under no cofibration hypotheses equals the readback of its value, a
   normal form of `NormalForms.v`, and under hypotheses a normal tree;
