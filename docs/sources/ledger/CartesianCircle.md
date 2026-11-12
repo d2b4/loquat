@@ -21,7 +21,7 @@ published version). No code is adapted.
 | `CartesianCircle/Examples.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4); Fig. 11 (p. 21), whose equation on the model's `fhcom` `Typing.v` states at `hcom_S1` |
 | `CartesianCircle/SyntaxLaws.v` | written | C2's `SyntaxLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; the laws derived from its inductions are `LibCubical/DimSubst.v`'s since 2026-11-02 |
 | `CartesianCircle/SubstLaws.v` | written | C2's `SubstLaws.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; the laws derived from its inductions are `LibCubical/TermSubst.v`'s since 2026-11-02 |
-| `CartesianCircle/ContextLaws.v` | written | C2's `ContextLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441); its laws are `LibCubical/Contexts.v`'s since 2026-11-02 |
+| `CartesianCircle/ContextLaws.v` | written | C2's `ContextLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6, weakening and exchange (p. 441), whose renamings between contexts its laws serve; its laws are `LibCubical/Contexts.v`'s since 2026-11-02 |
 | `CartesianCircle/Induction.v` | written | C2's `Induction.v`; the judgments of `Typing.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §§2.8–2.10 (pp. 445–447); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21), the equation of `ind_S1` on `hcom_S1` being the one Fig. 11 implements on the model's `fhcom`, its one family on `i = r ∨ φ` a tube and a base here |
 | `CartesianCircle/ComGlueLaws.v` | written | C2's `ComGlueLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441), §2.11 (pp. 448–449) |
 | `CartesianCircle/CofStability.v` | written | C2's `CofStability.v`; Angiuli et al., MSCS 2021, §2.4 (p. 439) |

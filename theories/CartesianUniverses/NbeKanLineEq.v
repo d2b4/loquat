@@ -17,12 +17,14 @@
     (CartesianCircle), with C4's levels and its premises of composition
     as a relation (NbeKanSelf.v's [ckan_prem_sym], [ckan_prem_trans]),
     through which [ckan_at_trans] is proved; C3's file follows C2's
-    NbeKanLineEq.v (CartesianGlue), unchanged, which is written here
-    for the judgmental equality of Angiuli, Brunerie, Coquand, Harper,
-    Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
-    type theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.5 (pp. 440–441), read in the completeness
-    model of NbePer.v at judgment level (NbeSemJudg.v).
+    NbeKanLineEq.v (CartesianGlue), unchanged, which is written here for
+    the judgmental equality of Angiuli, Brunerie, Coquand, Harper, Hou
+    (Favonia) and Licata, Syntax and models of Cartesian cubical type
+    theory, Mathematical Structures in Computer Science 31, 2021,
+    published version, §2.5 (p. 441) for symmetry and transitivity and
+    §2.4 (p. 440), through [TE_split] and [TE_absurd], for the split and
+    absurd hypotheses, read in the completeness model of NbePer.v at
+    judgment level (NbeSemJudg.v).
 
     System: CartesianUniverses. Layer: algorithms.
 

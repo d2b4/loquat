@@ -8,10 +8,12 @@
     Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and
     models of Cartesian cubical type theory, Mathematical Structures in
     Computer Science 31, 2021, published version, §2.3 (dimension
-    substitution and its composition law, p. 436), and §2.6 for
-    contexts and renamings; gathered from C1b's Typing.v,
-    Computability.v, DimLaws.v, Induction.v, DimStability.v,
-    Renaming.v and Checker.v and C1b-SNe's copies of them.
+    substitution and its composition law, p. 436), and §2.6 (the
+    weakening and exchange of term variables, p. 441) for the renamings
+    between contexts they use, of which the paper states no law;
+    gathered from C1b's Typing.v, Computability.v, DimLaws.v,
+    Induction.v, DimStability.v, Renaming.v and Checker.v and C1b-SNe's
+    copies of them.
 
     System: CartesianPaths. Layer: syntax.
 

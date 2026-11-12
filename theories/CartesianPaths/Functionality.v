@@ -6,14 +6,17 @@
     Source: Written here, for the admissible substitution of terms of
     Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax
     and models of Cartesian cubical type theory, Mathematical Structures
-    in Computer Science 31, 2021, published version, §2.6 (p. 441),
-    whose judgments the paper leaves to respect judgmental equality;
-    and for Huber, Canonicity for Cubical Type Theory, arXiv
-    1607.04156v2, Lemma 4.10 (p. 19), whose computability of [natrec]
-    (here [if]) reads the motive at a term and at its value. By induction on the typing
-    derivation, each rule answered by its congruence rule; only the
-    left substitution need be typed, since every rule of judgmental
-    equality types only its left side.
+    in Computer Science 31, 2021, published version, §2.5 (p. 441),
+    which the paper states admissible for one variable and two equal
+    types or terms, and which hold here for substitutions of every
+    variable at one well-formed type or typed term, and its admissible
+    substitution of terms (§2.6, p. 441); and for Huber, Canonicity for
+    Cubical Type Theory, arXiv 1607.04156v2, Lemma 4.10 (p. 19), whose
+    computability of [natrec] (here [if]) reads the motive at a term and
+    at its value. By induction on the typing derivation, each rule
+    answered by its congruence rule; only the left substitution need be
+    typed, since every rule of judgmental equality types only its left
+    side.
 
     System: CartesianPaths. Layer: syntactic metatheory.
 

@@ -21,7 +21,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/IdentityEquiv.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 447–449) |
 | `CartesianGlue/SyntaxLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; C1c's `SyntaxLaws.v`; the laws derived from its inductions are `LibCubical/DimSubst.v`'s since 2026-11-02 |
 | `CartesianGlue/SubstLaws.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; C1c's `SubstLaws.v`; the laws derived from its inductions are `LibCubical/TermSubst.v`'s since 2026-11-02 |
-| `CartesianGlue/ContextLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441); C1c's `ContextLaws.v`; its laws are `LibCubical/Contexts.v`'s since 2026-11-02 |
+| `CartesianGlue/ContextLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6, weakening and exchange (p. 441), whose renamings between contexts its laws serve; C1c's `ContextLaws.v`; its laws are `LibCubical/Contexts.v`'s since 2026-11-02 |
 | `CartesianGlue/Induction.v` | written | The judgments of `Typing.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447); C1c's `Induction.v` |
 | `CartesianGlue/ComGlueLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441), §2.11 (pp. 448–449); C1c's `Induction.v`, the laws of `com_pi` |
 | `CartesianGlue/CofStability.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 439); C1c's `CofStability.v`, with C1c's `Injectivity.tm_eq_or` |
@@ -268,7 +268,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NfOfUnique.v` | written | C2's `Uniqueness.v`, with systems related at the faces' instances |
 | `CartesianGlue/Plain.v` | written | No source treats the restriction; Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Fig. 7, p. 9, for normal Glue types with partial elements |
 | `CartesianGlue/NbeSemEquiv.v` | written | `EquivTyping.v`'s `equiv_eq`; Angiuli et al., MSCS 31 (2021), §2.7 (pp. 442–443) |
-| `CartesianGlue/NbeKanLineEq.v` | written | Angiuli et al., MSCS 31 (2021), §2.5 (pp. 440–441) |
+| `CartesianGlue/NbeKanLineEq.v` | written | Angiuli et al., MSCS 31 (2021), §2.5 (p. 441), symmetry and transitivity, and §2.4 (p. 440), the split and absurd hypotheses, through `Typing.v`'s `TE_split` and `TE_absurd` |
 | `CartesianGlue/NbeKanLineCong.v` | written | C2's `NbeKanLineGlueAll.v`; Angiuli et al., MSCS 31 (2021), §2.5 (pp. 440–441), §2.11 (pp. 447–449) |
 | `CartesianGlue/SyntaxDec.v` | written | C1c's `SyntaxDec.v` |
 | `CartesianGlue/Decision.v` | written | C1c's `Decision.v`, the decider for all terms since part (l6a) of the plan lifting plainness, soundness by `NfOf.v`'s relation and `NfOfUnique.v`; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.5, p. 36); Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Corollary 47, p. 12 |

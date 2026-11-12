@@ -15,11 +15,13 @@
     (CartesianPiSigma, CartesianGlue, CartesianCircle,
     CartesianUniverses), which follow Angiuli, Brunerie, Coquand,
     Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian
-    cubical type theory, Mathematical Structures in Computer Science
-    31, 2021, published version, §2.3 (dimension substitution, p. 436)
-    and §2.6 (contexts and renamings, p. 441), with the row's
-    definitions unfolded by equations given as arguments, and its
-    inversions of [in_ctx] replaced by one induction.
+    cubical type theory, Mathematical Structures in Computer Science 31,
+    2021, published version, §2.3 (dimension substitution, p. 436) and
+    §2.6 (the weakening and exchange of term variables, p. 441, whose
+    renamings between contexts these laws serve; the paper states no law
+    of contexts), with the row's definitions unfolded by equations given
+    as arguments, and its inversions of [in_ctx] replaced by one
+    induction.
 
     System: LibCubical. Layer: syntax.
 

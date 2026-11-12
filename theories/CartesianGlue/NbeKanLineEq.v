@@ -4,20 +4,22 @@
     closed under a split of the hypotheses and vacuous under absurd
     ones. A split [a ∨ b] that holds along a line holds at the line's
     generic point, so [a] or [b] holds along the whole line. These are
-    the closure properties of judgmental equality of types (§2.5) that
-    the Kan predicate of a pair must have to serve, at every
-    substitution of dimensions ([ckanv]), as the motive of a type
-    equality in the completeness proof: validity at every substitution
-    of dimensions ([ckv], NbeKanValid.v) is not closed under a split,
-    and a Glue type's [T] parts, equal under its cofibration, need not
-    be valid under the hypotheses alone.
+    the closure properties of judgmental equality of types that the Kan
+    predicate of a pair must have to serve, at every substitution of
+    dimensions ([ckanv]), as the motive of a type equality in the
+    completeness proof: validity at every substitution of dimensions
+    ([ckv], NbeKanValid.v) is not closed under a split, and a Glue
+    type's [T] parts, equal under its cofibration, need not be valid
+    under the hypotheses alone.
 
-    Source: Written here, for the judgmental equality of Angiuli,
-    Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and
-    models of Cartesian cubical type theory, Mathematical Structures in
-    Computer Science 31, 2021, published version, §2.5 (pp. 440–441),
-    read in the completeness model of NbePer.v at judgment level
-    (NbeSemJudg.v).
+    Source: Written here, for the judgmental equality of types of
+    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax
+    and models of Cartesian cubical type theory, Mathematical Structures
+    in Computer Science 31, 2021, published version, §2.5 (p. 441), its
+    symmetry and transitivity, and §2.4 (p. 440), whose systems and
+    [abort] of types Typing.v's [TE_split] and [TE_absurd] stand for,
+    its closure under a split and under absurd hypotheses, read in the
+    completeness model of NbePer.v at judgment level (NbeSemJudg.v).
 
     System: CartesianGlue. Layer: algorithms.
 

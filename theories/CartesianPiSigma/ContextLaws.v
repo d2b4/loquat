@@ -7,8 +7,9 @@
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
     type theory, Mathematical Structures in Computer Science 31, 2021,
     published version, §2.3 (dimension substitution, p. 436) and §2.6
-    (contexts and renamings, p. 441); C1b's [SyntaxDimLaws.v], the part
-    on contexts.
+    (the weakening and exchange of term variables, p. 441, whose
+    renamings between contexts these laws serve; the paper states no law
+    of contexts); C1b's [SyntaxDimLaws.v], the part on contexts.
 
     System: CartesianPiSigma. Layer: syntax.
 
