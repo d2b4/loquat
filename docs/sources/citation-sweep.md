@@ -223,3 +223,20 @@ the version read, the locator, the date, and the verdict.
 | `CartesianGlue/ModelComPi.v` | Angiuli et al., MSCS 31 (2021), published version | §2.9, Kan operation (p. 446) | 2026-11-11 | matches: C2's `com_pi` is the paper's equation |
 | `CartesianGlue_Plain/DimConv.v` | Angiuli et al., MSCS 31 (2021), published version | §2.4 (pp. 439–440) | 2026-11-11 | wrong locator, fixed: as C1c's; it cited §2.5 only |
 | `CartesianGlue_Plain/Functionality.v` | Angiuli et al., MSCS 31 (2021), published version | §2.5, the functionality principles (p. 441); §2.6 (p. 441) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianCircle/ComPathTyping.v` | Angiuli et al., MSCS 31 (2021), published version | §2.10, Kan operation (p. 447) | 2026-11-11 | matches |
+| `CartesianCircle/ComPiSigmaSteps.v` | Angiuli et al., MSCS 31 (2021), published version | §2.8 (p. 445), §2.9 (p. 446) | 2026-11-11 | matches |
+| `CartesianCircle/ComPiSigmaTyping.v` | Angiuli et al., MSCS 31 (2021), published version | §2.7, filling (p. 442); §2.8 (p. 445), §2.9 (p. 446) | 2026-11-11 | matches: the paper's reasons for the typing of `com_sigma`'s second component and `com_pi`'s base are as the file gives them |
+| `CartesianCircle/CtxConv.v` | Angiuli et al., MSCS 31 (2021), published version | §2.4, equality reflection (p. 439) | 2026-11-11 | wrong locator, fixed: as C2's |
+| `CartesianCircle/DimConv.v` | Angiuli et al., MSCS 31 (2021), published version | §2.3 (p. 436), §2.4 (pp. 439–440) | 2026-11-11 | wrong locator, fixed: as C1c's |
+| `CartesianCircle/FillTyping.v` | Angiuli et al., MSCS 31 (2021), published version | §2.7, filling (p. 442), coercion (p. 444) | 2026-11-11 | matches: the three boundaries of filling are listed on p. 442 |
+| `CartesianCircle/Functionality.v` | Angiuli et al., MSCS 31 (2021), published version | §2.5, the functionality principles (p. 441); §2.6 (p. 441) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianCircle/GluingComGlueRule.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, the Kan operation of Glue types (pp. 448–449) | 2026-11-11 | matches: through `ComGlue.v`, which follows the paper's steps |
+| `CartesianCircle/GluingComGlueValid.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, the Kan operation of Glue types (pp. 448–449) | 2026-11-11 | matches: as `GluingComGlueRule.v` |
+| `CartesianCircle/GluingEquiv.v` | Angiuli et al., MSCS 31 (2021), published version | §2.7, `Contractible` (p. 442), `HFiber` and equivalences (p. 443) | 2026-11-11 | matches: `Equivalences.v`'s definitions are the paper's |
+| `CartesianCircle/GluingFiber.v` | Angiuli et al., MSCS 31 (2021), published version | §2.7, `contr_extend_partial` (p. 442); §2.11, `wglue` and `glue_to_fiber` (p. 448) | 2026-11-11 | matches |
+| `CartesianCircle/GluingGlueType.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, Glue type formation (p. 447) | 2026-11-11 | wrong locator, fixed: the rule `W_glue` follows the formation rule of p. 447; pp. 448–449 are the Kan operation |
+| `CartesianCircle/KanSystems.v` | Angiuli et al., MSCS 31 (2021), published version | §2.10, Kan operation (p. 447) | 2026-11-11 | differs, says so: the paper's ternary system is binary here |
+| `CartesianCircle/KanTyping.v` | Angiuli et al., MSCS 31 (2021), published version | §2.10, Kan operation (p. 447) | 2026-11-11 | matches |
+| `CartesianCircle/OpenKanPi.v` | Angiuli et al., MSCS 31 (2021), published version | §2.9, Kan operation (p. 446) | 2026-11-11 | matches: as C1c's `ClosedKanPi.v` |
+| `CartesianCircle/OpenKanSigma.v` | Angiuli et al., MSCS 31 (2021), published version | §2.8, Kan operation (p. 445) | 2026-11-11 | matches: as C1c's `ClosedKanSigma.v` |
+| `CartesianCircle/TypingInversion.v` | Angiuli et al., MSCS 31 (2021), published version | §§2.1–2.11, 2.13 (pp. 435–451); §2.4, equality reflection (p. 439) | 2026-11-11 | wrong locator, fixed: equality reflection is §2.4's (p. 439), not §2.5's (pp. 440–441) |

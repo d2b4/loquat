@@ -39,7 +39,6 @@ Open parts, high-risk first:
     citing it as "Angiuli, Brunerie" or "Angiuli et al." within the
     window (the earlier count of about 80 took Sterling and Angiuli's
     in too), split by row:
-    - (3e2) C3's (`CartesianCircle`) files: 17 files.
     - (3e3) C4's (`CartesianUniverses`) files: 15 files.
     - (3e4) C5's (`CartesianTarget`) files: 12 files.
   - (3f) The rest, and the ledger rows saying so.

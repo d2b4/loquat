@@ -3,17 +3,20 @@
     give judgmentally equal instances of a well-formed type and of a
     typed term.
 
-    Source: Written here, following C2's Functionality.v (CartesianGlue),
-    whose proof this extends with the rules of the circle, itself C1c's
-    Functionality.v (CartesianPiSigma) extended with the rules of Glue
-    types, and through it the admissible substitution of terms of
-    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
-    Syntax and models of Cartesian cubical type theory, Mathematical
-    Structures in Computer Science 31, 2021, published version, §2.6
-    (p. 441). By induction on the typing derivation, each rule
-    answered by its congruence rule; only the left substitution need
-    be typed, since every rule of judgmental equality types only its
-    left side.
+    Source: Written here, following C2's Functionality.v
+    (CartesianGlue), whose proof this extends with the rules of the
+    circle, itself C1c's Functionality.v (CartesianPiSigma) extended
+    with the rules of Glue types, and through it the functionality
+    principles of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and
+    Licata, Syntax and models of Cartesian cubical type theory,
+    Mathematical Structures in Computer Science 31, 2021, published
+    version, §2.5 (p. 441), which the paper states admissible for one
+    variable and two equal types or terms, and which hold here for
+    substitutions of every variable at one well-formed type or typed
+    term, and its admissible substitution of terms (§2.6, p. 441). By
+    induction on the typing derivation, each rule answered by its
+    congruence rule; only the left substitution need be typed, since
+    every rule of judgmental equality types only its left side.
 
     System: CartesianCircle. Layer: syntactic metatheory.
 

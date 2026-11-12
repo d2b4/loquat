@@ -28,19 +28,19 @@ published version). No code is adapted.
 | `CartesianCircle/DimStability.v` | written | C2's `DimStability.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `CartesianCircle/Renaming.v` | written | C2's `Renaming.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 | `CartesianCircle/Substitution.v` | written | C2's `Substitution.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
-| `CartesianCircle/DimConv.v` | written | C2's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.5 (pp. 440–441); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianCircle/DimConv.v` | written | C2's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (pp. 439–440); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianCircle/Reduction.v` | written | C2's `Reduction.v`; Huber, arXiv 1607.04156v2, §2 (pp. 2–4); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 11 (p. 21) |
 | `CartesianCircle/SubjectReduction.v` | written | C2's `SubjectReduction.v`; Huber, arXiv 1607.04156v2, §2 (p. 2) |
-| `CartesianCircle/CtxConv.v` | written | C2's `CtxConv.v`; Angiuli et al., MSCS 2021, §2.5 (pp. 440–441); its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
+| `CartesianCircle/CtxConv.v` | written | C2's `CtxConv.v`; Angiuli et al., MSCS 2021, §2.4, equality reflection (p. 439); its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
 | `CartesianCircle/EquivTyping.v` | written | C2's `EquivTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); its lemmas on equivalences proved by LibCubical's `EquivTyping.v` since 2026-11-02 |
 | `CartesianCircle/Injectivity.v` | written | C2's `Injectivity.v`; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), differing from it in judging, not forcing, and in Glue types whose cofibrations entail each other, with partial types equal on the cofibration for the Glue types forced equal there |
 | `CartesianCircle/KanSystems.v` | written | C2's `KanSystems.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02 |
 | `CartesianCircle/IdentityFibers.v` | written | C2's `IdentityFibers.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443) |
 | `CartesianCircle/IdentityEquiv.v` | written | C2's `IdentityEquiv.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 447–449) |
 | `CartesianCircle/KanTyping.v` | written | C2's `KanTyping.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanTyping.v`'s since 2026-11-02 |
-| `CartesianCircle/TypingInversion.v` | written | C2's `TypingInversion.v`; Angiuli et al., MSCS 2021, §§2.1–2.11, 2.13 (pp. 435–451) |
+| `CartesianCircle/TypingInversion.v` | written | C2's `TypingInversion.v`; Angiuli et al., MSCS 2021, §§2.1–2.11, 2.13 (pp. 435–451), equality reflection §2.4 (p. 439) |
 | `CartesianCircle/FillTyping.v` | written | C2's `FillTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442, 444); its proofs are `LibCubical/FillTyping.v`'s since 2026-11-02 |
-| `CartesianCircle/Functionality.v` | written | C2's `Functionality.v`, with the circle's rules; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
+| `CartesianCircle/Functionality.v` | written | C2's `Functionality.v`, with the circle's rules; Angiuli et al., MSCS 2021, §2.5, the functionality principles (p. 441), for every variable at once, and §2.6 (p. 441) |
 | `CartesianCircle/FiberTyping.v` | written | C2's `FiberTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448); its proofs are `LibCubical/FiberTyping.v`'s since 2026-11-02 |
 | `CartesianCircle/WeakGlueTyping.v` | written | C2's `WeakGlueTyping.v`; Angiuli et al., MSCS 2021, §2.11 (p. 448); the proofs of its lemmas on `wglue` are `LibCubical/WeakGlueTyping.v`'s since 2026-11-02 |
 | `CartesianCircle/ComGlueTyping.v` | written | C2's `ComGlueTyping.v`; Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (pp. 448–449); its proofs are `LibCubical/ComGlueTyping.v`'s since 2026-11-02, and `entails_all_shift` is C1a's, in `CartesianInterval/NormalEquiv.v` |
@@ -311,7 +311,7 @@ published version). No code is adapted.
 | `CartesianCircle/GluingComGlueRule.v` | written | C2's `GluingComGlueRule.v`, unchanged but for its imports; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449), through it |
 | `CartesianCircle/GluingComGlueValid.v` | written | C2's `GluingComGlueValid.v`, unchanged but for its imports; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449), through it |
 | `CartesianCircle/GluingCom.v` | written | C2's `GluingCom.v`, with the case at the circle from `GluingS1Rules.v`; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
-| `CartesianCircle/GluingGlueType.v` | written | C2's `GluingGlueType.v`, but for its imports and the whole equivalence glued; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449), through it |
+| `CartesianCircle/GluingGlueType.v` | written | C2's `GluingGlueType.v`, but for its imports and the whole equivalence glued; Angiuli et al., MSCS 2021, §2.11, Glue type formation (p. 447), through it |
 | `CartesianCircle/GluingSubst.v` | written | C2's `GluingSubst.v`, unchanged but for its imports; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36), through it |
 | `CartesianCircle/Plain.v` | written | C2's `Plain.v`, with an `s1ind`'s motive free of Glue types, as an `if`'s, and the circle, `base` and `loop` plain |
 | `CartesianCircle/GluingReifyTy.v` | written | C2's `GluingReifyTy.v`, with the circle's case |
