@@ -134,6 +134,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeS1Agree.v` | written | C4's `NbeS1Agree.v` |
 | `CartesianTarget/NbeSbS1.v` | written | C4's `NbeSbS1.v` |
 | `CartesianTarget/NbeRbPath.v` | written | C4's `NbeRbPath.v` |
+| `CartesianTarget/NbeRbS1.v` | written | C4's `NbeRbS1.v` |
 | `CartesianTarget/NbeNePair.v` | written | C4's `NbeNePair.v` |
 | `CartesianTarget/NbeNeApp.v` | written | C4's `NbeNeApp.v` |
 | `CartesianTarget/NbeShiftCodes.v` | written | C4's `NbeShiftCodes.v` |

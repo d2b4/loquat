@@ -195,13 +195,16 @@ Proof.
   intros c [<- | []]; exact HsM.
 Qed.
 
-Lemma ccanon_entails a : decide [] a = false -> entails [a] (ccanon a) /\ entails [ccanon a] a.
+(** The canonical form entails the cofibration, consistent or not. *)
+Lemma ccanon_entails_r a : entails [ccanon a] a.
 Proof.
-  intros Hd; split; [now apply faces_cover |].
   apply (dnf_elim _ (faces a)); [apply E_hyp; now left |].
   intros C HC; apply (entails_weaken _ _ (faces_sound a C HC)).
   intros c [<- | []]; now left.
 Qed.
+
+Lemma ccanon_entails a : decide [] a = false -> entails [a] (ccanon a) /\ entails [ccanon a] a.
+Proof. intros Hd; split; [now apply faces_cover | apply ccanon_entails_r]. Qed.
 
 Lemma face_mgu_sat_cof a C : In C (faces a) -> sat (face_mgu C) a.
 Proof.
