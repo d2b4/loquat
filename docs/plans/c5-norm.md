@@ -10,12 +10,13 @@ Landed parts are in `git log -- theories/CartesianTarget`.
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.
   - The fundamental lemma, from the motive at every derivation
-    (`NbeStatTeq.v`), next. C4's `NbeComStage.v` asks its laws of `rsys` restated over clauses
-    (`clause_ok`, `face_mgu`), and `NbeSemJudg.v` C1a-Conj's `sat` on
-    lists of hypotheses. C4's `NbePerSb.v`, later (for the Kan
-    clauses), asks `NbePerMove.v`'s laws of related substitutions
-    (`NbeSbClo.v`), those at the new types too, as `NbeSimSumId.v` has
-    them for similarity.
+    (`NbeStatTeq.v`), next. Of C4's files on its path, `NbeSemJudg.v`
+    asks C1a-Conj's `sat` on lists of hypotheses, and `NbePerSb.v`
+    (for the Kan clauses) asks `NbePerMove.v`'s laws of related
+    substitutions (`NbeSbClo.v`), those at the new types too, as
+    `NbeSimSumId.v` has them for similarity; C4's files after
+    `NbeComStage.v` read its laws of stuck compositions over C5's
+    clauses.
 - (n5) Gluing for soundness, which gives normalization: a term judged
   under no cofibration hypotheses equals the readback of its value, a
   normal form of `NormalForms.v`, and under hypotheses a normal tree;
