@@ -9,13 +9,17 @@ Landed parts are in `git log -- theories/CartesianTarget`.
 
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.
-  - C4's reflection and readback at its other types (`NbeRbSigma.v`,
-    `NbeReflectPi.v`, `NbeReflectPath.v`, `NbeReflectNe.v`) and
-    `NbePerLower.v`, next, now that their imports are present; then
-    the same at C5's new types, which C4 has no file for. C4's
-    `NbePerSb.v`, later (for the Kan clauses), asks `NbePerMove.v`'s
-    laws of related substitutions (`NbeSbClo.v`), those at the new
-    types too, as `NbeSimSumId.v` has them for similarity.
+  - Reflection, gluing, definedness, readback and type readback at
+    C5's new types (`nat`, the empty type, unit, sums and identity
+    types), as `NbeReflectBool.v` has them at `bool`, and the motive
+    `cstat` there, as `NbeStat.v`'s `cstat_bool`, next: C4's
+    `NbeStatTeq.v` asks them at every constructor of `teq_`. C4's
+    `NbeComStage.v` asks its laws of `rsys` restated over clauses
+    (`clause_ok`, `face_mgu`), and `NbeSemJudg.v` C1a-Conj's `sat` on
+    lists of hypotheses. C4's `NbePerSb.v`, later (for the Kan
+    clauses), asks `NbePerMove.v`'s laws of related substitutions
+    (`NbeSbClo.v`), those at the new types too, as `NbeSimSumId.v` has
+    them for similarity.
 - (n5) Gluing for soundness, which gives normalization: a term judged
   under no cofibration hypotheses equals the readback of its value, a
   normal form of `NormalForms.v`, and under hypotheses a normal tree;

@@ -172,3 +172,24 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbePerSelf.v` | written | C4's `NbePerSelf.v` |
 | `CartesianTarget/NbeCanon.v` | written | C4's `NbeCanon.v` |
 | `CartesianTarget/NbeElCof.v` | written | C4's `NbeElCof.v` |
+| `CartesianTarget/NbeRbSigma.v` | written | C4's `NbeRbSigma.v` |
+| `CartesianTarget/NbeReflectPi.v` | written | C4's `NbeReflectPi.v`; C5's `nterm` |
+| `CartesianTarget/NbeReflectPath.v` | written | C4's `NbeReflectPath.v`; C5's `nterm` |
+| `CartesianTarget/NbeReflectNe.v` | written | C4's `NbeReflectNe.v` |
+| `CartesianTarget/NbePerLower.v` | written | C4's `NbePerLower.v`; with cases at C5's new types |
+| `CartesianTarget/NbePathEnds.v` | written | C4's `NbePathEnds.v` |
+| `CartesianTarget/NbeStat.v` | written | C4's `NbeStat.v` |
+| `CartesianTarget/NbeSigmaClause.v` | written | C4's `NbeSigmaClause.v`; C5's `nterm` |
+| `CartesianTarget/NbeDecode.v` | written | C4's `NbeDecode.v` |
+| `CartesianTarget/NbeNeUnglue.v` | written | C4's `NbeNeUnglue.v`; over C1a-Conj's clauses |
+| `CartesianTarget/NbeS1indBeta.v` | written | C4's `NbeS1indBeta.v`; deeper projections of C5's evaluation laws |
+| `CartesianTarget/NbeGluePath.v` | written | C4's `NbeGluePath.v` |
+| `CartesianTarget/NbeReflectGlue.v` | written | C4's `NbeReflectGlue.v`; C5's `nterm`, over C1a-Conj's clauses |
+| `CartesianTarget/NbeSigmaSndAt.v` | written | C4's `NbeSigmaSndAt.v` |
+| `CartesianTarget/NbeGlueGlue.v` | written | C4's `NbeGlueGlue.v` |
+| `CartesianTarget/NbeReflectSigma.v` | written | C4's `NbeReflectSigma.v` |
+| `CartesianTarget/NbeSigmaRen.v` | written | C4's `NbeSigmaRen.v` |
+| `CartesianTarget/NbeSigmaGlueSnd.v` | written | C4's `NbeSigmaGlueSnd.v` |
+| `CartesianTarget/NbeStatGlue.v` | written | C4's `NbeStatGlue.v`; C5's constructors of `teq_` |
+| `CartesianTarget/NbeSigmaGlue.v` | written | C4's `NbeSigmaGlue.v` |
+| `CartesianTarget/NbeStatPi.v` | written | C4's `NbeStatPi.v`; C5's constructors of `teq_` |

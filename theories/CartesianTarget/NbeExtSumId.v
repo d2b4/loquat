@@ -76,7 +76,7 @@ Proof.
   destruct (req_idpair_inv _ _ _ Q) as (p' & Hp & _); exists m, p'; exact Hp.
 Qed.
 
-Lemma cneu_ext c d e : comp_eq c d -> cneut c e -> cneut d e.
+Lemma cneut_ext c d e : comp_eq c d -> cneut c e -> cneut d e.
 Proof.
   intros E (m & A & rho & delta & H); pose proof (E m dvar) as Q; rewrite H in Q.
   destruct (req_ne_inv _ _ _ _ _ Q) as (rho' & delta' & Hd & _); exists m, A, rho', delta'; exact Hd.
@@ -104,7 +104,7 @@ Proof.
     apply (XA _ _ _ _ Ha); [apply comp_eq_out, E | apply comp_eq_out, E' | apply creg_out, Rd | apply creg_out, Rd'].
   - right; left; split; [exact (cinr_ext _ _ E L) | split; [exact (cinr_ext _ _ E' L') |]].
     apply (XB _ _ _ _ Ha); [apply comp_eq_out, E | apply comp_eq_out, E' | apply creg_out, Rd | apply creg_out, Rd'].
-  - right; right; exists e; split; [exact (cneu_ext _ _ _ E N) | exact (cneu_ext _ _ _ E' N')].
+  - right; right; exists e; split; [exact (cneut_ext _ _ _ E N) | exact (cneut_ext _ _ _ E' N')].
 Qed.
 
 Lemma id_at_ext RP c c' d d' :
@@ -116,5 +116,5 @@ Proof.
   destruct H as [(cf & cf' & L & L' & Hs & Ha) | (e & N & N')].
   - left; exists cf, cf'; split; [exact (cidp_ext _ _ _ E L) | split; [exact (cidp_ext _ _ _ E' L') | split; [exact Hs |]]].
     apply (XP _ _ _ _ Ha); [apply comp_eq_idpath, E | apply comp_eq_idpath, E' | apply creg_idpath, Rd | apply creg_idpath, Rd'].
-  - right; exists e; split; [exact (cneu_ext _ _ _ E N) | exact (cneu_ext _ _ _ E' N')].
+  - right; exists e; split; [exact (cneut_ext _ _ _ E N) | exact (cneut_ext _ _ _ E' N')].
 Qed.
