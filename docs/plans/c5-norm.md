@@ -9,10 +9,8 @@ Landed parts are in `git log -- theories/CartesianTarget`.
 
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.
-  - The motive at every constructor of `teq_` (C4's `NbeStatTeq.v`),
-    next, from the motive at sums and at identity types
-    (`NbeStatSum.v`, `NbeStatId.v`) and the others'. C4's
-    `NbeComStage.v` asks its laws of `rsys` restated over clauses
+  - The fundamental lemma, from the motive at every derivation
+    (`NbeStatTeq.v`), next. C4's `NbeComStage.v` asks its laws of `rsys` restated over clauses
     (`clause_ok`, `face_mgu`), and `NbeSemJudg.v` C1a-Conj's `sat` on
     lists of hypotheses. C4's `NbePerSb.v`, later (for the Kan
     clauses), asks `NbePerMove.v`'s laws of related substitutions
