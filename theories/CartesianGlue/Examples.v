@@ -9,9 +9,10 @@
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
     type theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.7 (pp. 442–443) and §2.11 (pp. 447–449),
-    whose rules [Typing.v] states; C1c's [Examples.v] has examples of the
-    rules C2 shares with C1c.
+    published version, §2.7 (contractible types and equivalences, pp.
+    442–443, and coercion, p. 444) and §2.11 (pp. 447–449), whose rules
+    [Typing.v] states; C1c's [Examples.v] has examples of the rules C2
+    shares with C1c.
 
     System: CartesianGlue. Layer: specification.
 

@@ -16,7 +16,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/Equivalences.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
 | `CartesianGlue/ComGlue.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449) |
 | `CartesianGlue/Typing.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7 (pp. 440–442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (pp. 446–447), §2.11 (pp. 447–449), §2.13 (p. 451); C1c's `Typing.v` [2] |
-| `CartesianGlue/Examples.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 447–449) |
+| `CartesianGlue/Examples.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–444), §2.11 (pp. 447–449) |
 | `CartesianGlue/IdentityFibers.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443) |
 | `CartesianGlue/IdentityEquiv.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 447–449) |
 | `CartesianGlue/SyntaxLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; C1c's `SyntaxLaws.v`; the laws derived from its inductions are `LibCubical/DimSubst.v`'s since 2026-11-02 |
