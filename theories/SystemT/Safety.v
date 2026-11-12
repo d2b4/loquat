@@ -2,9 +2,17 @@
     progress, and their combination over reduction sequences.
 
     Source: Written here, following Harper, Practical Foundations for
-    Programming Languages, 2nd ed., 2016, chapter 9 (the safety of T),
-    in the syntactic style of Wright and Felleisen (A Syntactic Approach
+    Programming Languages, 2nd ed., 2016 (the author's abbreviated
+    online edition), Theorem 9.3 (p. 75), the safety of T, with
+    Theorems 10.1 (p. 85) and 11.1 (p. 91) for products and sums, in
+    the syntactic style of Wright and Felleisen (A Syntactic Approach
     to Type Soundness, Information and Computation 115(1), 1994).
+    Preservation is stated in any context, where the book's is for
+    closed terms, and holds for the dynamics of `Typing.v`, whose
+    recursor differs from rule (9.3g): its step function is applied to
+    the predecessor and to the recursive call, which call by value
+    evaluates before the step function receives it, where (9.3g)
+    substitutes the recursion unevaluated.
 
     System: SystemT. Layer: syntactic metatheory.
 

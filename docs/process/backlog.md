@@ -86,9 +86,15 @@ the work it names lands or its question is answered. Not here:
   over the terms, which no library has; the review records it here
   rather than as a coherence defect.
 - 2026-10-20: check the locators that the `Source:` lines of `Cost/`
-  and `AARA/` cite from memory, against the works themselves: Pierce,
-  Types and Programming Languages (2002), lemma 9.3.4, theorems 9.3.5
-  and 9.3.9, chapters 9, 10, 12 and 16; and add the locator read for
+  and `AARA/` cite from memory, and (since 2026-11-12) those of the
+  files of sections 1 to 3 citing Pierce, Types and Programming
+  Languages (2002), or Walker's chapter 1 of Pierce (ed.), Advanced
+  Topics in Types and Programming Languages (2005), whose rows in
+  `docs/sources/citation-sweep.md` say "source unread", against the
+  works themselves: TAPL's lemma 9.3.4, theorems 9.3.5 and 9.3.9,
+  figures 3-1, 8-1, 9-1 and 23-1, §23.5 and chapters 6, 8 to 10, 12,
+  16 and 23, and ATTAPL's chapter 1 (the authors' tables of contents
+  confirm the chapter and section titles only); and add the locator read for
   Hofmann and Jost (POPL 2003), Wright and Felleisen (I&C 1994), Tait
   (JSL 1967) and Abadi, Cardelli, Curien and Lévy (JFP 1991), none of
   which could be downloaded on that date.

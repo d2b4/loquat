@@ -4,13 +4,17 @@
     Source: Written here, following Gödel (Über eine bisher noch nicht
     benützte Erweiterung des finiten Standpunktes, Dialectica 12, 1958)
     in the presentation of Harper, Practical Foundations for Programming
-    Languages, 2nd ed., 2016, chapters 9 to 11, with the nameless terms
+    Languages, 2nd ed., 2016 (the author's abbreviated online edition),
+    chapters 9 to 11 (pp. 73–96), without its unit and void types and
+    departing from it as said below, with the nameless terms
     of de Bruijn (Lambda Calculus Notation with Nameless Dummies,
     Indagationes Mathematicae 34, 1972) and the σ-calculus operations of
     Abadi, Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991).
     Every term synthesizes its type: the recursor [nrec z s n] takes its
-    step function as one term, of type [TArr TNat (TArr A A)], and each
-    injection carries the type of the other summand.
+    step function as one term, of type [TArr TNat (TArr A A)], where the
+    book's [rec] binds the predecessor and the result (p. 73), and each
+    injection carries the type of the other summand, where the book's
+    carries both (p. 90).
 
     System: SystemT. Layer: syntax.
 

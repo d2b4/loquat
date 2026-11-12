@@ -2,8 +2,17 @@
     sums.
 
     Source: Written here, following Harper, Practical Foundations for
-    Programming Languages, 2nd ed., 2016, chapters 9 to 11 (statics and
-    eager dynamics), with de Bruijn contexts.
+    Programming Languages, 2nd ed., 2016 (the author's abbreviated
+    online edition), rules (9.1)–(9.3), (10.1)–(10.2) and (11.1)–(11.2)
+    (pp. 74–75, 84 and 89–90), the statics and the eager dynamics with
+    call-by-value application, with de Bruijn contexts. It differs at
+    the recursor: [nrec z s n] takes its step function as a term of
+    type [TArr TNat (TArr A A)] where rule (9.1d) binds the predecessor
+    and the result in [e1], and [nrec z s (suc v)] steps to
+    [app (app s v) (nrec z s v)], whose recursive call is evaluated
+    before the step function receives it, where rule (9.3g) substitutes
+    the recursion unevaluated. It has no unit or void type, and an injection carries
+    only the other summand's type where the book's carries both.
 
     System: SystemT. Layer: specification.
 

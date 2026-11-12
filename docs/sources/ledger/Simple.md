@@ -27,10 +27,10 @@ Gödel's System T with products and sums. All files written here on
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `SystemT/Syntax.v` | written | Gödel 1958; Harper, PFPL ch. 9–11; de Bruijn 1972; σ-calculus of Abadi, Cardelli, Curien and Lévy |
-| `SystemT/Typing.v` | written | Harper, PFPL ch. 9–11, statics and eager dynamics |
+| `SystemT/Syntax.v` | written | Gödel 1958; Harper, PFPL 2nd ed. (abbreviated online edition), ch. 9–11, without unit and void, the recursor's step a term, injections with one summand's type; de Bruijn 1972; σ-calculus of Abadi, Cardelli, Curien and Lévy |
+| `SystemT/Typing.v` | written | Harper, PFPL 2nd ed. (abbreviated online edition), rules (9.1)–(9.3), (10.1)–(10.2), (11.1)–(11.2), eager; the recursor's step a term applied to the recursive call, evaluated first, against (9.3g) |
 | `SystemT/Substitution.v` | written | The usual stability order, as in `STLC/Substitution.v` |
-| `SystemT/Safety.v` | written | Harper, PFPL ch. 9; Wright and Felleisen 1994 |
+| `SystemT/Safety.v` | written | Harper, PFPL 2nd ed. (abbreviated online edition), Theorems 9.3, 10.1 and 11.1; preservation in any context; Wright and Felleisen 1994 |
 | `SystemT/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm, as in `STLC/Determinism.v` |
 | `SystemT/Sigma.v` | written | σ-calculus composition laws, stated for pointwise-equal composites |
 | `SystemT/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
