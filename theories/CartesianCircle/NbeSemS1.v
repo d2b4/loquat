@@ -7,7 +7,7 @@
     Source: Written here, after the rules of [bool] in NbeSemForm.v,
     with the circle's rules of C3's Typing.v ([W_s1], [T_base],
     [T_loop], [E_loop], [E_loop_end]), which follow Sterling and
-    Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21). At a stage that
+    Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4). At a stage that
     satisfies the hypotheses, [loop] reads the same normal form at
     dimensions they equate, and [base] at an endpoint.
 

@@ -13,8 +13,9 @@
     motive at [base].
 
     Source: Written here, after C3's NbeSemIf.v, whose [csem_if] it
-    restates for [s1ind]; the rule [E_s1ind] of C3's Typing.v, after
-    Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21).
+    restates for [s1ind]; the rule [E_s1ind] of C3's Typing.v, the
+    congruence of the constant [ind_S1] of Sterling and Angiuli's
+    signature, arXiv 2101.11479v2, Fig. 2 (p. 4).
 
     System: CartesianCircle. Layer: algorithms.
 

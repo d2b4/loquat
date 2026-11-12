@@ -17,7 +17,7 @@
     [loop] as in C3's NbeSemS1indNe.v and the endpoints of a path
     abstraction as in C3's NbeSemPathLam.v; the rules [T_s1ind] and
     [E_s1ind] of C3's Typing.v, after Sterling and Angiuli, arXiv
-    2101.11479v2, Fig. 10 (p. 21). Departures, as in C4's
+    2101.11479v2, Fig. 2 (p. 4). Departures, as in C4's
     NbeSemIfStage.v: the motive is taken at a named level
     (NbeSemMotive.v's [csem_ty_lvl]); C3's [comp_eq_papp_shift], from
     C3's NbeNePath.v, is restated here.

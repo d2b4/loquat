@@ -9,9 +9,9 @@
     [cv_s1ind] types the [s1ind] at every substitution of dimensions.
 
     Source: Written here, after C2's NbeFundGlue.v (CartesianGlue),
-    for the circle of Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11,
-    p. 21, as C3's Typing.v states its rules, read in the completeness
-    model (NbeSemJudg.v).
+    for the circle of Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2,
+    p. 4, and Fig. 11, p. 21, as C3's Typing.v states its rules, read
+    in the completeness model (NbeSemJudg.v).
 
     System: CartesianCircle. Layer: algorithms.
 

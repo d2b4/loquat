@@ -10,7 +10,7 @@
     Source: Written here, after C3's NbeSemIfStage.v, whose case of
     [if] at a neutral it restates for [s1ind], with the rule [E_s1ind]
     of C3's Typing.v, after Sterling and Angiuli, arXiv 2101.11479v2,
-    Fig. 10 (p. 21).
+    Fig. 2 (p. 4), and the neutral [ind] of their Fig. 10 (p. 21).
 
     System: CartesianCircle. Layer: algorithms.
 

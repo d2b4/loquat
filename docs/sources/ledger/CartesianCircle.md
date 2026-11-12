@@ -143,7 +143,7 @@ published version). No code is adapted.
 | `CartesianCircle/NbeSemJudg.v` | written | C2's `NbeSemJudg.v` |
 | `CartesianCircle/NbeSemForm.v` | written | C2's `NbeSemForm.v` |
 | `CartesianCircle/NbeSemVar.v` | written | C2's `NbeSemVar.v` |
-| `CartesianCircle/NbeSemS1.v` | written | C3's `Typing.v` and `NbeSemForm.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
+| `CartesianCircle/NbeSemS1.v` | written | C3's `Typing.v` and `NbeSemForm.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
 | `CartesianCircle/NbeBeta.v` | written | C2's `NbeBeta.v` |
 | `CartesianCircle/NbeSemMotive.v` | written | C2's `NbeSemMotive.v` |
 | `CartesianCircle/NbeSemPi.v` | written | C2's `NbeSemPi.v` |
@@ -226,7 +226,7 @@ published version). No code is adapted.
 | `CartesianCircle/NbeValidDeep.v` | written | C2's `NbeValidDeep.v`, with the circle's case |
 | `CartesianCircle/NbeFundMotive.v` | written | C2's `NbeFundMotive.v`, with the clause `cs1ind_coh` added (2026-10-31) |
 | `CartesianCircle/NbeFundTyEq.v` | written | C2's `NbeFundTyEq.v` |
-| `CartesianCircle/NbeFundS1.v` | written | C2's `NbeFundGlue.v`'s form; C3's `NbeSemS1.v`, `NbeSemS1ind.v`, `NbeSemS1indCong.v` and `NbeSemS1indComRule.v`; the rules after Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11, p. 21 |
+| `CartesianCircle/NbeFundS1.v` | written | C2's `NbeFundGlue.v`'s form; C3's `NbeSemS1.v`, `NbeSemS1ind.v`, `NbeSemS1indCong.v` and `NbeSemS1indComRule.v`; the rules after Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2, p. 4, and Fig. 11, p. 21 |
 | `CartesianCircle/NbeFundGlue.v` | written | C2's `NbeFundGlue.v`, with `cv_typing`'s clause `cs1ind_coh` (2026-10-31); Angiuli et al., MSCS 31 (2021), §2.11 (p. 448) |
 | `CartesianCircle/NbeFundamental.v` | written | C2's `NbeFundamental.v`, with the cases at the circle's rules from `NbeFundS1.v` (2026-10-31); Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.7, p. 29 |
 | `CartesianCircle/NbeCompleteness.v` | written | C2's `NbeCompleteness.v`; Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.8, p. 29 |
@@ -283,7 +283,7 @@ published version). No code is adapted.
 | `CartesianCircle/NbeS1indVarRule.v` | written | C3's `NbeS1indRule.v`'s `s1v_rule`, `NbeS1indSides.v`'s `s1v_sides`; Sterling and Angiuli, arXiv 2101.11479v2, Figs. 10 and 11 (p. 21) |
 | `CartesianCircle/NbeSemS1ind.v` | written | C3's `NbeSemIf.v`'s computation rules, `NbeNeIf.v`'s `ccof_if_const`, `NbeSemS1indLoop.v`'s readings at `loop`, `NbeSemPathLam.v`'s `csem_path_beta`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
 | `CartesianCircle/NbeS1indBeta.v` | written | C3's `NbePlam.v`'s `ccof_papp_plam`, `NbeSubst.v`'s moves along cofinal and similar computations, `EvalSimilar.v`'s `eval_sim`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
-| `CartesianCircle/NbeSemS1indCong.v` | written | C3's `NbeSemIf.v`'s `csem_if`, `NbeS1indVarRule.v`'s `s1var_rule`, `NbeS1indBeta.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
+| `CartesianCircle/NbeSemS1indCong.v` | written | C3's `NbeSemIf.v`'s `csem_if`, `NbeS1indVarRule.v`'s `s1var_rule`, `NbeS1indBeta.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
 | `CartesianCircle/NbeS1indTermLine.v` | written | C3's `NbeS1indLine.v`'s `s1line_sub`, `s1line_teq`, `s1line_kan_at`, `NbeKanFill.v`'s `fill_kan`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
 | `CartesianCircle/NbeS1indTermInst.v` | written | C3's `NbeS1indInst.v`'s `s1v_inst_base`, `s1v_inst_tube` and `s1v_inst_src`, `NbeS1indSub.v`'s `s1v_sub_base`, `s1v_sub_tube` and `s1v_sub_src`, `NbeS1indVarRule.v`'s `s1var_rule`, `NbeS1indBeta.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
 | `CartesianCircle/NbeS1indTermCom.v` | written | C3's `NbeS1indCom.v`'s `s1v_com_base`, `s1v_com_base_at`, `s1v_com_tube` and `s1v_com_at`, `NbeS1indTermInst.v`, `NbeS1indTermLine.v`'s `s1tline_kan_at`, `NbeS1indComTy.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |

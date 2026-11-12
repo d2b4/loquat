@@ -10,9 +10,10 @@
     (CartesianCircle), its lemmas named above, which restates C3's
     NbeSemIfStage.v's case of [if] at a neutral for [s1ind], with the
     rule [E_s1ind] of C3's Typing.v, after Sterling and Angiuli, arXiv
-    2101.11479v2, Fig. 10 (p. 21). Departures, as in C4's
-    NbeSemIfStage.v: the motive is taken at a named level
-    (NbeSemMotive.v's [csem_ty_lvl]), and the neutral [s1ind] is read
+    2101.11479v2, Fig. 2 (p. 4), and the neutral [ind] of their Fig. 10
+    (p. 21). Departures, as in C4's NbeSemIfStage.v: the motive is
+    taken at a named level (NbeSemMotive.v's [csem_ty_lvl]), and the
+    neutral [s1ind] is read
     at a closure equal to its instance at that level. C3's
     [cper_dshift], from its Kan files, is restated here from
     NbeSemDsubst.v's [cper_ty_dsubst], and C3's [cper_base] by

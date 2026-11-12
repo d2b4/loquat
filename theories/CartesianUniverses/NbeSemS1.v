@@ -6,7 +6,7 @@
 
     Source: Written here, following C3's NbeSemS1.v (CartesianCircle),
     its rules named above, which follow Sterling and Angiuli, arXiv
-    2101.11479v2, Fig. 10 (p. 21), through C3's Typing.v. Departures:
+    2101.11479v2, Fig. 2 (p. 4), through C3's Typing.v. Departures:
     C3's relation at the circle is a clause of [cper]; C4's is
     [s1_rel], the relation of a derivation by [teq_s1] (NbePer.v), and
     [cper] at the circle is read through that derivation

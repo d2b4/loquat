@@ -14,8 +14,8 @@
     [base] it restates at [loop], with the motive under [loop] as in
     C3's NbeSemS1indNe.v and the endpoints of a path abstraction as in
     C3's NbeSemPathLam.v; the rules [T_s1ind] and [E_s1ind] of C3's
-    Typing.v, after Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10
-    (p. 21).
+    Typing.v, after Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2
+    (p. 4).
 
     System: CartesianCircle. Layer: algorithms.
 

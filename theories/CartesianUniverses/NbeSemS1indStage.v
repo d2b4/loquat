@@ -7,7 +7,7 @@
     (CartesianCircle), its lemmas named above, which restates C3's
     NbeSemIfStage.v for [s1ind] at [base], with the rule [E_s1ind] of
     C3's Typing.v, after Sterling and Angiuli, arXiv 2101.11479v2,
-    Fig. 10 (p. 21). Departures, as in C4's NbeSemIfStage.v: the motive
+    Fig. 2 (p. 4). Departures, as in C4's NbeSemIfStage.v: the motive
     is taken at a named level (NbeSemMotive.v's [csem_ty_lvl]), and
     C3's related substitutions at a shifted stage are NbeSemDsubst.v's
     [csem_shift].

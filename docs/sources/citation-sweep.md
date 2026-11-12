@@ -604,3 +604,48 @@ the version read, the locator, the date, and the verdict.
 | `CartesianCircle/GluingS1indHcomCase.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: as `GluingS1indHcom.v` |
 | `CartesianCircle/GluingS1indHcomParts.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: as `GluingS1indHcom.v` |
 | `CartesianCircle/GluingS1indLine.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: the line [λi.C(hcom^{r→i}_{S1})] of the composition for [ind_S1] on [fhcom] |
+| `CartesianCircle/NbeFundS1.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4); Fig. 11 (p. 21) | 2026-11-12 | wrong locator, fixed: it gave Fig. 11 alone for the circle's rules, which are Fig. 2's with the equation Fig. 11 implements on [fhcom] |
+| `CartesianCircle/NbeSemS1.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4) | 2026-11-12 | wrong locator, fixed: the rules [W_s1], [T_base], [T_loop], [E_loop] and [E_loop_end] are Fig. 2's; it gave Fig. 10, the normal forms |
+| `CartesianUniverses/NbeSemS1.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4) | 2026-11-12 | wrong locator, fixed: as C3's |
+| `CartesianCircle/NbeSemS1indCong.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4) | 2026-11-12 | wrong locator, fixed: [E_s1ind] is the congruence of the signature's constant [ind_S1], Fig. 2's; it gave Fig. 11 |
+| `CartesianCircle/NbeSemS1indLoop.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4) | 2026-11-12 | wrong locator, fixed: [T_s1ind] and [E_s1ind] are Fig. 2's; it gave Fig. 10 |
+| `CartesianUniverses/NbeSemS1indLoop.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4) | 2026-11-12 | wrong locator, fixed: as C3's |
+| `CartesianCircle/NbeSemS1indStage.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4) | 2026-11-12 | wrong locator, fixed: [E_s1ind] is Fig. 2's; it gave Fig. 10 |
+| `CartesianUniverses/NbeSemS1indStage.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4) | 2026-11-12 | wrong locator, fixed: as C3's |
+| `CartesianCircle/NbeSemS1indNe.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4); Fig. 10 (p. 21) | 2026-11-12 | wrong locator, fixed: [E_s1ind] is Fig. 2's, and Fig. 10 gives the neutral [ind], now said so; it gave Fig. 10 for the rule |
+| `CartesianUniverses/NbeSemS1indNe.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4); Fig. 10 (p. 21) | 2026-11-12 | wrong locator, fixed: as C3's |
+| `CartesianCircle/NbeSemS1ind.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: [ind_S1] at [base] is its branch and at [loop(i)] its branch at [i], Fig. 11's first cases (Fig. 2 states them as rules too) |
+| `CartesianUniverses/NbeSemS1ind.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: as C3's |
+| `CartesianCircle/NbeSemS1indComRule.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [E_s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeSemS1indRhs.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: as `NbeSemS1indComRule.v` |
+| `CartesianCircle/NbeSemS1indNf.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 10 (p. 21) | 2026-11-12 | matches: the circle's normal forms |
+| `CartesianCircle/NbeGlueS1.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 10 (p. 21) | 2026-11-12 | matches: [fhcom] holds a family of elements of [[S1]] on [i = r ∨ φ], its tube and base |
+| `CartesianUniverses/NbeReflectS1.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 10 (p. 21) | 2026-11-12 | matches: through C3's `NbeGlueS1.v` |
+| `CartesianCircle/NbePerS1.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 10 (p. 21) | 2026-11-12 | matches: the circle's elements, [base], [loop], neutrals and [fhcom] with its tube and base, as [s1v] restates them; the departures are named |
+| `CartesianUniverses/NbePerS1.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 10 (p. 21) | 2026-11-12 | matches: as C3's, its departures named |
+| `CartesianCircle/NbeS1Laws.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 10 (p. 21) | 2026-11-12 | matches: through `NbePerS1.v` |
+| `CartesianCircle/NbeS1indBeta.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: [ind_S1] at [loop(i)] its branch at [i], Fig. 11's case |
+| `CartesianCircle/NbeS1indCom.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indComEnd.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indComTy.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indGlue.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indInst.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indLine.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indRule.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Figs. 10 and 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11, with Fig. 10's [fhcom] as the stuck composition |
+| `CartesianCircle/NbeS1indSelf.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indSelfOn.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indSelfSub.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indSelfTube.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indSide.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indSides.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Figs. 10 and 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11, with Fig. 10's [fhcom] as the stuck composition |
+| `CartesianCircle/NbeS1indStuck.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indStuckInst.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indStuckSrc.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indSub.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: [ind_S1] on the parts of a stuck composition, as Fig. 11's case on [fhcom] reads them |
+| `CartesianCircle/NbeS1indTermCom.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indTermInst.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indTermLine.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indTermStuck.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indTermSyntax.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indVar.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11 |
+| `CartesianCircle/NbeS1indVarRule.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Figs. 10 and 11 (p. 21) | 2026-11-12 | matches: through `Typing.v`'s [s1ind_com], whose header names its departures from Fig. 11, with Fig. 10's [fhcom] as the stuck composition |
