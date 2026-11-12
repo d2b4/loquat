@@ -8,7 +8,7 @@
     (Favonia) and Licata, Syntax and models of Cartesian cubical type
     theory, Mathematical Structures in Computer Science 31, 2021,
     published version, §2.12 (pp. 449–450), these keep, with the steps
-    of [nat] (§2.14, pp. 451–452), J on a pair (§2.16, p. 454) and the composition
+    of [natrec] (§2.14, p. 452), J on a pair (§2.16, p. 454) and the composition
     in an identity type (§2.16, p. 455).
 
     [red φ Γ t t' A] is C4's relation, whose departures from Huber's

@@ -43,7 +43,6 @@ Open parts, high-risk first:
       identity types. Split on 2026-11-12 by subsection, the files
       citing each with no row for it, counted as for (6d); §2.15 has
       none; the parts left:
-      - (6d8c) §2.14, natural numbers (pp. 451–452): C5's 5 files.
       - (6d8d) §2.16, identity types (pp. 453–455): 21 files of C5 and
         C1a-Conj.
   - (6e) Abel's habilitation thesis, and the rest, by source.
