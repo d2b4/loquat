@@ -34,8 +34,6 @@ Open parts, high-risk first:
   `section`, `rule`, `table`, `p.` and `pp.` to the inventory's finds
   about 100 files outside section 7; the dependent ladder's files cite
   LogRel-Coq by file, which part (3) swept.
-  - (7e) The HoTT book (2013), §§3.5 and 4.4: 8 files of `LibLogRel`,
-    `MLTTTarget` and `MLTTUnivalence`.
   - (7f) Abel's habilitation thesis (2013), chapter 2 (3 files of
     `STLC_NbE`), and Girard, Lafont and Taylor, Proofs and Types
     (1989), chapter 14 (3 files of `SystemF`).

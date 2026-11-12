@@ -9,12 +9,15 @@
 
     Source: Written here, following the HoTT book (Univalent Foundations
     Program, Homotopy Type Theory: Univalent Foundations of Mathematics,
-    2013), sections 3.5 and 4.4, for the statements of
-    LibLogRel.UnivalenceAxioms. Moved here from the copies of AxiomsTyping.v in MLTTUnivalence and
-    MLTTTarget, with the terms made a parameter, the term formers found
-    by instance resolution (LibLogRel.TermFormers), the rules of the
-    universes as section hypotheses, and the simple arrow Prod A B⟨↑⟩
-    written out.
+    first edition, 2013), §§3.5 and 4.4 (pp. 116 and 138), for the
+    statements of LibLogRel.UnivalenceAxioms. Resizing there is stated
+    as the paragraph after Axiom 3.5.5 puts it, not as the axiom, and
+    univalence as (v) of Theorem 5.8.4, not as Axiom 2.10.3, over Tarski
+    universes. Moved here from the copies of AxiomsTyping.v in
+    MLTTUnivalence and MLTTTarget, with the terms made a parameter, the
+    term formers found by instance resolution (LibLogRel.TermFormers),
+    the rules of the universes as section hypotheses, and the simple
+    arrow Prod A B⟨↑⟩ written out.
 
     System: LibLogRel. Layer: specification.
 

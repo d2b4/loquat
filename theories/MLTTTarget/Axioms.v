@@ -5,11 +5,18 @@
 
     Source: Written here, following the HoTT book (Univalent Foundations
     Program, Homotopy Type Theory: Univalent Foundations of Mathematics,
-    2013): equivalences as maps with contractible fibres (section 4.4),
-    univalence as the contractibility of the type of equivalences out of
-    a type, which the fundamental theorem of identity types (Theorem
-    5.8.4) makes equivalent to the usual statement, and propositional
-    resizing (section 3.5). The definitions are LibLogRel.UnivalenceAxioms'
+    first edition, 2013): equivalences as maps with contractible fibres
+    (§4.4, Definition 4.4.1, p. 138); univalence as the contractibility
+    of the type of equivalences out of a type, which is (v) of Theorem
+    5.8.4 (p. 175) for the family of equivalences, where the univalence
+    axiom is its (iv), as p. 176 says, the theorem making the two
+    equivalent; and propositional resizing (§3.5, p. 116) in the form
+    of the paragraph after Axiom 3.5.5, every proposition of the larger
+    universe equivalent to one of the smaller, where the axiom asks
+    that the map from the propositions of the smaller universe to those
+    of the larger be an equivalence: the half saying it is onto. The
+    book's universes are cumulative and hold types; here they are
+    Tarski universes, holding codes decoded by [El]. The definitions are LibLogRel.UnivalenceAxioms'
     at D5's terms, the lemmas proved by it from the laws of
     LibLogRel.Syntax.FormerLaws, which hold here by computation, and of
     LibLogRel.Syntax.PiLaws, given with D5's terms.

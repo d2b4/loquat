@@ -98,9 +98,9 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/RedTermBaseProperties.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d` [70] |
 | `LibLogRel/Syntax/Lifts.v` | written | Iterated lifts of codes and their renaming and substitution laws, for the universe case of the logical relation [71] |
 | `LibLogRel/Syntax/FormerLaws.v` | written | Renaming and substitution through the universes, as a class [72] |
-| `LibLogRel/UnivalenceAxioms.v` | written | HoTT book sections 3.5 and 4.4 and Theorem 5.8.4, as D4's `Axioms.v` cites them [73] |
+| `LibLogRel/UnivalenceAxioms.v` | written | HoTT book sections 3.5 and 4.4 and Theorem 5.8.4, as D4's `Axioms.v` cites them (resizing as the paragraph after Axiom 3.5.5 states it, the onto half of the axiom; univalence as (v) of Theorem 5.8.4, equivalent to Axiom 2.10.3 by it; Tarski universes) [73] |
 | `LibLogRel/UnivalenceAxiomsWeakening.v` | written | Where the axioms sit in `axioms n`, and that they are variables of their types in every well-formed context with them [74] |
-| `LibLogRel/UnivalenceAxiomsTyping.v` | written | HoTT book sections 3.5 and 4.4, as D4's `AxiomsTyping.v` cites them: the axioms well formed at every instance of the generic typing interface [75] |
+| `LibLogRel/UnivalenceAxiomsTyping.v` | written | HoTT book sections 3.5 and 4.4, as D4's `AxiomsTyping.v` cites them, with `UnivalenceAxioms.v`'s differences: the axioms well formed at every instance of the generic typing interface [75] |
 | `LibLogRel/Syntax/PiLaws.v` | written | Renaming and substitution through variables, Π, abstraction and application, as a class [76] |
 | `LibLogRel/SigIdGenericComp.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d` [77] |
 | `LibLogRel/SigIdGenericEta.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d` [77] |
