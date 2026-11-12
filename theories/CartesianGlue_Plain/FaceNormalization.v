@@ -16,7 +16,10 @@
     them, and through it Huber, Canonicity for Cubical Type Theory,
     arXiv 1607.04156v2, Remark 4.18 (p. 23), where a judgment under a
     cofibration follows from the judgment at each irreducible face
-    below it, obtained at the face's substitution. The faces are the
+    below it, obtained at the face's substitution. Difference: of the
+    remark's argument this states only its first step, the judgment at
+    each face's substitution, and does not substitute back, since
+    [nf_of] holds under no hypotheses. The faces are the
     choices of CartesianInterval's Decision.v, and their unifiers those
     of its Unifiers.v.
 

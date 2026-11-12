@@ -36,8 +36,6 @@ Open parts, high-risk first:
   On 2026-11-11, 208 files' headers cite a work so within 30 words
   after the phrase, split by that work:
   - (3d) Huber, arXiv 1607.04156v2, split by row:
-    - (3d2) C2's (`CartesianGlue`) and C2-Plain's files, and C4's
-      `FaceNormalization.v`: 19 files.
     - (3d3) C3's (`CartesianCircle`) files: 16 files.
   - (3e) Angiuli et al., MSCS 31 (2021): about 80 files.
   - (3f) The rest, and the ledger rows saying so.

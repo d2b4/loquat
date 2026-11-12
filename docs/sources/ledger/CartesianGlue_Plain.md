@@ -97,7 +97,7 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | `CartesianGlue_Plain/Reduction.v` | written | C2's `Reduction.v`, for the fragment; Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–3; Glue, p. 3) |
 | `CartesianGlue_Plain/SubjectReduction.v` | written | C2's `SubjectReduction.v`, for the fragment; Huber, arXiv 1607.04156v2, §2 (p. 2) |
 | `CartesianGlue_Plain/Consistency.v` | written | C2's `Consistency.v`; for canonicity, Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §1 (p. 1) |
-| `CartesianGlue_Plain/FaceNormalization.v` | written | C2's `NormalTrees.v`, its faces without the trees; Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianGlue_Plain/FaceNormalization.v` | written | C2's `NormalTrees.v`, its faces without the trees; Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23), its first step only |
 | `CartesianGlue_Plain/Restriction.v` | written | C2's `Restriction.v`, its case analysis on the faces, asking no valid type of terms; Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianGlue_Plain/FaceDecision.v` | written | C2's `FaceDecision.v`, with C2-Plain's deciders of `Decision.v`; Sterling and Angiuli, arXiv 2101.11479v2, Remark 48 (p. 12) |
 | `CartesianGlue_Plain/CheckerCases.v` | written | C2's `CheckerCases.v` and the `abort` and system cases of its `CheckerIntro.v`, with the inversions of typing they use and the laws of `Injectivity.v`'s `whd` |

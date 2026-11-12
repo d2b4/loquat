@@ -17,8 +17,15 @@
     ([com_ksty]), which the base of [fill], shifted past the line's
     variable, needs. The right line is taken without a face here; the
     Π, Σ and path cases are in ModelComPi.v, ModelComSigma.v and
-    ModelComPath.v, and the Glue case, the faces on the right and the
-    induction that ends in every line are left to a later part.
+    ModelComPath.v. The Glue case, the faces on the right and the
+    induction that ends in every line are not proved: C2's consistency
+    came by another route, and these files are kept as a start on
+    canonicity (docs/process/decisions.md, 2026-10-23). Departure from
+    the paper: [com_goal] also relates [com] from [r] to [r] to its
+    base, which the paper, composing from 0 to 1, has no counterpart
+    of; and it relates the compositions of related data, as Theorem
+    4.19 (2) and (3) do, but not a composition to its reduct, as (1)
+    does.
 
     System: CartesianGlue. Layer: semantic metatheory.
 

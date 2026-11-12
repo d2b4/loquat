@@ -10,11 +10,15 @@
     induction on the sum of the sizes of the two types, and closure
     under judgmental equality asking the type to be computable), and
     through it Huber, Canonicity for Cubical Type Theory, arXiv
-    1607.04156v2, §3: invariance under judgmental equality of types
-    (Lemma 3.8 (1), p. 10), and the Expansion Lemma (Lemma 3.11,
-    p. 13). At Glue types: a Glue type whose cofibration holds is
-    converted through its [T]; two others through Huber's Gl-E
-    (Injectivity.v's [glue_eq]), with the annotations of [unglue] moved
+    1607.04156v2, §3: invariance under forced equality of types
+    (Lemma 3.8 (1), p. 10), here under judgmental equality, with no
+    computability of the second type asked, and the Expansion Lemma
+    (Lemma 3.11, p. 13). At Glue types: a Glue type whose cofibration
+    holds is converted through its [T]; two others through the
+    inversion of their judgmental equality (Injectivity.v's
+    [glue_eq]), which stands for Huber's forcing rule Gl-E (§3, p. 7)
+    but compares two cofibrations entailing each other where Gl-E has
+    one, with the annotations of [unglue] moved
     along it (OpenGlue.v). The induction carries both types well
     formed, since a Glue type's equality with its [T] asks it; the
     theorem takes them from the equality, by Presupposition.v.

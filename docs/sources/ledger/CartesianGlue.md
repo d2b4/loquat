@@ -41,11 +41,11 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/OpenTypes.v` | written | Huber, arXiv 1607.04156v2, §3, rule Gl-C (p. 7); C1c's `OpenTypes.v` |
 | `CartesianGlue/OpenStability.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.6 (p. 10); C1c's `OpenStability.v` |
 | `CartesianGlue/OpenGlue.v` | written | Huber, arXiv 1607.04156v2, §3, Case Gl-C (p. 8), rule Gl-E (p. 7), differing in annotations of `unglue` judgmentally equal with cofibrations entailing each other, where Case Gl-C's are forced equal at one, and in `glue_eq`'s departures from Gl-E, which `Injectivity.v`'s row names; the proofs of its lemmas but `whd_cases` are `LibCubical/OpenGlue.v`'s since 2026-11-04 |
-| `CartesianGlue/OpenConversion.v` | written | Huber, arXiv 1607.04156v2, Lemmas 3.8 (p. 10) and 3.11 (p. 13); C1c's `OpenConversion.v` |
+| `CartesianGlue/OpenConversion.v` | written | Huber, arXiv 1607.04156v2, Lemmas 3.8 (p. 10) and 3.11 (p. 13), under judgmental equality of types; rule Gl-E (p. 7), by the inversion of `Injectivity.v`; C1c's `OpenConversion.v` |
 | `CartesianGlue/Reflection.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9); C1c's `Reflection.v` |
 | `CartesianGlue/ReflectionTypes.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9), Appendix C, Fig. 12 (p. 22); C1c's `ReflectionTypes.v` |
 | `CartesianGlue/Functionality.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1c's `Functionality.v` |
-| `CartesianGlue/OpenSubst.v` | written | Huber, arXiv 1607.04156v2, §4, before Theorem 4.3 (pp. 16–17); C1c's `OpenSubst.v`; the proofs of its lemmas on `osub` and at an instance and a typed substitution are `LibCubical/OpenSubst.v`'s since 2026-11-02 |
+| `CartesianGlue/OpenSubst.v` | written | Huber, arXiv 1607.04156v2, §4, Definition 4.1 (p. 16), over single substitutions where it takes pairs; C1c's `OpenSubst.v`; the proofs of its lemmas on `osub` and at an instance and a typed substitution are `LibCubical/OpenSubst.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenIf.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19); C1c's `OpenIf.v` |
 | `CartesianGlue/CtxConv.v` | written | Angiuli et al., MSCS 2021, §2.5 (pp. 440–441); C1c's `CtxConv.v`; its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
 | `CartesianGlue/NormalSystems.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1c's `NormalSystems.v` |
@@ -75,13 +75,13 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/OpenInstances.v` | written | C1c's `OpenInstances.v`, unchanged; Huber, arXiv 1607.04156v2, Remark 4.2 (5) (p. 17); the proofs of its lemmas but `ocompty_bool_wf` are `LibCubical/OpenInstances.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenTypeEq.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and its proof (p. 28); C1c's `OpenFundamental.v`, its cases of Π and Σ types; the proofs of its lemmas are `LibCubical/OpenTypeEq.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenTypeEqGlue.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and its proof (p. 28), Remark 4.2 (5) (p. 17); `OpenTypeEq.v`; the proofs of its lemmas are `LibCubical/OpenTypeEqPath.v`'s and `LibCubical/OpenTypeEqGlue.v`'s since 2026-11-02 |
-| `CartesianGlue/OpenTerms.v` | written | C1c's `OpenFundamental.v`, its cases of variables, booleans, conversion and systems; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), Remark 4.2 (5) (p. 17); the proofs of its lemmas are `LibCubical/OpenTerms.v`'s and `LibCubical/OpenTermsBool.v`'s since 2026-11-02 |
-| `CartesianGlue/OpenTermsPiSigma.v` | written | C1c's `OpenFundamental.v`, its cases of the rules of Π, Σ, paths and `com`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17); `OpenTerms.v`; the proofs of its lemmas are `LibCubical/OpenTermsPiSigma.v`'s and `LibCubical/OpenTermsPathCom.v`'s since 2026-11-02 |
+| `CartesianGlue/OpenTerms.v` | written | C1c's `OpenFundamental.v`, its cases of variables, booleans, conversion and systems; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), Remark 4.2 (5) (p. 17), unary where Definition 4.1 (p. 16) takes pairs of substitutions; the proofs of its lemmas are `LibCubical/OpenTerms.v`'s and `LibCubical/OpenTermsBool.v`'s since 2026-11-02 |
+| `CartesianGlue/OpenTermsPiSigma.v` | written | C1c's `OpenFundamental.v`, its cases of the rules of Π, Σ, paths and `com`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), unary where Definition 4.1 (p. 16) takes pairs of substitutions; `OpenTerms.v`; the proofs of its lemmas are `LibCubical/OpenTermsPiSigma.v`'s and `LibCubical/OpenTermsPathCom.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenTermsGlue.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17); `OpenTerms.v`; the proofs of its lemmas are `LibCubical/OpenTermsGlue.v`'s since 2026-11-02 |
-| `CartesianGlue/OpenFundamental.v` | written | C1c's `OpenFundamental.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and its proof (p. 28) |
+| `CartesianGlue/OpenFundamental.v` | written | C1c's `OpenFundamental.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and its proof (p. 28), unary where Definition 4.1 (p. 16) takes pairs of substitutions |
 | `CartesianGlue/Normalization.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Theorems 41 and 42 (p. 12), the existence of an equal normal form only; C1c's `Normalization.v` |
 | `CartesianGlue/NormalTrees.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1c's `NormalTrees.v` |
-| `CartesianGlue/ModelReduction.v` | written | C1c's `ModelReduction.v`; Huber, arXiv 1607.04156v2, §2 (pp. 2–4) |
+| `CartesianGlue/ModelReduction.v` | written | C1c's `ModelReduction.v`; Huber, arXiv 1607.04156v2, §2 (pp. 2–5) |
 | `CartesianGlue/Model.v` | written | C1c's `Model.v`; Huber, arXiv 1607.04156v2, §2 (p. 3) and §3 (pp. 6–8, rules Gl-C and Gl-E on p. 7, cases Gl-C on p. 8), differing from Gl-E in two cofibrations holding together, bases equal at the instance and partial types equal where Gl-E asks the Glue types equal, and from the cases Gl-C in relating terms by their `glue`s' bases at the instance where they ask the `unglue`s equal after every substitution and the terms related on the cofibration |
 | `CartesianGlue/ModelUnfold.v` | written | C1c's `Model.v`, its unfolding equations; Huber, arXiv 1607.04156v2, §3 (pp. 6–8, rules Gl-C and Gl-E on p. 7, cases Gl-C on p. 8), differing from them as `Model.v` does |
 | `CartesianGlue/ModelExpand.v` | written | C1c's `ModelPer.v`, its closure under reduction; Huber, arXiv 1607.04156v2, §3 (Lemma 3.11, p. 13) |
@@ -89,7 +89,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/ModelPer.v` | written | C1c's `ModelPer.v`; Huber, arXiv 1607.04156v2, §3 (Lemma 3.8, p. 10) |
 | `CartesianGlue/ModelKripke.v` | written | C1c's `ModelPer.v`, its consequences of `core_all`; Huber, arXiv 1607.04156v2, §3 (pp. 6–8) |
 | `CartesianGlue/ModelReducts.v` | written | C1c's `ModelReducts.v`; Angiuli et al., MSCS 31, 2021, §2.7 (p. 442), §2.9 (p. 446), §2.10 (p. 447), §2.11 (p. 448), through C2's `ComGlue.v` |
-| `CartesianGlue/ModelCom.v` | written | C1c's `ModelCom.v`, its cases of tubes and `bool`; Huber, arXiv 1607.04156v2, §4 (Theorem 4.19, p. 23) |
+| `CartesianGlue/ModelCom.v` | written | C1c's `ModelCom.v`, its cases of tubes and `bool`; Huber, arXiv 1607.04156v2, §4 (Theorem 4.19, p. 23), (2) and (3) and a composition from `r` to `r`, not the reduct of (1); the Glue case not proved |
 | `CartesianGlue/ModelComPi.v` | written | C1c's `ModelComPi.v`; Huber, arXiv 1607.04156v2, §4 (Theorem 4.19, p. 23); Angiuli et al., MSCS 31, 2021, §2.9 (p. 446) |
 | `CartesianGlue/ModelComSigma.v` | written | C1c's `ModelComSigma.v`; Huber, arXiv 1607.04156v2, §4 (Theorem 4.19, p. 23); Angiuli et al., MSCS 31, 2021, §2.8 (p. 445) |
 | `CartesianGlue/ModelComPath.v` | written | C1c's `ModelComPath.v`; C2's `OpenKanPath.v`; Huber, arXiv 1607.04156v2, §4 (Theorem 4.19, p. 23); Angiuli et al., MSCS 31, 2021, §2.10 (p. 447) |

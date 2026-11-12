@@ -176,3 +176,22 @@ the version read, the locator, the date, and the verdict.
 | `LibCubical/OpenTermsBool.v` | Huber, arXiv 1607.04156v2 | Theorem 4.3 (p. 17), Definition 4.1 (p. 16), Remark 4.2 (5) (p. 17) | 2026-11-11 | differs, reworded: as C1c's `OpenFundamental.v` |
 | `LibCubical/OpenTermsPathCom.v` | Huber, arXiv 1607.04156v2 | Theorem 4.3 (p. 17), Definition 4.1 (p. 16) | 2026-11-11 | differs, reworded: as C1c's `OpenFundamental.v` |
 | `LibCubical/OpenTermsPiSigma.v` | Huber, arXiv 1607.04156v2 | Theorem 4.3 (p. 17), Definition 4.1 (p. 16) | 2026-11-11 | differs, reworded: as C1c's `OpenFundamental.v` |
+| `CartesianGlue/ModelCom.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23) | 2026-11-11 | differs, reworded: `com_goal` relates compositions of related data and a composition from `r` to `r` to its base, not a composition to its reduct, now named; its "left to a later part" was stale, since C2's Cons came by another route, and now says the Glue case is not proved |
+| `CartesianGlue/ModelComPi.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23) | 2026-11-11 | matches: a case of `ModelCom.v`'s predicate, with its departures from C1c's named |
+| `CartesianGlue/ModelExpand.v` | Huber, arXiv 1607.04156v2 | Lemma 3.11 (p. 13) | 2026-11-11 | matches: for the untyped reduction, named |
+| `CartesianGlue/ModelPer.v` | Huber, arXiv 1607.04156v2 | Lemma 3.8 (p. 10) | 2026-11-11 | matches |
+| `CartesianGlue/ModelPerFaces.v` | Huber, arXiv 1607.04156v2 | Lemma 3.8 (p. 10) | 2026-11-11 | matches |
+| `CartesianGlue/ModelReduction.v` | Huber, arXiv 1607.04156v2 | §2 (pp. 2–5) | 2026-11-11 | wrong locator, fixed: §2 ends on p. 5, with the rules of composition in Glue types and in the universe; the other files citing "§2 (pp. 2–4)" go with part (5) |
+| `CartesianGlue/NormalTrees.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches |
+| `CartesianGlue/OpenConversion.v` | Huber, arXiv 1607.04156v2 | Lemma 3.8 (1) (p. 10), Lemma 3.11 (p. 13), rule Gl-E (p. 7) | 2026-11-11 | differs, reworded: as C1c's, and "through Huber's Gl-E" now names the inversion of judgmental equality at two cofibrations entailing each other that stands for the forcing rule |
+| `CartesianGlue/OpenFundamental.v` | Huber, arXiv 1607.04156v2 | Theorem 4.3 (p. 17), Definition 4.1 (p. 16), the proof (p. 28) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianGlue/OpenIf.v` | Huber, arXiv 1607.04156v2 | Lemma 4.10 (p. 19) | 2026-11-11 | differs, says so: as C1c's |
+| `CartesianGlue/OpenInstances.v` | Huber, arXiv 1607.04156v2 | Remark 4.2 (5) (p. 17) | 2026-11-11 | matches |
+| `CartesianGlue/OpenKanGlue.v` | Huber, arXiv 1607.04156v2 | §3, the predicates (pp. 6–8) | 2026-11-11 | matches |
+| `CartesianGlue/OpenStability.v` | Huber, arXiv 1607.04156v2 | Lemma 3.6 (p. 10) | 2026-11-11 | matches |
+| `CartesianGlue/OpenSubst.v` | Huber, arXiv 1607.04156v2 | Definition 4.1 (p. 16) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianGlue/OpenTerms.v` | Huber, arXiv 1607.04156v2 | Theorem 4.3 (p. 17), Definition 4.1 (p. 16), Remark 4.2 (5) (p. 17) | 2026-11-11 | differs, reworded: as C1c's `OpenFundamental.v` |
+| `CartesianGlue/OpenTermsPiSigma.v` | Huber, arXiv 1607.04156v2 | Theorem 4.3 (p. 17), Definition 4.1 (p. 16) | 2026-11-11 | differs, reworded: as C1c's `OpenFundamental.v` |
+| `CartesianGlue_Plain/FaceNormalization.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | differs, reworded: states only the remark's first step, the judgment at each face's substitution, now named as C4's file names it |
+| `CartesianGlue_Plain/Restriction.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches |
+| `CartesianUniverses/FaceNormalization.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches: its difference named |

@@ -7,7 +7,7 @@
     Source: Written here, following C1c's ModelReduction.v
     (CartesianPiSigma), whose rules this file extends with those of
     Glue, and through it Huber, Canonicity for Cubical Type Theory,
-    arXiv 1607.04156v2, §2 (pp. 2–4), whose typed weak-head reduction
+    arXiv 1607.04156v2, §2 (pp. 2–5), whose typed weak-head reduction
     C2's [Reduction.v] restates; here without types. Departures from
     [Reduction.v], besides C1c's (no typing premises and no context;
     a cofibration decided by its satisfaction under the identity, C1a's
