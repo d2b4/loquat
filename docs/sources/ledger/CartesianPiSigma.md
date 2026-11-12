@@ -38,10 +38,10 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/ModelComAll.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (p. 23), (2) and (3) and a composition from a point to itself, not the reduct of (1) |
 | `CartesianPiSigma/ModelClosing.v` | written | Huber, arXiv 1607.04156v2, Definition 4.1 (p. 16) [3] |
 | `CartesianPiSigma/ModelValid.v` | written | Huber, arXiv 1607.04156v2, Definition 4.1 (p. 16) [3] |
-| `CartesianPiSigma/ModelRules.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.8 (p. 17), Lemma 4.9 (p. 18), Lemma 4.10 (p. 19) |
-| `CartesianPiSigma/ModelPathRules.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.13 (p. 20) |
+| `CartesianPiSigma/ModelRules.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.8 (pp. 17–18), Lemma 4.9 (pp. 18–19), Lemma 4.10 (p. 19) read for booleans with the proof of Theorem 4.3 (pp. 28–29), Lemma 4.13 (1) (p. 20) |
+| `CartesianPiSigma/ModelPathRules.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.13 (2) to (6) (p. 20), with paths over a line |
 | `CartesianPiSigma/ModelKanRules.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (p. 23), proof of Theorem 4.3 (p. 29) |
-| `CartesianPiSigma/ModelSplitRules.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.15 (p. 21) |
+| `CartesianPiSigma/ModelSplitRules.v` | written | Huber, arXiv 1607.04156v2, the proof of Theorem 4.3 (p. 29) for systems, from Lemma 4.14 (p. 21), and Lemma 4.15 (p. 21) |
 | `CartesianPiSigma/Consistency.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), Corollary 4.22 (p. 29); C1b's `Consistency.v` [3] |
 | `CartesianPiSigma/Injectivity.v` | written | Huber, arXiv 1607.04156v2, §3, rules Pi-E, Si-E and Pa-E (p. 7); C1b's `Injectivity.v`, and the case split of C1b's `Restriction.v` |
 | `CartesianPiSigma/NormalForms.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9), Appendix C, Fig. 12 (p. 22); C1b's `NormalForms.v` |
@@ -83,7 +83,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/ClosedKanPath.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), case Pa-C (p. 26), its first conclusion only, from any `r` to any `r'`; Angiuli et al., MSCS 2021, §2.10 (p. 447); C1b's `KanComputability.v`; C1c's `OpenKanPath.v`; moved from `ClosedKan.v` |
 | `CartesianPiSigma/ClosedKanSigma.v` | written | Angiuli et al., MSCS 2021, §2.8 (p. 445); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), filling, (14) (pp. 23–24), and case Si-C (pp. 25–26), its first conclusion only, from any `r` to any `r'`; filling here a composition to a fresh dimension, not along a connection; C1c's `OpenKanSigma.v` |
 | `CartesianPiSigma/ClosedKanPi.v` | written | Angiuli et al., MSCS 2021, §2.9 (p. 446); Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), case Pi-C (p. 25), its first conclusion only, from any `r` to any `r'`; C1c's `OpenKanPi.v` |
-| `CartesianPiSigma/ClosedSubst.v` | written | Huber, arXiv 1607.04156v2, Definition 4.1 (p. 16), Remark 4.2 (5) (p. 17); C1c's `OpenSubst.v` and `OpenInstances.v` |
+| `CartesianPiSigma/ClosedSubst.v` | written | Huber, arXiv 1607.04156v2, Definition 4.1 (p. 16), with single substitutions of terms for its pairs, Remark 4.2 (5) (p. 17); C1c's `OpenSubst.v` and `OpenInstances.v` |
 | `CartesianPiSigma/ClosedIntro.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19), rules Si-C and Pa-C (§3, pp. 7–8); C1b's `Fundamental.v`; C1c's `OpenIntro.v` |
 | `CartesianPiSigma/ClosedFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and Remark 4.2 (5) (p. 17), unary where Definition 4.1 (p. 16) takes pairs of substitutions; C1b's `Fundamental.v`; C1c's `OpenFundamental.v` |
 | `CartesianPiSigma/Canonicity.v` | written | Huber, arXiv 1607.04156v2, Corollary 4.21 and the proof of Corollary 4.22 (p. 29); C1b's `Canonicity.v` |

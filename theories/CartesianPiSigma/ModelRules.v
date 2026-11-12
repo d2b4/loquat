@@ -1,12 +1,15 @@
 (** The soundness in the model of [ModelValid.v] of C1c's rules for
-    types, variables, booleans, Π and Σ: each rule's conclusion is
+    types, variables, booleans, Π and Σ, and of the path type's
+    congruence: each rule's conclusion is
     valid when its premises are, stated for equality, so that a typing
     rule is the case of equal sides.
 
     Source: Written here, following Huber, Canonicity for Cubical Type
-    Theory, arXiv 1607.04156v2, §4, Lemmas 4.8 (Π types, p. 17), 4.9
-    (Σ types, p. 18) and 4.10 (natural numbers, p. 19, read for
-    booleans), with C1c's rules of [Typing.v].
+    Theory, arXiv 1607.04156v2, §4, Lemmas 4.8 (Π types, pp. 17–18),
+    4.9 (Σ types, pp. 18–19) and 4.10 (natural numbers, p. 19, read for
+    booleans), whose rules of [Γ ⊨ J] the proof of Theorem 4.3 derives
+    from it (pp. 28–29), and Lemma 4.13 (1) (p. 20) for the path type,
+    with C1c's rules of [Typing.v].
 
     System: CartesianPiSigma. Layer: semantic metatheory.
 

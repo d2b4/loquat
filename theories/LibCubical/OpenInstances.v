@@ -16,9 +16,12 @@
 
     Source: Written here, for the shared cubical library; the statements
     and proofs are those of C1c's to C3's [OpenInstances.v]
-    (CartesianPiSigma, CartesianGlue, CartesianCircle), written after
-    Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2,
-    Remark 4.2 (5) (p. 17).
+    (CartesianPiSigma, CartesianGlue, CartesianCircle). The family of a
+    Π or a Σ type follows Huber, Canonicity for Cubical Type Theory,
+    arXiv 1607.04156v2, Remark 4.2 (5) (p. 17), by which the premises
+    of the rules for Π and Σ come down to the computability of the
+    family's parts at every instance; the laws of binders and of
+    [com]'s premises are the rows' own.
 
     System: LibCubical. Layer: semantic metatheory.
 

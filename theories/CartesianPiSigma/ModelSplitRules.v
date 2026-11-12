@@ -4,8 +4,12 @@
     under the false cofibration.
 
     Source: Written here, following Huber, Canonicity for Cubical Type
-    Theory, arXiv 1607.04156v2, §4, Lemma 4.15 (p. 21), with C1c's
-    rules of [Typing.v]. Departure: a cofibration under a valuation
+    Theory, arXiv 1607.04156v2, §4: the rules for systems, which the
+    proof of Theorem 4.3 (p. 29) derives from their local analogues in
+    Lemma 4.14 (p. 21), and Lemma 4.15 (p. 21), whose cover of no faces
+    gives the rules under the false cofibration; with C1c's rules of
+    [Typing.v]. C1c's split has two branches where the paper's systems
+    have any number. Departure: a cofibration under a valuation
     into the points 0 and 1 holds or fails, so each rule is checked by
     cases on it, where Huber restricts along the faces of the cover.
 

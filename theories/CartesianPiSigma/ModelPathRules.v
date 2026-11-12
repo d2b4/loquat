@@ -3,9 +3,11 @@
     the endpoints.
 
     Source: Written here, following Huber, Canonicity for Cubical Type
-    Theory, arXiv 1607.04156v2, §4, Lemma 4.13 (p. 20), with C1c's
-    rules of [Typing.v]; over the points 0 and 1 a path is related by
-    its endpoints.
+    Theory, arXiv 1607.04156v2, §4, Lemma 4.13 (2) to (6) (p. 20), with
+    C1c's rules of [Typing.v]; its (1), the congruence of the path type,
+    is in [ModelRules.v]. Departures: C1c's path types are over a line,
+    where the paper's [Path A u v] is over one type [A]; and over the
+    points 0 and 1 a path is related by its endpoints.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
 

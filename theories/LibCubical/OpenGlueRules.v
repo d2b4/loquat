@@ -18,7 +18,11 @@
     and proofs are those of C2's and C3's [OpenGlueRules.v]
     (CartesianGlue, CartesianCircle), written for Huber, Canonicity for
     Cubical Type Theory, arXiv 1607.04156v2, Lemma 4.16 (3) and (5)
-    (pp. 21–22).
+    (pp. 21–22), of which they prove computability only: (3)'s first
+    conclusion at the type's own equivalence, without its boundary
+    [φ ↦ w.1 u] or its second conclusion, and (5)(a) at one [glue]
+    term, without (5)(b) and (5)(c), which the rows' judgmental rules
+    state.
 
     System: LibCubical. Layer: semantic metatheory.
 

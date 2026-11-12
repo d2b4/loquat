@@ -11,8 +11,11 @@
     the empty context as target, so that no renaming and no reflected
     variable is needed; and through them Huber, Canonicity for Cubical
     Type Theory, arXiv 1607.04156v2, Definition 4.1 (p. 16), whose
-    [Γ ⊨ J] quantifies over the computable substitutions [I ⊩ σ : Γ]
-    from a context of dimension names [I], and Remark 4.2 (5)
+    [Γ ⊨ J] quantifies over pairs of substitutions forced equal,
+    [I ⊩ σ = τ : Γ], from a context of dimension names [I]; the
+    substitutions here are single ones, of terms only, since the
+    predicates are unary and the dimensions are given apart by an
+    instance; and Remark 4.2 (5)
     (p. 17), by which the premises of the rules for Π and Σ come down
     to the computability of the family's parts at every instance. C1b
     needs no such substitutions, having no binder of terms but the

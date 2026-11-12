@@ -29,20 +29,6 @@ locator, so that one reading serves the group.
 
 Open parts, high-risk first:
 
-- (5) The rest of the files citing Huber, arXiv 1607.04156v2, by
-  locator. Split on 2026-11-11, by the files left unswept that day:
-  - (5d) §2 (pp. 2–5), §3's predicates, the lemmas of §3 and §4, and
-    the files that (5b) missed. Split on 2026-11-11 into five, by the
-    71 files left that day, counted by source and locator; the part
-    left:
-    - (5d5) §4: Definition 4.1, Remark 4.2, Theorem 4.3 and Lemmas
-      4.10, 4.13, 4.15 and 4.16 (pp. 16–22): C1b's `Functionality.v`
-      and `OpenIf.v`, C1b-SNe's `Normalization.v`, C1c's
-      `ClosedFundamental.v`, `ClosedIntro.v`, `ClosedSubst.v`,
-      `ModelClosing.v`, `ModelPathRules.v`, `ModelSplitRules.v`,
-      `ModelValid.v` and `ModelRules.v`, the `OpenGlueRules.v` files of
-      C2, C3 and `LibCubical`, and `LibCubical`'s `OpenInstances.v`:
-      15 files.
 - (6) The other cubical sources: Angiuli et al., MSCS 31 (2021);
   Sterling and Angiuli, arXiv 2101.11479v2; Abel's habilitation
   thesis; and the rest, by source.
