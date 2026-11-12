@@ -40,6 +40,11 @@
       the second projection also takes the typing of its redex at
       [B[u/x]], which C1c's rules give at [B[(u, v).1/x]], equal to it
       only by the functionality of substitution, not proved here.
+    - Path types are dependent over their dimension, as C1c's typing
+      has them, so the rules for path β and for congruence of path
+      application give the line's type at [r], [A[r/i]], where the
+      paper's [Path A u v], whose [A] does not depend on the
+      dimension, gives [A] (p. 3).
     - C1c has no reduction of types: [bool], Π, Σ and path types are
       its only types, and all are introductions.
 

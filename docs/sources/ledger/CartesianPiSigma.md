@@ -25,7 +25,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/DimStability.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); C1b's `DimStability.v` |
 | `CartesianPiSigma/Renaming.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1b's `Renaming.v` |
 | `CartesianPiSigma/Substitution.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1b's `Substitution.v` |
-| `CartesianPiSigma/Reduction.v` | written | Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4; Π and Σ, p. 3); C1b's `Reduction.v` [2] |
+| `CartesianPiSigma/Reduction.v` | written | Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4; Π and Σ, p. 3), its path types dependent over the dimension, where Huber's `Path` is not; C1b's `Reduction.v` [2] |
 | `CartesianPiSigma/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2); C1b's `SubjectReduction.v` |
 | `CartesianPiSigma/ModelReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (pp. 2–4); C1c's `Reduction.v`, without types [3] |
 | `CartesianPiSigma/Model.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 6–8; Pi-C, Si-C and Pa-C, p. 6); C1b's `Computability.v` [3] |

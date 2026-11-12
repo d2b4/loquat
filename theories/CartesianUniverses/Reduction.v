@@ -8,14 +8,22 @@
     (pp. 2–4), these keep, with the universes of Angiuli, Brunerie,
     Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
     Cartesian cubical type theory, Mathematical Structures in Computer
-    Science 31, 2021, published version, §2.12 (pp. 449–450), which
-    Huber's paper does not have.
+    Science 31, 2021, published version, §2.12 (pp. 449–450), in place
+    of Huber's one universe [U], whose reductions and composition are
+    on pp. 4–5.
 
-    [red φ Γ t t' A] is C3's relation with these rules added:
+    [red φ Γ t t' A] is C3's relation, whose departures from Huber's
+    are kept: among them, path types dependent over their dimension,
+    whose β and congruence rules give the line's type at [r] where
+    Huber's [Path] gives its one type, and [com] by its type in the
+    Cartesian forms of Angiuli et al.'s equations. These rules are
+    added:
     - [com] in [U l] reduces to [com_u], the right side of the equation
-      [E_com_U] of [Typing.v], the paper's Glue type along a system of
-      codes; the rule takes the typing of the redex as premise, as C3's
-      rules of [com] by its type do.
+      [E_com_U] of [Typing.v], a Glue code along a system of codes.
+      Huber's rule for [comp] in [U] (p. 5) gives a Glue type along the
+      composition's cofibration [φ] alone; [com_u]'s cofibration also
+      has the face [r = r']. The rule takes the typing of the redex as
+      premise, as C3's rules of [com] by its type do.
     - A lift of a code of a type former reduces to that code with its
       code arguments lifted, by the equations [E_lift_*] of
       [Typing.v], each taking the premises of the code's typing rule

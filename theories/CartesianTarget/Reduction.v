@@ -11,7 +11,12 @@
     of [nat] (§2.14, pp. 451–452), J on a pair (§2.16, p. 454) and the composition
     in an identity type (§2.16, p. 455).
 
-    [red φ Γ t t' A] is C4's relation with these rules added, each
+    [red φ Γ t t' A] is C4's relation, whose departures from Huber's
+    are kept: among them, path types dependent over their dimension,
+    whose β and congruence rules give the line's type at [r] where
+    Huber's [Path] gives its one type, [com] by its type in the
+    Cartesian forms of Angiuli et al.'s equations, and no reduction of
+    types. These rules are added, each
     the left-to-right direction of an equation of [Typing.v], taking
     that equation's premises, or the typing of its left side where the
     equation does:

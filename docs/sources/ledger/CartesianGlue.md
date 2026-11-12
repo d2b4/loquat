@@ -30,7 +30,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/Substitution.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1c's `Substitution.v` |
 | `CartesianGlue/SubstInstances.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; C1c's `SubstInstances.v`, unchanged over C2's terms |
 | `CartesianGlue/DimConv.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (pp. 439–440); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1c's `DimConv.v` |
-| `CartesianGlue/Reduction.v` | written | Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4; Glue, p. 3); Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); C1c's `Reduction.v` |
+| `CartesianGlue/Reduction.v` | written | Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4; Glue, p. 3), its path types dependent over the dimension, where Huber's `Path` is not; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); C1c's `Reduction.v` |
 | `CartesianGlue/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2); C1c's `SubjectReduction.v` |
 | `CartesianGlue/EquivTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C1c's `Presupposition.v`, the context presupposed; its lemmas on equivalences proved by LibCubical's `EquivTyping.v` since 2026-11-02 |
 | `CartesianGlue/Injectivity.v` | written | Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), differing from it in judging, not forcing, and in Glue types whose cofibrations entail each other, with partial types equal on the cofibration for the Glue types forced equal there; C1c's `Injectivity.v`; CartesianInterval's `entails_nil_or` for the disjunction property |

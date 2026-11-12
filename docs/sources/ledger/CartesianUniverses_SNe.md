@@ -20,7 +20,7 @@ version). No code is adapted.
 | `CartesianUniverses_SNe/Stability.v` | written | C1b-SNe's `Stability.v`, with C4's cases of the universe; Angiuli et al., MSCS 2021, §2.3, §2.6 |
 | `CartesianUniverses_SNe/Presupposition.v` | written | C4's `Presupposition.v`, for the fragment |
 | `CartesianUniverses_SNe/Examples.v` | written | The rules of `Typing.v`; Angiuli et al., MSCS 2021, §2.10, §2.12 |
-| `CartesianUniverses_SNe/Reduction.v` | written | C1b-SNe's `Reduction.v`, with C4-SNe's path β premise; Huber, arXiv 1607.04156v2, §2 (pp. 2–4) |
+| `CartesianUniverses_SNe/Reduction.v` | written | C1b-SNe's `Reduction.v`, with C4-SNe's path β premise; Huber, arXiv 1607.04156v2, §2 (pp. 2–4), its path types dependent over the dimension, where Huber's `Path` is not |
 | `CartesianUniverses_SNe/SubjectReduction.v` | written | C1b-SNe's `SubjectReduction.v`; Huber, arXiv 1607.04156v2, §2 (p. 2) |
 | `CartesianUniverses_SNe/Domain.v` | written | C1b's `Domain.v`; Hu, Jang and Pientka, JFP 33 (2023), §5; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 [2] |
 | `CartesianUniverses_SNe/DomainLaws.v` | written | C1b's `ReadingLaws.v` and `StageLaws.v` |

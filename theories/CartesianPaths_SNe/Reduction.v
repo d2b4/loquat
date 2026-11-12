@@ -15,6 +15,11 @@
     - Head rules for [if] take the premises of [T_if], and the rule for
       path β takes the typing of the path abstraction, as C1b's
       [E_path_beta] does; the paper lists the typing of the parts.
+    - Path types are dependent over their dimension, as C1b-SNe's typing
+      has them, so the rules for path β and for congruence of path
+      application give the line's type at [r], [A[r/i]], where the
+      paper's [Path A u v], whose [A] does not depend on the
+      dimension, gives [A] (p. 3).
     - C1b-SNe has no reduction of types: [bool] and path types are its
       only types, and both are introductions.
 

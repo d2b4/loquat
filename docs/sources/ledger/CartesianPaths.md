@@ -25,7 +25,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/DimStability.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `CartesianPaths/Renaming.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 | `CartesianPaths/Substitution.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441) |
-| `CartesianPaths/Reduction.v` | written | Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4) |
+| `CartesianPaths/Reduction.v` | written | Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4), its path types dependent over the dimension, where Huber's `Path` is not |
 | `CartesianPaths/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2) |
 | `CartesianPaths/Model.v` | written | The rules of `Typing.v`; C1a's `Semantics.v` |
 | `CartesianPaths/ModelLaws.v` | written | `Model.v`; σ-calculus |

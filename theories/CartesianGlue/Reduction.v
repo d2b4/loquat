@@ -43,6 +43,11 @@
     - [com] in a Glue type reduces to [com_glue], the right side of
       the equation of Angiuli et al. (MSCS 2021, §2.11, pp. 448–449),
       in place of the paper's rule for [comp] in Glue types (p. 4).
+    - Path types are dependent over their dimension, as C2's typing
+      has them, so the rules for path β and for congruence of path
+      application give the line's type at [r], [A[r/i]], where the
+      paper's [Path A u v], whose [A] does not depend on the
+      dimension, gives [A] (p. 3).
     - C2 has no reduction of types: where the paper reduces
       [Glue [φ ↦ (T, w)] A] to [T] when [φ = 1] (p. 3), the step of
       [glue] on its cofibration is taken at the Glue type, which

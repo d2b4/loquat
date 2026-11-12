@@ -51,6 +51,11 @@
       composition in the circle, their [fhcom], do not reduce: a step
       from [loop 0] to [base] would give [s1ind] on [loop 0] two steps,
       so [loop] at an endpoint equals [base] only judgmentally.
+    - Path types are dependent over their dimension, as C3's typing
+      has them, so the rules for path β and for congruence of path
+      application give the line's type at [r], [A[r/i]], where the
+      paper's [Path A u v], whose [A] does not depend on the
+      dimension, gives [A] (p. 3).
     - C3 has no reduction of types: where the paper reduces
       [Glue [φ ↦ (T, w)] A] to [T] when [φ = 1] (p. 3), the step of
       [glue] on its cofibration is taken at the Glue type, which

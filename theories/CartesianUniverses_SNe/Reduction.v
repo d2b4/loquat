@@ -13,6 +13,9 @@
     - As in C1b-SNe, [if] is non-dependent, so its congruence rule gives
       the type [C] of both branches, and head rules for [if] take the
       premises of [T_if].
+    - As in C1b-SNe, path types are dependent over their dimension, so
+      path β and congruence of path application give the line's type
+      at [r], [A[r/i]], where the paper's [Path A u v] gives [A] (p. 3).
     - The rule for path β takes the typing of the path abstraction and
       of its body, as C4-SNe's [E_path_beta] does.
     - Codes are values, and types do not reduce: [TEl] of a code is

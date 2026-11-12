@@ -20,7 +20,7 @@ theory" (JFP 33, 2023). Written here; no code is adapted.
 | `CartesianPaths_SNe/Typing.v` | written | The rules of C1b's `Typing.v` for booleans and path types, without cofibrations [1] |
 | `CartesianPaths_SNe/Stability.v` | written | C1b's `DimStability.v` and `Renaming.v` |
 | `CartesianPaths_SNe/NormalForms.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9), Fig. 12 (p. 22) |
-| `CartesianPaths_SNe/Reduction.v` | written | Huber, arXiv 1607.04156v2, §2 (pp. 2–4); C1b's `Reduction.v` |
+| `CartesianPaths_SNe/Reduction.v` | written | Huber, arXiv 1607.04156v2, §2 (pp. 2–4), its path types dependent over the dimension, where Huber's `Path` is not; C1b's `Reduction.v` |
 | `CartesianPaths_SNe/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2); C1b's `SubjectReduction.v` |
 | `CartesianPaths_SNe/Inversion.v` | written | The rules of `Typing.v` |
 | `CartesianPaths_SNe/Computability.v` | written | C1b's `Computability.v`; Huber, arXiv 1607.04156v2, §3 (pp. 5–13) |

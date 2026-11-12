@@ -31,8 +31,33 @@ Open parts, high-risk first:
 
 - (5) The rest of the files citing Huber, arXiv 1607.04156v2, by
   locator. Split on 2026-11-11, by the files left unswept that day:
-  - (5d) §2 (pp. 2–4), the lemmas of §3 and §4, and Corollaries 4.21
-    and 4.22: about 25 files.
+  - (5d) §2 (pp. 2–5), §3's predicates, the lemmas of §3 and §4, and
+    the files that (5b) missed. Split on 2026-11-11 into five, by the
+    71 files left that day, counted by source and locator; the parts
+    left:
+    - (5d2) Remark 4.18 (p. 23), missed by (5b): the `DimConv.v` files
+      of C1c to C5, the `NormalSystems.v` files of C1b to C3, and
+      `CartesianInterval_Conj/Faces.v`: 10 files.
+    - (5d3) §3, the predicates and their cases (pp. 6–8), in files
+      citing no numbered result: the `Injectivity.v` files of C1b and
+      C1c, C1c's `Model.v`, `OpenTypes.v` and `OpenIntro.v`, C2's
+      `ModelKripke.v`, `OpenComputability.v` and `OpenIntro.v`, the
+      `OpenFiber.v` and `OpenWeakGlue.v` files of C2, C3 and
+      `LibCubical`, C3's `OpenKanGlue.v`, and `LibCubical`'s
+      `OpenIcomGlue.v`, `OpenContr.v` and `OpenIntro.v`: 18 files.
+    - (5d4) Lemmas 3.6, 3.8 and 3.11 (pp. 10–13), and Corollary 4.21
+      where cited beside them: C1b's `Computability.v` and
+      `OpenComputability.v`, C1b-SNe's `Computability.v`, and C1c's
+      `ClosedConversion.v`, `ClosedTypes.v`, `ModelPer.v`,
+      `OpenStability.v` and `OpenTypeConv.v`: 8 files.
+    - (5d5) §4: Definition 4.1, Remark 4.2, Theorem 4.3 and Lemmas
+      4.10, 4.13, 4.15 and 4.16 (pp. 16–22): C1b's `Functionality.v`
+      and `OpenIf.v`, C1b-SNe's `Normalization.v`, C1c's
+      `ClosedFundamental.v`, `ClosedIntro.v`, `ClosedSubst.v`,
+      `ModelClosing.v`, `ModelPathRules.v`, `ModelSplitRules.v`,
+      `ModelValid.v` and `ModelRules.v`, the `OpenGlueRules.v` files of
+      C2, C3 and `LibCubical`, and `LibCubical`'s `OpenInstances.v`:
+      15 files.
 - (6) The other cubical sources: Angiuli et al., MSCS 31 (2021);
   Sterling and Angiuli, arXiv 2101.11479v2; Abel's habilitation
   thesis; and the rest, by source.
