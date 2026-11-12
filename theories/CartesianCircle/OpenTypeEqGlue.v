@@ -9,7 +9,10 @@
     C3's judgments; through it, beside Huber, Canonicity for Cubical
     Type Theory, arXiv 1607.04156v2, Theorem 4.3 (Soundness, p. 17),
     whose [Γ ⊨ a : A] includes the computability of [A] (Remark 4.2 (5),
-    p. 17), as [ofund_tm] does, and OpenTypeEq.v, whose cases for Π and
+    p. 17), as [ofund_tm] does, and which relates the images under two
+    substitutions forced equal (Definition 4.1, p. 16), where
+    [ofund_tm] is unary, at one computable substitution; and
+    OpenTypeEq.v, whose cases for Π and
     Σ types these complete. The proofs are LibCubical.OpenTypeEqPath's and
     OpenTypeEqGlue's, taken at this row's syntax, judgments and
     computability.

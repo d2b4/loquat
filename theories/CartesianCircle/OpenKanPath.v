@@ -8,7 +8,11 @@
     and through it C1c's OpenKanPath.v (CartesianPiSigma), whose
     statements and proofs hold unchanged over C3's judgments, and C1b's
     OpenKan.v (CartesianPaths), after Huber, Canonicity for Cubical Type
-    Theory, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23). The proofs are LibCubical.OpenKanPath's, taken at C1a's
+    Theory, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), whose first
+    conclusion, the composition computable, the predicate states, from
+    any [r] to any [r'] where the theorem's goes from [i0] to [i1]; its
+    second, the composition forced equal to its reduct, is not stated.
+    The proofs are LibCubical.OpenKanPath's, taken at C1a's
     and this row's syntax, judgments and computability.
 
     System: CartesianCircle. Layer: semantic metatheory.

@@ -7,9 +7,10 @@
     Source: Written here, following C2's OpenConversion.v
     (CartesianGlue), whose proofs these restate for C3, keeping its
     departures, and through it C1c's and Huber, Canonicity for Cubical
-    Type Theory, arXiv 1607.04156v2, §3: invariance under judgmental
-    equality of types (Lemma 3.8 (1), p. 10), and the Expansion Lemma
-    (Lemma 3.11, p. 13). At the circle both proofs are those at
+    Type Theory, arXiv 1607.04156v2, §3: invariance under forced
+    equality of types (Lemma 3.8 (1), p. 10), here under judgmental
+    equality, with no computability of the second type asked, and the
+    Expansion Lemma (Lemma 3.11, p. 13). At the circle both proofs are those at
     [bool]: two equal types with the circle as head are both the
     circle, and a normal form of a term is one of every term equal to
     it.

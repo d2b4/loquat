@@ -13,7 +13,9 @@
     whose cases of the typing rules these are, and through it Huber,
     Canonicity for Cubical Type Theory, arXiv 1607.04156v2, Theorem 4.3
     (Soundness, p. 17), whose [Γ ⊨ a : A] includes the computability of
-    [A] (Remark 4.2 (5), p. 17). The proofs are
+    [A] (Remark 4.2 (5), p. 17), and which relates the images under two
+    substitutions forced equal (Definition 4.1, p. 16); the clauses
+    here are unary, at one computable substitution. The proofs are
     LibCubical.OpenTerms's and LibCubical.OpenTermsBool's, taken at
     C1a's and this row's syntax, judgments and computability.
 

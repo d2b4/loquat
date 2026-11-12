@@ -19,7 +19,12 @@
     through it, beside Huber, Canonicity for Cubical Type Theory, arXiv
     1607.04156v2, Theorem 4.3 (Soundness, p. 17), whose [Γ ⊨ A = B] is
     proved with the other judgments by induction on the derivation (p.
-    28), as here, and C1c's OpenFundamental.v, whose cases of the
+    28), as here; but [Γ ⊨ A = B] (Definition 4.1, p. 16) relates the
+    images of [A] and [B] under two substitutions forced equal, where
+    the clauses here are unary: the fundamental lemma's clause for an
+    equation is the computability of each side (OpenFundamental.v),
+    and these lemmas pass it between the two; and C1c's
+    OpenFundamental.v, whose cases of the
     formation of Π and Σ types these follow. The proofs are
     LibCubical.OpenTypeEq's, taken at this row's syntax, judgments and
     computability.

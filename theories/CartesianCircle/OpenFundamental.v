@@ -20,7 +20,12 @@
     OpenFundamental.v (CartesianPiSigma), and through it Huber,
     Canonicity for Cubical Type Theory, arXiv 1607.04156v2, Theorem 4.3
     (Soundness, p. 17), proved for all the judgments at once by
-    induction on the derivation (p. 28). Each rule is answered by its
+    induction on the derivation (p. 28). Departure: Theorem 4.3's
+    [Γ ⊨ J] (Definition 4.1, p. 16) quantifies over pairs of
+    substitutions forced equal, [I ⊩ σ = τ : Γ], and relates the two
+    images; the lemma here is unary, at one computable substitution,
+    and its clause for an equation is the computability of each side.
+    Each rule is answered by its
     lemma: those of typing by OpenTerms.v, OpenTermsGlue.v and
     OpenTermsCircle.v, those of equality of types by OpenTypeEq.v and
     OpenTypeEqGlue.v.

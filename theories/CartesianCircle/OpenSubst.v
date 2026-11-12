@@ -9,7 +9,10 @@
     and through it C1c's OpenSubst.v (CartesianPiSigma), whose
     definitions and proofs hold unchanged over C3's judgments, and
     Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §4,
-    the definition of [Γ ⊨ J] before Theorem 4.3 (pp. 16–17). The
+    the definition of [Γ ⊨ J] (Definition 4.1, p. 16), which
+    quantifies over pairs of substitutions forced equal,
+    [I ⊩ σ = τ : Γ]; the substitutions here are single ones, since the
+    predicates are unary. The
     judgments at an instance of dimensions alone are in OpenGlue.v.
     The proofs of the lemmas on computable substitutions and at an
     instance and a typed substitution are LibCubical.OpenSubst's, taken

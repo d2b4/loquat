@@ -8,7 +8,10 @@
     C3's judgments; through it, following C1c's OpenFundamental.v
     (CartesianPiSigma), whose cases of these rules these are, and
     through it Huber, Canonicity for Cubical Type Theory, arXiv
-    1607.04156v2, Theorem 4.3 (Soundness, p. 17); OpenTerms.v.
+    1607.04156v2, Theorem 4.3 (Soundness, p. 17), whose [Γ ⊨ J]
+    relates the images under two substitutions forced equal
+    (Definition 4.1, p. 16), where the clauses here are unary, at one
+    computable substitution; OpenTerms.v.
     The proofs are LibCubical.OpenTermsPiSigma's and
     LibCubical.OpenTermsPathCom's, taken at C1a's and this row's syntax,
     judgments and computability.

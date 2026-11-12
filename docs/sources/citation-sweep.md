@@ -195,3 +195,21 @@ the version read, the locator, the date, and the verdict.
 | `CartesianGlue_Plain/FaceNormalization.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | differs, reworded: states only the remark's first step, the judgment at each face's substitution, now named as C4's file names it |
 | `CartesianGlue_Plain/Restriction.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches |
 | `CartesianUniverses/FaceNormalization.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches: its difference named |
+| `CartesianCircle/NormalTrees.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches: as C2's |
+| `CartesianCircle/OpenComputability.v` | Huber, arXiv 1607.04156v2 | §3, the predicates (pp. 7–8) | 2026-11-11 | matches: it keeps C2's departures, which C2's file names |
+| `CartesianCircle/OpenConversion.v` | Huber, arXiv 1607.04156v2 | Lemma 3.8 (1) (p. 10), Lemma 3.11 (p. 13) | 2026-11-11 | differs, reworded: as C2's, Lemma 3.8 (1) being under forced equality and the file's conversion under judgmental equality |
+| `CartesianCircle/OpenFundamental.v` | Huber, arXiv 1607.04156v2 | Theorem 4.3 (p. 17), Definition 4.1 (p. 16), the proof (p. 28) | 2026-11-11 | differs, reworded: as C2's, and the clause for an equation, the computability of each side, named |
+| `CartesianCircle/OpenIf.v` | Huber, arXiv 1607.04156v2 | Lemma 4.10 (p. 19) | 2026-11-11 | differs, says so: as C2's |
+| `CartesianCircle/OpenInstances.v` | Huber, arXiv 1607.04156v2 | Remark 4.2 (5) (p. 17) | 2026-11-11 | matches |
+| `CartesianCircle/OpenIntro.v` | Huber, arXiv 1607.04156v2 | §3, Cases Si-C (p. 7) and Pa-C (p. 8) | 2026-11-11 | matches: the computability of a pair and of a path abstraction from their parts |
+| `CartesianCircle/OpenKan.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (1) (p. 23) | 2026-11-11 | differs, reworded: the predicate states only (1)'s first conclusion, the composition computable, and from any `r` to any `r'` where the theorem's goes from `i0` to `i1`, now named |
+| `CartesianCircle/OpenKanPath.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (1) (p. 23) | 2026-11-11 | differs, reworded: as `OpenKan.v` |
+| `CartesianCircle/OpenStability.v` | Huber, arXiv 1607.04156v2 | Lemma 3.6 (p. 10) | 2026-11-11 | matches |
+| `CartesianCircle/OpenSubst.v` | Huber, arXiv 1607.04156v2 | Definition 4.1 (p. 16) | 2026-11-11 | differs, reworded: as C2's, the locator made Definition 4.1 |
+| `CartesianCircle/OpenTerms.v` | Huber, arXiv 1607.04156v2 | Theorem 4.3 (p. 17), Definition 4.1 (p. 16), Remark 4.2 (5) (p. 17) | 2026-11-11 | differs, reworded: as C1c's `OpenFundamental.v` |
+| `CartesianCircle/OpenTermsGlue.v` | Huber, arXiv 1607.04156v2 | Theorem 4.3 (p. 17), Definition 4.1 (p. 16) | 2026-11-11 | differs, reworded: as C1c's `OpenFundamental.v` |
+| `CartesianCircle/OpenTermsPiSigma.v` | Huber, arXiv 1607.04156v2 | Theorem 4.3 (p. 17), Definition 4.1 (p. 16) | 2026-11-11 | differs, reworded: as C1c's `OpenFundamental.v` |
+| `CartesianCircle/OpenTypeEq.v` | Huber, arXiv 1607.04156v2 | Theorem 4.3 (p. 17), Definition 4.1 (p. 16), the proof (p. 28) | 2026-11-11 | differs, reworded: `[Γ ⊨ A = B]` relates the images under two substitutions forced equal; the clauses here are unary, and pass the computability of each side between two equal types, now named |
+| `CartesianCircle/OpenTypeEqGlue.v` | Huber, arXiv 1607.04156v2 | Theorem 4.3 (p. 17), Definition 4.1 (p. 16), Remark 4.2 (5) (p. 17) | 2026-11-11 | differs, reworded: as C1c's `OpenFundamental.v` |
+| `CartesianCircle/OpenTypes.v` | Huber, arXiv 1607.04156v2 | §3, rule Gl-C (p. 7) | 2026-11-11 | differs, says so: it keeps C2's departures from Gl-C, which C2's file names |
+| `CartesianCircle/PathInversion.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches: the equality read at each stage that satisfies the cofibration and joined again |

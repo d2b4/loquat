@@ -8,8 +8,10 @@
     Source: Written here, following C2's OpenTermsGlue.v
     (CartesianGlue), whose statements and proofs hold unchanged over
     C3's judgments; through it, beside Huber, Canonicity for Cubical
-    Type Theory, arXiv 1607.04156v2, Theorem 4.3 (Soundness, p. 17), and
-    OpenTerms.v, whose cases these complete; each rule is answered by
+    Type Theory, arXiv 1607.04156v2, Theorem 4.3 (Soundness, p. 17),
+    whose [Γ ⊨ J] relates the images under two substitutions forced
+    equal (Definition 4.1, p. 16), where the clauses here are unary, at
+    one computable substitution, and OpenTerms.v, whose cases these complete; each rule is answered by
     the computability of its former, in OpenTypeEqGlue.v and
     OpenGlueRules.v. The proofs are LibCubical.OpenTermsGlue's, taken
     at C1a's and this row's syntax, judgments and computability.
