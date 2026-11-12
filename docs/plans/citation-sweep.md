@@ -39,12 +39,6 @@ Open parts, high-risk first:
     subsection with no row for the source and that subsection, counted
     as for (6); a file citing several subsections is swept for each in
     the part that takes it, the counts after (6d1), the parts left:
-    - (6d6) §2.10, path types. Split on 2026-11-12, counted as for
-      (6d), with the files citing it in a list (`§§2.4–2.7, 2.10 and
-      2.13`) as well as by number or range; the part left:
-      - (6d6b) the 37 files citing §2.10 only in a range or a list:
-        the checkers, inversion, presupposition, model, consistency
-        and examples files of C1b to C5.
     - (6d7) §2.11, Glue types: 153 files, split again when it starts.
     - (6d8) §§2.12 to 2.16, universes, booleans, natural numbers and
       identity types: 22, 12, 4 and 20 files.
