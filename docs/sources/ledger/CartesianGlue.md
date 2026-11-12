@@ -206,22 +206,22 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeEquivContr.v` | written | Angiuli et al., MSCS 31 (2021), §2.7 (`Contractible`, p. 442; `HFiber` and equivalences, p. 443) |
 | `CartesianGlue/NbeKanIcomContr.v` | written | Angiuli et al., MSCS 31 (2021), §2.11, p. 449; §2.7 (`HFiber` and equivalences), p. 443 |
 | `CartesianGlue/NbeKanIcomKan.v` | written | Angiuli et al., MSCS 31 (2021), §2.11, p. 449; §2.7 (`HFiber` and equivalences), p. 443 |
-| `CartesianGlue/NbeKanValid.v` | written | C1c's `NbeKanLine.v` (`ckv`), with Glue clauses; Angiuli et al., MSCS 31 (2021), §2.11, p. 448 |
-| `CartesianGlue/NbeKanValidDsubst.v` | written | C1c's `NbeKanLineAll.v` (`ckv_dsubst`), with Glue clauses; Angiuli et al., MSCS 31 (2021), §2.11, p. 448 |
-| `CartesianGlue/NbeValidSubst.v` | written | C1c's `NbeValidSubst.v`, with Glue clauses; Angiuli et al., MSCS 31 (2021), §2.11, p. 448 |
-| `CartesianGlue/NbeKanLineGlue.v` | written | C1c's `NbeKanLineAll.v`, C2's `NbeKanGlueOn.v`; Angiuli et al., MSCS 31 (2021), §2.11, p. 448 |
-| `CartesianGlue/NbeKanLineGlueOff.v` | written | C1c's `NbeKanLineAll.v`; Angiuli et al., MSCS 31 (2021), §2.11, p. 448 |
+| `CartesianGlue/NbeKanValid.v` | written | C1c's `NbeKanLine.v` (`ckv`), with Glue clauses; Angiuli et al., MSCS 31 (2021), §2.11, p. 447 |
+| `CartesianGlue/NbeKanValidDsubst.v` | written | C1c's `NbeKanLineAll.v` (`ckv_dsubst`), with Glue clauses; Angiuli et al., MSCS 31 (2021), §2.11, p. 447 |
+| `CartesianGlue/NbeValidSubst.v` | written | C1c's `NbeValidSubst.v`, with Glue clauses; Angiuli et al., MSCS 31 (2021), §2.11, p. 447 |
+| `CartesianGlue/NbeKanLineGlue.v` | written | C1c's `NbeKanLineAll.v`, C2's `NbeKanGlueOn.v`; Angiuli et al., MSCS 31 (2021), §2.11, pp. 447–449 |
+| `CartesianGlue/NbeKanLineGlueOff.v` | written | C1c's `NbeKanLineAll.v`; Angiuli et al., MSCS 31 (2021), §2.11, pp. 448–449 |
 | `CartesianGlue/NbeKanLineConst.v` | written | C1c's `NbeKanLine.v` (`ckan_line_dup`); Angiuli et al., MSCS 31 (2021), §2.11, pp. 448–449 |
 | `CartesianGlue/NbeKanLineGlueAll.v` | written | C1c's `NbeKanLineAll.v`; Angiuli et al., MSCS 31 (2021), §2.11, pp. 448–449 |
 | `CartesianGlue/NbeKanLineAll.v` | written | C1c's `NbeKanLineAll.v`; Angiuli et al., MSCS 31 (2021), §2.11, pp. 448–449 |
 | `CartesianGlue/NbeSemCom.v` | written | C1c's `NbeSemCom.v`; Huber, arXiv 1607.04156v2, Theorem 4.19, p. 23: (1)'s first conclusion, (2) and (3), in the completeness model, from any `r` to any `r'`; `E_com_refl` not in the theorem; Angiuli et al., MSCS 31 (2021), §2.7, p. 442, the rule of `com`, `E_com_refl` its equation at `r = r'` |
 | `CartesianGlue/NbeSemComTypes.v` | written | C1c's `NbeSemComTypes.v`; Angiuli et al., MSCS 31 (2021), §2.8 (p. 445), §2.9 (p. 446), §2.10 (pp. 446–447) |
 | `CartesianGlue/NbeSemComGlue.v` | written | C2's `NbeSemCom.v` and `NbeKanLineGlueAll.v`; Angiuli et al., MSCS 31 (2021), §2.11 (p. 449) |
-| `CartesianGlue/NbeValidForm.v` | written | C1c's `NbeValid.v` (§ Formation); Angiuli et al., MSCS 31 (2021), §2.11 (p. 448) |
-| `CartesianGlue/NbeValidDeep.v` | written | C2's `NbeValidSubst.v` and `NbeKanValidDsubst.v` (`ckv`'s laws), C2's `OpenFundamental.v` (a type's computability at every depth); Angiuli et al., MSCS 31 (2021), §2.11 (p. 448) |
+| `CartesianGlue/NbeValidForm.v` | written | C1c's `NbeValid.v` (§ Formation); Angiuli et al., MSCS 31 (2021), §2.11 (p. 447) |
+| `CartesianGlue/NbeValidDeep.v` | written | C2's `NbeValidSubst.v` and `NbeKanValidDsubst.v` (`ckv`'s laws), C2's `OpenFundamental.v` (a type's computability at every depth); Angiuli et al., MSCS 31 (2021), §2.11 (p. 447) |
 | `CartesianGlue/NbeFundMotive.v` | written | C1c's `NbeFundMotive.v`; Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.7, p. 29 |
-| `CartesianGlue/NbeFundTyEq.v` | written | C1c's `NbeFundamental.v` (cases `TE_pi`, `TE_sigma`, `TE_path`); Angiuli et al., MSCS 31 (2021), §2.11 (p. 448) |
-| `CartesianGlue/NbeFundGlue.v` | written | C1c's `NbeFundamental.v`; Angiuli et al., MSCS 31 (2021), §2.11 (p. 448) |
+| `CartesianGlue/NbeFundTyEq.v` | written | C1c's `NbeFundamental.v` (cases `TE_pi`, `TE_sigma`, `TE_path`); Angiuli et al., MSCS 31 (2021), §2.11 (p. 447) |
+| `CartesianGlue/NbeFundGlue.v` | written | C1c's `NbeFundamental.v`; Angiuli et al., MSCS 31 (2021), §2.11 (pp. 447–449) |
 | `CartesianGlue/NbeFundamental.v` | written | C1c's `NbeFundamental.v`; Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.7, p. 29 |
 | `CartesianGlue/NbeCompleteness.v` | written | C1c's `NbeCompleteness.v`; Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.8, p. 29 |
 | `CartesianGlue/Consistency.v` | written | C1c's `ConsistencyNbe.v` |

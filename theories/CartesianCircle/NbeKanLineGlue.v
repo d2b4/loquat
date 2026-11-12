@@ -19,8 +19,8 @@
     level for the Glue types of Angiuli, Brunerie, Coquand, Harper, Hou
     (Favonia) and Licata, Syntax and models of Cartesian cubical type
     theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.11 (p. 448), read in the completeness model of
-    NbePer.v at judgment level (NbeSemJudg.v).
+    published version, §2.11 (pp. 447–449), read in the completeness
+    model of NbePer.v at judgment level (NbeSemJudg.v).
 
     System: CartesianCircle. Layer: algorithms.
 

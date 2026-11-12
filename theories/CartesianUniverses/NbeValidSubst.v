@@ -25,7 +25,7 @@
     for the Glue types of Angiuli, Brunerie, Coquand, Harper, Hou
     (Favonia) and Licata, Syntax and models of Cartesian cubical type
     theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.11 (p. 448); C1c's file follows the validity
+    published version, §2.11 (p. 447); C1c's file follows the validity
     of substitutions of LogRel-Coq's logical relation (Adjedj,
     Lennon-Bertrand, Maillard, Pédrot and Pujet, Martin-Löf à la Coq,
     CPP 2024), read in the completeness model of NbeSemJudg.v.
