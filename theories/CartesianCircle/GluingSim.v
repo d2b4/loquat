@@ -18,7 +18,10 @@
     fundamental theorem, p. 36). C2's departures: the clause of a Glue type
     is preserved through [rsim_unglue], and a substituted type's shape,
     which keeps the substituted cofibrations, has the type's skeleton
-    ([rglued_skel]).
+    ([rglued_skel]). The paper has no dimensions, so neither their
+    substitution nor similarity of readings: its counterpart is the
+    monotonicity of its model in restricted weakenings (Lemma 7.1,
+    p. 33), as for renaming here.
 
     System: CartesianCircle. Layer: algorithms.
 

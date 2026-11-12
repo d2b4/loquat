@@ -12,7 +12,7 @@
     for the fragment, with the judgments at an instance and a typed
     substitution of C2's Restriction.v and OpenSubst.v, after Hu, Jang
     and Pientka, Normalization by evaluation for modal dependent type
-    theory, JFP 33, 2023, §7.4 (glued substitutions, p. 35).
+    theory, JFP 33, 2023, §7.4 (glued substitutions, Definition 7.4, pp. 35–36).
 
     System: CartesianGlue_Plain. Layer: algorithms.
 

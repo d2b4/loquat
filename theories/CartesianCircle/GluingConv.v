@@ -12,8 +12,13 @@
     Source: Written here, following C2's GluingConv.v (CartesianGlue),
     and through it C1c's GluingConv.v (CartesianPiSigma), after Hu, Jang
     and Pientka, Normalization by evaluation for modal dependent type
-    theory, JFP 33, 2023, §7.2 (from p. 30). C2's departures stay; the
-    case at the circle ([gs1_tm_eq]) is new.
+    theory, JFP 33, 2023, §7.2 (from p. 30). C2's departures stay: the
+    closure is a theorem, as the relation takes a type by its head
+    where the paper asks it judgmentally equal to a type former; C1c's
+    two theorems are one, by induction on the sizes of shapes; a Glue
+    type on its cofibration is replaced by its [T]; and two Glue types
+    off it relate their [unglue]s by [glue_eq]. The case at the circle
+    ([gs1_tm_eq]) is new.
 
     System: CartesianCircle. Layer: algorithms.
 

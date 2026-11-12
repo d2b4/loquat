@@ -17,7 +17,14 @@
     its clause at [bool] as revised in C2's (d6b5), and through it
     C1c's Gluing.v (CartesianPiSigma) and Hu, Jang and Pientka,
     Normalization by evaluation for modal dependent type theory, JFP 33,
-    2023, §7.2 (the gluing model, from p. 30). C2's departures stay.
+    2023, §7.2 (the gluing model, from p. 30). C2's departures stay:
+    from the paper, a partial relation over readings by fuel, by
+    recursion on shapes, a type taken by its head where the paper asks
+    it judgmentally equal to a type former, Kripke over renamings and
+    substitutions of dimensions where the paper's is over restricted
+    weakenings; for Glue, normal forms at [bool] related by [nf_of],
+    the cofibration read in the type, and the [unglue] glued at one
+    stage.
     The clause at the circle departs from C2's as GluingS1.v says.
 
     System: CartesianCircle. Layer: algorithms.

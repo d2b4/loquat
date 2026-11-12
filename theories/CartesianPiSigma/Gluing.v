@@ -29,6 +29,12 @@
     - A reading is glued at one stage ([rglue]) and a value at every
       stage ([glue]); at Π the argument is a value, so that
       application can shift it, as [vapp] does.
+    - A type is taken by its head at the shape, where the paper's
+      clauses ask it judgmentally equal to a type former ("T and
+      ΠT1.T2 are equivalent", pp. 32–33), so closure under judgmental
+      equality is GluingConv.v's theorem; and at Π and Σ the argument
+      is asked glued after every substitution of dimensions, which the
+      paper has not.
 
     System: CartesianPiSigma. Layer: algorithms.
 

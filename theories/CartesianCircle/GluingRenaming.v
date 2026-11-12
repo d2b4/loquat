@@ -10,8 +10,10 @@
     (CartesianGlue), without its representatives, which C3 does not
     restate, and through it C1c's GluingRenaming.v (CartesianPiSigma),
     after Hu, Jang and Pientka, Normalization by evaluation for modal
-    dependent type theory, JFP 33, 2023, §7.3.1 (p. 33). The case at
-    the circle ([gs1_ren]) is new.
+    dependent type theory, JFP 33, 2023, §7.3.1 (Lemma 7.1,
+    monotonicity, p. 33), over renamings where the paper's lemma is
+    over restricted weakenings. The case at the circle ([gs1_ren]) is
+    new.
 
     System: CartesianCircle. Layer: algorithms.
 

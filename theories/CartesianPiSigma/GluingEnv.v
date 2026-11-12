@@ -11,7 +11,7 @@
     (CartesianPaths), and through it Hu, Jang and Pientka,
     Normalization by evaluation for modal dependent type theory, JFP
     33, 2023, §7.4 (Definition 7.4, the gluing of substitutions and
-    environments, p. 35). Split from C1c's GluingSemantic.v.
+    environments, pp. 35–36). Split from C1c's GluingSemantic.v.
     Departures from the paper:
     - A substitution is glued at a stage of the dimensions of its
       judgment that satisfies the judgment's cofibrations, and its

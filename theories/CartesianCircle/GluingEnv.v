@@ -13,7 +13,7 @@
     (CartesianPiSigma), after Hu, Jang and Pientka, Normalization by
     evaluation for modal dependent type theory, JFP 33, 2023, §7.4
     (Definition 7.4, the gluing of substitutions and environments,
-    p. 35), with C1c's departures: a substitution is glued at a stage
+    pp. 35–36), with C1c's departures: a substitution is glued at a stage
     of the dimensions of its judgment that satisfies the judgment's
     cofibrations, its terms are judged under no cofibration
     hypotheses, and its environments need only be regular.

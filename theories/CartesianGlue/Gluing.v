@@ -22,7 +22,12 @@
     Source: Written here, following C1c's Gluing.v (CartesianPiSigma),
     and through it Hu, Jang and Pientka, Normalization by evaluation for
     modal dependent type theory, JFP 33, 2023, §7.2 (the gluing model,
-    from p. 30). C1c's departures stay. Departures for Glue:
+    from p. 30). C1c's departures from the paper stay: the relation is
+    partial over readings by fuel, recurs on shapes, as there are no
+    universes, takes a type by its head where the paper asks it
+    judgmentally equal to a type former, and is Kripke over renamings
+    and, at an argument, substitutions of dimensions, where the paper's
+    is over restricted weakenings. Departures for Glue:
     - A normal form at [bool] is related to the term by [nf_of], not
       typed by itself, since readback loses a Glue type's parts and
       reads a [glue]'s at the faces' stages.

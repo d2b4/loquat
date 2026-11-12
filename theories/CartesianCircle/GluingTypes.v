@@ -35,7 +35,9 @@
     shape; departing from C2, the equivalence is glued as a term, by
     Gluing.v's relation, not only its function.
     As in Gluing.v, the relation reads the cofibration in the syntactic
-    type, not in the shape.
+    type, not in the shape. C1c's departure from the paper stays: a
+    glued type carries the closure that directs readback, where the
+    paper glues a type to a semantic type.
 
     System: CartesianCircle. Layer: algorithms.
 

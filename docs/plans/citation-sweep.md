@@ -33,6 +33,13 @@ Open parts, high-risk first:
   another file or "through it", which the sweep of 2026-11-11 and a
   sibling repository's found overstated more often than others:
   `git grep -n 'through it\|read through' -- theories docs/sources`.
+  On 2026-11-11, 208 files' headers cite a work so within 30 words
+  after the phrase, split by that work:
+  - (3b) Abel's habilitation thesis: about 40 files.
+  - (3c) Sterling and Angiuli, arXiv 2101.11479v2: about 20 files.
+  - (3d) Huber, arXiv 1607.04156v2: about 60 files.
+  - (3e) Angiuli et al., MSCS 31 (2021): about 80 files.
+  - (3f) The rest, and the ledger rows saying so.
 - (4) Files behind present cells that cite a headline result of their
   source (canonicity, normalization, soundness, consistency): the
   `Canonicity.v`, `Consistency.v`, `Normalization.v` and

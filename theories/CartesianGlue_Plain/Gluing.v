@@ -19,7 +19,10 @@
     dependent type theory, JFP 33, 2023, §7.2 (the gluing model, from
     p. 30). Departure: without Π, Σ and paths, the relation is defined
     by recursion on the syntactic type, not on a shape, since the parts
-    of a Glue type are its subterms.
+    of a Glue type are its subterms. C2's departures from the paper
+    stay: the relation is partial over readings by fuel and takes a
+    type by its head, where the paper's is total and asks a type
+    judgmentally equal to a type former.
 
     System: CartesianGlue_Plain. Layer: algorithms.
 

@@ -29,7 +29,8 @@
     rule of [com] at a Glue line by [E_com_glue]; and the validity
     indexed by the cofibrations of the instance, not by those and the
     context of the type, with the Π and Σ clauses Kripke in them, since
-    C1c's is not closed under stronger cofibrations.
+    C1c's is not closed under stronger cofibrations. The paper has no
+    Kan operation, so nothing like validity of lines.
 
     System: CartesianCircle. Layer: algorithms.
 
