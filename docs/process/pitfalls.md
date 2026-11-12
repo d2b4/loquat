@@ -243,6 +243,7 @@ also goes into its standards.
 - `exact` from `spart b (RA xi s) (RB xi s) x y` to `spart b RA RB xi s x y` (C5's sums): not convertible while `b` is a variable, since `spart` is an `if` on `b`. `destruct b` first, or state the premise in the goal's form. (2026-11-12)
 - `apply rle_refl` after `simpl` on readings: C5's `rle (RNf t) b` reduces to `b = RNf t`, so a goal `rle (RNf abort) (RNf abort)` becomes an equation; close it with `reflexivity`, and a mismatched head with `discriminate`. (2026-11-12)
 - `apply (proj1 (rrel_req _ _ (R n _ _ (dcomp_id_l sigma))))` against a goal `rle (eval n v (cat rho n) delta _) (ceval v rho delta n sigma)` in a C5 copy (C4's NbeNeIf.v): about thirty seconds, so the file's compile times out under a two-minute bound, where C4's took none. Pose the term, `unfold ceval at 1` in it and `exact` it. (2026-11-12)
+- C5 copy of a C4 file that imports `ReadingOrder` (2026-11-12): "The variable rle_code_r was not found". C5's `ReadingOrder.v` states other laws, over any order on readings; C4's file is C5's `CodeOrder.v`. In the same copies, C4's `InstanceLaws` `sat_tl`, `sat_cons`, `sat_entails` and `split_stage` and `Valuations.sat_dec` are `NbeSat.v`'s `csat_tl`, `csat_cons`, `csat_entails` (with `sat_entails_nil` for a closed entailment), `csat_split_stage` and `sat_stage_dec`.
 
 ## C3's completeness model at the circle
 

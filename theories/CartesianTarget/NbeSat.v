@@ -4,9 +4,10 @@
     a stage satisfies what its hypotheses entail, by the soundness of
     entailment, and so one side of each disjunction they entail, the
     first exactly where it is decided at the stage; what it satisfies
-    is entailed there without hypotheses; it satisfies them at every
-    later stage and, weakened, at a stage consed with a dimension; and
-    it agrees on the dimensions they equate. A part of C5's Norm (docs/plans/c5-norm.md).
+    is entailed there without hypotheses, so satisfaction is decided;
+    it satisfies them at every later stage and, weakened, at a stage
+    consed with a dimension; and it agrees on the dimensions they
+    equate. A part of C5's Norm (docs/plans/c5-norm.md).
 
     Source: Written here, following C4's InstanceLaws.v
     (CartesianInterval), whose [sat] asks each instance entailed
@@ -98,6 +99,16 @@ Proof.
                           (fun c (Hc : In c []) => match Hc with end)) as S.
   apply CartesianInterval_Conj.Semantics.sat_csubst in S.
   exact (proj1 (CartesianInterval_Conj.Semantics.sat_ext _ _ _ (fun n => dsubst_id (delta n))) S).
+Qed.
+
+(** Whether a stage satisfies a cofibration is decided. *)
+Lemma sat_stage_dec delta a :
+  {CartesianInterval_Conj.Semantics.sat delta a} + {~ CartesianInterval_Conj.Semantics.sat delta a}.
+Proof.
+  destruct (CartesianInterval_Conj.Decision.decide [] (csubst delta a)) eqn:E; [left | right].
+  - apply entails_nil_sat, CartesianInterval_Conj.Decision.decide_sound, E.
+  - intros H; rewrite (CartesianInterval_Conj.Decision.decide_complete _ _ (sat_entails_nil _ _ H)) in E;
+      discriminate.
 Qed.
 
 (** At a stage where [a ∨ b] holds, [a] is decided true there and

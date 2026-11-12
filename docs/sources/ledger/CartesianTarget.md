@@ -218,7 +218,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSemForm.v` | written | C4's `NbeSemForm.v`; split hypotheses by C1a-Conj's semantics of a disjunction (`Semantics.v`) |
 | `CartesianTarget/NbeSemEl.v` | written | C4's `NbeSemEl.v` |
 | `CartesianTarget/NbeSbLevels.v` | written | C4's `NbeSbLevels.v`; C5's conjuncts of `eval_sub` and `eval_sup` |
-| `CartesianTarget/NbeSat.v` | written | C1a's `InstanceLaws.v` (`sat`); C1a-Conj's `Semantics.v`, satisfaction and the soundness of entailment; C1a's `split_stage` |
+| `CartesianTarget/NbeSat.v` | written | C1a's `InstanceLaws.v` (`sat`); C1a-Conj's `Semantics.v`, satisfaction and the soundness of entailment; C1a's `split_stage`; C1a's `Valuations.v` (`sat_dec`) |
 | `CartesianTarget/NbeSbDir.v` | written | C4's `NbePerSb.v`, its laws in a direction, split as this system's `NbeSimDir.v` |
 | `CartesianTarget/NbePerLiftLaws.v` | written | C4's `NbePerLift.v`, its laws and its case of `Σ`, at C5's new types |
 | `CartesianTarget/NbePerLift.v` | written | C4's `NbePerLift.v`; C5's cases of `teq_` |
@@ -252,3 +252,9 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeHcomS1ind.v` | written | C4's `NbeHcomS1ind.v` |
 | `CartesianTarget/NbeSemCodes.v` | written | C4's `NbeSemCodes.v`; C1a-Conj's decision of entailment |
 | `CartesianTarget/NbeComEl.v` | written | C4's `NbeComEl.v` |
+| `CartesianTarget/NbeSemS1indNe.v` | written | C4's `NbeSemS1indNe.v`; hypotheses satisfied in C1a-Conj's semantics |
+| `CartesianTarget/NbeS1indGlue.v` | written | C4's `NbeS1indGlue.v`; satisfaction decided by C1a-Conj's decision of entailment |
+| `CartesianTarget/NbeSemElCodes.v` | written | C4's `NbeSemElCodes.v` |
+| `CartesianTarget/NbeSemLiftCon.v` | written | C4's `NbeSemLiftCon.v` |
+| `CartesianTarget/NbeSlotCof.v` | written | C4's `NbeSlotCof.v` |
+| `CartesianTarget/NbeUrbCodes.v` | written | C4's `NbeUrbCodes.v` |
