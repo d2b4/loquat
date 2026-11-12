@@ -17,7 +17,11 @@
     and proofs are those of C1c's to C3's [OpenKanPath.v]
     (CartesianPiSigma, CartesianGlue, CartesianCircle), written after
     C1b's [OpenKan.v] (CartesianPaths) and Huber, Canonicity for Cubical
-    Type Theory, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23).
+    Type Theory, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), here its
+    case Pa-C (p. 26). Its [kan_comp_path] states the first conclusion
+    of Theorem 4.19 (1), the composition computable, from any [r] to any
+    [r'] where the theorem's goes from [i0] to [i1]; the second, the
+    composition forced equal to its reduct, is not stated.
 
     System: LibCubical. Layer: semantic metatheory.
 

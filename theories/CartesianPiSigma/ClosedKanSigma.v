@@ -12,7 +12,14 @@
     Cartesian cubical type theory, Mathematical Structures in Computer
     Science 31, 2021, published version, §2.8 (p. 445), after Huber,
     Canonicity for Cubical Type Theory, arXiv 1607.04156v2, Theorem 4.19
-    (1), filling (p. 23) and case Si-C (pp. 25–26).
+    (1), filling, (14) (pp. 23–24), and case Si-C (pp. 25–26). Its
+    [ckan_comp_sigma] states the first conclusion of Theorem 4.19 (1),
+    the composition computable, from any [r] to any [r'] where the
+    theorem's goes from [i0] to [i1]; the second, the composition forced
+    equal to its reduct, is not stated. Filling is here a composition
+    from [r] to a fresh dimension, computable when [com] is at the
+    weakened line ([ccomp_fill]), where the paper's is a composition
+    along the connection [i ∧ j] (p. 24).
 
     System: CartesianPiSigma. Layer: semantic metatheory.
 

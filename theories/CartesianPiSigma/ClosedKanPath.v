@@ -10,10 +10,13 @@
     lemma with the predicate at smaller types as hypothesis, as C1c's
     OpenKanPath.v states it for open terms; and through them Huber,
     Canonicity for Cubical Type Theory, arXiv 1607.04156v2, Theorem 4.19
-    (1) (p. 23). In a path type, [com] equals [com_path] (Angiuli et
-    al., MSCS 2021, §2.10, p. 447), whose applications are [com]s in the
-    line, of smaller size. Moved from ClosedKan.v, which held both
-    cases.
+    (1) (p. 23), here its case Pa-C (p. 26), whose first conclusion, the
+    composition computable, [ckan_comp_path] states, from any [r] to any
+    [r'] where the theorem's goes from [i0] to [i1]; its second, the
+    composition forced equal to its reduct, is not stated. In a path
+    type, [com] equals [com_path] (Angiuli et al., MSCS 2021, §2.10,
+    p. 447), whose applications are [com]s in the line, of smaller size.
+    Moved from ClosedKan.v, which held both cases.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
 

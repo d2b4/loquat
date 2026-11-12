@@ -8,23 +8,29 @@
     splits (NbeSplit.v), and their endpoints are read by the boundary
     equation [E_com_tube] at [x = 0] and [x = 1].
 
-    Source: Written here, following C3's NbeKanPath.v
-    (CartesianCircle), unchanged but for its imports and C4's
-    relations. Departures: the predicate has a level (NbeKan.v); C4's
-    [cper_sym], [cper_trans] and [cper_refl] take the environment's
-    regularity where C3's take an equation of types, so C3's
-    [line_teq] and the equation in [end_ref] are gone; the relation at
-    a path type is read and built through NbeSemPath.v's
-    [cper_path_line], [cper_path_end] and [cper_path_iff]; and the
-    right side is a path type, as NbeKanSigma.v's is a Σ type (the
-    decision of 2026-11-01 on the Kan predicate's level and right
-    sides), so C3's [ckan_path], by induction on the right side, and
-    its example are not restated. C3's file follows C2's and C1c's
-    NbeKanPath.v, and through them C1c's OpenKanPath.v, whose case of
-    path types ([kan_comp_path]) it reads in the completeness model,
-    after Huber, Canonicity for Cubical Type Theory, arXiv
-    1607.04156v2, Theorem 4.19 (1) (p. 23), case Pa-C of its proof
-    (p. 26).
+    Source: Written here, following C3's NbeKanPath.v (CartesianCircle),
+    unchanged but for its imports and C4's relations. Departures: the
+    predicate has a level (NbeKan.v); C4's [cper_sym], [cper_trans] and
+    [cper_refl] take the environment's regularity where C3's take an
+    equation of types, so C3's [line_teq] and the equation in [end_ref]
+    are gone; the relation at a path type is read and built through
+    NbeSemPath.v's [cper_path_line], [cper_path_end] and
+    [cper_path_iff]; and the right side is a path type, as
+    NbeKanSigma.v's is a Σ type (the decision of 2026-11-01 on the Kan
+    predicate's level and right sides), so C3's [ckan_path], by
+    induction on the right side, and its example are not restated. C3's
+    file follows C2's and C1c's NbeKanPath.v, and through them C1c's
+    OpenKanPath.v, whose case of path types ([kan_comp_path]) it reads
+    in the completeness model, after Huber, Canonicity for Cubical Type
+    Theory, arXiv 1607.04156v2, Theorem 4.19 (p. 23), case Pa-C of its
+    proof (p. 26). The predicate (NbeKan.v) relates two compositions at
+    the target, and a composition to its tube's end where its
+    cofibration holds: the theorem's (2) and (3), and the first
+    conclusion of its (1), read in the completeness model, from any [r]
+    to any [r'] where the theorem's go from [i0] to [i1]. It also
+    relates a composition along a trivial direction to its base, which
+    the theorem does not state, and it does not state the second
+    conclusion of (1), the composition forced equal to its reduct.
 
     System: CartesianUniverses. Layer: algorithms.
 

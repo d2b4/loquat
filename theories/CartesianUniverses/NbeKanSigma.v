@@ -16,21 +16,29 @@
     proved of the pair that the composition evaluates to and moved to
     the composition by cofinality ([sigma_kan]); and C4's relation at Σ
     asks the second projections of each side, renamed and shifted,
-    related at the family's instance at any computation related to
-    their first projection ([csig_snd], NbeKanSigmaLaws.v), which C3's
-    does not. For the pairs this is [sigma_snd_ren]: the second
-    component's composition is related at the line's instance at the
-    filler, which renamings and shifts preserve (NbeSubst.v's
-    [cper_kripke]), and the instance is moved to the family by the
-    family's instance under renamings, a further section hypothesis
-    ([HFr]) that [ckan_at_sigma] takes from NbeKanInst.v, since equal closures need not stay equal under renamings
-    (decisions.md, 2026-10-31, on the law under renamings). The right
-    side is a Σ type (the decision of 2026-11-01 on the Kan
-    predicate's level and right sides). C3's file follows C2's and
-    C1c's NbeKanSigma.v, and through them C1c's OpenKanSigma.v, whose
-    case of Σ types ([kan_comp_sigma]) it reads in the completeness
-    model, after Huber, Canonicity for Cubical Type Theory, arXiv
-    1607.04156v2, Theorem 4.19 (1), case Si-C (pp. 25–26).
+    related at the family's instance at any computation related to their
+    first projection ([csig_snd], NbeKanSigmaLaws.v), which C3's does
+    not. For the pairs this is [sigma_snd_ren]: the second component's
+    composition is related at the line's instance at the filler, which
+    renamings and shifts preserve (NbeSubst.v's [cper_kripke]), and the
+    instance is moved to the family by the family's instance under
+    renamings, a further section hypothesis ([HFr]) that [ckan_at_sigma]
+    takes from NbeKanInst.v, since equal closures need not stay equal
+    under renamings (decisions.md, 2026-10-31, on the law under
+    renamings). The right side is a Σ type (the decision of 2026-11-01
+    on the Kan predicate's level and right sides). C3's file follows
+    C2's and C1c's NbeKanSigma.v, and through them C1c's OpenKanSigma.v,
+    whose case of Σ types ([kan_comp_sigma]) it reads in the
+    completeness model, after Huber, Canonicity for Cubical Type Theory,
+    arXiv 1607.04156v2, Theorem 4.19, case Si-C (pp. 25–26). The
+    predicate (NbeKan.v) relates two compositions at the target, and a
+    composition to its tube's end where its cofibration holds: the
+    theorem's (2) and (3), and the first conclusion of its (1), read in
+    the completeness model, from any [r] to any [r'] where the theorem's
+    go from [i0] to [i1]. It also relates a composition along a trivial
+    direction to its base, which the theorem does not state, and it does
+    not state the second conclusion of (1), the composition forced equal
+    to its reduct.
 
     System: CartesianUniverses. Layer: algorithms.
 

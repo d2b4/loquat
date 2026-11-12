@@ -25,11 +25,11 @@
     after Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2,
     Theorem 4.19, case Pi-C (p. 25). The predicate (NbeKan.v) relates
     two compositions at the target, and a composition to its tube's end
-    where its cofibration holds: the theorem's (2), and the first
-    conclusion of its (1), read in the completeness model, from any [r]
-    to any [r'] where the theorem's go from [i0] to [i1]. It also
-    relates a composition along a trivial direction to its base, which
-    the theorem does not state, and it does not state the second
+    where its cofibration holds: the theorem's (2) and (3), and the
+    first conclusion of its (1), read in the completeness model, from
+    any [r] to any [r'] where the theorem's go from [i0] to [i1]. It
+    also relates a composition along a trivial direction to its base,
+    which the theorem does not state, and it does not state the second
     conclusion of (1), the composition forced equal to its reduct.
 
     System: CartesianUniverses. Layer: algorithms.

@@ -8,16 +8,24 @@
     equation [E_com_tube] at [x = 0] and [x = 1].
 
     Source: Written here, following C2's NbeKanPath.v (CartesianGlue),
-    unchanged but for a branch at the circle, a right side that its
-    head excludes, in the induction on the right side; C2's file
-    follows C1c's NbeKanPath.v (CartesianPiSigma). Departure: [ckan_path] finds the right side by
-    induction on it, as NbeKanBool.v's [ckan_bool] does, a Glue type
-    whose cofibration holds along the line reducing to its [T]
-    (NbeKan.v's [ckan_at_glue_r]), where C1c's reads it off the head.
-    C1c's file follows C1c's OpenKanPath.v, whose case of path types
-    ([kan_comp_path]) it reads in the completeness model, after Huber, Canonicity for Cubical Type Theory, arXiv
-    1607.04156v2, Theorem 4.19 (1) (p. 23), case Pa-C of its proof
-    (p. 26).
+    unchanged but for a branch at the circle, a right side that its head
+    excludes, in the induction on the right side; C2's file follows
+    C1c's NbeKanPath.v (CartesianPiSigma). Departure: [ckan_path] finds
+    the right side by induction on it, as NbeKanBool.v's [ckan_bool]
+    does, a Glue type whose cofibration holds along the line reducing to
+    its [T] (NbeKan.v's [ckan_at_glue_r]), where C1c's reads it off the
+    head. C1c's file follows C1c's OpenKanPath.v, whose case of path
+    types ([kan_comp_path]) it reads in the completeness model, after
+    Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2,
+    Theorem 4.19 (p. 23), case Pa-C of its proof (p. 26). The predicate
+    (NbeKan.v) relates two compositions at the target, and a composition
+    to its tube's end where its cofibration holds: the theorem's (2) and
+    (3), and the first conclusion of its (1), read in the completeness
+    model, from any [r] to any [r'] where the theorem's go from [i0] to
+    [i1]. It also relates a composition along a trivial direction to its
+    base, which the theorem does not state, and it does not state the
+    second conclusion of (1), the composition forced equal to its
+    reduct.
 
     System: CartesianCircle. Layer: algorithms.
 
