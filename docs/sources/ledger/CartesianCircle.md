@@ -33,7 +33,7 @@ published version). No code is adapted.
 | `CartesianCircle/SubjectReduction.v` | written | C2's `SubjectReduction.v`; Huber, arXiv 1607.04156v2, §2 (p. 2) |
 | `CartesianCircle/CtxConv.v` | written | C2's `CtxConv.v`; Angiuli et al., MSCS 2021, §2.5 (pp. 440–441); its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
 | `CartesianCircle/EquivTyping.v` | written | C2's `EquivTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); its lemmas on equivalences proved by LibCubical's `EquivTyping.v` since 2026-11-02 |
-| `CartesianCircle/Injectivity.v` | written | C2's `Injectivity.v`; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7) |
+| `CartesianCircle/Injectivity.v` | written | C2's `Injectivity.v`; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), differing from it in judging, not forcing, and in Glue types whose cofibrations entail each other, with partial types equal on the cofibration for the Glue types forced equal there |
 | `CartesianCircle/KanSystems.v` | written | C2's `KanSystems.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02 |
 | `CartesianCircle/IdentityFibers.v` | written | C2's `IdentityFibers.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443) |
 | `CartesianCircle/IdentityEquiv.v` | written | C2's `IdentityEquiv.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 447–449) |
@@ -234,7 +234,7 @@ published version). No code is adapted.
 | `CartesianCircle/FaceDecision.v` | written | C2's `FaceDecision.v`; Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Remark 48, p. 12; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianCircle/Whd.v` | written | C2's `Whd.v`, with the circle's head |
 | `CartesianCircle/Inversion.v` | written | C2's `Inversion.v`, with the rules of `base`, `loop` and `s1ind` |
-| `CartesianCircle/TypeDecision.v` | written | C2's `TypeDecision.v`, with the circle's head; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), read through `Injectivity.v` |
+| `CartesianCircle/TypeDecision.v` | written | C2's `TypeDecision.v`, with the circle's head; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), by `Injectivity.v`'s inversion, differing from it in judging, not forcing, and in Glue types whose cofibrations entail each other, with partial types equal on the cofibration for the Glue types forced equal there |
 | `CartesianCircle/NfOf.v` | written | C2's `NfOf.v`, with the circle's normal forms of C3's `NormalForms.v`; Sterling and Angiuli, arXiv 2101.11479v2, Figs. 10 and 11, p. 21, for the stuck composition in the circle |
 | `CartesianCircle/NfOfInv.v` | written | C2's `NfOfInv.v`, with the circle's normal forms |
 | `CartesianCircle/NfOfCtx.v` | written | C2's `NfOfCtx.v`, with the circle's normal forms |
@@ -353,12 +353,12 @@ published version). No code is adapted.
 | `CartesianCircle/SyntaxDec.v` | written | C2's `SyntaxDec.v`, with the circle's syntax |
 | `CartesianCircle/Decision.v` | written | C2's `Decision.v` as of its part (l6a); Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.5, p. 36); Sterling and Angiuli, arXiv 2101.11479v2, Corollary 47 (p. 12) |
 | `CartesianCircle/Primes.v` | written | C2's `Primes.v`, its prime faces and pointed hypotheses moved to CartesianInterval's `Pointed.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23), through `Restriction.v`'s faces |
-| `CartesianCircle/HypInversion.v` | written | C2's `HypInversion.v`, under any hypotheses by `Primes.v`; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), read through `Injectivity.v` |
+| `CartesianCircle/HypInversion.v` | written | C2's `HypInversion.v`, under any hypotheses by `Primes.v`; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), by `Injectivity.v`, from which it differs as `Injectivity.v` does, under prime hypotheses only |
 | `CartesianCircle/CheckerCases.v` | written | C2's `CheckerCases.v` |
 | `CartesianCircle/CheckerTypes.v` | written | C2's `CheckerTypes.v`; Angiuli et al., MSCS 31 (2021), published version, §2.11 |
 | `CartesianCircle/CheckerRules.v` | written | C2's `CheckerRules.v` |
 | `CartesianCircle/CheckerIntro.v` | written | C2's `CheckerIntro.v` |
-| `CartesianCircle/CheckerGlue.v` | written | C2's `CheckerGlue.v`; Angiuli et al., MSCS 31 (2021), published version, §2.11; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), through `HypInversion.v` |
+| `CartesianCircle/CheckerGlue.v` | written | C2's `CheckerGlue.v`; Angiuli et al., MSCS 31 (2021), published version, §2.11; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), through `HypInversion.v`, from which it differs as `Injectivity.v` does, under prime hypotheses only |
 | `CartesianCircle/CheckerS1.v` | written | C2's `CheckerCases.v` (its `infer_if`), with `CircleTyping.v`'s inversion; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
 | `CartesianCircle/Checker.v` | written | C2's `Checker.v`, with the circle's formation, `base`, `loop` and `s1ind`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
 | `CartesianCircle/CheckerDecision.v` | written | C2's `CheckerDecision.v`, with an example at the circle |

@@ -13,7 +13,13 @@
     arXiv 1607.04156v2, §3 (p. 7), whose forced equality of Glue types
     (rule Gl-E), at a cofibration other than 1, asks for equal bases,
     and for equal types of equivalences and equal equivalences on the
-    cofibration. Departure from C1c: under arbitrary hypotheses two
+    cofibration. Differences from Gl-E: Gl-E is a rule of Huber's
+    forcing relation, at one cofibration [φ ≠ 1] on both sides, whose
+    premises also ask the two Glue types forced equal on [φ]; this file
+    inverts the judgmental equality, of two Glue types whose
+    cofibrations entail each other and are not entailed by no
+    hypotheses, and gives their partial types equal on the cofibration
+    in that premise's place. Departure from C1c: under arbitrary hypotheses two
     equal Glue types may have bases that differ where the cofibration
     holds (a case split can put the cofibration on one side), so the
     inversion is stated under cofibrations [ψ] with the disjunction

@@ -17,6 +17,21 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-11: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): where the citation sweep of the owner request
+  of 2026-11-07 goes in the order of work, now that its precondition is
+  met (the sibling repository's high-risk files swept, reported on
+  2026-11-11 by another session relaying the owner's approval, with no
+  priority set against other work). Options: (a) before C5's remaining
+  Norm parts, part by part as `docs/plans/citation-sweep.md` splits it;
+  (b) after C5's Norm; (c) one part between each two of C5's. Chosen:
+  (a). The sweep looks for defects in landed files' credits and in what
+  their headers claim, which `selecting-work.md` ranks above new work
+  as it ranks reviews and coherence defects, while C5's Norm restates
+  C4's proofs on the next rung, which rule 2 there calls later. A
+  part's verdicts are in `docs/sources/citation-sweep.md`. Reversing it
+  costs nothing but order: C5's parts can resume at any part boundary.
+  Decided under the reversible-decision rule; the owner may overturn it.
 - 2026-11-08: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`; the owner may overturn it), extending the entry
   below: `teq_sum` and `teq_id` (`NbePer.v`) also take the reflections

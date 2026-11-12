@@ -17,7 +17,11 @@
     Source: Written here, following C2's TypeDecision.v
     (CartesianGlue), with the circle's head, after Huber, Canonicity
     for Cubical Type Theory, arXiv 1607.04156v2, §3 (p. 7), rule Gl-E,
-    read through Injectivity.v's inversion, with Inversion.v's
+    by Injectivity.v's inversion, which differs from Gl-E as its
+    header says: two Glue types' cofibrations are compared up to
+    mutual entailment, where Gl-E has one, and their partial types on
+    the cofibration where Gl-E asks the Glue types forced equal there;
+    with Inversion.v's
     [pi_inj] and [sigma_inj] for the families under the binder. As in
     C2, types are compared by inversion, and only terms by their
     normal forms, since readback left placeholders in a Glue type's

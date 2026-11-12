@@ -25,7 +25,7 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | `CartesianGlue_Plain/Presupposition.v` | written | C2's `Presupposition.v`, for the fragment; Angiuli et al., MSCS 2021, §2.11 (pp. 447–449) |
 | `CartesianGlue_Plain/NfOf.v` | written | C2's `NfOf.v`, with a normal Glue type's parts as systems; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
 | `CartesianGlue_Plain/NfOfRen.v` | written | C2's `NfOfRen.v`, for the fragment |
-| `CartesianGlue_Plain/Injectivity.v` | written | C2's `Injectivity.v`, for the fragment, with equal open terms of the equivalences; Huber, arXiv 1607.04156v2, §3 (p. 7) |
+| `CartesianGlue_Plain/Injectivity.v` | written | C2's `Injectivity.v`, for the fragment, with equal open terms of the equivalences; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), differing from it in judging, not forcing, and in Glue types whose cofibrations entail each other, with partial types equal on the cofibration for the Glue types forced equal there |
 | `CartesianGlue_Plain/Gluing.v` | written | C2's `Gluing.v`, for the fragment, by recursion on the type rather than a shape |
 | `CartesianGlue_Plain/GluingConv.v` | written | C2's `GluingConv.v`, for the fragment, by induction on the sizes of the types |
 | `CartesianGlue_Plain/GluingRenaming.v` | written | C2's `GluingRenaming.v`, for the fragment |

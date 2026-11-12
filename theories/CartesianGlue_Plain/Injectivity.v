@@ -10,8 +10,14 @@
     (docs/experiments/plainness-soundness.md).
 
     Source: Written here, following C2's Injectivity.v (CartesianGlue)
-    for the fragment, and through it Huber, Canonicity for Cubical Type
-    Theory, arXiv 1607.04156v2, §3 (p. 7), rule Gl-E. Departure: an
+    for the fragment, and Huber, Canonicity for Cubical Type Theory,
+    arXiv 1607.04156v2, §3 (p. 7), rule Gl-E, from which it differs as
+    C2's file does: Gl-E is a rule of Huber's forcing relation, at one
+    cofibration [φ ≠ 1] on both sides, whose premises also ask the two
+    Glue types forced equal on [φ]; here the judgmental equality is
+    inverted, of two Glue types whose cofibrations entail each other,
+    and gives their partial types equal on the cofibration in that
+    premise's place. Departure from C2: an
     equivalence is a pair [qeqv f g] of open terms, so two equal Glue
     types have equal open terms, each in the context extended by the
     type of its argument, where C2's have equal equivalences.

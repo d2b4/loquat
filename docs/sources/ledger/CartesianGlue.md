@@ -33,7 +33,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/Reduction.v` | written | Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4; Glue, p. 3); Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); C1c's `Reduction.v` |
 | `CartesianGlue/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2); C1c's `SubjectReduction.v` |
 | `CartesianGlue/EquivTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C1c's `Presupposition.v`, the context presupposed; its lemmas on equivalences proved by LibCubical's `EquivTyping.v` since 2026-11-02 |
-| `CartesianGlue/Injectivity.v` | written | Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7); C1c's `Injectivity.v`; CartesianInterval's `entails_nil_or` for the disjunction property |
+| `CartesianGlue/Injectivity.v` | written | Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), differing from it in judging, not forcing, and in Glue types whose cofibrations entail each other, with partial types equal on the cofibration for the Glue types forced equal there; C1c's `Injectivity.v`; CartesianInterval's `entails_nil_or` for the disjunction property |
 | `CartesianGlue/NormalForms.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9), Appendix C, Fig. 12 (p. 22); C1c's `NormalForms.v` |
 | `CartesianGlue/Shapes.v` | written | C1c's `Model.v` (the size of types) and `NormalForms.v` (shapes), with Glue |
 | `CartesianGlue/ConstSystems.v` | written | C1c's `NormalForms.v` (the side conditions of a neutral composition) |
@@ -226,7 +226,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeCompleteness.v` | written | C1c's `NbeCompleteness.v`; Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.8, p. 29 |
 | `CartesianGlue/Consistency.v` | written | C1c's `ConsistencyNbe.v` |
 | `CartesianGlue/FaceDecision.v` | written | C1c's `FaceDecision.v`, the deciders taking one under no hypotheses; Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Remark 48, p. 12; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
-| `CartesianGlue/TypeDecision.v` | written | Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), read through `Injectivity.v` |
+| `CartesianGlue/TypeDecision.v` | written | Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), by `Injectivity.v`'s inversion, differing from it in judging, not forcing, and in Glue types whose cofibrations entail each other, with partial types equal on the cofibration for the Glue types forced equal there |
 | `CartesianGlue/Inversion.v` | written | C1c's `Inversion.v`, with the rules of `glue` and `unglue` |
 | `CartesianGlue/Representatives.v` | written | C1c's systems of normal forms (`NormalForms.v`, `Domain.v`'s `rstuck`) and CartesianInterval's `Unifiers.v`; no source erases parts (Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7, p. 9, write them as partial normal forms) |
 | `CartesianGlue/Uniqueness.v` | written | none: C1c's readback writes typed normal forms, so needs no uniqueness up to erasure |
@@ -273,12 +273,12 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/SyntaxDec.v` | written | C1c's `SyntaxDec.v` |
 | `CartesianGlue/Decision.v` | written | C1c's `Decision.v`, the decider for all terms since part (l6a) of the plan lifting plainness, soundness by `NfOf.v`'s relation and `NfOfUnique.v`; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.5, p. 36); Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Corollary 47, p. 12 |
 | `CartesianGlue/Primes.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23), through `Restriction.v`'s faces; its prime faces and pointed hypotheses moved to CartesianInterval's `Pointed.v` |
-| `CartesianGlue/HypInversion.v` | written | C1c's `Injectivity.v` and `CheckerCases.v`, under any hypotheses by `Primes.v`; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), read through `Injectivity.v` |
+| `CartesianGlue/HypInversion.v` | written | C1c's `Injectivity.v` and `CheckerCases.v`, under any hypotheses by `Primes.v`; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), by `Injectivity.v`, from which it differs as `Injectivity.v` does, under prime hypotheses only |
 | `CartesianGlue/CheckerCases.v` | written | C1c's `CheckerCases.v`, parts decided under given hypotheses, heads read by `whd` |
 | `CartesianGlue/CheckerTypes.v` | written | C1c's `CheckerCases.v`, its formation cases, with Glue types; Angiuli et al., MSCS 31 (2021), published version, §2.11 |
 | `CartesianGlue/CheckerRules.v` | written | C1c's `CheckerRules.v`, eliminations and `com`, heads read by `whd` |
 | `CartesianGlue/CheckerIntro.v` | written | C1c's `CheckerRules.v`, path abstraction and checked introductions; C2's `Inversion.v`, under any hypotheses |
-| `CartesianGlue/CheckerGlue.v` | written | Angiuli et al., MSCS 31 (2021), published version, §2.11; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), through `HypInversion.v` |
+| `CartesianGlue/CheckerGlue.v` | written | Angiuli et al., MSCS 31 (2021), published version, §2.11; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), through `HypInversion.v`, from which it differs as `Injectivity.v` does, under prime hypotheses only |
 | `CartesianGlue/Checker.v` | written | C1c's `Checker.v`, the fragment and recursion taking the hypotheses, with `glue` and `unglue` |
 | `CartesianGlue/CheckerDecision.v` | written | C1c's `CheckerDecision.v`, for the fragment under given hypotheses |
 | `CartesianGlue/Whd.v` | written | No source: the reading of C2's Glue types under cofibration hypotheses, which C1c has not |

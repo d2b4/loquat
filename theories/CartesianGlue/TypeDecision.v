@@ -14,8 +14,12 @@
     the terms they mention.
 
     Source: Written here, following Huber, Canonicity for Cubical
-    Type Theory, arXiv 1607.04156v2, §3 (p. 7), rule Gl-E, read through
-    Injectivity.v's inversion, with Inversion.v's [pi_inj] and
+    Type Theory, arXiv 1607.04156v2, §3 (p. 7), rule Gl-E, by
+    Injectivity.v's inversion, which differs from Gl-E as its header
+    says: two Glue types' cofibrations are compared up to mutual
+    entailment, where Gl-E has one, and their partial types on the
+    cofibration where Gl-E asks the Glue types forced equal there;
+    with Inversion.v's [pi_inj] and
     [sigma_inj] for the families under the binder. Departure from C1c: C1c decides the
     equality of types by comparing their normal forms; in C2 readback
     left placeholders in a Glue type's parts (backlog, 2026-10-23)

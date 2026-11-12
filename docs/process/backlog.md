@@ -143,6 +143,8 @@ the work it names lands or its question is answered. Not here:
   with the check of `review-checklist.md` on citations, after the
   sibling repository's high-risk files are swept and using what that
   sweep learns (owner request of 2026-11-07 in
-  [decisions.md](decisions.md)). Not before.
+  [decisions.md](decisions.md)). Open since 2026-11-11, when the
+  sibling's sweep was reported done; its parts are in
+  [`../plans/citation-sweep.md`](../plans/citation-sweep.md).
 - 2026-11-08: C5's Norm is split in [`../plans/c5-norm.md`](../plans/c5-norm.md);
   its parts are open.

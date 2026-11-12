@@ -14,7 +14,9 @@
     Syntax and models of Cartesian cubical type theory, Mathematical
     Structures in Computer Science 31, 2021, published version, §2.11,
     and Huber, Canonicity for Cubical Type Theory, arXiv
-    1607.04156v2, §3, rule Gl-E (p. 7), through [glue_inv_prime].
+    1607.04156v2, §3, rule Gl-E (p. 7), through [glue_inv_prime],
+    which differs from Gl-E as Injectivity.v's header says, and holds
+    under prime hypotheses only.
 
     System: CartesianGlue. Layer: algorithms.
 
