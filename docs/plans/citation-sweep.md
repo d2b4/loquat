@@ -39,11 +39,6 @@ Open parts, high-risk first:
     subsection with no row for the source and that subsection, counted
     as for (6); a file citing several subsections is swept for each in
     the part that takes it, the counts after (6d1), the parts left:
-    - (6d4) §2.7, the Kan operation (pp. 441–445). Split on
-      2026-11-12, by the files citing it with no row for the source
-      and §2.7, 105 files; the parts left:
-      - (6d4c) the completeness-model and gluing files (`Nbe*`,
-        `Gluing*`): 38 files.
     - (6d5) §2.8 and §2.9, Σ and Π types: 32 and 32 files.
     - (6d6) §2.10, path types: 50 files.
     - (6d7) §2.11, Glue types: 153 files, split again when it starts.

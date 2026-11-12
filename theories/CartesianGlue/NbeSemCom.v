@@ -21,13 +21,14 @@
     Theorem 4.19 (p. 23), for the composition of Angiuli, Brunerie,
     Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
     Cartesian cubical type theory, Mathematical Structures in Computer
-    Science 31, 2021, published version, §2.7 (pp. 442, 444). Read in
+    Science 31, 2021, published version, §2.7 (p. 442). Read in
     the completeness model, [T_com] with [E_com_tube] is the first
     conclusion of the theorem's (1), the composition computable and
     equal to its tube's end where its cofibration holds, and [E_com] its
     (2) and (3), from any [r] to any [r'] where the theorem's go from
     [i0] to [i1]; [E_com_refl], a composition along a trivial direction
-    equal to its base, the theorem does not state, and (1)'s second
+    equal to its base, the theorem does not state (it is the equation
+    at [r = r'] of the rule of [com] on p. 442), and (1)'s second
     conclusion, the composition forced equal to its reduct, is not
     stated.
 

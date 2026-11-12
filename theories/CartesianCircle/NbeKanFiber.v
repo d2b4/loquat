@@ -10,7 +10,7 @@
     and [kan_comp_hfiber]), for the definitions of Angiuli, Brunerie,
     Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
     Cartesian cubical type theory, Mathematical Structures in Computer
-    Science 31, 2021, published version, §2.7 ([HFiber], pp. 442–443),
+    Science 31, 2021, published version, §2.7 ([HFiber], p. 443),
     read in the completeness model of NbePer.v. As in OpenFiber.v, the
     fiber is Kan from its components ([ckan_at_sigma], [ckan_at_path]),
     not from smaller types.

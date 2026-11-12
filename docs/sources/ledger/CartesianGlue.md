@@ -179,7 +179,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeKanLine.v` | written | C1c's `NbeKanLine.v` (but for `ckv`) and `OpenKan.v` (`kan_comp`); Huber, arXiv 1607.04156v2, Theorem 4.19, p. 23: its (2), (3) and (1)'s first conclusion, in the completeness model, from any `r` to any `r'` |
 | `CartesianGlue/NbeKanLinePi.v` | written | C1c's `NbeKanLinePi.v` and `OpenKan.v` (`kan_comp`), its case at Π; Huber, arXiv 1607.04156v2, Theorem 4.19, p. 23, case Pi-C, p. 25: its (2), (3) and (1)'s first conclusion, in the completeness model, from any `r` to any `r'` |
 | `CartesianGlue/NbeKanGlueOn.v` | written | C2's `OpenKanGlue.v` (`ocomp_com`, a Glue type on its cofibration along the line), read in the completeness model of `NbePer.v` |
-| `CartesianGlue/NbeKanFiber.v` | written | C2's `OpenFiber.v` (`ocompty_hfiber`, `kan_comp_hfiber`); Angiuli et al., MSCS 31 (2021), §2.7, pp. 442–443 |
+| `CartesianGlue/NbeKanFiber.v` | written | C2's `OpenFiber.v` (`ocompty_hfiber`, `kan_comp_hfiber`); Angiuli et al., MSCS 31 (2021), §2.7, `HFiber`, p. 443 |
 | `CartesianGlue/NbeKanContr.v` | written | C2's `OpenFiber.v` (`ocomp_contr_path`, `ocomp_contr_extend`); Angiuli et al., MSCS 31 (2021), §2.7, pp. 442–443 |
 | `CartesianGlue/NbeKanWglue.v` | written | C2's `NbeSemGlue.v` (`csem_glue`, at one pair of environments) and `OpenWeakGlue.v` (`ocomp_wglue`); Angiuli et al., MSCS 31 (2021), §2.11, p. 448 |
 | `CartesianGlue/NbeLineStage.v` | written | C2's `NbeKanContr.v` (`contr_tube_moves`, `cper_eval_dvar`) and `NbeNeUnglue.v` (`cper_shift_comp`) |
@@ -214,7 +214,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeKanLineConst.v` | written | C1c's `NbeKanLine.v` (`ckan_line_dup`); Angiuli et al., MSCS 31 (2021), §2.11, pp. 448–449 |
 | `CartesianGlue/NbeKanLineGlueAll.v` | written | C1c's `NbeKanLineAll.v`; Angiuli et al., MSCS 31 (2021), §2.11, pp. 448–449 |
 | `CartesianGlue/NbeKanLineAll.v` | written | C1c's `NbeKanLineAll.v`; Angiuli et al., MSCS 31 (2021), §2.11, pp. 448–449 |
-| `CartesianGlue/NbeSemCom.v` | written | C1c's `NbeSemCom.v`; Huber, arXiv 1607.04156v2, Theorem 4.19, p. 23: (1)'s first conclusion, (2) and (3), in the completeness model, from any `r` to any `r'`; `E_com_refl` not in the paper; Angiuli et al., MSCS 31 (2021), §2.7, pp. 442, 444 |
+| `CartesianGlue/NbeSemCom.v` | written | C1c's `NbeSemCom.v`; Huber, arXiv 1607.04156v2, Theorem 4.19, p. 23: (1)'s first conclusion, (2) and (3), in the completeness model, from any `r` to any `r'`; `E_com_refl` not in the theorem; Angiuli et al., MSCS 31 (2021), §2.7, p. 442, the rule of `com`, `E_com_refl` its equation at `r = r'` |
 | `CartesianGlue/NbeSemComTypes.v` | written | C1c's `NbeSemComTypes.v`; Angiuli et al., MSCS 31 (2021), §2.8 (p. 445), §2.9 (p. 446), §2.10 (pp. 446–447) |
 | `CartesianGlue/NbeSemComGlue.v` | written | C2's `NbeSemCom.v` and `NbeKanLineGlueAll.v`; Angiuli et al., MSCS 31 (2021), §2.11 (p. 449) |
 | `CartesianGlue/NbeValidForm.v` | written | C1c's `NbeValid.v` (§ Formation); Angiuli et al., MSCS 31 (2021), §2.11 (p. 448) |

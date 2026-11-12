@@ -15,8 +15,8 @@
     Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
     Cartesian cubical type theory, Mathematical Structures in Computer
     Science 31, 2021, published version, §2.7 ([Contractible], p. 442;
-    [HFiber] and [isEquiv], p. 443), read in the completeness model of
-    NbeSemJudg.v.
+    [HFiber] and equivalences, p. 443; the name [isEquiv] is
+    §2.12's, p. 450), read in the completeness model of NbeSemJudg.v.
 
     System: CartesianUniverses. Layer: algorithms.
 
