@@ -8,15 +8,17 @@
     Source: Written here, following C2's NbeNeIf.v (CartesianGlue), with
     the circle among the readings and types. C2's file is written here,
     following C1c's NbeNeIf.v (CartesianPiSigma), unchanged but for its
-    imports, since C2's Evaluation.v repeats C1c's [vif] and reflection at
-    a Glue type is left to [rreflect]. C1c's file follows Abel,
+    imports, since C2's Evaluation.v repeats C1c's [vif] and reflection
+    at a Glue type is left to [rreflect]. C1c's file follows Abel,
     Normalization by Evaluation: Dependent Types and Impredicativity,
-    habilitation thesis, LMU München, §4.5 (p. 47), whose reflection reads
-    an eliminated neutral as the neutral elimination of the readbacks of
-    its arguments, here the motive read back under a fresh variable and
-    the branches under [true] and [false] (Evaluation.v's [vif]).
-    Departure: the readings agree only up to the fuel, since [if]
-    evaluates its scrutinee and branches with one fuel less than itself.
+    habilitation thesis, LMU München, §3.7 (p. 32) and §4.5 (p. 47),
+    where the recursor at a reflected neutral, and a reflected neutral
+    applied, are reflected neutral eliminations of the reifications of
+    their other arguments; here the motive is read back under a fresh
+    variable and the branches under [true] and [false] (Evaluation.v's
+    [vif]). Departure: the readings agree only up to the fuel, since
+    [if] evaluates its scrutinee and branches with one fuel less than
+    itself.
 
     System: CartesianCircle. Layer: algorithms.
 

@@ -5,21 +5,21 @@
     NbeNeIfStuck.v.
 
     Source: Written here, following C3's IfReadings.v and NbeNeIf.v
-    (CartesianCircle), their lemmas named above, unchanged but for
-    C4's reflection and relations, and for C3's [cnf_comp_eq], which
-    is NbeExtReadings.v's [cnf_ext] here. C3's files follow Abel,
+    (CartesianCircle), their lemmas named above, unchanged but for C4's
+    reflection and relations, and for C3's [cnf_comp_eq], which is
+    NbeExtReadings.v's [cnf_ext] here. C3's files follow Abel,
     Normalization by Evaluation: Dependent Types and Impredicativity,
-    habilitation thesis, LMU München, §4.5 (p. 47), through C2's and
-    C1c's, whose reflection reads an eliminated neutral as the neutral
-    elimination of the readbacks of its arguments, here the motive read
-    back under a fresh variable and the branches under [true] and
+    habilitation thesis, LMU München, §3.7 (p. 32) and §4.5 (p. 47),
+    through C2's and C1c's, where the recursor at a reflected neutral,
+    and a reflected neutral applied, are reflected neutral eliminations
+    of the reifications of their other arguments; here the motive is
+    read back under a fresh variable and the branches under [true] and
     [false] (Evaluation.v's [vif]). Departures: C4's reflection takes a
     fuel, so a neutral [if] is reflected with one fuel less than its
-    branches read back; C4's neutral readings ([cneu], NbeReflect.v)
-    are taken at a derivation, read here from closures equal at a
-    level; and gluing at the branch is NbeCperStat.v's [cper_glue],
-    whose closure is equal to itself at the level of the branch's
-    relation.
+    branches read back; C4's neutral readings ([cneu], NbeReflect.v) are
+    taken at a derivation, read here from closures equal at a level; and
+    gluing at the branch is NbeCperStat.v's [cper_glue], whose closure
+    is equal to itself at the level of the branch's relation.
 
     System: CartesianUniverses. Layer: algorithms.
 

@@ -15,8 +15,8 @@
     are equal to none, so the statements hold there vacuously. C2's
     file follows Abel, Normalization by Evaluation: Dependent Types and
     Impredicativity, habilitation thesis, LMU München, §4.5
-    (pp. 47–48), whose proofs show reflection and reification by
-    induction on the type.
+    (pp. 47–48), which recounts earlier proofs of reflection and
+    reification by induction on the type.
 
     System: CartesianGlue_Plain. Layer: algorithms.
 

@@ -7,12 +7,13 @@
 
     Source: Written here, following Abel, Normalization by Evaluation:
     Dependent Types and Impredicativity, habilitation thesis, LMU
-    München, §4.5 (p. 47), whose reflection reads an eliminated neutral
-    as the neutral elimination of the readbacks of its arguments, here
-    the motive read back under a fresh variable and the branches under
-    [true] and [false] (Evaluation.v's [vif]). Departure: the readings
-    agree only up to the fuel, since [if] evaluates its scrutinee and
-    branches with one fuel less than itself.
+    München, §3.7 (p. 32) and §4.5 (p. 47), where the recursor at a
+    reflected neutral, and a reflected neutral applied, are reflected
+    neutral eliminations of the reifications of their other arguments;
+    here the motive is read back under a fresh variable and the branches
+    under [true] and [false] (Evaluation.v's [vif]). Departure: the
+    readings agree only up to the fuel, since [if] evaluates its
+    scrutinee and branches with one fuel less than itself.
 
     System: CartesianPiSigma. Layer: algorithms.
 

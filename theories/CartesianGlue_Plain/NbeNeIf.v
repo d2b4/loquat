@@ -7,15 +7,16 @@
 
     Source: Written here, following C2's NbeNeIf.v and IfReadings.v
     (CartesianGlue), unchanged but for their imports and NbePerExt.v's
-    [cnf_eq] for C2's [cnf_comp_eq], since C2-Plain's
-    Evaluation.v repeats C2's [vif]. C2's files follow Abel,
-    Normalization by Evaluation: Dependent Types and Impredicativity,
-    habilitation thesis, LMU München, §4.5 (p. 47), whose reflection
-    reads an eliminated neutral as the neutral elimination of the
-    readbacks of its arguments, here the motive read back under a fresh
-    variable and the branches under [true] and [false]. The readings
-    agree only up to the fuel, since [if] evaluates its scrutinee and
-    branches with one fuel less than itself.
+    [cnf_eq] for C2's [cnf_comp_eq], since C2-Plain's Evaluation.v
+    repeats C2's [vif]. C2's files follow Abel, Normalization by
+    Evaluation: Dependent Types and Impredicativity, habilitation
+    thesis, LMU München, §3.7 (p. 32) and §4.5 (p. 47), where the
+    recursor at a reflected neutral, and a reflected neutral applied,
+    are reflected neutral eliminations of the reifications of their
+    other arguments; here the motive is read back under a fresh variable
+    and the branches under [true] and [false]. The readings agree only
+    up to the fuel, since [if] evaluates its scrutinee and branches with
+    one fuel less than itself.
 
     System: CartesianGlue_Plain. Layer: algorithms.
 

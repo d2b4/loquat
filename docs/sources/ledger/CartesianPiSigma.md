@@ -124,7 +124,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbeSim.v` | written | C1c's `NbeCofinal.v`; Abel, habilitation thesis, §4.4 (p. 46) |
 | `CartesianPiSigma/NbeSemVar.v` | written | Abel, habilitation thesis, §4.4 (pp. 46–47) |
 | `CartesianPiSigma/NbeSubst.v` | written | LogRel-Coq's `Validity/Validity.v` at the pinned commit (`eqSubst`); Abel, habilitation thesis, §4.4 (p. 46) |
-| `CartesianPiSigma/NbeNeIf.v` | written | Abel, habilitation thesis, §4.5 (p. 47); C1c's `Evaluation.v` |
+| `CartesianPiSigma/NbeNeIf.v` | written | Abel, habilitation thesis, §3.7 (p. 32), §4.5 (p. 47); C1c's `Evaluation.v` |
 | `CartesianPiSigma/IfReadings.v` | written | C1c's `Evaluation.v` (`vif`); C1b's `ReadingLaws.v` (`rif_cases`); split from C1c's `NbeNeIf.v` and `GluingIf.v` |
 | `CartesianPiSigma/NbeSemMotive.v` | written | Abel, habilitation thesis, §4.4 (p. 46); C1c's `NbeSubst.v` |
 | `CartesianPiSigma/NbeSemIfStage.v` | written | Abel, habilitation thesis, §3.7 (p. 32), §4.5 (p. 47) |
