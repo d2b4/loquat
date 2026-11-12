@@ -224,3 +224,8 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbePerLift.v` | written | C4's `NbePerLift.v`; C5's cases of `teq_` |
 | `CartesianTarget/NbeSemMotive.v` | written | C4's `NbeSemMotive.v` |
 | `CartesianTarget/NbeSemDsubst.v` | written | C4's `NbeSemDsubst.v` |
+| `CartesianTarget/NbeCperStat.v` | written | C4's `NbeCperStat.v` |
+| `CartesianTarget/NbeSemPi.v` | written | C4's `NbeSemPi.v`; hypotheses satisfied in C1a-Conj's semantics |
+| `CartesianTarget/NbeSemPath.v` | written | C4's `NbeSemPath.v`; hypotheses satisfied in C1a-Conj's semantics |
+| `CartesianTarget/NbeSemElLift.v` | written | C4's `NbeSemElLift.v` |
+| `CartesianTarget/NbeAbsCong.v` | written | C4's `NbeAbsCong.v`, at C4's type formers |

@@ -11,11 +11,12 @@ Landed parts are in `git log -- theories/CartesianTarget`.
   fundamental lemma.
   - The fundamental lemma, from the motive at every derivation
     (`NbeStatTeq.v`), next. Of C4's files on its path, those whose
-    imports C5 now has are `NbeSemPi.v`, `NbeCperStat.v`,
-    `NbeAbsCong.v`, `NbeSemPath.v`, `NbeSemElLift.v`, and
+    imports C5 now has are `NbeSemSigmaRel.v`, `NbePlam.v`,
+    `NbeSemClift.v`, `NbeNeIf.v` and `NbeNeS1ind.v`, and
     `NbeSemCodes.v` and `NbeSemS1.v`, which read C5's codes and
     clauses; C4's files after `NbeComStage.v` read its laws of stuck
-    compositions over C5's clauses.
+    compositions over C5's clauses. `NbeAbsCong.v` has C4's type
+    formers only; C5's new ones come with `NbeAbsMove.v`.
 - (n5) Gluing for soundness, which gives normalization: a term judged
   under no cofibration hypotheses equals the readback of its value, a
   normal form of `NormalForms.v`, and under hypotheses a normal tree;
