@@ -12,7 +12,10 @@
     for the fragment, after Hu, Jang and Pientka, Normalization by
     evaluation for modal dependent type theory, JFP 33, 2023, §7.2.
     Departure: the induction is on the sizes of the types, not of
-    shapes, as the relation is defined by recursion on the type.
+    shapes, as the relation is defined by recursion on the type. As in
+    C2, the closure is a theorem, as the relation takes a type by its
+    head where the paper asks it judgmentally equal to a type former
+    (Gluing.v).
 
     System: CartesianGlue_Plain. Layer: algorithms.
 

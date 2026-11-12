@@ -7,7 +7,9 @@
     (CartesianPaths), whose [rglue_ren] and [glue_ren] these extend
     with Π and Σ; after Hu, Jang and Pientka, Normalization by
     evaluation for modal dependent type theory, JFP 33, 2023, §7.3.1
-    (monotonicity, p. 33). Departure: C1b's terms have no binders of
+    (Lemma 7.1, monotonicity, p. 33), over renamings where the paper's
+    lemma is over restricted weakenings. Departure: C1b's terms have no
+    binders of
     term variables in their types, so its renaming moves only the
     context; here the clauses at Π and Σ compose the renaming with
     theirs.

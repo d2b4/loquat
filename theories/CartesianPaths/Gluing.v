@@ -12,14 +12,15 @@
     Source: Written here, following Hu, Jang and Pientka, Normalization
     by evaluation for modal dependent type theory, JFP 33, 2023, §7.2
     (the gluing model, from p. 30) and §7.3.2 (Theorem 7.2,
-    realizability, its reification half, p. 34), with the shape of
-    OpenComputability.v's predicates, which are Kripke over
+    realizability, its third item, reification, p. 34), with the shape
+    of OpenComputability.v's predicates, which are Kripke over
     substitutions of dimensions in the same way. Departures from the
     paper: there are no universes, so the relation is defined by
     recursion on shapes, not on a semantic type; and its Kripke
     structure is over substitutions of dimensions, as values are, and
-    not over weakenings of term variables. Reflection, and glued types,
-    are in GluingReflection.v.
+    not over the paper's restricted weakenings (Definition 7.1, p. 30),
+    which weaken term variables and extend the modal context.
+    Reflection, and glued types, are in GluingReflection.v.
 
     Why gluing: C1b-SNe gets soundness from its Tait normal forms,
     which evaluation reads back unchanged. C1b's are not: the tube of a

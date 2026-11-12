@@ -11,7 +11,9 @@
     GluingCof.v (CartesianGlue) for the fragment, after Hu, Jang and
     Pientka, Normalization by evaluation for modal dependent type
     theory, JFP 33, 2023, §7.4 (Definition 7.5, the semantic judgments,
-    p. 36). Departure from C2: without shapes, conversion is the
+    p. 36), with C2's departures: only types and terms have semantic
+    judgments, and a term is glued to its value at each fuel. Departure
+    from C2: without shapes, conversion is the
     relation's closure under equality of types (GluingConv.v) with no
     condition on skeletons.
 

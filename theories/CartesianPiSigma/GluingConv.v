@@ -12,7 +12,9 @@
     recursive on shapes, so conversion needs no induction on sizes, and
     closure under judgmental equality asks for no computable type, since
     the family of a Σ type is well formed by presupposition
-    (Presupposition.v).
+    (Presupposition.v). Departure from the paper: the closure is a
+    theorem, as the relation takes a type by its head where the paper
+    asks it judgmentally equal to a type former (Gluing.v).
 
     System: CartesianPiSigma. Layer: algorithms.
 

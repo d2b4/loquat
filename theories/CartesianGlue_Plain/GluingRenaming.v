@@ -9,7 +9,8 @@
     Source: Written here, following C2's GluingRenaming.v
     (CartesianGlue) for the fragment, after Hu, Jang and Pientka,
     Normalization by evaluation for modal dependent type theory, JFP
-    33, 2023, §7.2.
+    33, 2023, §7.3.1 (Lemma 7.1, monotonicity, p. 33), over renamings
+    where the paper's lemma is over restricted weakenings.
 
     System: CartesianGlue_Plain. Layer: algorithms.
 

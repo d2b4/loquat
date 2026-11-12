@@ -214,7 +214,7 @@ Proof.
 Qed.
 
 (** A glued type equals its semantic type's readback (Theorem 7.2's
-    first half). *)
+    first item). *)
 Theorem glue_ty_reify s Gamma A T :
   glue_ty s Gamma A T -> ty_eq [] Gamma A (readback_ty s T).
 Proof.

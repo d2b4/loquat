@@ -20,7 +20,8 @@
     Source: Written here, following C2's GluingReflection.v and
     GluingReflectionLaws.v (CartesianGlue) for the fragment, after Hu,
     Jang and Pientka, Normalization by evaluation for modal dependent
-    type theory, JFP 33, 2023, §7.2. Departure: the induction is on the
+    type theory, JFP 33, 2023, §7.3.2 (Theorem 7.2, realizability,
+    p. 34). Departure: the induction is on the
     size of the type, invariant under substitution of dimensions, not
     on a shape.
 
