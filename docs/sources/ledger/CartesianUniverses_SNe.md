@@ -47,11 +47,11 @@ version). No code is adapted.
 | `CartesianUniverses_SNe/CompConv.v` | written | Following the cases of variables and conversion of `CartesianPaths_SNe/Normalization.v` (C1b-SNe): environments, and equal types and terms under the computability predicates |
 | `CartesianUniverses_SNe/CompEnv.v` | written | Following the cases of variables and `if` of `CartesianPaths_SNe/Normalization.v` (C1b-SNe): the semantic rules that read the environment or the model |
 | `CartesianUniverses_SNe/CompFundamental.v` | written | Following the fundamental lemma of `CartesianPaths_SNe/Normalization.v` (C1b-SNe), carrying a type's syntactic path lines [4] |
-| `CartesianUniverses_SNe/Soundness.v` | written | Following `CartesianPaths_SNe/Decision.v` (C1b-SNe): soundness from the fundamental lemma, equality by normal forms |
-| `CartesianUniverses_SNe/Normal.v` | written | C1b-SNe's `Normalization.v` (its `normalization` and `normalization_ty`); Sterling and Angiuli, arXiv 2101.11479v2, Theorem 42 |
+| `CartesianUniverses_SNe/Soundness.v` | written | Following `CartesianPaths_SNe/Decision.v` (C1b-SNe): soundness from the fundamental lemma, equality by normal forms; Sterling and Angiuli, arXiv 2101.11479v2, Theorem 42 (p. 12), its soundness (2) from a term equal to its normal form |
+| `CartesianUniverses_SNe/Normal.v` | written | C1b-SNe's `Normalization.v` (its `normalization` and `normalization_ty`); Sterling and Angiuli, arXiv 2101.11479v2, Theorem 41 (p. 12), with Theorem 42 (p. 12) for the corollaries |
 | `CartesianUniverses_SNe/Canonicity.v` | written | C1b-SNe's `Canonicity.v`; Huber, arXiv 1607.04156v2, Corollaries 4.21 and 4.22, p. 29, stated for `N`, here with `bool` |
 | `CartesianUniverses_SNe/Injectivity.v` | written | No source: injectivity of path types and decodings from equal normal forms |
-| `CartesianUniverses_SNe/Decision.v` | written | C1b-SNe's `Decision.v`, its decision of equality; Sterling and Angiuli, arXiv 2101.11479v2, Corollary 47 |
+| `CartesianUniverses_SNe/Decision.v` | written | C1b-SNe's `Decision.v`, its decision of equality; Sterling and Angiuli, arXiv 2101.11479v2, Corollary 47 (p. 12) |
 | `CartesianUniverses_SNe/Checker.v` | written | C1b-SNe's `Checker.v`, every type inferred and a path application's read through its normal type |
 | `CartesianUniverses_SNe/CheckerSound.v` | written | C1b-SNe's `CheckerSound.v` |
 | `CartesianUniverses_SNe/CheckerComplete.v` | written | C1b-SNe's `CheckerComplete.v`, path types read through completeness of normalization |

@@ -8,7 +8,10 @@
     (C1b-SNe), whose [normalization] and [normalization_ty] give a
     normal form equal to a term and to a type, and Sterling and
     Angiuli, Normalization for Cubical Type Theory, LICS 2021, arXiv
-    2101.11479v2, Theorem 42 (correctness of normalization), p. 12.
+    2101.11479v2, Theorem 41 (the normalization function, p. 12),
+    whose function sends a type to a normal type and a term to a normal
+    form; the corollaries with Soundness.v and Completeness.v are its
+    Theorem 42 (correctness of normalization, p. 12).
     Departure: normality comes from the model of Model.v, whose
     well-typed readings are normal, through ReadbackNormal.v, rather
     than from computability predicates.

@@ -11,7 +11,10 @@
     Cubical Type Theory, LICS 2021, arXiv 2101.11479v2, Theorem 42
     (correctness of normalization), p. 12, part (u4d2) of the
     experiment "Injectivity under a cubical universe"
-    (docs/system-map.md, "Experiments"). Departure: soundness comes
+    (docs/system-map.md, "Experiments"). The soundness here is that a
+    term is equal to its normal form; it gives Theorem 42's soundness
+    (2), that terms with the same normal form are equal, which with
+    completeness (1) is [tm_eq_norm]. Departure: soundness comes
     from the computability predicates of Computability.v, stated at
     the normal type, where C1b-SNe's comes from its Tait normalization
     through completeness and idempotence.

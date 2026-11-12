@@ -10,7 +10,10 @@
     equality), p. 12; and Hu, Jang and Pientka, Normalization by
     evaluation for modal dependent type theory, JFP 33, 2023, Theorem
     7.5 (soundness, p. 36).
-    Departure: soundness comes from C1b-SNe's Tait normalization
+    The soundness here, after Hu, Jang and Pientka, is that a term is
+    equal to its normal form; it gives Theorem 42's soundness (2), that
+    terms with the same normal form are equal, which with completeness
+    (1) is [tm_eq_norm]. Departure: soundness comes from C1b-SNe's Tait normalization
     (Normalization.v) through completeness and idempotence, not from a
     gluing model.
 

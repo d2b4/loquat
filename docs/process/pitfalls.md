@@ -137,6 +137,7 @@ also goes into its standards.
 - `Search comp_eq (comp_shift _ _)` in the rocq-search skill, "The reference comp_eq was not found": it loads modules with `Require`, not `Import`. Qualify every name, or `rocq_start` a preamble of the system's imports and `rocq_query` from it. (2026-11-05)
 - `Search has_ty ...`, "Abbreviation is not applied enough", which `rocq_query` reports with reason `crashed`: `has_ty`, `dshift_ctx` and `ren_ok` are abbreviations. Search `(dctx (dup _) _)` in parentheses, or by name. (2026-11-06)
 - Listing the files a citation-sweep part has left by whether `docs/sources/citation-sweep.md` names them counts too few: a file swept for one source has a row, though its citation of another is unread (four `OpenKan*.v` files on 2026-11-11). Count a file as swept for a locator only when one of its rows names that source and locator, e.g. `grep -F '`File.v`' docs/sources/citation-sweep.md | grep -q 'Huber.*4\.19'`. (2026-11-11)
+- Counting a source's citations by figure or theorem over the files that cite it counts other sources' locators too: a file citing Angiuli et al., MSCS 31 (2021), and Sterling and Angiuli, arXiv 2101.11479v2, has Figs. 2, 10 and 11 of the second, none of the first (2026-11-12). Read the matched lines' context before assigning a locator to a source.
 
 ### The standards script and `make verify`
 

@@ -31,6 +31,16 @@ Open parts, high-risk first:
 
 - (6) The other cubical sources: Angiuli et al., MSCS 31 (2021);
   Sterling and Angiuli, arXiv 2101.11479v2; Abel's habilitation
-  thesis; and the rest, by source.
+  thesis; and the rest, by source. Split on 2026-11-12, by the files
+  with no row for the source and locator that day, counted as
+  `pitfalls.md` says; the parts left:
+  - (6b) Sterling and Angiuli, arXiv 2101.11479v2, Figs. 2, 6, 7 and
+    12 (pp. 4, 9 and 22): about 56 files.
+  - (6c) Sterling and Angiuli, Figs. 10 and 11 (p. 21): about 69
+    files.
+  - (6d) Angiuli et al., MSCS 31 (2021), §2 by subsection, the rules
+    of the theory: about 460 files cite it, most by subsection, so this
+    part is split again when it starts, by subsection.
+  - (6e) Abel's habilitation thesis, and the rest, by source.
 - (7) Sections 1 to 6 and `NumFuzz`, `Session`, `AARA` and `Cost`, by
   source.
