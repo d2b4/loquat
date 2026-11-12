@@ -17,7 +17,7 @@
     Computer Science 31, 2021, published version, §2.11 (pp. 448–449),
     toward Hu, Jang and Pientka, Normalization by evaluation for modal
     dependent type theory, JFP 33, 2023, §7.5 (Theorem 7.4, the
-    fundamental theorem, p. 36).
+    fundamental theorem, p. 36). The paper has no Kan operation.
 
     System: CartesianCircle. Layer: algorithms.
 

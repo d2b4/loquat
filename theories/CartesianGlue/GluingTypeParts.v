@@ -8,9 +8,11 @@
 
     Source: Written here, following the parts of glued types in C1c's
     GluingTypes.v (CartesianPiSigma), after Hu, Jang and Pientka,
-    Normalization by evaluation for modal dependent type theory, JFP
-    33, 2023, §7.2 (from p. 30). Departure: the parts of Glue types,
-    which C1c lacks.
+    Normalization by evaluation for modal dependent type theory, JFP 33,
+    2023, §7.2 (from p. 30), whose clauses give a glued Π type's domain
+    and family as these parts do, for a glued type that carries a
+    closure where the paper's carries a semantic type. Departure: the
+    parts of Glue types, which C1c lacks.
 
     System: CartesianGlue. Layer: algorithms.
 

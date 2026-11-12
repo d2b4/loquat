@@ -11,10 +11,12 @@
     Source: Written here, following C1c's GluingRenaming.v
     (CartesianPiSigma), after Hu, Jang and Pientka, Normalization by
     evaluation for modal dependent type theory, JFP 33, 2023, §7.3.1
-    (monotonicity, p. 33). Departures: the clause at [bool] renames a
-    normal form of the term, and the clause at a Glue type, off
-    its cofibration, renames the [unglue] ([rd_ren_unglue]); the
-    cofibration, a formula over dimensions, is left alone by renaming.
+    (Lemma 7.1, monotonicity, p. 33), over renamings where the paper's
+    lemma is over restricted weakenings. Departures: the clause at
+    [bool] renames a normal form of the term, and the clause at a Glue
+    type, off its cofibration, renames the [unglue] ([rd_ren_unglue]);
+    the cofibration, a formula over dimensions, is left alone by
+    renaming.
 
     System: CartesianGlue. Layer: algorithms.
 

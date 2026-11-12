@@ -278,3 +278,17 @@ the version read, the locator, the date, and the verdict.
 | `CartesianTarget/KanTyping.v` | Angiuli et al., MSCS 31 (2021), published version | §2.10, Kan operation (p. 447) | 2026-11-11 | matches: as C4's |
 | `CartesianTarget/TypingInversion.v` | Angiuli et al., MSCS 31 (2021), published version | §§2.1–2.11, 2.13 (pp. 435–451); §2.4, equality reflection (p. 439) | 2026-11-11 | wrong locator, fixed: as C4's |
 | `CartesianTarget/WeakGlueTyping.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, weak glue introduction (p. 448) | 2026-11-11 | matches: as C4's |
+| `CartesianGlue/GluingConv.v` | Hu, Jang and Pientka, JFP 33 (2023), published version | §7.2 (from p. 30); Definition 7.2's Π clause (p. 33) | 2026-11-11 | differs, reworded: C1c's departure, the type taken by its head where the paper asks it judgmentally equal to a type former, now named, as C3's |
+| `CartesianGlue/GluingRenaming.v` | Hu, Jang and Pientka, JFP 33 (2023), published version | §7.3.1, Lemma 7.1 (p. 33) | 2026-11-11 | differs, reworded: renamings where the lemma has restricted weakenings, now named, with the lemma's number, as C3's |
+| `CartesianGlue/GluingTypes.v` | Hu, Jang and Pientka, JFP 33 (2023), published version | §7.2 (from p. 30) | 2026-11-11 | differs, reworded: C1c's departure, a glued type carrying a closure, now named, as C3's |
+| `CartesianGlue/GluingTypeParts.v` | Hu, Jang and Pientka, JFP 33 (2023), published version | §7.2 (from p. 30) | 2026-11-11 | differs, reworded: what the parts follow in the paper, and the closure, now named, as C3's |
+| `CartesianGlue/GluingReflection.v` | Hu, Jang and Pientka, JFP 33 (2023), published version | §7.3.2, Theorem 7.2 (p. 34) | 2026-11-11 | differs, says so: its own and C1c's departures named |
+| `CartesianGlue/GluingSemantic.v` | Hu, Jang and Pientka, JFP 33 (2023), published version | §7.4, Definition 7.5 (p. 36) | 2026-11-11 | differs, says so: C1c's departures named |
+| `CartesianGlue/GluingPiSigma.v` | Hu, Jang and Pientka, JFP 33 (2023), published version | §7.4, Definition 7.5 (p. 36) | 2026-11-11 | differs, says so: C1c's departures named |
+| `CartesianGlue/GluingPaths.v` | Hu, Jang and Pientka, JFP 33 (2023), published version | §7.4, Definition 7.5 (p. 36) | 2026-11-11 | differs, says so: C1c's departures named |
+| `CartesianGlue/GluingCof.v` | Hu, Jang and Pientka, JFP 33 (2023), published version | §7.4, Definition 7.5 (p. 36) | 2026-11-11 | differs, says so: C1c's departures named |
+| `CartesianGlue/GluingIf.v` | Hu, Jang and Pientka, JFP 33 (2023), published version | §7.4, Definition 7.5 (p. 36) | 2026-11-11 | differs, says so: C1c's departures named |
+| `CartesianCircle/GluingComPath.v` | Hu, Jang and Pientka, JFP 33 (2023), published version | §7.5, Theorem 7.4 (p. 36) | 2026-11-11 | differs, says so: the paper has no Kan operation |
+| `CartesianCircle/GluingComSigma.v` | Hu, Jang and Pientka, JFP 33 (2023), published version | §7.5, Theorem 7.4 (p. 36) | 2026-11-11 | differs, says so: the paper has no Kan operation |
+| `CartesianCircle/GluingCom.v` | Hu, Jang and Pientka, JFP 33 (2023), published version | §7.5, Theorem 7.4 (p. 36) | 2026-11-11 | differs, reworded: cited "toward" the theorem; now says the paper has no Kan operation |
+| `CartesianGlue/GluingCom.v` | Hu, Jang and Pientka, JFP 33 (2023), published version | §7.5, Theorem 7.4 (p. 36) | 2026-11-11 | differs, reworded: as C3's; seen in passing |

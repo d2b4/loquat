@@ -9,13 +9,15 @@
 
     Source: Written here, following C1c's GluingConv.v
     (CartesianPiSigma), after Hu, Jang and Pientka, Normalization by
-    evaluation for modal dependent type theory, JFP 33, 2023, §7.2
-    (from p. 30). Departures: C1c's two theorems are one here, by
-    induction on the sizes of the shapes, since equal types need not
-    have one shape; a Glue type on its cofibration is replaced by its
-    [T] on either side ([TE_glue_face]), and two Glue types off their
-    cofibrations relate their [unglue]s by the injectivity of Glue
-    types ([glue_eq], Injectivity.v).
+    evaluation for modal dependent type theory, JFP 33, 2023, §7.2 (from
+    p. 30). Departures: C1c's two theorems are one here, by induction on
+    the sizes of the shapes, since equal types need not have one shape;
+    a Glue type on its cofibration is replaced by its [T] on either side
+    ([TE_glue_face]), and two Glue types off their cofibrations relate
+    their [unglue]s by the injectivity of Glue types ([glue_eq],
+    Injectivity.v). C1c's departure from the paper stays: the closure is
+    a theorem, as the relation takes a type by its head where the paper
+    asks it judgmentally equal to a type former (Gluing.v).
 
     System: CartesianGlue. Layer: algorithms.
 

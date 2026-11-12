@@ -23,12 +23,15 @@
 
     Source: Written here, following C1c's GluingTypes.v
     (CartesianPiSigma), after Hu, Jang and Pientka, Normalization by
-    evaluation for modal dependent type theory, JFP 33, 2023, §7.2
-    (the gluing of types, from p. 30). Departure: the clause of Glue
-    types, which C1c lacks; its equivalence is related to its readback
-    rather than glued at [equiv T B], which is not a subterm of the
-    Glue type, so that the relation still recurs on the shape. As in Gluing.v, the relation reads the
-    cofibration in the syntactic type, not in the shape.
+    evaluation for modal dependent type theory, JFP 33, 2023, §7.2 (the
+    gluing of types, from p. 30). Departure: the clause of Glue types,
+    which C1c lacks; its equivalence is related to its readback rather
+    than glued at [equiv T B], which is not a subterm of the Glue type,
+    so that the relation still recurs on the shape. As in Gluing.v, the
+    relation reads the cofibration in the syntactic type, not in the
+    shape. C1c's departure from the paper stays: a glued type carries
+    the closure that directs readback, where the paper glues a type to a
+    semantic type.
 
     System: CartesianGlue. Layer: algorithms.
 
