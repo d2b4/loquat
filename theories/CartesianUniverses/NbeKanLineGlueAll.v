@@ -13,12 +13,12 @@
 
     Source: Written here, following C3's NbeKanLineGlueAll.v
     (CartesianCircle), with C4's levels: the two Glue types' parts equal
-    at the predicate's level ([csem_ty_lvl]) are a hypothesis, since
-    [ckv] asks them at a level of its own, and so is the predicate off
-    the cofibration against a decoding, which C4's [ckv] admits; the
-    stage moves by [cteq_eenv] (NbeSemDsubst.v), as C4 has no
-    [cteq_ext_iff]. C3's file follows C2's, unchanged; C2's is written
-    here, following C1c's NbeKanLineAll.v (CartesianPiSigma), for the
+    at the predicate's level ([csem_ty_lvl]) are a hypothesis, since [ckv]
+    asks them at a level of its own, and so is the predicate off the
+    cofibration against a decoding, which C4's [ckv] admits; the stage
+    moves by [cteq_eenv] (NbeSemDsubst.v), as C4 has no [cteq_ext_iff].
+    C3's file follows C2's, unchanged; C2's is written here, following
+    C1c's NbeKanLineAll.v (CartesianPiSigma), for the composition at the
     Glue types of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and
     Licata, Syntax and models of Cartesian cubical type theory,
     Mathematical Structures in Computer Science 31, 2021, published

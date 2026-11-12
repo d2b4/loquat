@@ -13,11 +13,12 @@
 
     Source: Written here, following C2's NbeKanLineGlueAll.v
     (CartesianGlue), unchanged; C2's file is written here, following C1c's
-    NbeKanLineAll.v (CartesianPiSigma), for the Glue types of Angiuli,
-    Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models
-    of Cartesian cubical type theory, Mathematical Structures in Computer
-    Science 31, 2021, published version, §2.11 (pp. 448–449), read in the
-    completeness model of NbePer.v at judgment level (NbeSemJudg.v).
+    NbeKanLineAll.v (CartesianPiSigma), for the composition at the Glue
+    types of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
+    Syntax and models of Cartesian cubical type theory, Mathematical
+    Structures in Computer Science 31, 2021, published version, §2.11 (pp.
+    448–449), read in the completeness model of NbePer.v at judgment level
+    (NbeSemJudg.v).
 
     System: CartesianCircle. Layer: algorithms.
 
