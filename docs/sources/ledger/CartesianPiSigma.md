@@ -73,7 +73,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/OpenInstances.v` | written | Huber, arXiv 1607.04156v2, Remark 4.2 (5) (p. 17); C1b's `OpenFundamental.v`; the proofs of its lemmas but `ocompty_bool_wf` are `LibCubical/OpenInstances.v`'s since 2026-11-02 |
 | `CartesianPiSigma/OpenIntro.v` | written | Huber, arXiv 1607.04156v2, §3, Case Si-C (p. 7) and Case Pa-C (p. 8); C1b's `OpenFundamental.v`; the proofs of its theorems are `LibCubical/OpenIntro.v`'s since 2026-11-02 |
 | `CartesianPiSigma/OpenFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and Remark 4.2 (5) (p. 17); C1b's `OpenFundamental.v` |
-| `CartesianPiSigma/Normalization.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Theorems 41 and 42, Construction 39 (p. 12); C1b's `Normalization.v` |
+| `CartesianPiSigma/Normalization.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Theorems 41 and 42, Construction 39 (p. 12), the existence of an equal normal form only; C1b's `Normalization.v` |
 | `CartesianPiSigma/NormalTrees.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1b's `NormalTrees.v` |
 | `CartesianPiSigma/ClosedComputability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 7–8), Lemma 3.6 (p. 10); C1b's `Computability.v`; C1c's `OpenComputability.v` and `OpenStability.v` |
 | `CartesianPiSigma/ClosedTypes.v` | written | Huber, arXiv 1607.04156v2, §3 (p. 6), Lemma 3.6 (p. 10); C1c's `OpenTypes.v` and `OpenStability.v`; moved from `ClosedComputability.v` |

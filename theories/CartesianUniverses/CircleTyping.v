@@ -7,13 +7,14 @@
     (CartesianCircle), whose statements and proofs hold unchanged over
     C4's judgments, and through it for the rules of the circle of
     Sterling and Angiuli, Normalization for Cubical Type Theory, LICS
-    2021, arXiv 2101.11479v2, Fig. 2 (p. 4), and their equation of
-    [ind_S1] on [hcom_S1] (Fig. 11, p. 21), whose right side KanEquations.v's
-    [s1ind_com] states. That right side is typed as C2's right sides of
-    [com] are (ComPiSigmaTyping.v, CartesianGlue): its line is the
-    motive at the filling of the composition, which is the tube on [α]
-    (FillTyping.v's [fill_tube]), the base at [r] ([fill_base]) and the
-    composition at [r'] ([ComLaws.v]'s [fill_dsubst1]).
+    2021, arXiv 2101.11479v2, Fig. 2 (p. 4), and the equation of [ind_S1] on
+    [hcom_S1] that their Fig. 11 (p. 21) implements on [fhcom], to which Fig.
+    10 takes [hcom_S1], Fig. 2's caption leaving the syntactic rule to their
+    reference [9], whose right side KanEquations.v's [s1ind_com] states. That
+    right side is typed as C2's right sides of [com] are (ComPiSigmaTyping.v,
+    CartesianGlue): its line is the motive at the filling of the composition,
+    which is the tube on [α] (FillTyping.v's [fill_tube]), the base at [r]
+    ([fill_base]) and the composition at [r'] ([ComLaws.v]'s [fill_dsubst1]).
 
     The proofs of the right sides are LibCubical.CircleTyping's, taken at
     this row's judgments; the row keeps the inversion and the laws of

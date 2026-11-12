@@ -10,10 +10,12 @@
     2101.11479v2, §V, Theorems 41 and 42 (p. 12). Departures, as in
     C1c: a judgment under cofibration hypotheses is normalized at each
     of its instances that satisfies them, and NormalTrees.v builds a
-    normal system from those; uniqueness of normal forms is not proved.
-    A normal type's shape is below its type's (ReflectionTypes.v), not
-    equal to it, since a Glue type whose cofibration holds equals its
-    partial type.
+    normal system from those; the statement is that a judgmentally equal
+    normal form exists, not Theorem 41's normalization function, and
+    uniqueness of normal forms, which with it would give Theorem 42's
+    completeness, is not proved. A normal type's shape is below its
+    type's (ReflectionTypes.v), not equal to it, since a Glue type whose
+    cofibration holds equals its partial type.
 
     System: CartesianGlue. Layer: semantic metatheory.
 

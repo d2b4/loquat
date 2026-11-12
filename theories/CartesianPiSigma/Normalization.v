@@ -12,7 +12,10 @@
     (Construction 39, p. 12). Departures, as in C1b: a judgment under
     cofibration hypotheses is normalized at each of its instances that
     satisfies them, and NormalTrees.v builds a normal system from
-    those; uniqueness of normal forms is not proved.
+    those; the statement is that a judgmentally equal normal form
+    exists, not Theorem 41's normalization function, and uniqueness of
+    normal forms, which with it would give Theorem 42's completeness, is
+    not proved.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
 

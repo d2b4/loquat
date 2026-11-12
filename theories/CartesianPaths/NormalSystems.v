@@ -6,13 +6,14 @@
 
     Source: Written here, following Sterling and Angiuli, Normalization
     for Cubical Type Theory, LICS 2021, arXiv 2101.11479v2, Appendix C,
-    Fig. 12 (p. 22), where the tube of [fhcom] is a normal form defined
-    where its cofibration holds, and Huber, Canonicity for Cubical Type
-    Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23), for reading a
-    judgment under a cofibration through its instances, as
-    Restriction.v does for closed terms. Here each branch is normalized
-    at the most general unifier of its equation (CartesianInterval's
-    Unify.v), and brought back under the equation by CtxConv.v.
+    Fig. 12 (p. 22), where the tube of [fhcom], with its base, is a
+    normal form defined where [i = r] or its cofibration holds, and
+    Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2,
+    Remark 4.18 (p. 23), for reading a judgment under a cofibration
+    through its instances, as Restriction.v does for closed terms. Here
+    each branch is normalized at the most general unifier of its
+    equation (CartesianInterval's Unify.v), and brought back under the
+    equation by CtxConv.v.
 
     System: CartesianPaths. Layer: semantic metatheory.
 

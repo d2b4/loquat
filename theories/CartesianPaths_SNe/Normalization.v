@@ -16,8 +16,10 @@
     An [if] whose scrutinee is neutral at some stages and [true] or
     [false] at others is reflected as in Reflection.v: at each stage it
     is computable or equal to a neutral form.
-    Uniqueness of normal forms, and with it decision of equality, is
-    not proved.
+    The statement is that a judgmentally equal normal form exists, not
+    Theorem 41's normalization function; uniqueness of normal forms,
+    which with it would give Theorem 42's completeness and decision of
+    equality, is not proved.
 
     System: CartesianPaths_SNe. Layer: semantic metatheory.
 

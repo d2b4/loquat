@@ -14,12 +14,13 @@
     C1c's and C1b's, after Huber, Canonicity for Cubical Type Theory,
     arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); and Sterling and
     Angiuli, Normalization for Cubical Type Theory, LICS 2021,
-    arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22), for the neutral
-    [com] at [bool], their [fhcom] with a tube of normal forms, and
-    Fig. 10 (p. 21), for the normal [fhcom] in the circle. Unlike
-    [bool], the circle has no case of a constant tube and base: a
-    composition in it off its boundary and tube is a normal form
-    however its parts compare, as the paper's [fhcom] is.
+    arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22), whose [fhcom] in
+    the circle, with a tube of normal forms, the neutral [com] at [bool]
+    follows, the paper having no [bool], and Fig. 10 (p. 21), for the
+    normal [fhcom] in the circle. Unlike [bool], the circle has no case
+    of a constant tube and base: a composition in it off its boundary
+    and tube is a normal form however its parts compare, as the paper's
+    [fhcom] is.
 
     System: CartesianCircle. Layer: semantic metatheory.
 

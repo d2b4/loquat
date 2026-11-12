@@ -10,14 +10,15 @@
 
     Source: Written here, following Sterling and Angiuli, Normalization
     for Cubical Type Theory, LICS 2021, arXiv 2101.11479v2, Fig. 2
-    (p. 4), for the rules of the circle, and their equation of [ind_S1]
-    on [hcom_S1] (Fig. 11, p. 21), and C3's, C4's and C5's
-    [CircleTyping.v] (CartesianCircle, CartesianUniverses,
-    CartesianTarget), whose proofs these are. The right side on a
-    composition is typed as C2's right sides of [com] are
-    ([ComPiSigmaTyping.v], CartesianGlue): its line is the motive at
-    the filling of the composition, which is the tube on [α], the base
-    at [r] and the composition at [r'].
+    (p. 4), for the rules of the circle, and the equation of [ind_S1] on
+    [hcom_S1] that their Fig. 11 (p. 21) implements on [fhcom], to which
+    Fig. 10 takes [hcom_S1], Fig. 2's caption leaving the syntactic rule
+    to their reference [9], and C3's, C4's and C5's [CircleTyping.v]
+    (CartesianCircle, CartesianUniverses, CartesianTarget), whose proofs
+    these are. The right side on a composition is typed as C2's right
+    sides of [com] are ([ComPiSigmaTyping.v], CartesianGlue): its line
+    is the motive at the filling of the composition, which is the tube
+    on [α], the base at [r] and the composition at [r'].
 
     System: LibCubical. Layer: syntactic metatheory.
 

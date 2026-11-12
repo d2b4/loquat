@@ -8,12 +8,13 @@
     (CartesianPaths), whose statements hold unchanged over C1c's terms;
     and through it Sterling and Angiuli, Normalization for Cubical Type
     Theory, LICS 2021, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22),
-    where the tube of [fhcom] is a normal form defined where its
-    cofibration holds, and Huber, Canonicity for Cubical Type Theory,
-    arXiv 1607.04156v2, Remark 4.18 (p. 23), for reading a judgment
-    under a cofibration through its instances. Each branch is
-    normalized at the most general unifier of its equation (C1a's
-    Unifiers.v), and brought back under the equation by CtxConv.v.
+    where the tube of [fhcom], with its base, is a normal form defined
+    where [i = r] or its cofibration holds, and Huber, Canonicity for
+    Cubical Type Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23), for
+    reading a judgment under a cofibration through its instances. Each
+    branch is normalized at the most general unifier of its equation
+    (C1a's Unifiers.v), and brought back under the equation by
+    CtxConv.v.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
 

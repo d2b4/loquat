@@ -52,7 +52,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/OpenSubst.v` | written | Huber, arXiv 1607.04156v2, §4, before Theorem 4.3 (pp. 16–17) |
 | `CartesianPaths/OpenIf.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19); CartesianPaths_SNe's Normalization.v |
 | `CartesianPaths/OpenFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), §3 (p. 6) |
-| `CartesianPaths/Normalization.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, §V, Theorems 41 and 42, Construction 39 (p. 12); CartesianPaths_SNe's Normalization.v |
+| `CartesianPaths/Normalization.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, §V, Theorems 41 and 42, Construction 39 (p. 12), the existence of an equal normal form only; CartesianPaths_SNe's Normalization.v |
 | `CartesianPaths/NormalTrees.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianPaths/Domain.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §5; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9); first written in CartesianPaths_SNe's Evaluation.v, and shared with it |
 | `CartesianPaths/Evaluation.v` | written | CartesianPaths_SNe's Evaluation.v; Kan composition at path types by `com_path` (Angiuli et al., MSCS 2021, §2.10, p. 447) |

@@ -79,7 +79,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/OpenTermsPiSigma.v` | written | C1c's `OpenFundamental.v`, its cases of the rules of Π, Σ, paths and `com`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17); `OpenTerms.v`; the proofs of its lemmas are `LibCubical/OpenTermsPiSigma.v`'s and `LibCubical/OpenTermsPathCom.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenTermsGlue.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17); `OpenTerms.v`; the proofs of its lemmas are `LibCubical/OpenTermsGlue.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenFundamental.v` | written | C1c's `OpenFundamental.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and its proof (p. 28) |
-| `CartesianGlue/Normalization.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Theorems 41 and 42 (p. 12); C1c's `Normalization.v` |
+| `CartesianGlue/Normalization.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Theorems 41 and 42 (p. 12), the existence of an equal normal form only; C1c's `Normalization.v` |
 | `CartesianGlue/NormalTrees.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1c's `NormalTrees.v` |
 | `CartesianGlue/ModelReduction.v` | written | C1c's `ModelReduction.v`; Huber, arXiv 1607.04156v2, §2 (pp. 2–4) |
 | `CartesianGlue/Model.v` | written | C1c's `Model.v`; Huber, arXiv 1607.04156v2, §2 (p. 3) and §3 (pp. 6–8, rules Gl-C and Gl-E on p. 7, cases Gl-C on p. 8), differing from Gl-E in two cofibrations holding together, bases equal at the instance and partial types equal where Gl-E asks the Glue types equal, and from the cases Gl-C in relating terms by their `glue`s' bases at the instance where they ask the `unglue`s equal after every substitution and the terms related on the cofibration |

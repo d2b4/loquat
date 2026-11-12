@@ -14,8 +14,10 @@
       whole, which would need a normal system over the hypotheses;
       each of its instances that satisfies them is, by the fundamental
       lemma, and NormalTrees.v builds that system from them.
-    - Uniqueness of normal forms, and with it decision of equality, is
-      not proved.
+    - The statement is that a judgmentally equal normal form exists, not
+      Theorem 41's normalization function; uniqueness of normal forms,
+      which with it would give Theorem 42's completeness and decision of
+      equality, is not proved.
 
     System: CartesianPaths. Layer: semantic metatheory.
 
