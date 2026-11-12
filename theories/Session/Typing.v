@@ -12,8 +12,15 @@
     read; first at ICFP 2012): the rules of Fig. 1, p. 391, the
     symmetry of cut of Fig. 2, p. 392, the principal reductions of
     Fig. 3, p. 395, and the commuting conversions of Figs. 4 and 5,
-    pp. 403-404, with one-sided sequents read as contexts of endpoints; the context
-    splitting is that of `Linear/Typing.v`, pointwise on functions.
+    pp. 403-404, with one-sided sequents read as contexts of endpoints;
+    the context splitting is that of `Linear/Typing.v`, pointwise on
+    functions. Of Fig. 2's equivalences only (Swap) is stated, as a
+    rule of reduction; (Assoc) and the closure of reduction under the
+    equivalences (§3.7, p. 402) are not. The congruence rules for cuts
+    (p. 403) are one rule, on the left, with (Swap) for the right. The
+    principal reduction at [Tensor] nests its two cuts the other way
+    from Fig. 3's (β⊗⅋), cutting the sent channel innermost; (Swap) and
+    (Assoc) relate the two.
 
     System: Session. Layer: specification.
 

@@ -1531,3 +1531,13 @@ the version read, the locator, the date, and the verdict.
 | `NumFuzz/Checker.v` | Kellison and Hsu, arXiv 2405.04612v2 | §6.1, Fig. 10 (p. 26) | 2026-11-12 | differs, says so: bounds, attained or strict, for the annotated typing, where the algorithm infers least sensitivities, named |
 | `NumFuzz/CheckerSound.v` | Kellison and Hsu, arXiv 2405.04612v2 | Theorem 6.3 (p. 27) | 2026-11-12 | matches: algorithmic soundness, for this checker |
 | `NumFuzz/CheckerComplete.v` | Kellison and Hsu, arXiv 2405.04612v2 | Theorem 6.3 (p. 27) | 2026-11-12 | matches: the paper proves soundness only (Theorems 6.2 and 6.3, pp. 26–27), as it says |
+| `Session/Typing.v` | Wadler, JFP 24(2-3), 2014, published version | Fig. 1 (p. 391), Fig. 2 (p. 392), Fig. 3 (p. 395), §3.7 (p. 402), congruences and Fig. 4 (p. 403), Fig. 5 (p. 404) | 2026-11-12 | differs, reworded: (Assoc) and the closure of reduction under the equivalences, not stated, the congruence for cuts on one side, and the principal reduction at ⊗ nesting its cuts the other way from (β⊗⅋), were not named; now named in the header |
+| `Session/Renaming.v` | Wadler, JFP 24(2-3), 2014, published version | §3.1 (p. 391), Fig. 1 (p. 391) | 2026-11-12 | matches: exchange is implicit, order in environments ignored; linearity holds of the fragment, without ⊤ |
+| `Session/RenamingSteps.v` | Wadler, JFP 24(2-3), 2014, published version | Figs. 2 to 5 (pp. 392–404) | 2026-11-12 | matches |
+| `Session/Safety.v` | Wadler, JFP 24(2-3), 2014, published version | §3.7, Theorem 1 (p. 404) | 2026-11-12 | matches: subject reduction for the reductions of Figs. 2–5 |
+| `Session/Safety.v` | Caires and Pfenning, CONCUR 2010, author's version | §5, Theorem 5.6 (p. 12) | 2026-11-12 | matches: subject reduction, with session fidelity as the paper derives it |
+| `Session/Progress.v` | Wadler, JFP 24(2-3), 2014, published version | §3.7, Theorem 2 and its proof (pp. 404–405) | 2026-11-12 | differs, says so: top-level cut elimination read as deadlock freedom, as p. 405 does, for open processes |
+| `Session/Progress.v` | Caires and Pfenning, CONCUR 2010, author's version | §5, Theorem 5.8 (p. 12) | 2026-11-12 | differs, says so: the theorem is for closed processes offering 1, the file's for open ones, as it says |
+| `Session/Checker.v` | Wadler, JFP 24(2-3), 2014, published version | Fig. 1 (p. 391) | 2026-11-12 | matches: ⊗ and Cut split the context |
+| `Session/Hereditary.v` | Wadler, JFP 24(2-3), 2014, published version | §3.7, Theorem 2 (p. 404) | 2026-11-12 | matches |
+| `Session/Syntax.v` | Caires and Pfenning, CONCUR 2010, author's version | §§2–3 (pp. 2–7) | 2026-11-12 | matches |

@@ -34,9 +34,6 @@ Open parts, high-risk first:
   `section`, `rule`, `table`, `p.` and `pp.` to the inventory's finds
   about 100 files outside section 7; the dependent ladder's files cite
   LogRel-Coq by file, which part (3) swept.
-  - (7b) `Session`: Wadler, "Propositions as sessions", JFP 24(2-3),
-    2014, and Caires and Pfenning, CONCUR 2010, author's version; 9
-    files, 2 with a row for Wadler.
   - (7c) `AARA`: Hoffmann, Aehlig and Hofmann, "Multivariate amortized
     resource analysis", POPL 2011, preprint of 2010-11-08; 8 files.
   - (7d) `Cost`: Moggi, I&C 93(1), 1991; Danielsson, POPL 2008;
