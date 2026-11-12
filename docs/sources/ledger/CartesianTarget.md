@@ -246,3 +246,9 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSemIfStage.v` | written | C4's `NbeSemIfStage.v` |
 | `CartesianTarget/NbeGlueStages.v` | written | C4's `NbeGlueStages.v`; C1a-Conj's decision of entailment |
 | `CartesianTarget/NbeSemS1.v` | written | C4's `NbeSemS1.v`; hypotheses satisfied in C1a-Conj's semantics |
+| `CartesianTarget/CodeOrder.v` | written | C4's `ReadingOrder.v` |
+| `CartesianTarget/NbeSemIf.v` | written | C4's `NbeSemIf.v` |
+| `CartesianTarget/NbeSemS1indStage.v` | written | C4's `NbeSemS1indStage.v`; hypotheses satisfied in C1a-Conj's semantics |
+| `CartesianTarget/NbeHcomS1ind.v` | written | C4's `NbeHcomS1ind.v` |
+| `CartesianTarget/NbeSemCodes.v` | written | C4's `NbeSemCodes.v`; C1a-Conj's decision of entailment |
+| `CartesianTarget/NbeComEl.v` | written | C4's `NbeComEl.v` |
