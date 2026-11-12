@@ -201,3 +201,6 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSumHead.v` | written | C4's `NbeSigmaGlue.v`, its gluing at `Σ`: the heads a computation glued at C5's sums reads |
 | `CartesianTarget/NbeSumGlue.v` | written | C4's `NbeSigmaGlue.v`, its gluing at `Σ`, at C5's sums |
 | `CartesianTarget/NbeStatSum.v` | written | C4's `NbeStatPi.v`, its motive at `Σ`, at C5's sums |
+| `CartesianTarget/NbeIdRel.v` | written | this system's `NbeSumRel.v`, its inversions at sums, at C5's identity types |
+| `CartesianTarget/NbeIdClause.v` | written | this system's `NbeSumRel.v`, its neutral clause at sums, at C5's identity types |
+| `CartesianTarget/NbeReflectId.v` | written | this system's `NbeReflectSum.v`, its reflection at sums, at C5's identity types |
