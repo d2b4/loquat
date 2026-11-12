@@ -193,3 +193,5 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeStatGlue.v` | written | C4's `NbeStatGlue.v`; C5's constructors of `teq_` |
 | `CartesianTarget/NbeSigmaGlue.v` | written | C4's `NbeSigmaGlue.v` |
 | `CartesianTarget/NbeStatPi.v` | written | C4's `NbeStatPi.v`; C5's constructors of `teq_` |
+| `CartesianTarget/NbeReflectNat.v` | written | C4's `NbeReflectBool.v`, its statements at `bool`, at C5's `nat`, empty type and unit |
+| `CartesianTarget/NbeStatNat.v` | written | C4's `NbeReflectBool.v` and `NbeStat.v`, at C5's `nat`, empty type and unit |

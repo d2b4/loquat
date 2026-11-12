@@ -10,10 +10,11 @@ Landed parts are in `git log -- theories/CartesianTarget`.
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.
   - Reflection, gluing, definedness, readback and type readback at
-    C5's new types (`nat`, the empty type, unit, sums and identity
-    types), as `NbeReflectBool.v` has them at `bool`, and the motive
-    `cstat` there, as `NbeStat.v`'s `cstat_bool`, next: C4's
-    `NbeStatTeq.v` asks them at every constructor of `teq_`. C4's
+    sums and identity types, as `NbeReflectNat.v` and `NbeStatNat.v`
+    have them at `nat`, the empty type and unit, and the motive `cstat`
+    there, next: C4's `NbeStatTeq.v` asks them at every constructor of
+    `teq_`. Reflection there is lazy (`RNe`), as at `Σ`
+    (`NbeReflectSigma.v`). C4's
     `NbeComStage.v` asks its laws of `rsys` restated over clauses
     (`clause_ok`, `face_mgu`), and `NbeSemJudg.v` C1a-Conj's `sat` on
     lists of hypotheses. C4's `NbePerSb.v`, later (for the Kan
