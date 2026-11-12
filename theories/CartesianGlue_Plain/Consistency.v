@@ -15,6 +15,10 @@
     judgmentally equal to a numeral), at the booleans, in the empty
     context, whose terms may still name dimensions, from the normal
     forms of the experiment "Soundness of (a′) on C2-Plain".
+    Departure: Huber (§1, p. 1, and Corollary 4.21, p. 29) states it
+    for [N] and gives a unique numeral; here [bool] stands for [N], and
+    [canonicity] gives [true] or [false] without uniqueness, which
+    follows from [consistency] but is not stated.
 
     System: CartesianGlue_Plain. Layer: semantic metatheory.
 

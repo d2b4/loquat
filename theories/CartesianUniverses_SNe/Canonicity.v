@@ -5,8 +5,9 @@
     Source: Written here, following CartesianPaths_SNe.Canonicity
     (C1b-SNe), which follows Huber, Canonicity for Cubical Type Theory,
     arXiv 1607.04156v2, Corollaries 4.21 (Canonicity) and 4.22
-    (Consistency, as the absence of a path from [0] to [1]), p. 29. As
-    in C1b-SNe, consistency comes from the completeness of evaluation
+    (Consistency, proved as the absence of a path from [0] to [1]),
+    p. 29, stated for [N] and its numerals, here with [bool] for [N],
+    as C1b-SNe does. As in C1b-SNe, consistency comes from the completeness of evaluation
     (Completeness.v), since [true] and [false] have different normal
     forms, and canonicity from normalization: the normal form of a term
     of [bool] is a normal boolean (the model of Model.v), equal to the
@@ -90,8 +91,9 @@ Proof.
     apply consistency; auto using E_sym.
 Qed.
 
-(** Huber's Corollary 4.22 (Consistency): there is no closed path from
-    [true] to [false]. Its application at a dimension variable equals
+(** The proof of Huber's Corollary 4.22 (Consistency), which shows
+    that [Path N 0 1] has no inhabitant, here with [bool] for [N]: there
+    is no closed path from [true] to [false]. Its application at a dimension variable equals
     one constant, and at [0] and at [1] it equals [true] and [false]. *)
 Corollary no_path_true_false p : ~ has_ty [] p (TPath TBool ttrue tfalse).
 Proof.

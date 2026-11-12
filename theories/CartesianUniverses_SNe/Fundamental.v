@@ -4,9 +4,14 @@
 
     Source: Written here, following CartesianPaths_SNe.Completeness
     (C1b-SNe), which follows Hu, Jang and Pientka, Normalization by
-    evaluation for modal dependent type theory, JFP 33, 2023, Theorem
-    6.7 (fundamental), with the cases of the universe, its codes and
-    their decoding.
+    evaluation for modal dependent type theory, JFP 33, 2023, §6.4,
+    Theorem 6.7 (fundamental), p. 29, with the cases of the universe,
+    its codes and their decoding.
+
+    Departure from the paper: Theorem 6.7 also states [⊨ Γ ≈ Γ'],
+    [Γ ⊨ σ : Δ] and [Γ ⊨ σ ≈ σ' : Δ], judgments this syntax does not
+    have, and its clause for contexts is [⊨ Γ], where the one here is
+    trivial.
 
     System: CartesianUniverses_SNe. Layer: algorithms.
 
