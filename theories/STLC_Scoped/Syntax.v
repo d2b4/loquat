@@ -10,9 +10,12 @@
     (Monadic Presentations of Lambda Terms Using Generalized Inductive
     Types, CSL 1999), the representation `graded-type-theory` uses, and
     the σ-calculus operations of Abadi, Cardelli, Curien and Lévy
-    (Explicit Substitutions, JFP 1991). Unlike STLC's indices, which
-    range over all of [nat], these are bounded by their scope, so an
-    ill-scoped term cannot be written.
+    (Explicit Substitutions, JFP 1991, the authors' version of 31 May
+    1991, §3.1, pp. 10–11: cons [a · s], shift and the lifting
+    [1 · (s ∘ ↑)] of its rule Abs, here functions on indices rather than
+    explicit substitutions). Unlike STLC's indices, which range over all
+    of [nat], these are bounded by their scope, so an ill-scoped term
+    cannot be written.
 
     System: STLC_Scoped. Layer: syntax.
 

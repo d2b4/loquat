@@ -7,7 +7,10 @@
     gap.
 
     Source: Written here, following the σ-calculus operations of Abadi,
-    Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991), the
+    Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991, the
+    authors' version of 31 May 1991, §3.1, p. 11: the lifting
+    [1 · (s ∘ ↑)] of its rule Abs, here of a renaming, a function on
+    indices, and its laws of composition, instances of rule Clos), the
     definition and lemma the copies in nine systems' [Syntax.v] stated
     until 2026-10-20, the gap at an index that [Linear/Syntax.v] and
     [Graded/UsageSubst.v] stated until 2026-10-20, and the laws of

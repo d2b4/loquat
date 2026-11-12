@@ -2,16 +2,18 @@
     indices for both type and term variables, renaming and parallel
     substitution of each sort.
 
-    Source: Written here, following Girard (Interprétation
-    fonctionnelle et élimination des coupures de l'arithmétique d'ordre
-    supérieur, thèse d'État, 1972) and Reynolds (Towards a Theory of
-    Type Structure, Programming Symposium, LNCS 19, 1974), in the
+    Source: Written here, following Girard (Interprétation fonctionnelle
+    et élimination des coupures de l'arithmétique d'ordre supérieur,
+    thèse d'État, 1972) and Reynolds (Towards a Theory of Type
+    Structure, Programming Symposium, LNCS 19, 1974), in the
     presentation of Pierce, Types and Programming Languages, 2002,
     chapter 23, with de Bruijn indices (Indagationes Mathematicae 34,
     1972) for both sorts of variable, as in the POPLmark challenge
     (Aydemir et al., TPHOLs 2005), and the σ-calculus operations of
-    Abadi, Cardelli, Curien and Lévy (Explicit Substitutions, JFP
-    1991).
+    Abadi, Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991,
+    the authors' version of 31 May 1991, §3.1, pp. 10–11: cons [a · s],
+    shift and the lifting [1 · (s ∘ ↑)] of its rule Abs, here functions
+    on indices rather than explicit substitutions).
 
     System: SystemF. Layer: syntax.
 

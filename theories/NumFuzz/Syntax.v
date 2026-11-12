@@ -7,19 +7,22 @@
     Source: Written here, following Kellison and Hsu (Numerical Fuzz: A
     Type System for Rounding Error Analysis, arXiv 2405.04612v2, §3.1,
     Fig. 1, p. 7): unit, numbers, the cartesian product [×], the tensor
-    [⊗], sums, the 1-sensitive functions [⊸], the scaling modality
-    [!s] and the monad [M u], with constructors and eliminators applied
-    to values only, but for the computation that a sequence binds,
-    which `NumFuzz/Typing.v` lets be any term. The numbers [R] and the
+    [⊗], sums, the 1-sensitive functions [⊸], the scaling modality [!s]
+    and the monad [M u], with constructors and eliminators applied to
+    values only, but for the computation that a sequence binds, which
+    `NumFuzz/Typing.v` lets be any term. The numbers [R] and the
     operation symbols [Ops] are parameters, as in the paper.
-    Abstractions carry the type of their argument and boxes their
-    grade, as in the paper's algorithmic rules (§6.1, Fig. 10, p. 26);
-    the other terms are unannotated. Grades are the
-    sensitivities of `Fuzz/Grade.v`, the nonnegative rationals with
-    infinity, where the paper takes the nonnegative reals with
-    infinity. De Bruijn indices (Indagationes Mathematicae 34, 1972) and
-    the σ-calculus operations of Abadi, Cardelli, Curien and Lévy
-    (Explicit Substitutions, JFP 1991), as in `Fuzz/Syntax.v`.
+    Abstractions carry the type of their argument and boxes their grade,
+    as in the paper's algorithmic rules (§6.1, Fig. 10, p. 26); the
+    other terms are unannotated. Grades are the sensitivities of
+    `Fuzz/Grade.v`, the nonnegative rationals with infinity, where the
+    paper takes the nonnegative reals with infinity. De Bruijn indices
+    (Indagationes Mathematicae 34, 1972) and the σ-calculus operations
+    of Abadi, Cardelli, Curien and Lévy (Explicit Substitutions, JFP
+    1991, the authors' version of 31 May 1991, §3.1, pp. 10–11: cons
+    [a · s], shift and the lifting [1 · (s ∘ ↑)] of its rule Abs, here
+    functions on indices rather than explicit substitutions), as in
+    `Fuzz/Syntax.v`.
 
     System: NumFuzz. Layer: syntax.
 

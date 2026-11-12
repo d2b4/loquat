@@ -3,13 +3,16 @@
     parallel substitution that preserve types by construction.
 
     Source: Written here, following Pierce, Types and Programming
-    Languages, 2002, chapters 8 and 9, as `STLC/Syntax.v` does, with
-    the typed de Bruijn terms of Altenkirch and Reus (Monadic
-    Presentations of Lambda Terms Using Generalized Inductive Types,
-    CSL 1999) and of Benton, Hur, Kennedy and McBride (Strongly Typed
-    Term Representations in Coq, JAR 49(2), 2012), and the σ-calculus
+    Languages, 2002, chapters 8 and 9, as `STLC/Syntax.v` does, with the
+    typed de Bruijn terms of Altenkirch and Reus (Monadic Presentations
+    of Lambda Terms Using Generalized Inductive Types, CSL 1999) and of
+    Benton, Hur, Kennedy and McBride (Strongly Typed Term
+    Representations in Coq, JAR 49(2), 2012), and the σ-calculus
     operations of Abadi, Cardelli, Curien and Lévy (Explicit
-    Substitutions, JFP 1991).
+    Substitutions, JFP 1991, the authors' version of 31 May 1991, §3.1,
+    pp. 10–11: cons [a · s], shift and the lifting [1 · (s ∘ ↑)] of its
+    rule Abs, here functions on indices rather than explicit
+    substitutions).
 
     System: STLC_Intrinsic. Layer: syntax.
 

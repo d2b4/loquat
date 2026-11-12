@@ -2,10 +2,14 @@
     normalized by evaluation: the σ-calculus equations that stability of
     conversion needs beyond those of `STLC/Sigma.v`.
 
-    Source: Written here, as in `STLC/Sigma.v`. The equations are those
-    of the σ-calculus (Abadi, Cardelli, Curien and Lévy, Explicit
-    Substitutions, JFP 1991), proved pointwise so that no functional
-    extensionality axiom is needed.
+    Source: Written here, as in `STLC/Sigma.v`. The equations are laws
+    of the substitution defined by recursion on the terms, at a lifted
+    and at a single substitution, which are derived equations of the
+    σ-calculus of Abadi, Cardelli, Curien and Lévy (Explicit
+    Substitutions, JFP 1991, the authors' version of 31 May 1991; its
+    rules in §3.1, p. 11) with the rules its §3.2 adds (pp. 17–18),
+    such as Id, [a[id] = a]. They are proved pointwise so that no
+    functional extensionality axiom is needed.
 
     System: STLC_NbE. Layer: syntax.
 

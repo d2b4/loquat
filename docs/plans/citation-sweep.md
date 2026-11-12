@@ -37,8 +37,6 @@ Open parts, high-risk first:
   - (7h) The files of sections 1 to 6 naming a source and having no
     row, after the parts above (pitfalls, 2026-11-12): 63 files on
     2026-11-12, split by source.
-    - (7h2) Abadi, Cardelli, Curien and Lévy, JFP 1991: the 13
-      `Sigma.v`-like files and `LibRen/Renamings.v`.
     - (7h3) `graded-type-theory` (ICFP 2023), Atkey (LICS 2018),
       Orchard, Liepelt and Eades (ICFP 2019) and McBride (2016): the
       files of `Graded`, `LibGrades` and `Fuzz/SensInference.v`.
@@ -50,3 +48,7 @@ Open parts, high-risk first:
       `Substitution.v` files citing PCUIC, `Linear/Normalization.v`,
       and the files of `Certificates`, `LibCert` and `NumFuzz` whose
       comments carry a numbered locator.
+    - (7h7) Abadi, Cardelli, Curien and Lévy, JFP 1991, in section 7:
+      the 23 files of the `Cartesian*` directories and `LibCubical`
+      citing it, which no part of (6) took (2026-11-12). The authors'
+      version of 31 May 1991 is on Curien's page.

@@ -6,7 +6,10 @@
     Bruijn (Lambda Calculus Notation with Nameless Dummies, Indagationes
     Mathematicae 34, 1972) as presented in TAPL chapter 6, and the
     σ-calculus operations of Abadi, Cardelli, Curien and Lévy (Explicit
-    Substitutions, JFP 1991).
+    Substitutions, JFP 1991, the authors' version of 31 May 1991, §3.1,
+    pp. 10–11: cons [a · s], shift and the lifting [1 · (s ∘ ↑)] of its
+    rule Abs, here functions on indices rather than explicit
+    substitutions).
 
     System: STLC. Layer: syntax.
 

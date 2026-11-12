@@ -95,9 +95,8 @@ the work it names lands or its question is answered. Not here:
   figures 3-1, 8-1, 9-1 and 23-1, §23.5 and chapters 6, 8 to 10, 12,
   16 and 23, and ATTAPL's chapter 1 (the authors' tables of contents
   confirm the chapter and section titles only); and add the locator read for
-  Hofmann and Jost (POPL 2003), Wright and Felleisen (I&C 1994), Tait
-  (JSL 1967) and Abadi, Cardelli, Curien and Lévy (JFP 1991), none of
-  which could be downloaded on that date.
+  Hofmann and Jost (POPL 2003), Wright and Felleisen (I&C 1994) and
+  Tait (JSL 1967), none of which could be downloaded on that date.
 - 2026-10-20, owner request (relayed by another session working for the
   owner): merge the groups of `scripts/duplicate-exceptions.txt`
   restated over different terms, by making each file generic over the

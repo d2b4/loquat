@@ -10,7 +10,9 @@
     Programming Languages, 2005, chapter 1, with de Bruijn indices
     (Indagationes Mathematicae 34, 1972) and the σ-calculus operations
     of Abadi, Cardelli, Curien and Lévy (Explicit Substitutions, JFP
-    1991).
+    1991, the authors' version of 31 May 1991, §3.1, pp. 10–11: cons
+    [a · s], shift and the lifting [1 · (s ∘ ↑)] of its rule Abs, here
+    functions on indices rather than explicit substitutions).
 
     System: Linear. Layer: syntax.
 
