@@ -14,9 +14,16 @@
     first at ICFP 2012), §3.7, Theorem 2, p. 404, where every process
     reduces to one that is not a cut, the top-level form of cut
     elimination for classical linear logic; his proof is a sketch, and
-    the induction on the cut type and the heights is written here. The
-    hereditary
-    predicate is Session.Hereditary.
+    the induction on the cut type and the heights is written here.
+    Theorem 2 is stated for all of CP; here it holds for the fragment
+    of `Syntax.v`, which has the units 1 and ⊥, ⊗, ⅋, ⊕ and &, but no
+    forwarding, no units 0 and ⊤, no exponentials and no quantifiers,
+    so the axiom cases of his sketch do not arise. His reduction is
+    taken up to the structural equivalence of §3.7 (p. 402); here it is
+    `steps`, the closure of `Typing.v`'s `step`, whose rule `S_sym`
+    swaps the sides of a cut and `S_cut` reduces under one, in place of
+    that equivalence and of the sketch's recursive elimination of a cut
+    within a cut. The hereditary predicate is Session.Hereditary.
 
     System: Session. Layer: semantic metatheory.
 

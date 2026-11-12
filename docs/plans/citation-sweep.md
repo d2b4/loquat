@@ -29,13 +29,6 @@ locator, so that one reading serves the group.
 
 Open parts, high-risk first:
 
-- (4) Files behind present cells that cite a headline result of their
-  source (canonicity, normalization, soundness, consistency): the
-  `Canonicity.v`, `Consistency.v`, `Normalization.v` and
-  `*Fundamental.v` files of sections 4 to 7. Split on 2026-11-11 by
-  source; those already swept are left out:
-  - (4e) Sections 4 and 5: `Cost/Canonicity.v`,
-    `Cost/Normalization.v` and `Session/Normalization.v`.
 - (5) The rest of the files citing Huber, arXiv 1607.04156v2, by
   locator: Theorem 4.3 (p. 17), Theorem 4.19 (p. 23) and its cases
   (pp. 23–26), Remark 4.18 (p. 23), §2 (pp. 2–4), the lemmas of §3 and

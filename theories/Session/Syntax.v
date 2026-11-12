@@ -7,9 +7,10 @@
     fragment of CP in Wadler (Propositions as Sessions, JFP 24(2-3),
     2014, the version read; first at ICFP 2012), §3, Fig. 1, p. 391,
     after Caires and Pfenning (Session Types as Intuitionistic Linear
-    Propositions, CONCUR 2010, author's version, §§2-3). Forwarding, the exponentials and
-    the quantifiers are left out. Channels are de Bruijn indices
-    (Indagationes Mathematicae 34, 1972), as in `Linear/Syntax.v`; no
+    Propositions, CONCUR 2010, author's version, §§2-3). Forwarding,
+    the units 0 and ⊤, the exponentials and the quantifiers are left
+    out. Channels are de Bruijn indices (Indagationes Mathematicae 34,
+    1972), as in `Linear/Syntax.v`; no
     substitution is needed, since reduction only renames channels.
 
     System: Session. Layer: syntax.

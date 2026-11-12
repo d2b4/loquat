@@ -226,8 +226,8 @@ theory (`literature.md`).
 
 - The row follows Wadler's classical processes: session types are the
   multiplicative and additive propositions of classical linear logic,
-  and processes are typed by one-sided sequents. Forwarding, the
-  exponentials and the quantifiers are left out. Contexts are total
+  and processes are typed by one-sided sequents. Forwarding, the units
+  0 and ⊤, the exponentials and the quantifiers are left out. Contexts are total
   functions from channels to optional types. Reduction is top-level
   cut reduction.
 - Its Safe is preservation and communication safety, and its Bound is

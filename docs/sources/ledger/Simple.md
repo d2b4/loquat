@@ -292,13 +292,13 @@ Caires and Pfenning, CONCUR 2010, author's version; each file's
 | `Session/Checker.v` | written | The checker of `STLC/Checker.v`, splitting by free channels (linearity of the typing of Wadler, ICFP 2012) |
 | `Session/RenamingSteps.v` | written | Renaming commutes with the cut reductions of Wadler, ICFP 2012, for well-typed processes |
 | `Session/Hereditary.v` | written | A height-indexed hereditary normalization predicate for the top-level cut elimination of Wadler [2] |
-| `Session/Normalization.v` | written | Top-level cut elimination (Wadler, ICFP 2012) [3] |
+| `Session/Normalization.v` | written | Top-level cut elimination (Wadler, JFP 2014, §3.7, Theorem 2) [3] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
 1. `Session/Progress.v`: Caires and Pfenning, CONCUR 2010); the two-valued model of classical linear logic
 2. `Session/Hereditary.v`: ICFP 2012, closed under renaming
-3. `Session/Normalization.v`: every well-typed process reduces to one that is not a cut, by induction on the cut type and the heights
+3. `Session/Normalization.v`: every well-typed process reduces to one that is not a cut, by induction on the cut type and the heights; for the fragment of `Session/Syntax.v` (no forwarding, units 0 and ⊤, exponentials or quantifiers), with `steps` in place of reduction up to the structural equivalence of §3.7
 
 ## LibSteps
 
