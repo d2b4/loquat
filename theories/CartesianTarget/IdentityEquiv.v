@@ -57,8 +57,9 @@ Example contraction_bool :
   = lam (plam (pair (sq_at TBool (dvar 0) d0) (plam (sq_at TBool (dvar 1) (dvar 0))))).
 Proof. reflexivity. Qed.
 
-(** The paper's [isEquiv(f) := Πb:B.Contractible(HFiber(f, b))] (§2.7,
-    p. 443), for [f : T → B]. *)
+(** The paper's [isEquiv(f)] (§2.12, p. 450), which it names there
+    without defining: [Πb:B.Contractible(HFiber(f, b))], Voevodsky's
+    condition for [f : T → B] to be an equivalence (§2.7, p. 443). *)
 Definition is_equiv (T B : ty) (f : tm) : ty :=
   TPi B (contractible (hfiber (ty_ren S T) (ty_ren S B) (tm_ren S f) (var 0))).
 

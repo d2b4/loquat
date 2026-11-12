@@ -26,7 +26,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/Equivalences.v` | written | C4's `Equivalences.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
 | `CartesianTarget/ComGlue.v` | written | C4's `ComGlue.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449) |
 | `CartesianTarget/ComGlueLaws.v` | written | C4's `ComGlueLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441), §2.11 (pp. 448–449) |
-| `CartesianTarget/IdentityEquiv.v` | written | C4's `IdentityEquiv.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.12 (p. 450) |
+| `CartesianTarget/IdentityEquiv.v` | written | C4's `IdentityEquiv.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.12 (p. 450), which names `isEquiv` for p. 443's condition |
 | `CartesianTarget/ComU.v` | written | C4's `ComU.v`; Angiuli et al., MSCS 2021, §2.12 (p. 450) |
 | `CartesianTarget/Typing.v` | written | C4's `Typing.v`; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455); Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, §4.5 (p. 11); D5's `DeclarativeTyping.v` |
 | `CartesianTarget/Induction.v` | written | C4's `Induction.v` |
