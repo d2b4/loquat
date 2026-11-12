@@ -179,8 +179,8 @@ also goes into its standards.
 
 ## C2's completeness model and open computability
 
-- `apply cper_r_sim` (or `cper_l_sim`) to move a relation from a renamed computation back onto the original fails to unify: both take the similarity from the new computation to the old and move a relation only onto the renamed side. Similarity has no converse (`csim_eval` makes a renamed term's evaluation similar to the term's, never back), and they are not cofinal, since closures and reflected neutrals hold renamed terms. Use `cper_csim_iff`, which goes both ways. (2026-10-23)
-- Restating a lemma that moves a `cper` relation between a stage and its later stages: `cper_dshift_later`, `cper_unshift` (C2 and C3 only), `cper_l_wpath0`, `comp_eq_eval2` (`NbeLineStage.v`) and `wt_hyps_shift` (`NbeKanWhcom.v`) already do, from C2 on; search for them first. (2026-10-22)
+- `apply cper_r_sim` (or `cper_l_sim`) to move a `cper` relation from a renamed computation back onto the original: Unable to unify. Both take the similarity from the new computation to the old and move a relation only onto the renamed side; similarity has no converse (`csim_eval` makes a renamed term's evaluation similar to the term's, never back), and the two are not cofinal, since closures and reflected neutrals hold renamed terms. Use `cper_csim_iff`, which goes both ways. (2026-10-23)
+- Restating a lemma that moves a `cper` relation between a stage and its later stages: search first for `cper_dshift_later`, `cper_l_wpath0` and `comp_eq_eval2` (`NbeLineStage.v` of C2, C3 and C4), `cper_unshift` (C2 and C3 only) and `wt_hyps_shift` (`NbeKanWhcom.v` of C2, C3 and C4), which already do it. (2026-10-22)
 
 ## C4-SNe's evaluation
 
