@@ -379,3 +379,25 @@ the version read, the locator, the date, and the verdict.
 | `CartesianInterval/Pointed.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 and the observation before it (p. 23) | 2026-11-11 | differs, reworded: cited the remark for its prime faces and pointed hypotheses, which the paper does not name; the remark ranges over irreducible faces, now said, and the prime lists named as written here |
 | `CartesianGlue/Primes.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 and the observation before it (p. 23) | 2026-11-11 | differs, reworded: as `CartesianInterval/Pointed.v` |
 | `CartesianCircle/Primes.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 and the observation before it (p. 23) | 2026-11-11 | differs, reworded: as `CartesianInterval/Pointed.v` |
+| `CartesianPiSigma/NbeKanPi.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: cited (1) alone, where `NbeKan.v`'s predicate relates two compositions at the target and a composition to its tube's end on its cofibration, the theorem's (2) and (1)'s first conclusion in the completeness model; and from any `r` to any `r'`, relating a composition along a trivial direction to its base, which the theorem does not state, and not stating (1)'s second conclusion, the reduct; all now named |
+| `CartesianPiSigma/NbeKanPiBody.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as `NbeKanPi.v` |
+| `CartesianPiSigma/NbeKanPiLaws.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as `NbeKanPi.v` |
+| `CartesianPiSigma/NbeKanLinePi.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as `NbeKanPi.v`; it cited the theorem at p. 23 only, and now names case Pi-C |
+| `CartesianGlue/NbeKanPi.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianGlue/NbeKanPiBody.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianGlue/NbeKanPiLaws.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianGlue/NbeKanLinePi.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianCircle/NbeKanPi.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianCircle/NbeKanPiBody.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianCircle/NbeKanPiLaws.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianCircle/NbeKanLinePi.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianUniverses/NbeKanPi.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianUniverses/NbeKanPiBody.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianUniverses/NbeKanPiLaws.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianUniverses/NbeKanLinePi.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianPiSigma/OpenKanPi.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (1) (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: `kan_comp_pi` states (1)'s first conclusion only, the composition computable, from any `r` to any `r'` where the theorem's goes from `i0` to `i1`, now named, as in C3's `OpenKan.v`; the λ at the filler of the coerced argument is the case's (18) |
+| `CartesianGlue/OpenKanPi.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (1) (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianCircle/OpenKanPi.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (1) (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as C1c's; its ledger row gave p. 25 without the case |
+| `LibCubical/OpenKanPi.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (1) (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianPiSigma/ClosedKanPi.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (1) (p. 23), case Pi-C (p. 25) | 2026-11-11 | differs, reworded: as `OpenKanPi.v`, for the closed predicates; the case Pi-C it restates now named |
+| `CartesianPiSigma/ModelComPi.v` | Huber, arXiv 1607.04156v2 | Theorem 4.19 (p. 23), case Pi-C (p. 25) | 2026-11-11 | matches: a case of `ModelCom.v`'s predicate at the points 0 and 1, as C2's `ModelComPi.v`; the predicate's departures are left to part (5c3), with `ModelCom.v` |

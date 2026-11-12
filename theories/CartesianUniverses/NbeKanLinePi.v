@@ -7,16 +7,24 @@
     [ckan_at_pi] (NbeKanPi.v) assembles them.
 
     Source: Written here, following C3's NbeKanLinePi.v
-    (CartesianCircle), unchanged but for its imports and C4's
-    relations. Departures: the predicate has a level; the case takes
-    the context's validity, where C3's takes the family's validity
-    ([csem_wf_ty]), which [ckan_at_pi] no longer asks; and C4's
-    [ceenv_shift_ccons] states its equation the other way round. C3's
-    file follows C2's and C1c's NbeKanLinePi.v, and through them C1c's
-    OpenKan.v, whose Kan property of every type ([kan_comp]) is proved
-    by induction on the type, after Huber, Canonicity for Cubical Type
-    Theory, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), read in the
-    completeness model at judgment level (NbeSemJudg.v).
+    (CartesianCircle), unchanged but for its imports and C4's relations.
+    Departures: the predicate has a level; the case takes the context's
+    validity, where C3's takes the family's validity ([csem_wf_ty]),
+    which [ckan_at_pi] no longer asks; and C4's [ceenv_shift_ccons]
+    states its equation the other way round. C3's file follows C2's and
+    C1c's NbeKanLinePi.v, and through them C1c's OpenKan.v, whose Kan
+    property of every type ([kan_comp]) is proved by induction on the
+    type, after Huber, Canonicity for Cubical Type Theory, arXiv
+    1607.04156v2, Theorem 4.19 (p. 23), here its case Pi-C (p. 25), read
+    in the completeness model at judgment level (NbeSemJudg.v). The
+    predicate (NbeKan.v) relates two compositions at the target, and a
+    composition to its tube's end where its cofibration holds: the
+    theorem's (2), and the first conclusion of its (1), read in the
+    completeness model, from any [r] to any [r'] where the theorem's go
+    from [i0] to [i1]. It also relates a composition along a trivial
+    direction to its base, which the theorem does not state, and it does
+    not state the second conclusion of (1), the composition forced equal
+    to its reduct.
 
     System: CartesianUniverses. Layer: algorithms.
 

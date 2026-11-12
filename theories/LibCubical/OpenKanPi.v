@@ -23,8 +23,11 @@
     (Favonia) and Licata, Syntax and models of Cartesian cubical type
     theory, Mathematical Structures in Computer Science 31, 2021,
     published version, §2.9 (p. 446), after Huber, Canonicity for
-    Cubical Type Theory, arXiv 1607.04156v2, Theorem 4.19 (1), case
-    Pi-C (p. 25).
+    Cubical Type Theory, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C
+    (p. 25). Its [kan_comp_pi] states the first conclusion of
+    Theorem 4.19 (1), the composition computable, from any [r] to any
+    [r'] where the theorem's goes from [i0] to [i1]; the second, the
+    composition forced equal to its reduct, is not stated.
 
     System: LibCubical. Layer: semantic metatheory.
 

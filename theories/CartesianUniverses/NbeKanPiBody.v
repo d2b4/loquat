@@ -15,15 +15,22 @@
     C4's [cteq] is a derivation, so its symmetry and transitivity, and
     the reflexivity, symmetry and transitivity of [cper], ask the
     environments regular where C3's ask the types equal, and
-    [cteq_fam_common], which C3 states in its NbeCtx.v, is stated
-    here with those premises; the relation at Π is read through
+    [cteq_fam_common], which C3 states in its NbeCtx.v, is stated here
+    with those premises; the relation at Π is read through
     NbeKanPiLaws.v's [cper_pi_ap]; and a move of the environment and
     stage goes through NbeSemDsubst.v's [cper_eenv], since C4's
     [cper_ext] moves only the computations. C3's file follows C2's and
     C1c's NbeKanPiBody.v, and through them C1c's OpenKanPi.v, whose
     case of Π types ([kan_comp_pi]) it reads in the completeness model,
-    after Huber, Canonicity for Cubical Type Theory, arXiv
-    1607.04156v2, Theorem 4.19 (1), case Pi-C (p. 25).
+    after Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2,
+    Theorem 4.19, case Pi-C (p. 25). The predicate (NbeKan.v) relates
+    two compositions at the target, and a composition to its tube's end
+    where its cofibration holds: the theorem's (2), and the first
+    conclusion of its (1), read in the completeness model, from any [r]
+    to any [r'] where the theorem's go from [i0] to [i1]. It also
+    relates a composition along a trivial direction to its base, which
+    the theorem does not state, and it does not state the second
+    conclusion of (1), the composition forced equal to its reduct.
 
     System: CartesianUniverses. Layer: algorithms.
 

@@ -12,8 +12,16 @@
     Source: Written here, following C1c's NbeKanPiBody.v
     (CartesianPiSigma), unchanged but for its imports. C1c's file
     follows C1c's OpenKanPi.v, whose case of Π types ([kan_comp_pi]) it
-    reads in the completeness model, after Huber, Canonicity for Cubical Type Theory, arXiv
-    1607.04156v2, Theorem 4.19 (1), case Pi-C (p. 25).
+    reads in the completeness model, after Huber, Canonicity for Cubical
+    Type Theory, arXiv 1607.04156v2, Theorem 4.19, case Pi-C (p. 25).
+    The predicate (NbeKan.v) relates two compositions at the target, and
+    a composition to its tube's end where its cofibration holds: the
+    theorem's (2), and the first conclusion of its (1), read in the
+    completeness model, from any [r] to any [r'] where the theorem's go
+    from [i0] to [i1]. It also relates a composition along a trivial
+    direction to its base, which the theorem does not state, and it does
+    not state the second conclusion of (1), the composition forced equal
+    to its reduct.
 
     System: CartesianGlue. Layer: algorithms.
 

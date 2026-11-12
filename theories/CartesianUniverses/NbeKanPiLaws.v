@@ -18,15 +18,22 @@
     Departures: the line's types are equal at a level [l] (NbeKan.v);
     C4's [cteq] is a derivation where C3's is a proposition by recursion
     on the type, so the parts of equal Π types are read by inversion
-    ([cteq_pi_fam], [cteq_pi_parts]) and the relation at Π through NbeSemPi.v's
-    [cper_pi_iff] ([cper_pi_ap]); [cteq_ty_ren] is read from
-    NbeSimLevels.v's [teq_sim_lvl], as NbeSubstWk.v's [cper_ty_ren];
-    and C4's [cper_ext] moves only the computations, so a move of the
-    environment and stage goes through NbeSemDsubst.v's [cper_eenv].
-    C3's file follows C2's and C1c's NbeKanPiLaws.v, written for C1c's
-    NbeKanPi.v, which follows C1c's OpenKanPi.v ([kan_comp_pi]), after
-    Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2,
-    Theorem 4.19 (1), case Pi-C (p. 25).
+    ([cteq_pi_fam], [cteq_pi_parts]) and the relation at Π through
+    NbeSemPi.v's [cper_pi_iff] ([cper_pi_ap]); [cteq_ty_ren] is read
+    from NbeSimLevels.v's [teq_sim_lvl], as NbeSubstWk.v's
+    [cper_ty_ren]; and C4's [cper_ext] moves only the computations, so a
+    move of the environment and stage goes through NbeSemDsubst.v's
+    [cper_eenv]. C3's file follows C2's and C1c's NbeKanPiLaws.v,
+    written for C1c's NbeKanPi.v, which follows C1c's OpenKanPi.v
+    ([kan_comp_pi]), after Huber, Canonicity for Cubical Type Theory,
+    arXiv 1607.04156v2, Theorem 4.19, case Pi-C (p. 25). The predicate
+    (NbeKan.v) relates two compositions at the target, and a composition
+    to its tube's end where its cofibration holds: the theorem's (2),
+    and the first conclusion of its (1), read in the completeness model,
+    from any [r] to any [r'] where the theorem's go from [i0] to [i1].
+    It also relates a composition along a trivial direction to its base,
+    which the theorem does not state, and it does not state the second
+    conclusion of (1), the composition forced equal to its reduct.
 
     System: CartesianUniverses. Layer: algorithms.
 

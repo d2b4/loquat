@@ -62,7 +62,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/OpenKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); C1c's `OpenKan.v` |
 | `CartesianGlue/OpenKanPath.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); C1c's `OpenKanPath.v`; the proofs of its lemmas but `dctx_ins1` are `LibCubical/OpenKanPath.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenKanSigma.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), filling (p. 23) and case Si-C (pp. 25–26); Angiuli et al., MSCS 2021, §2.8 (p. 445); C1c's `OpenKanSigma.v`; the proofs of its lemmas are `LibCubical/OpenKanSigma.v`'s since 2026-11-02 |
-| `CartesianGlue/OpenKanPi.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C (p. 25); Angiuli et al., MSCS 2021, §2.9 (p. 446); C1c's `OpenKanPi.v`, without its `ocomp_com`; the proofs of its lemmas are `LibCubical/OpenKanPi.v`'s since 2026-11-02 |
+| `CartesianGlue/OpenKanPi.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C (p. 25), its first conclusion only, from any `r` to any `r'`; Angiuli et al., MSCS 2021, §2.9 (p. 446); C1c's `OpenKanPi.v`, without its `ocomp_com`; the proofs of its lemmas are `LibCubical/OpenKanPi.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenGlueRules.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.16 (3) and (5) (pp. 21–22); the proofs of its theorems are `LibCubical/OpenGlueRules.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenIntro.v` | written | Huber, arXiv 1607.04156v2, Cases Si-C (p. 7) and Pa-C (p. 8); C1c's `OpenIntro.v`, unchanged; the proofs of its theorems are `LibCubical/OpenIntro.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenFiber.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448); Huber, arXiv 1607.04156v2, Cases Si-C and Pa-C (pp. 7–8); the proofs of its lemmas are `LibCubical/OpenFiber.v`'s and `LibCubical/OpenContr.v`'s since 2026-11-02 |
@@ -171,13 +171,13 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeKanFill.v` | written | C1c's `NbeKanFill.v` and `OpenKanSigma.v` (`ocomp_fill`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), filling, p. 23 |
 | `CartesianGlue/NbeKanSigmaLaws.v` | written | C1c's `NbeKanSigmaLaws.v` |
 | `CartesianGlue/NbeKanSigma.v` | written | C1c's `NbeKanSigma.v` and `OpenKanSigma.v` (`kan_comp_sigma`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Si-C, pp. 25–26 |
-| `CartesianGlue/NbeKanPiLaws.v` | written | C1c's `NbeKanPiLaws.v`; Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C, p. 25 |
-| `CartesianGlue/NbeKanPiBody.v` | written | C1c's `NbeKanPiBody.v` and `OpenKanPi.v` (`kan_comp_pi`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C, p. 25 |
-| `CartesianGlue/NbeKanPi.v` | written | C1c's `NbeKanPi.v` and `OpenKanPi.v` (`kan_comp_pi`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C, p. 25 |
+| `CartesianGlue/NbeKanPiLaws.v` | written | C1c's `NbeKanPiLaws.v`; Huber, arXiv 1607.04156v2, Theorem 4.19, case Pi-C, p. 25: its (2) and (1)'s first conclusion, in the completeness model, from any `r` to any `r'` |
+| `CartesianGlue/NbeKanPiBody.v` | written | C1c's `NbeKanPiBody.v` and `OpenKanPi.v` (`kan_comp_pi`); Huber, arXiv 1607.04156v2, Theorem 4.19, case Pi-C, p. 25: its (2) and (1)'s first conclusion, in the completeness model, from any `r` to any `r'` |
+| `CartesianGlue/NbeKanPi.v` | written | C1c's `NbeKanPi.v` and `OpenKanPi.v` (`kan_comp_pi`); Huber, arXiv 1607.04156v2, Theorem 4.19, case Pi-C, p. 25: its (2) and (1)'s first conclusion, in the completeness model, from any `r` to any `r'` |
 | `CartesianGlue/NbeKanPathLaws.v` | written | C1c's `NbeKanPathLaws.v` |
 | `CartesianGlue/NbeKanPath.v` | written | C1c's `NbeKanPath.v` and `OpenKanPath.v` (`kan_comp_path`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23, case Pa-C, p. 26 |
 | `CartesianGlue/NbeKanLine.v` | written | C1c's `NbeKanLine.v` (but for `ckv`) and `OpenKan.v` (`kan_comp`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23 |
-| `CartesianGlue/NbeKanLinePi.v` | written | C1c's `NbeKanLinePi.v` and `OpenKan.v` (`kan_comp`), its case at Π; Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23 |
+| `CartesianGlue/NbeKanLinePi.v` | written | C1c's `NbeKanLinePi.v` and `OpenKan.v` (`kan_comp`), its case at Π; Huber, arXiv 1607.04156v2, Theorem 4.19, p. 23, case Pi-C, p. 25: its (2) and (1)'s first conclusion, in the completeness model, from any `r` to any `r'` |
 | `CartesianGlue/NbeKanGlueOn.v` | written | C2's `OpenKanGlue.v` (`ocomp_com`, a Glue type on its cofibration along the line), read in the completeness model of `NbePer.v` |
 | `CartesianGlue/NbeKanFiber.v` | written | C2's `OpenFiber.v` (`ocompty_hfiber`, `kan_comp_hfiber`); Angiuli et al., MSCS 31 (2021), §2.7, pp. 442–443 |
 | `CartesianGlue/NbeKanContr.v` | written | C2's `OpenFiber.v` (`ocomp_contr_path`, `ocomp_contr_extend`); Angiuli et al., MSCS 31 (2021), §2.7, pp. 442–443 |

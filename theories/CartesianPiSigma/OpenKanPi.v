@@ -13,9 +13,13 @@
     in Computer Science 31, 2021, published version, §2.9 (p. 446),
     after Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2,
     Theorem 4.19 (1), case Pi-C (p. 25), and C1b's [ocomp_com]
-    (CartesianPaths, OpenKan.v) for the induction. The proofs
-    of the Π case are LibCubical.OpenKanPi's, taken at C1a's and this row's syntax,
-    judgments and computability.
+    (CartesianPaths, OpenKan.v) for the induction. The proofs of the Π
+    case are LibCubical.OpenKanPi's, taken at C1a's and this row's
+    syntax, judgments and computability. Its [kan_comp_pi] states the
+    first conclusion of Theorem 4.19 (1), the composition computable,
+    from any [r] to any [r'] where the theorem's goes from [i0] to [i1];
+    the second, the composition forced equal to its reduct, is not
+    stated.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
 

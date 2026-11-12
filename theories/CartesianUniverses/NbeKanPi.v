@@ -15,17 +15,24 @@
     Source: Written here, following C3's NbeKanPi.v (CartesianCircle),
     unchanged but for its imports and C4's relations. Departures: the
     predicate has a level (NbeKan.v); the parts of the Π type at the
-    target come by NbeKanPiLaws.v's [cteq_pi_fam], and the relation at
-    Π is read and proved through NbeSemPi.v's [cper_pi_iff], at a
-    derivation from the Π type at the target to itself; C4's relation
-    at Π is C3's clause, under every renaming and stage, so unlike the
+    target come by NbeKanPiLaws.v's [cteq_pi_fam], and the relation at Π
+    is read and proved through NbeSemPi.v's [cper_pi_iff], at a
+    derivation from the Π type at the target to itself; C4's relation at
+    Π is C3's clause, under every renaming and stage, so unlike the
     case at Σ no hypothesis on the family under renamings is added. The
     right side is a Π type (the decision of 2026-11-01 on the Kan
-    predicate's level and right sides). C3's file follows C2's and
-    C1c's NbeKanPi.v, and through them C1c's OpenKanPi.v, whose case of
-    Π types ([kan_comp_pi]) it reads in the completeness model, after
+    predicate's level and right sides). C3's file follows C2's and C1c's
+    NbeKanPi.v, and through them C1c's OpenKanPi.v, whose case of Π
+    types ([kan_comp_pi]) it reads in the completeness model, after
     Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2,
-    Theorem 4.19 (1), case Pi-C (p. 25).
+    Theorem 4.19, case Pi-C (p. 25). The predicate (NbeKan.v) relates
+    two compositions at the target, and a composition to its tube's end
+    where its cofibration holds: the theorem's (2), and the first
+    conclusion of its (1), read in the completeness model, from any [r]
+    to any [r'] where the theorem's go from [i0] to [i1]. It also
+    relates a composition along a trivial direction to its base, which
+    the theorem does not state, and it does not state the second
+    conclusion of (1), the composition forced equal to its reduct.
 
     System: CartesianUniverses. Layer: algorithms.
 

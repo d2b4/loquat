@@ -66,7 +66,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/OpenKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); C1b's `OpenKan.v` |
 | `CartesianPiSigma/OpenKanPath.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); C1b's `OpenKan.v`; the proofs of its lemmas but `dctx_ins1` are `LibCubical/OpenKanPath.v`'s since 2026-11-02 |
 | `CartesianPiSigma/OpenKanSigma.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), filling (p. 23) and case Si-C (pp. 25–26); Angiuli et al., MSCS 2021, §2.8 (p. 445) |
-| `CartesianPiSigma/OpenKanPi.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C (p. 25); Angiuli et al., MSCS 2021, §2.9 (p. 446); C1b's `OpenKan.v`; the proofs of its lemmas but `ocomp_com` are `LibCubical/OpenKanPi.v`'s since 2026-11-02 |
+| `CartesianPiSigma/OpenKanPi.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C (p. 25), its first conclusion only, from any `r` to any `r'`; Angiuli et al., MSCS 2021, §2.9 (p. 446); C1b's `OpenKan.v`; the proofs of its lemmas but `ocomp_com` are `LibCubical/OpenKanPi.v`'s since 2026-11-02 |
 | `CartesianPiSigma/TypingInversion.v` | written | Angiuli et al., MSCS 2021, §§2.1–2.10 and 2.13 (pp. 435–451), equality reflection for dimensions §2.5 (pp. 440–441); C1c's `DimConv.v` and `CtxConv.v` |
 | `CartesianPiSigma/Presupposition.v` | written | Angiuli et al., MSCS 2021, §§2.1–2.10 and 2.13 (pp. 435–451) |
 | `CartesianPiSigma/OpenTypeConv.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.8 (1) (p. 10); C1c's `OpenConversion.v` |
@@ -82,7 +82,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/ClosedKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), its first conclusion only, at `bool` and from any `r` to any `r'`, §3 (p. 6); C1b's `KanComputability.v` |
 | `CartesianPiSigma/ClosedKanPath.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Angiuli et al., MSCS 2021, §2.10 (p. 447); C1b's `KanComputability.v`; C1c's `OpenKanPath.v`; moved from `ClosedKan.v` |
 | `CartesianPiSigma/ClosedKanSigma.v` | written | Angiuli et al., MSCS 2021, §2.8 (p. 445); Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), case Si-C (pp. 25–26); C1c's `OpenKanSigma.v` |
-| `CartesianPiSigma/ClosedKanPi.v` | written | Angiuli et al., MSCS 2021, §2.9 (p. 446); Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); C1c's `OpenKanPi.v` |
+| `CartesianPiSigma/ClosedKanPi.v` | written | Angiuli et al., MSCS 2021, §2.9 (p. 446); Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), case Pi-C (p. 25), its first conclusion only, from any `r` to any `r'`; C1c's `OpenKanPi.v` |
 | `CartesianPiSigma/ClosedSubst.v` | written | Huber, arXiv 1607.04156v2, Definition 4.1 (p. 16), Remark 4.2 (5) (p. 17); C1c's `OpenSubst.v` and `OpenInstances.v` |
 | `CartesianPiSigma/ClosedIntro.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19), rules Si-C and Pa-C (§3, pp. 7–8); C1b's `Fundamental.v`; C1c's `OpenIntro.v` |
 | `CartesianPiSigma/ClosedFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and Remark 4.2 (5) (p. 17), unary where Definition 4.1 (p. 16) takes pairs of substitutions; C1b's `Fundamental.v`; C1c's `OpenFundamental.v` |
@@ -148,14 +148,14 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbeKanPathLaws.v` | written | for `NbeKanPath.v`, which follows C1c's `OpenKanPath.v` (`kan_comp_path`) |
 | `CartesianPiSigma/NbeKanPath.v` | written | C1c's `OpenKanPath.v` (`kan_comp_path`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23, case Pa-C, p. 26 |
 | `CartesianPiSigma/NbeKanLine.v` | written | C1c's `OpenKan.v` (`kan_comp`), by induction on the type; Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23 |
-| `CartesianPiSigma/NbeKanLinePi.v` | written | C1c's `OpenKan.v` (`kan_comp`), its case at Π; Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23 |
+| `CartesianPiSigma/NbeKanLinePi.v` | written | C1c's `OpenKan.v` (`kan_comp`), its case at Π; Huber, arXiv 1607.04156v2, Theorem 4.19, p. 23, case Pi-C, p. 25: its (2) and (1)'s first conclusion, in the completeness model, from any `r` to any `r'` |
 | `CartesianPiSigma/NbeKanLineAll.v` | written | C1c's `OpenKan.v` (`kan_comp`), by induction on the size of the type; Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23 |
 | `CartesianPiSigma/NbeKanFill.v` | written | C1c's `OpenKanSigma.v` (`ocomp_fill`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), filling, p. 23 |
 | `CartesianPiSigma/NbeKanSigmaLaws.v` | written | for `NbeKanSigma.v`, which follows C1c's `OpenKanSigma.v` (`kan_comp_sigma`) |
 | `CartesianPiSigma/NbeKanSigma.v` | written | C1c's `OpenKanSigma.v` (`kan_comp_sigma`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Si-C, pp. 25–26 |
-| `CartesianPiSigma/NbeKanPiLaws.v` | written | for the case of Π of the Kan predicate, after C1c's `OpenKanPi.v` (`kan_comp_pi`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C, p. 25 |
-| `CartesianPiSigma/NbeKanPiBody.v` | written | C1c's `OpenKanPi.v` (`kan_comp_pi`), the body of `com_pi`; Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C, p. 25 |
-| `CartesianPiSigma/NbeKanPi.v` | written | C1c's `OpenKanPi.v` (`kan_comp_pi`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C, p. 25 |
+| `CartesianPiSigma/NbeKanPiLaws.v` | written | for the case of Π of the Kan predicate, after C1c's `OpenKanPi.v` (`kan_comp_pi`); Huber, arXiv 1607.04156v2, Theorem 4.19, case Pi-C, p. 25: its (2) and (1)'s first conclusion, in the completeness model, from any `r` to any `r'` |
+| `CartesianPiSigma/NbeKanPiBody.v` | written | C1c's `OpenKanPi.v` (`kan_comp_pi`), the body of `com_pi`; Huber, arXiv 1607.04156v2, Theorem 4.19, case Pi-C, p. 25: its (2) and (1)'s first conclusion, in the completeness model, from any `r` to any `r'` |
+| `CartesianPiSigma/NbeKanPi.v` | written | C1c's `OpenKanPi.v` (`kan_comp_pi`); Huber, arXiv 1607.04156v2, Theorem 4.19, case Pi-C, p. 25: its (2) and (1)'s first conclusion, in the completeness model, from any `r` to any `r'` |
 | `CartesianPiSigma/NbeValidSubst.v` | written | the validity of substitutions of LogRel-Coq's logical relation (Adjedj et al., CPP 2024), as C1c's `NbeSubst.v` reads it |
 | `CartesianPiSigma/NbeValid.v` | written | C1c's `NbeSemForm.v`, its rules lifted to every substitution of dimensions as `DimStability.v`'s `judg_dsubst` lifts the typing rules |
 | `CartesianPiSigma/NbeFundMotive.v` | written | C1c's motives of the fundamental lemma, after C1b's `NbeFundamental.v` (`split_coh`, `com_coh`); Hu, Jang and Pientka, JFP 2023, §6.4, Theorem 6.7, p. 29, published version |

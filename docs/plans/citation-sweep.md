@@ -31,8 +31,20 @@ Open parts, high-risk first:
 
 - (5) The rest of the files citing Huber, arXiv 1607.04156v2, by
   locator. Split on 2026-11-11, by the files left unswept that day:
-  - (5c) Theorem 4.19 (p. 23) and its cases (pp. 23–26): 53 files,
-    to split by case when it starts.
+  - (5c) Theorem 4.19 (p. 23) and its cases (pp. 23–26), 62 files
+    left on 2026-11-11 (a file swept for another source counted when
+    its row did not read 4.19), split by case that day:
+    - (5c2) cases Si-C and Pa-C (pp. 25–26): the NbeKanSigma.v and
+      NbeKanPath.v files of C1c to C4, the OpenKanSigma.v files of
+      C1c, C2, C3 and LibCubical, the OpenKanPath.v files of C1c, C2
+      and LibCubical, C1c's ClosedKanSigma.v, ClosedKanPath.v,
+      ModelComSigma.v and ModelComPath.v, and C2's ModelComPath.v (20
+      files).
+    - (5c3) the theorem as a whole and filling, (14) (pp. 23–24): the
+      NbeKanFill.v, NbeKanLine.v and NbeSemCom.v files of C1c to C4,
+      C1c's NbeKanLineAll.v, ModelCom.v, ModelComAll.v and
+      ModelKanRules.v, the OpenKan.v files of C1b, C1c and C2, and
+      C1b's KanComputability.v (20 files).
   - (5d) §2 (pp. 2–4), the lemmas of §3 and §4, and Corollaries 4.21
     and 4.22: about 25 files.
 - (6) The other cubical sources: Angiuli et al., MSCS 31 (2021);
