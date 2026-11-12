@@ -17,7 +17,7 @@ version). No code is adapted.
 | File | Kind | Follows |
 | --- | --- | --- |
 | `CartesianUniverses_SNe/Typing.v` | written | The rules of C1b-SNe's `Typing.v`, and those of C4's `Typing.v` for one universe with codes of booleans and path types; Angiuli et al., MSCS 2021, §2.10, §2.12, §2.13 [1] |
-| `CartesianUniverses_SNe/Stability.v` | written | C1b-SNe's `Stability.v`, with C4's cases of the universe; Angiuli et al., MSCS 2021, §2.3, §2.6 |
+| `CartesianUniverses_SNe/Stability.v` | written | C1b-SNe's `Stability.v`, with C4's cases of the universe; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441) |
 | `CartesianUniverses_SNe/Presupposition.v` | written | C4's `Presupposition.v`, for the fragment |
 | `CartesianUniverses_SNe/Examples.v` | written | The rules of `Typing.v`; Angiuli et al., MSCS 2021, §2.10, §2.12 |
 | `CartesianUniverses_SNe/Reduction.v` | written | C1b-SNe's `Reduction.v`, with C4-SNe's path β premise; Huber, arXiv 1607.04156v2, §2 (pp. 2–4), its path types dependent over the dimension, where Huber's `Path` is not |

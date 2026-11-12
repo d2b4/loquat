@@ -8,7 +8,9 @@
     which follow the admissible structural rules of Angiuli, Brunerie,
     Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
     Cartesian cubical type theory, MSCS 31, 2021, published version,
-    §2.3, p. 436. The equivalences' open terms add a binder of a term
+    §2.3 (the dimension context, p. 436), §2.4 (weakening and cut of
+    cofibrations, p. 439) and §2.6 (renaming and weakening of terms,
+    p. 441). The equivalences' open terms add a binder of a term
     of any type to C2's binder of [bool] in [if].
 
     System: CartesianGlue_Plain. Layer: syntactic metatheory.

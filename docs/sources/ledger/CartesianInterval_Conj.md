@@ -25,7 +25,7 @@ cofibrations of its §2.16 (p. 454). No code is adapted.
 | `CartesianInterval_Conj/NormalEquiv.v` | written | C1a's `NormalEquiv.v`, for conjunctions of equations |
 | `CartesianInterval_Conj/Decision.v` | written | C1a's `Decision.v`, a conjunction of the goal's normal form checked under the unifier, and C1a's `Unify.v`'s lemmas that equations entail their unifier, restated; Angiuli et al., MSCS 2021, §2.4 (p. 439), §2.16 (p. 454) |
 | `CartesianInterval_Conj/Examples.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 438) for two equations, §2.16 (p. 455) for the boundary of the Kan operation of identity types |
-| `CartesianInterval_Conj/Unifiers.v` | written | C1a's `Unifiers.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.5 (pp. 440–441) |
+| `CartesianInterval_Conj/Unifiers.v` | written | C1a's `Unifiers.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (p. 439) |
 | `CartesianInterval_Conj/Clauses.v` | written | C1a's `Faces.v`, its orientation of equations; for the conjunctions of Angiuli et al., MSCS 2021, §2.16 (p. 454) |
 | `CartesianInterval_Conj/ClauseOrder.v` | written | for `Faces.v`, over C1a's `EqnSort.v` |
 | `CartesianInterval_Conj/Faces.v` | written | C1a's `Faces.v` and `FacesCanon.v`; Huber, arXiv 1607.04156v2, p. 23 (irreducible cofibrations, before Remark 4.18); Angiuli et al., MSCS 2021, §2.16 (p. 454) |

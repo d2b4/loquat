@@ -7,7 +7,8 @@
     decoding, as in CartesianUniverses.DimStability and
     CartesianUniverses.Renaming (C4); these follow Angiuli, Brunerie,
     Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
-    Cartesian cubical type theory, MSCS 31, 2021, §2.3 and §2.6.
+    Cartesian cubical type theory, MSCS 31, 2021, published version,
+    §2.3 (p. 436) and §2.6 (p. 441).
 
     System: CartesianUniverses_SNe. Layer: syntactic metatheory.
 

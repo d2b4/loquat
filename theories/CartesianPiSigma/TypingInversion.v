@@ -10,8 +10,8 @@
     Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian
     cubical type theory, Mathematical Structures in Computer Science 31,
     2021, published version, §§2.1–2.10 and 2.13 (pp. 435–451). The
-    first is the equality reflection for dimensions of §2.5
-    (pp. 440–441), reached through DimConv.v: at a fresh dimension [x],
+    first is the equality reflection for dimensions of §2.4
+    (p. 439), reached through DimConv.v: at a fresh dimension [x],
     under [x = r], [x] is both [r] and [r'], and substituting [r] for
     [x] gives the equality.
     The last substitutes each variable for itself, the one under the

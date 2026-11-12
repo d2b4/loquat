@@ -55,7 +55,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/FillTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442, 444); C1c's `FillTyping.v`; its proofs are `LibCubical/FillTyping.v`'s since 2026-11-02 |
 | `CartesianGlue/ComPiSigmaTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446); C1c's `ComPiSigmaTyping.v`; its proofs are `LibCubical/ComPiSigmaTyping.v`'s since 2026-11-02 |
 | `CartesianGlue/ComPiSigmaSteps.v` | written | Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446); C1c's `ComPiSigmaSteps.v` |
-| `CartesianGlue/TypingInversion.v` | written | Angiuli et al., MSCS 2021, §§2.1–2.11, 2.13 (pp. 435–451); C1c's `TypingInversion.v` |
+| `CartesianGlue/TypingInversion.v` | written | Angiuli et al., MSCS 2021, §§2.1–2.11, 2.13 (pp. 435–451), equality reflection §2.4 (p. 439); C1c's `TypingInversion.v` |
 | `CartesianGlue/FiberTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448), which type `contr_extend_partial` and `glue_to_fiber` without a derivation; its proofs are `LibCubical/FiberTyping.v`'s since 2026-11-02 |
 | `CartesianGlue/WeakGlueTyping.v` | written | Angiuli et al., MSCS 2021, §2.11 (p. 448); the proofs of its lemmas on `wglue` are `LibCubical/WeakGlueTyping.v`'s since 2026-11-02 |
 | `CartesianGlue/ComGlueTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (pp. 448–449), which derive no typing of the equation's right side; its proofs are `LibCubical/ComGlueTyping.v`'s since 2026-11-02, and `entails_all_shift` is C1a's, in `CartesianInterval/NormalEquiv.v` |

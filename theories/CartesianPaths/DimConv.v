@@ -6,11 +6,12 @@
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
     type theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.3 (dimension substitution, p. 436) and §2.5
-    (judgmental equality, pp. 440–441), whose equality reflection makes
-    an entailed equation of dimensions an equality of the judgments
-    that mention them; and Huber, Canonicity for Cubical Type Theory,
-    arXiv 1607.04156v2, Remark 4.18 (p. 23), which uses such a lemma to
+    published version, §2.3 (dimension substitution and its
+    functionality principles, pp. 436–437) and §2.4 (cofibrations,
+    pp. 439–440), whose equality reflection makes an entailed equation
+    of dimensions an equality of the judgments that mention them (the
+    admissible rules of p. 440); and Huber, Canonicity for Cubical Type
+    Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23), which uses such a lemma to
     recover a judgment under a restriction from its instances.
 
     The hypothesis on [σ] is C1a's [entails_unifier]. The right side of

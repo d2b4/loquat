@@ -21,8 +21,8 @@
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
     type theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.3 (dimension substitution, p. 436) and §2.5
-    (equality reflection, pp. 440–441), and Huber, Canonicity for
+    published version, §2.3 (dimension substitution, p. 436) and §2.4
+    (equality reflection, p. 439), and Huber, Canonicity for
     Cubical Type Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23).
     Moved from C1b's DimConv.v, CtxConv.v, KanTyping.v,
     NormalSystems.v, Restriction.v, NormalTrees.v and GluingComBool.v

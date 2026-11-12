@@ -18,7 +18,7 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | File | Kind | Follows |
 | --- | --- | --- |
 | `CartesianGlue_Plain/Typing.v` | written | The rules of C2's `Typing.v` for the fragment; Angiuli et al., MSCS 2021, §2.4, §2.11 (p. 447), §2.13 (p. 451) |
-| `CartesianGlue_Plain/Stability.v` | written | C2's `CofStability.v`, `DimStability.v` and `Renaming.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
+| `CartesianGlue_Plain/Stability.v` | written | C2's `CofStability.v`, `DimStability.v` and `Renaming.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4 (p. 439), §2.6 (p. 441) |
 | `CartesianGlue_Plain/Substitution.v` | written | C2's `Substitution.v`, for the fragment; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 | `CartesianGlue_Plain/Functionality.v` | written | C2's `Functionality.v`, for the fragment; Angiuli et al., MSCS 2021, §2.5, the functionality principles (p. 441), for every variable at once, and §2.6 (p. 441) |
 | `CartesianGlue_Plain/Inversion.v` | written | C2's `EquivTyping.v`, `CtxConv.v`, `TypingInversion.v` and `GlueTyping.v`, for the fragment; Angiuli et al., MSCS 2021, §2.11 (pp. 447–449) |

@@ -31,7 +31,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/ModelLaws.v` | written | `Model.v`; σ-calculus |
 | `CartesianPaths/ModelFacts.v` | written | `Model.v`; C1a's `Semantics.v` |
 | `CartesianPaths/Consistency.v` | written | The rules of `Typing.v`; C1a's `Semantics.v` |
-| `CartesianPaths/DimConv.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.5 (pp. 440–441); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianPaths/DimConv.v` | written | Angiuli et al., MSCS 2021, §2.3 (pp. 436–437), §2.4 (pp. 439–440); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianPaths/Restriction.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1a's `Decision.v`, `Normal.v`, `Unify.v` |
 | `CartesianPaths/Injectivity.v` | written | Huber, arXiv 1607.04156v2, §3, rule Pa-E (p. 7), with its lines compared under the dimension where the paper's `Path` has one type; the rules of `Typing.v` |
 | `CartesianPaths/Computability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 5–13), Lemmas 3.6 (3), 3.8 (1)(a) and 3.11 (pp. 10, 13), with paths over a line and no typing or endpoints asked at a path type; forced equality as judgmental equality |
@@ -46,7 +46,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/DimLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); CartesianPaths_SNe's Stability.v |
 | `CartesianPaths/OpenComputability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 5–13), Lemmas 3.8 (1)(a) and 3.11 (pp. 10, 13), under judgmental equality of types; CartesianPaths_SNe's Computability.v |
 | `CartesianPaths/Reflection.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9), Construction 39 (p. 12); CartesianPaths_SNe's Reflection.v |
-| `CartesianPaths/CtxConv.v` | written | Angiuli et al., MSCS 2021, §2.5 (pp. 440–441); its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
+| `CartesianPaths/CtxConv.v` | written | Angiuli et al., MSCS 2021, §2.4, equality reflection (p. 439); its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
 | `CartesianPaths/NormalSystems.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianPaths/OpenKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), its first conclusion only, from any `r` to any `r'`; Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22) |
 | `CartesianPaths/OpenSubst.v` | written | Huber, arXiv 1607.04156v2, §4, Definition 4.1 (p. 16), over single substitutions where it takes pairs |

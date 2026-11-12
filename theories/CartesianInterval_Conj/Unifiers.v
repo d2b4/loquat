@@ -10,7 +10,7 @@
     Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
     Cartesian cubical type theory, Mathematical Structures in Computer
     Science 31, 2021, published version, §2.3 (dimension substitution,
-    p. 436) and §2.5 (equality reflection, pp. 440–441). The proofs go
+    p. 436) and §2.4 (equality reflection, p. 439). The proofs go
     through C1a-Conj's completeness for the cube model
     ([Decision.v]).
 

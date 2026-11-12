@@ -5,9 +5,9 @@
     Source: Written here, following CartesianPaths.DimStability and
     CartesianPaths.Renaming (C1b), which follow Angiuli, Brunerie,
     Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
-    Cartesian cubical type theory, MSCS 31, 2021, §2.3 and §2.6; without
-    cofibrations, and with no binder of term variables in the
-    judgments.
+    Cartesian cubical type theory, MSCS 31, 2021, published version,
+    §2.3 (p. 436) and §2.6 (p. 441); without cofibrations, and with no
+    binder of term variables in the judgments.
 
     System: CartesianPaths_SNe. Layer: syntactic metatheory.
 

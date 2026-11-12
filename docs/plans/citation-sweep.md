@@ -35,8 +35,20 @@ Open parts, high-risk first:
   with no row for the source and locator that day, counted as
   `pitfalls.md` says; the parts left:
   - (6d) Angiuli et al., MSCS 31 (2021), §2 by subsection, the rules
-    of the theory: about 460 files cite it, most by subsection, so this
-    part is split again when it starts, by subsection.
+    of the theory. Split on 2026-11-12 by the files citing each
+    subsection with no row for the source and that subsection, counted
+    as for (6); a file citing several subsections is swept for each in
+    the part that takes it, the counts after (6d1):
+    - (6d2) §2.4, cofibrations: 59 files.
+    - (6d3) §2.5 and §2.6, judgmental equality and term structural
+      rules: 9 and 39 files.
+    - (6d4) §2.7, the Kan operation: 101 files, split again when it
+      starts.
+    - (6d5) §2.8 and §2.9, Σ and Π types: 32 and 32 files.
+    - (6d6) §2.10, path types: 50 files.
+    - (6d7) §2.11, Glue types: 153 files, split again when it starts.
+    - (6d8) §§2.12 to 2.16, universes, booleans, natural numbers and
+      identity types: 22, 12, 4 and 20 files.
   - (6e) Abel's habilitation thesis, and the rest, by source.
 - (7) Sections 1 to 6 and `NumFuzz`, `Session`, `AARA` and `Cost`, by
   source.
