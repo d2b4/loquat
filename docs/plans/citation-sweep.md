@@ -34,8 +34,6 @@ Open parts, high-risk first:
   `Canonicity.v`, `Consistency.v`, `Normalization.v` and
   `*Fundamental.v` files of sections 4 to 7. Split on 2026-11-11 by
   source; those already swept are left out:
-  - (4d) Section 6: the `Fundamental.v`, `Canonicity.v` and
-    `Consistency.v` files of the MLTT rows, after LogRel-Coq.
   - (4e) Sections 4 and 5: `Cost/Canonicity.v`,
     `Cost/Normalization.v` and `Session/Normalization.v`.
 - (5) The rest of the files citing Huber, arXiv 1607.04156v2, by

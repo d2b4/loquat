@@ -1,6 +1,7 @@
 (** Canonicity for D3's natural numbers: every closed term of type ℕ
     is convertible to a numeral. D3's logical relation is in [Prop], so
-    the conversion comes out under [inhabited].
+    the conversion comes out under [inhabited], and the numeral under
+    [exists] where LogRel-Coq's [nat_canonicity] gives it by [∑].
 
     Source: Written here, following MLTTSigmaId.TypingProperties.Canonicity,
     itself written after the logical relation of LogRel-Coq (Adjedj,

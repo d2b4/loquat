@@ -7,7 +7,11 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Fundamental.v at commit 9ca549d, from the lemma
-    Fundamental to the end.
+    Fundamental to the end. Departure: weak J has no computation rule,
+    so upstream's case of it (FundTmEqIdElimRefl) is replaced by the
+    cases of [tIdElimComp], the term proving it propositionally
+    (FundTmIdElimComp, FundTmEqIdElimComp); the statement is
+    upstream's, over D2-W's judgments.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
 

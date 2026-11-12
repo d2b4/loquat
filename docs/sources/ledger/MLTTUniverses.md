@@ -133,7 +133,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/TypingProperties/Normalisation.v` | written | following the corollaries `_tm_norm` and `_ty_norm` of LogRel-Coq [79] |
 | `MLTTUniverses/TypingProperties/NormalisationType.v` | written | following the Type-valued normalisation of LogRel-Coq [80] |
 | `MLTTUniverses/TypingProperties/Consistency.v` | written | following LogRel-Coq `theories/TypingProperties/NormalisationConsequences.v` at `9ca549d` [81] |
-| `MLTTUniverses/TypingProperties/Canonicity.v` | written | following `MLTTSigmaId/TypingProperties/Canonicity.v`, with the conversion under `inhabited` |
+| `MLTTUniverses/TypingProperties/Canonicity.v` | written | following `MLTTSigmaId/TypingProperties/Canonicity.v`, with the conversion under `inhabited` and the numeral under `exists`, where upstream's `nat_canonicity` has `∑` |
 | `MLTTUniverses/TypingProperties/Stability.v` | adapted | `MLTTSigmaId/TypingProperties/Stability.v` and `SubstConsequences.v` [82] |
 | `MLTTUniverses/TypingProperties/ConvCtx.v` | adapted | `MLTTSigmaId/TypingProperties/ConvCtx.v`; `in_ctx_conv_l`, which nothing used, deleted on 2026-11-05 [83] |
 | `MLTTUniverses/TypingProperties/TypeUniqueness.v` | written | following the generation lemma and injectivity of type constructors of LogRel-Coq at `9ca549d` [84] |
