@@ -13,7 +13,8 @@
     for the Kan operations of Angiuli, Brunerie, Coquand, Harper, Hou
     (Favonia) and Licata, Syntax and models of Cartesian cubical type
     theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.
+    published version, §§2.7–2.11 and 2.13 (pp. 441–451), at the types
+    C3 shares with it; the circle's are those of C3's Typing.v.
 
     System: CartesianCircle. Layer: algorithms.
 

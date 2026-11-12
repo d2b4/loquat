@@ -5,8 +5,10 @@
     Source: Written here. The laws are what Angiuli, Brunerie, Coquand,
     Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian
     cubical type theory, Mathematical Structures in Computer Science
-    31, 2021, published version, §2.16 (p. 454) uses of "propositional
-    univalence": that a judgment under [α] holds under an equal [β].
+    31, 2021, published version, §2.16, use of its rule of
+    "propositional univalence" (p. 454) in the Kan operation of
+    identity types (p. 455): that a judgment under [α] holds under an
+    equal [β].
 
     System: CartesianInterval_Conj. Layer: syntactic metatheory.
 

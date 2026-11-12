@@ -34,17 +34,6 @@ Open parts, high-risk first:
   thesis; and the rest, by source. Split on 2026-11-12, by the files
   with no row for the source and locator that day, counted as
   `pitfalls.md` says; the parts left:
-  - (6d) Angiuli et al., MSCS 31 (2021), §2 by subsection, the rules
-    of the theory. Split on 2026-11-12 by the files citing each
-    subsection with no row for the source and that subsection, counted
-    as for (6); a file citing several subsections is swept for each in
-    the part that takes it, the counts after (6d1), the parts left:
-    - (6d8) §§2.12 to 2.16, universes, booleans, natural numbers and
-      identity types. Split on 2026-11-12 by subsection, the files
-      citing each with no row for it, counted as for (6d); §2.15 has
-      none; the parts left:
-      - (6d8d) §2.16, identity types (pp. 453–455): 21 files of C5 and
-        C1a-Conj.
   - (6e) Abel's habilitation thesis, and the rest, by source.
 - (7) Sections 1 to 6 and `NumFuzz`, `Session`, `AARA` and `Cost`, by
   source.
