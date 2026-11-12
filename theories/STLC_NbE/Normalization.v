@@ -9,7 +9,9 @@
     (Normalization by Evaluation: Dependent Types and Impredicativity,
     habilitation thesis, LMU Munich, 2013, chapter 2): the fundamental
     lemma of the Kripke relation of `LogicalRelation.v`, at the
-    environment that reflects the variables.
+    environment that reflects the variables, as in §2.6 (pp. 15–16),
+    there for System T and here for booleans, with renamings for the
+    thesis's context extensions.
 
     System: STLC_NbE. Layer: semantic metatheory.
 

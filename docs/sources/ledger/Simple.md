@@ -94,10 +94,10 @@ copies of those files are gone.
 | `STLC_NbE/Sigma.v` | written | σ-calculus of Abadi, Cardelli, Curien and Lévy, as in `STLC/Sigma.v` [1] |
 | `STLC_NbE/Conversion.v` | written | Typed βη-equality after Harper and Pfenning, TOCL 2005, and Abel, habilitation thesis, 2013 |
 | `STLC_NbE/ConvStability.v` | written | The usual stability order, as in `STLC/Substitution.v` |
-| `STLC_NbE/Normal.v` | written | Normal and neutral forms after Berger and Schwichtenberg, LICS 1991, and Abel, habilitation thesis, 2013, ch. 2 |
+| `STLC_NbE/Normal.v` | written | Normal and neutral forms after Berger and Schwichtenberg, LICS 1991, and Abel, habilitation thesis, 2013, ch. 2, Fig. 2.3, there for System T, here with booleans and a conditional |
 | `STLC_NbE/Semantics.v` | written | Reflection and reification after Berger and Schwichtenberg, LICS 1991 [2] |
 | `STLC_NbE/LogicalRelation.v` | written | Glueing relation of Altenkirch [3] |
-| `STLC_NbE/Normalization.v` | written | Berger and Schwichtenberg, LICS 1991; soundness as in Abel, habilitation thesis, 2013, ch. 2 |
+| `STLC_NbE/Normalization.v` | written | Berger and Schwichtenberg, LICS 1991; soundness as in Abel, habilitation thesis, 2013, §2.6, there for System T over context extensions, here for booleans over renamings |
 | `STLC_NbE/Canonicity.v` | written | Canonicity from normal forms, as in Abel, habilitation thesis, 2013; canonical forms of Pierce, TAPL lemma 9.3.4 |
 | `STLC_NbE/Checker.v` | written | As `STLC/Checker.v`: Pierce, TAPL ch. 10; Pierce and Turner, TOPLAS 2000; synthesis returns a derivation |
 
@@ -105,7 +105,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 
 1. `STLC_NbE/Sigma.v`: the equations past `subst1` and `ren S` that STLC lacks
 2. `STLC_NbE/Semantics.v`: Kripke function space after Altenkirch, Hofmann and Streicher, CTCS 1995
-3. `STLC_NbE/LogicalRelation.v`: Hofmann and Streicher, CTCS 1995, in the syntactic form of Abel, habilitation thesis, 2013, ch. 2
+3. `STLC_NbE/LogicalRelation.v`: Hofmann and Streicher, CTCS 1995, in the syntactic form of Abel, habilitation thesis, 2013, §2.6, there for System T over context extensions with liftable neutrals, here for booleans over renamings
 
 ## SystemF
 
@@ -120,9 +120,9 @@ the works listed.
 | `SystemF/Substitution.v` | written | Type substitution, then term renaming and substitution, as in `SystemT/Substitution.v` |
 | `SystemF/Safety.v` | written | Pierce, TAPL sec. 23.5; Wright and Felleisen 1994 |
 | `SystemF/TermSigma.v` | written | σ-calculus composition laws for terms with two sorts of variable |
-| `SystemF/LogicalRelation.v` | written | Girard 1972; Girard, Lafont and Taylor, Proofs and Types, ch. 14, in a call-by-value form |
-| `SystemF/Normalization.v` | written | Girard 1972; Girard, Lafont and Taylor, Proofs and Types, ch. 14 |
-| `SystemF/Consistency.v` | written | Reynolds, IFIP 1983 (parametricity); Girard, Lafont and Taylor, Proofs and Types, ch. 14 |
+| `SystemF/LogicalRelation.v` | written | Girard 1972; Girard, Lafont and Taylor, Proofs and Types, ch. 14, in a call-by-value form whose candidates need no (CR 1–3) |
+| `SystemF/Normalization.v` | written | Girard 1972; Girard, Lafont and Taylor, Proofs and Types, ch. 14, whose strong normalisation is here weak, under call-by-value |
+| `SystemF/Consistency.v` | written | Reynolds, IFIP 1983 (parametricity); Girard, Lafont and Taylor, Proofs and Types, ch. 14, for the quantification over candidates only, theirs never being empty |
 | `SystemF/Checker.v` | written | Pierce, TAPL ch. 10 and 23 |
 
 Notes, continuing the Follows cell of the row marked with their number:

@@ -5,10 +5,16 @@
     Source: Written here. Both are corollaries of the candidate
     interpretation of `SystemF/LogicalRelation.v`, obtained by choosing
     the candidate for the bound type variable: the empty set for
-    consistency, and the set of the two arguments for canonicity, as
-    in Reynolds's parametricity (Types, Abstraction and Parametric
-    Polymorphism, IFIP Congress 1983) and Girard, Lafont and Taylor,
-    Proofs and Types, 1989, chapter 14.
+    consistency, and the set of the two arguments for canonicity, as in
+    Reynolds's parametricity (Types, Abstraction and Parametric
+    Polymorphism, IFIP Congress 1983). The quantification over
+    candidates at a universal type is that of Girard, Lafont and Taylor,
+    Proofs and Types, 1989, reprinted for the Web 2003, chapter 14
+    (§14.1, pp. 114–115); their candidates satisfy (CR 1–3) and so are
+    never empty (p. 115), so the empty candidate used here for
+    consistency is available only because this file's candidates need no
+    closure conditions. The book derives consistency, of second-order
+    arithmetic, from normalisation, in chapter 15 (p. 113).
 
     System: SystemF. Layer: semantic metatheory.
 

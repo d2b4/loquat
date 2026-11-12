@@ -5,8 +5,10 @@
 
     Source: Written here, following Girard's reducibility candidates
     (thèse d'État, 1972; Girard, Lafont and Taylor, Proofs and Types,
-    1989, chapter 14). In this call-by-value form a candidate is any
-    set of terms, a type denotes a set of closed values, and an
+    1989, reprinted for the Web 2003, chapter 14, §14.1.3, p. 115).
+    There a candidate is a set of terms of one type closed under (CR
+    1–3), and so never empty; in this call-by-value form a candidate is
+    any set of terms, a type denotes a set of closed values, and an
     expression is related when it evaluates to a related value; the
     candidates then need no closure conditions.
 

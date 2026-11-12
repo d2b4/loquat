@@ -3,11 +3,14 @@
 
     Source: Written here, following Girard's proof by reducibility
     candidates (thèse d'État, 1972; Girard, Lafont and Taylor, Proofs
-    and Types, 1989, chapter 14), in the call-by-value form of
-    `SystemF/LogicalRelation.v`. The fundamental lemma substitutes for
-    both sorts of variable: the type substitution only rewrites the
-    annotations, which reduction ignores, so it is independent of the
-    candidates.
+    and Types, 1989, reprinted for the Web 2003, chapter 14, p. 113), in
+    the call-by-value form of `SystemF/LogicalRelation.v`. The chapter
+    proves every term strongly normalisable, with a unique normal form
+    (p. 113); here, a closed well-typed term reaches a value under
+    call-by-value, which is weak normalisation. The fundamental lemma
+    substitutes for both sorts of variable: the type substitution only
+    rewrites the annotations, which reduction ignores, so it is
+    independent of the candidates.
 
     System: SystemF. Layer: semantic metatheory.
 

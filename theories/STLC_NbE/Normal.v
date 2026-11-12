@@ -6,9 +6,13 @@
     Berger and Schwichtenberg (An Inverse of the Evaluation Functional
     for Typed λ-calculus, LICS 1991) and Abel (Normalization by
     Evaluation: Dependent Types and Impredicativity, habilitation
-    thesis, LMU Munich, 2013, chapter 2). A neutral term is a variable
-    applied to normal forms, or a conditional stuck on a neutral; a
-    normal form is neutral only at the boolean type.
+    thesis, LMU Munich, 2013, chapter 2, Figure 2.3, p. 11). The
+    thesis's chapter is for System T, whose neutrals include a recursor
+    stuck on a neutral and whose normal forms are neutral only at the
+    natural numbers; here are the booleans and a conditional instead. A
+    neutral term is a variable applied to normal forms, or a conditional
+    stuck on a neutral; a normal form is neutral only at the boolean
+    type.
 
     System: STLC_NbE. Layer: syntax.
 

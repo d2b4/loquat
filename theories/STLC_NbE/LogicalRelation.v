@@ -5,11 +5,17 @@
 
     Source: Written here, following the glueing relation of Altenkirch,
     Hofmann and Streicher (Categorical Reconstruction of a Reduction
-    Free Normalization Proof, CTCS 1995, LNCS 953) in the syntactic
-    form of Abel (Normalization by Evaluation: Dependent Types and
+    Free Normalization Proof, CTCS 1995, LNCS 953) in the syntactic form
+    of Abel (Normalization by Evaluation: Dependent Types and
     Impredicativity, habilitation thesis, LMU Munich, 2013, chapter 2):
-    the relation is closed under renaming and conversion, and
-    reflection and reification preserve it, by induction on types.
+    the relation is closed under renaming and conversion, and reflection
+    and reification preserve it, by induction on types. The thesis's
+    relation (§2.6, p. 15) is for System T, with natural numbers, and
+    quantifies over extensions of the context, its values built from
+    liftable neutrals (§2.5); here the base type is the booleans, a
+    function is related at every renaming, and a boolean term converts
+    to its value's normal form in its own context, closure under
+    renaming being a lemma ([R_ren]).
 
     System: STLC_NbE. Layer: semantic metatheory.
 
