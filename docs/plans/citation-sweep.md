@@ -34,9 +34,8 @@ Open parts, high-risk first:
   thesis; and the rest, by source. Split on 2026-11-12, by the files
   with no row for the source and locator that day, counted as
   `pitfalls.md` says; the parts left:
-  - (6b) Sterling and Angiuli, arXiv 2101.11479v2, Figs. 6, 7 and 12
+  - (6b) Sterling and Angiuli, arXiv 2101.11479v2, Figs. 6 and 12
     (pp. 9 and 22), split on 2026-11-12:
-    - (6b2) Fig. 7 (p. 9): about 22 files.
     - (6b3) Figs. 6 (p. 9) and 12 (p. 22): about 14 files.
   - (6c) Sterling and Angiuli, Figs. 10 and 11 (p. 21): about 69
     files.

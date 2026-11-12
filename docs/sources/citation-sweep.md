@@ -542,3 +542,25 @@ the version read, the locator, the date, and the verdict.
 | `CartesianCircle/NbeKan.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4) | 2026-11-12 | matches: as C2's |
 | `CartesianUniverses/NbeKan.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4) | 2026-11-12 | matches: as C2's |
 | `CartesianGlue/Evaluation.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4) | 2026-11-12 | matches at Fig. 2: a Glue type is its `T` under its cofibration, and the Kan operations are operations on types |
+| `CartesianGlue/Domain.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | differs, says so: the neutral `unglue` holds no equivalence, and the normal Glue type and `englue` hold their parts as partial normal forms, as the figure's; reflection lazy off the cofibration and `abort` for the equivalence named as departures |
+| `CartesianGlue/Evaluation.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | matches: reification at a Glue type reads the base and, under the cofibration, the part, as `englue([φ ↪ ↓a], ↓b)`; its departures named |
+| `CartesianGlue/NbeGlueGlue.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | matches: `englue`'s second argument is the reification of the `unglue` at the base |
+| `CartesianGlue/NbeGlueGlueRefl.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | matches: reflection at a Glue type is the reflection at `A` under the cofibration paired with that of the `unglue` at the base |
+| `CartesianGlue/NbeNeUnglue.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | matches: the neutral `unglue` is stable off the cofibration and holds no equivalence |
+| `CartesianGlue/NbePer.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | differs, says so: the figure's normal Glue types are partial, defined on the cofibration; the clauses' departures named |
+| `CartesianGlue/NfOf.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | matches: a Glue type's parts are partial normal forms |
+| `CartesianGlue/NormalForms.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | differs, says so: the parts under the cofibration, which the figure's `glue` and `englue` hold as partial normal forms, and the equivalence the neutral `unglue` carries, which the figure's does not, are left as given, named |
+| `CartesianGlue/Plain.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | matches: the partial type and equivalence of a normal Glue type are partial elements |
+| `CartesianGlue/Reflection.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | differs, says so: reflection and reification at Glue types as the figure's; the `unglue` of a neutral on the cofibration, which is not neutral, named |
+| `CartesianGlue/ReflectionTypes.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | differs, says so: the normal Glue type keeps the given type's `T` and equivalence, where the figure's are normal, named |
+| `CartesianGlue/Representatives.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | matches: parts written as partial normal forms |
+| `CartesianCircle/NbeGlueGlue.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | matches: as C2's |
+| `CartesianCircle/NbeGlueGlueRefl.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | matches: as C2's |
+| `CartesianCircle/NbeNeUnglue.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | matches: as C2's |
+| `CartesianCircle/NbePer.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | differs, says so: as C2's |
+| `CartesianGlue_Plain/Domain.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | matches: through C2's file, its departures kept |
+| `CartesianGlue_Plain/Evaluation.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | matches: the normal Glue type holds `T` as a partial normal type and the equivalence as a partial normal form; the chain of Glue types that stands for the system named |
+| `CartesianGlue_Plain/NbeGlueGlueRefl.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | matches: as C2's |
+| `CartesianGlue_Plain/NbeNeUnglue.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | matches: as C2's |
+| `CartesianGlue_Plain/NbePer.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | matches: cites the figure for the Glue clauses, whose departures from C2's are named |
+| `CartesianGlue_Plain/NfOf.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | matches: as C2's |
