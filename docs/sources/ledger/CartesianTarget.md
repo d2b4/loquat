@@ -258,3 +258,15 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSemLiftCon.v` | written | C4's `NbeSemLiftCon.v` |
 | `CartesianTarget/NbeSlotCof.v` | written | C4's `NbeSlotCof.v` |
 | `CartesianTarget/NbeUrbCodes.v` | written | C4's `NbeUrbCodes.v` |
+| `CartesianTarget/NbeStageCases.v` | written | C1a's `StageCases.v` |
+| `CartesianTarget/NbeComRead.v` | written | C4's `NbeComRead.v` |
+| `CartesianTarget/NbeGlueReadings.v` | written | C4's `NbeGlueReadings.v` |
+| `CartesianTarget/NbeSemCodesPi.v` | written | C4's `NbeSemCodesPi.v` |
+| `CartesianTarget/NbeSemS1indLoop.v` | written | C4's `NbeSemS1indLoop.v` |
+| `CartesianTarget/NbeComBool.v` | written | C4's `NbeComBool.v` |
+| `CartesianTarget/NbeGlueCodes.v` | written | C4's `NbeGlueCodes.v` |
+| `CartesianTarget/NbeSemCodesPath.v` | written | C4's `NbeSemCodesPath.v` |
+| `CartesianTarget/NbeSemS1ind.v` | written | C4's `NbeSemS1ind.v` |
+| `CartesianTarget/NbeAbsKripke.v` | written | C4's `NbeAbsKripke.v` |
+| `CartesianTarget/NbeSemComPrem.v` | written | C4's `NbeSemComPrem.v` |
+| `CartesianTarget/NbeSemLiftCodes.v` | written | C4's `NbeSemLiftCodes.v` |

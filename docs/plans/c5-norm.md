@@ -11,10 +11,10 @@ Landed parts are in `git log -- theories/CartesianTarget`.
   fundamental lemma.
   - The fundamental lemma, from the motive at every derivation
     (`NbeStatTeq.v`), next. Of C4's files on its path, those whose
-    imports C5 now has are `NbeSemS1indLoop.v`, `NbeSemCodesPi.v`,
-    `NbeGlueReadings.v` and `NbeComRead.v`; C4's files after
-    `NbeComStage.v` read its laws of stuck compositions over C5's
-    clauses. C4's `ReadingOrder.v` is C5's `CodeOrder.v`. `NbeAbsCong.v` has C4's type
+    imports C5 now has are `NbeAbsEquiv.v`, `NbeKan.v`, `NbeLower.v`
+    and `NbeSemComBool.v`. C4's readings of a stuck composition on
+    faces (C1a's `StageCases.v`) are C5's at consistent clauses
+    (`NbeStageCases.v`, as in `NbeComRead.v`). C4's `ReadingOrder.v` is C5's `CodeOrder.v`. `NbeAbsCong.v` has C4's type
     formers only; C5's new ones come with `NbeAbsMove.v`.
 - (n5) Gluing for soundness, which gives normalization: a term judged
   under no cofibration hypotheses equals the readback of its value, a
