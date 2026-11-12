@@ -234,3 +234,9 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSemClift.v` | written | C4's `NbeSemClift.v` |
 | `CartesianTarget/NbeNeIf.v` | written | C4's `NbeNeIf.v` |
 | `CartesianTarget/NbeNeS1ind.v` | written | C4's `NbeNeS1ind.v` |
+| `CartesianTarget/NbeSemSigma.v` | written | C4's `NbeSemSigma.v` |
+| `CartesianTarget/NbeSemPathLam.v` | written | C4's `NbeSemPathLam.v`; hypotheses satisfied in C1a-Conj's semantics |
+| `CartesianTarget/NbeNeIfStuck.v` | written | C4's `NbeNeIfStuck.v` |
+| `CartesianTarget/NbeNeS1indStuck.v` | written | C4's `NbeNeS1indStuck.v` |
+| `CartesianTarget/NbeSplit.v` | written | C4's `NbeSplit.v`; C1a-Conj's decision of entailment |
+| `CartesianTarget/NbeUnglueCross.v` | written | C4's `NbeUnglueCross.v`; C1a-Conj's decision of entailment |
