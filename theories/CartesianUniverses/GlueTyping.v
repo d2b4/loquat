@@ -13,11 +13,11 @@
     rules of Glue types of Angiuli, Brunerie, Coquand, Harper, Hou
     (Favonia) and Licata, Syntax and models of Cartesian cubical type
     theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.11 (pp. 447–449). C3's lemma that a weakened
-    type at any term is the type is IdentitySquare.v's
-    [ty_subst1_shift] here.
-    The proofs but that of [glue_inv], which inducts on this row's
-    typing, are LibCubical.GlueTyping's, taken at this row's judgments.
+    published version, §2.11, the rules of Glue types (p. 447). C3's
+    lemma that a weakened type at any term is the type is
+    IdentitySquare.v's [ty_subst1_shift] here. The proofs but that of
+    [glue_inv], which inducts on this row's typing, are
+    LibCubical.GlueTyping's, taken at this row's judgments.
 
     System: CartesianUniverses. Layer: syntactic metatheory.
 

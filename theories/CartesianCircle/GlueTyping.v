@@ -9,13 +9,13 @@
     neither the equivalences nor the bases.
 
     Source: Written here, following C2's GlueTyping.v (CartesianGlue),
-    itself written for the rules of Glue types of Angiuli,
-    Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and
-    models of Cartesian cubical type theory, Mathematical Structures
-    in Computer Science 31, 2021, published version, §2.11
-    (pp. 447–449).
-    The proofs but that of [glue_inv], which inducts on this row's
-    typing, are LibCubical.GlueTyping's, taken at this row's judgments.
+    itself written for the rules of Glue types of Angiuli, Brunerie,
+    Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
+    Cartesian cubical type theory, Mathematical Structures in Computer
+    Science 31, 2021, published version, §2.11, the rules of Glue types
+    (p. 447). The proofs but that of [glue_inv], which inducts on this
+    row's typing, are LibCubical.GlueTyping's, taken at this row's
+    judgments.
 
     System: CartesianCircle. Layer: syntactic metatheory.
 
