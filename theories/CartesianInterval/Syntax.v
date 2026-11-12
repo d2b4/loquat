@@ -12,7 +12,10 @@
     type theory, Mathematical Structures in Computer Science 31, 2021,
     published version, §2.3 (dimension terms, p. 436) and §2.4 (the
     rules for cofibrations, p. 438), with the σ-calculus operations of
-    Abadi, Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991).
+    Abadi, Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991,
+    the authors' version of 31 May 1991, §3.1, pp. 10–11: cons [a · s],
+    shift and the lifting [1 · (s ∘ ↑)] of its rule Abs, here functions
+    on indices rather than explicit substitutions).
 
     Dimension variables are unscoped de Bruijn indices, as in the
     dependent ladder; [call] binds index 0. The paper's dimension

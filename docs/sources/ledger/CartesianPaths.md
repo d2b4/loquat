@@ -14,12 +14,12 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `CartesianPaths/Syntax.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 440), §2.7 (pp. 442, 444), §2.10 (p. 446), §2.13 (p. 451); σ-calculus |
+| `CartesianPaths/Syntax.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 440), §2.7 (pp. 442, 444), §2.10 (p. 446), §2.13 (p. 451); σ-calculus operations (Abadi et al., JFP 1991, authors' version, §3.1, pp. 10–11) |
 | `CartesianPaths/Typing.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7 (pp. 440–442), §2.10 (pp. 446–447), §2.13 (p. 451); at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it [1] |
 | `CartesianPaths/Examples.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7, 2.10 and 2.13 |
-| `CartesianPaths/SyntaxLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; the laws derived from its inductions are `LibCubical/DimSubst.v`'s since 2026-11-02 |
+| `CartesianPaths/SyntaxLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus (Abadi et al., JFP 1991, authors' version: rule Clos, §3.1, p. 11; rule Id, §3.2, p. 17; derived laws, pp. 17–18; the file's two-sort and pointwise laws have no counterpart there); the laws derived from its inductions are `LibCubical/DimSubst.v`'s since 2026-11-02 |
 | `CartesianPaths/SyntaxDimLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6, weakening and exchange (p. 441), whose renamings between contexts its laws serve; the laws C1b and C1b-SNe each stated, and `Checker.v`'s lookup of variables; σ-calculus |
-| `CartesianPaths/SubstLaws.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus |
+| `CartesianPaths/SubstLaws.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus (Abadi et al., JFP 1991, authors' version: rule Clos, §3.1, p. 11; rule Id, §3.2, p. 17; derived laws, pp. 17–18; the file's two-sort and pointwise laws have no counterpart there) |
 | `CartesianPaths/Induction.v` | written | The judgments of `Typing.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447) |
 | `CartesianPaths/CofStability.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 439) |
 | `CartesianPaths/DimStability.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436) |
@@ -28,7 +28,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/Reduction.v` | written | Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4), its path types dependent over the dimension, where Huber's `Path` is not |
 | `CartesianPaths/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2) |
 | `CartesianPaths/Model.v` | written | The rules of `Typing.v`; C1a's `Semantics.v` |
-| `CartesianPaths/ModelLaws.v` | written | `Model.v`; σ-calculus |
+| `CartesianPaths/ModelLaws.v` | written | `Model.v`; rule Clos of the σ-calculus (Abadi et al., JFP 1991, authors' version, §3.1, p. 11) read in the model; the file's two-sort and pointwise laws have no counterpart there |
 | `CartesianPaths/ModelFacts.v` | written | `Model.v`; C1a's `Semantics.v` |
 | `CartesianPaths/Consistency.v` | written | The rules of `Typing.v`; C1a's `Semantics.v` |
 | `CartesianPaths/DimConv.v` | written | Angiuli et al., MSCS 2021, §2.3 (pp. 436–437), §2.4 (pp. 439–440); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |

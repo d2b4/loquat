@@ -6,10 +6,14 @@
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
     type theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.4 (abort and systems, p. 440), §2.7 (the
-    Kan operation [com], pp. 442 and 444), §2.10 (path types, p. 446)
-    and §2.13 (booleans, p. 451), with the σ-calculus operations of Abadi,
-    Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991).
+    published version, §2.4 (abort and systems, p. 440), §2.7 (the Kan
+    operation [com], pp. 442 and 444), §2.10 (path types, p. 446) and
+    §2.13 (booleans, p. 451), with the σ-calculus operations of Abadi,
+    Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991, the
+    authors' version of 31 May 1991, §3.1, pp. 10–11: cons [a · s],
+    shift and the lifting [1 · (s ∘ ↑)] of its rule Abs, here functions
+    on indices, for each sort of variables, rather than explicit
+    substitutions).
 
     Two sorts of variables are unscoped de Bruijn indices: dimension
     variables, those of C1a's cofibrations, and term variables. Binders

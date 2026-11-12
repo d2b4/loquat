@@ -9,7 +9,17 @@
     type theory, Mathematical Structures in Computer Science 31, 2021,
     published version, §2.3 (p. 436), §2.4 (p. 438), §2.7 (filling,
     p. 442) and §2.10 (path types, p. 447), with the σ-calculus laws of
-    Abadi, Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991).
+    Abadi, Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991,
+    the authors' version of 31 May 1991). Here the laws are of the
+    substitutions defined by recursion on the syntax, which that
+    calculus states as rules of its explicit substitutions: composition
+    is its rule Clos, [a[s][t] = a[s ∘ t]] (§3.1, p. 11), and the
+    identity law its rule Id, [a[id] = a], one of the rules its §3.2
+    adds (p. 17); the laws at a lifted or a single substitution are
+    equations derived with the rules its §3.2 adds (pp. 17–18). The
+    substitutions of that calculus are terms, not functions, so the laws
+    by which a substitution acts only through its values have no
+    counterpart there.
 
     System: CartesianInterval. Layer: syntax.
 

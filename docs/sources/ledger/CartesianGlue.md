@@ -12,15 +12,15 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `CartesianGlue/Syntax.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 440), §2.7 (pp. 442, 444), §§2.8–2.10 (pp. 445–446), §2.11 (p. 447), §2.13 (p. 451); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4); σ-calculus; C1c's `Syntax.v` [1] |
+| `CartesianGlue/Syntax.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 440), §2.7 (pp. 442, 444), §§2.8–2.10 (pp. 445–446), §2.11 (p. 447), §2.13 (p. 451); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4); σ-calculus operations (Abadi et al., JFP 1991, authors' version, §3.1, pp. 10–11); C1c's `Syntax.v` [1] |
 | `CartesianGlue/Equivalences.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
 | `CartesianGlue/ComGlue.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449); p. 448's weak glue quoted with the paper's `com^{_:1→0}_B` |
 | `CartesianGlue/Typing.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7 (pp. 440–442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (pp. 446–447), §2.11 (pp. 447–449), §2.13 (p. 451); C1c's `Typing.v`; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it [2] |
 | `CartesianGlue/Examples.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–444), §2.11 (pp. 447–449) |
 | `CartesianGlue/IdentityFibers.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443) |
 | `CartesianGlue/IdentityEquiv.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 447–449) |
-| `CartesianGlue/SyntaxLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; C1c's `SyntaxLaws.v`; the laws derived from its inductions are `LibCubical/DimSubst.v`'s since 2026-11-02 |
-| `CartesianGlue/SubstLaws.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; C1c's `SubstLaws.v`; the laws derived from its inductions are `LibCubical/TermSubst.v`'s since 2026-11-02 |
+| `CartesianGlue/SyntaxLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus (Abadi et al., JFP 1991, authors' version: rule Clos, §3.1, p. 11; rule Id, §3.2, p. 17; derived laws, pp. 17–18; the file's two-sort and pointwise laws have no counterpart there); C1c's `SyntaxLaws.v`; the laws derived from its inductions are `LibCubical/DimSubst.v`'s since 2026-11-02 |
+| `CartesianGlue/SubstLaws.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus (Abadi et al., JFP 1991, authors' version: rule Clos, §3.1, p. 11; rule Id, §3.2, p. 17; derived laws, pp. 17–18; the file's two-sort and pointwise laws have no counterpart there); C1c's `SubstLaws.v`; the laws derived from its inductions are `LibCubical/TermSubst.v`'s since 2026-11-02 |
 | `CartesianGlue/ContextLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6, weakening and exchange (p. 441), whose renamings between contexts its laws serve; C1c's `ContextLaws.v`; its laws are `LibCubical/Contexts.v`'s since 2026-11-02 |
 | `CartesianGlue/Induction.v` | written | The judgments of `Typing.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447); C1c's `Induction.v` |
 | `CartesianGlue/ComGlueLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441), §2.11 (pp. 448–449); C1c's `Induction.v`, the laws of `com_pi` |
@@ -28,7 +28,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/DimStability.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); C1c's `DimStability.v` |
 | `CartesianGlue/Renaming.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1c's `Renaming.v` |
 | `CartesianGlue/Substitution.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1c's `Substitution.v` |
-| `CartesianGlue/SubstInstances.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; C1c's `SubstInstances.v`, unchanged over C2's terms |
+| `CartesianGlue/SubstInstances.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus (Abadi et al., JFP 1991, authors' version: rule Clos, §3.1, p. 11; derived laws, pp. 17–18; the file's two-sort and pointwise laws have no counterpart there); C1c's `SubstInstances.v`, unchanged over C2's terms |
 | `CartesianGlue/DimConv.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (pp. 439–440); Huber, arXiv 1607.04156v2, the observation before Remark 4.18 (p. 23); C1c's `DimConv.v` |
 | `CartesianGlue/Reduction.v` | written | Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4; Glue, p. 3), its path types dependent over the dimension, where Huber's `Path` is not; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); C1c's `Reduction.v` |
 | `CartesianGlue/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2); C1c's `SubjectReduction.v` |

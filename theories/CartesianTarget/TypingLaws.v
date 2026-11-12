@@ -5,8 +5,14 @@
     equation at a successor.
 
     Source: Written here, for the rules of [Typing.v], whose sources it
-    names; the proofs are the σ-calculus of Abadi, Cardelli, Curien and
-    Lévy (Explicit Substitutions, JFP 1991), as C5's [SubstLaws.v].
+    names; the proofs rewrite with the composition laws of C5's
+    [SubstLaws.v] and [SyntaxLaws.v], the rule Clos,
+    [a[s][t] = a[s ∘ t]], of the σ-calculus of Abadi, Cardelli, Curien
+    and Lévy (Explicit Substitutions, JFP 1991, the authors' version of
+    31 May 1991, §3.1, p. 11) for each sort of variables, and with their
+    laws between the two sorts and those by which a substitution acts
+    only through its values, which that calculus, with one sort of
+    variables and substitutions that are terms, has no counterpart of.
 
     System: CartesianTarget. Layer: syntax.
 

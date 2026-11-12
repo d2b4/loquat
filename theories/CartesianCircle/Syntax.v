@@ -8,15 +8,18 @@
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
     type theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.4 (abort and systems, p. 440), §2.7 (the
-    Kan operation [com] and filling, pp. 442 and 444), §2.8 (Σ types,
-    p. 445), §2.9 (Π types, p. 446), §2.10 (path types, p. 446),
-    §2.11 (Glue types, p. 447) and §2.13 (booleans, p. 451), with the
-    σ-calculus operations of Abadi, Cardelli, Curien and Lévy
-    (Explicit Substitutions, JFP 1991); C2's [Syntax.v] (CartesianGlue),
-    itself C1c's with Glue added, with the circle of Sterling and
-    Angiuli, Normalization for Cubical Type Theory, LICS 2021, arXiv
-    2101.11479v2, Fig. 2 (p. 4), added.
+    published version, §2.4 (abort and systems, p. 440), §2.7 (the Kan
+    operation [com] and filling, pp. 442 and 444), §2.8 (Σ types,
+    p. 445), §2.9 (Π types, p. 446), §2.10 (path types, p. 446), §2.11
+    (Glue types, p. 447) and §2.13 (booleans, p. 451), with the
+    σ-calculus operations of Abadi, Cardelli, Curien and Lévy (Explicit
+    Substitutions, JFP 1991, the authors' version of 31 May 1991, §3.1,
+    pp. 10–11: cons [a · s], shift and the lifting [1 · (s ∘ ↑)] of its
+    rule Abs, here functions on indices, for each sort of variables,
+    rather than explicit substitutions); C2's [Syntax.v]
+    (CartesianGlue), itself C1c's with Glue added, with the circle of
+    Sterling and Angiuli, Normalization for Cubical Type Theory, LICS
+    2021, arXiv 2101.11479v2, Fig. 2 (p. 4), added.
 
     Two sorts of variables are unscoped de Bruijn indices: dimension
     variables, those of C1a's cofibrations, and term variables. Binders

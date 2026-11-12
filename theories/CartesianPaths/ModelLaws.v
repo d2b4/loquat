@@ -3,9 +3,16 @@
     environment, and commute with the substitution of dimension terms,
     the renaming of term variables and the substitution of terms.
 
-    Source: Written here, for the model of [Model.v]; the laws are
-    those of the σ-calculus (Abadi, Cardelli, Curien and Lévy, Explicit
-    Substitutions, JFP 1991) read in the model.
+    Source: Written here, for the model of [Model.v]; the laws read in
+    the model the rule Clos, [a[s][t] = a[s ∘ t]], of the σ-calculus of
+    Abadi, Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991,
+    the authors' version of 31 May 1991, §3.1, p. 11): evaluation at a
+    substituted type or term is evaluation at the values of the
+    substitution. That calculus has one sort of variables, and its
+    substitutions are terms, not functions, so the laws for the
+    substitution of dimensions, and those by which evaluation depends
+    only on the values of the valuation and the environment, have no
+    counterpart there.
 
     System: CartesianPaths. Layer: semantic metatheory.
 

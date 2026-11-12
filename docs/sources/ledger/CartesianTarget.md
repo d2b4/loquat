@@ -17,8 +17,8 @@ for the identity type, with D5's empty type, unit and sums
 | File | Kind | Follows |
 | --- | --- | --- |
 | `CartesianTarget/Syntax.v` | written | C4's `Syntax.v`; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455); D5's `DeclarativeTyping.v` |
-| `CartesianTarget/SyntaxLaws.v` | written | C4's `SyntaxLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; the laws derived from its inductions are `LibCubical/DimSubst.v`'s |
-| `CartesianTarget/SubstLaws.v` | written | C4's `SubstLaws.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; the laws derived from its inductions are `LibCubical/TermSubst.v`'s |
+| `CartesianTarget/SyntaxLaws.v` | written | C4's `SyntaxLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus (Abadi et al., JFP 1991, authors' version: rule Clos, §3.1, p. 11; rule Id, §3.2, p. 17; derived laws, pp. 17–18; the file's two-sort and pointwise laws have no counterpart there); the laws derived from its inductions are `LibCubical/DimSubst.v`'s |
+| `CartesianTarget/SubstLaws.v` | written | C4's `SubstLaws.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus (Abadi et al., JFP 1991, authors' version: rule Clos, §3.1, p. 11; rule Id, §3.2, p. 17; derived laws, pp. 17–18; the file's two-sort and pointwise laws have no counterpart there); the laws derived from its inductions are `LibCubical/TermSubst.v`'s |
 | `CartesianTarget/ContextLaws.v` | written | C4's `ContextLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6, weakening and exchange (p. 441), whose renamings between contexts its laws serve; its laws are `LibCubical/Contexts.v`'s |
 | `CartesianTarget/KanEquations.v` | written | C4's `KanEquations.v`; Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447), §2.16 (pp. 454–455); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21), the equation of `ind_S1` on `hcom_S1` being the one Fig. 11 implements on the model's `fhcom`, its one family on `i = r ∨ φ` a tube and a base here; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
 | `CartesianTarget/ComLaws.v` | written | C4's `ComLaws.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21), the equation of `ind_S1` on `hcom_S1` being the one Fig. 11 implements on the model's `fhcom`, its one family on `i = r ∨ φ` a tube and a base here |
@@ -31,7 +31,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/Typing.v` | written | C4's `Typing.v`; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455); Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, §4.5 (p. 11); D5's `DeclarativeTyping.v` |
 | `CartesianTarget/Induction.v` | written | C4's `Induction.v` |
 | `CartesianTarget/Examples.v` | written | C4's `Examples.v`; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455) |
-| `CartesianTarget/TypingLaws.v` | written | `Typing.v`'s premises; σ-calculus, as `SubstLaws.v` |
+| `CartesianTarget/TypingLaws.v` | written | `Typing.v`'s premises; composition laws of `SubstLaws.v` and `SyntaxLaws.v`, rule Clos of the σ-calculus (Abadi et al., JFP 1991, authors' version, §3.1, p. 11) |
 | `CartesianTarget/CofStability.v` | written | C4's `CofStability.v`; Angiuli et al., MSCS 2021, §2.4 (p. 439) |
 | `CartesianTarget/DimStability.v` | written | C4's `DimStability.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `CartesianTarget/Renaming.v` | written | C4's `Renaming.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
