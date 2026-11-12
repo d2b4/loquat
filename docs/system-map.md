@@ -780,11 +780,3 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Lemmas of C4's route with no reader and no audit line in `CartesianUniverses` and `CartesianTarget`:
-  `NbeAgree.rcof_code_self`, and `NbeCtx.cenv_per_sym` and `cenv_per_trans` with `cereg_ctl`, which only
-  those two read, the last three also in `CartesianGlue_Plain`. `audit/Cubical.v` lists `cenv_per_sym`
-  and `cenv_per_trans` for `CartesianPiSigma` and `CartesianCircle` only, so those stay, and so does
-  `CartesianGlue/NbeCtx.v`, an identical pair with theirs. Fixing it gains shorter files, and spares C5's
-  later parts a copy of what no later part reads. Nothing builds on them. Fix: delete them there, with
-  the clause naming `rcof_code_self` in the header of `CartesianUniverses/NbeAgree.v`; `NbeCtx.v` of C4
-  and C5 stays an identical pair, by deleting from both.

@@ -3,7 +3,7 @@
     derivation of [teq] from the closure to itself at some level;
     [cteq], equality of type closures at a level; their laws of a
     partial equivalence; and equality of environments at a context and
-    valid contexts, with symmetry and transitivity. A part of C5's Norm
+    valid contexts. A part of C5's Norm
     (docs/plans/c5-norm.md).
 
     Source: Written here, following C4's NbeCtx.v
@@ -122,9 +122,6 @@ Proof. intros Hl (R & D); exists R; exact (teq_cumu _ _ _ _ _ _ _ _ _ Hl D). Qed
 
 Definition ctl (rho : cenv) : cenv := fun k => rho (S k).
 
-Lemma cereg_ctl rho : cereg rho -> cereg (ctl rho).
-Proof. intros G k; apply G. Qed.
-
 (** [cenv_per Γ δ ρ ρ']: the environments are equal at [Γ], each type
     read under the left environment of the context before it, as
     Abel's [(ρ, a) = (ρ', a') ∈ ⟦Γ, T⟧]. *)
@@ -148,31 +145,6 @@ Fixpoint cctx (Gamma : list ty) (delta : stage) : Prop :=
       exists l, forall rho rho', cereg rho -> cereg rho' -> cenv_per Gamma delta rho rho' ->
         cteq l A rho delta A rho' delta
   end.
-
-Theorem cenv_per_sym Gamma delta rho rho' : cctx Gamma delta -> cereg rho -> cereg rho' ->
-  cenv_per Gamma delta rho rho' -> cenv_per Gamma delta rho' rho.
-Proof.
-  revert rho rho'; induction Gamma as [| A Gamma IH]; intros rho rho' HG G G' H; [exact I |].
-  destruct HG as (HG & l & HA), H as (H1 & H2).
-  pose proof (cereg_ctl _ G) as T; pose proof (cereg_ctl _ G') as T'.
-  split; [exact (IH _ _ HG T T' H1) |].
-  apply (cper_teq _ _ _ _ _ _ _ _ _ T T' (HA _ _ T T' H1)), cper_sym; assumption.
-Qed.
-
-Theorem cenv_per_trans Gamma delta rho rho' rho'' :
-  cctx Gamma delta -> cereg rho -> cereg rho' -> cereg rho'' ->
-  cenv_per Gamma delta rho rho' -> cenv_per Gamma delta rho' rho'' ->
-  cenv_per Gamma delta rho rho''.
-Proof.
-  revert rho rho' rho''; induction Gamma as [| A Gamma IH];
-    intros rho rho' rho'' HG G G' G'' H H'; [exact I |].
-  destruct HG as (HG & l & HA), H as (H1 & H2), H' as (H1' & H2').
-  pose proof (cereg_ctl _ G) as T; pose proof (cereg_ctl _ G') as T';
-    pose proof (cereg_ctl _ G'') as T''.
-  split; [exact (IH _ _ _ HG T T' T'' H1 H1') |].
-  apply (cper_trans _ _ _ _ _ _ T H2).
-  apply (cper_teq _ _ _ _ _ _ _ _ _ T T' (HA _ _ T T' H1)), H2'.
-Qed.
 
 (** * Examples *)
 

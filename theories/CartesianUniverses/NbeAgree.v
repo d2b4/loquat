@@ -12,7 +12,7 @@
     before the statements at one type, which in C4 are stated at a
     derivation of [teq_] in a later part. Departure: codes, which C3
     does not have, have the same shape as neutral readings
-    ([ccode_shape], [rcof_code_self]).
+    ([ccode_shape]).
 
     System: CartesianUniverses. Layer: algorithms.
 
@@ -120,23 +120,6 @@ Proof.
   - pose proof (Mc _ _ Hl sigma) as H; rewrite E in H.
     destruct (rle_code_inv _ _ _ _ H) as (rho' & delta' & E' & Hd).
     right; exists rho', delta'; split; [exact E' | apply seq_sym, Hd].
-Qed.
-
-Lemma rcof_code_self c sigma m1 A rho delta : cmono c -> c m1 sigma = RCode A rho delta ->
-  rcof (fun m => c m sigma) (fun m => RCode A (cat (ccode_env c sigma) m) delta).
-Proof.
-  intros Mc E; split; intros m.
-  - exists m; destruct (ccode_shape _ _ _ _ _ _ Mc E m) as [E' | (rho' & delta' & E' & Hd)];
-      unfold cat, ccode_env; rewrite E'; simpl; [exact I |].
-    repeat split; [exact Hd | intros k s; apply rle_refl].
-  - exists (Nat.max m m1).
-    destruct (ccode_shape _ _ _ _ _ _ Mc E (Nat.max m m1)) as [E' | (rho' & delta' & E' & Hd)].
-    + pose proof (Mc _ _ (Nat.le_max_r m m1) sigma) as H; rewrite E, E' in H; simpl in H;
-        contradiction.
-    + rewrite E'; simpl; repeat split; [intros i; symmetry; apply Hd |].
-      intros k s.
-      pose proof (rd_cenv_rle _ _ k s (Mc _ _ (Nat.le_max_l m m1) sigma)) as H.
-      rewrite E' in H; exact H.
 Qed.
 
 (** * Readback of a computation *)

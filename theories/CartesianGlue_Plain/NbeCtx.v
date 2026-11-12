@@ -1,12 +1,13 @@
 (** The laws of C2-Plain's relations of NbePer.v, by name: [cper] at a
     closure equal to some closure is a partial equivalence, the same as
     at that closure; equality of type closures is reflexive where it
-    holds; and equality of environments at a valid context is a partial
-    equivalence.
+    holds; and equality of environments at a context and valid
+    contexts.
 
     Source: Written here, following C2's NbeCtx.v (CartesianGlue) for
     the fragment, unchanged but for its imports and without the law of
-    families, which only C2's Π and Σ use. C2's file follows Abel,
+    families, which only C2's Π and Σ use, and the laws of equality of
+    environments, which nothing in C2-Plain reads. C2's file follows Abel,
     Normalization by Evaluation: Dependent Types and Impredicativity,
     habilitation thesis, LMU München, §4.4 (p. 46): valid contexts
     [⊨ Γ, T] and their PERs of environments [(ρ, a) = (ρ', a') ∈ ⟦Γ, T⟧],
@@ -77,30 +78,3 @@ Fixpoint cctx (Gamma : list ty) (delta : stage) : Prop :=
         cteq A rho delta A rho' delta
   end.
 
-Lemma cereg_ctl rho : cereg rho -> cereg (ctl rho).
-Proof. intros G k; apply G. Qed.
-
-Theorem cenv_per_sym Gamma delta rho rho' : cctx Gamma delta -> cereg rho -> cereg rho' ->
-  cenv_per Gamma delta rho rho' -> cenv_per Gamma delta rho' rho.
-Proof.
-  revert rho rho'; induction Gamma as [| A Gamma IH]; intros rho rho' HG G G' H; [exact I |].
-  destruct HG as (HG & HA), H as (H1 & H2).
-  pose proof (HA _ _ (cereg_ctl _ G) (cereg_ctl _ G') H1) as T.
-  split; [apply IH; [| apply cereg_ctl | apply cereg_ctl |]; assumption |].
-  apply (cper_teq _ _ _ _ _ _ _ _ T), (cper_sym _ _ _ _ _ _ _ _ T), H2.
-Qed.
-
-Theorem cenv_per_trans Gamma delta rho rho' rho'' :
-  cctx Gamma delta -> cereg rho -> cereg rho' -> cereg rho'' ->
-  cenv_per Gamma delta rho rho' -> cenv_per Gamma delta rho' rho'' ->
-  cenv_per Gamma delta rho rho''.
-Proof.
-  revert rho rho' rho''; induction Gamma as [| A Gamma IH];
-    intros rho rho' rho'' HG G G' G'' H H'; [exact I |].
-  destruct HG as (HG & HA), H as (H1 & H2), H' as (H1' & H2').
-  pose proof (HA _ _ (cereg_ctl _ G) (cereg_ctl _ G') H1) as T.
-  split; [eapply IH; [| apply cereg_ctl, G | apply cereg_ctl, G' | apply cereg_ctl, G'' | |];
-          eassumption |].
-  eapply (cper_trans _ _ _ _ _ _ _ _ _ T); [exact H2 |].
-  apply (cper_teq _ _ _ _ _ _ _ _ T), H2'.
-Qed.
