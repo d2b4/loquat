@@ -18,6 +18,20 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-11: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): the route of C5's readback at the circle (part
+  (n4) of `docs/plans/c5-norm.md`). Options: (a) the plan's, readback
+  agreeing at pointwise-equal stages (`vrel_shift`, `eval_vrel`'s
+  readback clause); (b) the route of a consult the owner approved
+  relaying, sent by another session on 2026-11-11 and unverified:
+  C4's `rbs1` and `s1per` unchanged, the stages' gap closed by the
+  fuel order and the tube's regularity. Chosen: (b), for trial when
+  C5 resumes: `rbs1` quantifies over every stage and every value
+  above the tube, so (a)'s premises are not at hand there and would
+  push a regularity premise into `rbs1` and its users. Reversing it
+  costs nothing until (n4)'s readback lands, and after that only that
+  file. Decided under the reversible-decision rule; the owner may
+  overturn it.
+- 2026-11-11: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): where the citation sweep of the owner request
   of 2026-11-07 goes in the order of work, now that its precondition is
   met (the sibling repository's high-risk files swept, reported on
