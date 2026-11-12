@@ -136,6 +136,7 @@ also goes into its standards.
 - `grep -E '... \1 ...'`, "ugrep: error ... invalid escape": the shell's `grep` wraps ugrep, whose `-E` takes no backreference; use `grep -P`, as `sed -E` still does. (2026-11-07)
 - `Search comp_eq (comp_shift _ _)` in the rocq-search skill, "The reference comp_eq was not found": it loads modules with `Require`, not `Import`. Qualify every name, or `rocq_start` a preamble of the system's imports and `rocq_query` from it. (2026-11-05)
 - `Search has_ty ...`, "Abbreviation is not applied enough", which `rocq_query` reports with reason `crashed`: `has_ty`, `dshift_ctx` and `ren_ok` are abbreviations. Search `(dctx (dup _) _)` in parentheses, or by name. (2026-11-06)
+- Listing the files a citation-sweep part has left by whether `docs/sources/citation-sweep.md` names them counts too few: a file swept for one source has a row, though its citation of another is unread (four `OpenKan*.v` files on 2026-11-11). Count a file as swept for a locator only when one of its rows names that source and locator, e.g. `grep -F '`File.v`' docs/sources/citation-sweep.md | grep -q 'Huber.*4\.19'`. (2026-11-11)
 
 ### The standards script and `make verify`
 
