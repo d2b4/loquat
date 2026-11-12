@@ -19,7 +19,6 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianGlue_Plain Require Export NbePerLaws NbeRegular.
-Import ListNotations.
 
 (** * Partial equivalence *)
 

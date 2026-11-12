@@ -24,7 +24,7 @@
 
     License: MIT. *)
 
-From Stdlib Require Import List Arith Lia.
+From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export NbePerLaws.
 Import ListNotations.
 
