@@ -14,9 +14,10 @@
     and 1 only. Over two points a path is its endpoints, so [com] in a
     path type needs no induction, and a cofibration either holds, when
     [com] is its tube, or fails, when the tube plays no part. Departure
-    from the paper: [com_goal] also relates [com] from a point to itself
-    to its base, which the paper, composing from 0 to 1, has no
-    counterpart of; and it relates the compositions of related data in
+    from Huber's theorem: [com_goal] also relates [com] from a point to
+    itself to its base, which the theorem, composing from 0 to 1, has no
+    counterpart of (it is Angiuli et al.'s equation at [r = r'], §2.7,
+    p. 442); and it relates the compositions of related data in
     related lines, as Theorem 4.19 (2) and (3) do, but not a composition
     to its reduct, as (1) does.
 
