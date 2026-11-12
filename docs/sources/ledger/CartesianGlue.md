@@ -15,7 +15,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/Syntax.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 440), §2.7 (pp. 442, 444), §§2.8–2.10 (pp. 445–446), §2.11 (p. 447), §2.13 (p. 451); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4); σ-calculus; C1c's `Syntax.v` [1] |
 | `CartesianGlue/Equivalences.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
 | `CartesianGlue/ComGlue.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449) |
-| `CartesianGlue/Typing.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7 (pp. 440–442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (pp. 446–447), §2.11 (pp. 447–449), §2.13 (p. 451); C1c's `Typing.v` [2] |
+| `CartesianGlue/Typing.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7 (pp. 440–442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (pp. 446–447), §2.11 (pp. 447–449), §2.13 (p. 451); C1c's `Typing.v`; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it [2] |
 | `CartesianGlue/Examples.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–444), §2.11 (pp. 447–449) |
 | `CartesianGlue/IdentityFibers.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443) |
 | `CartesianGlue/IdentityEquiv.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 447–449) |
@@ -49,8 +49,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/OpenIf.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19); C1c's `OpenIf.v` |
 | `CartesianGlue/CtxConv.v` | written | Angiuli et al., MSCS 2021, §2.4, equality reflection (p. 439); C1c's `CtxConv.v`; its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
 | `CartesianGlue/NormalSystems.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1c's `NormalSystems.v` |
-| `CartesianGlue/KanSystems.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1c's `KanSystems.v`; its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02 |
-| `CartesianGlue/KanTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1c's `KanTyping.v`; its proofs are `LibCubical/KanTyping.v`'s since 2026-11-02 |
+| `CartesianGlue/KanSystems.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1c's `KanSystems.v`; its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
+| `CartesianGlue/KanTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1c's `KanTyping.v`; its proofs are `LibCubical/KanTyping.v`'s since 2026-11-02; the paper's convention (§2.5, p. 441) types both sides of the equation, `Typing.v`'s rule its left side only |
 | `CartesianGlue/ComPathTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1c's `ComPathTyping.v`; its proofs are `LibCubical/ComPathTyping.v`'s since 2026-11-02 |
 | `CartesianGlue/FillTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442, 444); C1c's `FillTyping.v`; its proofs are `LibCubical/FillTyping.v`'s since 2026-11-02 |
 | `CartesianGlue/ComPiSigmaTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446); C1c's `ComPiSigmaTyping.v`; its proofs are `LibCubical/ComPiSigmaTyping.v`'s since 2026-11-02 |

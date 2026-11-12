@@ -10,8 +10,9 @@
     Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax
     and models of Cartesian cubical type theory, Mathematical Structures
     in Computer Science 31, 2021, published version, §2.10 (p. 447),
-    whose system [[α ↦ z.t x, (x = 0) ↦ z.a0, (x = 1) ↦ z.a1]] is binary
-    here: [α] against a system of the two endpoints.
+    whose system [[α ↦ z.t x, (x = 0) ↦ _.a0, (x = 1) ↦ _.a1]] is binary
+    here: [α] against a system of the two endpoints, whose faces bind
+    [z], as [a0] and [a1] may depend on it.
     The proofs are LibCubical.KanSystems's, taken at this row's
     judgments.
 

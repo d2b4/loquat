@@ -14,7 +14,7 @@ and C1b's files. No code is adapted.
 | File | Kind | Follows |
 | --- | --- | --- |
 | `CartesianPiSigma/Syntax.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 440), §2.7 (pp. 442, 444), §§2.8–2.10 (pp. 445–446), §2.13 (p. 451); σ-calculus; C1b's `Syntax.v` |
-| `CartesianPiSigma/Typing.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7 (pp. 440–442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (pp. 446–447), §2.13 (p. 451); C1b's `Typing.v` [1] |
+| `CartesianPiSigma/Typing.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7 (pp. 440–442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (pp. 446–447), §2.13 (p. 451); C1b's `Typing.v`; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it [1] |
 | `CartesianPiSigma/Examples.v` | written | Angiuli et al., MSCS 2021, §§2.7–2.10 |
 | `CartesianPiSigma/SyntaxLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; C1b's `SyntaxLaws.v`; `inst_inst` moved from `GluingValid.v`; the laws derived from its inductions are `LibCubical/DimSubst.v`'s since 2026-11-02 |
 | `CartesianPiSigma/SubstLaws.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; C1b's `SubstLaws.v`; the laws derived from its inductions are `LibCubical/TermSubst.v`'s since 2026-11-02 |
@@ -57,8 +57,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/DimConv.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (pp. 439–440); Huber, arXiv 1607.04156v2, the observation before Remark 4.18 (p. 23); C1b's `DimConv.v` |
 | `CartesianPiSigma/CtxConv.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 439); C1b's `CtxConv.v`; its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
 | `CartesianPiSigma/NormalSystems.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1b's `NormalSystems.v` |
-| `CartesianPiSigma/KanSystems.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1b's `KanSystems.v`; its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02 |
-| `CartesianPiSigma/KanTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1b's `KanTyping.v`; its proofs are `LibCubical/KanTyping.v`'s since 2026-11-02 |
+| `CartesianPiSigma/KanSystems.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1b's `KanSystems.v`; its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
+| `CartesianPiSigma/KanTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1b's `KanTyping.v`; its proofs are `LibCubical/KanTyping.v`'s since 2026-11-02; the paper's convention (§2.5, p. 441) types both sides of the equation, `Typing.v`'s rule its left side only |
 | `CartesianPiSigma/ComPathTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1b's `ComPathTyping.v`; its proofs are `LibCubical/ComPathTyping.v`'s since 2026-11-02 |
 | `CartesianPiSigma/FillTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442, 444); its proofs are `LibCubical/FillTyping.v`'s since 2026-11-02 |
 | `CartesianPiSigma/ComPiSigmaTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446); its proofs are `LibCubical/ComPiSigmaTyping.v`'s since 2026-11-02 |

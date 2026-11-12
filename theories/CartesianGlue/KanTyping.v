@@ -9,8 +9,11 @@
     judgments, for the equation of Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
     type theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.10 (p. 447), which states it with the typing
-    of its left side only.
+    published version, §2.10 (p. 447), written there without premises:
+    by the paper's convention (§2.5, p. 441) it has typing premises for
+    each meta-variable, which make both sides typed, where [Typing.v]'s
+    rule takes the typing of its left side only, so the typing of the
+    right side's parts is proved here.
     The proofs are LibCubical.KanTyping's, taken at this row's
     judgments.
 

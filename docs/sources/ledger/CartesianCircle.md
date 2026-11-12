@@ -17,7 +17,7 @@ published version). No code is adapted.
 | `CartesianCircle/Syntax.v` | written | C2's `Syntax.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 10 (p. 21) |
 | `CartesianCircle/Equivalences.v` | written | C2's `Equivalences.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
 | `CartesianCircle/ComGlue.v` | written | C2's `ComGlue.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449) |
-| `CartesianCircle/Typing.v` | written | C2's `Typing.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Figs. 10–11 (p. 21), the equation of `ind_S1` on `hcom_S1` being the one Fig. 11 implements on the model's `fhcom`, its one family on `i = r ∨ φ` a tube and a base here |
+| `CartesianCircle/Typing.v` | written | C2's `Typing.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Figs. 10–11 (p. 21), the equation of `ind_S1` on `hcom_S1` being the one Fig. 11 implements on the model's `fhcom`, its one family on `i = r ∨ φ` a tube and a base here; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
 | `CartesianCircle/Examples.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4); Fig. 11 (p. 21), whose equation on the model's `fhcom` `Typing.v` states at `hcom_S1` |
 | `CartesianCircle/SyntaxLaws.v` | written | C2's `SyntaxLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; the laws derived from its inductions are `LibCubical/DimSubst.v`'s since 2026-11-02 |
 | `CartesianCircle/SubstLaws.v` | written | C2's `SubstLaws.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; the laws derived from its inductions are `LibCubical/TermSubst.v`'s since 2026-11-02 |
@@ -34,10 +34,10 @@ published version). No code is adapted.
 | `CartesianCircle/CtxConv.v` | written | C2's `CtxConv.v`; Angiuli et al., MSCS 2021, §2.4, equality reflection (p. 439); its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
 | `CartesianCircle/EquivTyping.v` | written | C2's `EquivTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); its lemmas on equivalences proved by LibCubical's `EquivTyping.v` since 2026-11-02 |
 | `CartesianCircle/Injectivity.v` | written | C2's `Injectivity.v`; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), differing from it in judging, not forcing, and in Glue types whose cofibrations entail each other, with partial types equal on the cofibration for the Glue types forced equal there |
-| `CartesianCircle/KanSystems.v` | written | C2's `KanSystems.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02 |
+| `CartesianCircle/KanSystems.v` | written | C2's `KanSystems.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
 | `CartesianCircle/IdentityFibers.v` | written | C2's `IdentityFibers.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443) |
 | `CartesianCircle/IdentityEquiv.v` | written | C2's `IdentityEquiv.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 447–449) |
-| `CartesianCircle/KanTyping.v` | written | C2's `KanTyping.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanTyping.v`'s since 2026-11-02 |
+| `CartesianCircle/KanTyping.v` | written | C2's `KanTyping.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanTyping.v`'s since 2026-11-02; the paper's convention (§2.5, p. 441) types both sides of the equation, `Typing.v`'s rule its left side only |
 | `CartesianCircle/TypingInversion.v` | written | C2's `TypingInversion.v`; Angiuli et al., MSCS 2021, §§2.1–2.11, 2.13 (pp. 435–451), equality reflection §2.4 (p. 439) |
 | `CartesianCircle/FillTyping.v` | written | C2's `FillTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442, 444); its proofs are `LibCubical/FillTyping.v`'s since 2026-11-02 |
 | `CartesianCircle/Functionality.v` | written | C2's `Functionality.v`, with the circle's rules; Angiuli et al., MSCS 2021, §2.5, the functionality principles (p. 441), for every variable at once, and §2.6 (p. 441) |

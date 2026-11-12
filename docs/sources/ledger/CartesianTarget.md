@@ -20,7 +20,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/SyntaxLaws.v` | written | C4's `SyntaxLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; the laws derived from its inductions are `LibCubical/DimSubst.v`'s |
 | `CartesianTarget/SubstLaws.v` | written | C4's `SubstLaws.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; the laws derived from its inductions are `LibCubical/TermSubst.v`'s |
 | `CartesianTarget/ContextLaws.v` | written | C4's `ContextLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6, weakening and exchange (p. 441), whose renamings between contexts its laws serve; its laws are `LibCubical/Contexts.v`'s |
-| `CartesianTarget/KanEquations.v` | written | C4's `KanEquations.v`; Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447), §2.16 (pp. 454–455); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21), the equation of `ind_S1` on `hcom_S1` being the one Fig. 11 implements on the model's `fhcom`, its one family on `i = r ∨ φ` a tube and a base here |
+| `CartesianTarget/KanEquations.v` | written | C4's `KanEquations.v`; Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447), §2.16 (pp. 454–455); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21), the equation of `ind_S1` on `hcom_S1` being the one Fig. 11 implements on the model's `fhcom`, its one family on `i = r ∨ φ` a tube and a base here; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
 | `CartesianTarget/ComLaws.v` | written | C4's `ComLaws.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21), the equation of `ind_S1` on `hcom_S1` being the one Fig. 11 implements on the model's `fhcom`, its one family on `i = r ∨ φ` a tube and a base here |
 | `CartesianTarget/IdentityLaws.v` | written | Angiuli et al., MSCS 2021, §2.16 (pp. 454–455); C4's `ComLaws.v`, its form of laws |
 | `CartesianTarget/Equivalences.v` | written | C4's `Equivalences.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
@@ -39,8 +39,8 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/DimConv.v` | written | C4's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (pp. 439–440); Huber, arXiv 1607.04156v2, the observation before Remark 4.18 (p. 23) |
 | `CartesianTarget/Inversion.v` | written | C4's `Inversion.v` |
 | `CartesianTarget/EquivTyping.v` | written | C4's `EquivTyping.v` |
-| `CartesianTarget/KanSystems.v` | written | C4's `KanSystems.v` |
-| `CartesianTarget/KanTyping.v` | written | C4's `KanTyping.v` |
+| `CartesianTarget/KanSystems.v` | written | C4's `KanSystems.v`; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
+| `CartesianTarget/KanTyping.v` | written | C4's `KanTyping.v`; the paper's convention (§2.5, p. 441) types both sides of the equation, `Typing.v`'s rule its left side only |
 | `CartesianTarget/CtxConv.v` | written | C4's `CtxConv.v` |
 | `CartesianTarget/TypingInversion.v` | written | C4's `TypingInversion.v` |
 | `CartesianTarget/FillTyping.v` | written | C4's `FillTyping.v` |

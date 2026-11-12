@@ -15,7 +15,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | File | Kind | Follows |
 | --- | --- | --- |
 | `CartesianPaths/Syntax.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 440), §2.7 (pp. 442, 444), §2.10 (p. 446), §2.13 (p. 451); σ-calculus |
-| `CartesianPaths/Typing.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7 (pp. 440–442), §2.10 (pp. 446–447), §2.13 (p. 451) [1] |
+| `CartesianPaths/Typing.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7 (pp. 440–442), §2.10 (pp. 446–447), §2.13 (p. 451); at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it [1] |
 | `CartesianPaths/Examples.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7, 2.10 and 2.13 |
 | `CartesianPaths/SyntaxLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; the laws derived from its inductions are `LibCubical/DimSubst.v`'s since 2026-11-02 |
 | `CartesianPaths/SyntaxDimLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6, weakening and exchange (p. 441), whose renamings between contexts its laws serve; the laws C1b and C1b-SNe each stated, and `Checker.v`'s lookup of variables; σ-calculus |
@@ -35,8 +35,8 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/Restriction.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1a's `Decision.v`, `Normal.v`, `Unify.v` |
 | `CartesianPaths/Injectivity.v` | written | Huber, arXiv 1607.04156v2, §3, rule Pa-E (p. 7), with its lines compared under the dimension where the paper's `Path` has one type; the rules of `Typing.v` |
 | `CartesianPaths/Computability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 5–13), Lemmas 3.6 (3), 3.8 (1)(a) and 3.11 (pp. 10, 13), with paths over a line and no typing or endpoints asked at a path type; forced equality as judgmental equality |
-| `CartesianPaths/KanSystems.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); the rules of `Typing.v`; its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02 |
-| `CartesianPaths/KanTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanTyping.v`'s since 2026-11-02 |
+| `CartesianPaths/KanSystems.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); the rules of `Typing.v`; its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
+| `CartesianPaths/KanTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanTyping.v`'s since 2026-11-02; the paper's convention (§2.5, p. 441) types both sides of the equation, `Typing.v`'s rule its left side only |
 | `CartesianPaths/ComPathTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); the parts of `com_path` at a dimension moved from `GluingCom.v`; the proofs of its two theorems are `LibCubical/ComPathTyping.v`'s since 2026-11-02 |
 | `CartesianPaths/KanComputability.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), its first conclusion only, from any `r` to any `r'`, §3 (p. 6) |
 | `CartesianPaths/Functionality.v` | written | Angiuli et al., MSCS 2021, §2.5, the functionality principles (p. 441), for every variable at once, and §2.6 (p. 441); Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19) |

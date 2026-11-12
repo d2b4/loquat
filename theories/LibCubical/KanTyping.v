@@ -14,13 +14,16 @@
     computations on its substitutions.
 
     Source: Written here, for the shared cubical library; the statements
-    and proofs are those of C1b's to C4's [KanTyping.v]
-    (CartesianPaths, CartesianPiSigma, CartesianGlue, CartesianCircle,
+    and proofs are those of C1b's to C4's [KanTyping.v] (CartesianPaths,
+    CartesianPiSigma, CartesianGlue, CartesianCircle,
     CartesianUniverses), written for the equation of Angiuli, Brunerie,
     Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
     Cartesian cubical type theory, Mathematical Structures in Computer
-    Science 31, 2021, published version, §2.10 (p. 447), which states
-    it with the typing of its left side only.
+    Science 31, 2021, published version, §2.10 (p. 447), written there
+    without premises: by the paper's convention (§2.5, p. 441) it has
+    typing premises for each meta-variable, which make both sides typed,
+    where the rows' rule takes the typing of its left side only, so the
+    typing of the right side's parts is proved here.
 
     System: LibCubical. Layer: syntactic metatheory.
 

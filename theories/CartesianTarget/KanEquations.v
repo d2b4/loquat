@@ -48,9 +48,11 @@ Definition com_pi (A B : ty) (r r' : dim) (a : cof) (t b : tm) : tm :=
 
 (** The right side of the paper's equation for [com] in a path type
     (p. 447):
-    [Λx.com^{z:r→r'}_A [α ↦ z.t x, (x = 0) ↦ z.a0, (x = 1) ↦ z.a1] (b x)].
-    Under [Λx] the dimensions are [x] then those of the left side; under
-    the inner [z] they are [z], [x], then those of the left side. *)
+    [Λx.com^{z:r→r'}_A [α ↦ z.t x, (x = 0) ↦ _.a0, (x = 1) ↦ _.a1] (b x)].
+    The endpoints' faces bind [z] here, since [a0] and [a1] lie in the
+    type line under [z] and may depend on it. Under [Λx] the dimensions
+    are [x] then those of the left side; under the inner [z] they are
+    [z], [x], then those of the left side. *)
 Definition com_path (A : ty) (a0 a1 : tm) (r r' : dim) (a : cof)
   (t b : tm) : tm :=
   plam (com (ty_dsubst dswap A) (dshift_dim r) (dshift_dim r')

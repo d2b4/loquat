@@ -4,14 +4,17 @@
     base of the [com] under [Λx] in [com_path]; and the typing of the
     line and the tube, which is an endpoint where [x] is one.
 
-    Source: Written here, following C3's KanTyping.v
-    (CartesianCircle), and through it C2's (CartesianGlue) and C1c's
-    (CartesianPiSigma), whose statements and proofs hold unchanged over
-    C4's judgments, for the equation of Angiuli, Brunerie, Coquand, Harper,
-    Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
-    type theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.10 (p. 447), which states it with the typing
-    of its left side only.
+    Source: Written here, following C3's KanTyping.v (CartesianCircle),
+    and through it C2's (CartesianGlue) and C1c's (CartesianPiSigma),
+    whose statements and proofs hold unchanged over C4's judgments, for
+    the equation of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia)
+    and Licata, Syntax and models of Cartesian cubical type theory,
+    Mathematical Structures in Computer Science 31, 2021, published
+    version, §2.10 (p. 447), written there without premises: by the
+    paper's convention (§2.5, p. 441) it has typing premises for each
+    meta-variable, which make both sides typed, where [Typing.v]'s rule
+    takes the typing of its left side only, so the typing of the right
+    side's parts is proved here.
     The proofs are LibCubical.KanTyping's, taken at this row's
     judgments.
 

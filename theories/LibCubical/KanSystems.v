@@ -12,13 +12,14 @@
     Source: Written here, for the shared cubical library; the statements
     and proofs are those of C1b's to C4's [KanSystems.v]
     (CartesianPaths, CartesianPiSigma, CartesianGlue, CartesianCircle,
-    CartesianUniverses), written for the tube of the Kan equation of path
-    types of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and
+    CartesianUniverses), written for the tube of the Kan equation of
+    path types of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and
     Licata, Syntax and models of Cartesian cubical type theory,
     Mathematical Structures in Computer Science 31, 2021, published
     version, §2.10 (p. 447), whose system
-    [[α ↦ z.t x, (x = 0) ↦ z.a0, (x = 1) ↦ z.a1]] is binary here: [α]
-    against a system of the two endpoints.
+    [[α ↦ z.t x, (x = 0) ↦ _.a0, (x = 1) ↦ _.a1]] is binary here: [α]
+    against a system of the two endpoints, whose faces bind [z], as [a0]
+    and [a1] may depend on it.
 
     System: LibCubical. Layer: syntactic metatheory.
 
