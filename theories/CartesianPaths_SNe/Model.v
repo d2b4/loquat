@@ -5,8 +5,8 @@
 
     Source: Written here, following Hu, Jang and Pientka, Normalization
     by evaluation for modal dependent type theory, JFP 33, 2023, §6.1
-    (the PER model, pp. 23–26) and the realizability of reflected
-    neutrals in §6.2 (p. 27). Departures:
+    (the PER model, pp. 23–25) and the realizability of reflected
+    neutrals in §6.2.5, Theorem 6.6 (p. 27). Departures:
     - Two values are related when their readings are equal at every
       stage, so the model needs no partial equivalence of its own: it
       only says which readings are well typed and which types well

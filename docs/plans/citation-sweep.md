@@ -37,6 +37,12 @@ Open parts, high-risk first:
   - (6e) Abel's habilitation thesis, and the rest, by source. Split on
     2026-11-12, by section, counting the 98 files that cite the thesis
     with no row for it; the parts left:
-    - (6e4) The other sources, by source.
+    - (6e4) The other sources, by source. Split on 2026-11-12, by
+      source and section, counting the files that cite each with no
+      row for it; the parts left:
+      - (6e4b) Hu, Jang and Pientka, JFP 33 (2023), §7, the gluing
+        model and soundness (Lemma 7.1, Theorems 7.2, 7.4 and 7.5,
+        Definitions 7.4 and 7.5, pp. 30–36): 46 files.
+      - (6e4c) The sources left, by source.
 - (7) Sections 1 to 6 and `NumFuzz`, `Session`, `AARA` and `Cost`, by
   source.

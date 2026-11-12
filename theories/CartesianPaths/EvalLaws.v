@@ -5,8 +5,10 @@
     Source: Written here, following CartesianPaths_SNe's EvalLaws.v
     (C1b-SNe), after Hu, Jang and Pientka, Normalization by evaluation
     for modal dependent type theory, JFP 33, 2023, §5.3 (p. 21), whose
-    evaluation commutes with the modal transformations of its domain as
-    this one does with substitutions of dimensions. Departures from
+    domain is acted on by untyped modal transformations (§5.2, pp.
+    20–21) as this one is by substitutions of dimensions; the paper
+    states no law relating its evaluation to them, which this file
+    proves for its own. Departures from
     C1b-SNe: Kan composition and systems, whose cofibrations are
     substituted at the stage before they are decided, and the motive of
     [if], read at its own environment.

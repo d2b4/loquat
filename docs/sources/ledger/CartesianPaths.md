@@ -65,9 +65,9 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/EvalRen.v` | written | Written here, for `EvalTmSubst.v` |
 | `CartesianPaths/EvalTmSubst.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §5.3 (p. 21), evaluation of explicit substitutions |
 | `CartesianPaths/EvalStage.v` | written | CartesianPaths_SNe's Model.v, its lemmas of evaluation at a stage |
-| `CartesianPaths/TypedReadings.v` | written | CartesianPaths_SNe's Model.v (Hu, Jang and Pientka, JFP 33 (2023), §6.1, pp. 23-26, and §6.2, p. 27), its well-typed readings, extended with renaming, and shared with it |
-| `CartesianPaths/NbeModel.v` | written | CartesianPaths_SNe's Model.v (Hu, Jang and Pientka, JFP 33 (2023), §6.1, pp. 23-26, and §6.2, p. 27), with values typed at the stages that satisfy the cofibration hypotheses |
-| `CartesianPaths/NbeRules.v` | written | CartesianPaths_SNe's ModelRules.v (Hu, Jang and Pientka, JFP 33 (2023), §6.1, pp. 23-26), at the stages that satisfy the hypotheses; splits read by C1a's decision of entailment |
+| `CartesianPaths/TypedReadings.v` | written | CartesianPaths_SNe's Model.v (Hu, Jang and Pientka, JFP 33 (2023), §6.1, pp. 23–25, and §6.2.5, Theorem 6.6, p. 27), its well-typed readings, extended with renaming, and shared with it |
+| `CartesianPaths/NbeModel.v` | written | CartesianPaths_SNe's Model.v (Hu, Jang and Pientka, JFP 33 (2023), §6.1, pp. 23–25, and §6.2.5, Theorem 6.6, p. 27), with values typed at the stages that satisfy the cofibration hypotheses |
+| `CartesianPaths/NbeRules.v` | written | CartesianPaths_SNe's ModelRules.v (Hu, Jang and Pientka, JFP 33 (2023), §6.4, Definition 6.3, p. 28), at the stages that satisfy the hypotheses; splits read by C1a's decision of entailment |
 | `CartesianPaths/NbeNatural.v` | written | NbeModel.v and NbeRules.v, extended by the naturality of values that the dependent `if` needs; no source |
 | `CartesianPaths/NbeTypeNatural.v` | written | NbeNatural.v, extended to the readings of types, reflected neutrals and the dependent `if`; no source |
 | `CartesianPaths/VcomTyping.v` | written | for Evaluation.v's `vcom`: typing, tube, trivial direction, canonical booleans and the tube at a path type, on readings; no source |

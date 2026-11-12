@@ -8,7 +8,8 @@
     Source: Written here, following CartesianPaths_SNe's Model.v
     (C1b-SNe), whose sources are Hu, Jang and Pientka, Normalization by
     evaluation for modal dependent type theory, JFP 33, 2023, §6.1 (the
-    PER model, pp. 23-26) and §6.2 (p. 27). Departures from C1b-SNe:
+    PER model, pp. 23–25) and §6.2.5, Theorem 6.6 (realizability,
+    p. 27). Departures from C1b-SNe:
     - Judgments hold under cofibration hypotheses, so values are asked
       to be well typed, and types well formed, only at the stages that
       satisfy them ([sat] of Fundamental.v), as in the computability

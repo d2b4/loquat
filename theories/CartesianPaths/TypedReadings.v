@@ -7,7 +7,8 @@
 
     Source: Written here, following Hu, Jang and Pientka, Normalization
     by evaluation for modal dependent type theory, JFP 33, 2023, §6.1
-    (the PER model, pp. 23-26) and §6.2 (p. 27), first written in
+    (the PER model, pp. 23–25) and §6.2.5, Theorem 6.6
+    (realizability, p. 27), first written in
     CartesianPaths_SNe's Model.v. Departure: the model needs no partial
     equivalence of its own, since two values are related when their
     readings are equal at every stage. C1b-SNe uses this file.

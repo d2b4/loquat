@@ -3,8 +3,10 @@
 
     Source: Written here, following Hu, Jang and Pientka, Normalization
     by evaluation for modal dependent type theory, JFP 33, 2023, §5.3
-    (p. 21), whose evaluation commutes with the modal transformations of
-    its domain as this one does with substitutions of dimensions.
+    (p. 21), whose domain is acted on by untyped modal
+    transformations (§5.2, pp. 20–21) as this one is by substitutions of
+    dimensions; the paper states no law relating its evaluation to them,
+    which this file proves for its own.
     Departure: each law holds up to pointwise equality of stages and
     readings (C1b's StageLaws.v).
 

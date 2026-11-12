@@ -7,9 +7,10 @@
 
     Source: Written here, following Hu, Jang and Pientka, Normalization
     by evaluation for modal dependent type theory, JFP 33, 2023, §5
-    (untyped domain, evaluation and readback, pp. 18–23), whose values
-    carry a stage of their modal context as these carry a substitution
-    of dimensions; and, for the boundaries of a neutral path,
+    (untyped domain, evaluation and readback, pp. 17–23), whose values
+    are sent between Kripke worlds by its untyped modal transformations
+    (§5.2, p. 20), as these are read at a substitution of dimensions;
+    and, for the boundaries of a neutral path,
     Sterling and Angiuli, Normalization for Cubical Type Theory, LICS
     2021, arXiv 2101.11479v2, Fig. 6 (p. 9), where a neutral of a path
     type applied to [0] or [1] is its endpoint. Departures:

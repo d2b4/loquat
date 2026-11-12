@@ -5,8 +5,8 @@
 
     Source: Written here, following CartesianPaths_SNe.ModelRules
     (C1b-SNe), which follows Hu, Jang and Pientka, Normalization by
-    evaluation for modal dependent type theory, JFP 33, 2023, §6.3 (the
-    semantic rules), with the code of a path type, which decodes to a
+    evaluation for modal dependent type theory, JFP 33, 2023, §6.4 (the
+    semantic judgments, Definition 6.3, p. 28), with the code of a path type, which decodes to a
     small type when its line and endpoints are well typed, and [if] on
     a neutral, whose motive and branches read back normal
     (ReadbackNormal.v).

@@ -7,8 +7,8 @@
 
     Source: Written here, following CartesianPaths_SNe's ModelRules.v
     (C1b-SNe), whose sources are Hu, Jang and Pientka, Normalization by
-    evaluation for modal dependent type theory, JFP 33, 2023, §6.1
-    (pp. 23-26). Departures from C1b-SNe: each rule holds at the stages
+    evaluation for modal dependent type theory, JFP 33, 2023, §6.4
+    (semantic judgments, Definition 6.3, p. 28). Departures from C1b-SNe: each rule holds at the stages
     that satisfy the hypotheses, and a split, which C1b-SNe lacks, is
     read at a stage by deciding its cofibration there (CartesianInterval's
     Decision.v), so that a disjunction that holds at the stage selects
