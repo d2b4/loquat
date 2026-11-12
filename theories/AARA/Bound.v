@@ -10,6 +10,12 @@
     (Multivariate Amortized Resource Analysis, POPL 2011, preprint of
     2010-11-08, §6, p. 10), stated for every finite reduction sequence,
     so that it also bounds the cost of a prefix of a diverging run.
+    Theorem 1 is stated for a big-step evaluation to a value, and
+    bounds both the high-water mark of the resources used, by the
+    initial potential, and their net use, by the initial potential less
+    the result's; here costs are only paid, never returned, so the two
+    coincide: a run costs at most the bound, and what is left of the
+    bound types the term it reaches.
 
     System: AARA. Layer: semantic metatheory.
 

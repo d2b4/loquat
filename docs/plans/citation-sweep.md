@@ -34,8 +34,6 @@ Open parts, high-risk first:
   `section`, `rule`, `table`, `p.` and `pp.` to the inventory's finds
   about 100 files outside section 7; the dependent ladder's files cite
   LogRel-Coq by file, which part (3) swept.
-  - (7c) `AARA`: Hoffmann, Aehlig and Hofmann, "Multivariate amortized
-    resource analysis", POPL 2011, preprint of 2010-11-08; 8 files.
   - (7d) `Cost`: Moggi, I&C 93(1), 1991; Danielsson, POPL 2008;
     Katsumata, POPL 2014; Lindley and Stark, TLCA 2005; 8 files, 2
     with a row.

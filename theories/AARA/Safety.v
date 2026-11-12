@@ -2,12 +2,13 @@
     that costs [n] is paid for by the bound, which goes down by [n], and
     a closed well-typed term is a value or can step.
 
-    Source: Written here. The statement is the soundness theorem of
-    Hofmann and Jost (Static Prediction of Heap Space Usage for
-    First-Order Functional Programs, POPL 2003, cited from memory,
-    without locator) and of Hoffmann, Aehlig and Hofmann (Multivariate
-    Amortized Resource Analysis, POPL 2011, preprint of 2010-11-08, §6,
-    Theorem 1, p. 10), proved here syntactically for a small-step
+    Source: Written here. Preservation with costs is the one-step form
+    of the soundness theorem of Hofmann and Jost (Static Prediction of
+    Heap Space Usage for First-Order Functional Programs, POPL 2003,
+    cited from memory, without locator) and of Hoffmann, Aehlig and
+    Hofmann (Multivariate Amortized Resource Analysis, POPL 2011,
+    preprint of 2010-11-08, §6, Theorem 1, p. 10), whose bound for whole
+    runs is AARA.Bound's. It is proved syntactically for a small-step
     semantics, in the style of Wright and Felleisen (A Syntactic
     Approach to Type Soundness, Information and Computation 115(1),
     1994, cited from memory, without locator), rather than by their
