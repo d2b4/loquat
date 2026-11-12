@@ -147,6 +147,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeElUniv.v` | written | C4's `NbeElUniv.v` |
 | `CartesianTarget/NbeRenSumId.v` | written | C4's `NbeRenLaws.v` |
 | `CartesianTarget/NbePerRen.v` | written | C4's `NbePerRen.v`, with the cases of C5's new types |
+| `CartesianTarget/NbeSubst.v` | written | C4's `NbeSubst.v` |
 | `CartesianTarget/NbeNePair.v` | written | C4's `NbeNePair.v` |
 | `CartesianTarget/NbeNeApp.v` | written | C4's `NbeNeApp.v` |
 | `CartesianTarget/NbeShiftCodes.v` | written | C4's `NbeShiftCodes.v` |
