@@ -12,6 +12,10 @@
     Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23), whose faces and
     unifiers Unifiers.v builds; moved from C2's and C3's Primes.v,
     which stated it identically.
+    The remark ranges over the irreducible faces α ≤ φ and their
+    substitutions ᾱ, from the observation before it; prime lists, and
+    the test of hypotheses that entail one face, are written here,
+    the paper naming neither.
 
     System: CartesianInterval. Layer: syntactic metatheory.
 

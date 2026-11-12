@@ -31,7 +31,6 @@ Open parts, high-risk first:
 
 - (5) The rest of the files citing Huber, arXiv 1607.04156v2, by
   locator. Split on 2026-11-11, by the files left unswept that day:
-  - (5b) Remark 4.18 (p. 23): 23 files.
   - (5c) Theorem 4.19 (p. 23) and its cases (pp. 23–26): 53 files,
     to split by case when it starts.
   - (5d) §2 (pp. 2–4), the lemmas of §3 and §4, and Corollaries 4.21

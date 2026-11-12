@@ -352,7 +352,7 @@ published version). No code is adapted.
 | `CartesianCircle/GluingFundamental.v` | written | C2's `GluingFundamental.v`, with the cases of the circle's formation, `base`, `loop` and `s1ind`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4); Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, p. 36) |
 | `CartesianCircle/SyntaxDec.v` | written | C2's `SyntaxDec.v`, with the circle's syntax |
 | `CartesianCircle/Decision.v` | written | C2's `Decision.v` as of its part (l6a); Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.5, p. 36); Sterling and Angiuli, arXiv 2101.11479v2, Corollary 47 (p. 12) |
-| `CartesianCircle/Primes.v` | written | C2's `Primes.v`, its prime faces and pointed hypotheses moved to CartesianInterval's `Pointed.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23), through `Restriction.v`'s faces |
+| `CartesianCircle/Primes.v` | written | C2's `Primes.v`, its prime faces and pointed hypotheses moved to CartesianInterval's `Pointed.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23), through `Restriction.v`'s faces, prime lists written here, which the paper does not name |
 | `CartesianCircle/HypInversion.v` | written | C2's `HypInversion.v`, under any hypotheses by `Primes.v`; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), by `Injectivity.v`, from which it differs as `Injectivity.v` does, under prime hypotheses only |
 | `CartesianCircle/CheckerCases.v` | written | C2's `CheckerCases.v` |
 | `CartesianCircle/CheckerTypes.v` | written | C2's `CheckerTypes.v`; Angiuli et al., MSCS 31 (2021), published version, §2.11 |

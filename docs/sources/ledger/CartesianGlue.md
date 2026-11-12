@@ -272,7 +272,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeKanLineCong.v` | written | C2's `NbeKanLineGlueAll.v`; Angiuli et al., MSCS 31 (2021), §2.5 (pp. 440–441), §2.11 (pp. 447–449) |
 | `CartesianGlue/SyntaxDec.v` | written | C1c's `SyntaxDec.v` |
 | `CartesianGlue/Decision.v` | written | C1c's `Decision.v`, the decider for all terms since part (l6a) of the plan lifting plainness, soundness by `NfOf.v`'s relation and `NfOfUnique.v`; Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.5, p. 36); Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Corollary 47, p. 12 |
-| `CartesianGlue/Primes.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23), through `Restriction.v`'s faces; its prime faces and pointed hypotheses moved to CartesianInterval's `Pointed.v` |
+| `CartesianGlue/Primes.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23), through `Restriction.v`'s faces, prime lists written here, which the paper does not name; its prime faces and pointed hypotheses moved to CartesianInterval's `Pointed.v` |
 | `CartesianGlue/HypInversion.v` | written | C1c's `Injectivity.v` and `CheckerCases.v`, under any hypotheses by `Primes.v`; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), by `Injectivity.v`, from which it differs as `Injectivity.v` does, under prime hypotheses only |
 | `CartesianGlue/CheckerCases.v` | written | C1c's `CheckerCases.v`, parts decided under given hypotheses, heads read by `whd` |
 | `CartesianGlue/CheckerTypes.v` | written | C1c's `CheckerCases.v`, its formation cases, with Glue types; Angiuli et al., MSCS 31 (2021), published version, §2.11 |

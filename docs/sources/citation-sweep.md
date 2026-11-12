@@ -356,3 +356,26 @@ the version read, the locator, the date, and the verdict.
 | `CartesianInterval/Instances.v` | Huber, arXiv 1607.04156v2 | the forced substitutions `I ⊩ σ : Γ` (p. 16) | 2026-11-11 | differs, reworded: named them `σ : Γ ⇒ I`, a notation the paper does not use, "before Theorem 4.3 (pp. 16–17)"; now the paper's notation and page, and an instance named as their dimensions and cofibrations only; the same wording mended in C1b's `Fundamental.v`, swept before |
 | `CartesianInterval/InstanceLaws.v` | Huber, arXiv 1607.04156v2 | the forced substitutions `I ⊩ σ : Γ` (p. 16) | 2026-11-11 | differs, reworded: as `Instances.v` |
 | `CartesianInterval/StageDecisions.v` | Huber, arXiv 1607.04156v2 | the forced substitutions `I ⊩ σ : Γ` (p. 16) | 2026-11-11 | differs, reworded: as `Instances.v` |
+| `CartesianPaths/Restriction.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches: the faces as choices of one equation and their unifiers, for the paper's irreducible faces and substitutions ᾱ, named |
+| `CartesianGlue/Restriction.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches: as C1c's |
+| `CartesianCircle/Restriction.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches: as C1c's |
+| `CartesianPaths/NormalTrees.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches: as C1c's |
+| `CartesianGlue/PathInversion.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches: as C3's |
+| `CartesianPaths/DimConv.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 and the observation before it (p. 23) | 2026-11-11 | matches: in Γ, α the paper's ᾱp is the identity up to judgmental equality, the lemma's analogue; Angiuli et al.'s §2.3 and §2.5 are left to part (6) |
+| `CartesianPaths/KanComputability.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches, for Remark 4.18; its other locators are left to parts (5c) and (6) |
+| `CartesianPaths/FaceDecision.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 and the observation before it (p. 23) | 2026-11-11 | matches, for Huber; Sterling and Angiuli's Remark 48 is left to part (6) |
+| `CartesianPiSigma/FaceDecision.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 and the observation before it (p. 23) | 2026-11-11 | matches, for Huber; Sterling and Angiuli's Remark 48 is left to part (6) |
+| `CartesianGlue/FaceDecision.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 and the observation before it (p. 23) | 2026-11-11 | matches, for Huber; Sterling and Angiuli's Remark 48 is left to part (6) |
+| `CartesianGlue_Plain/FaceDecision.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches, for Huber; Sterling and Angiuli's Remark 48 is left to part (6) |
+| `CartesianCircle/FaceDecision.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 and the observation before it (p. 23) | 2026-11-11 | matches, for Huber; Sterling and Angiuli's Remark 48 is left to part (6) |
+| `CartesianUniverses/FaceDecision.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches, for Huber; Sterling and Angiuli's Remark 48 is left to part (6) |
+| `CartesianPiSigma/NbeComStage.v` | Huber, arXiv 1607.04156v2 | the observation before Remark 4.18 (p. 23) | 2026-11-11 | matches: the faces of a tube and their substitutions |
+| `CartesianGlue/NbeComStage.v` | Huber, arXiv 1607.04156v2 | the observation before Remark 4.18 (p. 23) | 2026-11-11 | matches: as C1c's |
+| `CartesianCircle/NbeComStage.v` | Huber, arXiv 1607.04156v2 | the observation before Remark 4.18 (p. 23) | 2026-11-11 | matches: as C1c's |
+| `CartesianUniverses/NbeComStage.v` | Huber, arXiv 1607.04156v2 | the observation before Remark 4.18 (p. 23) | 2026-11-11 | matches: as C1c's |
+| `CartesianInterval/Faces.v` | Huber, arXiv 1607.04156v2 | the observation before Remark 4.18 (p. 23) | 2026-11-11 | matches: a face an irreducible cofibration below the given one with its substitution, one equation since C1a has no conjunction, as named |
+| `CartesianInterval/StageCases.v` | Huber, arXiv 1607.04156v2 | the observation before Remark 4.18 (p. 23) | 2026-11-11 | matches: as `Faces.v` |
+| `CartesianInterval/Unifiers.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 and the observation before it (p. 23) | 2026-11-11 | matches, for Huber: the unifiers generalize the substitutions ᾱ to faces that equate two dimensions; Angiuli et al.'s §2.3 and §2.5 are left to part (6) |
+| `CartesianInterval/Pointed.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 and the observation before it (p. 23) | 2026-11-11 | differs, reworded: cited the remark for its prime faces and pointed hypotheses, which the paper does not name; the remark ranges over irreducible faces, now said, and the prime lists named as written here |
+| `CartesianGlue/Primes.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 and the observation before it (p. 23) | 2026-11-11 | differs, reworded: as `CartesianInterval/Pointed.v` |
+| `CartesianCircle/Primes.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 and the observation before it (p. 23) | 2026-11-11 | differs, reworded: as `CartesianInterval/Pointed.v` |

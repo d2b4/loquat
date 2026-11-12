@@ -14,6 +14,10 @@
     unchanged but for its imports; after Huber, Canonicity for
     Cubical Type Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23),
     whose faces and unifiers Restriction.v builds.
+    The remark ranges over the irreducible faces α ≤ φ and their
+    substitutions ᾱ, from the observation before it; prime lists, and
+    the test of hypotheses that entail one face, are written here,
+    the paper naming neither.
 
     System: CartesianCircle. Layer: syntactic metatheory.
 
