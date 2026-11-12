@@ -144,6 +144,9 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeShiftNat.v` | written | C4's `NbeShiftNat.v` |
 | `CartesianTarget/NbeShiftSumId.v` | written | C4's `NbeShiftLaws.v`; C1a's `StageDecisions.v`, over C1a-Conj's cofibrations |
 | `CartesianTarget/NbePerShift.v` | written | C4's `NbePerShift.v`, with the cases of C5's new types |
+| `CartesianTarget/NbeElUniv.v` | written | C4's `NbeElUniv.v` |
+| `CartesianTarget/NbeRenSumId.v` | written | C4's `NbeRenLaws.v` |
+| `CartesianTarget/NbePerRen.v` | written | C4's `NbePerRen.v`, with the cases of C5's new types |
 | `CartesianTarget/NbeNePair.v` | written | C4's `NbeNePair.v` |
 | `CartesianTarget/NbeNeApp.v` | written | C4's `NbeNeApp.v` |
 | `CartesianTarget/NbeShiftCodes.v` | written | C4's `NbeShiftCodes.v` |
