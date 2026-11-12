@@ -20,6 +20,9 @@
     Theory, arXiv 1607.04156v2, Theorem 4.3 (Soundness, p. 17), but for
     [osub_binder], which extends the substitution's tail by its head
     rather than inverting the row's membership of contexts.
+    Theorem 4.3's [Γ ⊨ J] (Definition 4.1, p. 16) relates the images
+    under two substitutions forced equal; the clauses here are unary,
+    at one computable substitution.
 
     System: LibCubical. Layer: semantic metatheory.
 

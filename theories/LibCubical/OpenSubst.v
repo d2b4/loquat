@@ -19,7 +19,9 @@
     and proofs are those of C1c's to C3's [OpenSubst.v]
     (CartesianPiSigma, CartesianGlue, CartesianCircle), written after
     Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §4,
-    the definition of [Γ ⊨ J] before Theorem 4.3 (pp. 16–17).
+    the definition of [Γ ⊨ J] (Definition 4.1, p. 16), which quantifies
+    over pairs of substitutions forced equal, [I ⊩ σ = τ : Γ]; the
+    substitutions here are single ones, since the predicates are unary.
 
     System: LibCubical. Layer: semantic metatheory.
 

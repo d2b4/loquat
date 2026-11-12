@@ -15,16 +15,19 @@
     through these laws.
 
     Source: Written here, following Huber, Canonicity for Cubical Type
-    Theory, arXiv 1607.04156v2, §4, the substitutions [σ : Γ ⇒ I] for a
-    context of dimension names before Theorem 4.3 (pp. 16–17), as
-    Instances.v does. Moved from C1b's NbeRules.v, NbeCom.v,
-    NbeModel.v, NbeSemCom.v, NbeSemPaths.v, NbeComEq.v, VcomTyping.v, NbeNatural.v
-    and GluingComBool.v (CartesianPaths) and C1c's NbeSemForm.v, NbeSemPath.v, NbeSplit.v,
-    NbeSemSplit.v, NbeKanPathLaws.v and NbeKanLine.v (CartesianPiSigma),
-    and the NbeKanIcomW.v of C2, C3 and C4 (CartesianGlue,
-    CartesianCircle, CartesianUniverses),
-    so that each law is stated once; StageDecisions.v continues it. The name [sat] is also that of satisfaction in the cube model
-    (Semantics.v), which this file qualifies.
+    Theory, arXiv 1607.04156v2, §4, the forced substitutions [I ⊩ σ : Γ]
+    at a context of dimension names [I] (p. 16), of which an instance here
+    keeps the assignment of dimensions and the condition [φσ = 1] at each
+    cofibration, there being no term variables to substitute, as
+    Instances.v does. Moved from C1b's NbeRules.v, NbeCom.v, NbeModel.v,
+    NbeSemCom.v, NbeSemPaths.v, NbeComEq.v, VcomTyping.v, NbeNatural.v and
+    GluingComBool.v (CartesianPaths) and C1c's NbeSemForm.v, NbeSemPath.v,
+    NbeSplit.v, NbeSemSplit.v, NbeKanPathLaws.v and NbeKanLine.v
+    (CartesianPiSigma), and the NbeKanIcomW.v of C2, C3 and C4
+    (CartesianGlue, CartesianCircle, CartesianUniverses), so that each law
+    is stated once; StageDecisions.v continues it. The name [sat] is also
+    that of satisfaction in the cube model (Semantics.v), which this file
+    qualifies.
 
     System: CartesianInterval. Layer: algorithms.
 

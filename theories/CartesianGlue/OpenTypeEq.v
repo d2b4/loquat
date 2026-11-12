@@ -21,6 +21,9 @@
     cases of the formation of Π and Σ types these follow. The proofs
     are LibCubical.OpenTypeEq's, taken at this row's syntax, judgments
     and computability.
+    Theorem 4.3's [Γ ⊨ J] (Definition 4.1, p. 16) relates the images
+    under two substitutions forced equal; the clauses here are unary,
+    at one computable substitution.
 
     System: CartesianGlue. Layer: semantic metatheory.
 

@@ -11,6 +11,9 @@
     the computability of its former, in OpenTypeEqGlue.v and
     OpenGlueRules.v. The proofs are LibCubical.OpenTermsGlue's, taken
     at C1a's and this row's syntax, judgments and computability.
+    Theorem 4.3's [Γ ⊨ J] (Definition 4.1, p. 16) relates the images
+    under two substitutions forced equal; the clauses here are unary,
+    at one computable substitution.
 
     System: CartesianGlue. Layer: semantic metatheory.
 

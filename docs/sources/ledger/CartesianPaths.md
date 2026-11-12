@@ -49,7 +49,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/CtxConv.v` | written | Angiuli et al., MSCS 2021, §2.5 (pp. 440–441); its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
 | `CartesianPaths/NormalSystems.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianPaths/OpenKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22) |
-| `CartesianPaths/OpenSubst.v` | written | Huber, arXiv 1607.04156v2, §4, before Theorem 4.3 (pp. 16–17) |
+| `CartesianPaths/OpenSubst.v` | written | Huber, arXiv 1607.04156v2, §4, Definition 4.1 (p. 16), over single substitutions where it takes pairs |
 | `CartesianPaths/OpenIf.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19); CartesianPaths_SNe's Normalization.v |
 | `CartesianPaths/OpenFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), unary where Definition 4.1 (p. 16) takes pairs of substitutions, §3 (pp. 6 and 8) |
 | `CartesianPaths/Normalization.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, §V, Theorems 41 and 42, Construction 39 (p. 12), the existence of an equal normal form only; CartesianPaths_SNe's Normalization.v |

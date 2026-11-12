@@ -6,9 +6,11 @@
     cofibrations followed by a well-typed substitution.
 
     Source: Written here, following Huber, Canonicity for Cubical Type
-    Theory, arXiv 1607.04156v2, §4, the definition of [Γ ⊨ J] before
-    Theorem 4.3 (pp. 16–17), which quantifies over substitutions [σ]
-    with [I ⊩ σ : Γ]; and CartesianPaths' Fundamental.v, whose instances of
+    Theory, arXiv 1607.04156v2, §4, the definition of [Γ ⊨ J]
+    (Definition 4.1, p. 16), which quantifies over pairs of
+    substitutions forced equal, [I ⊩ σ = τ : Γ]; the substitutions here
+    are single ones, since the predicates are unary; and
+    CartesianPaths' Fundamental.v, whose instances of
     dimensions satisfying the cofibrations these extend by a
     substitution of terms (Substitution.v).
 

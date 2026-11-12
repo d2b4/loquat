@@ -13,15 +13,16 @@
     through these laws.
 
     Source: Written here, following Huber, Canonicity for Cubical Type
-    Theory, arXiv 1607.04156v2, §4, the substitutions [σ : Γ ⇒ I] for a
-    context of dimension names before Theorem 4.3 (pp. 16–17), as
-    Instances.v does. Moved from InstanceLaws.v, which held them after
-    C2, C2-Plain, C3 and C4 had restated them alike; the laws of a
-    cofibration shifted past a line moved from C2's and C3's
-    NbeLineStage.v, and [sat_call_point] and [sat_call_at] from the
-    NbeKanIcomAlign.v of C2, C3 and C4. The name [sat] is
-    also that of satisfaction in the cube model (Semantics.v), which
-    this file qualifies.
+    Theory, arXiv 1607.04156v2, §4, the forced substitutions [I ⊩ σ : Γ]
+    at a context of dimension names [I] (p. 16), of which an instance here
+    keeps the assignment of dimensions and the condition [φσ = 1] at each
+    cofibration, there being no term variables to substitute, as
+    Instances.v does. Moved from InstanceLaws.v, which held them after C2,
+    C2-Plain, C3 and C4 had restated them alike; the laws of a cofibration
+    shifted past a line moved from C2's and C3's NbeLineStage.v, and
+    [sat_call_point] and [sat_call_at] from the NbeKanIcomAlign.v of C2,
+    C3 and C4. The name [sat] is also that of satisfaction in the cube
+    model (Semantics.v), which this file qualifies.
 
     System: CartesianInterval. Layer: algorithms.
 

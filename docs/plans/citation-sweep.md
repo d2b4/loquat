@@ -30,9 +30,12 @@ locator, so that one reading serves the group.
 Open parts, high-risk first:
 
 - (5) The rest of the files citing Huber, arXiv 1607.04156v2, by
-  locator: Theorem 4.3 (p. 17), Theorem 4.19 (p. 23) and its cases
-  (pp. 23–26), Remark 4.18 (p. 23), §2 (pp. 2–4), the lemmas of §3 and
-  §4.
+  locator. Split on 2026-11-11, by the files left unswept that day:
+  - (5b) Remark 4.18 (p. 23): 23 files.
+  - (5c) Theorem 4.19 (p. 23) and its cases (pp. 23–26): 53 files,
+    to split by case when it starts.
+  - (5d) §2 (pp. 2–4), the lemmas of §3 and §4, and Corollaries 4.21
+    and 4.22: about 25 files.
 - (6) The other cubical sources: Angiuli et al., MSCS 31 (2021);
   Sterling and Angiuli, arXiv 2101.11479v2; Abel's habilitation
   thesis; and the rest, by source.

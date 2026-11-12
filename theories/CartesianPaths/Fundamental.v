@@ -16,9 +16,10 @@
       variables of terms, and substitutions of terms are not needed;
       the paper's [Γ ⊨ J] quantifies over them.
     - The instances are substitutions of dimensions under which each
-      cofibration of the context holds without hypotheses, the paper's
-      substitutions [σ : Γ ⇒ I] for a context of dimension names [I]
-      (CartesianInterval's Instances.v).
+      cofibration of the context holds without hypotheses, the
+      dimensions and cofibrations of the paper's forced substitutions
+      [I ⊩ σ : Γ] at a context of dimension names [I] (p. 16;
+      CartesianInterval's Instances.v).
     - Only the judgments of types and terms are treated, which is what
       canonicity needs: judgmental equalities enter through the closure
       of the predicates under them (Computability.v).

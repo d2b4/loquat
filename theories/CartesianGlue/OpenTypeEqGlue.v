@@ -11,6 +11,9 @@
     Σ types these complete. The proofs are LibCubical.OpenTypeEqPath's and
     OpenTypeEqGlue's, taken at this row's syntax, judgments and
     computability.
+    Theorem 4.3's [Γ ⊨ J] (Definition 4.1, p. 16) relates the images
+    under two substitutions forced equal; the clauses here are unary,
+    at one computable substitution.
 
     System: CartesianGlue. Layer: semantic metatheory.
 

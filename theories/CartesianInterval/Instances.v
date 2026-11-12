@@ -7,17 +7,18 @@
     of C1b and C1c quantify over these instances.
 
     Source: Written here, following Huber, Canonicity for Cubical Type
-    Theory, arXiv 1607.04156v2, §4, the substitutions [σ : Γ ⇒ I] for
-    a context of dimension names [I] before Theorem 4.3 (pp. 16–17),
-    read for the cofibrations of Angiuli, Brunerie, Coquand, Harper, Hou
-    (Favonia) and Licata, Syntax and models of Cartesian cubical type
-    theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.4. Moved from C1b's Fundamental.v
-    (CartesianPaths), and its value at the empty list from C1b's and
-    C1c's Normalization.v, so that C1c states it once with C1b. The name
-    [sat] is also that of satisfaction in the cube model
-    (Semantics.v); a file that imports both qualifies one
-    (scripts/duplicate-exceptions.txt).
+    Theory, arXiv 1607.04156v2, §4, the forced substitutions [I ⊩ σ : Γ]
+    at a context of dimension names [I] (p. 16), of which an instance here
+    keeps the assignment of dimensions and the condition [φσ = 1] at each
+    cofibration, there being no term variables to substitute, read for the
+    cofibrations of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and
+    Licata, Syntax and models of Cartesian cubical type theory,
+    Mathematical Structures in Computer Science 31, 2021, published
+    version, §2.4. Moved from C1b's Fundamental.v (CartesianPaths), and
+    its value at the empty list from C1b's and C1c's Normalization.v, so
+    that C1c states it once with C1b. The name [sat] is also that of
+    satisfaction in the cube model (Semantics.v); a file that imports both
+    qualifies one (scripts/duplicate-exceptions.txt).
 
     System: CartesianInterval. Layer: syntactic metatheory.
 
