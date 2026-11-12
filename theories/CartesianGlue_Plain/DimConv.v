@@ -9,8 +9,9 @@
     Source: Written here, following C2's DimConv.v (CartesianGlue) for
     the fragment, and through it Angiuli, Brunerie, Coquand, Harper, Hou
     (Favonia) and Licata, Syntax and models of Cartesian cubical type
-    theory, MSCS 31, 2021, published version, §2.5 (judgmental
-    equality, pp. 440–441). Departure from C2: [unglue]'s congruence
+    theory, MSCS 31, 2021, published version, §2.4 (equality
+    reflection for dimensions, p. 439, and the congruence rules it
+    gives for [r = r'], p. 440). Departure from C2: [unglue]'s congruence
     asks its equivalences' open terms equal, which the Glue type's
     formation types, so the motive at types carries them ([dopen_eq]),
     as Functionality.v's [open_eq] does for substitutions of terms.

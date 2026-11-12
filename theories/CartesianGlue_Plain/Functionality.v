@@ -5,14 +5,18 @@
     C2-Plain" (docs/experiments/plainness-soundness.md).
 
     Source: Written here, following C2's Functionality.v (CartesianGlue)
-    for the rules the fragment keeps, and through it the admissible
-    substitution of terms of Angiuli, Brunerie, Coquand, Harper, Hou
-    (Favonia) and Licata, Syntax and models of Cartesian cubical type
-    theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.6 (p. 441). By induction on the typing
-    derivation, each rule answered by its congruence rule. The case of
-    [unglue] reads its equivalence's open terms from the Glue type's
-    formation, a premise of [T_unglue] here (Typing.v).
+    for the rules the fragment keeps, and through it the functionality
+    principles of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and
+    Licata, Syntax and models of Cartesian cubical type theory,
+    Mathematical Structures in Computer Science 31, 2021, published
+    version, §2.5 (p. 441), which the paper states admissible for one
+    variable and two equal types or terms, and which hold here for
+    substitutions of every variable at one well-formed type or typed
+    term, and its admissible substitution of terms (§2.6, p. 441). By
+    induction on the typing derivation, each rule answered by its
+    congruence rule. The case of [unglue] reads its equivalence's open
+    terms from the Glue type's formation, a premise of [T_unglue] here
+    (Typing.v).
 
     System: CartesianGlue_Plain. Layer: syntactic metatheory.
 

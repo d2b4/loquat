@@ -29,7 +29,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/Renaming.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1c's `Renaming.v` |
 | `CartesianGlue/Substitution.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1c's `Substitution.v` |
 | `CartesianGlue/SubstInstances.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; C1c's `SubstInstances.v`, unchanged over C2's terms |
-| `CartesianGlue/DimConv.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.5 (pp. 440–441); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1c's `DimConv.v` |
+| `CartesianGlue/DimConv.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (pp. 439–440); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1c's `DimConv.v` |
 | `CartesianGlue/Reduction.v` | written | Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4; Glue, p. 3); Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); C1c's `Reduction.v` |
 | `CartesianGlue/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2); C1c's `SubjectReduction.v` |
 | `CartesianGlue/EquivTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C1c's `Presupposition.v`, the context presupposed; its lemmas on equivalences proved by LibCubical's `EquivTyping.v` since 2026-11-02 |
@@ -44,10 +44,10 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/OpenConversion.v` | written | Huber, arXiv 1607.04156v2, Lemmas 3.8 (p. 10) and 3.11 (p. 13), under judgmental equality of types; rule Gl-E (p. 7), by the inversion of `Injectivity.v`; C1c's `OpenConversion.v` |
 | `CartesianGlue/Reflection.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9); C1c's `Reflection.v` |
 | `CartesianGlue/ReflectionTypes.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9), Appendix C, Fig. 12 (p. 22); C1c's `ReflectionTypes.v` |
-| `CartesianGlue/Functionality.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1c's `Functionality.v` |
+| `CartesianGlue/Functionality.v` | written | Angiuli et al., MSCS 2021, §2.5, the functionality principles (p. 441), for every variable at once, and §2.6 (p. 441); C1c's `Functionality.v` |
 | `CartesianGlue/OpenSubst.v` | written | Huber, arXiv 1607.04156v2, §4, Definition 4.1 (p. 16), over single substitutions where it takes pairs; C1c's `OpenSubst.v`; the proofs of its lemmas on `osub` and at an instance and a typed substitution are `LibCubical/OpenSubst.v`'s since 2026-11-02 |
 | `CartesianGlue/OpenIf.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19); C1c's `OpenIf.v` |
-| `CartesianGlue/CtxConv.v` | written | Angiuli et al., MSCS 2021, §2.5 (pp. 440–441); C1c's `CtxConv.v`; its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
+| `CartesianGlue/CtxConv.v` | written | Angiuli et al., MSCS 2021, §2.4, equality reflection (p. 439); C1c's `CtxConv.v`; its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
 | `CartesianGlue/NormalSystems.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1c's `NormalSystems.v` |
 | `CartesianGlue/KanSystems.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1c's `KanSystems.v`; its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02 |
 | `CartesianGlue/KanTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); C1c's `KanTyping.v`; its proofs are `LibCubical/KanTyping.v`'s since 2026-11-02 |

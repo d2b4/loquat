@@ -20,7 +20,7 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | `CartesianGlue_Plain/Typing.v` | written | The rules of C2's `Typing.v` for the fragment; Angiuli et al., MSCS 2021, §2.4, §2.11 (p. 447), §2.13 (p. 451) |
 | `CartesianGlue_Plain/Stability.v` | written | C2's `CofStability.v`, `DimStability.v` and `Renaming.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `CartesianGlue_Plain/Substitution.v` | written | C2's `Substitution.v`, for the fragment; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
-| `CartesianGlue_Plain/Functionality.v` | written | C2's `Functionality.v`, for the fragment; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
+| `CartesianGlue_Plain/Functionality.v` | written | C2's `Functionality.v`, for the fragment; Angiuli et al., MSCS 2021, §2.5, the functionality principles (p. 441), for every variable at once, and §2.6 (p. 441) |
 | `CartesianGlue_Plain/Inversion.v` | written | C2's `EquivTyping.v`, `CtxConv.v`, `TypingInversion.v` and `GlueTyping.v`, for the fragment; Angiuli et al., MSCS 2021, §2.11 (pp. 447–449) |
 | `CartesianGlue_Plain/Presupposition.v` | written | C2's `Presupposition.v`, for the fragment; Angiuli et al., MSCS 2021, §2.11 (pp. 447–449) |
 | `CartesianGlue_Plain/NfOf.v` | written | C2's `NfOf.v`, with a normal Glue type's parts as systems; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
@@ -38,7 +38,7 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | `CartesianGlue_Plain/GluingGlue.v` | written | C2's `GluingGlue.v` and `GluingGlueType.v`, for the fragment, with both open terms of the equivalence glued under the binder of their argument |
 | `CartesianGlue_Plain/GluingFundamental.v` | written | C2's `GluingFundamental.v`, for the fragment, without plainness and with the glued judgments as motives; Hu, Jang and Pientka, JFP 33 (2023), §7.5 |
 | `CartesianGlue_Plain/Soundness.v` | written | the soundness half of C2's `Decision.v`, for the fragment, without plainness, with a normal form shared by equal terms; Hu, Jang and Pientka, JFP 33 (2023), Theorem 7.5 |
-| `CartesianGlue_Plain/DimConv.v` | written | C2's `DimConv.v`, for the fragment, with a Glue type's open terms in the motive |
+| `CartesianGlue_Plain/DimConv.v` | written | C2's `DimConv.v`, for the fragment, with a Glue type's open terms in the motive; Angiuli et al., MSCS 2021, §2.4, equality reflection (pp. 439–440) |
 | `CartesianGlue_Plain/CtxConv.v` | written | C2's `CtxConv.v`, for the fragment |
 | `CartesianGlue_Plain/SysFaces.v` | written | C2's `SysFaces.v` and `tm_eq_or` of its `CofStability.v`, for the fragment's systems, and the same for types |
 | `CartesianGlue_Plain/NfOfInv.v` | written | C2's `NfOfInv.v`, for the fragment, a normal Glue type inverting to its parts' systems |
