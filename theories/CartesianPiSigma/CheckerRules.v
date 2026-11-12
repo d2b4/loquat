@@ -8,7 +8,7 @@
     [Typing.v], which follow Angiuli, Brunerie, Coquand, Harper, Hou
     (Favonia) and Licata, Syntax and models of Cartesian cubical type
     theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §§2.4–2.13. An elimination infers its head's
+    published version, §§2.4–2.10 and 2.13. An elimination infers its head's
     type and reads its parts from it, which is complete since equal
     types of a binding or path head have equal parts (Inversion.v).
     Departures from C1b: [λ] and pairs carry no types in C1c, so they

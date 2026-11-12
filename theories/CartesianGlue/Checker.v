@@ -12,13 +12,13 @@
 
     Source: Written here, following C1c's [Checker.v]
     (CartesianPiSigma), for the rules of [Typing.v], which follow
-    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
-    Syntax and models of Cartesian cubical type theory, Mathematical
-    Structures in Computer Science 31, 2021, published version,
-    §§2.4–2.13. Departures from C1c: the fragment and the decider take
-    the hypotheses; [glue] carries no type, so it is checked, and
-    [glue] and [unglue] are decided only where their typing is
-    determined by the type read under the hypotheses (CheckerGlue.v).
+    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax
+    and models of Cartesian cubical type theory, Mathematical Structures
+    in Computer Science 31, 2021, published version, §§2.4–2.11 and
+    2.13. Departures from C1c: the fragment and the decider take the
+    hypotheses; [glue] carries no type, so it is checked, and [glue] and
+    [unglue] are decided only where their typing is determined by the
+    type read under the hypotheses (CheckerGlue.v).
 
     System: CartesianGlue. Layer: algorithms.
 

@@ -3,15 +3,15 @@
     inconsistent cofibrations a typed term has every well-formed type.
 
     Source: Written here, for the rules of [Typing.v], which follow
-    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
-    Syntax and models of Cartesian cubical type theory, Mathematical
-    Structures in Computer Science 31, 2021, published version,
-    §§2.4–2.13. The rule [T_conv] can follow any rule, so the type the
-    head's rule gives is related to [B] by equality or by judgmental
-    equality: C1b has no lemma that a typed term's type is well formed,
-    which reflexivity would need. Under [0 = 1] the type can change to
-    any well-formed one, through [TE_absurd], once the derivation is
-    rebuilt at a type known to be well formed.
+    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax
+    and models of Cartesian cubical type theory, Mathematical Structures
+    in Computer Science 31, 2021, published version, §§2.4–2.7, 2.10 and
+    2.13. The rule [T_conv] can follow any rule, so the type the head's
+    rule gives is related to [B] by equality or by judgmental equality:
+    C1b has no lemma that a typed term's type is well formed, which
+    reflexivity would need. Under [0 = 1] the type can change to any
+    well-formed one, through [TE_absurd], once the derivation is rebuilt
+    at a type known to be well formed.
 
     System: CartesianPaths. Layer: syntactic metatheory.
 

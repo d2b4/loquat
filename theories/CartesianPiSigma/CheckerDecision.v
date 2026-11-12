@@ -4,15 +4,15 @@
     the checker of Checker.v, whose results carry their typings.
 
     Source: Written here, following C1b's [CheckerDecision.v]
-    (CartesianPaths), for the rules of [Typing.v], which follow
-    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
-    Syntax and models of Cartesian cubical type theory, Mathematical
-    Structures in Computer Science 31, 2021, published version,
-    §§2.4–2.13. Departure from C1b: typing is decided for the terms of
-    the fragment, whose [λ], pairs, [abort] and systems stand in
-    checking positions, since C1c's [λ] and pairs carry no types; and
-    it needs no well-formed type in advance, since a typed term's type
-    is well formed (Presupposition.v).
+    (CartesianPaths), for the rules of [Typing.v], which follow Angiuli,
+    Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and
+    models of Cartesian cubical type theory, Mathematical Structures in
+    Computer Science 31, 2021, published version, §§2.4–2.10 and 2.13.
+    Departure from C1b: typing is decided for the terms of the fragment,
+    whose [λ], pairs, [abort] and systems stand in checking positions,
+    since C1c's [λ] and pairs carry no types; and it needs no
+    well-formed type in advance, since a typed term's type is well
+    formed (Presupposition.v).
 
     System: CartesianPiSigma. Layer: algorithms.
 

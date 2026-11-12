@@ -16,7 +16,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | --- | --- | --- |
 | `CartesianPaths/Syntax.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 440), §2.7 (pp. 442, 444), §2.10 (p. 446), §2.13 (p. 451); σ-calculus |
 | `CartesianPaths/Typing.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7 (pp. 440–442), §2.10 (pp. 446–447), §2.13 (p. 451) [1] |
-| `CartesianPaths/Examples.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.13 |
+| `CartesianPaths/Examples.v` | written | Angiuli et al., MSCS 2021, §§2.4–2.7, 2.10 and 2.13 |
 | `CartesianPaths/SyntaxLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; the laws derived from its inductions are `LibCubical/DimSubst.v`'s since 2026-11-02 |
 | `CartesianPaths/SyntaxDimLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6, weakening and exchange (p. 441), whose renamings between contexts its laws serve; the laws C1b and C1b-SNe each stated, and `Checker.v`'s lookup of variables; σ-calculus |
 | `CartesianPaths/SubstLaws.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus |
@@ -97,13 +97,13 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/GluingFundamental.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.4, the fundamental theorem, p. 36), as `NbeFundamental.v` |
 | `CartesianPaths/Decision.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §7.5 (Theorem 7.5, soundness, p. 36); Sterling and Angiuli, arXiv 2101.11479v2, Corollary 47 (p. 12) |
 | `CartesianPaths/FaceDecision.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Remark 48 (p. 12); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
-| `CartesianPaths/Inversion.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.13 |
+| `CartesianPaths/Inversion.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.7, 2.10 and 2.13 |
 | `CartesianPaths/TypeSplit.v` | written | Angiuli et al., MSCS 31 (2021), §2.4 (systems, p. 440) |
 | `CartesianPaths/SplitCheck.v` | written | Angiuli et al., MSCS 31 (2021), §2.4 (systems, p. 440); for `Checker.v` |
-| `CartesianPaths/Checker.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.13 |
-| `CartesianPaths/CheckerSound.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.13 |
-| `CartesianPaths/CheckerComplete.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.13 |
-| `CartesianPaths/CheckerDecision.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.13 |
+| `CartesianPaths/Checker.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.7, 2.10 and 2.13 |
+| `CartesianPaths/CheckerSound.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.7, 2.10 and 2.13 |
+| `CartesianPaths/CheckerComplete.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.7, 2.10 and 2.13 |
+| `CartesianPaths/CheckerDecision.v` | written | the rules of `Typing.v`, which follow Angiuli et al., MSCS 31 (2021), §§2.4–2.7, 2.10 and 2.13 |
 | `CartesianPaths/SyntaxDec.v` | written | moved from `CartesianPaths_SNe/Decision.v`; `dim_dec` and `cof_dec` moved to CartesianInterval's `SyntaxDec.v` |
 
 1. Booleans take the paper's second option in §2.13, after Cohen,

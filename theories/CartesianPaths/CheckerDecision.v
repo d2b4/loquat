@@ -4,11 +4,11 @@
     sound (CheckerSound.v) and complete (CheckerComplete.v).
 
     Source: Written here, for the rules of [Typing.v], which follow
-    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
-    Syntax and models of Cartesian cubical type theory, Mathematical
-    Structures in Computer Science 31, 2021, published version,
-    §§2.4–2.13. Typing is decided against a type known to be well
-    formed: C1b has no lemma that a typed term's type is well formed.
+    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax
+    and models of Cartesian cubical type theory, Mathematical Structures
+    in Computer Science 31, 2021, published version, §§2.4–2.7, 2.10 and
+    2.13. Typing is decided against a type known to be well formed: C1b
+    has no lemma that a typed term's type is well formed.
 
     System: CartesianPaths. Layer: algorithms.
 

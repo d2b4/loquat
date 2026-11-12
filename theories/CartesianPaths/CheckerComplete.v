@@ -3,15 +3,14 @@
     against each well-formed type it has.
 
     Source: Written here, for the rules of [Typing.v], which follow
-    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
-    Syntax and models of Cartesian cubical type theory, Mathematical
-    Structures in Computer Science 31, 2021, published version,
-    §§2.4–2.13. Each case inverts the typing derivation (Inversion.v);
-    two path types are equal through Injectivity.v unless the
-    cofibrations are inconsistent, where [has_ty_absurd] retypes. An
-    inferred type is equal to the given one, or the cofibrations are
-    inconsistent: then the type [bool] that [abort] infers stands for
-    any.
+    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax
+    and models of Cartesian cubical type theory, Mathematical Structures
+    in Computer Science 31, 2021, published version, §§2.4–2.7, 2.10 and
+    2.13. Each case inverts the typing derivation (Inversion.v); two
+    path types are equal through Injectivity.v unless the cofibrations
+    are inconsistent, where [has_ty_absurd] retypes. An inferred type is
+    equal to the given one, or the cofibrations are inconsistent: then
+    the type [bool] that [abort] infers stands for any.
 
     System: CartesianPaths. Layer: algorithms.
 

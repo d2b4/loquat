@@ -4,16 +4,16 @@
     has its body, components or line typed at that type's parts.
 
     Source: Written here, following C1b's [Inversion.v]
-    (CartesianPaths), for the rules of [Typing.v], which follow
-    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
-    Syntax and models of Cartesian cubical type theory, Mathematical
-    Structures in Computer Science 31, 2021, published version,
-    §§2.4–2.13. The rule [T_conv] can follow any rule, so the type the
-    head's rule gives is judgmentally equal to [B]; unlike C1b, C1c
-    proves that a typed term's type is well formed (Presupposition.v),
-    so reflexivity covers a derivation that ends in the head's rule.
-    The families of two equal Π or Σ types are equal under the binder,
-    from Injectivity.v's comparison at each typed argument, read in the
+    (CartesianPaths), for the rules of [Typing.v], which follow Angiuli,
+    Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and
+    models of Cartesian cubical type theory, Mathematical Structures in
+    Computer Science 31, 2021, published version, §§2.4–2.10 and 2.13.
+    The rule [T_conv] can follow any rule, so the type the head's rule
+    gives is judgmentally equal to [B]; unlike C1b, C1c proves that a
+    typed term's type is well formed (Presupposition.v), so reflexivity
+    covers a derivation that ends in the head's rule. The families of
+    two equal Π or Σ types are equal under the binder, from
+    Injectivity.v's comparison at each typed argument, read in the
     context extended by the domain at its variable; under inconsistent
     cofibrations every two well-formed types are equal.
 

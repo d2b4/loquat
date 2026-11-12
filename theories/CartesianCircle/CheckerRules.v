@@ -8,14 +8,13 @@
     (docs/plans/c3-dec.md).
 
     Source: Written here, following C2's [CheckerRules.v]
-    (CartesianGlue), unchanged but for its header and imports, which
-    is written here, following C1c's [CheckerRules.v]
-    (CartesianPiSigma), for the rules of [Typing.v], which follow
-    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
-    Syntax and models of Cartesian cubical type theory, Mathematical
-    Structures in Computer Science 31, 2021, published version,
-    §§2.4–2.13. Departure from C1c: heads are read by [whd] under the
-    hypotheses.
+    (CartesianGlue), unchanged but for its header and imports, which is
+    written here, following C1c's [CheckerRules.v] (CartesianPiSigma),
+    for the rules of [Typing.v], which follow Angiuli, Brunerie,
+    Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
+    Cartesian cubical type theory, Mathematical Structures in Computer
+    Science 31, 2021, published version, §§2.4–2.11 and 2.13. Departure
+    from C1c: heads are read by [whd] under the hypotheses.
 
     System: CartesianCircle. Layer: algorithms.
 

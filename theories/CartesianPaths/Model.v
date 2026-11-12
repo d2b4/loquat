@@ -5,8 +5,8 @@
     Source: Written here, from the rules of [Typing.v] (Angiuli,
     Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and
     models of Cartesian cubical type theory, Mathematical Structures in
-    Computer Science 31, 2021, published version, §§2.4–2.13) and the
-    valuations of C1a's [Valuations.v].
+    Computer Science 31, 2021, published version, §§2.4–2.7, 2.10 and
+    2.13) and the valuations of C1a's [Valuations.v].
 
     A valuation [ρ] sends each dimension variable to [false] (0) or
     [true] (1), and a cofibration holds at [ρ] when C1a's [sat] holds at

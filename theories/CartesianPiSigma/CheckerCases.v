@@ -12,13 +12,14 @@
     [Typing.v], which follow Angiuli, Brunerie, Coquand, Harper, Hou
     (Favonia) and Licata, Syntax and models of Cartesian cubical type
     theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §§2.4–2.13. Departure from C1b: the checker is
-    a decider that carries its typings, not a boolean function with
-    soundness and completeness proved apart, since equality of types
-    is decided by normalization with a fuel (FaceDecision.v), which
-    needs the typings of both sides to find it. As in C1b, under
-    [0 = 1] a type with no rule of its own for a term (as [bool] for
-    a [λ]) is accepted, since every two types are equal there.
+    published version, §§2.4–2.10 and 2.13. Departure from C1b: the
+    checker is a decider that carries its typings, not a boolean
+    function with soundness and completeness proved apart, since
+    equality of types is decided by normalization with a fuel
+    (FaceDecision.v), which needs the typings of both sides to find it.
+    As in C1b, under [0 = 1] a type with no rule of its own for a term
+    (as [bool] for a [λ]) is accepted, since every two types are equal
+    there.
 
     System: CartesianPiSigma. Layer: algorithms.
 

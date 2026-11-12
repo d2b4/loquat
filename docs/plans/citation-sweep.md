@@ -39,13 +39,6 @@ Open parts, high-risk first:
     subsection with no row for the source and that subsection, counted
     as for (6); a file citing several subsections is swept for each in
     the part that takes it, the counts after (6d1), the parts left:
-    - (6d5) §2.8 and §2.9, Σ and Π types. Split on 2026-11-12 into
-      the files citing them by number and those citing them only in a
-      range; the part left:
-      - (6d5b) the 36 files citing them only in a range (`§§2.4–2.13`,
-        `§§2.1–2.11` and the like): the checkers, inversion and
-        presupposition files of C1b to C5, and C1b's model and
-        examples, which have no Σ or Π.
     - (6d6) §2.10, path types: 50 files.
     - (6d7) §2.11, Glue types: 153 files, split again when it starts.
     - (6d8) §§2.12 to 2.16, universes, booleans, natural numbers and

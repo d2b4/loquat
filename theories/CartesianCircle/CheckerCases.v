@@ -19,7 +19,7 @@
     Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
     Syntax and models of Cartesian cubical type theory, Mathematical
     Structures in Computer Science 31, 2021, published version,
-    §§2.4–2.13. Departures from C1c: a part is decided under the
+    §§2.4–2.11 and 2.13. Departures from C1c: a part is decided under the
     hypotheses it lives under, since a [glue] or [unglue] is decided
     only under some (decision of 2026-10-23 on the checker's
     fragment); the head of a type is the one [whd] reads under the

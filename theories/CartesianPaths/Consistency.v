@@ -4,8 +4,8 @@
     Source: Written here, from the rules of [Typing.v] (Angiuli,
     Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and
     models of Cartesian cubical type theory, Mathematical Structures in
-    Computer Science 31, 2021, published version, §§2.4–2.13), with the
-    soundness of entailment of C1a's [Semantics.v].
+    Computer Science 31, 2021, published version, §§2.4–2.7, 2.10 and
+    2.13), with the soundness of entailment of C1a's [Semantics.v].
 
     A judgment holds in the model when it holds at every valuation [ρ]
     of the dimension variables in [{0, 1}] that satisfies its

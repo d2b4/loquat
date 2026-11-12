@@ -3,12 +3,12 @@
     formed and is the expected one in checking mode.
 
     Source: Written here, for the rules of [Typing.v], which follow
-    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
-    Syntax and models of Cartesian cubical type theory, Mathematical
-    Structures in Computer Science 31, 2021, published version,
-    §§2.4–2.13. By mutual induction on types and terms; equations are
-    sound by FaceDecision.v, a glued type by SplitCheck.v, and a term
-    typed only under [0 = 1] by Inversion.v's [has_ty_absurd].
+    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax
+    and models of Cartesian cubical type theory, Mathematical Structures
+    in Computer Science 31, 2021, published version, §§2.4–2.7, 2.10 and
+    2.13. By mutual induction on types and terms; equations are sound by
+    FaceDecision.v, a glued type by SplitCheck.v, and a term typed only
+    under [0 = 1] by Inversion.v's [has_ty_absurd].
 
     System: CartesianPaths. Layer: algorithms.
 

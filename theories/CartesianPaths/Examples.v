@@ -6,7 +6,8 @@
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
     type theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §§2.4–2.13, whose rules [Typing.v] states.
+    published version, §§2.4–2.7, 2.10 and 2.13, whose rules [Typing.v]
+    states.
 
     System: CartesianPaths. Layer: specification.
 

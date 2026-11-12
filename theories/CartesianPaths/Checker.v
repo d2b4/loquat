@@ -2,20 +2,19 @@
     [check_ty] on types and [tc] on terms, by mutual recursion.
 
     Source: Written here, for the rules of [Typing.v], which follow
-    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
-    Syntax and models of Cartesian cubical type theory, Mathematical
-    Structures in Computer Science 31, 2021, published version,
-    §§2.4–2.13. One function [tc] infers a type ([mode] is [None]) or
-    checks against one ([Some A]), by recursion on the term, mutually
-    with [check_ty] on types. Variables, booleans, [if], path
-    application and [com] carry their types and are inferred; a path
-    abstraction infers its endpoints from its body; [abort] has every
-    type under [0 = 1]; a system's type is checked, or inferred by
-    gluing its sides' types (TypeSplit.v) under the test of
-    SplitCheck.v. Equations are decided face by face (FaceDecision.v).
-    A type with no rule of its own ([bool] for a path abstraction or
-    application) is accepted only under [0 = 1], where every type
-    equals every other.
+    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax
+    and models of Cartesian cubical type theory, Mathematical Structures
+    in Computer Science 31, 2021, published version, §§2.4–2.7, 2.10 and
+    2.13. One function [tc] infers a type ([mode] is [None]) or checks
+    against one ([Some A]), by recursion on the term, mutually with
+    [check_ty] on types. Variables, booleans, [if], path application and
+    [com] carry their types and are inferred; a path abstraction infers
+    its endpoints from its body; [abort] has every type under [0 = 1]; a
+    system's type is checked, or inferred by gluing its sides' types
+    (TypeSplit.v) under the test of SplitCheck.v. Equations are decided
+    face by face (FaceDecision.v). A type with no rule of its own
+    ([bool] for a path abstraction or application) is accepted only
+    under [0 = 1], where every type equals every other.
 
     System: CartesianPaths. Layer: algorithms.
 

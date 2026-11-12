@@ -10,7 +10,7 @@
     (CartesianUniverses), for the rules of Angiuli, Brunerie, Coquand,
     Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian
     cubical type theory, Mathematical Structures in Computer Science
-    31, 2021, published version, §§2.1–2.16 (pp. 435–455), which
+    31, 2021, published version, §§2.1–2.14 and 2.16 (pp. 435–455), which
     presents judgments whose presuppositions hold by construction. The
     equality [E_idJ_pair] is typed through [has_ty_idJ_pair]
     (TransportTyping.v), whose [sdata] the induction hypothesis on the

@@ -8,7 +8,7 @@
     for the rules of [Typing.v], which follow Angiuli, Brunerie,
     Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
     Cartesian cubical type theory, Mathematical Structures in Computer
-    Science 31, 2021, published version, §§2.4–2.13. Departure from
+    Science 31, 2021, published version, §§2.4–2.10 and 2.13. Departure from
     C1b: C1c's [λ] and pairs carry no types, so a term whose [λ] is
     the head of an application has no type to infer from; the checker
     decides typing for the fragment where no such head occurs.

@@ -12,20 +12,20 @@
     (docs/plans/c3-dec.md); its plain terms and types were lifted by
     part (l6b) of docs/plans/c3-plainness.md.
 
-    Source: Written here, following C2's [Checker.v]
-    (CartesianGlue), with the circle's cases, which follows C1c's
-    [Checker.v] (CartesianPiSigma), for the rules of [Typing.v], which follow
-    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
-    Syntax and models of Cartesian cubical type theory, Mathematical
-    Structures in Computer Science 31, 2021, published version,
-    §§2.4–2.13. Departures from C1c: the fragment and the decider take
-    the hypotheses; [glue] carries no type, so it is checked, and
-    [glue] and [unglue] are decided only where their typing is
-    determined by the type read under the hypotheses (CheckerGlue.v).
-    The circle's rules follow Sterling and Angiuli, Normalization for
-    Cubical Type Theory, arXiv 2101.11479v2, Fig. 2, p. 4, with the
-    equation of [ind_S1] on [hcom_S1] that their Fig. 11 (p. 21)
-    implements on the model's [fhcom].
+    Source: Written here, following C2's [Checker.v] (CartesianGlue),
+    with the circle's cases, which follows C1c's [Checker.v]
+    (CartesianPiSigma), for the rules of [Typing.v], which follow
+    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax
+    and models of Cartesian cubical type theory, Mathematical Structures
+    in Computer Science 31, 2021, published version, §§2.4–2.11 and
+    2.13. Departures from C1c: the fragment and the decider take the
+    hypotheses; [glue] carries no type, so it is checked, and [glue] and
+    [unglue] are decided only where their typing is determined by the
+    type read under the hypotheses (CheckerGlue.v). The circle's rules
+    follow Sterling and Angiuli, Normalization for Cubical Type Theory,
+    arXiv 2101.11479v2, Fig. 2, p. 4, with the equation of [ind_S1] on
+    [hcom_S1] that their Fig. 11 (p. 21) implements on the model's
+    [fhcom].
 
     System: CartesianCircle. Layer: algorithms.
 
