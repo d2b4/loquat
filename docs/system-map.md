@@ -780,3 +780,11 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
+
+- Imports left unneeded by the removal of C4's route's unread lemmas (2026-11-11), found by compiling
+  copies without each import, alone and together: `CartesianUniverses/NbeAgree.v`'s `Lia`,
+  `ReadingLaws` and `Fuel`, `CartesianUniverses/NbeCtx.v`'s `Arith` and `Lia`, and
+  `CartesianGlue_Plain/NbeCtx.v`'s `Import ListNotations`. C5's `NbeAgree.v` and `NbeCtx.v` need
+  theirs. Fixing it gains imports that say what each file uses. Nothing builds on them, but a file
+  above may use `lia` loaded only through them. Fix: remove them, then rebuild and give any file that
+  breaks the import itself.
