@@ -10,7 +10,10 @@
     [fuel_mono]) and [cereg_mono] in place of C3's [cat_le] and
     [cenv_mono_reg]. C3's file follows Abel, Normalization by
     Evaluation: Dependent Types and Impredicativity, habilitation
-    thesis, LMU München, §4.4 (p. 46), through C2's and C1c's.
+    thesis, LMU München, §3.2 (p. 21), through C2's and C1c's, where
+    evaluation of an application applies the values of its parts and a
+    closure applied to a value evaluates its body under the extended
+    environment.
 
     System: CartesianUniverses. Layer: algorithms.
 
