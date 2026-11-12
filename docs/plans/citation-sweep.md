@@ -29,17 +29,5 @@ locator, so that one reading serves the group.
 
 Open parts, high-risk first:
 
-- (6) The other cubical sources: Angiuli et al., MSCS 31 (2021);
-  Sterling and Angiuli, arXiv 2101.11479v2; Abel's habilitation
-  thesis; and the rest, by source. Split on 2026-11-12, by the files
-  with no row for the source and locator that day, counted as
-  `pitfalls.md` says; the parts left:
-  - (6e) Abel's habilitation thesis, and the rest, by source. Split on
-    2026-11-12, by section, counting the 98 files that cite the thesis
-    with no row for it; the parts left:
-    - (6e4) The other sources, by source. Split on 2026-11-12, by
-      source and section, counting the files that cite each with no
-      row for it; the parts left:
-      - (6e4c) The sources left, by source.
 - (7) Sections 1 to 6 and `NumFuzz`, `Session`, `AARA` and `Cost`, by
   source.
