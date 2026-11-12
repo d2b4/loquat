@@ -160,3 +160,6 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbePerMove.v` | written | C4's `NbePerMove.v`; the cases of the natural numbers, the empty and unit types, sums and identity types |
 | `CartesianTarget/NbeSimSumId.v` | written | C4's `NbeSimS1.v` and `NbeSimDir.v` at `bool`; the heads and parts of sums and identity types |
 | `CartesianTarget/NbePerSim.v` | written | C4's `NbePerSim.v` |
+| `CartesianTarget/NbeSimLevels.v` | written | C4's `NbeSimLevels.v` |
+| `CartesianTarget/NbeSubstWk.v` | written | C4's `NbeSubstWk.v` |
+| `CartesianTarget/NbeUnatStages.v` | written | C4's `NbeUnatStages.v` |
