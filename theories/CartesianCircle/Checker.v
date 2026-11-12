@@ -23,7 +23,9 @@
     [glue] and [unglue] are decided only where their typing is
     determined by the type read under the hypotheses (CheckerGlue.v).
     The circle's rules follow Sterling and Angiuli, Normalization for
-    cubical type theory, arXiv 2101.11479v2, Fig. 11, p. 21.
+    Cubical Type Theory, arXiv 2101.11479v2, Fig. 2, p. 4, with the
+    equation of [ind_S1] on [hcom_S1] that their Fig. 11 (p. 21)
+    implements on the model's [fhcom].
 
     System: CartesianCircle. Layer: algorithms.
 

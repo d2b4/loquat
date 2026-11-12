@@ -21,7 +21,8 @@
     the inversion of the conversion. The rules of Glue are typed
     through GlueTyping.v, and those of the circle, after Sterling and
     Angiuli, Normalization for Cubical Type Theory, LICS 2021, arXiv
-    2101.11479v2, Fig. 2 (p. 4) and Fig. 11 (p. 21), through
+    2101.11479v2, Fig. 2 (p. 4), with the equation on [hcom_S1] that
+    their Fig. 11 (p. 21) implements on the model's [fhcom], through
     CircleTyping.v.
 
     System: CartesianCircle. Layer: syntactic metatheory.

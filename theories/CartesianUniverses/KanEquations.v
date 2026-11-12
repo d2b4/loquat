@@ -11,8 +11,9 @@
     published version, §2.8 (Σ types, p. 445), §2.9 (Π types, p. 446)
     and §2.10 (path types, p. 447), and Sterling and Angiuli,
     Normalization for Cubical Type Theory, LICS 2021, arXiv
-    2101.11479v2, Fig. 11 (p. 21); C3's [Typing.v] (CartesianCircle),
-    whose definitions these are, over C4's terms.
+    2101.11479v2, Fig. 11 (p. 21), whose equation on the model's
+    [fhcom] gives the right side at [hcom_S1]; C3's [Typing.v]
+    (CartesianCircle), whose definitions these are, over C4's terms.
 
     System: CartesianUniverses. Layer: syntax.
 
@@ -61,10 +62,13 @@ Definition com_path (A : ty) (a0 a1 : tm) (r r' : dim) (a : cof)
 
 (** * The eliminator of the circle on a composition *)
 
-(** The right side of Sterling and Angiuli's equation for [ind_S1] on
-    [hcom_S1] (Fig. 11, p. 21):
+(** The right side of the equation for [ind_S1] on [hcom_S1] that
+    Sterling and Angiuli's Fig. 11 (p. 21) implements on [fhcom], with
+    their one family on [i = r ∨ φ] given here as a tube on [α] and a
+    base:
     [com^{z:r→r'}_{C(fill^{z}(α ↦ t)(u))} (α ↦ z.ind_S1(C, b, l, t)) (ind_S1(C, b, l, u))],
-    where [fill^{z}] is the filling of the composition in [S1]. Under
+    where [fill^{z}], their [hcom^{r→z}_{S1}], is the filling of the
+    composition in [S1]. Under
     the binder [z], index 0, the motive, [b] and [l] are weakened past
     it. *)
 Definition s1ind_com (C : ty) (b l : tm) (r r' : dim) (a : cof) (t u : tm) : tm :=

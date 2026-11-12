@@ -34,8 +34,10 @@ Open parts, high-risk first:
   thesis; and the rest, by source. Split on 2026-11-12, by the files
   with no row for the source and locator that day, counted as
   `pitfalls.md` says; the parts left:
-  - (6c) Sterling and Angiuli, Figs. 10 and 11 (p. 21): about 69
-    files.
+  - (6c) Sterling and Angiuli, Figs. 10 and 11 (p. 21): 72 files,
+    split on 2026-11-12 by layer:
+    - (6c2) the gluing files of C3 and C4 (12 files).
+    - (6c3) the `Nbe*` files of C3 and C4 (45 files).
   - (6d) Angiuli et al., MSCS 31 (2021), §2 by subsection, the rules
     of the theory: about 460 files cite it, most by subsection, so this
     part is split again when it starts, by subsection.

@@ -14,8 +14,10 @@
     (booleans, p. 451); C2's [Typing.v] (CartesianGlue), itself C1c's
     with the rules of Glue types added, with the rules of the circle of
     Sterling and Angiuli, Normalization for Cubical Type Theory, LICS
-    2021, arXiv 2101.11479v2, Fig. 2 (p. 4), and their equation of
-    [ind_S1] on a composition in [S1] (Fig. 11, p. 21) added.
+    2021, arXiv 2101.11479v2, Fig. 2 (p. 4), and the equation of
+    [ind_S1] on [hcom_S1] that their Fig. 11 (p. 21) implements on the
+    model's [fhcom], to which Fig. 10 takes [hcom_S1], added; Fig. 2's
+    caption leaves the syntactic equation to their reference [9].
 
     The paper's [Ψ; φ; Γ ⊢ J] is [J φ Γ ...]: [Ψ] is implicit, as in
     C1a, and a binder of a dimension shifts [φ] and [Γ] by one
@@ -118,10 +120,13 @@ Definition com_path (A : ty) (a0 a1 : tm) (r r' : dim) (a : cof)
 
 (** * The eliminator of the circle on a composition *)
 
-(** The right side of Sterling and Angiuli's equation for [ind_S1] on
-    [hcom_S1] (Fig. 11, p. 21):
+(** The right side of the equation for [ind_S1] on [hcom_S1] that
+    Sterling and Angiuli's Fig. 11 (p. 21) implements on [fhcom], with
+    their one family on [i = r ∨ φ] given here as a tube on [α] and a
+    base:
     [com^{z:r→r'}_{C(fill^{z}(α ↦ t)(u))} (α ↦ z.ind_S1(C, b, l, t)) (ind_S1(C, b, l, u))],
-    where [fill^{z}] is the filling of the composition in [S1]. Under
+    where [fill^{z}], their [hcom^{r→z}_{S1}], is the filling of the
+    composition in [S1]. Under
     the binder [z], index 0, the motive, [b] and [l] are weakened past
     it. *)
 Definition s1ind_com (C : ty) (b l : tm) (r r' : dim) (a : cof) (t u : tm) : tm :=

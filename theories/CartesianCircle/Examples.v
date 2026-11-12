@@ -5,7 +5,8 @@
 
     Source: Written here, following Sterling and Angiuli, Normalization
     for Cubical Type Theory, LICS 2021, arXiv 2101.11479v2, Fig. 2
-    (p. 4) and Fig. 11 (p. 21), whose rules [Typing.v] states; C2's
+    (p. 4), whose rules [Typing.v] states, and Fig. 11 (p. 21), whose
+    equation on the model's [fhcom] [Typing.v] states at [hcom_S1]; C2's
     [Examples.v] (CartesianGlue) has examples of the rules C3 shares
     with C2.
 

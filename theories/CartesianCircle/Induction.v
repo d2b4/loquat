@@ -12,8 +12,11 @@
     filling is the paper's in §2.7, p. 442, and the Kan equations of Σ
     and Π types are the paper's in §2.8, p. 445, and §2.9, p. 446, and
     that of path types in §2.10, p. 447; the equation of the eliminator
-    of the circle on a composition is Sterling and Angiuli's, arXiv
-    2101.11479v2, Fig. 11 (p. 21); C2's [Induction.v] (CartesianGlue),
+    of the circle on a composition is the one that Sterling and
+    Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21), implement on the
+    model's [fhcom], to which their Fig. 10 takes [hcom_S1], with their
+    one family on [i = r ∨ φ] given as a tube and a base ([Typing.v]'s
+    [s1ind_com]); C2's [Induction.v] (CartesianGlue),
     C1c's, with the laws of [s1ind_com] added. The
     laws of the Glue forms are in [ComGlueLaws.v].
 

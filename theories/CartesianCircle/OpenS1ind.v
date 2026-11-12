@@ -10,9 +10,10 @@
 
     Source: Written here, following Sterling and Angiuli, Normalization
     for Cubical Type Theory, LICS 2021, arXiv 2101.11479v2, Fig. 10
-    (p. 21), whose [ind] on the circle's normal forms is defined by
-    induction on its quotient-inductive [[S1]], and Fig. 11 (p. 21),
-    for the equation of [ind] on [hcom]; and C2's OpenIf.v
+    (p. 21), whose quotient-inductive [[S1]] holds the circle's
+    elements, and Fig. 11 (p. 21), which defines [ind_S1] by induction
+    on it, among its cases the equation on [fhcom], to which Fig. 10
+    takes [hcom_S1]; and C2's OpenIf.v
     (CartesianGlue), whose proof for [if] this follows at [base], [loop]
     and neutral forms. The premises of [ind] are computable at every
     stage ([s1ind_ok]), the motive both with its variable reflected and

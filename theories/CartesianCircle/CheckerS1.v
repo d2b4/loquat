@@ -9,8 +9,8 @@
     Source: Written here, following C2's [CheckerCases.v]
     (CartesianGlue), whose [infer_if] [infer_s1ind] follows, for the
     rules of the circle in [Typing.v], which follow Sterling and
-    Angiuli, Normalization for cubical type theory, arXiv 2101.11479v2,
-    Fig. 11, p. 21.
+    Angiuli, Normalization for Cubical Type Theory, arXiv 2101.11479v2,
+    Fig. 2, p. 4.
 
     System: CartesianCircle. Layer: algorithms.
 

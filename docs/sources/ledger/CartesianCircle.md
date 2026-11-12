@@ -17,12 +17,12 @@ published version). No code is adapted.
 | `CartesianCircle/Syntax.v` | written | C2's `Syntax.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 10 (p. 21) |
 | `CartesianCircle/Equivalences.v` | written | C2's `Equivalences.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
 | `CartesianCircle/ComGlue.v` | written | C2's `ComGlue.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449) |
-| `CartesianCircle/Typing.v` | written | C2's `Typing.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Figs. 10–11 (p. 21) |
-| `CartesianCircle/Examples.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 11 (p. 21) |
+| `CartesianCircle/Typing.v` | written | C2's `Typing.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Figs. 10–11 (p. 21), the equation of `ind_S1` on `hcom_S1` being the one Fig. 11 implements on the model's `fhcom`, its one family on `i = r ∨ φ` a tube and a base here |
+| `CartesianCircle/Examples.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4); Fig. 11 (p. 21), whose equation on the model's `fhcom` `Typing.v` states at `hcom_S1` |
 | `CartesianCircle/SyntaxLaws.v` | written | C2's `SyntaxLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; the laws derived from its inductions are `LibCubical/DimSubst.v`'s since 2026-11-02 |
 | `CartesianCircle/SubstLaws.v` | written | C2's `SubstLaws.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; the laws derived from its inductions are `LibCubical/TermSubst.v`'s since 2026-11-02 |
 | `CartesianCircle/ContextLaws.v` | written | C2's `ContextLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441); its laws are `LibCubical/Contexts.v`'s since 2026-11-02 |
-| `CartesianCircle/Induction.v` | written | C2's `Induction.v`; the judgments of `Typing.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §§2.8–2.10 (pp. 445–447); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
+| `CartesianCircle/Induction.v` | written | C2's `Induction.v`; the judgments of `Typing.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §§2.8–2.10 (pp. 445–447); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21), the equation of `ind_S1` on `hcom_S1` being the one Fig. 11 implements on the model's `fhcom`, its one family on `i = r ∨ φ` a tube and a base here |
 | `CartesianCircle/ComGlueLaws.v` | written | C2's `ComGlueLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441), §2.11 (pp. 448–449) |
 | `CartesianCircle/CofStability.v` | written | C2's `CofStability.v`; Angiuli et al., MSCS 2021, §2.4 (p. 439) |
 | `CartesianCircle/DimStability.v` | written | C2's `DimStability.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
@@ -74,7 +74,7 @@ published version). No code is adapted.
 | `CartesianCircle/OpenFiber.v` | written | C2's `OpenFiber.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (p. 448); Huber, arXiv 1607.04156v2, §3 (pp. 7–8); the proofs of its lemmas are `LibCubical/OpenFiber.v`'s and `LibCubical/OpenContr.v`'s since 2026-11-02 |
 | `CartesianCircle/OpenWeakGlue.v` | written | C2's `OpenWeakGlue.v`; Angiuli et al., MSCS 2021, §2.11 (pp. 448–449); Huber, arXiv 1607.04156v2, §3 (pp. 6–8); the proofs of its lemmas are `LibCubical/OpenWeakGlue.v`'s and `LibCubical/OpenIcomGlue.v`'s since 2026-11-02 |
 | `CartesianCircle/OpenKanGlue.v` | written | C2's `OpenKanGlue.v`; Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (p. 449); Huber, arXiv 1607.04156v2, §3 (pp. 6–8); the proofs of its theorems but `ocomp_com` are `LibCubical/OpenKanGlue.v`'s since 2026-11-04 |
-| `CartesianCircle/OpenS1ind.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21), Fig. 11 (p. 21); C2's `OpenIf.v` |
+| `CartesianCircle/OpenS1ind.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21), for `[S1]`, and Fig. 11 (p. 21), for `ind_S1` defined by induction on it; C2's `OpenIf.v` |
 | `CartesianCircle/OpenIf.v` | written | C2's `OpenIf.v`; Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19) |
 | `CartesianCircle/OpenTypeEq.v` | written | C2's `OpenTypeEq.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), unary where it relates the images under two substitutions forced equal (Definition 4.1, p. 16); the proofs of its lemmas are `LibCubical/OpenTypeEq.v`'s since 2026-11-02 |
 | `CartesianCircle/OpenTypeEqGlue.v` | written | C2's `OpenTypeEqGlue.v`; Huber, arXiv 1607.04156v2, Theorem 4.3, Remark 4.2 (5) (p. 17), unary where it relates the images under two substitutions forced equal (Definition 4.1, p. 16); the proofs of its lemmas are `LibCubical/OpenTypeEqPath.v`'s and `LibCubical/OpenTypeEqGlue.v`'s since 2026-11-02 |
@@ -359,6 +359,6 @@ published version). No code is adapted.
 | `CartesianCircle/CheckerRules.v` | written | C2's `CheckerRules.v` |
 | `CartesianCircle/CheckerIntro.v` | written | C2's `CheckerIntro.v` |
 | `CartesianCircle/CheckerGlue.v` | written | C2's `CheckerGlue.v`; Angiuli et al., MSCS 31 (2021), published version, §2.11; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), through `HypInversion.v`, from which it differs as `Injectivity.v` does, under prime hypotheses only |
-| `CartesianCircle/CheckerS1.v` | written | C2's `CheckerCases.v` (its `infer_if`), with `CircleTyping.v`'s inversion; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
-| `CartesianCircle/Checker.v` | written | C2's `Checker.v`, with the circle's formation, `base`, `loop` and `s1ind`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21) |
+| `CartesianCircle/CheckerS1.v` | written | C2's `CheckerCases.v` (its `infer_if`), with `CircleTyping.v`'s inversion; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
+| `CartesianCircle/Checker.v` | written | C2's `Checker.v`, with the circle's formation, `base`, `loop` and `s1ind`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), and Fig. 11 (p. 21) for the equation it implements on the model's `fhcom`, at `hcom_S1` here |
 | `CartesianCircle/CheckerDecision.v` | written | C2's `CheckerDecision.v`, with an example at the circle |
