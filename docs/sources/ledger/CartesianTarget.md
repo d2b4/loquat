@@ -36,7 +36,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/DimStability.v` | written | C4's `DimStability.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `CartesianTarget/Renaming.v` | written | C4's `Renaming.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 | `CartesianTarget/Substitution.v` | written | C4's `Substitution.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
-| `CartesianTarget/DimConv.v` | written | C4's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.5 (pp. 440–441); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianTarget/DimConv.v` | written | C4's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (pp. 439–440); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianTarget/Inversion.v` | written | C4's `Inversion.v` |
 | `CartesianTarget/EquivTyping.v` | written | C4's `EquivTyping.v` |
 | `CartesianTarget/KanSystems.v` | written | C4's `KanSystems.v` |
@@ -44,7 +44,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/CtxConv.v` | written | C4's `CtxConv.v` |
 | `CartesianTarget/TypingInversion.v` | written | C4's `TypingInversion.v` |
 | `CartesianTarget/FillTyping.v` | written | C4's `FillTyping.v` |
-| `CartesianTarget/Functionality.v` | written | C4's `Functionality.v`, with the cases of C5's new rules; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
+| `CartesianTarget/Functionality.v` | written | C4's `Functionality.v`, with the cases of C5's new rules; Angiuli et al., MSCS 2021, §2.5, the functionality principles (p. 441), for every variable at once, and §2.6 (p. 441) |
 | `CartesianTarget/ComPathTyping.v` | written | C4's `ComPathTyping.v`; its proofs are `LibCubical/ComPathTyping.v`'s |
 | `CartesianTarget/ComPiSigmaTyping.v` | written | C4's `ComPiSigmaTyping.v`; its proofs are `LibCubical/ComPiSigmaTyping.v`'s |
 | `CartesianTarget/FiberTyping.v` | written | C4's `FiberTyping.v`; its proofs are `LibCubical/FiberTyping.v`'s |

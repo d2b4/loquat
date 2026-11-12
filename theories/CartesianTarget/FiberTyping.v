@@ -6,14 +6,17 @@
     second component of an equivalence contracts each fiber.
 
     Source: Written here, following C4's FiberTyping.v
-    (CartesianUniverses), whose statements and proofs hold unchanged over
-    C5's judgments, and through it C2's FiberTyping.v (CartesianGlue),
-    itself written for the definitions of Angiuli, Brunerie, Coquand,
-    Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian
-    cubical type theory, Mathematical Structures in Computer Science 31,
-    2021, published version, §2.7 ([Contractible], [HFiber], [Equiv] and
-    [contr_extend_partial], pp. 442–443) and §2.11 ([glue_to_fiber], p.
-    448), which state them with no typing lemmas.
+    (CartesianUniverses), whose statements and proofs hold unchanged
+    over C5's judgments, and through it C2's FiberTyping.v
+    (CartesianGlue), itself written for the definitions of Angiuli,
+    Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and
+    models of Cartesian cubical type theory, Mathematical Structures in
+    Computer Science 31, 2021, published version, §2.7 ([Contractible],
+    [HFiber], [Equiv] and [contr_extend_partial], pp. 442–443) and §2.11
+    ([glue_to_fiber], p. 448), which give the types of
+    [contr_extend_partial] (p. 442) and [glue_to_fiber] (p. 448), the
+    latter with the reasons its two components are typed, but derive
+    neither.
 
     The proofs are LibCubical.FiberTyping's, taken at this row's
     judgments; the row keeps the laws of its syntax that the library

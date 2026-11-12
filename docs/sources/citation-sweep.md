@@ -265,3 +265,16 @@ the version read, the locator, the date, and the verdict.
 | `CartesianCircle/ComGlueTyping.v` | Angiuli et al., MSCS 31 (2021), published version | §2.7, `adjust_com` (p. 443); §2.11 (pp. 448–449) | 2026-11-11 | differs, reworded: as C4's, with the same wording |
 | `CartesianCircle/FiberTyping.v` | Angiuli et al., MSCS 31 (2021), published version | §2.7 (pp. 442–443); §2.11, `glue_to_fiber` (p. 448) | 2026-11-11 | differs, reworded: as C4's |
 | `CartesianCircle/GlueTyping.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, the rules of Glue types (p. 447) | 2026-11-11 | wrong locator, fixed: as C4's |
+| `CartesianTarget/ComGlueTyping.v` | Angiuli et al., MSCS 31 (2021), published version | §2.7, `adjust_com` (p. 443); §2.11 (pp. 448–449) | 2026-11-11 | differs, reworded: as C4's |
+| `CartesianTarget/ComPathTyping.v` | Angiuli et al., MSCS 31 (2021), published version | §2.10, Kan operation (p. 447) | 2026-11-11 | matches: as C4's |
+| `CartesianTarget/ComPiSigmaTyping.v` | Angiuli et al., MSCS 31 (2021), published version | §2.7, filling (p. 442); §2.8 (p. 445), §2.9 (p. 446) | 2026-11-11 | matches: as C4's |
+| `CartesianTarget/CtxConv.v` | Angiuli et al., MSCS 31 (2021), published version | §2.4, equality reflection (p. 439) | 2026-11-11 | wrong locator, fixed: as C4's |
+| `CartesianTarget/DimConv.v` | Angiuli et al., MSCS 31 (2021), published version | §2.3 (p. 436), §2.4 (pp. 439–440) | 2026-11-11 | wrong locator, fixed: as C4's |
+| `CartesianTarget/FiberTyping.v` | Angiuli et al., MSCS 31 (2021), published version | §2.7 (pp. 442–443); §2.11, `glue_to_fiber` (p. 448) | 2026-11-11 | differs, reworded: as C4's |
+| `CartesianTarget/FillTyping.v` | Angiuli et al., MSCS 31 (2021), published version | §2.7, filling (p. 442), coercion (p. 444) | 2026-11-11 | matches: as C4's |
+| `CartesianTarget/Functionality.v` | Angiuli et al., MSCS 31 (2021), published version | §2.5, the functionality principles (p. 441); §2.6 (p. 441) | 2026-11-11 | differs, reworded: as C4's |
+| `CartesianTarget/GlueTyping.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, the rules of Glue types (p. 447) | 2026-11-11 | wrong locator, fixed: as C4's |
+| `CartesianTarget/KanSystems.v` | Angiuli et al., MSCS 31 (2021), published version | §2.10, Kan operation (p. 447) | 2026-11-11 | differs, says so: as C4's |
+| `CartesianTarget/KanTyping.v` | Angiuli et al., MSCS 31 (2021), published version | §2.10, Kan operation (p. 447) | 2026-11-11 | matches: as C4's |
+| `CartesianTarget/TypingInversion.v` | Angiuli et al., MSCS 31 (2021), published version | §§2.1–2.11, 2.13 (pp. 435–451); §2.4, equality reflection (p. 439) | 2026-11-11 | wrong locator, fixed: as C4's |
+| `CartesianTarget/WeakGlueTyping.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, weak glue introduction (p. 448) | 2026-11-11 | matches: as C4's |

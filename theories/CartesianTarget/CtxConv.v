@@ -5,16 +5,15 @@
     those cofibrations entail likewise ([ty_eq_unifier_le]).
 
     Source: Written here, following C4's CtxConv.v (CartesianUniverses),
-    and through it C1c's CtxConv.v (CartesianPiSigma), whose
-    statements and proofs hold unchanged over C5's judgments; and
-    through it Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and
-    Licata, Syntax and models of Cartesian cubical type theory, MSCS 31,
-    2021, published version, §2.5 (equality reflection for dimensions,
-    pp. 440–441), from which DimConv.v derives that a type equals its
-    image under [θ]. The proof substitutes each variable for itself,
-    typed through that equality (Substitution.v).
-    The proofs are LibCubical.UnifierInst's, taken at this row's
-    judgments.
+    and through it C1c's CtxConv.v (CartesianPiSigma), whose statements
+    and proofs hold unchanged over C5's judgments; and through it
+    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax
+    and models of Cartesian cubical type theory, MSCS 31, 2021,
+    published version, §2.4 (equality reflection for dimensions, p.
+    439), from which DimConv.v derives that a type equals its image
+    under [θ]. The proof substitutes each variable for itself, typed
+    through that equality (Substitution.v). The proofs are
+    LibCubical.UnifierInst's, taken at this row's judgments.
 
     System: CartesianTarget. Layer: syntactic metatheory.
 

@@ -9,14 +9,13 @@
     Source: Written here, following C4's TypingInversion.v
     (CartesianUniverses), and through it C2's (CartesianGlue) and C1c's
     (CartesianPiSigma), whose statements and proofs hold unchanged over
-    C5's judgments, for the rules of Angiuli, Brunerie, Coquand, Harper, Hou
-    (Favonia) and Licata, Syntax and models of Cartesian cubical type
-    theory, Mathematical Structures in Computer Science 31, 2021,
+    C5's judgments, for the rules of Angiuli, Brunerie, Coquand, Harper,
+    Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
+    type theory, Mathematical Structures in Computer Science 31, 2021,
     published version, §§2.1–2.11 and 2.13 (pp. 435–451). The first is
-    the equality reflection for dimensions of §2.5 (pp. 440–441),
-    reached through DimConv.v: at a fresh dimension [x], under [x = r],
-    [x] is both [r] and [r'], and substituting [r] for [x] gives the
-    equality.
+    the equality reflection for dimensions of §2.4 (p. 439), reached
+    through DimConv.v: at a fresh dimension [x], under [x = r], [x] is
+    both [r] and [r'], and substituting [r] for [x] gives the equality.
 
     The last substitutes each variable for itself, the one under the
     binder typed by conversion, as CtxConv.v does.

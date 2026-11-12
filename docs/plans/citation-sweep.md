@@ -35,13 +35,6 @@ Open parts, high-risk first:
   `git grep -n 'through it\|read through' -- theories docs/sources`.
   On 2026-11-11, 208 files' headers cite a work so within 30 words
   after the phrase, split by that work:
-  - (3e) Angiuli et al., MSCS 31 (2021), published version: 54 files
-    citing it as "Angiuli, Brunerie" or "Angiuli et al." within the
-    window (the earlier count of about 80 took Sterling and Angiuli's
-    in too), split by row:
-    - (3e4) C5's (`CartesianTarget`) files: 12 files. Its
-      `ComGlueTyping.v`, `FiberTyping.v` and `GlueTyping.v` carry the
-      claims reworded in C4's in (3e3).
   - (3f) The rest, and the ledger rows saying so.
 - (4) Files behind present cells that cite a headline result of their
   source (canonicity, normalization, soundness, consistency): the

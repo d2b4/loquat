@@ -7,17 +7,17 @@
     Glue type on it is its partial type, so a conversion relates
     neither the equivalences nor the bases.
 
-    Source: Written here, following C4's GlueTyping.v (CartesianUniverses),
-    whose statements and proofs hold unchanged over C5's judgments, and
-    through it C2's GlueTyping.v (CartesianGlue), itself written for the
-    rules of Glue types of Angiuli, Brunerie, Coquand, Harper, Hou
-    (Favonia) and Licata, Syntax and models of Cartesian cubical type
-    theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.11 (pp. 447–449). C3's lemma that a weakened
-    type at any term is the type is IdentitySquare.v's
-    [ty_subst1_shift] here.
-    The proofs but that of [glue_inv], which inducts on this row's
-    typing, are LibCubical.GlueTyping's, taken at this row's judgments.
+    Source: Written here, following C4's GlueTyping.v
+    (CartesianUniverses), whose statements and proofs hold unchanged
+    over C5's judgments, and through it C2's GlueTyping.v
+    (CartesianGlue), itself written for the rules of Glue types of
+    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax
+    and models of Cartesian cubical type theory, Mathematical Structures
+    in Computer Science 31, 2021, published version, §2.11, the rules of
+    Glue types (p. 447). C3's lemma that a weakened type at any term is
+    the type is IdentitySquare.v's [ty_subst1_shift] here. The proofs
+    but that of [glue_inv], which inducts on this row's typing, are
+    LibCubical.GlueTyping's, taken at this row's judgments.
 
     System: CartesianTarget. Layer: syntactic metatheory.
 

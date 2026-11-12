@@ -8,8 +8,9 @@
     Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
     Cartesian cubical type theory, Mathematical Structures in Computer
     Science 31, 2021, published version, §2.3 (dimension substitution,
-    p. 436) and §2.5 (judgmental equality, pp. 440–441), whose equality
-    reflection makes an entailed equation of dimensions an equality of
+    p. 436) and §2.4 (cofibrations, pp. 439–440), whose equality
+    reflection (p. 439), with the congruence rules it gives for [r = r']
+    (p. 440), makes an entailed equation of dimensions an equality of
     the judgments that mention them; and Huber, Canonicity for Cubical
     Type Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23).
 
