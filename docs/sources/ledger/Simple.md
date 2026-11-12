@@ -240,10 +240,10 @@ here on 2026-10-18, following the papers; no code adapted.
 | File | Kind | Follows |
 | --- | --- | --- |
 | `Cost/Syntax.v` | written | Moggi, I&C 1991; the annotated monad of Danielsson, POPL 2008 [1] |
-| `Cost/Typing.v` | written | Danielsson, POPL 2008 (annotations bound ticks, may be weakened); Pierce, TAPL ch. 9 |
+| `Cost/Typing.v` | written | Moggi, I&C 1991, Table 9 (no equations); Danielsson, POPL 2008, §3 and §6 (annotations bound ticks, may be weakened, here at no cost where §6's `wait` adds one); Pierce, TAPL ch. 9 |
 | `Cost/Substitution.v` | written | The usual stability order, as in `STLC/Substitution.v` |
-| `Cost/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994; Danielsson, POPL 2008 |
-| `Cost/Bound.v` | written | Soundness of the time annotations of Danielsson, POPL 2008 |
+| `Cost/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994; Danielsson, POPL 2008, §3 and §9.3, for one step counting ticks, call-by-value, with no heap credit |
+| `Cost/Bound.v` | written | Soundness of the time annotations of Danielsson, POPL 2008, §9.3, restated: ticks for reductions, call-by-value for call-by-need, no amortisation over heap credit, the outer grade for the sum of nested ones |
 | `Cost/Sigma.v` | written | σ-calculus composition laws, as in `Fuzz/Sigma.v` |
 | `Cost/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
 | `Cost/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm; computation types in the direct form, where Lindley and Stark, TLCA 2005, need ⊤⊤-lifting for strong normalization |
@@ -253,7 +253,7 @@ here on 2026-10-18, following the papers; no code adapted.
 
 Notes, continuing the Follows cell of the row marked with their number:
 
-1. `Cost/Syntax.v`: graded monads after Katsumata, POPL 2014; `bind` carries the type it binds since 2026-10-20
+1. `Cost/Syntax.v`: graded monads after Katsumata's parametric effect monads, POPL 2014, Def. 2.2; `bind` carries the type it binds since 2026-10-20
 2. `Cost/Patterns.v`: and their intersection, in the part of the meet of Pierce, TAPL ch. 16; added 2026-10-20
 
 ## AARA

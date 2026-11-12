@@ -5,12 +5,16 @@
     Source: Written here, following the metalanguage of computational
     types of Moggi (Notions of Computation and Monads, Information and
     Computation 93(1), 1991, author's version, §3.1, Definition 3.7 and
-    Tables 8 to 11), with the monad graded by cost as in the annotated
+    Tables 8 to 11, pp. 18–21), whose [[e]_T] and [let_T] are [ret] and
+    [bind] here, with the monad graded by cost as in the annotated
     monad of Danielsson (Lightweight Semiformal Time Complexity Analysis
     for Purely Functional Data Structures, POPL 2008, author's version,
-    §3) and the graded monads of Katsumata (Parametric Effect Monads and
-    Semantics of Effect Systems, POPL 2014, §2.2, Definition 2.2). De
-    Bruijn indices and the σ-calculus operations as in `STLC/Syntax.v`.
+    §3, p. 3) and the parametric effect monads, since called graded
+    monads, of Katsumata (Parametric Effect Monads and Semantics of
+    Effect Systems, POPL 2014, published version, §2.2, Definition 2.2,
+    p. 636), here over the preordered monoid of natural numbers with
+    [<=], [0] and [+]. De Bruijn indices and the σ-calculus operations
+    as in `STLC/Syntax.v`.
 
     System: Cost. Layer: syntax.
 

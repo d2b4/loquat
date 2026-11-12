@@ -11,7 +11,11 @@
     115(1), 1994, cited from memory, without locator), with the bound on
     ticks of the annotated monad of Danielsson (Lightweight Semiformal
     Time Complexity Analysis for Purely Functional Data Structures, POPL
-    2008, author's version, §3 and §9.3).
+    2008, author's version, §3, p. 3, and §9.3, p. 8). §9.3 bounds the
+    reductions of a whole call-by-need evaluation, amortised over the
+    credit of a heap; here one step of execution counts only the
+    [tick]s it runs, pure reduction being free and call-by-value, with
+    no heap, as `Bound.v` says in full.
 
     System: Cost. Layer: syntactic metatheory.
 

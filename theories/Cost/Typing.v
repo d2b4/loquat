@@ -5,13 +5,19 @@
     Source: Written here, following the metalanguage of computational
     types of Moggi (Notions of Computation and Monads, Information and
     Computation 93(1), 1991, author's version, §3.1, Definition 3.7 and
-    Tables 8 to 11), the annotated monad and its typing of Danielsson
-    (Lightweight Semiformal Time Complexity Analysis for Purely
-    Functional Data Structures, POPL 2008, author's version, §3 and §6),
-    where a computation's annotation bounds the ticks it takes and may
-    be weakened, and the call-by-value dynamics of Pierce, Types and
-    Programming Languages, first edition (2002), chapter 9 (cited from
-    memory).
+    Tables 8 to 11, pp. 18–21), the annotated monad and its typing of
+    Danielsson (Lightweight Semiformal Time Complexity Analysis for
+    Purely Functional Data Structures, POPL 2008, author's version, §3,
+    p. 3, and §6, p. 4), where a computation's annotation bounds the
+    ticks it takes and may be weakened, and the call-by-value dynamics
+    of Pierce, Types and Programming Languages, first edition (2002),
+    chapter 9 (cited from memory). [T_ret] and [T_bind] are the rules
+    of [[e]_T] and [let_T] in Moggi's Table 9 and the types of [return]
+    and [>>=] in Danielsson's §3, graded; Moggi's equations (Tables 10
+    and 11) are not stated, the dynamics being reduction instead.
+    [T_sub] weakens a bound by any amount at no cost, where Danielsson's
+    §6 weakens with [wait], which takes [Thunk m a] to
+    [Thunk (1 + n + m) a], at least one more.
 
     System: Cost. Layer: specification.
 

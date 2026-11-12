@@ -5,8 +5,18 @@
     Source: Written here, following the soundness of the time
     annotations of Danielsson (Lightweight Semiformal Time Complexity
     Analysis for Purely Functional Data Structures, POPL 2008, author's
-    version, §9.3): the annotation of a computation bounds the ticks its
-    evaluation takes.
+    version, §9.3, p. 8): the annotation of a computation bounds the
+    cost of its evaluation. §9.3's cost is the number of reductions of
+    a call-by-need big-step semantics with a heap, a tick standing at
+    the start of every run-time clause by convention (§5, p. 3), and
+    its bound is amortised: the reductions to weak head normal form,
+    plus the heap's gain in credit, are at most [time τ], the sum of
+    the annotations of the [Thunk]s nested at the head of the type [τ]
+    (§3, p. 3). Here the cost is the number of [tick]s executed, pure
+    reduction being free and call-by-value, with no heap and no
+    credit; the bound is the outer grade [n] alone, since execution
+    stops at [ret v]; and it holds after every step, what remains
+    having type [TM (n - k) A].
 
     System: Cost. Layer: semantic metatheory.
 
