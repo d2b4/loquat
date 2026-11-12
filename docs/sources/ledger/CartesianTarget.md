@@ -197,3 +197,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeStatNat.v` | written | C4's `NbeReflectBool.v` and `NbeStat.v`, at C5's `nat`, empty type and unit |
 | `CartesianTarget/NbeSumRel.v` | written | C4's `NbeSigmaRel.v` and `NbeSigmaClause.v`, their inversions and clause at `Σ`, at C5's sums |
 | `CartesianTarget/NbeReflectSum.v` | written | C4's `NbeReflectSigma.v`, its reflection at `Σ`, at C5's sums |
+| `CartesianTarget/NbeRbSum.v` | written | C4's `NbeRbSigma.v`, its readback, definedness and type readback at `Σ`, at C5's sums |
