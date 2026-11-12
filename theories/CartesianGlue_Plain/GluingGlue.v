@@ -15,10 +15,14 @@
     GluingGlueType.v (CartesianGlue) for the fragment, for the Glue
     types of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and
     Licata, Syntax and models of Cartesian cubical type theory, MSCS
-    31, 2021, published version, §2.11 (pp. 447–449). Departure from
-    C2: without Π, the clause of a Glue type's equivalence asks both
-    open terms glued under the binder of their argument, which their
-    own glued judgments give at the extended substitution.
+    31, 2021, published version, §2.11 (p. 447). Departure from the
+    paper: its equivalence is a function from [T] to [B] whose fibers
+    are contractible; here it is a pair of open terms, one from [T] to
+    [B] and one back (Typing.v), and only the first acts, in [unglue]
+    and in the boundary of [glue]. Departure from C2: without Π, the
+    clause of a Glue type's equivalence asks both open terms glued
+    under the binder of their argument, which their own glued
+    judgments give at the extended substitution.
 
     System: CartesianGlue_Plain. Layer: algorithms.
 

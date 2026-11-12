@@ -42,8 +42,6 @@ Open parts, high-risk first:
     - (6d7) §2.11, Glue types. Split on 2026-11-12 by the files citing
       it with no row for it, counted as for (6d), 171 files; the parts
       left:
-      - (6d7b) the 20 gluing files of C3 and C4 (`Gluing*.v`) citing
-        it by number.
       - (6d7c) the 96 files of C3's and C4's normalization by
         evaluation (`Nbe*.v`) citing it by number, split again when it
         starts.

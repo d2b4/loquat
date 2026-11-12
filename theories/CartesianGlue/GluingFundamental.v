@@ -21,7 +21,8 @@
     (CartesianPiSigma), for the Glue types of Angiuli, Brunerie,
     Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
     Cartesian cubical type theory, Mathematical Structures in Computer
-    Science 31, 2021, published version, §2.11 (pp. 448–449); after Hu,
+    Science 31, 2021, published version, §2.11 (the rules of Glue
+    types, p. 447, and their Kan operation, pp. 448–449); after Hu,
     Jang and Pientka, Normalization by evaluation for modal dependent
     type theory, JFP 33, 2023, §7.5 (Theorem 7.4, the fundamental
     theorem, p. 36, whose proof the paper leaves to its Agda

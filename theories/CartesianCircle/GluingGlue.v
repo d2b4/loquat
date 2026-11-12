@@ -16,11 +16,11 @@
     follows its relation's clause at Glue types (Gluing.v) and the
     rules of Glue in Typing.v, which follow Angiuli,
     Brunerie, Coquand, Harper, Hou and Licata, Syntax and models of
-    Cartesian cubical type theory, MSCS 2021, §2.11; the semantic
-    judgments after Hu, Jang and Pientka, Normalization by evaluation
-    for modal dependent type theory, JFP 33, 2023, §7.4 (Definition
-    7.5, p. 36), as in C1c's Gluing*.v (CartesianPiSigma), which has no
-    Glue types.
+    Cartesian cubical type theory, MSCS 2021, published version,
+    §2.11 (p. 447); the semantic judgments after Hu, Jang and Pientka,
+    Normalization by evaluation for modal dependent type theory, JFP
+    33, 2023, §7.4 (Definition 7.5, p. 36), as in C1c's Gluing*.v
+    (CartesianPiSigma), which has no Glue types.
 
     System: CartesianCircle. Layer: algorithms.
 

@@ -35,7 +35,7 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | `CartesianGlue_Plain/GluingEnv.v` | written | C2's `GluingEnv.v`, for the fragment, with the judgments at an instance and a typed substitution of C2's `Restriction.v` and `OpenSubst.v` |
 | `CartesianGlue_Plain/GluingSemantic.v` | written | C2's `GluingSemantic.v` and `GluingCof.v`, for the fragment, without shapes |
 | `CartesianGlue_Plain/GluingIf.v` | written | C2's `GluingIf.v`, for the fragment, at every motive, Glue types included |
-| `CartesianGlue_Plain/GluingGlue.v` | written | C2's `GluingGlue.v` and `GluingGlueType.v`, for the fragment, with both open terms of the equivalence glued under the binder of their argument |
+| `CartesianGlue_Plain/GluingGlue.v` | written | C2's `GluingGlue.v` and `GluingGlueType.v`, for the fragment, with both open terms of the equivalence glued under the binder of their argument; Angiuli et al., MSCS 2021, §2.11 (p. 447), whose equivalence, a function with contractible fibers, is here a pair of open terms of which only the first acts |
 | `CartesianGlue_Plain/GluingFundamental.v` | written | C2's `GluingFundamental.v`, for the fragment, without plainness and with the glued judgments as motives; Hu, Jang and Pientka, JFP 33 (2023), §7.5 |
 | `CartesianGlue_Plain/Soundness.v` | written | the soundness half of C2's `Decision.v`, for the fragment, without plainness, with a normal form shared by equal terms; Hu, Jang and Pientka, JFP 33 (2023), Theorem 7.5 |
 | `CartesianGlue_Plain/DimConv.v` | written | C2's `DimConv.v`, for the fragment, with a Glue type's open terms in the motive; Angiuli et al., MSCS 2021, §2.4, equality reflection (pp. 439–440) |
