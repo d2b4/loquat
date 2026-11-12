@@ -220,3 +220,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSbLevels.v` | written | C4's `NbeSbLevels.v`; C5's conjuncts of `eval_sub` and `eval_sup` |
 | `CartesianTarget/NbeSat.v` | written | C1a's `InstanceLaws.v` (`sat`); C1a-Conj's `Semantics.v`, satisfaction and the soundness of entailment |
 | `CartesianTarget/NbeSbDir.v` | written | C4's `NbePerSb.v`, its laws in a direction, split as this system's `NbeSimDir.v` |
+| `CartesianTarget/NbePerLiftLaws.v` | written | C4's `NbePerLift.v`, its laws and its case of `Σ`, at C5's new types |
+| `CartesianTarget/NbePerLift.v` | written | C4's `NbePerLift.v`; C5's cases of `teq_` |
+| `CartesianTarget/NbeSemMotive.v` | written | C4's `NbeSemMotive.v` |
+| `CartesianTarget/NbeSemDsubst.v` | written | C4's `NbeSemDsubst.v` |
