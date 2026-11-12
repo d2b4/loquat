@@ -43,7 +43,7 @@ Definition contr_extend (A : ty) (c : tm) (b : cof) (x : tm) : tm :=
 (** * Weak glue *)
 
 (** The paper's [wglue (α ↦ h) (b) (β ↦ g)
-    := glue (α ↦ fst(h)) (com^{x:1→0}_B [α ↦ x.snd(h) x, β ↦ _.unglue(g)] (b))]
+    := glue (α ↦ fst(h)) (com^{_:1→0}_B [α ↦ x.snd(h) x, β ↦ _.unglue(g)] (b))]
     (p. 448), for [h] under [α] in the homotopy fiber of [f] over [b]
     and [g] under [β] in the Glue type. *)
 Definition wglue (a : cof) (f : tm) (B : ty) (h b : tm) (c : cof) (g : tm)

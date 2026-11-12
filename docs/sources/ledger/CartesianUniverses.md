@@ -16,7 +16,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | --- | --- | --- |
 | `CartesianUniverses/Syntax.v` | written | C3's `Syntax.v`; Angiuli et al., MSCS 2021, §2.12 (pp. 449–450); D3's `DeclarativeTyping.v` |
 | `CartesianUniverses/Equivalences.v` | written | C3's `Equivalences.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
-| `CartesianUniverses/ComGlue.v` | written | C3's `ComGlue.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449) |
+| `CartesianUniverses/ComGlue.v` | written | C3's `ComGlue.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449); p. 448's weak glue quoted with the paper's `com^{_:1→0}_B` |
 | `CartesianUniverses/KanEquations.v` | written | C3's `Typing.v`, its right sides of the Kan equations; Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21), the equation of `ind_S1` on `hcom_S1` being the one Fig. 11 implements on the model's `fhcom`, its one family on `i = r ∨ φ` a tube and a base here; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
 | `CartesianUniverses/SyntaxLaws.v` | written | C3's `SyntaxLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; the laws derived from its inductions are `LibCubical/DimSubst.v`'s since 2026-11-02 |
 | `CartesianUniverses/SubstLaws.v` | written | C3's `SubstLaws.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus; the laws derived from its inductions are `LibCubical/TermSubst.v`'s since 2026-11-02 |

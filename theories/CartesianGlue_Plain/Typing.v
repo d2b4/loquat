@@ -9,7 +9,7 @@
     Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax
     and models of Cartesian cubical type theory, MSCS 31, 2021,
     published version, §2.4 (abort and systems, p. 440), §2.11 (Glue
-    types, pp. 447–449) and §2.13 (booleans, p. 451). Departures from
+    types, p. 447) and §2.13 (booleans, p. 451). Departures from
     C2:
     - No Π, Σ or path types, and no Kan composition.
     - An equivalence is a pair [qeqv f g] of open terms, [f] from [T]

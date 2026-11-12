@@ -21,8 +21,8 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | `CartesianGlue_Plain/Stability.v` | written | C2's `CofStability.v`, `DimStability.v` and `Renaming.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4 (p. 439), §2.6 (p. 441) |
 | `CartesianGlue_Plain/Substitution.v` | written | C2's `Substitution.v`, for the fragment; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 | `CartesianGlue_Plain/Functionality.v` | written | C2's `Functionality.v`, for the fragment; Angiuli et al., MSCS 2021, §2.5, the functionality principles (p. 441), for every variable at once, and §2.6 (p. 441) |
-| `CartesianGlue_Plain/Inversion.v` | written | C2's `EquivTyping.v`, `CtxConv.v`, `TypingInversion.v` and `GlueTyping.v`, for the fragment; Angiuli et al., MSCS 2021, §2.11 (pp. 447–449) |
-| `CartesianGlue_Plain/Presupposition.v` | written | C2's `Presupposition.v`, for the fragment; Angiuli et al., MSCS 2021, §2.11 (pp. 447–449) |
+| `CartesianGlue_Plain/Inversion.v` | written | C2's `EquivTyping.v`, `CtxConv.v`, `TypingInversion.v` and `GlueTyping.v`, for the fragment; Angiuli et al., MSCS 2021, §2.11 (p. 447) |
+| `CartesianGlue_Plain/Presupposition.v` | written | C2's `Presupposition.v`, for the fragment; Angiuli et al., MSCS 2021, §2.11 (p. 447) |
 | `CartesianGlue_Plain/NfOf.v` | written | C2's `NfOf.v`, with a normal Glue type's parts as systems; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9) |
 | `CartesianGlue_Plain/NfOfRen.v` | written | C2's `NfOfRen.v`, for the fragment |
 | `CartesianGlue_Plain/Injectivity.v` | written | C2's `Injectivity.v`, for the fragment, with equal open terms of the equivalences; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), differing from it in judging, not forcing, and in Glue types whose cofibrations entail each other, with partial types equal on the cofibration for the Glue types forced equal there |

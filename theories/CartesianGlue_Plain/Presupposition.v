@@ -9,7 +9,7 @@
     presupposition of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia)
     and Licata, Syntax and models of Cartesian cubical type theory,
     Mathematical Structures in Computer Science 31, 2021, published
-    version, whose rules for Glue types are in §2.11 (pp. 447–449). By
+    version, whose rules for Glue types are in §2.11 (p. 447). By
     one induction on derivations; the right side of [TE_glue] converts
     the binders of the equivalence's open terms and the Glue type's
     cofibration (Inversion.v), and the right sides of [E_glue] and

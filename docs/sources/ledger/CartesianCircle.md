@@ -16,7 +16,7 @@ published version). No code is adapted.
 | --- | --- | --- |
 | `CartesianCircle/Syntax.v` | written | C2's `Syntax.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 10 (p. 21) |
 | `CartesianCircle/Equivalences.v` | written | C2's `Equivalences.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
-| `CartesianCircle/ComGlue.v` | written | C2's `ComGlue.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449) |
+| `CartesianCircle/ComGlue.v` | written | C2's `ComGlue.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449); p. 448's weak glue quoted with the paper's `com^{_:1→0}_B` |
 | `CartesianCircle/Typing.v` | written | C2's `Typing.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Figs. 10–11 (p. 21), the equation of `ind_S1` on `hcom_S1` being the one Fig. 11 implements on the model's `fhcom`, its one family on `i = r ∨ φ` a tube and a base here; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
 | `CartesianCircle/Examples.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4); Fig. 11 (p. 21), whose equation on the model's `fhcom` `Typing.v` states at `hcom_S1` |
 | `CartesianCircle/SyntaxLaws.v` | written | C2's `SyntaxLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus; the laws derived from its inductions are `LibCubical/DimSubst.v`'s since 2026-11-02 |

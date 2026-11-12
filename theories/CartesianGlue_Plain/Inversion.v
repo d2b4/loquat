@@ -11,7 +11,7 @@
     the fragment keeps, after the rules of Glue types of Angiuli,
     Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and
     models of Cartesian cubical type theory, Mathematical Structures in
-    Computer Science 31, 2021, published version, §2.11 (pp. 447–449).
+    Computer Science 31, 2021, published version, §2.11 (p. 447).
 
     System: CartesianGlue_Plain. Layer: syntactic metatheory.
 
