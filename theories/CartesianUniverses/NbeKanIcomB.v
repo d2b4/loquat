@@ -16,7 +16,7 @@
     the definitions of Angiuli, Brunerie, Coquand, Harper, Hou
     (Favonia) and Licata, Syntax and models of Cartesian cubical type
     theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.11 ([icom], p. 449).
+    published version, §2.11 ([icom], pp. 448–449).
 
     System: CartesianUniverses. Layer: algorithms.
 

@@ -14,11 +14,12 @@
     path, related at the family's instance at its first component and,
     by [cper_kripke], under the renaming and stage; the fiber type
     equal to itself is asked where C3 asks [B]. C3's file follows C2's
-    NbeKanIcomFib.v (CartesianGlue) and C2's OpenWeakGlue.v
-    ([ocomp_icom_glue]), for the definitions of Angiuli, Brunerie,
+    NbeKanIcomFib.v (CartesianGlue), which follows C2's OpenFiber.v
+    ([ocomp_glue_to_fiber]), for the definitions of Angiuli, Brunerie,
     Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of
     Cartesian cubical type theory, Mathematical Structures in Computer
-    Science 31, 2021, published version, §2.11 ([icom], p. 449).
+    Science 31, 2021, published version, §2.11 ([glue_to_fiber],
+    p. 448).
 
     System: CartesianUniverses. Layer: algorithms.
 

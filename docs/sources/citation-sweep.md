@@ -1163,3 +1163,36 @@ the version read, the locator, the date, and the verdict.
 | `CartesianCircle/NbeValidSubst.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, the rules of Glue types (p. 447) | 2026-11-12 | wrong locator, fixed: as C2's, which it cites through C2's file; now p. 447 |
 | `CartesianGlue/NbeValidSubst.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, the rules of Glue types (p. 447) | 2026-11-12 | wrong locator, fixed: cited p. 448, which holds weak glue and `glue_to_fiber`, for the clauses of `ckv` at Glue types under substitutions of terms; now p. 447, with the ledger row |
 | `CartesianUniverses/NbeValidSubst.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, the rules of Glue types (p. 447) | 2026-11-12 | wrong locator, fixed: as C2's, which it cites through C2's file; now p. 447 |
+| `CartesianCircle/NbeKanGlueUng.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianGlue/NbeKanGlueUng.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: the `unglue`s of the tubes that `icom` composes in `B` (pp. 448–449), related through the equivalences where the cofibration holds |
+| `CartesianUniverses/NbeKanGlueUng.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianCircle/NbeKanIcomB.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (pp. 448–449) | 2026-11-12 | wrong locator, fixed: as C2's; now pp. 448–449 |
+| `CartesianGlue/NbeKanIcomB.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (pp. 448–449) | 2026-11-12 | wrong locator, fixed: cited `icom` at p. 449 for the composition `b'` of the `unglue`s, which p. 448 defines and p. 449 equates with the tube's `unglue`s; now pp. 448–449, with the ledger row |
+| `CartesianUniverses/NbeKanIcomB.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (pp. 448–449) | 2026-11-12 | wrong locator, fixed: as C2's; now pp. 448–449 |
+| `CartesianUniverses/NbeKanIcomFib.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `glue_to_fiber` (p. 448) | 2026-11-12 | wrong locator, fixed: relayed C3's file as following C2's `OpenWeakGlue.v` and `icom` (p. 449), where C3's and C2's files follow `OpenFiber.v` for `glue_to_fiber` (p. 448), the file's subject; now so |
+| `CartesianCircle/NbeKanIcomPrem.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianGlue/NbeKanIcomPrem.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: the premises at two Glue lines that `icom` reads |
+| `CartesianUniverses/NbeKanIcomPrem.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianCircle/NbeKanIcomTube.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianGlue/NbeKanIcomTube.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: the tube `[β ↦ u⟨s'/z⟩, s = s' ↦ v]`, its `unglue`s equal to `b'`, is p. 449's |
+| `CartesianUniverses/NbeKanIcomTube.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianCircle/NbeKanIcomW.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianGlue/NbeKanIcomW.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: the premises of `wglue` in `icom`, `b'` and the `unglue`s equal to it, are p. 449's |
+| `CartesianUniverses/NbeKanIcomW.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianCircle/NbeKanIcomX.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianGlue/NbeKanIcomX.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: `glue_to_fiber` of the tube at the fiber over `b'`, the partial element extended to `c`, is p. 449's |
+| `CartesianUniverses/NbeKanIcomX.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianCircle/NbeKanIcom.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianGlue/NbeKanIcom.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: `icom`, a weak glue of the fiber's extension, at `G⟨s'/z⟩` and equal to the tube where `β ∨ s = s'` holds, is p. 449's |
+| `CartesianUniverses/NbeKanIcom.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianCircle/NbeLineInstance.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianGlue/NbeLineInstance.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: moves between a line and its stages that `icom` needs; no claim on the paper beyond that |
+| `CartesianUniverses/NbeLineInstance.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, `icom` (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianCircle/NbeKanIcomContr.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, the composition at Glue types (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianGlue/NbeKanIcomContr.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, the composition at Glue types (p. 449) | 2026-11-12 | matches: the fibers over `b'` and the contraction `f_eq(b')` that `contr_extend_partial` extends are p. 449's |
+| `CartesianUniverses/NbeKanIcomContr.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, the composition at Glue types (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianCircle/NbeKanIcomKan.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, the composition at Glue types (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianGlue/NbeKanIcomKan.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, the composition at Glue types (p. 449) | 2026-11-12 | matches: the premises of `icom` for the aligned composition's widened tube, after p. 449 |
+| `CartesianUniverses/NbeKanIcomKan.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, the composition at Glue types (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianCircle/NbeSemComGlue.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, the equation of `com` at Glue types (p. 449) | 2026-11-12 | matches: as C2's |
+| `CartesianGlue/NbeSemComGlue.v` | Angiuli et al., MSCS 31 (2021), published version | §2.11, the equation of `com` at Glue types (p. 449) | 2026-11-12 | matches: the aligned composition as the right side of `com` at a Glue line, and `com` in `T` where `∀z.α` holds, are p. 449's |

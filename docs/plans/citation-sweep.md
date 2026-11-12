@@ -45,7 +45,6 @@ Open parts, high-risk first:
       - (6d7c) the 96 files of C2's, C3's and C4's normalization by
         evaluation (`Nbe*.v`) citing it by number. Split on 2026-11-12
         by the page each cites; the parts left:
-        - (6d7c2) the 33 files citing `icom` or p. 449 alone.
         - (6d7c3) the 23 files citing the aligned composition (p. 449),
           pp. 448–449 or pp. 447–449.
       - (6d7d) the 18 files citing it only in a range: the checkers,
