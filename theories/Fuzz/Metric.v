@@ -4,10 +4,11 @@
     far apart a term's two instances may be. NumFuzz's error soundness
     uses the weighted sums too, with two identities of grades here.
 
-    Source: Written here, following the metric on the reals and the
-    scaled sums of distances in the metric preservation theorem of
-    Reed and Pierce (Distance Makes the Types Grow Stronger, ICFP
-    2010), with rationals in place of reals.
+    Source: Written here, following the metric [|x − y|] on the reals
+    (§2.1, p. 2) and the dot product [γ · Γ] of a distance vector and a
+    context in the metric preservation theorem (§6.2, Theorem 6.4,
+    p. 11) of Reed and Pierce (Distance Makes the Types Grow Stronger,
+    ICFP 2010, author's copy), with rationals in place of reals.
 
     System: Fuzz. Layer: semantic metatheory.
 

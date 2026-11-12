@@ -12,7 +12,7 @@
     relation of `NumFuzz/Relation.v` and `NumFuzz/RelatedTerms.v` is
     shown to hold of each, by induction on the typing derivation, as
     Fuzz's metric preservation in `Fuzz/Bound.v` (Reed and Pierce, ICFP
-    2010). Where two values of a sum take different sides, the
+    2010, Lemma A.2, p. 13, with no step index). Where two values of a sum take different sides, the
     branches are related at infinity through the normalization of
     `NumFuzz/Normalization.v`. The operations are assumed
     non-expansive for that relation, which for arguments of

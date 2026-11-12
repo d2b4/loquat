@@ -5,10 +5,16 @@
     the semiring of sensitivities defined here.
 
     Source: Written here, following the sensitivity annotations on the
-    contexts of Reed and Pierce (Distance Makes the Types Grow
-    Stronger, ICFP 2010), stated as a judgment over vectors as in
-    `Graded/Usage.v`, after the usage relation of `graded-type-theory`
-    (Abel, Danielsson and Eriksson, ICFP 2023).
+    contexts in the typing rules of Reed and Pierce (Distance Makes the
+    Types Grow Stronger, ICFP 2010, author's copy), Fig. 2 (p. 5),
+    stated as a judgment over vectors as in `Graded/Usage.v`, after the
+    usage relation of `graded-type-theory` (Abel, Danielsson and
+    Eriksson, ICFP 2023). Their weakening (Lemma 6.1, p. 10) is the
+    rule [Sn_sub] here. The eliminations differ: the paper's ⊗E and !E
+    choose a factor [r], scaling the eliminated term's context by [r]
+    and the bound variables' annotations by [r] (or [r s]); here [r] is
+    1, so the body is at most 1-sensitive in each component of a pair
+    and [s]-sensitive in a box's contents.
 
     System: Fuzz. Layer: specification.
 

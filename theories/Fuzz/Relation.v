@@ -2,10 +2,15 @@
     values of a type at most a given distance apart, terms that
     evaluate to such values, and substitutions related pointwise.
 
-    Source: Written here, following the metric relation of Reed and
-    Pierce (Distance Makes the Types Grow Stronger, ICFP 2010). Their
-    relation is step-indexed because Fuzz has general recursion; this
-    core has none, so the relation is defined by recursion on types.
+    Source: Written here, following the step-indexed metric logical
+    relation of Reed and Pierce (Distance Makes the Types Grow
+    Stronger, ICFP 2010, author's copy), Appendix A.2, Fig. 7 (p. 14),
+    whose functions send arguments [s] apart to results [r + s] apart;
+    not their metric of Fig. 5 (p. 11), which relates functions at one
+    argument and which Lemmas A.5 and A.6 (p. 14) show it agrees with.
+    Their relation is step-indexed for the nontermination that recursive
+    types bring (Appendix A.1, p. 13); this core has none, so the
+    relation is defined by recursion on types, with no index.
 
     System: Fuzz. Layer: semantic metatheory.
 

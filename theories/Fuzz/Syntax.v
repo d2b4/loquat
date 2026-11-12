@@ -3,11 +3,16 @@
     renaming and parallel substitution.
 
     Source: Written here, following the core of Fuzz in Reed and Pierce
-    (Distance Makes the Types Grow Stronger, ICFP 2010): the base type
-    of numbers, the 1-sensitive functions [⊸], the tensor [⊗] and the
-    scaling modality [!s], without recursive types, sums or general
-    recursion. Numbers are rationals rather than reals, as the standard
-    library's reals rest on axioms. De Bruijn indices and the σ-calculus
+    (Distance Makes the Types Grow Stronger, ICFP 2010, author's copy),
+    Fig. 1 (p. 5) and §2.4 (p. 4): the base type of numbers, the
+    1-sensitive functions [⊸], the tensor [⊗] and the scaling modality
+    [!s], without type variables, recursive types, the unit, sums, [&]
+    or the unrestricted [→], so without general recursion. Numbers are
+    rationals rather than reals, as the standard library's reals rest
+    on axioms, and their constants and addition are term formers, where
+    the paper draws base types and constants from a signature. The
+    scaling is written on [box] and [letbox], where the paper's [!e] and
+    [let !x = e in e'] leave it to the type. De Bruijn indices and the σ-calculus
     operations as in `Graded/Syntax.v`.
 
     System: Fuzz. Layer: syntax.

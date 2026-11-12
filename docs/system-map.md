@@ -149,7 +149,8 @@ Notes.
   as the context.
 - Fuzz is the terminating core of Reed and Pierce's calculus: numbers,
   `⊸`, `⊗` and `!s`, without recursive types, sums or general
-  recursion, so its metric relation needs no step indexing.
+  recursion, so its logical relation needs no step indexing; the
+  eliminations of `⊗` and `!s` take the paper's factor `r` as 1.
   Sensitivities are the nonnegative rationals with infinity, on the
   standard library's `Qc`, since its reals rest on axioms; they are an
   instance of Graded's semiring record, shared in `LibGrades`. Its

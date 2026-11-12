@@ -181,18 +181,18 @@ written here on 2026-10-18, following the paper; no code adapted.
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `Fuzz/Grade.v` | written | Sensitivities of Reed and Pierce, ICFP 2010, over the standard library's canonical rationals `Qc` |
-| `Fuzz/Syntax.v` | written | Reed and Pierce, ICFP 2010 (core without recursive types or sums); σ-calculus as in `Graded/Syntax.v` |
-| `Fuzz/Typing.v` | written | Reed and Pierce, ICFP 2010; typing apart from sensitivity as in `Graded/Typing.v`; Pierce, TAPL ch. 9 |
-| `Fuzz/Sensitivity.v` | written | Sensitivity annotations of Reed and Pierce, ICFP 2010, as a judgment over vectors as in `Graded/Usage.v` [1] |
+| `Fuzz/Grade.v` | written | Sensitivities of Reed and Pierce, ICFP 2010 (author's copy), pp. 4–5 and 11, over the standard library's canonical rationals `Qc`, zero included where the paper's annotations are positive |
+| `Fuzz/Syntax.v` | written | Reed and Pierce, ICFP 2010 (author's copy), Fig. 1, p. 5, and §2.4, p. 4 (core without type variables, recursive types, unit, sums, `&` or `→`; numbers, constants and addition built in); σ-calculus as in `Graded/Syntax.v` |
+| `Fuzz/Typing.v` | written | Reed and Pierce, ICFP 2010 (author's copy), Fig. 2, p. 5; typing apart from sensitivity as in `Graded/Typing.v`; small-step, after Pierce, TAPL ch. 9, against the paper's big-step Fig. 3 |
+| `Fuzz/Sensitivity.v` | written | Sensitivity annotations of Reed and Pierce, ICFP 2010 (author's copy), Fig. 2, p. 5, with ⊗E and !E at the factor 1, as a judgment over vectors as in `Graded/Usage.v` [1] |
 | `Fuzz/Substitution.v` | written | The usual stability order, as in `Graded/Substitution.v` |
 | `Fuzz/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
 | `Fuzz/Sigma.v` | written | σ-calculus composition laws, as in `Graded/Sigma.v` |
 | `Fuzz/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
 | `Fuzz/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
-| `Fuzz/Metric.v` | written | The metric on numbers and the scaled sums of distances of Reed and Pierce, ICFP 2010; `dot_var1`, `mul_inf` and `add_shuffle` written here on 2026-10-20 for NumFuzz's error soundness |
-| `Fuzz/Relation.v` | written | The metric relation of Reed and Pierce, ICFP 2010, without step indices |
-| `Fuzz/Bound.v` | written | The metric preservation theorem of Reed and Pierce, ICFP 2010 |
+| `Fuzz/Metric.v` | written | The metric on numbers (§2.1, p. 2) and the dot product of Theorem 6.4 (p. 11) of Reed and Pierce, ICFP 2010 (author's copy); `dot_var1`, `mul_inf` and `add_shuffle` written here on 2026-10-20 for NumFuzz's error soundness |
+| `Fuzz/Relation.v` | written | The step-indexed metric logical relation of Reed and Pierce, ICFP 2010 (author's copy), Fig. 7, p. 14, without step indices; not their metric of Fig. 5 |
+| `Fuzz/Bound.v` | written | The metric preservation theorem of Reed and Pierce, ICFP 2010 (author's copy), Theorem 6.4, p. 11, as their Lemma A.2, p. 13, without step indices |
 | `Fuzz/SensInference.v` | written | The usage inference of `graded-type-theory`, as in `Graded/UsageInference.v` |
 | `Fuzz/Checker.v` | written | The checker of `Graded/Checker.v` |
 
@@ -218,7 +218,7 @@ the paper; no code adapted.
 | `NumFuzz/Safety.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Lemmas 4.15, p. 20, and 4.18, p. 21, for open terms and without their equality of semantics; determinism as stated after Definition 4.16, p. 21 |
 | `NumFuzz/Reducibility.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Definition 3.6, p. 10, and Fig. 4, p. 11, without the depth index, since a rounding steps |
 | `NumFuzz/Normalization.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Theorem 3.5, p. 10, and Lemma 3.9, p. 11; Tait, JSL 1967, as in `Fuzz/Normalization.v` |
-| `NumFuzz/Relation.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Definitions 4.1, p. 12, 4.3, p. 14, 4.8, p. 16, and 4.16, p. 21, as a binary relation between the ideal and floating-point runs; the metric relation of `Fuzz/Relation.v` (Reed and Pierce, ICFP 2010) |
+| `NumFuzz/Relation.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Definitions 4.1, p. 12, 4.3, p. 14, 4.8, p. 16, and 4.16, p. 21, as a binary relation between the ideal and floating-point runs; the logical relation of `Fuzz/Relation.v` (Reed and Pierce, ICFP 2010, Fig. 7, p. 14, without step indices) |
 | `NumFuzz/RelatedTerms.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Definition 4.16, p. 21, and the proof of Corollary 4.20, p. 22; related terms and substitutions as in `Fuzz/Relation.v` |
 | `NumFuzz/Fundamental.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Definition 4.11, p. 17, and §4.3, pp. 16-20, by the relation of `NumFuzz/Relation.v` in place of the metric semantics; as `Fuzz/Bound.v` |
 | `NumFuzz/Bound.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Corollary 4.20, p. 22, from the fundamental lemma in place of Lemmas 4.18 and 4.19, pp. 21-22 |

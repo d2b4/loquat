@@ -5,8 +5,11 @@
     [s] times as far as its input.
 
     Source: Written here, following the metric preservation theorem of
-    Reed and Pierce (Distance Makes the Types Grow Stronger, ICFP
-    2010), with the relation of `Fuzz/Relation.v`, by induction on the
+    Reed and Pierce (Distance Makes the Types Grow Stronger, ICFP 2010,
+    author's copy), Theorem 6.4 (p. 11), in the form of their
+    fundamental lemma, Lemma A.2 (p. 13): the conclusion is the logical
+    relation of `Fuzz/Relation.v` (their Fig. 7 with no step index),
+    not their metric of Fig. 5, and is proved by induction on the
     typing derivation and inversion of the sensitivity judgment.
 
     System: Fuzz. Layer: semantic metatheory.

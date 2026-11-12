@@ -8,7 +8,8 @@
     Type System for Rounding Error Analysis, arXiv 2405.04612v2, §4.4,
     Definition 4.16, p. 21, and the proof of Corollary 4.20, p. 22),
     with the relation of `NumFuzz/Relation.v`, as the related terms and
-    substitutions of `Fuzz/Relation.v` (Reed and Pierce, ICFP 2010).
+    substitutions of `Fuzz/Relation.v` (Reed and Pierce, ICFP 2010,
+    Fig. 7, p. 14, with no step index).
 
     System: NumFuzz. Layer: semantic metatheory.
 

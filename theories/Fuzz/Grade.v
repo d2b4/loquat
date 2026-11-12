@@ -1,12 +1,15 @@
 (** Sensitivities for Fuzz: the nonnegative rationals extended with
     infinity, with addition, multiplication and their order.
 
-    Source: Written here, following the sensitivities [ℝ≥0 ∪ {∞}] of
-    Reed and Pierce (Distance Makes the Types Grow Stronger, ICFP
-    2010), with rationals in place of reals: the canonical rationals
-    [Qc] of the standard library have Leibniz equality and need no
-    axioms. Zero times infinity is zero, so the laws of a commutative
-    semiring hold.
+    Source: Written here, following the sensitivities of Reed and Pierce
+    (Distance Makes the Types Grow Stronger, ICFP 2010, author's copy):
+    a context's annotations range over [ℝ>0 ∪ {∞}] (§2.2, p. 4, and
+    p. 5) and a distance vector's over [ℝ≥0 ∪ {∞}] (§6.2, p. 11). Here
+    both are [ℚ≥0 ∪ {∞}], zero standing for a variable the paper's
+    context leaves out, with rationals in place of reals: the canonical
+    rationals [Qc] of the standard library have Leibniz equality and
+    need no axioms. Zero times infinity is zero, as the paper sets it
+    (p. 4), so the laws of a commutative semiring hold.
 
     System: Fuzz. Layer: specification.
 

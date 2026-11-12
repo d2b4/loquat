@@ -2,11 +2,13 @@
     only; the sensitivity of a term to each variable is the separate
     judgment of `Fuzz/Sensitivity.v`.
 
-    Source: Written here, following the type system of Reed and Pierce
-    (Distance Makes the Types Grow Stronger, ICFP 2010) with the
+    Source: Written here, following the typing rules of Reed and Pierce
+    (Distance Makes the Types Grow Stronger, ICFP 2010, author's copy),
+    Fig. 2 (p. 5), at the types of `Fuzz/Syntax.v`, with the
     sensitivity annotations of contexts moved to a separate judgment,
     as in `Graded/Typing.v`, and the call-by-value dynamics of Pierce,
-    Types and Programming Languages, 2002, chapter 9.
+    Types and Programming Languages, 2002, chapter 9: a small-step
+    reduction, where the paper's evaluation is big-step (Fig. 3, p. 5).
 
     System: Fuzz. Layer: specification.
 

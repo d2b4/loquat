@@ -19,7 +19,8 @@
     relation [near a b r], read [d(a, b) <= r], with the laws of an
     extended pseudo-metric (Definition 4.1, p. 12) but symmetry, which
     no proof here uses. The relation by recursion on types follows the
-    metric relation of `Fuzz/Relation.v` (Reed and Pierce, ICFP 2010),
+    logical relation of `Fuzz/Relation.v` (Reed and Pierce, ICFP 2010,
+    Fig. 7, p. 14, with no step index),
     and each side keeps the unary relation of `NumFuzz/Reducibility.v`,
     so that any two values of a type are related at infinity.
 
