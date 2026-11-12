@@ -40,8 +40,8 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/ComPathTyping.v` | written | Angiuli et al., MSCS 2021, §2.10 (p. 447); the parts of `com_path` at a dimension moved from `GluingCom.v`; the proofs of its two theorems are `LibCubical/ComPathTyping.v`'s since 2026-11-02 |
 | `CartesianPaths/KanComputability.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), §3 (p. 6) |
 | `CartesianPaths/Functionality.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19) |
-| `CartesianPaths/Fundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), Lemma 4.10 (p. 19), Theorem 4.19 (1) (p. 23), §3 (p. 6) |
-| `CartesianPaths/Canonicity.v` | written | Huber, arXiv 1607.04156v2, Corollaries 4.21 and 4.22 (p. 29) |
+| `CartesianPaths/Fundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), Lemma 4.10 (p. 19), Theorem 4.19 (1) (p. 23), §3 (pp. 6 and 8) |
+| `CartesianPaths/Canonicity.v` | written | Huber, arXiv 1607.04156v2, Corollaries 4.21 and 4.22 (p. 29), with `bool` for `N` |
 | `CartesianPaths/NormalForms.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9), Appendix C, Fig. 12 (p. 22); CartesianPaths_SNe's NormalForms.v |
 | `CartesianPaths/DimLaws.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); CartesianPaths_SNe's Stability.v |
 | `CartesianPaths/OpenComputability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 5–13), Lemmas 3.8 (1) and 3.11 (pp. 10, 13); CartesianPaths_SNe's Computability.v |
@@ -51,7 +51,7 @@ Theory" (arXiv 1607.04156v2). No code is adapted.
 | `CartesianPaths/OpenKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22) |
 | `CartesianPaths/OpenSubst.v` | written | Huber, arXiv 1607.04156v2, §4, before Theorem 4.3 (pp. 16–17) |
 | `CartesianPaths/OpenIf.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19); CartesianPaths_SNe's Normalization.v |
-| `CartesianPaths/OpenFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), §3 (p. 6) |
+| `CartesianPaths/OpenFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), unary where Definition 4.1 (p. 16) takes pairs of substitutions, §3 (pp. 6 and 8) |
 | `CartesianPaths/Normalization.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, §V, Theorems 41 and 42, Construction 39 (p. 12), the existence of an equal normal form only; CartesianPaths_SNe's Normalization.v |
 | `CartesianPaths/NormalTrees.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianPaths/Domain.v` | written | Hu, Jang and Pientka, JFP 33 (2023), §5; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9); first written in CartesianPaths_SNe's Evaluation.v, and shared with it |

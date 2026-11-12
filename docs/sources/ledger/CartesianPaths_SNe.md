@@ -35,7 +35,7 @@ theory" (JFP 33, 2023). Written here; no code is adapted.
 | `CartesianPaths_SNe/Completeness.v` | written | Hu, Jang and Pientka, JFP 33 (2023), Theorems 6.7 and 6.8 (p. 29) |
 | `CartesianPaths_SNe/Idempotence.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Lemma 44 (p. 12) |
 | `CartesianPaths_SNe/Decision.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Theorem 42 and Corollary 47 (p. 12); Hu, Jang and Pientka, JFP 33 (2023), Theorem 7.5 (p. 36) |
-| `CartesianPaths_SNe/Canonicity.v` | written | Huber, arXiv 1607.04156v2, Corollaries 4.21 and 4.22 (p. 29); C1b's `Canonicity.v` |
+| `CartesianPaths_SNe/Canonicity.v` | written | Huber, arXiv 1607.04156v2, Corollaries 4.21 and 4.22 (p. 29), with `bool` for `N`; C1b's `Canonicity.v` |
 | `CartesianPaths_SNe/Checker.v` | written | The rules of `Typing.v`; C1b's `Checker.v` |
 | `CartesianPaths_SNe/CheckerSound.v` | written | The rules of `Typing.v`; C1b's `CheckerSound.v` |
 | `CartesianPaths_SNe/CheckerComplete.v` | written | The rules of `Typing.v`; C1b's `CheckerComplete.v` |

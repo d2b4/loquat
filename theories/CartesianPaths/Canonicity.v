@@ -3,7 +3,8 @@
     equals exactly one of [true] and [false].
 
     Source: Written here, following Huber, Canonicity for Cubical Type
-    Theory, arXiv 1607.04156v2, Corollary 4.21 (Canonicity, p. 29): the
+    Theory, arXiv 1607.04156v2, Corollary 4.21 (Canonicity, p. 29),
+    stated for [N] and its numerals, here with [bool] for [N]: the
     term is computable by the fundamental lemma (the paper's Soundness,
     Theorem 4.3, p. 17; here Fundamental.v), and a computable boolean
     equals a constant; the constant is unique since [true] and [false]
@@ -45,10 +46,11 @@ Corollary canonicity_disj u :
   tm_eq [] [] u ttrue TBool \/ tm_eq [] [] u tfalse TBool.
 Proof. intros H; exact (computable_bool_canon _ (computable_closed _ _ H)). Qed.
 
-(** The paper's Corollary 4.22, which C1b's model cannot show: there is
-    no path from [true] to [false]. Its application at a dimension
-    variable equals one constant, and at [0] and at [1] it equals
-    [true] and [false]. *)
+(** The proof of the paper's Corollary 4.22, which shows that
+    [Path N 0 1] has no inhabitant, here with [bool] for [N], which
+    C1b's model cannot show: there is no path from [true] to [false]. Its
+    application at a dimension variable equals one constant, and at [0]
+    and at [1] it equals [true] and [false]. *)
 Corollary no_path_true_false p : ~ has_ty [] [] p (TPath TBool ttrue tfalse).
 Proof.
   intros H.

@@ -85,7 +85,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/ClosedKanPi.v` | written | Angiuli et al., MSCS 2021, §2.9 (p. 446); Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); C1c's `OpenKanPi.v` |
 | `CartesianPiSigma/ClosedSubst.v` | written | Huber, arXiv 1607.04156v2, Definition 4.1 (p. 16), Remark 4.2 (5) (p. 17); C1c's `OpenSubst.v` and `OpenInstances.v` |
 | `CartesianPiSigma/ClosedIntro.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19), rules Si-C and Pa-C (§3, pp. 7–8); C1b's `Fundamental.v`; C1c's `OpenIntro.v` |
-| `CartesianPiSigma/ClosedFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), Remark 4.2 (5) (p. 17); C1b's `Fundamental.v`; C1c's `OpenFundamental.v` |
+| `CartesianPiSigma/ClosedFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and Remark 4.2 (5) (p. 17), unary where Definition 4.1 (p. 16) takes pairs of substitutions; C1b's `Fundamental.v`; C1c's `OpenFundamental.v` |
 | `CartesianPiSigma/Canonicity.v` | written | Huber, arXiv 1607.04156v2, Corollary 4.21 and the proof of Corollary 4.22 (p. 29); C1b's `Canonicity.v` |
 | `CartesianPiSigma/Domain.v` | written | Abel, Normalization by Evaluation: Dependent Types and Impredicativity, habilitation thesis, LMU München, §3.2 (p. 21), §3.7 (Fig. 3.6, p. 32); C1b's `Domain.v` and `Evaluation.v` |
 | `CartesianPiSigma/Evaluation.v` | written | Abel, habilitation thesis, §3.2 (p. 21), §3.7 (Fig. 3.6, p. 32); C1b's `Evaluation.v`; the equations of `com` in C1c's `Typing.v` |

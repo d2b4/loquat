@@ -11,14 +11,18 @@
     Type Theory, arXiv 1607.04156v2, Theorem 4.3 (Soundness, p. 17),
     whose [Γ ⊨ a : A] includes the computability of [A] (Remark 4.2
     (5), p. 17), as the term clause here does. Each rule is answered by
-    the lemma for it: [if] by Lemma 4.10 (p. 19, here ClosedIntro.v),
-    Π and Σ by their computability at every stage (rules Pi-C and
-    Si-C, §3, p. 7) with the β-equations, paths by Case Pa-C (§3,
-    p. 8), [com] by Theorem 4.19 (1) (p. 23, here ClosedKanPi.v), and
-    conversion by ClosedConversion.v. Judgmental equalities enter only
-    through the closure of the predicates under them. Unlike C1b's,
-    the lemma is stated for every context of terms, since Π and Σ bind
-    variables of terms.
+    the lemma for it: [if] by Lemma 4.10 (p. 19, here ClosedIntro.v), Π
+    and Σ by their computability at every stage (rules Pi-C and Si-C and
+    their cases of elements, §3, pp. 6–7) with the β-equations, paths by
+    Case Pa-C (§3, p. 8), [com] by Theorem 4.19 (1) (p. 23, here
+    ClosedKanPi.v), and conversion by ClosedConversion.v. Judgmental
+    equalities enter only through the closure of the predicates under
+    them. Unlike C1b's, the lemma is stated for every context of terms,
+    since Π and Σ bind variables of terms. Departure, as in
+    OpenFundamental.v: Theorem 4.3's [Γ ⊨ J] (Definition 4.1, p. 16)
+    quantifies over pairs of substitutions forced equal and relates the
+    two images; the lemma here is unary, at one computable substitution
+    of terms.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
 

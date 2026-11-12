@@ -13,6 +13,11 @@
     - A typed [com] or system also records that its parts agree as its
       typing rule asks ([good]), as C1b's [Consistency.v] does, since
       the equations for [com] and for systems read those parts.
+    - Corollary 4.22 states that some closed type has no inhabitant,
+      [Path N 0 1]; its proof ends at [⊢ 0 = 1 : N], which the
+      uniqueness of Corollary 4.21 excludes. [consistency] here is that
+      step with [bool] for [N]: [true] and [false] are not
+      judgmentally equal.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
 

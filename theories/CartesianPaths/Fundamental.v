@@ -7,8 +7,9 @@
     Theory, arXiv 1607.04156v2, Theorem 4.3 (Soundness, p. 17), by
     induction on the typing derivation, each rule answered by the
     paper's lemma for it: [if] as [natrec] (Lemma 4.10, p. 19), the
-    abstraction and application of paths by rule Pa-C (§3, p. 6), [com]
-    by Theorem 4.19 (1) (p. 23). Departures:
+    abstraction and application of paths by rule Pa-C and its case of
+    elements (§3, pp. 6 and 8), [com] by Theorem 4.19 (1) (p. 23).
+    Departures:
     - C1b has no term binder but the motive of [if], and the motive
       needs no computability (its instances are equal by
       Functionality.v), so the lemma is stated for terms without

@@ -12,12 +12,12 @@
     [Γ ⊨ J] (Definition 4.1, p. 16) quantifies over pairs of
     substitutions forced equal, [I ⊩ σ = τ : Γ], and relates the two
     images; the lemma here is unary, at one computable substitution.
-    Each rule is answered by the
-    lemma for it: [if] by OpenIf.v, Π and Σ by their computability at
-    every stage (rules Pi-C and Si-C, §3, p. 7) with the β-equations,
-    paths by Case Pa-C (§3, p. 8), [com] by OpenKanPi.v, and
-    conversion by OpenConversion.v and OpenTypeConv.v. Judgmental
-    equalities enter only through the closure of the predicates under
+    Each rule is answered by the lemma for it: [if] by OpenIf.v, Π and Σ
+    by their computability at every stage (rules Pi-C and Si-C and their
+    cases of elements, §3, pp. 6–7) with the β-equations, paths by Case
+    Pa-C (§3, p. 8), [com] by OpenKanPi.v, and conversion by
+    OpenConversion.v and OpenTypeConv.v. Judgmental equalities enter
+    only through the closure of the predicates under
     them.
 
     System: CartesianPiSigma. Layer: semantic metatheory.

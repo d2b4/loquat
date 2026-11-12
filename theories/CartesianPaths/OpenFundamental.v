@@ -6,9 +6,13 @@
     Source: Written here, following Huber, Canonicity for Cubical Type
     Theory, arXiv 1607.04156v2, Theorem 4.3 (Soundness, p. 17), as C1b's
     closed Fundamental.v does, extended to terms with variables by the
-    paper's quantification over substitutions [Δ ⊩ σ : Γ] (OpenSubst.v);
-    each rule is answered by the lemma for it: [if] by OpenIf.v, the
-    abstraction and application of paths by rule Pa-C (§3, p. 6),
+    paper's quantification over substitutions [Δ ⊩ σ : Γ] (OpenSubst.v).
+    Departure: Theorem 4.3's [Γ ⊨ J] (Definition 4.1, p. 16) quantifies
+    over pairs of substitutions forced equal, [I ⊩ σ = τ : Γ], and
+    relates the two images; the lemma here is unary, at one computable
+    substitution. Each rule is answered by the lemma for it: [if] by
+    OpenIf.v, the abstraction and application of paths by rule Pa-C and
+    its case of elements (§3, pp. 6 and 8),
     [com] by OpenKan.v. As in the closed lemma, judgmental equalities
     enter only through the closure of the predicates under them.
 

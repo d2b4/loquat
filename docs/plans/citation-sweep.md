@@ -32,7 +32,17 @@ Open parts, high-risk first:
 - (4) Files behind present cells that cite a headline result of their
   source (canonicity, normalization, soundness, consistency): the
   `Canonicity.v`, `Consistency.v`, `Normalization.v` and
-  `*Fundamental.v` files of sections 4 to 7.
+  `*Fundamental.v` files of sections 4 to 7. Split on 2026-11-11 by
+  source; those already swept are left out:
+  - (4b) Hu, Jang and Pientka, JFP 33 (2023), Theorems 6.7 and 7.4:
+    the `NbeFundamental.v` and `GluingFundamental.v` files of C1b, C1c,
+    C2, C2-Plain, C3 and C4.
+  - (4c) The `Consistency.v` files of C2, C2-Plain, C3 and C4, and
+    C4-SNe's `Canonicity.v`, `Fundamental.v` and `CompFundamental.v`.
+  - (4d) Section 6: the `Fundamental.v`, `Canonicity.v` and
+    `Consistency.v` files of the MLTT rows, after LogRel-Coq.
+  - (4e) Sections 4 and 5: `Cost/Canonicity.v`,
+    `Cost/Normalization.v` and `Session/Normalization.v`.
 - (5) The rest of the files citing Huber, arXiv 1607.04156v2, by
   locator: Theorem 4.3 (p. 17), Theorem 4.19 (p. 23) and its cases
   (pp. 23–26), Remark 4.18 (p. 23), §2 (pp. 2–4), the lemmas of §3 and
