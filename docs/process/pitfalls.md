@@ -78,6 +78,7 @@ also goes into its standards.
 - `dnorm` (`DimStability.v`) rewrites every hypothesis too, so `refine (rule ... K ...)` fails on premises brought in before it. Run `dnorm` on the goal first. A rule asking the first form takes it after `rewrite <- cshift_ctx_dsubst, <- dshift_ctx_dsubst in H`, run after `dnorm`, which undoes it. (2026-10-31)
 - `match F with end`, "Non exhaustive pattern-matching", at a premise `Semantics.sat _ cbot`: that is an equation of two distinct dimensions, not `False`. Discharge with `ltac:(intros ? ? F; discriminate F)`. (2026-11-04)
 - `destruct (decide [] a) eqn:Ed` in a section, `The term "Ed" has type "decide [] a = true" while it is expected to have type "true = true"`: the `destruct` rewrites the `Let`s the goal's context holds too. `pose proof` the `Let`s first and apply them at `eq_refl`. (2026-11-06)
+- `rewrite E` with `E : cof_iff a b`, a `Definition` over `forall sigma, _ <-> _` (C5's `NbeIdHead.v`), fails with "setoid rewrite failed: UNDEFINED EVARS": `rewrite` does not unfold the name to find the iff. Apply it to the stage first, `rewrite (E s)` (2026-11-12).
 
 ## Rocq: induction names, statements and records
 

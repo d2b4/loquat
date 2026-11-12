@@ -12,8 +12,12 @@ Landed parts are in `git log -- theories/CartesianTarget`.
   - Gluing at identity types and the motive `cstat` there, as at sums
     (`NbeSumGlue.v`, `NbeStatSum.v`), from reflection, readback,
     definedness and type readback there (`NbeReflectId.v`,
-    `NbeRbId.v`), next: C4's `NbeStatTeq.v` asks the motive at
-    every constructor of `teq_`. C4's
+    `NbeRbId.v`) and the clause `id_at` of a glued computation
+    (`NbeIdGluePath.v`), next: the clause of a pair's cofibration, by
+    gluing at the underlying type at each stage where the cofibration
+    holds (so that the motive keeps the hypotheses on `U` it has at the
+    other types), then `cglue_id`, and the motive `cstat_id`. C4's
+    `NbeStatTeq.v` asks the motive at every constructor of `teq_`. C4's
     `NbeComStage.v` asks its laws of `rsys` restated over clauses
     (`clause_ok`, `face_mgu`), and `NbeSemJudg.v` C1a-Conj's `sat` on
     lists of hypotheses. C4's `NbePerSb.v`, later (for the Kan

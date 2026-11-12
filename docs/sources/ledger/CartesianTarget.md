@@ -205,3 +205,5 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeIdClause.v` | written | this system's `NbeSumRel.v`, its neutral clause at sums, at C5's identity types |
 | `CartesianTarget/NbeReflectId.v` | written | this system's `NbeReflectSum.v`, its reflection at sums, at C5's identity types |
 | `CartesianTarget/NbeRbId.v` | written | this system's `NbeRbSum.v`, its readback, definedness and type readback at sums, at C5's identity types |
+| `CartesianTarget/NbeIdHead.v` | written | this system's `NbeSumHead.v`, the heads of a computation glued at a sum, at C5's identity types |
+| `CartesianTarget/NbeIdGluePath.v` | written | this system's `NbeSumGlue.v`, its payloads of a computation glued at a sum, as the paths at C5's identity types |

@@ -17,6 +17,25 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-12: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): the route of the clause of a pair's
+  cofibration in C5's gluing at identity types (part (n4) of
+  `docs/plans/c5-norm.md`). The clause relates a glued pair's path, at
+  a dimension where its cofibration holds, to the end `a0` at the
+  underlying type. Options: (a) gluing at the underlying type at each
+  such stage, from the computations related to the fixed one's shifts
+  that the agreement gives, as `glue_sum_out` glues a payload; (b) the
+  path relation of `id_at` (`NbeIdGluePath.v`) read at the dimension,
+  whose relation is the path type's line `ty_dshift A` at an extended
+  stage, moved to `A` by `NbePerSim.v`'s `teq_sim`. Chosen: (a): (b)
+  needs `teq_sim`'s hypothesis `U_sim` on the universe relations, which
+  no motive lemma of C5 assumes, so it would add a hypothesis to
+  `cglue_id`, `cstat_id` and the fundamental lemma that uses them,
+  while (a) needs only the hypotheses the clauses at the other types
+  have. Reversing it costs only the clause's proof until `cglue_id`
+  lands, and after that `cglue_id`'s statement and its callers.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
 - 2026-11-11: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): the route of C5's readback at the circle (part
   (n4) of `docs/plans/c5-norm.md`). Options: (a) the plan's, readback
