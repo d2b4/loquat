@@ -87,8 +87,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/ClosedIntro.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19), rules Si-C and Pa-C (§3, pp. 7–8); C1b's `Fundamental.v`; C1c's `OpenIntro.v` |
 | `CartesianPiSigma/ClosedFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and Remark 4.2 (5) (p. 17), unary where Definition 4.1 (p. 16) takes pairs of substitutions; C1b's `Fundamental.v`; C1c's `OpenFundamental.v` |
 | `CartesianPiSigma/Canonicity.v` | written | Huber, arXiv 1607.04156v2, Corollary 4.21 and the proof of Corollary 4.22 (p. 29); C1b's `Canonicity.v` |
-| `CartesianPiSigma/Domain.v` | written | Abel, Normalization by Evaluation: Dependent Types and Impredicativity, habilitation thesis, LMU München, §3.2 (p. 21), §3.7 (Fig. 3.6, p. 32); C1b's `Domain.v` and `Evaluation.v` |
-| `CartesianPiSigma/Evaluation.v` | written | Abel, habilitation thesis, §3.2 (p. 21), §3.7 (Fig. 3.6, p. 32); C1b's `Evaluation.v`; the equations of `com` in C1c's `Typing.v` |
+| `CartesianPiSigma/Domain.v` | written | Abel, Normalization by Evaluation: Dependent Types and Impredicativity, habilitation thesis, LMU München, §3.2 (p. 21), §3.7 (p. 32; Fig. 3.6, p. 33); C1b's `Domain.v` and `Evaluation.v` |
+| `CartesianPiSigma/Evaluation.v` | written | Abel, habilitation thesis, §3.2 (p. 21), §3.7 (p. 32; Fig. 3.6, p. 33); C1b's `Evaluation.v`; the equations of `com` in C1c's `Typing.v` |
 | `CartesianPiSigma/FuelOrder.v` | written | Abel, habilitation thesis, §3.2 (p. 21); C1c's `Domain.v` |
 | `CartesianPiSigma/Fuel.v` | written | Abel, habilitation thesis, §3.2 (p. 21); C1c's `Evaluation.v` |
 | `CartesianPiSigma/ReadingLaws.v` | written | C1b's `ReadingLaws.v`; C1c's `Fuel.v` |
@@ -97,7 +97,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/StageLaws.v` | written | C1b's `StageLaws.v`; C1c's `ReadingLaws.v` and `EvalRen.v`; `erel_venv_id` moved from `GluingComBool.v` |
 | `CartesianPiSigma/EvalStageExt.v` | written | C1b's `EvalLaws.v`; C1c's `Evaluation.v` and `Fuel.v` |
 | `CartesianPiSigma/EvalStage.v` | written | C1b's `EvalLaws.v` and `EvalStage.v`; C1c's `EvalStageExt.v` |
-| `CartesianPiSigma/Similarity.v` | written | C1b's `EvalSubst.v`; Abel, habilitation thesis, §3.5 (p. 26, footnote 8); C1c's `FuelOrder.v` |
+| `CartesianPiSigma/Similarity.v` | written | C1b's `EvalSubst.v`; Abel, habilitation thesis, §3.5 (pp. 25–26, footnote 8); C1c's `FuelOrder.v` |
 | `CartesianPiSigma/EvalSimilar.v` | written | C1b's `EvalSubst.v`; C1c's `EvalRen.v` and `Similarity.v` |
 | `CartesianPiSigma/Computations.v` | written | Abel, habilitation thesis, §3.2 (p. 21); C1c's `Fuel.v` |
 | `CartesianPiSigma/NbePer.v` | written | Abel, habilitation thesis, §4.4 (p. 46) |

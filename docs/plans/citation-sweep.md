@@ -34,6 +34,12 @@ Open parts, high-risk first:
   thesis; and the rest, by source. Split on 2026-11-12, by the files
   with no row for the source and locator that day, counted as
   `pitfalls.md` says; the parts left:
-  - (6e) Abel's habilitation thesis, and the rest, by source.
+  - (6e) Abel's habilitation thesis, and the rest, by source. Split on
+    2026-11-12, by section, counting the 98 files that cite the thesis
+    with no row for it; the parts left:
+    - (6e2) §4.5 (pp. 47–48), 27 files.
+    - (6e3) §4.4 (pp. 45–47), 51 files, with the three `NbeSemJudg.v`
+      files, which cite §4.5 too.
+    - (6e4) The other sources, by source.
 - (7) Sections 1 to 6 and `NumFuzz`, `Session`, `AARA` and `Cost`, by
   source.

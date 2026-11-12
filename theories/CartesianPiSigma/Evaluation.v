@@ -5,15 +5,15 @@
 
     Source: Written here, following Abel, Normalization by Evaluation:
     Dependent Types and Impredicativity, habilitation thesis, LMU
-    München, §3.2 (p. 21) and §3.7 (Fig. 3.6, p. 32), whose
+    München, §3.2 (p. 21) and §3.7 (p. 32; Fig. 3.6, p. 33), whose
     defunctionalized evaluation, application and reification these
     restate, and C1b's Evaluation.v (CartesianPaths), whose evaluation
     of paths, systems and composition at [bool] they extend. Departures:
     - Why fuel: applying a closure evaluates its body, which is not a
       subterm of the application, so evaluation is not structural on
-      terms. Abel defines it by its graph (Bove and Capretta); here
-      every function recurses on a fuel, the out-of-fuel reading is
-      [RBot], and readback returns [None] when it meets one.
+      terms. Abel defines it by its graph, after Bove, Krauss and
+      Sozeau; here every function recurses on a fuel, the out-of-fuel
+      reading is [RBot], and readback returns [None] when it meets one.
     - Kan composition at a Π, Σ or path type evaluates the right side
       of the type's equation in Typing.v ([com_pi], [com_sigma],
       [com_path]), which the fuel allows; C1b, without fuel, reads it

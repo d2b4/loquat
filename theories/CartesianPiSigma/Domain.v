@@ -7,8 +7,8 @@
     Source: Written here, following Abel, Normalization by Evaluation:
     Dependent Types and Impredicativity, habilitation thesis, LMU
     München, §3.2 (closures [(λt)ρ], p. 21) and §3.7 (reflected
-    neutrals [↑^T e] as values, Fig. 3.6, p. 32), and C1b's Domain.v
-    (CartesianPaths), whose values and path readings these restate,
+    neutrals [↑^T e] as values, p. 32; Fig. 3.6, p. 33), and C1b's
+    Domain.v (CartesianPaths), whose values and path readings these restate,
     over the stages of CartesianInterval's Stages.v. Departures from C1b's domain:
     - C1c's [lam] carries no type, so a function cannot be read as a Coq
       function of its argument's reading, which would put readings

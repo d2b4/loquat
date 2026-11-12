@@ -6,7 +6,7 @@
     Source: Written here, following C1c's Evaluation.v
     (CartesianPiSigma), after Abel, Normalization by Evaluation:
     Dependent Types and Impredicativity, habilitation thesis, LMU
-    München, §3.2 (p. 21) and §3.7 (Fig. 3.6, p. 32), and, for Glue
+    München, §3.2 (p. 21) and §3.7 (p. 32; Fig. 3.6, p. 33), and, for Glue
     types, Sterling and Angiuli, Normalization for Cubical Type Theory,
     LICS 2021, arXiv 2101.11479v2, Fig. 7 (p. 9), whose reification at
     a Glue type reads the base and, under the cofibration, the part.

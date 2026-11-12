@@ -10,18 +10,19 @@
     (CartesianPiSigma), with the readings of Glue types, and C1b's
     EvalSubst.v (CartesianPaths), whose evaluation under renaming and
     substitution of dimensions holds up to C1b's pointwise equality of
-    readings. C2's closures, as C1c's, hold
-    terms, so the closure of a renamed [lam] is not the closure of the
-    [lam] under the renamed environment. Abel, Normalization by
-    Evaluation: Dependent Types and Impredicativity, habilitation thesis,
-    LMU München, §3.5 (p. 26, footnote 8), notes that such closures are
-    extensionally equal and that substitution as an operation could be
-    justified, but switches to explicit substitutions; similarity is a
-    step of that justification, for renamings and substitutions of
-    dimensions. Like the order of FuelOrder.v, it relates [RBot] only
-    to itself, so that readback of similar values is equal. C2's
-    reflection recurs on the type, so its similarity is by induction on
-    the type.
+    readings. C2's closures, as C1c's, hold terms, so the closure of a
+    renamed [lam] is not the closure of the [lam] under the renamed
+    environment. Abel, Normalization by Evaluation: Dependent Types and
+    Impredicativity, habilitation thesis, LMU München, §3.5 (pp. 25–26,
+    footnote 8), notes that two closures that differ by a substitution,
+    done in the body of one and held in the environment of the other,
+    are extensionally equal, and that substitution as an operation could
+    be justified, but switches to explicit substitutions. A renaming is
+    such a substitution, and similarity is a step of that justification,
+    for renamings and substitutions of dimensions. Like the order of
+    FuelOrder.v, it relates [RBot] only to itself, so that readback of
+    similar values is equal. C2's reflection recurs on the type, so its
+    similarity is by induction on the type.
 
     System: CartesianGlue. Layer: algorithms.
 
