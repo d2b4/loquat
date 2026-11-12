@@ -19,7 +19,8 @@
     published version, §2.7 ([adjust_com], p. 443) and §2.11
     (pp. 448–449), toward Hu, Jang and Pientka, Normalization by
     evaluation for modal dependent type theory, JFP 33, 2023, §7.5
-    (Theorem 7.4, the fundamental theorem, p. 36).
+    (Theorem 7.4, the fundamental theorem, p. 36). The paper has no
+    Kan operation.
 
     System: CartesianGlue. Layer: algorithms.
 

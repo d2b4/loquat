@@ -29,19 +29,6 @@ locator, so that one reading serves the group.
 
 Open parts, high-risk first:
 
-- (3) Files whose header or ledger row says a work was read "through"
-  another file or "through it", which the sweep of 2026-11-11 and a
-  sibling repository's found overstated more often than others:
-  `git grep -n 'through it\|read through' -- theories docs/sources`.
-  On 2026-11-11, 208 files' headers cite a work so within 30 words
-  after the phrase, split by that work:
-  - (3f) The rest, and the ledger rows saying so; on 2026-11-11, 8
-    files not yet swept:
-    - (3f2) C1c's `CtxConv.v` and C3's `GluingComGlue.v` (Angiuli et
-      al.); C2's `ModelComSigma.v` (Huber, Theorem 4.19); C3's
-      `NbePerExt.v` and `NbeSubst.v` (Abel's thesis, §4.4); C5's
-      `NbePerIrrel.v`, `NbePerSym.v` and `NbePerTransitivity.v` (McTT's
-      lemmas at `2643df3`).
 - (4) Files behind present cells that cite a headline result of their
   source (canonicity, normalization, soundness, consistency): the
   `Canonicity.v`, `Consistency.v`, `Normalization.v` and
