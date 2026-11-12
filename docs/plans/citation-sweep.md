@@ -37,7 +37,6 @@ Open parts, high-risk first:
   - (7h) The files of sections 1 to 6 naming a source and having no
     row, after the parts above (pitfalls, 2026-11-12): 63 files on
     2026-11-12, split by source.
-    - (7h5) McTT at commit 2643df3: the 6 files of D3 and D5 citing it.
     - (7h6) The rest: `STLC_NbE/Conversion.v` and `Semantics.v`, the
       `Substitution.v` files citing PCUIC, `Linear/Normalization.v`,
       and the files of `Certificates`, `LibCert` and `NumFuzz` whose

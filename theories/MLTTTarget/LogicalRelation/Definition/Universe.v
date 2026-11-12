@@ -17,8 +17,9 @@
     (Jang, Gaulin, Hu and Pientka, McTT: A Verified Kernel for a Proof
     Assistant, ICFP 2025), file
     theories/Core/Semantic/PER/Definitions.v at commit 2643df3, whose
-    universe case relates two codes when some relation makes their
-    decodings related at the lower level. The lifts of the codes, which
+    universe case per_univ_elem_core_univ relates two semantic types,
+    McTT having no codes, when some relation makes them related at the
+    lower level. The lifts of the codes, which
     neither development has, are recorded in the universe case and
     written here.
     The file is D3's MLTTUniverses.LogicalRelation.Definition.Universe,
