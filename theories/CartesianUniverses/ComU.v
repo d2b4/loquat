@@ -13,7 +13,7 @@
     [Glue [α ↦ (T⟨r'/z⟩, (λx.coe^{z:r'→r}_T(x), e)), r = r' ↦ (B, (λx.x, e'))] (B)],
     with [e'] the proof that the identity is an equivalence
     ([IdentityEquiv.v]) and
-    [e := coe^{z:r'→r}_{isEquiv(λx.coe^{z:r'→z}_T(x))}(e')]. Here [T] is
+    [e := coe^{z':r'→r}_{isEquiv(λx.coe^{z:r'→z'}_T(x))}(e')]. Here [T] is
     a line of codes [t] along [z], the dimension index 0, as the tube of
     [com] is (Syntax.v), [B] a code [b], and the types are their
     decodings [TEl t] and [TEl b]; the system is a [tsplit], of codes
@@ -33,9 +33,9 @@ From Loquat.CartesianUniverses Require Export IdentityEquiv.
 Definition coe_fun (t : tm) (r r' : dim) : tm :=
   lam (coe (TEl (tm_ren S t)) r r' (var 0)).
 
-(** The paper's [e := coe^{z:r'→r}_{isEquiv(λx.coe^{z:r'→z}_T(x))}(e')]:
-    under the outer [z], index 0, the inner coercion's line takes its
-    own [z] as index 0 and the outer one as index 1. *)
+(** The paper's [e := coe^{z':r'→r}_{isEquiv(λx.coe^{z:r'→z'}_T(x))}(e')]:
+    under [z'], index 0, the inner coercion's line takes its own [z]
+    as index 0 and [z'] as index 1. *)
 Definition coe_is_equiv (t : tm) (r r' : dim) : tm :=
   coe (is_equiv (TEl (tm_dshift (tm_dsubst1 r' t))) (TEl t)
          (coe_fun (tm_dsubst (dup dshift) t) (dshift_dim r') (dvar 0)))

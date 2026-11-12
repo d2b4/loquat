@@ -40,7 +40,15 @@ Open parts, high-risk first:
     as for (6); a file citing several subsections is swept for each in
     the part that takes it, the counts after (6d1), the parts left:
     - (6d8) §§2.12 to 2.16, universes, booleans, natural numbers and
-      identity types: 22, 12, 4 and 20 files.
+      identity types. Split on 2026-11-12 by subsection, the files
+      citing each with no row for it, counted as for (6d); §2.15 has
+      none; the parts left:
+      - (6d8b) §2.13, booleans (p. 451): 44 files of C1b to C5 and
+        their variants, most citing it in a list such as `§§2.4–2.11
+        and 2.13`, which `git grep -lP '2\.13\b'` finds.
+      - (6d8c) §2.14, natural numbers (pp. 451–452): C5's 5 files.
+      - (6d8d) §2.16, identity types (pp. 453–455): 21 files of C5 and
+        C1a-Conj.
   - (6e) Abel's habilitation thesis, and the rest, by source.
 - (7) Sections 1 to 6 and `NumFuzz`, `Session`, `AARA` and `Cost`, by
   source.

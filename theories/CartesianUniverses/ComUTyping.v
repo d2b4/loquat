@@ -11,7 +11,7 @@
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
     type theory, Mathematical Structures in Computer Science 31, 2021,
     published version, §2.12 (p. 450), where [e] is [e'] transported
-    along the line of [isEquiv(λx.coe^{z:r'→z}_T(x))], "which agrees
+    along the line of [isEquiv(λx.coe^{z:r'→z'}_T(x))], "which agrees
     with [e'] under [r = r'] as required".
 
     The proofs are LibCubical.ComUTyping's, taken at this row's judgments;
@@ -112,7 +112,7 @@ Lemma is_equiv_line_wf psi Gamma t r' :
 Proof. apply (gen LibCubical.ComUTyping.is_equiv_line_wf). Qed.
 
 (** The paper's [e], typed: the identity's proof coerced along the line
-    of [isEquiv(λx.coe^{z:r'→z}_T(x))] from [r'] to [r]. *)
+    of [isEquiv(λx.coe^{z:r'→z'}_T(x))] from [r'] to [r]. *)
 Lemma coe_is_equiv_typed psi Gamma t r r' :
   wf_ty (cshift_ctx psi) (dshift_ctx Gamma) (TEl t) ->
   has_ty psi Gamma (coe_is_equiv t r r')
