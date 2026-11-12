@@ -163,3 +163,12 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSimLevels.v` | written | C4's `NbeSimLevels.v` |
 | `CartesianTarget/NbeSubstWk.v` | written | C4's `NbeSubstWk.v` |
 | `CartesianTarget/NbeUnatStages.v` | written | C4's `NbeUnatStages.v` |
+| `CartesianTarget/NbeReflectU.v` | written | C4's `NbeReflectU.v` |
+| `CartesianTarget/NbeReflectUnfold.v` | written | C4's `NbeReflectUnfold.v` |
+| `CartesianTarget/NbeRbPi.v` | written | C4's `NbeRbPi.v`; C5's `nterm` |
+| `CartesianTarget/NbeRbEl.v` | written | C4's `NbeRbEl.v` |
+| `CartesianTarget/NbeRbGlue.v` | written | C4's `NbeRbGlue.v`, over C1a-Conj's clauses |
+| `CartesianTarget/NbeSigmaRel.v` | written | C4's `NbeSigmaRel.v` |
+| `CartesianTarget/NbePerSelf.v` | written | C4's `NbePerSelf.v` |
+| `CartesianTarget/NbeCanon.v` | written | C4's `NbeCanon.v` |
+| `CartesianTarget/NbeElCof.v` | written | C4's `NbeElCof.v` |

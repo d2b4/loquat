@@ -9,7 +9,10 @@ Landed parts are in `git log -- theories/CartesianTarget`.
 
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.
-  - C4's `NbeReflectU.v`, next, over `NbeUnatStages.v`. C4's
+  - C4's reflection and readback at its other types (`NbeRbSigma.v`,
+    `NbeReflectPi.v`, `NbeReflectPath.v`, `NbeReflectNe.v`) and
+    `NbePerLower.v`, next, now that their imports are present; then
+    the same at C5's new types, which C4 has no file for. C4's
     `NbePerSb.v`, later (for the Kan clauses), asks `NbePerMove.v`'s
     laws of related substitutions (`NbeSbClo.v`), those at the new
     types too, as `NbeSimSumId.v` has them for similarity.

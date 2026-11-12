@@ -546,7 +546,7 @@ identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianGlue_Plain/NbeSe
 # C1b-SNe and C4-SNe, top level (1): C4-SNe's terms are C4's, which add Π, Σ, Glue types, the circle and universes to C1b-SNe's (systems-and-layers.md), and its judgments add one universe with its codes; this reaches them through C4-SNe's Reduction, whose rules give no code a step, so the proofs cover them unchanged.
 identical theories/CartesianPaths_SNe/SubjectReduction.v theories/CartesianUniverses_SNe/SubjectReduction.v  imports C4-SNe's Reduction
 
-# C4 and C5, top level (31): C5's terms add natural numbers, the empty type, unit, sums, identity types and their codes to C4's, over C1a-Conj's cofibrations (systems-and-layers.md); these reach them through C5's Syntax, SubstLaws, KanEquations, ComLaws, ComGlue, ComGlueLaws, IdentityEquiv, Typing and IdentityLaws. Eight are C3's too, against whose copies the check reports them.
+# C4 and C5, top level (37): C5's terms add natural numbers, the empty type, unit, sums, identity types and their codes to C4's, over C1a-Conj's cofibrations (systems-and-layers.md); these reach them through C5's Syntax, SubstLaws, KanEquations, ComLaws, ComGlue, ComGlueLaws, IdentityEquiv, Typing and IdentityLaws. Eight are C3's too, against whose copies the check reports them.
 identical theories/CartesianCircle/ComGlue.v theories/CartesianTarget/ComGlue.v  imports C5's Equivalences
 identical theories/CartesianCircle/ComGlueLaws.v theories/CartesianTarget/ComGlueLaws.v  imports C5's ComLaws and ComGlue
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianTarget/ContextLaws.v  imports C5's SubstLaws
@@ -575,6 +575,12 @@ identical theories/CartesianTarget/NbeCtx.v theories/CartesianUniverses/NbeCtx.v
 identical theories/CartesianTarget/NbeSbS1.v theories/CartesianUniverses/NbeSbS1.v  imports C5's NbeSbRead and NbeCofS1
 identical theories/CartesianTarget/NbeSubst.v theories/CartesianUniverses/NbeSubst.v  imports C5's NbePerShift, NbePerRen and NbeCtx
 identical theories/CartesianTarget/NbeSubstWk.v theories/CartesianUniverses/NbeSubstWk.v  imports C5's NbeSimLevels, NbeCofLevels, SubstLaws and NbeSubst
+identical theories/CartesianTarget/NbeReflectU.v theories/CartesianUniverses/NbeReflectU.v  imports C5's NbeUnatStages, NbeKanStages, NbeS1Agree and more
+identical theories/CartesianTarget/NbeReflectUnfold.v theories/CartesianUniverses/NbeReflectUnfold.v  imports C5's NbePerShift, NbeRegularRead and NbeReflect
+identical theories/CartesianTarget/NbeRbEl.v theories/CartesianUniverses/NbeRbEl.v  imports C5's NbeS1Agree, NbeRegularRead and NbeReflectBool
+identical theories/CartesianTarget/NbeSigmaRel.v theories/CartesianUniverses/NbeSigmaRel.v  imports C5's NbePerShift and NbeNePair
+identical theories/CartesianTarget/NbePerSelf.v theories/CartesianUniverses/NbePerSelf.v  imports C5's Equivalences and NbeSubst
+identical theories/CartesianTarget/NbeCanon.v theories/CartesianUniverses/NbeCanon.v  imports C5's NbeRenLaws
 identical theories/CartesianTarget/NbeRbPath.v theories/CartesianUniverses/NbeRbPath.v  imports C5's NbeReflect
 identical theories/CartesianTarget/NbeNePair.v theories/CartesianUniverses/NbeNePair.v  imports C5's NbeReflect
 identical theories/CartesianTarget/NbeNePath.v theories/CartesianUniverses/NbeNePath.v  imports C5's NbePerExt, NbeRegularRead and NbeNeApp
