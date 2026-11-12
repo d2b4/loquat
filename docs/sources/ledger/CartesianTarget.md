@@ -133,6 +133,12 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeShiftLaws.v` | written | C4's `NbeShiftLaws.v` |
 | `CartesianTarget/NbeS1Agree.v` | written | C4's `NbeS1Agree.v` |
 | `CartesianTarget/NbeSbS1.v` | written | C4's `NbeSbS1.v` |
+| `CartesianTarget/NbeRbPath.v` | written | C4's `NbeRbPath.v` |
+| `CartesianTarget/NbeNePair.v` | written | C4's `NbeNePair.v` |
+| `CartesianTarget/NbeNeApp.v` | written | C4's `NbeNeApp.v` |
+| `CartesianTarget/NbeShiftCodes.v` | written | C4's `NbeShiftCodes.v` |
+| `CartesianTarget/NbeReflectBool.v` | written | C4's `NbeReflectBool.v` |
+| `CartesianTarget/NbeReflectS1.v` | written | C4's `NbeReflectS1.v` |
 | `CartesianTarget/DomainCom.v` | written | C4's `Domain.v`; compositions read as normal forms, with systems over the clauses of C5's `NormalForms.v` |
 | `CartesianTarget/Abstraction.v` | written | C4's `Abstraction.v`, with the parts of sums and identity types |
 | `CartesianTarget/Evaluation.v` | written | C4's `Evaluation.v`; the equations of C5's `Typing.v` for the new types; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455) |
