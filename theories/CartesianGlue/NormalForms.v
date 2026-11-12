@@ -12,8 +12,9 @@
     (CartesianPiSigma), whose forms this file extends with Glue,
     keeping its departures (neutral forms are raw terms stable at the
     stage where they are used, [com] is neutral only at [bool], with a
-    system of normal forms as its tube, and normal forms are not
-    claimed unique). Departures for Glue:
+    normal base and a system of normal forms as its tube where the
+    paper's [fhcom] holds one family on [i = r ∨ φ], and normal forms
+    are not claimed unique). Departures for Glue:
     - The shape of a Glue type records its cofibration, so that the
       boundary of Sterling and Angiuli's [glue] and [englue], which
       says that where the cofibration holds a normal form of the type

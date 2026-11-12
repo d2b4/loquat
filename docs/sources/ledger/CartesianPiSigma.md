@@ -44,7 +44,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/ModelSplitRules.v` | written | Huber, arXiv 1607.04156v2, the proof of Theorem 4.3 (p. 29) for systems, from Lemma 4.14 (p. 21), and Lemma 4.15 (p. 21) |
 | `CartesianPiSigma/Consistency.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), Corollary 4.22 (p. 29); C1b's `Consistency.v` [3] |
 | `CartesianPiSigma/Injectivity.v` | written | Huber, arXiv 1607.04156v2, §3, rules Pi-E, Si-E and Pa-E (p. 7); C1b's `Injectivity.v`, and the case split of C1b's `Restriction.v` |
-| `CartesianPiSigma/NormalForms.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9), Appendix C, Fig. 12 (p. 22); C1b's `NormalForms.v` |
+| `CartesianPiSigma/NormalForms.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9), Appendix C, Fig. 12 (p. 22), whose `fhcom` holds one family of normal forms on `i = r ∨ φ`, here a normal base and a system as tube; C1b's `NormalForms.v` |
 | `CartesianPiSigma/OpenComputability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 5–13), Case Pi-C and Case Si-C (p. 7); C1b's `OpenComputability.v` |
 | `CartesianPiSigma/OpenTypes.v` | written | Huber, arXiv 1607.04156v2, §3, rules Pi-C and Si-C (p. 6), over open contexts and with judgmental equality of the family's instances; C1b's `OpenComputability.v` |
 | `CartesianPiSigma/OpenStability.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.6 (p. 10); C1b's `OpenComputability.v` |

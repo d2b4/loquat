@@ -16,7 +16,9 @@
       [true] or both [false]; otherwise it is stuck, and a neutral form.
       At Π, Σ and path types [com] always computes, so it is never
       neutral there.
-    - The tube of a stuck [com] is a system: a nested [tsplit], one
+    - The base of a stuck [com] is a normal form of its own, and its
+      tube, which the paper's [fhcom] in the circle holds with the base
+      in one family on [i = r ∨ φ], a system: a nested [tsplit], one
       branch for each equation of the normal form of its cofibration
       (CartesianInterval.Normal), each a normal form, or [abort] for an
       equation that entails [0 = 1].

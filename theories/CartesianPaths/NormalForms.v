@@ -5,8 +5,9 @@
     for Cubical Type Theory, LICS 2021, arXiv 2101.11479v2: the normal
     and neutral forms of path types (Fig. 6, p. 9) and their explicit
     inductive definition (Appendix C, Fig. 12, p. 22), whose formal
-    composition [fhcom] in the circle carries a tube of normal forms
-    defined where its cofibration holds; and CartesianPaths_SNe's
+    composition [fhcom] in the circle carries a family of normal forms
+    defined where its cofibration holds or the line is at its start;
+    and CartesianPaths_SNe's
     NormalForms.v (C1b-SNe), which this file extends. Departures:
     - As in C1b-SNe, a neutral form is a raw term, stable at the stage
       where it is used: a path application in one has a dimension
@@ -17,7 +18,9 @@
       stuck, and a stuck [com] is a neutral form here, where the paper
       makes [fhcom] a normal form of the circle: C1b's eliminator [if]
       does not compute on it, so an [if] on it is stuck too.
-    - The paper's tube [Π z : [φ]. Nf(a(z))] is a system of C1b: a
+    - The paper's family [Π i : 𝕀. Π z : [i = r ∨ φ]. Nf(a(i, z))]
+      holds the base, at [i = r], and the tube, on [φ]; here the base
+      is a normal form of its own, and the tube a system of C1b: a
       nested [tsplit], one branch for each equation of the normal form
       of the tube's cofibration (CartesianInterval.Normal), each branch
       a normal form, or [abort] for an equation that entails [0 = 1].
