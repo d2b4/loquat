@@ -4,8 +4,8 @@
 
     Source: Written here, following Huber, Canonicity for Cubical Type
     Theory, arXiv 1607.04156v2, §3 (pp. 6–8), whose forced equality of
-    types and of terms, with the rules Pi-C, Si-C and Pa-C on p. 6,
-    these relations restate. Departures:
+    types (rules Pi-E, Si-E and Pa-E, p. 7) and of terms (Cases Pi-C,
+    Si-C and Pa-C, p. 8) these relations restate. Departures:
     - Terms are related by the untyped reduction of
       [ModelReduction.v], with no typing and no judgmental equality,
       and only at the points 0 and 1: the model shows consistency, not
@@ -20,6 +20,12 @@
       relation is closed under reduction before it is known to be
       symmetric. Two terms are equal at a path type when the endpoints
       of each are equal to the type's endpoints.
+    - There is no predicate of computable types beside the relations,
+      which are shown partial equivalences (ModelPer.v); the families
+      of related Π and Σ types are related at related arguments, which
+      joins the paper's Pi-C and Pi-E (pp. 6–7). The lines of related
+      path types are related at the points 0 and 1, where the paper's
+      [Path] has one type.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
 

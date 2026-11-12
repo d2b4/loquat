@@ -4,8 +4,11 @@
     inconsistent.
 
     Source: Written here, for Huber, Canonicity for Cubical Type Theory,
-    arXiv 1607.04156v2, §3 (p. 6), whose forced equality of path types
-    asks for forced equality of their lines and endpoints. C1b has no
+    arXiv 1607.04156v2, §3, rule Pa-E (p. 7), whose forced equality of
+    path types asks for forced equality of their types and endpoints;
+    C1b's path types are dependent over their dimension, so here their
+    lines are compared under it, and the endpoints at the line's ends,
+    where the paper's [Path A a0 a1] has one type [A]. C1b has no
     reduction of types, so the inversion is proved on derivations; the
     rule [TE_split] is inverted through [tm_eq_or], and the rules that
     hold under inconsistent cofibrations make the exception.

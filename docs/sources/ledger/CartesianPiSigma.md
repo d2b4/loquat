@@ -28,7 +28,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/Reduction.v` | written | Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4; Π and Σ, p. 3), its path types dependent over the dimension, where Huber's `Path` is not; C1b's `Reduction.v` [2] |
 | `CartesianPiSigma/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2); C1b's `SubjectReduction.v` |
 | `CartesianPiSigma/ModelReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (pp. 2–4); C1c's `Reduction.v`, without types [3] |
-| `CartesianPiSigma/Model.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 6–8; Pi-C, Si-C and Pa-C, p. 6); C1b's `Computability.v` [3] |
+| `CartesianPiSigma/Model.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 6–8; Pi-E, Si-E and Pa-E, p. 7; Cases Pi-C, Si-C and Pa-C, p. 8), as partial equivalences; C1b's `Computability.v` [3] |
 | `CartesianPiSigma/ModelPer.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.8 (p. 10), Lemma 3.11 (p. 13) |
 | `CartesianPiSigma/ModelReducts.v` | written | Angiuli et al., MSCS 2021, §2.9 (p. 446), §2.10 (p. 447) |
 | `CartesianPiSigma/ModelCom.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (p. 23), (2) and (3) and a composition from a point to itself, not the reduct of (1); Angiuli et al., MSCS 2021, §§2.8–2.10 |
@@ -43,10 +43,10 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/ModelKanRules.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (p. 23), proof of Theorem 4.3 (p. 29) |
 | `CartesianPiSigma/ModelSplitRules.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.15 (p. 21) |
 | `CartesianPiSigma/Consistency.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), Corollary 4.22 (p. 29); C1b's `Consistency.v` [3] |
-| `CartesianPiSigma/Injectivity.v` | written | Huber, arXiv 1607.04156v2, §3 (p. 6); C1b's `Injectivity.v`, and the case split of C1b's `Restriction.v` |
+| `CartesianPiSigma/Injectivity.v` | written | Huber, arXiv 1607.04156v2, §3, rules Pi-E, Si-E and Pa-E (p. 7); C1b's `Injectivity.v`, and the case split of C1b's `Restriction.v` |
 | `CartesianPiSigma/NormalForms.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9), Appendix C, Fig. 12 (p. 22); C1b's `NormalForms.v` |
 | `CartesianPiSigma/OpenComputability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 5–13), Case Pi-C and Case Si-C (p. 7); C1b's `OpenComputability.v` |
-| `CartesianPiSigma/OpenTypes.v` | written | Huber, arXiv 1607.04156v2, §3, rules Pi-C and Si-C (p. 6); C1b's `OpenComputability.v` |
+| `CartesianPiSigma/OpenTypes.v` | written | Huber, arXiv 1607.04156v2, §3, rules Pi-C and Si-C (p. 6), over open contexts and with judgmental equality of the family's instances; C1b's `OpenComputability.v` |
 | `CartesianPiSigma/OpenStability.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.6 (p. 10); C1b's `OpenComputability.v` |
 | `CartesianPiSigma/OpenConversion.v` | written | Huber, arXiv 1607.04156v2, Lemmas 3.8 (1) and 3.11 (pp. 10, 13), under judgmental equality of types; C1b's `OpenComputability.v` |
 | `CartesianPiSigma/Reflection.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9), Appendix C, Fig. 12 (p. 22); C1b's `Reflection.v` |

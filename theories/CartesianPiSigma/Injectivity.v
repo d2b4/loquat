@@ -6,9 +6,11 @@
 
     Source: Written here, following C1b's [Injectivity.v] and the case
     split on a disjunction of C1b's [Restriction.v], for Huber,
-    Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §3 (p. 6),
-    whose forced equality of Π, Σ and path types asks for forced
-    equality of their parts. C1c has no reduction of types, so the
+    Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §3, rules
+    Pi-E, Si-E and Pa-E (p. 7), whose forced equality of Π, Σ and path
+    types asks for forced equality of their parts; the lines of C1c's
+    dependent path types are compared under their dimension, where the
+    paper's [Path] has one type. C1c has no reduction of types, so the
     inversion is proved on derivations; the rule [TE_split] is inverted
     through [tm_eq_or], and the rules that hold under inconsistent
     cofibrations make the exception. Departure: the families of Π and

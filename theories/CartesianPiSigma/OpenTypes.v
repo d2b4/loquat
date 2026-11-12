@@ -11,9 +11,12 @@
     (CartesianPaths), whose computability of types this extends with Π
     and Σ, and Huber, Canonicity for Cubical Type Theory, arXiv
     1607.04156v2, §3, rules Pi-C and Si-C (p. 6). Departures: the
-    computability of a type carries the well-formedness of its context,
-    and the equality of the family's instances is judgmental where
-    Huber's is forced: C1c has no lemma that a type family sends equal
+    computability of a type carries the well-formedness of its context;
+    it is over open contexts and their typed renamings, as C1b's, where
+    Huber's is over contexts of dimension names; and the family is
+    compared at computable arguments that are judgmentally equal,
+    giving judgmentally equal types, where Huber's is compared at
+    forced-equal arguments, giving forced-equal types: C1c has no lemma that a type family sends equal
     terms to equal types, which closure under judgmental equality at Σ
     needs (OpenConversion.v).
 

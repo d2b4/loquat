@@ -13,7 +13,7 @@
     Structures in Computer Science 31, 2021, published version, §2.11
     (p. 449), through its [adjust_com] (§2.7, p. 443), with the
     computability predicates of Huber, Canonicity for Cubical Type
-    Theory, arXiv 1607.04156v2, §3; and [ocomp_com], C1c's
+    Theory, arXiv 1607.04156v2, §3 (pp. 6–8); and [ocomp_com], C1c's
     (CartesianPiSigma's OpenKanPi.v), with the cases of Glue types and,
     here, of the circle (OpenKan.v's [kan_comp_s1]) added. The proofs
     but [ocomp_com]'s are LibCubical.OpenKanGlue's, taken at C1a's and

@@ -12,7 +12,7 @@
     Cartesian cubical type theory, Mathematical Structures in Computer
     Science 31, 2021, published version, §2.11 ([wglue] and [icom],
     pp. 448–449), with the computability predicates of Huber,
-    Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §3. The
+    Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §3 (pp. 6–8). The
     proofs are LibCubical.OpenWeakGlue's and LibCubical.OpenIcomGlue's,
     taken at C1a's and this row's syntax, judgments and computability.
 

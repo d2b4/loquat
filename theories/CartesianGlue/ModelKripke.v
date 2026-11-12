@@ -6,8 +6,9 @@
 
     Source: Written here, following Huber, Canonicity for Cubical Type
     Theory, arXiv 1607.04156v2, §3 (pp. 6–8), whose forcing relations
-    are closed under substitutions of dimension names by definition,
-    and C1c's ModelPer.v (CartesianPiSigma), whose consequences of
+    are closed under substitutions of dimension names by its Lemma 3.6
+    (Monotonicity/Substitution, p. 10), which their clauses'
+    quantification over substitutions makes immediate, and C1c's ModelPer.v (CartesianPiSigma), whose consequences of
     [core_all] these restate. Here only the domain of a Π type asks
     for every substitution: [com] in a Π type relates [fill], whose
     base is shifted past the line's variable (Syntax.v), so an
