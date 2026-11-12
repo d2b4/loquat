@@ -8,7 +8,12 @@
     under a restriction, [I, φ ⊩ u : A] (§3, p. 6). Departures:
     - C1b's predicates read terms up to judgmental equality
       (Computability.v), so Theorem 4.19's equalities (2) and (3)
-      follow from congruence, and only (1) is proved.
+      follow from congruence, and of (1) only the first conclusion,
+      that the composition is computable, is proved
+      ([computable_com]); the second, the composition forced equal to
+      its reduct, is not stated.
+    - The composition goes from any dimension [r] to any [r'], where
+      the paper's goes from 0 to 1.
     - A type is computable when, at each path type in it, the line is
       computable and the endpoints are, as in rule Pa-C; the paper's
       typing premises are carried apart, by [kan_ok].

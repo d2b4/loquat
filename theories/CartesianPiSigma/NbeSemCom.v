@@ -14,9 +14,15 @@
     Source: Written here, following C1b's NbeSemCom.v (CartesianPaths),
     whose rules this file restates at every line of C1c's semantic
     judgments (NbeSemJudg.v), and Huber, Canonicity for Cubical Type
-    Theory, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23): compositions
-    are computable, and forced equal where the cofibration holds and
-    where the directions agree.
+    Theory, arXiv 1607.04156v2, Theorem 4.19 (p. 23). Read in the
+    completeness model, [T_com] with [E_com_tube] is the first
+    conclusion of the theorem's (1), the composition computable and
+    equal to its tube's end where its cofibration holds, and [E_com] its
+    (2) and (3), from any [r] to any [r'] where the theorem's go from
+    [i0] to [i1]; [E_com_refl], a composition along a trivial direction
+    equal to its base, the theorem does not state, and (1)'s second
+    conclusion, the composition forced equal to its reduct, is not
+    stated.
 
     System: CartesianPiSigma. Layer: algorithms.
 

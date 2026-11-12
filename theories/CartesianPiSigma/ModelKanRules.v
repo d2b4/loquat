@@ -6,7 +6,8 @@
     Theory, arXiv 1607.04156v2, §4: Theorem 4.19 (p. 23), that
     compositions are computable, read through [ModelComAll.v]; the
     equations of [com] with its reduct as in the proof of soundness
-    (p. 28). Departures:
+    (Theorem 4.3, p. 29), where they follow from the second conclusion
+    of Theorem 4.19 (1). Departures:
     - A cofibration under a valuation into the points 0 and 1 holds or
       fails, so each rule is checked by cases on it.
     - When its cofibration holds, [com] reduces to its tube, and its

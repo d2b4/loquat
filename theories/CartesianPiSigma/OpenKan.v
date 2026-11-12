@@ -10,14 +10,17 @@
     Source: Written here, following C1b's OpenKan.v (CartesianPaths),
     whose case of [bool] this file restates over C1c's terms, after
     Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2,
-    Theorem 4.19 (1) (p. 23), and Sterling and Angiuli, Normalization
-    for Cubical Type Theory, LICS 2021, arXiv 2101.11479v2, Appendix C,
-    Fig. 12 (p. 22), whose [fhcom] in the circle, with a tube of normal
-    forms, the neutral [com] at [bool] follows, the paper having no
-    [bool]. It departs from C1b's file in proving the cases separately,
-    so that the cases of Π and Σ, which C1b lacks, can be added one at a
-    time, and in deciding the boundary by entailment rather than by
-    equality of dimension terms.
+    Theorem 4.19 (1) (p. 23), whose first conclusion, the composition
+    computable, [kan_comp] states, from any [r] to any [r'] where the
+    theorem's goes from [i0] to [i1]; its second, the composition forced
+    equal to its reduct, is not stated; and Sterling and Angiuli,
+    Normalization for Cubical Type Theory, LICS 2021, arXiv
+    2101.11479v2, Appendix C, Fig. 12 (p. 22), whose [fhcom] in the
+    circle, with a tube of normal forms, the neutral [com] at [bool]
+    follows, the paper having no [bool]. It departs from C1b's file in
+    proving the cases separately, so that the cases of Π and Σ, which
+    C1b lacks, can be added one at a time, and in deciding the boundary
+    by entailment rather than by equality of dimension terms.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
 

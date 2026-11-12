@@ -7,7 +7,11 @@
     Source: Written here, following Huber, Canonicity for Cubical Type
     Theory, arXiv 1607.04156v2, §4, Theorem 4.19 (p. 23), that
     compositions are computable, proved by induction on the type. Split
-    from ModelCom.v, with no statement changed.
+    from ModelCom.v, with no statement changed. Its [com_ok_all] relates
+    the compositions of related data in related lines, as the theorem's
+    (2) and (3) do, and a composition from a point to itself to its
+    base, which the theorem has no counterpart of, but not a composition
+    to its reduct, as (1) does (ModelCom.v's departures).
 
     System: CartesianPiSigma. Layer: semantic metatheory.
 

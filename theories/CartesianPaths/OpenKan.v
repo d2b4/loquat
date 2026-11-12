@@ -8,11 +8,14 @@
     Source: Written here, following Huber, Canonicity for Cubical Type
     Theory, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), as C1b's
     closed KanComputability.v does, whose case of path types this file
-    restates for open terms; and Sterling and Angiuli, Normalization
-    for Cubical Type Theory, LICS 2021, arXiv 2101.11479v2, Appendix C,
-    Fig. 12 (p. 22), whose [fhcom] in the circle, with a tube of normal
-    forms, the neutral [com] at [bool] follows, the paper having no
-    [bool]. Departures from the closed file:
+    restates for open terms; of the theorem's (1), [ocomp_com] states
+    the first conclusion, the composition computable, from any [r] to
+    any [r'] where the theorem's goes from [i0] to [i1], and not the
+    second, the composition forced equal to its reduct; and Sterling
+    and Angiuli, Normalization for Cubical Type Theory, LICS 2021,
+    arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22), whose [fhcom] in
+    the circle, with a tube of normal forms, the neutral [com] at [bool]
+    follows, the paper having no [bool]. Departures from the closed file:
     - At [bool] the base is a normal form, not a constant, so the tube
       need not be constant: where it is not, or the base is neutral,
       [com] is a neutral form, with the tube's normal system

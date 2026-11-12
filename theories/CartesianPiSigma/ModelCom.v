@@ -7,14 +7,18 @@
 
     Source: Written here, following Huber, Canonicity for Cubical Type
     Theory, arXiv 1607.04156v2, §4, Theorem 4.19 (p. 23), that
-    compositions are computable, proved by induction on the type
-    through the reduction rules of composition in Π, Σ and path types;
-    here for C1c's Cartesian [com], whose reducts are the right sides
-    of the equations of Angiuli et al., MSCS 2021, §§2.8–2.10, at the
-    points 0 and 1 only. Over two points a path is its endpoints, so
-    [com] in a path type needs no induction, and a cofibration either
-    holds, when [com] is its tube, or fails, when the tube plays no
-    part.
+    compositions are computable, proved by induction on the type through
+    the reduction rules of composition in Π, Σ and path types; here for
+    C1c's Cartesian [com], whose reducts are the right sides of the
+    equations of Angiuli et al., MSCS 2021, §§2.8–2.10, at the points 0
+    and 1 only. Over two points a path is its endpoints, so [com] in a
+    path type needs no induction, and a cofibration either holds, when
+    [com] is its tube, or fails, when the tube plays no part. Departure
+    from the paper: [com_goal] also relates [com] from a point to itself
+    to its base, which the paper, composing from 0 to 1, has no
+    counterpart of; and it relates the compositions of related data in
+    related lines, as Theorem 4.19 (2) and (3) do, but not a composition
+    to its reduct, as (1) does.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
 

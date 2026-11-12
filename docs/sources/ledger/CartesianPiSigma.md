@@ -31,16 +31,16 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/Model.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 6–8; Pi-C, Si-C and Pa-C, p. 6); C1b's `Computability.v` [3] |
 | `CartesianPiSigma/ModelPer.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.8 (p. 10), Lemma 3.11 (p. 13) |
 | `CartesianPiSigma/ModelReducts.v` | written | Angiuli et al., MSCS 2021, §2.9 (p. 446), §2.10 (p. 447) |
-| `CartesianPiSigma/ModelCom.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (p. 23); Angiuli et al., MSCS 2021, §§2.8–2.10 |
+| `CartesianPiSigma/ModelCom.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (p. 23), (2) and (3) and a composition from a point to itself, not the reduct of (1); Angiuli et al., MSCS 2021, §§2.8–2.10 |
 | `CartesianPiSigma/ModelComPi.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (p. 23); Angiuli et al., MSCS 31, 2021, §2.9 (p. 446) |
 | `CartesianPiSigma/ModelComSigma.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (p. 23); Angiuli et al., MSCS 31, 2021, §2.8 (p. 445) |
 | `CartesianPiSigma/ModelComPath.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (p. 23); Angiuli et al., MSCS 31, 2021, §2.10 (p. 447) |
-| `CartesianPiSigma/ModelComAll.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (p. 23) |
+| `CartesianPiSigma/ModelComAll.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (p. 23), (2) and (3) and a composition from a point to itself, not the reduct of (1) |
 | `CartesianPiSigma/ModelClosing.v` | written | Huber, arXiv 1607.04156v2, Definition 4.1 (p. 16) [3] |
 | `CartesianPiSigma/ModelValid.v` | written | Huber, arXiv 1607.04156v2, Definition 4.1 (p. 16) [3] |
 | `CartesianPiSigma/ModelRules.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.8 (p. 17), Lemma 4.9 (p. 18), Lemma 4.10 (p. 19) |
 | `CartesianPiSigma/ModelPathRules.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.13 (p. 20) |
-| `CartesianPiSigma/ModelKanRules.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (p. 23), proof of Theorem 4.3 (p. 28) |
+| `CartesianPiSigma/ModelKanRules.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (p. 23), proof of Theorem 4.3 (p. 29) |
 | `CartesianPiSigma/ModelSplitRules.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.15 (p. 21) |
 | `CartesianPiSigma/Consistency.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), Corollary 4.22 (p. 29); C1b's `Consistency.v` [3] |
 | `CartesianPiSigma/Injectivity.v` | written | Huber, arXiv 1607.04156v2, §3 (p. 6); C1b's `Injectivity.v`, and the case split of C1b's `Restriction.v` |
@@ -63,7 +63,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/FillTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442, 444); its proofs are `LibCubical/FillTyping.v`'s since 2026-11-02 |
 | `CartesianPiSigma/ComPiSigmaTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446); its proofs are `LibCubical/ComPiSigmaTyping.v`'s since 2026-11-02 |
 | `CartesianPiSigma/ComPiSigmaSteps.v` | written | Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446) |
-| `CartesianPiSigma/OpenKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); C1b's `OpenKan.v` |
+| `CartesianPiSigma/OpenKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), its first conclusion only, from any `r` to any `r'`; Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); C1b's `OpenKan.v` |
 | `CartesianPiSigma/OpenKanPath.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), case Pa-C (p. 26), its first conclusion only, from any `r` to any `r'`; C1b's `OpenKan.v`; the proofs of its lemmas but `dctx_ins1` are `LibCubical/OpenKanPath.v`'s since 2026-11-02 |
 | `CartesianPiSigma/OpenKanSigma.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), filling, (14) (pp. 23–24), and case Si-C (pp. 25–26), its first conclusion only, from any `r` to any `r'`; filling here a composition to a fresh dimension, not along a connection; Angiuli et al., MSCS 2021, §2.8 (p. 445) |
 | `CartesianPiSigma/OpenKanPi.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1), case Pi-C (p. 25), its first conclusion only, from any `r` to any `r'`; Angiuli et al., MSCS 2021, §2.9 (p. 446); C1b's `OpenKan.v`; the proofs of its lemmas but `ocomp_com` are `LibCubical/OpenKanPi.v`'s since 2026-11-02 |
@@ -142,15 +142,15 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbeComBool.v` | written | C1b's `NbeComNatural.v` |
 | `CartesianPiSigma/NbeSemComPrem.v` | written | C1b's `NbeSemCom.v` (`sem_com_premises`) and `NbeComEq.v` (`vcom_cof`) |
 | `CartesianPiSigma/NbeSemComBool.v` | written | C1b's `NbeSemCom.v` |
-| `CartesianPiSigma/NbeSemCom.v` | written | C1b's `NbeSemCom.v`, at every line; Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23 |
+| `CartesianPiSigma/NbeSemCom.v` | written | C1b's `NbeSemCom.v`, at every line; Huber, arXiv 1607.04156v2, Theorem 4.19, p. 23: (1)'s first conclusion, (2) and (3), in the completeness model, from any `r` to any `r'`; `E_com_refl` not in the paper |
 | `CartesianPiSigma/NbeSemComTypes.v` | written | Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446), §2.10 (pp. 446–447) |
 | `CartesianPiSigma/NbeKan.v` | written | C1c's `OpenKan.v` (`kan_comp`) |
 | `CartesianPiSigma/NbeKanPathLaws.v` | written | for `NbeKanPath.v`, which follows C1c's `OpenKanPath.v` (`kan_comp_path`) |
 | `CartesianPiSigma/NbeKanPath.v` | written | C1c's `OpenKanPath.v` (`kan_comp_path`); Huber, arXiv 1607.04156v2, Theorem 4.19, p. 23, case Pa-C, p. 26: its (2), (3) and (1)'s first conclusion, in the completeness model, from any `r` to any `r'` |
-| `CartesianPiSigma/NbeKanLine.v` | written | C1c's `OpenKan.v` (`kan_comp`), by induction on the type; Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23 |
+| `CartesianPiSigma/NbeKanLine.v` | written | C1c's `OpenKan.v` (`kan_comp`), by induction on the type; Huber, arXiv 1607.04156v2, Theorem 4.19, p. 23: its (2), (3) and (1)'s first conclusion, in the completeness model, from any `r` to any `r'` |
 | `CartesianPiSigma/NbeKanLinePi.v` | written | C1c's `OpenKan.v` (`kan_comp`), its case at Π; Huber, arXiv 1607.04156v2, Theorem 4.19, p. 23, case Pi-C, p. 25: its (2), (3) and (1)'s first conclusion, in the completeness model, from any `r` to any `r'` |
-| `CartesianPiSigma/NbeKanLineAll.v` | written | C1c's `OpenKan.v` (`kan_comp`), by induction on the size of the type; Huber, arXiv 1607.04156v2, Theorem 4.19 (1), p. 23 |
-| `CartesianPiSigma/NbeKanFill.v` | written | C1c's `OpenKanSigma.v` (`ocomp_fill`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), filling, p. 23 |
+| `CartesianPiSigma/NbeKanLineAll.v` | written | C1c's `OpenKan.v` (`kan_comp`), by induction on the size of the type; Huber, arXiv 1607.04156v2, Theorem 4.19, p. 23: its (2), (3) and (1)'s first conclusion, in the completeness model, from any `r` to any `r'` |
+| `CartesianPiSigma/NbeKanFill.v` | written | C1c's `OpenKanSigma.v` (`ocomp_fill`); Huber, arXiv 1607.04156v2, Theorem 4.19 (1), filling, (14) (pp. 23–24), in the completeness model; filling here a composition to a fresh dimension, not along a connection |
 | `CartesianPiSigma/NbeKanSigmaLaws.v` | written | for `NbeKanSigma.v`, which follows C1c's `OpenKanSigma.v` (`kan_comp_sigma`) |
 | `CartesianPiSigma/NbeKanSigma.v` | written | C1c's `OpenKanSigma.v` (`kan_comp_sigma`); Huber, arXiv 1607.04156v2, Theorem 4.19, case Si-C, pp. 25–26: its (2), (3) and (1)'s first conclusion, in the completeness model, from any `r` to any `r'` |
 | `CartesianPiSigma/NbeKanPiLaws.v` | written | for the case of Π of the Kan predicate, after C1c's `OpenKanPi.v` (`kan_comp_pi`); Huber, arXiv 1607.04156v2, Theorem 4.19, case Pi-C, p. 25: its (2), (3) and (1)'s first conclusion, in the completeness model, from any `r` to any `r'` |

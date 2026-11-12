@@ -13,23 +13,29 @@
     line with a dimension inserted, and the cases at [bool], at path
     types and at Σ; NbeKanLinePi.v proves the case at Π.
 
-    Source: Written here, following C3's NbeKanLine.v
-    (CartesianCircle), unchanged but for its imports and C4's
-    relations. Departures: the predicate has a level, as [ckan_at]
-    has (NbeKan.v); the case at [bool] has [bool] on the right, as
-    NbeKanBool.v's [ckan_at_bool] has (the decision of 2026-11-01 on
-    the Kan predicate's level and right sides); C4's [csub_per_kripke]
-    asks the context valid at the later stage, so
-    [csub_per_line_kripke] asks it at every point of the line, and
-    [csctx_seq], new, moves that validity between equal stages; and
+    Source: Written here, following C3's NbeKanLine.v (CartesianCircle),
+    unchanged but for its imports and C4's relations. Departures: the
+    predicate has a level, as [ckan_at] has (NbeKan.v); the case at
+    [bool] has [bool] on the right, as NbeKanBool.v's [ckan_at_bool] has
+    (the decision of 2026-11-01 on the Kan predicate's level and right
+    sides); C4's [csub_per_kripke] asks the context valid at the later
+    stage, so [csub_per_line_kripke] asks it at every point of the line,
+    and [csctx_seq], new, moves that validity between equal stages; and
     the case at Σ takes neither the family's validity, as C3's does
-    ([csem_wf_ty]), nor the context's, since C4's [ckan_at_sigma]
-    no longer asks the family's instances. C3's file
-    follows C2's and C1c's NbeKanLine.v, and through them C1c's
-    OpenKan.v, whose Kan property of every type ([kan_comp]) is proved
-    by induction on the type, after Huber, Canonicity for Cubical Type
-    Theory, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), read in the
-    completeness model at judgment level (NbeSemJudg.v).
+    ([csem_wf_ty]), nor the context's, since C4's [ckan_at_sigma] no
+    longer asks the family's instances. C3's file follows C2's and C1c's
+    NbeKanLine.v, and through them C1c's OpenKan.v, whose Kan property
+    of every type ([kan_comp]) is proved by induction on the type, after
+    Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2,
+    Theorem 4.19 (p. 23), read in the completeness model at judgment
+    level (NbeSemJudg.v). The predicate (NbeKan.v) relates two
+    compositions at the target, and a composition to its tube's end
+    where its cofibration holds: the theorem's (2) and (3), and the
+    first conclusion of its (1), read in the completeness model, from
+    any [r] to any [r'] where the theorem's go from [i0] to [i1]. It
+    also relates a composition along a trivial direction to its base,
+    which the theorem does not state, and it does not state the second
+    conclusion of (1), the composition forced equal to its reduct.
 
     System: CartesianUniverses. Layer: algorithms.
 

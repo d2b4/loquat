@@ -7,13 +7,17 @@
     and Π compose in families read at a filler.
 
     Source: Written here, following C2's NbeKanFill.v (CartesianGlue),
-    unchanged; C2's file follows C1c's NbeKanFill.v
-    (CartesianPiSigma), unchanged but for its imports, since C2's
-    predicate keeps C1c's statement (NbeKan.v). C1c's file follows
-    C1c's OpenKanSigma.v, whose lemma [ocomp_fill] it reads in the
-    completeness model, after
-    Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2,
-    Theorem 4.19 (1), filling (p. 23).
+    unchanged; C2's file follows C1c's NbeKanFill.v (CartesianPiSigma),
+    unchanged but for its imports, since C2's predicate keeps C1c's
+    statement (NbeKan.v). C1c's file follows C1c's OpenKanSigma.v, whose
+    lemma [ocomp_fill] it reads in the completeness model, after Huber,
+    Canonicity for Cubical Type Theory, arXiv 1607.04156v2, Theorem 4.19
+    (1), filling, (14) (pp. 23–24), and the remark after it that filling
+    preserves equality (p. 24). The filler is related to the other
+    side's, to the tube where the cofibration holds, and to the base at
+    [y = r], read in the completeness model; filling is here a
+    composition from [r] to a fresh dimension, where the paper's is a
+    composition along the connection [i ∧ j] (p. 24).
 
     System: CartesianCircle. Layer: algorithms.
 
