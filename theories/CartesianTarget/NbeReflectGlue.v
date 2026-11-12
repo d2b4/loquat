@@ -12,17 +12,16 @@
     Source: Written here, following C4's NbeReflectGlue.v
     (CartesianUniverses), whose header gives the source and departures.
     Departures: C5's [nterm] also excludes [tzero], [tsucc _] and
-    [tstar], so the neutrals' cases dismiss them too. C1a-Conj's laws
-    along stages (FacesStages.v) for C1a's ([ccanon_stages],
-    [decide_dcomp] and [decide_assoc]).
+    [tstar], so the neutrals' cases dismiss them too. NbeShiftSumId.v's
+    [decide_dcomp] and [decide_assoc], over C1a-Conj's cofibrations, for
+    C1a's.
 
     System: CartesianTarget. Layer: algorithms.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval_Conj Require Import FacesStages.
-From Loquat.CartesianTarget Require Import NbePerCof.
+From Loquat.CartesianTarget Require Import NbePerCof NbeShiftSumId.
 From Loquat.CartesianTarget Require Export NbeNeUnglue NbeReflectPi.
 Import ListNotations.
 

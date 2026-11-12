@@ -15,8 +15,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianTarget Require Import NbePerUnfold NbePerIrrel NbePerSym NbePerExt
-  NbeRegularRead.
+From Loquat.CartesianTarget Require Import NbePerSym NbePerExt NbeRegularRead.
 From Loquat.CartesianTarget Require Export NbeReflectBool NbeReflectS1 NbeRbS1 NbeReflectU
   NbeRbGlue NbeRbEl NbeReflectUnfold.
 Import ListNotations.

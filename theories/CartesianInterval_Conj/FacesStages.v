@@ -1,14 +1,12 @@
 (** C1a-Conj's faces along stages: a cofibration holds at a later stage
-    when that stage satisfies its instance, and so at every later stage
-    when it holds, so instances that hold at the same later stages have
-    the same faces and are written alike by [ccanon], for C5's readback
-    and reflection at a Glue type off its cofibration (CartesianTarget's
-    NbeRbGlue.v and NbeReflectGlue.v).
+    when that stage satisfies its instance, so instances that hold at
+    the same later stages have the same faces and are written alike by
+    [ccanon], for C5's readback at a Glue type off its cofibration
+    (CartesianTarget's NbeRbGlue.v).
 
     Source: Written here, following C1a's FacesCanon.v
     (CartesianInterval), its [decide_stage_sat], [faces_agree] and
-    [ccanon_agree], and C1a's StageDecisions.v, its [decide_dcomp] and
-    [decide_assoc], over the clauses of Faces.v. Departure: C1a's
+    [ccanon_agree], over the clauses of Faces.v. Departure: C1a's
     [faces_iff] compares faces by the stages where the cofibrations
     hold; here [faces_equiv] compares them by entailment, which
     [entails_complete] reaches from those stages. [ccanon_agree] already
@@ -43,16 +41,6 @@ Proof.
   rewrite <- sat_dvar_csubst; split; [| apply sat_dvar_decide].
   intros H; apply (entails_sound _ _ (decide_sound _ _ H)); intros c [].
 Qed.
-
-(** A cofibration that holds holds at every later stage. *)
-Lemma decide_dcomp a tau delta :
-  decide [] (csubst delta a) = true -> decide [] (csubst (dcomp tau delta) a) = true.
-Proof. intros H; apply decide_stage_sat, (entails_sound _ _ (decide_sound _ _ H)); intros c []. Qed.
-
-(** Deciding at a stage composed either way. *)
-Lemma decide_assoc a sigma tau delta :
-  decide [] (csubst (dcomp sigma (dcomp tau delta)) a) = decide [] (csubst (dcomp (dcomp sigma tau) delta) a).
-Proof. f_equal; apply csubst_ext, seq_sym, dcomp_assoc. Qed.
 
 (** Instances that hold at the same later stages entail each other. *)
 Lemma entails_stages a a' delta delta' :

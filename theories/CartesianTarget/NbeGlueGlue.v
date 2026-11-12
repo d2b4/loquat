@@ -11,15 +11,14 @@
     Source: Written here, following C4's NbeGlueGlue.v
     (CartesianUniverses), whose header gives the source and departures.
     Departure: Syntax.v's [csubst_ext] of C1a-Conj for C1a's
-    [csubst_seq].
+    [csubst_seq], and NbeShiftSumId.v's [decide_assoc] for C1a's.
 
     System: CartesianTarget. Layer: algorithms.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianInterval_Conj Require Import FacesStages.
-From Loquat.CartesianTarget Require Import NbePerCof.
+From Loquat.CartesianTarget Require Import NbePerCof NbeShiftSumId.
 From Loquat.CartesianTarget Require Export NbeReflectGlue.
 Import ListNotations.
 

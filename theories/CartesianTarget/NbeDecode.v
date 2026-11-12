@@ -14,8 +14,7 @@
     License: MIT. *)
 
 From Loquat.CartesianTarget Require Export NbeShiftNat.
-From Loquat.CartesianTarget Require Import NbePerUnfold NbeElCof NbeCofLevels NbeSubstWk
-  NbeRegularRead.
+From Loquat.CartesianTarget Require Import NbeElCof NbeCofLevels NbeSubstWk NbeRegularRead.
 
 (** * Natural codes *)
 

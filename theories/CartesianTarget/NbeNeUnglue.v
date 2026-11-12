@@ -9,8 +9,9 @@
 
     Source: Written here, following C4's NbeNeUnglue.v
     (CartesianUniverses), whose header gives the source and departures.
-    Departure: C1a-Conj's laws along stages (FacesStages.v) for C1a's
-    ([ccanon_stages] and [decide_dcomp]).
+    Departure: C1a-Conj's [ccanon_stages] (FacesStages.v) and
+    NbeShiftSumId.v's [decide_dcomp], over C1a-Conj's cofibrations, for
+    C1a's.
 
     System: CartesianTarget. Layer: algorithms.
 
@@ -18,6 +19,7 @@
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval_Conj Require Import FacesStages.
+From Loquat.CartesianTarget Require Import NbeShiftSumId.
 From Loquat.CartesianTarget Require Export NbeRbGlue.
 Import ListNotations.
 

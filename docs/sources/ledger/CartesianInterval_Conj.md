@@ -29,4 +29,4 @@ cofibrations of its §2.16 (p. 454). No code is adapted.
 | `CartesianInterval_Conj/Clauses.v` | written | C1a's `Faces.v`, its orientation of equations; for the conjunctions of Angiuli et al., MSCS 2021, §2.16 (p. 454) |
 | `CartesianInterval_Conj/ClauseOrder.v` | written | for `Faces.v`, over C1a's `EqnSort.v` |
 | `CartesianInterval_Conj/Faces.v` | written | C1a's `Faces.v` and `FacesCanon.v`; Huber, arXiv 1607.04156v2, p. 23 (irreducible cofibrations, before Remark 4.18); Angiuli et al., MSCS 2021, §2.16 (p. 454) |
-| `CartesianInterval_Conj/FacesStages.v` | written | C1a's `FacesCanon.v` and `StageDecisions.v`, their laws along stages, over `Faces.v`'s clauses |
+| `CartesianInterval_Conj/FacesStages.v` | written | C1a's `FacesCanon.v`, its laws along stages, over `Faces.v`'s clauses |

@@ -16,8 +16,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianTarget Require Import NbePerIrrel NbePerSym NbePerExt NbePerCof
-  NbeGluePath NbeNePath NbeReflectGlue NbeGlueGlue NbeReflectNe.
+From Loquat.CartesianTarget Require Import NbePerCof NbeGluePath NbeGlueGlue NbeReflectNe.
 From Loquat.CartesianTarget Require Import Equivalences.
 From Loquat.CartesianTarget Require Export NbeStat.
 Import ListNotations.

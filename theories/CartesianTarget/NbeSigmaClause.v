@@ -15,8 +15,7 @@
 
     License: MIT. *)
 
-From Loquat.CartesianTarget Require Import NbePerExt NbePerShift NbePerSym NbePerCof
-  NbeExtReadings NbeRegularRead.
+From Loquat.CartesianTarget Require Import NbePerCof NbeRegularRead.
 From Loquat.CartesianTarget Require Export NbeSigmaRel NbeReflectPi.
 
 Section Sigma.
