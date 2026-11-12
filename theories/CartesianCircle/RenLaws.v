@@ -9,7 +9,10 @@
     Source: Written here, following C2's RenLaws.v (CartesianGlue),
     unchanged but for its system, and through it C1c's and C1b's, and
     Abel, Normalization by Evaluation: Dependent Types and
-    Impredicativity, habilitation thesis, LMU München, §3.2 (p. 21).
+    Impredicativity, habilitation thesis, LMU München, §3.2 (p. 21),
+    whose evaluation and readback rename nothing, its readback naming
+    variables by de Bruijn levels; the commutation with renaming is not
+    from it.
 
     System: CartesianCircle. Layer: algorithms.
 

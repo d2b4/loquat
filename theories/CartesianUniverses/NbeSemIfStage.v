@@ -8,16 +8,19 @@
     Source: Written here, following C3's NbeSemIfStage.v
     (CartesianCircle), its lemmas named above. C3's file follows C2's
     and C1c's, after Abel, Normalization by Evaluation: Dependent Types
-    and Impredicativity, habilitation thesis, LMU München, §4.5
-    (p. 47): an elimination is related by reflection where its argument
-    is neutral, and by its computation rule where the argument is
-    canonical. Departures: C4's family judgment chooses its level
-    before the stages (NbeSemJudg.v), and a neutral [if] is read at a
-    closure equal to the motive's instance at that level, which C4's
-    reflection (NbeCperStat.v's [cper_reflect]) takes at one level for
-    every stage; so the motive is taken here at a named level
-    (NbeSemMotive.v's [csem_ty_lvl]). C3's related substitutions at a
-    shifted stage are NbeSemDsubst.v's [csem_shift].
+    and Impredicativity, habilitation thesis, LMU München, §3.7 (p. 32),
+    whose recursor on the natural numbers computes by its rules on a
+    canonical argument and is a reflected neutral on a neutral one, and
+    §4.5 (p. 47), whose candidate spaces relate reflected neutrals; here
+    an elimination is related by reflection where its argument is
+    neutral, and by its computation rule where the argument is
+    canonical. Departures: C4's family judgment chooses its level before
+    the stages (NbeSemJudg.v), and a neutral [if] is read at a closure
+    equal to the motive's instance at that level, which C4's reflection
+    (NbeCperStat.v's [cper_reflect]) takes at one level for every stage;
+    so the motive is taken here at a named level (NbeSemMotive.v's
+    [csem_ty_lvl]). C3's related substitutions at a shifted stage are
+    NbeSemDsubst.v's [csem_shift].
 
     System: CartesianUniverses. Layer: algorithms.
 

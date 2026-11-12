@@ -4,7 +4,10 @@
 
     Source: Written here, following C2's NbeSemIf.v (CartesianGlue),
     unchanged but for its imports. C2's file follows Abel, Normalization by Evaluation: Dependent Types and
-    Impredicativity, habilitation thesis, LMU München, §4.5 (p. 47).
+    Impredicativity, habilitation thesis, LMU München, §3.7 (p. 32),
+    whose recursor on the natural numbers computes by its rules on a
+    canonical argument and is a reflected neutral on a neutral one, and
+    §4.5 (p. 47), whose candidate spaces relate reflected neutrals.
     Congruence decides stage by stage, by reflection (NbeGlue.v),
     between the cases of NbeSemIfStage.v. In the computation rules the
     scrutinee is a constant, so [if] reads its branch at a fuel uniform

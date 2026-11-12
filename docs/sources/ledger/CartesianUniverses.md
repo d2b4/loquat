@@ -70,8 +70,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/Fuel.v` | written | C3's `Fuel.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianUniverses/ReadingLaws.v` | written | C3's `ReadingLaws.v` |
 | `CartesianUniverses/ReadingReq.v` | written | C3's `ReadingReq.v`, with codes |
-| `CartesianUniverses/RenLaws.v` | written | C3's `RenLaws.v`; Abel, habilitation thesis, §3.2 (p. 21) |
-| `CartesianUniverses/EvalRen.v` | written | C3's `EvalRen.v`; Abel, habilitation thesis, §3.2 (p. 21) |
+| `CartesianUniverses/RenLaws.v` | written | C3's `RenLaws.v`; Abel, habilitation thesis, §3.2 (p. 21), which renames nothing |
+| `CartesianUniverses/EvalRen.v` | written | C3's `EvalRen.v`; Abel, habilitation thesis, §3.2 (p. 21), which renames nothing |
 | `CartesianUniverses/StageLaws.v` | written | C3's `StageLaws.v` |
 | `CartesianUniverses/EvalStageExt.v` | written | C3's `EvalStageExt.v` |
 | `CartesianUniverses/EvalStage.v` | written | C3's `EvalStage.v` |

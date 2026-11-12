@@ -92,8 +92,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/FuelOrder.v` | written | Abel, habilitation thesis, §3.2 (p. 21); C1c's `Domain.v` |
 | `CartesianPiSigma/Fuel.v` | written | Abel, habilitation thesis, §3.2 (p. 21); C1c's `Evaluation.v` |
 | `CartesianPiSigma/ReadingLaws.v` | written | C1b's `ReadingLaws.v`; C1c's `Fuel.v` |
-| `CartesianPiSigma/EvalRen.v` | written | C1b's `EvalRen.v`; Abel, habilitation thesis, §3.2 (p. 21); C1c's `Fuel.v` |
-| `CartesianPiSigma/RenLaws.v` | written | C1b's `RenLaws.v`; Abel, habilitation thesis, §3.2 (p. 21); split from C1c's `EvalRen.v` |
+| `CartesianPiSigma/EvalRen.v` | written | C1b's `EvalRen.v`; Abel, habilitation thesis, §3.2 (p. 21), which renames nothing; C1c's `Fuel.v` |
+| `CartesianPiSigma/RenLaws.v` | written | C1b's `RenLaws.v`; Abel, habilitation thesis, §3.2 (p. 21), which renames nothing; split from C1c's `EvalRen.v` |
 | `CartesianPiSigma/StageLaws.v` | written | C1b's `StageLaws.v`; C1c's `ReadingLaws.v` and `EvalRen.v`; `erel_venv_id` moved from `GluingComBool.v` |
 | `CartesianPiSigma/EvalStageExt.v` | written | C1b's `EvalLaws.v`; C1c's `Evaluation.v` and `Fuel.v` |
 | `CartesianPiSigma/EvalStage.v` | written | C1b's `EvalLaws.v` and `EvalStage.v`; C1c's `EvalStageExt.v` |
@@ -112,24 +112,24 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/NbeGlue.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
 | `CartesianPiSigma/NbeGlueBool.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
 | `CartesianPiSigma/NbeNePair.v` | written | Abel, habilitation thesis, §4.5 (p. 47); C1c's `Domain.v` |
-| `CartesianPiSigma/NbeGlueSigma.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
+| `CartesianPiSigma/NbeGlueSigma.v` | written | Abel, habilitation thesis, §4.5 (pp. 47–48) |
 | `CartesianPiSigma/NbeNeApp.v` | written | Abel, habilitation thesis, §4.5 (p. 47); C1c's `Evaluation.v` |
-| `CartesianPiSigma/NbeGluePi.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
+| `CartesianPiSigma/NbeGluePi.v` | written | Abel, habilitation thesis, §4.5 (pp. 47–48) |
 | `CartesianPiSigma/NbeNePath.v` | written | Abel, habilitation thesis, §4.5 (p. 47); C1c's `Evaluation.v` |
-| `CartesianPiSigma/NbeGluePath.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
+| `CartesianPiSigma/NbeGluePath.v` | written | Abel, habilitation thesis, §4.5 (pp. 47–48) |
 | `CartesianPiSigma/NbeReify.v` | written | Abel, habilitation thesis, §4.5 (pp. 47–48) |
 | `CartesianPiSigma/NbeSemJudg.v` | written | Abel, habilitation thesis, §4.4 (p. 46), §4.5 (p. 48) |
 | `CartesianPiSigma/NbeSemForm.v` | written | Abel, habilitation thesis, §4.4 (p. 46) |
 | `CartesianPiSigma/NbeSimClo.v` | written | C1c's `Similarity.v` |
 | `CartesianPiSigma/NbeSim.v` | written | C1c's `NbeCofinal.v`; Abel, habilitation thesis, §4.4 (p. 46) |
-| `CartesianPiSigma/NbeSemVar.v` | written | Abel, habilitation thesis, §4.4 (p. 46) |
+| `CartesianPiSigma/NbeSemVar.v` | written | Abel, habilitation thesis, §4.4 (pp. 46–47) |
 | `CartesianPiSigma/NbeSubst.v` | written | LogRel-Coq's `Validity/Validity.v` at the pinned commit (`eqSubst`); Abel, habilitation thesis, §4.4 (p. 46) |
 | `CartesianPiSigma/NbeNeIf.v` | written | Abel, habilitation thesis, §4.5 (p. 47); C1c's `Evaluation.v` |
 | `CartesianPiSigma/IfReadings.v` | written | C1c's `Evaluation.v` (`vif`); C1b's `ReadingLaws.v` (`rif_cases`); split from C1c's `NbeNeIf.v` and `GluingIf.v` |
 | `CartesianPiSigma/NbeSemMotive.v` | written | Abel, habilitation thesis, §4.4 (p. 46); C1c's `NbeSubst.v` |
-| `CartesianPiSigma/NbeSemIfStage.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
-| `CartesianPiSigma/NbeSemIf.v` | written | Abel, habilitation thesis, §4.5 (p. 47) |
-| `CartesianPiSigma/NbeBeta.v` | written | Abel, habilitation thesis, §4.4 (p. 46); C1c's `EvalStage.v` |
+| `CartesianPiSigma/NbeSemIfStage.v` | written | Abel, habilitation thesis, §3.7 (p. 32), §4.5 (p. 47) |
+| `CartesianPiSigma/NbeSemIf.v` | written | Abel, habilitation thesis, §3.7 (p. 32), §4.5 (p. 47) |
+| `CartesianPiSigma/NbeBeta.v` | written | Abel, habilitation thesis, §3.2 (p. 21); C1c's `EvalStage.v` |
 | `CartesianPiSigma/NbeSemPi.v` | written | Abel, habilitation thesis, end of §4.4 (p. 47) |
 | `CartesianPiSigma/NbeSemSigma.v` | written | Abel, habilitation thesis, end of §4.4 (p. 47) |
 | `CartesianPiSigma/NbeSemPath.v` | written | Abel, habilitation thesis, end of §4.4 (p. 47) |

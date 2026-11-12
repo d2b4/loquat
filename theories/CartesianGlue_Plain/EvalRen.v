@@ -8,10 +8,12 @@
     (CartesianGlue) for the fragment, with the cases of readback's
     systems of types and of open terms, and Abel, Normalization by
     Evaluation: Dependent Types and Impredicativity, habilitation
-    thesis, LMU München, §3.2 (p. 21). Renaming acts on the neutral
-    terms a reading holds and on the values of its environments, so the
-    fuel is the same on both sides, and the proof is one induction on
-    it, as Fuel.v's.
+    thesis, LMU München, §3.2 (p. 21), whose evaluation and readback
+    rename nothing, its readback naming variables by de Bruijn levels;
+    the commutation with renaming is not from it. Renaming acts on the
+    neutral terms a reading holds and on the values of its environments,
+    so the fuel is the same on both sides, and the proof is one
+    induction on it, as Fuel.v's.
 
     System: CartesianGlue_Plain. Layer: algorithms.
 

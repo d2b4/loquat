@@ -63,7 +63,7 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | `CartesianGlue_Plain/NbePerLaws.v` | written | C2's `NbePerLaws.v`, for the fragment; Abel, habilitation thesis, §4.4 (p. 46) |
 | `CartesianGlue_Plain/NbePerExt.v` | written | C2's `NbePerExt.v`, its statements, proved by induction on the type without C2's similarity |
 | `CartesianGlue_Plain/NbePerShift.v` | written | C2's `NbePerShift.v` and `NbePerShiftGlue.v`, for the fragment |
-| `CartesianGlue_Plain/EvalRen.v` | written | C2's `RenLaws.v` and `EvalRen.v`, for the fragment, with the readback of systems of types and of open terms; Abel, habilitation thesis, §3.2 (p. 21) |
+| `CartesianGlue_Plain/EvalRen.v` | written | C2's `RenLaws.v` and `EvalRen.v`, for the fragment, with the readback of systems of types and of open terms; Abel, habilitation thesis, §3.2 (p. 21), which renames nothing |
 | `CartesianGlue_Plain/NbePerRen.v` | written | C2's `NbePerRen.v`, for the fragment |
 | `CartesianGlue_Plain/NbeCofinal.v` | written | C2's `NbeCofinalGlue.v`, `NbeCofinal.v` and `NbeBoolLaws.v`, for the fragment |
 | `CartesianGlue_Plain/EvalSimilar.v` | written | C2's `Similarity.v` and `EvalSimilar.v`, for the fragment and for renamings only; Abel, habilitation thesis, §3.5 (p. 26, footnote 8) |

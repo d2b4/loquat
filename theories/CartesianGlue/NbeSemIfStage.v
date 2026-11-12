@@ -9,12 +9,16 @@
     completeness model keeps C1c's laws, with Glue cases, under the
     names its proofs use. C1c's file follows Abel, Normalization by
     Evaluation: Dependent Types and Impredicativity, habilitation
-    thesis, LMU München, §4.5 (p. 47): an elimination is related by
-    reflection where its argument is neutral, and by its computation
-    rule where the argument is canonical. Departure: a scrutinee related
-    at [bool] may read a neutral at one stage and a constant at a later
-    one, so the cases are taken stage by stage, and where it reads a
-    constant [if] is related to its branch by gluing (NbeNeIf.v).
+    thesis, LMU München, §3.7 (p. 32), whose recursor on the natural
+    numbers computes by its rules on a canonical argument and is a
+    reflected neutral on a neutral one, and §4.5 (p. 47), whose
+    candidate spaces relate reflected neutrals; here an elimination is
+    related by reflection where its argument is neutral, and by its
+    computation rule where the argument is canonical. Departure: a
+    scrutinee related at [bool] may read a neutral at one stage and a
+    constant at a later one, so the cases are taken stage by stage, and
+    where it reads a constant [if] is related to its branch by gluing
+    (NbeNeIf.v).
 
     System: CartesianGlue. Layer: algorithms.
 

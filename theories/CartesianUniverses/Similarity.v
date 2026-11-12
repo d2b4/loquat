@@ -12,7 +12,9 @@
     C1c's and C1b's EvalSubst.v (CartesianPaths). C3's departures
     stay; its header cites Abel, Normalization by Evaluation: Dependent
     Types and Impredicativity, habilitation thesis, LMU München, §3.5
-    (p. 26, footnote 8), on closures equal up to such a renaming.
+    (p. 26, footnote 8), on two closures that differ by a substitution,
+    done in the body of one and held in the environment of the other,
+    and are extensionally equal; a renaming is such a substitution.
     Departure for the universes: reflection and the projections are by
     fuel (Evaluation.v), so their laws, C3's here, join EvalSimilar.v's
     induction, as StageLaws.v's join EvalStageExt.v's.

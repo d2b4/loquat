@@ -8,7 +8,7 @@
     one deeper since C2's has the law of [unglue] as its second
     conjunct. C1c's file follows Abel, Normalization by Evaluation:
     Dependent Types and Impredicativity, habilitation thesis, LMU
-    München, §4.4 (p. 46), where evaluation of an application applies
+    München, §3.2 (p. 21), where evaluation of an application applies
     the values of its parts and a closure applied to a value evaluates
     its body under the extended environment. Here evaluation takes a
     fuel, so the equations hold up to the cofinal order of NbeCofinal.v;

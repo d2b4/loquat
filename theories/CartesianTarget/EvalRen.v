@@ -9,8 +9,11 @@
     Source: Written here, following C4's EvalRen.v
     (CartesianUniverses), and through it Abel, Normalization by
     Evaluation: Dependent Types and Impredicativity, habilitation
-    thesis, LMU München, §3.2 (p. 21), with the cases of C5's new types
-    and eliminators, whose neutral forms are renamed by their binders.
+    thesis, LMU München, §3.2 (p. 21), whose evaluation and readback
+    rename nothing, its readback naming variables by de Bruijn levels,
+    so the commutation with renaming is not from it; with the cases of
+    C5's new types and eliminators, whose neutral forms are renamed by
+    their binders.
 
     System: CartesianTarget. Layer: algorithms.
 

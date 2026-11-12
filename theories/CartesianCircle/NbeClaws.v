@@ -8,10 +8,12 @@
     its [claws] and [cteq_laws], and through it
     Abel, Normalization by Evaluation: Dependent Types and
     Impredicativity, habilitation thesis, LMU München, §4.4 (p. 46): the
-    PER laws of [Π A F], proved simultaneously with its definition. The
-    heads and the interchange are new with C2's Glue types: [cteq]
-    compares a closure with the head of the other, and asks that the
-    [unglue]s of two Glue closures interchange (NbePer.v).
+    PER [Π A F] of a PER [A] and a family [F] of PERs, and the
+    universes, proved PERs simultaneously with their definition, with
+    their extension functions respecting their equality. The heads and
+    the interchange are new with C2's Glue types: [cteq] compares a
+    closure with the head of the other, and asks that the [unglue]s of
+    two Glue closures interchange (NbePer.v).
 
     System: CartesianCircle. Layer: algorithms.
 

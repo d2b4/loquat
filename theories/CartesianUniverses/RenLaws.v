@@ -10,9 +10,11 @@
     Source: Written here, following C3's RenLaws.v (CartesianCircle),
     and through it C2's, C1c's and C1b's, and Abel, Normalization by
     Evaluation: Dependent Types and Impredicativity, habilitation
-    thesis, LMU München, §3.2 (p. 21). Departure for the universes:
-    reflection and the projections are by fuel and read codes by
-    evaluation (Evaluation.v), so their commutation with renaming,
+    thesis, LMU München, §3.2 (p. 21), whose evaluation and readback
+    rename nothing, its readback naming variables by de Bruijn levels;
+    the commutation with renaming is not from it. Departure for the
+    universes: reflection and the projections are by fuel and read codes
+    by evaluation (Evaluation.v), so their commutation with renaming,
     C3's here, joins EvalRen.v's induction.
 
     System: CartesianUniverses. Layer: algorithms.

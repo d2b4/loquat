@@ -8,8 +8,10 @@
     Source: Written here, following C1b's RenLaws.v (CartesianPaths),
     which keeps these laws apart from the commutation in its EvalRen.v,
     and Abel, Normalization by Evaluation: Dependent Types and
-    Impredicativity, habilitation thesis, LMU München, §3.2 (p. 21).
-    Split from C1c's EvalRen.v.
+    Impredicativity, habilitation thesis, LMU München, §3.2 (p. 21),
+    whose evaluation and readback rename nothing, its readback naming
+    variables by de Bruijn levels; the commutation with renaming is not
+    from it. Split from C1c's EvalRen.v.
 
     System: CartesianPiSigma. Layer: algorithms.
 

@@ -6,8 +6,10 @@
     Source: Written here, following C2's NbeClaws.v (CartesianGlue),
     unchanged but for the system, and through it Abel, Normalization by
     Evaluation: Dependent Types and Impredicativity, habilitation
-    thesis, LMU München, §4.4 (p. 46): the PER laws of [Π A F], proved
-    simultaneously with its definition.
+    thesis, LMU München, §4.4 (p. 46): the PER [Π A F] of a PER [A] and
+    a family [F] of PERs, and the universes, proved PERs simultaneously
+    with their definition, with their extension functions respecting
+    their equality.
 
     System: CartesianGlue_Plain. Layer: algorithms.
 

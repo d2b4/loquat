@@ -91,8 +91,8 @@ published version). No code is adapted.
 | `CartesianCircle/Fuel.v` | written | C2's `Fuel.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianCircle/ReadingLaws.v` | written | C2's `ReadingLaws.v` |
 | `CartesianCircle/ReadingReq.v` | written | C2's `ReadingReq.v`, with the stuck composition in the circle |
-| `CartesianCircle/RenLaws.v` | written | C2's `RenLaws.v`; Abel, habilitation thesis, §3.2 (p. 21) |
-| `CartesianCircle/EvalRen.v` | written | C2's `EvalRen.v`; Abel, habilitation thesis, §3.2 (p. 21) |
+| `CartesianCircle/RenLaws.v` | written | C2's `RenLaws.v`; Abel, habilitation thesis, §3.2 (p. 21), which renames nothing |
+| `CartesianCircle/EvalRen.v` | written | C2's `EvalRen.v`; Abel, habilitation thesis, §3.2 (p. 21), which renames nothing |
 | `CartesianCircle/StageLaws.v` | written | C2's `StageLaws.v` |
 | `CartesianCircle/EvalStageExt.v` | written | C2's `EvalStageExt.v` |
 | `CartesianCircle/EvalStage.v` | written | C2's `EvalStage.v` |

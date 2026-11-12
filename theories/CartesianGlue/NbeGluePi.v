@@ -8,13 +8,13 @@
     with a neutral's closure and readback's closure taken at their
     heads (NbeGlue.v). C1c's file follows Abel, Normalization by Evaluation:
     Dependent Types and Impredicativity, habilitation thesis, LMU
-    München, §4.5 (p. 47), whose proof of [Fun A F ⊆ Π A F] and
-    [Π A F ⊆ Fun A F] reflects an application of a neutral at the
-    family's instance at the argument, whose reification is the same on
-    both sides, and reifies a function by applying it to a reflected
-    fresh variable. Departure: C1c's readback renames the function's
-    variables by the successor to bind the fresh variable [var 0], so
-    [cper] at [Π], Kripke in renamings, is taken at the successor.
+    München, §4.5 (pp. 47–48), whose proof of [Fun A F ⊆ Π A F] and [Π A
+    F ⊆ Fun A F] reflects an application of a neutral at the family's
+    instance at the argument, whose reification is the same on both
+    sides, and reifies a function by applying it to a reflected fresh
+    variable. Departure: C1c's readback renames the function's variables
+    by the successor to bind the fresh variable [var 0], so [cper] at
+    [Π], Kripke in renamings, is taken at the successor.
 
     System: CartesianGlue. Layer: algorithms.
 

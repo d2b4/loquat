@@ -7,11 +7,13 @@
     (CartesianPiSigma), whose cases of booleans, Π, Σ and paths this
     restates, and through it Abel, Normalization by Evaluation:
     Dependent Types and Impredicativity, habilitation thesis, LMU
-    München, §4.4 (p. 46): the PER laws of [Π A F], proved
-    simultaneously with its definition. Departures: [cteq] compares a
-    closure with the head of the other (NbePer.v), so each case reads
-    the head of the right closure, and the laws move along heads
-    (NbeClaws.v); the case of Glue types is NbePerLawsGlue.v's.
+    München, §4.4 (p. 46): the PER [Π A F] of a PER [A] and a family [F]
+    of PERs, and the universes, proved PERs simultaneously with their
+    definition, with their extension functions respecting their
+    equality. Departures: [cteq] compares a closure with the head of the
+    other (NbePer.v), so each case reads the head of the right closure,
+    and the laws move along heads (NbeClaws.v); the case of Glue types
+    is NbePerLawsGlue.v's.
 
     System: CartesianGlue. Layer: algorithms.
 

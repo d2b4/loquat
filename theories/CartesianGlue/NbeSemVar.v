@@ -8,10 +8,10 @@
     completeness model keeps C1c's laws, with Glue cases, under the
     names its proofs use. C1c's file follows Abel, Normalization by
     Evaluation: Dependent Types and Impredicativity, habilitation
-    thesis, LMU München, §4.4 (p. 46), whose semantic judgments justify
-    the typing rules of its Fig. 4.2; here, the rule of variables. A
-    weakened type substituted is the type substituted by the tail of the
-    substitution (SubstLaws.v).
+    thesis, LMU München, §4.4 (pp. 46–47), whose semantic judgments (p.
+    46) justify the typing rules of its Fig. 4.2 (p. 47); here, the rule
+    of variables. A weakened type substituted is the type substituted by
+    the tail of the substitution (SubstLaws.v).
 
     System: CartesianGlue. Layer: algorithms.
 

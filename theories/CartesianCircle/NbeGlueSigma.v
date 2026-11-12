@@ -8,12 +8,12 @@
     (NbeGlue.v). C1c's file
     follows Abel, Normalization by Evaluation:
     Dependent Types and Impredicativity, habilitation thesis, LMU
-    München, §4.5 (p. 47), whose proof at function types, from the
+    München, §4.5 (pp. 47–48), whose proof at function types, from the
     same at the domain and the family, is restated here at [Σ].
-    Departure: the gluing law at [Σ] tells a neutral pair from the
-    other readings of a related computation at some fuel where it is
-    defined, which eventual definedness at the first component provides;
-    whether a computation is ever defined is not decidable.
+    Departure: the gluing law at [Σ] tells a neutral pair from the other
+    readings of a related computation at some fuel where it is defined,
+    which eventual definedness at the first component provides; whether
+    a computation is ever defined is not decidable.
 
     System: CartesianCircle. Layer: algorithms.
 

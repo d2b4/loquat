@@ -5,15 +5,17 @@
     Source: Written here, following C3's NbeSemIf.v (CartesianCircle),
     its rules named above. C3's file follows C2's and C1c's, after
     Abel, Normalization by Evaluation: Dependent Types and
-    Impredicativity, habilitation thesis, LMU München, §4.5 (p. 47).
-    Congruence decides stage by stage, by reflection
-    (NbeCperStat.v's [cper_reflect]), between the cases of
-    NbeSemIfStage.v. In the computation rules the scrutinee is a
-    constant, so [if] reads its branch at a fuel uniform in the stage
-    and is cofinal with it (NbeNeIf.v). Departure: the motive is taken
-    at one level for both its judgment and its left reflexive instance,
-    the larger of the two that [csem_ty_eq] chooses, at which the
-    neutral [if]s are read.
+    Impredicativity, habilitation thesis, LMU München, §3.7 (p. 32),
+    whose recursor on the natural numbers computes by its rules on a
+    canonical argument and is a reflected neutral on a neutral one, and
+    §4.5 (p. 47), whose candidate spaces relate reflected neutrals.
+    Congruence decides stage by stage, by reflection (NbeCperStat.v's
+    [cper_reflect]), between the cases of NbeSemIfStage.v. In the
+    computation rules the scrutinee is a constant, so [if] reads its
+    branch at a fuel uniform in the stage and is cofinal with it
+    (NbeNeIf.v). Departure: the motive is taken at one level for both
+    its judgment and its left reflexive instance, the larger of the two
+    that [csem_ty_eq] chooses, at which the neutral [if]s are read.
 
     System: CartesianUniverses. Layer: algorithms.
 

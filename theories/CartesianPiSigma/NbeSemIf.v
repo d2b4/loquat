@@ -3,9 +3,12 @@
 
     Source: Written here, following Abel, Normalization by Evaluation:
     Dependent Types and Impredicativity, habilitation thesis, LMU
-    München, §4.5 (p. 47). Congruence decides stage by stage, by
-    reflection (NbeGlue.v), between the cases of NbeSemIfStage.v. In
-    the computation rules the scrutinee is a constant, so [if] reads its
+    München, §3.7 (p. 32), whose recursor on the natural numbers
+    computes by its rules on a canonical argument and is a reflected
+    neutral on a neutral one, and §4.5 (p. 47), whose candidate spaces
+    relate reflected neutrals. Congruence decides stage by stage, by
+    reflection (NbeGlue.v), between the cases of NbeSemIfStage.v. In the
+    computation rules the scrutinee is a constant, so [if] reads its
     branch at a fuel uniform in the stage and is cofinal with it
     (NbeNeIf.v).
 

@@ -6,9 +6,11 @@
 
     Source: Written here, following Abel, Normalization by Evaluation:
     Dependent Types and Impredicativity, habilitation thesis, LMU
-    München, §4.4 (p. 46): the PER laws of [Π A F], proved
-    simultaneously with its definition. Departure: the laws of [cteq]
-    join the induction, as C1c's [cper] at [Σ] refers to [cteq].
+    München, §4.4 (p. 46): the PER [Π A F] of a PER [A] and a family [F]
+    of PERs, and the universes, proved PERs simultaneously with their
+    definition, with their extension functions respecting their
+    equality. Departure: the laws of [cteq] join the induction, as C1c's
+    [cper] at [Σ] refers to [cteq].
 
     System: CartesianPiSigma. Layer: algorithms.
 

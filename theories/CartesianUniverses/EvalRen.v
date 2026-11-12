@@ -8,16 +8,18 @@
     Source: Written here, following C3's EvalRen.v (CartesianCircle),
     with the cases of the universes, and through it C2's, C1c's and
     C1b's, and Abel, Normalization by Evaluation: Dependent Types and
-    Impredicativity, habilitation thesis, LMU München, §3.2 (p. 21).
-    Renaming acts on the neutral terms a reading holds and on the values
-    of its closures, not on the terms of closures, whose variables the
-    closure's environment interprets; so the fuel is the same on both
-    sides, and the proof is one induction on it, as Fuel.v's. C3's
-    departures stay. Departure for the universes: reflection and the
-    projections are by fuel and read codes by evaluation, so their
-    commutation with renaming, C3's RenLaws.v's, joins the induction;
-    a code renames as a closure, and a neutral code's decoding as the
-    neutral ([unlift_ren]).
+    Impredicativity, habilitation thesis, LMU München, §3.2 (p. 21),
+    whose evaluation and readback rename nothing, its readback naming
+    variables by de Bruijn levels; the commutation with renaming is not
+    from it. Renaming acts on the neutral terms a reading holds and on
+    the values of its closures, not on the terms of closures, whose
+    variables the closure's environment interprets; so the fuel is the
+    same on both sides, and the proof is one induction on it, as
+    Fuel.v's. C3's departures stay. Departure for the universes:
+    reflection and the projections are by fuel and read codes by
+    evaluation, so their commutation with renaming, C3's RenLaws.v's,
+    joins the induction; a code renames as a closure, and a neutral
+    code's decoding as the neutral ([unlift_ren]).
 
     System: CartesianUniverses. Layer: algorithms.
 

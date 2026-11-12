@@ -9,7 +9,7 @@
     with readback's closure taken at its head (NbeGlue.v).
     C1c's file follows Abel, Normalization by Evaluation:
     Dependent Types and Impredicativity, habilitation thesis, LMU
-    München, §4.5 (p. 47), whose proof at function types is restated
+    München, §4.5 (pp. 47–48), whose proof at function types is restated
     here at path types.
 
     System: CartesianGlue. Layer: algorithms.

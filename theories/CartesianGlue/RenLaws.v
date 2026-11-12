@@ -9,8 +9,10 @@
     with the readings of Glue types, and C1b's RenLaws.v (CartesianPaths),
     which keeps these laws apart from the commutation in its EvalRen.v,
     and Abel, Normalization by Evaluation: Dependent Types and
-    Impredicativity, habilitation thesis, LMU München, §3.2 (p. 21).
-    C2's reflection recurs on the type, so its commutation with
+    Impredicativity, habilitation thesis, LMU München, §3.2 (p. 21),
+    whose evaluation and readback rename nothing, its readback naming
+    variables by de Bruijn levels; the commutation with renaming is not
+    from it. C2's reflection recurs on the type, so its commutation with
     renaming is by induction on the type.
 
     System: CartesianGlue. Layer: algorithms.
