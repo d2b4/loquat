@@ -8,7 +8,11 @@
     (CartesianPaths), and through it Huber, Canonicity for Cubical Type
     Theory, arXiv 1607.04156v2, Theorem 4.3 (Soundness, p. 17), whose
     [Γ ⊨ a : A] includes the computability of [A] (Remark 4.2 (5),
-    p. 17), as the term clause here does. Each rule is answered by the
+    p. 17), as the term clause here does. Departure: Theorem 4.3's
+    [Γ ⊨ J] (Definition 4.1, p. 16) quantifies over pairs of
+    substitutions forced equal, [I ⊩ σ = τ : Γ], and relates the two
+    images; the lemma here is unary, at one computable substitution.
+    Each rule is answered by the
     lemma for it: [if] by OpenIf.v, Π and Σ by their computability at
     every stage (rules Pi-C and Si-C, §3, p. 7) with the β-equations,
     paths by Case Pa-C (§3, p. 8), [com] by OpenKanPi.v, and

@@ -8,9 +8,10 @@
     Source: Written here, following C1b's OpenSubst.v (CartesianPaths),
     whose substitutions extend under the binder of [if]'s motive only,
     and through it Huber, Canonicity for Cubical Type Theory, arXiv
-    1607.04156v2, §4, the definition of [Γ ⊨ J] before Theorem 4.3
-    (pp. 16–17), which quantifies over substitutions [σ] with
-    [I ⊩ σ : Γ]. The judgments at an instance of dimensions restate
+    1607.04156v2, §4, the definition of [Γ ⊨ J] (Definition 4.1,
+    p. 16), which quantifies over pairs of substitutions forced equal,
+    [I ⊩ σ = τ : Γ]; the substitutions here are single ones, since the
+    predicates are unary. The judgments at an instance of dimensions restate
     those of C1b's Fundamental.v for C1c's judgments; the instances are
     CartesianInterval's Instances.v.
     The proofs of the lemmas on computable substitutions and at an

@@ -20,7 +20,12 @@
     of normal forms. Departures, as in C1b and C1c's predicates for
     open terms: the predicate recurses on a fuel bounded below by the
     size of the type; a stage [I] is implicit in the free dimension
-    variables; and forced equality is judgmental equality.
+    variables; and forced equality is judgmental equality. Departures
+    from Huber's own predicates: [bool] stands for his [N], and a term
+    is computable there when it is judgmentally equal to [true] or
+    [false], where Case N-C (p. 7) reads it by reduction; and at Σ the
+    projections are computable after every substitution of dimensions,
+    where Case Si-C (p. 7) asks for them at the stage itself.
 
     System: CartesianPiSigma. Layer: semantic metatheory.
 

@@ -11,11 +11,14 @@
     closed predicates (ClosedComputability.v, ClosedTypes.v), and
     through it Huber, Canonicity for Cubical Type Theory, arXiv
     1607.04156v2, Theorem 4.19 (1) (p. 23), with the computability of
-    terms under a restriction, [I, φ ⊩ u : A] (§3, p. 6). Departures,
-    as in C1b's KanComputability.v: the predicates read terms up to
-    judgmental equality, so only Theorem 4.19 (1) is proved; and in
-    [bool], the equation under the cofibration follows from its
-    instances (Restriction.v, Huber's Remark 4.18).
+    terms under a restriction, [I, φ ⊩ u : A] (§3, p. 6). Departures:
+    the composition goes from any dimension [r] to any [r'], where the
+    paper's goes from 0 to 1; as in C1b's KanComputability.v, the
+    predicates read terms up to judgmental equality, so of Theorem 4.19
+    only the first conclusion of (1), that the composition is
+    computable, is proved, and here only at [bool]; and in [bool], the
+    equation under the cofibration follows from its instances
+    (Restriction.v, Huber's Remark 4.18).
 
     System: CartesianPiSigma. Layer: semantic metatheory.
 

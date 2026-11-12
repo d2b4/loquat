@@ -7,10 +7,11 @@
     Source: Written here, following C1b's OpenComputability.v
     (CartesianPaths), whose [ocomp_conv] and [ocomp_tm_eq] these extend
     with Π and Σ, and through it Huber, Canonicity for Cubical Type
-    Theory, arXiv 1607.04156v2, §3: invariance under judgmental
-    equality of types (Lemma 3.8 (1), p. 10), and the Expansion Lemma
-    (Lemma 3.11, p. 13), for which closure under judgmental equality
-    stands. Departures:
+    Theory, arXiv 1607.04156v2, §3: invariance under forced equality
+    of types (Lemma 3.8 (1), p. 10), here under judgmental equality,
+    with no computability of the second type asked, and the Expansion
+    Lemma (Lemma 3.11, p. 13), for which closure under judgmental
+    equality stands. Departures:
     - Conversion is by induction on the sum of the sizes of the two
       types, since C1c's inversion of type equality (Injectivity.v)
       compares the families of Π and Σ types at typed arguments, which

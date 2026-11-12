@@ -48,11 +48,11 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/OpenComputability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 5–13), Case Pi-C and Case Si-C (p. 7); C1b's `OpenComputability.v` |
 | `CartesianPiSigma/OpenTypes.v` | written | Huber, arXiv 1607.04156v2, §3, rules Pi-C and Si-C (p. 6); C1b's `OpenComputability.v` |
 | `CartesianPiSigma/OpenStability.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.6 (p. 10); C1b's `OpenComputability.v` |
-| `CartesianPiSigma/OpenConversion.v` | written | Huber, arXiv 1607.04156v2, Lemmas 3.8 (1) and 3.11 (pp. 10, 13); C1b's `OpenComputability.v` |
+| `CartesianPiSigma/OpenConversion.v` | written | Huber, arXiv 1607.04156v2, Lemmas 3.8 (1) and 3.11 (pp. 10, 13), under judgmental equality of types; C1b's `OpenComputability.v` |
 | `CartesianPiSigma/Reflection.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9), Appendix C, Fig. 12 (p. 22); C1b's `Reflection.v` |
 | `CartesianPiSigma/ReflectionTypes.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); C1b's `Reflection.v` |
 | `CartesianPiSigma/Functionality.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1b's `Functionality.v` |
-| `CartesianPiSigma/OpenSubst.v` | written | Huber, arXiv 1607.04156v2, §4, before Theorem 4.3 (pp. 16–17); C1b's `OpenSubst.v` and `Fundamental.v`; the proofs of its lemmas on `osub` and at an instance and a typed substitution are `LibCubical/OpenSubst.v`'s since 2026-11-02 |
+| `CartesianPiSigma/OpenSubst.v` | written | Huber, arXiv 1607.04156v2, §4, Definition 4.1 (p. 16), over single substitutions where it takes pairs; C1b's `OpenSubst.v` and `Fundamental.v`; the proofs of its lemmas on `osub` and at an instance and a typed substitution are `LibCubical/OpenSubst.v`'s since 2026-11-02 |
 | `CartesianPiSigma/OpenIf.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19); C1b's `OpenIf.v` |
 | `CartesianPiSigma/DimConv.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.5 (pp. 440–441); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1b's `DimConv.v` |
 | `CartesianPiSigma/CtxConv.v` | written | Angiuli et al., MSCS 2021, §2.5 (pp. 440–441); C1b's `CtxConv.v`; its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
@@ -72,14 +72,14 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/OpenTypeConv.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.8 (1) (p. 10); C1c's `OpenConversion.v` |
 | `CartesianPiSigma/OpenInstances.v` | written | Huber, arXiv 1607.04156v2, Remark 4.2 (5) (p. 17); C1b's `OpenFundamental.v`; the proofs of its lemmas but `ocompty_bool_wf` are `LibCubical/OpenInstances.v`'s since 2026-11-02 |
 | `CartesianPiSigma/OpenIntro.v` | written | Huber, arXiv 1607.04156v2, §3, Case Si-C (p. 7) and Case Pa-C (p. 8); C1b's `OpenFundamental.v`; the proofs of its theorems are `LibCubical/OpenIntro.v`'s since 2026-11-02 |
-| `CartesianPiSigma/OpenFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and Remark 4.2 (5) (p. 17); C1b's `OpenFundamental.v` |
+| `CartesianPiSigma/OpenFundamental.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17) and Remark 4.2 (5) (p. 17), unary where Definition 4.1 (p. 16) takes pairs of substitutions; C1b's `OpenFundamental.v` |
 | `CartesianPiSigma/Normalization.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Theorems 41 and 42, Construction 39 (p. 12), the existence of an equal normal form only; C1b's `Normalization.v` |
 | `CartesianPiSigma/NormalTrees.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1b's `NormalTrees.v` |
-| `CartesianPiSigma/ClosedComputability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 7–8), Lemma 3.6 (p. 10); C1b's `Computability.v`; C1c's `OpenComputability.v` and `OpenStability.v` |
+| `CartesianPiSigma/ClosedComputability.v` | written | Huber, arXiv 1607.04156v2, §3 (pp. 7–8), Lemma 3.6 (p. 10), with `bool` for N read by its constants and Σ at every substitution; C1b's `Computability.v`; C1c's `OpenComputability.v` and `OpenStability.v` |
 | `CartesianPiSigma/ClosedTypes.v` | written | Huber, arXiv 1607.04156v2, §3 (p. 6), Lemma 3.6 (p. 10); C1c's `OpenTypes.v` and `OpenStability.v`; moved from `ClosedComputability.v` |
 | `CartesianPiSigma/ClosedConversion.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.8 (1) (p. 10), Lemma 3.11 (p. 13); C1c's `OpenConversion.v` and `OpenTypeConv.v` |
 | `CartesianPiSigma/Restriction.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1b's `Restriction.v`, with its lemmas for types |
-| `CartesianPiSigma/ClosedKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), §3 (p. 6); C1b's `KanComputability.v` |
+| `CartesianPiSigma/ClosedKan.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), its first conclusion only, at `bool` and from any `r` to any `r'`, §3 (p. 6); C1b's `KanComputability.v` |
 | `CartesianPiSigma/ClosedKanPath.v` | written | Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); Angiuli et al., MSCS 2021, §2.10 (p. 447); C1b's `KanComputability.v`; C1c's `OpenKanPath.v`; moved from `ClosedKan.v` |
 | `CartesianPiSigma/ClosedKanSigma.v` | written | Angiuli et al., MSCS 2021, §2.8 (p. 445); Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23), case Si-C (pp. 25–26); C1c's `OpenKanSigma.v` |
 | `CartesianPiSigma/ClosedKanPi.v` | written | Angiuli et al., MSCS 2021, §2.9 (p. 446); Huber, arXiv 1607.04156v2, Theorem 4.19 (1) (p. 23); C1c's `OpenKanPi.v` |
