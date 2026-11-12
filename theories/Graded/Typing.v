@@ -2,11 +2,18 @@
     Typing checks types only; how often variables are used is the
     separate usage judgment of `Graded/Usage.v`.
 
-    Source: Written here, following the simply typed fragment of
-    Orchard, Liepelt and Eades (Quantitative Program Reasoning with
-    Graded Modal Types, ICFP 2019), with typing separated from usage as
-    in `graded-type-theory` (Abel, Danielsson and Eriksson, ICFP 2023),
-    and the call-by-value dynamics of Pierce, Types and Programming
+    Source: Written here, following the rules abs, app, pr and let of
+    the GrMini calculus of Orchard, Liepelt and Eades (Quantitative
+    Program Reasoning with Graded Modal Types, PACMPL 3 (ICFP), 2019,
+    article 110: §3, p. 110:8) with the grades taken out of the
+    contexts, so that typing checks types only and the sums and scalings
+    of contexts of its Definitions 3.1 and 3.2 are the usage judgment's.
+    GrMini's linear assumptions and its rules var, weak and der have no
+    counterpart: a variable is looked up in the context, and the arrow
+    carries a grade (`Graded/Syntax.v`). Typing separate from usage is
+    the form of judgement of `graded-type-theory` (Abel, Danielsson and
+    Eriksson, PACMPL 7 (ICFP), 2023, article 220: §2.1, p. 220:4). The
+    call-by-value dynamics are those of Pierce, Types and Programming
     Languages, 2002, chapter 9.
 
     System: Graded. Layer: specification.

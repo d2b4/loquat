@@ -2,12 +2,19 @@
     substituting a term for a variable: the substituted term's usage is
     scaled by the grade of the variable it replaces.
 
-    Source: Written here, following the substitution lemma for usage of
-    Atkey (Syntax and Semantics of Quantitative Type Theory, LICS 2018)
-    and of `graded-type-theory` (Abel, Danielsson and Eriksson, ICFP
-    2023), stated for one variable at a de Bruijn index as in
-    `Linear/Substitution.v`. The vectors at an index, and the identities
-    that rearrange them, are in `LibGrades/VectorsAt.v`.
+    Source: Written here, following the weakening and substitution
+    lemmas for usage of Atkey (Syntax and Semantics of Quantitative Type
+    Theory, LICS 2018, the author's copy: Lemmas 2.4 and 2.5, p. 5),
+    where substituting for a variable of grade ρ adds ρ times the
+    resources of the substituted term, and Theorem 5.3 of
+    `graded-type-theory` (Abel, Danielsson and Eriksson, PACMPL 7
+    (ICFP), 2023, article 220, p. 220:16), its form for a whole
+    substitution given as a matrix. Usage is apart from typing here, so
+    Atkey's side condition relating the grades of the two terms'
+    judgements to ρ has no counterpart; one variable at a de Bruijn
+    index is substituted, as in `Linear/Substitution.v`. The vectors at
+    an index, and the identities that rearrange them, are in
+    `LibGrades/VectorsAt.v`.
 
     System: Graded. Layer: semantic metatheory.
 

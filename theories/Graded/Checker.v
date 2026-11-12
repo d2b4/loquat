@@ -4,12 +4,14 @@
     vectors, the checker infers the vector a term uses, with a side
     condition at each binder, and compares the given vector with it.
 
-    Source: Written here, following the usage inference [⌈ t ⌉] of
+    Source: Written here, following the usage inference of
     `graded-type-theory` (Abel, Danielsson and Eriksson, A Graded Modal
-    Dependent Type Theory with a Universe and Erasure, Formalized, ICFP
-    2023), where a term is well-used at [γ] exactly when it is well-used
-    at its inferred vector and [γ] is below that vector, and the
-    synthesizing checker of `STLC/Checker.v`. The given vector is a
+    Dependent Type Theory with a Universe and Erasure, Formalized,
+    PACMPL 7 (ICFP), 2023, article 220: Definition B.1 and Theorems B.2
+    and B.3, pp. 220:33–34), which decides usage when the order is
+    decidable, with the checks at binders of `Graded/UsageInference.v`
+    in place of the paper's premise that the term is well-resourced, and
+    the synthesizing checker of `STLC/Checker.v`. The given vector is a
     list of grades, one per variable of the context, so that the
     comparison is finite.
 

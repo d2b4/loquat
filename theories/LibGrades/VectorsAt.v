@@ -3,9 +3,10 @@
     semiring identities that rearrange the vectors of a substitution.
 
     Source: Written here, following the substitution lemma for usage of
-    Atkey (Syntax and Semantics of Quantitative Type Theory, LICS 2018),
-    stated for one variable at a de Bruijn index as in
-    `Linear/Substitution.v`; moved on 2026-10-20 from
+    Atkey (Syntax and Semantics of Quantitative Type Theory, LICS 2018,
+    the author's copy: Lemma 2.5, p. 5), whose context [Γ1 + ρΓ2] the
+    vectors at an index rearrange, stated for one variable at a de
+    Bruijn index as in `Linear/Substitution.v`; moved on 2026-10-20 from
     `Graded/UsageSubst.v`, for NumFuzz's substitution lemma.
 
     System: LibGrades. Layer: syntactic metatheory.

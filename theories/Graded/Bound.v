@@ -5,14 +5,18 @@
 
     Source: Written here, following the usage subject reduction of
     `graded-type-theory` (Abel, Danielsson and Eriksson, A Graded Modal
-    Dependent Type Theory with a Universe and Erasure, Formalized, ICFP
-    2023) and the substitution lemma for usage of Atkey (Syntax and
-    Semantics of Quantitative Type Theory, LICS 2018). Typing is a
-    hypothesis only to match the grade of an application with the
-    grade of the abstraction it applies, and the grade of an unboxing
-    with that of the box; the example at the end shows a step that
-    breaks usage without it. The proof uses only the semiring laws, so
-    multiplication need not commute.
+    Dependent Type Theory with a Universe and Erasure, Formalized,
+    PACMPL 7 (ICFP), 2023, article 220: Theorem 5.4, p. 220:16), there
+    for one step of typed weak head reduction and here for any number of
+    call-by-value steps, and the substitution lemma for usage of Atkey
+    (Syntax and Semantics of Quantitative Type Theory, LICS 2018, the
+    author's copy: Lemma 2.5, p. 5), through `Graded/UsageSubst.v`.
+    Typing is a hypothesis only to match the grade of an application
+    with the grade of the abstraction it applies, which the paper's
+    β-rule asks syntactically (Fig. 3, p. 220:13), and the grade of an
+    unboxing with that of the box; the example at the end shows a step
+    that breaks usage without it. The proof uses only the semiring laws,
+    so multiplication need not commute.
 
     System: Graded. Layer: semantic metatheory.
 

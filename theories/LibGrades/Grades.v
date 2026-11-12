@@ -4,16 +4,28 @@
 
     Source: Written here, following the grade structures of McBride (I
     Got Plenty o' Nuttin', in A List of Successes That Can Change the
-    World, LNCS 9600, 2016), Atkey (Syntax and Semantics of
-    Quantitative Type Theory, LICS 2018) and Orchard, Liepelt and Eades
-    (Quantitative Program Reasoning with Graded Modal Types, ICFP 2019);
-    moved on 2026-10-20 from `Graded/Semiring.v`, whose vectors Fuzz
-    had restated, with the laws [add_zero_r] and [add_swap] that
-    Graded's usage substitution and Fuzz's metric had each proved, and
-    with the monotonicity of the order under sums, scaling and [vcons]
-    that NumFuzz stated until 2026-10-20. The order reads [r ≤ s] as
-    "a variable declared [r] may be used as [s] says" in Graded, and as
-    "sensitivity [r] is at most [s]" in Fuzz.
+    World, LNCS 9600, 2016, the author's copy: the rig of Definition 1,
+    p. 3, and the order of §12, p. 21), Atkey (Syntax and Semantics of
+    Quantitative Type Theory, LICS 2018, the author's copy: §2.1.1,
+    p. 2) and Orchard, Liepelt and Eades (Quantitative Program Reasoning
+    with Graded Modal Types, PACMPL 3 (ICFP), 2019, article 110: the
+    resource algebras of §4.2, p. 110:10). The record is none of the
+    three: it has a one, which McBride's rig need not have; it asks
+    neither the positivity nor the zero-product property of Atkey's
+    semirings; its operations are total, where Orchard et al.'s may be
+    partial; and its order is a preorder under which addition and
+    multiplication are monotone, as McBride's §12 and Orchard et al.'s
+    §4.2 ask, without McBride's factorization and splitting. Moved on
+    2026-10-20 from `Graded/Semiring.v`, whose vectors Fuzz had
+    restated, with the laws [add_zero_r] and [add_swap] that Graded's
+    usage substitution and Fuzz's metric had each proved, and with the
+    monotonicity of the order under sums, scaling and [vcons] that
+    NumFuzz stated until 2026-10-20. The order reads [r ≤ s] as "a
+    variable declared [r] may be used as [s] says" in Graded, the
+    direction of the subsumption rule of `graded-type-theory` (Fig. 4)
+    and the reverse of McBride's §12 and of Orchard et al.'s rule ⊑
+    (§4.3.5, p. 110:18), where the smaller grade is the use; and as
+    "sensitivity [r] is at most [s]" in Fuzz, their direction.
 
     System: LibGrades. Layer: specification.
 

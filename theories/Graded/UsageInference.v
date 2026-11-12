@@ -3,11 +3,16 @@
     a vector exactly when its side conditions hold and the vector is
     below the inferred one, so usage is decided by comparing grades.
 
-    Source: Written here, following the usage inference [⌈ t ⌉] of
-    `graded-type-theory` (Abel, Danielsson and Eriksson, A Graded Modal
-    Dependent Type Theory with a Universe and Erasure, Formalized, ICFP
-    2023), where [γ ▸ t] holds exactly when [⌈ t ⌉ ▸ t] does and [γ] is
-    below [⌈ t ⌉].
+    Source: Written here, following the usage inference function [|t|]
+    of `graded-type-theory` (Abel, Danielsson and Eriksson, A Graded
+    Modal Dependent Type Theory with a Universe and Erasure, Formalized,
+    PACMPL 7 (ICFP), 2023, article 220: Definition B.1 and Theorem B.2,
+    p. 220:33), where [γ ▸ t] for some [γ] gives [|t| ▸ t] and [γ] below
+    [|t|]. The paper's function checks no annotations, so its
+    Theorem B.2 assumes the term well-resourced at some vector; here
+    [uok] checks at each binder that its grade is below the body's use
+    of the bound variable, so that [usage_inference] holds of every
+    term, its converse being the subsumption rule.
 
     System: Graded. Layer: algorithms.
 

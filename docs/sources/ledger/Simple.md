@@ -154,24 +154,24 @@ followed, not adapted.
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `Graded/Semiring.v` | written | McBride 2016; Atkey, LICS 2018 [1] |
-| `Graded/Syntax.v` | written | Orchard, Liepelt and Eades, ICFP 2019 [2] |
-| `Graded/Typing.v` | written | Orchard, Liepelt and Eades, ICFP 2019; Pierce, TAPL ch. 9 |
-| `Graded/Usage.v` | written | The usage relation of `graded-type-theory` (Abel, Danielsson and Eriksson, ICFP 2023); Atkey, LICS 2018 |
+| `Graded/Semiring.v` | written | None-one-tons of McBride, LNCS 9600, 2016 (author's copy), Definition 2, p. 3; Atkey, LICS 2018 (author's copy), §2.1.1, p. 2 [1] |
+| `Graded/Syntax.v` | written | Graded arrow of Atkey, LICS 2018 (author's copy), §2.1.2, p. 3; promotion and let of GrMini, Orchard, Liepelt and Eades, PACMPL 3 (ICFP 2019), art. 110, §3, p. 110:7, with the grade on the terms [2] |
+| `Graded/Typing.v` | written | GrMini's rules abs, app, pr and let with the grades out of the contexts, Orchard, Liepelt and Eades, PACMPL 3 (ICFP 2019), art. 110, §3, p. 110:8; typing apart from usage as in `graded-type-theory` (Abel, Danielsson and Eriksson, PACMPL 7 (ICFP 2023), art. 220), §2.1, p. 220:4; Pierce, TAPL ch. 9 |
+| `Graded/Usage.v` | written | The grade assignment of `graded-type-theory` (Abel, Danielsson and Eriksson, PACMPL 7 (ICFP 2023), art. 220), Fig. 4, p. 220:13; box rules after GrMini's pr and let, Orchard, Liepelt and Eades, PACMPL 3 (ICFP 2019), art. 110, §3, Definitions 3.1 and 3.2, p. 110:8; vectors for the contexts of Atkey, LICS 2018 (author's copy), §2.1, p. 2, which has no subsumption (§2.3, p. 5) |
 | `Graded/Substitution.v` | written | The usual stability order, as in `SystemT/Substitution.v` |
 | `Graded/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
 | `Graded/Sigma.v` | written | σ-calculus laws of Abadi, Cardelli, Curien and Lévy, JFP 1991 (authors' version): Clos, §3.1, p. 11; Id and derived laws, §3.2, pp. 17–18, as in `SystemT/Sigma.v` |
 | `Graded/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
 | `Graded/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
-| `Graded/UsageSubst.v` | written | The substitution lemma for usage of Atkey, LICS 2018, and of `graded-type-theory` [3] |
-| `Graded/Bound.v` | written | The usage subject reduction of `graded-type-theory` (Abel, Danielsson and Eriksson, ICFP 2023); Atkey, LICS 2018 |
-| `Graded/UsageInference.v` | written | The usage inference of `graded-type-theory` (Abel, Danielsson and Eriksson, ICFP 2023) |
-| `Graded/Checker.v` | written | The checker of `STLC/Checker.v`, with the usage inference of `Graded/UsageInference.v` |
+| `Graded/UsageSubst.v` | written | Lemmas 2.4 and 2.5 of Atkey, LICS 2018 (author's copy), p. 5, without its side condition on the judgements' grades; Theorem 5.3 of `graded-type-theory` (Abel, Danielsson and Eriksson, PACMPL 7 (ICFP 2023), art. 220), p. 220:16, for one variable [3] |
+| `Graded/Bound.v` | written | Theorem 5.4 of `graded-type-theory` (Abel, Danielsson and Eriksson, PACMPL 7 (ICFP 2023), art. 220), p. 220:16, over call-by-value step sequences rather than one typed weak head step; Lemma 2.5 of Atkey, LICS 2018 (author's copy), p. 5 |
+| `Graded/UsageInference.v` | written | Definition B.1 and Theorem B.2 of `graded-type-theory` (Abel, Danielsson and Eriksson, PACMPL 7 (ICFP 2023), art. 220), p. 220:33, with checks at binders for the theorem's premise |
+| `Graded/Checker.v` | written | The checker of `STLC/Checker.v`, with the usage inference of `Graded/UsageInference.v`; Theorem B.3 of `graded-type-theory` (Abel, Danielsson and Eriksson, PACMPL 7 (ICFP 2023), art. 220), p. 220:34 |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
-1. `Graded/Semiring.v`: Orchard, Liepelt and Eades, ICFP 2019; the record and vectors it exports are in `LibGrades/Grades.v`
-2. `Graded/Syntax.v`: grades on terms as in `graded-type-theory`; σ-calculus of Abadi, Cardelli, Curien and Lévy (JFP 1991, authors' version, §3.1, pp. 10–11)
+1. `Graded/Semiring.v`: exact usage of Orchard, Liepelt and Eades, PACMPL 3 (ICFP 2019), art. 110, Definition 4.1, p. 110:11; the linear and affine orders written here; the record and vectors it exports are in `LibGrades/Grades.v`
+2. `Graded/Syntax.v`: grades on abstraction and application as in `graded-type-theory`, Fig. 4, p. 220:13; σ-calculus of Abadi, Cardelli, Curien and Lévy (JFP 1991, authors' version, §3.1, pp. 10–11)
 3. `Graded/UsageSubst.v`: at an index as in `Linear/Substitution.v`
 
 ## Fuzz
@@ -193,7 +193,7 @@ written here on 2026-10-18, following the paper; no code adapted.
 | `Fuzz/Metric.v` | written | The metric on numbers (§2.1, p. 2) and the dot product of Theorem 6.4 (p. 11) of Reed and Pierce, ICFP 2010 (author's copy); `dot_var1`, `mul_inf` and `add_shuffle` written here on 2026-10-20 for NumFuzz's error soundness |
 | `Fuzz/Relation.v` | written | The step-indexed metric logical relation of Reed and Pierce, ICFP 2010 (author's copy), Fig. 7, p. 14, without step indices; not their metric of Fig. 5 |
 | `Fuzz/Bound.v` | written | The metric preservation theorem of Reed and Pierce, ICFP 2010 (author's copy), Theorem 6.4, p. 11, as their Lemma A.2, p. 13, without step indices |
-| `Fuzz/SensInference.v` | written | The usage inference of `graded-type-theory`, as in `Graded/UsageInference.v` |
+| `Fuzz/SensInference.v` | written | Definition B.1 and Theorem B.2 of `graded-type-theory` (Abel, Danielsson and Eriksson, PACMPL 7 (ICFP 2023), art. 220), p. 220:33, as in `Graded/UsageInference.v` |
 | `Fuzz/Checker.v` | written | The checker of `Graded/Checker.v` |
 
 Notes, continuing the Follows cell of the row marked with their number:
@@ -325,12 +325,12 @@ from `Graded/Semiring.v`, whose vectors Fuzz had restated, and from
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `LibGrades/Grades.v` | written | McBride 2016; Atkey, LICS 2018 [1] |
-| `LibGrades/VectorsAt.v` | written | Atkey, LICS 2018: `ins_at`, `del_at` and the identities of `Graded/UsageSubst.v`, moved there on 2026-10-20 for NumFuzz |
+| `LibGrades/Grades.v` | written | The rig of McBride, LNCS 9600, 2016 (author's copy), Definition 1, p. 3, and its order, §12, p. 21; Atkey, LICS 2018 (author's copy), §2.1.1, p. 2 [1] |
+| `LibGrades/VectorsAt.v` | written | Atkey, LICS 2018 (author's copy), Lemma 2.5, p. 5: `ins_at`, `del_at` and the identities of `Graded/UsageSubst.v`, moved there on 2026-10-20 for NumFuzz |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
-1. `LibGrades/Grades.v`: Orchard, Liepelt and Eades, ICFP 2019: the `semiring` record and the vectors of `Graded/Semiring.v`, with `vtail` and `vof` from Graded's and Fuzz's inference and checker files, and `add_zero_r` and `add_swap` from `Graded/UsageSubst.v` and `Fuzz/Metric.v`
+1. `LibGrades/Grades.v`: Orchard, Liepelt and Eades, PACMPL 3 (ICFP 2019), art. 110, §4.2, p. 110:10, total, and Graded's order the reverse of its rule ⊑ (§4.3.5, p. 110:18): the `semiring` record and the vectors of `Graded/Semiring.v`, with `vtail` and `vof` from Graded's and Fuzz's inference and checker files, and `add_zero_r` and `add_swap` from `Graded/UsageSubst.v` and `Fuzz/Metric.v`
 
 ## LibRen
 

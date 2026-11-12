@@ -1,17 +1,25 @@
 (** Syntax of the graded λ-calculus: types and de Bruijn terms carrying
     grades from a semiring, with renaming and parallel substitution.
 
-    Source: Written here, following the graded λ-calculi of Orchard,
-    Liepelt and Eades (Quantitative Program Reasoning with Graded Modal
-    Types, ICFP 2019) and Atkey (Syntax and Semantics of Quantitative
-    Type Theory, LICS 2018), with grades written on the abstraction and
-    the application as in `graded-type-theory` (Abel, Danielsson and
-    Eriksson, ICFP 2023), de Bruijn indices (Indagationes Mathematicae
-    34, 1972) and the σ-calculus operations of Abadi, Cardelli, Curien
-    and Lévy (Explicit Substitutions, JFP 1991, the authors' version of
-    31 May 1991, §3.1, pp. 10–11: cons [a · s], shift and the lifting
-    [1 · (s ∘ ↑)] of its rule Abs, here functions on indices rather than
-    explicit substitutions).
+    Source: Written here. The calculus is neither of the two it follows:
+    its arrow carries a grade, as the function type [(x :π S) → T] of
+    Atkey (Syntax and Semantics of Quantitative Type Theory, LICS 2018,
+    the author's copy: §2.1.2, p. 3) does, not dependent here, and its
+    box and unboxing are the promotion and the let of the GrMini
+    calculus of Orchard, Liepelt and Eades (Quantitative Program
+    Reasoning with Graded Modal Types, PACMPL 3 (ICFP), 2019,
+    article 110: §3, p. 110:7), with the grade written on both terms,
+    where GrMini writes it in the type [□r A] only; GrMini's linear
+    arrow has no counterpart. The grade is written on the abstraction,
+    as on Atkey's, which also carries the types, and on the application,
+    as on both in `graded-type-theory` (Abel, Danielsson and Eriksson,
+    PACMPL 7 (ICFP), 2023, article 220: Fig. 4, p. 220:13). De Bruijn
+    indices (Indagationes Mathematicae 34, 1972) and the σ-calculus
+    operations of Abadi, Cardelli, Curien and Lévy (Explicit
+    Substitutions, JFP 1991, the authors' version of 31 May 1991, §3.1,
+    pp. 10–11: cons [a · s], shift and the lifting [1 · (s ∘ ↑)] of its
+    rule Abs, here functions on indices rather than explicit
+    substitutions).
 
     System: Graded. Layer: syntax.
 

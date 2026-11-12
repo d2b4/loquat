@@ -4,12 +4,15 @@
     inferred vector is below [g], so sensitivity is decided by
     comparing grades.
 
-    Source: Written here, following the usage inference [⌈ t ⌉] of
-    `graded-type-theory` (Abel, Danielsson and Eriksson, A Graded Modal
-    Dependent Type Theory with a Universe and Erasure, Formalized, ICFP
-    2023), as in `Graded/UsageInference.v`. Sensitivities are ordered
-    the other way from Graded's grades: a term may always be counted as
-    more sensitive, so the inferred vector is the least one.
+    Source: Written here, following the usage inference function [|t|]
+    of `graded-type-theory` (Abel, Danielsson and Eriksson, A Graded
+    Modal Dependent Type Theory with a Universe and Erasure, Formalized,
+    PACMPL 7 (ICFP), 2023, article 220: Definition B.1 and Theorem B.2,
+    p. 220:33), as in `Graded/UsageInference.v`, with checks at binders
+    in place of the paper's premise that the term is well-resourced.
+    Sensitivities are ordered the other way from Graded's grades: a term
+    may always be counted as more sensitive, so the inferred vector is
+    the least one.
 
     System: Fuzz. Layer: algorithms.
 

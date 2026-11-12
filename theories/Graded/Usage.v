@@ -3,13 +3,20 @@
     separate from typing, and its generation lemmas invert it through
     the subusaging rule.
 
-    Source: Written here, following the usage relation [γ ▸ t] of
-    `graded-type-theory` (Abel, Danielsson and Eriksson, A Graded Modal
-    Dependent Type Theory with a Universe and Erasure, Formalized, ICFP
-    2023) and the resource contexts of Atkey (Syntax and Semantics of
-    Quantitative Type Theory, LICS 2018) and Orchard, Liepelt and Eades
-    (Quantitative Program Reasoning with Graded Modal Types, ICFP
-    2019).
+    Source: Written here, following the grade assignment relation
+    [γ ▸ t] of `graded-type-theory` (Abel, Danielsson and Eriksson, A
+    Graded Modal Dependent Type Theory with a Universe and Erasure,
+    Formalized, PACMPL 7 (ICFP), 2023, article 220: Fig. 4, p. 220:13),
+    whose rules for variables, abstraction, application and subsumption
+    [U_var], [U_lam], [U_app] and [U_sub] are; [U_box] and [U_letbox]
+    scale and add the vectors as the rules pr and let of the GrMini
+    calculus of Orchard, Liepelt and Eades (Quantitative Program
+    Reasoning with Graded Modal Types, PACMPL 3 (ICFP), 2019,
+    article 110: §3, Definitions 3.1 and 3.2, p. 110:8) do its contexts.
+    The vectors, functions on indices, stand for the grade-annotated
+    contexts of Atkey (Syntax and Semantics of Quantitative Type Theory,
+    LICS 2018, the author's copy: §2.1, judgements (2) and (3), p. 2),
+    whose rules have no subsumption (§2.3, p. 5).
 
     System: Graded. Layer: specification.
 

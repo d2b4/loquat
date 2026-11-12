@@ -2,13 +2,20 @@
     `LibGrades/Grades.v`, which this file exports: linear (none, one,
     many), affine, and exact counting.
 
-    Source: Written here, following the grade structures of McBride (I
-    Got Plenty o' Nuttin', in A List of Successes That Can Change the
-    World, LNCS 9600, 2016), Atkey (Syntax and Semantics of
-    Quantitative Type Theory, LICS 2018) and Orchard, Liepelt and Eades
-    (Quantitative Program Reasoning with Graded Modal Types, ICFP 2019).
-    The record and the grade vectors moved to `LibGrades/Grades.v` on
-    2026-10-20.
+    Source: Written here. The linear grades are the none-one-tons of
+    McBride (I Got Plenty o' Nuttin', in A List of Successes That Can
+    Change the World, LNCS 9600, 2016, the author's copy: Definition 2,
+    p. 3), whose tables [lin_add] and [lin_mul] are, and the
+    zero-one-many semiring of Atkey (Syntax and Semantics of
+    Quantitative Type Theory, LICS 2018, the author's copy: §2.1.1,
+    p. 2). Neither gives them an order, and McBride's §12 (p. 21) names
+    affine typing as a use of an order without giving one: the linear
+    and affine orders are written here. Exact counting is the natural
+    numbers semiring of Atkey's §2.1.1 with the discrete order of the
+    exact usage of Orchard, Liepelt and Eades (Quantitative Program
+    Reasoning with Graded Modal Types, PACMPL 3 (ICFP), 2019,
+    article 110: Definition 4.1, p. 110:11). The record and the grade
+    vectors moved to `LibGrades/Grades.v` on 2026-10-20.
 
     System: Graded. Layer: specification.
 
