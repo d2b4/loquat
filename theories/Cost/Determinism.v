@@ -3,9 +3,14 @@
     reduction and execution sequences that the normalization proof
     uses.
 
-    Source: Written here, following Software Foundations volume 2
-    (Pierce et al.), version 7.1 of 2026-08-24, chapters Smallstep and
-    Norm, as in `Fuzz/Determinism.v`.
+    Source: Written here, following Software Foundations volume 2,
+    Programming Language Foundations (Pierce et al.), version 7.1 of
+    2026-08-24: the lemmas step_deterministic (§Determinism) and
+    value__normal (§Reduction) of chapter Norm, for this file's
+    language, and the forward direction of its step_preserves_halting
+    (§Normalization), here [steps_step_value]; [steps_step] and
+    [steps_preservation] are written here; as in `Fuzz/Determinism.v`.
+    The lemmas on execution sequences are written here.
 
     System: Cost. Layer: syntactic metatheory.
 

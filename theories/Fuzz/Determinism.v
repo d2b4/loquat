@@ -3,8 +3,12 @@
     normalization proof uses.
 
     Source: Written here, following Software Foundations volume 2,
-    chapters Smallstep and Norm (Pierce et al.), as in
-    `Graded/Determinism.v`.
+    Programming Language Foundations (Pierce et al.), version 7.1 of
+    2026-08-24: the lemmas step_deterministic (§Determinism) and
+    value__normal (§Reduction) of chapter Norm, for this file's
+    language, and the forward direction of its step_preserves_halting
+    (§Normalization), here [steps_step_value]; [steps_step] and
+    [steps_preservation] are written here; as in `Graded/Determinism.v`.
 
     System: Fuzz. Layer: syntactic metatheory.
 

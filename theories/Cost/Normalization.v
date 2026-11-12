@@ -6,13 +6,15 @@
     Source: Written here, by Tait's method (Intensional Interpretations
     of Functionals of Finite Type I, JSL 32(2), 1967, cited from memory,
     without locator), in the arrangement of Software Foundations volume
-    2 (Pierce et al.), version 7.1 of 2026-08-24, chapter Norm, as in
-    `Fuzz/Normalization.v`. At computation type the relation asks that
-    execution return a related value. That direct definition suffices
-    for this weak, call-by-value normalization; for strong normalization
-    Lindley and Stark (Reducibility and TT-lifting for Computation
-    Types, TLCA 2005, author's version, §1 and §3.2) define reducibility
-    at computation types by TT-lifting instead.
+    2 (Pierce et al.), version 7.1 of 2026-08-24, chapter Norm (its §The
+    N relation, §Membership in N_T Is Invariant Under Reduction and
+    §Completed Proof using N), as in `Fuzz/Normalization.v`, whose
+    differences from Norm it shares. At computation type the relation
+    asks that execution return a related value. That direct definition
+    suffices for this weak, call-by-value normalization; for strong
+    normalization Lindley and Stark (Reducibility and TT-lifting for
+    Computation Types, TLCA 2005, author's version, §1 and §3.2) define
+    reducibility at computation types by TT-lifting instead.
 
     System: Cost. Layer: semantic metatheory.
 

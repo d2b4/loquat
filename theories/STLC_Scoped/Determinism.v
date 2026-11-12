@@ -3,8 +3,14 @@
     uses.
 
     Source: Written here, following Software Foundations volume 2,
-    chapters Smallstep and Norm (Pierce et al.), as `STLC/Determinism.v`
-    does.
+    Programming Language Foundations (Pierce et al.), version 7.1 of
+    2026-08-24: the lemmas step_deterministic (§Determinism),
+    value__normal (§Reduction), step_preserves_halting (§Normalization)
+    and multistep_App2 (§Congruence Lemmas on Multistep) of chapter
+    Norm, for this file's language, and the congruence multistep_congr_1
+    of chapter Smallstep (§Normal Forms Again), here at the condition of
+    [ite]; [steps_preservation], where present, is written here; as
+    `STLC/Determinism.v` does.
 
     System: STLC_Scoped. Layer: syntactic metatheory.
 

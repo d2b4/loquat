@@ -3,9 +3,18 @@
     call-by-value.
 
     Source: Written here, by Tait's method (Intensional Interpretations
-    of Functionals of Finite Type I, JSL 32(2), 1967), in the
-    arrangement of Software Foundations volume 2, chapter Norm (Pierce
-    et al.), as `STLC/Normalization.v` does.
+    of Functionals of Finite Type I, JSL 32(2), 1967, cited from memory,
+    without locator), in the arrangement of chapter Norm of Software
+    Foundations volume 2, Programming Language Foundations (Pierce et
+    al.), version 7.1 of 2026-08-24: the relation of its §The N
+    relation, named [R] here, its invariance under reduction in both
+    directions (§Membership in N_T Is Invariant Under Reduction), and
+    its lemma typable_N and Theorem normalization (§Completed Proof
+    using N). The fundamental lemma substitutes in parallel for de
+    Bruijn indices, where Norm closes named variables by a
+    multi-substitution and an instantiation whose terms are values; here
+    the substituted terms are related closed terms, as
+    `STLC/Normalization.v` does.
 
     System: STLC_Scoped. Layer: semantic metatheory.
 

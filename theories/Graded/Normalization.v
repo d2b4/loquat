@@ -3,10 +3,20 @@
     grades.
 
     Source: Written here, by Tait's method (Intensional Interpretations
-    of Functionals of Finite Type I, JSL 32(2), 1967), in the
-    arrangement of Software Foundations volume 2, chapter Norm (Pierce
-    et al.), as in `SystemT/Normalization.v`. Grades do not affect
-    reduction, so they play no part in the relation.
+    of Functionals of Finite Type I, JSL 32(2), 1967, cited from memory,
+    without locator), in the arrangement of chapter Norm of Software
+    Foundations volume 2, Programming Language Foundations (Pierce et
+    al.), version 7.1 of 2026-08-24: the relation of its §The N
+    relation, named [Red] here, its invariance under reduction in both
+    directions (§Membership in N_T Is Invariant Under Reduction), and
+    its lemma typable_N and Theorem normalization (§Completed Proof
+    using N). The fundamental lemma substitutes in parallel for de
+    Bruijn indices, where Norm closes named variables by a
+    multi-substitution and an instantiation whose terms are values; here
+    the substituted terms are related closed terms, as in
+    `SystemT/Normalization.v`. The clause at box type, which names the
+    boxed value, is written here. Grades do not affect reduction, so
+    they play no part in the relation.
 
     System: Graded. Layer: semantic metatheory.
 

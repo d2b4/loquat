@@ -8,7 +8,15 @@
     [step] and use these facts.
 
     Source: Written here, following Software Foundations volume 2,
-    chapter Smallstep (Pierce et al.), the lemmas the systems' copies
+    Programming Language Foundations (Pierce et al.), version 7.1 of
+    2026-08-24: the theorem multi_trans of chapter Smallstep
+    (§Multi-Step Reduction) and its multistep_congr_1 and
+    multistep_congr_2 (§Normal Forms Again), here one congruence for any
+    function that preserves a step; its normal_forms_unique (§Normal
+    Forms Again), here [steps_value_unique], for a deterministic
+    relation and values that do not step; and the forward direction of
+    the step_preserves_halting of chapter Norm (§Normalization), here
+    [steps_step_value]. They collect the lemmas the systems' copies
     in their [Determinism.v] stated until 2026-10-19 (and, for
     [steps_step_value], until 2026-10-20), and the
     [steps_value_unique] that the [Canonicity.v] of STLC, STLC_Scoped,

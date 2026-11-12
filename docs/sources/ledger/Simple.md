@@ -14,9 +14,9 @@ Simply typed λ-calculus with booleans. All files written here on
 | `STLC/Typing.v` | written | Pierce, TAPL fig. 3-1, 8-1, 9-1 |
 | `STLC/Substitution.v` | written | The usual stability order, as in MetaRocq's PCUIC |
 | `STLC/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
-| `STLC/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
+| `STLC/Determinism.v` | written | Software Foundations vol. 2, v7.1 (2026-08-24), Norm: step_deterministic (§Determinism), value__normal (§Reduction), step_preserves_halting (§Normalization), multistep_App2; Smallstep: multistep_congr_1 (§Normal Forms Again) |
 | `STLC/Sigma.v` | written | σ-calculus laws of Abadi, Cardelli, Curien and Lévy, JFP 1991 (authors' version): Clos, §3.1, p. 11; Id and derived laws, §3.2, pp. 17–18 |
-| `STLC/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
+| `STLC/Normalization.v` | written | Tait 1967 (from memory), arranged as in Software Foundations vol. 2, v7.1 (2026-08-24), Norm: §The N relation, §Membership in N_T Is Invariant Under Reduction, §Completed Proof using N, with parallel substitution of related closed terms |
 | `STLC/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization) |
 | `STLC/Checker.v` | written | Pierce, TAPL ch. 10; bidirectional reading of Pierce and Turner, TOPLAS 2000 |
 
@@ -31,9 +31,9 @@ Gödel's System T with products and sums. All files written here on
 | `SystemT/Typing.v` | written | Harper, PFPL 2nd ed. (abbreviated online edition), rules (9.1)–(9.3), (10.1)–(10.2), (11.1)–(11.2), eager; the recursor's step a term applied to the recursive call, evaluated first, against (9.3g) |
 | `SystemT/Substitution.v` | written | The usual stability order, as in `STLC/Substitution.v` |
 | `SystemT/Safety.v` | written | Harper, PFPL 2nd ed. (abbreviated online edition), Theorems 9.3, 10.1 and 11.1; preservation in any context; Wright and Felleisen 1994 |
-| `SystemT/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm, as in `STLC/Determinism.v` |
+| `SystemT/Determinism.v` | written | Software Foundations vol. 2, v7.1 (2026-08-24), Norm: step_deterministic (§Determinism), value__normal (§Reduction), step_preserves_halting (§Normalization), as in `STLC/Determinism.v` |
 | `SystemT/Sigma.v` | written | σ-calculus laws of Abadi, Cardelli, Curien and Lévy, JFP 1991 (authors' version): Clos, §3.1, p. 11; Id and derived laws, §3.2, pp. 17–18, stated for pointwise-equal composites |
-| `SystemT/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
+| `SystemT/Normalization.v` | written | Tait 1967 (from memory), arranged as in Software Foundations vol. 2, v7.1 (2026-08-24), Norm: §The N relation, §Membership in N_T Is Invariant Under Reduction, §Completed Proof using N, with parallel substitution of related closed terms |
 | `SystemT/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization) |
 | `SystemT/Checker.v` | written | Pierce, TAPL ch. 10; bidirectional reading of Pierce and Turner, TOPLAS 2000 |
 
@@ -47,8 +47,8 @@ The intrinsically typed variant of STLC. All files written here on
 | `STLC_Intrinsic/Syntax.v` | written | Pierce, TAPL ch. 8–9 [1] |
 | `STLC_Intrinsic/Safety.v` | written | Pierce, TAPL fig. 8-1, 9-1 and thm. 9.3.5; preservation by construction as in Altenkirch and Reus, CSL 1999 |
 | `STLC_Intrinsic/Sigma.v` | written | σ-calculus laws of Abadi, Cardelli, Curien and Lévy, JFP 1991 (authors' version): Clos, §3.1, p. 11; Id and derived laws, §3.2, pp. 17–18, stated for pointwise-equal composites |
-| `STLC_Intrinsic/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm; Hedberg 1998 for the dependent-pair equalities |
-| `STLC_Intrinsic/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
+| `STLC_Intrinsic/Determinism.v` | written | Software Foundations vol. 2, v7.1 (2026-08-24), Norm: step_deterministic (§Determinism), value__normal (§Reduction), step_preserves_halting (§Normalization), multistep_App2; Smallstep: multistep_congr_1 (§Normal Forms Again); Hedberg 1998 for the dependent-pair equalities |
+| `STLC_Intrinsic/Normalization.v` | written | Tait 1967 (from memory), arranged as in Software Foundations vol. 2, v7.1 (2026-08-24), Norm: §The N relation, §Membership in N_T Is Invariant Under Reduction, §Completed Proof using N, with parallel substitution of related closed terms |
 | `STLC_Intrinsic/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization) |
 | `STLC_Intrinsic/Checker.v` | written | Pierce, TAPL ch. 10; elaboration into typed terms as in Altenkirch and Reus, CSL 1999 |
 
@@ -70,9 +70,9 @@ copies of those files are gone.
 | `STLC_Scoped/Typing.v` | written | Pierce, TAPL fig. 3-1, 8-1, 9-1, with contexts as functions on the scope |
 | `STLC_Scoped/Substitution.v` | written | The usual stability order, as in `STLC/Substitution.v` |
 | `STLC_Scoped/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
-| `STLC_Scoped/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
+| `STLC_Scoped/Determinism.v` | written | Software Foundations vol. 2, v7.1 (2026-08-24), Norm: step_deterministic (§Determinism), value__normal (§Reduction), step_preserves_halting (§Normalization), multistep_App2; Smallstep: multistep_congr_1 (§Normal Forms Again) |
 | `STLC_Scoped/Sigma.v` | written | σ-calculus laws of Abadi, Cardelli, Curien and Lévy, JFP 1991 (authors' version): Clos, §3.1, p. 11; Id and derived laws, §3.2, pp. 17–18, as in `STLC/Sigma.v` |
-| `STLC_Scoped/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
+| `STLC_Scoped/Normalization.v` | written | Tait 1967 (from memory), arranged as in Software Foundations vol. 2, v7.1 (2026-08-24), Norm: §The N relation, §Membership in N_T Is Invariant Under Reduction, §Completed Proof using N, with parallel substitution of related closed terms |
 | `STLC_Scoped/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization) |
 | `STLC_Scoped/Checker.v` | written | Pierce, TAPL ch. 10; Pierce and Turner, TOPLAS 2000 |
 
@@ -161,8 +161,8 @@ followed, not adapted.
 | `Graded/Substitution.v` | written | The usual stability order, as in `SystemT/Substitution.v` |
 | `Graded/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
 | `Graded/Sigma.v` | written | σ-calculus laws of Abadi, Cardelli, Curien and Lévy, JFP 1991 (authors' version): Clos, §3.1, p. 11; Id and derived laws, §3.2, pp. 17–18, as in `SystemT/Sigma.v` |
-| `Graded/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
-| `Graded/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
+| `Graded/Determinism.v` | written | Software Foundations vol. 2, v7.1 (2026-08-24), Norm: step_deterministic (§Determinism), value__normal (§Reduction), step_preserves_halting (§Normalization) |
+| `Graded/Normalization.v` | written | Tait 1967 (from memory), arranged as in Software Foundations vol. 2, v7.1 (2026-08-24), Norm: §The N relation, §Membership in N_T Is Invariant Under Reduction, §Completed Proof using N, with parallel substitution of related closed terms |
 | `Graded/UsageSubst.v` | written | Lemmas 2.4 and 2.5 of Atkey, LICS 2018 (author's copy), p. 5, without its side condition on the judgements' grades; Theorem 5.3 of `graded-type-theory` (Abel, Danielsson and Eriksson, PACMPL 7 (ICFP 2023), art. 220), p. 220:16, for one variable [3] |
 | `Graded/Bound.v` | written | Theorem 5.4 of `graded-type-theory` (Abel, Danielsson and Eriksson, PACMPL 7 (ICFP 2023), art. 220), p. 220:16, over call-by-value step sequences rather than one typed weak head step; Lemma 2.5 of Atkey, LICS 2018 (author's copy), p. 5 |
 | `Graded/UsageInference.v` | written | Definition B.1 and Theorem B.2 of `graded-type-theory` (Abel, Danielsson and Eriksson, PACMPL 7 (ICFP 2023), art. 220), p. 220:33, with checks at binders for the theorem's premise |
@@ -188,8 +188,8 @@ written here on 2026-10-18, following the paper; no code adapted.
 | `Fuzz/Substitution.v` | written | The usual stability order, as in `Graded/Substitution.v` |
 | `Fuzz/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
 | `Fuzz/Sigma.v` | written | σ-calculus laws of Abadi, Cardelli, Curien and Lévy, JFP 1991 (authors' version): Clos, §3.1, p. 11; Id and derived laws, §3.2, pp. 17–18, as in `Graded/Sigma.v` |
-| `Fuzz/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
-| `Fuzz/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm |
+| `Fuzz/Determinism.v` | written | Software Foundations vol. 2, v7.1 (2026-08-24), Norm: step_deterministic (§Determinism), value__normal (§Reduction), step_preserves_halting (§Normalization) |
+| `Fuzz/Normalization.v` | written | Tait 1967 (from memory), arranged as in Software Foundations vol. 2, v7.1 (2026-08-24), Norm: §The N relation, §Membership in N_T Is Invariant Under Reduction, §Completed Proof using N, with parallel substitution of related closed terms |
 | `Fuzz/Metric.v` | written | The metric on numbers (§2.1, p. 2) and the dot product of Theorem 6.4 (p. 11) of Reed and Pierce, ICFP 2010 (author's copy); `dot_var1`, `mul_inf` and `add_shuffle` written here on 2026-10-20 for NumFuzz's error soundness |
 | `Fuzz/Relation.v` | written | The step-indexed metric logical relation of Reed and Pierce, ICFP 2010 (author's copy), Fig. 7, p. 14, without step indices; not their metric of Fig. 5 |
 | `Fuzz/Bound.v` | written | The metric preservation theorem of Reed and Pierce, ICFP 2010 (author's copy), Theorem 6.4, p. 11, as their Lemma A.2, p. 13, without step indices |
@@ -217,7 +217,7 @@ the paper; no code adapted.
 | `NumFuzz/Inversion.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Fig. 2, p. 8, and the subsumption step of Lemma 4.15's monadic cases, p. 20, by Lemma 4.13, p. 19 |
 | `NumFuzz/Safety.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Lemmas 4.15, p. 20, and 4.18, p. 21, for open terms and without their equality of semantics; determinism as stated after Definition 4.16, p. 21 |
 | `NumFuzz/Reducibility.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Definition 3.6, p. 10, and Fig. 4, p. 11, without the depth index, since a rounding steps |
-| `NumFuzz/Normalization.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Theorem 3.5, p. 10, and Lemma 3.9, p. 11; Tait, JSL 1967, as in `Fuzz/Normalization.v` |
+| `NumFuzz/Normalization.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Theorem 3.5, p. 10, and Lemma 3.9, p. 11; Tait, JSL 1967 (from memory), as in `Fuzz/Normalization.v` |
 | `NumFuzz/Relation.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Definitions 4.1, p. 12, 4.3, p. 14, 4.8, p. 16, and 4.16, p. 21, as a binary relation between the ideal and floating-point runs; the logical relation of `Fuzz/Relation.v` (Reed and Pierce, ICFP 2010, Fig. 7, p. 14, without step indices) |
 | `NumFuzz/RelatedTerms.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Definition 4.16, p. 21, and the proof of Corollary 4.20, p. 22; related terms and substitutions as in `Fuzz/Relation.v` |
 | `NumFuzz/Fundamental.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Definition 4.11, p. 17, and §4.3, pp. 16-20, by the relation of `NumFuzz/Relation.v` in place of the metric semantics; as `Fuzz/Bound.v` |
@@ -245,8 +245,8 @@ here on 2026-10-18, following the papers; no code adapted.
 | `Cost/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994; Danielsson, POPL 2008, §3 and §9.3, for one step counting ticks, call-by-value, with no heap credit |
 | `Cost/Bound.v` | written | Soundness of the time annotations of Danielsson, POPL 2008, §9.3, restated: ticks for reductions, call-by-value for call-by-need, no amortisation over heap credit, the outer grade for the sum of nested ones |
 | `Cost/Sigma.v` | written | σ-calculus laws of Abadi, Cardelli, Curien and Lévy, JFP 1991 (authors' version): Clos, §3.1, p. 11; Id and derived laws, §3.2, pp. 17–18, as in `Fuzz/Sigma.v` |
-| `Cost/Determinism.v` | written | Software Foundations vol. 2, Smallstep and Norm |
-| `Cost/Normalization.v` | written | Tait 1967, arranged as in Software Foundations vol. 2, Norm; computation types in the direct form, where Lindley and Stark, TLCA 2005, need ⊤⊤-lifting for strong normalization |
+| `Cost/Determinism.v` | written | Software Foundations vol. 2, v7.1 (2026-08-24), Norm: step_deterministic (§Determinism), value__normal (§Reduction), step_preserves_halting (§Normalization); execution lemmas written here |
+| `Cost/Normalization.v` | written | Tait 1967 (from memory), arranged as in Software Foundations vol. 2, v7.1 (2026-08-24), Norm: §The N relation, §Membership in N_T Is Invariant Under Reduction, §Completed Proof using N, with parallel substitution of related closed terms; computation types in the direct form, where Lindley and Stark, TLCA 2005, need ⊤⊤-lifting for strong normalization |
 | `Cost/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization), as in `STLC/Canonicity.v`; added 2026-10-20 |
 | `Cost/Patterns.v` | written | Patterns of types with grades exact or bounded below [2] |
 | `Cost/Checker.v` | written | Pierce, TAPL ch. 10 and 16 (synthesis, minimal types, the meet of conditional branches); added 2026-10-20 |
@@ -310,7 +310,7 @@ by Session. Written here on
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `LibSteps/Steps.v` | written | Software Foundations volume 2, chapter Smallstep (Pierce et al.) [1] |
+| `LibSteps/Steps.v` | written | Software Foundations vol. 2, v7.1 (2026-08-24), Smallstep: multi_trans (§Multi-Step Reduction), multistep_congr_1 and _2 and normal_forms_unique (§Normal Forms Again); Norm: step_preserves_halting (§Normalization) [1] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
