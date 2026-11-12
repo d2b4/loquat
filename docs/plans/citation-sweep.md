@@ -43,9 +43,6 @@ Open parts, high-risk first:
       identity types. Split on 2026-11-12 by subsection, the files
       citing each with no row for it, counted as for (6d); §2.15 has
       none; the parts left:
-      - (6d8b) §2.13, booleans (p. 451): 44 files of C1b to C5 and
-        their variants, most citing it in a list such as `§§2.4–2.11
-        and 2.13`, which `git grep -lP '2\.13\b'` finds.
       - (6d8c) §2.14, natural numbers (pp. 451–452): C5's 5 files.
       - (6d8d) §2.16, identity types (pp. 453–455): 21 files of C5 and
         C1a-Conj.
