@@ -8,7 +8,7 @@
     The cofibrations and their rules follow Angiuli, Brunerie, Coquand, Harper, Hou
     (Favonia) and Licata, Syntax and models of Cartesian cubical type
     theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.4.
+    published version, §2.4 (pp. 437–439).
 
     System: CartesianInterval. Layer: algorithms.
 

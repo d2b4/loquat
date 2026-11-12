@@ -14,7 +14,7 @@
     cofibrations of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and
     Licata, Syntax and models of Cartesian cubical type theory,
     Mathematical Structures in Computer Science 31, 2021, published
-    version, §2.4. Moved from C1b's Fundamental.v (CartesianPaths), and
+    version, §2.4 (pp. 437–439). Moved from C1b's Fundamental.v (CartesianPaths), and
     its value at the empty list from C1b's and C1c's Normalization.v, so
     that C1c states it once with C1b. The name [sat] is also that of
     satisfaction in the cube model (Semantics.v); a file that imports both
