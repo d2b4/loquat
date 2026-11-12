@@ -9,13 +9,13 @@ Landed parts are in `git log -- theories/CartesianTarget`.
 
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.
-  - Gluing at sums, beside `NbeReflectSum.v`'s reflection and
-    `NbeRbSum.v`'s readback, definedness and type readback (the parts'
-    readbacks taken under the identity renaming and stage), then all
-    five at identity types,
+  - Reflection, gluing, definedness, readback and type readback at
+    identity types, as at sums (`NbeReflectSum.v`, `NbeSumGlue.v`,
+    `NbeRbSum.v`; the parts' readbacks taken under the identity renaming
+    and stage),
     whose neutral clause asks of reflection at the type what
     `NbeSumRel.v`'s asks at a sum's parts and also relates the
-    endpoints, and the motive `cstat` at both, as `NbeStatNat.v` has it
+    endpoints, and the motive `cstat` at sums and identity types, as `NbeStatNat.v` has it
     at `nat`, next: C4's `NbeStatTeq.v` asks it at every constructor of
     `teq_`. C4's
     `NbeComStage.v` asks its laws of `rsys` restated over clauses
