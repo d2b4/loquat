@@ -211,3 +211,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeStatId.v` | written | this system's `NbeStatSum.v`, the motive at sums, at C5's identity types |
 | `CartesianTarget/NbeStatTeq.v` | written | C4's `NbeStatTeq.v`; C5's constructors of `teq_` |
 | `CartesianTarget/NbeComStage.v` | written | C4's `NbeComStage.v`; C5's stuck compositions over clauses (`DomainCom.v`) |
+| `CartesianTarget/NbeSemJudg.v` | written | C4's `NbeSemJudg.v`; hypotheses satisfied in C1a-Conj's semantics (`Semantics.v`) |
+| `CartesianTarget/NbePerLeft.v` | written | C4's `NbePerLeft.v` |
+| `CartesianTarget/NbeSbSumId.v` | written | this system's `NbeSimSumId.v`, at NbeSbClo.v's relation; C4's `NbeSbRead.v` at `bool` |
+| `CartesianTarget/NbePerSb.v` | written | C4's `NbePerSb.v`; the laws at C5's new types from `NbeSbSumId.v` |

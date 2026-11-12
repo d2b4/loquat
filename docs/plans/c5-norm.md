@@ -10,11 +10,9 @@ Landed parts are in `git log -- theories/CartesianTarget`.
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.
   - The fundamental lemma, from the motive at every derivation
-    (`NbeStatTeq.v`), next. Of C4's files on its path, `NbeSemJudg.v`
-    asks C1a-Conj's `sat` on lists of hypotheses, and `NbePerSb.v`
-    (for the Kan clauses) asks `NbePerMove.v`'s laws of related
-    substitutions (`NbeSbClo.v`), those at the new types too, as
-    `NbeSimSumId.v` has them for similarity; C4's files after
+    (`NbeStatTeq.v`), next. Of C4's files on its path, those whose
+    imports C5 now has are `NbeSemForm.v`, `NbeSemEl.v`,
+    `NbePerLift.v` and `NbeSbLevels.v`; C4's files after
     `NbeComStage.v` read its laws of stuck compositions over C5's
     clauses.
 - (n5) Gluing for soundness, which gives normalization: a term judged
