@@ -12,7 +12,7 @@ Simply typed λ-calculus with booleans. All files written here on
 | --- | --- | --- |
 | `STLC/Syntax.v` | written | Pierce, TAPL ch. 6 (indices), 8–9; de Bruijn 1972; σ-calculus of Abadi, Cardelli, Curien and Lévy (JFP 1991, authors' version, §3.1, pp. 10–11) |
 | `STLC/Typing.v` | written | Pierce, TAPL fig. 3-1, 8-1, 9-1 |
-| `STLC/Substitution.v` | written | The usual stability order, as in MetaRocq's PCUIC |
+| `STLC/Substitution.v` | written | The usual stability order, as in MetaRocq's PCUIC (Sozeau et al., JACM 2025, accepted version, §5.2) |
 | `STLC/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
 | `STLC/Determinism.v` | written | Software Foundations vol. 2, v7.1 (2026-08-24), Norm: step_deterministic (§Determinism), value__normal (§Reduction), step_preserves_halting (§Normalization), multistep_App2; Smallstep: multistep_congr_1 (§Normal Forms Again) |
 | `STLC/Sigma.v` | written | σ-calculus laws of Abadi, Cardelli, Curien and Lévy, JFP 1991 (authors' version): Clos, §3.1, p. 11; Id and derived laws, §3.2, pp. 17–18 |
@@ -92,10 +92,10 @@ copies of those files are gone.
 | File | Kind | Follows |
 | --- | --- | --- |
 | `STLC_NbE/Sigma.v` | written | σ-calculus laws of Abadi, Cardelli, Curien and Lévy, JFP 1991 (authors' version): Clos, §3.1, p. 11; Id and derived laws, §3.2, pp. 17–18, as in `STLC/Sigma.v` [1] |
-| `STLC_NbE/Conversion.v` | written | Typed βη-equality after Harper and Pfenning, TOCL 2005, and Abel, habilitation thesis, 2013 |
+| `STLC_NbE/Conversion.v` | written | Typed βη-equality after Abel, habilitation thesis, 2013, §2.2, Fig. 2.2, there for System T with a rule of reflexivity, here with booleans and reflexivity derived; Harper and Pfenning, TOCL 2005 (authors' version), §2.5, define LF's by parallel conversion and extensionality instead |
 | `STLC_NbE/ConvStability.v` | written | The usual stability order, as in `STLC/Substitution.v` |
 | `STLC_NbE/Normal.v` | written | Normal and neutral forms after Berger and Schwichtenberg, LICS 1991, and Abel, habilitation thesis, 2013, ch. 2, Fig. 2.3, there for System T, here with booleans and a conditional |
-| `STLC_NbE/Semantics.v` | written | Reflection and reification after Berger and Schwichtenberg, LICS 1991 [2] |
+| `STLC_NbE/Semantics.v` | written | Reflection and reification after Berger and Schwichtenberg, LICS 1991 (authors' version), §1, their mse and p→e [2] |
 | `STLC_NbE/LogicalRelation.v` | written | Glueing relation of Altenkirch [3] |
 | `STLC_NbE/Normalization.v` | written | Berger and Schwichtenberg, LICS 1991; soundness as in Abel, habilitation thesis, 2013, §2.6, there for System T over context extensions, here for booleans over renamings |
 | `STLC_NbE/Canonicity.v` | written | Canonicity from normal forms, as in Abel, habilitation thesis, 2013; canonical forms of Pierce, TAPL lemma 9.3.4 |
@@ -104,7 +104,7 @@ copies of those files are gone.
 Notes, continuing the Follows cell of the row marked with their number:
 
 1. `STLC_NbE/Sigma.v`: the equations past `subst1` and `ren S` that STLC lacks
-2. `STLC_NbE/Semantics.v`: Kripke function space after Altenkirch, Hofmann and Streicher, CTCS 1995
+2. `STLC_NbE/Semantics.v`: Kripke function space after Altenkirch, Hofmann and Streicher, CTCS 1995 (authors' version), §2.2, Definition 2, there presheaves over weakenings with one base type, here over renamings with booleans; a conditional on a neutral reflected as Abel, habilitation thesis, 2013, §2.3, reflects primitive recursion on a neutral natural number
 3. `STLC_NbE/LogicalRelation.v`: Hofmann and Streicher, CTCS 1995, in the syntactic form of Abel, habilitation thesis, 2013, §2.6, there for System T over context extensions with liftable neutrals, here for booleans over renamings
 
 ## SystemF
@@ -143,7 +143,7 @@ The multiplicative linear λ-calculus. All files written here on
 | `Linear/Substitution.v` | written | Walker, ATTAPL ch. 1 (substitution lemma), at a de Bruijn index |
 | `Linear/Safety.v` | written | Walker, ATTAPL ch. 1; Wright and Felleisen 1994 |
 | `Linear/Bound.v` | written | Walker, ATTAPL ch. 1 (exact usage); Girard 1987 (multiplicative cut elimination shrinks proofs) |
-| `Linear/Normalization.v` | written | Girard 1987, by the size decrease of `Linear/Bound.v` |
+| `Linear/Normalization.v` | written | Girard 1987, §II.3, p. 5 (proofs diminish in size without structural rules), by the size decrease of `Linear/Bound.v` |
 | `Linear/Checker.v` | written | Hodas and Miller 1994 (input/output contexts); Walker, ATTAPL ch. 1 |
 
 ## Graded

@@ -5,8 +5,9 @@
     Source: Written here. No logical relation is needed: by
     `Linear/Bound.v` each step of a closed linear term decreases its
     size, as cut elimination shrinks multiplicative proofs (Girard,
-    Linear Logic, TCS 50, 1987), and by progress a term that cannot
-    step is a value.
+    Linear Logic, TCS 50, 1987, §II.3, p. 5: without structural rules
+    "the proofs diminish in size during normalization"), and by
+    progress a term that cannot step is a value.
 
     System: Linear. Layer: semantic metatheory.
 

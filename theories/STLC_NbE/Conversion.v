@@ -3,11 +3,18 @@
 
     Source: Written here. The judgment is the typed definitional
     equality of Martin-Löf type theory in its simply typed form, with
-    η for functions, as in Harper and Pfenning (On Equivalence and
-    Canonical Forms in the LF Type Theory, TOCL 6(1), 2005) and Abel
-    (Normalization by Evaluation: Dependent Types and Impredicativity,
-    habilitation thesis, LMU Munich, 2013). There is no η-rule for
-    booleans.
+    η for functions. Its rules are those of Abel (Normalization by
+    Evaluation: Dependent Types and Impredicativity, habilitation
+    thesis, LMU Munich, 2013, §2.2, Figure 2.2, p. 9): β, an η-rule
+    for functions, congruences, symmetry and transitivity; there for
+    System T, with natural numbers and primitive recursion where here
+    are booleans and a conditional, and with a rule of reflexivity
+    where here reflexivity is derived. Harper and Pfenning (On
+    Equivalence and Canonical Forms in the LF Type Theory, TOCL 6(1),
+    2005, authors' version, §2.5, pp. 8–9) define the typed equality
+    of LF otherwise, by parallel conversion and an extensionality rule
+    in place of β and η, with reflexivity admissible. There is no
+    η-rule for booleans.
 
     System: STLC_NbE. Layer: specification.
 

@@ -12,8 +12,12 @@
     refutation of a judgment, or of its [inhabited].
 
     Source: Written here (owner request of 2026-10-22, recorded in
-    docs/process/backlog.md), after the decision procedures of
-    LogRel-Coq's [Decidability.v] as D1 restates them.
+    docs/process/backlog.md), after the shape of LogRel-Coq's
+    [theories/Decidability.v] at commit 9ca549d, whose one procedure,
+    [check], decides typing given derivations of a well-formed context
+    and type and returns a derivation or a refutation. D1 restates it
+    and writes its other procedures, for well-formedness and
+    conversion, to return a derivation or a refutation as it does.
 
     System: LibCert. Layer: algorithms.
 

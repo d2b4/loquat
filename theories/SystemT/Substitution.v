@@ -3,7 +3,9 @@
     Source: Written here. Renaming first, then substitution, with single
     substitution as a corollary: the usual order, as in the stability
     lemmas of MetaRocq's PCUIC (Sozeau et al., JACM 2025,
-    doi:10.1145/3706056).
+    doi:10.1145/3706056, accepted version, §5.2, pp. 37–38:
+    typing_rename, then typing_inst, with weakening and substitution as
+    consequences).
 
     System: SystemT. Layer: syntactic metatheory.
 

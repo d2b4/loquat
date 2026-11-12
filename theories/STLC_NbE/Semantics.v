@@ -6,16 +6,21 @@
 
     Source: Written here, following Berger and Schwichtenberg (An
     Inverse of the Evaluation Functional for Typed λ-calculus, LICS
-    1991) for reflection and reification, and Altenkirch, Hofmann and
-    Streicher (Categorical Reconstruction of a Reduction Free
-    Normalization Proof, CTCS 1995, LNCS 953) for the Kripke function
-    space, here over renamings of de Bruijn indices. Booleans denote
-    the two values or a neutral, so a conditional on a neutral is
-    reflected, as in Abel (Normalization by Evaluation: Dependent Types
-    and Impredicativity, habilitation thesis, LMU Munich, 2013).
-    Evaluation recurses on a copy of the typing judgment in [Type],
-    since a derivation in [Prop] cannot be eliminated into the domain;
-    every typing derivation has such a copy.
+    1991, authors' version, §1, p. 2, their [mse] and [p→e]) for
+    reflection and reification, and Altenkirch, Hofmann and Streicher
+    (Categorical Reconstruction of a Reduction Free Normalization Proof,
+    CTCS 1995, LNCS 953, authors' version, §2.2, Definition 2, fifth
+    page) for the Kripke function space, there presheaves over their
+    category of weakenings, here over all renamings of de Bruijn
+    indices, and with one uninterpreted base type (§2.1) where here are
+    booleans. Booleans denote the two values or a neutral, so a
+    conditional on a neutral is reflected, as Abel (Normalization by
+    Evaluation: Dependent Types and Impredicativity, habilitation
+    thesis, LMU Munich, 2013, §2.3, p. 11) does for natural numbers,
+    which denote their normal forms, and primitive recursion on a
+    neutral. Evaluation recurses on a copy of the typing judgment in
+    [Type], since a derivation in [Prop] cannot be eliminated into the
+    domain; every typing derivation has such a copy.
 
     System: STLC_NbE. Layer: semantic metatheory.
 
