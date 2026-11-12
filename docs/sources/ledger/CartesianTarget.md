@@ -215,3 +215,8 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbePerLeft.v` | written | C4's `NbePerLeft.v` |
 | `CartesianTarget/NbeSbSumId.v` | written | this system's `NbeSimSumId.v`, at NbeSbClo.v's relation; C4's `NbeSbRead.v` at `bool` |
 | `CartesianTarget/NbePerSb.v` | written | C4's `NbePerSb.v`; the laws at C5's new types from `NbeSbSumId.v` |
+| `CartesianTarget/NbeSemForm.v` | written | C4's `NbeSemForm.v`; split hypotheses by C1a-Conj's semantics of a disjunction (`Semantics.v`) |
+| `CartesianTarget/NbeSemEl.v` | written | C4's `NbeSemEl.v` |
+| `CartesianTarget/NbeSbLevels.v` | written | C4's `NbeSbLevels.v`; C5's conjuncts of `eval_sub` and `eval_sup` |
+| `CartesianTarget/NbeSat.v` | written | C1a's `InstanceLaws.v` (`sat`); C1a-Conj's `Semantics.v`, satisfaction and the soundness of entailment |
+| `CartesianTarget/NbeSbDir.v` | written | C4's `NbePerSb.v`, its laws in a direction, split as this system's `NbeSimDir.v` |

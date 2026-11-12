@@ -8,37 +8,19 @@
 
     Source: Written here, following C4's NbeSemJudg.v
     (CartesianUniverses), whose header gives the sources. Departure:
-    C5's hypotheses are C1a-Conj's cofibrations, so a stage satisfies a
-    list of them when it satisfies each in C1a-Conj's semantics
-    ([csat]), where C4's asks each instance entailed without
-    hypotheses; a stage that satisfies hypotheses satisfies what they
-    entail by the soundness of entailment ([csat_cof_le]).
+    C5's hypotheses are C1a-Conj's cofibrations, satisfied at a stage
+    in C1a-Conj's semantics ([csat], NbeSat.v), where C4's ask each
+    instance entailed without hypotheses.
 
     System: CartesianTarget. Layer: algorithms.
 
     License: MIT. *)
 
 From Stdlib Require Import List Arith.
-From Loquat.CartesianInterval_Conj Require Semantics Stability.
-From Loquat.CartesianTarget Require Export NbeSubstWk.
+From Loquat.CartesianInterval_Conj Require Stability.
+From Loquat.CartesianTarget Require Export NbeSubstWk NbeSat.
 From Loquat.CartesianTarget Require Import SubstLaws.
 Import ListNotations.
-
-(** * Stages that satisfy hypotheses *)
-
-(** [csat δ φ]: the stage [δ] satisfies each cofibration of [φ]. *)
-Definition csat (delta : nat -> dim) (phi : list cof) : Prop :=
-  forall c, In c phi -> CartesianInterval_Conj.Semantics.sat delta c.
-
-Lemma csat_nil delta : csat delta [].
-Proof. intros c []. Qed.
-
-(** A stage that satisfies hypotheses satisfies those they entail. *)
-Lemma csat_cof_le delta psi phi :
-  CartesianInterval_Conj.Stability.cof_le psi phi -> csat delta psi -> csat delta phi.
-Proof.
-  intros H Hs c Hc; exact (CartesianInterval_Conj.Semantics.entails_sound _ _ (H c Hc) delta Hs).
-Qed.
 
 (** * Semantic judgments *)
 
