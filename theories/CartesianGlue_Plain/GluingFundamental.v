@@ -20,6 +20,11 @@
     GluingSubst.v or its validity of GluingValid.v, which serve Π, Σ
     and Kan composition.
 
+    Departure from the paper: Theorem 7.4 states [⊩ Γ], [Γ ⊩ t : T] and
+    [Γ ⊩ σ : Δ]; here the clauses for contexts and for the two
+    equalities are trivial, types have a clause of their own, and the
+    syntax has no judgment of substitutions.
+
     System: CartesianGlue_Plain. Layer: algorithms.
 
     License: MIT. *)

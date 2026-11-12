@@ -13,6 +13,10 @@
     evaluation for modal dependent type theory, JFP 33, 2023, §6.4,
     Theorem 6.7 (fundamental), p. 29, published version.
 
+    Departure from the paper: Theorem 6.7 also states [⊨ Γ ≈ Γ'],
+    [Γ ⊨ σ : Δ] and [Γ ⊨ σ ≈ σ' : Δ], judgments this syntax does not
+    have.
+
     System: CartesianPiSigma. Layer: algorithms.
 
     License: MIT. *)

@@ -10,6 +10,11 @@
     the premises of a split and of a composition that the rules reading
     them need.
 
+    Departure from the paper: Theorem 6.7 also states [⊨ Γ ≈ Γ'],
+    [Γ ⊨ σ : Δ] and [Γ ⊨ σ ≈ σ' : Δ], judgments this syntax does not
+    have, and its clause for contexts is [⊨ Γ], where the one here is
+    trivial.
+
     System: CartesianPaths. Layer: algorithms.
 
     License: MIT. *)

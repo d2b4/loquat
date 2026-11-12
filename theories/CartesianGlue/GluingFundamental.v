@@ -27,6 +27,11 @@
     theorem, p. 36, whose proof the paper leaves to its Agda
     development).
 
+    Departure from the paper: Theorem 7.4 states [⊩ Γ], [Γ ⊩ t : T] and
+    [Γ ⊩ σ : Δ]; here the clauses for contexts and for the two
+    equalities are trivial, types have a clause of their own, and the
+    syntax has no judgment of substitutions.
+
     System: CartesianGlue. Layer: algorithms.
 
     License: MIT. *)

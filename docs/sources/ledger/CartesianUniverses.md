@@ -365,7 +365,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeFundCodes.v` | written | The rules of the codes, which C3 lacks, from the semantic rules of `NbeSemCodes.v` and its siblings |
 | `CartesianUniverses/NbeFundLift.v` | written | The equations of the lift of a code, which C3 lacks, from `NbeSemLiftCon.v`, `NbeSemLiftCodes.v` and `NbeSemCodesGlue.v` |
 | `CartesianUniverses/NbeFundEl.v` | written | The equalities of a decoding of a code with its type, which C3 lacks, from `NbeKanLineEl.v`'s `ckan_line_el` |
-| `CartesianUniverses/NbeFundamental.v` | written | C3's `NbeFundamental.v`, `cfundamental`, with the rules of the universes and the codes |
+| `CartesianUniverses/NbeFundamental.v` | written | C3's `NbeFundamental.v`, `cfundamental`, with the rules of the universes and the codes; Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.7, p. 29 |
 | `CartesianUniverses/NbeFundamentalEnv.v` | written | The fundamental lemma at the identity stage and a context's environment, stated once for `GluingTie.v`, `NfOfNbe.v`, `NbeDistinct.v` and `NbeCompleteness.v` |
 | `CartesianUniverses/NbeCompleteness.v` | written | C3's `NbeCompleteness.v`, `nbe_complete`, `nbe_norm`, `nbe_complete_ty` and `nbe_norm_ty` |
 | `CartesianUniverses/NbeDistinct.v` | written | C4-SNe's `Completeness.v`, its distinct type formers, at all of C4's |

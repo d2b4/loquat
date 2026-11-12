@@ -34,9 +34,6 @@ Open parts, high-risk first:
   `Canonicity.v`, `Consistency.v`, `Normalization.v` and
   `*Fundamental.v` files of sections 4 to 7. Split on 2026-11-11 by
   source; those already swept are left out:
-  - (4b) Hu, Jang and Pientka, JFP 33 (2023), Theorems 6.7 and 7.4:
-    the `NbeFundamental.v` and `GluingFundamental.v` files of C1b, C1c,
-    C2, C2-Plain, C3 and C4.
   - (4c) The `Consistency.v` files of C2, C2-Plain, C3 and C4, and
     C4-SNe's `Canonicity.v`, `Fundamental.v` and `CompFundamental.v`.
   - (4d) Section 6: the `Fundamental.v`, `Canonicity.v` and
