@@ -33,7 +33,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/DimStability.v` | written | C3's `DimStability.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `CartesianUniverses/Renaming.v` | written | C3's `Renaming.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 | `CartesianUniverses/Substitution.v` | written | C3's `Substitution.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
-| `CartesianUniverses/DimConv.v` | written | C3's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (pp. 439–440); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianUniverses/DimConv.v` | written | C3's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (pp. 439–440); Huber, arXiv 1607.04156v2, the observation before Remark 4.18 (p. 23) |
 | `CartesianUniverses/Reduction.v` | written | C3's `Reduction.v`; Huber, arXiv 1607.04156v2, §2 (pp. 2–4; its one universe, pp. 4–5), its path types dependent over the dimension, where Huber's `Path` is not; Angiuli et al., MSCS 2021, §2.12 (pp. 449–450) |
 | `CartesianUniverses/SubjectReduction.v` | written | C3's `SubjectReduction.v`; Huber, arXiv 1607.04156v2, §2 (p. 2) |
 | `CartesianUniverses/CtxConv.v` | written | C3's `CtxConv.v`; Angiuli et al., MSCS 2021, §2.4, equality reflection (p. 439); its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |

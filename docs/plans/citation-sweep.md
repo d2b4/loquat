@@ -35,9 +35,6 @@ Open parts, high-risk first:
     the files that (5b) missed. Split on 2026-11-11 into five, by the
     71 files left that day, counted by source and locator; the parts
     left:
-    - (5d2) Remark 4.18 (p. 23), missed by (5b): the `DimConv.v` files
-      of C1c to C5, the `NormalSystems.v` files of C1b to C3, and
-      `CartesianInterval_Conj/Faces.v`: 10 files.
     - (5d3) §3, the predicates and their cases (pp. 6–8), in files
       citing no numbered result: the `Injectivity.v` files of C1b and
       C1c, C1c's `Model.v`, `OpenTypes.v` and `OpenIntro.v`, C2's

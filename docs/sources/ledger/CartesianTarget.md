@@ -36,7 +36,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/DimStability.v` | written | C4's `DimStability.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `CartesianTarget/Renaming.v` | written | C4's `Renaming.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 | `CartesianTarget/Substitution.v` | written | C4's `Substitution.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
-| `CartesianTarget/DimConv.v` | written | C4's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (pp. 439–440); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianTarget/DimConv.v` | written | C4's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (pp. 439–440); Huber, arXiv 1607.04156v2, the observation before Remark 4.18 (p. 23) |
 | `CartesianTarget/Inversion.v` | written | C4's `Inversion.v` |
 | `CartesianTarget/EquivTyping.v` | written | C4's `EquivTyping.v` |
 | `CartesianTarget/KanSystems.v` | written | C4's `KanSystems.v` |

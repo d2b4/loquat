@@ -28,7 +28,7 @@ published version). No code is adapted.
 | `CartesianCircle/DimStability.v` | written | C2's `DimStability.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `CartesianCircle/Renaming.v` | written | C2's `Renaming.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 | `CartesianCircle/Substitution.v` | written | C2's `Substitution.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
-| `CartesianCircle/DimConv.v` | written | C2's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (pp. 439–440); Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianCircle/DimConv.v` | written | C2's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (pp. 439–440); Huber, arXiv 1607.04156v2, the observation before Remark 4.18 (p. 23) |
 | `CartesianCircle/Reduction.v` | written | C2's `Reduction.v`; Huber, arXiv 1607.04156v2, §2 (pp. 2–4), its path types dependent over the dimension, where Huber's `Path` is not; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 11 (p. 21) |
 | `CartesianCircle/SubjectReduction.v` | written | C2's `SubjectReduction.v`; Huber, arXiv 1607.04156v2, §2 (p. 2) |
 | `CartesianCircle/CtxConv.v` | written | C2's `CtxConv.v`; Angiuli et al., MSCS 2021, §2.4, equality reflection (p. 439); its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |

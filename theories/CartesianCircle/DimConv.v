@@ -13,7 +13,11 @@
     reflection (p. 439), with the congruence rules it gives for
     [r = r'] (p. 440), makes an entailed equation of dimensions an equality of
     the judgments that mention them; and Huber, Canonicity for Cubical
-    Type Theory, arXiv 1607.04156v2, Remark 4.18 (p. 23).
+    Type Theory, arXiv 1607.04156v2, the observation before Remark
+    4.18 (p. 23), that in [Γ, α] the substitution [ᾱp] is the identity
+    up to judgmental equality, of which the theorem here is the
+    analogue, and which the remark uses to recover a judgment under a
+    restriction from its instances.
 
     The hypothesis on [σ] is C1a's [entails_unifier], whose laws are
     C1a's Unifiers.v. The right side of each equation need not be typed

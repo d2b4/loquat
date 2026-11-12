@@ -461,3 +461,13 @@ the version read, the locator, the date, and the verdict.
 | `CartesianTarget/SubjectReduction.v` | Huber, arXiv 1607.04156v2 | §2 (p. 2) | 2026-11-11 | matches: `red_tm_eq` states the paper's judgmental equality of a step (p. 2) for terms, the only reduction here; determinism is in `Determinism.v` |
 | `CartesianTarget/Determinism.v` | Huber, arXiv 1607.04156v2 | §2 (p. 2) | 2026-11-11 | matches: `red_det` is the paper's determinism, a step's target fixed by its source whatever the types of two steps |
 | `CartesianPiSigma/ModelReduction.v` | Huber, arXiv 1607.04156v2 | §2 (pp. 2–4) | 2026-11-11 | matches: through C1c's `Reduction.v`, whose departures are named, with its own from that file (no types or context, `com` by its tube when its cofibration holds, `bool` to its base); `whstep_det` is the paper's determinism for these untyped steps |
+| `CartesianPiSigma/DimConv.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 and the observation before it (p. 23) | 2026-11-11 | differs, reworded: cited Remark 4.18 bare; `judg_dsubst_conv` is the analogue of the observation before it, ᾱp the identity in Γ, α up to judgmental equality, which the remark uses; now named, as in C1b's |
+| `CartesianGlue/DimConv.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 and the observation before it (p. 23) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianCircle/DimConv.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 and the observation before it (p. 23) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianUniverses/DimConv.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 and the observation before it (p. 23) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianTarget/DimConv.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 and the observation before it (p. 23) | 2026-11-11 | differs, reworded: as C1c's |
+| `CartesianPaths/NormalSystems.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches: the remark recovers I, α ⊢ J from its instance at ᾱ by substituting along p, as each branch here is normalized at the most general unifier of its equation and brought back under it |
+| `CartesianPiSigma/NormalSystems.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches: as C1b's |
+| `CartesianGlue/NormalSystems.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches: as C1b's |
+| `CartesianCircle/NormalSystems.v` | Huber, arXiv 1607.04156v2 | Remark 4.18 (p. 23) | 2026-11-11 | matches: as C1b's |
+| `CartesianInterval_Conj/Faces.v` | Huber, arXiv 1607.04156v2 | the observation before Remark 4.18 (p. 23) | 2026-11-11 | matches: an irreducible α with its substitution ᾱ, here a conjunction of equations, as C1a's `Faces.v` |
