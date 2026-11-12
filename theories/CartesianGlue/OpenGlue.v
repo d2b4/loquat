@@ -10,7 +10,14 @@
     Source: Written here, following Huber, Canonicity for Cubical Type
     Theory, arXiv 1607.04156v2, §3, Case Gl-C (p. 8), whose
     quantification over the annotations of [unglue] these laws serve,
-    and rule Gl-E (p. 7), as Injectivity.v's [glue_eq] states it.
+    and rule Gl-E (p. 7), as Injectivity.v's [glue_eq] states it. They
+    differ: an annotation here ([glue_ann]) is judgmentally equal to
+    the type's and has a cofibration that entails and is entailed by
+    the type's, where Case Gl-C's is an equivalence forced equal to
+    the type's at the same cofibration; and [glue_eq] compares two
+    Glue types' cofibrations up to mutual entailment, where Gl-E has
+    one, and their partial types where the cofibration holds, where
+    Gl-E asks the Glue types forced equal there.
     The proofs but [whd_cases]'s are LibCubical.OpenGlue's, taken at
     C1a's and this row's syntax, judgments and computability.
 

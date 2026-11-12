@@ -17,7 +17,13 @@
     and proofs are those of C2's and C3's [OpenGlue.v] (CartesianGlue,
     CartesianCircle), written for Huber, Canonicity for Cubical Type
     Theory, arXiv 1607.04156v2, §3, Case Gl-C (p. 8) and rule Gl-E
-    (p. 7).
+    (p. 7), from which they differ: an annotation of [unglue] is
+    judgmentally equal to the type's, with a cofibration entailing and
+    entailed by the type's, where Case Gl-C's is an equivalence forced
+    equal to the type's at the same cofibration; and an equality of
+    Glue types compares cofibrations up to mutual entailment and
+    partial types where the cofibration holds, where Gl-E has one
+    cofibration and asks the Glue types forced equal there.
 
     System: LibCubical. Layer: semantic metatheory.
 

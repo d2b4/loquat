@@ -9,9 +9,16 @@
 
     Source: Written here, following C2's OpenGlue.v (CartesianGlue),
     whose statements hold over C3's judgments, with the circle's case
-    where a type is taken apart by its head, and through it Huber,
-    Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §3, Case
-    Gl-C (p. 8) and rule Gl-E (p. 7).
+    where a type is taken apart by its head, and Huber, Canonicity for
+    Cubical Type Theory, arXiv 1607.04156v2, §3, Case Gl-C (p. 8) and
+    rule Gl-E (p. 7), from which they differ as C2's do: an annotation
+    of [unglue] is judgmentally equal to the type's, with a
+    cofibration entailing and entailed by the type's, where Case
+    Gl-C's is an equivalence forced equal to the type's at the same
+    cofibration; and an equality of Glue types ([glue_eq]) compares
+    cofibrations up to mutual entailment and partial types where the
+    cofibration holds, where Gl-E has one cofibration and asks the
+    Glue types forced equal there.
     The proofs but [whd_cases]'s are LibCubical.OpenGlue's, taken at
     C1a's and this row's syntax, judgments and computability.
 

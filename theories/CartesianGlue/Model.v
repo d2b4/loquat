@@ -25,9 +25,13 @@
       are, their cofibrations hold after the same substitutions of
       dimensions, and after each substitution where they hold, their
       partial types, their equivalence types and their equivalences
-      are equal, as Huber's rule Gl-E (p. 7) asks; the relations are
-      not Kripke as Huber's are, as quantifying over substitutions is
-      left to the lines and the closing of the next parts.
+      are equal. Huber's rule Gl-E (p. 7) has one cofibration on both
+      sides, asks the bases equal after every substitution, and asks
+      the Glue types themselves equal where the cofibration holds,
+      which is their partial types' equality here, as a Glue type
+      there is read as its partial type. The relations are not Kripke
+      as Huber's are, as quantifying over substitutions is left to the
+      lines and the closing of the next parts.
     - The domain of a Π type asks for arguments related, and two Π
       types for domains equal, after every substitution of dimensions
       ([ksty], [kteq]), as all of Huber's relations do; the other
@@ -47,8 +51,11 @@
     - Two terms are equal at a Glue type whose cofibration fails when
       both reduce to [glue]s off their cofibrations whose bases are
       equal at the base type, as two booleans are when both reduce to
-      one of [true] and [false]; Huber asks instead that their
-      [unglue]s be equal (p. 8).
+      one of [true] and [false], at the instance only. Huber's cases
+      Gl-C (p. 8) ask instead that the terms be related at the Glue
+      type after every substitution where its cofibration holds, and
+      their [unglue]s equal after every substitution, for one term
+      along every equivalence forced equal to the type's.
     The size [ty_msize] is not NormalForms.v's [ty_size], which the
     open computability uses: a Glue type's must exceed its equivalence
     type's. NormalForms.v is required, not imported, for its

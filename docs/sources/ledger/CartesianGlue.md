@@ -40,7 +40,7 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/OpenComputability.v` | written | Huber, arXiv 1607.04156v2, §3, Case Gl-C (p. 8); C1c's `OpenComputability.v` |
 | `CartesianGlue/OpenTypes.v` | written | Huber, arXiv 1607.04156v2, §3, rule Gl-C (p. 7); C1c's `OpenTypes.v` |
 | `CartesianGlue/OpenStability.v` | written | Huber, arXiv 1607.04156v2, Lemma 3.6 (p. 10); C1c's `OpenStability.v` |
-| `CartesianGlue/OpenGlue.v` | written | Huber, arXiv 1607.04156v2, §3, Case Gl-C (p. 8), rule Gl-E (p. 7); the proofs of its lemmas but `whd_cases` are `LibCubical/OpenGlue.v`'s since 2026-11-04 |
+| `CartesianGlue/OpenGlue.v` | written | Huber, arXiv 1607.04156v2, §3, Case Gl-C (p. 8), rule Gl-E (p. 7), differing in annotations of `unglue` judgmentally equal with cofibrations entailing each other, where Case Gl-C's are forced equal at one, and in `glue_eq`'s departures from Gl-E, which `Injectivity.v`'s row names; the proofs of its lemmas but `whd_cases` are `LibCubical/OpenGlue.v`'s since 2026-11-04 |
 | `CartesianGlue/OpenConversion.v` | written | Huber, arXiv 1607.04156v2, Lemmas 3.8 (p. 10) and 3.11 (p. 13); C1c's `OpenConversion.v` |
 | `CartesianGlue/Reflection.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9); C1c's `Reflection.v` |
 | `CartesianGlue/ReflectionTypes.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 7 (p. 9), Appendix C, Fig. 12 (p. 22); C1c's `ReflectionTypes.v` |
@@ -82,8 +82,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/Normalization.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Theorems 41 and 42 (p. 12); C1c's `Normalization.v` |
 | `CartesianGlue/NormalTrees.v` | written | Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); C1c's `NormalTrees.v` |
 | `CartesianGlue/ModelReduction.v` | written | C1c's `ModelReduction.v`; Huber, arXiv 1607.04156v2, §2 (pp. 2–4) |
-| `CartesianGlue/Model.v` | written | C1c's `Model.v`; Huber, arXiv 1607.04156v2, §2 (p. 3) and §3 (pp. 6–8, rules Gl-C and Gl-E on p. 7) |
-| `CartesianGlue/ModelUnfold.v` | written | C1c's `Model.v`, its unfolding equations; Huber, arXiv 1607.04156v2, §3 (pp. 6–8, rules Gl-C and Gl-E on p. 7, case Gl-C of elements on p. 8) |
+| `CartesianGlue/Model.v` | written | C1c's `Model.v`; Huber, arXiv 1607.04156v2, §2 (p. 3) and §3 (pp. 6–8, rules Gl-C and Gl-E on p. 7, cases Gl-C on p. 8), differing from Gl-E in two cofibrations holding together, bases equal at the instance and partial types equal where Gl-E asks the Glue types equal, and from the cases Gl-C in relating terms by their `glue`s' bases at the instance where they ask the `unglue`s equal after every substitution and the terms related on the cofibration |
+| `CartesianGlue/ModelUnfold.v` | written | C1c's `Model.v`, its unfolding equations; Huber, arXiv 1607.04156v2, §3 (pp. 6–8, rules Gl-C and Gl-E on p. 7, cases Gl-C on p. 8), differing from them as `Model.v` does |
 | `CartesianGlue/ModelExpand.v` | written | C1c's `ModelPer.v`, its closure under reduction; Huber, arXiv 1607.04156v2, §3 (Lemma 3.11, p. 13) |
 | `CartesianGlue/ModelPerFaces.v` | written | C1c's `ModelPer.v`, its `core`; Huber, arXiv 1607.04156v2, §3 (Lemma 3.8, p. 10) |
 | `CartesianGlue/ModelPer.v` | written | C1c's `ModelPer.v`; Huber, arXiv 1607.04156v2, §3 (Lemma 3.8, p. 10) |

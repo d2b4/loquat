@@ -29,9 +29,6 @@ locator, so that one reading serves the group.
 
 Open parts, high-risk first:
 
-- (2) The other files citing Huber, arXiv 1607.04156v2, §3, rules Gl-C
-  and Gl-E and case Gl-C (pp. 7–8): `Model.v`, `ModelUnfold.v` and
-  `OpenGlue.v` of C2, `OpenGlue.v` of C3, and `LibCubical/OpenGlue.v`.
 - (3) Files whose header or ledger row says a work was read "through"
   another file or "through it", which the sweep of 2026-11-11 and a
   sibling repository's found overstated more often than others:

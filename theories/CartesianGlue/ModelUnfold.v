@@ -4,10 +4,17 @@
 
     Source: Written here, following C1c's Model.v (CartesianPiSigma),
     whose unfolding equations these extend with those of Glue types,
-    and through it Huber, Canonicity for Cubical Type Theory, arXiv
-    1607.04156v2, §3 (pp. 6–8): the rules Gl-C and Gl-E (p. 7) and
-    the case Gl-C of elements (p. 8), with the departures that
-    Model.v's header lists.
+    and Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2,
+    §3 (pp. 6–8): the rules Gl-C and Gl-E (p. 7) and the cases Gl-C of
+    elements and of their equality (p. 8), with the departures that
+    Model.v's header lists, among them: two Glue types' cofibrations
+    hold together where Gl-E has one, their bases are equal at the
+    instance and their partial types where the cofibration holds,
+    where Gl-E asks the bases equal after every substitution and the
+    Glue types equal there; and two terms are equal when they reduce
+    to [glue]s with equal bases, where the cases Gl-C ask their
+    [unglue]s equal after every substitution and the terms related
+    where the cofibration holds.
 
     System: CartesianGlue. Layer: semantic metatheory.
 
