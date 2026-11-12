@@ -6,7 +6,7 @@
     Source: Written here, following Kellison and Hsu (Numerical Fuzz: A
     Type System for Rounding Error Analysis, arXiv 2405.04612v2): the
     termination theorem (Theorem 3.5, p. 10), by the fundamental lemma
-    for open terms (Lemma 3.9 and its proof, p. 11). This is Tait's
+    for open terms (Lemma 3.9 and its proof, pp. 11-12). This is Tait's
     method (Intensional interpretations of functionals of finite type
     I, JSL 32, 1967), as in `Fuzz/Normalization.v`, with substitutions
     of values that need not be closed.

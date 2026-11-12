@@ -6,11 +6,15 @@
 
     Source: Written here, following Kellison and Hsu (Numerical Fuzz: A
     Type System for Rounding Error Analysis, arXiv 2405.04612v2): the
-    preservation lemma (Lemma 4.15, p. 20), here for open terms and
-    with the vector of sensitivities kept. The paper states
-    determinism of the ideal and floating-point semantics without proof
-    (§4.4, after Definition 4.16, p. 21), and progress only through its
-    termination theorem (Theorem 3.5, p. 10).
+    preservation lemmas, Lemma 4.15, p. 20, for the steps of Fig. 3,
+    and Lemma 4.18, p. 21, for the ideal and floating-point steps of
+    Definition 4.16, which round as the steps here do; here for open
+    terms, with the vector of sensitivities kept, and without the
+    lemmas' equality of the two derivations' semantics, which no file
+    here defines. The paper states determinism of the ideal and
+    floating-point semantics without proof (§4.4, after Definition
+    4.16, p. 21), and progress only through its termination theorem
+    (Theorem 3.5, p. 10).
 
     System: NumFuzz. Layer: syntactic metatheory.
 

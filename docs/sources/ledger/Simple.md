@@ -214,9 +214,9 @@ the paper; no code adapted.
 | `NumFuzz/Sigma.v` | written | σ-calculus composition laws, as in `Fuzz/Sigma.v` |
 | `NumFuzz/Weakening.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Lemma 3.3, p. 9, at a de Bruijn index; vectors as in `Graded/UsageSubst.v` |
 | `NumFuzz/Substitution.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Lemma 3.4, p. 10, for open values; the substitution lemma for usage of Atkey, LICS 2018, as in `Graded/UsageSubst.v` |
-| `NumFuzz/Inversion.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Fig. 2, p. 8, and the subsumption step of Lemma 4.15, p. 20 |
-| `NumFuzz/Safety.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Lemma 4.15, p. 20, for open terms; determinism as stated after Definition 4.16, p. 21 |
-| `NumFuzz/Reducibility.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Definition 3.6, Fig. 4, p. 11, without the depth index, since a rounding steps |
+| `NumFuzz/Inversion.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Fig. 2, p. 8, and the subsumption step of Lemma 4.15's monadic cases, p. 20, by Lemma 4.13, p. 19 |
+| `NumFuzz/Safety.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Lemmas 4.15, p. 20, and 4.18, p. 21, for open terms and without their equality of semantics; determinism as stated after Definition 4.16, p. 21 |
+| `NumFuzz/Reducibility.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Definition 3.6, p. 10, and Fig. 4, p. 11, without the depth index, since a rounding steps |
 | `NumFuzz/Normalization.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Theorem 3.5, p. 10, and Lemma 3.9, p. 11; Tait, JSL 1967, as in `Fuzz/Normalization.v` |
 | `NumFuzz/Relation.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Definitions 4.1, p. 12, 4.3, p. 14, 4.8, p. 16, and 4.16, p. 21, as a binary relation between the ideal and floating-point runs; the metric relation of `Fuzz/Relation.v` (Reed and Pierce, ICFP 2010) |
 | `NumFuzz/RelatedTerms.v` | written | Kellison and Hsu, arXiv 2405.04612v2, Definition 4.16, p. 21, and the proof of Corollary 4.20, p. 22; related terms and substitutions as in `Fuzz/Relation.v` |

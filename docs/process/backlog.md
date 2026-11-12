@@ -24,10 +24,6 @@ the work it names lands or its question is answered. Not here:
   blocked on the owner's choice of a model in which univalence and
   resizing hold (owner decision of 2026-10-20, in
   [decisions.md](decisions.md)).
-- 2026-10-19: check the venue of Kellison and Hsu, "Numerical Fuzz: a
-  type system for rounding error analysis" (arXiv 2405.04612), which
-  NumFuzz follows: PLDI 2024 is as relayed by the owner and not yet
-  checked here.
 - 2026-10-19: deduplication of the ladder into `LibLogRel` (owner
   decision of 2026-10-19, in [decisions.md](decisions.md)). The groups
   already moved are in `git log -- theories/LibLogRel`, whose commits

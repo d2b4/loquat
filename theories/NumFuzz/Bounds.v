@@ -11,8 +11,8 @@
     decision of 2026-10-21, which extend the least sensitivities of the
     bottom-up inference of Kellison and Hsu (Numerical Fuzz: A Type
     System for Rounding Error Analysis, arXiv 2405.04612v2, §6.1, Fig.
-    10, p. 26), whose rules for [letin] and [case] take [s > 0] in the
-    declarative system.
+    10, p. 26); the declarative rules for [letin] and [case] take
+    [s > 0] (Fig. 2, p. 8).
 
     System: NumFuzz. Layer: algorithms.
 

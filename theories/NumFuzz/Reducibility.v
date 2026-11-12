@@ -6,11 +6,12 @@
 
     Source: Written here, following Kellison and Hsu (Numerical Fuzz: A
     Type System for Rounding Error Analysis, arXiv 2405.04612v2): the
-    reducibility predicate of Definition 3.6 and Fig. 4, p. 11. There a
-    rounding is a value that does not step, so a computation is a tree
-    of sequences and the predicate at a monadic type is indexed by the
-    depth of the tree; here a rounding steps (`NumFuzz/Typing.v`), so a
-    computation reduces to a return and no index is needed.
+    reducibility predicate of Definition 3.6, p. 10, and Fig. 4, p. 11.
+    There a rounding is a value that does not step, so a computation is
+    a tree of sequences and the predicate at a monadic type is indexed
+    by the depth of the tree; here a rounding steps
+    (`NumFuzz/Typing.v`), so a computation reduces to a return and no
+    index is needed.
 
     System: NumFuzz. Layer: semantic metatheory.
 

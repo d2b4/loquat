@@ -30,4 +30,26 @@ locator, so that one reading serves the group.
 Open parts, high-risk first:
 
 - (7) Sections 1 to 6 and `NumFuzz`, `Session`, `AARA` and `Cost`, by
-  source.
+  source. On 2026-11-12, a case-insensitive pattern adding `chapter`,
+  `section`, `rule`, `table`, `p.` and `pp.` to the inventory's finds
+  about 100 files outside section 7; the dependent ladder's files cite
+  LogRel-Coq by file, which part (3) swept.
+  - (7b) `Session`: Wadler, "Propositions as sessions", JFP 24(2-3),
+    2014, and Caires and Pfenning, CONCUR 2010, author's version; 9
+    files, 2 with a row for Wadler.
+  - (7c) `AARA`: Hoffmann, Aehlig and Hofmann, "Multivariate amortized
+    resource analysis", POPL 2011, preprint of 2010-11-08; 8 files.
+  - (7d) `Cost`: Moggi, I&C 93(1), 1991; Danielsson, POPL 2008;
+    Katsumata, POPL 2014; Lindley and Stark, TLCA 2005; 8 files, 2
+    with a row.
+  - (7e) The HoTT book (2013), §§3.5 and 4.4: 8 files of `LibLogRel`,
+    `MLTTTarget` and `MLTTUnivalence`.
+  - (7f) Abel's habilitation thesis (2013), chapter 2 (3 files of
+    `STLC_NbE`), and Girard, Lafont and Taylor, Proofs and Types
+    (1989), chapter 14 (3 files of `SystemF`).
+  - (7g) Pierce, Types and Programming Languages (2002) and Advanced
+    Topics (2005), and Harper, Practical Foundations (2nd ed., 2016):
+    about 40 files of section 1, `SystemF`, `Linear`, `Graded`, `Fuzz`
+    and `Cost`.
+  - (7h) The files of sections 1 to 6 naming a source and having no
+    row, after the parts above (pitfalls, 2026-11-12).

@@ -96,7 +96,9 @@ only.
   soundness as metric preservation, proved on paper with step-indexed
   logical relations.
 - **Kellison and Hsu**, "Numerical Fuzz: A Type System for Rounding
-  Error Analysis", PLDI 2024, doi:10.1145/3656456. Forward rounding
+  Error Analysis", PLDI 2024, PACMPL 8(PLDI), article 226,
+  doi:10.1145/3656456, as the acmart metadata of arXiv 2405.04612v2's
+  LaTeX source gives them (read 2026-11-12). Forward rounding
   error by a graded monad, with soundness proved on paper. A search on
   2026-10-17 found no mechanized soundness proof.
 - **Kellison, Zielinski, Bindel and Hsu**, "Bean: A Language for

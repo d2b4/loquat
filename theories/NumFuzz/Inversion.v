@@ -5,9 +5,10 @@
 
     Source: Written here, following Kellison and Hsu (Numerical Fuzz: A
     Type System for Rounding Error Analysis, arXiv 2405.04612v2): the
-    typing rules of Fig. 2, p. 8, whose subsumption is assumed away at
-    the start of each case of the proof of preservation (Lemma 4.15,
-    p. 20, by Lemma 4.13).
+    typing rules of Fig. 2, p. 8, whose subsumption the proof of
+    preservation assumes away at the start of its two monadic cases
+    (Lemma 4.15, p. 20, by Lemma 4.13, p. 19); its other cases are
+    Fuzz's.
 
     System: NumFuzz. Layer: syntactic metatheory.
 
