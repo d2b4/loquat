@@ -10,17 +10,15 @@ Landed parts are in `git log -- theories/CartesianTarget`.
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.
   - The fundamental lemma, from the motive at every derivation
-    (`NbeStatTeq.v`), next. Of C4's files on its path, those whose
-    imports C5 now has are `NbeKanAlignTube.v`, `NbeKanCof.v`,
-    `NbeKanEl.v`, `NbeKanIcomContr.v`, `NbeKanIcomTube.v`,
-    `NbeKanRightLayers.v` and `NbeKanUHyps.v`, and `NbeComElNe.v`,
-    which reads a stuck composition at a decoding on the faces of its
-    cofibration, which C5 reads at consistent clauses. C4's
-    Kan predicate at every valid line (`NbeKanLineAll.v`) needs cases at
-    C5's natural numbers, empty, unit, sum and identity types, which
-    `NbeKanValid.v`'s `ckv` now reads; `NbeKanLine.v` has those at
-    `bool`, paths and Σ, `NbeKanLinePi.v` at Π and `NbeKanLineGlue.v`
-    at Glue types.
+    (`NbeStatTeq.v`), next. Of C4's files on its path, the one whose
+    imports C5 now has is `NbeComElNe.v`, which reads a stuck
+    composition at a decoding on the faces of its cofibration, which
+    C5 reads at consistent clauses; the rest of the path waits on it.
+    C4's Kan predicate at every valid line (`NbeKanLineAll.v`) needs
+    cases at C5's natural numbers, empty, unit, sum and identity types,
+    which `NbeKanValid.v`'s `ckv` now reads; `NbeKanLine.v` has those at
+    `bool`, paths and Σ, `NbeKanLinePi.v` at Π, and `NbeKanLineGlue.v`
+    and `NbeKanLineGlueAll.v` at Glue types.
     C4's readings of a stuck composition on
     faces (C1a's `StageCases.v`) are C5's at consistent clauses
     (`NbeStageCases.v`, as in `NbeComRead.v`). C4's `ReadingOrder.v` is C5's
