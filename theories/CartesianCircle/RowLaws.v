@@ -30,7 +30,6 @@ Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
   Definition ty_dsubst_TPi sigma A B := eq_refl (ty_dsubst sigma (TPi A B)).
   Definition ty_dsubst_TPath sigma A a0 a1 := eq_refl (ty_dsubst sigma (TPath A a0 a1)).
   Definition tm_dsubst_var sigma n := eq_refl (tm_dsubst sigma (var n)).
-  Definition tm_dsubst_app sigma t u := eq_refl (tm_dsubst sigma (app t u)).
   Definition tm_dsubst_papp sigma t r := eq_refl (tm_dsubst sigma (papp t r)).
   Definition tm_dsubst_tsplit sigma a t b u := eq_refl (tm_dsubst sigma (tsplit a t b u)).
   Definition ty_ren_TSigma xi A B := eq_refl (ty_ren xi (TSigma A B)).
@@ -61,14 +60,12 @@ Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
   Definition tm_ren_comp := Loquat.CartesianCircle.SyntaxLaws.tm_ren_comp.
   Definition tm_ren_dshift := Loquat.CartesianCircle.SyntaxLaws.tm_ren_dshift.
   Definition ty_ren_up_shift := Loquat.CartesianCircle.ContextLaws.ty_ren_up_shift.
-  Definition tm_dsubst_ren := Loquat.CartesianCircle.SyntaxLaws.tm_dsubst_ren.
   Definition tm_dsubst_up_shift := Loquat.CartesianCircle.SyntaxLaws.tm_dsubst_up_shift.
   Definition ty_subst_dshift := Loquat.CartesianCircle.SubstLaws.ty_subst_dshift.
   Definition tm_subst_dshift := Loquat.CartesianCircle.SubstLaws.tm_subst_dshift.
   Definition ty_subst_up_shift := Loquat.CartesianCircle.SubstLaws.ty_subst_up_shift.
   Definition tm_subst_up_shift := Loquat.CartesianCircle.SubstLaws.tm_subst_up_shift.
   Definition csubst_csubst1 := Loquat.CartesianInterval.SyntaxLaws.csubst_csubst1.
-  Definition ty_ren_dsubst1 := Loquat.CartesianCircle.SyntaxLaws.ty_ren_dsubst1.
   Definition tm_ren_dsubst1 := Loquat.CartesianCircle.SyntaxLaws.tm_ren_dsubst1.
   Definition tm_dsubst_fill := Loquat.CartesianCircle.Induction.tm_dsubst_fill.
   Definition tm_ren_fill := Loquat.CartesianCircle.Induction.tm_ren_fill.

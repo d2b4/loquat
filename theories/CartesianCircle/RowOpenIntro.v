@@ -5,7 +5,9 @@
     `LibCubical/OpenIntroRow.v`'s [OpenIntroJudgments] takes, each
     bound to C3's own. With them, the substitution of dimensions in
     the typing and the equality of terms under any cofibrations, which
-    `RowOpenKanPath.v` and `RowOpenTermsGlue.v` both take.
+    `RowOpenKanPath.v` and `RowOpenTermsGlue.v` both take, and C3's
+    renamings and the stability of computability under them, which
+    `RowOpenGlueRules.v` and `RowOpenKanPi.v` both take.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -54,4 +56,7 @@ Module R <: Loquat.LibCubical.OpenIntroRow.OpenIntroJudgments.
     proj1 (proj2 (proj2 Loquat.CartesianCircle.DimStability.judg_dsubst)).
   Definition tm_eq_dsubst_cof :=
     proj2 (proj2 (proj2 (proj2 Loquat.CartesianCircle.DimStability.judg_dsubst))).
+  Definition ren_ok := Loquat.CartesianCircle.ContextLaws.ren_ok.
+  Definition ocompty_ren := Loquat.CartesianCircle.OpenStability.ocompty_ren.
+  Definition ocomp_ren := Loquat.CartesianCircle.OpenStability.ocomp_ren.
 End R.

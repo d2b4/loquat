@@ -13,13 +13,12 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Decision.
-From Loquat.CartesianGlue Require ComGlueLaws ContextLaws OpenComputability OpenGlue
-  OpenStability OpenTypes Reflection Renaming RowOpenIntro Typing.
+From Loquat.CartesianGlue Require ComGlueLaws OpenComputability OpenGlue OpenTypes
+  Reflection Renaming RowOpenIntro Typing.
 From Loquat.LibCubical Require OpenGlueRulesRow.
 
 Module R <: Loquat.LibCubical.OpenGlueRulesRow.OpenGlueRulesJudgments.
   Include Loquat.CartesianGlue.RowOpenIntro.R.
-  Definition ren_ok := Loquat.CartesianGlue.ContextLaws.ren_ok.
   Definition neutral_at := Loquat.CartesianGlue.Reflection.neutral_at.
   Definition ty_dsubst_glue sigma a T f B := eq_refl (ty_dsubst sigma (TGlue a T f B)).
   Definition tm_dsubst_app_fun sigma f t := eq_refl (tm_dsubst sigma (app (equiv_fun f) t)).
@@ -41,8 +40,6 @@ Module R <: Loquat.LibCubical.OpenGlueRulesRow.OpenGlueRulesJudgments.
   Definition ocompty_glue := Loquat.CartesianGlue.OpenTypes.ocompty_glue.
   Definition ocomp_glue := Loquat.CartesianGlue.OpenComputability.ocomp_glue.
   Definition reflect := Loquat.CartesianGlue.Reflection.reflect.
-  Definition ocompty_ren := Loquat.CartesianGlue.OpenStability.ocompty_ren.
-  Definition ocomp_ren := Loquat.CartesianGlue.OpenStability.ocomp_ren.
   Definition ocomp_unglue := Loquat.CartesianGlue.OpenComputability.ocomp_unglue.
   Definition ocomp_glue_face := Loquat.CartesianGlue.OpenComputability.ocomp_glue_face.
   Definition ocomp_equiv_app := Loquat.CartesianGlue.OpenGlue.ocomp_equiv_app.

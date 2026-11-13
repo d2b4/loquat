@@ -7,7 +7,8 @@
     and its rule of formation of Glue types, which `RowGlueTyping.v`
     and `RowOpenTermsGlue.v` both take, and its rule of the first
     projection, which `RowGlueTyping.v` and `RowOpenKanSigma.v` both
-    take.
+    take, and its rule of application and the computation of renaming
+    at Π types, which `RowEquivTyping.v` and `RowOpenKanPi.v` both take.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -62,4 +63,6 @@ Module R <: Loquat.LibCubical.KanSystemsRow.KanJudgments.
   Definition T_var := Loquat.CartesianGlue.Typing.T_var.
   Definition W_glue := Loquat.CartesianGlue.Typing.W_glue.
   Definition T_fst := Loquat.CartesianGlue.Typing.T_fst.
+  Definition ty_ren_pi xi A B := eq_refl (ty_ren xi (TPi A B)).
+  Definition T_app := Loquat.CartesianGlue.Typing.T_app.
 End R.

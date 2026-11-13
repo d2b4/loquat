@@ -41,7 +41,6 @@ near theories/CartesianGlue/NormalSystems.v  of theories/CartesianPiSigma/Normal
 near theories/CartesianGlue/NormalTrees.v  of theories/CartesianPiSigma/NormalTrees.v, made before the check began on 2026-11-13
 near theories/CartesianGlue/Normalization.v  of theories/CartesianPiSigma/Normalization.v, made before the check began on 2026-11-13
 near theories/CartesianGlue/OpenIf.v  of theories/CartesianPiSigma/OpenIf.v, made before the check began on 2026-11-13
-near theories/CartesianGlue/OpenKanPi.v  of theories/CartesianPiSigma/OpenKanPi.v, made before the check began on 2026-11-13
 near theories/CartesianGlue/OpenSubst.v  of theories/CartesianPiSigma/OpenSubst.v, made before the check began on 2026-11-13
 near theories/CartesianGlue/ReadingLaws.v  of theories/CartesianPiSigma/ReadingLaws.v, made before the check began on 2026-11-13
 near theories/CartesianGlue/RenLaws.v  of theories/CartesianPiSigma/RenLaws.v, made before the check began on 2026-11-13

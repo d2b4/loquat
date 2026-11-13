@@ -19,7 +19,6 @@ Module R <: Loquat.LibCubical.EquivTypingRow.EquivJudgments.
   Include Loquat.CartesianCircle.RowTyping.R.
   Definition contractible := Loquat.CartesianCircle.Equivalences.contractible.
   Definition hfiber := Loquat.CartesianCircle.Equivalences.hfiber.
-  Definition ty_ren_pi xi A B := eq_refl (ty_ren xi (TPi A B)).
   Definition contractible_def A := eq_refl (contractible A).
   Definition hfiber_def T B f b := eq_refl (hfiber T B f b).
   Definition equiv_def T B := eq_refl (equiv T B).
@@ -28,7 +27,6 @@ Module R <: Loquat.LibCubical.EquivTypingRow.EquivJudgments.
   Definition W_pi := Loquat.CartesianCircle.Typing.W_pi.
   Definition W_sigma := Loquat.CartesianCircle.Typing.W_sigma.
   Definition W_path := Loquat.CartesianCircle.Typing.W_path.
-  Definition T_app := Loquat.CartesianCircle.Typing.T_app.
   Definition TE_pi := Loquat.CartesianCircle.Typing.TE_pi.
   Definition TE_sigma := Loquat.CartesianCircle.Typing.TE_sigma.
   Definition TE_path := Loquat.CartesianCircle.Typing.TE_path.
