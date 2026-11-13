@@ -279,15 +279,6 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     equations). Products: C2 as base alone, C3 as base and circle. A
     third product, base without Glue plus the circle, is a stretch goal
     that tests composing features in an order no rung has.
-  - Batch 3: the five judgments with the rules per feature, and
-    `judg_ren` as per-feature cases against stated assumptions (the
-    renaming of each feature's syntax, the weakening lemmas `ren`
-    uses), dispatched by a skeleton per product. In batch 2's shape
-    (the note, "Batch 2"): a feature states its rules once, as the
-    cases of the judgments' induction, its case of `judg_ren` is one
-    lemma by a tactic `Laws.v` shares, and the generator writes the
-    product's inductive judgments from the features' rules if it costs
-    less than the text it writes.
   - Batch 4, the extensibility test: build the C2 product with the base
     alone, then add the circle as a feature. Count the files of the
     base edited to take it (the aim is none), the variation points the
@@ -295,11 +286,14 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     with the circle. The circle's rules apply the base's `com` at `TS1`
     (`E_s1ind_com`); whether they need anything of the base beyond its
     stated interface is the interaction to check.
-    Then, as far as budget allows, prove the C3 product's syntax and
-    judgments equivalent to today's C3 (functions both ways and their
-    round trips) and transport `judg_ren`'s statement along it, which
-    shows how a rung could move to (g) without editing its downstream
-    files.
+    Batches 2 and 3 built the C2 products from the base alone and added
+    the circle with no base file edited (the note's sections). Under
+    (g2) a product is today's types and modules, so the equivalence
+    with today's C3 is the identity, and batch 3's `judg_ren'` already
+    has today's statement; batch 4 counts across batches 2 and 3, and
+    tries the stretch product (Glue split from the base as a feature
+    of its own, then base without Glue plus the circle) as far as its
+    budget allows.
   - Batch 5: the note under `docs/experiments/`, with the measures of
     (p1) (lines per feature and per product, build time, attempts and
     failures with their causes, files edited to add the circle) and

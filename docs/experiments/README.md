@@ -78,7 +78,9 @@ the batch that lands the experiment's last variant. It has five parts:
   probe chose flat products with features' clauses as equations (g2)
   over wrapping constructors (g1), 2026-11-13; batch 2 built the
   substitutions and their twelve laws, each law a line per feature, at
-  3% more lines than today's copies for the two rungs, 2026-11-13.
+  3% more lines than today's copies for the two rungs, and batch 3 the
+  judgments, each feature's rules a class serving as rules and as
+  cases, and renaming over them at 8% more words, 2026-11-13.
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).

@@ -2,9 +2,9 @@
 
 In progress: part (p1b) of
 [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md), the pilot of
-route (g), with a budget of five batches. Batches 1 (the probe) and 2
-(substitutions and their laws) are done and recorded here; the plan
-holds the open batches. Like
+route (g), with a budget of five batches. Batches 1 (the probe), 2
+(substitutions and their laws) and 3 (the judgments and renaming) are
+done and recorded here; the plan holds the open batches. Like
 [`cubical-reuse.md`](cubical-reuse.md), it works on scratch files
 outside the repository and changes no file under `theories/`.
 
@@ -367,3 +367,136 @@ fixpoints, and the cases, a line each. For batch 3 the cases of the
 five judgments are the rules, so a feature's rules are stated once as
 the cases of their induction, and `judg_ren` is a tactic per feature
 or one shared, as here.
+
+## Batch 3: the judgments and renaming
+
+Under (g2) in batch 2's shape, the five judgments of C2's and C3's
+`Typing.v` with each feature's rules stated once, and `judg_ren` of
+`Renaming.v` as each feature's cases, against today's files at
+`4814f14a`.
+
+### Method
+
+A feature states its rules once, as a class over ten predicates: those
+its premises are read in (`Pc`, `Py`, `Pt`, `Pyq`, `Ptq`, one per
+judgment) and those its conclusions are (`Qc` to `Qtq`). Taken at the
+judgments for both, the class is the rules; taken at a judgment paired
+with a motive for premises and the motive for conclusions, it is the
+feature's cases of an induction over the judgments, its premises
+carrying both the derivation and the induction hypothesis:
+
+```coq
+(* CircleJ.v: one field per rule, 10 for the circle, 77 for the base *)
+Class CircleRules {ty tm : Type} (TS1 : ty) (* ... the syntax the rules name *)
+  (Pc Qc : list cof -> list ty -> Prop) (* ... and the other four pairs *) := {
+  r_W_s1 phi Gamma : Pc phi Gamma -> Qy phi Gamma TS1;
+  r_T_s1ind phi Gamma C b l x : Py phi (TS1 :: Gamma) C ->
+    Pt phi Gamma b (ty_subst1 tbase C) -> (* ... *) Pt phi Gamma x TS1 ->
+    Qt phi Gamma (s1ind C b l x) (ty_subst1 x C);
+  (* ... *) }.
+
+(* JLaws.v, shared: a judgment paired with a motive, renaming's motives *)
+Definition Bt (J M : list cof -> list ty -> tm -> ty -> Prop) phi Gamma t A :=
+  J phi Gamma t A /\ M phi Gamma t A.
+Definition Rt phi Gamma t A := forall xi Delta,
+  ren_ok xi Gamma Delta -> wf_ctx phi Delta -> has_ty phi Delta (tm_ren xi t) (ty_ren xi A).
+
+(* CircleJ.v: its cases of renaming, against stated assumptions *)
+Lemma circle_ren : S_ren (CircleRules TS1 (* ... *)) rty rtm ren_ok wf_ctx wf_ty has_ty ty_eq tm_eq.
+Proof using All.
+  ren_start ren_ok dshift_ctx TS1; autorewrite with rnorm; intros;
+  [> eapply r_W_s1 | eapply r_T_base | (* ... the circle's ten rules *) ];
+  autorewrite with rnorm; eauto with ren.
+Qed.
+
+(* P3.v, the product over today's C3 modules *)
+#[local] Instance circle_rules : CR wf_ctx wf_ctx wf_ty wf_ty has_ty has_ty
+  ty_eq ty_eq tm_eq tm_eq := {| r_W_s1 := Typing.W_s1; (* ... *) |}.
+Lemma judg_cases Mc My Mt Myq Mtq : BR (Bc wf_ctx Mc) Mc (* ... *) ->
+  CR (Bc wf_ctx Mc) Mc (* ... *) -> (forall phi Gamma, wf_ctx phi Gamma -> Mc phi Gamma) /\ (* ... *).
+Proof.
+  intros HB HC; destruct HB, HC; apply judg_mut; intros;
+  match goal with H : forall _, _ |- _ =>
+    eapply H; unfold Bc, By, Bt, Byq, Btq; repeat split; eassumption end.
+Qed.
+Theorem judg_ren' : (* today's statement of judg_ren *).
+Proof. apply judg_cases; [exact (base_ren (* ... *)) | exact (circle_ren (* ... *))]. Qed.
+```
+
+The feature's tactic is today's: instantiate the induction hypotheses at
+the renaming, apply the rule, normalize the renamings, `eauto`. It
+applies the rule by a list in the class's order, as today's
+`judg_ren` does in the constructors' order. The rules' syntax, the
+derived operations they name (`ty_subst1`, `com_pi`, `equiv` and the
+others), the judgments and `ren_ok` are section variables, and what
+the cases use of the rest of the rung are hypotheses: 18 for the base
+(today's laws of renaming at `ty_subst1`, `com_pi` and the like, and
+of `ren_ok`), 9 for the circle. A product passes today's lemmas for
+them, and checks the features' rules against today's constructors by a
+record of one line per rule. The products build over today's modules,
+not restatements, since under (g2) a product's text is today's: the
+features are checked against today's C2 and C3 unchanged, and the
+products' `judg_ren'` has today's statement, about today's judgments,
+and is closed under the global context.
+
+A script of 24 lines writes a product's five inductive judgments from
+its features' rule classes. For C2 its output is today's rules in
+today's order but for layout. For C3 it gives today's 87 rules, but
+the circle's after the base's in each judgment, where today's C3 puts
+`T_base` to `T_s1ind` before `T_abort` and its equations before
+`E_absurd`: a rung's constructors come in its features' order. Proofs
+that list the cases in order, as today's `judg_ren` and the other
+users of `judg_mut` do, then follow that order; the products'
+`judg_cases` does not depend on it.
+
+### What the circle needed of the base
+
+None of the base's text, but three of its parts, stated as the
+circle's assumptions: the base's `com`, which the rule `E_s1ind_com`
+names, with its clause of renaming; and the base's rule `C_cons`, by
+which the circle's cases extend a context by `TS1`. The circle also
+needed `ren_ok_up` at `TS1`, a lemma of its own, as the base has one
+at `TBool`. The base needed no variation point beyond batch 2's.
+
+### Measures
+
+The rules are one line each where today's wrap, so lines say little;
+words (whitespace-separated, without comments) compare the text:
+
+| Files | Words | Lines |
+| --- | --- | --- |
+| `JLaws.v` | 584 | 54 |
+| Base feature, rules and renaming | 3251 and 2034 | 235 |
+| Circle feature, rules and renaming | 537 and 692 | 74 |
+| C2 product by hand | 1169 | 118 |
+| C3 product by hand | 1370 | 132 |
+| Total by hand | 9637 | 613 |
+
+A product by hand is today's text other than the judgments and
+`judg_ren`'s proof (the definitions of `com_pi`, `com_sigma` and
+`com_path`, C3's `s1ind_com`, and `Renaming.v`'s other lemmas), with
+its instances and `judg_cases`. Generated: the judgments, 3032 words in
+C2 and 3422 in C3, and the records checking the rules, 232 and 263.
+Today's `Typing.v` and `Renaming.v` are 4211 words in C2 and 4710 in C3,
+8921 together: by hand (g2) costs 8% more for the two rungs, and a
+further rung about 1370 words against a copy of about 4710. Of the
+base's 2034 words of renaming, 686 are the 21 `Let`s that fix its
+clauses of renaming for rewriting and 414 the statements of its
+assumptions, which today's file takes from its imports.
+
+Compile times: 6.0 s for `JLaws.v` (0.3), the base (4.1), the circle
+(0.6) and the two products (0.5 each), against 12.3 s for today's two
+`Renaming.v` (6.6 and 5.7). A further rung adds 0.5 s.
+
+Five failed compiles, and one slow one:
+
+- a class field as a rewrite hint, its parameters unfixed;
+- the circle's cases missing `ren_ok_up` at `TS1`;
+- a name in an `intros` already used by a section variable;
+- in the product, two of the base's helper lemmas named as today's
+  (`C_cons`) shadowing them, and today's `E_refl` shadowed by
+  `Entailment.E_refl` in the records;
+- the base's cases took 54 s, `autorewrite ... in *` on every
+  hypothesis of each case, the section's assumptions among them;
+  rewriting the induction hypotheses while they were premises of the
+  goal brought it to 4 s.
