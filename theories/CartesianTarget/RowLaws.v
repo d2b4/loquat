@@ -1,10 +1,9 @@
 (** C5's row of laws: the row of `Row.v`, with the substitutions of
-    C5's syntax, their computation rules at the formers that
-    `LibCubical/ComGlue.v` and `LibCubical/IdentityEquiv.v` use, and
-    the laws that the proofs of `LibCubical/ComGlueLaws.v` and
-    `LibCubical/IdentityEquiv.v` rewrite with, the fields of
-    `LibCubical/IdentityEquiv.v`'s [IdentitySyntax], each bound to
-    C5's own.
+    C5's syntax, their computation rules at the formers that the
+    definitions of `LibCubical/ComGlue.v`, `LibCubical/IdentityEquiv.v`
+    and `LibCubical/ComU.v` use, and the laws that their proofs rewrite
+    with, the fields of `LibCubical/ComU.v`'s [UniverseSyntax], each
+    bound to C5's own.
 
     Source: Written here, as the reuse pilot's rows of laws
     (`docs/experiments/cubical-reuse.md`, "`ComGlueLaws.v` whole, with
@@ -18,9 +17,9 @@
 From Loquat.CartesianInterval Require SyntaxLaws.
 From Loquat.CartesianInterval_Conj Require Syntax.
 From Loquat.CartesianTarget Require Row ComLaws ContextLaws SubstLaws SyntaxLaws.
-From Loquat.LibCubical Require IdentityEquiv.
+From Loquat.LibCubical Require ComU.
 
-Module R <: Loquat.LibCubical.IdentityEquiv.IdentitySyntax.
+Module R <: Loquat.LibCubical.ComU.UniverseSyntax.
   Include Loquat.CartesianTarget.Row.R.
   Definition dsubst := Loquat.CartesianInterval.Syntax.dsubst.
   Definition dup := Loquat.CartesianInterval.Syntax.dup.
@@ -116,4 +115,24 @@ Module R <: Loquat.LibCubical.IdentityEquiv.IdentitySyntax.
   Definition tm_ren_lam xi t := eq_refl (tm_ren xi (lam t)).
   Definition tm_subst_lam tau t := eq_refl (tm_subst tau (lam t)).
   Definition dsubst_up_shift := Loquat.CartesianInterval.SyntaxLaws.dsubst_up_shift.
+  Definition TEl := Loquat.CartesianTarget.Syntax.TEl.
+  Definition cglue := Loquat.CartesianTarget.Syntax.cglue.
+  Definition coe := Loquat.CartesianTarget.Syntax.coe.
+  Definition dshift := Loquat.CartesianInterval.Syntax.dshift.
+  Definition ty_dsubst_TEl sigma t := eq_refl (ty_dsubst sigma (TEl t)).
+  Definition ty_ren_TEl xi t := eq_refl (ty_ren xi (TEl t)).
+  Definition ty_subst_TEl tau t := eq_refl (ty_subst tau (TEl t)).
+  Definition tm_dsubst_cglue sigma a t f b := eq_refl (tm_dsubst sigma (cglue a t f b)).
+  Definition tm_ren_cglue xi a t f b := eq_refl (tm_ren xi (cglue a t f b)).
+  Definition tm_subst_cglue tau a t f b := eq_refl (tm_subst tau (cglue a t f b)).
+  Definition tm_dsubst_coe sigma A r r' b := eq_refl (tm_dsubst sigma (coe A r r' b)).
+  Definition tm_ren_coe xi A r r' b := eq_refl (tm_ren xi (coe A r r' b)).
+  Definition tm_subst_coe tau A r r' b := eq_refl (tm_subst tau (coe A r r' b)).
+  Definition tm_dsubst_ext := Loquat.CartesianTarget.SyntaxLaws.tm_dsubst_ext.
+  Definition tm_dsubst_comp := Loquat.CartesianTarget.SyntaxLaws.tm_dsubst_comp.
+  Definition dup_shift_comp := Loquat.CartesianInterval.SyntaxLaws.dup_shift_comp.
+  Definition tm_subst_ext := Loquat.CartesianTarget.SubstLaws.tm_subst_ext.
+  Definition up_dlift := Loquat.CartesianTarget.ComLaws.up_dlift.
+  Definition dlift_dup_shift := Loquat.CartesianTarget.ComLaws.dlift_dup_shift.
+  Definition tm_dsubst_subst := Loquat.CartesianTarget.SubstLaws.tm_dsubst_subst.
 End R.

@@ -81,7 +81,6 @@ identical theories/CartesianCircle/Consistency.v theories/CartesianUniverses/Con
 identical theories/CartesianPaths_SNe/SubjectReduction.v theories/CartesianUniverses_SNe/SubjectReduction.v
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianTarget/ContextLaws.v
 identical theories/CartesianTarget/ComLaws.v theories/CartesianUniverses/ComLaws.v
-identical theories/CartesianTarget/ComU.v theories/CartesianUniverses/ComU.v
 identical theories/CartesianTarget/Induction.v theories/CartesianUniverses/Induction.v
 identical theories/CartesianCircle/EquivTyping.v theories/CartesianTarget/EquivTyping.v
 identical theories/CartesianCircle/KanSystems.v theories/CartesianTarget/KanSystems.v

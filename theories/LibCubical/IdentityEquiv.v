@@ -227,3 +227,12 @@ Lemma tm_subst_id_equiv tau A :
 Proof. unfold id_equiv, id_fun; comp; rewrite tm_subst_id_is_equiv; reflexivity. Qed.
 
 End Make.
+
+(** The definitions and lemmas of [Make] at a row, as a module type, so
+    that a functor over it takes a rung's own [IdentityEquiv] module. *)
+Module Type IdentityDefs (R : IdentitySyntax)
+  (E : Loquat.LibCubical.Equivalences.EquivDefs R)
+  (G : Loquat.LibCubical.ComGlue.GlueDefs R E)
+  (L : Loquat.LibCubical.ComGlueLaws.LawsDefs R E G).
+  Include Make R E G L.
+End IdentityDefs.
