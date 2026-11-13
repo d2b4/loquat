@@ -12,7 +12,7 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Stability.
-From Loquat.CartesianGlue Require Equivalences Injectivity RowEquivTyping SubstLaws Typing.
+From Loquat.CartesianGlue Require Equivalences RowEquivTyping SubstLaws Typing.
 From Loquat.LibCubical Require GlueTypingRow.
 
 Module R <: Loquat.LibCubical.GlueTypingRow.GlueJudgments.
@@ -24,7 +24,5 @@ Module R <: Loquat.LibCubical.GlueTypingRow.GlueJudgments.
   Definition cof_le_swap := Loquat.CartesianInterval.Stability.cof_le_swap.
   Definition ty_subst1_shift := Loquat.CartesianGlue.SubstLaws.ty_subst1_shift.
   Definition TE_refl := Loquat.CartesianGlue.Typing.TE_refl.
-  Definition TE_glue := Loquat.CartesianGlue.Typing.TE_glue.
   Definition E_app := Loquat.CartesianGlue.Typing.E_app.
-  Definition wf_glue_inv := Loquat.CartesianGlue.Injectivity.wf_glue_inv.
 End R.

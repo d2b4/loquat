@@ -5,7 +5,8 @@
     that a judgment presupposes, and weakening of an equality of types
     by a term variable and by a dimension, and the well-formedness of
     the type of a variable of a well-formed context, which the rows of
-    [RowEquivTyping.v] and [RowCtxConv.v] take.
+    [RowEquivTyping.v] and [RowCtxConv.v] take, and the inversion of
+    the formation of Glue types, which [RowTyping.v] takes.
 
     Source: Written here, following the admissible weakening and
     exchange of term variables of Angiuli, Brunerie, Coquand, Harper,
@@ -187,3 +188,10 @@ Proof.
   intros HG Hn; induction Hn as [Gamma A | Gamma A B n Hn IH];
     inversion HG; subst; apply wf_ty_weaken; auto.
 Qed.
+
+(** * The formation of Glue types, inverted *)
+
+Lemma wf_glue_inv phi Gamma a T f B :
+  wf_ty phi Gamma (TGlue a T f B) ->
+  wf_ty phi Gamma B /\ wf_ty (a :: phi) Gamma T /\ has_ty (a :: phi) Gamma f (equiv T B).
+Proof. intros H; inversion H; subst; auto. Qed.

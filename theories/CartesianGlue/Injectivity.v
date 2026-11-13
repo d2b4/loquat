@@ -118,11 +118,6 @@ Lemma wf_path_inv phi Gamma A a0 a1 :
   has_ty phi Gamma a0 (ty_dsubst1 d0 A) /\ has_ty phi Gamma a1 (ty_dsubst1 d1 A).
 Proof. intros H; inversion H; subst; auto. Qed.
 
-Lemma wf_glue_inv phi Gamma a T f B :
-  wf_ty phi Gamma (TGlue a T f B) ->
-  wf_ty phi Gamma B /\ wf_ty (a :: phi) Gamma T /\ has_ty (a :: phi) Gamma f (equiv T B).
-Proof. intros H; inversion H; subst; auto. Qed.
-
 (** * The three views *)
 
 Lemma fam_eq_refl psi Gamma A B :

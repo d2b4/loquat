@@ -14,7 +14,11 @@
     which `RowEquivTyping.v` and `RowOpenInstances.v` both take,
     and its rule of formation of Σ types and the context of a
     well-formed type, which `RowEquivTyping.v` and `RowOpenTypeEq.v`
-    both take.
+    both take, and its rule of equality of path types, which
+    `RowEquivTyping.v` and `RowOpenTypeEqGlue.v` both take, and its
+    rule of equality of Glue types and the inversion of their
+    formation, which `RowGlueTyping.v` and `RowOpenTypeEqGlue.v` both
+    take.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -75,4 +79,7 @@ Module R <: Loquat.LibCubical.KanSystemsRow.KanJudgments.
   Definition W_pi := Loquat.CartesianGlue.Typing.W_pi.
   Definition W_sigma := Loquat.CartesianGlue.Typing.W_sigma.
   Definition wf_ty_wf_ctx := Loquat.CartesianGlue.Renaming.wf_ty_wf_ctx.
+  Definition TE_path := Loquat.CartesianGlue.Typing.TE_path.
+  Definition TE_glue := Loquat.CartesianGlue.Typing.TE_glue.
+  Definition wf_glue_inv := Loquat.CartesianGlue.Renaming.wf_glue_inv.
 End R.

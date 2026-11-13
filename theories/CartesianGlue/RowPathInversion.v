@@ -25,7 +25,6 @@ Module R <: Loquat.LibCubical.PathInversionRow.PathInversionJudgments.
     eq_refl (path_eq psi Gamma A a0 a1 B b0 b1).
   Definition path_eq_inv := Loquat.CartesianGlue.Injectivity.path_eq_inv.
   Definition wf_ty_dsubst1 := Loquat.CartesianGlue.DimStability.wf_ty_dsubst1.
-  Definition ty_eq_dsubst1 := Loquat.CartesianGlue.DimStability.ty_eq_dsubst1.
   Definition ty_eq_of_instances := Loquat.CartesianGlue.Restriction.ty_eq_of_instances.
   Definition tm_eq_of_instances := Loquat.CartesianGlue.Restriction.tm_eq_of_instances.
 End R.

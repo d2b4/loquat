@@ -27,7 +27,6 @@ Module R <: Loquat.LibCubical.EquivTypingRow.EquivJudgments.
   Definition W_path := Loquat.CartesianCircle.Typing.W_path.
   Definition TE_pi := Loquat.CartesianCircle.Typing.TE_pi.
   Definition TE_sigma := Loquat.CartesianCircle.Typing.TE_sigma.
-  Definition TE_path := Loquat.CartesianCircle.Typing.TE_path.
   Definition wf_ty_dshift phi Gamma A (H : wf_ty phi Gamma A) :
     wf_ty (cshift_ctx phi) (dshift_ctx Gamma) (ty_dshift A) :=
     proj1 (proj2 Loquat.CartesianCircle.DimStability.judg_dsubst) _ _ _ H dshift.

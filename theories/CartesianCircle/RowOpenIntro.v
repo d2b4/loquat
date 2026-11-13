@@ -1,6 +1,6 @@
 (** C3's row of the computability of the introductions of Σ and path
-    types: the row of `RowOpenTypeEq.v`, with C3's computability of
-    Σ and path types and terms, and the laws, rules and lemmas that
+    types: the row of `RowOpenTypeEqGlue.v`, with C3's computability
+    of Σ and path terms, and the laws, rules and lemmas that
     `LibCubical/OpenIntroRow.v`'s [OpenIntroJudgments] takes, each
     bound to C3's own. With them, the substitution of dimensions in
     the typing and the equality of terms under any cofibrations, which
@@ -14,13 +14,12 @@
 
     License: MIT. *)
 
-From Loquat.CartesianCircle Require ContextLaws DimStability Injectivity
-  OpenComputability OpenConversion OpenStability OpenTypes Presupposition RowOpenTypeEq
-  SubstLaws Typing.
+From Loquat.CartesianCircle Require ContextLaws DimStability Injectivity OpenComputability
+  OpenConversion Presupposition RowOpenTypeEqGlue SubstLaws Typing.
 From Loquat.LibCubical Require OpenIntroRow.
 
 Module R <: Loquat.LibCubical.OpenIntroRow.OpenIntroJudgments.
-  Include Loquat.CartesianCircle.RowOpenTypeEq.R.
+  Include Loquat.CartesianCircle.RowOpenTypeEqGlue.R.
   Definition ty_dsubst_subst1 := Loquat.CartesianCircle.SubstLaws.ty_dsubst_subst1.
   Definition ty_dsubst1_dup := Loquat.CartesianCircle.ContextLaws.ty_dsubst1_dup.
   Definition tm_dsubst1_dup := Loquat.CartesianCircle.ContextLaws.tm_dsubst1_dup.
@@ -32,10 +31,8 @@ Module R <: Loquat.LibCubical.OpenIntroRow.OpenIntroJudgments.
   Definition has_ty_wf_ty := Loquat.CartesianCircle.Presupposition.has_ty_wf_ty.
   Definition tm_eq_has_ty := Loquat.CartesianCircle.Presupposition.tm_eq_has_ty.
   Definition has_ty_dsubst_nil := Loquat.CartesianCircle.DimStability.has_ty_dsubst.
-  Definition ocompty_path := Loquat.CartesianCircle.OpenTypes.ocompty_path.
   Definition ocomp_sigma := Loquat.CartesianCircle.OpenComputability.ocomp_sigma.
   Definition ocomp_path := Loquat.CartesianCircle.OpenComputability.ocomp_path.
-  Definition ocompty_dsubst := Loquat.CartesianCircle.OpenStability.ocompty_dsubst.
   Definition ocomp_tm_eq := Loquat.CartesianCircle.OpenConversion.ocomp_tm_eq.
   Definition has_ty_dsubst_cof :=
     proj1 (proj2 (proj2 Loquat.CartesianCircle.DimStability.judg_dsubst)).
