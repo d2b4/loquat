@@ -3,12 +3,14 @@
     every derivation of [teq l] with [B] under [ρ] at [δ] on the left
     moves, with the same right side and relation, to [X] under [E] at
     [dX]. Each type former of [B] moves when its parts do. This file
-    has C4's formers; C5's natural numbers, empty and unit types, sums
-    and identity types come with C4's NbeAbsMove.v. A part of C5's
+    has C4's formers and C5's natural numbers, empty and unit types;
+    sums and identity types are NbeAbsCongSumId.v's. A part of C5's
     Norm (docs/plans/c5-norm.md).
 
     Source: Written here, following C4's NbeAbsCong.v
-    (CartesianUniverses), whose header gives the sources.
+    (CartesianUniverses), whose header gives the sources. Departures:
+    C5's natural numbers, empty and unit types read no environment
+    ([ty_const]).
 
     System: CartesianTarget. Layer: algorithms.
 
@@ -44,7 +46,7 @@ Proof. intros D G G'; exact (proj2 (teq_cof_lvl l _ _ _ _ _ _ _ D G G')). Qed.
 
 (** The formers that read no environment. *)
 Definition ty_const (A : ty) : Prop :=
-  match A with TBool | TS1 | TU _ => True | _ => False end.
+  match A with TBool | TS1 | TNat | TEmpty | TUnit | TU _ => True | _ => False end.
 
 Lemma amov_const l A E rho delta : ty_const A -> amov l A E delta A rho delta.
 Proof.
@@ -52,6 +54,9 @@ Proof.
   induction D; intros HA GY; cbn [ty_const] in HA; try contradiction.
   - apply teq_bool; assumption.
   - apply teq_s1; assumption.
+  - apply teq_nat; assumption.
+  - apply teq_empty; assumption.
+  - apply teq_unit; assumption.
   - apply teq_univ; assumption.
   - apply teq_glue_r; [destruct A; cbn [ty_const] in HA; try contradiction; exact I | exact H0 |].
     apply IHD; [exact HA | exact GY].

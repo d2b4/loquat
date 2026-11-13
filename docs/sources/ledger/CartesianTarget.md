@@ -282,3 +282,13 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeKanFill.v` | written | C4's `NbeKanFill.v` |
 | `CartesianTarget/NbeKanS1Coh.v` | written | C4's `NbeKanS1Coh.v` |
 | `CartesianTarget/NbeSemGlueTy.v` | written | C4's `NbeSemGlueTy.v` |
+| `CartesianTarget/NbeAbsCongSumId.v` | written | C5's `NbeAbsCong.v` |
+| `CartesianTarget/NbeAbsMove.v` | written | C4's `NbeAbsMove.v` |
+| `CartesianTarget/NbeCsemSubst.v` | written | C4's `NbeCsemSubst.v` |
+| `CartesianTarget/NbeElPoints.v` | written | C4's `NbeElPoints.v` |
+| `CartesianTarget/NbeGlueEval.v` | written | C4's `NbeGlueEval.v` |
+| `CartesianTarget/NbeHeadAt.v` | written | C4's `NbeHeadAt.v` |
+| `CartesianTarget/NbeKanPathLaws.v` | written | C4's `NbeKanPathLaws.v` |
+| `CartesianTarget/NbeKanS1.v` | written | C4's `NbeKanS1.v` |
+| `CartesianTarget/NbeKanSelf.v` | written | C4's `NbeKanSelf.v` |
+| `CartesianTarget/NbeKanSigmaLaws.v` | written | C4's `NbeKanSigmaLaws.v` |
