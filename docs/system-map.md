@@ -814,14 +814,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Three lemmas of C5 stated twice (found 2026-11-13): `CartesianTarget/NbeRcomNat.v`'s
-  `rsys_some_defined` is `FuelOrder.v`'s `rsys_some`, and `NbeRenSumId.v`'s `sum_at_releq` and
-  `id_at_releq` are `NbePerIrrel.v`'s `sum_at_mono` and `id_at_mono`, statement for statement. Both
-  originals are in the load closure of the files that state the copies. Fixing it gains one name per
-  notion. Builds on them: one reader of `rsys_some_defined` (NbeRcomNat.v), and seven of the other
-  two (NbeIdHead.v, NbeSumHead.v, NbeReflectId.v, NbeReflectSum.v, NbeKanSumLaws.v,
-  NbeKanIdLaws.v, NbePerRen.v), more as C5's Norm goes on. Fix: delete the copies and point their
-  readers at the originals.
 - `CartesianTarget/NbePerMove.v`'s header is C4's word for word but for its `System:` line (found
   2026-11-13): it calls the file C4's model, a part of C4's Norm (`docs/plans/c4-norm.md`), and
   "moved from C4's NbePerSim.v", while the file is C5's, written following C4's `NbePerMove.v` with

@@ -158,7 +158,7 @@ Proof.
   pose proof (cereg_ren xi _ (cereg_shift sigma _ Gr')) as Gx'.
   refine (sum_at_ext _ _ _ _ _ _ (proj2 (teq_ext l U U_creg U_ext _ _ _ _ _ _ _ (DA xi sigma) Gx Gx'))
             (proj2 (teq_ext l U U_creg U_ext _ _ _ _ _ _ _ (DB xi sigma) Gx Gx'))
-            (sum_at_releq _ _ _ _ _ _ EA EB (S2 xi dvar)) _ _ _ _).
+            (sum_at_mono _ _ _ _ _ _ EA EB (S2 xi dvar)) _ _ _ _).
   - apply comp_eq_refl.
   - apply comp_eq_ren, comp_eq_shift_dvar, creg_shift, Rd.
   - apply creg_ren, creg_shift, Rx.

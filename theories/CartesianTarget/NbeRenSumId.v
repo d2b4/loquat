@@ -2,8 +2,7 @@
     adds to C4's: the relations at the natural numbers, the empty type
     and the unit type hold of the renamings of related computations; a
     normal form read by a renamed computation that reads only normal
-    forms is the renaming of one the computation reads; the clauses
-    [sum_at] and [id_at] move along equal relations; and a renamed
+    forms is the renaming of one the computation reads; and a renamed
     computation reads the cofibration of an element of an identity type
     that the computation reads. A part of C5's Norm
     (docs/plans/c5-norm.md).
@@ -83,24 +82,6 @@ Proof.
   intros (Cc & Cc' & H); split; [apply creg_ren, Cc | split; [apply creg_ren, Cc' |]].
   intros sigma; destruct (H sigma) as [Ht Ht'].
   split; [exact (cnf_ren xi _ _ _ Ht) | exact (cnf_ren xi _ _ _ Ht')].
-Qed.
-
-(** * Sums and identity types along equal relations *)
-
-Lemma sum_at_releq RA RB RA' RB' c c' : releq RA RA' -> releq RB RB' ->
-  sum_at RA RB c c' -> sum_at RA' RB' c c'.
-Proof.
-  intros EA EB (Sc & Sc' & H); split; [exact Sc | split; [exact Sc' |]].
-  destruct H as [(L & L' & Ha) | [(L & L' & Ha) | N]];
-    [left; split; [exact L | split; [exact L' | apply EA, Ha]]
-    | right; left; split; [exact L | split; [exact L' | apply EB, Ha]] | right; right; exact N].
-Qed.
-
-Lemma id_at_releq RP RP' c c' : releq RP RP' -> id_at RP c c' -> id_at RP' c c'.
-Proof.
-  intros EP (Sc & Sc' & H); split; [exact Sc | split; [exact Sc' |]].
-  destruct H as [(cf & cf' & L & L' & Hs & Ha) | N]; [| right; exact N].
-  left; exists cf, cf'; split; [exact L | split; [exact L' | split; [exact Hs | apply EP, Ha]]].
 Qed.
 
 (** A renamed computation reads the cofibrations the computation reads. *)

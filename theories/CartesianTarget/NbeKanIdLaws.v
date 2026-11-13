@@ -67,12 +67,12 @@ Proof.
                                          (dcomp sigma delta)) (RP xi sigma))
     by (intros xi sigma x y; exact (cper_iff _ _ _ _ _ _ _ _ _ _ (Gx xi sigma) (Gx xi sigma) (DP xi sigma))).
   split; intros (Rc & Rc' & S & K & N); (split; [exact Rc | split; [exact Rc' | split; [| split]]]).
-  - intros xi sigma; exact (id_at_releq _ _ _ _ (releq_sym _ _ (IP xi sigma)) (S xi sigma)).
+  - intros xi sigma; exact (id_at_mono _ _ _ _ (releq_sym _ _ (IP xi sigma)) (S xi sigma)).
   - intros d xi sigma cf Hd Hc s r Hs; apply IA, (K d xi sigma cf Hd Hc s r Hs).
   - intros d xi sigma m A2 a02 a12 rho2 delta2 e Hd He.
     destruct (N d xi sigma m A2 a02 a12 rho2 delta2 e Hd He) as (N0 & N1 & NA).
     split; [apply IA, N0 | split; [apply IA, N1 |]]; intros e' Ne; apply IA, NA, Ne.
-  - intros xi sigma; exact (id_at_releq _ _ _ _ (IP xi sigma) (S xi sigma)).
+  - intros xi sigma; exact (id_at_mono _ _ _ _ (IP xi sigma) (S xi sigma)).
   - intros d xi sigma cf Hd Hc s r Hs; apply IA, (K d xi sigma cf Hd Hc s r Hs).
   - intros d xi sigma m A2 a02 a12 rho2 delta2 e Hd He.
     destruct (N d xi sigma m A2 a02 a12 rho2 delta2 e Hd He) as (N0 & N1 & NA).

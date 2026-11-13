@@ -126,7 +126,7 @@ Proof.
       pose proof (cereg_ren xi _ (cereg_shift sigma _ Gr)) as Gx.
       pose proof (cereg_ren xi _ (cereg_shift sigma _ Gr')) as Gx'.
       refine (id_at_ext _ _ _ _ _ (proj2 (teq_ext l U U_creg U_ext _ _ _ _ _ _ _ (DP xi sigma) Gx Gx'))
-                (id_at_releq _ _ _ _ EP (S2 xi dvar)) _ _ Rs Rs');
+                (id_at_mono _ _ _ _ EP (S2 xi dvar)) _ _ Rs Rs');
         apply comp_eq_ren, comp_eq_shift_dvar, creg_shift; assumption.
   - (* The clause of a pair's cofibration. *)
     intros dd xi sigma cf Hdd Hcf s r Hs.

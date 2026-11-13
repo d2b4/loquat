@@ -60,15 +60,6 @@ Proof.
   destruct (H C HC Ok) as (y & -> & Hy); exact Hy.
 Qed.
 
-Lemma rsys_some_defined Cs f T : rsys Cs f = Some T ->
-  forall C, In C Cs -> clause_ok C = true -> f C <> None.
-Proof.
-  revert T; induction Cs as [| C0 Cs IH]; intros T; cbn [rsys]; [intros _ _ [] |].
-  destruct (clause_ok C0) eqn:Ok0; [destruct (f C0) eqn:E0 |]; destruct (rsys Cs f) eqn:E1;
-    intros E; try discriminate;
-    intros C [<- | HC] Ok; try congruence; exact (IH _ eq_refl C HC Ok).
-Qed.
-
 (** A composition at [nat] that reads something has every branch at a
     consistent clause. *)
 Lemma rcom_nat_defined r r' a f b x : rcom_nat r r' a f b = Some x ->
@@ -80,7 +71,7 @@ Proof.
   assert (R : forall A b0 x0, rcom_stuck A r r' a f b0 = Some x0 ->
             forall C, In C (stuck_clauses a) -> clause_ok C = true -> f C <> None).
   { intros A b0 x0; unfold rcom_stuck; destruct (rsys _ f) eqn:E;
-      [intros _; exact (rsys_some_defined _ _ _ E) | discriminate]. }
+      [intros _; exact (rsys_some _ _ _ E) | discriminate]. }
   destruct b; cbn [rcom_nat]; intros E; try exact (R _ _ _ E).
   - destruct (sys_forall _ f is_zero) eqn:Z; [exact (S _ Z) | exact (R _ _ _ E)].
   - destruct (sys_forall _ f is_succb) eqn:Z; [exact (S _ Z) | exact (R _ _ _ E)].

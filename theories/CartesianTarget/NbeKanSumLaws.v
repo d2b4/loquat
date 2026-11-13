@@ -61,12 +61,12 @@ Proof.
                                   (RB xi sigma))
     by (intros xi sigma x y; exact (cper_iff _ _ _ _ _ _ _ _ _ _ (Gx xi sigma) (Gx xi sigma) (DB xi sigma))).
   split; intros (Rc & Rc' & S & N); (split; [exact Rc | split; [exact Rc' | split]]).
-  - intros xi sigma; exact (sum_at_releq _ _ _ _ _ _ (releq_sym _ _ (IA xi sigma))
+  - intros xi sigma; exact (sum_at_mono _ _ _ _ _ _ (releq_sym _ _ (IA xi sigma))
       (releq_sym _ _ (IB xi sigma)) (S xi sigma)).
   - intros d xi sigma m A2 B2 rho2 delta2 e Hd He e' Ne.
     destruct (N d xi sigma m A2 B2 rho2 delta2 e Hd He e' Ne) as (NA & NB).
     split; [apply IA, NA | apply IB, NB].
-  - intros xi sigma; exact (sum_at_releq _ _ _ _ _ _ (IA xi sigma) (IB xi sigma) (S xi sigma)).
+  - intros xi sigma; exact (sum_at_mono _ _ _ _ _ _ (IA xi sigma) (IB xi sigma) (S xi sigma)).
   - intros d xi sigma m A2 B2 rho2 delta2 e Hd He e' Ne.
     destruct (N d xi sigma m A2 B2 rho2 delta2 e Hd He e' Ne) as (NA & NB).
     split; [apply IA, NA | apply IB, NB].

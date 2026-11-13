@@ -215,7 +215,7 @@ Proof.
     assert (IB : forall xi' sigma, releq (RB (fun n => xi' (xi n)) sigma) (RB0 xi' sigma))
       by (intros xi' sigma; exact (teq_irr _ _ _ _ _ _ _ _ _ _ _ (MX _ _ _ H1 xi' sigma) (H10 xi' sigma) ltac:(reg) ltac:(reg))).
     apply H11; split; [apply creg_ren, Cc | split; [apply creg_ren, Cc' | split]].
-    + intros xi' sigma; apply (sum_at_releq _ _ _ _ _ _ (IA xi' sigma) (IB xi' sigma)).
+    + intros xi' sigma; apply (sum_at_mono _ _ _ _ _ _ (IA xi' sigma) (IB xi' sigma)).
       apply (sum_at_ext _ _ _ _ _ _ (teq_cext _ _ _ _ _ _ _ (H _ sigma) ltac:(reg) ltac:(reg))
                (teq_cext _ _ _ _ _ _ _ (H1 _ sigma) ltac:(reg) ltac:(reg)) (Hs (fun n => xi' (xi n)) sigma));
         [apply comp_eq_sym, (comp_eq_ren_comp xi' xi (comp_shift sigma c))
@@ -261,7 +261,7 @@ Proof.
     assert (Hx : forall d, d = cren xi c \/ d = cren xi c' -> exists d0, (d0 = c \/ d0 = c') /\ d = cren xi d0 /\ creg d0)
       by (intros d Hd; destruct Hd as [-> | ->]; eexists; (split; [| split; [reflexivity | eassumption]]); tauto).
     apply H13; split; [apply creg_ren, Cc | split; [apply creg_ren, Cc' | split; [| split]]].
-    + intros xi' sigma; apply (id_at_releq _ _ _ _ (IP xi' sigma)).
+    + intros xi' sigma; apply (id_at_mono _ _ _ _ (IP xi' sigma)).
       apply (id_at_ext _ _ _ _ _ (teq_cext _ _ _ _ _ _ _ (H1 _ sigma) ltac:(reg) ltac:(reg)) (Hs (fun n => xi' (xi n)) sigma));
         [apply comp_eq_sym, (comp_eq_ren_comp xi' xi (comp_shift sigma c))
         | apply comp_eq_sym, (comp_eq_ren_comp xi' xi (comp_shift sigma c')) | reg | reg].
