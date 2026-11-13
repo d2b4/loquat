@@ -8,7 +8,8 @@
     booleans, its normalization function, the completeness theorem and
     the three computations the proof uses; a functor [Make] over it
     proves [consistency]. A rung's `RowConsistency.v` gives the fields,
-    and its `Consistency.v` includes [Make] at that row.
+    and its `Consistency.v` includes [Make] at that row; C1c's
+    `ConsistencyNbe.v` takes it as a named module.
 
     Source: Written here, for the shared cubical library; the proof is
     that of C2's to C4's [Consistency.v] (CartesianGlue,
