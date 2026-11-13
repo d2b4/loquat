@@ -37,7 +37,6 @@ identical theories/CartesianCircle/Normalization.v theories/CartesianGlue/Normal
 identical theories/CartesianCircle/NormalTrees.v theories/CartesianGlue/NormalTrees.v
 identical theories/CartesianCircle/RenLaws.v theories/CartesianGlue/RenLaws.v
 identical theories/CartesianCircle/IfReadings.v theories/CartesianGlue/IfReadings.v
-identical theories/CartesianCircle/Consistency.v theories/CartesianGlue/Consistency.v
 identical theories/CartesianCircle/SysFaces.v theories/CartesianGlue/SysFaces.v
 identical theories/CartesianCircle/FaceDecision.v theories/CartesianGlue/FaceDecision.v
 identical theories/CartesianCircle/Primes.v theories/CartesianGlue/Primes.v
@@ -58,7 +57,6 @@ identical theories/CartesianCircle/SyntaxLaws.v theories/CartesianUniverses/Synt
 identical theories/CartesianCircle/SubstLaws.v theories/CartesianUniverses/SubstLaws.v
 identical theories/CartesianCircle/SysLaws.v theories/CartesianUniverses/SysLaws.v
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianUniverses/TypingInversion.v  stays copied: if_inv, com_inv and split_inv go by induction on the rung's typing and inversion on its terms, and subst_ok_conv by inversion on its contexts, which a row could carry only as the lemmas themselves
-identical theories/CartesianCircle/Consistency.v theories/CartesianUniverses/Consistency.v
 identical theories/CartesianPaths_SNe/SubjectReduction.v theories/CartesianUniverses_SNe/SubjectReduction.v
 identical theories/CartesianTarget/ComLaws.v theories/CartesianUniverses/ComLaws.v  stays copied: its proofs unfold fill and the right sides of the Kan equations (KanEquations.v) and compute the rung's substitutions on the terms they build with simpl, which a row could carry only as fields giving each definition's clauses
 identical theories/CartesianTarget/Induction.v theories/CartesianUniverses/Induction.v  stays copied: it holds only the Scheme and Combined Scheme commands over the rung's inductive judgments, which Rocq derives from those inductive types themselves and a functor over a row cannot state

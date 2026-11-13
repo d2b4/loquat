@@ -241,7 +241,8 @@ published version). No code is adapted.
 | `CartesianCircle/NbeFundGlue.v` | written | C2's `NbeFundGlue.v`, with `cv_typing`'s clause `cs1ind_coh` (2026-10-31); Angiuli et al., MSCS 31 (2021), §2.11 (pp. 447–449) |
 | `CartesianCircle/NbeFundamental.v` | written | C2's `NbeFundamental.v`, with the cases at the circle's rules from `NbeFundS1.v` (2026-10-31); Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.7, p. 29 |
 | `CartesianCircle/NbeCompleteness.v` | written | C2's `NbeCompleteness.v`; Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.8, p. 29 |
-| `CartesianCircle/Consistency.v` | written | C2's `Consistency.v` |
+| `CartesianCircle/RowConsistency.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowTyping.v` with C3's booleans, normalization function, completeness theorem and its computations, for `LibCubical/ConsistencyRow.v` |
+| `CartesianCircle/Consistency.v` | written | C2's `Consistency.v`; since 2026-11-13 `LibCubical/ConsistencyRow.v`'s `Make` at C3's row of consistency |
 | `CartesianCircle/FaceDecision.v` | written | C2's `FaceDecision.v`; Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Remark 48, p. 12; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianCircle/Whd.v` | written | C2's `Whd.v`, with the circle's head |
 | `CartesianCircle/Inversion.v` | written | C2's `Inversion.v`, with the rules of `base`, `loop` and `s1ind` |

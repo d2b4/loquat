@@ -12,20 +12,15 @@
     which follows C2's (CartesianGlue) and C1c's ConsistencyNbe.v
     (CartesianPiSigma), the experiment "Consistency from Dec, on C1c"
     (docs/experiments/consistency-from-dec.md).
+    The theorem and its proof are LibCubical's, taken at this rung's
+    row of consistency ([RowConsistency.v]) by the functor of
+    LibCubical's [ConsistencyRow.v].
 
     System: CartesianUniverses. Layer: semantic metatheory.
 
     License: MIT. *)
 
-From Stdlib Require Import List.
-From Loquat.CartesianUniverses Require Import Typing NbeCompleteness.
-Import ListNotations.
+From Loquat.CartesianUniverses Require RowConsistency.
+From Loquat.LibCubical Require ConsistencyRow.
 
-(** At fuel 0 the normalization function returns [None]; at any other
-    fuel it reads [true] and [false] back to themselves, so a common
-    normal form is impossible. *)
-Theorem consistency : ~ tm_eq [] [] ttrue tfalse TBool.
-Proof.
-  intros H; destruct (nbe_complete _ _ _ _ H) as (v & ([|n] & Hn) & ([|m] & Hm));
-    cbn in Hn, Hm; congruence.
-Qed.
+Include Loquat.LibCubical.ConsistencyRow.Make (Loquat.CartesianUniverses.RowConsistency.R).

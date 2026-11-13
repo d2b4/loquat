@@ -236,7 +236,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NbeFundGlue.v` | written | C1c's `NbeFundamental.v`; Angiuli et al., MSCS 31 (2021), §2.11 (pp. 447–449) |
 | `CartesianGlue/NbeFundamental.v` | written | C1c's `NbeFundamental.v`; Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.7, p. 29 |
 | `CartesianGlue/NbeCompleteness.v` | written | C1c's `NbeCompleteness.v`; Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.8, p. 29 |
-| `CartesianGlue/Consistency.v` | written | C1c's `ConsistencyNbe.v` |
+| `CartesianGlue/RowConsistency.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowTyping.v` with C2's booleans, normalization function, completeness theorem and its computations, for `LibCubical/ConsistencyRow.v` |
+| `CartesianGlue/Consistency.v` | written | C1c's `ConsistencyNbe.v`; since 2026-11-13 `LibCubical/ConsistencyRow.v`'s `Make` at C2's row of consistency |
 | `CartesianGlue/FaceDecision.v` | written | C1c's `FaceDecision.v`, the deciders taking one under no hypotheses; Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Remark 48, p. 12; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
 | `CartesianGlue/TypeDecision.v` | written | Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), by `Injectivity.v`'s inversion, differing from it in judging, not forcing, and in Glue types whose cofibrations entail each other, with partial types equal on the cofibration for the Glue types forced equal there |
 | `CartesianGlue/Inversion.v` | written | C1c's `Inversion.v`, with the rules of `glue` and `unglue` |

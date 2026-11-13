@@ -345,7 +345,7 @@ identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v  
 identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianPiSigma/NbeSemJudg.v  imports C2's NbeReifyTy, NbeSubst, SubstLaws and EvalStageExt
 identical theories/CartesianGlue/NbeSemIfStage.v theories/CartesianPiSigma/NbeSemIfStage.v  imports C2's NbeSemMotive and SubstLaws
 
-# C2 and C3, top level (128): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer, NbeRegular, NbePerExt, NbePerLaws, NbeGlue, NbeSim, NbeCofinal and NbePerRen, whose cases the proofs cover unchanged.
+# C2 and C3, top level (127): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer, NbeRegular, NbePerExt, NbePerLaws, NbeGlue, NbeSim, NbeCofinal and NbePerRen, whose cases the proofs cover unchanged.
 identical theories/CartesianCircle/IdentityEquiv.v theories/CartesianGlue/IdentityEquiv.v  not converted: it states the identity equivalence of bool alone, not of any type as LibCubical/IdentityEquiv.v does for C4 and C5, so that functor does not give it, and its proofs unfold its definitions and compute with cbn before applying the rung's rules; left by (p3)'s fourth batch
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianGlue/TypingInversion.v  stays copied: if_inv, com_inv and split_inv go by induction on the rung's typing and inversion on its terms, and subst_ok_conv by inversion on its contexts, which a row could carry only as the lemmas themselves
 identical theories/CartesianCircle/FiberTyping.v theories/CartesianGlue/FiberTyping.v  imports C3's FillTyping, EquivTyping, ComGlueLaws and Functionality
@@ -450,7 +450,6 @@ identical theories/CartesianCircle/NbeSemComTypes.v theories/CartesianGlue/NbeSe
 identical theories/CartesianCircle/NbeSemComGlue.v theories/CartesianGlue/NbeSemComGlue.v  imports C3's NbeSemCom, NbeKanGlue, NbeKanLineGlueAll, NbeKanLineGlueOff, NbeKanValidDsubst, NbeSemPath, NbeSemEquiv, ContextLaws, ComGlueLaws and SyntaxLaws
 identical theories/CartesianCircle/NbeFundTyEq.v theories/CartesianGlue/NbeFundTyEq.v  imports C3's NbeFundMotive, NbeKanLineCong, NbeKanValidDsubst, NbeSemGlueTy, NbeSemPath, ContextLaws, ComGlueLaws and SyntaxLaws
 identical theories/CartesianCircle/NbeCompleteness.v theories/CartesianGlue/NbeCompleteness.v  imports C3's NbeFundamental, Typing, ContextLaws and SyntaxLaws
-identical theories/CartesianCircle/Consistency.v theories/CartesianGlue/Consistency.v  imports C3's Typing and NbeCompleteness
 identical theories/CartesianCircle/SysFaces.v theories/CartesianGlue/SysFaces.v  imports C3's SysLaws and Presupposition
 identical theories/CartesianCircle/GluingEnv.v theories/CartesianGlue/GluingEnv.v  imports C3's GluingReflection and OpenSubst
 identical theories/CartesianCircle/GluingSemantic.v theories/CartesianGlue/GluingSemantic.v  imports C3's GluingEnv and EvalStage
@@ -510,14 +509,13 @@ identical theories/CartesianCircle/NbeKanSigmaLaws.v theories/CartesianPiSigma/N
 identical theories/CartesianCircle/NbeSemComBool.v theories/CartesianPiSigma/NbeSemComBool.v  imports C3's NbeSemComPrem, NbeSemPath, NbeSemMotive and SubstLaws
 identical theories/CartesianCircle/NbeSemComPrem.v theories/CartesianPiSigma/NbeSemComPrem.v  imports C3's NbeComBool, NbeSemJudg, NbeSemPath and more
 
-# C3 and C4, top level (7): C4's terms add the universes and their codes to C3's (systems-and-layers.md), and its judgments their rules; these reach them through C4's Syntax, SyntaxLaws, SubstLaws, Equivalences, ComLaws, DimConv, Substitution, CofStability, Inversion, KanSystems, KanTyping, FillTyping, EquivTyping, ComGlueLaws, Functionality, FiberTyping, WeakGlueTyping, TypingInversion, Typing and NbeCompleteness, whose cases the proofs cover unchanged. C2's and C1c's copies are listed above with C3's.
+# C3 and C4, top level (6): C4's terms add the universes and their codes to C3's (systems-and-layers.md), and its judgments their rules; these reach them through C4's Syntax, SyntaxLaws, SubstLaws, Equivalences, ComLaws, DimConv, Substitution, CofStability, Inversion, KanSystems, KanTyping, FillTyping, EquivTyping, ComGlueLaws, Functionality, FiberTyping, WeakGlueTyping, TypingInversion, Typing and NbeCompleteness, whose cases the proofs cover unchanged. C2's and C1c's copies are listed above with C3's.
 identical theories/CartesianCircle/SyntaxLaws.v theories/CartesianUniverses/SyntaxLaws.v  imports C4's Syntax
 identical theories/CartesianCircle/SubstLaws.v theories/CartesianUniverses/SubstLaws.v  imports C4's SyntaxLaws
 identical theories/CartesianCircle/SysLaws.v theories/CartesianUniverses/SysLaws.v  imports C4's SyntaxLaws, TypingInversion, CofStability, Inversion, Presupposition and Functionality
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianUniverses/TypingInversion.v  stays copied: if_inv, com_inv and split_inv go by induction on the rung's typing and inversion on its terms, and subst_ok_conv by inversion on its contexts, which a row could carry only as the lemmas themselves
 identical theories/CartesianCircle/NbeS1indStuckInst.v theories/CartesianUniverses/NbeS1indStuckInst.v  imports C4's NbeS1indStuck and NbeS1indInst, stated at C4's relation at the circle
 identical theories/CartesianCircle/NbeSemS1indCong.v theories/CartesianUniverses/NbeSemS1indCong.v  imports C4's NbeS1indVarRule and NbeS1indBeta, stated at C4's relations
-identical theories/CartesianCircle/Consistency.v theories/CartesianUniverses/Consistency.v  imports C4's Typing and NbeCompleteness
 
 # C3 and C2-Plain, top level (3): C2-Plain's relations are C2's at bool and Glue types, and the statement of their laws, the interchange of unglues, the rules of if and the gluing of an if's branches read no clause of them; these reach them through C2-Plain's NbePer, NbeSemIfStage, NbeReify and NbeNeIf. C2's copies are listed above with C3's.
 identical theories/CartesianCircle/NbeClaws.v theories/CartesianGlue_Plain/NbeClaws.v  imports C2-Plain's NbePer
