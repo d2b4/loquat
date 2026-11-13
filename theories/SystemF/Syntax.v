@@ -128,15 +128,9 @@ Proof. reflexivity. Qed.
 
 (** * Extensionality *)
 
-(** Each operation depends only on the values of its function argument,
-    so pointwise-equal arguments give equal results. This avoids the
-    functional extensionality axiom. *)
-
-Lemma ren_ty_ext A : forall xi zeta,
-  (forall x, xi x = zeta x) -> ren_ty xi A = ren_ty zeta A.
-Proof.
-  induction A; intros xi zeta H; simpl; f_equal; auto using up_ren_ext.
-Qed.
+(** Type substitution and term substitution depend only on the values
+    of their function argument, so pointwise-equal arguments give equal
+    results. This avoids the functional extensionality axiom. *)
 
 Lemma up_ty_ext s s' :
   (forall x, s x = s' x) -> forall x, up_ty s x = up_ty s' x.
@@ -146,19 +140,6 @@ Lemma subst_ty_ext A : forall s s',
   (forall x, s x = s' x) -> subst_ty s A = subst_ty s' A.
 Proof.
   induction A; intros s s' H; simpl; f_equal; auto using up_ty_ext.
-Qed.
-
-Lemma subst_tm_ty_ext t : forall s s',
-  (forall x, s x = s' x) -> subst_tm_ty s t = subst_tm_ty s' t.
-Proof.
-  induction t; intros s s' H; simpl; f_equal;
-    auto using subst_ty_ext, up_ty_ext.
-Qed.
-
-Lemma ren_ext t : forall xi zeta,
-  (forall x, xi x = zeta x) -> ren xi t = ren zeta t.
-Proof.
-  induction t; intros xi zeta H; simpl; f_equal; auto using up_ren_ext.
 Qed.
 
 Lemma subst_ext t : forall sigma tau,

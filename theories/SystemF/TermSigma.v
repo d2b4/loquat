@@ -118,11 +118,3 @@ Proof.
   - apply IHt. intros n. unfold up_tm, shift_tm_ty.
     rewrite <- H. rewrite subst_tm_ty_subst. reflexivity.
 Qed.
-
-Lemma subst_id t : forall sigma,
-  (forall x, sigma x = var x) -> subst sigma t = t.
-Proof.
-  induction t; intros sigma H; simpl; [apply H | f_equal ..]; auto.
-  - apply IHt. intros [|n]; simpl; [reflexivity | now rewrite H].
-  - apply IHt. intros n. unfold up_tm, shift_tm_ty. now rewrite H.
-Qed.

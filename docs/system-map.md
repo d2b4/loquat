@@ -841,20 +841,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- Four lemmas of section 2 with no reader (found 2026-11-13):
-  `SystemF/Syntax.v`'s `ren_ty_ext`, `subst_tm_ty_ext` and `ren_ext`,
-  and `SystemF/TermSigma.v`'s `subst_id`, are used by no file of
-  SystemF, of `Certificates` or of the audit, and none is a headline
-  theorem. Deleting them leaves no other lemma of SystemF without a
-  reader (`subst_ty_ext` and `up_ty_ext` stay read by `TypeSigma.v`).
-  Fixing it gains files that hold what their system uses; nothing
-  builds on them. Fix: delete the four, reword the comment in
-  `Syntax.v` that introduces the extensionality lemmas, and rescan.
-- An import `SystemF/LogicalRelation.v` does not need (found
-  2026-11-13): it imports `TypeSigma`, whose lemmas it does not use and
-  which none of its other imports loads, so removing the import spares
-  it the module. Fixing it gains an import list that says what the file
-  uses; `Normalization.v` and `Substitution.v`, which use `TypeSigma`,
-  import it themselves. Fix: remove `TypeSigma` from the file's
-  `Require Import` line and rebuild SystemF and the audit.

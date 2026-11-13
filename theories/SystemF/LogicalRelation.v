@@ -17,7 +17,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List Relations Setoid Morphisms.
-From Loquat.SystemF Require Import Syntax TypeSigma Typing.
+From Loquat.SystemF Require Import Syntax Typing.
 Import ListNotations.
 
 (** * Candidates and the interpretation *)
