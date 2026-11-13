@@ -17,51 +17,19 @@
     lemma that a weakened type at any term is the type is
     IdentitySquare.v's [ty_subst1_shift] here. The proofs but that of
     [glue_inv], which inducts on this row's typing, are
-    LibCubical.GlueTyping's, taken at this row's judgments.
+    LibCubical.GlueTyping's, taken at this rung's row of the typing of
+    Glue ([RowGlueTyping.v]) by the functor of LibCubical's
+    [GlueTypingRow.v].
 
     System: CartesianUniverses. Layer: syntactic metatheory.
 
     License: MIT. *)
 
-From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export CofStability IdentitySquare.
-From Loquat.CartesianUniverses Require Import Inversion.
-From Loquat.LibCubical Require GlueTyping.
-Import ListNotations.
+From Loquat.CartesianUniverses Require RowGlueTyping.
+From Loquat.LibCubical Require GlueTypingRow.
 
-(** The lemmas below but [glue_inv] are proved by
-    LibCubical.GlueTyping's, taken at C1a's and this row's syntax,
-    judgments, definitions and rules: [gen x] applies the library's [x]
-    to them. *)
-
-Local Notation gen x := (x cof entails cof_le ty tm ty_ren ty_subst1 TPi TSigma
-  TGlue app fst equiv
-  (fun T B => TPi (ty_ren S B)
-     (contractible (hfiber (ty_ren S (ty_ren S T)) (ty_ren S (ty_ren S B)) (var 1) (var 0))))
-  equiv_fun wf_ty has_ty ty_eq tm_eq
-  (fun _ _ => eq_refl) (fun _ => eq_refl)
-  cof_le_swap ty_subst1_shift W_glue T_app T_fst TE_refl TE_glue Typing.E_refl E_app
-  (proj1 (proj2 judg_cof_le)) (proj1 (proj2 (proj2 judg_cof_le))) wf_glue_inv).
-
-(** * The function of an equivalence *)
-
-Lemma has_ty_equiv_app phi Gamma T B f g :
-  has_ty phi Gamma f (equiv T B) -> has_ty phi Gamma g T ->
-  has_ty phi Gamma (app (equiv_fun f) g) B.
-Proof. apply (gen LibCubical.GlueTyping.has_ty_equiv_app). Qed.
-
-Lemma tm_eq_equiv_app phi Gamma T B f g g' :
-  has_ty phi Gamma f (equiv T B) -> tm_eq phi Gamma g g' T ->
-  tm_eq phi Gamma (app (equiv_fun f) g) (app (equiv_fun f) g') B.
-Proof. apply (gen LibCubical.GlueTyping.tm_eq_equiv_app). Qed.
-
-(** * Glue *)
-
-(** A Glue type is a Glue type on any equivalent cofibration. *)
-Lemma glue_cof_conv phi Gamma a a' T f B :
-  wf_ty phi Gamma (TGlue a T f B) -> entails (a :: phi) a' -> entails (a' :: phi) a ->
-  wf_ty phi Gamma (TGlue a' T f B) /\ ty_eq phi Gamma (TGlue a' T f B) (TGlue a T f B).
-Proof. apply (gen LibCubical.GlueTyping.glue_cof_conv). Qed.
+Include Loquat.LibCubical.GlueTypingRow.Make (Loquat.CartesianUniverses.RowGlueTyping.R).
 
 (** The partial element of a [glue] is typed at the partial type of a
     Glue type equal to its type. *)

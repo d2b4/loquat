@@ -78,7 +78,6 @@ identical theories/CartesianTarget/Induction.v theories/CartesianUniverses/Induc
 identical theories/CartesianCircle/EquivTyping.v theories/CartesianTarget/EquivTyping.v
 identical theories/CartesianCircle/KanTyping.v theories/CartesianTarget/KanTyping.v
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianTarget/TypingInversion.v
-identical theories/CartesianTarget/GlueTyping.v theories/CartesianUniverses/GlueTyping.v
 identical theories/CartesianTarget/CtxConv.v theories/CartesianUniverses/CtxConv.v
 identical theories/CartesianTarget/IdentityEquivTyping.v theories/CartesianUniverses/IdentityEquivTyping.v
 identical theories/CartesianTarget/IdentityTyping.v theories/CartesianUniverses/IdentityTyping.v

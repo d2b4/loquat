@@ -156,3 +156,9 @@ the work it names lands or its question is answered. Not here:
   after C5's Norm. Still waiting on the owner: the route for files that
   differ, on (p1b)'s evidence (decisions.md, 2026-11-13, "waits on the
   owner: the route for files that differ"), and (p4)'s route at (p5).
+- 2026-11-13: `scripts/check_standards.py`'s check that no name is
+  declared in two files of one system reads declarations line by line,
+  so it misses the names a route (b) file brings by `Include` of a
+  `LibCubical` functor; the review of section 7 of 2026-11-13 compared
+  them by hand. Open: whether the check should read each functor's
+  names for the files that include it.

@@ -26,6 +26,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/Row.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's names for the module types of `LibCubical` |
 | `CartesianTarget/RowContexts.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's operations, membership of contexts, computations and laws for `LibCubical/ContextLaws.v` |
 | `CartesianTarget/RowTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C1a-Conj's entailment and order, C5's judgments and the rules for `LibCubical/KanSystemsRow.v` |
+| `CartesianTarget/RowGlueTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's Glue types, equivalences, rules and laws for `LibCubical/GlueTypingRow.v` |
 | `CartesianTarget/RowLaws.v` | written | The reuse pilot's rows of laws (`docs/experiments/cubical-reuse.md`, "`ComGlueLaws.v` whole, with `ComGlue.v`"): C5's substitutions, computation rules and laws for `LibCubical/ComGlueLaws.v`, `LibCubical/IdentityEquiv.v` and `LibCubical/ComU.v` |
 | `CartesianTarget/Equivalences.v` | written | `LibCubical/Equivalences.v` at C5's row, since 2026-11-13; the definitions were written for C2 following Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), and Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
 | `CartesianTarget/ComGlue.v` | written | `LibCubical/ComGlue.v` at C5's row, since 2026-11-13; the definitions were written for C2 following Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449) |
@@ -54,7 +55,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/FiberTyping.v` | written | C4's `FiberTyping.v`; its proofs are `LibCubical/FiberTyping.v`'s |
 | `CartesianTarget/WeakGlueTyping.v` | written | C4's `WeakGlueTyping.v`; the proofs of its lemmas on `wglue` are `LibCubical/WeakGlueTyping.v`'s |
 | `CartesianTarget/IdentitySquare.v` | written | C4's `IdentitySquare.v`; the proofs are `LibCubical/IdentitySquare.v`'s |
-| `CartesianTarget/GlueTyping.v` | written | C4's `GlueTyping.v`; its proofs but `glue_inv`'s are `LibCubical/GlueTyping.v`'s |
+| `CartesianTarget/GlueTyping.v` | written | `LibCubical/GlueTypingRow.v` at C5's row of the typing of Glue, since 2026-11-13, whose lemmas are `LibCubical/GlueTyping.v`'s, but `glue_inv`; C4's `GlueTyping.v` |
 | `CartesianTarget/ComGlueTyping.v` | written | C4's `ComGlueTyping.v`; its proofs are `LibCubical/ComGlueTyping.v`'s |
 | `CartesianTarget/IdentityTyping.v` | written | C4's `IdentityTyping.v`; the proofs are `LibCubical/IdentityTyping.v`'s |
 | `CartesianTarget/IdentityEquivTyping.v` | written | C4's `IdentityEquivTyping.v`; the proofs are `LibCubical/IdentityEquivTyping.v`'s |
