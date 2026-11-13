@@ -24,21 +24,11 @@ Landed parts are in `git log -- theories/CartesianTarget`.
       and the neutral clause by `NbeSumRel.v`; so `ckan_at_sum` and
       `ckan_line_sum`. In parts:
       - (S3d) `ckan_at_sum` against a sum, and `ckan_line_sum`:
-        - (S3d2) the two compositions related at the sum by
-          `NbeCperStat.v`'s `cper_reflect`, one stage at a time:
-          along a trivial direction and on the cofibration by
-          `NbeKanSumEnds.v`'s `sum_kan_ends` at the stage
-          (`ckan_prem_shift`), and where the base and the tube
-          read injections into one part by `NbeKanSumInj.v`'s
-          `sum_kan_inj` at the stage, the clauses' reading from
-          `NbeKanSumLaws.v`'s `tube_part_later`; elsewhere:
-          - (S3d2c) both read one neutral (`NbeComSumNe.v`'s
-            `rcof_com_sum_reflect` on both sides, the readbacks equal
-            by `NbeKanPremRb.v`, the clauses as `NbeKanRightRead.v`'s
-            `rd_faces`), so `cneu` on both; the cases split by the
-            base's relation at the sum and the tube's at each clause.
-        - (S3d3) `ckan_at_sum` from (S3d2) and `NbeKanSumEnds.v`'s
-          `sum_kan_tube` and `sum_kan_base`, and `ckan_line_sum`.
+        - (S3d3) `ckan_at_sum` from `NbeKanSumNe.v`'s `sum_kan_com`
+          (the two compositions related at the sum, given the Kan
+          predicate at the parts at every stage and environment)
+          and `NbeKanSumEnds.v`'s `sum_kan_tube` and `sum_kan_base`,
+          and `ckan_line_sum`.
       - (S3e) a sum against every right side, as
         `NbeKanSigmaAny.v` for Σ.
     - (I1)-(I3) the same at identity types through `vcom_id`, whose
