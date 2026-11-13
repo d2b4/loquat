@@ -20,6 +20,11 @@ Before a commit to `main`:
   changes (a near-copy also in its line in `scripts/near-copies.txt`);
   importing its own rung's modules is no reason (owner decision of
   2026-11-13, `../standards/systems-and-layers.md`).
+- A new `identical` line of `scripts/duplicate-exceptions.txt` for a
+  pair with no cubical file names, in its reason, the owner's decision
+  that allows the copy, and its batch adds the pair to
+  `scripts/duplicate-exceptions-other.txt` (owner decision of
+  2026-11-13, `../standards/systems-and-layers.md`).
 - Each new or changed `.v` file whose header or comments cite a
   numbered result (a theorem, lemma, proposition, corollary, remark or
   definition of a paper, book or development such as LogRel-Coq)

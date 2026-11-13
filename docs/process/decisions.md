@@ -17,6 +17,45 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-13: owner decision, relayed by another session, extending
+  the freeze of option (d) (the entry below "completing the next entry
+  on how the cubical rungs share code") to the rest of
+  `scripts/duplicate-exceptions.txt`: an `identical` line for a pair
+  with no cubical file (no directory `Cartesian*` or `LibCubical`) is
+  added only with an owner decision. Until today the freeze held for
+  cubical pairs alone, so a new copy on the D-ladder could still be
+  listed with "imports D1's …" as its reason, the reason option (d)
+  stopped accepting for the cubical rungs. 209 of the file's 490
+  `identical` lines are such pairs, all of D1 to D5 and D2-W (at
+  `6c4053f5`, by `grep -c '^identical'` over the file and over its
+  lines that name no `Cartesian*` or `LibCubical` directory).
+  - The 209 lines are frozen in the new
+    `scripts/duplicate-exceptions-other.txt`, beside
+    `scripts/duplicate-exceptions-cubical.txt`, which stays as it is.
+    `scripts/check_standards.py` fails on an exceptions line for such a
+    pair that the new file does not hold, and on a line there that the
+    exceptions file no longer has; a file that the backlog's
+    deduplication makes generic leaves both. A second file, not one
+    list for both kinds, because the cubical list is edited by every
+    (p3) batch and is named in earlier entries here.
+  - A new line for such a pair is added to both files in a batch that
+    cites the owner's decision for it; the script cannot check the
+    decision, so `review-checklist.md` asks for it.
+  - Variants are not exempt. The cubical freeze has no exemption
+    either (its list holds a pair of C1b-SNe and C4-SNe), and the
+    standard's "A variant does not copy a sibling" already says a
+    variant restates only what its terms or technique change. Files
+    that differ are not touched by this: a variant still restates
+    them freely.
+  - Left as they are: lines for cubical normalization and gluing pairs
+    (214 today), which option (d) allows until part (p5) of
+    [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) decides;
+    `name` lines, which record two notions under one name, not a
+    copied file; and the near-copy warning, which stays on the cubical
+    chain.
+  - Reversing it costs the new file, the script's second case, its
+    fixture lines and the paragraphs of `systems-and-layers.md` and
+    the exceptions file's header that state it.
 - 2026-11-13: owner decision, relayed by another session, scheduling
   the design batch that item 4 of the entry on how (p3) goes on left
   open: the rows of route (b) are tried re-cut by layer, as the map's

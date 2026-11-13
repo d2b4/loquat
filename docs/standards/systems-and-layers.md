@@ -77,7 +77,8 @@ are grouped by pair of systems and subdirectory, each group with a
 line saying how the terms differ and each file with the modules of its
 own rung it imports (owner request of 2026-10-20). A listed exception
 with no reason, or one that no longer occurs, fails the check, so the
-list only shrinks unless a batch adds a line with its reason.
+list only shrinks unless a batch adds a line with its reason; since
+2026-11-13 the two freezes below limit which lines a batch may add.
 Since 2026-11-13 (owner decision, option (d) of
 [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md)), importing its
 own rung's modules is no reason for a new copy of a cubical file
@@ -97,6 +98,19 @@ also fails on an exceptions line for a cubical pair outside
 normalization and gluing that `scripts/duplicate-exceptions-cubical.txt`
 does not hold: that file froze those lines on 2026-11-13, and only
 shrinks, as route (b) takes their files in.
+An `identical` line for a pair with no cubical file is added only with
+an owner decision (owner decision of 2026-11-13,
+[`../process/decisions.md`](../process/decisions.md)): the check fails
+on such a line that `scripts/duplicate-exceptions-other.txt` does not
+hold, and on a line there that the exceptions file no longer has. That
+file froze the 209 such lines of 2026-11-13, all of D1 to D5 and D2-W;
+it shrinks as the backlog's deduplication takes their files in, and
+gains a line, with the exceptions file, only in a batch that cites the
+owner's decision for it. This holds for a variant as for a rung: a
+variant restates what its technique changes, and a file that comes out
+identical is shared or decided by the owner. Lines for cubical
+normalization and gluing pairs are in neither frozen list until part
+(p5) decides, and `name` lines are not frozen.
 
 **Layers are descriptive.** The stages in [`../vision.md`](../vision.md)
 (specification, syntactic metatheory, semantic metatheory, algorithms)

@@ -1,0 +1,3 @@
+# Frozen lines of a fixture.
+identical theories/Cost/Copy4.v theories/STLC/Copy3.v
+identical theories/STLC/Gone.v theories/Cost/Gone.v

@@ -33,6 +33,8 @@ standards: NOTICE names docs/sources/licenses/Missing-NOTICE, which is missing
 standards: NOTICE names docs/sources/licenses/Foo-NOTICE., which is missing
 standards: theories/Unlisted/U.v has no row in docs/sources/ledger/
 standards: scripts/duplicate-exceptions.txt lists 'name STLC no_reason' with no reason
+standards: scripts/duplicate-exceptions.txt lists 'identical theories/STLC/A.v theories/Cost/B.v', a pair with no cubical file not in scripts/duplicate-exceptions-other.txt: the file imports what it shares, or an owner decision adds the line to both files
+standards: scripts/duplicate-exceptions-other.txt lists 'identical theories/STLC/Gone.v theories/Cost/Gone.v', which scripts/duplicate-exceptions.txt no longer lists: delete it
 standards: dup_a is declared in more than one file of theories/STLC: theories/STLC/Decls.v theories/STLC/Decls2.v
 standards: eq_dup is declared in more than one file of theories/STLC: theories/STLC/Decls.v theories/STLC/Decls2.v
 standards: prog_dup is declared in more than one file of theories/STLC: theories/STLC/Decls.v theories/STLC/Decls2.v

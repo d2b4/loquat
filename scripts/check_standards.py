@@ -65,6 +65,10 @@ EXCEPTIONS = "scripts/duplicate-exceptions.txt"
 # gluing, frozen on 2026-11-13: such a pair takes no new line (owner
 # decision of 2026-11-13, option (d) of docs/plans/cubical-reuse.md).
 CUBICAL_FROZEN = "scripts/duplicate-exceptions-cubical.txt"
+# Its lines for pairs with no cubical file, frozen the same day: such a
+# pair takes a new line only with an owner decision, which adds it to
+# both files (owner decision of 2026-11-13, systems-and-layers.md).
+OTHER_FROZEN = "scripts/duplicate-exceptions-other.txt"
 # Near-copies across the cubical rungs, each with what in its proofs
 # changes (systems-and-layers.md, the same decision).
 NEAR_COPIES = "scripts/near-copies.txt"
@@ -300,26 +304,35 @@ class Checker:
             if len(words) < 4:
                 self.report(f"{EXCEPTIONS} lists '{key}' with no reason")
 
-        # A cubical pair outside normalization and gluing takes no new
-        # line (systems-and-layers.md, option (d)).
-        frozen = set()
-        if os.path.isfile(self.path(CUBICAL_FROZEN)):
-            # A line may carry, after its fields, why the file stays
-            # copied (owner decision of 2026-11-13, decisions.md, item 3).
-            frozen = {" ".join(l.split()[:3])
-                      for l in read_lines(self.path(CUBICAL_FROZEN))[0]
-                      if l and not l.startswith("#")}
-        for key in listed:
-            kind, a, b = key.split(" ")
-            if (kind == "identical" and (is_cubical(a) or is_cubical(b))
-                    and not (is_normalization(a) or is_normalization(b))
-                    and key not in frozen):
-                self.report(f"{EXCEPTIONS} lists '{key}', a cubical pair outside "
-                            f"normalization and gluing not in {CUBICAL_FROZEN}: "
-                            "the file takes route (b) of docs/plans/cubical-reuse.md")
-        for key in collated(frozen - set(listed)):
-            self.report(f"{CUBICAL_FROZEN} lists '{key}', which {EXCEPTIONS} "
-                        "no longer lists: delete it")
+        # An identical pair takes no new line (systems-and-layers.md): a
+        # cubical pair outside normalization and gluing (option (d)), and
+        # a pair with no cubical file. Each kind has its frozen list.
+        for frozen_file, covers, what, route in (
+                (CUBICAL_FROZEN,
+                 lambda a, b: ((is_cubical(a) or is_cubical(b))
+                               and not (is_normalization(a) or is_normalization(b))),
+                 "a cubical pair outside normalization and gluing",
+                 "the file takes route (b) of docs/plans/cubical-reuse.md"),
+                (OTHER_FROZEN,
+                 lambda a, b: not (is_cubical(a) or is_cubical(b)),
+                 "a pair with no cubical file",
+                 "the file imports what it shares, or an owner decision "
+                 "adds the line to both files")):
+            frozen = set()
+            if os.path.isfile(self.path(frozen_file)):
+                # A line may carry, after its fields, why the file stays
+                # copied (owner decision of 2026-11-13, decisions.md, item 3).
+                frozen = {" ".join(l.split()[:3])
+                          for l in read_lines(self.path(frozen_file))[0]
+                          if l and not l.startswith("#")}
+            for key in listed:
+                kind, a, b = key.split(" ")
+                if kind == "identical" and covers(a, b) and key not in frozen:
+                    self.report(f"{EXCEPTIONS} lists '{key}', {what} not in "
+                                f"{frozen_file}: {route}")
+            for key in collated(frozen - set(listed)):
+                self.report(f"{frozen_file} lists '{key}', which {EXCEPTIONS} "
+                            "no longer lists: delete it")
 
         def is_listed(key):
             if key in listed:

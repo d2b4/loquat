@@ -13,6 +13,12 @@
 # The check fails on a line for such a pair that
 # scripts/duplicate-exceptions-cubical.txt, frozen on that day, does not
 # hold; a line removed here is removed there too.
+# Since the same day (owner decision, docs/process/decisions.md), an
+# identical line for a pair with no cubical file is added only with an
+# owner decision: the check fails on such a line that
+# scripts/duplicate-exceptions-other.txt, frozen on that day, does not
+# hold; a line removed here is removed there too. Lines for cubical
+# normalization and gluing pairs, and name lines, are in neither list.
 name MLTT RPext  as LogRel-Coq: a section lemma of Introductions/Empty.v and of Introductions/Nat.v, each for its own type
 name MLTT ureflValidTy  as LogRel-Coq: Validity/Irrelevance.v and Validity/ValidityTactics.v each state it
 name LibLogRel ureflValidTy  as LogRel-Coq: ValidityIrrelevance.v and ValidityTactics.v each state it
