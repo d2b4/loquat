@@ -383,3 +383,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeComSum.v` | written | C5's `NbeComEl.v` |
 | `CartesianTarget/NbeKanPremRb.v` | written | C5's `NbeComElNe.v`, and its `NbeComElNeAgree.v`, whose lemmas move here |
 | `CartesianTarget/NbeComSumNe.v` | written | C5's `NbeComElNe.v` |
+| `CartesianTarget/NbeKanSumLaws.v` | written | C5's `NbeSemSigmaRel.v`, `NbeKanSigmaLaws.v` and `NbeComRead.v` |

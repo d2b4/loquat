@@ -22,7 +22,16 @@ Landed parts are in `git log -- theories/CartesianTarget`.
       `sum_at` at every renaming and stage with its heads persisting
       (`cstab`), the payloads related by the predicate at the parts,
       and the neutral clause by `NbeSumRel.v`; so `ckan_at_sum` and
-      `ckan_line_sum`.
+      `ckan_line_sum`. In parts:
+      - (S3b) the composition at the part: its premises from those at
+        the sum where the heads are injections into the part, and at a
+        later stage similar to its shift.
+      - (S3c) the payloads: the payload of the composition at every
+        stage glued (`cper_glue`) to the right side's composition at
+        the part.
+      - (S3d) `ckan_at_sum` against a sum, and `ckan_line_sum`.
+      - (S3e) a sum against every right side, as
+        `NbeKanSigmaAny.v` for Σ.
     - (I1)-(I3) the same at identity types through `vcom_id`, whose
       pair's cofibration is `vidcof`'s: read stage by stage as
       `NbeComSum.v` and `NbeComSumNe.v` read sums, then (S3) there.
