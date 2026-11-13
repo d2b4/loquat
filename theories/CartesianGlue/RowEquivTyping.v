@@ -12,7 +12,8 @@
 
     License: MIT. *)
 
-From Loquat.CartesianGlue Require DimStability Equivalences Renaming RowTyping SubstLaws Syntax Typing.
+From Loquat.CartesianGlue Require DimStability Equivalences Renaming RowTyping SubstLaws
+  Typing.
 From Loquat.LibCubical Require EquivTypingRow.
 
 Module R <: Loquat.LibCubical.EquivTypingRow.EquivJudgments.
@@ -23,7 +24,6 @@ Module R <: Loquat.LibCubical.EquivTypingRow.EquivJudgments.
   Definition hfiber_def T B f b := eq_refl (hfiber T B f b).
   Definition equiv_def T B := eq_refl (equiv T B).
   Definition ty_subst1_var0_shift := Loquat.CartesianGlue.SubstLaws.ty_subst1_var0_shift.
-  Definition C_cons := Loquat.CartesianGlue.Typing.C_cons.
   Definition W_pi := Loquat.CartesianGlue.Typing.W_pi.
   Definition W_sigma := Loquat.CartesianGlue.Typing.W_sigma.
   Definition W_path := Loquat.CartesianGlue.Typing.W_path.

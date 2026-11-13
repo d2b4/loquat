@@ -14,18 +14,15 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require SyntaxLaws.
-From Loquat.CartesianGlue Require RowContexts ContextLaws Induction SubstLaws SyntaxLaws.
+From Loquat.CartesianGlue Require ContextLaws Induction RowContexts SubstLaws SyntaxLaws.
 From Loquat.LibCubical Require ComGlueLawsSyntax.
 
 Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
   Include Loquat.CartesianGlue.RowContexts.R.
-  Definition up := Loquat.CartesianGlue.Syntax.up.
   Definition hcom_def A r r' a t b := eq_refl (hcom A r r' a t b).
   Definition dup_0 sigma := eq_refl (dup sigma 0).
   Definition csubst_cor sigma a b := eq_refl (csubst sigma (cor a b)).
   Definition csubst_call sigma a := eq_refl (csubst sigma (call a)).
-  Definition up_0 tau := eq_refl (up tau 0).
-  Definition up_S tau n := eq_refl (up tau (S n)).
   Definition ty_dsubst_TSigma sigma A B := eq_refl (ty_dsubst sigma (TSigma A B)).
   Definition ty_dsubst_TPi sigma A B := eq_refl (ty_dsubst sigma (TPi A B)).
   Definition ty_dsubst_TPath sigma A a0 a1 := eq_refl (ty_dsubst sigma (TPath A a0 a1)).
@@ -63,7 +60,6 @@ Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
   Definition tm_dsubst_up_shift := Loquat.CartesianGlue.SyntaxLaws.tm_dsubst_up_shift.
   Definition ty_subst_dshift := Loquat.CartesianGlue.SubstLaws.ty_subst_dshift.
   Definition tm_subst_dshift := Loquat.CartesianGlue.SubstLaws.tm_subst_dshift.
-  Definition ty_subst_up_shift := Loquat.CartesianGlue.SubstLaws.ty_subst_up_shift.
   Definition tm_subst_up_shift := Loquat.CartesianGlue.SubstLaws.tm_subst_up_shift.
   Definition csubst_csubst1 := Loquat.CartesianInterval.SyntaxLaws.csubst_csubst1.
   Definition tm_ren_dsubst1 := Loquat.CartesianGlue.SyntaxLaws.tm_ren_dsubst1.

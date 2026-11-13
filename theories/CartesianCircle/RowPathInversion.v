@@ -25,11 +25,9 @@ Module R <: Loquat.LibCubical.PathInversionRow.PathInversionJudgments.
   Definition path_eq_def psi Gamma A a0 a1 B b0 b1 :=
     eq_refl (path_eq psi Gamma A a0 a1 B b0 b1).
   Definition dctx_comp := Loquat.CartesianCircle.ContextLaws.dctx_comp.
-  Definition dctx_dshift := Loquat.CartesianCircle.ContextLaws.dctx_dshift.
   Definition path_eq_inv := Loquat.CartesianCircle.Injectivity.path_eq_inv.
   Definition wf_ty_dsubst1 := Loquat.CartesianCircle.DimStability.wf_ty_dsubst1.
   Definition ty_eq_dsubst1 := Loquat.CartesianCircle.DimStability.ty_eq_dsubst1.
-  Definition ty_eq_inst := Loquat.CartesianCircle.Restriction.ty_eq_inst.
   Definition ty_eq_of_instances := Loquat.CartesianCircle.Restriction.ty_eq_of_instances.
   Definition tm_eq_of_instances := Loquat.CartesianCircle.Restriction.tm_eq_of_instances.
 End R.

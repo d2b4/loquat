@@ -26,7 +26,7 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/Induction.v` | written | The judgments of `Typing.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447); C1b's `Induction.v` |
 | `CartesianPiSigma/CofStability.v` | written | Angiuli et al., MSCS 2021, §2.4 (p. 439); C1b's `CofStability.v` |
 | `CartesianPiSigma/DimStability.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436); C1b's `DimStability.v` |
-| `CartesianPiSigma/Renaming.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1b's `Renaming.v`; holds `CtxConv.v`'s `in_ctx_wf` since 2026-11-13 |
+| `CartesianPiSigma/Renaming.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1b's `Renaming.v`; holds `CtxConv.v`'s `in_ctx_wf` since 2026-11-13; holds `OpenSubst.v`'s judgments at an instance (C1b's `Fundamental.v`) since 2026-11-13 |
 | `CartesianPiSigma/Substitution.v` | written | Angiuli et al., MSCS 2021, §2.6 (p. 441); C1b's `Substitution.v` |
 | `CartesianPiSigma/Reduction.v` | written | Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4; Π and Σ, p. 3), its path types dependent over the dimension, where Huber's `Path` is not; C1b's `Reduction.v` [2] |
 | `CartesianPiSigma/SubjectReduction.v` | written | Huber, arXiv 1607.04156v2, §2 (p. 2); C1b's `SubjectReduction.v` |
@@ -55,7 +55,8 @@ and C1b's files. No code is adapted.
 | `CartesianPiSigma/Reflection.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 6 (p. 9), Appendix C, Fig. 12 (p. 22); C1b's `Reflection.v` |
 | `CartesianPiSigma/ReflectionTypes.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Appendix C, Fig. 12 (p. 22); C1b's `Reflection.v` |
 | `CartesianPiSigma/Functionality.v` | written | Angiuli et al., MSCS 2021, §2.5, the functionality principles (p. 441), for every variable at once, and §2.6 (p. 441); C1b's `Functionality.v` |
-| `CartesianPiSigma/OpenSubst.v` | written | Huber, arXiv 1607.04156v2, §4, Definition 4.1 (p. 16), over single substitutions where it takes pairs; C1b's `OpenSubst.v` and `Fundamental.v`; the proofs of its lemmas on `osub` and at an instance and a typed substitution are `LibCubical/OpenSubst.v`'s since 2026-11-02 |
+| `CartesianPiSigma/OpenSubst.v` | written | Huber, arXiv 1607.04156v2, §4, Definition 4.1 (p. 16), over single substitutions where it takes pairs; C1b's `OpenSubst.v` and `Fundamental.v`; the proofs of its lemmas on `osub` and at an instance and a typed substitution are `LibCubical/OpenSubst.v`'s since 2026-11-02, and since 2026-11-13 `osub` and its lemmas are `LibCubical/OpenSubstRow.v`'s `Make` at C1c's row of computable substitutions |
+| `CartesianPiSigma/RowOpenSubst.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowFillTyping.v` with C1c's computability of open types and terms, its renamings, and the computations, laws, rules and lemmas, for `LibCubical/OpenSubstRow.v`; `RowOpenIntro.v` extends it |
 | `CartesianPiSigma/OpenIf.v` | written | Huber, arXiv 1607.04156v2, Lemma 4.10 (p. 19); C1b's `OpenIf.v` |
 | `CartesianPiSigma/DimConv.v` | written | Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (pp. 439–440); Huber, arXiv 1607.04156v2, the observation before Remark 4.18 (p. 23); C1b's `DimConv.v` |
 | `CartesianPiSigma/CtxConv.v` | written | `LibCubical/CtxConvRow.v`'s `Make` at C1c's row of the instances of judgments by a unifier, since 2026-11-13, whose lemmas are `LibCubical/UnifierInst.v`'s; its lemma `in_ctx_wf` moved to `Renaming.v`; C1b's `CtxConv.v`; Angiuli et al., MSCS 2021, §2.4 (p. 439) |

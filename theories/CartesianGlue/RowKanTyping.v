@@ -3,7 +3,9 @@
     unifiers, the computations and laws of its substitutions of
     dimensions, and the rules and lemmas that `LibCubical/KanTyping.v`
     takes, the fields of `LibCubical/KanTypingRow.v`'s
-    [KanTypingJudgments], each bound to C2's own.
+    [KanTypingJudgments], each bound to C2's own. With them, the
+    shift of dimensions in contexts and the equality of types at an
+    instance, which `RowPathInversion.v` and `RowOpenSubst.v` both take.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -14,7 +16,8 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Stability Stages Syntax SyntaxLaws Unifiers.
-From Loquat.CartesianGlue Require ContextLaws DimStability Injectivity KanSystems RowCtxConv Typing.
+From Loquat.CartesianGlue Require ContextLaws DimStability Injectivity KanSystems
+  Restriction RowCtxConv Typing.
 From Loquat.LibCubical Require KanTypingRow.
 
 Module R <: Loquat.LibCubical.KanTypingRow.KanTypingJudgments.
@@ -47,4 +50,6 @@ Module R <: Loquat.LibCubical.KanTypingRow.KanTypingJudgments.
   Definition wf_path_inv := Loquat.CartesianGlue.Injectivity.wf_path_inv.
   Definition split3_typed := Loquat.CartesianGlue.KanSystems.split3_typed.
   Definition split3_ends := Loquat.CartesianGlue.KanSystems.split3_ends.
+  Definition dctx_dshift := Loquat.CartesianGlue.ContextLaws.dctx_dshift.
+  Definition ty_eq_inst := Loquat.CartesianGlue.Restriction.ty_eq_inst.
 End R.

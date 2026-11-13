@@ -1,7 +1,10 @@
 (** C1c's row of contexts: the operations of C1a's dimension terms and
     of C1c's syntax, C1c's membership of contexts, and the computations
     and laws that `LibCubical/ContextLaws.v`'s [Make] takes, the fields
-    of its [ContextSyntax], each bound to C1c's own.
+    of its [ContextSyntax], each bound to C1c's own. With them, C1c's
+    extension of a substitution by one term, its computations and two
+    laws of its substitutions, which `RowSubstInstances.v` and
+    `RowOpenSubst.v` both take.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -13,7 +16,7 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require SyntaxLaws.
-From Loquat.CartesianPiSigma Require SyntaxLaws SubstLaws.
+From Loquat.CartesianPiSigma Require SubstLaws Syntax SyntaxLaws.
 From Loquat.LibCubical Require ContextLaws.
 
 Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
@@ -68,4 +71,9 @@ Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
   Definition ty_dsubst1_shift := Loquat.CartesianPiSigma.SyntaxLaws.ty_dsubst1_shift.
   Definition ty_subst_dsubst1 := Loquat.CartesianPiSigma.SubstLaws.ty_subst_dsubst1.
   Definition tm_subst_dsubst1 := Loquat.CartesianPiSigma.SubstLaws.tm_subst_dsubst1.
+  Definition scons := Loquat.CartesianPiSigma.Syntax.scons.
+  Definition scons_0 u sigma := eq_refl (scons u sigma 0).
+  Definition scons_S u sigma n := eq_refl (scons u sigma (S n)).
+  Definition ty_dsubst_subst := Loquat.CartesianPiSigma.SubstLaws.ty_dsubst_subst.
+  Definition ty_ren_subst := Loquat.CartesianPiSigma.SubstLaws.ty_ren_subst.
 End R.

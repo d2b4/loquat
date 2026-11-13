@@ -1,23 +1,23 @@
-(** C3's row of contexts: the row of `Row.v`, with the operations of
-    C1a's dimension terms and of C3's syntax, C3's membership of
-    contexts, and the computations and laws that
-    `LibCubical/ContextLaws.v`'s [Make] takes, the fields of its
-    [ContextSyntax], each bound to C3's own, and the fields that two
-    of the rows above it both take (`RowLaws.v`, `RowKanTyping.v`,
-    `RowEquivTyping.v`, `RowGlueTyping.v`, `RowOpenGlueRules.v`,
-    `RowOpenKanPath.v`, `RowPathInversion.v`, `RowSubstInstances.v`,
-    `RowOpenTermsGlue.v`, `RowOpenKanSigma.v`, `RowOpenKanPi.v`): the
-    substitution of
-    cofibrations and the
-    shift of their contexts, five computations and laws of the
+(** C3's row of contexts: the row of `Row.v`, with the operations of C1a's
+    dimension terms and of C3's syntax, C3's membership of contexts, and
+    the computations and laws that `LibCubical/ContextLaws.v`'s [Make]
+    takes, the fields of its [ContextSyntax], each bound to C3's own, and
+    the fields that two of the rows above it both take (`RowLaws.v`,
+    `RowKanTyping.v`, `RowEquivTyping.v`, `RowGlueTyping.v`,
+    `RowOpenGlueRules.v`, `RowOpenKanPath.v`, `RowPathInversion.v`,
+    `RowSubstInstances.v`, `RowOpenTermsGlue.v`, `RowOpenKanSigma.v`,
+    `RowOpenKanPi.v`, `RowOpenSubst.v`): the substitution of cofibrations
+    and the shift of their contexts, five computations and laws of the
     substitutions, Glue types, equivalences and their functions, three
-    computations of the substitutions at [glue] and [unglue], two at
-    [ceq] and [com], two of the substitution of terms at [glue] and
-    [unglue], the two laws of a substitution of dimensions after one
-    of terms, C1a's satisfaction of cofibrations by a stage, and the
-    two computations of the substitution of dimensions at the
-    projections, its computation at application, and the two laws by
-    which renaming commutes with the substitution of dimensions.
+    computations of the substitutions at [glue] and [unglue], two at [ceq]
+    and [com], two of the substitution of terms at [glue] and [unglue], the
+    two laws of a substitution of dimensions after one of terms, C1a's
+    satisfaction of cofibrations by a stage, and the two computations of
+    the substitution of dimensions at the projections, its computation at
+    application, and the two laws by which renaming commutes with the
+    substitution of dimensions, the lifting of a substitution of terms
+    under a binder and its extension by one term, with their computations,
+    and two laws of the substitution of terms after a shift and a renaming.
     `RowLaws.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
@@ -29,7 +29,7 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Instances Syntax SyntaxLaws.
-From Loquat.CartesianCircle Require Equivalences Row Syntax SyntaxLaws SubstLaws.
+From Loquat.CartesianCircle Require Equivalences Row SubstLaws Syntax SyntaxLaws.
 From Loquat.LibCubical Require ContextLaws.
 
 Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
@@ -103,4 +103,12 @@ Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
   Definition tm_dsubst_app sigma t u := eq_refl (tm_dsubst sigma (app t u)).
   Definition tm_dsubst_ren := Loquat.CartesianCircle.SyntaxLaws.tm_dsubst_ren.
   Definition ty_ren_dsubst1 := Loquat.CartesianCircle.SyntaxLaws.ty_ren_dsubst1.
+  Definition up := Loquat.CartesianCircle.Syntax.up.
+  Definition up_0 tau := eq_refl (up tau 0).
+  Definition up_S tau n := eq_refl (up tau (S n)).
+  Definition ty_subst_up_shift := Loquat.CartesianCircle.SubstLaws.ty_subst_up_shift.
+  Definition scons := Loquat.CartesianCircle.Syntax.scons.
+  Definition scons_0 u sigma := eq_refl (scons u sigma 0).
+  Definition scons_S u sigma n := eq_refl (scons u sigma (S n)).
+  Definition ty_ren_subst := Loquat.CartesianCircle.SubstLaws.ty_ren_subst.
 End R.

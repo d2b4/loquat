@@ -16,7 +16,7 @@
 From Loquat.CartesianInterval Require Semantics.
 From Loquat.CartesianPiSigma Require ComPiSigmaSteps ComPiSigmaTyping ContextLaws
   DimStability FillTyping Induction Model OpenComputability OpenConversion OpenKanSigma
-  OpenStability OpenTypes RowOpenKanPath Syntax SyntaxLaws Typing.
+  OpenTypes RowOpenKanPath Syntax SyntaxLaws Typing.
 From Loquat.LibCubical Require OpenKanPiRow.
 
 Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
@@ -24,7 +24,6 @@ Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
   Definition TPi := Loquat.CartesianPiSigma.Syntax.TPi.
   Definition app := Loquat.CartesianPiSigma.Syntax.app.
   Definition com_pi := Loquat.CartesianPiSigma.Typing.com_pi.
-  Definition ren_ok := Loquat.CartesianPiSigma.ContextLaws.ren_ok.
   Definition csubst_cbot sigma := eq_refl (csubst sigma cbot).
   Definition ty_size_pi A B := eq_refl (ty_size (TPi A B)).
   Definition ty_dsubst_pi sigma A B := eq_refl (ty_dsubst sigma (TPi A B)).
@@ -56,8 +55,6 @@ Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
   Definition ocompty_pi := Loquat.CartesianPiSigma.OpenTypes.ocompty_pi.
   Definition ocomp_pi := Loquat.CartesianPiSigma.OpenComputability.ocomp_pi.
   Definition ocompfam_stage := Loquat.CartesianPiSigma.OpenConversion.ocompfam_stage.
-  Definition ocompty_ren := Loquat.CartesianPiSigma.OpenStability.ocompty_ren.
-  Definition ocomp_ren := Loquat.CartesianPiSigma.OpenStability.ocomp_ren.
   Definition ocomp_app := Loquat.CartesianPiSigma.OpenComputability.ocomp_app.
   Definition ocomp_fill := Loquat.CartesianPiSigma.OpenKanSigma.ocomp_fill.
 End R.

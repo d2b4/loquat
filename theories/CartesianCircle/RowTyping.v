@@ -8,7 +8,9 @@
     and `RowOpenTermsGlue.v` both take, and its rule of the first
     projection, which `RowGlueTyping.v` and `RowOpenKanSigma.v` both
     take, and its rule of application and the computation of renaming
-    at Π types, which `RowEquivTyping.v` and `RowOpenKanPi.v` both take.
+    at Π types, which `RowEquivTyping.v` and `RowOpenKanPi.v` both take,
+    and its rule of extension of contexts, which `RowEquivTyping.v` and
+    `RowOpenSubst.v` both take.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -19,7 +21,7 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Entailment Stability.
-From Loquat.CartesianCircle Require CofStability RowContexts Typing.
+From Loquat.CartesianCircle Require CofStability RowContexts Syntax Typing.
 From Loquat.LibCubical Require KanSystemsRow.
 
 Module R <: Loquat.LibCubical.KanSystemsRow.KanJudgments.
@@ -65,4 +67,5 @@ Module R <: Loquat.LibCubical.KanSystemsRow.KanJudgments.
   Definition T_fst := Loquat.CartesianCircle.Typing.T_fst.
   Definition ty_ren_pi xi A B := eq_refl (ty_ren xi (TPi A B)).
   Definition T_app := Loquat.CartesianCircle.Typing.T_app.
+  Definition C_cons := Loquat.CartesianCircle.Typing.C_cons.
 End R.

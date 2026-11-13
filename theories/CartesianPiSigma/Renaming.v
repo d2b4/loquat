@@ -3,14 +3,18 @@
     well-formed [Δ] into which the renaming maps [Γ]. Weakening and
     exchange of term variables are instances. At the end, the type of a
     variable of a well-formed context is well formed, which the row of
-    [RowCtxConv.v] takes.
+    [RowCtxConv.v] takes, and a judgment holds of its image under an
+    instance of dimensions that satisfies its cofibrations, which the
+    row of [RowOpenSubst.v] takes, moved from [OpenSubst.v] on
+    2026-11-13.
 
     Source: Written here, following the admissible weakening and
     exchange of term variables of Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
     type theory, Mathematical Structures in Computer Science 31, 2021,
     published version, §2.6, p. 441; C1b's [Renaming.v], with the rules
-    of Π and Σ, whose binders take a variable of any type.
+    of Π and Σ, whose binders take a variable of any type, and, for the
+    judgments at an instance of dimensions, C1b's [Fundamental.v].
 
     System: CartesianPiSigma. Layer: syntactic metatheory.
 
@@ -18,6 +22,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianPiSigma Require Export CofStability DimStability.
+From Loquat.CartesianInterval Require Import Instances.
 Import ListNotations.
 
 Lemma ren_ok_up xi Gamma Delta B :
@@ -156,4 +161,37 @@ Lemma in_ctx_wf phi Gamma n A : wf_ctx phi Gamma -> in_ctx Gamma n A -> wf_ty ph
 Proof.
   intros HG Hn; induction Hn as [Gamma A | Gamma A B n Hn IH];
     inversion HG; subst; apply wf_ty_weaken; auto.
+Qed.
+
+(** * Judgments at an instance *)
+
+Lemma wf_ty_inst phi Gamma A rho :
+  wf_ty phi Gamma A -> sat rho phi -> wf_ty [] (dctx rho Gamma) (ty_dsubst rho A).
+Proof.
+  intros H Hs; exact (proj1 (proj2 judg_cof_le) _ _ _
+    (proj1 (proj2 judg_dsubst) _ _ _ H rho) _ (sat_le _ _ Hs)).
+Qed.
+
+Lemma has_ty_inst phi Gamma t A rho :
+  has_ty phi Gamma t A -> sat rho phi ->
+  has_ty [] (dctx rho Gamma) (tm_dsubst rho t) (ty_dsubst rho A).
+Proof.
+  intros H Hs; exact (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _
+    (proj1 (proj2 (proj2 judg_dsubst)) _ _ _ _ H rho) _ (sat_le _ _ Hs)).
+Qed.
+
+Lemma ty_eq_inst phi Gamma A B rho :
+  ty_eq phi Gamma A B -> sat rho phi ->
+  ty_eq [] (dctx rho Gamma) (ty_dsubst rho A) (ty_dsubst rho B).
+Proof.
+  intros H Hs; exact (proj1 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _
+    (proj1 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ H rho) _ (sat_le _ _ Hs)).
+Qed.
+
+Lemma tm_eq_inst phi Gamma t u A rho :
+  tm_eq phi Gamma t u A -> sat rho phi ->
+  tm_eq [] (dctx rho Gamma) (tm_dsubst rho t) (tm_dsubst rho u) (ty_dsubst rho A).
+Proof.
+  intros H Hs; exact (proj2 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ _
+    (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _ H rho) _ (sat_le _ _ Hs)).
 Qed.
