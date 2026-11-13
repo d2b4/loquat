@@ -162,9 +162,6 @@ Proof.
     + apply (IHQ (S n)); [apply support_scons, support_drop |]; auto.
 Qed.
 
-Lemma held_lt n G x A : support n G -> G x = Some A -> x < n.
-Proof. intros Hn Hx. apply (held_below _ G); [exact Hn | congruence]. Qed.
-
 Theorem check_complete P : forall n G, support n G -> proc_ok G P ->
   check n G P = true.
 Proof.
@@ -175,7 +172,7 @@ Proof.
   - destruct (wait_inv _ _ _ Ht) as [Hx TP]. rewrite Hx.
     apply IH; [apply support_upd; auto | exact TP].
   - destruct (send_inv _ _ _ _ Ht) as (H1 & H2 & A & B & Hx & Hs & TP & TQ).
-    rewrite Hx. pose proof (held_lt _ _ _ _ Hn Hx) as Hlt.
+    rewrite Hx. pose proof (held_below _ G x Hn ltac:(congruence)) as Hlt.
     destruct (split_by (fun k => occurs (S k) P) _ _ _ Hs) as [E1 E2].
     { intros k. exact (occurs_iff _ _ TP (S k)). }
     apply andb_true_intro; split.
@@ -187,15 +184,15 @@ Proof.
       destruct (y =? x); [reflexivity | apply E2].
   - destruct (recv_inv _ _ _ Ht) as (A & B & Hx & TP). rewrite Hx.
     apply IH; [| exact TP].
-    apply support_scons, support_upd; [exact Hn | right; eapply held_lt; eauto].
+    apply support_scons, support_upd; [exact Hn | right; apply (held_below _ G); [exact Hn | congruence]].
   - destruct (selL_inv _ _ _ Ht) as (A & B & Hx & TP). rewrite Hx.
     apply IH; [| exact TP].
-    apply support_upd; [exact Hn | right; eapply held_lt; eauto].
+    apply support_upd; [exact Hn | right; apply (held_below _ G); [exact Hn | congruence]].
   - destruct (selR_inv _ _ _ Ht) as (A & B & Hx & TP). rewrite Hx.
     apply IH; [| exact TP].
-    apply support_upd; [exact Hn | right; eapply held_lt; eauto].
+    apply support_upd; [exact Hn | right; apply (held_below _ G); [exact Hn | congruence]].
   - destruct (offer_inv _ _ _ _ Ht) as (A & B & Hx & TP & TQ). rewrite Hx.
-    pose proof (held_lt _ _ _ _ Hn Hx) as Hlt.
+    pose proof (held_below _ G x Hn ltac:(congruence)) as Hlt.
     apply andb_true_intro; split; [apply IHP | apply IHQ];
       auto using support_upd.
   - destruct (cut_inv _ _ _ _ Ht) as (G1 & G2 & Hs & TP & TQ).

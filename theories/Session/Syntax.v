@@ -86,12 +86,6 @@ Definition swap (x : nat) : nat :=
   | n => n
   end.
 
-Lemma ren_ext P : forall xi zeta,
-  (forall x, xi x = zeta x) -> ren xi P = ren zeta P.
-Proof.
-  induction P; intros xi zeta H; simpl; f_equal; auto using up_ren_ext.
-Qed.
-
 Lemma ren_id P : forall xi, (forall x, xi x = x) -> ren xi P = P.
 Proof.
   assert (Hup : forall xi, (forall x, xi x = x) ->

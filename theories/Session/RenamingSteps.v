@@ -1,7 +1,7 @@
 (** Renaming channels commutes with the reduction of well-typed
-    processes. Renamings compose, a process's renaming depends only on
-    the channels free in it, and an injective renaming keeps an
-    occurrence; with these, each reduction rule, renamed, is again an
+    processes. A process's renaming depends only on the channels free
+    in it, an injective renaming keeps an occurrence, and renamings
+    compose; with these, each reduction rule, renamed, is again an
     instance of itself. Typing supplies the one side condition that
     the rules leave implicit: a [close] cut's continuation does not use
     the closed channel.
@@ -16,15 +16,6 @@
 
 From Stdlib Require Import Arith Bool Relations.
 From Loquat.Session Require Import Syntax Typing Contexts Renaming Safety.
-
-(** * Renamings compose *)
-
-Lemma ren_comp P : forall xi zeta,
-  ren xi (ren zeta P) = ren (fun x => xi (zeta x)) P.
-Proof.
-  induction P; intros xi zeta; simpl; f_equal; rewrite ?IHP, ?IHP1, ?IHP2;
-    try reflexivity; apply ren_ext; intros; apply up_ren_comp.
-Qed.
 
 (** * Renaming depends only on the free channels *)
 
@@ -63,6 +54,15 @@ Proof.
         change (S (xi k)) with (up_ren xi (S k))
     end;
     rewrite ?IHP, ?IHP1, ?IHP2 by (exact H || exact (Hup _ _ H)); reflexivity.
+Qed.
+
+(** * Renamings compose *)
+
+Lemma ren_comp P : forall xi zeta,
+  ren xi (ren zeta P) = ren (fun x => xi (zeta x)) P.
+Proof.
+  induction P; intros xi zeta; simpl; f_equal; rewrite ?IHP, ?IHP1, ?IHP2;
+    try reflexivity; apply ren_ext_occ; intros; apply up_ren_comp.
 Qed.
 
 (** * Renaming commutes with reduction *)
@@ -105,12 +105,12 @@ Proof.
       intros [|j] E; simpl in E; congruence. }
     eapply step_eq; [apply C_send_l, Ho' |].
     f_equal; [f_equal |]; rewrite !ren_comp.
-    + apply ren_ext. intros [|[|n]]; reflexivity.
-    + apply ren_ext. intros [|n]; reflexivity.
+    + apply ren_ext_occ. intros [|[|n]] _; reflexivity.
+    + apply ren_ext_occ. intros [|n] _; reflexivity.
     + apply ren_ext_occ. intros [|n] Hn; [congruence | reflexivity].
   - eapply step_eq; [apply C_recv |]. f_equal; f_equal; rewrite !ren_comp.
-    + apply ren_ext. intros [|[|n]]; reflexivity.
-    + apply ren_ext. intros [|n]; reflexivity.
+    + apply ren_ext_occ. intros [|[|n]] _; reflexivity.
+    + apply ren_ext_occ. intros [|n] _; reflexivity.
   - apply C_selL.
   - apply C_selR.
   - apply C_offer.
