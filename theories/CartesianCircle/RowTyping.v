@@ -18,7 +18,9 @@
     `RowEquivTyping.v` and `RowOpenTypeEqGlue.v` both take, and its
     rule of equality of Glue types and the inversion of their
     formation, which `RowGlueTyping.v` and `RowOpenTypeEqGlue.v` both
-    take.
+    take, and its booleans, which `RowConsistency.v` and
+    `RowOpenTerms.v` both take, and its rule of formation of path
+    types, which `RowEquivTyping.v` and `RowOpenTerms.v` both take.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -82,4 +84,8 @@ Module R <: Loquat.LibCubical.KanSystemsRow.KanJudgments.
   Definition TE_path := Loquat.CartesianCircle.Typing.TE_path.
   Definition TE_glue := Loquat.CartesianCircle.Typing.TE_glue.
   Definition wf_glue_inv := Loquat.CartesianCircle.Renaming.wf_glue_inv.
+  Definition W_path := Loquat.CartesianCircle.Typing.W_path.
+  Definition TBool := Loquat.CartesianCircle.Syntax.TBool.
+  Definition ttrue := Loquat.CartesianCircle.Syntax.ttrue.
+  Definition tfalse := Loquat.CartesianCircle.Syntax.tfalse.
 End R.

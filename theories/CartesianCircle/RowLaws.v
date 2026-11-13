@@ -21,7 +21,6 @@ Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
   Include Loquat.CartesianCircle.RowContexts.R.
   Definition hcom_def A r r' a t b := eq_refl (hcom A r r' a t b).
   Definition dup_0 sigma := eq_refl (dup sigma 0).
-  Definition csubst_cor sigma a b := eq_refl (csubst sigma (cor a b)).
   Definition csubst_call sigma a := eq_refl (csubst sigma (call a)).
   Definition ty_dsubst_TSigma sigma A B := eq_refl (ty_dsubst sigma (TSigma A B)).
   Definition ty_dsubst_TPi sigma A B := eq_refl (ty_dsubst sigma (TPi A B)).
@@ -43,7 +42,6 @@ Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
   Definition ty_subst_TSigma tau A B := eq_refl (ty_subst tau (TSigma A B)).
   Definition ty_subst_TPi tau A B := eq_refl (ty_subst tau (TPi A B)).
   Definition ty_subst_TPath tau A a0 a1 := eq_refl (ty_subst tau (TPath A a0 a1)).
-  Definition tm_subst_var tau n := eq_refl (tm_subst tau (var n)).
   Definition tm_subst_app tau t u := eq_refl (tm_subst tau (app t u)).
   Definition tm_subst_pair tau t u := eq_refl (tm_subst tau (pair t u)).
   Definition tm_subst_fst tau t := eq_refl (tm_subst tau (fst t)).

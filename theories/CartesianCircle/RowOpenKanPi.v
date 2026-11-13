@@ -13,19 +13,16 @@
 
     License: MIT. *)
 
-From Loquat.CartesianInterval Require Semantics.
-From Loquat.CartesianCircle Require ComPiSigmaSteps ComPiSigmaTyping ContextLaws
-  FillTyping Induction OpenComputability OpenKanSigma RowOpenKanSigma Shapes Typing.
+From Loquat.CartesianCircle Require ComPiSigmaSteps ComPiSigmaTyping ContextLaws FillTyping
+  Induction OpenComputability OpenKanSigma RowOpenKanSigma Shapes Typing.
 From Loquat.LibCubical Require OpenKanPiRow.
 
 Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
   Include Loquat.CartesianCircle.RowOpenKanSigma.R.
   Definition com_pi := Loquat.CartesianCircle.Typing.com_pi.
-  Definition csubst_cbot sigma := eq_refl (csubst sigma cbot).
   Definition ty_size_pi A B := eq_refl (ty_size (TPi A B)).
   Definition kan_ok_target phi Gamma A r r' (r'' : dim) a t b :=
     eq_refl (kan_ok phi Gamma A r r' a t b).
-  Definition consistent := Loquat.CartesianInterval.Semantics.consistent.
   Definition ty_ren_id := Loquat.CartesianCircle.ContextLaws.ty_ren_id.
   Definition tm_ren_id := Loquat.CartesianCircle.ContextLaws.tm_ren_id.
   Definition ty_size_ren := Loquat.CartesianCircle.Shapes.ty_size_ren.

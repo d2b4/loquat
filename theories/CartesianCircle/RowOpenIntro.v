@@ -1,5 +1,5 @@
 (** C3's row of the computability of the introductions of Σ and path
-    types: the row of `RowOpenTypeEqGlue.v`, with C3's computability
+    types: the row of `RowOpenTerms.v`, with C3's computability
     of Σ and path terms, and the laws, rules and lemmas that
     `LibCubical/OpenIntroRow.v`'s [OpenIntroJudgments] takes, each
     bound to C3's own. With them, the substitution of dimensions in
@@ -15,12 +15,11 @@
     License: MIT. *)
 
 From Loquat.CartesianCircle Require ContextLaws DimStability Injectivity OpenComputability
-  OpenConversion Presupposition RowOpenTypeEqGlue SubstLaws Typing.
+  Presupposition RowOpenTerms Typing.
 From Loquat.LibCubical Require OpenIntroRow.
 
 Module R <: Loquat.LibCubical.OpenIntroRow.OpenIntroJudgments.
-  Include Loquat.CartesianCircle.RowOpenTypeEqGlue.R.
-  Definition ty_dsubst_subst1 := Loquat.CartesianCircle.SubstLaws.ty_dsubst_subst1.
+  Include Loquat.CartesianCircle.RowOpenTerms.R.
   Definition ty_dsubst1_dup := Loquat.CartesianCircle.ContextLaws.ty_dsubst1_dup.
   Definition tm_dsubst1_dup := Loquat.CartesianCircle.ContextLaws.tm_dsubst1_dup.
   Definition T_pair := Loquat.CartesianCircle.Typing.T_pair.
@@ -29,11 +28,9 @@ Module R <: Loquat.LibCubical.OpenIntroRow.OpenIntroJudgments.
   Definition E_path_beta := Loquat.CartesianCircle.Typing.E_path_beta.
   Definition wf_sigma_inv := Loquat.CartesianCircle.Injectivity.wf_sigma_inv.
   Definition has_ty_wf_ty := Loquat.CartesianCircle.Presupposition.has_ty_wf_ty.
-  Definition tm_eq_has_ty := Loquat.CartesianCircle.Presupposition.tm_eq_has_ty.
   Definition has_ty_dsubst_nil := Loquat.CartesianCircle.DimStability.has_ty_dsubst.
   Definition ocomp_sigma := Loquat.CartesianCircle.OpenComputability.ocomp_sigma.
   Definition ocomp_path := Loquat.CartesianCircle.OpenComputability.ocomp_path.
-  Definition ocomp_tm_eq := Loquat.CartesianCircle.OpenConversion.ocomp_tm_eq.
   Definition has_ty_dsubst_cof :=
     proj1 (proj2 (proj2 Loquat.CartesianCircle.DimStability.judg_dsubst)).
   Definition tm_eq_dsubst_cof :=

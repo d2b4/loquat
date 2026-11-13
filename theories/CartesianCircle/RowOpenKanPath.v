@@ -16,8 +16,8 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Decision KanPathSubst SyntaxLaws.
-From Loquat.CartesianCircle Require ComPathTyping Induction KanTyping NormalSystems
-  OpenKan RowOpenIntro Shapes SyntaxLaws Typing.
+From Loquat.CartesianCircle Require ComPathTyping Induction KanTyping NormalSystems OpenKan
+  RowOpenIntro Shapes SyntaxLaws Typing.
 From Loquat.LibCubical Require OpenKanPathRow.
 
 Module R <: Loquat.LibCubical.OpenKanPathRow.OpenKanPathJudgments.
@@ -40,7 +40,6 @@ Module R <: Loquat.LibCubical.OpenKanPathRow.OpenKanPathJudgments.
   Definition ocomp_on_def a Gamma A t := eq_refl (ocomp_on a Gamma A t).
   Definition kan_comp_def A := eq_refl (kan_comp A).
   Definition dsubst_shift_dim := Loquat.CartesianInterval.SyntaxLaws.dsubst_shift_dim.
-  Definition entails_nil_or := Loquat.CartesianInterval.Decision.entails_nil_or.
   Definition entails_nil_eq := Loquat.CartesianInterval.Decision.entails_nil_eq.
   Definition cof_le_intro : forall psi phi,
     (forall c, List.In c phi -> entails psi c) -> cof_le psi phi := fun _ _ H => H.

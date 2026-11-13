@@ -6,7 +6,8 @@
     `RowKanTyping.v`, `RowEquivTyping.v`, `RowGlueTyping.v`,
     `RowOpenGlueRules.v`, `RowOpenKanPath.v`, `RowPathInversion.v`,
     `RowSubstInstances.v`, `RowOpenTermsGlue.v`, `RowOpenKanSigma.v`,
-    `RowOpenKanPi.v`, `RowOpenSubst.v`, `RowOpenInstances.v`): the
+    `RowOpenKanPi.v`, `RowOpenSubst.v`, `RowOpenInstances.v`,
+    `RowOpenTerms.v`): the
     substitution of cofibrations and the shift of their contexts, five
     computations and laws of the substitutions, Glue types, equivalences
     and their functions, three computations of the substitutions at [glue]
@@ -19,7 +20,9 @@
     substitution of terms under a binder and its extension by one term,
     with their computations, and two laws of the substitution of terms
     after a shift and a renaming, the computations of the substitutions at
-    a variable, and two laws of renaming. `RowLaws.v` extends it.
+    a variable, and two laws of renaming, and the computations of the
+    substitution of cofibrations at a disjunction and of terms at a
+    variable. `RowLaws.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -116,4 +119,6 @@ Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
   Definition tm_ren_var xi n := eq_refl (tm_ren xi (var n)).
   Definition tm_ren_comp := Loquat.CartesianGlue.SyntaxLaws.tm_ren_comp.
   Definition tm_ren_subst := Loquat.CartesianGlue.SubstLaws.tm_ren_subst.
+  Definition csubst_cor sigma a b := eq_refl (csubst sigma (cor a b)).
+  Definition tm_subst_var tau n := eq_refl (tm_subst tau (var n)).
 End R.

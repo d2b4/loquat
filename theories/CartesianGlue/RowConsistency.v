@@ -1,5 +1,5 @@
 (** C2's row of consistency: the row of `RowTyping.v`, with C2's
-    booleans, its normalization function and the completeness theorem,
+    normalization function and the completeness theorem,
     and the computations that `LibCubical/ConsistencyRow.v`'s
     [ConsistencyJudgments] takes, each bound to C2's own.
 
@@ -11,14 +11,11 @@
 
     License: MIT. *)
 
-From Loquat.CartesianGlue Require Evaluation NbeCompleteness RowTyping Syntax.
+From Loquat.CartesianGlue Require Evaluation NbeCompleteness RowTyping.
 From Loquat.LibCubical Require ConsistencyRow.
 
 Module R <: Loquat.LibCubical.ConsistencyRow.ConsistencyJudgments.
   Include Loquat.CartesianGlue.RowTyping.R.
-  Definition TBool := Loquat.CartesianGlue.Syntax.TBool.
-  Definition ttrue := Loquat.CartesianGlue.Syntax.ttrue.
-  Definition tfalse := Loquat.CartesianGlue.Syntax.tfalse.
   Definition norm := Loquat.CartesianGlue.Evaluation.norm.
   Definition nbe_complete := Loquat.CartesianGlue.NbeCompleteness.nbe_complete.
   Definition norm_0 Gamma A t := eq_refl (norm 0 Gamma A t).

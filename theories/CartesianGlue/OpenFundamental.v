@@ -101,7 +101,7 @@ Proof.
   - intros phi Gamma a T f B t u Hw IHw _ IHu Ht IHt Htu _.
     exact (ofund_tm_glue _ _ _ _ _ _ _ _ Hw Ht Htu IHw IHu IHt).
   - intros phi Gamma a T f B g Hf _ _ IHg; exact (ofund_tm_unglue _ _ _ _ _ _ _ Hf IHg).
-  - intros phi Gamma A Hbot _ _; exact (ofund_tm_abort _ _ _ Hbot).
+  - intros phi Gamma A Hbot _ _; exact (ofund_tm_abort _ _ _ _ Hbot).
   - intros phi Gamma A a t b u Hab HA IHA Ht IHt Hu IHu Htu _.
     exact (ofund_tm_split _ _ _ _ _ _ _ Hab (T_split _ _ _ _ _ _ _ Hab HA Ht Hu Htu) IHA IHt IHu).
   - intros phi Gamma t A B _ IHt HAB IHAB; exact (ofund_tm_conv _ _ _ _ _ HAB (proj2 IHAB) IHt).
