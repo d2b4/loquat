@@ -33,6 +33,66 @@ same properties, and records what it cost and what it made easier in an
 experiment note under `docs/experiments/`. The standards recommend a
 technique only on the evidence of those notes.
 
+## Extension and variation
+
+How to build a system that adds type formers or rules to another, as
+each cubical rung adds to the one below, is one of the techniques
+Loquat compares, and the comparison starts from open designs. Here
+"extends" has this wider sense; the narrower one of
+[`standards/systems-and-layers.md`](standards/systems-and-layers.md),
+a system over the same terms and judgments, is one case of it, and
+that standard says what a system may import until it changes.
+
+The question is the expression problem of Wadler's 1998 note, met in
+proofs. A proof by induction is a function over an inductive type, and
+for such functions a new case is the hard direction: a new type former
+adds a case to every existing proof by induction over the syntax. The
+literature (`literature.md`, "Extensibility and modular metatheory")
+identifies the cost of copying a system and adapting it, which
+product-line work calls clone-and-own: a fix is made once per copy,
+and the copies drift apart. It proposes open designs instead: feature
+modules, family polymorphism, and general theorems proved once for a
+class of theories. None of these is standard practice in Rocq, where
+the large developments keep one closed syntax and generate their
+boilerplate, and the encodings that make syntax itself open are costly.
+
+Systems are related in two ways, which start from different defaults.
+
+- **Extension.** A system that extends another starts from shared parts
+  over an interface: what holds unchanged for it is reused, and it
+  adds the parts of each proof that its new formers bring. Each system
+  is closed where it is assembled, and there its headline theorems
+  check that every case is covered. Where two features interact, such
+  as a universe and the codes of each former, or Glue types and
+  composition, the parts for the pair are a module of their own. A part
+  that cannot be kept local is restated, with the reason in its plan.
+  Making the syntax itself open is a further experiment, not the
+  default.
+- **Variation.** A system that does the same thing another way, to
+  compare a technique (`STLC_NbE` beside `STLC`), stays independent and
+  may restate what it uses, as "Discovery over uniformity" asks; its
+  experiment note records what it cost.
+
+These are defaults that say where exploration starts, not settled
+answers. A plan for a system that extends another and does not start
+from shared parts says why. Closed designs have real strengths: one
+syntax whose case analyses Rocq checks for coverage in one place,
+simpler automation, and the practice of MetaRocq and LogRel-Coq. They
+stay open to experiment like any other technique. Every design is
+measured on what it costs, in lines, build time and the attempts the
+sessions that write it need, and on how much existing work a new
+system has to touch. The least powerful mechanism that captures the
+reuse comes first: family polymorphism and open syntax are the
+heaviest options. Extension also changes statements, not only cases:
+inversion, canonical forms and the grammar of normal forms grow with
+each former, and a larger system's theorems do not give the smaller
+one's. A system assembled from shared parts owns the statements it
+assembles; adopting one syntax for several systems, with flags, would
+change what a system owns, and is for the owner to decide.
+
+Parameters (below) remain the natural way to choose between options
+within one system.
+
 ## A shared vocabulary
 
 The [system map](system-map.md) compares proofs by property. Its
@@ -67,7 +127,9 @@ developments named with it. An experiment can overturn any of them.
 - **Design options as parameters.** A system with variants, such as the
   target with its undecided features, can take them as parameters, so
   that each theorem states which variants it needs. MetaRocq's checker
-  flags work this way.
+  flags work this way. Parameters suit options within one system; for
+  extending a system, "Extension and variation" above says where to
+  start.
 
 ## Commitments
 
@@ -84,7 +146,8 @@ else.
   statements hold unchanged in every system that imports them, and each
   system's audit covers what it uses
   ([`standards/systems-and-layers.md`](standards/systems-and-layers.md)).
-  A system may also stay fully independent, which keeps variants cheap.
+  A system may also stay fully independent, which keeps variants
+  cheap.
   Until 2026-10-19 systems shared code only by extension; the owner
   then allowed sharing, without requiring it.
 - **Recorded provenance.** Every file names the work it follows or

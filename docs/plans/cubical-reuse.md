@@ -1,7 +1,7 @@
 # Plan: reuse across the cubical rungs
 
 Proposed 2026-11-13; the decision is the owner's (decisions.md,
-2026-11-13). Part (p1) informs it and runs first, before C5's
+2026-11-13, "waits on the owner: how the cubical rungs share code"). Part (p1) informs it and runs first, before C5's
 remaining Norm parts (owner request of 2026-11-13); no other part
 starts before the owner decides. Delete this file in the batch that
 lands its last part, or when the owner declines it.
@@ -118,13 +118,15 @@ deduplication has been in the backlog since 2026-10-19.
   but the rung's file is no longer in the source tree, so a reader,
   coq-lsp and `check_standards.py` see it only under `_build/`, and its
   header and ledger row live with the template.
-- (f) Not taken (owner decision of 2026-11-13): one syntax holding
-  every type former of C5, with each rung a set of flags its typing
-  judgment checks, as MetaRocq's checker flags do. It removes the
-  copies by closing the world: a new former edits the shared syntax and
-  adds a case to every shared proof, so every existing rung changes and
-  rebuilds with it. Loquat is meant to be an extensible toolkit, so a
-  route that needs every former known in advance is out.
+- (f) One syntax holding every type former of C5, with each rung a set
+  of flags its typing judgment checks, as MetaRocq's checker flags do.
+  It removes the copies by closing the world: a new former edits the
+  shared syntax and adds a case to every shared proof, so every
+  existing rung changes and rebuilds with it. In return Rocq checks
+  each case analysis for coverage in one place, and large developments
+  such as MetaRocq and LogRel-Coq keep one closed syntax. The vision's "Extension and
+  variation" starts exploration from open designs, so (f) comes later,
+  as the closed baseline the open routes are compared against in (p4).
 
 (d) goes with any of the others. Which of (b), (c) and (e) suits
 which files is what (p1) tests: (b) and (c) make the shared structure
@@ -132,18 +134,19 @@ explicit but need lemmas wherever a proof computes, and (e) covers
 every identical file, normalization included, but shares no structure
 and keeps near-copies as they are.
 
-## Extensibility, a requirement of every route
+## Extensibility, a first-rank measure
 
-Adding a type former, or a rung that extends another, adds files: the
-new former's own modules, and in the new rung the file that puts its
-parts together. It edits no file of an existing rung and no shared
-file that existing rungs use, and it leaves their headline theorems as
-they are, so nothing already present is rebuilt or rechecked for it.
-A route that cannot keep to this for some files says which, and those
-files stay restated in each rung. The parameters of the vision's
-"Design options as parameters" remain right for options within one
-system, such as a choice of rule; they are not how a system is
-extended.
+The aim, following the vision's "Extension and variation": adding a
+type former, or a rung that extends another, adds files (the new
+former's own modules, and in the new rung the file that puts its parts
+together), edits no file of an existing rung and no shared file that
+existing rungs use, and leaves their headline theorems as they are, so
+nothing already present is rebuilt or rechecked for it. Each route
+reports how close it comes: the files of existing rungs an extension
+had to edit, and the theorems rebuilt for it. Routes are compared on
+it together with their lines, before build time and compile attempts.
+A route that needs such edits is not ruled out, and its plan names
+them.
 
 ## Choosing the mechanism
 
@@ -249,10 +252,10 @@ Open points under (b), for (p1) to settle by compiling:
     moves behind it.
   - A variant qualifies if it builds all four rungs, keeps every name
     downstream files and the audit use, adds nothing to `Print
-    Assumptions`, builds the four rungs within 20% of today's time, and
-    is extensible: built first for C2 to C4, it takes C5 by adding
-    C5's own files only ("Extensibility, a requirement of every
-    route").
+    Assumptions`, and builds the four rungs within 20% of today's time.
+  - Measured for each variant, as "Extensibility, a first-rank
+    measure" asks: built first for C2 to C4, how many files outside
+    C5's own it edits to take C5.
   - Measured as well, for each variant: the compile attempts the
     session needed until each file built, and, for each failure, the
     error and how many attempts it took to find its cause. The session
@@ -260,9 +263,12 @@ Open points under (b), for (p1) to settle by compiling:
     a variant whose failures are hard to diagnose costs more than its
     line count shows.
   - Outcomes: if (b) or (c) qualifies on both files, it becomes the
-    route for files outside normalization; on a tie in lines and build
-    time, the variant with fewer attempts and clearer failures, and on
-    a tie there too, (b), for the reason in "Choosing the mechanism".
+    route for files outside normalization. Between two that qualify,
+    the one with fewer lines and fewer files edited outside C5's own
+    to take C5; if neither is ahead on both, the note sets out the
+    trade for the owner. Then build time, then fewer attempts and
+    clearer failures, and then (b), for the reason in "Choosing the
+    mechanism".
     If one qualifies only on `Equivalences.v`, it takes files that do
     not compute and (e) takes the rest; if neither does, (e) if it
     qualifies, else (d) alone.
@@ -282,14 +288,21 @@ Open points under (b), for (p1) to settle by compiling:
   - The test of extensibility: build the fragment without the circle,
     then add the circle last. Count the files outside the circle's own
     and the rung's assembly that had to change, and the existing
-    theorems rebuilt or rechecked for it; both should be zero.
+    theorems rebuilt or rechecked for it; the aim is zero for both.
+  - The closed baseline, (f): the same fragment as one syntax under
+    flags, with the circle added last in the same way, so the note can
+    say what openness costs and what it saves. The open route comes
+    first; the baseline takes what remains of the six batches, and if
+    none remains it is the next experiment, before any decision on
+    C6's normalization.
   - Outcomes: if adding the circle changes nothing outside its own
     files and the assembly, and the parts cost no more than the
-    fragment restated (lines, batches, compile attempts), the route is
-    proposed to the owner for C6's normalization; if the circle forces
+    fragment restated (lines, batches, compile attempts), the open
+    route is proposed to the owner for C6's normalization. If the circle forces
     edits to shared parts (a relation defined by recursion over every
     type, say), the note records which interaction forced them, and
-    normalization stays restated per rung as a recorded boundary.
+    compares the open route's edits with the baseline's and with
+    restating per rung, so the choice for C6 rests on the three.
   - Before writing it, read how the literature makes such proofs
     modular: Delaware, Oliveira and Schrijvers, "Meta-Theory à la
     Carte" (POPL 2013), and Sterling and Angiuli's gluing argument
@@ -308,8 +321,9 @@ Open points under (b), for (p1) to settle by compiling:
 
 ## Measures
 
-- Adding a type former or a rung changes no file of an existing rung
-  and no shared file that existing rungs use.
+- The files of existing rungs, and the shared files they use, that
+  adding a type former or a rung edits, counted in its plan; the aim is
+  none.
 - After the decision, no new rung adds a file identical to one of the
   rung below apart from header and imports, and none over the
   near-copy threshold without a reason in its plan.

@@ -17,6 +17,21 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-13: owner request, relayed by another session, revising the
+  next entry, which excluded option (f) and made extensibility a
+  requirement of every route: extensibility orders the exploration, it
+  does not close off alternatives. The vision's new section "Extension
+  and variation" treats how a system is extended as a technique under
+  comparison, starting from open designs, which the literature on the
+  expression problem and modular metatheory proposes, and keeps closed
+  designs open to experiment. In
+  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md), option (f)
+  is the closed baseline of the normalization experiment (p4), not
+  excluded, and the section the next entry cites as "Extensibility, a
+  requirement of every route" is now "Extensibility, a first-rank
+  measure": routes are compared on it with their lines, and none is
+  ruled out by it. The owner's entries of 2026-11-13 on how the cubical
+  rungs share code say what is tried first, not what may be tried.
 - 2026-11-13: owner decision, relayed by another session, overturning
   the entry below that added option (f): Loquat is meant to be an
   extensible toolkit, so option (f) of how the cubical rungs share code,

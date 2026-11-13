@@ -200,3 +200,80 @@ only.
   natural numbers (§4.4.7, p. 112), the circle (§4.4.8, p. 114) and
   universes (§4.4.12, p. 139). The pages are the thesis's own, eight
   less than the PDF's.
+
+## Extensibility and modular metatheory (not yet read in full)
+
+How a system's syntax and proofs can be extended without editing them:
+the background to "Extension and variation" in `vision.md` and to
+`plans/cubical-reuse.md`. Known from abstracts, project pages and
+bibliographic records.
+
+- **Wadler**, "The Expression Problem", note to the Java Genericity
+  mailing list, 12 November 1998, unpublished,
+  <https://homepages.inf.ed.ac.uk/wadler/papers/expression/expression.txt>.
+  Names the problem of adding both new cases of a datatype and new
+  operations over it without editing existing code and with static
+  checking. Which direction is hard depends on the setting: with
+  inductive types and functions over them, as in a proof assistant, a
+  new case is the hard one, so a new type former adds a case to every
+  existing proof by induction over the syntax; in object-oriented
+  style a new operation is.
+- **Delaware, Cook and Batory**, "Product Lines of Theorems", OOPSLA
+  2011, <https://www.cs.purdue.edu/homes/bendy/PLoTs/index.html>.
+  Proofs of a family of languages built from feature modules, each
+  checked by Coq on its own and again when composed; a core Java
+  calculus extended with casts, interfaces and generics, with files for
+  combinations of features (`Generic_Interface.v`). The model for
+  closing a system where it is assembled, and for modules that handle
+  an interaction of two features.
+- **Delaware, Oliveira and Schrijvers**, "Meta-Theory à la Carte", POPL
+  2013, pp. 207–218, doi:10.1145/2429069.2429094, and its Coq framework
+  MTC, <https://www.cs.purdue.edu/homes/bendy/MTC/index.html>. Open
+  datatypes and proofs over them, composed from features, through
+  extensible Church encodings of datatypes, which need Coq's
+  `-impredicative-set` option, as the paper says: a change of
+  foundation for Loquat, which builds with Rocq's predicative `Set`.
+  The evidence for what extensibility costs without help from the
+  proof assistant.
+- **Keuchel and Schrijvers**, "Generic Datatypes à la Carte", WGP 2013,
+  doi:10.1145/2502488.2502491, with a Coq development at
+  <https://github.com/skeuchel/gdtc>. Builds MTC's modular datatypes,
+  folds and proofs by datatype-generic programming; the follow-up to
+  read on the cost of MTC's encodings.
+- **Forster and Stark**, "Coq à la Carte: A Practical Approach to
+  Modular Syntax with Binders", CPP 2020,
+  <https://www.ps.uni-saarland.de/Publications/details/ForsterStark:2020:Coq.html>.
+  Modular syntax with binders in Coq without complicated encodings:
+  Autosubst 2, whose generated files the D-ladder carries from
+  LogRel-Coq (`AutoSubst/`), generates the syntax, and commands built on MetaCoq state and compose
+  modular functions and lemmas; its examples prove preservation, weak
+  head normalization and strong normalization for variants of mini-ML.
+  The closest prior work to extending Loquat's syntax.
+- **Jin, Amin and Zhang**, "Extensible Metatheory Mechanization via
+  Family Polymorphism", PACMPL 7 (PLDI 2023), article 172,
+  doi:10.1145/3591286. Families of definitions and proofs that derived
+  families inherit and extend; a prototype Coq plugin (FPOP) compiles
+  them into modules with hooks for extension, with STLC extended by
+  products and by fixpoints as an example. Which Rocq versions it
+  supports is unchecked. Using it would add an
+  external dependency, which is the owner's decision.
+- **Bauer, Haselwarter and Lumsdaine**, "A general definition of
+  dependent type theories", arXiv 2009.05539, with a Coq formalization
+  of most of it. Defines a class of type theories and proves results
+  for every member, so a rule added to a theory needs no new proof of
+  them.
+- **Haselwarter and Bauer**, "Finitary type theories with and without
+  contexts", arXiv 2112.00539. Weakening and the admissibility of
+  substitution proved once for a class of theories that includes
+  variants of Martin-Löf type theory and homotopy type theory, on
+  paper. The kind of general theorem that could spare a new system its
+  own stability proof, if it were mechanized and covered Loquat's
+  contexts of dimensions and cofibrations, which neither framework
+  obviously does.
+- **Sterling and Harper**, "Logical Relations as Types: Proof-Relevant
+  Parametricity for Program Modules", JACM 68, 2021,
+  doi:10.1145/3474834, arXiv 2010.08599. Logical relations as a type
+  theory of their own, through a phase distinction between syntax and
+  semantics; with Sterling and Angiuli's normalization proof (arXiv
+  2101.11479v2), the background to arguing normalization connective by
+  connective, which part (p4) of `plans/cubical-reuse.md` tests.
