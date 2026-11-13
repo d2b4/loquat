@@ -288,9 +288,9 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   C5's Norm then goes on copying C4's normalization as today.
   - Owner decision of 2026-11-13 (decisions.md), after a review of the
     first thirteen batches; before converting another file, the next
-    batches: (1) measure build time, a clean build of C1c to C5 and the
-    audit, three runs each, at `608251fb` and at the batch's start, in
-    `docs/experiments/cubical-reuse.md`, and again when (p3) ends; (2)
+    batches: (1) measure build time (withdrawn the same day at the
+    owner's request, because the builds take too long; no batch runs
+    those timing builds); (2)
     fold into their functors the section files no unconverted file uses
     (`Contexts.v`, `EquivTyping.v`, `IdentityEquivTyping.v`,
     `IsEquivTyping.v`; `GlueTyping.v` after C2's and C3's copies;
@@ -370,7 +370,10 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
 - The cubical exception pairs outside variants and normalization go to
   zero by the end of (p6).
 - A fix to a shared file is one change to one file.
-- Build time per rung is no worse than at `57e50c7e`.
+- Build time per rung is no worse than at `57e50c7e`. Not checked by
+  dedicated timing builds since the owner's request of 2026-11-13
+  (`docs/process/decisions.md`); a build time seen in a build run
+  anyway may be noted.
 
 ## Risks
 

@@ -17,6 +17,17 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-13: owner request, relayed by another session: item 1 of
+  the entry below (build time measured by clean builds, three runs
+  each, before and during (p3), and again when it ends) is withdrawn,
+  because the builds take too long. No batch runs those timing builds,
+  and the measure "Build time per rung is no worse than at `57e50c7e`"
+  in [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) is no
+  longer checked by dedicated timing builds; a batch may still note a
+  build time it sees in a build it runs anyway. A batch that started
+  the measurement stops it and records no result. Items 2 to 4 stand,
+  and the next (p3) batches make items 2 and 3 before converting
+  another file.
 - 2026-11-13: owner decision, relayed by another session, on how part
   (p3) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) goes
   on, after an independent review of its first thirteen batches. Four
