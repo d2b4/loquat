@@ -11,14 +11,11 @@ Landed parts are in `git log -- theories/CartesianTarget`.
   fundamental lemma.
   - The fundamental lemma, from the motive at every derivation
     (`NbeStatTeq.v`), next. Of C4's files on its path, those whose
-    imports C5 now has are `NbeAbsSlots.v`, `NbeFillS1.v`,
-    `NbeKanPath.v`, `NbeKanPiLaws.v`, `NbeKanValid.v`,
-    `NbeLineInstance.v`, `NbeSemCodesGlue.v` and `NbeSemUnglue.v`.
-    `NbeAbsSlots.v`'s `cabs_ty_abs` needs cases at C5's new formers,
-    with `NbeAbsMove.v`'s `cabs` clauses at sums and identity types;
-    `NbeSemCodesGlue.v` reads a Glue code back on the faces of its
-    cofibration (C1a's `FacesCanon.ccanon`), which C5 reads at
-    clauses. C4's readings of a stuck composition on
+    imports C5 now has are `NbeKanPi.v`, `NbeKanSigma.v` and
+    `NbeValidSubst.v`. C4's Kan predicate at every valid line
+    (`NbeKanLine*.v`) needs cases at C5's natural numbers, empty, unit,
+    sum and identity types, which `NbeKanValid.v`'s `ckv` now reads.
+    C4's readings of a stuck composition on
     faces (C1a's `StageCases.v`) are C5's at consistent clauses
     (`NbeStageCases.v`, as in `NbeComRead.v`). C4's `ReadingOrder.v` is C5's
     `CodeOrder.v`.
