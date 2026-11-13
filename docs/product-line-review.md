@@ -9,7 +9,8 @@ the first three batches of the reuse pilot
 (`experiments/cubical-reuse.md`, to `89d6e197`). Almost every source was seen through
 its abstract or bibliographic record only; "Method and limits" at the
 end says which, and what is unverified. Sterling and Angiuli's
-normalization proof was read in full ("Reading" below). It recommends; it decides
+normalization proof and Product Lines of Theorems were read in full
+(the two "Reading" sections below). It recommends; it decides
 nothing. The decisions stay where `process/decisions.md` and
 `plans/cubical-reuse.md` put them.
 
@@ -34,7 +35,8 @@ nothing. The decisions stay where `process/decisions.md` and
    a system is assembled.** Coq à la Carte generates the syntax of each
    composition with Autosubst 2 and composes its lemmas by commands; FPOP and its successor Rocqet
    compile families to ordinary modules; Product Lines of Theorems
-   composes feature modules into each product. Open encodings of the
+   writes each feature's syntax with its recursion left open and ties
+   the knot per product in a new inductive type, in plain Coq. Open encodings of the
    syntax itself (Meta-Theory à la Carte and its line) cost
    `-impredicative-set` or an indirect representation, and lose
    `inversion` and computation on constructors, the cost the reuse
@@ -380,6 +382,93 @@ remains the experiment's main unknown.
   (`experiments/cubical-normalization.md`) already took the stabilized
   neutrals from this paper.
 
+## Reading: Product Lines of Theorems
+
+Delaware, Cook and Batory, "Product Lines of Theorems", OOPSLA 2011,
+pp. 595–608, doi:10.1145/2048066.2048113, read in full on 2026-11-13
+from a copy the owner supplied, for the question the FPOP and Rocqet
+reports were wanted for: what happens to an existing proof by induction
+when a feature adds a constructor. Page numbers are the proceedings'.
+
+**The method, in plain Coq.**
+- *Open recursion, closed per product.* A feature's syntax is an
+  inductive type over a parameter standing for the final language's
+  syntax (`Inductive e (e' : Set)`); the product defines its syntax as a
+  new inductive type with one constructor wrapping each feature's,
+  instantiating the parameter with itself (Fig. 12, p. 602). Typing and
+  reduction rules range over the final syntax through an injection
+  (p. 603).
+- *Proofs by induction.* Each feature proves the cases for the rules
+  and productions it introduces, against assumptions stated as
+  `Variables`; the product starts "a new skeleton proof by induction"
+  whose cases are discharged by the features' proofs (§5.1, p. 603;
+  Fig. 16, p. 604). A feature's proof may use the induction hypothesis
+  only on subterms or subderivations; custom induction schemes keep that
+  check passing (p. 604).
+- *Modifications.* Changes to existing rules go through variation
+  points: empty productions, predicates that extend a rule's premises,
+  relational holes that extend a judgment's signature, and functions
+  that transform premises and conclusions, each with a default (empty,
+  true, identity) (§4.1–4.3, pp. 600–601). Theorem statements carry the
+  variation points too (Fig. 8, p. 601), and a proof assumes what it
+  needs of them; those assumptions are the feature's interface, which
+  every feature instantiating a variation point must prove (Lemma 5.2,
+  p. 603).
+- *Checking.* Each feature module is certified once; composing a
+  product checks that its features' assumptions hold and the skeleton
+  proofs that dispatch to them, without rechecking the features' proofs
+  (p. 604–605). The whole product line certified in about the time of
+  its base module (Fig. 18, p. 605). Composition was written by hand and
+  is described as mechanizable (p. 605).
+
+**Interactions.** Features compose by function composition, and a
+product of features includes their interactions; of the O(2ⁿ)
+interactions most are empty and most non-empty ones are pairwise
+(§3.4, pp. 598–599). In the case study two of the three pairwise
+interactions were non-empty (Fig. 17, p. 605):
+
+| Module | Lines of Coq |
+| --- | --- |
+| cFJ (core) | 2,612 |
+| Cast | 463 |
+| Interface | 499 |
+| Generic | 6,740 |
+| Generic#Interface | 1,632 |
+| Generic#Cast | 296 |
+
+**Limits the authors name** (§7, pp. 605–606). A definition can be
+extended only where it already has variation points and its recursion
+was left open; anticipating them is domain analysis. An unanticipated
+feature that changes the base widely, as Generic did, forces the base
+to be refactored: variation points inserted, recursion opened, proofs
+updated and assumptions added. A new feature can also break an existing
+feature's assumptions; then the assumptions are weakened, or the new
+feature supplies its own proof of the affected lemma.
+
+**What this means for Loquat.**
+- It is a fourth route for the reuse pilot beside (b), (c) and (e), and
+  needs nothing but Rocq: each type former a feature module with the
+  syntax's recursion open, each rung a new inductive type tying the
+  knot, and proofs by induction as per-feature cases dispatched by a
+  skeleton per rung. It is the split suggested above (concrete syntax
+  per rung, shared lemmas over an interface) with a worked recipe.
+  `inversion` works on each rung's syntax, through one extra layer of
+  wrapping constructors.
+- Loquat's extensions are of the widespread kind. Adding universes or
+  cofibrations extends judgments' signatures (contexts with dimensions
+  and cofibrations), the analogue of Generic's type-variable context,
+  the largest module of the case study; variation points for them must
+  be anticipated in C1's syntax, or C1 refactored once.
+- Interaction modules were real and sizable: Generic#Interface was
+  nearly two-thirds the size of the core. Expect such modules for the
+  universe with each former's code and for Glue's boundary with each
+  former.
+- The evidence is one family of seven variants of Featherweight Java,
+  proved type-safe by progress and preservation, in a 2011 Coq: no
+  binders in types, no dependent types, no normalization. Whether the
+  recipe carries a logical relation or a normalization proof across
+  features is untested.
+
 ## What this suggests for Loquat
 
 These are suggestions for the owner and for plans to take up; none
@@ -390,11 +479,13 @@ changes a standard or a plan by itself.
    (Krueger's extractive, then proactive). Evidence: moderate,
    industrial case studies.
 2. **Try the split that keeps `inversion`: a closed, concrete syntax
-   per rung at assembly, with shared lemmas over an interface.** This
-   combines routes (b) and (e), and is Coq à la Carte's shape without
-   its toolchain. It could be a further variant of the pilot. Evidence:
-   moderate, consistent across Coq à la Carte, FPOP and Product Lines
-   of Theorems; none on dependent theories.
+   per rung at assembly, with shared lemmas over an interface.** Product
+   Lines of Theorems gives a recipe in plain Coq ("Reading" above):
+   syntax with its recursion open, a new inductive type per rung, and
+   proofs by induction as per-feature cases dispatched by a skeleton per
+   rung. It could be a fourth variant of the pilot. Evidence: moderate,
+   consistent across Coq à la Carte, FPOP and Product Lines of Theorems,
+   the last read in full; none on dependent theories or normalization.
 3. **Have each rung supply induction and inversion principles** to the
    interface, so shared proofs call them instead of computing. The
    pilot's third batch (`experiments/cubical-reuse.md`, `89d6e197`)
@@ -443,16 +534,18 @@ most publisher full texts or several university hosts, so the papers'
 claims here come from abstracts, records and search excerpts. GitHub
 pages were read directly: FPOP's artifact, the maintained Autosubst
 generator and Rocq-Elpi's releases. Sterling and Angiuli's paper was
-read in full from a copy the owner supplied; the FPOP and Rocqet
-reports, which say how an existing proof by induction meets a new
-constructor, remain unread.
+read in full from a copy the owner supplied, as was Product Lines of
+Theorems, whose reference list also gives the venue of Mulhern's "Proof
+Weaving" (First Informal ACM SIGPLAN Workshop on Mechanizing
+Metatheory, 2006). The FPOP and Rocqet reports remain unread; Product
+Lines of Theorems answers their question for plain Coq, not for
+family polymorphism.
 
 Unverified: the location, Coq version and licence of Bauer, Haselwarter
 and Lumsdaine's formalization; Felicissimo's ESOP 2024 entry; the field
 names of graded-type-theory's restriction records (seen in generated
 documentation); Rocqet's availability and its reported 80-fold speed-up
-over FPOP; the journal follow-up of Rubin and Chechik; the venue of
-Mulhern's "Proof Weaving"; and whether iCoq, piCoq, Ott and Tealeaves
+over FPOP; the journal follow-up of Rubin and Chechik; and whether iCoq, piCoq, Ott and Tealeaves
 support Rocq 9.1. The mathlib paper's maintenance practices are not
 summarized because they could not be checked.
 

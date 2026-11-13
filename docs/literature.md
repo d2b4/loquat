@@ -222,13 +222,16 @@ maintenance and the comparison of techniques.
   existing proof by induction over the syntax; in object-oriented
   style a new operation is.
 - **Delaware, Cook and Batory**, "Product Lines of Theorems", OOPSLA
-  2011, <https://www.cs.purdue.edu/homes/bendy/PLoTs/index.html>.
-  Proofs of a family of languages built from feature modules, each
-  checked by Coq on its own and again when composed; a core Java
-  calculus extended with casts, interfaces and generics, with files for
+  2011, pp. 595–608, doi:10.1145/2048066.2048113,
+  <https://www.cs.purdue.edu/homes/bendy/PLoTs/index.html>. Proofs of a
+  family of languages built from feature modules: each module is checked
+  by Coq once, and a product checks only that its features' assumptions
+  hold and the proofs that dispatch to them; a core Java calculus
+  extended with casts, interfaces and generics, with modules for
   combinations of features (`Generic_Interface.v`). The model for
-  closing a system where it is assembled, and for modules that handle
-  an interaction of two features.
+  closing a system where it is assembled, and for modules that handle an
+  interaction of two features. Read in full: `product-line-review.md`,
+  "Reading: Product Lines of Theorems".
 - **Delaware, Oliveira and Schrijvers**, "Meta-Theory à la Carte", POPL
   2013, pp. 207–218, doi:10.1145/2429069.2429094, and its Coq framework
   MTC, <https://www.cs.purdue.edu/homes/bendy/MTC/index.html>. Open
