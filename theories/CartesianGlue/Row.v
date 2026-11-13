@@ -47,6 +47,7 @@ Module R <: Loquat.LibCubical.ComGlue.GlueSyntax.
   Definition tm_dshift := Loquat.CartesianGlue.Syntax.tm_dshift.
   Definition ty_dsubst1 := Loquat.CartesianGlue.Syntax.ty_dsubst1.
   Definition tm_dsubst1 := Loquat.CartesianGlue.Syntax.tm_dsubst1.
+  Definition ty_subst1 := Loquat.CartesianGlue.Syntax.ty_subst1.
   Definition hcom := Loquat.CartesianGlue.Syntax.hcom.
   Definition fill := Loquat.CartesianGlue.Syntax.fill.
 End R.

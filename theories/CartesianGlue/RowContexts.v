@@ -71,4 +71,6 @@ Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
   Definition ty_dsubst_dsubst1 := Loquat.CartesianGlue.SyntaxLaws.ty_dsubst_dsubst1.
   Definition tm_dsubst_dsubst1 := Loquat.CartesianGlue.SyntaxLaws.tm_dsubst_dsubst1.
   Definition cshift_ctx := Loquat.CartesianInterval.Syntax.cshift_ctx.
+  Definition tm_dsubst_pair sigma t u := eq_refl (tm_dsubst sigma (pair t u)).
+  Definition tm_dsubst_plam sigma t := eq_refl (tm_dsubst sigma (plam t)).
 End R.

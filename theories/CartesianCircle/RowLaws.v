@@ -32,10 +32,8 @@ Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
   Definition ty_dsubst_TPath sigma A a0 a1 := eq_refl (ty_dsubst sigma (TPath A a0 a1)).
   Definition tm_dsubst_var sigma n := eq_refl (tm_dsubst sigma (var n)).
   Definition tm_dsubst_app sigma t u := eq_refl (tm_dsubst sigma (app t u)).
-  Definition tm_dsubst_pair sigma t u := eq_refl (tm_dsubst sigma (pair t u)).
   Definition tm_dsubst_fst sigma t := eq_refl (tm_dsubst sigma (fst t)).
   Definition tm_dsubst_snd sigma t := eq_refl (tm_dsubst sigma (snd t)).
-  Definition tm_dsubst_plam sigma t := eq_refl (tm_dsubst sigma (plam t)).
   Definition tm_dsubst_papp sigma t r := eq_refl (tm_dsubst sigma (papp t r)).
   Definition tm_dsubst_com sigma A r r' a t b := eq_refl (tm_dsubst sigma (com A r r' a t b)).
   Definition tm_dsubst_tsplit sigma a t b u := eq_refl (tm_dsubst sigma (tsplit a t b u)).

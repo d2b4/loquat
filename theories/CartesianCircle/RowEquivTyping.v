@@ -1,5 +1,5 @@
 (** C3's row of equal types of equivalences: the row of `RowTyping.v`,
-    with C3's single substitution, contractible types, homotopy fibers
+    with C3's contractible types, homotopy fibers
     and equivalences, their definitions, and the rules, laws and lemmas
     that the proofs of `LibCubical/EquivTypingRow.v` use, the fields of
     its module type [EquivJudgments], each bound to C3's own.
@@ -17,7 +17,6 @@ From Loquat.LibCubical Require EquivTypingRow.
 
 Module R <: Loquat.LibCubical.EquivTypingRow.EquivJudgments.
   Include Loquat.CartesianCircle.RowTyping.R.
-  Definition ty_subst1 := Loquat.CartesianCircle.Syntax.ty_subst1.
   Definition contractible := Loquat.CartesianCircle.Equivalences.contractible.
   Definition hfiber := Loquat.CartesianCircle.Equivalences.hfiber.
   Definition equiv := Loquat.CartesianCircle.Equivalences.equiv.
