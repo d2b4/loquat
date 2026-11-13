@@ -12,9 +12,9 @@
     equalities come from [EquivTyping.v]'s, for the types, and from
     [Functionality.v], for the function and the code.
 
-    The lemmas are LibCubical.IsEquivTyping's, taken at this rung's row
-    of the typing of [is_equiv] ([RowIsEquivTyping.v]) by the functor
-    of LibCubical's [IsEquivTypingRow.v]; the laws of [is_equiv] under
+    The lemmas are proved by the functor of LibCubical's
+    [IsEquivTypingRow.v], taken at this rung's row of the typing of
+    [is_equiv] ([RowIsEquivTyping.v]); the laws of [is_equiv] under
     single substitution that the row takes are in [IdentitySquare.v].
 
     System: CartesianUniverses. Layer: syntactic metatheory.

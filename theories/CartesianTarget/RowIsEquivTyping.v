@@ -1,9 +1,8 @@
 (** C5's row of the typing of [is_equiv]: the row of
-    `RowIdentityEquivTyping.v`, with C5's universes, the definitions
-    of [is_equiv] and [equiv], and the rules, laws and lemmas that
-    `LibCubical/IsEquivTyping.v` takes, the fields of
-    `LibCubical/IsEquivTypingRow.v`'s [IsEquivJudgments], each bound to
-    C5's own.
+    `RowIdentityEquivTyping.v`, with C5's universes, the definitions of
+    [is_equiv] and [equiv], and the rules, laws and lemmas that the
+    proofs of `LibCubical/IsEquivTypingRow.v` use, the fields of its
+    module type [IsEquivJudgments], each bound to C5's own.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias

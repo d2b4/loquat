@@ -97,8 +97,9 @@ deduplication has been in the backlog since 2026-10-19.
   `simpl` compute on that rung's constructors. A generic file gives
   this up, and needs lemmas in place of each computation.
 - `LibCubical` makes files generic one at a time, with no shared
-  interface. `LibCubical/IsEquivTyping.v` (207 lines) declares 25
-  `Variables` and 32 `Hypotheses`, the operations, rules and lemmas its
+  interface. `LibCubical/IsEquivTyping.v` (207 lines, folded into
+  `IsEquivTypingRow.v` on 2026-11-13) declared 25 `Variables` and 32
+  `Hypotheses`, the operations, rules and lemmas its
   own proofs use, and each rung keeps a file (106 lines in C5) that
   passes those 57 arguments through a `gen` notation and restates every
   lemma with a one-line proof. Those files are identical across rungs,
@@ -289,17 +290,14 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   C5's Norm then goes on copying C4's normalization as today.
   - Owner decision of 2026-11-13 (decisions.md), after a review of the
     first thirteen batches; before converting another file, the next
-    batches: (1) measure build time (withdrawn the same day at the
-    owner's request, because the builds take too long; no batch runs
-    those timing builds); (2)
-    fold into their functors the section files no unconverted file uses
-    (`Contexts.v`, `EquivTyping.v`, `IdentityEquivTyping.v`,
-    `IsEquivTyping.v`; `GlueTyping.v` after C2's and C3's copies;
-    `KanTyping.v` and `KanSystems.v` while C1b uses them), and convert
-    each further wrapper file to one functor file; (3) rewrite the
-    exception lines of skipped files whose reason still reads
-    "imports …", and from then on write each skip's reason in its
-    exception lines.
+    batches: (2) fold `Contexts.v` into its functor (`ContextLaws.v`),
+    the last section file no unconverted file uses; `GlueTyping.v`
+    follows after C2's and C3's copies, and `KanTyping.v` and
+    `KanSystems.v` once C1b no longer uses them; convert each further
+    wrapper file to one functor file; (3) rewrite the exception lines
+    of skipped files whose reason still reads "imports …", and from
+    then on write each skip's reason in its exception lines. Its item
+    (1), build time, was withdrawn the same day.
   - Then, before converting another file, the experiment "Rows by
     layer" (the map's "Experiments"; owner decision of 2026-11-13):
     two batches on scratch copies, re-cutting C4's and C5's rows by

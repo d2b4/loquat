@@ -13,11 +13,10 @@
     C4's [IdentityEquivTyping.v] (CartesianUniverses) holds unchanged over C5's
     judgments.
 
-    The lemmas are LibCubical.IdentityEquivTyping's, taken at this
-    rung's row of the typing of the identity equivalence
-    ([RowIdentityEquivTyping.v]) by the functor of LibCubical's
-    [IdentityEquivTypingRow.v]; the laws of its syntax that the row
-    takes are in [IdentityTyping.v].
+    The lemmas are proved by the functor of LibCubical's
+    [IdentityEquivTypingRow.v], taken at this rung's row of the typing
+    of the identity equivalence ([RowIdentityEquivTyping.v]); the laws
+    of its syntax that the row takes are in [IdentityTyping.v].
 
     System: CartesianTarget. Layer: syntactic metatheory.
 

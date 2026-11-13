@@ -1,26 +1,31 @@
-(** The identity equivalence of any type, typed: the five lemmas of
-    `IdentityEquivTyping.v` at a row, over any cubical rung's judgments:
-    a module type [IdentityEquivJudgments], the section variables and
-    hypotheses of `IdentityEquivTyping.v`, and a functor [Make] over
-    it, which takes each lemma at the row. A rung's
-    `RowIdentityEquivTyping.v` gives the fields, and its
-    `IdentityEquivTyping.v` includes [Make] at that row, in place of
-    the [gen] block each rung restated.
+(** The identity equivalence of any type, typed, over any cubical rung's
+    judgments: [contractible] and [equiv] well-formed, and the identity
+    equivalence in [equiv A A]. A module type [IdentityEquivJudgments]
+    holds the row's syntax, judgments and definitions and the laws,
+    rules and lemmas the proofs use, and a functor [Make] over it proves
+    the five lemmas. A rung's `RowIdentityEquivTyping.v` gives the
+    fields, and its `IdentityEquivTyping.v` includes [Make] at that row.
 
-    The field [equiv_def] states [equiv] as the section's hypothesis of
-    that name does; a row whose [equiv_def] is [eq_refl] meets it and
-    `GlueTypingRow.v`'s, which states [equiv] by [equiv_snd], at once.
+    The field [equiv_def] states [equiv] as the proofs use it; a row
+    whose [equiv_def] is [eq_refl] meets it and `GlueTypingRow.v`'s,
+    which states [equiv] by [equiv_snd], at once.
 
-    Source: Written here: the lemmas are `IdentityEquivTyping.v`'s,
-    whose header gives their sources; the module type and functor
-    follow the reuse pilot (`docs/experiments/cubical-reuse.md`,
-    "Variant (b)").
+    Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
+    Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
+    type theory, Mathematical Structures in Computer Science 31, 2021,
+    published version, §2.7 (contractible types, homotopy fibers and
+    equivalences, pp. 442–443); the proofs are those of C4's and C5's
+    [IdentityEquivTyping.v] (CartesianUniverses, CartesianTarget), which
+    state at any type the typing at [bool] of C3's [IdentityEquiv.v]
+    (CartesianCircle), folded from a section file of the shared library
+    into this functor on 2026-11-13 (owner decision of that day,
+    decisions.md); the module type and functor follow the reuse pilot
+    (`docs/experiments/cubical-reuse.md`, "Variant (b)").
 
     System: LibCubical. Layer: syntactic metatheory.
 
     License: MIT. *)
 
-From Loquat.LibCubical Require IdentityEquivTyping.
 
 (** C1a's dimensions and cofibrations, the row's syntax, judgments and
     definitions, and the laws, rules and lemmas the proofs of
@@ -131,23 +136,67 @@ End IdentityEquivJudgments.
 
 Module Make (Import R : IdentityEquivJudgments).
 
-(** [gen x] applies the library's [x] to the row's fields, so that each
-    lemma below has the row's statement. *)
-Local Notation gen x := (x dim cof d0 d1 cshift_ctx
-  ty tm ty_dsubst1 ty_dshift dshift_ctx ty_ren ty_subst1 TPi TSigma TPath
-  contractible hfiber equiv is_equiv var lam plam pair id_fun centre contraction
-  id_is_equiv id_equiv in_ctx wf_ctx wf_ty has_ty
-  contractible_def equiv_def id_is_equiv_def id_equiv_def is_equiv_id_fun
-  ty_dsubst1_shift ty_ren_pi2 contraction_type_eq equiv_snd_id
-  in_here in_there C_cons W_pi W_sigma W_path T_var T_lam T_pair
-  wf_ty_wf_ctx wf_ty_weaken wf_ty_dshift wf_sigma_inv hfiber_wf
-  id_fun_typed fibX_wf centre_typed contraction_typed).
+Lemma contractible_wf phi Gamma X : wf_ty phi Gamma X -> wf_ty phi Gamma (contractible X).
+Proof.
+  intros HX; pose proof (wf_ty_wf_ctx _ _ _ HX) as HG.
+  assert (HG1 : wf_ctx phi (X :: Gamma)) by now apply C_cons.
+  assert (HSX : wf_ty phi (X :: Gamma) (ty_ren S X)) by now apply wf_ty_weaken.
+  assert (HG2 : wf_ctx phi (ty_ren S X :: X :: Gamma)) by now apply C_cons.
+  rewrite contractible_def; apply W_sigma; [exact HX |]; apply W_pi; [exact HSX |].
+  apply W_path.
+  - apply wf_ty_dshift, wf_ty_weaken; [| exact HG2]; now apply wf_ty_weaken.
+  - rewrite ty_dsubst1_shift; apply T_var; [exact HG2 | apply in_there, in_here].
+  - rewrite ty_dsubst1_shift; apply T_var; [exact HG2 | apply in_here].
+Qed.
 
-Definition contractible_wf := gen Loquat.LibCubical.IdentityEquivTyping.contractible_wf.
-Definition id_is_equiv_body_typed :=
-  gen Loquat.LibCubical.IdentityEquivTyping.id_is_equiv_body_typed.
-Definition id_is_equiv_typed := gen Loquat.LibCubical.IdentityEquivTyping.id_is_equiv_typed.
-Definition equiv_wf := gen Loquat.LibCubical.IdentityEquivTyping.equiv_wf.
-Definition id_equiv_typed := gen Loquat.LibCubical.IdentityEquivTyping.id_equiv_typed.
+Lemma id_is_equiv_body_typed phi Gamma A :
+  wf_ty phi Gamma A ->
+  has_ty phi (A :: Gamma) (pair centre (contraction (ty_ren S A))) (contractible (fibX A)).
+Proof.
+  intros HA; pose proof (fibX_wf _ _ _ HA) as HX.
+  pose proof (contractible_wf _ _ _ HX) as HC; rewrite contractible_def in HC.
+  destruct (wf_sigma_inv _ _ _ _ HC) as [_ HP].
+  rewrite contractible_def; apply T_pair; [exact HX | exact HP | now apply centre_typed |].
+  rewrite <- contraction_type_eq; now apply contraction_typed.
+Qed.
+
+Lemma id_is_equiv_typed phi Gamma A :
+  wf_ty phi Gamma A -> has_ty phi Gamma (id_is_equiv A) (is_equiv A A id_fun).
+Proof.
+  intros HA; pose proof (fibX_wf _ _ _ HA) as HX.
+  rewrite id_is_equiv_def, is_equiv_id_fun; apply T_lam;
+    [exact HA | exact (contractible_wf _ _ _ HX) |].
+  exact (id_is_equiv_body_typed _ _ _ HA).
+Qed.
+
+Lemma equiv_wf phi Gamma T B :
+  wf_ty phi Gamma T -> wf_ty phi Gamma B -> wf_ty phi Gamma (equiv T B).
+Proof.
+  intros HT HB; pose proof (wf_ty_wf_ctx _ _ _ HT) as HG.
+  assert (HG1 : wf_ctx phi (T :: Gamma)) by now apply C_cons.
+  assert (HP : wf_ty phi Gamma (TPi T (ty_ren S B)))
+    by (apply W_pi; [exact HT | now apply wf_ty_weaken]).
+  assert (HG2 : wf_ctx phi (TPi T (ty_ren S B) :: Gamma)) by now apply C_cons.
+  assert (HSB2 : wf_ty phi (TPi T (ty_ren S B) :: Gamma) (ty_ren S B))
+    by now apply wf_ty_weaken.
+  assert (HG3 : wf_ctx phi (ty_ren S B :: TPi T (ty_ren S B) :: Gamma))
+    by now apply C_cons.
+  assert (Hf : has_ty phi (ty_ren S B :: TPi T (ty_ren S B) :: Gamma) (var 1)
+    (TPi (ty_ren S (ty_ren S T)) (ty_ren S (ty_ren S (ty_ren S B))))).
+  { apply T_var; [exact HG3 |]; rewrite <- ty_ren_pi2; apply in_there, in_here. }
+  rewrite equiv_def; apply W_sigma; [exact HP |]; apply W_pi; [exact HSB2 |].
+  apply contractible_wf, hfiber_wf;
+    [| | exact Hf | apply T_var; [exact HG3 | apply in_here]];
+    repeat (apply wf_ty_weaken; [| assumption]); assumption.
+Qed.
+
+Lemma id_equiv_typed phi Gamma A :
+  wf_ty phi Gamma A -> has_ty phi Gamma (id_equiv A) (equiv A A).
+Proof.
+  intros HA; pose proof (equiv_wf _ _ _ _ HA HA) as HE; rewrite equiv_def in HE |- *.
+  destruct (wf_sigma_inv _ _ _ _ HE) as [HP HF].
+  rewrite id_equiv_def; apply T_pair; [exact HP | exact HF | now apply id_fun_typed |].
+  rewrite equiv_snd_id; now apply id_is_equiv_typed.
+Qed.
 
 End Make.

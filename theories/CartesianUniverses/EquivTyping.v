@@ -10,9 +10,9 @@
     [EquivTyping.v] (CartesianCircle), whose statements and proofs hold
     unchanged over C4's judgments.
 
-    The lemmas are LibCubical.EquivTyping's, taken at this rung's row of
-    equal types of equivalences ([RowEquivTyping.v]) by the functor of
-    LibCubical's [EquivTypingRow.v]; the context that a judgment
+    The lemmas are proved by the functor of LibCubical's
+    [EquivTypingRow.v], taken at this rung's row of equal types of
+    equivalences ([RowEquivTyping.v]); the context that a judgment
     presupposes, and weakening of an equality of types by a term
     variable and by a dimension, which the row takes, are in
     [Renaming.v].

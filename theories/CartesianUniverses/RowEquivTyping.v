@@ -1,10 +1,10 @@
 (** C4's row of equal types of equivalences: the row of `RowTyping.v`,
     with C4's single substitution, contractible types, homotopy fibers
     and equivalences, their definitions, and the rules, laws and lemmas
-    that `LibCubical/EquivTyping.v` takes, the fields of
-    `LibCubical/EquivTypingRow.v`'s [EquivJudgments], each bound to C4's
-    own; its [equiv_def], by [eq_refl], meets
-    `LibCubical/GlueTypingRow.v`'s too. `RowGlueTyping.v` extends it.
+    that the proofs of `LibCubical/EquivTypingRow.v` use, the fields of
+    its module type [EquivJudgments], each bound to C4's own; its
+    [equiv_def], by [eq_refl], meets `LibCubical/GlueTypingRow.v`'s too.
+    `RowGlueTyping.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias

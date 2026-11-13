@@ -1,28 +1,38 @@
-(** The type of proofs that a function is an equivalence, typed: the
-    seven lemmas of `IsEquivTyping.v` at a row, over any cubical rung's
-    judgments with universes: a module type [IsEquivJudgments], the
-    section variables and hypotheses of `IsEquivTyping.v`, and a
-    functor [Make] over it, which takes each lemma at the row. A rung's
-    `RowIsEquivTyping.v` gives the fields, and its `IsEquivTyping.v`
-    includes [Make] at that row, in place of the [gen] block each rung
-    restated.
+(** The type [is_equiv T B f] of a row's proofs that a function is an
+    equivalence, typed, over any cubical rung's judgments with
+    universes: well-formed, the family of [equiv T B] over functions,
+    equal at equal types and equal functions; a function paired with
+    such a proof is an equivalence; and the identity's proof is equal at
+    equal codes. A module type [IsEquivJudgments] holds the row's
+    syntax, judgments and definitions and the laws, rules and lemmas the
+    proofs use, and a functor [Make] over it proves the seven lemmas. A
+    rung's `RowIsEquivTyping.v` gives the fields, and its
+    `IsEquivTyping.v` includes [Make] at that row.
 
-    Two fields differ from the section's hypotheses: [equiv_is_equiv]
-    is its [equiv_def], renamed, as `GlueTypingRow.v`'s [equiv_def]
-    states [equiv] by [equiv_snd]; and the section's [ty_ren_up_shift]
-    is proved here from [ty_ren_comp] and [ty_ren_ext], which the rows
-    already hold.
+    Two fields differ from the hypotheses of the section file it
+    replaces: [equiv_is_equiv] was its [equiv_def], renamed, as
+    `GlueTypingRow.v`'s [equiv_def] states [equiv] by [equiv_snd]; and
+    its [ty_ren_up_shift] is proved here from [ty_ren_comp] and
+    [ty_ren_ext], which the rows already hold.
 
-    Source: Written here: the lemmas are `IsEquivTyping.v`'s, whose
-    header gives their sources; the module type and functor follow the
-    reuse pilot (`docs/experiments/cubical-reuse.md`, "Variant (b)").
+    Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
+    Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
+    type theory, Mathematical Structures in Computer Science 31, 2021,
+    published version, §2.7 (Voevodsky's equivalences, p. 443); the
+    proofs are those of C4's and C5's [IsEquivTyping.v]
+    (CartesianUniverses, CartesianTarget), whose equalities come from
+    `EquivTypingRow.v`'s, for the types, and from the row's
+    functionality, for the function and the code; folded from a section
+    file of the shared library into this functor on 2026-11-13 (owner
+    decision of that day, decisions.md); the module type and functor
+    follow the reuse pilot (`docs/experiments/cubical-reuse.md`,
+    "Variant (b)").
 
     System: LibCubical. Layer: syntactic metatheory.
 
     License: MIT. *)
 
 From Loquat.LibRen Require Import Renamings.
-From Loquat.LibCubical Require IsEquivTyping.
 
 (** The row's syntax, judgments and definitions, and the laws, rules
     and lemmas the proofs of `IsEquivTyping.v` use. *)
@@ -138,37 +148,101 @@ End IsEquivJudgments.
 
 Module Make (Import R : IsEquivJudgments).
 
-(** The section's [ty_ren_up_shift], from the row's laws of renaming. *)
+(** [ty_ren_up_shift] of the section file this functor replaces, from
+    the row's laws of renaming. *)
 Local Definition ren_up_shift xi C : ty_ren (up_ren xi) (ty_ren S C) = ty_ren S (ty_ren xi C) :=
   eq_trans (ty_ren_comp C (up_ren xi) S)
     (eq_trans (ty_ren_ext C _ _ (fun n => eq_refl)) (eq_sym (ty_ren_comp C S xi))).
 
-(** [gen x] applies the library's [x] to the row's fields, so that each
-    lemma below has the row's statement. *)
-Local Notation gen x := (x cof ty tm ty_ren tm_ren ty_subst1 tm_subst1
-  TPi TSigma TU TEl contractible hfiber equiv is_equiv var pair id_fun id_is_equiv
-  in_ctx wf_ctx wf_ty has_ty ty_eq tm_eq
-  ty_ren_pi ty_ren_U is_equiv_def equiv_is_equiv
-  ren_up_shift is_equiv_subst1 is_equiv_El_subst1 id_is_equiv_El_subst1
-  in_here C_cons W_U W_El T_var T_pair T_conv E_conv TE_pi TE_trans
-  wf_ty_wf_ctx has_ty_wf_ctx wf_sigma_inv wf_ty_weaken
-  has_ty_weaken ty_eq_weaken wf_ty_subst1 ty_eq_subst1_arg tm_eq_subst1_arg
-  contractible_eq hfiber_wf hfiber_eq equiv_wf id_is_equiv_typed).
-
 (** * Proofs that a function is an equivalence *)
 
-Definition is_equiv_fam_wf := gen Loquat.LibCubical.IsEquivTyping.is_equiv_fam_wf.
-Definition is_equiv_wf := gen Loquat.LibCubical.IsEquivTyping.is_equiv_wf.
-Definition pair_equiv_typed := gen Loquat.LibCubical.IsEquivTyping.pair_equiv_typed.
-Definition is_equiv_eq_fun := gen Loquat.LibCubical.IsEquivTyping.is_equiv_eq_fun.
-Definition is_equiv_eq_ty := gen Loquat.LibCubical.IsEquivTyping.is_equiv_eq_ty.
+Lemma is_equiv_fam_wf phi Gamma T B :
+  wf_ty phi Gamma T -> wf_ty phi Gamma B ->
+  wf_ty phi (TPi T (ty_ren S B) :: Gamma) (is_equiv (ty_ren S T) (ty_ren S B) (var 0)).
+Proof.
+  intros HT HB; pose proof (equiv_wf _ _ _ _ HT HB) as HE; rewrite equiv_is_equiv in HE.
+  exact (proj2 (wf_sigma_inv _ _ _ _ HE)).
+Qed.
+
+Lemma is_equiv_wf phi Gamma T B f :
+  wf_ty phi Gamma T -> wf_ty phi Gamma B -> has_ty phi Gamma f (TPi T (ty_ren S B)) ->
+  wf_ty phi Gamma (is_equiv T B f).
+Proof.
+  intros HT HB Hf; rewrite <- is_equiv_subst1.
+  exact (wf_ty_subst1 _ _ _ _ _ (wf_ty_wf_ctx _ _ _ HT) (is_equiv_fam_wf _ _ _ _ HT HB) Hf).
+Qed.
+
+Lemma pair_equiv_typed phi Gamma T B f e :
+  wf_ty phi Gamma T -> wf_ty phi Gamma B -> has_ty phi Gamma f (TPi T (ty_ren S B)) ->
+  has_ty phi Gamma e (is_equiv T B f) -> has_ty phi Gamma (pair f e) (equiv T B).
+Proof.
+  intros HT HB Hf He; pose proof (equiv_wf _ _ _ _ HT HB) as HE; rewrite equiv_is_equiv in HE |- *.
+  destruct (wf_sigma_inv _ _ _ _ HE) as [HP HF].
+  apply T_pair; [exact HP | exact HF | exact Hf |].
+  rewrite is_equiv_subst1; exact He.
+Qed.
+
+Lemma is_equiv_eq_fun phi Gamma T B f f' :
+  wf_ty phi Gamma T -> wf_ty phi Gamma B -> has_ty phi Gamma f (TPi T (ty_ren S B)) ->
+  tm_eq phi Gamma f f' (TPi T (ty_ren S B)) ->
+  ty_eq phi Gamma (is_equiv T B f) (is_equiv T B f').
+Proof.
+  intros HT HB Hf E; rewrite <- (is_equiv_subst1 T B f), <- (is_equiv_subst1 T B f').
+  exact (ty_eq_subst1_arg _ _ _ _ _ _ (wf_ty_wf_ctx _ _ _ HT)
+    (is_equiv_fam_wf _ _ _ _ HT HB) Hf E).
+Qed.
+
+Lemma is_equiv_eq_ty phi Gamma T T' B B' f :
+  wf_ty phi Gamma T -> wf_ty phi Gamma B -> ty_eq phi Gamma T T' -> ty_eq phi Gamma B B' ->
+  has_ty phi Gamma f (TPi T (ty_ren S B)) ->
+  ty_eq phi Gamma (is_equiv T B f) (is_equiv T' B' f).
+Proof.
+  intros HT HB ET EB Hf; pose proof (wf_ty_wf_ctx _ _ _ HT) as HG.
+  assert (HG1 : wf_ctx phi (B :: Gamma)) by now apply C_cons.
+  assert (Hf1 : has_ty phi (B :: Gamma) (tm_ren S f)
+    (TPi (ty_ren S T) (ty_ren S (ty_ren S B)))).
+  { pose proof (has_ty_weaken _ _ _ _ _ Hf HG1) as H.
+    rewrite ty_ren_pi, ren_up_shift in H; exact H. }
+  assert (Hv : has_ty phi (B :: Gamma) (var 0) (ty_ren S B))
+    by (apply T_var; [exact HG1 | apply in_here]).
+  rewrite (is_equiv_def T B f), (is_equiv_def T' B' f); apply TE_pi; [exact HB | exact EB |].
+  apply contractible_eq.
+  - apply hfiber_wf; [now apply wf_ty_weaken | now apply wf_ty_weaken | exact Hf1 | exact Hv].
+  - apply hfiber_eq; [now apply wf_ty_weaken | now apply ty_eq_weaken | now apply ty_eq_weaken
+      | exact Hf1 | exact Hv].
+Qed.
 
 (** Under types equal to [T] and [B], and a function equal to [f]. *)
-Definition is_equiv_eq := gen Loquat.LibCubical.IsEquivTyping.is_equiv_eq.
+Lemma is_equiv_eq phi Gamma T T' B B' f f' :
+  wf_ty phi Gamma T -> wf_ty phi Gamma B -> wf_ty phi Gamma T' -> wf_ty phi Gamma B' ->
+  ty_eq phi Gamma T T' -> ty_eq phi Gamma B B' ->
+  has_ty phi Gamma f (TPi T (ty_ren S B)) -> tm_eq phi Gamma f f' (TPi T (ty_ren S B)) ->
+  ty_eq phi Gamma (is_equiv T B f) (is_equiv T' B' f').
+Proof.
+  intros HT HB HT' HB' ET EB Hf E; pose proof (wf_ty_wf_ctx _ _ _ HT) as HG.
+  assert (EP : ty_eq phi Gamma (TPi T (ty_ren S B)) (TPi T' (ty_ren S B'))).
+  { apply TE_pi; [exact HT | exact ET |]; apply ty_eq_weaken; [now apply C_cons | exact EB]. }
+  apply TE_trans with (is_equiv T' B' f); [now apply is_equiv_eq_ty |].
+  apply is_equiv_eq_fun; [exact HT' | exact HB' | now apply T_conv with (TPi T (ty_ren S B)) |].
+  now apply E_conv with (TPi T (ty_ren S B)).
+Qed.
 
 (** * The identity's proof at equal codes *)
 
 (** By functionality in the code, a variable of [TU l]. *)
-Definition id_is_equiv_code_eq := gen Loquat.LibCubical.IsEquivTyping.id_is_equiv_code_eq.
+Lemma id_is_equiv_code_eq phi Gamma l u u' :
+  has_ty phi Gamma u (TU l) -> tm_eq phi Gamma u u' (TU l) ->
+  tm_eq phi Gamma (id_is_equiv (TEl u)) (id_is_equiv (TEl u')) (is_equiv (TEl u) (TEl u) id_fun).
+Proof.
+  intros Hu E; pose proof (has_ty_wf_ctx _ _ _ _ Hu) as HG.
+  assert (HG1 : wf_ctx phi (TU l :: Gamma)) by (apply C_cons; [exact HG | now apply W_U]).
+  assert (Hin : in_ctx (TU l :: Gamma) 0 (TU l))
+    by (pose proof (in_here Gamma (TU l)) as H; rewrite ty_ren_U in H; exact H).
+  assert (Hv : has_ty phi (TU l :: Gamma) (id_is_equiv (TEl (var 0)))
+    (is_equiv (TEl (var 0)) (TEl (var 0)) id_fun))
+    by (apply id_is_equiv_typed, (W_El _ _ l), T_var; [exact HG1 | exact Hin]).
+  pose proof (tm_eq_subst1_arg _ _ _ _ _ _ _ HG Hv Hu E) as H.
+  rewrite !id_is_equiv_El_subst1, is_equiv_El_subst1 in H; exact H.
+Qed.
 
 End Make.

@@ -1,10 +1,10 @@
 (** C4's row of the typing of the identity equivalence: the row of
     `RowGlueTyping.v`, with C4's identity equivalence and [is_equiv],
-    their definitions, and the rules, laws and lemmas that
-    `LibCubical/IdentityEquivTyping.v` takes, the fields of
-    `LibCubical/IdentityEquivTypingRow.v`'s [IdentityEquivJudgments],
-    each bound to C4's own; its [equiv_def], by [eq_refl], is
-    `RowEquivTyping.v`'s. `RowIsEquivTyping.v` extends it.
+    their definitions, and the rules, laws and lemmas that the proofs of
+    `LibCubical/IdentityEquivTypingRow.v` use, the fields of its module
+    type [IdentityEquivJudgments], each bound to C4's own; its
+    [equiv_def], by [eq_refl], is `RowEquivTyping.v`'s.
+    `RowIsEquivTyping.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
