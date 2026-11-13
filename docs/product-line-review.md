@@ -4,9 +4,9 @@ What programming-language, proof-engineering and software-engineering
 work says about the kind of thing Loquat is, a family of formal systems
 grown by extension and a platform for comparing techniques, and about
 the options for growing and maintaining it. Written 2026-11-13, from
-three searches of the literature and Loquat's own evidence at
-`b131f448`, including the first two batches of the reuse pilot
-(`experiments/cubical-reuse.md`). Almost every source was seen through
+three searches of the literature and Loquat's own evidence, including
+the first three batches of the reuse pilot
+(`experiments/cubical-reuse.md`, to `89d6e197`). Almost every source was seen through
 its abstract or bibliographic record only; "Method and limits" at the
 end says which, and what is unverified. It recommends; it decides
 nothing. The decisions stay where `process/decisions.md` and
@@ -313,9 +313,15 @@ changes a standard or a plan by itself.
    of Theorems; none on dependent theories.
 3. **Have each rung supply induction and inversion principles** to the
    interface, so shared proofs call them instead of computing. The
-   pilot's estimate of about 48 equation fields for `ComGlueLaws.v` is
-   the cost this aims at. Evidence: weak to moderate, one project
-   (Woos and others).
+   pilot's third batch (`experiments/cubical-reuse.md`, `89d6e197`)
+   measured the cost this aims at: moving `ComGlueLaws.v` and
+   `ComGlue.v` behind an interface took 84 `Parameter Inline` fields,
+   52 of them computation rules that `cbn` had given for free, and broke
+   even on lines (1,431 against 1,434 for the four copies) with build
+   time within noise. Every further shared file that computes adds
+   fields to every rung's row; principles supplied once per rung would
+   bound that. Evidence: weak to moderate, one project (Woos and
+   others), plus the pilot's measurement.
 4. **Shape the normalization experiment (p4) on synthetic Tait
    computability**: per former, a gluing case, compatibility lemmas,
    and clauses of evaluation and readback, assembled per rung; expect
