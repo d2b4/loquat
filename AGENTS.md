@@ -20,6 +20,9 @@ work by others, and each file's header credits the work it follows.
 - To know what the collection is for and what to do next:
   `docs/vision.md`, then `docs/system-map.md`. Choose work by finding a
   gap in the map, following `docs/process/selecting-work.md`.
+- To know how the code is organized, how systems share it and why
+  (the product line, its problems, the decisions, their history and
+  their grounding in the literature): `docs/design.md`.
 - To build or check: `make`, then `make verify`. If `make` fails with a
   missing `rocq`, run `make setup` first (it creates `./_opam`).
 - To learn a system's API or a lemma's statement, or to find a lemma by
