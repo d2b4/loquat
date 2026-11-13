@@ -56,7 +56,7 @@ nothing. The decisions stay where `process/decisions.md` and
    across its members.** The largest modular metatheories found are
    for mini-ML variants and a 28-language monadic family; the
    graded-type-theory development is one closed syntax with
-   restriction records. Loquat's experiments on the cubical rungs would
+   parameters that switch rules on and off. Loquat's experiments on the cubical rungs would
    be new evidence either way.
 6. **Reuse by agents has to be enforced.** In the one careful study
    found, lemmas that LLM provers "learned" for reuse were almost never
@@ -170,9 +170,11 @@ termination of rewriting.
 
 **General type theories.** Bauer, Haselwarter and Lumsdaine define a
 class of dependent type theories, with much of the work formalized in
-Coq; Haselwarter and Bauer prove admissibility of substitution,
-presuppositions and uniqueness of typing for every finitary type
-theory; Felicissimo proves a declarative and a bidirectional system
+Coq; Haselwarter and Bauer prove admissibility of substitution and
+presuppositions for every finitary type theory, and inversion and
+uniqueness of typing for every standard one, and name cubical type
+theory as outside their class (p. 2, read in full on 2026-11-13);
+Felicissimo proves a declarative and a bidirectional system
 equivalent for a whole class. Uemura's framework gives initial models
 and internal languages for a class that includes cubical type theory,
 semantically; Isaev presents type theories algebraically; Kaposi and
@@ -201,8 +203,13 @@ stability from the general theorem.
   Loquat's operational systems, not the dependent ladders, and would
   add the Iris library.
 - graded-type-theory (Abel, Danielsson and Eriksson, ICFP 2023)
-  parameterizes its typing judgments by a record of type restrictions
-  and was extended to first-class universe levels with normalization
+  parameterizes typing, usage and its logical relation by settings that
+  switch rules and grade annotations on or off, which the theorems that
+  need them take as hypotheses (pp. 3, 14, 21, 27–28; the paper calls
+  them parameters). Its type formers were added by editing the one
+  syntax (p. 9, footnote 8), and a new eliminator could force a change
+  to an existing former's case of the logical relation (Remark A.5,
+  p. 32). Read in full on 2026-11-13. It was extended to first-class universe levels with normalization
   and decidability (Danielsson, Favier and Kubánek, POPL 2026). It is
   the strongest mechanized precedent for route (f): one closed syntax,
   maintained and extended.
@@ -273,9 +280,16 @@ cost; the study is on Isabelle and transfers only with care.
 ## Agents
 
 Berlot-Attwell, Rudzicz and Si examined LEGO-Prover's released logs
-and found no learned lemma reused twice, with reported gains coming
-from self-correction; a follow-up found LEGO-Prover no better than
-simple prompting once cost is counted. ProofOptimizer reports that
+and found no learned lemma reused twice: of over 20,000, one was
+reused verbatim, once (Table 1, p. 2). With sharing between problems
+removed, LEGO-Prover solved one problem fewer of twelve (Fig. 1,
+p. 3), and TroVE's libraries were reused 3 times in 3,201 questions,
+with accuracy no worse without them (Table 2, p. 4). The authors
+suggest that self-correction drives the reported gains, a hypothesis
+their ablation does not isolate (p. 3). They counted reuse in
+solutions, not imports. Read in full on 2026-11-13. The follow-up
+(arXiv 2504.03048, not read) found LEGO-Prover no better than simple
+prompting once cost is counted. ProofOptimizer reports that
 LLM-generated Lean proofs shrink by roughly half or more under
 automated simplification, so line counts of agent-written proofs
 overstate their content. No study found measures duplication or
@@ -697,10 +711,16 @@ Metatheory, 2006). The FPOP paper and Rocqet's extended report were
 read from copies the owner supplied, and Rocqet's repository was
 checked on GitHub.
 
+After the review, on 2026-11-13, seven more sources were read in full
+from copies the owner supplied: Meta-Theory à la Carte, 3MT, GDTC, Coq
+à la Carte, graded-type-theory's ICFP 2023 paper, Library Learning
+Doesn't, and Haselwarter and Bauer (arXiv v1). Their entries here and
+in `literature.md` were corrected from them, with page locators.
+
 Unverified: the location, Coq version and licence of Bauer, Haselwarter
-and Lumsdaine's formalization; Felicissimo's ESOP 2024 entry; the field
-names of graded-type-theory's restriction records (seen in generated
-documentation); the journal follow-up of Rubin and Chechik; and whether iCoq, piCoq, Ott and Tealeaves
+and Lumsdaine's formalization; Felicissimo's ESOP 2024 entry; the names
+graded-type-theory's code gives its parameters (the paper describes
+them; `README.agda` lists the code's differences); the journal follow-up of Rubin and Chechik; and whether iCoq, piCoq, Ott and Tealeaves
 support Rocq 9.1. The mathlib paper's maintenance practices are not
 summarized because they could not be checked.
 

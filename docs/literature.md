@@ -237,24 +237,48 @@ maintenance and the comparison of techniques.
   MTC, <https://www.cs.purdue.edu/homes/bendy/MTC/index.html>. Open
   datatypes and proofs over them, composed from features, through
   extensible Church encodings of datatypes, which need Coq's
-  `-impredicative-set` option, as the paper says: a change of
+  `-impredicative-set` option, as the paper says (pp. 2–3): a change of
   foundation for Loquat, which builds with Rocq's predicative `Set`.
-  The evidence for what extensibility costs without help from the
-  proof assistant.
+  Only the datatype encodings need it; its relations live in `Prop`.
+  Its case study, 5 features and 6 languages (features about 1,100
+  lines each, languages about 100, the framework about 2,500; p. 10),
+  has no baseline of copied files, so it shows what the encodings cost,
+  not what extensibility saves. Feature interactions are almost all
+  inversion lemmas, discharged by tactics hooked into instance
+  resolution (p. 10). Read in full on 2026-11-13. Its follow-up,
+  **Delaware, Keuchel, Schrijvers and Oliveira**, "Modular Monadic
+  Meta-Theory", ICFP 2013, doi:10.1145/2500365.2500587 (3MT), adds
+  effects, keeps the encodings and so `-impredicative-set` (p. 2), and
+  splits type soundness into a theorem per feature, one per set of
+  effects and one per language (pp. 2, 6); read in full on 2026-11-13.
 - **Keuchel and Schrijvers**, "Generic Datatypes à la Carte", WGP 2013,
-  doi:10.1145/2502488.2502491, with a Coq development at
-  <https://github.com/skeuchel/gdtc>. Builds MTC's modular datatypes,
-  folds and proofs by datatype-generic programming; the follow-up to
-  read on the cost of MTC's encodings.
+  doi:10.1145/2502488.2502491, with a Coq development the paper gives
+  at <https://github.ugent.be/skeuchel/gdtc> (p. 2; a github.com mirror
+  is unverified). Replaces MTC's Church encodings with containers, so
+  it needs no impredicative `Set`; its stated motives are
+  impredicativity, adequacy and induction (p. 1). On MTC's case study,
+  features average about 1,050 lines against MTC's 1,100 and the
+  framework grows from about 2,500 lines to 3,500 (p. 8): near parity,
+  not a saving. Container instances are written by hand and generic
+  binding is future work (p. 10). Read in full on 2026-11-13.
 - **Forster and Stark**, "Coq à la Carte: A Practical Approach to
   Modular Syntax with Binders", CPP 2020,
   <https://www.ps.uni-saarland.de/Publications/details/ForsterStark:2020:Coq.html>.
-  Modular syntax with binders in Coq without complicated encodings:
-  Autosubst 2, whose generated files the D-ladder carries from
-  LogRel-Coq (`AutoSubst/`), generates the syntax, and commands built on MetaCoq state and compose
-  modular functions and lemmas; its examples prove preservation, weak
-  head normalization and strong normalization for variants of mini-ML.
-  The closest prior work to extending Loquat's syntax.
+  Modular syntax with binders in Coq without complicated encodings: an
+  extended Autosubst 2 (not the release whose output the D-ladder
+  carries from LogRel-Coq in `AutoSubst/`) generates one flat inductive
+  type per variant from features written with their recursion left open,
+  and commands built on MetaCoq state and compose modular functions and
+  lemmas (pp. 3–8); its examples prove preservation, weak head
+  normalization and strong normalization for variants of mini-ML.
+  Mini-ML takes about 625 lines, against 5,500 under MTC (pp. 12–13).
+  The logical relations and fundamental lemmas of its strong
+  normalization proof are modular per feature; anti-renaming for
+  reduction is the one global lemma (Fig. 11, p. 11). Limits it states:
+  no mutual recursion (p. 2), no new indices when a feature is added and
+  unscoped syntax only (p. 14). Its repository names Coq 8.9.1 and a
+  2019 MetaCoq. The closest prior design to route (g2), outside
+  Loquat's mutual syntax. Read in full on 2026-11-13.
 - **Jin, Amin and Zhang**, "Extensible Metatheory Mechanization via
   Family Polymorphism", PACMPL 7 (PLDI 2023), article 172,
   doi:10.1145/3591286. Families of definitions and proofs that derived
@@ -277,13 +301,18 @@ maintenance and the comparison of techniques.
   for every member, so a rule added to a theory needs no new proof of
   them.
 - **Haselwarter and Bauer**, "Finitary type theories with and without
-  contexts", arXiv 2112.00539. Weakening and the admissibility of
-  substitution proved once for a class of theories that includes
-  variants of Martin-Löf type theory and homotopy type theory, on
-  paper. The kind of general theorem that could spare a new system its
-  own stability proof, if it were mechanized and covered Loquat's
-  contexts of dimensions and cofibrations, which neither framework
-  obviously does.
+  contexts", arXiv 2112.00539v1. Renaming, weakening, the admissibility
+  of substitution and instantiation and presuppositivity, and for
+  standard theories inversion and uniqueness of typing (pp. 21–28),
+  proved once on paper for a class of theories that includes variants
+  of Martin-Löf type theory and homotopy type theory, because each rule
+  is a template with no context (p. 57). The kind of general theorem
+  that could spare a new system its own stability proof, but the paper
+  names cubical type theory as outside its class (p. 2) and leaves face
+  formulas to future work (pp. 53–54). Its context-free form is
+  implemented in Andromeda 2's nucleus, not mechanized (pp. 29, 54); the
+  paper does not mention a Coq formalization. Read in full on
+  2026-11-13.
 - **Sterling and Harper**, "Logical Relations as Types: Proof-Relevant
   Parametricity for Program Modules", JACM 68, 2021,
   doi:10.1145/3474834, arXiv 2010.08599. Logical relations as a type
