@@ -149,5 +149,9 @@ the work it names lands or its question is answered. Not here:
   identical across the rungs (decisions.md, 2026-11-13), which part (p3)
   carries out right after (p1b) and before C5's remaining Norm parts,
   enforcing option (d), adopted the same day. Its second pilot, (p1b)
-  on route (g), runs next (owner request of 2026-11-13). Still waiting
-  on the owner: the route for files that differ, after (p1b).
+  on route (g), runs next (owner request of 2026-11-13). After (p3),
+  part (p6) refactors the existing developments, one batch between
+  every two others (`selecting-work.md`, "Interleaved refactoring"),
+  and (p4) runs right
+  after C5's Norm. Still waiting on the owner: the route for files that
+  differ, after (p1b), and (p4)'s route at (p5).

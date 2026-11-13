@@ -1,5 +1,13 @@
 # Selecting work
 
+**Interleaved refactoring** (owner decision of 2026-11-13). Once part
+(p3) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) is
+done, and while its part (p6) has an item that can be started: when
+the last two batches on `main` are not (p6) batches (whose commit
+messages begin "Reuse (p6):"), the next batch is (p6)'s first open
+item, ahead of the list below, but after a review that is due (item
+0). Remove this paragraph when (p6) is done.
+
 Take the first item in this list that can be started:
 
 0. **A review, when one is due** ([reviewing.md](reviewing.md)).

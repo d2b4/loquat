@@ -336,7 +336,9 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   threshold of 80% unchanged lines. Open: the route for files that
   differ, after (p1b).
 - (p3) Identical files converted to route (b), with their exception
-  lines removed, starting with C5's. Its first batch makes the
+  lines removed, starting with those C5 holds. Each file is converted in
+  every rung that holds an identical copy, C2 to C5 alike, since one
+  functor serves them all (owner decision of 2026-11-13). Its first batch makes the
   standards change the decision allows: `check_standards.py` accepts
   `Parameter Inline` inside a `Module Type` under `theories/LibCubical/`
   and nowhere else, with a regression case, and `AGENTS.md` and
@@ -385,13 +387,34 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   - Leaves out Kan composition at the circle's interaction with Glue and
     universes, and the decision procedure.
   - 136 of the 235 cubical pairs are normalization or gluing files, so
-    this decides where most of the copies go. It comes before C6.
-- (p5) The normalization route of (p4) adopted, or the copies of
-  normalization recorded as a boundary, with their exception reason
-  rewritten to say so.
-- (p6) The rest, C2 to C4 and the D-ladder's `LibLogRel` line of the
-  backlog, after C5's Norm (rule 2 of `selecting-work.md`'s "Evidence
-  first"), as ordinary candidate work.
+    this decides where most of the copies go. It runs right after
+    C5's Norm is done, before C6 (owner decision of 2026-11-13).
+- (p5) The owner decides on (p4)'s evidence whether its route is
+  adopted. If it is, the existing rungs' normalization and gluing
+  copies, C2 to C5, are converted to it, not only C6's built on it,
+  through (p6). If it is not, those copies are recorded as a boundary,
+  with their exception reason rewritten to say so (owner decision of
+  2026-11-13).
+- (p6) The refactoring of existing developments, interleaved with
+  other work: once (p3) is done, one (p6) batch between every two other
+  batches, by `selecting-work.md`'s "Interleaved refactoring", until its
+  items are done
+  (owner decision of 2026-11-13). Its items, in order, each taken when
+  what it waits on is decided:
+  1. The D-ladder's deduplication into `LibLogRel` (the backlog's line
+     of 2026-10-19).
+  2. Identical cubical files that route (b) could not take in (p3),
+     by the route (p1b) informs, if the owner adopts one for them.
+  3. Files that differ between rungs, outside normalization and gluing:
+     once the owner decides their route after (p1b), the existing ones
+     in C2 to C5 are converted to it, not only new ones (owner decision
+     of 2026-11-13).
+  4. Normalization and gluing copies, C2 to C5, once (p5) adopts a
+     route for them.
+  A (p6) batch's commit message begins "Reuse (p6):", by which sessions
+  count the batches since the last one. Delete (p6), and with it
+  `selecting-work.md`'s "Interleaved refactoring", when its last item is
+  done or recorded as a boundary.
 
 ## Measures
 

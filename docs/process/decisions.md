@@ -17,6 +17,28 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-13: owner decision, relayed by another session, on when the
+  existing developments are refactored, in
+  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md):
+  1. Part (p3) converts each identical file in every rung that holds
+     a copy, C2 to C5 alike, not C5's alone.
+  2. Part (p6), the refactoring of existing developments, is
+     interleaved: once (p3) is done, one (p6) batch between every two
+     other batches, as `selecting-work.md`'s new paragraph
+     "Interleaved refactoring" says, with
+     commit messages beginning "Reuse (p6):". Its items, in order: the
+     D-ladder's `LibLogRel` deduplication; identical files (b) could not
+     take; files that differ between rungs; normalization and gluing
+     copies, each when its route is decided.
+  3. Part (p5): if (p4)'s route is adopted, the existing rungs'
+     normalization and gluing copies are converted to it, not only
+     C6's; and (p4) runs right after C5's Norm is done, before C6.
+  4. Files that differ between rungs: once their route is decided after
+     (p1b), the existing ones in C2 to C5 are converted, not only new
+     ones.
+  This replaces (p6)'s "ordinary candidate work", which no item of
+  `selecting-work.md` selected: the `LibLogRel` line had stayed open
+  since 2026-10-19.
 - 2026-11-13: route (g)'s pilot, part (p1b) of
   [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md), goes on with
   closure (g2), flat products whose features state their clauses as
