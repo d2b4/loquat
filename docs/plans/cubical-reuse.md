@@ -194,6 +194,19 @@ pattern of the per-rung `gen` files that this plan removes.
 
 ## The interface, under (b)
 
+As built (owner decision of 2026-11-13, decisions.md): one module type
+per shared file or small group, chained by `Include` (`Row` to
+`RowContexts` to `RowLaws`; `RowContexts` to `RowTyping` to the typing
+rows), each rung implementing each one in a `Row*.v` file, and fields
+moved down to `RowContexts` where the duplicate-name check requires.
+The layers by type former below were the first design; whether to
+re-cut the rows towards them, as a few rows by layer and type former,
+is open, to a design batch the owner may schedule. The rows of two
+rungs are near-copies but for the rung's name, which the checks do not
+see; a new rung starts by writing its own.
+
+The first design:
+
 - `CubSyntax`: cofibrations, types, terms, renaming, substitution and
   their laws.
 - `CubJudgments`: the judgments and their structural rules, over a
@@ -273,6 +286,19 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   otherwise it stays, with that reason in its exception line. (p3) runs
   next, before C5's remaining Norm parts (owner decision of 2026-11-13);
   C5's Norm then goes on copying C4's normalization as today.
+  - Owner decision of 2026-11-13 (decisions.md), after a review of the
+    first thirteen batches; before converting another file, the next
+    batches: (1) measure build time, a clean build of C1c to C5 and the
+    audit, three runs each, at `608251fb` and at the batch's start, in
+    `docs/experiments/cubical-reuse.md`, and again when (p3) ends; (2)
+    fold into their functors the section files no unconverted file uses
+    (`Contexts.v`, `EquivTyping.v`, `IdentityEquivTyping.v`,
+    `IsEquivTyping.v`; `GlueTyping.v` after C2's and C3's copies;
+    `KanTyping.v` and `KanSystems.v` while C1b uses them), and convert
+    each further wrapper file to one functor file; (3) rewrite the
+    exception lines of skipped files whose reason still reads
+    "imports …", and from then on write each skip's reason in its
+    exception lines.
 - (p4) Experiment, budget six batches, on a small fragment (C1b-SNe's
   booleans and paths, then the circle): can normalization be built from
   parts per type former, each in its own modules over an interface (its

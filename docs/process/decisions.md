@@ -17,6 +17,42 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-13: owner decision, relayed by another session, on how part
+  (p3) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) goes
+  on, after an independent review of its first thirteen batches. Four
+  changes; the next (p3) batches make the first three of them, in this
+  order, before converting another file.
+  1. Build time: a clean build of C1c to C5 and the audit, three runs
+     each, at `608251fb` (the commit before (p3)) and at the batch's
+     own start, recorded in `../experiments/cubical-reuse.md`; again
+     when (p3) ends. It was last measured in the pilot (p1), before any
+     of the conversions of per-rung wrapper (`gen`) files.
+  2. Folding: a `LibCubical` section file whose lemmas a functor file
+     takes through a `gen` notation is folded into that functor once no
+     unconverted file uses it, so that each hypothesis is stated once,
+     as a field, not as a section hypothesis, a field and a `gen`
+     argument. At `f952da5c` that is `Contexts.v` (into
+     `ContextLaws.v`), `EquivTyping.v`, `IdentityEquivTyping.v` and
+     `IsEquivTyping.v`; `GlueTyping.v` follows once C2's and C3's
+     copies are converted; `KanTyping.v` and `KanSystems.v` stay while
+     C1b (`CartesianPaths`) uses them. A wrapper file converted from now
+     on becomes one functor file, with no separate section file unless
+     an unconverted file still uses it, as batch 13 did for
+     `CtxConv.v`.
+  3. Skip reasons: a batch that leaves a file copied writes the reason
+     in that file's lines of `scripts/duplicate-exceptions.txt` and
+     `scripts/duplicate-exceptions-cubical.txt`, not only in its commit
+     message; one batch now rewrites the lines whose reason still reads
+     "imports …" for a file already skipped (`ComLaws.v`,
+     `Induction.v` and `TypingInversion.v` among them).
+  4. The design as built: the interface is one module type per shared
+     file or small group, chained by `Include` (`Row` to `RowContexts`
+     to `RowLaws`; `RowContexts` to `RowTyping` to the typing rows),
+     with fields moved down to `RowContexts` where the duplicate-name
+     check requires, not the layers by type former the plan first
+     described. The plan's "The interface, under (b)" now says so.
+     Whether to re-cut the rows into a few rows by layer and type
+     former is left open, to a design batch the owner may schedule.
 - 2026-11-13: how `scripts/check_standards.py` warns on near-copies
   (option (d), owner decision of 2026-11-13, made in part (p3)'s first
   batch of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md)).
