@@ -381,3 +381,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeComNat.v` | written | C5's `NbeComRead.v` |
 | `CartesianTarget/NbeKanNat.v` | written | C5's `NbeComBool.v`, `NbeKanBool.v` and `NbeKanEmpty.v` |
 | `CartesianTarget/NbeRcomNat.v` | written | C5's `NbeComStage.v` and `NbeComRead.v` |
+| `CartesianTarget/NbeComSum.v` | written | C5's `NbeComEl.v` |
