@@ -4,8 +4,7 @@
     decoding moves along equal code closures ([ckan_at_abs_eq]) and
     similar ones ([ckan_at_abs_sim]), as the producers of the Kan clause
     at the decodings ([ukel], NbeKanClause.v) need at the similar and
-    equal closures of [clsame] (C5's Norm, parts (n3d8h1d1b1) and
-    (n3d8h1d1b2), docs/plans/c4-norm.md). A part of C5's Norm
+    equal closures of [clsame]. A part of C5's Norm
     (docs/plans/c5-norm.md).
 
     Source: Written here, following C4's NbeKanSim.v
