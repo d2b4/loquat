@@ -111,6 +111,7 @@ also goes into its standards.
 - `apply scons_S`, "Unable to unify S n with n", or another proof by computation, in `LibCubical`, where a definition is a section variable with a law, so nothing computes or folds: `exact (scons_S _ _ n)`; `rewrite <- !ty_dsubst1_def in H1, H2, H3` folds only `A`'s instance, so fold each by name; and a `kan_ok` used at another `r'`, "cannot unify", needs `rewrite kan_ok_def, <- (kan_ok_def _ _ _ _ s) in H`. (2026-11-04)
 - `tauto` over contexts named by `set`, where `cshift_ctx_cons` does not see through the name: `repeat match goal with x := _ : list cof |- _ => subst x end`; a tactic cannot `unfold psi`, since `Ltac` resolves the name where declared. (2026-11-04)
 - `gen_typing`, "Proof search reached its limit": `DeclarativeInstance.v` re-exports `WeakDeclarativeInstance.v`'s instances one by one, so a new one needs its own `#[export] Existing Instance` line. `Print Instances` on the class shows what is in scope. (2026-11-02)
+- In a functor over a rung's syntax, `rewrite ?r1, ?r2` in place of `cbn` runs each rule once, in order, so a rule that a later one enables does not fire (`up_0` after `up_S`), and `now` no longer closes what the rung computed (`up (up tau) 1` to `var 1`, `tm_dsubst sigma (var 1)`): loop the rules with `repeat progress rewrite ?…`, and end the proof in that tactic. `unfold hcom` unfolds both sides of an equation; its equation field needs `rewrite !hcom_def`. (2026-11-12)
 
 ## Exports and shadowing
 

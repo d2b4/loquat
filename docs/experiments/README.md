@@ -70,7 +70,8 @@ the batch that lands the experiment's last variant. It has five parts:
   §2.16.
 - [Reuse across the cubical rungs](cubical-reuse.md): scratch copies
   of C2 to C5, in progress: variant (b), functors with `Parameter
-  Inline` fields, qualifies on `Equivalences.v`, and (e), copies that
+  Inline` fields, qualifies on both files, with a row of computation
+  rules and laws per rung in place of `cbn`, and (e), copies that
   dune generates from one body, on both files, 2026-11-12.
 
 The planned experiments are listed in the "Experiments" section of
