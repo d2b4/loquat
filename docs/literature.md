@@ -206,7 +206,10 @@ only.
 How a system's syntax and proofs can be extended without editing them:
 the background to "Extension and variation" in `vision.md` and to
 `plans/cubical-reuse.md`. Known from abstracts, project pages and
-bibliographic records.
+bibliographic records. [`product-line-review.md`](product-line-review.md)
+reviews the wider literature on growing a family of formal systems:
+product lines, frameworks for families of type theories, proof
+maintenance and the comparison of techniques.
 
 - **Wadler**, "The Expression Problem", note to the Java Genericity
   mailing list, 12 November 1998, unpublished,
@@ -254,8 +257,11 @@ bibliographic records.
   doi:10.1145/3591286. Families of definitions and proofs that derived
   families inherit and extend; a prototype Coq plugin (FPOP) compiles
   them into modules with hooks for extension, with STLC extended by
-  products and by fixpoints as an example. Which Rocq versions it
-  supports is unchecked. Using it would add an
+  products and by fixpoints as an example. Its artifact is pinned to
+  Coq 8.15 and OCaml 4.13 (its README, read 2026-11-13), so it does not
+  run on Rocq 9.1; its successor Rocqet ("Certified Compilers à la
+  Carte", PLDI 2025, doi:10.1145/3729261) is a Rocq plugin whose
+  availability is unchecked. Using either would add an
   external dependency, which is the owner's decision.
 - **Bauer, Haselwarter and Lumsdaine**, "A general definition of
   dependent type theories", arXiv 2009.05539, with a Coq formalization
