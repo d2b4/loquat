@@ -843,3 +843,18 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- Two special cases in Session stated beside the lemma that covers them
+  (found 2026-11-13): `Session/Checker.v`'s `held_lt` (`support n G ->
+  G x = Some A -> x < n`) is `held_below` of the same file at a held
+  channel, and `Session/Syntax.v`'s `ren_ext` (renamings equal at every
+  channel) is `Session/RenamingSteps.v`'s `ren_ext_occ` (equal at the
+  channels that occur). Each is proved once more where the general one
+  serves: `check_sound` already applies `held_below` with `congruence`
+  where `check_complete` applies `held_lt`. Fixing it gains each notion
+  stated once; only `Checker.v` (five uses of `held_lt`) and
+  `RenamingSteps.v` (five uses of `ren_ext`, one in `ren_comp`, which comes
+  before `ren_ext_occ`) build on them. Fix: delete both, use
+  `held_below` and `ren_ext_occ` at their uses, move `ren_ext_occ`
+  above `ren_comp`, and rescan Session for lemmas left with no reader
+  and imports left unneeded.
