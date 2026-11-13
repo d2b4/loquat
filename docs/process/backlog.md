@@ -153,9 +153,9 @@ the work it names lands or its question is answered. Not here:
   part (p6) refactors the existing developments, one batch between
   every two others (`selecting-work.md`, "Interleaved refactoring"),
   and (p4) runs right
-  after C5's Norm. Still waiting on the owner: the route for files that
-  differ, on (p1b)'s evidence (decisions.md, 2026-11-13, "waits on the
-  owner: the route for files that differ"), and (p4)'s route at (p5).
+  after C5's Norm. Files that differ stay restated (route (g) not
+  adopted, decisions.md, 2026-11-13). Still waiting on the owner: (p4)'s
+  route at (p5).
 - 2026-11-13: `scripts/check_standards.py`'s check that no name is
   declared in two files of one system reads declarations line by line,
   so it misses the names a route (b) file brings by `Include` of a

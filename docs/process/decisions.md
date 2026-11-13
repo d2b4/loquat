@@ -44,6 +44,22 @@ or "below", it means the backlog of its date, which
   costs an edit of the script, its fixture and the list, and stays
   cheap while the list is generated; decided under the
   reversible-decision rule; the owner may overturn it.
+- 2026-11-13: owner decision, relayed by another session, answering
+  the entry below, "waits on the owner: the route for files that
+  differ": option 3. Route (g) is not adopted, and files that differ
+  between the cubical rungs stay restated, as near-copies under option
+  (d), each with its reason. No follow-up is planned: (p6) drops its
+  items on such files and on identical files route (b) could not take.
+  The pilot (p1b) stays on record as evidence
+  (`../experiments/cubical-reuse-route-g.md`). Reasons, from an
+  independent review of the pilot: the slice is small (about 5,200
+  lines across C2 to C5) and rarely needs one fix in several rungs (one
+  to four such commits per file in its history); the pilot measured
+  only the additive step from C2 to C3, not C4's universe rules (33 new
+  rules), where the interaction modules would be; and committed
+  products state every rule twice, in a less readable form, while
+  generating them at build time takes files out of the source tree. No
+  plugin or other new dependency is involved.
 - 2026-11-13: waits on the owner: the route for files that differ
   between the cubical rungs and prove by induction over the syntax or
   the derivations, part (p2) of

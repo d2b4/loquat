@@ -6,9 +6,10 @@ part (p1), informed it and is done: all three routes it tried qualify,
 and its outcomes select (b) (`docs/experiments/cubical-reuse.md`). The
 owner decided (p2) in part on 2026-11-13 (decisions.md): route (b) for
 files identical across the rungs, outside normalization and gluing.
-The route for files that differ waits on the owner, on the evidence of
-its second pilot, part (p1b), which is done
-(`docs/experiments/cubical-reuse-route-g.md`). Option (d) was adopted
+Files that differ between rungs stay restated, as near-copies under
+option (d): route (g), tried by the second pilot (p1b)
+(`docs/experiments/cubical-reuse-route-g.md`), is not adopted (owner
+decision of 2026-11-13). Option (d) was adopted
 the same day, and (p3) runs next, before C5's remaining Norm parts. Delete this file in the batch that
 lands its last part, or when the owner declines it.
 
@@ -257,9 +258,10 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   (decisions.md): route (b) for files identical across the rungs,
   outside normalization and gluing, with `Parameter Inline` allowed in
   `LibCubical`'s module types; and option (d), with a near-copy
-  threshold of 80% unchanged lines. Open: the route for files that
-  differ, on the evidence of the pilot (p1b)
-  (`docs/experiments/cubical-reuse-route-g.md`, "Verdict").
+  threshold of 80% unchanged lines. Files that differ stay restated,
+  as near-copies under option (d); route (g) is not adopted (owner
+  decision of 2026-11-13, on (p1b)'s evidence and an independent
+  review of it). (p2) is decided.
 - (p3) Identical files converted to route (b), with their exception
   lines removed from `scripts/duplicate-exceptions.txt` and
   `scripts/duplicate-exceptions-cubical.txt`, starting with those C5
@@ -321,14 +323,11 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   what it waits on is decided:
   1. The D-ladder's deduplication into `LibLogRel` (the backlog's line
      of 2026-10-19).
-  2. Identical cubical files that route (b) could not take in (p3),
-     by the route the pilot (p1b) informs, if the owner adopts one for them.
-  3. Files that differ between rungs, outside normalization and gluing:
-     once the owner decides their route on the pilot (p1b)'s evidence, the existing ones
-     in C2 to C5 are converted to it, not only new ones (owner decision
-     of 2026-11-13).
-  4. Normalization and gluing copies, C2 to C5, once (p5) adopts a
+  2. Normalization and gluing copies, C2 to C5, once (p5) adopts a
      route for them.
+  Identical files that route (b) could not take in (p3), and files that
+  differ between rungs, stay restated with their reasons: route (g) is
+  not adopted (owner decision of 2026-11-13).
   A (p6) batch's commit message begins "Reuse (p6):", by which sessions
   count the batches since the last one. Delete (p6), and with it
   `selecting-work.md`'s "Interleaved refactoring", when its last item is
