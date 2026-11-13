@@ -264,12 +264,13 @@ maintenance and the comparison of techniques.
   not yet extensible (§5), and recursive functions lose definitional
   equality inside a family, recovered as generated equations (§3.2);
   read in full: `product-line-review.md`, "Reading: FPOP, family
-  polymorphism for a proof assistant". Its artifact is pinned to
-  Coq 8.15 and OCaml 4.13 (its README, read 2026-11-13), so it does not
-  run on Rocq 9.1; its successor Rocqet ("Certified Compilers à la
-  Carte", PLDI 2025, doi:10.1145/3729261) is a Rocq plugin whose
-  availability is unchecked. Using either would add an
-  external dependency, which is the owner's decision.
+  polymorphism for a proof assistant". Its artifact is pinned to Coq
+  8.15 and OCaml 4.13 (its README, read 2026-11-13), so it does not run
+  on Rocq 9.1; its successor Rocqet ("Certified Compilers à la Carte",
+  PLDI 2025, doi:10.1145/3729261) extends mutual inductive types but
+  builds with Coq 8.19.0 and states no licence (checked 2026-11-13;
+  `product-line-review.md`, "Reading: Rocqet"). Using either would add
+  an external dependency, which is the owner's decision.
 - **Bauer, Haselwarter and Lumsdaine**, "A general definition of
   dependent type theories", arXiv 2009.05539, with a Coq formalization
   of most of it. Defines a class of type theories and proves results

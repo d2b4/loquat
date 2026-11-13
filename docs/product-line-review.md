@@ -9,8 +9,8 @@ the first three batches of the reuse pilot
 (`experiments/cubical-reuse.md`, to `89d6e197`). Almost every source was seen through
 its abstract or bibliographic record only; "Method and limits" at the
 end says which, and what is unverified. Sterling and Angiuli's
-normalization proof, FPOP and Product Lines of Theorems were read in
-full (the three "Reading" sections below). It recommends; it decides
+normalization proof, FPOP, Rocqet and Product Lines of Theorems were
+read in full (the four "Reading" sections below). It recommends; it decides
 nothing. The decisions stay where `process/decisions.md` and
 `plans/cubical-reuse.md` put them.
 
@@ -140,7 +140,7 @@ or interfaces.
 | Rocq-Elpi `derive` (equality tests, induction principles, parametricity) | Rocq-Elpi 3.x supports Rocq 9.0 to 9.3 | New dependency, the owner's decision |
 | MetaRocq | Releases for Rocq 9.1 | Heavy dependency |
 | FPOP | Artifact pinned to Coq 8.15 and OCaml 4.13; read in full | Does not run on Rocq 9.1; cannot yet extend mutually inductive types, which Loquat's judgments are |
-| Rocqet (FPOP's successor, PLDI 2025) | Paper and report found; no public repository found | Unknown availability |
+| Rocqet (FPOP's successor, PLDI 2025) | Read in full; repository public, builds with Coq 8.19.0, no licence file found | Not on Rocq 9.1; about 10 times plain Rocq's compile time; extends mutual inductive types |
 | Coq à la Carte's modular syntax | The maintained Autosubst generator does not support it | Its idea is cheap; its toolchain is not available |
 | Meta-Theory à la Carte, 3MT, Mendler-style induction | Coq developments | `-impredicative-set`, a change of foundation |
 | GDTC | Coq development | Predicative, through containers; indirect types |
@@ -293,7 +293,8 @@ use them: a rule and a check must.
   others); compressed sizes blunt naming differences (Wiedijk's de
   Bruijn factor); say whether generated code is counted, on which
   Needle & Knot's reported 40% saving depends; record compile time,
-  which Rocqet reports improving markedly over FPOP; and record attempts
+  which Rocqet improved 81-fold over FPOP and which is about 10 times
+  plain Rocq's under Rocqet; and record attempts
   per file, which commits hide (REPLica).
 - **Record the analysis strategy.** Say whether a variant is checked
   per product, per feature or for the family (Thüm and others), so
@@ -464,6 +465,76 @@ model (§6, p. 19).
   (§8, pp. 21–22): Meta-Theory à la Carte requires impredicative `Set`,
   and Keuchel and Schrijvers's generic data types avoid it.
 
+## Reading: Rocqet, nested family polymorphism
+
+Ebresafe, Zhao, Jin, Bright, Jian and Zhang, "Certified Compilers à la
+Carte", PACMPL 9 (PLDI 2025), article 162, doi:10.1145/3729261, read in
+the extended version (University of Waterloo technical report
+CS-2025-02, 54 pages: the body, pp. 1–22, in full; the appendix's
+formal model only in outline) on 2026-11-13 from a copy the owner
+supplied. Its repository, <https://github.com/rocqetry/rocqet>, was
+checked the same day at commit `da4683a` (2025-08-05).
+
+**What it adds to FPOP.**
+- *Nested families and traits.* Families nested in a family are
+  themselves extension points, and every component is polymorphic in
+  every family it is nested in; traits are mixins kept apart from
+  families (§3, pp. 8–9). In the case study, a compiler pass and its
+  correctness proof extend at once when the language they translate is
+  extended (§2, pp. 4–7).
+- *Mutual inductive types.* Extensible inductive types may be mutual,
+  with mutual recursion and induction over them, and a derived family
+  may add a new type to a mutual group (§3, p. 8). This lifts the FPOP
+  limit that excluded Loquat's typing judgments.
+- *The same price as FPOP.* Recursive functions over extensible types
+  have no definitional equality inside a family; generated equations,
+  `fsimpl` (now behaving like `simpl`) and `fconstructor` stand in
+  (§3, p. 10). Composition can generate proof obligations, which the
+  authors call feature interaction (§3, p. 9).
+- *Checking.* Components compile once, to module types parameterized
+  by every enclosing family, and are reused without rechecking (§4,
+  pp. 11–15); the trusted base is Rocq and the correctness of the
+  translation, with no trust in axiomatized definitions (p. 16).
+
+**Measurements (§7, pp. 18–20).**
+- On FPOP's STLC case study, Rocqet compiles all five extensions
+  together 81 times faster than FPOP, and its time grows in proportion
+  to the number of extensions (Fig. 9, p. 19).
+- Against plain Rocq on CompCert's passes, compilation is about 10
+  times slower (geometric mean), from about 2.4 times (Asmgen, 67 s
+  against 160 s) to about 59 times (SimplExpr, 28 s against 1,680 s)
+  (Table 1, p. 19).
+  The extracted compiler runs about as fast as CompCert's (Table 2).
+- Lines for a compiler extension: 361 to 2,668 in Rocqet, against an
+  estimated 17,100 to 19,407 for a copy of the base compiler in plain
+  Rocq, whose base is 16,739 lines (Rocqet's: 17,021) (Table 3, p. 20).
+  The plain-Rocq figures are estimates the authors did not build.
+- "Crafting a good base compiler does require foresight on possible
+  extensions. Rocqet does not magically provide this foresight" (p. 6,
+  note 3); most of the effort went into the base compiler (p. 18). An
+  AI coding assistant handled much of the mechanical porting of
+  CompCert's transformations (p. 18).
+
+**Availability.** The README says Rocqet builds with Coq 8.19.0 and
+OCaml 5.1.0, from source only; `rocqet.opam` pins `coq` to "18.9.1",
+apparently a typo for 8.19.1. No licence file was found in the
+repository.
+
+**What this means for Loquat.**
+- Rocqet is the only tool found that would extend Loquat's mutual
+  typing judgments by adding cases, with checked exhaustiveness and no
+  rechecking. Its Table 3 is the clearest measurement found of what
+  copying costs against extending: an order of magnitude in lines.
+- It is not usable now. It targets Coq 8.19, not Rocq 9.1; it would be
+  a new dependency and a new source, both the owner's to approve, and
+  without a licence it cannot pass Loquat's license gate; and its
+  compile time is about ten times plain Rocq's.
+- Two points carry over without it: extending a translation together
+  with the language it translates, which matches Loquat's translations
+  between systems; and the authors' own warning that the base must be
+  designed for its extensions, which is the reuse plan's step of
+  designing C6's shared parts before C6.
+
 ## Reading: Product Lines of Theorems
 
 Delaware, Cook and Batory, "Product Lines of Theorems", OOPSLA 2011,
@@ -601,7 +672,10 @@ changes a standard or a plan by itself.
    attempts per file, and the analysis strategy.
 8. **Not suggested**: moving to a logical framework or to Dedukti
    (a change of foundation), encodings that need `-impredicative-set`,
-   and FPOP (no Rocq 9.1 support).
+   FPOP (no Rocq 9.1 support, no mutual inductive types) and, for now,
+   Rocqet (Coq 8.19 only, no licence file, about 10 times plain Rocq's
+   compile time). Rocqet is worth revisiting if it moves to Rocq 9 and
+   states a licence.
 
 ## Method and limits
 
@@ -619,14 +693,14 @@ generator and Rocq-Elpi's releases. Sterling and Angiuli's paper was
 read in full from a copy the owner supplied, as was Product Lines of
 Theorems, whose reference list also gives the venue of Mulhern's "Proof
 Weaving" (First Informal ACM SIGPLAN Workshop on Mechanizing
-Metatheory, 2006). The FPOP paper was read in full from a copy the
-owner supplied; Rocqet's report remains unread.
+Metatheory, 2006). The FPOP paper and Rocqet's extended report were
+read from copies the owner supplied, and Rocqet's repository was
+checked on GitHub.
 
 Unverified: the location, Coq version and licence of Bauer, Haselwarter
 and Lumsdaine's formalization; Felicissimo's ESOP 2024 entry; the field
 names of graded-type-theory's restriction records (seen in generated
-documentation); Rocqet's availability and its reported 80-fold speed-up
-over FPOP; the journal follow-up of Rubin and Chechik; and whether iCoq, piCoq, Ott and Tealeaves
+documentation); the journal follow-up of Rubin and Chechik; and whether iCoq, piCoq, Ott and Tealeaves
 support Rocq 9.1. The mathlib paper's maintenance practices are not
 summarized because they could not be checked.
 
