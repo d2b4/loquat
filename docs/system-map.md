@@ -820,3 +820,27 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- Five lemmas of section 1 with no reader (found 2026-11-13):
+  `SystemT/Syntax.v`'s and `STLC_Intrinsic/Syntax.v`'s `ren_ext` and
+  `subst_ext`, and `STLC_Scoped/Syntax.v`'s `scons_ext`, are used by no
+  file of their system, of the systems importing it, of `Certificates`
+  or of the audit, and none is a headline theorem. Deleting them may
+  leave the lifting lemmas they use (`up_ext`, and the variants' own
+  `up_ren_ext`) with no reader too. Fixing it gains files that hold
+  what their system uses; nothing builds on them. Fix: delete the five,
+  rescan the three files for lemmas left with no reader and delete
+  those, reword the comments that introduce them, and grep the other
+  rows of section 1 and `LibRen` for the same.
+- `SystemT/Normalization.v` is over the line guideline, 254 lines
+  against 250 (found 2026-11-13), since the citation sweep's part (7h4)
+  lengthened its header, and `check_standards.py` warns on it. It splits
+  by subject: the Tait relation `R` with its closure under reduction and
+  at the recursor (lines 34 to 135), and the fundamental lemma with
+  `normalization`. Fixing it clears the warning and puts the relation
+  where a reader of the recursor's case finds it alone. Nothing outside
+  SystemT imports it but the audit (`Graded/Normalization.v`'s header
+  names it), and `normalization`'s statement does not change. Fix: move `halts`, `R` and their lemmas to a new
+  `SystemT/Reducibility.v` with its header and ledger row, import it
+  from `Normalization.v`, and check whether STLC's `Normalization.v`,
+  which SystemT's follows, should split the same way.
