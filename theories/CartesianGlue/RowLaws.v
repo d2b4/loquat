@@ -60,8 +60,6 @@ Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
   Definition tm_subst_papp tau t r := eq_refl (tm_subst tau (papp t r)).
   Definition tm_subst_com tau A r r' a t b := eq_refl (tm_subst tau (com A r r' a t b)).
   Definition tm_subst_tsplit tau a t b u := eq_refl (tm_subst tau (tsplit a t b u)).
-  Definition tm_subst_glue tau a t b := eq_refl (tm_subst tau (glue a t b)).
-  Definition tm_subst_unglue tau a f g := eq_refl (tm_subst tau (unglue a f g)).
   Definition tm_ren_comp := Loquat.CartesianGlue.SyntaxLaws.tm_ren_comp.
   Definition tm_ren_dshift := Loquat.CartesianGlue.SyntaxLaws.tm_ren_dshift.
   Definition ty_ren_up_shift := Loquat.CartesianGlue.ContextLaws.ty_ren_up_shift.

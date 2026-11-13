@@ -2,25 +2,28 @@
     C1a's dimension terms and of C2's syntax, C2's membership of
     contexts, and the computations and laws that
     `LibCubical/ContextLaws.v`'s [Make] takes, the fields of its
-    [ContextSyntax], each bound to C2's own, and the fields that two of
-    the rows above it both take (`RowLaws.v`, `RowKanTyping.v`,
+    [ContextSyntax], each bound to C2's own, and the fields that two
+    of the rows above it both take (`RowLaws.v`, `RowKanTyping.v`,
     `RowEquivTyping.v`, `RowGlueTyping.v`, `RowOpenGlueRules.v`,
-    `RowOpenKanPath.v`): the substitution of cofibrations and the shift
-    of their contexts, five computations and laws of the substitutions,
-    Glue types, equivalences and their functions, three computations of
-    the substitutions at [glue] and [unglue], and two at [ceq] and
-    [com]. `RowLaws.v` extends it.
+    `RowOpenKanPath.v`, `RowPathInversion.v`, `RowSubstInstances.v`,
+    `RowOpenTermsGlue.v`): the substitution of cofibrations and the
+    shift of their contexts, five computations and laws of the
+    substitutions, Glue types, equivalences and their functions, three
+    computations of the substitutions at [glue] and [unglue], two at
+    [ceq] and [com], two of the substitution of terms at [glue] and
+    [unglue], the two laws of a substitution of dimensions after one
+    of terms, and C1a's satisfaction of cofibrations by a stage.
+    `RowLaws.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
-    names its target in full, and each computation holds by
-    [eq_refl].
+    names its target in full, and each computation holds by [eq_refl].
 
     System: CartesianGlue. Layer: syntax.
 
     License: MIT. *)
 
-From Loquat.CartesianInterval Require Syntax SyntaxLaws.
+From Loquat.CartesianInterval Require Instances Syntax SyntaxLaws.
 From Loquat.CartesianGlue Require Equivalences Row Syntax SyntaxLaws SubstLaws.
 From Loquat.LibCubical Require ContextLaws.
 
@@ -85,4 +88,9 @@ Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
   Definition csubst_ceq sigma r s := eq_refl (csubst sigma (ceq r s)).
   Definition tm_dsubst_com sigma A r r' a t b :=
     eq_refl (tm_dsubst sigma (com A r r' a t b)).
+  Definition sat := Loquat.CartesianInterval.Instances.sat.
+  Definition tm_subst_glue tau a t b := eq_refl (tm_subst tau (glue a t b)).
+  Definition tm_subst_unglue tau a f g := eq_refl (tm_subst tau (unglue a f g)).
+  Definition ty_dsubst_subst := Loquat.CartesianGlue.SubstLaws.ty_dsubst_subst.
+  Definition tm_dsubst_subst := Loquat.CartesianGlue.SubstLaws.tm_dsubst_subst.
 End R.

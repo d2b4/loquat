@@ -14,14 +14,12 @@
 
     License: MIT. *)
 
-From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianGlue Require ContextLaws DimStability Injectivity Restriction
   RowKanTyping.
 From Loquat.LibCubical Require PathInversionRow.
 
 Module R <: Loquat.LibCubical.PathInversionRow.PathInversionJudgments.
   Include Loquat.CartesianGlue.RowKanTyping.R.
-  Definition sat := Loquat.CartesianInterval.Instances.sat.
   Definition path_eq := Loquat.CartesianGlue.Injectivity.path_eq.
   Definition sat_def theta phi := eq_refl (sat theta phi).
   Definition path_eq_def psi Gamma A a0 a1 B b0 b1 :=

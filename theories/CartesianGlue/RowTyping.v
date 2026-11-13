@@ -2,8 +2,10 @@
     entailment and order, C2's judgments, and the rules and laws that
     `LibCubical/KanSystems.v` takes, the fields of
     `LibCubical/KanSystemsRow.v`'s [KanJudgments], each bound to C2's
-    own. With them, C2's well-formed contexts and its rule of variables,
-    which `RowEquivTyping.v` and `RowCtxConv.v` both take.
+    own. With them, C2's well-formed contexts and its rule of
+    variables, which `RowEquivTyping.v` and `RowCtxConv.v` both take,
+    and its rule of formation of Glue types, which `RowGlueTyping.v`
+    and `RowOpenTermsGlue.v` both take.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -56,4 +58,5 @@ Module R <: Loquat.LibCubical.KanSystemsRow.KanJudgments.
   Definition E_split_r := Loquat.CartesianGlue.Typing.E_split_r.
   Definition wf_ctx := Loquat.CartesianGlue.Typing.wf_ctx.
   Definition T_var := Loquat.CartesianGlue.Typing.T_var.
+  Definition W_glue := Loquat.CartesianGlue.Typing.W_glue.
 End R.

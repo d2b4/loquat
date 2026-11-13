@@ -26,8 +26,6 @@ Module R <: Loquat.LibCubical.SubstInstancesRow.SubstInstancesSyntax.
   Definition scons_S u sigma n := eq_refl (scons u sigma (S n)).
   Definition ty_ren_subst := Loquat.CartesianCircle.SubstLaws.ty_ren_subst.
   Definition tm_ren_subst := Loquat.CartesianCircle.SubstLaws.tm_ren_subst.
-  Definition ty_dsubst_subst := Loquat.CartesianCircle.SubstLaws.ty_dsubst_subst.
-  Definition tm_dsubst_subst := Loquat.CartesianCircle.SubstLaws.tm_dsubst_subst.
   Definition ty_subst_comp := Loquat.CartesianCircle.SubstLaws.ty_subst_comp.
   Definition tm_subst_comp := Loquat.CartesianCircle.SubstLaws.tm_subst_comp.
 End R.

@@ -16,9 +16,8 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Decision KanPathSubst SyntaxLaws.
-From Loquat.CartesianCircle Require ComPathTyping ContextLaws
-  DimStability Induction KanTyping NormalSystems OpenKan RowOpenIntro
-  Shapes SyntaxLaws Typing.
+From Loquat.CartesianCircle Require ComPathTyping ContextLaws Induction
+  KanTyping NormalSystems OpenKan RowOpenIntro Shapes SyntaxLaws Typing.
 From Loquat.LibCubical Require OpenKanPathRow.
 
 Module R <: Loquat.LibCubical.OpenKanPathRow.OpenKanPathJudgments.
@@ -63,9 +62,5 @@ Module R <: Loquat.LibCubical.OpenKanPathRow.OpenKanPathJudgments.
   Definition has_ty_com_path := Loquat.CartesianCircle.ComPathTyping.has_ty_com_path.
   Definition kan_ok_path_body := Loquat.CartesianCircle.ComPathTyping.kan_ok_path_body.
   Definition com_path_tube_typed := Loquat.CartesianCircle.KanTyping.com_path_tube_typed.
-  Definition has_ty_dsubst_cof :=
-    proj1 (proj2 (proj2 Loquat.CartesianCircle.DimStability.judg_dsubst)).
-  Definition tm_eq_dsubst_cof :=
-    proj2 (proj2 (proj2 (proj2 Loquat.CartesianCircle.DimStability.judg_dsubst))).
   Definition ocomp_on_dsubst := Loquat.CartesianCircle.NormalSystems.ocomp_on_dsubst.
 End R.

@@ -1,8 +1,11 @@
 (** C2's row of the computability of the introductions of Σ and path
-    types: the row of `RowFillTyping.v`, with C2's computability of open
-    terms, its computations of dimension substitution through Σ types,
-    and the laws, rules and lemmas that `LibCubical/OpenIntroRow.v`'s
-    [OpenIntroJudgments] takes, each bound to C2's own.
+    types: the row of `RowFillTyping.v`, with C2's computability of
+    open terms, its computations of dimension substitution through Σ
+    types, and the laws, rules and lemmas that
+    `LibCubical/OpenIntroRow.v`'s [OpenIntroJudgments] takes, each
+    bound to C2's own. With them, the substitution of dimensions in
+    the typing and the equality of terms under any cofibrations, which
+    `RowOpenKanPath.v` and `RowOpenTermsGlue.v` both take.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -47,4 +50,8 @@ Module R <: Loquat.LibCubical.OpenIntroRow.OpenIntroJudgments.
   Definition ocompfam_here := Loquat.CartesianGlue.OpenInstances.ocompfam_here.
   Definition ocomp_conv := Loquat.CartesianGlue.OpenConversion.ocomp_conv.
   Definition ocomp_tm_eq := Loquat.CartesianGlue.OpenConversion.ocomp_tm_eq.
+  Definition has_ty_dsubst_cof :=
+    proj1 (proj2 (proj2 Loquat.CartesianGlue.DimStability.judg_dsubst)).
+  Definition tm_eq_dsubst_cof :=
+    proj2 (proj2 (proj2 (proj2 Loquat.CartesianGlue.DimStability.judg_dsubst))).
 End R.

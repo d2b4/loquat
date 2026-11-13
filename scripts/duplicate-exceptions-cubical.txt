@@ -30,7 +30,6 @@ identical theories/CartesianCircle/OpenTypeEq.v theories/CartesianGlue/OpenTypeE
 identical theories/CartesianCircle/OpenTypeEqGlue.v theories/CartesianGlue/OpenTypeEqGlue.v
 identical theories/CartesianCircle/OpenTerms.v theories/CartesianGlue/OpenTerms.v
 identical theories/CartesianCircle/OpenTermsPiSigma.v theories/CartesianGlue/OpenTermsPiSigma.v
-identical theories/CartesianCircle/OpenTermsGlue.v theories/CartesianGlue/OpenTermsGlue.v
 identical theories/CartesianCircle/Normalization.v theories/CartesianGlue/Normalization.v
 identical theories/CartesianCircle/NormalTrees.v theories/CartesianGlue/NormalTrees.v
 identical theories/CartesianCircle/RenLaws.v theories/CartesianGlue/RenLaws.v
