@@ -5,7 +5,9 @@
     own. With them, C3's well-formed contexts and its rule of
     variables, which `RowEquivTyping.v` and `RowCtxConv.v` both take,
     and its rule of formation of Glue types, which `RowGlueTyping.v`
-    and `RowOpenTermsGlue.v` both take.
+    and `RowOpenTermsGlue.v` both take, and its rule of the first
+    projection, which `RowGlueTyping.v` and `RowOpenKanSigma.v` both
+    take.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -59,4 +61,5 @@ Module R <: Loquat.LibCubical.KanSystemsRow.KanJudgments.
   Definition wf_ctx := Loquat.CartesianCircle.Typing.wf_ctx.
   Definition T_var := Loquat.CartesianCircle.Typing.T_var.
   Definition W_glue := Loquat.CartesianCircle.Typing.W_glue.
+  Definition T_fst := Loquat.CartesianCircle.Typing.T_fst.
 End R.

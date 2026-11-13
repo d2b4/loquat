@@ -6,13 +6,16 @@
     of the rows above it both take (`RowLaws.v`, `RowKanTyping.v`,
     `RowEquivTyping.v`, `RowGlueTyping.v`, `RowOpenGlueRules.v`,
     `RowOpenKanPath.v`, `RowPathInversion.v`, `RowSubstInstances.v`,
-    `RowOpenTermsGlue.v`): the substitution of cofibrations and the
+    `RowOpenTermsGlue.v`, `RowOpenKanSigma.v`): the substitution of
+    cofibrations and the
     shift of their contexts, five computations and laws of the
     substitutions, Glue types, equivalences and their functions, three
     computations of the substitutions at [glue] and [unglue], two at
     [ceq] and [com], two of the substitution of terms at [glue] and
     [unglue], the two laws of a substitution of dimensions after one
-    of terms, and C1a's satisfaction of cofibrations by a stage.
+    of terms, C1a's satisfaction of cofibrations by a stage, and the
+    two computations of the substitution of dimensions at the
+    projections.
     `RowLaws.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
@@ -93,4 +96,6 @@ Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
   Definition tm_subst_unglue tau a f g := eq_refl (tm_subst tau (unglue a f g)).
   Definition ty_dsubst_subst := Loquat.CartesianGlue.SubstLaws.ty_dsubst_subst.
   Definition tm_dsubst_subst := Loquat.CartesianGlue.SubstLaws.tm_dsubst_subst.
+  Definition tm_dsubst_fst sigma t := eq_refl (tm_dsubst sigma (fst t)).
+  Definition tm_dsubst_snd sigma t := eq_refl (tm_dsubst sigma (snd t)).
 End R.

@@ -5,15 +5,14 @@
     first component is a [com] in the line of the first components and
     whose second is a [com] in the line of the second, over the filling
     of the first; filling is computable when [com] is at the weakened
-    line. As in [OpenInstances.v], each lemma takes C1a's dimensions and
-    cofibrations, the row's syntax, judgments and computability, and the
-    rules and lemmas its proof uses as arguments, every one of them in
-    the order of the section below, so that a row takes a lemma as
-    [gen x] with a notation [gen] that supplies them. The row's
-    definitions of [ocomp_on], [kan_comp] and [kan_ok], and its
-    computations of substitution through Σ types and projections, and
-    its definition of filling, are
-    hypotheses that it proves by [eq_refl].
+    line. A module type [OpenKanSigmaJudgments] holds C1a's dimensions
+    and cofibrations, the row's syntax, judgments and computability, the
+    row's definitions of [ocomp_on], [kan_comp], [kan_ok] and filling
+    and its computations of substitution through Σ types and
+    projections, as laws, and the laws, rules and lemmas the proofs use;
+    a functor [Make] over it proves the theorems. A rung's
+    `RowOpenKanSigma.v` gives the fields, and its `OpenKanSigma.v`
+    includes [Make] at that row.
 
     Source: Written here, for the shared cubical library; the statements
     and proofs are those of C2's and C3's [OpenKanSigma.v]
@@ -31,7 +30,10 @@
     reduct, is not stated. Filling is here a composition from [r] to a
     fresh dimension, computable when [com] is at the weakened line
     ([ocomp_fill]), where the paper's is a composition along the
-    connection [i ∧ j] (p. 24).
+    connection [i ∧ j] (p. 24). Folded from a section file of the
+    shared library into this functor on 2026-11-13 (owner decision of
+    that day, decisions.md); the module type and functor follow the
+    reuse pilot (`docs/experiments/cubical-reuse.md`, "Variant (b)").
 
     System: LibCubical. Layer: semantic metatheory.
 
@@ -40,179 +42,188 @@
 From Stdlib Require Import List Lia.
 Import ListNotations.
 
-(** Every lemma takes all of the section's variables, in their order. *)
-#[local] Set Default Proof Using "All".
+(** C1a's dimensions and cofibrations, the row's syntax, judgments,
+    computability and definitions, and the laws, rules and lemmas the
+    proofs of [Make] use. *)
+Module Type OpenKanSigmaJudgments.
+  (** C1a's dimension terms and substitutions, cofibrations, their
+      substitution, entailment and order. *)
+  Parameter Inline dim cof : Type.
+  Parameter Inline dvar : nat -> dim.
+  Parameter Inline dsubst : (nat -> dim) -> dim -> dim.
+  Parameter Inline dscons : dim -> (nat -> dim) -> nat -> dim.
+  Parameter Inline dshift : nat -> dim.
+  Parameter Inline dup : (nat -> dim) -> nat -> dim.
+  Parameter Inline dshift_dim : dim -> dim.
+  Parameter Inline csubst : (nat -> dim) -> cof -> cof.
+  Parameter Inline cshift : cof -> cof.
+  Parameter Inline cshift_ctx : list cof -> list cof.
+  Parameter Inline ceq : dim -> dim -> cof.
+  Parameter Inline entails : list cof -> cof -> Prop.
+  Parameter Inline cof_le : list cof -> list cof -> Prop.
 
-Section OpenKanSigma.
+  (** The row's syntax, operations, judgments, computability and
+      definitions. *)
+  Parameter Inline ty tm : Type.
+  Parameter Inline TSigma : ty -> ty -> ty.
+  Parameter Inline fst snd : tm -> tm.
+  Parameter Inline com : ty -> dim -> dim -> cof -> tm -> tm -> tm.
+  Parameter Inline com_sigma : ty -> ty -> dim -> dim -> cof -> tm -> tm -> tm.
+  Parameter Inline fill : ty -> dim -> cof -> tm -> tm -> tm.
+  Parameter Inline ty_dsubst : (nat -> dim) -> ty -> ty.
+  Parameter Inline tm_dsubst : (nat -> dim) -> tm -> tm.
+  Parameter Inline tm_dshift : tm -> tm.
+  Parameter Inline ty_dsubst1 : dim -> ty -> ty.
+  Parameter Inline tm_dsubst1 : dim -> tm -> tm.
+  Parameter Inline ty_subst1 : tm -> ty -> ty.
+  Parameter Inline dshift_ctx : list ty -> list ty.
+  Parameter Inline ty_size : ty -> nat.
+  Parameter Inline wf_ctx : list cof -> list ty -> Prop.
+  Parameter Inline wf_ty : list cof -> list ty -> ty -> Prop.
+  Parameter Inline has_ty : list cof -> list ty -> tm -> ty -> Prop.
+  Parameter Inline ty_eq : list cof -> list ty -> ty -> ty -> Prop.
+  Parameter Inline tm_eq : list cof -> list ty -> tm -> tm -> ty -> Prop.
+  Parameter Inline kan_ok : list cof -> list ty -> ty -> dim -> dim -> cof -> tm -> tm -> Prop.
+  Parameter Inline ocompty : list ty -> ty -> Prop.
+  Parameter Inline ocomp : list ty -> ty -> tm -> Prop.
+  Parameter Inline ocompfam : list ty -> ty -> ty -> Prop.
+  Parameter Inline ocomp_on : cof -> list ty -> ty -> tm -> Prop.
+  Parameter Inline kan_comp : ty -> Prop.
 
-(** C1a's dimension terms and substitutions, cofibrations, their
-    substitution, entailment and order. *)
-Variables (dim cof : Type) (dvar : nat -> dim)
-  (dsubst : (nat -> dim) -> dim -> dim)
-  (dscons : dim -> (nat -> dim) -> nat -> dim) (dshift : nat -> dim)
-  (dup : (nat -> dim) -> nat -> dim) (dshift_dim : dim -> dim)
-  (csubst : (nat -> dim) -> cof -> cof) (cshift : cof -> cof)
-  (cshift_ctx : list cof -> list cof) (ceq : dim -> dim -> cof)
-  (entails : list cof -> cof -> Prop) (cof_le : list cof -> list cof -> Prop).
+  (** The row's contexts under a substitution of dimensions. *)
+  Local Notation dctx sigma Gamma := (map (ty_dsubst sigma) Gamma).
 
-(** The row's syntax, operations, judgments, computability and
-    definitions. *)
-Variables (ty tm : Type) (TSigma : ty -> ty -> ty) (fst snd : tm -> tm)
-  (com : ty -> dim -> dim -> cof -> tm -> tm -> tm)
-  (com_sigma : ty -> ty -> dim -> dim -> cof -> tm -> tm -> tm)
-  (fill : ty -> dim -> cof -> tm -> tm -> tm)
-  (ty_dsubst : (nat -> dim) -> ty -> ty) (tm_dsubst : (nat -> dim) -> tm -> tm)
-  (tm_dshift : tm -> tm) (ty_dsubst1 : dim -> ty -> ty) (tm_dsubst1 : dim -> tm -> tm)
-  (ty_subst1 : tm -> ty -> ty) (dshift_ctx : list ty -> list ty) (ty_size : ty -> nat)
-  (wf_ctx : list cof -> list ty -> Prop)
-  (wf_ty : list cof -> list ty -> ty -> Prop)
-  (has_ty : list cof -> list ty -> tm -> ty -> Prop)
-  (ty_eq : list cof -> list ty -> ty -> ty -> Prop)
-  (tm_eq : list cof -> list ty -> tm -> tm -> ty -> Prop)
-  (kan_ok : list cof -> list ty -> ty -> dim -> dim -> cof -> tm -> tm -> Prop)
-  (ocompty : list ty -> ty -> Prop) (ocomp : list ty -> ty -> tm -> Prop)
-  (ocompfam : list ty -> ty -> ty -> Prop)
-  (ocomp_on : cof -> list ty -> ty -> tm -> Prop) (kan_comp : ty -> Prop).
-
-(** The row's contexts under a substitution of dimensions. *)
-Local Notation dctx sigma Gamma := (map (ty_dsubst sigma) Gamma).
-
-(** C1a's and the row's definitions and computations, which the row
-    proves by [eq_refl]. *)
-Hypotheses
-  (dsubst_dvar : forall sigma n, dsubst sigma (dvar n) = sigma n)
-  (dscons_0 : forall r sigma, dscons r sigma 0 = r)
-  (dscons_S : forall r sigma n, dscons r sigma (S n) = sigma n)
-  (cshift_def : forall a, cshift a = csubst dshift a)
-  (dshift_ctx_def : forall Gamma, dshift_ctx Gamma = dctx dshift Gamma)
-  (tm_dshift_def : forall t, tm_dshift t = tm_dsubst dshift t)
-  (fill_def : forall A r a t b, fill A r a t b
+  (** C1a's and the row's definitions and computations, which the row
+      proves by [eq_refl]. *)
+  Parameter Inline dsubst_dvar : forall sigma n, dsubst sigma (dvar n) = sigma n.
+  Parameter Inline dscons_0 : forall r sigma, dscons r sigma 0 = r.
+  Parameter Inline dscons_S : forall r sigma n, dscons r sigma (S n) = sigma n.
+  Parameter Inline cshift_def : forall a, cshift a = csubst dshift a.
+  Parameter Inline dshift_ctx_def : forall Gamma, dshift_ctx Gamma = dctx dshift Gamma.
+  Parameter Inline tm_dshift_def : forall t, tm_dshift t = tm_dsubst dshift t.
+  Parameter Inline fill_def : forall A r a t b, fill A r a t b
     = com (ty_dsubst (dup dshift) A) (dshift_dim r) (dvar 0) (cshift a)
-        (tm_dsubst (dup dshift) t) (tm_dshift b))
-  (ty_dsubst1_def : forall r A, ty_dsubst1 r A = ty_dsubst (dscons r dvar) A)
-  (ty_size_sigma : forall A B, ty_size (TSigma A B) = S (ty_size A + ty_size B))
-  (ty_dsubst_sigma : forall sigma A B,
-    ty_dsubst sigma (TSigma A B) = TSigma (ty_dsubst sigma A) (ty_dsubst sigma B))
-  (tm_dsubst_fst : forall sigma t, tm_dsubst sigma (fst t) = fst (tm_dsubst sigma t))
-  (tm_dsubst_snd : forall sigma t, tm_dsubst sigma (snd t) = snd (tm_dsubst sigma t))
-  (kan_ok_def : forall phi Gamma A r r' a t b, kan_ok phi Gamma A r r' a t b =
+        (tm_dsubst (dup dshift) t) (tm_dshift b).
+  Parameter Inline ty_dsubst1_def : forall r A, ty_dsubst1 r A = ty_dsubst (dscons r dvar) A.
+  Parameter Inline ty_size_sigma : forall A B, ty_size (TSigma A B) = S (ty_size A + ty_size B).
+  Parameter Inline ty_dsubst_sigma : forall sigma A B,
+    ty_dsubst sigma (TSigma A B) = TSigma (ty_dsubst sigma A) (ty_dsubst sigma B).
+  Parameter Inline tm_dsubst_fst : forall sigma t, tm_dsubst sigma (fst t) = fst (tm_dsubst sigma t).
+  Parameter Inline tm_dsubst_snd : forall sigma t, tm_dsubst sigma (snd t) = snd (tm_dsubst sigma t).
+  Parameter Inline kan_ok_def : forall phi Gamma A r r' a t b, kan_ok phi Gamma A r r' a t b =
     (wf_ty (cshift_ctx phi) (dshift_ctx Gamma) A /\
      has_ty (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) t A /\
      has_ty phi Gamma b (ty_dsubst1 r A) /\
-     tm_eq (a :: phi) Gamma (tm_dsubst1 r t) b (ty_dsubst1 r A)))
-  (ocomp_on_def : forall a Gamma A t, ocomp_on a Gamma A t =
+     tm_eq (a :: phi) Gamma (tm_dsubst1 r t) b (ty_dsubst1 r A)).
+  Parameter Inline ocomp_on_def : forall a Gamma A t, ocomp_on a Gamma A t =
     (forall rho, entails [] (csubst rho a) ->
-     ocomp (dctx rho Gamma) (ty_dsubst rho A) (tm_dsubst rho t)))
-  (kan_comp_def : forall A, kan_comp A =
+     ocomp (dctx rho Gamma) (ty_dsubst rho A) (tm_dsubst rho t)).
+  Parameter Inline kan_comp_def : forall A, kan_comp A =
     (forall Gamma r r' a t b,
      wf_ctx [] Gamma -> kan_ok [] Gamma A r r' a t b -> ocompty (dshift_ctx Gamma) A ->
      ocomp_on (cshift a) (dshift_ctx Gamma) A t -> ocomp Gamma (ty_dsubst1 r A) b ->
-     ocomp Gamma (ty_dsubst1 r' A) (com A r r' a t b))).
+     ocomp Gamma (ty_dsubst1 r' A) (com A r r' a t b)).
 
-(** C1a's laws. *)
-Hypotheses
-  (csubst_up_shift : forall sigma a, csubst (dup sigma) (cshift a) = cshift (csubst sigma a))
-  (dscons_comp_shift : forall r n,
-    dsubst dshift (dscons r dvar n) = dsubst (dscons (dshift_dim r) dvar) (dup dshift n))
-  (entails_refl : forall phi r, entails phi (ceq r r))
-  (cof_le_intro : forall psi phi,
-    (forall c, In c phi -> entails psi c) -> cof_le psi phi).
+  (** C1a's laws. *)
+  Parameter Inline csubst_up_shift : forall sigma a, csubst (dup sigma) (cshift a) = cshift (csubst sigma a).
+  Parameter Inline dscons_comp_shift : forall r n,
+    dsubst dshift (dscons r dvar n) = dsubst (dscons (dshift_dim r) dvar) (dup dshift n).
+  Parameter Inline entails_refl : forall phi r, entails phi (ceq r r).
+  Parameter Inline cof_le_intro : forall psi phi,
+    (forall c, In c phi -> entails psi c) -> cof_le psi phi.
 
-(** The row's laws of substitution, size and filling. *)
-Hypotheses
-  (ty_dsubst_ext : forall A sigma tau,
-    (forall n, sigma n = tau n) -> ty_dsubst sigma A = ty_dsubst tau A)
-  (ty_dsubst_comp : forall A sigma tau,
-    ty_dsubst sigma (ty_dsubst tau A) = ty_dsubst (fun n => dsubst sigma (tau n)) A)
-  (ty_dsubst_id : forall A, ty_dsubst dvar A = A)
-  (dctx_id : forall Gamma, dctx dvar Gamma = Gamma)
-  (dctx_dscons_dshift : forall r rho Gamma, dctx (dscons r rho) (dshift_ctx Gamma) = dctx rho Gamma)
-  (dshift_ctx_dsubst : forall sigma Gamma,
-    dshift_ctx (dctx sigma Gamma) = dctx (dup sigma) (dshift_ctx Gamma))
-  (ty_dsubst1_dup : forall r rho B, ty_dsubst1 r (ty_dsubst (dup rho) B) = ty_dsubst (dscons r rho) B)
-  (ty_dsubst_subst1 : forall sigma u C,
-    ty_dsubst sigma (ty_subst1 u C) = ty_subst1 (tm_dsubst sigma u) (ty_dsubst sigma C))
-  (ty_dsubst1_subst1 : forall s u C,
-    ty_dsubst1 s (ty_subst1 u C) = ty_subst1 (tm_dsubst1 s u) (ty_dsubst1 s C))
-  (ty_size_dsubst : forall sigma A, ty_size (ty_dsubst sigma A) = ty_size A)
-  (ty_size_subst1 : forall u A, ty_size (ty_subst1 u A) = ty_size A)
-  (ty_dsubst1_fill : forall A, ty_dsubst1 (dvar 0) (ty_dsubst (dup dshift) A) = A)
-  (fill_dsubst1 : forall A r a t b s, tm_dsubst1 s (fill A r a t b) = com A r s a t b)
-  (tm_dsubst_com_sigma : forall sigma A B r r' a t b,
+  (** The row's laws of substitution, size and filling. *)
+  Parameter Inline ty_dsubst_ext : forall A sigma tau,
+    (forall n, sigma n = tau n) -> ty_dsubst sigma A = ty_dsubst tau A.
+  Parameter Inline ty_dsubst_comp : forall A sigma tau,
+    ty_dsubst sigma (ty_dsubst tau A) = ty_dsubst (fun n => dsubst sigma (tau n)) A.
+  Parameter Inline ty_dsubst_id : forall A, ty_dsubst dvar A = A.
+  Parameter Inline dctx_id : forall Gamma, dctx dvar Gamma = Gamma.
+  Parameter Inline dctx_dscons_dshift : forall r rho Gamma, dctx (dscons r rho) (dshift_ctx Gamma) = dctx rho Gamma.
+  Parameter Inline dshift_ctx_dsubst : forall sigma Gamma,
+    dshift_ctx (dctx sigma Gamma) = dctx (dup sigma) (dshift_ctx Gamma).
+  Parameter Inline ty_dsubst1_dup : forall r rho B, ty_dsubst1 r (ty_dsubst (dup rho) B) = ty_dsubst (dscons r rho) B.
+  Parameter Inline ty_dsubst_subst1 : forall sigma u C,
+    ty_dsubst sigma (ty_subst1 u C) = ty_subst1 (tm_dsubst sigma u) (ty_dsubst sigma C).
+  Parameter Inline ty_dsubst1_subst1 : forall s u C,
+    ty_dsubst1 s (ty_subst1 u C) = ty_subst1 (tm_dsubst1 s u) (ty_dsubst1 s C).
+  Parameter Inline ty_size_dsubst : forall sigma A, ty_size (ty_dsubst sigma A) = ty_size A.
+  Parameter Inline ty_size_subst1 : forall u A, ty_size (ty_subst1 u A) = ty_size A.
+  Parameter Inline ty_dsubst1_fill : forall A, ty_dsubst1 (dvar 0) (ty_dsubst (dup dshift) A) = A.
+  Parameter Inline fill_dsubst1 : forall A r a t b s, tm_dsubst1 s (fill A r a t b) = com A r s a t b.
+  Parameter Inline tm_dsubst_com_sigma : forall sigma A B r r' a t b,
     tm_dsubst sigma (com_sigma A B r r' a t b)
     = com_sigma (ty_dsubst (dup sigma) A) (ty_dsubst (dup sigma) B) (dsubst sigma r)
-        (dsubst sigma r') (csubst sigma a) (tm_dsubst (dup sigma) t) (tm_dsubst sigma b)).
+        (dsubst sigma r') (csubst sigma a) (tm_dsubst (dup sigma) t) (tm_dsubst sigma b).
 
-(** The row's rules and the lemmas of its judgments that the proofs
-    use. *)
-Hypotheses
-  (T_fst : forall phi Gamma A B t, has_ty phi Gamma t (TSigma A B) -> has_ty phi Gamma (fst t) A)
-  (T_snd : forall phi Gamma A B t,
-    has_ty phi Gamma t (TSigma A B) -> has_ty phi Gamma (snd t) (ty_subst1 (fst t) B))
-  (TE_sym : forall phi Gamma A B, ty_eq phi Gamma A B -> ty_eq phi Gamma B A)
-  (E_sym : forall phi Gamma t u A, tm_eq phi Gamma t u A -> tm_eq phi Gamma u t A)
-  (E_conv : forall phi Gamma t u A B,
-    tm_eq phi Gamma t u A -> ty_eq phi Gamma A B -> tm_eq phi Gamma t u B)
-  (E_com_refl : forall phi Gamma A r r' a t b,
+  (** The row's rules and the lemmas of its judgments that the proofs
+      use. *)
+  Parameter Inline T_fst : forall phi Gamma A B t, has_ty phi Gamma t (TSigma A B) -> has_ty phi Gamma (fst t) A.
+  Parameter Inline T_snd : forall phi Gamma A B t,
+    has_ty phi Gamma t (TSigma A B) -> has_ty phi Gamma (snd t) (ty_subst1 (fst t) B).
+  Parameter Inline TE_sym : forall phi Gamma A B, ty_eq phi Gamma A B -> ty_eq phi Gamma B A.
+  Parameter Inline E_sym : forall phi Gamma t u A, tm_eq phi Gamma t u A -> tm_eq phi Gamma u t A.
+  Parameter Inline E_conv : forall phi Gamma t u A B,
+    tm_eq phi Gamma t u A -> ty_eq phi Gamma A B -> tm_eq phi Gamma t u B.
+  Parameter Inline E_com_refl : forall phi Gamma A r r' a t b,
     has_ty phi Gamma (com A r r' a t b) (ty_dsubst1 r' A) -> entails phi (ceq r r') ->
-    tm_eq phi Gamma (com A r r' a t b) b (ty_dsubst1 r' A))
-  (E_com_sigma : forall phi Gamma A B r r' a t b,
+    tm_eq phi Gamma (com A r r' a t b) b (ty_dsubst1 r' A).
+  Parameter Inline E_com_sigma : forall phi Gamma A B r r' a t b,
     has_ty phi Gamma (com (TSigma A B) r r' a t b) (ty_dsubst1 r' (TSigma A B)) ->
     tm_eq phi Gamma (com (TSigma A B) r r' a t b) (com_sigma A B r r' a t b)
-      (ty_dsubst1 r' (TSigma A B)))
-  (has_ty_kan : forall phi Gamma A r r' a t b,
-    kan_ok phi Gamma A r r' a t b -> has_ty phi Gamma (com A r r' a t b) (ty_dsubst1 r' A))
-  (has_ty_com_sigma : forall phi Gamma A B r r' a t b,
+      (ty_dsubst1 r' (TSigma A B)).
+  Parameter Inline has_ty_kan : forall phi Gamma A r r' a t b,
+    kan_ok phi Gamma A r r' a t b -> has_ty phi Gamma (com A r r' a t b) (ty_dsubst1 r' A).
+  Parameter Inline has_ty_com_sigma : forall phi Gamma A B r r' a t b,
     wf_ctx phi Gamma -> kan_ok phi Gamma (TSigma A B) r r' a t b ->
-    has_ty phi Gamma (com_sigma A B r r' a t b) (ty_dsubst1 r' (TSigma A B)))
-  (com_sigma_fst : forall phi Gamma A B r r' a t b,
+    has_ty phi Gamma (com_sigma A B r r' a t b) (ty_dsubst1 r' (TSigma A B)).
+  Parameter Inline com_sigma_fst : forall phi Gamma A B r r' a t b,
     wf_ctx phi Gamma -> kan_ok phi Gamma (TSigma A B) r r' a t b ->
     tm_eq phi Gamma (fst (com_sigma A B r r' a t b)) (com A r r' a (fst t) (fst b))
-      (ty_dsubst1 r' A))
-  (com_sigma_snd : forall phi Gamma A B r r' a t b,
+      (ty_dsubst1 r' A).
+  Parameter Inline com_sigma_snd : forall phi Gamma A B r r' a t b,
     wf_ctx phi Gamma -> kan_ok phi Gamma (TSigma A B) r r' a t b ->
     tm_eq phi Gamma (snd (com_sigma A B r r' a t b))
       (com (ty_subst1 (fill A r a (fst t) (fst b)) B) r r' a (snd t) (snd b))
-      (ty_subst1 (com A r r' a (fst t) (fst b)) (ty_dsubst1 r' B)))
-  (kan_ok_fill : forall Gamma A r r' a t b,
+      (ty_subst1 (com A r r' a (fst t) (fst b)) (ty_dsubst1 r' B)).
+  Parameter Inline kan_ok_fill : forall Gamma A r r' a t b,
     kan_ok [] Gamma A r r' a t b ->
     kan_ok [] (dshift_ctx Gamma) (ty_dsubst (dup dshift) A) (dshift_dim r) (dvar 0)
-      (cshift a) (tm_dsubst (dup dshift) t) (tm_dshift b))
-  (kan_ok_sigma_fst : forall phi Gamma A B r r' a t b,
-    kan_ok phi Gamma (TSigma A B) r r' a t b -> kan_ok phi Gamma A r r' a (fst t) (fst b))
-  (kan_ok_sigma_snd : forall phi Gamma A B r r' a t b,
+      (cshift a) (tm_dsubst (dup dshift) t) (tm_dshift b).
+  Parameter Inline kan_ok_sigma_fst : forall phi Gamma A B r r' a t b,
+    kan_ok phi Gamma (TSigma A B) r r' a t b -> kan_ok phi Gamma A r r' a (fst t) (fst b).
+  Parameter Inline kan_ok_sigma_snd : forall phi Gamma A B r r' a t b,
     wf_ctx phi Gamma -> kan_ok phi Gamma (TSigma A B) r r' a t b ->
-    kan_ok phi Gamma (ty_subst1 (fill A r a (fst t) (fst b)) B) r r' a (snd t) (snd b))
-  (kan_ok_dsubst : forall sigma phi Gamma A r r' a t b,
+    kan_ok phi Gamma (ty_subst1 (fill A r a (fst t) (fst b)) B) r r' a (snd t) (snd b).
+  Parameter Inline kan_ok_dsubst : forall sigma phi Gamma A r r' a t b,
     kan_ok phi Gamma A r r' a t b ->
     kan_ok (map (csubst sigma) phi) (dctx sigma Gamma) (ty_dsubst (dup sigma) A)
       (dsubst sigma r) (dsubst sigma r') (csubst sigma a) (tm_dsubst (dup sigma) t)
-      (tm_dsubst sigma b))
-  (fill_tube : forall Gamma A r r' a t b,
+      (tm_dsubst sigma b).
+  Parameter Inline fill_tube : forall Gamma A r r' a t b,
     kan_ok [] Gamma A r r' a t b ->
-    tm_eq [cshift a] (dshift_ctx Gamma) (fill A r a t b) t A)
-  (tm_eq_dsubst_cof : forall phi Gamma t u A, tm_eq phi Gamma t u A -> forall sigma,
+    tm_eq [cshift a] (dshift_ctx Gamma) (fill A r a t b) t A.
+  Parameter Inline tm_eq_dsubst_cof : forall phi Gamma t u A, tm_eq phi Gamma t u A -> forall sigma,
     tm_eq (map (csubst sigma) phi) (dctx sigma Gamma) (tm_dsubst sigma t) (tm_dsubst sigma u)
-      (ty_dsubst sigma A))
-  (tm_eq_cof_le : forall phi psi Gamma t u A,
-    tm_eq phi Gamma t u A -> cof_le psi phi -> tm_eq psi Gamma t u A)
-  (wf_ctx_dshift : forall Gamma, wf_ctx [] Gamma -> wf_ctx [] (dshift_ctx Gamma))
-  (wf_ctx_dsubst : forall sigma Gamma, wf_ctx [] Gamma -> wf_ctx [] (dctx sigma Gamma)).
+      (ty_dsubst sigma A).
+  Parameter Inline tm_eq_cof_le : forall phi psi Gamma t u A,
+    tm_eq phi Gamma t u A -> cof_le psi phi -> tm_eq psi Gamma t u A.
+  Parameter Inline wf_ctx_dshift : forall Gamma, wf_ctx [] Gamma -> wf_ctx [] (dshift_ctx Gamma).
+  Parameter Inline wf_ctx_dsubst : forall sigma Gamma, wf_ctx [] Gamma -> wf_ctx [] (dctx sigma Gamma).
 
-(** The row's computability at Σ types and the lemmas of it that the
-    proofs use. *)
-Hypotheses
-  (ocompty_sigma : forall Gamma A B, ocompty Gamma (TSigma A B) <->
-    wf_ctx [] Gamma /\ wf_ty [] Gamma (TSigma A B) /\ ocompfam Gamma A B)
-  (ocomp_sigma : forall Gamma A B u, ocomp Gamma (TSigma A B) u <->
+  (** The row's computability at Σ types and the lemmas of it that the
+      proofs use. *)
+  Parameter Inline ocompty_sigma : forall Gamma A B, ocompty Gamma (TSigma A B) <->
+    wf_ctx [] Gamma /\ wf_ty [] Gamma (TSigma A B) /\ ocompfam Gamma A B.
+  Parameter Inline ocomp_sigma : forall Gamma A B u, ocomp Gamma (TSigma A B) u <->
     has_ty [] Gamma u (TSigma A B) /\
     (forall rho,
       ocomp (dctx rho Gamma) (ty_dsubst rho A) (fst (tm_dsubst rho u)) /\
       ocomp (dctx rho Gamma) (ty_subst1 (fst (tm_dsubst rho u)) (ty_dsubst rho B))
-        (snd (tm_dsubst rho u))))
-  (ocomp_proj : forall Gamma A B u, ocomp Gamma (TSigma A B) u ->
-    ocomp Gamma A (fst u) /\ ocomp Gamma (ty_subst1 (fst u) B) (snd u))
-  (ocompfam_stage : forall Gamma A B rho,
+        (snd (tm_dsubst rho u))).
+  Parameter Inline ocomp_proj : forall Gamma A B u, ocomp Gamma (TSigma A B) u ->
+    ocomp Gamma A (fst u) /\ ocomp Gamma (ty_subst1 (fst u) B) (snd u).
+  Parameter Inline ocompfam_stage : forall Gamma A B rho,
     ocompfam Gamma A B -> wf_ctx [] (dctx rho Gamma) ->
     ocompty (dctx rho Gamma) (ty_dsubst rho A) /\
     (forall a, ocomp (dctx rho Gamma) (ty_dsubst rho A) a ->
@@ -221,19 +232,25 @@ Hypotheses
        ocomp (dctx rho Gamma) (ty_dsubst rho A) a' ->
        tm_eq [] (dctx rho Gamma) a a' (ty_dsubst rho A) ->
        ty_eq [] (dctx rho Gamma) (ty_subst1 a (ty_dsubst rho B))
-         (ty_subst1 a' (ty_dsubst rho B))))
-  (ocompty_dsubst : forall sigma Gamma A,
-    ocompty Gamma A -> ocompty (dctx sigma Gamma) (ty_dsubst sigma A))
-  (ocomp_dsubst : forall sigma Gamma A u,
-    ocomp Gamma A u -> ocomp (dctx sigma Gamma) (ty_dsubst sigma A) (tm_dsubst sigma u))
-  (ocomp_on_dsubst : forall a Gamma A t sigma,
+         (ty_subst1 a' (ty_dsubst rho B))).
+  Parameter Inline ocompty_dsubst : forall sigma Gamma A,
+    ocompty Gamma A -> ocompty (dctx sigma Gamma) (ty_dsubst sigma A).
+  Parameter Inline ocomp_dsubst : forall sigma Gamma A u,
+    ocomp Gamma A u -> ocomp (dctx sigma Gamma) (ty_dsubst sigma A) (tm_dsubst sigma u).
+  Parameter Inline ocomp_on_dsubst : forall a Gamma A t sigma,
     ocomp_on a Gamma A t ->
-    ocomp_on (csubst sigma a) (dctx sigma Gamma) (ty_dsubst sigma A) (tm_dsubst sigma t))
-  (ocomp_conv : forall Gamma A B u,
-    wf_ctx [] Gamma -> ty_eq [] Gamma A B -> ocomp Gamma A u -> ocomp Gamma B u)
-  (ocomp_tm_eq : forall Gamma A u v,
+    ocomp_on (csubst sigma a) (dctx sigma Gamma) (ty_dsubst sigma A) (tm_dsubst sigma t).
+  Parameter Inline ocomp_conv : forall Gamma A B u,
+    wf_ctx [] Gamma -> ty_eq [] Gamma A B -> ocomp Gamma A u -> ocomp Gamma B u.
+  Parameter Inline ocomp_tm_eq : forall Gamma A u v,
     ocompty Gamma A -> ocomp Gamma A u -> tm_eq [] Gamma u v A -> has_ty [] Gamma v A ->
-    ocomp Gamma A v).
+    ocomp Gamma A v.
+End OpenKanSigmaJudgments.
+
+Module Make (Import R : OpenKanSigmaJudgments).
+
+(** The row's contexts under a substitution of dimensions. *)
+Local Notation dctx sigma Gamma := (map (ty_dsubst sigma) Gamma).
 
 (** * Filling *)
 
@@ -394,4 +411,4 @@ Proof.
   intros IH; apply kan_comp_sigma_parts; intros C HC; apply IH; rewrite ty_size_sigma; lia.
 Qed.
 
-End OpenKanSigma.
+End Make.
