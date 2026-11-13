@@ -17,6 +17,14 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-13: owner request, relayed by another session, adding an
+  option to the entry "waits on the owner: how the cubical rungs share
+  code" below: (f) one syntax for the extending rungs with each rung a
+  set of flags its typing judgment checks, as the vision's "Design
+  options as parameters" proposes. The normalization experiment (p4)
+  of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) now tests
+  it; adopting it stays the owner's, since a rung would then own its
+  judgment but not its syntax.
 - 2026-11-13: owner request, relayed by another session, revising the
   two entries below: option (c) of how the cubical rungs share code is
   a record interface passed explicitly, with a class only if instance

@@ -118,12 +118,28 @@ deduplication has been in the backlog since 2026-10-19.
   but the rung's file is no longer in the source tree, so a reader,
   coq-lsp and `check_standards.py` see it only under `_build/`, and its
   header and ledger row live with the template.
+- (f) One syntax for the extending rungs, with every type former of C5,
+  and each rung a set of flags that its typing judgment checks before
+  admitting a former, as the vision's "Design options as parameters"
+  proposes and as MetaRocq's checker flags do (`literature.md`);
+  `graded-type-theory` is reported to restrict its types this way, which
+  a reading of its source should confirm before it is relied on. Each
+  proof by cases is written once, with a case per former that holds
+  under its flag, so the normalization proof is one proof, not one per
+  rung. The cost: a rung no longer has its own terms, only a restricted
+  judgment over shared ones, so its headline theorems are stated over
+  that judgment, and "Systems own their statements" (vision.md) holds
+  of judgments, not of syntax. A rung's theorems then say less than
+  today's unless they show that a term typed under the rung's flags
+  mentions only the rung's formers.
 
-(d) goes with any of (b), (c) or (e). Which of (b), (c) and (e) suits
+(d) goes with any of the others. Which of (b), (c) and (e) suits
 which files is what (p1) tests: (b) and (c) make the shared structure
 explicit but need lemmas wherever a proof computes, and (e) covers
 every identical file, normalization included, but shares no structure
-and keeps near-copies as they are.
+and keeps near-copies as they are. (f) is the only option that reaches
+normalization, 136 of the 235 cubical pairs, with one proof; (p4) tests
+it.
 
 ## Choosing the mechanism
 
@@ -251,12 +267,24 @@ Open points under (b), for (p1) to settle by compiling:
   route's scope converted, with their exception lines removed. C5's
   Norm, which resumes after (p1), goes on meanwhile, copying C4's
   normalization as today.
-- (p4) Experiment, budget six batches: can evaluation and readback be
-  split into clauses per type former, on a small fragment (C1b-SNe
-  with the circle)? 136 of the 235 cubical pairs are normalization or
-  gluing files, so this decides where most of the copies go. It informs
-  whether C6's normalization is shared or restated, and comes before
-  C6.
+- (p4) Experiment, budget six batches, on a small fragment (C1b-SNe's
+  booleans and paths, with the circle and Σ as flagged formers): can
+  the syntax, typing, evaluation, readback and the gluing relation be
+  written once under flags, as (f) proposes, and does each flag
+  setting's normalization theorem follow from the one proof?
+  - Outcomes: if so, and the flagged proof costs less than the two
+    fragments restated (lines, batches, compile attempts), (f) is
+    proposed to the owner for the normalization of C6 and of rungs
+    restated after it; if the proof needs a per-flag case analysis as
+    long as a restatement, normalization stays restated per rung, as a
+    recorded boundary; between the two, clauses per type former
+    without shared syntax are tried with what budget remains.
+  - Leaves out Kan composition at the flagged formers' interaction with
+    Glue and universes, and the decision procedure.
+  - 136 of the 235 cubical pairs are normalization or gluing files, so
+    this decides where most of the copies go. It comes before C6.
+  - Adopting (f) is the owner's: it changes what a system owns
+    (vision.md, "Commitments") and would restate present cells.
 - (p5) The normalization route of (p4) adopted, or the copies of
   normalization recorded as a boundary, with their exception reason
   rewritten to say so.
