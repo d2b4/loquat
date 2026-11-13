@@ -243,9 +243,10 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
 
 ## Parts, in order
 
-- (p1b) Pilot of route (g), proposed 2026-11-13. It runs only when the
-  owner schedules it, by a line in the map's "Experiments" section;
-  until then no session starts it. Budget five batches. Like (p1), it
+- (p1b) Pilot of route (g), proposed 2026-11-13 and scheduled by the
+  owner the same day (decisions.md): it runs next, before C5's
+  remaining Norm parts, and is listed in the map's "Experiments" section
+  as "Route (g) on C2 and C3". Budget five batches. Like (p1), it
   works on scratch copies outside the repository and changes no file
   under `theories/` and no check.
   - Question: can route (g) build C2's and C3's syntax, substitutions

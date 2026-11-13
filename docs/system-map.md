@@ -788,6 +788,22 @@ runs before the work that depends on it
   outcomes select (b), with fewer lines than (c) (1431 against 1656,
   today 1434); (e) costs fewest lines but takes the files out of the
   source tree. The decision stays the owner's.
+- **Route (g) on C2 and C3.** Whether Product Lines of Theorems' recipe
+  (features whose syntax and typing rules keep their recursion open, a
+  new inductive type per rung, and proofs by induction as per-feature
+  cases dispatched by a skeleton per rung) can build C2's and C3's
+  `Syntax.v`, `SyntaxLaws.v`, `SubstLaws.v`, `Typing.v` and
+  `Renaming.v`, so that adding the circle to C2 edits no base file, at
+  no more cost than today's copies. On scratch copies outside the
+  repository; the batches, measures and the decision each outcome
+  selects are part (p1b) of `docs/plans/cubical-reuse.md`. Informs the
+  owner's decision of 2026-11-13 (decisions.md) on how the rungs share
+  code, for the files that prove by induction over the syntax or the
+  derivations, which the experiment above left out. Leaves out
+  normalization, universes, C4's and C5's formers, the other files
+  that use `judg_mut`, and moving any rung. Budget: five batches. It
+  runs before C5's remaining Norm parts (owner request of 2026-11-13,
+  relayed by another session).
 
 ## Coherence defects
 

@@ -17,6 +17,13 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-13: owner request, relayed by another session: the pilot of
+  route (g), part (p1b) of
+  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md), listed in the
+  map's "Experiments" section as "Route (g) on C2 and C3", runs next,
+  before C5's remaining Norm parts, which resume once its note is
+  written. The decision on how the rungs share code (p2) waits for it
+  too.
 - 2026-11-13: owner request, relayed by another session, revising the
   next entry, which excluded option (f) and made extensibility a
   requirement of every route: extensibility orders the exploration, it
