@@ -843,28 +843,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C4's and C5's `IdentitySquare.v` hold a second subject, copied, over
-  the line guideline (found 2026-11-13): the seventeenth (p3) batch moved
-  the homotopy fiber of the identity (`fibX`, `fiberTy`) and nine laws
-  (`fiberTy_subst1`, `fibX_dshift`, `fibX_ren`, `pair_sq_dsubst1`,
-  `hfiber_centre`, and the four laws of the identity equivalence's
-  types: `contraction_type_eq`, `is_equiv_id_eq`, `ty_ren_pi2`,
-  `equiv_snd_id`), about 90 lines that were the identical pair of
-  `IdentityTyping.v`, to the end of both rungs' `IdentitySquare.v`
-  (274 and 276 lines, guideline 250). The two files are a near-copy
-  listed in `scripts/near-copies.txt` with the reason "made before the
-  check began on 2026-11-13", which no longer covers the moved part, so
-  the identical pair left the duplicate exceptions without going
-  through route (b). Fixing it gains the laws proved once, for both
-  rungs, and both files back under the guideline with one subject. What
-  builds on it: C4's and C5's `RowIdentityTyping.v` and
-  `RowIdentityEquivTyping.v` (aliases), C4's `NbeSemIdSquare.v`,
-  `NbeSemIdFiber.v`, `NbeSemIdEquiv.v`, `GluingIdSquare.v` and
-  `GluingIdEquiv.v`, and C5's `ScontrTyping.v`; C5's Norm will add more.
-  Fix: a `LibCubical` functor over the row's syntax and the computations
-  of its substitutions (fields by `eq_refl`, as `RowLaws.v` gives them)
-  proving the laws, `fibX` and `fiberTy` as fields with `_def` laws as
-  `IdentityTypingRow.v` has them; the rows alias its results, and the
-  section leaves both files. A law the interface cannot carry stays,
-  with its reason in the near-copy line.

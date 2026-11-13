@@ -1,9 +1,12 @@
-(** C5's row of laws: the row of `RowContexts.v`, with the substitutions of
-    C5's syntax, their computation rules at the formers that the
-    definitions of `LibCubical/ComGlue.v`, `LibCubical/IdentityEquiv.v`
-    and `LibCubical/ComU.v` use, and the laws that their proofs rewrite
-    with, the fields of `LibCubical/ComU.v`'s [UniverseSyntax], each
-    bound to C5's own.
+(** C5's row of laws: the row of `RowContexts.v`, with the substitutions
+    of C5's syntax, their computation rules at the formers that the
+    definitions of `LibCubical/ComGlue.v`, `LibCubical/IdentityEquiv.v`,
+    `LibCubical/IdentityFiber.v` and `LibCubical/ComU.v` use, and the
+    laws that their proofs rewrite with, the fields of
+    `LibCubical/ComU.v`'s [UniverseSyntax], and the single substitutions
+    with their definitions and laws after a weakening, the further
+    fields of `LibCubical/IdentityFiber.v`'s [FiberSyntax], each bound
+    to C5's own.
 
     Source: Written here, as the reuse pilot's rows of laws
     (`docs/experiments/cubical-reuse.md`, "`ComGlueLaws.v` whole, with
@@ -17,9 +20,9 @@
 From Loquat.CartesianInterval Require SyntaxLaws.
 From Loquat.CartesianInterval_Conj Require Syntax.
 From Loquat.CartesianTarget Require RowContexts ComLaws ContextLaws SubstLaws SyntaxLaws.
-From Loquat.LibCubical Require ComU.
+From Loquat.LibCubical Require ComU IdentityFiber.
 
-Module R <: Loquat.LibCubical.ComU.UniverseSyntax.
+Module R <: Loquat.LibCubical.ComU.UniverseSyntax <: Loquat.LibCubical.IdentityFiber.FiberSyntax.
   Include Loquat.CartesianTarget.RowContexts.R.
   Definition up := Loquat.CartesianTarget.Syntax.up.
   Definition hcom_def A r r' a t b := eq_refl (hcom A r r' a t b).
@@ -109,4 +112,9 @@ Module R <: Loquat.LibCubical.ComU.UniverseSyntax.
   Definition up_dlift := Loquat.CartesianTarget.ComLaws.up_dlift.
   Definition dlift_dup_shift := Loquat.CartesianTarget.ComLaws.dlift_dup_shift.
   Definition tm_dsubst_subst := Loquat.CartesianTarget.SubstLaws.tm_dsubst_subst.
+  Definition scons := Loquat.CartesianTarget.Syntax.scons.
+  Definition scons_0 u tau := eq_refl (scons u tau 0).
+  Definition ty_subst1_def u C := eq_refl (ty_subst1 u C).
+  Definition tm_subst1_def u t := eq_refl (tm_subst1 u t).
+  Definition tm_subst1_shift := Loquat.CartesianTarget.SubstLaws.tm_subst1_shift.
 End R.

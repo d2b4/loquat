@@ -13,7 +13,7 @@
 
     License: MIT. *)
 
-From Loquat.CartesianTarget Require DimStability EquivTyping IdentityEquiv IdentitySquare Inversion
+From Loquat.CartesianTarget Require DimStability EquivTyping IdentityEquiv IdentityFiber IdentitySquare Inversion
   RowGlueTyping Typing.
 From Loquat.LibCubical Require IdentityTypingRow.
 
@@ -29,8 +29,8 @@ Module R <: Loquat.LibCubical.IdentityTypingRow.IdentityTypingJudgments.
   Definition hfiber_wf := Loquat.CartesianTarget.EquivTyping.hfiber_wf.
   Definition sq_at := Loquat.CartesianTarget.IdentityEquiv.sq_at.
   Definition fib_ctx := Loquat.CartesianTarget.IdentitySquare.fib_ctx.
-  Definition fibX := Loquat.CartesianTarget.IdentitySquare.fibX.
-  Definition fiberTy := Loquat.CartesianTarget.IdentitySquare.fiberTy.
+  Definition fibX := Loquat.CartesianTarget.IdentityFiber.fibX.
+  Definition fiberTy := Loquat.CartesianTarget.IdentityFiber.fiberTy.
   Definition fib_ctx_def psi Delta A := eq_refl (fib_ctx psi Delta A).
   Definition fibX_def A := eq_refl (fibX A).
   Definition fiberTy_def A b := eq_refl (fiberTy A b).
@@ -42,11 +42,11 @@ Module R <: Loquat.LibCubical.IdentityTypingRow.IdentityTypingJudgments.
   Definition tm_ren_centre : tm_ren S centre = pair (var 1) (plam (var 1)) := eq_refl.
   Definition tm_dsubst1_var0 r := eq_refl (tm_dsubst1 r (var 0)).
   Definition tm_dshift_snd0 := eq_refl (tm_dshift (snd (var 0))).
-  Definition hfiber_centre := Loquat.CartesianTarget.IdentitySquare.hfiber_centre.
-  Definition fiberTy_subst1 := Loquat.CartesianTarget.IdentitySquare.fiberTy_subst1.
-  Definition fibX_dshift := Loquat.CartesianTarget.IdentitySquare.fibX_dshift.
-  Definition fibX_ren := Loquat.CartesianTarget.IdentitySquare.fibX_ren.
-  Definition pair_sq_dsubst1 := Loquat.CartesianTarget.IdentitySquare.pair_sq_dsubst1.
+  Definition hfiber_centre := Loquat.CartesianTarget.IdentityFiber.hfiber_centre.
+  Definition fiberTy_subst1 := Loquat.CartesianTarget.IdentityFiber.fiberTy_subst1.
+  Definition fibX_dshift := Loquat.CartesianTarget.IdentityFiber.fibX_dshift.
+  Definition fibX_ren := Loquat.CartesianTarget.IdentityFiber.fibX_ren.
+  Definition pair_sq_dsubst1 := Loquat.CartesianTarget.IdentityFiber.pair_sq_dsubst1.
   Definition T_snd := Loquat.CartesianTarget.Typing.T_snd.
   Definition T_plam := Loquat.CartesianTarget.Typing.T_plam.
   Definition E_pair := Loquat.CartesianTarget.Typing.E_pair.

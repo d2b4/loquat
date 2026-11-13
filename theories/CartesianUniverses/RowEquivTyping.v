@@ -19,7 +19,6 @@ From Loquat.LibCubical Require EquivTypingRow.
 
 Module R <: Loquat.LibCubical.EquivTypingRow.EquivJudgments.
   Include Loquat.CartesianUniverses.RowTyping.R.
-  Definition ty_subst1 := Loquat.CartesianUniverses.Syntax.ty_subst1.
   Definition contractible := Loquat.CartesianUniverses.Equivalences.contractible.
   Definition hfiber := Loquat.CartesianUniverses.Equivalences.hfiber.
   Definition equiv := Loquat.CartesianUniverses.Equivalences.equiv.

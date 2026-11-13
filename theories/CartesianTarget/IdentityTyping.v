@@ -20,7 +20,7 @@
 
     License: MIT. *)
 
-From Loquat.CartesianTarget Require Export IdentitySquare.
+From Loquat.CartesianTarget Require Export IdentityFiber IdentitySquare.
 From Loquat.CartesianTarget Require RowIdentityTyping.
 From Loquat.LibCubical Require IdentityTypingRow.
 

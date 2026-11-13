@@ -4,10 +4,12 @@
     `LibCubical/ContextLaws.v`'s [Make] takes, the fields of its
     [ContextSyntax], each bound to C5's own; and the fields that two of
     the rows above it both take (`RowLaws.v`, `RowKanTyping.v`,
-    `RowIdentityEquivTyping.v`, `RowIsEquivTyping.v`): the substitution
-    of cofibrations and the shift of their contexts, five computations
-    and laws of the substitutions, the function former [lam] and the
-    decoding [TEl] of codes. `RowLaws.v` extends it.
+    `RowEquivTyping.v`, `RowGlueTyping.v`, `RowIdentityEquivTyping.v`,
+    `RowIsEquivTyping.v`): the substitution of cofibrations and the
+    shift of their contexts, five computations and laws of the
+    substitutions, the function former [lam], the decoding [TEl] of
+    codes, and the single substitutions of a term with
+    [ty_subst1_shift]. `RowLaws.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -75,4 +77,7 @@ Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
   Definition TEl := Loquat.CartesianTarget.Syntax.TEl.
   Definition lam := Loquat.CartesianTarget.Syntax.lam.
   Definition cshift_ctx := Loquat.CartesianInterval_Conj.Syntax.cshift_ctx.
+  Definition ty_subst1 := Loquat.CartesianTarget.Syntax.ty_subst1.
+  Definition tm_subst1 := Loquat.CartesianTarget.Syntax.tm_subst1.
+  Definition ty_subst1_shift := Loquat.CartesianTarget.SubstLaws.ty_subst1_shift.
 End R.

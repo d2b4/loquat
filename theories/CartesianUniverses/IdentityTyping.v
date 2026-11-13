@@ -17,7 +17,7 @@
 
     License: MIT. *)
 
-From Loquat.CartesianUniverses Require Export IdentitySquare.
+From Loquat.CartesianUniverses Require Export IdentityFiber IdentitySquare.
 From Loquat.CartesianUniverses Require RowIdentityTyping.
 From Loquat.LibCubical Require IdentityTypingRow.
 

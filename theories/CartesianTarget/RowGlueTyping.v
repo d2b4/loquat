@@ -24,7 +24,6 @@ Module R <: Loquat.LibCubical.GlueTypingRow.GlueJudgments.
   Definition equiv_fun := Loquat.CartesianTarget.Equivalences.equiv_fun.
   Definition equiv_fun_def f := eq_refl (equiv_fun f).
   Definition cof_le_swap := Loquat.CartesianInterval_Conj.Stability.cof_le_swap.
-  Definition ty_subst1_shift := Loquat.CartesianTarget.SubstLaws.ty_subst1_shift.
   Definition W_glue := Loquat.CartesianTarget.Typing.W_glue.
   Definition T_fst := Loquat.CartesianTarget.Typing.T_fst.
   Definition TE_refl := Loquat.CartesianTarget.Typing.TE_refl.

@@ -18,7 +18,6 @@ From Loquat.LibCubical Require IsEquivTypingRow.
 
 Module R <: Loquat.LibCubical.IsEquivTypingRow.IsEquivJudgments.
   Include Loquat.CartesianTarget.RowIdentityEquivTyping.R.
-  Definition tm_subst1 := Loquat.CartesianTarget.Syntax.tm_subst1.
   Definition TU := Loquat.CartesianTarget.Syntax.TU.
   Definition ty_ren_U xi l := eq_refl (ty_ren xi (TU l)).
   Definition is_equiv_def T B f := eq_refl (is_equiv T B f).

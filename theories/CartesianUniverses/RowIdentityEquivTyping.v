@@ -14,7 +14,7 @@
 
     License: MIT. *)
 
-From Loquat.CartesianUniverses Require IdentityEquiv IdentitySquare IdentityTyping RowIdentityTyping.
+From Loquat.CartesianUniverses Require IdentityEquiv IdentityFiber IdentityTyping RowIdentityTyping.
 From Loquat.LibCubical Require IdentityEquivTypingRow.
 
 Module R <: Loquat.LibCubical.IdentityEquivTypingRow.IdentityEquivJudgments.
@@ -25,9 +25,9 @@ Module R <: Loquat.LibCubical.IdentityEquivTypingRow.IdentityEquivJudgments.
   Definition id_is_equiv_def A := eq_refl (id_is_equiv A).
   Definition id_equiv_def A := eq_refl (id_equiv A).
   Definition is_equiv_id_fun A := eq_refl (is_equiv A A id_fun).
-  Definition ty_ren_pi2 := Loquat.CartesianUniverses.IdentitySquare.ty_ren_pi2.
-  Definition contraction_type_eq := Loquat.CartesianUniverses.IdentitySquare.contraction_type_eq.
-  Definition equiv_snd_id := Loquat.CartesianUniverses.IdentitySquare.equiv_snd_id.
+  Definition ty_ren_pi2 := Loquat.CartesianUniverses.IdentityFiber.ty_ren_pi2.
+  Definition contraction_type_eq := Loquat.CartesianUniverses.IdentityFiber.contraction_type_eq.
+  Definition equiv_snd_id := Loquat.CartesianUniverses.IdentityFiber.equiv_snd_id.
   Definition fibX_wf := Loquat.CartesianUniverses.IdentityTyping.fibX_wf.
   Definition centre_typed := Loquat.CartesianUniverses.IdentityTyping.centre_typed.
   Definition contraction_typed := Loquat.CartesianUniverses.IdentityTyping.contraction_typed.
