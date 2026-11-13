@@ -270,3 +270,15 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeAbsKripke.v` | written | C4's `NbeAbsKripke.v` |
 | `CartesianTarget/NbeSemComPrem.v` | written | C4's `NbeSemComPrem.v` |
 | `CartesianTarget/NbeSemLiftCodes.v` | written | C4's `NbeSemLiftCodes.v` |
+| `CartesianTarget/NbeAbsEquiv.v` | written | C4's `NbeAbsEquiv.v` |
+| `CartesianTarget/NbeKan.v` | written | C4's `NbeKan.v` |
+| `CartesianTarget/NbeLower.v` | written | C4's `NbeLower.v` |
+| `CartesianTarget/NbeSemComBool.v` | written | C4's `NbeSemComBool.v` |
+| `CartesianTarget/NbeEquivLower.v` | written | C4's `NbeEquivLower.v` |
+| `CartesianTarget/NbeKanBool.v` | written | C4's `NbeKanBool.v` |
+| `CartesianTarget/NbeKanGlueOn.v` | written | C4's `NbeKanGlueOn.v` |
+| `CartesianTarget/NbeKanS1Read.v` | written | C4's `NbeKanS1Read.v` |
+| `CartesianTarget/NbeKanU.v` | written | C4's `NbeKanU.v` |
+| `CartesianTarget/NbeKanFill.v` | written | C4's `NbeKanFill.v` |
+| `CartesianTarget/NbeKanS1Coh.v` | written | C4's `NbeKanS1Coh.v` |
+| `CartesianTarget/NbeSemGlueTy.v` | written | C4's `NbeSemGlueTy.v` |
