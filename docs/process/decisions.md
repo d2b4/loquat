@@ -18,6 +18,22 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-12: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): what the Kan predicate at a sum asks of the
+  parts in C5's Norm (part (n4), (S3) of `docs/plans/c5-norm.md`),
+  besides the predicate of the left side's parts against the right
+  side's. Options: (a) the right side's parts with themselves, which
+  relates the right side's payload to its own composition at the part;
+  (b) the left side's parts with themselves, the right side's payload
+  related to the left side's composition at the part through the
+  premises swapped and `ckan_at_sym`. Chosen: (b), replacing (a), which
+  landed first (`NbeKanSumInj.v`, `NbeKanSumNe.v`, `NbeKanSum.v`): a
+  hypothesis on the left side only is what the predicate against every
+  right side (`NbeKanSigmaAny.v`'s pattern) and an induction on the left
+  type (C4's `NbeKanLineAll.v`) can give, while (a) asks it of an
+  arbitrary right side. Reversing costs the three files' hypotheses; it
+  stops being cheap once C5's `NbeKanLineAll.v` builds on it. Decided
+  under the reversible-decision rule; the owner may overturn it.
+- 2026-11-12: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): the route of the clause of a pair's
   cofibration in C5's gluing at identity types (part (n4) of
   `docs/plans/c5-norm.md`). The clause relates a glued pair's path, at

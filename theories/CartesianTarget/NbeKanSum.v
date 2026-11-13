@@ -5,16 +5,16 @@
     NbeKanSumNe.v's [sum_kan_com], and the composition is related to the
     right side's tube on the cofibration and to its base along a trivial
     direction by NbeKanSumEnds.v's [sum_kan_tube] and [sum_kan_base]. A
-    sum is Kan along every line where its parts are, and the right
-    side's parts with themselves, at every substitution of dimensions
+    sum is Kan along every line where its parts are, and its parts with
+    themselves, at every substitution of dimensions
     ([ckan_line_sum]): a part's type at a composition's stage is the
     part's line under the substitution of dimensions of that stage,
     renamed past the two variables of the payloads, so the substitutions
     of the line, moved by the same substitution of dimensions
     (NbeSemDsubst.v's [csub_per_dsubst]) and renamed past the payloads
     (NbeKanLine.v's [csub_per_line_wk]), are related along it
-    ([ckan_line_part]). The right side's substitution is related to
-    itself through the left's, in a valid context. A part of C5's Norm
+    ([ckan_line_part]). The left side's substitution is related to
+    itself through the right's, in a valid context. A part of C5's Norm
     (docs/plans/c5-norm.md).
 
     Source: Written here, following C5's NbeKanLine.v, the Kan
@@ -30,23 +30,24 @@ From Loquat.CartesianTarget Require Export NbeKanLine.
 
 (** * The predicate at a sum *)
 
-(** A sum is Kan against a sum where its parts are, at the environments
-    of the compositions at a part at every later stage. *)
+(** A sum is Kan against a sum where its parts are, against the right
+    side's parts and themselves, at the environments of the compositions
+    at a part at every later stage. *)
 Theorem ckan_at_sum l A B A' B' rho rho' delta : cereg rho -> cereg rho' ->
   (forall bp sigma s b t b' t', ckan_at l (part_ty (dcomp s (dcomp sigma delta)) (spart bp A B))
      (part_ty (dcomp s (dcomp sigma delta)) (spart bp A' B'))
      (part_env b t (cenv_shift s (cenv_shift sigma rho)) (dcomp s (dcomp sigma delta)))
      (part_env b' t' (cenv_shift s (cenv_shift sigma rho')) (dcomp s (dcomp sigma delta))) dvar) ->
-  (forall bp sigma s b t, ckan_at l (part_ty (dcomp s (dcomp sigma delta)) (spart bp A' B'))
-     (part_ty (dcomp s (dcomp sigma delta)) (spart bp A' B'))
-     (part_env b t (cenv_shift s (cenv_shift sigma rho')) (dcomp s (dcomp sigma delta)))
-     (part_env b t (cenv_shift s (cenv_shift sigma rho')) (dcomp s (dcomp sigma delta))) dvar) ->
+  (forall bp sigma s b t, ckan_at l (part_ty (dcomp s (dcomp sigma delta)) (spart bp A B))
+     (part_ty (dcomp s (dcomp sigma delta)) (spart bp A B))
+     (part_env b t (cenv_shift s (cenv_shift sigma rho)) (dcomp s (dcomp sigma delta)))
+     (part_env b t (cenv_shift s (cenv_shift sigma rho)) (dcomp s (dcomp sigma delta))) dvar) ->
   ckan_at l (TSum A B) (TSum A' B') rho rho' delta.
 Proof.
-  intros G G' KX KX' r r1 r' r1' a a' t t' b b' Er Er' Ea HA Hb Ht Htb.
+  intros G G' KX K0 r r1 r' r1' a a' t t' b b' Er Er' Ea HA Hb Ht Htb.
   assert (P : ckan_prem l (TSum A B) (TSum A' B') rho rho' delta r r1 r' r1' a a' t t' b b')
     by exact (Logic.conj Er (Logic.conj Er' (Logic.conj Ea (Logic.conj HA (Logic.conj Hb (Logic.conj Ht Htb)))))).
-  split; [exact (sum_kan_com _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P KX KX') | split].
+  split; [exact (sum_kan_com _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P KX K0) | split].
   - exact (sum_kan_tube _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P).
   - exact (sum_kan_base _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G P).
 Qed.
@@ -98,7 +99,7 @@ Qed.
 (** * The predicate along a line *)
 
 (** A sum is Kan along a line in a valid context where its parts are,
-    and the right side's parts with themselves, at every substitution of
+    and its parts with themselves, at every substitution of
     dimensions. *)
 Theorem ckan_line_sum phi Gamma l A B A' B' : csem_ctx phi Gamma ->
   (forall zeta, ckan_line (map (csubst zeta) phi) (map (ty_dsubst zeta) Gamma) l
@@ -106,21 +107,21 @@ Theorem ckan_line_sum phi Gamma l A B A' B' : csem_ctx phi Gamma ->
   (forall zeta, ckan_line (map (csubst zeta) phi) (map (ty_dsubst zeta) Gamma) l
      (ty_dsubst zeta B) (ty_dsubst zeta B')) ->
   (forall zeta, ckan_line (map (csubst zeta) phi) (map (ty_dsubst zeta) Gamma) l
-     (ty_dsubst zeta A') (ty_dsubst zeta A')) ->
+     (ty_dsubst zeta A) (ty_dsubst zeta A)) ->
   (forall zeta, ckan_line (map (csubst zeta) phi) (map (ty_dsubst zeta) Gamma) l
-     (ty_dsubst zeta B') (ty_dsubst zeta B')) ->
+     (ty_dsubst zeta B) (ty_dsubst zeta B)) ->
   ckan_line phi Gamma l (TSum A B) (TSum A' B').
 Proof.
-  intros HC KA KB KA' KB' delta tau rho tau' rho' G G' Hs Ht; cbn [ty_subst].
+  intros HC KA KB KA0 KB0 delta tau rho tau' rho' G G' Hs Ht; cbn [ty_subst].
   assert (HG : forall s x, csctx Gamma (dscons x (dcomp s delta)))
     by (intros s x; exact (csem_ctx_csctx _ _ _ HC (Hs s x))).
-  (* the right side's substitution related to itself *)
-  assert (Ht' : forall s x, csub_per Gamma (dscons x (dcomp s delta)) tau' (cenv_shift s rho')
-                  tau' (cenv_shift s rho')).
+  (* the left side's substitution related to itself *)
+  assert (Ht0 : forall s x, csub_per Gamma (dscons x (dcomp s delta)) tau (cenv_shift s rho)
+                  tau (cenv_shift s rho)).
   { intros s x; assert (Gs : cereg (cenv_shift s rho)) by apply cereg_shift, G.
     assert (Gs' : cereg (cenv_shift s rho')) by apply cereg_shift, G'.
-    exact (csub_per_trans _ _ (HG s x) _ _ _ _ _ _ Gs' Gs Gs'
-      (csub_per_sym _ _ (HG s x) _ _ _ _ Gs Gs' (Ht s x)) (Ht s x)). }
+    exact (csub_per_trans _ _ (HG s x) _ _ _ _ _ _ Gs Gs' Gs
+      (Ht s x) (csub_per_sym _ _ (HG s x) _ _ _ _ Gs Gs' (Ht s x))). }
   apply ckan_at_sum; [exact G | exact G' | |].
   - intros bp sigma s b t b' t'.
     destruct (line_later _ _ _ _ _ _ _ sigma G G' Hs Ht) as (Hs1 & Ht1).
@@ -130,9 +131,9 @@ Proof.
     destruct bp; cbn [spart]; [exact (ckan_line_part _ _ _ _ _ KA _ _ _ _ _ _ _ _ _ G2 G2' Hs2 Ht2)
       | exact (ckan_line_part _ _ _ _ _ KB _ _ _ _ _ _ _ _ _ G2 G2' Hs2 Ht2)].
   - intros bp sigma s b t.
-    destruct (line_later _ _ _ _ _ _ _ sigma G' G' Hs Ht') as (Hs1 & Ht1).
-    destruct (line_later _ _ _ _ _ _ _ s (cereg_shift _ _ G') (cereg_shift _ _ G') Hs1 Ht1) as (Hs2 & Ht2).
-    assert (G2' : cereg (cenv_shift s (cenv_shift sigma rho'))) by apply cereg_shift, cereg_shift, G'.
-    destruct bp; cbn [spart]; [exact (ckan_line_part _ _ _ _ _ KA' _ _ _ _ _ _ _ _ _ G2' G2' Hs2 Ht2)
-      | exact (ckan_line_part _ _ _ _ _ KB' _ _ _ _ _ _ _ _ _ G2' G2' Hs2 Ht2)].
+    destruct (line_later _ _ _ _ _ _ _ sigma G G Hs Ht0) as (Hs1 & Ht1).
+    destruct (line_later _ _ _ _ _ _ _ s (cereg_shift _ _ G) (cereg_shift _ _ G) Hs1 Ht1) as (Hs2 & Ht2).
+    assert (G2 : cereg (cenv_shift s (cenv_shift sigma rho))) by apply cereg_shift, cereg_shift, G.
+    destruct bp; cbn [spart]; [exact (ckan_line_part _ _ _ _ _ KA0 _ _ _ _ _ _ _ _ _ G2 G2 Hs2 Ht2)
+      | exact (ckan_line_part _ _ _ _ _ KB0 _ _ _ _ _ _ _ _ _ G2 G2 Hs2 Ht2)].
 Qed.

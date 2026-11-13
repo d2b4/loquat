@@ -5,10 +5,12 @@
     satisfies the cofibration, both compositions read injections into
     [bp] at every stage ([inj_reads], by NbeSumStab.v's [stab_finish])
     and keep their heads (NbeSumStab.v's [cstab_com_sum]); their
-    payloads are related at the part ([inj_payload]), each to the right
+    payloads are related at the part ([inj_payload]), each to the left
     side's composition at the part by NbeSumOutPart.v's
-    [cper_sum_out_part], the right side's through its premises with
-    itself; so, renamed and shifted by NbeSubst.v's [cper_kripke], they
+    [cper_sum_out_part], the left side's through its premises with
+    itself and the right side's through the premises swapped, by the
+    symmetry of the predicate at the parts (NbeKanSelf.v's
+    [ckan_at_sym]); so, renamed and shifted by NbeSubst.v's [cper_kripke], they
     are related at the sum ([sum_kan_inj]), neither reading a neutral.
     Heads and [cstab] persist under renamings ([cpart_ren],
     [cstab_ren]). A part of C5's Norm (docs/plans/c5-norm.md).
@@ -99,9 +101,9 @@ Hypotheses
   (K : forall sigma, ckan_at l (part_ty (dcomp sigma delta) Y) (part_ty (dcomp sigma delta) Y')
     (part_env b t (cenv_shift sigma rho) (dcomp sigma delta))
     (part_env b' t' (cenv_shift sigma rho') (dcomp sigma delta)) dvar)
-  (K' : forall sigma, ckan_at l (part_ty (dcomp sigma delta) Y') (part_ty (dcomp sigma delta) Y')
-    (part_env b' t' (cenv_shift sigma rho') (dcomp sigma delta))
-    (part_env b' t' (cenv_shift sigma rho') (dcomp sigma delta)) dvar).
+  (K0 : forall sigma, ckan_at l (part_ty (dcomp sigma delta) Y) (part_ty (dcomp sigma delta) Y)
+    (part_env b t (cenv_shift sigma rho) (dcomp sigma delta))
+    (part_env b t (cenv_shift sigma rho) (dcomp sigma delta)) dvar).
 
 (** The right side's base and tube read injections into [bp] too. *)
 Lemma inj_hw' : cpart bp (ceval b' rho' delta).
@@ -121,10 +123,16 @@ Qed.
 Lemma inj_payload : cper Y rho D1 (cout L) (cout L').
 Proof.
   pose proof P as (Er & Er' & _).
-  pose proof (ckan_prem_rr _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P) as Prr.
-  pose proof (cper_sum_out_part l bp A B A' B' rho rho' delta r r1 r' r1' a a' t t' b b' G G' P Hw Hf K) as O1.
-  pose proof (cper_sum_out_part l bp A' B' A' B' rho' rho' delta r1 r1 r1' r1' a' a' t' t' b' b' G' G' Prr
-    inj_hw' inj_hf' K') as O2.
+  pose proof (ckan_prem_sym _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P) as Ps.
+  pose proof (ckan_prem_rr _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G' G Ps) as Pll.
+  assert (Ks : forall sigma, ckan_at l (part_ty (dcomp sigma delta) Y') (part_ty (dcomp sigma delta) Y)
+    (part_env b' t' (cenv_shift sigma rho') (dcomp sigma delta))
+    (part_env b t (cenv_shift sigma rho) (dcomp sigma delta)) dvar)
+    by (intros sigma; apply ckan_at_sym; [apply cereg_part_env, cereg_shift, G
+      | apply cereg_part_env, cereg_shift, G' | apply K]).
+  pose proof (cper_sum_out_part l bp A B A B rho rho delta r r r' r' a a t t b b G G Pll Hw Hf K0) as O1.
+  pose proof (cper_sum_out_part l bp A' B' A B rho' rho delta r1 r r1' r' a' a t' t b' b G' G Ps
+    inj_hw' inj_hf' Ks) as O2.
   assert (C : cteq l Y rho D1 Y' rho' D1)
     by exact (cteq_sum_part l bp _ _ _ _ _ _ _ _ G G'
       (ckan_prem_line _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (dsubst delta r') G G' P)).

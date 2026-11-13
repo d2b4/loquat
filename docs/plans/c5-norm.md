@@ -24,10 +24,9 @@ Landed parts are in `git log -- theories/CartesianTarget`.
       and the neutral clause by `NbeSumRel.v`; so `ckan_at_sum` and
       `ckan_line_sum`. In parts:
       - (S3e) a sum against every right side, as
-        `NbeKanSigmaAny.v` for Σ. `NbeKanSum.v`'s `ckan_line_sum`
-        asks the right side's parts Kan with themselves, so C5's
-        `NbeKanLineAll.v` induction must reach those lines too (for
-        instance on the larger of the two sides' sizes).
+        `NbeKanSigmaAny.v` for Σ, whose parts' hypothesis includes
+        the left side's parts with themselves, which `ckan_at_sum`
+        asks.
     - (I1)-(I3) the same at identity types through `vcom_id`, whose
       pair's cofibration is `vidcof`'s: read stage by stage as
       `NbeComSum.v` and `NbeComSumNe.v` read sums, then (S3) there.
