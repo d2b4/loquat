@@ -1,8 +1,10 @@
 (** C4's row of laws: the row of `Row.v`, with the substitutions of
     C4's syntax, their computation rules at the formers that
-    `LibCubical/ComGlue.v` uses, and the laws that the proofs of
-    `LibCubical/ComGlueLaws.v` rewrite with, the fields of
-    `LibCubical/ComGlueLawsSyntax.v`, each bound to C4's own.
+    `LibCubical/ComGlue.v` and `LibCubical/IdentityEquiv.v` use, and
+    the laws that the proofs of `LibCubical/ComGlueLaws.v` and
+    `LibCubical/IdentityEquiv.v` rewrite with, the fields of
+    `LibCubical/IdentityEquiv.v`'s [IdentitySyntax], each bound to
+    C4's own.
 
     Source: Written here, as the reuse pilot's rows of laws
     (`docs/experiments/cubical-reuse.md`, "`ComGlueLaws.v` whole, with
@@ -15,9 +17,9 @@
 
 From Loquat.CartesianInterval Require SyntaxLaws.
 From Loquat.CartesianUniverses Require Row ComLaws ContextLaws SubstLaws SyntaxLaws.
-From Loquat.LibCubical Require ComGlueLawsSyntax.
+From Loquat.LibCubical Require IdentityEquiv.
 
-Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
+Module R <: Loquat.LibCubical.IdentityEquiv.IdentitySyntax.
   Include Loquat.CartesianUniverses.Row.R.
   Definition dsubst := Loquat.CartesianInterval.Syntax.dsubst.
   Definition dup := Loquat.CartesianInterval.Syntax.dup.
@@ -103,4 +105,14 @@ Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
   Definition tm_dsubst_fill := Loquat.CartesianUniverses.ComLaws.tm_dsubst_fill.
   Definition tm_ren_fill := Loquat.CartesianUniverses.ComLaws.tm_ren_fill.
   Definition tm_subst_fill := Loquat.CartesianUniverses.ComLaws.tm_subst_fill.
+  Definition lam := Loquat.CartesianUniverses.Syntax.lam.
+  Definition dshift_dim := Loquat.CartesianInterval.Syntax.dshift_dim.
+  Definition dup_S sigma n := eq_refl (dup sigma (S n)).
+  Definition dshift_dim_dvar n := eq_refl (dshift_dim (dvar n)).
+  Definition dlift_def tau n := eq_refl (dlift tau n).
+  Definition tm_dshift_var n := eq_refl (tm_dshift (var n)).
+  Definition tm_dsubst_lam sigma t := eq_refl (tm_dsubst sigma (lam t)).
+  Definition tm_ren_lam xi t := eq_refl (tm_ren xi (lam t)).
+  Definition tm_subst_lam tau t := eq_refl (tm_subst tau (lam t)).
+  Definition dsubst_up_shift := Loquat.CartesianInterval.SyntaxLaws.dsubst_up_shift.
 End R.

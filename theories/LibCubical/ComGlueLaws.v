@@ -262,3 +262,11 @@ Proof.
 Qed.
 
 End Make.
+
+(** The lemmas of [Make] at a row, as a module type, so that a functor
+    over it takes a rung's own [ComGlueLaws] module. *)
+Module Type LawsDefs (R : Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax)
+  (E : Loquat.LibCubical.Equivalences.EquivDefs R)
+  (G : Loquat.LibCubical.ComGlue.GlueDefs R E).
+  Include Make R E G.
+End LawsDefs.
