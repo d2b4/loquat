@@ -1,0 +1,3 @@
+# Frozen lines of a fixture.
+identical theories/CartesianCircle/Old.v theories/CartesianGlue/Old.v
+identical theories/CartesianCircle/Gone.v theories/CartesianGlue/Gone.v

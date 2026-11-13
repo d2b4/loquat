@@ -1,0 +1,4 @@
+# Exceptions of a fixture.
+identical theories/CartesianCircle/Same.v theories/CartesianGlue/Same.v  imports its own rung
+identical theories/CartesianCircle/NbeSame.v theories/CartesianGlue/NbeSame.v  normalization
+identical theories/CartesianCircle/Old.v theories/CartesianGlue/Old.v  frozen

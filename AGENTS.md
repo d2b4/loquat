@@ -48,7 +48,9 @@ work by others, and each file's header credits the work it follows.
   systems its row in `docs/standards/systems-and-layers.md` allows. Adding a library
   follows `docs/standards/foundation-and-build.md`.
 - No `Axiom`, `Parameter`, `Conjecture` or `Admitted` in `theories/`,
-  except an `Admitted` carrying the `TODO: stuck` marker. Every
+  except an `Admitted` carrying the `TODO: stuck` marker, and a
+  `Parameter Inline` inside a `Module Type` under `theories/LibCubical/`
+  (owner decision of 2026-11-13, `docs/standards/proofs.md`). Every
   headline theorem is listed in an audit file (`audit/Assumptions.v`,
   or `audit/Dependent.v` and `audit/DependentDec.v` for the dependent
   ladder, or `audit/Cubical.v` for the cubical branch) and must depend

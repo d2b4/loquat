@@ -10,7 +10,14 @@ oracle, a model) takes it as a hypothesis or a section variable, so the
 assumption is part of its statement.
 
 **No `Axiom`, `Parameter` or `Conjecture` in `theories/`.** The script
-rejects each, singular or plural.
+rejects each, singular or plural, with one exception (owner decision
+of 2026-11-13, route (b) of
+[`../plans/cubical-reuse.md`](../plans/cubical-reuse.md)): a
+`Parameter Inline` inside a `Module Type` under `theories/LibCubical/`.
+It is a field of an interface that a rung's `Row.v` instantiates, so
+no theorem a rung includes depends on it, and the audit checks that
+after instantiation. `Axiom` stays rejected there, and a bare
+`Parameter` too.
 
 **`Admitted` reaches `main` only as a marked stub,** with the comment
 `(* TODO: stuck — <what was tried> *)` and a line in

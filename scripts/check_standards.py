@@ -7,6 +7,7 @@ holds this script; scripts/test_checks.py passes the trees of
 scripts/check-fixtures/. Standard library only.
 """
 
+import difflib
 import locale
 import os
 import re
@@ -60,6 +61,21 @@ SYSTEM_IMPORTS = {
 }
 
 EXCEPTIONS = "scripts/duplicate-exceptions.txt"
+# The exceptions file's lines for cubical pairs outside normalization and
+# gluing, frozen on 2026-11-13: such a pair takes no new line (owner
+# decision of 2026-11-13, option (d) of docs/plans/cubical-reuse.md).
+CUBICAL_FROZEN = "scripts/duplicate-exceptions-cubical.txt"
+# Near-copies across the cubical rungs, each with what in its proofs
+# changes (systems-and-layers.md, the same decision).
+NEAR_COPIES = "scripts/near-copies.txt"
+# The cubical rungs, each extending the one before it.
+CUBICAL_CHAIN = ["CartesianInterval", "CartesianPaths", "CartesianPiSigma",
+                 "CartesianGlue", "CartesianCircle", "CartesianUniverses",
+                 "CartesianTarget"]
+# A near-copy keeps this share or more of its lines from its partner.
+NEAR_COPY = 0.8
+# Files of normalization and of the gluing relation, by name.
+NORMALIZATION = r"(Nbe|Eval|Gluing)"
 
 # The whitespace of POSIX [[:space:]], which the shell version matched.
 SP = r"[ \t\n\r\f\v]"
@@ -152,10 +168,15 @@ class Checker:
             if not any(re.match(r" *Changes:", h) for h in header):
                 self.report(f"{f} is Apache-2.0 but its header has no 'Changes:' line")
 
-        # No axioms or parameters in theories/ (proofs.md).
+        # No axioms or parameters in theories/ (proofs.md), but for a
+        # Parameter Inline inside a Module Type under theories/LibCubical/
+        # (owner decision of 2026-11-13, route (b) of
+        # docs/plans/cubical-reuse.md).
         if f.startswith("theories/") and any(
                 re.match(r" *(Axiom|Axioms|Parameter|Parameters|Conjecture) ", l)
-                for l in lines):
+                and not (in_type and f.startswith("theories/LibCubical/")
+                         and re.match(r" *Parameter Inline\b", l))
+                for l, in_type in module_type_lines(lines)):
             self.report(f"{f} declares an axiom or parameter")
         # Admitted only with the stuck marker (proofs.md).
         if (any("Admitted." in l for l in lines)
@@ -279,6 +300,24 @@ class Checker:
             if len(words) < 4:
                 self.report(f"{EXCEPTIONS} lists '{key}' with no reason")
 
+        # A cubical pair outside normalization and gluing takes no new
+        # line (systems-and-layers.md, option (d)).
+        frozen = set()
+        if os.path.isfile(self.path(CUBICAL_FROZEN)):
+            frozen = {l for l in read_lines(self.path(CUBICAL_FROZEN))[0]
+                      if l and not l.startswith("#")}
+        for key in listed:
+            kind, a, b = key.split(" ")
+            if (kind == "identical" and (is_cubical(a) or is_cubical(b))
+                    and not (is_normalization(a) or is_normalization(b))
+                    and key not in frozen):
+                self.report(f"{EXCEPTIONS} lists '{key}', a cubical pair outside "
+                            f"normalization and gluing not in {CUBICAL_FROZEN}: "
+                            "the file takes route (b) of docs/plans/cubical-reuse.md")
+        for key in collated(frozen - set(listed)):
+            self.report(f"{CUBICAL_FROZEN} lists '{key}', which {EXCEPTIONS} "
+                        "no longer lists: delete it")
+
         def is_listed(key):
             if key in listed:
                 listed[key] = True
@@ -313,6 +352,74 @@ class Checker:
         for key, used in listed.items():
             if not used:
                 self.report(f"{EXCEPTIONS} lists '{key}', which is no longer a duplicate")
+
+    # Near-copies across the cubical rungs (systems-and-layers.md): a
+    # file that keeps NEAR_COPY or more of its lines from the same-named
+    # file of a lower rung, as difflib matches whole lines, and is not
+    # identical to it apart from header and imports, which the
+    # duplicate check covers. A warning, unless NEAR_COPIES lists it.
+    def check_near_copies(self, bodies):
+        listed = {}
+        if os.path.isfile(self.path(NEAR_COPIES)):
+            for line in read_lines(self.path(NEAR_COPIES))[0]:
+                if line == "" or line.startswith("#"):
+                    continue
+                words = line.split(maxsplit=2)
+                key = " ".join(words[:2])
+                listed[key] = False
+                if len(words) < 3:
+                    self.report(f"{NEAR_COPIES} lists '{key}' with no reason")
+        body = dict(bodies)
+        for i, rung in enumerate(CUBICAL_CHAIN):
+            top = f"theories/{rung}/"
+            for f in (f for f, _ in bodies if f.startswith(top)):
+                rel = f[len(top):]
+                below = [g for g in (f"theories/{r}/{rel}" for r in CUBICAL_CHAIN[:i])
+                         if g in body]
+                if any(body[g] == body[f] for g in below):
+                    continue
+                new = read_lines(self.path(f))[0]
+                best = (0.0, "")
+                for g in below:
+                    match = difflib.SequenceMatcher(
+                        None, read_lines(self.path(g))[0], new, autojunk=False)
+                    same = sum(m.size for m in match.get_matching_blocks())
+                    best = max(best, (same / max(len(new), 1), g))
+                if best[0] < NEAR_COPY:
+                    continue
+                key = f"near {f}"
+                if key in listed:
+                    listed[key] = True
+                else:
+                    self.warn(f"{f} is a near-copy of {best[1]} ({int(best[0] * 100)}% "
+                              "of its lines unchanged): its batch says what in its "
+                              f"proofs changes, and {NEAR_COPIES} lists it")
+        for key, used in listed.items():
+            if not used:
+                self.report(f"{NEAR_COPIES} lists '{key}', which is no longer a near-copy")
+
+
+def is_cubical(f):
+    parts = f.split("/")
+    return len(parts) > 2 and (parts[1].startswith("Cartesian") or parts[1] == "LibCubical")
+
+
+def is_normalization(f):
+    return re.match(NORMALIZATION, os.path.basename(f)) is not None
+
+
+def module_type_lines(lines):
+    """Each line, with whether it lies inside a Module Type."""
+    stack = []
+    for line in lines:
+        yield line, "type" in stack
+        m = re.match(rf"{SP}*Module{SP}+(Type{SP}+)?", line)
+        if m and ":=" not in line:
+            stack.append("type" if m.group(1) else "module")
+        elif re.match(rf"{SP}*Section{SP}+", line):
+            stack.append("section")
+        elif re.match(rf"{SP}*End{SP}+[^ \t\n\r\f\v.]+{SP}*\.", line) and stack:
+            stack.pop()
 
 
 def declarations(lines):
@@ -363,6 +470,7 @@ def run(root, system_imports=SYSTEM_IMPORTS):
     checker.check_notices()
     checker.check_ledger(vfiles)
     checker.check_duplicates(systems, bodies)
+    checker.check_near_copies(bodies)
     checker.check_plans()
     if checker.ok:
         print(f"standards: {len(vfiles)} files checked, no violations")

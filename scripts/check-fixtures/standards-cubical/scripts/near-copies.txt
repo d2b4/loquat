@@ -1,0 +1,4 @@
+# Near-copies of a fixture.
+near theories/CartesianCircle/Listed.v  its fifth definition changes
+near theories/CartesianCircle/Stale.v  every definition changes
+near theories/CartesianCircle/NoReason.v

@@ -17,6 +17,33 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-13: how `scripts/check_standards.py` warns on near-copies
+  (option (d), owner decision of 2026-11-13, made in part (p3)'s first
+  batch of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md)).
+  On the tree that day, 313 cubical files are near-copies that are not
+  identical to their partner apart from header and imports, 226 of them
+  normalization or gluing files. Options: (i) one warning per
+  near-copy on every run, 313 lines beside the 316 of the line-count
+  guideline, among which a new one goes unseen; (ii) warn only on
+  files outside normalization and gluing, which misses the copies C5's
+  Norm goes on making, the most a warning can serve; (iii) a list, `scripts/near-copies.txt`, like the
+  exceptions file: a near-copy not listed warns, a listed file no
+  longer one fails, and each line gives what in its proofs changes,
+  with the 313 present listed as made before the check. Chosen: (iii),
+  since a warning then appears once, in the batch that makes the copy,
+  where its plan must say what changes. Also chosen: the chain is
+  C1a, C1b, C1c, C2, C3, C4 and C5 (`CartesianInterval` to
+  `CartesianTarget`), the variants left out as experiments; a file is
+  compared with the same-named file of every lower rung, the best
+  match counting, and skipped when it is identical to one of them,
+  which the duplicate check covers; "unchanged" is difflib's matching
+  of whole lines, header included, over the newer file's lines, close
+  to `diff`'s count the plan measured. The lines for cubical pairs
+  outside normalization and gluing frozen on that day, 100, are kept in
+  `scripts/duplicate-exceptions-cubical.txt`. Reversing any of this
+  costs an edit of the script, its fixture and the list, and stays
+  cheap while the list is generated; decided under the
+  reversible-decision rule; the owner may overturn it.
 - 2026-11-13: waits on the owner: the route for files that differ
   between the cubical rungs and prove by induction over the syntax or
   the derivations, part (p2) of

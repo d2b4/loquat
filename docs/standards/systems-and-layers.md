@@ -88,8 +88,15 @@ copy states what in its proofs changes. Lines already in the
 exceptions file stay until their files are converted. A file that
 shares its name with a file of another rung of its extension chain,
 with 80% or more of its lines unchanged from it, is a near-copy;
-`scripts/check_standards.py` warns on one, and the batch that adds it
-says in its plan what in its proofs changes.
+the batch that adds it says in its plan what in its proofs changes,
+and lists it with that in `scripts/near-copies.txt`.
+`scripts/check_standards.py` warns on a near-copy not listed there,
+and fails on a listed file that is no longer one; the near-copies
+present when the check began, on 2026-11-13, are listed as such. It
+also fails on an exceptions line for a cubical pair outside
+normalization and gluing that `scripts/duplicate-exceptions-cubical.txt`
+does not hold: that file froze those lines on 2026-11-13, and only
+shrinks, as route (b) takes their files in.
 
 **Layers are descriptive.** The stages in [`../vision.md`](../vision.md)
 (specification, syntactic metatheory, semantic metatheory, algorithms)

@@ -261,23 +261,16 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   differ, on the evidence of the pilot (p1b)
   (`docs/experiments/cubical-reuse-route-g.md`, "Verdict").
 - (p3) Identical files converted to route (b), with their exception
-  lines removed, starting with those C5 holds. Each file is converted in
-  every rung that holds an identical copy, C2 to C5 alike, since one
-  functor serves them all (owner decision of 2026-11-13). Its first batch makes the
-  standards change the decision allows: `check_standards.py` accepts
-  `Parameter Inline` inside a `Module Type` under `theories/LibCubical/`
-  and nowhere else, with a regression case, and `AGENTS.md` and
-  `standards/proofs.md` say so. Each rung's `Row.v` names its aliases'
+  lines removed from `scripts/duplicate-exceptions.txt` and
+  `scripts/duplicate-exceptions-cubical.txt`, starting with those C5
+  holds. Each file is converted in every rung that holds an identical
+  copy, C2 to C5 alike, since one functor serves them all (owner
+  decision of 2026-11-13). Each rung's `Row.v` names its aliases'
   targets in full. A file that proves by induction or inversion is
   converted only where the interface can carry what it uses as lemmas;
-  otherwise it stays, with that reason in its exception line. The same
-  first batch enforces option (d) in `check_standards.py` (decisions.md,
-  2026-11-13): a warning on near-copies at 80% unchanged lines, and a
-  failure on a new exception line for a cubical pair outside
-  normalization and gluing not in the list as of the decision, each
-  with a regression case. (p3) runs next, before C5's
-  remaining Norm parts (owner decision of 2026-11-13); C5's Norm then
-  goes on copying C4's normalization as today.
+  otherwise it stays, with that reason in its exception line. (p3) runs
+  next, before C5's remaining Norm parts (owner decision of 2026-11-13);
+  C5's Norm then goes on copying C4's normalization as today.
 - (p4) Experiment, budget six batches, on a small fragment (C1b-SNe's
   booleans and paths, then the circle): can normalization be built from
   parts per type former, each in its own modules over an interface (its
