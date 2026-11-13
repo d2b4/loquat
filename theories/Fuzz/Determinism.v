@@ -7,8 +7,8 @@
     2026-08-24: the lemmas step_deterministic (§Determinism) and
     value__normal (§Reduction) of chapter Norm, for this file's
     language, and the forward direction of its step_preserves_halting
-    (§Normalization), here [steps_step_value]; [steps_step] and
-    [steps_preservation] are written here; as in `Graded/Determinism.v`.
+    (§Normalization), here [steps_step_value]; [steps_step] is written
+    here; as in `Graded/Determinism.v`.
 
     System: Fuzz. Layer: syntactic metatheory.
 
@@ -16,7 +16,7 @@
 
 From Stdlib Require Import List Relations.
 From Loquat.LibSteps Require Steps.
-From Loquat.Fuzz Require Import Grade Syntax Typing Safety.
+From Loquat.Fuzz Require Import Grade Syntax Typing.
 Import ListNotations.
 
 Implicit Types (t u v : tm).
@@ -49,10 +49,6 @@ Qed.
 
 Lemma steps_step t t' u : step t t' -> steps t' u -> steps t u.
 Proof. intros Hs H; econstructor 2; eassumption. Qed.
-
-Lemma steps_preservation t t' A :
-  steps t t' -> has_type [] t A -> has_type [] t' A.
-Proof. induction 1; eauto using preservation. Qed.
 
 (** A term that steps reaches each of its values through that step. *)
 Lemma steps_step_value t t' v :

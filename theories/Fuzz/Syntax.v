@@ -91,28 +91,6 @@ Definition subst1 (u t : tm) : tm := subst (scons u var) t.
 (** [subst2 v w t] puts [v] for index 1 and [w] for index 0. *)
 Definition subst2 (v w t : tm) : tm := subst (scons w (scons v var)) t.
 
-(** * Extensionality *)
-
-(** Pointwise-equal arguments give equal results, without the
-    functional extensionality axiom. *)
-
-Lemma ren_ext t : forall xi zeta,
-  (forall x, xi x = zeta x) -> ren xi t = ren zeta t.
-Proof.
-  induction t; intros xi zeta H; simpl; f_equal;
-    auto using up_ren_ext.
-Qed.
-
-Lemma up_ext sigma tau :
-  (forall x, sigma x = tau x) -> forall x, up sigma x = up tau x.
-Proof. intros H [|n]; simpl; [reflexivity | now rewrite H]. Qed.
-
-Lemma subst_ext t : forall sigma tau,
-  (forall x, sigma x = tau x) -> subst sigma t = subst tau t.
-Proof.
-  induction t; intros sigma tau H; simpl; f_equal; auto using up_ext.
-Qed.
-
 Example subst2_example :
   subst2 (const 1) (const 2) (add (var 1) (letbox gone (var 1) (var 1)))
   = add (const 1) (letbox gone (const 1) (const 2)).

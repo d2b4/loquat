@@ -20,7 +20,7 @@
 
 From Stdlib Require Import Qcanon List Bool Arith Lia.
 From Loquat.LibGrades Require Grades.
-From Loquat.Fuzz Require Import Grade Syntax Typing Sensitivity Metric.
+From Loquat.Fuzz Require Import Grade Syntax Typing Sensitivity.
 Local Open Scope nat_scope.
 
 Implicit Types (G : ctx) (t u : tm) (g d : vec) (A : ty).

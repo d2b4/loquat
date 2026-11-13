@@ -7,12 +7,12 @@
     Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991, the
     authors' version of 31 May 1991) states of its explicit
     substitutions: composition is its rule Clos, [a[s][t] = a[s ∘ t]]
-    (§3.1, p. 11), with a renaming read as a substitution, the identity
-    law its rule Id, [a[id] = a], one of the rules its §3.2 adds
-    (p. 17), and the laws at a lifted or a single substitution are
-    derived equations of the calculus with those added rules
-    (pp. 17–18). They are proved pointwise so that no functional
-    extensionality axiom is needed, as in `SystemT/Sigma.v`.
+    (§3.1, p. 11), with a renaming read as a substitution, the
+    identity law its rule Id, [a[id] = a], one of the rules its §3.2
+    adds (p. 17), and the laws at a lifted substitution are derived
+    equations of the calculus with those added rules (pp. 17–18). They
+    are proved pointwise so that no functional extensionality axiom is
+    needed, as in `SystemT/Sigma.v`.
 
     System: Linear. Layer: syntax.
 
@@ -87,20 +87,6 @@ Lemma subst_subst_ext t : forall tau sigma theta,
 Proof.
   induction t; intros tau sigma theta H; simpl; [apply H | f_equal ..];
     eauto using up_subst_subst.
-Qed.
-
-(** * Instantiating the bound variable after a lifted substitution *)
-
-(** Substituting [v] for the bound variable after a lifted substitution
-    [up sigma] is substituting with [scons v sigma], provided each
-    [sigma x] is unchanged by substitution, as closed terms are. *)
-Lemma subst1_up v sigma t :
-  (forall x tau, subst tau (sigma x) = sigma x) ->
-  subst1 v (subst (up sigma) t) = subst (scons v sigma) t.
-Proof.
-  intros Hclosed. unfold subst1. apply subst_subst_ext.
-  intros [|n]; simpl; [reflexivity |].
-  rewrite subst_ren. apply Hclosed.
 Qed.
 
 (** * Identity *)

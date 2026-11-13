@@ -7,12 +7,11 @@
     Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991, the
     authors' version of 31 May 1991) states of its explicit
     substitutions: composition is its rule Clos, [a[s][t] = a[s ∘ t]]
-    (§3.1, p. 11), with a renaming read as a substitution, the identity
-    law its rule Id, [a[id] = a], one of the rules its §3.2 adds
-    (p. 17), and the laws at a lifted or a single substitution are
-    derived equations of the calculus with those added rules
-    (pp. 17–18). They are proved pointwise so that no functional
-    extensionality axiom is needed, as in `SystemT/Sigma.v`.
+    (§3.1, p. 11), with a renaming read as a substitution, and the
+    laws at a lifted or a single substitution are derived equations of
+    the calculus with the rules its §3.2 adds (pp. 17–18). They are
+    proved pointwise so that no functional extensionality axiom is
+    needed, as in `SystemT/Sigma.v`.
 
     System: Graded. Layer: syntax.
 
@@ -105,19 +104,6 @@ Proof.
   intros Hclosed. unfold subst1. apply subst_subst_ext.
   intros [|n]; simpl; [reflexivity |].
   rewrite subst_ren. apply Hclosed.
-Qed.
-
-(** * Identity *)
-
-Lemma up_id sigma :
-  (forall x, sigma x = var x) -> forall x, up sigma x = var x.
-Proof. intros H [|n]; simpl; [reflexivity | now rewrite H]. Qed.
-
-Lemma subst_id_ext t : forall sigma,
-  (forall x, sigma x = var x) -> subst sigma t = t.
-Proof.
-  induction t; intros sigma H; simpl; [apply H | f_equal ..];
-    eauto using up_id.
 Qed.
 
 End Sigma.

@@ -814,19 +814,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-
-- Nine lemmas of section 3 with no reader, and one import no proof needs
-  (found 2026-11-13): `Linear/Sigma.v`'s and `NumFuzz/Sigma.v`'s
-  `subst1_up`, `NumFuzz/Sigma.v`'s `subst2_up`, `Graded/Sigma.v`'s and
-  `Fuzz/Sigma.v`'s `subst_id_ext`, `Fuzz/Syntax.v`'s `ren_ext` and
-  `subst_ext`, and `Graded/Determinism.v`'s and `Fuzz/Determinism.v`'s
-  `steps_preservation` are used by no file of their system, of the
-  systems that import it (NumFuzz imports Fuzz), of `Certificates` or of
-  the audit; none is a headline theorem, and the two
-  `steps_preservation` are named in their file's header. And
-  `Fuzz/SensInference.v` imports `Fuzz.Metric`, which it compiles
-  without and loads by no other route, so `SensInference.v` and
-  `Checker.v` above it load `Metric` for nothing. Fixing it gains files
-  that hold what their system uses. Nothing builds on them. Fix: delete
-  the nine lemmas and the import, and reword the two headers.

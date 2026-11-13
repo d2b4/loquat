@@ -160,7 +160,7 @@ followed, not adapted.
 | `Graded/Usage.v` | written | The grade assignment of `graded-type-theory` (Abel, Danielsson and Eriksson, PACMPL 7 (ICFP 2023), art. 220), Fig. 4, p. 220:13; box rules after GrMini's pr and let, Orchard, Liepelt and Eades, PACMPL 3 (ICFP 2019), art. 110, §3, Definitions 3.1 and 3.2, p. 110:8; vectors for the contexts of Atkey, LICS 2018 (author's copy), §2.1, p. 2, which has no subsumption (§2.3, p. 5) |
 | `Graded/Substitution.v` | written | The usual stability order, as in `SystemT/Substitution.v` |
 | `Graded/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
-| `Graded/Sigma.v` | written | σ-calculus laws of Abadi, Cardelli, Curien and Lévy, JFP 1991 (authors' version): Clos, §3.1, p. 11; Id and derived laws, §3.2, pp. 17–18, as in `SystemT/Sigma.v` |
+| `Graded/Sigma.v` | written | σ-calculus laws of Abadi, Cardelli, Curien and Lévy, JFP 1991 (authors' version): Clos, §3.1, p. 11; derived laws, §3.2, pp. 17–18, as in `SystemT/Sigma.v` |
 | `Graded/Determinism.v` | written | Software Foundations vol. 2, v7.1 (2026-08-24), Norm: step_deterministic (§Determinism), value__normal (§Reduction), step_preserves_halting (§Normalization) |
 | `Graded/Normalization.v` | written | Tait 1967 (from memory), arranged as in Software Foundations vol. 2, v7.1 (2026-08-24), Norm: §The N relation, §Membership in N_T Is Invariant Under Reduction, §Completed Proof using N, with parallel substitution of related closed terms |
 | `Graded/UsageSubst.v` | written | Lemmas 2.4 and 2.5 of Atkey, LICS 2018 (author's copy), p. 5, without its side condition on the judgements' grades; Theorem 5.3 of `graded-type-theory` (Abel, Danielsson and Eriksson, PACMPL 7 (ICFP 2023), art. 220), p. 220:16, for one variable [3] |
@@ -187,7 +187,7 @@ written here on 2026-10-18, following the paper; no code adapted.
 | `Fuzz/Sensitivity.v` | written | Sensitivity annotations of Reed and Pierce, ICFP 2010 (author's copy), Fig. 2, p. 5, with ⊗E and !E at the factor 1, as a judgment over vectors as in `Graded/Usage.v` [1] |
 | `Fuzz/Substitution.v` | written | The usual stability order, as in `Graded/Substitution.v` |
 | `Fuzz/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994 |
-| `Fuzz/Sigma.v` | written | σ-calculus laws of Abadi, Cardelli, Curien and Lévy, JFP 1991 (authors' version): Clos, §3.1, p. 11; Id and derived laws, §3.2, pp. 17–18, as in `Graded/Sigma.v` |
+| `Fuzz/Sigma.v` | written | σ-calculus laws of Abadi, Cardelli, Curien and Lévy, JFP 1991 (authors' version): Clos, §3.1, p. 11; derived laws, §3.2, pp. 17–18, as in `Graded/Sigma.v` |
 | `Fuzz/Determinism.v` | written | Software Foundations vol. 2, v7.1 (2026-08-24), Norm: step_deterministic (§Determinism), value__normal (§Reduction), step_preserves_halting (§Normalization) |
 | `Fuzz/Normalization.v` | written | Tait 1967 (from memory), arranged as in Software Foundations vol. 2, v7.1 (2026-08-24), Norm: §The N relation, §Membership in N_T Is Invariant Under Reduction, §Completed Proof using N, with parallel substitution of related closed terms |
 | `Fuzz/Metric.v` | written | The metric on numbers (§2.1, p. 2) and the dot product of Theorem 6.4 (p. 11) of Reed and Pierce, ICFP 2010 (author's copy); `dot_var1`, `mul_inf` and `add_shuffle` written here on 2026-10-20 for NumFuzz's error soundness |
