@@ -23,7 +23,6 @@ Module R <: Loquat.LibCubical.EquivTypingRow.EquivJudgments.
   Definition contractible := Loquat.CartesianTarget.Equivalences.contractible.
   Definition hfiber := Loquat.CartesianTarget.Equivalences.hfiber.
   Definition equiv := Loquat.CartesianTarget.Equivalences.equiv.
-  Definition wf_ctx := Loquat.CartesianTarget.Typing.wf_ctx.
   Definition ty_ren_pi xi A B := eq_refl (ty_ren xi (TPi A B)).
   Definition contractible_def A := eq_refl (contractible A).
   Definition hfiber_def T B f b := eq_refl (hfiber T B f b).
@@ -33,7 +32,6 @@ Module R <: Loquat.LibCubical.EquivTypingRow.EquivJudgments.
   Definition W_pi := Loquat.CartesianTarget.Typing.W_pi.
   Definition W_sigma := Loquat.CartesianTarget.Typing.W_sigma.
   Definition W_path := Loquat.CartesianTarget.Typing.W_path.
-  Definition T_var := Loquat.CartesianTarget.Typing.T_var.
   Definition T_app := Loquat.CartesianTarget.Typing.T_app.
   Definition TE_pi := Loquat.CartesianTarget.Typing.TE_pi.
   Definition TE_sigma := Loquat.CartesianTarget.Typing.TE_sigma.

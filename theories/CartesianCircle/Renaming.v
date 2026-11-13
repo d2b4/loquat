@@ -3,8 +3,9 @@
     well-formed [Δ] into which the renaming maps [Γ]. Weakening and
     exchange of term variables are instances. At the end, the context
     that a judgment presupposes, and weakening of an equality of types
-    by a term variable and by a dimension, which the row of
-    [RowEquivTyping.v] takes.
+    by a term variable and by a dimension, and the well-formedness of
+    the type of a variable of a well-formed context, which the rows of
+    [RowEquivTyping.v] and [RowCtxConv.v] take.
 
     Source: Written here, following the admissible weakening and
     exchange of term variables of Angiuli, Brunerie, Coquand, Harper,
@@ -180,3 +181,9 @@ Lemma ty_eq_dshift phi Gamma A B :
   ty_eq phi Gamma A B ->
   ty_eq (cshift_ctx phi) (dshift_ctx Gamma) (ty_dshift A) (ty_dshift B).
 Proof. intros H; exact (proj1 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ H dshift). Qed.
+
+Lemma in_ctx_wf phi Gamma n A : wf_ctx phi Gamma -> in_ctx Gamma n A -> wf_ty phi Gamma A.
+Proof.
+  intros HG Hn; induction Hn as [Gamma A | Gamma A B n Hn IH];
+    inversion HG; subst; apply wf_ty_weaken; auto.
+Qed.

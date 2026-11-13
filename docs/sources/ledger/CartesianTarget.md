@@ -25,7 +25,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/IdentityLaws.v` | written | Angiuli et al., MSCS 2021, §2.16 (pp. 454–455); C4's `ComLaws.v`, its form of laws |
 | `CartesianTarget/Row.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's names for the module types of `LibCubical` |
 | `CartesianTarget/RowContexts.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's operations, membership of contexts, computations and laws for `LibCubical/ContextLaws.v` |
-| `CartesianTarget/RowTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C1a-Conj's entailment and order, C5's judgments and the rules for `LibCubical/KanSystemsRow.v` |
+| `CartesianTarget/RowTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C1a-Conj's entailment and order, C5's judgments, its well-formed contexts and the rules for `LibCubical/KanSystemsRow.v` |
 | `CartesianTarget/RowGlueTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's row of equal types of equivalences with its Glue types, and the rules and laws for `LibCubical/GlueTypingRow.v` |
 | `CartesianTarget/RowLaws.v` | written | The reuse pilot's rows of laws (`docs/experiments/cubical-reuse.md`, "`ComGlueLaws.v` whole, with `ComGlue.v`"): C5's substitutions, computation rules and laws for `LibCubical/ComGlueLaws.v`, `LibCubical/IdentityEquiv.v` and `LibCubical/ComU.v` |
 | `CartesianTarget/Equivalences.v` | written | `LibCubical/Equivalences.v` at C5's row, since 2026-11-13; the definitions were written for C2 following Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), and Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
@@ -39,7 +39,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/TypingLaws.v` | written | `Typing.v`'s premises; composition laws of `SubstLaws.v` and `SyntaxLaws.v`, rule Clos of the σ-calculus (Abadi et al., JFP 1991, authors' version, §3.1, p. 11) |
 | `CartesianTarget/CofStability.v` | written | C4's `CofStability.v`; Angiuli et al., MSCS 2021, §2.4 (p. 439) |
 | `CartesianTarget/DimStability.v` | written | C4's `DimStability.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
-| `CartesianTarget/Renaming.v` | written | C4's `Renaming.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441); holds `EquivTyping.v`'s context presupposed (C1c's `Presupposition.v`) and two weakenings of equal types since 2026-11-13 |
+| `CartesianTarget/Renaming.v` | written | C4's `Renaming.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441); holds `EquivTyping.v`'s context presupposed (C1c's `Presupposition.v`) and two weakenings of equal types since 2026-11-13; holds `CtxConv.v`'s `in_ctx_wf` since 2026-11-13 |
 | `CartesianTarget/Substitution.v` | written | C4's `Substitution.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 | `CartesianTarget/DimConv.v` | written | C4's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (pp. 439–440); Huber, arXiv 1607.04156v2, the observation before Remark 4.18 (p. 23) |
 | `CartesianTarget/Inversion.v` | written | C4's `Inversion.v` |
@@ -47,8 +47,9 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/RowEquivTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's single substitution, contractible types, homotopy fibers and equivalences, and the rules and lemmas for `LibCubical/EquivTypingRow.v` |
 | `CartesianTarget/KanSystems.v` | written | `LibCubical/KanSystemsRow.v` at C5's row of typing, since 2026-11-13, whose lemmas are `LibCubical/KanSystems.v`'s; C4's `KanSystems.v`; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
 | `CartesianTarget/KanTyping.v` | written | `LibCubical/KanTypingRow.v` at C5's row of the typing of compositions, since 2026-11-13, whose lemmas are `LibCubical/KanTyping.v`'s; C4's `KanTyping.v`; the paper's convention (§2.5, p. 441) types both sides of the equation, `Typing.v`'s rule its left side only |
-| `CartesianTarget/RowKanTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C1a-Conj's substitutions of cofibrations and entailed unifiers, C5's substitutions of dimensions, and the rules and lemmas for `LibCubical/KanTypingRow.v` |
-| `CartesianTarget/CtxConv.v` | written | C4's `CtxConv.v` |
+| `CartesianTarget/RowKanTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowCtxConv.v` with C1a-Conj's substitutions of cofibrations and entailed unifiers, C5's substitutions of dimensions, and the rules and lemmas for `LibCubical/KanTypingRow.v` |
+| `CartesianTarget/CtxConv.v` | written | `LibCubical/CtxConvRow.v`'s `Make` and `MakeLe` at C5's row of the instances of judgments by a unifier, since 2026-11-13, whose lemmas are `LibCubical/UnifierInst.v`'s; its lemma `in_ctx_wf` moved to `Renaming.v`; C4's `CtxConv.v`; Angiuli et al., MSCS 2021, §2.4 (p. 439) |
+| `CartesianTarget/RowCtxConv.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C1a-Conj's entailed unifiers and least cofibrations, C5's substitutions of term variables, and the rules and lemmas for `LibCubical/CtxConvRow.v` |
 | `CartesianTarget/TypingInversion.v` | written | C4's `TypingInversion.v` |
 | `CartesianTarget/FillTyping.v` | written | C4's `FillTyping.v` |
 | `CartesianTarget/Functionality.v` | written | C4's `Functionality.v`, with the cases of C5's new rules; Angiuli et al., MSCS 2021, §2.5, the functionality principles (p. 441), for every variable at once, and §2.6 (p. 441) |

@@ -2,7 +2,8 @@
     entailment and order, C4's judgments, and the rules and laws that
     `LibCubical/KanSystems.v` takes, the fields of
     `LibCubical/KanSystemsRow.v`'s [KanJudgments], each bound to C4's
-    own.
+    own. With them, C4's well-formed contexts and its rule of variables,
+    which `RowEquivTyping.v` and `RowCtxConv.v` both take.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -53,4 +54,6 @@ Module R <: Loquat.LibCubical.KanSystemsRow.KanJudgments.
   Definition E_absurd := Loquat.CartesianUniverses.Typing.E_absurd.
   Definition E_split_l := Loquat.CartesianUniverses.Typing.E_split_l.
   Definition E_split_r := Loquat.CartesianUniverses.Typing.E_split_r.
+  Definition wf_ctx := Loquat.CartesianUniverses.Typing.wf_ctx.
+  Definition T_var := Loquat.CartesianUniverses.Typing.T_var.
 End R.

@@ -8,7 +8,6 @@ identical theories/CartesianGlue/SyntaxLaws.v theories/CartesianPiSigma/SyntaxLa
 identical theories/CartesianGlue/SubstLaws.v theories/CartesianPiSigma/SubstLaws.v
 identical theories/CartesianGlue/Induction.v theories/CartesianPiSigma/Induction.v
 identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v
-identical theories/CartesianCircle/CtxConv.v theories/CartesianGlue/CtxConv.v
 identical theories/CartesianCircle/IdentityEquiv.v theories/CartesianGlue/IdentityEquiv.v
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianGlue/TypingInversion.v
 identical theories/CartesianCircle/FillTyping.v theories/CartesianGlue/FillTyping.v
@@ -50,7 +49,6 @@ identical theories/CartesianCircle/CheckerRules.v theories/CartesianGlue/Checker
 identical theories/CartesianCircle/CheckerIntro.v theories/CartesianGlue/CheckerIntro.v
 identical theories/CartesianCircle/CheckerGlue.v theories/CartesianGlue/CheckerGlue.v
 identical theories/CartesianCircle/HypInversion.v theories/CartesianGlue/HypInversion.v
-identical theories/CartesianCircle/CtxConv.v theories/CartesianPiSigma/CtxConv.v
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianPiSigma/TypingInversion.v
 identical theories/CartesianCircle/FillTyping.v theories/CartesianPiSigma/FillTyping.v
 identical theories/CartesianCircle/ComPathTyping.v theories/CartesianPiSigma/ComPathTyping.v
@@ -70,7 +68,6 @@ identical theories/CartesianPaths_SNe/SubjectReduction.v theories/CartesianUnive
 identical theories/CartesianTarget/ComLaws.v theories/CartesianUniverses/ComLaws.v
 identical theories/CartesianTarget/Induction.v theories/CartesianUniverses/Induction.v
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianTarget/TypingInversion.v
-identical theories/CartesianTarget/CtxConv.v theories/CartesianUniverses/CtxConv.v
 identical theories/CartesianTarget/IdentityTyping.v theories/CartesianUniverses/IdentityTyping.v
 identical theories/CartesianTarget/Computations.v theories/CartesianUniverses/Computations.v
 identical theories/CartesianTarget/CodeOrder.v theories/CartesianUniverses/ReadingOrder.v

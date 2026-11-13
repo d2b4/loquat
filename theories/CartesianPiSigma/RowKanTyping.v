@@ -1,9 +1,10 @@
-(** C1c's row of the typing of compositions: the row of `RowTyping.v`,
+(** C1c's row of the typing of compositions: the row of `RowCtxConv.v`,
     with C1a's substitutions of cofibrations, shifts and entailed
     unifiers, C1c's compositions, the computations and laws of its
     substitutions of dimensions, and the rules and lemmas that
-    `LibCubical/KanTyping.v` takes, the fields of `LibCubical/KanTypingRow.v`'s
-    [KanTypingJudgments], each bound to C1c's own.
+    `LibCubical/KanTyping.v` takes, the fields of
+    `LibCubical/KanTypingRow.v`'s [KanTypingJudgments], each bound to
+    C1c's own.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -13,12 +14,12 @@
 
     License: MIT. *)
 
-From Loquat.CartesianInterval Require Stability Stages Syntax SyntaxLaws Unifiers Unify.
-From Loquat.CartesianPiSigma Require ContextLaws DimConv DimStability Injectivity KanSystems RowTyping Syntax SyntaxLaws Typing.
+From Loquat.CartesianInterval Require Stability Stages Syntax SyntaxLaws Unifiers.
+From Loquat.CartesianPiSigma Require ContextLaws DimStability Injectivity KanSystems RowCtxConv Syntax SyntaxLaws Typing.
 From Loquat.LibCubical Require KanTypingRow.
 
 Module R <: Loquat.LibCubical.KanTypingRow.KanTypingJudgments.
-  Include Loquat.CartesianPiSigma.RowTyping.R.
+  Include Loquat.CartesianPiSigma.RowCtxConv.R.
   Definition cshift := Loquat.CartesianInterval.Syntax.cshift.
   Definition com := Loquat.CartesianPiSigma.Syntax.com.
   Definition dins1 := Loquat.CartesianInterval.Syntax.dins1.
@@ -26,7 +27,6 @@ Module R <: Loquat.LibCubical.KanTypingRow.KanTypingJudgments.
   Definition dpin1 := Loquat.CartesianInterval.Syntax.dpin1.
   Definition csubst := Loquat.CartesianInterval.Syntax.csubst.
   Definition cshift_ctx := Loquat.CartesianInterval.Syntax.cshift_ctx.
-  Definition entails_unifier := Loquat.CartesianInterval.Unify.entails_unifier.
   Definition dsubst_d0 sigma := eq_refl (dsubst sigma d0).
   Definition dsubst_d1 sigma := eq_refl (dsubst sigma d1).
   Definition dins1_S n := eq_refl (dins1 (S n)).
@@ -53,7 +53,6 @@ Module R <: Loquat.LibCubical.KanTypingRow.KanTypingJudgments.
   Definition tm_eq_dsubst := proj2 (proj2 (proj2 (proj2 Loquat.CartesianPiSigma.DimStability.judg_dsubst))).
   Definition T_com := Loquat.CartesianPiSigma.Typing.T_com.
   Definition TE_sym := Loquat.CartesianPiSigma.Typing.TE_sym.
-  Definition ty_eq_dsubst_conv := Loquat.CartesianPiSigma.DimConv.ty_eq_dsubst_conv.
   Definition wf_ty_incl := Loquat.CartesianPiSigma.KanSystems.wf_ty_incl.
   Definition wf_path_inv := Loquat.CartesianPiSigma.Injectivity.wf_path_inv.
   Definition split3_typed := Loquat.CartesianPiSigma.KanSystems.split3_typed.

@@ -1,4 +1,4 @@
-(** C3's row of the typing of compositions: the row of `RowTyping.v`,
+(** C3's row of the typing of compositions: the row of `RowCtxConv.v`,
     with C1a's substitutions of cofibrations, shifts and entailed
     unifiers, the computations and laws of its substitutions of
     dimensions, and the rules and lemmas that `LibCubical/KanTyping.v`
@@ -13,16 +13,15 @@
 
     License: MIT. *)
 
-From Loquat.CartesianInterval Require Stability Stages Syntax SyntaxLaws Unifiers Unify.
-From Loquat.CartesianCircle Require ContextLaws DimConv DimStability Injectivity KanSystems RowTyping SyntaxLaws Typing.
+From Loquat.CartesianInterval Require Stability Stages Syntax SyntaxLaws Unifiers.
+From Loquat.CartesianCircle Require ContextLaws DimStability Injectivity KanSystems RowCtxConv Typing.
 From Loquat.LibCubical Require KanTypingRow.
 
 Module R <: Loquat.LibCubical.KanTypingRow.KanTypingJudgments.
-  Include Loquat.CartesianCircle.RowTyping.R.
+  Include Loquat.CartesianCircle.RowCtxConv.R.
   Definition dins1 := Loquat.CartesianInterval.Syntax.dins1.
   Definition dswap := Loquat.CartesianInterval.Syntax.dswap.
   Definition dpin1 := Loquat.CartesianInterval.Syntax.dpin1.
-  Definition entails_unifier := Loquat.CartesianInterval.Unify.entails_unifier.
   Definition dins1_S n := eq_refl (dins1 (S n)).
   Definition dswap_SS n := eq_refl (dswap (S (S n))).
   Definition cshift_def a := eq_refl (cshift a).
@@ -44,7 +43,6 @@ Module R <: Loquat.LibCubical.KanTypingRow.KanTypingJudgments.
   Definition tm_eq_dsubst := proj2 (proj2 (proj2 (proj2 Loquat.CartesianCircle.DimStability.judg_dsubst))).
   Definition T_com := Loquat.CartesianCircle.Typing.T_com.
   Definition TE_sym := Loquat.CartesianCircle.Typing.TE_sym.
-  Definition ty_eq_dsubst_conv := Loquat.CartesianCircle.DimConv.ty_eq_dsubst_conv.
   Definition wf_ty_incl := Loquat.CartesianCircle.KanSystems.wf_ty_incl.
   Definition wf_path_inv := Loquat.CartesianCircle.Injectivity.wf_path_inv.
   Definition split3_typed := Loquat.CartesianCircle.KanSystems.split3_typed.

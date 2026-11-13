@@ -1,4 +1,4 @@
-(** C5's row of the typing of compositions: the row of `RowTyping.v`,
+(** C5's row of the typing of compositions: the row of `RowCtxConv.v`,
     with C1a-Conj's substitutions of cofibrations, shifts and entailed
     unifiers, the computations and laws of its substitutions of
     dimensions, and the rules and lemmas that `LibCubical/KanTyping.v`
@@ -14,16 +14,15 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Syntax SyntaxLaws.
-From Loquat.CartesianInterval_Conj Require Decision Stability Syntax Unifiers.
-From Loquat.CartesianTarget Require ContextLaws DimConv DimStability Inversion KanSystems RowTyping SyntaxLaws Typing.
+From Loquat.CartesianInterval_Conj Require Stability Syntax Unifiers.
+From Loquat.CartesianTarget Require ContextLaws DimStability Inversion KanSystems RowCtxConv Typing.
 From Loquat.LibCubical Require KanTypingRow.
 
 Module R <: Loquat.LibCubical.KanTypingRow.KanTypingJudgments.
-  Include Loquat.CartesianTarget.RowTyping.R.
+  Include Loquat.CartesianTarget.RowCtxConv.R.
   Definition dins1 := Loquat.CartesianInterval.Syntax.dins1.
   Definition dswap := Loquat.CartesianInterval.Syntax.dswap.
   Definition dpin1 := Loquat.CartesianInterval.Syntax.dpin1.
-  Definition entails_unifier := Loquat.CartesianInterval_Conj.Decision.entails_unifier.
   Definition dins1_S n := eq_refl (dins1 (S n)).
   Definition dswap_SS n := eq_refl (dswap (S (S n))).
   Definition cshift_def a := eq_refl (cshift a).
@@ -45,7 +44,6 @@ Module R <: Loquat.LibCubical.KanTypingRow.KanTypingJudgments.
   Definition tm_eq_dsubst := proj2 (proj2 (proj2 (proj2 Loquat.CartesianTarget.DimStability.judg_dsubst))).
   Definition T_com := Loquat.CartesianTarget.Typing.T_com.
   Definition TE_sym := Loquat.CartesianTarget.Typing.TE_sym.
-  Definition ty_eq_dsubst_conv := Loquat.CartesianTarget.DimConv.ty_eq_dsubst_conv.
   Definition wf_ty_incl := Loquat.CartesianTarget.KanSystems.wf_ty_incl.
   Definition wf_path_inv := Loquat.CartesianTarget.Inversion.wf_path_inv.
   Definition split3_typed := Loquat.CartesianTarget.KanSystems.split3_typed.

@@ -1,7 +1,9 @@
 (** Stability of the judgments of C1c under the renaming of term
     variables: a judgment made in [Γ] holds of its renaming in any
     well-formed [Δ] into which the renaming maps [Γ]. Weakening and
-    exchange of term variables are instances.
+    exchange of term variables are instances. At the end, the type of a
+    variable of a well-formed context is well formed, which the row of
+    [RowCtxConv.v] takes.
 
     Source: Written here, following the admissible weakening and
     exchange of term variables of Angiuli, Brunerie, Coquand, Harper,
@@ -146,4 +148,12 @@ Corollary tm_eq_ren phi Gamma Delta xi t u A :
   tm_eq phi Delta (tm_ren xi t) (tm_ren xi u) (ty_ren xi A).
 Proof.
   intros Hxi HD H; exact (proj2 (proj2 (proj2 (proj2 judg_ren))) _ _ _ _ _ H _ _ Hxi HD).
+Qed.
+
+(** * Contexts *)
+
+Lemma in_ctx_wf phi Gamma n A : wf_ctx phi Gamma -> in_ctx Gamma n A -> wf_ty phi Gamma A.
+Proof.
+  intros HG Hn; induction Hn as [Gamma A | Gamma A B n Hn IH];
+    inversion HG; subst; apply wf_ty_weaken; auto.
 Qed.

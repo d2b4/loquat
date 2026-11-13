@@ -2,7 +2,8 @@
     entailment and order, the syntax of systems and paths, C1c's
     judgments, and the rules and laws that `LibCubical/KanSystems.v`
     takes, the fields of `LibCubical/KanSystemsRow.v`'s [KanJudgments],
-    each bound to C1c's own.
+    each bound to C1c's own. With them, C1c's well-formed contexts and
+    its rule of variables, which `RowCtxConv.v` takes.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -61,4 +62,6 @@ Module R <: Loquat.LibCubical.KanSystemsRow.KanJudgments.
   Definition E_absurd := Loquat.CartesianPiSigma.Typing.E_absurd.
   Definition E_split_l := Loquat.CartesianPiSigma.Typing.E_split_l.
   Definition E_split_r := Loquat.CartesianPiSigma.Typing.E_split_r.
+  Definition wf_ctx := Loquat.CartesianPiSigma.Typing.wf_ctx.
+  Definition T_var := Loquat.CartesianPiSigma.Typing.T_var.
 End R.
