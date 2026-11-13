@@ -843,18 +843,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C1a's `KanPathSubst.v` names a deleted file (found 2026-11-13): its
-  header says it was written "for LibCubical's OpenKanPath.v, whose
-  hypotheses they discharge for C1c to C3", and its row in
-  `docs/sources/ledger/CartesianInterval.md` ends "for
-  `LibCubical/OpenKanPath.v`", but the twenty-sixth (p3) batch
-  (9bc8a738) moved that section file to `LibCubical/OpenKanPathRow.v`,
-  where the laws are fields of the module type `OpenKanPathJudgments`
-  that C1c's to C3's `RowOpenKanPath.v` bind by alias, not hypotheses
-  that the rungs discharge. Fixing it gains a header and ledger row a
-  reader can follow to the file that uses the laws. Nothing builds on
-  it. Fix: the header's source sentence and the ledger row name
-  `LibCubical/OpenKanPathRow.v` and the rows that alias the laws; no
-  statement changes. The other present-tense references to the files
-  folded on 2026-11-13 were checked and are history ("until", "since").

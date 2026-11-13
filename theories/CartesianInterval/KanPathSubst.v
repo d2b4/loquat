@@ -6,9 +6,10 @@
     index by computation, after splitting it into [0], [1] and the
     rest.
 
-    Source: Written here, for LibCubical's OpenKanPath.v, whose
-    hypotheses they discharge for C1c to C3; the proofs are those that
-    C1c's to C3's OpenKanPath.v gave inline, after Angiuli et al.,
+    Source: Written here, for LibCubical's OpenKanPathRow.v, whose
+    module type [OpenKanPathJudgments] takes them as fields, which C1c's
+    to C3's RowOpenKanPath.v bind to these lemmas; the proofs are those
+    that C1c's to C3's OpenKanPath.v gave inline, after Angiuli et al.,
     Syntax and models of Cartesian cubical type theory, MSCS 31, 2021,
     published version, §2.10 (p. 447).
 
