@@ -10,7 +10,6 @@ identical theories/CartesianGlue/Induction.v theories/CartesianPiSigma/Induction
 identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v
 identical theories/CartesianCircle/CtxConv.v theories/CartesianGlue/CtxConv.v
 identical theories/CartesianCircle/EquivTyping.v theories/CartesianGlue/EquivTyping.v
-identical theories/CartesianCircle/KanSystems.v theories/CartesianGlue/KanSystems.v
 identical theories/CartesianCircle/IdentityEquiv.v theories/CartesianGlue/IdentityEquiv.v
 identical theories/CartesianCircle/KanTyping.v theories/CartesianGlue/KanTyping.v
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianGlue/TypingInversion.v
@@ -54,7 +53,6 @@ identical theories/CartesianCircle/CheckerIntro.v theories/CartesianGlue/Checker
 identical theories/CartesianCircle/CheckerGlue.v theories/CartesianGlue/CheckerGlue.v
 identical theories/CartesianCircle/HypInversion.v theories/CartesianGlue/HypInversion.v
 identical theories/CartesianCircle/CtxConv.v theories/CartesianPiSigma/CtxConv.v
-identical theories/CartesianCircle/KanSystems.v theories/CartesianPiSigma/KanSystems.v
 identical theories/CartesianCircle/KanTyping.v theories/CartesianPiSigma/KanTyping.v
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianPiSigma/TypingInversion.v
 identical theories/CartesianCircle/FillTyping.v theories/CartesianPiSigma/FillTyping.v
@@ -70,7 +68,6 @@ identical theories/CartesianCircle/KanTyping.v theories/CartesianPaths/KanTyping
 identical theories/CartesianCircle/SyntaxLaws.v theories/CartesianUniverses/SyntaxLaws.v
 identical theories/CartesianCircle/SubstLaws.v theories/CartesianUniverses/SubstLaws.v
 identical theories/CartesianCircle/EquivTyping.v theories/CartesianUniverses/EquivTyping.v
-identical theories/CartesianCircle/KanSystems.v theories/CartesianUniverses/KanSystems.v
 identical theories/CartesianCircle/SysLaws.v theories/CartesianUniverses/SysLaws.v
 identical theories/CartesianCircle/KanTyping.v theories/CartesianUniverses/KanTyping.v
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianUniverses/TypingInversion.v
@@ -79,7 +76,6 @@ identical theories/CartesianPaths_SNe/SubjectReduction.v theories/CartesianUnive
 identical theories/CartesianTarget/ComLaws.v theories/CartesianUniverses/ComLaws.v
 identical theories/CartesianTarget/Induction.v theories/CartesianUniverses/Induction.v
 identical theories/CartesianCircle/EquivTyping.v theories/CartesianTarget/EquivTyping.v
-identical theories/CartesianCircle/KanSystems.v theories/CartesianTarget/KanSystems.v
 identical theories/CartesianCircle/KanTyping.v theories/CartesianTarget/KanTyping.v
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianTarget/TypingInversion.v
 identical theories/CartesianTarget/GlueTyping.v theories/CartesianUniverses/GlueTyping.v

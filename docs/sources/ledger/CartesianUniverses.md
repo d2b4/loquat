@@ -17,6 +17,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/Syntax.v` | written | C3's `Syntax.v`; Angiuli et al., MSCS 2021, §2.12 (pp. 449–450); D3's `DeclarativeTyping.v` |
 | `CartesianUniverses/Row.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C4's names for the module types of `LibCubical` |
 | `CartesianUniverses/RowContexts.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C4's operations, membership of contexts, computations and laws for `LibCubical/ContextLaws.v` |
+| `CartesianUniverses/RowTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C1a's entailment and order, C4's judgments and the rules for `LibCubical/KanSystemsRow.v` |
 | `CartesianUniverses/RowLaws.v` | written | The reuse pilot's rows of laws (`docs/experiments/cubical-reuse.md`, "`ComGlueLaws.v` whole, with `ComGlue.v`"): C4's substitutions, computation rules and laws for `LibCubical/ComGlueLaws.v`, `LibCubical/IdentityEquiv.v` and `LibCubical/ComU.v` |
 | `CartesianUniverses/Equivalences.v` | written | `LibCubical/Equivalences.v` at C4's row, since 2026-11-13; the definitions were written for C2 following Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), and Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
 | `CartesianUniverses/ComGlue.v` | written | `LibCubical/ComGlue.v` at C4's row, since 2026-11-13; the definitions were written for C2 following Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449) |
@@ -45,7 +46,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/IdentityTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityFibers.v`; the proofs are `LibCubical/IdentityTyping.v`'s |
 | `CartesianUniverses/IdentityEquivTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityEquiv.v`; the proofs are `LibCubical/IdentityEquivTyping.v`'s |
 | `CartesianUniverses/Inversion.v` | written | C3's `Injectivity.v`, its first two sections |
-| `CartesianUniverses/KanSystems.v` | written | C3's `KanSystems.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanSystems.v`'s since 2026-11-02; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
+| `CartesianUniverses/KanSystems.v` | written | `LibCubical/KanSystemsRow.v` at C4's row of typing, since 2026-11-13, whose lemmas are `LibCubical/KanSystems.v`'s; C3's `KanSystems.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
 | `CartesianUniverses/KanTyping.v` | written | C3's `KanTyping.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/KanTyping.v`'s since 2026-11-02; the paper's convention (§2.5, p. 441) types both sides of the equation, `Typing.v`'s rule its left side only |
 | `CartesianUniverses/FillTyping.v` | written | C3's `FillTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442 and 444); its proofs are `LibCubical/FillTyping.v`'s since 2026-11-02 |
 | `CartesianUniverses/TypingInversion.v` | written | C3's `TypingInversion.v`; Angiuli et al., MSCS 2021, §§2.1–2.11, 2.13 (pp. 435–451), equality reflection §2.4 (p. 439) |

@@ -339,10 +339,9 @@ identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v  
 identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianPiSigma/NbeSemJudg.v  imports C2's NbeReifyTy, NbeSubst, SubstLaws and EvalStageExt
 identical theories/CartesianGlue/NbeSemIfStage.v theories/CartesianPiSigma/NbeSemIfStage.v  imports C2's NbeSemMotive and SubstLaws
 
-# C2 and C3, top level (137): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer, NbeRegular, NbePerExt, NbePerLaws, NbeGlue, NbeSim, NbeCofinal and NbePerRen, whose cases the proofs cover unchanged.
+# C2 and C3, top level (136): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer, NbeRegular, NbePerExt, NbePerLaws, NbeGlue, NbeSim, NbeCofinal and NbePerRen, whose cases the proofs cover unchanged.
 identical theories/CartesianCircle/CtxConv.v theories/CartesianGlue/CtxConv.v  imports C3's DimConv, Substitution and CofStability
 identical theories/CartesianCircle/EquivTyping.v theories/CartesianGlue/EquivTyping.v  imports C3's Substitution
-identical theories/CartesianCircle/KanSystems.v theories/CartesianGlue/KanSystems.v  imports C3's Injectivity and CofStability
 identical theories/CartesianCircle/IdentityEquiv.v theories/CartesianGlue/IdentityEquiv.v  imports C3's IdentityFibers
 identical theories/CartesianCircle/KanTyping.v theories/CartesianGlue/KanTyping.v  imports C3's KanSystems and DimConv
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianGlue/TypingInversion.v  imports C3's DimConv and KanTyping
@@ -478,9 +477,8 @@ identical theories/CartesianCircle/CheckerGlue.v theories/CartesianGlue/CheckerG
 identical theories/CartesianCircle/HypInversion.v theories/CartesianGlue/HypInversion.v  imports C3's Primes, Inversion, Injectivity, TypingInversion and more
 identical theories/CartesianCircle/GluingEquiv.v theories/CartesianGlue/GluingEquiv.v  imports C3's GluingSubst, GluingPiSigma, GluingPaths, GluingValid, Equivalences, EquivTyping and more
 
-# C1c and C3, top level (39): C3's terms add Glue types and the circle to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C3's SubstLaws, Substitution, Injectivity, DimConv, Functionality, OpenKan, OpenSubst, OpenConversion, NbeRegular, NbePerLaws, NbeSim, NbeCofinal and NbePerRen. C2's copies are listed above with C3's.
+# C1c and C3, top level (38): C3's terms add Glue types and the circle to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C3's SubstLaws, Substitution, Injectivity, DimConv, Functionality, OpenKan, OpenSubst, OpenConversion, NbeRegular, NbePerLaws, NbeSim, NbeCofinal and NbePerRen. C2's copies are listed above with C3's.
 identical theories/CartesianCircle/CtxConv.v theories/CartesianPiSigma/CtxConv.v  imports C3's DimConv, Substitution and CofStability
-identical theories/CartesianCircle/KanSystems.v theories/CartesianPiSigma/KanSystems.v  imports C3's Injectivity and CofStability
 identical theories/CartesianCircle/KanTyping.v theories/CartesianPiSigma/KanTyping.v  imports C3's KanSystems and DimConv
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianPiSigma/TypingInversion.v  imports C3's DimConv and KanTyping
 identical theories/CartesianCircle/FillTyping.v theories/CartesianPiSigma/FillTyping.v  imports C3's KanTyping
@@ -522,11 +520,10 @@ identical theories/CartesianCircle/SubstInstances.v theories/CartesianPiSigma/Su
 # C1b and C3, top level (1): C3's terms add Π, Σ, Glue types and the circle to C1b's (systems-and-layers.md), and its judgments their rules; these reach them through C3's KanSystems and DimConv. C1c's and C2's copies are listed above with C3's.
 identical theories/CartesianCircle/KanTyping.v theories/CartesianPaths/KanTyping.v  imports C3's KanSystems and DimConv
 
-# C3 and C4, top level (10): C4's terms add the universes and their codes to C3's (systems-and-layers.md), and its judgments their rules; these reach them through C4's Syntax, SyntaxLaws, SubstLaws, Equivalences, ComLaws, DimConv, Substitution, CofStability, Inversion, KanSystems, KanTyping, FillTyping, EquivTyping, ComGlueLaws, Functionality, FiberTyping, WeakGlueTyping, TypingInversion, Typing and NbeCompleteness, whose cases the proofs cover unchanged. C2's and C1c's copies are listed above with C3's.
+# C3 and C4, top level (9): C4's terms add the universes and their codes to C3's (systems-and-layers.md), and its judgments their rules; these reach them through C4's Syntax, SyntaxLaws, SubstLaws, Equivalences, ComLaws, DimConv, Substitution, CofStability, Inversion, KanSystems, KanTyping, FillTyping, EquivTyping, ComGlueLaws, Functionality, FiberTyping, WeakGlueTyping, TypingInversion, Typing and NbeCompleteness, whose cases the proofs cover unchanged. C2's and C1c's copies are listed above with C3's.
 identical theories/CartesianCircle/SyntaxLaws.v theories/CartesianUniverses/SyntaxLaws.v  imports C4's Syntax
 identical theories/CartesianCircle/SubstLaws.v theories/CartesianUniverses/SubstLaws.v  imports C4's SyntaxLaws
 identical theories/CartesianCircle/EquivTyping.v theories/CartesianUniverses/EquivTyping.v  imports C4's Substitution
-identical theories/CartesianCircle/KanSystems.v theories/CartesianUniverses/KanSystems.v  imports C4's Inversion and CofStability
 identical theories/CartesianCircle/SysLaws.v theories/CartesianUniverses/SysLaws.v  imports C4's SyntaxLaws, TypingInversion, CofStability, Inversion, Presupposition and Functionality
 identical theories/CartesianCircle/KanTyping.v theories/CartesianUniverses/KanTyping.v  imports C4's KanSystems and DimConv
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianUniverses/TypingInversion.v  imports C4's DimConv and KanTyping
@@ -545,11 +542,10 @@ identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianGlue_Plain/NbeSe
 # C1b-SNe and C4-SNe, top level (1): C4-SNe's terms are C4's, which add Π, Σ, Glue types, the circle and universes to C1b-SNe's (systems-and-layers.md), and its judgments add one universe with its codes; this reaches them through C4-SNe's Reduction, whose rules give no code a step, so the proofs cover them unchanged.
 identical theories/CartesianPaths_SNe/SubjectReduction.v theories/CartesianUniverses_SNe/SubjectReduction.v  imports C4-SNe's Reduction
 
-# C4 and C5, top level (101): C5's terms add natural numbers, the empty type, unit, sums, identity types and their codes to C4's, over C1a-Conj's cofibrations (systems-and-layers.md); these reach them through C5's Syntax, SubstLaws, KanEquations, ComLaws, ComGlue, ComGlueLaws, IdentityEquiv, Typing and IdentityLaws. Eight are C3's too, against whose copies the check reports them.
+# C4 and C5, top level (100): C5's terms add natural numbers, the empty type, unit, sums, identity types and their codes to C4's, over C1a-Conj's cofibrations (systems-and-layers.md); these reach them through C5's Syntax, SubstLaws, KanEquations, ComLaws, ComGlue, ComGlueLaws, IdentityEquiv, Typing and IdentityLaws. Eight are C3's too, against whose copies the check reports them.
 identical theories/CartesianTarget/ComLaws.v theories/CartesianUniverses/ComLaws.v  imports C5's SubstLaws, ContextLaws and KanEquations
 identical theories/CartesianTarget/Induction.v theories/CartesianUniverses/Induction.v  imports C5's Typing, ComGlueLaws and IdentityLaws
 identical theories/CartesianCircle/EquivTyping.v theories/CartesianTarget/EquivTyping.v  imports C5's Substitution
-identical theories/CartesianCircle/KanSystems.v theories/CartesianTarget/KanSystems.v  imports C5's Inversion and CofStability
 identical theories/CartesianCircle/KanTyping.v theories/CartesianTarget/KanTyping.v  imports C5's KanSystems and DimConv
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianTarget/TypingInversion.v  imports C5's DimConv and KanTyping
 identical theories/CartesianTarget/GlueTyping.v theories/CartesianUniverses/GlueTyping.v  imports C5's CofStability, IdentitySquare and Inversion

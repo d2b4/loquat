@@ -25,6 +25,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/IdentityLaws.v` | written | Angiuli et al., MSCS 2021, §2.16 (pp. 454–455); C4's `ComLaws.v`, its form of laws |
 | `CartesianTarget/Row.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's names for the module types of `LibCubical` |
 | `CartesianTarget/RowContexts.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's operations, membership of contexts, computations and laws for `LibCubical/ContextLaws.v` |
+| `CartesianTarget/RowTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C1a-Conj's entailment and order, C5's judgments and the rules for `LibCubical/KanSystemsRow.v` |
 | `CartesianTarget/RowLaws.v` | written | The reuse pilot's rows of laws (`docs/experiments/cubical-reuse.md`, "`ComGlueLaws.v` whole, with `ComGlue.v`"): C5's substitutions, computation rules and laws for `LibCubical/ComGlueLaws.v`, `LibCubical/IdentityEquiv.v` and `LibCubical/ComU.v` |
 | `CartesianTarget/Equivalences.v` | written | `LibCubical/Equivalences.v` at C5's row, since 2026-11-13; the definitions were written for C2 following Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), and Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
 | `CartesianTarget/ComGlue.v` | written | `LibCubical/ComGlue.v` at C5's row, since 2026-11-13; the definitions were written for C2 following Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449) |
@@ -42,7 +43,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/DimConv.v` | written | C4's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (pp. 439–440); Huber, arXiv 1607.04156v2, the observation before Remark 4.18 (p. 23) |
 | `CartesianTarget/Inversion.v` | written | C4's `Inversion.v` |
 | `CartesianTarget/EquivTyping.v` | written | C4's `EquivTyping.v` |
-| `CartesianTarget/KanSystems.v` | written | C4's `KanSystems.v`; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
+| `CartesianTarget/KanSystems.v` | written | `LibCubical/KanSystemsRow.v` at C5's row of typing, since 2026-11-13, whose lemmas are `LibCubical/KanSystems.v`'s; C4's `KanSystems.v`; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
 | `CartesianTarget/KanTyping.v` | written | C4's `KanTyping.v`; the paper's convention (§2.5, p. 441) types both sides of the equation, `Typing.v`'s rule its left side only |
 | `CartesianTarget/CtxConv.v` | written | C4's `CtxConv.v` |
 | `CartesianTarget/TypingInversion.v` | written | C4's `TypingInversion.v` |
