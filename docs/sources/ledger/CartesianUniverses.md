@@ -79,7 +79,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/EvalExamples.v` | written | C3's examples in its `Evaluation.v`; the universes' equations of C4's `Typing.v` |
 | `CartesianUniverses/FuelOrder.v` | written | C3's `FuelOrder.v`; Abel, habilitation thesis, §3.2 (p. 21) |
 | `CartesianUniverses/Fuel.v` | written | C3's `Fuel.v`; Abel, habilitation thesis, §3.2 (p. 21) |
-| `CartesianUniverses/ReadingLaws.v` | written | C3's `ReadingLaws.v` |
+| `CartesianUniverses/ReadingLaws.v` | written | C3's `ReadingLaws.v`; since 2026-11-13 `vunglue_at_env`, moved from `Computations.v` |
 | `CartesianUniverses/ReadingReq.v` | written | C3's `ReadingReq.v`, with codes |
 | `CartesianUniverses/RenLaws.v` | written | C3's `RenLaws.v`; Abel, habilitation thesis, §3.2 (p. 21), which renames nothing |
 | `CartesianUniverses/EvalRen.v` | written | C3's `EvalRen.v`; Abel, habilitation thesis, §3.2 (p. 21), which renames nothing |
@@ -88,7 +88,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/EvalStage.v` | written | C3's `EvalStage.v` |
 | `CartesianUniverses/Similarity.v` | written | C3's `Similarity.v`; Abel, habilitation thesis, §3.5 (p. 26, footnote 8) |
 | `CartesianUniverses/EvalSimilar.v` | written | C3's `EvalSimilar.v` |
-| `CartesianUniverses/Computations.v` | written | C3's `Computations.v`; Abel, habilitation thesis, §3.2 (p. 21) |
+| `CartesianUniverses/Computations.v` | written | C3's `Computations.v`; Abel, habilitation thesis, §3.2 (p. 21); since 2026-11-13 `LibCubical/ComputationsRow.v` at C4's row of the computations, which gives its definitions and lemmas, its `vunglue_at_env` moved to `ReadingLaws.v` |
+| `CartesianUniverses/RowComputations.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C4's row of the computations of normalization by evaluation, with C1a's stages, C4's readings, evaluation and readback, and the laws for `LibCubical/ComputationsRow.v` |
 | `CartesianUniverses/NbePerS1.v` | written | C3's `NbePerS1.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
 | `CartesianUniverses/NbePer.v` | written | C3's `NbePer.v`; McTT `theories/Core/Semantic/PER/Definitions.v` at `2643df3` (MIT), `per_univ_elem_core` and `per_univ_elem`; at Glue types the equivalences related at `equiv` (`Equivalences.v`) |
 | `CartesianUniverses/NbeRelations.v` | written | split from C4's `NbePer.v`, whose row gives its sources |

@@ -1,6 +1,7 @@
 (** Extensionality of C5's evaluation and readback in the environment
     and the stage, up to the equality [req] of ReadingReq.v, and laws
-    of [req] on the parts of readings, with their inversions.
+    of [req] on the parts of readings, with their inversions; and
+    [unglue] reads no term variable of its environment.
 
     Source: Written here, following C4's ReadingLaws.v
     (CartesianUniverses), with the readings [RInl], [RInr] and
@@ -232,3 +233,10 @@ Proof.
   - destruct (rnfo b) as [y |] eqn:E'; [| reflexivity].
     rewrite <- E; exact (rnfo_le _ _ (proj2 H) _ E').
 Qed.
+
+(** [unglue] reads no term variable of its environment; moved here from
+    Computations.v, whose functor (LibCubical's ComputationsRow.v) takes
+    it as a law. *)
+Lemma vunglue_at_env n a rho rho' delta wf g :
+  vunglue_at n a rho delta wf g = vunglue_at n a rho' delta wf g.
+Proof. destruct n; reflexivity. Qed.

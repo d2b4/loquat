@@ -90,7 +90,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/Fuel.v` | written | C4's `Fuel.v`; monotonicity in the fuel, with the new types |
 | `CartesianTarget/FuelLaws.v` | written | C4's `Fuel.v`; its components, the environment of a context, the normalization function and the search |
 | `CartesianTarget/ReadingReq.v` | written | C4's `ReadingReq.v`; the readings of sums and identity types |
-| `CartesianTarget/ReadingLaws.v` | written | C4's `ReadingLaws.v`; the readings of sums and identity types |
+| `CartesianTarget/ReadingLaws.v` | written | C4's `ReadingLaws.v`; the readings of sums and identity types; since 2026-11-13 `vunglue_at_env`, moved from `Computations.v` |
 | `CartesianTarget/RenLaws.v` | written | C4's `RenLaws.v`; the compositions over clauses and the readings of sums and identity types |
 | `CartesianTarget/EvalRen.v` | written | C4's `EvalRen.v`; Abel, habilitation thesis, §3.2 (p. 21), which renames nothing; the new types and eliminators |
 | `CartesianTarget/StageLaws.v` | written | C4's `StageLaws.v`; the readings of injections and of elements of identity types, the stuck compositions over clauses |
@@ -107,7 +107,8 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/LiftFuel.v` | written | C4's `LiftFuel.v`; the new types and eliminators from C5's `Fuel.v`, with a neutral's type the same or its lift |
 | `CartesianTarget/LiftReadback.v` | written | C4's `LiftReadback.v`; the new codes |
 | `CartesianTarget/ReadingOrder.v` | written | no source: the laws of an order on C5's readings, stated once; `clauses_forall_le`, `clauses_forall_gap` and `vidcof_le` moved from `FuelOrder.v` |
-| `CartesianTarget/Computations.v` | written | C4's `Computations.v`, kept over C5's readings |
+| `CartesianTarget/Computations.v` | written | C4's `Computations.v`, kept over C5's readings; since 2026-11-13 `LibCubical/ComputationsRow.v` at C5's row of the computations, which gives its definitions and lemmas, its `vunglue_at_env` moved to `ReadingLaws.v` |
+| `CartesianTarget/RowComputations.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's row of the computations of normalization by evaluation, with C1a's stages, C5's readings, evaluation and readback, and the laws for `LibCubical/ComputationsRow.v` |
 | `CartesianTarget/NbePerS1.v` | written | C4's `NbePerS1.v`; C1a-Conj's cofibrations |
 | `CartesianTarget/NbeKanClause.v` | written | C4's `NbeKanClause.v`; C1a-Conj's cofibrations |
 | `CartesianTarget/NbePer.v` | written | C4's `NbePer.v`; clauses at nat, empty, unit, sums and identity types (decisions.md, 2026-11-08) |

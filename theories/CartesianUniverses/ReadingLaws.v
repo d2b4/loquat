@@ -1,7 +1,8 @@
 (** Laws of C4's readings, after the order and renaming of ReadingReq.v:
     evaluation and readback at one fuel respect equivalent environments
     and stages equal pointwise; and readings are equivalent when their
-    parts are, and only then.
+    parts are, and only then; and [unglue] reads no term variable of its
+    environment.
 
     Source: Written here, following C3's ReadingLaws.v
     (CartesianCircle), with codes [RCode], and through it C2's, C1c's
@@ -210,3 +211,10 @@ Proof.
   - destruct (rnfo b) as [y |] eqn:E'; [| reflexivity].
     rewrite <- E; exact (rnfo_le _ _ _ (proj2 H) E').
 Qed.
+
+(** [unglue] reads no term variable of its environment; moved here from
+    Computations.v, whose functor (LibCubical's ComputationsRow.v) takes
+    it as a law. *)
+Lemma vunglue_at_env n a rho rho' delta wf g :
+  vunglue_at n a rho delta wf g = vunglue_at n a rho' delta wf g.
+Proof. destruct n; reflexivity. Qed.
