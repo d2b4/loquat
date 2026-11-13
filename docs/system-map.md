@@ -844,14 +844,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `RowContexts.v` of C1c to C5 names a deleted file (found 2026-11-13):
-  each header says its fields are what "`LibCubical/Contexts.v` takes",
-  but the sixteenth (p3) batch folded that section file into
-  `LibCubical/ContextLaws.v`'s functor and deleted it. Fixing it gains
-  headers that point at the file that exists; nothing builds on them.
-  Fix: name `ContextLaws.v`'s [Make] in the five headers, and grep
-  `theories/` for any other name of the four section files folded since
-  (`FillTyping.v`, `GlueTyping.v`, `IdentityTyping.v`, `OpenIntro.v`).
 - C4's and C5's `IdentitySquare.v` hold a second subject, copied, over
   the line guideline (found 2026-11-13): the seventeenth (p3) batch moved
   the homotopy fiber of the identity (`fibX`, `fiberTy`) and nine laws

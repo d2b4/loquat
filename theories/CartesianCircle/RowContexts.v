@@ -1,12 +1,12 @@
 (** C3's row of contexts: the row of `Row.v`, with the operations of
     C1a's dimension terms and of C3's syntax, C3's membership of
-    contexts, and the computations and laws that `LibCubical/Contexts.v`
-    takes, the fields of `LibCubical/ContextLaws.v`'s [ContextSyntax],
-    each bound to C3's own, and the fields that two of the rows above it
-    both take (`RowLaws.v`, `RowKanTyping.v`, `RowEquivTyping.v`): the
-    substitution of cofibrations and the shift of their contexts, and
-    five computations and laws of the substitutions. `RowLaws.v` extends
-    it.
+    contexts, and the computations and laws that
+    `LibCubical/ContextLaws.v`'s [Make] takes, the fields of its
+    [ContextSyntax], each bound to C3's own, and the fields that two of
+    the rows above it both take (`RowLaws.v`, `RowKanTyping.v`,
+    `RowEquivTyping.v`): the substitution of cofibrations and the shift
+    of their contexts, and five computations and laws of the
+    substitutions. `RowLaws.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias

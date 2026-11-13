@@ -1,9 +1,9 @@
 (** C4's row of contexts: the row of `Row.v`, with the operations of
     C1a's dimension terms and of C4's syntax, C4's membership of
-    contexts, and the computations and laws that `LibCubical/Contexts.v`
-    takes, the fields of `LibCubical/ContextLaws.v`'s [ContextSyntax],
-    each bound to C4's own; and the fields that two of the rows above it
-    both take (`RowLaws.v`, `RowKanTyping.v`,
+    contexts, and the computations and laws that
+    `LibCubical/ContextLaws.v`'s [Make] takes, the fields of its
+    [ContextSyntax], each bound to C4's own; and the fields that two of
+    the rows above it both take (`RowLaws.v`, `RowKanTyping.v`,
     `RowIdentityEquivTyping.v`, `RowIsEquivTyping.v`): the substitution
     of cofibrations and the shift of their contexts, five computations
     and laws of the substitutions, the function former [lam] and the

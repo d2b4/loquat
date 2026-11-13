@@ -1,8 +1,7 @@
-(** C1c's row of contexts: the operations of C1a's dimension terms
-    and of C1c's syntax, C1c's membership of contexts, and the
-    computations and laws that `LibCubical/Contexts.v` takes, the fields
-    of `LibCubical/ContextLaws.v`'s [ContextSyntax], each bound to
-    C1c's own.
+(** C1c's row of contexts: the operations of C1a's dimension terms and
+    of C1c's syntax, C1c's membership of contexts, and the computations
+    and laws that `LibCubical/ContextLaws.v`'s [Make] takes, the fields
+    of its [ContextSyntax], each bound to C1c's own.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
