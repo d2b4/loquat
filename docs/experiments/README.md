@@ -73,6 +73,10 @@ the batch that lands the experiment's last variant. It has five parts:
   records passed explicitly, and (e), copies that dune generates from
   one body, all qualify on both files; the outcomes select (b), with
   fewer lines than (c), and the owner decides, 2026-11-13.
+- [Route (g) on C2 and C3](cubical-reuse-route-g.md): scratch
+  features and products for C2's and C3's syntax, in progress; the
+  probe chose flat products with features' clauses as equations (g2)
+  over wrapping constructors (g1), 2026-11-13.
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).

@@ -17,6 +17,19 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-13: route (g)'s pilot, part (p1b) of
+  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md), goes on with
+  closure (g2), flat products whose features state their clauses as
+  equations over the constructors, rather than (g1), products that wrap
+  each feature's inductive type in a constructor. Evidence, the probe of
+  batch 1 (`../experiments/cubical-reuse-route-g.md`): within 5% in
+  lines (273 against 286), but (g1) changes the shape of every product's
+  types, so downstream case analyses change and each product needs a
+  hand-written induction principle, and it failed six compiles to
+  (g2)'s one. Reversing it costs the pilot's batches built on (g2)
+  inside the scratch files, nothing under `theories/`; it stops being
+  cheap once a rung is moved to (g2) after the owner's decision (p2).
+  Decided under the reversible-decision rule; the owner may overturn it.
 - 2026-11-13: owner decision, relayed by another session, completing
   the next entry on how the cubical rungs share code: option (d) is
   adopted, and part (p3) of
