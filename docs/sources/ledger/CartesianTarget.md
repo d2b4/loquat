@@ -24,9 +24,10 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/ComLaws.v` | written | C4's `ComLaws.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21), the equation of `ind_S1` on `hcom_S1` being the one Fig. 11 implements on the model's `fhcom`, its one family on `i = r ∨ φ` a tube and a base here |
 | `CartesianTarget/IdentityLaws.v` | written | Angiuli et al., MSCS 2021, §2.16 (pp. 454–455); C4's `ComLaws.v`, its form of laws |
 | `CartesianTarget/Row.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's names for the module types of `LibCubical` |
+| `CartesianTarget/RowLaws.v` | written | The reuse pilot's rows of laws (`docs/experiments/cubical-reuse.md`, "`ComGlueLaws.v` whole, with `ComGlue.v`"): C5's substitutions, computation rules and laws for `LibCubical/ComGlueLaws.v` |
 | `CartesianTarget/Equivalences.v` | written | `LibCubical/Equivalences.v` at C5's row, since 2026-11-13; the definitions were written for C2 following Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), and Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
-| `CartesianTarget/ComGlue.v` | written | C4's `ComGlue.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449); p. 448's weak glue quoted with the paper's `com^{_:1→0}_B` |
-| `CartesianTarget/ComGlueLaws.v` | written | C4's `ComGlueLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441), §2.11 (pp. 448–449) |
+| `CartesianTarget/ComGlue.v` | written | `LibCubical/ComGlue.v` at C5's row, since 2026-11-13; the definitions were written for C2 following Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449) |
+| `CartesianTarget/ComGlueLaws.v` | written | `LibCubical/ComGlueLaws.v` at C5's row of laws, since 2026-11-13; the lemmas were written for C2 following Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441), §2.11 (pp. 448–449) |
 | `CartesianTarget/IdentityEquiv.v` | written | C4's `IdentityEquiv.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.12 (p. 450), which names `isEquiv` for p. 443's condition |
 | `CartesianTarget/ComU.v` | written | C4's `ComU.v`; Angiuli et al., MSCS 2021, §2.12 (p. 450) |
 | `CartesianTarget/Typing.v` | written | C4's `Typing.v`; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455); Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, §4.5 (p. 11); D5's `DeclarativeTyping.v` |

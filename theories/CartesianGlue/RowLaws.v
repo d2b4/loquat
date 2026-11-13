@@ -1,0 +1,106 @@
+(** C2's row of laws: the row of `Row.v`, with the substitutions of
+    C2's syntax, their computation rules at the formers that
+    `LibCubical/ComGlue.v` uses, and the laws that the proofs of
+    `LibCubical/ComGlueLaws.v` rewrite with, the fields of
+    `LibCubical/ComGlueLawsSyntax.v`, each bound to C2's own.
+
+    Source: Written here, as the reuse pilot's rows of laws
+    (`docs/experiments/cubical-reuse.md`, "`ComGlueLaws.v` whole, with
+    `ComGlue.v`"); each alias names its target in full, and each
+    computation rule holds by [eq_refl].
+
+    System: CartesianGlue. Layer: syntax.
+
+    License: MIT. *)
+
+From Loquat.CartesianInterval Require SyntaxLaws.
+From Loquat.CartesianGlue Require Row ContextLaws Induction SubstLaws SyntaxLaws.
+From Loquat.LibCubical Require ComGlueLawsSyntax.
+
+Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
+  Include Loquat.CartesianGlue.Row.R.
+  Definition dsubst := Loquat.CartesianInterval.Syntax.dsubst.
+  Definition dup := Loquat.CartesianInterval.Syntax.dup.
+  Definition csubst := Loquat.CartesianInterval.Syntax.csubst.
+  Definition ty_dsubst := Loquat.CartesianGlue.Syntax.ty_dsubst.
+  Definition tm_dsubst := Loquat.CartesianGlue.Syntax.tm_dsubst.
+  Definition up := Loquat.CartesianGlue.Syntax.up.
+  Definition dlift := Loquat.CartesianGlue.Syntax.dlift.
+  Definition ty_subst := Loquat.CartesianGlue.Syntax.ty_subst.
+  Definition tm_subst := Loquat.CartesianGlue.Syntax.tm_subst.
+  Definition hcom_def A r r' a t b := eq_refl (hcom A r r' a t b).
+  Definition dsubst_d0 sigma := eq_refl (dsubst sigma d0).
+  Definition dsubst_d1 sigma := eq_refl (dsubst sigma d1).
+  Definition dsubst_dvar sigma n := eq_refl (dsubst sigma (dvar n)).
+  Definition dup_0 sigma := eq_refl (dup sigma 0).
+  Definition csubst_ceq sigma r s := eq_refl (csubst sigma (ceq r s)).
+  Definition csubst_cor sigma a b := eq_refl (csubst sigma (cor a b)).
+  Definition csubst_call sigma a := eq_refl (csubst sigma (call a)).
+  Definition up_0 tau := eq_refl (up tau 0).
+  Definition up_S tau n := eq_refl (up tau (S n)).
+  Definition ty_dsubst_TSigma sigma A B := eq_refl (ty_dsubst sigma (TSigma A B)).
+  Definition ty_dsubst_TPi sigma A B := eq_refl (ty_dsubst sigma (TPi A B)).
+  Definition ty_dsubst_TPath sigma A a0 a1 := eq_refl (ty_dsubst sigma (TPath A a0 a1)).
+  Definition tm_dsubst_var sigma n := eq_refl (tm_dsubst sigma (var n)).
+  Definition tm_dsubst_app sigma t u := eq_refl (tm_dsubst sigma (app t u)).
+  Definition tm_dsubst_pair sigma t u := eq_refl (tm_dsubst sigma (pair t u)).
+  Definition tm_dsubst_fst sigma t := eq_refl (tm_dsubst sigma (fst t)).
+  Definition tm_dsubst_snd sigma t := eq_refl (tm_dsubst sigma (snd t)).
+  Definition tm_dsubst_plam sigma t := eq_refl (tm_dsubst sigma (plam t)).
+  Definition tm_dsubst_papp sigma t r := eq_refl (tm_dsubst sigma (papp t r)).
+  Definition tm_dsubst_com sigma A r r' a t b := eq_refl (tm_dsubst sigma (com A r r' a t b)).
+  Definition tm_dsubst_tsplit sigma a t b u := eq_refl (tm_dsubst sigma (tsplit a t b u)).
+  Definition tm_dsubst_glue sigma a t b := eq_refl (tm_dsubst sigma (glue a t b)).
+  Definition tm_dsubst_unglue sigma a f g := eq_refl (tm_dsubst sigma (unglue a f g)).
+  Definition ty_ren_TSigma xi A B := eq_refl (ty_ren xi (TSigma A B)).
+  Definition ty_ren_TPi xi A B := eq_refl (ty_ren xi (TPi A B)).
+  Definition ty_ren_TPath xi A a0 a1 := eq_refl (ty_ren xi (TPath A a0 a1)).
+  Definition tm_ren_var xi n := eq_refl (tm_ren xi (var n)).
+  Definition tm_ren_app xi t u := eq_refl (tm_ren xi (app t u)).
+  Definition tm_ren_pair xi t u := eq_refl (tm_ren xi (pair t u)).
+  Definition tm_ren_fst xi t := eq_refl (tm_ren xi (fst t)).
+  Definition tm_ren_snd xi t := eq_refl (tm_ren xi (snd t)).
+  Definition tm_ren_plam xi t := eq_refl (tm_ren xi (plam t)).
+  Definition tm_ren_papp xi t r := eq_refl (tm_ren xi (papp t r)).
+  Definition tm_ren_com xi A r r' a t b := eq_refl (tm_ren xi (com A r r' a t b)).
+  Definition tm_ren_tsplit xi a t b u := eq_refl (tm_ren xi (tsplit a t b u)).
+  Definition tm_ren_glue xi a t b := eq_refl (tm_ren xi (glue a t b)).
+  Definition tm_ren_unglue xi a f g := eq_refl (tm_ren xi (unglue a f g)).
+  Definition ty_subst_TSigma tau A B := eq_refl (ty_subst tau (TSigma A B)).
+  Definition ty_subst_TPi tau A B := eq_refl (ty_subst tau (TPi A B)).
+  Definition ty_subst_TPath tau A a0 a1 := eq_refl (ty_subst tau (TPath A a0 a1)).
+  Definition tm_subst_var tau n := eq_refl (tm_subst tau (var n)).
+  Definition tm_subst_app tau t u := eq_refl (tm_subst tau (app t u)).
+  Definition tm_subst_pair tau t u := eq_refl (tm_subst tau (pair t u)).
+  Definition tm_subst_fst tau t := eq_refl (tm_subst tau (fst t)).
+  Definition tm_subst_snd tau t := eq_refl (tm_subst tau (snd t)).
+  Definition tm_subst_plam tau t := eq_refl (tm_subst tau (plam t)).
+  Definition tm_subst_papp tau t r := eq_refl (tm_subst tau (papp t r)).
+  Definition tm_subst_com tau A r r' a t b := eq_refl (tm_subst tau (com A r r' a t b)).
+  Definition tm_subst_tsplit tau a t b u := eq_refl (tm_subst tau (tsplit a t b u)).
+  Definition tm_subst_glue tau a t b := eq_refl (tm_subst tau (glue a t b)).
+  Definition tm_subst_unglue tau a f g := eq_refl (tm_subst tau (unglue a f g)).
+  Definition tm_ren_comp := Loquat.CartesianGlue.SyntaxLaws.tm_ren_comp.
+  Definition ty_ren_dshift := Loquat.CartesianGlue.SyntaxLaws.ty_ren_dshift.
+  Definition tm_ren_dshift := Loquat.CartesianGlue.SyntaxLaws.tm_ren_dshift.
+  Definition ty_ren_up_shift := Loquat.CartesianGlue.ContextLaws.ty_ren_up_shift.
+  Definition ty_dsubst_ren := Loquat.CartesianGlue.SyntaxLaws.ty_dsubst_ren.
+  Definition tm_dsubst_ren := Loquat.CartesianGlue.SyntaxLaws.tm_dsubst_ren.
+  Definition ty_dsubst_up_shift := Loquat.CartesianGlue.SyntaxLaws.ty_dsubst_up_shift.
+  Definition tm_dsubst_up_shift := Loquat.CartesianGlue.SyntaxLaws.tm_dsubst_up_shift.
+  Definition csubst_up_shift := Loquat.CartesianInterval.SyntaxLaws.csubst_up_shift.
+  Definition ty_subst_dshift := Loquat.CartesianGlue.SubstLaws.ty_subst_dshift.
+  Definition tm_subst_dshift := Loquat.CartesianGlue.SubstLaws.tm_subst_dshift.
+  Definition ty_subst_up_shift := Loquat.CartesianGlue.SubstLaws.ty_subst_up_shift.
+  Definition tm_subst_up_shift := Loquat.CartesianGlue.SubstLaws.tm_subst_up_shift.
+  Definition csubst_csubst1 := Loquat.CartesianInterval.SyntaxLaws.csubst_csubst1.
+  Definition ty_dsubst_dsubst1 := Loquat.CartesianGlue.SyntaxLaws.ty_dsubst_dsubst1.
+  Definition tm_dsubst_dsubst1 := Loquat.CartesianGlue.SyntaxLaws.tm_dsubst_dsubst1.
+  Definition ty_ren_dsubst1 := Loquat.CartesianGlue.SyntaxLaws.ty_ren_dsubst1.
+  Definition tm_ren_dsubst1 := Loquat.CartesianGlue.SyntaxLaws.tm_ren_dsubst1.
+  Definition ty_subst_dsubst1 := Loquat.CartesianGlue.SubstLaws.ty_subst_dsubst1.
+  Definition tm_subst_dsubst1 := Loquat.CartesianGlue.SubstLaws.tm_subst_dsubst1.
+  Definition tm_dsubst_fill := Loquat.CartesianGlue.Induction.tm_dsubst_fill.
+  Definition tm_ren_fill := Loquat.CartesianGlue.Induction.tm_ren_fill.
+  Definition tm_subst_fill := Loquat.CartesianGlue.Induction.tm_subst_fill.
+End R.

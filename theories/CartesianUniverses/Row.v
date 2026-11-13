@@ -12,9 +12,9 @@
     License: MIT. *)
 
 From Loquat.CartesianUniverses Require Syntax.
-From Loquat.LibCubical Require Equivalences.
+From Loquat.LibCubical Require Equivalences ComGlue.
 
-Module R <: Loquat.LibCubical.Equivalences.EquivSyntax.
+Module R <: Loquat.LibCubical.ComGlue.GlueSyntax.
   Definition ty := Loquat.CartesianUniverses.Syntax.ty.
   Definition tm := Loquat.CartesianUniverses.Syntax.tm.
   Definition TSigma := Loquat.CartesianUniverses.Syntax.TSigma.
@@ -26,4 +26,27 @@ Module R <: Loquat.LibCubical.Equivalences.EquivSyntax.
   Definition ty_ren := Loquat.CartesianUniverses.Syntax.ty_ren.
   Definition tm_ren := Loquat.CartesianUniverses.Syntax.tm_ren.
   Definition ty_dshift := Loquat.CartesianUniverses.Syntax.ty_dshift.
+  Definition dim := Loquat.CartesianInterval.Syntax.dim.
+  Definition cof := Loquat.CartesianInterval.Syntax.cof.
+  Definition d0 := Loquat.CartesianInterval.Syntax.d0.
+  Definition d1 := Loquat.CartesianInterval.Syntax.d1.
+  Definition dvar := Loquat.CartesianInterval.Syntax.dvar.
+  Definition ceq := Loquat.CartesianInterval.Syntax.ceq.
+  Definition cor := Loquat.CartesianInterval.Syntax.cor.
+  Definition call := Loquat.CartesianInterval.Syntax.call.
+  Definition cshift := Loquat.CartesianInterval.Syntax.cshift.
+  Definition csubst1 := Loquat.CartesianInterval.Syntax.csubst1.
+  Definition pair := Loquat.CartesianUniverses.Syntax.pair.
+  Definition snd := Loquat.CartesianUniverses.Syntax.snd.
+  Definition plam := Loquat.CartesianUniverses.Syntax.plam.
+  Definition papp := Loquat.CartesianUniverses.Syntax.papp.
+  Definition com := Loquat.CartesianUniverses.Syntax.com.
+  Definition tsplit := Loquat.CartesianUniverses.Syntax.tsplit.
+  Definition glue := Loquat.CartesianUniverses.Syntax.glue.
+  Definition unglue := Loquat.CartesianUniverses.Syntax.unglue.
+  Definition tm_dshift := Loquat.CartesianUniverses.Syntax.tm_dshift.
+  Definition ty_dsubst1 := Loquat.CartesianUniverses.Syntax.ty_dsubst1.
+  Definition tm_dsubst1 := Loquat.CartesianUniverses.Syntax.tm_dsubst1.
+  Definition hcom := Loquat.CartesianUniverses.Syntax.hcom.
+  Definition fill := Loquat.CartesianUniverses.Syntax.fill.
 End R.

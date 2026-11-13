@@ -12,9 +12,9 @@
     License: MIT. *)
 
 From Loquat.CartesianCircle Require Syntax.
-From Loquat.LibCubical Require Equivalences.
+From Loquat.LibCubical Require Equivalences ComGlue.
 
-Module R <: Loquat.LibCubical.Equivalences.EquivSyntax.
+Module R <: Loquat.LibCubical.ComGlue.GlueSyntax.
   Definition ty := Loquat.CartesianCircle.Syntax.ty.
   Definition tm := Loquat.CartesianCircle.Syntax.tm.
   Definition TSigma := Loquat.CartesianCircle.Syntax.TSigma.
@@ -26,4 +26,27 @@ Module R <: Loquat.LibCubical.Equivalences.EquivSyntax.
   Definition ty_ren := Loquat.CartesianCircle.Syntax.ty_ren.
   Definition tm_ren := Loquat.CartesianCircle.Syntax.tm_ren.
   Definition ty_dshift := Loquat.CartesianCircle.Syntax.ty_dshift.
+  Definition dim := Loquat.CartesianInterval.Syntax.dim.
+  Definition cof := Loquat.CartesianInterval.Syntax.cof.
+  Definition d0 := Loquat.CartesianInterval.Syntax.d0.
+  Definition d1 := Loquat.CartesianInterval.Syntax.d1.
+  Definition dvar := Loquat.CartesianInterval.Syntax.dvar.
+  Definition ceq := Loquat.CartesianInterval.Syntax.ceq.
+  Definition cor := Loquat.CartesianInterval.Syntax.cor.
+  Definition call := Loquat.CartesianInterval.Syntax.call.
+  Definition cshift := Loquat.CartesianInterval.Syntax.cshift.
+  Definition csubst1 := Loquat.CartesianInterval.Syntax.csubst1.
+  Definition pair := Loquat.CartesianCircle.Syntax.pair.
+  Definition snd := Loquat.CartesianCircle.Syntax.snd.
+  Definition plam := Loquat.CartesianCircle.Syntax.plam.
+  Definition papp := Loquat.CartesianCircle.Syntax.papp.
+  Definition com := Loquat.CartesianCircle.Syntax.com.
+  Definition tsplit := Loquat.CartesianCircle.Syntax.tsplit.
+  Definition glue := Loquat.CartesianCircle.Syntax.glue.
+  Definition unglue := Loquat.CartesianCircle.Syntax.unglue.
+  Definition tm_dshift := Loquat.CartesianCircle.Syntax.tm_dshift.
+  Definition ty_dsubst1 := Loquat.CartesianCircle.Syntax.ty_dsubst1.
+  Definition tm_dsubst1 := Loquat.CartesianCircle.Syntax.tm_dsubst1.
+  Definition hcom := Loquat.CartesianCircle.Syntax.hcom.
+  Definition fill := Loquat.CartesianCircle.Syntax.fill.
 End R.

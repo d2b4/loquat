@@ -63,3 +63,10 @@ Definition equiv (T B : ty) : ty :=
 Definition equiv_fun (f : tm) : tm := fst f.
 
 End Make.
+
+(** The definitions of [Make] at a row [R], as a module type whose
+    fields are manifest, so that a functor over it takes a rung's own
+    [Equivalences] module and speaks of the rung's constants. *)
+Module Type EquivDefs (R : EquivSyntax).
+  Include Make R.
+End EquivDefs.
