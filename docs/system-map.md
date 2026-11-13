@@ -771,6 +771,19 @@ runs before the work that depends on it
   unique, Glue types included, so (a′) decides C2-Plain's judgmental
   equality of terms and of types with no plainness; lifting plainness
   in C2 goes on by (a′) to the clause of `com` at Glue types.
+- **Reuse across the cubical rungs.** Which of three routes removes the
+  copies of files that pass unchanged from one cubical rung to the next
+  at the least cost: (b) an interface of module types in `LibCubical`
+  with shared files as functors, (c) the same interface as type
+  classes, or (e) one source from which dune generates each rung's
+  copy. Tried on `Equivalences.v` and `ComGlueLaws.v`, identical in C2
+  to C5, on scratch copies outside the repository; the qualifying
+  thresholds and the decision each outcome selects are part (p1) of
+  `docs/plans/cubical-reuse.md`. Informs the owner's decision of
+  2026-11-13 (decisions.md) on how the rungs share code. Leaves out
+  files that use inversion or induction, normalization and
+  near-copies. Budget: four batches. It runs before C5's remaining
+  Norm parts (owner request of 2026-11-13, relayed by another session).
 
 ## Coherence defects
 

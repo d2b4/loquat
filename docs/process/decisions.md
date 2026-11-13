@@ -17,6 +17,39 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-13: owner request, relayed by another session: the pilot
+  (p1) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md),
+  listed in the map's "Experiments" section as "Reuse across the
+  cubical rungs", runs before C5's remaining Norm parts, which resume
+  once its note is written. This settles when the pilot runs; the rest
+  of the entry below still waits on the owner, who decides on the
+  pilot's evidence.
+- 2026-11-13: waits on the owner: how the cubical rungs share code.
+  Each rung of section 7 that extends another starts as a copy of the
+  rung below, and `LibCubical` takes the shared parts afterwards: about
+  89% of the lines of C3's files named as C2's are unchanged from C2's,
+  and `scripts/duplicate-exceptions.txt` lists 235 cubical pairs of
+  files identical apart from header and imports, 136 of them files of
+  normalization or gluing. The evidence and the parts are in
+  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md).
+  Options: (a) keep the current practice, copying and then extracting
+  after reviews; (b) one interface of module types in `LibCubical`,
+  layered by type former, that each rung implements once in a
+  `Row.v`, with shared files as functors included by each rung; (c)
+  the same interface as type classes, in the style of `LibLogRel`'s
+  `GenericJudgments.v`; (d) only the rule changes: stop accepting
+  "imports its own rung's modules" as a reason for a new copy, and warn
+  on near-copies; (e) one source per identical file, from which dune
+  generates each rung's copy. Recommended: (d) in any case, and the
+  route among (b), (c) and (e) chosen by the plan's pilot (p1), four
+  batches on scratch copies outside the repository, which may run
+  before the decision (rule 4 of `selecting-work.md`'s "Evidence
+  first"). It is the owner's: it changes the standard of
+  `systems-and-layers.md`, set by the owner request of 2026-10-20;
+  route (b) relaxes the ban on `Parameter`, part of the "closed
+  theorems" commitment; and conversion rewrites the proofs behind
+  present cells of several systems, though no statement. A conversion
+  of C5's files outside normalization (p3) waits for the decision.
 - 2026-11-12: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): what the Kan predicate at a sum asks of the
   parts in C5's Norm (part (n4), (S3) of `docs/plans/c5-norm.md`),

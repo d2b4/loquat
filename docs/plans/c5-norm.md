@@ -6,6 +6,9 @@ over C1a-Conj's cofibrations with the rules of C5's new types. Delete
 this file in the batch that lands its last part. Each part leaves
 `make verify` green and may split further.
 Landed parts are in `git log -- theories/CartesianTarget`.
+The parts below wait for the pilot (p1) of
+[`cubical-reuse.md`](cubical-reuse.md), which runs first (owner
+request of 2026-11-13, decisions.md).
 
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.
