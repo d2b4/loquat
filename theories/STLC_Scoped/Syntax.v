@@ -117,10 +117,6 @@ Proof. destruct x. Qed.
     function arguments, so pointwise-equal arguments give equal results.
     This avoids the functional extensionality axiom. *)
 
-Lemma scons_ext {n X} (a : X) (f g : fin n -> X) :
-  (forall x, f x = g x) -> forall x, scons a f x = scons a g x.
-Proof. intros H [x |]; simpl; auto. Qed.
-
 Lemma up_ren_ext {m n} (xi zeta : fin m -> fin n) :
   (forall x, xi x = zeta x) -> forall x, up_ren xi x = up_ren zeta x.
 Proof. intros H [x |]; simpl; [now rewrite H | reflexivity]. Qed.

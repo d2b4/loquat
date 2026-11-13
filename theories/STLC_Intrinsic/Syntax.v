@@ -139,30 +139,3 @@ Example subst1_example :
   subst1 tru (ite (var here) (var here) fls) = ite tru tru (fls : tm [] _).
 Proof. reflexivity. Qed.
 
-(** * Extensionality *)
-
-(** Renaming and substitution depend only on the values of their
-    function arguments, so pointwise-equal arguments give equal results.
-    This avoids the functional extensionality axiom. *)
-
-Lemma up_ren_ext {G D B} (xi zeta : renaming G D) :
-  (forall A x, xi A x = zeta A x) ->
-  forall A x, @up_ren G D B xi A x = up_ren zeta A x.
-Proof. intros H A [e | y]; simpl; congruence. Qed.
-
-Lemma ren_ext {G A} (t : tm G A) : forall D (xi zeta : renaming G D),
-  (forall A x, xi A x = zeta A x) -> ren xi t = ren zeta t.
-Proof.
-  induction t; intros D xi zeta H; simpl; f_equal; auto using up_ren_ext.
-Qed.
-
-Lemma up_ext {G D B} (sigma tau : substitution G D) :
-  (forall A x, sigma A x = tau A x) ->
-  forall A x, @up G D B sigma A x = up tau A x.
-Proof. intros H A [e | y]; simpl; [reflexivity | now rewrite H]. Qed.
-
-Lemma subst_ext {G A} (t : tm G A) : forall D (sigma tau : substitution G D),
-  (forall A x, sigma A x = tau A x) -> subst sigma t = subst tau t.
-Proof.
-  induction t; intros D sigma tau H; simpl; f_equal; auto using up_ext.
-Qed.

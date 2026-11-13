@@ -821,17 +821,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Five lemmas of section 1 with no reader (found 2026-11-13):
-  `SystemT/Syntax.v`'s and `STLC_Intrinsic/Syntax.v`'s `ren_ext` and
-  `subst_ext`, and `STLC_Scoped/Syntax.v`'s `scons_ext`, are used by no
-  file of their system, of the systems importing it, of `Certificates`
-  or of the audit, and none is a headline theorem. Deleting them may
-  leave the lifting lemmas they use (`up_ext`, and the variants' own
-  `up_ren_ext`) with no reader too. Fixing it gains files that hold
-  what their system uses; nothing builds on them. Fix: delete the five,
-  rescan the three files for lemmas left with no reader and delete
-  those, reword the comments that introduce them, and grep the other
-  rows of section 1 and `LibRen` for the same.
 - `SystemT/Normalization.v` is over the line guideline, 254 lines
   against 250 (found 2026-11-13), since the citation sweep's part (7h4)
   lengthened its header, and `check_standards.py` warns on it. It splits
