@@ -28,15 +28,11 @@ Landed parts are in `git log -- theories/CartesianTarget`.
           `NbeCperStat.v`'s `cper_reflect`, one stage at a time:
           along a trivial direction and on the cofibration by
           `NbeKanSumEnds.v`'s `sum_kan_ends` at the stage
-          (`ckan_prem_shift`), and elsewhere:
-          - (S3d2b) where the base and the tube at every consistent
-            clause read injections into one part, related at the sum
-            by `cper_sum_intro`, their heads kept by `NbeSumStab.v`'s
-            `cstab_com_sum`, the payloads related through
-            `NbeSumOutPart.v`'s `cper_sum_out_part` (on the right side
-            with itself too) at every renaming and stage, and no
-            neutral read.
-          - (S3d2c) otherwise both read one neutral (`NbeComSumNe.v`'s
+          (`ckan_prem_shift`), and where the base and the tube
+          read injections into one part by `NbeKanSumInj.v`'s
+          `sum_kan_inj` at the stage, the clauses' reading from
+          `NbeKanSumLaws.v`'s `tube_part_later`; elsewhere:
+          - (S3d2c) both read one neutral (`NbeComSumNe.v`'s
             `rcof_com_sum_reflect` on both sides, the readbacks equal
             by `NbeKanPremRb.v`, the clauses as `NbeKanRightRead.v`'s
             `rd_faces`), so `cneu` on both; the cases split by the
