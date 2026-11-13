@@ -34,12 +34,6 @@ Import ListNotations.
 
 (** * Laws of this row's syntax, which the library takes *)
 
-Lemma ty_subst1_shift u A : ty_subst1 u (ty_ren S A) = A.
-Proof.
-  unfold ty_subst1; rewrite ty_subst_ren; transitivity (ty_subst var A);
-    [now apply ty_subst_ext | apply ty_subst_id].
-Qed.
-
 Lemma has_ty_at phi Gamma t A B : has_ty phi Gamma t A -> A = B -> has_ty phi Gamma t B.
 Proof. now intros H <-. Qed.
 

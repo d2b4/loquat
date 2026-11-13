@@ -26,7 +26,9 @@
     lifted or a single substitution are equations derived with the rules
     its §3.2 adds (pp. 17–18). That calculus has one sort of variables,
     so the laws relating the substitution of dimensions to that of terms
-    have no counterpart there.
+    have no counterpart there. [ty_subst1_shift] is C2's and C3's
+    [GlueTyping.v]'s and C4's and C5's [IdentitySquare.v]'s, moved here
+    on 2026-11-13.
 
     System: LibCubical. Layer: syntax.
 
@@ -243,6 +245,13 @@ Section TermSubst.
   Proof.
     rewrite ty_subst1_def, ty_subst_ren; transitivity (ty_subst var B);
       [apply ty_subst_ext; intros [|n]; cbn; norm; reflexivity | apply ty_subst_id].
+  Qed.
+
+  (** A type weakened past a variable, at any term. *)
+  Lemma ty_subst1_shift v B : ty_subst1 v (ty_ren S B) = B.
+  Proof.
+    rewrite ty_subst1_def, ty_subst_ren; transitivity (ty_subst var B);
+      [apply ty_subst_ext; intros n; norm; reflexivity | apply ty_subst_id].
   Qed.
 
   (** A renaming under the binder of a substitution's image. *)

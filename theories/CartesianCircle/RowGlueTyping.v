@@ -1,0 +1,34 @@
+(** C3's row of the typing of Glue: the row of `RowEquivTyping.v`, with
+    C3's Glue types, the second component of an equivalence, and the
+    rules and laws that `LibCubical/GlueTypingRow.v`'s [GlueJudgments]
+    takes, each bound to C3's own.
+
+    Source: Written here, as the reuse pilot's rows
+    (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
+    names its target in full, and each definition holds by [eq_refl].
+
+    System: CartesianCircle. Layer: syntactic metatheory.
+
+    License: MIT. *)
+
+From Loquat.CartesianInterval Require Stability.
+From Loquat.CartesianCircle Require Equivalences Injectivity RowEquivTyping SubstLaws Typing.
+From Loquat.LibCubical Require GlueTypingRow.
+
+Module R <: Loquat.LibCubical.GlueTypingRow.GlueJudgments.
+  Include Loquat.CartesianCircle.RowEquivTyping.R.
+  Definition TGlue := Loquat.CartesianCircle.Syntax.TGlue.
+  Definition equiv_snd T B :=
+    TPi (ty_ren S B) (Loquat.CartesianCircle.Equivalences.contractible
+      (Loquat.CartesianCircle.Equivalences.hfiber (ty_ren S (ty_ren S T)) (ty_ren S (ty_ren S B)) (var 1) (var 0))).
+  Definition equiv_fun := Loquat.CartesianCircle.Equivalences.equiv_fun.
+  Definition equiv_fun_def f := eq_refl (equiv_fun f).
+  Definition cof_le_swap := Loquat.CartesianInterval.Stability.cof_le_swap.
+  Definition ty_subst1_shift := Loquat.CartesianCircle.SubstLaws.ty_subst1_shift.
+  Definition W_glue := Loquat.CartesianCircle.Typing.W_glue.
+  Definition T_fst := Loquat.CartesianCircle.Typing.T_fst.
+  Definition TE_refl := Loquat.CartesianCircle.Typing.TE_refl.
+  Definition TE_glue := Loquat.CartesianCircle.Typing.TE_glue.
+  Definition E_app := Loquat.CartesianCircle.Typing.E_app.
+  Definition wf_glue_inv := Loquat.CartesianCircle.Injectivity.wf_glue_inv.
+End R.

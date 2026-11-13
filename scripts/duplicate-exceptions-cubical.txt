@@ -16,7 +16,6 @@ identical theories/CartesianCircle/TypingInversion.v theories/CartesianGlue/Typi
 identical theories/CartesianCircle/FiberTyping.v theories/CartesianGlue/FiberTyping.v
 identical theories/CartesianCircle/WeakGlueTyping.v theories/CartesianGlue/WeakGlueTyping.v
 identical theories/CartesianCircle/ComGlueTyping.v theories/CartesianGlue/ComGlueTyping.v
-identical theories/CartesianCircle/GlueTyping.v theories/CartesianGlue/GlueTyping.v  not converted yet: it proves ty_subst1_shift, which its gen block passes, in the file, where C4's and C5's take it from IdentitySquare.v, so it differs from theirs, which LibCubical/GlueTypingRow.v's functor gives; left by (p3)'s eighth batch, and LibCubical/GlueTyping.v folds into that functor once it is converted (decisions.md, 2026-11-13)
 identical theories/CartesianCircle/ComPathTyping.v theories/CartesianGlue/ComPathTyping.v
 identical theories/CartesianCircle/ComPiSigmaTyping.v theories/CartesianGlue/ComPiSigmaTyping.v
 identical theories/CartesianCircle/Restriction.v theories/CartesianGlue/Restriction.v

@@ -1,21 +1,32 @@
-(** Three lemmas of `GlueTyping.v` at a row, over any cubical rung's
-    judgments: a module type [GlueJudgments], `KanSystemsRow.v`'s
-    [KanJudgments] with the further section variables and hypotheses of
-    `GlueTyping.v`, and a functor [Make] over it, which takes at the row
-    the typing of the function of an equivalence at an argument, its
-    congruence, and the Glue type on an equivalent cofibration. A rung's
-    `RowGlueTyping.v` gives the fields, and its `GlueTyping.v` includes
-    [Make] at that row, in place of the [gen] block each rung restated.
+(** Tools for the presupposition of the cubical rungs' rules of Glue,
+    over any cubical rung's judgments: the typing of the function of an
+    equivalence at an argument, and its congruence; and a Glue type is
+    equal to the Glue type on any equivalent cofibration. A module type
+    [GlueJudgments], `KanSystemsRow.v`'s [KanJudgments] with the row's
+    syntax of Π, Σ and Glue types, its equivalences and the rules and
+    laws the proofs use, and a functor [Make] over it, which proves the
+    three lemmas at the row. A rung's `RowGlueTyping.v` gives the
+    fields, and its `GlueTyping.v` includes [Make] at that row. The
+    inversion of a [glue], which inducts on the row's typing, stays in
+    the rung.
 
-    Source: Written here: the lemmas are `GlueTyping.v`'s, whose header
-    gives their sources; the module type and functor follow the reuse
-    pilot (`docs/experiments/cubical-reuse.md`, "Variant (b)").
+    Source: Written here, for the shared cubical library; the statements
+    and proofs are those of C2's to C5's [GlueTyping.v] (CartesianGlue,
+    CartesianCircle, CartesianUniverses, CartesianTarget), written for
+    the rules of Glue types of Angiuli, Brunerie, Coquand, Harper, Hou
+    (Favonia) and Licata, Syntax and models of Cartesian cubical type
+    theory, Mathematical Structures in Computer Science 31, 2021,
+    published version, §2.11, the rules of Glue types (p. 447). Folded
+    from a section file of the shared library into this functor on
+    2026-11-13 (owner decision of that day, decisions.md); the module
+    type and functor follow the reuse pilot
+    (`docs/experiments/cubical-reuse.md`, "Variant (b)").
 
     System: LibCubical. Layer: syntactic metatheory.
 
     License: MIT. *)
 
-From Loquat.LibCubical Require KanSystemsRow GlueTyping.
+From Loquat.LibCubical Require KanSystemsRow.
 
 (** The row's syntax of Π, Σ and Glue types, application and the first
     projection, its equivalences and their definitions, and the rules
@@ -64,21 +75,44 @@ End GlueJudgments.
 
 Module Make (Import R : GlueJudgments).
 
-(** [gen x] applies the library's [x] to the row's fields, so that each
-    lemma below has the row's statement. *)
-Local Notation gen x := (x cof entails cof_le ty tm ty_ren ty_subst1 TPi
-  TSigma TGlue app fst equiv equiv_snd equiv_fun wf_ty has_ty ty_eq tm_eq
-  equiv_def equiv_fun_def cof_le_swap ty_subst1_shift W_glue T_app T_fst
-  TE_refl TE_glue E_refl E_app wf_ty_cof_le has_ty_cof_le wf_glue_inv).
-
 (** * The function of an equivalence *)
 
-Definition has_ty_equiv_app := gen Loquat.LibCubical.GlueTyping.has_ty_equiv_app.
-Definition tm_eq_equiv_app := gen Loquat.LibCubical.GlueTyping.tm_eq_equiv_app.
+Local Lemma has_ty_fst_equiv phi Gamma T B f :
+  has_ty phi Gamma f (equiv T B) -> has_ty phi Gamma (equiv_fun f) (TPi T (ty_ren S B)).
+Proof. rewrite equiv_def, equiv_fun_def; apply T_fst. Qed.
+
+Lemma has_ty_equiv_app phi Gamma T B f g :
+  has_ty phi Gamma f (equiv T B) -> has_ty phi Gamma g T ->
+  has_ty phi Gamma (app (equiv_fun f) g) B.
+Proof.
+  intros Hf Hg; pose proof (T_app _ _ _ _ _ _ (has_ty_fst_equiv _ _ _ _ _ Hf) Hg) as H.
+  now rewrite ty_subst1_shift in H.
+Qed.
+
+Lemma tm_eq_equiv_app phi Gamma T B f g g' :
+  has_ty phi Gamma f (equiv T B) -> tm_eq phi Gamma g g' T ->
+  tm_eq phi Gamma (app (equiv_fun f) g) (app (equiv_fun f) g') B.
+Proof.
+  intros Hf Hg.
+  pose proof (E_app _ _ _ _ _ _ _ _ (E_refl _ _ _ _ (has_ty_fst_equiv _ _ _ _ _ Hf)) Hg) as H.
+  now rewrite ty_subst1_shift in H.
+Qed.
 
 (** * Glue *)
 
 (** A Glue type is a Glue type on any equivalent cofibration. *)
-Definition glue_cof_conv := gen Loquat.LibCubical.GlueTyping.glue_cof_conv.
+Lemma glue_cof_conv phi Gamma a a' T f B :
+  wf_ty phi Gamma (TGlue a T f B) -> entails (a :: phi) a' -> entails (a' :: phi) a ->
+  wf_ty phi Gamma (TGlue a' T f B) /\ ty_eq phi Gamma (TGlue a' T f B) (TGlue a T f B).
+Proof.
+  intros Hw Ha Ha'; destruct (wf_glue_inv _ _ _ _ _ _ Hw) as (HB & HT & Hf).
+  assert (Hle : cof_le (a' :: phi) (a :: phi)) by exact (cof_le_swap _ _ _ Ha').
+  assert (Hw' : wf_ty phi Gamma (TGlue a' T f B)).
+  { apply W_glue; [exact HB | exact (wf_ty_cof_le _ _ _ HT _ Hle)
+      | exact (has_ty_cof_le _ _ _ _ Hf _ Hle)]. }
+  split; [exact Hw' |]; apply TE_glue; [exact Hw' | exact Ha' | exact Ha | | | now apply TE_refl].
+  - apply TE_refl; exact (wf_ty_cof_le _ _ _ HT _ Hle).
+  - apply E_refl; exact (has_ty_cof_le _ _ _ _ Hf _ Hle).
+Qed.
 
 End Make.

@@ -1,8 +1,7 @@
 (** C4's row of the typing of Glue: the row of `RowEquivTyping.v`, with
     C4's Glue types, the second component of an equivalence, and the
-    rules and laws that `LibCubical/GlueTyping.v` takes, the fields of
-    `LibCubical/GlueTypingRow.v`'s [GlueJudgments], each bound to C4's
-    own.
+    rules and laws that `LibCubical/GlueTypingRow.v`'s [GlueJudgments]
+    takes, each bound to C4's own.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -13,7 +12,7 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Stability.
-From Loquat.CartesianUniverses Require Equivalences IdentitySquare Inversion RowEquivTyping Typing.
+From Loquat.CartesianUniverses Require Equivalences Inversion RowEquivTyping SubstLaws Typing.
 From Loquat.LibCubical Require GlueTypingRow.
 
 Module R <: Loquat.LibCubical.GlueTypingRow.GlueJudgments.
@@ -25,7 +24,7 @@ Module R <: Loquat.LibCubical.GlueTypingRow.GlueJudgments.
   Definition equiv_fun := Loquat.CartesianUniverses.Equivalences.equiv_fun.
   Definition equiv_fun_def f := eq_refl (equiv_fun f).
   Definition cof_le_swap := Loquat.CartesianInterval.Stability.cof_le_swap.
-  Definition ty_subst1_shift := Loquat.CartesianUniverses.IdentitySquare.ty_subst1_shift.
+  Definition ty_subst1_shift := Loquat.CartesianUniverses.SubstLaws.ty_subst1_shift.
   Definition W_glue := Loquat.CartesianUniverses.Typing.W_glue.
   Definition T_fst := Loquat.CartesianUniverses.Typing.T_fst.
   Definition TE_refl := Loquat.CartesianUniverses.Typing.TE_refl.

@@ -1,11 +1,11 @@
 (** Tools for the presupposition of C5's rules of Glue
     (Presupposition.v): the typing of the function of an equivalence
-    at an argument, and its congruence; a Glue type is equal to the Glue type on any equivalent
-    cofibration; and the partial element of a [glue] is typed at the
-    partial type of any Glue type equal to its type. The last is all
-    that is inverted of a [glue]: where its cofibration holds, every
-    Glue type on it is its partial type, so a conversion relates
-    neither the equivalences nor the bases.
+    at an argument, and its congruence; a Glue type is equal to the
+    Glue type on any equivalent cofibration; and the partial element of
+    a [glue] is typed at the partial type of any Glue type equal to its
+    type. The last is all that is inverted of a [glue]: where its
+    cofibration holds, every Glue type on it is its partial type, so a
+    conversion relates neither the equivalences nor the bases.
 
     Source: Written here, following C4's GlueTyping.v
     (CartesianUniverses), whose statements and proofs hold unchanged
@@ -15,11 +15,10 @@
     and models of Cartesian cubical type theory, Mathematical Structures
     in Computer Science 31, 2021, published version, §2.11, the rules of
     Glue types (p. 447). C3's lemma that a weakened type at any term is
-    the type is IdentitySquare.v's [ty_subst1_shift] here. The proofs
-    but that of [glue_inv], which inducts on this row's typing, are
-    LibCubical.GlueTyping's, taken at this rung's row of the typing of
-    Glue ([RowGlueTyping.v]) by the functor of LibCubical's
-    [GlueTypingRow.v].
+    the type is SubstLaws.v's [ty_subst1_shift] here. The lemmas but
+    [glue_inv], which inducts on this row's typing, are LibCubical's,
+    taken at this rung's row of the typing of Glue ([RowGlueTyping.v])
+    by the functor of LibCubical's [GlueTypingRow.v].
 
     System: CartesianTarget. Layer: syntactic metatheory.
 
