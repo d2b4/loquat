@@ -1,8 +1,9 @@
 # Reuse across the cubical rungs
 
-In progress: part (p1) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md),
-budget four batches, three of them used. This note records each variant as it is tried;
-the batch that tries the last one adds the verdict.
+Done: part (p1) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md),
+in its budget of four batches. Each variant is recorded as it was
+tried, and the verdict is at the end: all three qualify, and the
+pilot's outcomes select (b).
 
 ## Question
 
@@ -307,6 +308,103 @@ in a rung's directory as it compiles a source one.
   body and keeps a source file again, as today: (e) holds identical
   files only, and shares no structure between near-copies.
 
-## Still to try
+## Variant (c): records passed explicitly
 
-- (c) on both files, with the same measures, and the verdict.
+### Both files, with `ComGlue.v`: qualify
+
+The fourth batch built (c) on what (b) had moved, `Equivalences.v`,
+`ComGlue.v` and the whole of `ComGlueLaws.v`, in a scratch tree at
+`89d6e197`.
+
+- `LibCubical`: three records with primitive projections,
+  `EquivSyntax` (the 11 names), `GlueSyntax` (a coercion field to
+  `EquivSyntax` and the 25 further names) and `LawsSyntax` (a coercion
+  field to `GlueSyntax` and the 84 fields of (b)'s `LawsSyntax`), each
+  projection's record argument implicit. The definitions and the 25
+  lemmas are (b)'s text in sections over one record, with local
+  notations for `ty`, `tm`, `dim`, `cof` and the nine definitions at
+  that record. The fields that name only `ty_ren`, `tm_ren` or `hcom`
+  needed the record given (`@ty_ren lw_gl`), and `tm_ren_up_shift` a
+  binder's type, since nothing else fixes the record there.
+- Each rung: a `Row.v` building the two syntax records from its own
+  names, and a `RowLaws.v` building `LawsSyntax`, its 52 computation
+  rules by `intros; reflexivity` and its laws by its own lemmas, ended
+  by `Defined` so that the rows compute.
+- Names: the definitions downstream files unfold (80 files of the four
+  rungs unfold one of the nine) must keep today's bodies, so each rung
+  states each definition by a tactic that unfolds the generic one at
+  the row, folds back the rung's names for the generic definitions it
+  uses (`hfiber`, `equiv_fun`, `contr_extend`, `glue_to_fiber` and
+  `wglue` in `icom_glue`), and reduces the row's projections. Each
+  lemma is stated by a tactic that computes its statement from the
+  generic lemma's in the same way, and proved by the generic lemma at
+  the row: two lines a lemma, in every rung. `Print` under `Printing
+  All` gives the same text for the nine definitions and 25 statements
+  in C2 and C5 as today's, `let`s included.
+
+Results:
+
+- Builds: the library at the first attempt (two compiles, the proofs
+  being (b)'s), C2 at the second, and then all four rungs and the
+  audit at the first, with no change to any downstream file;
+  `check_assumptions.sh` reports all 2806 headline theorems closed.
+- Time: 7:27 wall clock and 1681 s of user time, 10% over and 5%
+  under the baseline, within the 20% bound. `.vo` size: the converted
+  files and rows take 245 KB against 138 KB today and 367 KB under
+  (b).
+- Files outside C5's own edited to take C5: none, as under (b).
+- Lines: 1656, against 1434 today and 1431 under (b): 622 in
+  `LibCubical` and 256 per rung (`Row.v` 16, `RowLaws.v` 26, and the
+  three files 40, 62 and 112, the definitions by tactic and the
+  lemmas two lines each).
+- Attempts and failures: one, in C2's `ComGlue.v`: "The term
+  `Row.cub_glue` has type `ComGlue.GlueSyntax` while it is expected to
+  have type `Equivalences.EquivSyntax`". A rung only `Require`s
+  `LibCubical`'s modules, so as not to bring the projections' names
+  over its own, and a coercion is active only where its module is
+  imported, so the rung names the coercion path in full. Found from
+  the message at once. The library's proofs were (b)'s, already
+  debugged, so (c)'s count is not comparable with (b)'s on them.
+- Tools: `check_standards.py` reports no `Parameter`, since a record
+  declares none; `Defined` without a comment in each `RowLaws.v`; and
+  the rungs' `Row.v` as identical, as under (b).
+- What differs from (b) in use: a lemma added to a shared file under
+  (b) reaches every rung through its `Include`, while under (c) every
+  rung adds the lemma's two lines; under both, a field added to the
+  interface adds a line to every rung's row. (c) declares no
+  `Parameter`, so it needs no change to the standards' rule on axioms
+  and parameters, which (b) does.
+
+## Verdict
+
+(p1) is complete within its budget of four batches. All three
+variants qualify on both files: each builds the four rungs and the
+audit, keeps every name downstream files use, leaves all 2806 headline
+theorems closed, builds within 20% of today's time, and takes C5
+without editing a file outside C5's own.
+
+By the outcomes of (p1): (b) and (c) both qualify on both files, so
+one of them becomes the route for files outside normalization. Taking
+C5 edits no file outside C5's own under either, and (b) has fewer
+lines (1431 against 1656), so (b) is ahead on lines and level on files
+edited, and the outcomes select (b). (e) is not the route under these
+outcomes, since (b) qualifies on files that compute.
+
+For the owner's decision (p2), what the outcomes do not weigh:
+
+- (e) costs fewest lines and no interface, and keeps each rung's proofs
+  computing on its own syntax, but its files leave the source tree and
+  it shares no structure.
+- (b) needs `Parameter` inside `LibCubical`'s module types, a change
+  to the standards' rule on the closed-theorems commitment, which is
+  the owner's; (c) needs none.
+- Under (b) and (c), a shared file that computes moves the
+  computation into each rung's row (52 rules here), and a proof ending
+  in `now` loses what conversion gave it; under (e) nothing changes in
+  the proofs.
+- Under (b), a lemma added to a shared file needs no rung edit; under
+  (c) it needs two lines in every rung.
+
+What the pilot does not show: files that use inversion or induction,
+normalization and near-copies, nor Equations' `simp` and `funelim`
+on a rung's functions, which neither file uses.

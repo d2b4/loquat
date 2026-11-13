@@ -96,6 +96,11 @@ or "below", it means the backlog of its date, which
   theorems" commitment; and conversion rewrites the proofs behind
   present cells of several systems, though no statement. A conversion
   of C5's files outside normalization (p3) waits for the decision.
+  The pilot is done (2026-11-13, `docs/experiments/cubical-reuse.md`):
+  (b), (c) and (e) all qualify on both files, none edits a file
+  outside C5's own to take C5, and its outcomes select (b), with fewer
+  lines than (c); the note sets out what the outcomes do not weigh,
+  among them that (c) needs no `Parameter`.
 - 2026-11-12: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): what the Kan predicate at a sum asks of the
   parts in C5's Norm (part (n4), (S3) of `docs/plans/c5-norm.md`),

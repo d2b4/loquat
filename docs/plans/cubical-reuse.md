@@ -1,9 +1,10 @@
 # Plan: reuse across the cubical rungs
 
 Proposed 2026-11-13; the decision is the owner's (decisions.md,
-2026-11-13, "waits on the owner: how the cubical rungs share code"). Part (p1) informs it and runs first, before C5's
-remaining Norm parts (owner request of 2026-11-13); no other part
-starts before the owner decides. Delete this file in the batch that
+2026-11-13, "waits on the owner: how the cubical rungs share code"). Its pilot,
+part (p1), informed it and is done: all three routes it tried qualify,
+and its outcomes select (b) (`docs/experiments/cubical-reuse.md`). No
+other part starts before the owner decides. Delete this file in the batch that
 lands its last part, or when the owner declines it.
 
 ## The problem
@@ -128,11 +129,11 @@ deduplication has been in the backlog since 2026-10-19.
   variation" starts exploration from open designs, so (f) comes later,
   as the closed baseline the open routes are compared against in (p4).
 
-(d) goes with any of the others. Which of (b), (c) and (e) suits
-which files is what (p1) tests: (b) and (c) make the shared structure
-explicit but need lemmas wherever a proof computes, and (e) covers
-every identical file, normalization included, but shares no structure
-and keeps near-copies as they are.
+(d) goes with any of the others. (b) and (c) make the shared
+structure explicit but need lemmas wherever a proof computes, and (e)
+covers every identical file, normalization included, but shares no
+structure and keeps near-copies as they are. The pilot (p1) built all
+three on two files; its note sets out what each cost.
 
 ## Extensibility, a first-rank measure
 
@@ -165,10 +166,10 @@ structure and, under `:`, hide definitions.
 Today's mechanism has outgrown the first two steps: a call site that
 rebuilds the same 57 arguments in every rung, as each `gen` notation
 does, is the sign that the arguments belong in one record or
-signature. A functor clears the bar for the files (p1) tries: each is
+signature. A functor clears the bar for the files the pilot (p1) tried: each is
 a whole theory reused over four static implementations, C2 to C5. A
 record would be the smaller step and the default on even evidence, but
-(p1)'s outcomes prefer (b) on a tie for a reason particular to Loquat:
+the pilot's outcomes preferred (b) on a tie for a reason particular to Loquat:
 `Include` keeps each lemma's name in the rung's own module, where the
 audit files and downstream imports find it, while a record's lemmas
 live in `LibCubical` unless each rung restates them, which is the
@@ -202,19 +203,14 @@ downstream files and the audit use stay as they are: 83 of the 408
 files are modules the audit files name. Under (c) the lemmas live in
 `LibCubical` and those names change.
 
-Open points under (b), for (p1) to settle by compiling:
+Open points under (b); the pilot settled how fields are inlined, the
+build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
 
-- Settled by (p1): the included statements mention the rung's own
-  constants when the interface's fields are `Parameter Inline`, though
-  each rung's `Row.v` defines aliases (an inductive type or constructor
-  cannot realize a `Parameter`); see `docs/experiments/cubical-reuse.md`.
 - Inversion lemmas enumerate a rung's constructors, so a field
   `CubJudgments` holds for C4 does not hold for C5. They go in the
   rung's extension, not the shared interface.
 - Equations: `simp` and `funelim` on a rung's functions need their
   unfolding lemmas as fields.
-- Build time and `.vo` size. Applying a functor does not check its
-  body again, so time may fall; the size is unknown.
 
 ## Changes to the standards, after the decision
 
@@ -228,7 +224,7 @@ Open points under (b), for (p1) to settle by compiling:
   normalization and gluing files stay allowed until (p5) decides.
 - `scripts/check_standards.py`: a near-copy check, same-named files of
   two rungs of one extension chain with most lines identical, at the
-  threshold (p1) sets, as a warning. Under (b), `Parameter` allowed
+  threshold the decision sets, as a warning. Under (b), `Parameter` allowed
   inside a `Module Type` under `theories/LibCubical/` (not `Axiom`);
   `AGENTS.md` and `standards/proofs.md` change with it. This touches the
   "closed theorems" commitment, which is the owner's.
@@ -237,48 +233,12 @@ Open points under (b), for (p1) to settle by compiling:
 
 ## Parts, in order
 
-- (p1) Pilot experiment, budget four batches, with a note under
-  `docs/experiments/` and a line in the map's "Experiments" section.
-  It compiles scratch copies outside the repository (AGENTS.md), as
-  the predicative-hierarchy experiment's scratch models did, so it
-  changes no file under `theories/` and no check.
-  - Question: for files copied unchanged between rungs, which of (b),
-    (c) and (e) removes the copies at the least cost?
-  - Files: `Equivalences.v` (44 lines, no `cbn` or `simpl`) and
-    `ComGlueLaws.v` (228 lines, 24 uses of `cbn` or `simpl`), each
-    identical in C2, C3, C4 and C5.
-  - Each variant starts with one small lemma stated against the
-    interface and instantiated at one rung, before the whole file
-    moves behind it.
-  - A variant qualifies if it builds all four rungs, keeps every name
-    downstream files and the audit use, adds nothing to `Print
-    Assumptions`, and builds the four rungs within 20% of today's time.
-  - Measured for each variant, as "Extensibility, a first-rank
-    measure" asks: built first for C2 to C4, how many files outside
-    C5's own it edits to take C5.
-  - Measured as well, for each variant: the compile attempts the
-    session needed until each file built, and, for each failure, the
-    error and how many attempts it took to find its cause. The session
-    doing the conversion is the kind that will maintain the result, so
-    a variant whose failures are hard to diagnose costs more than its
-    line count shows.
-  - Outcomes: if (b) or (c) qualifies on both files, it becomes the
-    route for files outside normalization. Between two that qualify,
-    the one with fewer lines and fewer files edited outside C5's own
-    to take C5; if neither is ahead on both, the note sets out the
-    trade for the owner. Then build time, then fewer attempts and
-    clearer failures, and then (b), for the reason in "Choosing the
-    mechanism".
-    If one qualifies only on `Equivalences.v`, it takes files that do
-    not compute and (e) takes the rest; if neither does, (e) if it
-    qualifies, else (d) alone.
-  - Leaves out files that use inversion or induction, normalization,
-    and near-copies, which the result therefore does not show.
-- (p2) The owner decides on (p1)'s evidence: the route, and the
+- (p2) The owner decides on the pilot's evidence
+  (`docs/experiments/cubical-reuse.md`): the route, and the
   standard and check changes above.
 - (p3) The files of C5's 28 identical ones that fall in the chosen
   route's scope converted, with their exception lines removed. C5's
-  Norm, which resumes after (p1), goes on meanwhile, copying C4's
+  Norm, which resumed after (p1), goes on meanwhile, copying C4's
   normalization as today.
 - (p4) Experiment, budget six batches, on a small fragment (C1b-SNe's
   booleans and paths, then the circle): can normalization be built from

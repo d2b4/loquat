@@ -782,8 +782,12 @@ runs before the work that depends on it
   `docs/plans/cubical-reuse.md`. Informs the owner's decision of
   2026-11-13 (decisions.md) on how the rungs share code. Leaves out
   files that use inversion or induction, normalization and
-  near-copies. Budget: four batches. It runs before C5's remaining
-  Norm parts (owner request of 2026-11-13, relayed by another session).
+  near-copies. Done 2026-11-13 within its budget of four batches
+  (`docs/experiments/cubical-reuse.md`): all three qualify on both
+  files, with no file outside C5's own edited to take C5, and the
+  outcomes select (b), with fewer lines than (c) (1431 against 1656,
+  today 1434); (e) costs fewest lines but takes the files out of the
+  source tree. The decision stays the owner's.
 
 ## Coherence defects
 

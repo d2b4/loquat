@@ -144,5 +144,6 @@ the work it names lands or its question is answered. Not here:
 - 2026-11-13: waits on the owner: how the cubical rungs share code
   (decisions.md, 2026-11-13); the proposed parts are in
   [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md). Its pilot
-  (p1) runs first, before C5's remaining Norm parts (owner request of
-  2026-11-13); the other parts wait for the decision.
+  (p1) is done (`docs/experiments/cubical-reuse.md`): all three routes
+  qualify and its outcomes select (b); the other parts wait for the
+  decision, and C5's remaining Norm parts resume.
