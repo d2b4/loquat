@@ -307,7 +307,10 @@ Open points under (b), for (p1) to settle by compiling:
     modular: Delaware, Oliveira and Schrijvers, "Meta-Theory à la
     Carte" (POPL 2013), and Sterling and Angiuli's gluing argument
     (arXiv 2101.11479v2), which proceeds connective by connective;
-    `literature.md` gets what bears on the design.
+    `literature.md` gets what bears on the design. The latter was read
+    in full on 2026-11-13: `product-line-review.md`, "Reading: Sterling
+    and Angiuli's normalization proof", says which of its parts are per
+    former and which are closed over all formers.
   - Leaves out Kan composition at the circle's interaction with Glue and
     universes, and the decision procedure.
   - 136 of the 235 cubical pairs are normalization or gluing files, so

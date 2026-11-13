@@ -8,7 +8,8 @@ three searches of the literature and Loquat's own evidence, including
 the first three batches of the reuse pilot
 (`experiments/cubical-reuse.md`, to `89d6e197`). Almost every source was seen through
 its abstract or bibliographic record only; "Method and limits" at the
-end says which, and what is unverified. It recommends; it decides
+end says which, and what is unverified. Sterling and Angiuli's
+normalization proof was read in full ("Reading" below). It recommends; it decides
 nothing. The decisions stay where `process/decisions.md` and
 `plans/cubical-reuse.md` put them.
 
@@ -45,7 +46,10 @@ nothing. The decisions stay where `process/decisions.md` and
    normalization result, for multimodal type theory, is parameterized
    by a mode theory, not by type formers, and is on paper. Synthetic
    Tait computability argues connective by connective, which is the
-   structure part (p4) of the reuse plan borrows.
+   structure part (p4) of the reuse plan borrows; Sterling and
+   Angiuli's cubical proof, read in full ("Reading" below), closes its
+   per-connective constants only at the end, in one inductive type of
+   normal forms.
 5. **No mechanized family of dependent or cubical theories shares code
    across its members.** The largest modular metatheories found are
    for mini-ML variants and a 28-language monadic family; the
@@ -218,7 +222,11 @@ present and how visible the effect is, and find that interactions
 
 For Loquat the predicted hard interactions are the universe with each
 former's code, since computability at the universe is defined by
-recursion over codes, and Glue with composition. Interactions of three
+recursion over codes, and Glue's boundary with each other former, which
+gives every former's injectivity proof a glue case in Sterling and
+Angiuli's proof ("Reading" below). In that proof Kan composition is a
+field each former provides, so composition at Glue stays in Glue's own
+module. Interactions of three
 features, such as universe, Glue and circle, are where Apel's
 classification expects shared parts to fail. Matichuk and others' study
 of 15,018 Isabelle lemmas found proof size growing roughly with the
@@ -296,6 +304,82 @@ use them: a rule and a check must.
   papers in PLT Redex and found mistakes in all nine; random testing of
   rules is cheap and needs no proof dependency.
 
+## Reading: Sterling and Angiuli's normalization proof
+
+Sterling and Angiuli, "Normalization for Cubical Type Theory", LICS
+2021, arXiv 2101.11479v2, read in full (22 pages with the appendix) on
+2026-11-13 for one question: which parts of the argument are per type
+former and which are global. Page numbers are the PDF's.
+
+**What is per former.** The proof closes a universe of *cubical
+normalization structures* under each connective separately (Theorem
+21, p. 9). A structure (Definition 19, p. 8) is a Kan computability
+structure (homogeneous composition and coercion, Fig. 4, p. 8), the
+normal form of the type, reflection of *stabilized neutrals* and
+reification. Path, glue, Σ, Π and the circle each get one figure that
+builds their structure from their components' (Figs. 6 to 11, pp. 9,
+20, 21). Each figure also states, in a dashed box, the normal and
+neutral forms its connective needs, as constants: the argument "only
+needs constants of the kind listed to exist" (p. 8). Glue's Kan
+operations are in glue's own structure, taken from Angiuli and others
+and omitted (Fig. 7, p. 9). So in this proof Kan composition is a field
+every connective provides, not an interaction between pairs of them.
+
+**What is shared and independent of the formers.** The universe of
+cofibrations and the locality condition (Construction 10, Definitions
+11 and 12, Corollary 13, p. 7); the Kan structures' types (Fig. 4); the
+stabilized neutrals, a neutral paired with computability data on its
+"locus of instability" (Definition 18, p. 8), which is how path
+application, `unglue` and the circle's neutrals are handled uniformly;
+and the computability topos (Section IV).
+
+**What is closed over all formers.**
+- The normal and neutral forms are finally defined as one indexed
+  quotient-inductive type with every connective's constructors (Fig.
+  12, p. 22): the argument is written against per-connective constants
+  and closed at the end.
+- Decidability of equality of normal forms is by recursion over them
+  (Lemma 56, p. 16), and idempotence of normalization by simultaneous
+  induction on normal and neutral forms (Lemma 63, p. 19).
+- Injectivity of type constructors (Theorem 43, p. 18) rests on
+  injectivity of normal type constructors (Lemma 57, p. 17), proved by
+  a predicate defined with a case for every normal type constructor.
+  Glue is the subtle case: a normal glue type equals its component on
+  its cofibration, so every other former's injectivity proof has a
+  glue case. This is an interaction the reuse plan had not named:
+  Glue's boundary with each other former.
+- There is no fundamental lemma by induction over derivations. The
+  syntax is the locally Cartesian closed category the signature
+  generates (Section II), so a computability model aligned over it
+  gives the interpretation directly (Theorem 21, p. 9). A
+  mechanization over raw syntax and typing derivations, as Loquat's,
+  has that induction instead: global, but assembly only.
+
+**Universes are not covered.** The paper leaves out universes and says
+the argument extends to cumulative univalent universes, because the
+interval is tiny and glue is accounted for, with the projection of a
+normal type from a structure of size α generalized over sizes β ≥ α
+(Section I-D, p. 3). There is no worked construction, so C4's case
+remains the experiment's main unknown.
+
+**What this means for part (p4).**
+- The per-former unit is a record: carrier, composition and coercion,
+  normal form of the type, reflection and reification. That is an
+  interface every former implements, which fits routes (b) and (c).
+- Normal and neutral forms can be written per former against an
+  interface and closed per rung as one concrete inductive type, the
+  split suggested above from Coq à la Carte.
+- The closed parts to expect, and to count separately from edits to
+  existing modules, are the inductive type of normal forms, decidability
+  of its equality, idempotence, injectivity with its glue case, and the
+  fundamental lemma.
+- The transfer is of structure, not proof. The paper works in the
+  internal language of a topos with strict universes and realignment;
+  Loquat's cubical rungs prove normalization by evaluation with fuel
+  over raw syntax in Rocq. Loquat's experiment on cubical normalization
+  (`experiments/cubical-normalization.md`) already took the stabilized
+  neutrals from this paper.
+
 ## What this suggests for Loquat
 
 These are suggestions for the owner and for plans to take up; none
@@ -322,12 +406,15 @@ changes a standard or a plan by itself.
    fields to every rung's row; principles supplied once per rung would
    bound that. Evidence: weak to moderate, one project (Woos and
    others), plus the pilot's measurement.
-4. **Shape the normalization experiment (p4) on synthetic Tait
-   computability**: per former, a gluing case, compatibility lemmas,
-   and clauses of evaluation and readback, assembled per rung; expect
-   the universe and Glue with composition to force shared changes.
-   Evidence: strong on paper, no mechanized precedent; p4 would be the
-   first.
+4. **Shape the normalization experiment (p4) on Sterling and Angiuli's
+   structure** ("Reading" above): per former, a normalization structure
+   (carrier, composition and coercion, normal form, reflection,
+   reification) and its normal and neutral forms as constants, closed
+   per rung as one inductive type. Expect the closed parts to be the
+   normal forms' inductive type, decidability, idempotence, injectivity
+   (with a glue case for every former) and the fundamental lemma, and
+   the universe to be the main unknown. Evidence: strong on paper, read
+   in full; no mechanized precedent, so p4 would be the first.
 5. **For route (f)'s baseline, add a fragment lemma per flag setting**
    so smaller rungs keep their own typing statements, after Theory U.
    Evidence: the pattern is established; untested in Rocq.
@@ -355,7 +442,10 @@ study) were checked again. The session's network did not reach arXiv,
 most publisher full texts or several university hosts, so the papers'
 claims here come from abstracts, records and search excerpts. GitHub
 pages were read directly: FPOP's artifact, the maintained Autosubst
-generator and Rocq-Elpi's releases.
+generator and Rocq-Elpi's releases. Sterling and Angiuli's paper was
+read in full from a copy the owner supplied; the FPOP and Rocqet
+reports, which say how an existing proof by induction meets a new
+constructor, remain unread.
 
 Unverified: the location, Coq version and licence of Bauer, Haselwarter
 and Lumsdaine's formalization; Felicissimo's ESOP 2024 entry; the field
