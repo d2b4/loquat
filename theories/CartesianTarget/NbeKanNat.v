@@ -1,12 +1,14 @@
 (** The Kan predicate of C5's completeness model at the natural numbers:
-    a composition at [nat] is related to one at [nat] at every level
-    (NbeComNat.v's [nat_rel_com]), to its tube at the target where its
-    cofibration holds, and to its base along a trivial direction; so
+    compositions at [nat] whose bases and tubes are related are related
+    at every level ([nat_rel_com]); a composition at [nat] is related to
+    its tube at the target where its cofibration holds, and to its base
+    along a trivial direction; so
     [nat] is Kan at every level ([ckan_at_nat]) and along every line
     ([ckan_line_nat]). A part of C5's Norm (docs/plans/c5-norm.md).
 
     Source: Written here, following C5's NbeKanBool.v at [bool] and
-    NbeKanEmpty.v at the empty type.
+    NbeKanEmpty.v at the empty type, and NbeComBool.v's
+    [cper_com_bool] for [nat_rel_com].
 
     System: CartesianTarget. Layer: algorithms.
 
@@ -63,6 +65,60 @@ Proof.
   destruct (dim_eqb _ _); [apply req_refl |]; destruct (decide [] _); [apply req_refl |].
   unfold rstuck_nat; destruct (rnfo _); [| apply req_refl].
   rewrite (rcom_nat_canon _ _ _ _ _ (ccanon_sat_iff _ _ Ea')); apply req_refl.
+Qed.
+
+(** * Two compositions *)
+
+(** Compositions at [nat] along one direction and under one
+    cofibration, whose bases are related, whose tubes are related where
+    the cofibration holds, and whose tubes agree there with their bases
+    at the source, are related at [nat]. *)
+Theorem nat_rel_com r r' a t t' b b' rho rho' delta : cereg rho -> cereg rho' ->
+  nat_rel (ceval b rho delta) (ceval b' rho' delta) ->
+  (forall sigma x, Semantics.sat (dcomp sigma delta) a ->
+     nat_rel (ctube t rho delta sigma x) (ctube t' rho' delta sigma x)) ->
+  (forall sigma, Semantics.sat (dcomp sigma delta) a ->
+     nat_rel (ctube t rho delta sigma (dsubst (dcomp sigma delta) r))
+       (comp_shift sigma (ceval b rho delta))) ->
+  (forall sigma, Semantics.sat (dcomp sigma delta) a ->
+     nat_rel (ctube t' rho' delta sigma (dsubst (dcomp sigma delta) r))
+       (comp_shift sigma (ceval b' rho' delta))) ->
+  nat_rel (ceval (com TNat r r' a t b) rho delta) (ceval (com TNat r r' a t' b') rho' delta).
+Proof.
+  intros G G' Hb Ht Htb Htb'.
+  destruct nat_rel_per as (Sy & Tr).
+  pose proof (Tr _ _ _ Hb (Sy _ _ Hb)) as Hbl.
+  pose proof (Tr _ _ _ (Sy _ _ Hb) Hb) as Hbr.
+  assert (Htl : forall sigma x, Semantics.sat (dcomp sigma delta) a ->
+    nat_rel (ctube t rho delta sigma x) (ctube t rho delta sigma x))
+    by (intros sigma x Ha; exact (Tr _ _ _ (Ht sigma x Ha) (Sy _ _ (Ht sigma x Ha)))).
+  assert (Htr : forall sigma x, Semantics.sat (dcomp sigma delta) a ->
+    nat_rel (ctube t' rho' delta sigma x) (ctube t' rho' delta sigma x))
+    by (intros sigma x Ha; exact (Tr _ _ _ (Sy _ _ (Ht sigma x Ha)) (Ht sigma x Ha))).
+  split; [apply creg_eval, G |]; split; [apply creg_eval, G' |].
+  split; [exact (com_nat_numeric _ _ _ _ _ _ _ G Hbl Htl Htb) |].
+  split; [exact (com_nat_numeric _ _ _ _ _ _ _ G' Hbr Htr Htb') |].
+  intros sigma.
+  destruct (stage_cases r r' a (dcomp sigma delta)) as [Er | [(Er & Ea) | (Er & Ea)]].
+  - destruct (proj2 (proj2 (proj2 (proj2 Hb))) sigma) as (x & H & H').
+    exists x; split; [apply (com_nat_read_refl _ _ _ _ _ _ _ G _ _ Er), H
+                     | apply (com_nat_read_refl _ _ _ _ _ _ _ G' _ _ Er), H'].
+  - destruct (proj2 (proj2 (proj2 (proj2 (Ht sigma (dsubst (dcomp sigma delta) r') Ea)))) dvar)
+      as (x & H & H').
+    exists x; split; [apply (com_nat_read_tube _ _ _ _ _ _ _ G _ _ Er Ea), H
+                     | apply (com_nat_read_tube _ _ _ _ _ _ _ G' _ _ Er Ea), H'].
+  - destruct (com_nat_stuck _ _ _ _ _ _ _ G Hbl Htl sigma Er Ea) as (f & xb & X & Hxb & Hf & EX & HX).
+    destruct (com_nat_stuck _ _ _ _ _ _ _ G' Hbr Htr sigma Er Ea)
+      as (f' & xb' & X' & Hxb' & Hf' & EX' & HX').
+    exists X; split; [exact HX |].
+    enough (E : X' = X) by (rewrite <- E; exact HX').
+    destruct (proj2 (proj2 (proj2 (proj2 Hb))) sigma) as (z & Z1 & Z2).
+    rewrite (cnf_unique _ _ _ _ Hxb Z1) in EX; rewrite (cnf_unique _ _ _ _ Hxb' Z2) in EX'.
+    rewrite (rcom_nat_ext_ok _ _ _ _ f' f) in EX'; [congruence |].
+    intros C HC Ok; destruct (Hf C HC Ok) as (y & Ey & Cy), (Hf' C HC Ok) as (y' & Ey' & Cy').
+    destruct (proj2 (proj2 (proj2 (proj2
+      (Ht (face_stage C sigma) (face_mgu C 0) (face_stage_sat _ _ _ _ HC Ok))))) dvar) as (z1 & Z3 & Z4).
+    rewrite Ey, Ey', (cnf_unique _ _ _ _ Cy Z3), (cnf_unique _ _ _ _ Cy' Z4); reflexivity.
 Qed.
 
 (** * The predicate at [nat] *)
