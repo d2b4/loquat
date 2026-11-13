@@ -3,8 +3,9 @@
 In progress: part (p1b) of
 [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md), the pilot of
 route (g), with a budget of five batches. Batches 1 (the probe), 2
-(substitutions and their laws) and 3 (the judgments and renaming) are
-done and recorded here; the plan holds the open batches. Like
+(substitutions and their laws), 3 (the judgments and renaming) and 4
+(the extensibility test) are done and recorded here; the plan holds
+the open batch, the write-up. Like
 [`cubical-reuse.md`](cubical-reuse.md), it works on scratch files
 outside the repository and changes no file under `theories/`.
 
@@ -500,3 +501,85 @@ Five failed compiles, and one slow one:
   hypothesis of each case, the section's assumptions among them;
   rewriting the induction hypotheses while they were premises of the
   goal brought it to 4 s.
+
+## Batch 4: the extensibility test
+
+The counts across batches 2 and 3, and the stretch product: Glue split
+from the base as a feature of its own, C2 and C3 rebuilt from three
+features, and a product no rung has, the base without Glue plus the
+circle. Against today's files at `d1e2c5a9`.
+
+### Adding the circle to C2
+
+Over batches 2 and 3, adding the circle edited no file of the base:
+it added the circle's two features, its syntax (`Circle.v`) and its
+rules with their cases of renaming (`CircleJ.v`), and C3's products.
+No module was needed for the base's interaction with the circle. The
+interaction is three parts of the base that the circle's files take as
+section variables and assumptions: the base's `com`, which its rule
+`E_s1ind_com` names, with `com`'s clause of renaming; the base's rule
+`C_cons`, by which its cases extend a context by `TS1`; and, through
+`up` and `dlift`, the clauses of the variables. Two variation points
+were decided in advance, in the shared files rather than the base:
+the variables' clauses as classes of their own (batch 2), and the rules
+as a class over the predicates their premises and conclusions are read
+in, which makes them both the rules and the cases (batch 3).
+
+### Glue split from the base
+
+The base of batches 2 and 3 holds Glue, so Glue's split edits it: the
+base's syntax loses `TGlue`, `glue` and `unglue`, their nine clauses
+and three cases, and its rules lose Glue's twelve and the assumptions
+only they use (on `equiv`, `equiv_fun` and `com_glue`). This is what
+Glue in the base costs, where a variation point was not taken in
+advance. The scripts that wrote the base in batches 2 and 3 from
+today's text, given a set of constructors or rules, wrote both halves.
+Glue's rules take three parts of the base as assumptions, as the
+circle's do: `app`, which its rules apply to `equiv_fun f`, and `com`,
+each with its clause of renaming, and the weakening of a context's
+cofibrations. Its cases of renaming bind no term variable of a closed
+type, so `JLaws.v` gained a variant of the tactic that starts a case
+without that instance: an addition, no existing text changed. Every
+feature's file built on its first compile once `JLaws.v` was rebuilt.
+
+| Files | Words before | Words after |
+| --- | --- | --- |
+| Base's syntax | 1783 | 1517 |
+| Glue's syntax | | 590 |
+| Base's rules and renaming | 5304 | 4259 |
+| Glue's rules and renaming | | 1442 |
+
+A feature costs about 320 words of syntax and 400 of rules beyond its
+clauses and rules: its section's variables, its class's header, a line
+per law, and its assumptions.
+
+C2 rebuilt from the base and Glue, and C3 from the base, Glue and the
+circle, prove today's laws and today's `judg_ren` as before (batch 2's
+and 3's products, with one more feature in each dispatch).
+
+### The base without Glue plus the circle
+
+No feature was edited. The product's syntax and laws are C3's text,
+which names no Glue, with its types and fixpoints generated from the
+base and the circle (306 lines, the twelve laws closed). Its judgments
+are generated from the two features' rules, 75 of them (C3's 87 less
+Glue's 12), with C3's definitions of the Kan operations at Π, Σ and
+paths and of `s1ind_com`, and its `judg_ren'` is today's statement
+with seven premises, the lemmas of files outside the slice
+(`Induction.v`'s renaming of the Kan operations and of `s1ind_com`,
+`ContextLaws.v`'s `ren_ok_dshift`, and the weakenings of `CofStability.v`
+and `DimStability.v`), and is closed. Of its 4269 words, the
+judgments (2798) and the records checking the rules (227) are
+generated; the rest is C3's text and the product's dispatch. Writing
+it took scripts over C3's text and no new proof but a line for
+`tm_ren_up_shift`, which C3 proves in a file outside the slice.
+
+Compile times: the base's syntax 2.8 s and rules 2.7 s, Glue's 0.5 s
+and 0.5 s, the stretch product's syntax and laws 0.5 s and its
+judgments 0.6 s.
+
+Seven failed compiles, none in a feature's proofs: a literal `\n` in
+lines a script wrote (three files), a pattern of a script that took
+`(B :: Gamma)` for a binder (two), a definition a script wrote twice,
+and Glue's rules compiled before the tactic they use was compiled into
+`JLaws.v`.

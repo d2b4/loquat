@@ -80,7 +80,9 @@ the batch that lands the experiment's last variant. It has five parts:
   substitutions and their twelve laws, each law a line per feature, at
   3% more lines than today's copies for the two rungs, and batch 3 the
   judgments, each feature's rules a class serving as rules and as
-  cases, and renaming over them at 8% more words, 2026-11-13.
+  cases, and renaming over them at 8% more words, and batch 4 split
+  Glue from the base and built the base without Glue plus the circle,
+  a rung no one wrote, with no feature edited, 2026-11-13.
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).
