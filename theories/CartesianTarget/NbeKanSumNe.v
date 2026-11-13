@@ -178,14 +178,19 @@ End Ne.
 
 (** * Two compositions at sums *)
 
-(** Given the Kan predicate at the parts, two compositions at sums are
-    related at the sum. *)
+(** Given the Kan predicate at the parts, at the environments of the
+    compositions at a part at every later stage, two compositions at
+    sums are related at the sum. *)
 Theorem sum_kan_com l A B A' B' r r1 r' r1' a a' t t' b b' rho rho' delta : cereg rho -> cereg rho' ->
   ckan_prem l (TSum A B) (TSum A' B') rho rho' delta r r1 r' r1' a a' t t' b b' ->
-  (forall bp d E E', cereg E -> cereg E' ->
-     ckan_at l (part_ty d (spart bp A B)) (part_ty d (spart bp A' B')) E E' dvar) ->
-  (forall bp d E E', cereg E -> cereg E' ->
-     ckan_at l (part_ty d (spart bp A' B')) (part_ty d (spart bp A' B')) E E' dvar) ->
+  (forall bp sigma s b t b' t', ckan_at l (part_ty (dcomp s (dcomp sigma delta)) (spart bp A B))
+     (part_ty (dcomp s (dcomp sigma delta)) (spart bp A' B'))
+     (part_env b t (cenv_shift s (cenv_shift sigma rho)) (dcomp s (dcomp sigma delta)))
+     (part_env b' t' (cenv_shift s (cenv_shift sigma rho')) (dcomp s (dcomp sigma delta))) dvar) ->
+  (forall bp sigma s b t, ckan_at l (part_ty (dcomp s (dcomp sigma delta)) (spart bp A' B'))
+     (part_ty (dcomp s (dcomp sigma delta)) (spart bp A' B'))
+     (part_env b t (cenv_shift s (cenv_shift sigma rho')) (dcomp s (dcomp sigma delta)))
+     (part_env b t (cenv_shift s (cenv_shift sigma rho')) (dcomp s (dcomp sigma delta))) dvar) ->
   cper (TSum A B) rho (dscons (dsubst delta r') delta)
     (ceval (com (TSum A B) r r' a t b) rho delta) (ceval (com (TSum A' B') r1 r1' a' t' b') rho' delta).
 Proof.
@@ -255,8 +260,8 @@ Proof.
     + intros s x Hs; apply sat_later_iff in Hs.
       exact (cpart_ext _ _ _ (comp_eq_ctube_later t rho delta s sigma x G)
         (tube_part_later a t rho delta G St bp sigma Na Hall s x Hs)).
-    + intros s; apply KX; apply cereg_part_env, cereg_shift; assumption.
-    + intros s; apply KX'; apply cereg_part_env, cereg_shift; assumption.
+    + intros s; apply KX.
+    + intros s; apply KX'.
   - (* one neutral *)
     left; apply (sum_kan_ne _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G G' P Hr Ha).
     intros bp' X; destruct (Bool.bool_dec bp' bp) as [-> | Hne];
