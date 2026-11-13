@@ -33,7 +33,8 @@ Gödel's System T with products and sums. All files written here on
 | `SystemT/Safety.v` | written | Harper, PFPL 2nd ed. (abbreviated online edition), Theorems 9.3, 10.1 and 11.1; preservation in any context; Wright and Felleisen 1994 |
 | `SystemT/Determinism.v` | written | Software Foundations vol. 2, v7.1 (2026-08-24), Norm: step_deterministic (§Determinism), value__normal (§Reduction), step_preserves_halting (§Normalization), as in `STLC/Determinism.v` |
 | `SystemT/Sigma.v` | written | σ-calculus laws of Abadi, Cardelli, Curien and Lévy, JFP 1991 (authors' version): Clos, §3.1, p. 11; Id and derived laws, §3.2, pp. 17–18, stated for pointwise-equal composites |
-| `SystemT/Normalization.v` | written | Tait 1967 (from memory), arranged as in Software Foundations vol. 2, v7.1 (2026-08-24), Norm: §The N relation, §Membership in N_T Is Invariant Under Reduction, §Completed Proof using N, with parallel substitution of related closed terms |
+| `SystemT/Reducibility.v` | written | Tait 1967 (from memory), arranged as in Software Foundations vol. 2, v7.1 (2026-08-24), Norm: §The N relation, §Membership in N_T Is Invariant Under Reduction; split from `SystemT/Normalization.v` on 2026-11-13 |
+| `SystemT/Normalization.v` | written | Tait 1967 (from memory), arranged as in Software Foundations vol. 2, v7.1 (2026-08-24), Norm: §Completed Proof using N, with parallel substitution of related closed terms |
 | `SystemT/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization) |
 | `SystemT/Checker.v` | written | Pierce, TAPL ch. 10; bidirectional reading of Pierce and Turner, TOPLAS 2000 |
 
