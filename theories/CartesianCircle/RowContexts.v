@@ -4,9 +4,11 @@
     `LibCubical/ContextLaws.v`'s [Make] takes, the fields of its
     [ContextSyntax], each bound to C3's own, and the fields that two of
     the rows above it both take (`RowLaws.v`, `RowKanTyping.v`,
-    `RowEquivTyping.v`): the substitution of cofibrations and the shift
-    of their contexts, and five computations and laws of the
-    substitutions. `RowLaws.v` extends it.
+    `RowEquivTyping.v`, `RowGlueTyping.v`, `RowOpenGlueRules.v`): the
+    substitution of cofibrations and the shift of their contexts, five
+    computations and laws of the substitutions, Glue types, equivalences
+    and their functions, and three computations of the substitutions at
+    [glue] and [unglue]. `RowLaws.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -18,7 +20,7 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Syntax SyntaxLaws.
-From Loquat.CartesianCircle Require Row SyntaxLaws SubstLaws.
+From Loquat.CartesianCircle Require Equivalences Row Syntax SyntaxLaws SubstLaws.
 From Loquat.LibCubical Require ContextLaws.
 
 Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
@@ -73,4 +75,10 @@ Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
   Definition cshift_ctx := Loquat.CartesianInterval.Syntax.cshift_ctx.
   Definition tm_dsubst_pair sigma t u := eq_refl (tm_dsubst sigma (pair t u)).
   Definition tm_dsubst_plam sigma t := eq_refl (tm_dsubst sigma (plam t)).
+  Definition TGlue := Loquat.CartesianCircle.Syntax.TGlue.
+  Definition equiv := Loquat.CartesianCircle.Equivalences.equiv.
+  Definition equiv_fun := Loquat.CartesianCircle.Equivalences.equiv_fun.
+  Definition tm_dsubst_glue sigma a t b := eq_refl (tm_dsubst sigma (glue a t b)).
+  Definition tm_dsubst_unglue sigma a f g := eq_refl (tm_dsubst sigma (unglue a f g)).
+  Definition tm_ren_glue xi a t b := eq_refl (tm_ren xi (glue a t b)).
 End R.

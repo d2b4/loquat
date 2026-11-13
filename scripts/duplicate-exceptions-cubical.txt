@@ -26,7 +26,6 @@ identical theories/CartesianCircle/OpenKanPath.v theories/CartesianGlue/OpenKanP
 identical theories/CartesianCircle/OpenKanSigma.v theories/CartesianGlue/OpenKanSigma.v
 identical theories/CartesianCircle/OpenKanPi.v theories/CartesianGlue/OpenKanPi.v
 identical theories/CartesianCircle/OpenInstances.v theories/CartesianGlue/OpenInstances.v
-identical theories/CartesianCircle/OpenGlueRules.v theories/CartesianGlue/OpenGlueRules.v
 identical theories/CartesianCircle/OpenFiber.v theories/CartesianGlue/OpenFiber.v
 identical theories/CartesianCircle/OpenWeakGlue.v theories/CartesianGlue/OpenWeakGlue.v
 identical theories/CartesianCircle/OpenTypeEq.v theories/CartesianGlue/OpenTypeEq.v

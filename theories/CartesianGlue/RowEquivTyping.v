@@ -19,7 +19,6 @@ Module R <: Loquat.LibCubical.EquivTypingRow.EquivJudgments.
   Include Loquat.CartesianGlue.RowTyping.R.
   Definition contractible := Loquat.CartesianGlue.Equivalences.contractible.
   Definition hfiber := Loquat.CartesianGlue.Equivalences.hfiber.
-  Definition equiv := Loquat.CartesianGlue.Equivalences.equiv.
   Definition ty_ren_pi xi A B := eq_refl (ty_ren xi (TPi A B)).
   Definition contractible_def A := eq_refl (contractible A).
   Definition hfiber_def T B f b := eq_refl (hfiber T B f b).

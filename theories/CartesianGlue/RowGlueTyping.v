@@ -17,11 +17,9 @@ From Loquat.LibCubical Require GlueTypingRow.
 
 Module R <: Loquat.LibCubical.GlueTypingRow.GlueJudgments.
   Include Loquat.CartesianGlue.RowEquivTyping.R.
-  Definition TGlue := Loquat.CartesianGlue.Syntax.TGlue.
   Definition equiv_snd T B :=
     TPi (ty_ren S B) (Loquat.CartesianGlue.Equivalences.contractible
       (Loquat.CartesianGlue.Equivalences.hfiber (ty_ren S (ty_ren S T)) (ty_ren S (ty_ren S B)) (var 1) (var 0))).
-  Definition equiv_fun := Loquat.CartesianGlue.Equivalences.equiv_fun.
   Definition equiv_fun_def f := eq_refl (equiv_fun f).
   Definition cof_le_swap := Loquat.CartesianInterval.Stability.cof_le_swap.
   Definition ty_subst1_shift := Loquat.CartesianGlue.SubstLaws.ty_subst1_shift.

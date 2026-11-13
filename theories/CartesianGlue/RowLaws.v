@@ -37,8 +37,6 @@ Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
   Definition tm_dsubst_papp sigma t r := eq_refl (tm_dsubst sigma (papp t r)).
   Definition tm_dsubst_com sigma A r r' a t b := eq_refl (tm_dsubst sigma (com A r r' a t b)).
   Definition tm_dsubst_tsplit sigma a t b u := eq_refl (tm_dsubst sigma (tsplit a t b u)).
-  Definition tm_dsubst_glue sigma a t b := eq_refl (tm_dsubst sigma (glue a t b)).
-  Definition tm_dsubst_unglue sigma a f g := eq_refl (tm_dsubst sigma (unglue a f g)).
   Definition ty_ren_TSigma xi A B := eq_refl (ty_ren xi (TSigma A B)).
   Definition ty_ren_TPi xi A B := eq_refl (ty_ren xi (TPi A B)).
   Definition ty_ren_TPath xi A a0 a1 := eq_refl (ty_ren xi (TPath A a0 a1)).
@@ -51,7 +49,6 @@ Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
   Definition tm_ren_papp xi t r := eq_refl (tm_ren xi (papp t r)).
   Definition tm_ren_com xi A r r' a t b := eq_refl (tm_ren xi (com A r r' a t b)).
   Definition tm_ren_tsplit xi a t b u := eq_refl (tm_ren xi (tsplit a t b u)).
-  Definition tm_ren_glue xi a t b := eq_refl (tm_ren xi (glue a t b)).
   Definition tm_ren_unglue xi a f g := eq_refl (tm_ren xi (unglue a f g)).
   Definition ty_subst_TSigma tau A B := eq_refl (ty_subst tau (TSigma A B)).
   Definition ty_subst_TPi tau A B := eq_refl (ty_subst tau (TPi A B)).
