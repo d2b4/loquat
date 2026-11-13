@@ -27,7 +27,9 @@
     its §3.2 adds (pp. 17–18). That calculus has one sort of variables,
     so the laws relating the substitution of dimensions to that of terms
     have no counterpart there. [ty_subst1_shift] is C2's and C3's
-    [GlueTyping.v]'s and C4's and C5's [IdentitySquare.v]'s, moved here
+    [GlueTyping.v]'s and C4's and C5's [IdentitySquare.v]'s, and
+    [tm_subst1_shift] C4's and C5's [IdentitySquare.v]'s, in place of a
+    local lemma of this file that stated it at [scons], both moved here
     on 2026-11-13.
 
     System: LibCubical. Layer: syntax.
@@ -109,15 +111,15 @@ Section TermSubst.
     rewrite <- (ty_subst_id (ty_ren xi A)), ty_subst_ren; reflexivity.
   Qed.
 
-  (** A substitution that is the identity but at variable 0 is
-      [scons]'s, after the shift. *)
-  Local Lemma subst_scons_shift u t : tm_subst (scons u var) (tm_ren S t) = t.
+  (** * Single substitutions *)
+
+  (** A term weakened past a variable, at any term: a substitution that
+      is the identity but at variable 0, after the shift. *)
+  Lemma tm_subst1_shift u t : tm_subst1 u (tm_ren S t) = t.
   Proof.
-    rewrite tm_subst_ren; transitivity (tm_subst var t);
+    rewrite tm_subst1_def, tm_subst_ren; transitivity (tm_subst var t);
       [apply tm_subst_ext; intros; apply scons_S | apply tm_subst_id].
   Qed.
-
-  (** * Single substitutions *)
 
   Lemma ty_ren_subst1 xi u C :
     ty_ren xi (ty_subst1 u C) = ty_subst1 (tm_ren xi u) (ty_ren (up_ren xi) C).
@@ -139,7 +141,7 @@ Section TermSubst.
   Proof.
     rewrite !ty_subst1_def, !ty_subst_comp; apply ty_subst_ext.
     intros [|n]; rewrite up_def; norm; [reflexivity|].
-    symmetry; apply subst_scons_shift.
+    symmetry; rewrite <- tm_subst1_def; apply tm_subst1_shift.
   Qed.
 
   Lemma tm_ren_subst1 xi u t :
@@ -162,7 +164,7 @@ Section TermSubst.
   Proof.
     rewrite !tm_subst1_def, !tm_subst_comp; apply tm_subst_ext.
     intros [|n]; rewrite up_def; norm; [reflexivity|].
-    symmetry; apply subst_scons_shift.
+    symmetry; rewrite <- tm_subst1_def; apply tm_subst1_shift.
   Qed.
 
   Lemma ty_subst_dshift tau A :
@@ -217,7 +219,7 @@ Section TermSubst.
   Proof.
     rewrite ty_subst1_def, ty_subst_comp; apply ty_subst_ext.
     intros [|n]; rewrite up_def; norm; [reflexivity|].
-    apply subst_scons_shift.
+    rewrite <- tm_subst1_def; apply tm_subst1_shift.
   Qed.
 
   (** The same, the other variables shifted past the one substituted, as
@@ -237,7 +239,7 @@ Section TermSubst.
   Proof.
     rewrite tm_subst1_def, tm_subst_comp; apply tm_subst_ext.
     intros [|n]; rewrite up_def; norm; [reflexivity|].
-    apply subst_scons_shift.
+    rewrite <- tm_subst1_def; apply tm_subst1_shift.
   Qed.
 
   (** The family of a Π type weakened past its domain, at its variable. *)

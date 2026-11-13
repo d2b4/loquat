@@ -156,5 +156,6 @@ Definition ty_subst_scons_up_shift := gen TermSubst.ty_subst_scons_up_shift.
 Definition tm_subst1_up := gen TermSubst.tm_subst1_up.
 Definition ty_subst1_var0_shift := gen TermSubst.ty_subst1_var0_shift.
 Definition ty_subst1_shift := gen TermSubst.ty_subst1_shift.
+Definition tm_subst1_shift := gen TermSubst.tm_subst1_shift.
 Definition ty_ren_up_subst := gen TermSubst.ty_ren_up_subst.
 Definition tm_ren_up_subst := gen TermSubst.tm_ren_up_subst.

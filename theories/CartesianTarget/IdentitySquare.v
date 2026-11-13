@@ -196,12 +196,6 @@ Definition fibX (A : ty) : ty := hfiber (ty_ren S A) (ty_ren S A) id_fun (var 0)
 Definition fiberTy (A : ty) (b : tm) : ty :=
   TSigma A (TPath (ty_dshift (ty_ren S A)) (app id_fun (var 0)) (tm_ren S b)).
 
-Lemma tm_subst1_shift u t : tm_subst1 u (tm_ren S t) = t.
-Proof.
-  unfold tm_subst1; rewrite tm_subst_ren; transitivity (tm_subst var t);
-    [now apply tm_subst_ext | apply tm_subst_id].
-Qed.
-
 Lemma fiberTy_subst1 u A b :
   ty_subst1 u (TPath (ty_dshift (ty_ren S A)) (app id_fun (var 0)) (tm_ren S b))
   = TPath (ty_dshift A) (app id_fun u) b.

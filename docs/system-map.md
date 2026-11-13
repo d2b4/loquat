@@ -844,19 +844,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `tm_subst1_shift` stated in C4's and C5's `IdentitySquare.v` beside
-  the shared law it restates (found 2026-11-13): `tm_subst1 u (tm_ren S
-  t) = t` is the term half of `LibCubical/TermSubst.v`'s
-  `ty_subst1_shift`, which the twentieth (p3) batch moved there for
-  every rung, and `TermSubst.v` proves it once more as its `Local`
-  `subst_scons_shift` (at `scons u var`, which `tm_subst1_def` unfolds
-  to). The seventeenth (p3) batch moved the lemma, copied, from C4's and
-  C5's `IdentityTyping.v` into their `IdentitySquare.v`. Fixing it
-  gains the law stated once, for C1c to C5 alike; `fiberTy_subst1` in
-  the same files and C5's `ScontrTyping.v` read it. Fix: state
-  `tm_subst1_shift` in `TermSubst.v` beside `ty_subst1_shift`, in place
-  of `subst_scons_shift`, give it by `gen` in each rung's `SubstLaws.v`
-  as `ty_subst1_shift` is, and delete the two copies.
 - `RowContexts.v` of C1c to C5 names a deleted file (found 2026-11-13):
   each header says its fields are what "`LibCubical/Contexts.v` takes",
   but the sixteenth (p3) batch folded that section file into
