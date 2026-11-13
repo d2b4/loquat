@@ -9,15 +9,14 @@ Landed parts are in `git log -- theories/CartesianTarget`.
 
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.
-  - The Kan predicate along every line at C5's natural numbers, sum
-    and identity types, which C4's `NbeKanLineAll.v` needs for its
-    cases there, with `NbeKanUnit.v`'s and `NbeKanEmpty.v`'s at unit and
-    the empty type; the rest of the path to the fundamental lemma
-    (`NbeStatTeq.v`'s motive at every derivation) waits on that file.
-    Compositions at `nat` evaluate through `rstuck_nat`, whose
-    `rcom_nat` recurses through successors, as `NbeKanEmpty.v`'s
-    through `rstuck_empty`; at sums and identity types through
-    `vcom_sum` and `vcom_id`, which no lemma of the model reads yet.
+  - The Kan predicate along every line at C5's sum and identity
+    types, which C4's `NbeKanLineAll.v` needs for its cases there,
+    with `NbeKanUnit.v`'s, `NbeKanEmpty.v`'s and `NbeKanNat.v`'s at
+    unit, the empty type and `nat`; the rest of the path to the
+    fundamental lemma (`NbeStatTeq.v`'s motive at every derivation)
+    waits on that file. Compositions at sums and identity types
+    evaluate through `vcom_sum` and `vcom_id`, which no lemma of the
+    model reads yet.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
     their clauses at the new types.
     C4's readings of a stuck composition on

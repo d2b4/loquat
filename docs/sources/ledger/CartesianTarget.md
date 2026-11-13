@@ -378,3 +378,5 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeKanSigmaAny.v` | written | C4's `NbeKanSigmaAny.v` |
 | `CartesianTarget/NbeKanUnit.v` | written | C5's `NbeKanBool.v` and `NbeKanLine.v` |
 | `CartesianTarget/NbeKanEmpty.v` | written | C5's `NbeComRead.v`, `NbeComBool.v`, `NbeSemComPrem.v` and `NbeKanBool.v` |
+| `CartesianTarget/NbeComNat.v` | written | C5's `NbeComRead.v` and `NbeComBool.v` |
+| `CartesianTarget/NbeKanNat.v` | written | C5's `NbeKanBool.v` and `NbeKanEmpty.v` |
