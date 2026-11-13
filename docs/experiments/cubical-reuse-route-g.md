@@ -1,13 +1,12 @@
 # Route (g) on C2 and C3
 
-In progress: part (p1b) of
+Done 2026-11-13 within its budget of five batches: part (p1b) of
 [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md), the pilot of
-route (g), with a budget of five batches. Batches 1 (the probe), 2
-(substitutions and their laws), 3 (the judgments and renaming) and 4
-(the extensibility test) are done and recorded here; the plan holds
-the open batch, the write-up. Like
-[`cubical-reuse.md`](cubical-reuse.md), it works on scratch files
-outside the repository and changes no file under `theories/`.
+route (g). Batches 1 (the probe), 2 (substitutions and their laws), 3
+(the judgments and renaming) and 4 (the extensibility test) are
+recorded below, and batch 5 (the write-up) in "Verdict". Like
+[`cubical-reuse.md`](cubical-reuse.md), it worked on scratch files
+outside the repository and changed no file under `theories/`.
 
 ## Question
 
@@ -583,3 +582,129 @@ lines a script wrote (three files), a pattern of a script that took
 `(B :: Gamma)` for a binder (two), a definition a script wrote twice,
 and Glue's rules compiled before the tactic they use was compiled into
 `JLaws.v`.
+
+## Verdict
+
+(p1b) is complete within its budget of five batches. Route (g), closed
+as flat products (g2), builds C2's and C3's syntax, the three
+substitutions with their twelve laws, the five judgments and
+`judg_ren`, with today's statements unchanged in both products.
+
+### The measures together
+
+The analysis strategy is feature-product-based: each feature's
+clauses, rules and cases are checked once, over parameters standing
+for the final types, and each product is checked by instantiating them
+and dispatching its induction to them. Lines and words are counted
+without comments; "by hand" leaves out what a script wrote from the
+features (the products' inductive types, fixpoints and judgments, and
+the records checking the rules).
+
+| Files | Syntax and laws, lines | Judgments and renaming, words |
+| --- | --- | --- |
+| Shared (`Laws.v`, `JLaws.v`) | 121 | 584 |
+| Base feature | 119 | 5285 |
+| Circle feature | 44 | 1229 |
+| C2 product by hand, and generated | 195 and 104 | 1169 and 3264 |
+| C3 product by hand, and generated | 198 and 120 | 1370 and 3685 |
+| Total by hand | 713 (36 more of script) | 9637 |
+| Total with generated | 937 | 16586 |
+| Today's copies, C2 and C3 | 691 | 8921 |
+
+Compressed, with comments stripped and whitespace collapsed (deflate
+at level 9): today's five files are 6008 bytes in C2 and 6505 in C3,
+11611 together, and (g2) by hand is 12027, 4% more, where its words, by
+the same count, are 22% more (17477 against 14371). (g2) by hand here
+is the shared and feature files as batches 2 and 3 left them, the
+syntax products less their generated text, and for the judgments
+today's `Typing.v` less its judgments, today's `Renaming.v` less
+`judg_ren`'s proof, and the products' instances less the generated
+records; this counts a few lines of imports twice. The gap narrows
+under compression because (g2)'s extra text repeats itself: the
+`Let`s fixing each clause for rewriting, the stated assumptions, a line
+per law in each feature.
+
+Statements: the products' statements are today's, the twelve laws and
+`judg_ren`, so the products add no statement text. A feature restates
+each law over its parameters, a line per law, and the base's rules
+state 414 words of assumptions that today's `Renaming.v` takes from its
+imports. Batch 4's product with no rung, built from the base and the
+circle, needed `judg_ren` with seven premises, the lemmas of files
+outside the slice.
+
+Compile time: 13.3 s for (g2)'s files of batches 2 and 3 against
+14.5 s for today's `SyntaxLaws.v`, `SubstLaws.v` and `Renaming.v` in
+both rungs; a further product adds about 1 s. Rewriting with the
+features' equations, not `autorewrite`, kept the base's laws at 5.4 s
+(7.9 s otherwise), and rewriting induction hypotheses only kept its
+cases of renaming at 4 s (54 s otherwise).
+
+Attempts: 22 failed compiles of (g2) over the four batches (1, 9, 5
+and 7), and two in variants. None was a mathematical obstacle: twelve
+were class and inference plumbing (a feature's functions not fixed by
+a lemma's conclusion, one-field classes left as goals, names
+shadowing), six were the scripts' text, the rest a missing clause or
+lemma that a feature's assumptions named. Batch 4's seven were all in
+scripts or build order, none in a feature's proofs.
+
+Extensibility: adding the circle to C2 edited no file of the base and
+needed no interaction module; the circle assumes three parts of the
+base (`com` with its clause of renaming, the rule `C_cons`, and the
+variables' clauses) and adds its own two features and C3's products.
+Two variation points were decided in advance, both in the shared
+files. Splitting Glue out of the base, where no variation point had
+been taken, edited the base's two files, and a product no rung has
+(the base and the circle, without Glue) was built with no feature
+edited.
+
+### Against the outcomes
+
+The plan's first outcome asks for three things. (g) builds both
+products, and adds the circle without editing a base file; both hold.
+It is to cost no more lines than today's copies of the slice: at the
+two products built, it costs 3% more lines by hand for the syntax, 8%
+more words for the judgments, and 4% more compressed, so it does not,
+narrowly. Counting the generated text, as a committed product would
+be, it costs 36% more lines and 86% more words, since each product
+then states its judgments a second time, as the inductive types the
+features' rules generate.
+
+The cost turns at the third product. A further rung with no new
+former costs about 198 lines and 1370 words by hand, against a copy of
+about 356 lines and 4710 words; a former costs a feature, about 320
+words of syntax and 400 of rules beyond its own clauses and rules. So
+at a third product (g2) by hand is below today's copies (about 911
+lines against 1047, and 11007 words against 13631), provided the
+generated text is produced by the build rather than committed;
+committed, a further product's judgments cost about 4870 words against
+a copy's 4710, so they stay above at any number of rungs. C4's and
+C5's formers are outside the pilot, so these figures do not show their
+cost.
+
+Neither of the plan's other outcomes applies: the judgments worked as
+well as the syntax, and (g2) closes no knot by hand, since Rocq's own
+schemes serve the flat products; (g1), which does close it, was set
+aside at the probe for that cost.
+
+For the owner's decision (p2), what the outcomes do not weigh:
+
+- (g2) needs its products' types, fixpoints and judgments generated
+  from the features, by a script over the features' text, run by the
+  build: route (e)'s question of generated files outside the source
+  tree, which the standards and tools assume they are in. Committed
+  instead, they double the judgments' text.
+- A product keeps today's names and shapes, so downstream files'
+  `destruct`, `induction` and `inversion` see today's types; under
+  (g1) they would not.
+- A feature's proofs are tactics shared across features, which matched
+  every case of the circle and of Glue unchanged.
+- Each product's text after the fixpoints (shifts, `up`, contexts, the
+  laws' statements) is identical across the products but for names,
+  and route (b) can take it, leaving a product its instances and a line
+  per law.
+
+What the pilot does not show: normalization, universes and C4's and
+C5's formers, the other files that prove by `judg_mut`
+(`CofStability.v`, `DimStability.v`, `DimConv.v`, `Functionality.v`,
+`GluingFundamental.v`), and moving a rung under `theories/`, with its
+build and checks.

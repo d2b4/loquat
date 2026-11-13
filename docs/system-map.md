@@ -802,9 +802,15 @@ runs before the work that depends on it
   code, for the files that prove by induction over the syntax or the
   derivations, which the experiment above left out. Leaves out
   normalization, universes, C4's and C5's formers, the other files
-  that use `judg_mut`, and moving any rung. Budget: five batches. It
-  runs before C5's remaining Norm parts (owner request of 2026-11-13,
-  relayed by another session).
+  that use `judg_mut`, and moving any rung. Budget: five batches.
+  Done 2026-11-13 within its budget
+  (`docs/experiments/cubical-reuse-route-g.md`): flat products (g2)
+  build both rungs with today's statements, and adding the circle edits
+  no base file, but by hand they cost 3% more lines for the syntax and
+  8% more words for the judgments than the two copies, and the
+  products' generated text, if committed, states the judgments twice.
+  From a third product, generated in the build, (g2) costs less than a
+  copy. Put to the owner (decisions.md, 2026-11-13).
 
 ## Coherence defects
 

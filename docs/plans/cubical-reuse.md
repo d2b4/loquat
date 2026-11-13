@@ -6,9 +6,10 @@ part (p1), informed it and is done: all three routes it tried qualify,
 and its outcomes select (b) (`docs/experiments/cubical-reuse.md`). The
 owner decided (p2) in part on 2026-11-13 (decisions.md): route (b) for
 files identical across the rungs, outside normalization and gluing.
-The route for files that differ waits for (p1b). Option (d) was
-adopted the same day, and (p3) runs right after (p1b), before C5's
-remaining Norm parts. Delete this file in the batch that
+The route for files that differ waits on the owner, on the evidence of
+its second pilot, part (p1b), which is done
+(`docs/experiments/cubical-reuse-route-g.md`). Option (d) was adopted
+the same day, and (p3) runs next, before C5's remaining Norm parts. Delete this file in the batch that
 lands its last part, or when the owner declines it.
 
 ## The problem
@@ -146,8 +147,9 @@ deduplication has been in the backlog since 2026-10-19.
 structure explicit but need lemmas wherever a proof computes, and (e)
 covers every identical file, normalization included, but shares no
 structure and keeps near-copies as they are. The pilot (p1) built all
-three on two files; its note sets out what each cost. (g) is untried;
-part (p1b) would try it on files that (p1) left out.
+three on two files; its note sets out what each cost. The pilot (p1b)
+tried (g) on files that (p1) left out; its note sets out what (g)
+cost.
 
 ## Extensibility, a first-rank measure
 
@@ -250,62 +252,14 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
 
 ## Parts, in order
 
-- (p1b) Pilot of route (g), proposed 2026-11-13 and scheduled by the
-  owner the same day (decisions.md): it runs next, before C5's
-  remaining Norm parts, and is listed in the map's "Experiments" section
-  as "Route (g) on C2 and C3". Budget five batches. Like (p1), it
-  works on scratch copies outside the repository and changes no file
-  under `theories/` and no check.
-  - Question: can route (g) build C2's and C3's syntax, substitutions
-    and typing judgments, and a proof by induction over each, so that
-    adding the circle to C2 adds the circle's files and edits none of
-    C2's, at a cost no higher than today's copies?
-  - Slice: `Syntax.v` (the mutual `ty` and `tm`, and dimension
-    substitution, renaming and substitution as mutual fixpoints),
-    `SyntaxLaws.v` and `SubstLaws.v` (laws by `Combined Scheme`
-    induction over `ty` and `tm`), `Typing.v` (the five mutual
-    judgments) and `Renaming.v`, whose `judg_ren` proves renaming by
-    `judg_mut` over all five, listing about 90 rules in one order. In
-    C3 the circle's rules (`W_s1`, `T_base`, `T_loop`, `T_s1ind`,
-    `E_loop` and others) sit inside that list. The same `apply judg_mut`
-    shape recurs in `CofStability.v`, `DimStability.v`, `DimConv.v`,
-    `Functionality.v` and `GluingFundamental.v`. Today's copies of the
-    five files: 1,080 lines in C2 and 1,187 in C3, counted with `wc -l`
-    at `d4068dd1`.
-  - Features: a base (C2's formers: booleans, Π, Σ, paths and Glue,
-    with `com`, `abort` and `tsplit`, over C1a's cofibrations) and the
-    circle (`TS1`, `tbase`,
-    `tloop`, `s1ind`, their substitution cases, typing rules and
-    equations). Products: C2 as base alone, C3 as base and circle. A
-    third product, base without Glue plus the circle, is a stretch goal
-    that tests composing features in an order no rung has.
-  - Batch 5: the note under `docs/experiments/`, with the measures of
-    (p1) (lines per feature and per product, build time, attempts and
-    failures with their causes, files edited to add the circle) and
-    those `product-line-review.md` suggests (statement sizes, whether
-    generated code is counted, the analysis strategy: feature-product-
-    based). The note's batch sections hold the measures; batch 5 puts
-    them together, against the outcomes below.
-  - Outcomes: if (g) builds both products, adds the circle without
-    editing a base file, and costs no more lines than today's copies
-    of the slice, it is put to the owner at (p2) as the route for files
-    that prove by induction over syntax or derivations, beside the
-    route (p1) selects for the rest. If it works for the syntax but not
-    the judgments, it is put forward for the syntax only. If closing
-    the knot (nested inductive types, hand-written induction
-    principles) costs more than restating, in lines or attempts, the
-    note records where, and such files stay restated or generated
-    (route (e)).
-  - Leaves out normalization (part (p4)), universes and C4's and C5's
-    formers, the other files that use `judg_mut`, and moving any rung
-    to (g); the result shows none of these.
 - (p2) The owner decides on the pilots' evidence: the route, and the
   standard and check changes above. Decided in part on 2026-11-13
   (decisions.md): route (b) for files identical across the rungs,
   outside normalization and gluing, with `Parameter Inline` allowed in
   `LibCubical`'s module types; and option (d), with a near-copy
   threshold of 80% unchanged lines. Open: the route for files that
-  differ, after (p1b).
+  differ, on the evidence of the pilot (p1b)
+  (`docs/experiments/cubical-reuse-route-g.md`, "Verdict").
 - (p3) Identical files converted to route (b), with their exception
   lines removed, starting with those C5 holds. Each file is converted in
   every rung that holds an identical copy, C2 to C5 alike, since one
@@ -321,7 +275,7 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   2026-11-13): a warning on near-copies at 80% unchanged lines, and a
   failure on a new exception line for a cubical pair outside
   normalization and gluing not in the list as of the decision, each
-  with a regression case. (p3) runs right after (p1b), before C5's
+  with a regression case. (p3) runs next, before C5's
   remaining Norm parts (owner decision of 2026-11-13); C5's Norm then
   goes on copying C4's normalization as today.
 - (p4) Experiment, budget six batches, on a small fragment (C1b-SNe's
@@ -375,9 +329,9 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   1. The D-ladder's deduplication into `LibLogRel` (the backlog's line
      of 2026-10-19).
   2. Identical cubical files that route (b) could not take in (p3),
-     by the route (p1b) informs, if the owner adopts one for them.
+     by the route the pilot (p1b) informs, if the owner adopts one for them.
   3. Files that differ between rungs, outside normalization and gluing:
-     once the owner decides their route after (p1b), the existing ones
+     once the owner decides their route on the pilot (p1b)'s evidence, the existing ones
      in C2 to C5 are converted to it, not only new ones (owner decision
      of 2026-11-13).
   4. Normalization and gluing copies, C2 to C5, once (p5) adopts a

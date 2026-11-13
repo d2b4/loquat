@@ -17,6 +17,43 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-13: waits on the owner: the route for files that differ
+  between the cubical rungs and prove by induction over the syntax or
+  the derivations, part (p2) of
+  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md), on the
+  evidence of the pilot (p1b), now done
+  (`../experiments/cubical-reuse-route-g.md`, "Verdict"). The pilot
+  built C2's and C3's `Syntax.v`, `SyntaxLaws.v`, `SubstLaws.v`,
+  `Typing.v` and `Renaming.v` under route (g) closed as flat products
+  (g2), with today's statements, and added the circle with no base file
+  edited; by hand, the two products cost 3% more lines (syntax) and 8%
+  more words (judgments) than today's copies, 4% more compressed, and
+  each further rung about 198 lines and 1370 words against a copy's
+  356 and 4710. The products' types, fixpoints and judgments are
+  generated from the features (about 110 lines and 3500 words a
+  product). Options:
+  1. (g2) with the generated text committed beside the features and
+     checked for staleness by a script that `make verify` runs, so the
+     files stay in the source tree: written by hand, it costs less
+     than a copy from the third product; counted with the generated
+     text, a product's judgments cost about 4870 words against a copy's
+     4710.
+  2. (g2) with the generated text produced by a dune rule, not
+     committed: the cheapest in text, but route (e)'s concern, files
+     outside the source tree, which weighed against (e) in the entry on
+     identical files.
+  3. The slice stays restated in each rung, as near-copies under option
+     (d), each with its plan's reason.
+  Recommendation: option 1 for the five files of the slice, converted in
+  C2 and C3 first and then C4 and C5 in (p6)'s third item, measuring
+  each against its copy, with the other files that prove by `judg_mut`
+  (`CofStability.v`, `DimStability.v`, `DimConv.v`, `Functionality.v`,
+  `GluingFundamental.v`) left restated until a batch tries one. It keeps
+  the files in the tree, as the owner preferred for identical files,
+  and opens the rungs to new formers, as the vision's "Extension and
+  variation" asks, at a cost in text that no one writes. Undoing it
+  costs the converted rungs' slice, restated from the products. The
+  pilot left out normalization, universes and C4's and C5's formers.
 - 2026-11-13: owner decision, relayed by another session, on when the
   existing developments are refactored, in
   [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md):
