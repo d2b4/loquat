@@ -17,6 +17,16 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-13: owner request, relayed by another session, revising the
+  two entries below: option (c) of how the cubical rungs share code is
+  a record interface passed explicitly, with a class only if instance
+  inference proves needed, not type classes in `LibLogRel`'s style;
+  the mechanism follows the least powerful one that captures the reuse
+  ("Choosing the mechanism" in
+  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md)); and the
+  pilot (p1) also measures, for each variant, the compile attempts and
+  the diagnosis of failures, which break a tie before the preference
+  for (b).
 - 2026-11-13: owner request, relayed by another session: the pilot
   (p1) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md),
   listed in the map's "Experiments" section as "Reuse across the

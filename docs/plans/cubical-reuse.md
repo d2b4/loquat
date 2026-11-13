@@ -106,8 +106,10 @@ deduplication has been in the backlog since 2026-10-19.
 - (b) An interface of module types in `LibCubical` that each rung
   implements once, in a `Row.v`; a shared file becomes a functor, and a
   rung takes it with `Include`.
-- (c) The same interface as type classes, in the style of
-  `LibLogRel/GenericJudgments.v`.
+- (c) The same interface as a record that each rung builds once and
+  passes explicitly; a class only if instance inference proves needed.
+  `LibLogRel/GenericJudgments.v` uses classes because LogRel-Coq does,
+  but each rung has one implementation, so nothing is left to infer.
 - (d) The rule changes alone: stop accepting "imports its own rung's
   modules" as a reason for a new copy, and warn on near-copies.
 - (e) One source per identical file, from which a dune rule generates
@@ -122,6 +124,32 @@ which files is what (p1) tests: (b) and (c) make the shared structure
 explicit but need lemmas wherever a proof computes, and (e) covers
 every identical file, normalization included, but shares no structure
 and keeps near-copies as they are.
+
+## Choosing the mechanism
+
+The default is the least powerful mechanism that captures the reuse:
+explicit binders, then one short `Section`, then a record (a class
+only when inference or overloaded notation is part of the interface),
+then a `Module Type` with functors only when a whole theory is reused
+over several static implementations, or the module boundary is itself
+what is needed. The Rocq 9.1.1 reference manual gives the semantics
+these rest on: a section generalizes each declaration over the
+variables it uses at `End`; classes are records found by proof search
+(Sozeau and Oury, "First-Class Type Classes", TPHOLs 2008); and
+modules are a second, path-based language whose signatures check
+structure and, under `:`, hide definitions.
+
+Today's mechanism has outgrown the first two steps: a call site that
+rebuilds the same 57 arguments in every rung, as each `gen` notation
+does, is the sign that the arguments belong in one record or
+signature. A functor clears the bar for the files (p1) tries: each is
+a whole theory reused over four static implementations, C2 to C5. A
+record would be the smaller step and the default on even evidence, but
+(p1)'s outcomes prefer (b) on a tie for a reason particular to Loquat:
+`Include` keeps each lemma's name in the rung's own module, where the
+audit files and downstream imports find it, while a record's lemmas
+live in `LibCubical` unless each rung restates them, which is the
+pattern of the per-rung `gen` files that this plan removes.
 
 ## The interface, under (b)
 
@@ -196,14 +224,25 @@ Open points under (b), for (p1) to settle by compiling:
   - Files: `Equivalences.v` (44 lines, no `cbn` or `simpl`) and
     `ComGlueLaws.v` (228 lines, 24 uses of `cbn` or `simpl`), each
     identical in C2, C3, C4 and C5.
+  - Each variant starts with one small lemma stated against the
+    interface and instantiated at one rung, before the whole file
+    moves behind it.
   - A variant qualifies if it builds all four rungs, keeps every name
     downstream files and the audit use, adds nothing to `Print
     Assumptions`, and builds the four rungs within 20% of today's time.
+  - Measured as well, for each variant: the compile attempts the
+    session needed until each file built, and, for each failure, the
+    error and how many attempts it took to find its cause. The session
+    doing the conversion is the kind that will maintain the result, so
+    a variant whose failures are hard to diagnose costs more than its
+    line count shows.
   - Outcomes: if (b) or (c) qualifies on both files, it becomes the
-    route for files outside normalization, (b) on a tie because the
-    names stay in the rung; if one qualifies only on `Equivalences.v`,
-    it takes files that do not compute and (e) takes the rest; if
-    neither does, (e) if it qualifies, else (d) alone.
+    route for files outside normalization; on a tie in lines and build
+    time, the variant with fewer attempts and clearer failures, and on
+    a tie there too, (b), for the reason in "Choosing the mechanism".
+    If one qualifies only on `Equivalences.v`, it takes files that do
+    not compute and (e) takes the rest; if neither does, (e) if it
+    qualifies, else (d) alone.
   - Leaves out files that use inversion or induction, normalization,
     and near-copies, which the result therefore does not show.
 - (p2) The owner decides on (p1)'s evidence: the route, and the
