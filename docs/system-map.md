@@ -821,3 +821,15 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
+- Six lemmas of section 4 with no reader (found 2026-11-13):
+  `AARA/Syntax.v`'s and `Cost/Syntax.v`'s `ren_ext`, `Cost/Syntax.v`'s
+  `subst_ext`, `Cost/Sigma.v`'s `subst_id_ext`, `AARA/Contexts.v`'s
+  `split_length` and `AARA/Typing.v`'s `share_zero_list` are used by no
+  file of their system, of `Certificates` or of the audit, and none is
+  a headline theorem. Deleting them leaves `Cost`'s `up_ext` and
+  `up_id`, which only `subst_ext` and `subst_id_ext` read, with no
+  reader too. Fixing it gains files that hold what their system uses;
+  nothing builds on them. Fix: delete the six and the two lifting
+  lemmas, rescan the files for lemmas left with no reader, reword the
+  comments that introduce them, and grep the other rows of section 4
+  for the same.
