@@ -1,6 +1,6 @@
 (** C3's row of the term clause of the fundamental lemma of open terms for
-    Glue types: the row of `RowOpenGlueRules.v`, with the definitions of
-    the computability of open types and terms, the computations of
+    Glue types: the row of `RowOpenGlueRules.v`, with the definition of
+    the computability of open terms, the computations of
     substitution of terms at Glue types and at an equivalence's function,
     C1a's extension of an instance, and the lemmas of C3's substitutions
     and computability that `LibCubical/OpenTermsGlueRow.v`'s
@@ -15,18 +15,16 @@
 
     License: MIT. *)
 
-From Loquat.CartesianInterval Require Instances Stability.
-From Loquat.CartesianCircle Require ComGlueLaws OpenGlueRules OpenInstances OpenTypeEqGlue
+From Loquat.CartesianInterval Require Instances.
+From Loquat.CartesianCircle Require ComGlueLaws OpenGlueRules OpenTypeEqGlue
   RowOpenGlueRules.
 From Loquat.LibCubical Require OpenTermsGlueRow.
 
 Module R <: Loquat.LibCubical.OpenTermsGlueRow.OpenTermsGlueJudgments.
   Include Loquat.CartesianCircle.RowOpenGlueRules.R.
-  Definition ofund_ty := Loquat.CartesianCircle.OpenInstances.ofund_ty.
   Definition ofund_tm := Loquat.CartesianCircle.OpenTypeEqGlue.ofund_tm.
   Definition ty_subst_glue tau a T f B := eq_refl (ty_subst tau (TGlue a T f B)).
   Definition tm_subst_app_fun tau f t := eq_refl (tm_subst tau (app (equiv_fun f) t)).
-  Definition ofund_ty_def phi Gamma A := eq_refl (ofund_ty phi Gamma A).
   Definition ofund_tm_def phi Gamma t A := eq_refl (ofund_tm phi Gamma t A).
   Definition sat_cons := Loquat.CartesianInterval.Instances.sat_cons.
   Definition ty_subst_equiv := Loquat.CartesianCircle.ComGlueLaws.ty_subst_equiv.

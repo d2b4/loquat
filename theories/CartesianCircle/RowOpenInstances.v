@@ -3,7 +3,7 @@
     substitutions and families, its computations through [var] and Π
     types, and the laws, rules and lemmas that
     `LibCubical/OpenInstancesRow.v`'s [OpenInstancesJudgments] takes,
-    each bound to C3's own. `RowOpenIntro.v` extends it.
+    each bound to C3's own. `RowOpenTypeEq.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias

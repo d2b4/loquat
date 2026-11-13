@@ -1,7 +1,6 @@
 (** C2's row of the computability of the introductions of Σ and path
-    types: the row of `RowOpenInstances.v`, with C2's computability of
-    families, its computations of dimension substitution through Σ
-    types, and the laws, rules and lemmas that
+    types: the row of `RowOpenTypeEq.v`, with C2's computability of
+    Σ and path types and terms, and the laws, rules and lemmas that
     `LibCubical/OpenIntroRow.v`'s [OpenIntroJudgments] takes, each
     bound to C2's own. With them, the substitution of dimensions in
     the typing and the equality of terms under any cofibrations, which
@@ -16,13 +15,11 @@
     License: MIT. *)
 
 From Loquat.CartesianGlue Require ContextLaws DimStability Injectivity OpenComputability
-  OpenConversion OpenInstances OpenStability OpenTypes Presupposition RowOpenInstances
-  SubstLaws Typing.
+  OpenConversion OpenStability OpenTypes Presupposition RowOpenTypeEq SubstLaws Typing.
 From Loquat.LibCubical Require OpenIntroRow.
 
 Module R <: Loquat.LibCubical.OpenIntroRow.OpenIntroJudgments.
-  Include Loquat.CartesianGlue.RowOpenInstances.R.
-  Definition ty_dsubst_sigma sigma A B := eq_refl (ty_dsubst sigma (TSigma A B)).
+  Include Loquat.CartesianGlue.RowOpenTypeEq.R.
   Definition ty_dsubst_subst1 := Loquat.CartesianGlue.SubstLaws.ty_dsubst_subst1.
   Definition ty_dsubst1_dup := Loquat.CartesianGlue.ContextLaws.ty_dsubst1_dup.
   Definition tm_dsubst1_dup := Loquat.CartesianGlue.ContextLaws.tm_dsubst1_dup.
@@ -34,13 +31,10 @@ Module R <: Loquat.LibCubical.OpenIntroRow.OpenIntroJudgments.
   Definition has_ty_wf_ty := Loquat.CartesianGlue.Presupposition.has_ty_wf_ty.
   Definition tm_eq_has_ty := Loquat.CartesianGlue.Presupposition.tm_eq_has_ty.
   Definition has_ty_dsubst_nil := Loquat.CartesianGlue.DimStability.has_ty_dsubst.
-  Definition ocompty_sigma := Loquat.CartesianGlue.OpenTypes.ocompty_sigma.
   Definition ocompty_path := Loquat.CartesianGlue.OpenTypes.ocompty_path.
   Definition ocomp_sigma := Loquat.CartesianGlue.OpenComputability.ocomp_sigma.
   Definition ocomp_path := Loquat.CartesianGlue.OpenComputability.ocomp_path.
   Definition ocompty_dsubst := Loquat.CartesianGlue.OpenStability.ocompty_dsubst.
-  Definition ocompfam_here := Loquat.CartesianGlue.OpenInstances.ocompfam_here.
-  Definition ocomp_conv := Loquat.CartesianGlue.OpenConversion.ocomp_conv.
   Definition ocomp_tm_eq := Loquat.CartesianGlue.OpenConversion.ocomp_tm_eq.
   Definition has_ty_dsubst_cof :=
     proj1 (proj2 (proj2 Loquat.CartesianGlue.DimStability.judg_dsubst)).

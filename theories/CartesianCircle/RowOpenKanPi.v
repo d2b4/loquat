@@ -15,8 +15,7 @@
 
 From Loquat.CartesianInterval Require Semantics.
 From Loquat.CartesianCircle Require ComPiSigmaSteps ComPiSigmaTyping ContextLaws
-  FillTyping Induction OpenComputability OpenKanSigma OpenTypes RowOpenKanSigma Shapes
-  Typing.
+  FillTyping Induction OpenComputability OpenKanSigma RowOpenKanSigma Shapes Typing.
 From Loquat.LibCubical Require OpenKanPiRow.
 
 Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
@@ -41,7 +40,6 @@ Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
   Definition ren_ok_id := Loquat.CartesianCircle.ContextLaws.ren_ok_id.
   Definition ren_ok_dsubst := Loquat.CartesianCircle.ContextLaws.ren_ok_dsubst.
   Definition ren_ok_dshift := Loquat.CartesianCircle.ContextLaws.ren_ok_dshift.
-  Definition ocompty_pi := Loquat.CartesianCircle.OpenTypes.ocompty_pi.
   Definition ocomp_pi := Loquat.CartesianCircle.OpenComputability.ocomp_pi.
   Definition ocomp_app := Loquat.CartesianCircle.OpenComputability.ocomp_app.
   Definition ocomp_fill := Loquat.CartesianCircle.OpenKanSigma.ocomp_fill.

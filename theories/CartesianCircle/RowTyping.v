@@ -11,7 +11,10 @@
     at Π types, which `RowEquivTyping.v` and `RowOpenKanPi.v` both take,
     and its rule of extension of contexts, which `RowEquivTyping.v` and
     `RowOpenSubst.v` both take, and its rule of formation of Π types,
-    which `RowEquivTyping.v` and `RowOpenInstances.v` both take.
+    which `RowEquivTyping.v` and `RowOpenInstances.v` both take,
+    and its rule of formation of Σ types and the context of a
+    well-formed type, which `RowEquivTyping.v` and `RowOpenTypeEq.v`
+    both take.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -21,8 +24,8 @@
 
     License: MIT. *)
 
-From Loquat.CartesianInterval Require Entailment Stability.
-From Loquat.CartesianCircle Require CofStability RowContexts Syntax Typing.
+From Loquat.CartesianInterval Require Entailment Stability Syntax.
+From Loquat.CartesianCircle Require CofStability Renaming RowContexts Syntax Typing.
 From Loquat.LibCubical Require KanSystemsRow.
 
 Module R <: Loquat.LibCubical.KanSystemsRow.KanJudgments.
@@ -70,4 +73,6 @@ Module R <: Loquat.LibCubical.KanSystemsRow.KanJudgments.
   Definition T_app := Loquat.CartesianCircle.Typing.T_app.
   Definition C_cons := Loquat.CartesianCircle.Typing.C_cons.
   Definition W_pi := Loquat.CartesianCircle.Typing.W_pi.
+  Definition W_sigma := Loquat.CartesianCircle.Typing.W_sigma.
+  Definition wf_ty_wf_ctx := Loquat.CartesianCircle.Renaming.wf_ty_wf_ctx.
 End R.

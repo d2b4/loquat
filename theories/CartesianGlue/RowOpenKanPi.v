@@ -15,7 +15,7 @@
 
 From Loquat.CartesianInterval Require Semantics.
 From Loquat.CartesianGlue Require ComPiSigmaSteps ComPiSigmaTyping ContextLaws FillTyping
-  Induction OpenComputability OpenKanSigma OpenTypes RowOpenKanSigma Shapes Typing.
+  Induction OpenComputability OpenKanSigma RowOpenKanSigma Shapes Typing.
 From Loquat.LibCubical Require OpenKanPiRow.
 
 Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
@@ -40,7 +40,6 @@ Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
   Definition ren_ok_id := Loquat.CartesianGlue.ContextLaws.ren_ok_id.
   Definition ren_ok_dsubst := Loquat.CartesianGlue.ContextLaws.ren_ok_dsubst.
   Definition ren_ok_dshift := Loquat.CartesianGlue.ContextLaws.ren_ok_dshift.
-  Definition ocompty_pi := Loquat.CartesianGlue.OpenTypes.ocompty_pi.
   Definition ocomp_pi := Loquat.CartesianGlue.OpenComputability.ocomp_pi.
   Definition ocomp_app := Loquat.CartesianGlue.OpenComputability.ocomp_app.
   Definition ocomp_fill := Loquat.CartesianGlue.OpenKanSigma.ocomp_fill.

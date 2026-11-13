@@ -18,9 +18,9 @@
     Theory, arXiv 1607.04156v2, Theorem 4.3 (Soundness, p. 17), whose
     [Γ ⊨ A = B] is proved with the other judgments by induction on the
     derivation (p. 28), as here, and C1c's OpenFundamental.v, whose
-    cases of the formation of Π and Σ types these follow. The proofs
-    are LibCubical.OpenTypeEq's, taken at this row's syntax, judgments
-    and computability.
+    cases of the formation of Π and Σ types these follow. The proofs are LibCubical's, taken at this rung's row
+    of the formation and equality of Π and Σ types ([RowOpenTypeEq.v])
+    by the functor of LibCubical's [OpenTypeEqRow.v].
     Theorem 4.3's [Γ ⊨ J] (Definition 4.1, p. 16) relates the images
     under two substitutions forced equal; the clauses here are unary,
     at one computable substitution.
@@ -31,87 +31,11 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianGlue Require Export OpenInstances OpenConversion Presupposition.
-From Loquat.CartesianGlue Require Import Injectivity.
-From Loquat.LibCubical Require OpenTypeEq.
+From Loquat.CartesianGlue Require RowOpenTypeEq.
+From Loquat.LibCubical Require OpenTypeEqRow.
 Import ListNotations.
 
-(** The lemmas below are proved by LibCubical.OpenTypeEq's, taken at
-    C1a's and this row's syntax, judgments, computability, definitions
-    and rules: [gen x] applies the library's [x] to them. *)
-
-Local Notation gen x := (x dim cof sat ty tm TPi TSigma ty_dsubst ty_ren ty_subst ty_subst1
-  up scons in_ctx wf_ctx wf_ty ty_eq subst_ok ocompty ocomp osub ocompfam ofund_ty
-  (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl)
-  (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl)
-  in_here ty_subst_ren ty_subst_ext ty_subst1_up
-  W_pi W_sigma TE_sym ty_eq_wf_ty wf_ty_wf_ctx wf_ty_binder ocompty_pi ocompty_sigma
-  ocomp_conv osub_ok osub_scons osub_tail wf_ty_os ty_eq_os ocompfam_here ocompfam_inst).
-
-(** * A binder's type *)
-
-(** A computable substitution for a context extended by [A'] is one for
-    the context extended by a type [A] equal to it. *)
-Lemma osub_binder phi Gamma A A' rho tau Delta :
-  ty_eq phi Gamma A' A -> sat rho phi ->
-  osub tau (dctx rho (A' :: Gamma)) Delta -> osub tau (dctx rho (A :: Gamma)) Delta.
-Proof. apply (gen LibCubical.OpenTypeEq.osub_binder). Qed.
-
-(** The computability of a type under a binder passes to a binder of an
-    equal type. *)
-Lemma ofund_ty_binder phi Gamma A A' B :
-  ty_eq phi Gamma A' A ->
-  ofund_ty phi (A :: Gamma) B -> ofund_ty phi (A' :: Gamma) B.
-Proof. apply (gen LibCubical.OpenTypeEq.ofund_ty_binder). Qed.
-
-(** * The parts of a family *)
-
-(** A computable family gives a computable domain and a computable
-    family at every computable substitution of the extended context. *)
-Lemma ofund_fam_parts phi Gamma A B :
-  (forall rho tau Delta, sat rho phi -> osub tau (dctx rho Gamma) Delta ->
-     ocompfam Delta (ty_subst tau (ty_dsubst rho A)) (ty_subst (up tau) (ty_dsubst rho B))) ->
-  ofund_ty phi Gamma A /\ ofund_ty phi (A :: Gamma) B.
-Proof. apply (gen LibCubical.OpenTypeEq.ofund_fam_parts). Qed.
-
-Lemma ofund_ty_pi_parts phi Gamma A B :
-  ofund_ty phi Gamma (TPi A B) -> ofund_ty phi Gamma A /\ ofund_ty phi (A :: Gamma) B.
-Proof. apply (gen LibCubical.OpenTypeEq.ofund_ty_pi_parts). Qed.
-
-Lemma ofund_ty_sigma_parts phi Gamma A B :
-  ofund_ty phi Gamma (TSigma A B) -> ofund_ty phi Gamma A /\ ofund_ty phi (A :: Gamma) B.
-Proof. apply (gen LibCubical.OpenTypeEq.ofund_ty_sigma_parts). Qed.
-
-(** * Formation *)
-
-(** The cases of the formation of Π and Σ types, as in C1c's
-    OpenFundamental.v. *)
-Lemma ofund_ty_pi phi Gamma A B :
-  wf_ty phi Gamma A -> wf_ty phi (A :: Gamma) B ->
-  ofund_ty phi Gamma A -> ofund_ty phi (A :: Gamma) B -> ofund_ty phi Gamma (TPi A B).
-Proof. apply (gen LibCubical.OpenTypeEq.ofund_ty_pi). Qed.
-
-Lemma ofund_ty_sigma phi Gamma A B :
-  wf_ty phi Gamma A -> wf_ty phi (A :: Gamma) B ->
-  ofund_ty phi Gamma A -> ofund_ty phi (A :: Gamma) B -> ofund_ty phi Gamma (TSigma A B).
-Proof. apply (gen LibCubical.OpenTypeEq.ofund_ty_sigma). Qed.
-
-(** * Equal Π and Σ types *)
-
-(** Two Π types whose domains and families are equal, each pair
-    passing computability both ways, pass it both ways. *)
-Theorem ofund_ty_pi_eq phi Gamma A A' B B' :
-  ty_eq phi Gamma A A' -> ty_eq phi (A :: Gamma) B B' ->
-  (ofund_ty phi Gamma A <-> ofund_ty phi Gamma A') ->
-  (ofund_ty phi (A :: Gamma) B <-> ofund_ty phi (A :: Gamma) B') ->
-  ofund_ty phi Gamma (TPi A B) <-> ofund_ty phi Gamma (TPi A' B').
-Proof. apply (gen LibCubical.OpenTypeEq.ofund_ty_pi_eq). Qed.
-
-Theorem ofund_ty_sigma_eq phi Gamma A A' B B' :
-  ty_eq phi Gamma A A' -> ty_eq phi (A :: Gamma) B B' ->
-  (ofund_ty phi Gamma A <-> ofund_ty phi Gamma A') ->
-  (ofund_ty phi (A :: Gamma) B <-> ofund_ty phi (A :: Gamma) B') ->
-  ofund_ty phi Gamma (TSigma A B) <-> ofund_ty phi Gamma (TSigma A' B').
-Proof. apply (gen LibCubical.OpenTypeEq.ofund_ty_sigma_eq). Qed.
+Include Loquat.LibCubical.OpenTypeEqRow.Make (Loquat.CartesianGlue.RowOpenTypeEq.R).
 
 (** * Examples *)
 

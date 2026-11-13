@@ -22,7 +22,6 @@ identical theories/CartesianCircle/Restriction.v theories/CartesianGlue/Restrict
 identical theories/CartesianCircle/ComPiSigmaSteps.v theories/CartesianGlue/ComPiSigmaSteps.v
 identical theories/CartesianCircle/OpenFiber.v theories/CartesianGlue/OpenFiber.v
 identical theories/CartesianCircle/OpenWeakGlue.v theories/CartesianGlue/OpenWeakGlue.v
-identical theories/CartesianCircle/OpenTypeEq.v theories/CartesianGlue/OpenTypeEq.v
 identical theories/CartesianCircle/OpenTypeEqGlue.v theories/CartesianGlue/OpenTypeEqGlue.v
 identical theories/CartesianCircle/OpenTerms.v theories/CartesianGlue/OpenTerms.v
 identical theories/CartesianCircle/OpenTermsPiSigma.v theories/CartesianGlue/OpenTermsPiSigma.v

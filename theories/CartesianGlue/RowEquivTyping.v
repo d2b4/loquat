@@ -24,12 +24,10 @@ Module R <: Loquat.LibCubical.EquivTypingRow.EquivJudgments.
   Definition hfiber_def T B f b := eq_refl (hfiber T B f b).
   Definition equiv_def T B := eq_refl (equiv T B).
   Definition ty_subst1_var0_shift := Loquat.CartesianGlue.SubstLaws.ty_subst1_var0_shift.
-  Definition W_sigma := Loquat.CartesianGlue.Typing.W_sigma.
   Definition W_path := Loquat.CartesianGlue.Typing.W_path.
   Definition TE_pi := Loquat.CartesianGlue.Typing.TE_pi.
   Definition TE_sigma := Loquat.CartesianGlue.Typing.TE_sigma.
   Definition TE_path := Loquat.CartesianGlue.Typing.TE_path.
-  Definition wf_ty_wf_ctx := Loquat.CartesianGlue.Renaming.wf_ty_wf_ctx.
   Definition wf_ty_dshift phi Gamma A (H : wf_ty phi Gamma A) :
     wf_ty (cshift_ctx phi) (dshift_ctx Gamma) (ty_dshift A) :=
     proj1 (proj2 Loquat.CartesianGlue.DimStability.judg_dsubst) _ _ _ H dshift.
