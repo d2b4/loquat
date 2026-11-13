@@ -3,7 +3,8 @@
     with its sides, in any context in which the fiber's point and
     element have the types [fib_ctx] states, so that one lemma serves
     the contexts weakened by the dimensions of the contraction
-    (IdentityTyping.v).
+    (IdentityTyping.v); and the laws of [is_equiv] under single
+    substitution, which the row of IsEquivTyping.v takes.
 
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
@@ -162,3 +163,23 @@ Proof. apply (gen LibCubical.IdentitySquare.plam_sq_typed). Qed.
 Lemma sq_at_fst psi Delta A :
   fib_ctx psi Delta A -> tm_eq psi Delta (sq_at A d1 d0) (fst (var 0)) A.
 Proof. apply (gen LibCubical.IdentitySquare.sq_at_fst). Qed.
+
+(** * Laws of [is_equiv] under single substitution
+
+    The laws that the row of `IsEquivTyping.v` ([RowIsEquivTyping.v])
+    takes for LibCubical's [IsEquivTypingRow.v]. *)
+
+Lemma is_equiv_subst1 T B f :
+  ty_subst1 f (is_equiv (ty_ren S T) (ty_ren S B) (var 0)) = is_equiv T B f.
+Proof.
+  pose proof (ty_subst1_shift f) as E; unfold ty_subst1 in *.
+  now rewrite ty_subst_is_equiv, !E.
+Qed.
+
+Lemma is_equiv_El_subst1 u :
+  ty_subst1 u (is_equiv (TEl (var 0)) (TEl (var 0)) id_fun) = is_equiv (TEl u) (TEl u) id_fun.
+Proof. unfold ty_subst1; now rewrite ty_subst_is_equiv. Qed.
+
+Lemma id_is_equiv_El_subst1 u :
+  tm_subst (scons u var) (id_is_equiv (TEl (var 0))) = id_is_equiv (TEl u).
+Proof. now rewrite tm_subst_id_is_equiv. Qed.

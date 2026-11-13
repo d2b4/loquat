@@ -43,7 +43,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/SubjectReduction.v` | written | C3's `SubjectReduction.v`; Huber, arXiv 1607.04156v2, §2 (p. 2) |
 | `CartesianUniverses/CtxConv.v` | written | C3's `CtxConv.v`; Angiuli et al., MSCS 2021, §2.4, equality reflection (p. 439); its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
 | `CartesianUniverses/EquivTyping.v` | written | C3's `EquivTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); its lemmas on equivalences proved by LibCubical's `EquivTyping.v` since 2026-11-02 |
-| `CartesianUniverses/IdentitySquare.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityFibers.v`; the proofs are `LibCubical/IdentitySquare.v`'s |
+| `CartesianUniverses/IdentitySquare.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityFibers.v`; the proofs are `LibCubical/IdentitySquare.v`'s; holds `IsEquivTyping.v`'s three laws of `is_equiv` under single substitution since 2026-11-13 |
 | `CartesianUniverses/IdentityTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityFibers.v`; the proofs are `LibCubical/IdentityTyping.v`'s |
 | `CartesianUniverses/IdentityEquivTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); C3's `IdentityEquiv.v`; the proofs are `LibCubical/IdentityEquivTyping.v`'s |
 | `CartesianUniverses/Inversion.v` | written | C3's `Injectivity.v`, its first two sections |
@@ -61,7 +61,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/ComGlueTyping.v` | written | C3's `ComGlueTyping.v`; Angiuli et al., MSCS 2021, §2.7 (p. 443), §2.11 (pp. 448–449), which derive no typing of the equation's right side; its proofs are `LibCubical/ComGlueTyping.v`'s since 2026-11-02, and `entails_all_shift` is C1a's, in `CartesianInterval/NormalEquiv.v` |
 | `CartesianUniverses/GlueTyping.v` | written | `LibCubical/GlueTypingRow.v` at C4's row of the typing of Glue, since 2026-11-13, whose lemmas are `LibCubical/GlueTyping.v`'s, but `glue_inv`; C3's `GlueTyping.v`, without its `ty_subst1_shift` (C4's `IdentitySquare.v`); Angiuli et al., MSCS 2021, §2.11, the rules of Glue types (p. 447) |
 | `CartesianUniverses/CircleTyping.v` | written | C3's `CircleTyping.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 11 (p. 21), the model's equation on `fhcom`; the proofs of the right sides are `LibCubical/CircleTyping.v`'s |
-| `CartesianUniverses/IsEquivTyping.v` | written | Angiuli et al., MSCS 2021, §2.7 (p. 443); the proofs are `LibCubical/IsEquivTyping.v`'s |
+| `CartesianUniverses/IsEquivTyping.v` | written | `LibCubical/IsEquivTypingRow.v` at C4's row of the typing of `is_equiv`, since 2026-11-13, whose lemmas are `LibCubical/IsEquivTyping.v`'s; its three laws of `is_equiv` under single substitution moved to `IdentitySquare.v`; Angiuli et al., MSCS 2021, §2.7 (p. 443); the proofs are `LibCubical/IsEquivTyping.v`'s |
+| `CartesianUniverses/RowIsEquivTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C4's universes, contractible types, homotopy fibers, identity equivalence and `is_equiv`, and the rules and lemmas for `LibCubical/IsEquivTypingRow.v` |
 | `CartesianUniverses/ComUTyping.v` | written | Angiuli et al., MSCS 2021, §2.12 (p. 450); the proofs are `LibCubical/ComUTyping.v`'s |
 | `CartesianUniverses/CodeInversion.v` | written | C3's `TypingInversion.v`, the form of its inversions; Angiuli et al., MSCS 2021, §2.12 (pp. 449–450); D3's `DeclarativeTyping.v` |
 | `CartesianUniverses/Presupposition.v` | written | C3's `Presupposition.v`, without its invariant on path abstractions; Angiuli et al., MSCS 2021, §§2.1–2.13 (pp. 435–451) |

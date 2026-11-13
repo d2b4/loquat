@@ -96,7 +96,6 @@ Module R <: Loquat.LibCubical.ComU.UniverseSyntax.
   Definition tm_ren_lam xi t := eq_refl (tm_ren xi (lam t)).
   Definition tm_subst_lam tau t := eq_refl (tm_subst tau (lam t)).
   Definition dsubst_up_shift := Loquat.CartesianInterval.SyntaxLaws.dsubst_up_shift.
-  Definition TEl := Loquat.CartesianTarget.Syntax.TEl.
   Definition cglue := Loquat.CartesianTarget.Syntax.cglue.
   Definition coe := Loquat.CartesianTarget.Syntax.coe.
   Definition ty_dsubst_TEl sigma t := eq_refl (ty_dsubst sigma (TEl t)).

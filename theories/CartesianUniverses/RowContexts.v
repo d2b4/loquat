@@ -4,7 +4,9 @@
     takes, the fields of `LibCubical/ContextLaws.v`'s [ContextSyntax],
     each bound to C4's own, with the substitution of cofibrations and
     five computations and laws of the substitutions, which `RowLaws.v`
-    and `RowKanTyping.v` both take. `RowLaws.v` extends it.
+    and `RowKanTyping.v` both take, and the decoding [TEl] of codes,
+    which `RowLaws.v` and `RowIsEquivTyping.v` both take. `RowLaws.v`
+    extends it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -16,7 +18,7 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Syntax SyntaxLaws.
-From Loquat.CartesianUniverses Require Row SyntaxLaws SubstLaws.
+From Loquat.CartesianUniverses Require Row Syntax SyntaxLaws SubstLaws.
 From Loquat.LibCubical Require ContextLaws.
 
 Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
@@ -68,4 +70,5 @@ Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
   Definition csubst_up_shift := Loquat.CartesianInterval.SyntaxLaws.csubst_up_shift.
   Definition ty_dsubst_dsubst1 := Loquat.CartesianUniverses.SyntaxLaws.ty_dsubst_dsubst1.
   Definition tm_dsubst_dsubst1 := Loquat.CartesianUniverses.SyntaxLaws.tm_dsubst_dsubst1.
+  Definition TEl := Loquat.CartesianUniverses.Syntax.TEl.
 End R.
