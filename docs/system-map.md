@@ -839,16 +839,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- A stale backlog line on the cubical reuse (found 2026-11-13): the
-  line of 2026-11-13 in `docs/process/backlog.md` that points to
-  `docs/plans/cubical-reuse.md` opens with "waits on the owner: how the
-  cubical rungs share code", a question the owner answered that day
-  (decisions.md, 2026-11-13), and retells the pilots and the owner's
-  choices, which decisions.md and the plan hold; only its last
-  sentence, (p4)'s route at (p5), still waits on the owner. The backlog
-  holds only open work (`selecting-work.md`, rule 6). Fixing it gains a
-  backlog whose lines say what is open; nothing builds on it. Fix:
-  rewrite the line to point to the plan and name what is open in it
-  ((p3)'s remaining items, then (p4), the owner's choice at (p5), and
-  (p6)), and grep the backlog's other lines on section 7 for the same.

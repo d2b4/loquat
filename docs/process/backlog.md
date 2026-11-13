@@ -141,21 +141,12 @@ the work it names lands or its question is answered. Not here:
   2026-10-20). Open: which unit takes them.
 - 2026-11-08: C5's Norm is split in [`../plans/c5-norm.md`](../plans/c5-norm.md);
   its parts are open.
-- 2026-11-13: waits on the owner: how the cubical rungs share code
-  (decisions.md, 2026-11-13); the proposed parts are in
-  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md). Its pilot
-  (p1) is done (`docs/experiments/cubical-reuse.md`): all three routes
-  qualify and its outcomes select (b). The owner chose (b) for files
-  identical across the rungs (decisions.md, 2026-11-13), which part (p3)
-  carries out next, before C5's remaining Norm parts, enforcing option
-  (d), adopted the same day. Its second pilot, (p1b) on route (g), is
-  done (`docs/experiments/cubical-reuse-route-g.md`). After (p3),
-  part (p6) refactors the existing developments, one batch between
-  every two others (`selecting-work.md`, "Interleaved refactoring"),
-  and (p4) runs right
-  after C5's Norm. Files that differ stay restated (route (g) not
-  adopted, decisions.md, 2026-11-13). Still waiting on the owner: (p4)'s
-  route at (p5).
+- 2026-11-13: the cubical rungs' code sharing is split in
+  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md); its open
+  parts are (p3)'s remaining items (the folds of LibCubical's section
+  files, the skip reasons of the exception lines, the experiment "Rows
+  by layer", then the further conversions), (p4) after C5's Norm, and
+  (p6) after (p3). Waits on the owner: (p4)'s route, at (p5).
 - 2026-11-13: `scripts/check_standards.py`'s check that no name is
   declared in two files of one system reads declarations line by line,
   so it misses the names a route (b) file brings by `Include` of a
