@@ -559,8 +559,10 @@ Open questions:
   under 314 distinct leading names (`git grep '^ *Parameter Inline'`),
   so up to a third repeat a name that another module type declares.
   The experiment "Rows by layer"
-  ([`experiments/rows-by-layer.md`](experiments/rows-by-layer.md)), in
-  progress, tests re-cutting the rows.
+  ([`experiments/rows-by-layer.md`](experiments/rows-by-layer.md))
+  re-cut the rows by layer and concluded on 2026-11-13 that a file
+  converted on the layers still needs a new row and fields moved down,
+  so the per-file rows stay.
 - **Statements that grow.** Inversion lemmas, canonical forms and
   normal forms stay per rung under every route Loquat has adopted.
 - **The dependent ladder.** The deduplication begun on 2026-10-19

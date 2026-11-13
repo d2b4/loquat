@@ -1,12 +1,14 @@
 # Rows by layer
 
-In progress, 2026-11-13: the map's experiment "Rows by layer", run
-within part (p3) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md)
-before (p3) converts another file (owner decision of 2026-11-13,
-`../process/decisions.md`). Budget two batches. Batch 1 (the re-cut and
-its build order) is recorded below; batch 2 converts one further file
-on the layered rows and gives the verdict. It works on a scratch tree
-outside the repository and changes no file under `theories/`.
+Concluded 2026-11-13, in its budget of two batches: the map's
+experiment "Rows by layer", run within part (p3) of
+[`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) before (p3)
+converts another file (owner decision of 2026-11-13,
+`../process/decisions.md`). The layered rows build, but a further file
+converted on them needed a new row and fields moved down, as on
+today's per-file rows, so by that decision the layout is not adopted
+and (p3) goes on with the per-file rows. Both batches worked on scratch
+trees outside the repository and changed no file under `theories/`.
 
 ## Question
 
@@ -152,3 +154,77 @@ would be a stub over a row that comes after `EquivTyping.v` and before
 or `RowTypingLaws` split and its identity-equivalence fields moved.
 Batch 2 converts it on the scratch tree and counts the rows and fields
 it touches, against the same conversion on today's per-file rows.
+
+## Batch 2: one further file converted
+
+`IdentityTyping.v` of C4 and C5 was converted to route (b) twice, on
+two scratch trees from `1de220f1`: once on today's per-file rows, and
+once on the six layer rows of batch 1 (the same script, re-run).
+
+### Common to both
+
+`LibCubical/IdentityTyping.v`, a section, was folded into a functor
+file `LibCubical/IdentityTypingRow.v`: a module type with the
+section's 92 parameters as fields, plus `fib_ctx`, `fibX` and
+`fiberTy` as fields with `_def` laws (the row's are `eq_refl`), so that
+the stub's lemmas name the rung's own definitions, as the files reading
+them (`GluingIdEquiv.v`, `NbeSemIdEquiv.v` and others) need; the
+section's proofs gained a rewrite by a `_def` law in twelve steps.
+Each rung's `fibX`, `fiberTy` and the laws the gen block passed
+(`hfiber_centre`, `fiberTy_subst1`, `fibX_dshift`, `fibX_ren`,
+`pair_sq_dsubst1`, with `tm_subst1_shift`), and the four laws of the
+identity equivalence's types at the file's end, moved to the end of the
+rung's `IdentitySquare.v`, which the row can alias; `IdentityTyping.v`
+became a one-line `Include`. Of the 95 fields, 36 were new to the rung's
+rows.
+
+### What each layout needed
+
+| | Per-file rows | Layer rows |
+| --- | --- | --- |
+| New row | `RowIdentityTyping`, over `RowGlueTyping` | `RowIdentityTyping`, over `RowTyping` |
+| Fields in it | 44: 36 new, 8 moved down | 48: 36 new, 12 moved down |
+| Moved from | `RowIdentityEquivTyping` (`id_fun`, `centre`, `contraction`, `T_lam`, `T_pair`, `id_fun_typed`, `wf_sigma_inv`, `hfiber_wf`) | `RowTypingLaws` (the same 8, and `ty_subst1_shift`, `T_fst`, `TE_refl`, `E_app` of its Glue part) |
+| Row above re-pointed | `RowIdentityEquivTyping` includes the new row | `RowTypingLaws` includes the new row |
+| Other moves | `dshift_dim`, `RowLaws` to `Row` | `dshift_dim`, `RowLaws` to `RowSyntax` |
+| Row files in C5 | 10 to 11, 550 to 608 lines | 6 to 7, 466 to 524 lines |
+
+C4 needed the same, line for line. Both trees built whole with no file
+edited outside the rows, the converted file, its `IdentitySquare.v` and
+`LibCubical`; on each, `scripts/check_assumptions.sh` reported all 2806
+headline theorems closed, and on the per-file tree
+`scripts/check_standards.py` reported only the ledger rows and the
+exception lines a landing batch writes. Each whole build took about
+twelve minutes, a time seen, not a timing build.
+
+### Why
+
+Batch 1's order predicted it. `IdentityTyping.v` comes after
+`EquivTyping.v` and `Inversion.v` (its fields `hfiber_wf` and
+`wf_sigma_inv`) and before `IdentityEquivTyping.v`, whose row aliases
+its results. A row comes after every file it aliases and before every
+stub over it, and in neither layout does a row sit in that interval, so
+each needs a new one. The fields the new row needs that a row above it
+already declares move down into it, since a field included from below
+cannot be declared again; the layer row above is wider, holding Glue's
+fields too, so more moved. `dshift_dim` moved in both because the new
+row needs a field of `RowLaws`, on another branch of the tree from
+`RowTyping`.
+
+## Verdict
+
+The aim, a converted file needing no row edit, was not met by either
+layout, and the layers did not reduce the edits: one new row each, and
+more fields moved under the layers (12 against 8). What the layers save
+is the headers and `Module` lines of the rows they merge, 84 lines a
+rung, which a new row then adds back in part. A conversion needs no row
+edit only when its fields fit a row already placed between the files it
+aliases and the stubs that use it, and how often that happens depends
+on the build order, not on how the rows are cut. By the owner decision
+of 2026-11-13 (`../process/decisions.md`), (p3) goes on with the
+per-file rows.
+
+Leaves out C1b, normalization, the remaining conversions (most of them
+in C2 and C3, and above today's rows in the order), and the
+duplicate-name check's handling of included fields. The per-file
+conversion built here is (p3)'s next conversion.

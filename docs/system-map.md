@@ -827,11 +827,13 @@ runs before the work that depends on it
   (decisions.md, 2026-11-13). Leaves out C1b, normalization and the
   duplicate-name check's handling of included fields. No dedicated
   timing builds (owner request of 2026-11-13); a batch may note a time
-  it sees. Budget: two batches. It runs next in (p3), before (p3)
-  converts another file (owner decision of 2026-11-13, relayed by
-  another session); the folds left wait on conversions. Batch 1 done
-  (`docs/experiments/rows-by-layer.md`, in progress): the build order
-  allows six rows, not ten, in each rung, with no downstream edit.
+  it sees. Budget: two batches. Concluded 2026-11-13 within its budget
+  (`docs/experiments/rows-by-layer.md`): six layer rows build in C4
+  and C5 with no downstream edit, saving 84 lines a rung, but
+  `IdentityTyping.v` converted on them needed a new row and 12 fields
+  moved down, against 8 on today's rows: the build order, not the cut,
+  fixes where a row can go. Not adopted; (p3) goes on with the per-file
+  rows.
 
 ## Coherence defects
 

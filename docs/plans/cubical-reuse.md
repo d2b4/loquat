@@ -200,10 +200,11 @@ per shared file or small group, chained by `Include` (`Row` to
 `RowContexts` to `RowLaws`; `RowContexts` to `RowTyping` to the typing
 rows), each rung implementing each one in a `Row*.v` file, and fields
 moved down to `RowContexts` where the duplicate-name check requires.
-The layers by type former below were the first design; whether to
-re-cut the rows towards them, as a few rows by layer and type former,
-is the question of the map's experiment "Rows by layer", scheduled by
-the owner on 2026-11-13 (decisions.md). The rows of two
+The layers by type former below were the first design; the map's
+experiment "Rows by layer" re-cut the rows towards them and found
+that a file converted on the layers still needs a new row and fields
+moved down, so the per-file rows stay (concluded 2026-11-13,
+`../experiments/rows-by-layer.md`). The rows of two
 rungs are near-copies but for the rung's name, which the checks do not
 see; a new rung starts by writing its own.
 
@@ -295,12 +296,6 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     wrapper file to one functor file; (3) write each skip's reason in
     its exception lines, in both lists. Its item (1), build time, was
     withdrawn the same day.
-  - Then, before converting another file, the experiment "Rows by
-    layer" (the map's "Experiments"; owner decision of 2026-11-13):
-    two batches on scratch copies, re-cutting C4's and C5's rows by
-    layer and type former. If it works, the layout is adopted for the
-    rest of (p3) and the existing rows of C1c to C5 move to it next; if
-    not, (p3) goes on with the per-file rows, and the note says why.
 - (p4) Experiment, budget six batches, on a small fragment (C1b-SNe's
   booleans and paths, then the circle): can normalization be built from
   parts per type former, each in its own modules over an interface (its

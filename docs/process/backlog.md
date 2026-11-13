@@ -143,9 +143,9 @@ the work it names lands or its question is answered. Not here:
   its parts are open.
 - 2026-11-13: the cubical rungs' code sharing is split in
   [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md); its open
-  parts are (p3)'s remaining items (the folds of LibCubical's section
-  files that wait on conversions, the experiment "Rows by layer", then
-  the further conversions), (p4) after C5's Norm, and
+  parts are (p3)'s remaining items (the further conversions, on the
+  per-file rows, and the folds of LibCubical's section files that wait
+  on them), (p4) after C5's Norm, and
   (p6) after (p3). Waits on the owner: (p4)'s route, at (p5).
 - 2026-11-13: `scripts/check_standards.py`'s check that no name is
   declared in two files of one system reads declarations line by line,
