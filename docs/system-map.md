@@ -829,7 +829,9 @@ runs before the work that depends on it
   timing builds (owner request of 2026-11-13); a batch may note a time
   it sees. Budget: two batches. It runs next in (p3), before (p3)
   converts another file (owner decision of 2026-11-13, relayed by
-  another session); the folds left wait on conversions.
+  another session); the folds left wait on conversions. Batch 1 done
+  (`docs/experiments/rows-by-layer.md`, in progress): the build order
+  allows six rows, not ten, in each rung, with no downstream edit.
 
 ## Coherence defects
 
