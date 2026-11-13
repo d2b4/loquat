@@ -22,7 +22,24 @@ Landed parts are in `git log -- theories/CartesianTarget`.
       `NbeComId.v`, stuck in `NbeComIdNe.v`) and whose pair's
       cofibration is `vidcof`'s: against an identity type and along
       a line, as `NbeKanSum.v` gives it at sums, and against every
-      right side, as `NbeKanSumAny.v`.
+      right side, as `NbeKanSumAny.v`. In parts, after the relation
+      read at `cper` (`NbeKanIdLaws.v`):
+      - (I3b) the composition at the path type (`id_line`): its
+        premises from those at the identity type where the heads are
+        pairs, and at a later stage similar to its shift, as
+        `NbeSumPrem.v`, `NbeSumPart.v` and `NbeSumPartLater.v`.
+      - (I3c) the paths: the path of the composition at every stage
+        glued (`cper_glue`) to the right side's composition at the
+        path type, as `NbeSumOut.v` and `NbeSumOutPart.v`, and constant
+        at the left end where `vidcof`'s cofibration holds.
+      - (I3d) the cofibration: `vidcof`'s at a later stage satisfied
+        exactly where its shift is (`cstab`), as `NbeSumStab.v`, and on
+        both sides alike.
+      - (I3e) `ckan_at_id` against an identity type, and `ckan_line_id`,
+        as `NbeKanSumEnds.v`, `NbeKanSumInj.v`, `NbeKanSumNe.v` and
+        `NbeKanSum.v`.
+      - (I3f) an identity type against every right side, as
+        `NbeKanSumAny.v`.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
     their clauses at the new types.
     C4's readings of a stuck composition on
