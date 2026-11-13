@@ -79,6 +79,7 @@ also goes into its standards.
 - `match F with end`, "Non exhaustive pattern-matching", at a premise `Semantics.sat _ cbot`: that is an equation of two distinct dimensions, not `False`. Discharge with `ltac:(intros ? ? F; discriminate F)`. (2026-11-04)
 - `destruct (decide [] a) eqn:Ed` in a section, `The term "Ed" has type "decide [] a = true" while it is expected to have type "true = true"`: the `destruct` rewrites the `Let`s the goal's context holds too. `pose proof` the `Let`s first and apply them at `eq_refl`. (2026-11-06)
 - `rewrite E` with `E : cof_iff a b`, a `Definition` over `forall sigma, _ <-> _` (C5's `NbeIdHead.v`), fails with "setoid rewrite failed: UNDEFINED EVARS": `rewrite` does not unfold the name to find the iff. Apply it to the stage first, `rewrite (E s)` (2026-11-12).
+- Inverting a value function (`vcom_id … = RIdPair cf p`) by `repeat match type of H with context [match ?x with _ => _ end] => destruct x; try discriminate end` also destructs an `if` inside and loses its equation, and a branch already reduced to `RBot = RIdPair …` has no `match` left, so the repeat does nothing: close the other branches with `try solve [discriminate H | repeat …]`, then `revert H; destruct (cond) eqn:E; intros H` on the branch that keeps the `if` (`NbeIdLeft.v`). (2026-11-13)
 
 ## Rocq: induction names, statements and records
 
