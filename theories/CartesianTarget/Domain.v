@@ -121,7 +121,8 @@ Definition clauses_forall (Cs : list (list eqn)) (T : val) (p : rd -> bool) : bo
 (** The cofibration [E_com_id] gives a composition at an identity type,
     [(α ∧ αt⟨r'/z⟩) ∨ (r = r' ∧ αb)], [α] read by the clauses [Cs] of
     its normal form, each lowered past the binder of the direction, and
-    [αt] the cofibration of the tube at each. *)
+    [αt] the cofibration of the tube at each, at the target [r'] and
+    lowered alike. *)
 Definition vidcof (r r' : dim) (Cs : list (list eqn)) (T : val) (cb : cof) : cof :=
   fold_right
     (fun C rest =>
@@ -129,7 +130,7 @@ Definition vidcof (r r' : dim) (Cs : list (list eqn)) (T : val) (cb : cof) : cof
          match T (dcomp dvar (face_mgu C)) with
          | RIdPair c _ =>
              cor (cand (csubst (dscons r' dvar) (conj C))
-                    (csubst (dscons (dsubst (face_mgu C) (dsubst dshift r')) dvar) c))
+                    (csubst (dscons r' dvar) c))
                rest
          | _ => rest
          end

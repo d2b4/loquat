@@ -226,6 +226,8 @@ also goes into its standards.
 - `eapply rle_trans; [apply eval_le; [lia | ...] |]`: `Tactic failure: Cannot find witness` from `lia`: the middle fuel is still an evar. Name both fuels: `apply (eval_le m (S m))`. (2026-11-06)
 - `gl_model` given `ex_intro _ P (ex_intro _ E (conj D R))` for a rule's conclusion, "has type exists y, ?P y while it is expected to have type gl ...": `gl` quantifies over every stage, and an induction such as `s1ind_ih` gives `E` at one. Prove the rule by `gsem_tm_intro`, which asks only the identity stage, and move `R` by `glu_along`. (2026-11-07)
 
+- A dimension under a direction's binder put into a cofibration lowered past it, `csubst (dscons x dvar) c` with `x` such as `face_mgu C (dshift r')`: the lowering skips `x`, so it names the next variable (C5's `vidcof` read `k` for `j` until 2026-11-12). Give `x` in the lowered context (`r'`), and test a value's cofibration at a variable target with `Compute` (`EvalExamples.v`'s `norm_com_id_target`). (2026-11-12)
+
 ### Restating C3 in C4, and C4 in C5
 
 - `inversion` of `teq_` in a C5 copy of a C4 file, "Anonymous pattern not allowed for inversion equations" after padding the pattern to C5's seventeen branches: C5 inserts `teq_nat`, `teq_empty` and `teq_unit` after `teq_s1` and `teq_sum`, `teq_id` after `teq_path`, so a named branch moves; put three empty branches before C4's `teq_univ` position and two after its `teq_path`. And C4's faces are single equations (`eqn`, `dup (face_mgu e)`), C5's clauses (`list Normal.eqn`, `face_mgu C` on a shifted cofibration), so a proof that matched a stage by conversion there may not in C5 (`docs/plans/c5-norm.md`). (2026-11-11)

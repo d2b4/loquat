@@ -92,6 +92,15 @@ Example norm_com_id :
   = Some (idpair (cor (cand (ceq (dvar 0) d0) (ceq d0 d0)) (ceq d0 d1)) (plam tzero)).
 Proof. reflexivity. Qed.
 
+(** At a variable target [j], the tube's cofibration [z = 0] is read at
+    [j]: [(i = 0 ∧ j = 0) ∨ (0 = j ∧ ⊤)], which is [j = 0]. *)
+Example norm_com_id_target :
+  norm 80 [] (TId TNat tzero tzero)
+    (com (TId TNat tzero tzero) d0 (dvar 1) (ceq (dvar 0) d0)
+       (idpair (ceq (dvar 0) d0) (plam tzero)) (idpair ctop (plam tzero)))
+  = Some (idpair (cor (cand (ceq (dvar 1) d0) (ceq d0 d0)) (ceq d0 d1)) (plam tzero)).
+Proof. reflexivity. Qed.
+
 Example norm_csum_cid :
   norm 20 [] (TU 0) (csum (cnat 0) (cid (cunit 0) tstar tstar))
   = Some (csum (cnat 0) (cid (cunit 0) tstar tstar)).
