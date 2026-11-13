@@ -21,7 +21,6 @@ Module R <: Loquat.LibCubical.IsEquivTypingRow.IsEquivJudgments.
   Include Loquat.CartesianTarget.RowIdentityEquivTyping.R.
   Definition tm_subst1 := Loquat.CartesianTarget.Syntax.tm_subst1.
   Definition TU := Loquat.CartesianTarget.Syntax.TU.
-  Definition ty_ren_pi xi A B := eq_refl (ty_ren xi (TPi A B)).
   Definition ty_ren_U xi l := eq_refl (ty_ren xi (TU l)).
   Definition is_equiv_def T B f := eq_refl (is_equiv T B f).
   Definition equiv_is_equiv T B := eq_refl (equiv T B).
@@ -30,11 +29,8 @@ Module R <: Loquat.LibCubical.IsEquivTypingRow.IsEquivJudgments.
   Definition id_is_equiv_El_subst1 := Loquat.CartesianTarget.IdentitySquare.id_is_equiv_El_subst1.
   Definition W_U := Loquat.CartesianTarget.Typing.W_U.
   Definition W_El := Loquat.CartesianTarget.Typing.W_El.
-  Definition TE_pi := Loquat.CartesianTarget.Typing.TE_pi.
   Definition TE_trans := Loquat.CartesianTarget.Typing.TE_trans.
-  Definition has_ty_wf_ctx := proj1 (proj2 (proj2 Loquat.CartesianTarget.EquivTyping.judg_wf_ctx)).
-  Definition has_ty_weaken := Loquat.CartesianTarget.Renaming.has_ty_weaken.
-  Definition ty_eq_weaken := Loquat.CartesianTarget.EquivTyping.ty_eq_weaken.
+  Definition has_ty_wf_ctx := proj1 (proj2 (proj2 Loquat.CartesianTarget.Renaming.judg_wf_ctx)).
   Definition wf_ty_subst1 := Loquat.CartesianTarget.Inversion.wf_ty_subst1.
   Definition ty_eq_subst1_arg := Loquat.CartesianTarget.Functionality.ty_eq_subst1_arg.
   Definition tm_eq_subst1_arg := Loquat.CartesianTarget.Functionality.tm_eq_subst1_arg.

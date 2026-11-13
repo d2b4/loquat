@@ -30,13 +30,14 @@ published version). No code is adapted.
 | `CartesianCircle/ComGlueLaws.v` | written | `LibCubical/ComGlueLaws.v` at C3's row of laws, since 2026-11-13; the lemmas were written for C2 following Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441), §2.11 (pp. 448–449) |
 | `CartesianCircle/CofStability.v` | written | C2's `CofStability.v`; Angiuli et al., MSCS 2021, §2.4 (p. 439) |
 | `CartesianCircle/DimStability.v` | written | C2's `DimStability.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
-| `CartesianCircle/Renaming.v` | written | C2's `Renaming.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
+| `CartesianCircle/Renaming.v` | written | C2's `Renaming.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441); holds `EquivTyping.v`'s context presupposed (C1c's `Presupposition.v`) and two weakenings of equal types since 2026-11-13 |
 | `CartesianCircle/Substitution.v` | written | C2's `Substitution.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
 | `CartesianCircle/DimConv.v` | written | C2's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (pp. 439–440); Huber, arXiv 1607.04156v2, the observation before Remark 4.18 (p. 23) |
 | `CartesianCircle/Reduction.v` | written | C2's `Reduction.v`; Huber, arXiv 1607.04156v2, §2 (pp. 2–4), its path types dependent over the dimension, where Huber's `Path` is not; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 11 (p. 21) |
 | `CartesianCircle/SubjectReduction.v` | written | C2's `SubjectReduction.v`; Huber, arXiv 1607.04156v2, §2 (p. 2) |
 | `CartesianCircle/CtxConv.v` | written | C2's `CtxConv.v`; Angiuli et al., MSCS 2021, §2.4, equality reflection (p. 439); its proofs are `LibCubical/UnifierInst.v`'s since 2026-11-02 |
-| `CartesianCircle/EquivTyping.v` | written | C2's `EquivTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); its lemmas on equivalences proved by LibCubical's `EquivTyping.v` since 2026-11-02 |
+| `CartesianCircle/EquivTyping.v` | written | `LibCubical/EquivTypingRow.v` at C3's row of equal types of equivalences, since 2026-11-13, whose lemmas are `LibCubical/EquivTyping.v`'s; its context presupposed and weakenings moved to `Renaming.v`; C2's `EquivTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443) |
+| `CartesianCircle/RowEquivTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C3's single substitution, contractible types, homotopy fibers and equivalences, and the rules and lemmas for `LibCubical/EquivTypingRow.v` |
 | `CartesianCircle/Injectivity.v` | written | C2's `Injectivity.v`; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), differing from it in judging, not forcing, and in Glue types whose cofibrations entail each other, with partial types equal on the cofibration for the Glue types forced equal there |
 | `CartesianCircle/KanSystems.v` | written | `LibCubical/KanSystemsRow.v` at C3's row of typing, since 2026-11-13, whose lemmas are `LibCubical/KanSystems.v`'s; C2's `KanSystems.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
 | `CartesianCircle/IdentityFibers.v` | written | C2's `IdentityFibers.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443) |

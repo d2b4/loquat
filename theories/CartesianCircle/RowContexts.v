@@ -2,9 +2,11 @@
     C1a's dimension terms and of C3's syntax, C3's membership of
     contexts, and the computations and laws that `LibCubical/Contexts.v`
     takes, the fields of `LibCubical/ContextLaws.v`'s [ContextSyntax],
-    each bound to C3's own, with the substitution of cofibrations and
-    five computations and laws of the substitutions, which `RowLaws.v`
-    and `RowKanTyping.v` both take. `RowLaws.v` extends it.
+    each bound to C3's own, and the fields that two of the rows above it
+    both take (`RowLaws.v`, `RowKanTyping.v`, `RowEquivTyping.v`): the
+    substitution of cofibrations and the shift of their contexts, and
+    five computations and laws of the substitutions. `RowLaws.v` extends
+    it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -68,4 +70,5 @@ Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
   Definition csubst_up_shift := Loquat.CartesianInterval.SyntaxLaws.csubst_up_shift.
   Definition ty_dsubst_dsubst1 := Loquat.CartesianCircle.SyntaxLaws.ty_dsubst_dsubst1.
   Definition tm_dsubst_dsubst1 := Loquat.CartesianCircle.SyntaxLaws.tm_dsubst_dsubst1.
+  Definition cshift_ctx := Loquat.CartesianInterval.Syntax.cshift_ctx.
 End R.

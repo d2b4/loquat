@@ -9,7 +9,6 @@ identical theories/CartesianGlue/SubstLaws.v theories/CartesianPiSigma/SubstLaws
 identical theories/CartesianGlue/Induction.v theories/CartesianPiSigma/Induction.v
 identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v
 identical theories/CartesianCircle/CtxConv.v theories/CartesianGlue/CtxConv.v
-identical theories/CartesianCircle/EquivTyping.v theories/CartesianGlue/EquivTyping.v
 identical theories/CartesianCircle/IdentityEquiv.v theories/CartesianGlue/IdentityEquiv.v
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianGlue/TypingInversion.v
 identical theories/CartesianCircle/FillTyping.v theories/CartesianGlue/FillTyping.v
@@ -64,14 +63,12 @@ identical theories/CartesianCircle/IfReadings.v theories/CartesianPiSigma/IfRead
 identical theories/CartesianCircle/SubstInstances.v theories/CartesianPiSigma/SubstInstances.v
 identical theories/CartesianCircle/SyntaxLaws.v theories/CartesianUniverses/SyntaxLaws.v
 identical theories/CartesianCircle/SubstLaws.v theories/CartesianUniverses/SubstLaws.v
-identical theories/CartesianCircle/EquivTyping.v theories/CartesianUniverses/EquivTyping.v
 identical theories/CartesianCircle/SysLaws.v theories/CartesianUniverses/SysLaws.v
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianUniverses/TypingInversion.v
 identical theories/CartesianCircle/Consistency.v theories/CartesianUniverses/Consistency.v
 identical theories/CartesianPaths_SNe/SubjectReduction.v theories/CartesianUniverses_SNe/SubjectReduction.v
 identical theories/CartesianTarget/ComLaws.v theories/CartesianUniverses/ComLaws.v
 identical theories/CartesianTarget/Induction.v theories/CartesianUniverses/Induction.v
-identical theories/CartesianCircle/EquivTyping.v theories/CartesianTarget/EquivTyping.v
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianTarget/TypingInversion.v
 identical theories/CartesianTarget/CtxConv.v theories/CartesianUniverses/CtxConv.v
 identical theories/CartesianTarget/IdentityTyping.v theories/CartesianUniverses/IdentityTyping.v

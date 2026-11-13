@@ -45,7 +45,6 @@ near theories/CartesianGlue/OpenKanPi.v  of theories/CartesianPiSigma/OpenKanPi.
 near theories/CartesianGlue/OpenSubst.v  of theories/CartesianPiSigma/OpenSubst.v, made before the check began on 2026-11-13
 near theories/CartesianGlue/ReadingLaws.v  of theories/CartesianPiSigma/ReadingLaws.v, made before the check began on 2026-11-13
 near theories/CartesianGlue/RenLaws.v  of theories/CartesianPiSigma/RenLaws.v, made before the check began on 2026-11-13
-near theories/CartesianGlue/Renaming.v  of theories/CartesianPiSigma/Renaming.v, made before the check began on 2026-11-13
 near theories/CartesianGlue/StageLaws.v  of theories/CartesianPiSigma/StageLaws.v, made before the check began on 2026-11-13
 near theories/CartesianGlue/SubjectReduction.v  of theories/CartesianPiSigma/SubjectReduction.v, made before the check began on 2026-11-13
 near theories/CartesianGlue/Substitution.v  of theories/CartesianPiSigma/Substitution.v, made before the check began on 2026-11-13

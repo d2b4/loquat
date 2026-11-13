@@ -1,14 +1,18 @@
 (** Stability of the judgments of C5 under the renaming of term
     variables: a judgment made in [Γ] holds of its renaming in any
     well-formed [Δ] into which the renaming maps [Γ]. Weakening and
-    exchange of term variables are instances.
+    exchange of term variables are instances. At the end, the context
+    that a judgment presupposes, and weakening of an equality of types
+    by a term variable and by a dimension, which the row of
+    [RowEquivTyping.v] takes.
 
     Source: Written here, following the admissible weakening and
     exchange of term variables of Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
     type theory, Mathematical Structures in Computer Science 31, 2021,
     published version, §2.6, p. 441; C4's [Renaming.v]
-    (CartesianUniverses), with the rules of the new types.
+    (CartesianUniverses), with the rules of the new types; the context
+    presupposed as in C1c's [Presupposition.v] (CartesianPiSigma).
 
     System: CartesianTarget. Layer: syntactic metatheory.
 
@@ -222,3 +226,26 @@ Corollary tm_eq_ren phi Gamma Delta xi t u A :
 Proof.
   intros Hxi HD H; exact (proj2 (proj2 (proj2 (proj2 judg_ren))) _ _ _ _ _ H _ _ Hxi HD).
 Qed.
+
+(** * Contexts and weakening *)
+
+Lemma judg_wf_ctx :
+  (forall phi Gamma, wf_ctx phi Gamma -> wf_ctx phi Gamma) /\
+  (forall phi Gamma A, wf_ty phi Gamma A -> wf_ctx phi Gamma) /\
+  (forall phi Gamma t A, has_ty phi Gamma t A -> wf_ctx phi Gamma) /\
+  (forall phi Gamma A B, ty_eq phi Gamma A B -> wf_ctx phi Gamma) /\
+  (forall phi Gamma t u A, tm_eq phi Gamma t u A -> wf_ctx phi Gamma).
+Proof. apply judg_mut; intros; auto using C_nil, C_cons. Qed.
+
+Corollary wf_ty_wf_ctx phi Gamma A : wf_ty phi Gamma A -> wf_ctx phi Gamma.
+Proof. apply judg_wf_ctx. Qed.
+
+Lemma ty_eq_weaken phi Gamma A B C :
+  wf_ctx phi (C :: Gamma) -> ty_eq phi Gamma A B ->
+  ty_eq phi (C :: Gamma) (ty_ren S A) (ty_ren S B).
+Proof. intros HC H; exact (ty_eq_ren _ _ _ _ _ _ (ren_ok_shift _ _) HC H). Qed.
+
+Lemma ty_eq_dshift phi Gamma A B :
+  ty_eq phi Gamma A B ->
+  ty_eq (cshift_ctx phi) (dshift_ctx Gamma) (ty_dshift A) (ty_dshift B).
+Proof. intros H; exact (proj1 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ H dshift). Qed.
