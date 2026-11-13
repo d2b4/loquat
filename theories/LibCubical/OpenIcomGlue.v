@@ -1,18 +1,17 @@
-(** Computability of the incoherent composition in a Glue type for
-    open terms, generic over the terms, the judgments and the
-    computability of the cubical rows with Glue types: [icom_glue] of
-    computable parts is computable, given [com] at the types smaller
-    than the Glue type. As in [OpenInstances.v], the theorem takes
-    C1a's dimensions, cofibrations and instances, the row's syntax,
-    judgments and computability, and the rules and lemmas its proof
-    uses as arguments, every one of them in the order of the section
-    below, so that a row takes it as [gen x] with a notation [gen] that
-    supplies them. The row's definitions of [icom_glue], [ocomp_on],
-    [kan_comp], its shifts and its substitutions of one dimension, and
-    its computations of dimension substitution through [ceq], [dscons],
-    [unglue], application, the second projection and an equivalence's
-    function and of size at Glue types, are hypotheses that it proves
-    by [eq_refl].
+(** Computability of the incoherent composition in a Glue type for open
+    terms, generic over the terms, the judgments and the computability
+    of the cubical rows with Glue types: [icom_glue] of computable parts
+    is computable, given [com] at the types smaller than the Glue type.
+    The theorem takes C1a's dimensions, cofibrations and instances, the
+    row's syntax, judgments and computability, and the rules and lemmas
+    its proof uses as arguments, every one of them in the order of the
+    section below, so that a row takes it as [gen x] with a notation
+    [gen] that supplies them. The row's definitions of [icom_glue],
+    [ocomp_on], [kan_comp], its shifts and its substitutions of one
+    dimension, and its computations of dimension substitution through
+    [ceq], [dscons], [unglue], application, the second projection and an
+    equivalence's function and of size at Glue types, are hypotheses
+    that it proves by [eq_refl].
 
     Source: Written here, for the shared cubical library; the statement
     and proof are those of C2's and C3's [OpenWeakGlue.v]

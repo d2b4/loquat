@@ -4,14 +4,14 @@
     instance and computable substitution ([ofund_tm]) of the conclusion
     from that of the premises, for λ, application, pairs and the
     projections. [OpenTermsPathCom.v] has the rules of paths and [com].
-    As in [OpenInstances.v], each lemma takes C1a's dimensions and
-    instances, the row's syntax, judgments and computability, and the
-    rules and lemmas its proof uses as arguments, every one of them in
-    the order of the section below, so that a row takes a lemma as
-    [gen x] with a notation [gen] that supplies them. The row's
-    definitions of [osub], [ofund_ty] and [ofund_tm], and its
-    computations of substitution and renaming through Π and Σ types and
-    their terms, are hypotheses that it proves by [eq_refl].
+    Each lemma takes C1a's dimensions and instances, the row's syntax,
+    judgments and computability, and the rules and lemmas its proof uses
+    as arguments, every one of them in the order of the section below,
+    so that a row takes a lemma as [gen x] with a notation [gen] that
+    supplies them. The row's definitions of [osub], [ofund_ty] and
+    [ofund_tm], and its computations of substitution and renaming
+    through Π and Σ types and their terms, are hypotheses that it proves
+    by [eq_refl].
 
     Source: Written here, for the shared cubical library; the statements
     and proofs are those of C2's and C3's [OpenTermsPiSigma.v]

@@ -3,20 +3,18 @@
     rows with Glue types: a system [tsplit] of terms computable on its
     faces is computable on their union; a computable contraction joins
     its centre to any computable element by a computable path; the
-    second component of a computable equivalence at a computable
-    element is a computable contraction of its fiber; and
-    [contr_extend] by a computable contraction of a partial element
-    computable where it is defined is computable. As in
-    [OpenInstances.v], each lemma takes C1a's dimensions and
-    cofibrations, the row's syntax, judgments and computability, and
-    the rules and lemmas its proof uses as arguments, every one of them
-    in the order of the section below, so that a row takes a lemma as
-    [gen x] with a notation [gen] that supplies them. The row's
-    definitions of [contractible], [equiv], [equiv_fun],
-    [contr_extend], [ocomp_on], [kan_comp] and its shifts, and its
-    computations of substitution through Π types, [tsplit], path
-    application, application and the second projection, are hypotheses
-    that it proves by [eq_refl].
+    second component of a computable equivalence at a computable element
+    is a computable contraction of its fiber; and [contr_extend] by a
+    computable contraction of a partial element computable where it is
+    defined is computable. Each lemma takes C1a's dimensions and
+    cofibrations, the row's syntax, judgments and computability, and the
+    rules and lemmas its proof uses as arguments, every one of them in
+    the order of the section below, so that a row takes a lemma as [gen
+    x] with a notation [gen] that supplies them. The row's definitions
+    of [contractible], [equiv], [equiv_fun], [contr_extend], [ocomp_on],
+    [kan_comp] and its shifts, and its computations of substitution
+    through Π types, [tsplit], path application, application and the
+    second projection, are hypotheses that it proves by [eq_refl].
 
     Source: Written here, for the shared cubical library; the statements
     and proofs are those of C2's and C3's [OpenFiber.v] (CartesianGlue,

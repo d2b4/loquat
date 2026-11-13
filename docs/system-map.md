@@ -843,19 +843,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- Twelve section headers of `LibCubical` cite a deleted file (found
-  2026-11-13): `OpenContr.v`, `OpenFiber.v`, `OpenGlue.v`,
-  `OpenIcomGlue.v`, `OpenKanGlue.v`, `OpenTerms.v`, `OpenTermsBool.v`,
-  `OpenTermsPathCom.v`, `OpenTermsPiSigma.v`, `OpenTypeEqGlue.v`,
-  `OpenTypeEqPath.v` and `OpenWeakGlue.v` say "As in
-  [OpenInstances.v], each lemma takes ..." for the convention of a
-  section file whose lemmas a rung takes by a `gen` notation, but the
-  thirty-first (p3) batch (7dc7181b) moved `LibCubical/OpenInstances.v`
-  to `OpenInstancesRow.v`, a functor over a module type that no longer
-  follows that convention. Fixing it gains headers that state their
-  own convention instead of pointing at a file that is gone. Nothing
-  builds on it; each of these files is folded into a functor in a
-  later (p3) batch, which rewrites its header anyway. Fix: drop "As in
-  [OpenInstances.v]," from the twelve headers, so each sentence states
-  the convention itself; comments only, no statement changes.

@@ -1,18 +1,18 @@
-(** The formation of Glue types and their equality in the cubical
-    rows' fundamental lemma of open terms, generic over the terms, the
+(** The formation of Glue types and their equality in the cubical rows'
+    fundamental lemma of open terms, generic over the terms, the
     judgments and the computability: a computable Glue type's base and
     partial type are computable; two Glue types equal by their rule's
     premises, whose parts pass computability, pass it both ways; and a
     computable Glue type whose cofibration holds and its partial type
-    pass it both ways. As in [OpenInstances.v], each lemma takes C1a's
-    dimensions, cofibrations, entailment and instances, the row's
-    syntax, judgments and computability, and the rules and lemmas its
-    proof uses as arguments, every one of them in the order of the
-    section below, so that a row takes a lemma as [gen x] with a
-    notation [gen] that supplies them. The row's [osub], [ofund_ty] and
-    [ofund_tm], and its computations of substitution through Glue
-    types, are hypotheses that it proves by [eq_refl], and the head of a
-    satisfied context one that it proves by [sat]'s definition.
+    pass it both ways. Each lemma takes C1a's dimensions, cofibrations,
+    entailment and instances, the row's syntax, judgments and
+    computability, and the rules and lemmas its proof uses as arguments,
+    every one of them in the order of the section below, so that a row
+    takes a lemma as [gen x] with a notation [gen] that supplies them.
+    The row's [osub], [ofund_ty] and [ofund_tm], and its computations of
+    substitution through Glue types, are hypotheses that it proves by
+    [eq_refl], and the head of a satisfied context one that it proves by
+    [sat]'s definition.
 
     Source: Written here, for the shared cubical library; the statements
     and proofs are those of the Glue types of C2's and C3's

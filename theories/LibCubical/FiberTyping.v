@@ -4,15 +4,15 @@
     [contr_extend] extends a partial element of a contractible type;
     where [α] holds, [glue_to_fiber] puts an element of a Glue type in
     the fiber of its equivalence over its [unglue]; and the second
-    component of an equivalence contracts each fiber. As in
-    [EquivTyping.v], each lemma takes C1a's cofibrations, the row's
-    syntax, judgments and definitions, and the rules and lemmas its
-    proof uses as arguments, every one of them in the order of the
-    section below, so that a row takes a lemma as [gen x] with a
-    notation [gen] that supplies them. The row's definitions, and its
-    dimension shift through path types, are hypotheses that it proves
-    by [eq_refl]; the laws of its substitutions that the proofs use are
-    hypotheses stated at the types they rewrite.
+    component of an equivalence contracts each fiber. Each lemma takes
+    C1a's cofibrations, the row's syntax, judgments and definitions, and
+    the rules and lemmas its proof uses as arguments, every one of them
+    in the order of the section below, so that a row takes a lemma as
+    [gen x] with a notation [gen] that supplies them. The row's
+    definitions, and its dimension shift through path types, are
+    hypotheses that it proves by [eq_refl]; the laws of its
+    substitutions that the proofs use are hypotheses stated at the types
+    they rewrite.
 
     Source: Written here, for the shared cubical library; the statements
     and proofs are those of C2's to C4's [FiberTyping.v]

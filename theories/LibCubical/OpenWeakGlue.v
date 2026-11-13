@@ -2,19 +2,18 @@
     the judgments and the computability of the cubical rows with Glue
     types: [unglue] of a term computable where a cofibration holds is
     computable there; a path computable where [a] holds, applied to the
-    fresh dimension of the weakened line, is computable where [a]
-    holds in that line; and [wglue] of computable parts, whose base in
-    [B] is a [com] of the fiber's paths and the [unglue]s, is
-    computable in the Glue type. As in [OpenInstances.v], each lemma
-    takes C1a's dimensions and cofibrations, the row's syntax,
-    judgments and computability, and the rules and lemmas its proof
-    uses as arguments, every one of them in the order of the section
-    below, so that a row takes a lemma as [gen x] with a notation [gen]
-    that supplies them. The row's definitions of [hfiber], [wglue],
-    [ocomp_on], [kan_comp] and its shifts, and its computations of
-    dimension substitution through Glue types, [unglue], path
-    application and the projections, are hypotheses that it proves by
-    [eq_refl].
+    fresh dimension of the weakened line, is computable where [a] holds
+    in that line; and [wglue] of computable parts, whose base in [B] is
+    a [com] of the fiber's paths and the [unglue]s, is computable in the
+    Glue type. Each lemma takes C1a's dimensions and cofibrations, the
+    row's syntax, judgments and computability, and the rules and lemmas
+    its proof uses as arguments, every one of them in the order of the
+    section below, so that a row takes a lemma as [gen x] with a
+    notation [gen] that supplies them. The row's definitions of
+    [hfiber], [wglue], [ocomp_on], [kan_comp] and its shifts, and its
+    computations of dimension substitution through Glue types, [unglue],
+    path application and the projections, are hypotheses that it proves
+    by [eq_refl].
 
     Source: Written here, for the shared cubical library; the statements
     and proofs are those of C2's and C3's [OpenWeakGlue.v]

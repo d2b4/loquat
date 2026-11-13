@@ -1,18 +1,18 @@
-(** Computability of the homotopy fiber for open terms, generic over
-    the terms, the judgments and the computability of the cubical rows
-    with Glue types: the fiber of a computable function over a
-    computable element is a computable type, [com] in it is computable
-    when it is in the fiber's components, and, where the cofibration
-    holds, [glue_to_fiber] of a computable element of a Glue type is
-    computable in the fiber over its [unglue]. As in [OpenInstances.v],
-    each lemma takes C1a's dimensions and cofibrations, the row's
-    syntax, judgments and computability, and the rules and lemmas its
-    proof uses as arguments, every one of them in the order of the
-    section below, so that a row takes a lemma as [gen x] with a
-    notation [gen] that supplies them. The row's definitions of
-    [hfiber], [glue_to_fiber], [ocompfam] and its shifts, and its
-    computations of substitution and renaming through Σ and Π types and
-    of size at path types, are hypotheses that it proves by [eq_refl].
+(** Computability of the homotopy fiber for open terms, generic over the
+    terms, the judgments and the computability of the cubical rows with
+    Glue types: the fiber of a computable function over a computable
+    element is a computable type, [com] in it is computable when it is
+    in the fiber's components, and, where the cofibration holds,
+    [glue_to_fiber] of a computable element of a Glue type is computable
+    in the fiber over its [unglue]. Each lemma takes C1a's dimensions
+    and cofibrations, the row's syntax, judgments and computability, and
+    the rules and lemmas its proof uses as arguments, every one of them
+    in the order of the section below, so that a row takes a lemma as
+    [gen x] with a notation [gen] that supplies them. The row's
+    definitions of [hfiber], [glue_to_fiber], [ocompfam] and its shifts,
+    and its computations of substitution and renaming through Σ and Π
+    types and of size at path types, are hypotheses that it proves by
+    [eq_refl].
 
     Source: Written here, for the shared cubical library; the statements
     and proofs are those of C2's and C3's [OpenFiber.v] (CartesianGlue,

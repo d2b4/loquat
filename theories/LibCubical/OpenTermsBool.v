@@ -3,14 +3,14 @@
     the computability of the rows: computability at every instance and
     computable substitution ([ofund_tm], [ofund_ty]) of the conclusion
     from that of the premises, for the formation of [bool], [true],
-    [false] and [if]. As in [OpenInstances.v], each lemma takes C1a's
-    dimensions and instances, the row's syntax, judgments and
-    computability, and the rules and lemmas its proof uses as arguments,
-    every one of them in the order of the section below, so that a row
-    takes a lemma as [gen x] with a notation [gen] that supplies them.
-    The row's definitions of [osub], [ofund_ty], [ofund_tm] and [up],
-    and its computations of substitution through booleans, variables
-    and [if], are hypotheses that it proves by [eq_refl].
+    [false] and [if]. Each lemma takes C1a's dimensions and instances,
+    the row's syntax, judgments and computability, and the rules and
+    lemmas its proof uses as arguments, every one of them in the order
+    of the section below, so that a row takes a lemma as [gen x] with a
+    notation [gen] that supplies them. The row's definitions of [osub],
+    [ofund_ty], [ofund_tm] and [up], and its computations of
+    substitution through booleans, variables and [if], are hypotheses
+    that it proves by [eq_refl].
 
     Source: Written here, for the shared cubical library; the statements
     and proofs are those of C2's and C3's [OpenTerms.v] (CartesianGlue,

@@ -1,17 +1,17 @@
-(** The formation of path types and their equality in the cubical
-    rows' fundamental lemma of open terms, generic over the terms, the
+(** The formation of path types and their equality in the cubical rows'
+    fundamental lemma of open terms, generic over the terms, the
     judgments and the computability: the line of a computable path type
-    is computable under the dimension's binder, and two path types
-    equal by their rule's premises, whose lines pass computability and
-    whose endpoints are computable, pass it both ways. As in
-    [OpenInstances.v], each lemma takes C1a's dimensions and instances,
-    the row's syntax, judgments and computability, and the rules and
-    lemmas its proof uses as arguments, every one of them in the order
-    of the section below, so that a row takes a lemma as [gen x] with a
-    notation [gen] that supplies them. C1a's computations of [dscons]
-    and of [dsubst] at the endpoints, the row's [osub], [ofund_ty] and
-    [ofund_tm], and its computations of substitution through path
-    types, are hypotheses that it proves by [eq_refl].
+    is computable under the dimension's binder, and two path types equal
+    by their rule's premises, whose lines pass computability and whose
+    endpoints are computable, pass it both ways. Each lemma takes C1a's
+    dimensions and instances, the row's syntax, judgments and
+    computability, and the rules and lemmas its proof uses as arguments,
+    every one of them in the order of the section below, so that a row
+    takes a lemma as [gen x] with a notation [gen] that supplies them.
+    C1a's computations of [dscons] and of [dsubst] at the endpoints, the
+    row's [osub], [ofund_ty] and [ofund_tm], and its computations of
+    substitution through path types, are hypotheses that it proves by
+    [eq_refl].
 
     Source: Written here, for the shared cubical library; the statements
     and proofs are those of the path types of C2's and C3's

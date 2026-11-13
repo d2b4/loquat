@@ -1,19 +1,18 @@
-(** The term clause of the cubical rows' fundamental lemma of open terms,
-    rule by rule, for the formation of path types, variables,
+(** The term clause of the cubical rows' fundamental lemma of open
+    terms, rule by rule, for the formation of path types, variables,
     conversion and systems, generic over the terms, the judgments and
     the computability of the rows: computability at every instance and
     computable substitution ([ofund_tm], [ofund_ty]) of the conclusion
     from that of the premises; and the closure of [ofund_tm] under
     equality of terms, which gives the clause for an equality of terms
-    from either side. [OpenTermsBool.v] has the rules of booleans. As
-    in [OpenInstances.v], each lemma takes C1a's dimensions and
-    cofibrations, the row's syntax, judgments and computability, and the
-    rules and lemmas its proof uses as arguments, every one of them in
-    the order of the section below, so that a row takes a lemma as
-    [gen x] with a notation [gen] that supplies them. The row's
-    definitions of [osub], [ofund_ty] and [ofund_tm], and its
-    computations of substitution through path types, variables and
-    systems, are hypotheses that it proves by [eq_refl].
+    from either side. [OpenTermsBool.v] has the rules of booleans. Each
+    lemma takes C1a's dimensions and cofibrations, the row's syntax,
+    judgments and computability, and the rules and lemmas its proof uses
+    as arguments, every one of them in the order of the section below,
+    so that a row takes a lemma as [gen x] with a notation [gen] that
+    supplies them. The row's definitions of [osub], [ofund_ty] and
+    [ofund_tm], and its computations of substitution through path types,
+    variables and systems, are hypotheses that it proves by [eq_refl].
 
     Source: Written here, for the shared cubical library; the statements
     and proofs are those of C2's and C3's [OpenTerms.v] (CartesianGlue,

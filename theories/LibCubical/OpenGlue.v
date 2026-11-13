@@ -2,16 +2,16 @@
     generic over the terms, the judgments and the computability of the
     cubical rows with Glue types: a Glue type whose cofibration holds
     has the computable elements of its [T]; an annotation of [unglue]
-    survives a substitution of dimensions and moves along an equality
-    of Glue types; [unglue] at an annotation is typed and congruent;
-    and the function of a computable equivalence sends computable
-    elements to computable ones. As in [OpenInstances.v], each lemma
-    takes C1a's cofibrations and their entailment, the row's syntax,
-    judgments and computability, and the rules and lemmas its proof
-    uses as arguments, every one of them in the order of the section
-    below, so that a row takes a lemma as [gen x] with a notation [gen]
-    that supplies them. The row's annotations of [unglue] ([glue_ann])
-    and equalities of Glue types ([glue_eq]) appear unfolded.
+    survives a substitution of dimensions and moves along an equality of
+    Glue types; [unglue] at an annotation is typed and congruent; and
+    the function of a computable equivalence sends computable elements
+    to computable ones. Each lemma takes C1a's cofibrations and their
+    entailment, the row's syntax, judgments and computability, and the
+    rules and lemmas its proof uses as arguments, every one of them in
+    the order of the section below, so that a row takes a lemma as [gen
+    x] with a notation [gen] that supplies them. The row's annotations
+    of [unglue] ([glue_ann]) and equalities of Glue types ([glue_eq])
+    appear unfolded.
 
     Source: Written here, for the shared cubical library; the statements
     and proofs are those of C2's and C3's [OpenGlue.v] (CartesianGlue,
