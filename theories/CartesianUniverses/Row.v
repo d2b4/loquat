@@ -31,6 +31,7 @@ Module R <: Loquat.LibCubical.ComGlue.GlueSyntax.
   Definition d0 := Loquat.CartesianInterval.Syntax.d0.
   Definition d1 := Loquat.CartesianInterval.Syntax.d1.
   Definition dvar := Loquat.CartesianInterval.Syntax.dvar.
+  Definition dshift_dim := Loquat.CartesianInterval.Syntax.dshift_dim.
   Definition ceq := Loquat.CartesianInterval.Syntax.ceq.
   Definition cor := Loquat.CartesianInterval.Syntax.cor.
   Definition call := Loquat.CartesianInterval.Syntax.call.

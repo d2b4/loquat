@@ -13,7 +13,7 @@
     The lemmas are proved by the functor of LibCubical's
     [IdentityEquivTypingRow.v], taken at this rung's row of the typing
     of the identity equivalence ([RowIdentityEquivTyping.v]); the laws
-    of its syntax that the row takes are in [IdentityTyping.v].
+    of its syntax that the row takes are in [IdentitySquare.v].
 
     System: CartesianUniverses. Layer: syntactic metatheory.
 

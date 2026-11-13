@@ -3,8 +3,12 @@
     with its sides, in any context in which the fiber's point and
     element have the types [fib_ctx] states, so that one lemma serves
     the contexts weakened by the dimensions of the contraction
-    (IdentityTyping.v); and the laws of [is_equiv] under single
-    substitution, which the row of IsEquivTyping.v takes.
+    (IdentityTyping.v); the laws of [is_equiv] under single
+    substitution, which the row of IsEquivTyping.v takes; and the
+    homotopy fiber of the identity [fibX] with its laws, which the row
+    of IdentityTyping.v takes, and the laws of the identity
+    equivalence's types, which the row of IdentityEquivTyping.v takes,
+    both moved from IdentityTyping.v on 2026-11-13.
 
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
@@ -181,3 +185,96 @@ Proof. unfold ty_subst1; now rewrite ty_subst_is_equiv. Qed.
 Lemma id_is_equiv_El_subst1 u :
   tm_subst (scons u var) (id_is_equiv (TEl (var 0))) = id_is_equiv (TEl u).
 Proof. now rewrite tm_subst_id_is_equiv. Qed.
+
+(** * The fibers of the identity, and their laws
+
+    Moved from [IdentityTyping.v], whose row ([RowIdentityTyping.v])
+    takes them. *)
+
+(** The homotopy fiber of the identity of [A] over the point [b], term
+    index 0, in [A :: Γ]. *)
+Definition fibX (A : ty) : ty := hfiber (ty_ren S A) (ty_ren S A) id_fun (var 0).
+
+(** The homotopy fiber of the identity of [A] over [b], whose element
+    has [A] for its first component's type. *)
+Definition fiberTy (A : ty) (b : tm) : ty :=
+  TSigma A (TPath (ty_dshift (ty_ren S A)) (app id_fun (var 0)) (tm_ren S b)).
+
+Lemma tm_subst1_shift u t : tm_subst1 u (tm_ren S t) = t.
+Proof.
+  unfold tm_subst1; rewrite tm_subst_ren; transitivity (tm_subst var t);
+    [now apply tm_subst_ext | apply tm_subst_id].
+Qed.
+
+Lemma fiberTy_subst1 u A b :
+  ty_subst1 u (TPath (ty_dshift (ty_ren S A)) (app id_fun (var 0)) (tm_ren S b))
+  = TPath (ty_dshift A) (app id_fun u) b.
+Proof.
+  unfold ty_subst1; cbn [ty_subst tm_subst id_fun]; rewrite ty_subst_dshift.
+  f_equal; [f_equal; apply ty_subst1_shift | apply tm_subst1_shift].
+Qed.
+
+Lemma fibX_dshift A :
+  ty_dshift (ty_ren S (fibX A)) = fiberTy (ty_dshift (ty_ren S (ty_ren S A))) (var 1).
+Proof.
+  unfold fibX, hfiber, fiberTy, ty_dshift;
+    cbn [ty_ren tm_ren ty_dsubst tm_dsubst id_fun up_ren].
+  rewrite !ty_dsubst_ren, ty_ren_up_shift, !ty_dsubst_comp; f_equal.
+Qed.
+
+Lemma fibX_ren A : ty_ren S (fibX A) = fiberTy (ty_ren S (ty_ren S A)) (var 1).
+Proof.
+  unfold fibX, hfiber, fiberTy; cbn [ty_ren tm_ren id_fun up_ren].
+  now rewrite ty_ren_dshift, ty_ren_up_shift.
+Qed.
+
+(** The body of the contraction at an end [r] of its dimension [i]. *)
+Lemma pair_sq_dsubst1 r A :
+  tm_dsubst1 r (pair (sq_at (ty_dshift A) (dvar 0) d0)
+    (plam (sq_at (ty_dshift (ty_dshift A)) (dvar 1) (dvar 0))))
+  = pair (sq_at A r d0) (plam (sq_at (ty_dshift A) (dshift_dim r) (dvar 0))).
+Proof.
+  unfold tm_dsubst1; cbn [tm_dsubst]; rewrite !tm_dsubst_sq_at, ty_dsubst_up_shift.
+  fold (ty_dsubst1 r (ty_dshift A)); now rewrite ty_dsubst1_shift.
+Qed.
+
+Lemma hfiber_centre A :
+  hfiber (ty_ren S A) (ty_ren S A) id_fun (var 0) = fiberTy (ty_ren S A) (var 0).
+Proof. reflexivity. Qed.
+
+(** * Laws of the identity equivalence's types
+
+    The laws that the row of `IdentityEquivTyping.v`
+    ([RowIdentityEquivTyping.v]) takes for LibCubical's
+    [IdentityEquivTypingRow.v]. *)
+
+(** The contraction's type is the family of [contractible] at the centre. *)
+Lemma contraction_type_eq A :
+  TPi (fibX A) (TPath (ty_dshift (ty_ren S (fibX A))) (pair (var 1) (plam (var 1))) (var 0))
+  = ty_subst1 centre (TPi (ty_ren S (fibX A))
+      (TPath (ty_dshift (ty_ren S (ty_ren S (fibX A)))) (var 1) (var 0))).
+Proof.
+  unfold ty_subst1; cbn [ty_subst tm_subst]; rewrite ty_subst_dshift, ty_subst_up_shift.
+  fold (ty_subst1 centre (ty_ren S (fibX A))); now rewrite ty_subst1_shift.
+Qed.
+
+(** The type of the proof that the identity is an equivalence is the family of [equiv] at the
+    identity. *)
+Lemma is_equiv_id_eq A :
+  is_equiv A A id_fun = ty_subst1 id_fun (is_equiv (ty_ren S A) (ty_ren S A) (var 0)).
+Proof.
+  unfold ty_subst1, is_equiv; cbn [ty_subst].
+  rewrite ty_subst_contractible, ty_subst_hfiber, !ty_subst_up_shift.
+  fold (ty_subst1 id_fun (ty_ren S A)); now rewrite ty_subst1_shift.
+Qed.
+
+Lemma ty_ren_pi2 T B :
+  ty_ren S (ty_ren S (TPi T (ty_ren S B))) =
+  TPi (ty_ren S (ty_ren S T)) (ty_ren S (ty_ren S (ty_ren S B))).
+Proof. cbn; f_equal; rewrite !ty_ren_comp; now apply ty_ren_ext. Qed.
+
+Lemma equiv_snd_id A :
+  ty_subst1 id_fun (TPi (ty_ren S A)
+    (contractible (hfiber (ty_ren S (ty_ren S A)) (ty_ren S (ty_ren S A)) (var 1) (var 0))))
+  = is_equiv A A id_fun.
+Proof. symmetry; exact (is_equiv_id_eq A). Qed.
