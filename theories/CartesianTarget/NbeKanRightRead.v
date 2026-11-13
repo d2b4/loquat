@@ -15,7 +15,7 @@
     by the stage ([ckan_prem_el_abs_r]), which reads the same neutral
     composition (NbeKanLeftSubst.v); at a decoding of a neutral code
     both sides read one neutral composition, their readbacks agreeing by
-    NbeComElNeAgree.v ([read_ne]). A part of C5's Norm
+    NbeKanPremRb.v ([read_ne]). A part of C5's Norm
     (docs/plans/c5-norm.md).
 
     Source: Written here, following C4's NbeKanRightRead.v
@@ -123,11 +123,11 @@ Proof.
     as (xb' & f' & Ts' & Hb' & Hf' & HT' & HR).
   unfold D in *.
   rewrite <- Er in Hb'; rewrite <- FF in Hf', HT'; rewrite <- Er, <- Er', <- FF, Hu in HR.
-  rewrite <- (crb_com_el_base_eq l c (TEl c0) r r1 r' r1' a a' t t' b b' rho rho' delta dvar G G' P
+  rewrite <- (crb_prem_base_eq l (TEl c) (TEl c0) r r1 r' r1' a a' t t' b b' rho rho' delta dvar G G' P
     _ _ Hb Hb') in HR.
   rewrite (rsys_ext_ok _ _ (fun e1 => Some (f e1))) in HT'.
   2:{ intros e1 He1 Ok; f_equal; symmetry.
-      exact (crb_com_el_tube_eq l c (TEl c0) r r1 r' r1' a a' t t' b b' rho rho' delta dvar G G' P
+      exact (crb_prem_tube_eq l (TEl c) (TEl c0) r r1 r' r1' a a' t t' b b' rho rho' delta dvar G G' P
         e1 _ _ He1 Ok (Hf e1 He1 Ok) (Hf' e1 He1 Ok)). }
   rewrite HT in HT'; injection HT' as <-.
   exists (TEl c0), (cenv_shift dvar rho'), (dscons (dsubst D r') D).

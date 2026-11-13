@@ -361,7 +361,6 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeKanLineConst.v` | written | C4's `NbeKanLineConst.v` |
 | `CartesianTarget/NbeKanLineGlueAll.v` | written | C4's `NbeKanLineGlueAll.v` |
 | `CartesianTarget/NbeComElNe.v` | written | C4's `NbeComElNe.v` |
-| `CartesianTarget/NbeComElNeAgree.v` | written | C4's `NbeComElNeAgree.v` |
 | `CartesianTarget/NbeKanLeftSubst.v` | written | C4's `NbeKanLeftSubst.v` |
 | `CartesianTarget/NbeKanRightRead.v` | written | C4's `NbeKanRightRead.v` |
 | `CartesianTarget/NbeKanRightStages.v` | written | C4's `NbeKanRightStages.v` |
@@ -382,3 +381,5 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeKanNat.v` | written | C5's `NbeComBool.v`, `NbeKanBool.v` and `NbeKanEmpty.v` |
 | `CartesianTarget/NbeRcomNat.v` | written | C5's `NbeComStage.v` and `NbeComRead.v` |
 | `CartesianTarget/NbeComSum.v` | written | C5's `NbeComEl.v` |
+| `CartesianTarget/NbeKanPremRb.v` | written | C5's `NbeComElNe.v`, and its `NbeComElNeAgree.v`, whose lemmas move here |
+| `CartesianTarget/NbeComSumNe.v` | written | C5's `NbeComElNe.v` |

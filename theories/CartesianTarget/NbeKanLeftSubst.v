@@ -25,7 +25,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianTarget Require Export NbeComElNeAgree.
+From Loquat.CartesianTarget Require Export NbeComElNe.
 From Loquat.CartesianTarget Require Import NbeElPrem NbeSimClo NbeCperStat NbeStageCases NbeKanSelf
   NbeKanIcomPrem ContextLaws.
 Import ListNotations.
@@ -140,7 +140,7 @@ Proof.
   assert (GE : cereg E) by (apply cereg_shift, G0).
   assert (GE' : cereg E') by (apply cereg_shift, cereg_shift, G').
   assert (GEs : cereg Es) by (apply cereg_shift, cereg_shift, G0).
-  (* the premise at the tube, read at the face, as in [crb_com_el_tube_eq] *)
+  (* the premise at the tube, read at the face, as in [crb_prem_tube_eq] *)
   assert (Hs : seq (dcomp k (dcomp dshift sigma)) fs).
   { intros i; unfold k, fs, face_stage, dcomp; rewrite !dsubst_comp; reflexivity. }
   assert (He1 : forall R, cereg R ->

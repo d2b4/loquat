@@ -2,7 +2,7 @@
     line reads a neutral code: off the cofibration and along a direction
     not trivial, the readbacks of the composition's base and of its tube
     at the faces of its cofibration are defined, by the premises of the
-    Kan predicate ([crb_com_el_base], [crb_com_el_tube]), so that the
+    Kan predicate (NbeKanPremRb.v's [crb_prem_base], [crb_prem_tube]), so that the
     composition reads, up to the fuel, the reflection of the neutral
     composition of those readbacks at the decoding at the target
     ([rcof_com_el_reflect]), through [vcom_el] at the neutral
@@ -24,8 +24,8 @@
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Unify.
-From Loquat.CartesianTarget Require Export NbeComEl.
-From Loquat.CartesianTarget Require Import NbeKanIcomPrem NbeCperStat NbeStageCases.
+From Loquat.CartesianTarget Require Export NbeComEl NbeKanPremRb.
+From Loquat.CartesianTarget Require Import NbeKanIcomPrem.
 Import ListNotations.
 
 (** * The neutral composition at one fuel *)
@@ -42,17 +42,6 @@ Lemma vcom_el_ne n e c rho d r r' a T w :
   | _, _ => RBot
   end.
 Proof. reflexivity. Qed.
-
-(** * Readbacks from relations *)
-
-(** A computation related to another reads back at its own closure. *)
-Lemma cper_crb_l A rho delta c c' : cereg rho -> cper A rho delta c c' -> exists x, crb A rho delta c x.
-Proof.
-  intros G (l & R & T & H).
-  destruct (cper_crb l A rho delta A rho delta c c' G G (ex_intro _ R T) (ex_intro _ l (ex_intro _ R (Logic.conj T H))))
-    as (x & H1 & _).
-  exists x; exact H1.
-Qed.
 
 (** * At a stage where the code line reads a neutral code *)
 
@@ -130,45 +119,6 @@ Qed.
 Variables (l : nat) (A' : ty) (rho' : cenv) (r1 r1' : dim) (a' : cof) (t' b' : tm).
 Hypotheses (G' : cereg rho') (P : ckan_prem l (TEl c) A' rho rho' delta r r1 r' r1' a a' t t' b b').
 
-(** The premises give the base's readback at the source. *)
-Lemma crb_com_el_base : exists xb,
-  crb (TEl c) (cenv_shift sigma rho) (dscons (dsubst d r) d) (comp_shift sigma (ceval b rho delta)) xb.
-Proof.
-  pose proof (ckan_prem_shift _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ sigma G G' P) as PS.
-  eapply (cper_crb_l _ _ _ _ _ (cereg_shift _ _ G)).
-  apply (cper_l_eq _ _ _ _ _ _ (cereg_shift _ _ G) (creg_shift _ _ (creg_eval _ _ _ G))
-    (comp_eq_sym _ _ (comp_eq_shift_eval _ _ _ _ G))).
-  exact (proj1 (proj2 (proj2 (proj2 (proj2 PS))))).
-Qed.
-
-(** The premises give the tube's readback on each face of the
-    cofibration, read at the face's stage. *)
-Lemma crb_com_el_tube C : In C F -> clause_ok C = true -> exists x,
-  crb (TEl c) (cenv_shift (face_mgu C) E) (dcomp (face_mgu C) (dup d))
-    (comp_shift (face_mgu C) (ceval t E (dup d))) x.
-Proof.
-  intros He Ok; set (k := face_mgu C).
-  assert (GE : cereg E) by (apply cereg_shift, cereg_shift, G).
-  assert (Hs : seq (dcomp k (dcomp dshift sigma)) (face_stage C sigma)).
-  { intros i; unfold k, face_stage, dcomp; rewrite !dsubst_comp; reflexivity. }
-  assert (He' : ceenv (cenv_shift (face_stage C sigma) rho) (cenv_shift k E)).
-  { apply ceenv_sym; refine (ceenv_trans _ _ _ (ceenv_shift k _ _ (ceenv_shift_comp _ _ _ G)) _).
-    refine (ceenv_trans _ _ _ (ceenv_shift_comp _ _ _ G) _).
-    exact (ceenv_shift_seq _ _ _ G Hs). }
-  assert (Hd : seq (dscons (face_mgu C 0) (dcomp (face_stage C sigma) delta)) (dcomp k (dup d))).
-  { intros [| i]; [reflexivity |]; unfold k, face_stage, d, dcomp, dup; cbn [dscons].
-    rewrite !dsubst_comp; reflexivity. }
-  pose proof (proj1 (proj2 (proj2 (proj2 (proj2 (proj2 P))))) (face_stage C sigma) (face_mgu C 0)
-    (face_stage_sat _ _ _ _ He Ok)) as H.
-  assert (Hc : comp_eq (ctube t rho delta (face_stage C sigma) (face_mgu C 0)) (comp_shift k (ceval t E (dup d)))).
-  { apply comp_eq_sym; refine (comp_eq_trans _ _ _ (comp_eq_shift_eval _ _ _ _ GE) _).
-    exact (comp_eq_eval _ _ _ _ _ (ceenv_sym _ _ He') (seq_sym _ _ Hd)). }
-  eapply (cper_crb_l _ _ _ _ _ (cereg_shift _ _ GE)).
-  refine (cper_move _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ GE) He' Hd Hc (comp_eq_refl _)
-    (creg_shift _ _ (creg_eval _ _ _ GE)) _ H).
-  unfold ctube; apply creg_eval, cereg_shift, G'.
-Qed.
-
 (** Off the cofibration, along a direction not trivial, where the code
     line reads a neutral code, the composition reads, up to the fuel,
     the reflection at the decoding at the target of the neutral
@@ -187,13 +137,14 @@ Theorem rcof_com_el_reflect e : dim_eqb (dsubst d r) (dsubst d r') = false -> de
 Proof.
   intros Hr Ha He.
   assert (GE : cereg E) by (apply cereg_shift, cereg_shift, G).
-  destruct crb_com_el_base as (xb & Hb).
+  destruct (crb_prem_base l (TEl c) A' r r1 r' r1' a a' t t' b b' rho rho' delta sigma G G' P) as (xb & Hb).
   (* the readbacks of the tube at the faces, at one fuel *)
   set (R := fun C m => readback m (TEl c) (cat (cenv_shift (face_mgu C) E) m)
     (dcomp (face_mgu C) (dup d)) (comp_shift (face_mgu C) (ceval t E (dup d)) m)).
   destruct (ev_forall F (fun C m => clause_ok C = true -> exists x, R C m = Some x)) as (M & HM).
   { intros C He'; destruct (clause_ok C) eqn:Ok; [| exists 0; intros; discriminate].
-    destruct (crb_com_el_tube C He' Ok) as (x & m1 & H1); exists m1; intros m' Hm' _; exists x.
+    destruct (crb_prem_tube l (TEl c) A' r r1 r' r1' a a' t t' b b' rho rho' delta sigma G G' P C He' Ok)
+      as (x & m1 & H1); exists m1; intros m' Hm' _; exists x.
     pose proof (creg_shift (face_mgu C) _ (creg_eval t E (dup d) GE)) as Gt.
     exact (crb_up _ _ _ _ _ _ _ (fun k => proj1 (cereg_shift (face_mgu C) _ GE k)) (proj1 Gt) Hm' H1). }
   set (f := fun C => match R C M with Some x => x | None => abort end).
