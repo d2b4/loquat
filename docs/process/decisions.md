@@ -17,6 +17,41 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-13: owner decision, relayed by another session, taking part
+  of the question "waits on the owner: how the cubical rungs share
+  code" (part (p2) of
+  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md)) now, for the
+  files that are identical across the cubical rungs apart from header
+  and imports, outside normalization and gluing (those wait for
+  (p4)): route (b), an interface of module types in `LibCubical`, each
+  shared file a functor that a rung takes with `Include`. Evidence: the
+  pilot (p1) (`../experiments/cubical-reuse.md`), where all three routes
+  qualified. Why (b): among them it shares the structure with the
+  fewest lines (1431 against (c)'s 1656); a lemma added to a shared
+  file reaches every rung with no rung edit, where (c) adds two lines
+  to every rung; it keeps today's bodies of shared definitions by
+  `Parameter Inline`, where (c) restates each by a tactic; and (e),
+  though cheapest, takes the rungs' files out of the source tree and
+  shares nothing once a rung's copy must differ. (p1)'s outcomes ranked
+  (e) after (b) and (c) by their wording, not by evidence; the owner
+  weighed it separately. What the decision allows and asks:
+  - `Parameter Inline`, not `Axiom`, inside a `Module Type` under
+    `theories/LibCubical/`; `scripts/check_standards.py`, `AGENTS.md`
+    and `standards/proofs.md` change with it in (p3)'s first batch.
+    Every theorem a rung includes is still audited after
+    instantiation, as all 2806 were in the pilot.
+  - Each rung's `Row.v` names its aliases' targets in full, so that the
+    rows of two rungs differ and need no exception lines (the pilot's
+    finding).
+  - An identical file that proves by induction or inversion takes (b)
+    only where the interface can carry what it uses as lemmas; one that
+    cannot stays copied, with that reason, and the pilot (p1b) may
+    propose route (g) for such files.
+  Still open: the route for files that differ between rungs, which
+  waits for (p1b); and the rule changes of option (d) (no new copy
+  with "imports its own rung's modules" as its reason, and a warning
+  on near-copies), not yet decided. This revises the next entry in
+  part: (p2) no longer waits for (p1b) for identical files.
 - 2026-11-13: owner request, relayed by another session: the pilot of
   route (g), part (p1b) of
   [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md), listed in the

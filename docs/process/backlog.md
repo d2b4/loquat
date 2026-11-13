@@ -145,6 +145,9 @@ the work it names lands or its question is answered. Not here:
   (decisions.md, 2026-11-13); the proposed parts are in
   [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md). Its pilot
   (p1) is done (`docs/experiments/cubical-reuse.md`): all three routes
-  qualify and its outcomes select (b). Its second pilot, (p1b) on route
-  (g), runs next, before C5's remaining Norm parts (owner request of
-  2026-11-13); the other parts wait for the decision.
+  qualify and its outcomes select (b). The owner chose (b) for files
+  identical across the rungs (decisions.md, 2026-11-13), which part (p3)
+  carries out after (p1b). Its second pilot, (p1b) on route (g), runs
+  next, before C5's remaining Norm parts (owner request of 2026-11-13).
+  Still waiting on the owner: the route for files that differ, after
+  (p1b), and option (d).

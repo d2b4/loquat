@@ -787,7 +787,8 @@ runs before the work that depends on it
   files, with no file outside C5's own edited to take C5, and the
   outcomes select (b), with fewer lines than (c) (1431 against 1656,
   today 1434); (e) costs fewest lines but takes the files out of the
-  source tree. The decision stays the owner's.
+  source tree. The owner chose (b) for files identical across the
+  rungs on 2026-11-13 (decisions.md).
 - **Route (g) on C2 and C3.** Whether Product Lines of Theorems' recipe
   (features whose syntax and typing rules keep their recursion open, a
   new inductive type per rung, and proofs by induction as per-feature

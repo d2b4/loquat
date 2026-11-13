@@ -3,8 +3,11 @@
 Proposed 2026-11-13; the decision is the owner's (decisions.md,
 2026-11-13, "waits on the owner: how the cubical rungs share code"). Its pilot,
 part (p1), informed it and is done: all three routes it tried qualify,
-and its outcomes select (b) (`docs/experiments/cubical-reuse.md`). No
-other part starts before the owner decides. Delete this file in the batch that
+and its outcomes select (b) (`docs/experiments/cubical-reuse.md`). The
+owner decided (p2) in part on 2026-11-13 (decisions.md): route (b) for
+files identical across the rungs, outside normalization and gluing.
+The route for files that differ waits for (p1b), and option (d) is not
+yet decided. Delete this file in the batch that
 lands its last part, or when the owner declines it.
 
 ## The problem
@@ -234,10 +237,12 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   normalization and gluing files stay allowed until (p5) decides.
 - `scripts/check_standards.py`: a near-copy check, same-named files of
   two rungs of one extension chain with most lines identical, at the
-  threshold the decision sets, as a warning. Under (b), `Parameter` allowed
-  inside a `Module Type` under `theories/LibCubical/` (not `Axiom`);
-  `AGENTS.md` and `standards/proofs.md` change with it. This touches the
-  "closed theorems" commitment, which is the owner's.
+  threshold the decision sets, as a warning (not yet decided). Under
+  (b), `Parameter Inline` allowed inside a `Module Type` under
+  `theories/LibCubical/` (not `Axiom`); `AGENTS.md` and
+  `standards/proofs.md` change with it. Decided by the owner on
+  2026-11-13 with route (b) for identical files; made in (p3)'s first
+  batch.
 - `review-checklist.md`: a batch that adds a file over the near-copy
   threshold says in its plan what in the proof changes.
 
@@ -322,13 +327,24 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   - Leaves out normalization (part (p4)), universes and C4's and C5's
     formers, the other files that use `judg_mut`, and moving any rung
     to (g); the result shows none of these.
-- (p2) The owner decides on the pilot's evidence
-  (`docs/experiments/cubical-reuse.md`): the route, and the
-  standard and check changes above.
-- (p3) The files of C5's 28 identical ones that fall in the chosen
-  route's scope converted, with their exception lines removed. C5's
-  Norm, which resumed after (p1), goes on meanwhile, copying C4's
-  normalization as today.
+- (p2) The owner decides on the pilots' evidence: the route, and the
+  standard and check changes above. Decided in part on 2026-11-13
+  (decisions.md): route (b) for files identical across the rungs,
+  outside normalization and gluing, with `Parameter Inline` allowed in
+  `LibCubical`'s module types. Open: the route for files that differ,
+  after (p1b), and option (d).
+- (p3) Identical files converted to route (b), with their exception
+  lines removed, starting with C5's. Its first batch makes the
+  standards change the decision allows: `check_standards.py` accepts
+  `Parameter Inline` inside a `Module Type` under `theories/LibCubical/`
+  and nowhere else, with a regression case, and `AGENTS.md` and
+  `standards/proofs.md` say so. Each rung's `Row.v` names its aliases'
+  targets in full. A file that proves by induction or inversion is
+  converted only where the interface can carry what it uses as lemmas;
+  otherwise it stays, with that reason in its exception line. (p3) may
+  start once (p1b)'s note is written; where it falls against C5's
+  remaining Norm parts is the owner's to set. C5's Norm goes on copying
+  C4's normalization as today.
 - (p4) Experiment, budget six batches, on a small fragment (C1b-SNe's
   booleans and paths, then the circle): can normalization be built from
   parts per type former, each in its own modules over an interface (its
