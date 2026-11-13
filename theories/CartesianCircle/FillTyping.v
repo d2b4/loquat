@@ -14,46 +14,16 @@
     defines them by [com] and lists the three boundaries of filling
     (p. 442), two of which [fill_base] and [fill_tube] prove here; the
     third is [Induction.v]'s [fill_dsubst1].
-    The proofs are LibCubical.FillTyping's, taken at this row's
-    judgments.
+    The lemmas are LibCubical's, taken at this rung's row of filling
+    and coercion ([RowFillTyping.v]) by the functor of LibCubical's
+    [FillTypingRow.v].
 
     System: CartesianCircle. Layer: syntactic metatheory.
 
     License: MIT. *)
 
-From Stdlib Require Import List.
 From Loquat.CartesianCircle Require Export KanTyping.
-From Loquat.LibCubical Require FillTyping.
-Import ListNotations.
+From Loquat.CartesianCircle Require RowFillTyping.
+From Loquat.LibCubical Require FillTypingRow.
 
-(** * Filling and coercion
-
-    The lemmas below are LibCubical.FillTyping's, taken at C1a's and
-    this row's syntax, judgments, definitions and rules: [gen x]
-    applies the library's [x] to them. *)
-
-Local Notation gen x := (x dim cof dvar dsubst dscons dshift dup dshift_dim
-  csubst cshift cshift_ctx ceq cbot entails cof_le
-  ty tm ty_dsubst tm_dsubst ty_dshift tm_dshift ty_dsubst1 tm_dsubst1
-  dshift_ctx abort com fill coe wf_ty has_ty tm_eq kan_ok
-  (fun _ => eq_refl) (fun _ => eq_refl) (fun _ => eq_refl) eq_refl
-  dvar0_dup_dshift E_hyp Entailment.E_refl cof_le_tl
-  (fun _ => eq_refl) (fun _ => eq_refl) (fun _ _ => eq_refl) (fun _ _ => eq_refl)
-  (fun _ => eq_refl) (fun _ _ _ _ _ => eq_refl) (fun _ => eq_refl)
-  (fun _ _ _ _ => eq_refl) (fun _ _ _ _ _ _ _ _ => eq_refl)
-  ty_dsubst_ext tm_dsubst_ext ty_dsubst_id tm_dsubst_id ty_dsubst_comp
-  tm_dsubst_comp fill_dsubst1 kan_ok_dsubst has_ty_kan
-  (proj1 (proj2 judg_cof_le)) has_ty_cof_weaken T_abort E_sym E_absurd
-  E_com_refl E_com_tube).
-
-Definition kan_ok_fill := gen LibCubical.FillTyping.kan_ok_fill.
-Definition ty_dsubst1_fill := gen LibCubical.FillTyping.ty_dsubst1_fill.
-Definition has_ty_fill := gen LibCubical.FillTyping.has_ty_fill.
-Definition tm_dsubst1_fill_tube := gen LibCubical.FillTyping.tm_dsubst1_fill_tube.
-
-(** At [r] the filler is the base, and on [α] the tube. *)
-Definition fill_base := gen LibCubical.FillTyping.fill_base.
-Definition fill_tube := gen LibCubical.FillTyping.fill_tube.
-
-Definition kan_ok_coe := gen LibCubical.FillTyping.kan_ok_coe.
-Definition has_ty_coe := gen LibCubical.FillTyping.has_ty_coe.
+Include Loquat.LibCubical.FillTypingRow.Make (Loquat.CartesianCircle.RowFillTyping.R).

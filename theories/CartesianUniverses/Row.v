@@ -50,4 +50,5 @@ Module R <: Loquat.LibCubical.ComGlue.GlueSyntax.
   Definition tm_dsubst1 := Loquat.CartesianUniverses.Syntax.tm_dsubst1.
   Definition hcom := Loquat.CartesianUniverses.Syntax.hcom.
   Definition fill := Loquat.CartesianUniverses.Syntax.fill.
+  Definition coe := Loquat.CartesianUniverses.Syntax.coe.
 End R.
