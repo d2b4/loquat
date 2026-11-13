@@ -9,16 +9,17 @@ Landed parts are in `git log -- theories/CartesianTarget`.
 
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.
-  - The Kan predicate along every line at C5's natural numbers, empty,
-    unit, sum and identity types, which C4's `NbeKanLineAll.v` needs
-    for its cases there; the rest of the path to the fundamental lemma
+  - The Kan predicate along every line at C5's natural numbers, sum
+    and identity types, which C4's `NbeKanLineAll.v` needs for its
+    cases there, with `NbeKanUnit.v`'s and `NbeKanEmpty.v`'s at unit and
+    the empty type; the rest of the path to the fundamental lemma
     (`NbeStatTeq.v`'s motive at every derivation) waits on that file.
-    `NbeKanLine.v` has `bool`'s (`ckan_line_bool`, from `NbeComBool.v`'s
-    `cper_com_bool`). Compositions at the new types evaluate as at
-    `bool` through `rstuck_nat` and `rstuck_empty`, to `vstar` at unit,
-    and through `vcom_sum` and `vcom_id`; no lemma of the model reads
-    them yet. `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s
-    `cvalid` have their clauses at the new types.
+    Compositions at `nat` evaluate through `rstuck_nat`, whose
+    `rcom_nat` recurses through successors, as `NbeKanEmpty.v`'s
+    through `rstuck_empty`; at sums and identity types through
+    `vcom_sum` and `vcom_id`, which no lemma of the model reads yet.
+    `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
+    their clauses at the new types.
     C4's readings of a stuck composition on
     faces (C1a's `StageCases.v`) are C5's at consistent clauses
     (`NbeStageCases.v`, as in `NbeComRead.v`). C4's `ReadingOrder.v` is C5's
