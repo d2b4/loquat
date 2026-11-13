@@ -6,19 +6,20 @@
     `RowKanTyping.v`, `RowEquivTyping.v`, `RowGlueTyping.v`,
     `RowOpenGlueRules.v`, `RowOpenKanPath.v`, `RowPathInversion.v`,
     `RowSubstInstances.v`, `RowOpenTermsGlue.v`, `RowOpenKanSigma.v`,
-    `RowOpenKanPi.v`, `RowOpenSubst.v`): the substitution of cofibrations
-    and the shift of their contexts, five computations and laws of the
-    substitutions, Glue types, equivalences and their functions, three
-    computations of the substitutions at [glue] and [unglue], two at [ceq]
-    and [com], two of the substitution of terms at [glue] and [unglue], the
-    two laws of a substitution of dimensions after one of terms, C1a's
-    satisfaction of cofibrations by a stage, and the two computations of
-    the substitution of dimensions at the projections, its computation at
-    application, and the two laws by which renaming commutes with the
-    substitution of dimensions, the lifting of a substitution of terms
-    under a binder and its extension by one term, with their computations,
-    and two laws of the substitution of terms after a shift and a renaming.
-    `RowLaws.v` extends it.
+    `RowOpenKanPi.v`, `RowOpenSubst.v`, `RowOpenInstances.v`): the
+    substitution of cofibrations and the shift of their contexts, five
+    computations and laws of the substitutions, Glue types, equivalences
+    and their functions, three computations of the substitutions at [glue]
+    and [unglue], two at [ceq] and [com], two of the substitution of terms
+    at [glue] and [unglue], the two laws of a substitution of dimensions
+    after one of terms, C1a's satisfaction of cofibrations by a stage, and
+    the two computations of the substitution of dimensions at the
+    projections, its computation at application, and the two laws by which
+    renaming commutes with the substitution of dimensions, the lifting of a
+    substitution of terms under a binder and its extension by one term,
+    with their computations, and two laws of the substitution of terms
+    after a shift and a renaming, the computations of the substitutions at
+    a variable, and two laws of renaming. `RowLaws.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -111,4 +112,8 @@ Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
   Definition scons_0 u sigma := eq_refl (scons u sigma 0).
   Definition scons_S u sigma n := eq_refl (scons u sigma (S n)).
   Definition ty_ren_subst := Loquat.CartesianCircle.SubstLaws.ty_ren_subst.
+  Definition tm_dsubst_var sigma n := eq_refl (tm_dsubst sigma (var n)).
+  Definition tm_ren_var xi n := eq_refl (tm_ren xi (var n)).
+  Definition tm_ren_comp := Loquat.CartesianCircle.SyntaxLaws.tm_ren_comp.
+  Definition tm_ren_subst := Loquat.CartesianCircle.SubstLaws.tm_ren_subst.
 End R.

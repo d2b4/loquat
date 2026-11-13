@@ -118,8 +118,8 @@ Module Type OpenSubstJudgments.
   Parameter Inline tm_eq_inst : forall phi Gamma t u A rho,
     tm_eq phi Gamma t u A -> sat rho phi ->
     tm_eq [] (dctx rho Gamma) (tm_dsubst rho t) (tm_dsubst rho u) (ty_dsubst rho A).
-  Parameter Inline wf_ty_subst : forall phi Gamma A tau Delta,
-    wf_ty phi Gamma A -> subst_ok phi tau Gamma Delta -> wf_ctx phi Delta ->
+  Parameter Inline wf_ty_subst : forall phi Gamma A, wf_ty phi Gamma A ->
+    forall tau Delta, subst_ok phi tau Gamma Delta -> wf_ctx phi Delta ->
     wf_ty phi Delta (ty_subst tau A).
   Parameter Inline has_ty_subst : forall phi Gamma t A, has_ty phi Gamma t A ->
     forall tau Delta, subst_ok phi tau Gamma Delta -> wf_ctx phi Delta ->
@@ -247,7 +247,7 @@ Hypotheses (Hs : sat rho phi) (Hok : subst_ok [] tau (dctx rho Gamma) Delta)
 
 Lemma wf_ty_os A :
   wf_ty phi Gamma A -> wf_ty [] Delta (ty_subst tau (ty_dsubst rho A)).
-Proof. intros H; exact (wf_ty_subst _ _ _ _ _ (wf_ty_inst _ _ _ _ H Hs) Hok HD). Qed.
+Proof. intros H; exact (wf_ty_subst _ _ _ (wf_ty_inst _ _ _ _ H Hs) _ _ Hok HD). Qed.
 
 Lemma has_ty_os t A :
   has_ty phi Gamma t A ->

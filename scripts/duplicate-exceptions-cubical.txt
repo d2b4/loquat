@@ -20,7 +20,6 @@ identical theories/CartesianCircle/ComPathTyping.v theories/CartesianGlue/ComPat
 identical theories/CartesianCircle/ComPiSigmaTyping.v theories/CartesianGlue/ComPiSigmaTyping.v
 identical theories/CartesianCircle/Restriction.v theories/CartesianGlue/Restriction.v
 identical theories/CartesianCircle/ComPiSigmaSteps.v theories/CartesianGlue/ComPiSigmaSteps.v
-identical theories/CartesianCircle/OpenInstances.v theories/CartesianGlue/OpenInstances.v
 identical theories/CartesianCircle/OpenFiber.v theories/CartesianGlue/OpenFiber.v
 identical theories/CartesianCircle/OpenWeakGlue.v theories/CartesianGlue/OpenWeakGlue.v
 identical theories/CartesianCircle/OpenTypeEq.v theories/CartesianGlue/OpenTypeEq.v
@@ -44,7 +43,6 @@ identical theories/CartesianCircle/TypingInversion.v theories/CartesianPiSigma/T
 identical theories/CartesianCircle/ComPathTyping.v theories/CartesianPiSigma/ComPathTyping.v
 identical theories/CartesianCircle/ComPiSigmaTyping.v theories/CartesianPiSigma/ComPiSigmaTyping.v
 identical theories/CartesianCircle/ComPiSigmaSteps.v theories/CartesianPiSigma/ComPiSigmaSteps.v
-identical theories/CartesianCircle/OpenInstances.v theories/CartesianPiSigma/OpenInstances.v
 identical theories/CartesianCircle/IfReadings.v theories/CartesianPiSigma/IfReadings.v
 identical theories/CartesianCircle/SyntaxLaws.v theories/CartesianUniverses/SyntaxLaws.v
 identical theories/CartesianCircle/SubstLaws.v theories/CartesianUniverses/SubstLaws.v

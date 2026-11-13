@@ -21,7 +21,6 @@ From Loquat.LibCubical Require SubstInstancesRow.
 Module R <: Loquat.LibCubical.SubstInstancesRow.SubstInstancesSyntax.
   Include Loquat.CartesianGlue.RowContexts.R.
   Definition dcomp := Loquat.CartesianInterval.Stages.dcomp.
-  Definition tm_ren_subst := Loquat.CartesianGlue.SubstLaws.tm_ren_subst.
   Definition ty_subst_comp := Loquat.CartesianGlue.SubstLaws.ty_subst_comp.
   Definition tm_subst_comp := Loquat.CartesianGlue.SubstLaws.tm_subst_comp.
 End R.

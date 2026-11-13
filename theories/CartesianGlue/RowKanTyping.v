@@ -5,7 +5,9 @@
     takes, the fields of `LibCubical/KanTypingRow.v`'s
     [KanTypingJudgments], each bound to C2's own. With them, the
     shift of dimensions in contexts and the equality of types at an
-    instance, which `RowPathInversion.v` and `RowOpenSubst.v` both take.
+    instance, which `RowPathInversion.v` and `RowOpenSubst.v` both take,
+    and the composition of substitutions of dimensions in contexts,
+    which `RowPathInversion.v` and `RowOpenInstances.v` both take.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -52,4 +54,5 @@ Module R <: Loquat.LibCubical.KanTypingRow.KanTypingJudgments.
   Definition split3_ends := Loquat.CartesianGlue.KanSystems.split3_ends.
   Definition dctx_dshift := Loquat.CartesianGlue.ContextLaws.dctx_dshift.
   Definition ty_eq_inst := Loquat.CartesianGlue.Restriction.ty_eq_inst.
+  Definition dctx_comp := Loquat.CartesianGlue.ContextLaws.dctx_comp.
 End R.

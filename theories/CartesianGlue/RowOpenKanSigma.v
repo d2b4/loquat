@@ -13,8 +13,8 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require SyntaxLaws.
-From Loquat.CartesianGlue Require ComPiSigmaSteps ComPiSigmaTyping DimStability
-  FillTyping Induction OpenComputability OpenConversion RowOpenKanPath Shapes Typing.
+From Loquat.CartesianGlue Require ComPiSigmaSteps ComPiSigmaTyping DimStability FillTyping
+  Induction OpenComputability RowOpenKanPath Shapes Typing.
 From Loquat.LibCubical Require OpenKanSigmaRow.
 
 Module R <: Loquat.LibCubical.OpenKanSigmaRow.OpenKanSigmaJudgments.
@@ -35,7 +35,6 @@ Module R <: Loquat.LibCubical.OpenKanSigmaRow.OpenKanSigmaJudgments.
   Definition kan_ok_sigma_fst := Loquat.CartesianGlue.ComPiSigmaTyping.kan_ok_sigma_fst.
   Definition kan_ok_sigma_snd := Loquat.CartesianGlue.ComPiSigmaTyping.kan_ok_sigma_snd.
   Definition fill_tube := Loquat.CartesianGlue.FillTyping.fill_tube nil.
-  Definition wf_ctx_dshift := Loquat.CartesianGlue.DimStability.wf_ctx_dshift nil.
   Definition ocomp_proj := Loquat.CartesianGlue.OpenComputability.ocomp_proj.
-  Definition ocompfam_stage := Loquat.CartesianGlue.OpenConversion.ocompfam_stage.
+  Definition wf_ctx_dshift := Loquat.CartesianGlue.DimStability.wf_ctx_dshift nil.
 End R.

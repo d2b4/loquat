@@ -10,7 +10,8 @@
     take, and its rule of application and the computation of renaming
     at Π types, which `RowEquivTyping.v` and `RowOpenKanPi.v` both take,
     and its rule of extension of contexts, which `RowEquivTyping.v` and
-    `RowOpenSubst.v` both take.
+    `RowOpenSubst.v` both take, and its rule of formation of Π types,
+    which `RowEquivTyping.v` and `RowOpenInstances.v` both take.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -68,4 +69,5 @@ Module R <: Loquat.LibCubical.KanSystemsRow.KanJudgments.
   Definition ty_ren_pi xi A B := eq_refl (ty_ren xi (TPi A B)).
   Definition T_app := Loquat.CartesianGlue.Typing.T_app.
   Definition C_cons := Loquat.CartesianGlue.Typing.C_cons.
+  Definition W_pi := Loquat.CartesianGlue.Typing.W_pi.
 End R.

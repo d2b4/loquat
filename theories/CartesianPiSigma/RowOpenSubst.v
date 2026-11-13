@@ -13,9 +13,9 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Instances.
-From Loquat.CartesianPiSigma Require ContextLaws DimStability Functionality
-  OpenComputability OpenStability OpenTypes Reflection Renaming RowFillTyping SubstLaws
-  Syntax Typing.
+From Loquat.CartesianPiSigma Require ContextLaws DimStability OpenComputability
+  OpenStability OpenTypes Reflection Renaming RowFillTyping SubstLaws Substitution Syntax
+  Typing.
 From Loquat.LibCubical Require OpenSubstRow.
 
 Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
@@ -43,6 +43,6 @@ Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
   Definition has_ty_inst := Loquat.CartesianPiSigma.Renaming.has_ty_inst.
   Definition ty_eq_inst := Loquat.CartesianPiSigma.Renaming.ty_eq_inst.
   Definition tm_eq_inst := Loquat.CartesianPiSigma.Renaming.tm_eq_inst.
-  Definition wf_ty_subst := Loquat.CartesianPiSigma.Functionality.wf_ty_subst.
+  Definition wf_ty_subst := proj1 (proj2 Loquat.CartesianPiSigma.Substitution.judg_subst).
   Definition reflect_var := Loquat.CartesianPiSigma.Reflection.reflect_var.
 End R.

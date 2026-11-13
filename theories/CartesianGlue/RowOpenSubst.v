@@ -12,8 +12,8 @@
 
     License: MIT. *)
 
-From Loquat.CartesianGlue Require ContextLaws DimStability Functionality OpenComputability
-  OpenStability OpenTypes Reflection Restriction RowFillTyping SubstLaws.
+From Loquat.CartesianGlue Require ContextLaws DimStability OpenComputability OpenStability
+  OpenTypes Reflection Restriction RowFillTyping SubstLaws Substitution.
 From Loquat.LibCubical Require OpenSubstRow.
 
 Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
@@ -33,6 +33,6 @@ Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
   Definition wf_ty_inst := Loquat.CartesianGlue.Restriction.wf_ty_inst.
   Definition has_ty_inst := Loquat.CartesianGlue.Restriction.has_ty_inst.
   Definition tm_eq_inst := Loquat.CartesianGlue.Restriction.tm_eq_inst.
-  Definition wf_ty_subst := Loquat.CartesianGlue.Functionality.wf_ty_subst.
+  Definition wf_ty_subst := proj1 (proj2 Loquat.CartesianGlue.Substitution.judg_subst).
   Definition reflect_var := Loquat.CartesianGlue.Reflection.reflect_var.
 End R.

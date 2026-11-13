@@ -22,8 +22,6 @@ From Loquat.LibCubical Require SubstInstancesRow.
 Module R <: Loquat.LibCubical.SubstInstancesRow.SubstInstancesSyntax.
   Include Loquat.CartesianPiSigma.RowContexts.R.
   Definition dcomp := Loquat.CartesianInterval.Stages.dcomp.
-  Definition tm_ren_subst := Loquat.CartesianPiSigma.SubstLaws.tm_ren_subst.
-  Definition tm_dsubst_subst := Loquat.CartesianPiSigma.SubstLaws.tm_dsubst_subst.
   Definition ty_subst_comp := Loquat.CartesianPiSigma.SubstLaws.ty_subst_comp.
   Definition tm_subst_comp := Loquat.CartesianPiSigma.SubstLaws.tm_subst_comp.
 End R.

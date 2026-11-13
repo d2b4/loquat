@@ -23,7 +23,6 @@ Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
   Definition com_pi := Loquat.CartesianGlue.Typing.com_pi.
   Definition csubst_cbot sigma := eq_refl (csubst sigma cbot).
   Definition ty_size_pi A B := eq_refl (ty_size (TPi A B)).
-  Definition ty_dsubst_pi sigma A B := eq_refl (ty_dsubst sigma (TPi A B)).
   Definition kan_ok_target phi Gamma A r r' (r'' : dim) a t b :=
     eq_refl (kan_ok phi Gamma A r r' a t b).
   Definition consistent := Loquat.CartesianInterval.Semantics.consistent.

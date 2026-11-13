@@ -14,7 +14,7 @@
 
 From Loquat.CartesianInterval Require SyntaxLaws.
 From Loquat.CartesianCircle Require ComPiSigmaSteps ComPiSigmaTyping DimStability
-  FillTyping Induction OpenComputability OpenConversion RowOpenKanPath Shapes Typing.
+  FillTyping Induction OpenComputability RowOpenKanPath Shapes Typing.
 From Loquat.LibCubical Require OpenKanSigmaRow.
 
 Module R <: Loquat.LibCubical.OpenKanSigmaRow.OpenKanSigmaJudgments.
@@ -35,7 +35,6 @@ Module R <: Loquat.LibCubical.OpenKanSigmaRow.OpenKanSigmaJudgments.
   Definition kan_ok_sigma_fst := Loquat.CartesianCircle.ComPiSigmaTyping.kan_ok_sigma_fst.
   Definition kan_ok_sigma_snd := Loquat.CartesianCircle.ComPiSigmaTyping.kan_ok_sigma_snd.
   Definition fill_tube := Loquat.CartesianCircle.FillTyping.fill_tube nil.
-  Definition wf_ctx_dshift := Loquat.CartesianCircle.DimStability.wf_ctx_dshift nil.
   Definition ocomp_proj := Loquat.CartesianCircle.OpenComputability.ocomp_proj.
-  Definition ocompfam_stage := Loquat.CartesianCircle.OpenConversion.ocompfam_stage.
+  Definition wf_ctx_dshift := Loquat.CartesianCircle.DimStability.wf_ctx_dshift nil.
 End R.

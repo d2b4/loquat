@@ -1,5 +1,5 @@
 (** C2's row of the computability of the introductions of Σ and path
-    types: the row of `RowOpenSubst.v`, with C2's computability of
+    types: the row of `RowOpenInstances.v`, with C2's computability of
     families, its computations of dimension substitution through Σ
     types, and the laws, rules and lemmas that
     `LibCubical/OpenIntroRow.v`'s [OpenIntroJudgments] takes, each
@@ -15,14 +15,13 @@
 
     License: MIT. *)
 
-From Loquat.CartesianGlue Require ContextLaws DimStability Functionality Injectivity
-  OpenComputability OpenConversion OpenInstances OpenStability OpenTypes Presupposition
-  RowOpenSubst SubstLaws Typing.
+From Loquat.CartesianGlue Require ContextLaws DimStability Injectivity OpenComputability
+  OpenConversion OpenInstances OpenStability OpenTypes Presupposition RowOpenInstances
+  SubstLaws Typing.
 From Loquat.LibCubical Require OpenIntroRow.
 
 Module R <: Loquat.LibCubical.OpenIntroRow.OpenIntroJudgments.
-  Include Loquat.CartesianGlue.RowOpenSubst.R.
-  Definition ocompfam := Loquat.CartesianGlue.OpenTypes.ocompfam.
+  Include Loquat.CartesianGlue.RowOpenInstances.R.
   Definition ty_dsubst_sigma sigma A B := eq_refl (ty_dsubst sigma (TSigma A B)).
   Definition ty_dsubst_subst1 := Loquat.CartesianGlue.SubstLaws.ty_dsubst_subst1.
   Definition ty_dsubst1_dup := Loquat.CartesianGlue.ContextLaws.ty_dsubst1_dup.
@@ -35,7 +34,6 @@ Module R <: Loquat.LibCubical.OpenIntroRow.OpenIntroJudgments.
   Definition has_ty_wf_ty := Loquat.CartesianGlue.Presupposition.has_ty_wf_ty.
   Definition tm_eq_has_ty := Loquat.CartesianGlue.Presupposition.tm_eq_has_ty.
   Definition has_ty_dsubst_nil := Loquat.CartesianGlue.DimStability.has_ty_dsubst.
-  Definition ty_eq_subst1_arg := Loquat.CartesianGlue.Functionality.ty_eq_subst1_arg.
   Definition ocompty_sigma := Loquat.CartesianGlue.OpenTypes.ocompty_sigma.
   Definition ocompty_path := Loquat.CartesianGlue.OpenTypes.ocompty_path.
   Definition ocomp_sigma := Loquat.CartesianGlue.OpenComputability.ocomp_sigma.

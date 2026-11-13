@@ -15,19 +15,16 @@
 
 From Loquat.CartesianInterval Require Semantics.
 From Loquat.CartesianPiSigma Require ComPiSigmaSteps ComPiSigmaTyping ContextLaws
-  DimStability FillTyping Induction Model OpenComputability OpenConversion OpenKanSigma
-  OpenTypes RowOpenKanPath Syntax SyntaxLaws Typing.
+  DimStability FillTyping Induction Model OpenComputability OpenKanSigma OpenTypes
+  RowOpenKanPath Syntax SyntaxLaws Typing.
 From Loquat.LibCubical Require OpenKanPiRow.
 
 Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
   Include Loquat.CartesianPiSigma.RowOpenKanPath.R.
-  Definition TPi := Loquat.CartesianPiSigma.Syntax.TPi.
   Definition app := Loquat.CartesianPiSigma.Syntax.app.
   Definition com_pi := Loquat.CartesianPiSigma.Typing.com_pi.
   Definition csubst_cbot sigma := eq_refl (csubst sigma cbot).
   Definition ty_size_pi A B := eq_refl (ty_size (TPi A B)).
-  Definition ty_dsubst_pi sigma A B := eq_refl (ty_dsubst sigma (TPi A B)).
-  Definition ty_ren_pi xi A B := eq_refl (ty_ren xi (TPi A B)).
   Definition tm_dsubst_app sigma t u := eq_refl (tm_dsubst sigma (app t u)).
   Definition kan_ok_target phi Gamma A r r' (r'' : dim) a t b :=
     eq_refl (kan_ok phi Gamma A r r' a t b).
@@ -35,7 +32,6 @@ Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
   Definition ty_dsubst1_subst1 := Loquat.CartesianPiSigma.ComPiSigmaTyping.ty_dsubst1_subst1.
   Definition ty_ren_id := Loquat.CartesianPiSigma.ContextLaws.ty_ren_id.
   Definition tm_ren_id := Loquat.CartesianPiSigma.ContextLaws.tm_ren_id.
-  Definition tm_dsubst_ren := Loquat.CartesianPiSigma.SyntaxLaws.tm_dsubst_ren.
   Definition ty_ren_dsubst1 := Loquat.CartesianPiSigma.SyntaxLaws.ty_ren_dsubst1.
   Definition ty_size_subst1 := Loquat.CartesianPiSigma.Model.ty_size_subst1.
   Definition ty_size_ren := Loquat.CartesianPiSigma.Model.ty_size_ren.
@@ -51,10 +47,9 @@ Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
   Definition ren_ok_id := Loquat.CartesianPiSigma.ContextLaws.ren_ok_id.
   Definition ren_ok_dsubst := Loquat.CartesianPiSigma.ContextLaws.ren_ok_dsubst.
   Definition ren_ok_dshift := Loquat.CartesianPiSigma.ContextLaws.ren_ok_dshift.
-  Definition wf_ctx_dshift := Loquat.CartesianPiSigma.DimStability.wf_ctx_dshift nil.
   Definition ocompty_pi := Loquat.CartesianPiSigma.OpenTypes.ocompty_pi.
   Definition ocomp_pi := Loquat.CartesianPiSigma.OpenComputability.ocomp_pi.
-  Definition ocompfam_stage := Loquat.CartesianPiSigma.OpenConversion.ocompfam_stage.
   Definition ocomp_app := Loquat.CartesianPiSigma.OpenComputability.ocomp_app.
   Definition ocomp_fill := Loquat.CartesianPiSigma.OpenKanSigma.ocomp_fill.
+  Definition wf_ctx_dshift := Loquat.CartesianPiSigma.DimStability.wf_ctx_dshift nil.
 End R.

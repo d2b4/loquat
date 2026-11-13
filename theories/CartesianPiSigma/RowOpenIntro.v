@@ -1,5 +1,5 @@
 (** C1c's row of the computability of the introductions of Σ and path
-    types: the row of `RowOpenSubst.v`, with C1c's Σ types, pairs,
+    types: the row of `RowOpenInstances.v`, with C1c's Σ types, pairs,
     abstractions of a dimension and single substitution, its
     computability of families, its computations of dimension
     substitution through Σ types, pairs and abstractions, and the laws,
@@ -14,20 +14,18 @@
 
     License: MIT. *)
 
-From Loquat.CartesianPiSigma Require ContextLaws DimStability Functionality Injectivity
+From Loquat.CartesianPiSigma Require ContextLaws DimStability Injectivity
   OpenComputability OpenConversion OpenInstances OpenStability OpenTypes Presupposition
-  RowOpenSubst SubstLaws Syntax Typing.
+  RowOpenInstances SubstLaws Syntax Typing.
 From Loquat.LibCubical Require OpenIntroRow.
 
 Module R <: Loquat.LibCubical.OpenIntroRow.OpenIntroJudgments.
-  Include Loquat.CartesianPiSigma.RowOpenSubst.R.
+  Include Loquat.CartesianPiSigma.RowOpenInstances.R.
   Definition TSigma := Loquat.CartesianPiSigma.Syntax.TSigma.
   Definition pair := Loquat.CartesianPiSigma.Syntax.pair.
   Definition fst := Loquat.CartesianPiSigma.Syntax.fst.
   Definition snd := Loquat.CartesianPiSigma.Syntax.snd.
   Definition plam := Loquat.CartesianPiSigma.Syntax.plam.
-  Definition ty_subst1 := Loquat.CartesianPiSigma.Syntax.ty_subst1.
-  Definition ocompfam := Loquat.CartesianPiSigma.OpenTypes.ocompfam.
   Definition ty_dsubst_sigma sigma A B := eq_refl (ty_dsubst sigma (TSigma A B)).
   Definition tm_dsubst_pair sigma t u := eq_refl (tm_dsubst sigma (pair t u)).
   Definition tm_dsubst_plam sigma t := eq_refl (tm_dsubst sigma (plam t)).
@@ -42,7 +40,6 @@ Module R <: Loquat.LibCubical.OpenIntroRow.OpenIntroJudgments.
   Definition has_ty_wf_ty := Loquat.CartesianPiSigma.Presupposition.has_ty_wf_ty.
   Definition tm_eq_has_ty := Loquat.CartesianPiSigma.Presupposition.tm_eq_has_ty.
   Definition has_ty_dsubst_nil := Loquat.CartesianPiSigma.DimStability.has_ty_dsubst.
-  Definition ty_eq_subst1_arg := Loquat.CartesianPiSigma.Functionality.ty_eq_subst1_arg.
   Definition ocompty_sigma := Loquat.CartesianPiSigma.OpenTypes.ocompty_sigma.
   Definition ocompty_path := Loquat.CartesianPiSigma.OpenTypes.ocompty_path.
   Definition ocomp_sigma := Loquat.CartesianPiSigma.OpenComputability.ocomp_sigma.

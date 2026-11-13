@@ -4,7 +4,8 @@
     of its [ContextSyntax], each bound to C1c's own. With them, C1c's
     extension of a substitution by one term, its computations and two
     laws of its substitutions, which `RowSubstInstances.v` and
-    `RowOpenSubst.v` both take.
+    `RowOpenSubst.v` both take, and two laws of its substitutions,
+    which `RowSubstInstances.v` and `RowOpenInstances.v` both take.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -76,4 +77,6 @@ Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
   Definition scons_S u sigma n := eq_refl (scons u sigma (S n)).
   Definition ty_dsubst_subst := Loquat.CartesianPiSigma.SubstLaws.ty_dsubst_subst.
   Definition ty_ren_subst := Loquat.CartesianPiSigma.SubstLaws.ty_ren_subst.
+  Definition tm_dsubst_subst := Loquat.CartesianPiSigma.SubstLaws.tm_dsubst_subst.
+  Definition tm_ren_subst := Loquat.CartesianPiSigma.SubstLaws.tm_ren_subst.
 End R.

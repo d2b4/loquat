@@ -12,8 +12,8 @@
 
     License: MIT. *)
 
-From Loquat.CartesianCircle Require ContextLaws DimStability Functionality
-  OpenComputability OpenStability OpenTypes Reflection Restriction RowFillTyping SubstLaws.
+From Loquat.CartesianCircle Require ContextLaws DimStability OpenComputability
+  OpenStability OpenTypes Reflection Restriction RowFillTyping SubstLaws Substitution.
 From Loquat.LibCubical Require OpenSubstRow.
 
 Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
@@ -33,6 +33,6 @@ Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
   Definition wf_ty_inst := Loquat.CartesianCircle.Restriction.wf_ty_inst.
   Definition has_ty_inst := Loquat.CartesianCircle.Restriction.has_ty_inst.
   Definition tm_eq_inst := Loquat.CartesianCircle.Restriction.tm_eq_inst.
-  Definition wf_ty_subst := Loquat.CartesianCircle.Functionality.wf_ty_subst.
+  Definition wf_ty_subst := proj1 (proj2 Loquat.CartesianCircle.Substitution.judg_subst).
   Definition reflect_var := Loquat.CartesianCircle.Reflection.reflect_var.
 End R.

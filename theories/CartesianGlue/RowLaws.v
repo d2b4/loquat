@@ -26,13 +26,11 @@ Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
   Definition ty_dsubst_TSigma sigma A B := eq_refl (ty_dsubst sigma (TSigma A B)).
   Definition ty_dsubst_TPi sigma A B := eq_refl (ty_dsubst sigma (TPi A B)).
   Definition ty_dsubst_TPath sigma A a0 a1 := eq_refl (ty_dsubst sigma (TPath A a0 a1)).
-  Definition tm_dsubst_var sigma n := eq_refl (tm_dsubst sigma (var n)).
   Definition tm_dsubst_papp sigma t r := eq_refl (tm_dsubst sigma (papp t r)).
   Definition tm_dsubst_tsplit sigma a t b u := eq_refl (tm_dsubst sigma (tsplit a t b u)).
   Definition ty_ren_TSigma xi A B := eq_refl (ty_ren xi (TSigma A B)).
   Definition ty_ren_TPi xi A B := eq_refl (ty_ren xi (TPi A B)).
   Definition ty_ren_TPath xi A a0 a1 := eq_refl (ty_ren xi (TPath A a0 a1)).
-  Definition tm_ren_var xi n := eq_refl (tm_ren xi (var n)).
   Definition tm_ren_app xi t u := eq_refl (tm_ren xi (app t u)).
   Definition tm_ren_pair xi t u := eq_refl (tm_ren xi (pair t u)).
   Definition tm_ren_fst xi t := eq_refl (tm_ren xi (fst t)).
@@ -54,7 +52,6 @@ Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
   Definition tm_subst_papp tau t r := eq_refl (tm_subst tau (papp t r)).
   Definition tm_subst_com tau A r r' a t b := eq_refl (tm_subst tau (com A r r' a t b)).
   Definition tm_subst_tsplit tau a t b u := eq_refl (tm_subst tau (tsplit a t b u)).
-  Definition tm_ren_comp := Loquat.CartesianGlue.SyntaxLaws.tm_ren_comp.
   Definition tm_ren_dshift := Loquat.CartesianGlue.SyntaxLaws.tm_ren_dshift.
   Definition ty_ren_up_shift := Loquat.CartesianGlue.ContextLaws.ty_ren_up_shift.
   Definition tm_dsubst_up_shift := Loquat.CartesianGlue.SyntaxLaws.tm_dsubst_up_shift.
