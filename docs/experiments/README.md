@@ -76,7 +76,9 @@ the batch that lands the experiment's last variant. It has five parts:
 - [Route (g) on C2 and C3](cubical-reuse-route-g.md): scratch
   features and products for C2's and C3's syntax, in progress; the
   probe chose flat products with features' clauses as equations (g2)
-  over wrapping constructors (g1), 2026-11-13.
+  over wrapping constructors (g1), 2026-11-13; batch 2 built the
+  substitutions and their twelve laws, each law a line per feature, at
+  3% more lines than today's copies for the two rungs, 2026-11-13.
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).

@@ -279,23 +279,15 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     equations). Products: C2 as base alone, C3 as base and circle. A
     third product, base without Glue plus the circle, is a stretch goal
     that tests composing features in an order no rung has.
-  - Batch 2: the three substitutions per feature, and the laws of
-    `SyntaxLaws.v` and `SubstLaws.v` as per-feature cases dispatched by
-    one skeleton per product, in the closure the probe chose, (g2): flat
-    products, features' clauses as equations over the constructors,
-    and a lemma per constructor found by hints
-    (`docs/experiments/cubical-reuse-route-g.md`). A script generating a
-    product's inductive types and fixpoints from the features'
-    constructors and equations is written if it costs less than the
-    product text it replaces. To keep a law's cost from growing with
-    the constructors, try first stating a feature's cases once, as a
-    definition over a law's motives (`P TBool /\ (forall A B, P A ->
-    P B -> P (TPi A B)) /\ ...`), so that each law is one lemma per
-    feature, as (g1)'s `_all` predicates did.
   - Batch 3: the five judgments with the rules per feature, and
     `judg_ren` as per-feature cases against stated assumptions (the
     renaming of each feature's syntax, the weakening lemmas `ren`
-    uses), dispatched by a skeleton per product.
+    uses), dispatched by a skeleton per product. In batch 2's shape
+    (the note, "Batch 2"): a feature states its rules once, as the
+    cases of the judgments' induction, its case of `judg_ren` is one
+    lemma by a tactic `Laws.v` shares, and the generator writes the
+    product's inductive judgments from the features' rules if it costs
+    less than the text it writes.
   - Batch 4, the extensibility test: build the C2 product with the base
     alone, then add the circle as a feature. Count the files of the
     base edited to take it (the aim is none), the variation points the

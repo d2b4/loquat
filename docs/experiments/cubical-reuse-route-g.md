@@ -2,8 +2,9 @@
 
 In progress: part (p1b) of
 [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md), the pilot of
-route (g), with a budget of five batches. Batch 1, the probe, is done
-and recorded here; the plan holds the open batches. Like
+route (g), with a budget of five batches. Batches 1 (the probe) and 2
+(substitutions and their laws) are done and recorded here; the plan
+holds the open batches. Like
 [`cubical-reuse.md`](cubical-reuse.md), it works on scratch files
 outside the repository and changes no file under `theories/`.
 
@@ -218,3 +219,151 @@ the identity for the syntax, and Rocq's own schemes serve. It also
 failed less. Its open cost is the restated product, which batch 2 or 3
 can have a script generate from the features if that costs less than
 the products it writes.
+
+## Batch 2: the substitutions and their laws
+
+Under (g2), the three substitutions of C2's and C3's `Syntax.v`
+(dimension substitution, renaming, substitution) as each feature's
+equations, and the twelve laws by induction of `SyntaxLaws.v` and
+`SubstLaws.v`, against today's files at `a3ca8804`. Files compile
+against the repository's `_build` as in batch 1.
+
+### Method
+
+Five files and a script. `Laws.v`, shared by every feature and product,
+holds the laws' motives, one per law for either sort; the statement of
+a feature's cases of each law over the feature's `cases`, its premises
+the laws proved before it; the lifting of a substitution under a
+binder (`scons`, `up`, `dlift`) with the eight lemmas the cases at
+binders use; and one tactic per law, given the feature's rewriting
+tactic. A feature states its cases once, as the plan's batch 2 asked,
+so a law costs one line per feature:
+
+```coq
+(* Laws.v *)
+Definition rens r s (rtm : (nat -> nat) -> tm -> tm) x :=
+  forall xi tau, r xi (s tau x) = s (fun n => rtm xi (tau n)) x.
+Definition S_rens := (forall A, sext sty A) -> (forall t, sext stm t) ->
+  (forall t, rcomp rtm t) -> (forall t, dren dtm rtm t) ->
+  cases (rens rty sty rtm) (rens rtm stm rtm).
+Class RVar := e_rvar : forall xi n, rtm xi (var n) = var (xi n).
+(* DVar and SVar likewise: the variables' clauses *)
+Lemma up_rens (rcomp_tm : forall t, rcomp rtm t) xi tau n :
+  rtm (up_ren xi) (up tau n) = up (fun n => rtm xi (tau n)) n.
+Ltac law_lift rw := law_start rw; auto; rw_ih; apply_ext;
+  first [ apply up_rens | apply dlift_rens | apply up_dsub | apply dlift_dsub
+        | apply up_scomp | apply dlift_scomp ];
+  unfold rcomp, dren, sren, rens, dsub; intros; auto.
+
+(* Circle.v: its constructors and the six functions are section variables *)
+Class CircleEqs := {
+  d_s1ind sigma C b l x : dtm sigma (s1ind C b l x)
+    = s1ind (dty sigma C) (dtm sigma b) (dtm (dup sigma) l) (dtm sigma x);
+  s_s1ind tau C b l x : stm tau (s1ind C b l x)
+    = s1ind (sty (up var rtm tau) C) (stm tau b) (stm (dlift dtm tau) l) (stm tau x);
+  (* and the other ten clauses *) }.
+Definition circle_cases (P : ty -> Prop) (Q : tm -> Prop) : Prop :=
+  P TS1 /\ Q tbase /\ (forall r, Q (tloop r)) /\
+  (forall C b l x, P C -> Q b -> Q l -> Q x -> Q (s1ind C b l x)).
+Ltac rw := rewrite ?d_TS1, ?d_tbase, (* ... *) ?s_s1ind.
+Lemma circle_rens : S_rens circle_cases dtm rty rtm sty stm.
+Proof. law_lift rw. Qed.
+(* the other eleven laws likewise, a line each *)
+
+(* C3.v: today's three files, each law's proof replaced *)
+#[local] Instance circle_eqs : CircleEqs var TS1 tbase tloop s1ind ty_dsubst
+  tm_dsubst ty_ren tm_ren ty_subst tm_subst.
+Proof. constructor; reflexivity. Qed.
+Lemma ty_tm_cases P Q : base_cases var TBool (* ... *) P Q ->
+  circle_cases TS1 tbase tloop s1ind P Q -> (forall A, P A) /\ (forall t, Q t).
+Lemma ren_subst_all : (* today's statement *).
+Proof. apply ty_tm_cases; [eapply (B base_rens) | eapply (C circle_rens)]; prem. Qed.
+```
+
+The base is the same with C2's 20 constructors other than `var`, 60
+clauses and 21 cases. `B` and `C` are local notations passing a
+feature's parameters, and `prem` proves the premises from the laws
+already proved, through a hint database. The products keep today's
+statements, names and derived laws (the `gen` blocks over
+`LibCubical.DimSubst` and `TermSubst`), so a downstream file sees what
+it sees today; every law is closed under the global context.
+
+A script of 36 lines writes a product's inductive types and its three
+fixpoints from its features' constructors and clauses. Its output for
+C2 and for C3 is today's text but for layout, constructors in today's
+order, and both products compile with it in place of today's text. The
+plan asked for it if it cost less than the text it writes, 104 lines in
+C2 and 120 in C3.
+
+### What the circle needed of the base
+
+None of the base's text. Its cases at binders use `up` and `dlift`,
+whose lemmas need the clauses of the variables, which are the base's
+constructor. Those three clauses are classes of their own in `Laws.v`,
+which both features take, so the circle states no assumption on the
+base: a variation point decided in advance, since otherwise adding the
+circle would have moved them out of the base's class.
+
+### Measures
+
+Lines without blank lines and comments:
+
+| Files | Lines |
+| --- | --- |
+| `Laws.v` | 121 |
+| Base feature | 119 |
+| Circle feature | 44 |
+| Generator script | 36 |
+| C2 product, by hand and generated | 195 and 104 |
+| C3 product, by hand and generated | 198 and 120 |
+| Total by hand | 713 |
+
+Today's three files are 335 lines in C2 and 356 in C3, 691 together.
+By hand, (g2) costs 3% more for the two rungs. Each further rung with no
+new former costs its product, about 198 lines against a copy of about
+356; a former costs a feature like the circle's 44 lines. Of each
+product's lines by hand, all but 17 of C3's (its imports, the circle's
+instance and notation, the induction lemma's statement, and the twelve
+proofs, each naming the circle's case) are the same in C2: today's definitions after the fixpoints (shifts,
+`up`, `coe`, `fill`, contexts), the twelve statements, their
+projections and the derived laws. Those are files identical but for
+their names, which route (b) takes, so a product under both routes
+would keep its instances and twelve one-line proofs.
+
+Compile times: `Laws.v` 0.3 s, the base 5.4 s, the circle 0.6 s, each
+product 0.5 s, 7.3 s in all, against 2.2 s for today's `SyntaxLaws.v`
+and `SubstLaws.v` in both rungs. The base takes 0.3 to 0.5 s a law,
+rewriting with its 63 equations twice in each of its 21 cases;
+`autorewrite` over a hint database of the same equations took 7.9 s.
+A further rung adds 0.5 s.
+
+Nine failed compiles, and one in the `autorewrite` variant:
+
+- the variables' clauses as one class of three fields: a lemma on `up`
+  over it, applied by its conclusion, leaves two of the class's
+  functions undetermined ("No applicable tactic"), so each clause is a
+  class of its own;
+- those one-field classes are definitional, and `apply` of a lemma
+  taking one leaves it as a goal (twice, before the tactic closed it
+  with `auto`);
+- the base's tactic missing the variables' clauses;
+- `rewrite ?e_rvar` matching `rtm xi (tau n)` with `var := tau`;
+- in the products, a feature's lemma with its functions undetermined by
+  its conclusion (the `B` and `C` notations fix it), a hint database
+  not declared, the circle's cases given `var`, which they do not take,
+  and two `gen` notations in one file;
+- in the variant, a placeholder for the class instance.
+
+### Against the probe
+
+The probe's (g2) cost a line per constructor for each law. With the
+cases stated once, a law costs a line per feature, and its proof is a
+tactic per law shared by all features, which matched every case of the
+circle and of the base unchanged: the tactics are the cases' common
+shape (rewrite the clauses, rewrite with the induction hypothesis,
+extensionality at the lifted substitution). What grows with the
+constructors is the clauses, a line each in a feature, as in today's
+fixpoints, and the cases, a line each. For batch 3 the cases of the
+five judgments are the rules, so a feature's rules are stated once as
+the cases of their induction, and `judg_ren` is a tactic per feature
+or one shared, as here.
