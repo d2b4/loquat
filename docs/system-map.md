@@ -814,9 +814,3 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `CartesianTarget/NbePerMove.v`'s header is C4's word for word but for its `System:` line (found
-  2026-11-13): it calls the file C4's model, a part of C4's Norm (`docs/plans/c4-norm.md`), and
-  "moved from C4's NbePerSim.v", while the file is C5's, written following C4's `NbePerMove.v` with
-  new cases at sums and identity types (`dm_sum_at`, `dm_id_at`), as its ledger row says. Fixing it
-  gains a header that credits its source (`docs/standards/file-layout.md`). Nothing builds on a
-  header. Fix: restate the header as C5's, citing C4's file and C5's plan.

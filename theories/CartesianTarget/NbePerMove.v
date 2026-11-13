@@ -1,20 +1,17 @@
-(** C4's completeness model along a relation of computations and of
-    closures, in a direction (the laws of NbeSimDir.v, as hypotheses): a
-    derivation of [teq_] moves, with the same relation, to related
-    closures, and that relation holds of regular computations related to
-    related ones, given that the relations at the universes below the
-    level are regular and do the same. [teq_sim] (NbePerSim.v) and
-    [teq_sb] (NbePerSb.v) are its instances, by similarity and up to a
-    substitution of terms. Part (n3d8h3c4c) of C4's Norm
-    (docs/plans/c4-norm.md).
+(** C5's completeness model along a relation of computations and of
+    closures, in a direction (the laws of NbeSimDir.v and
+    NbeSimSumId.v, as hypotheses): a derivation of [teq_] moves, with
+    the same relation, to related closures, and that relation holds of
+    regular computations related to related ones, given that the
+    relations at the universes below the level are regular and do the
+    same. [teq_sim] (NbePerSim.v) and [teq_sb] (NbePerSb.v) are its
+    instances, by similarity and up to a substitution of terms. A part
+    of C5's Norm (docs/plans/c5-norm.md).
 
-    Source: Moved from C4's NbePerSim.v, part (n3d6b2) of the same plan,
-    whose proof it keeps but for: the neutral reading of the related
-    side at some fuel, [dsim_refl] at a regular computation, and
-    [dclo_ccons] at a regular environment, as NbeSbClo.v's laws ask. That
-    file was written following C3's NbeSim.v and NbeSimGlue.v
-    (CartesianCircle), whose [cper_cteq_sim] proves the law for
-    similarity by induction on the type, as an equivalence.
+    Source: Written here, following C4's NbePerMove.v
+    (CartesianUniverses), whose header gives the source and departures,
+    with the cases of the natural numbers, the empty and unit types,
+    sums ([dm_sum_at]) and identity types ([dm_id_at]).
 
     System: CartesianTarget. Layer: algorithms.
 
