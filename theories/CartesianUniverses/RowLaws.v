@@ -20,11 +20,8 @@ From Loquat.LibCubical Require ComU.
 
 Module R <: Loquat.LibCubical.ComU.UniverseSyntax.
   Include Loquat.CartesianUniverses.RowContexts.R.
-  Definition csubst := Loquat.CartesianInterval.Syntax.csubst.
   Definition up := Loquat.CartesianUniverses.Syntax.up.
   Definition hcom_def A r r' a t b := eq_refl (hcom A r r' a t b).
-  Definition dsubst_d0 sigma := eq_refl (dsubst sigma d0).
-  Definition dsubst_d1 sigma := eq_refl (dsubst sigma d1).
   Definition dup_0 sigma := eq_refl (dup sigma 0).
   Definition csubst_ceq sigma r s := eq_refl (csubst sigma (ceq r s)).
   Definition csubst_cor sigma a b := eq_refl (csubst sigma (cor a b)).
@@ -78,14 +75,11 @@ Module R <: Loquat.LibCubical.ComU.UniverseSyntax.
   Definition ty_ren_up_shift := Loquat.CartesianUniverses.ContextLaws.ty_ren_up_shift.
   Definition tm_dsubst_ren := Loquat.CartesianUniverses.SyntaxLaws.tm_dsubst_ren.
   Definition tm_dsubst_up_shift := Loquat.CartesianUniverses.SyntaxLaws.tm_dsubst_up_shift.
-  Definition csubst_up_shift := Loquat.CartesianInterval.SyntaxLaws.csubst_up_shift.
   Definition ty_subst_dshift := Loquat.CartesianUniverses.SubstLaws.ty_subst_dshift.
   Definition tm_subst_dshift := Loquat.CartesianUniverses.SubstLaws.tm_subst_dshift.
   Definition ty_subst_up_shift := Loquat.CartesianUniverses.SubstLaws.ty_subst_up_shift.
   Definition tm_subst_up_shift := Loquat.CartesianUniverses.SubstLaws.tm_subst_up_shift.
   Definition csubst_csubst1 := Loquat.CartesianInterval.SyntaxLaws.csubst_csubst1.
-  Definition ty_dsubst_dsubst1 := Loquat.CartesianUniverses.SyntaxLaws.ty_dsubst_dsubst1.
-  Definition tm_dsubst_dsubst1 := Loquat.CartesianUniverses.SyntaxLaws.tm_dsubst_dsubst1.
   Definition ty_ren_dsubst1 := Loquat.CartesianUniverses.SyntaxLaws.ty_ren_dsubst1.
   Definition tm_ren_dsubst1 := Loquat.CartesianUniverses.SyntaxLaws.tm_ren_dsubst1.
   Definition tm_dsubst_fill := Loquat.CartesianUniverses.ComLaws.tm_dsubst_fill.

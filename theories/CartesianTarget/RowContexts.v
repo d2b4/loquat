@@ -2,7 +2,9 @@
     C1a's dimension terms and of C5's syntax, C5's membership of
     contexts, and the computations and laws that `LibCubical/Contexts.v`
     takes, the fields of `LibCubical/ContextLaws.v`'s [ContextSyntax],
-    each bound to C5's own. `RowLaws.v` extends it.
+    each bound to C5's own, with the substitution of cofibrations and
+    five computations and laws of the substitutions, which `RowLaws.v`
+    and `RowKanTyping.v` both take. `RowLaws.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -14,6 +16,7 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require SyntaxLaws.
+From Loquat.CartesianInterval_Conj Require Syntax.
 From Loquat.CartesianTarget Require Row SyntaxLaws SubstLaws.
 From Loquat.LibCubical Require ContextLaws.
 
@@ -60,4 +63,10 @@ Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
   Definition ty_dsubst1_shift := Loquat.CartesianTarget.SyntaxLaws.ty_dsubst1_shift.
   Definition ty_subst_dsubst1 := Loquat.CartesianTarget.SubstLaws.ty_subst_dsubst1.
   Definition tm_subst_dsubst1 := Loquat.CartesianTarget.SubstLaws.tm_subst_dsubst1.
+  Definition csubst := Loquat.CartesianInterval_Conj.Syntax.csubst.
+  Definition dsubst_d0 sigma := eq_refl (dsubst sigma d0).
+  Definition dsubst_d1 sigma := eq_refl (dsubst sigma d1).
+  Definition csubst_up_shift := Loquat.CartesianInterval_Conj.Syntax.csubst_up_shift.
+  Definition ty_dsubst_dsubst1 := Loquat.CartesianTarget.SyntaxLaws.ty_dsubst_dsubst1.
+  Definition tm_dsubst_dsubst1 := Loquat.CartesianTarget.SyntaxLaws.tm_dsubst_dsubst1.
 End R.

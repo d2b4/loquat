@@ -45,7 +45,8 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/Inversion.v` | written | C4's `Inversion.v` |
 | `CartesianTarget/EquivTyping.v` | written | C4's `EquivTyping.v` |
 | `CartesianTarget/KanSystems.v` | written | `LibCubical/KanSystemsRow.v` at C5's row of typing, since 2026-11-13, whose lemmas are `LibCubical/KanSystems.v`'s; C4's `KanSystems.v`; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
-| `CartesianTarget/KanTyping.v` | written | C4's `KanTyping.v`; the paper's convention (§2.5, p. 441) types both sides of the equation, `Typing.v`'s rule its left side only |
+| `CartesianTarget/KanTyping.v` | written | `LibCubical/KanTypingRow.v` at C5's row of the typing of compositions, since 2026-11-13, whose lemmas are `LibCubical/KanTyping.v`'s; C4's `KanTyping.v`; the paper's convention (§2.5, p. 441) types both sides of the equation, `Typing.v`'s rule its left side only |
+| `CartesianTarget/RowKanTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C1a-Conj's substitutions of cofibrations and entailed unifiers, C5's substitutions of dimensions, and the rules and lemmas for `LibCubical/KanTypingRow.v` |
 | `CartesianTarget/CtxConv.v` | written | C4's `CtxConv.v` |
 | `CartesianTarget/TypingInversion.v` | written | C4's `TypingInversion.v` |
 | `CartesianTarget/FillTyping.v` | written | C4's `FillTyping.v` |
