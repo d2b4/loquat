@@ -40,7 +40,6 @@ identical theories/CartesianCircle/RenLaws.v theories/CartesianGlue/RenLaws.v
 identical theories/CartesianCircle/IfReadings.v theories/CartesianGlue/IfReadings.v
 identical theories/CartesianCircle/Consistency.v theories/CartesianGlue/Consistency.v
 identical theories/CartesianCircle/SysFaces.v theories/CartesianGlue/SysFaces.v
-identical theories/CartesianCircle/SubstInstances.v theories/CartesianGlue/SubstInstances.v
 identical theories/CartesianCircle/FaceDecision.v theories/CartesianGlue/FaceDecision.v
 identical theories/CartesianCircle/Primes.v theories/CartesianGlue/Primes.v
 identical theories/CartesianCircle/CheckerCases.v theories/CartesianGlue/CheckerCases.v
@@ -56,7 +55,6 @@ identical theories/CartesianCircle/ComPiSigmaSteps.v theories/CartesianPiSigma/C
 identical theories/CartesianCircle/OpenKanPath.v theories/CartesianPiSigma/OpenKanPath.v
 identical theories/CartesianCircle/OpenInstances.v theories/CartesianPiSigma/OpenInstances.v
 identical theories/CartesianCircle/IfReadings.v theories/CartesianPiSigma/IfReadings.v
-identical theories/CartesianCircle/SubstInstances.v theories/CartesianPiSigma/SubstInstances.v
 identical theories/CartesianCircle/SyntaxLaws.v theories/CartesianUniverses/SyntaxLaws.v
 identical theories/CartesianCircle/SubstLaws.v theories/CartesianUniverses/SubstLaws.v
 identical theories/CartesianCircle/SysLaws.v theories/CartesianUniverses/SysLaws.v
