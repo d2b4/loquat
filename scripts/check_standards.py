@@ -304,7 +304,10 @@ class Checker:
         # line (systems-and-layers.md, option (d)).
         frozen = set()
         if os.path.isfile(self.path(CUBICAL_FROZEN)):
-            frozen = {l for l in read_lines(self.path(CUBICAL_FROZEN))[0]
+            # A line may carry, after its fields, why the file stays
+            # copied (owner decision of 2026-11-13, decisions.md, item 3).
+            frozen = {" ".join(l.split()[:3])
+                      for l in read_lines(self.path(CUBICAL_FROZEN))[0]
                       if l and not l.startswith("#")}
         for key in listed:
             kind, a, b = key.split(" ")

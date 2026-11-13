@@ -827,9 +827,9 @@ runs before the work that depends on it
   (decisions.md, 2026-11-13). Leaves out C1b, normalization and the
   duplicate-name check's handling of included fields. No dedicated
   timing builds (owner request of 2026-11-13); a batch may note a time
-  it sees. Budget: two batches. It runs after (p3)'s folding and its
-  rewriting of skip reasons, and before (p3) converts another file
-  (owner decision of 2026-11-13, relayed by another session).
+  it sees. Budget: two batches. It runs next in (p3), before (p3)
+  converts another file (owner decision of 2026-11-13, relayed by
+  another session); the folds left wait on conversions.
 
 ## Coherence defects
 

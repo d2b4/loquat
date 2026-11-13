@@ -144,8 +144,8 @@ the work it names lands or its question is answered. Not here:
 - 2026-11-13: the cubical rungs' code sharing is split in
   [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md); its open
   parts are (p3)'s remaining items (the folds of LibCubical's section
-  files, the skip reasons of the exception lines, the experiment "Rows
-  by layer", then the further conversions), (p4) after C5's Norm, and
+  files that wait on conversions, the experiment "Rows by layer", then
+  the further conversions), (p4) after C5's Norm, and
   (p6) after (p3). Waits on the owner: (p4)'s route, at (p5).
 - 2026-11-13: `scripts/check_standards.py`'s check that no name is
   declared in two files of one system reads declarations line by line,

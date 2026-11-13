@@ -289,14 +289,12 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   next, before C5's remaining Norm parts (owner decision of 2026-11-13);
   C5's Norm then goes on copying C4's normalization as today.
   - Owner decision of 2026-11-13 (decisions.md), after a review of the
-    first thirteen batches; before converting another file, the next
-    batches: (2) fold `GlueTyping.v` into its functor after C2's and
-    C3's copies are converted, and `KanTyping.v` and `KanSystems.v`
-    once C1b no longer uses them; convert each further wrapper file to
-    one functor file; (3) rewrite the exception lines
-    of skipped files whose reason still reads "imports …", and from
-    then on write each skip's reason in its exception lines. Its item
-    (1), build time, was withdrawn the same day.
+    first thirteen batches: (2) fold `GlueTyping.v` into its functor
+    after C2's and C3's copies are converted, and `KanTyping.v` and
+    `KanSystems.v` once C1b no longer uses them; convert each further
+    wrapper file to one functor file; (3) write each skip's reason in
+    its exception lines, in both lists. Its item (1), build time, was
+    withdrawn the same day.
   - Then, before converting another file, the experiment "Rows by
     layer" (the map's "Experiments"; owner decision of 2026-11-13):
     two batches on scratch copies, re-cutting C4's and C5's rows by

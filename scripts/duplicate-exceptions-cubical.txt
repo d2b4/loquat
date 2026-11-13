@@ -4,17 +4,20 @@
 # option (d) of docs/plans/cubical-reuse.md). scripts/check_standards.py
 # fails on such a line there that is not here, and on a line here that
 # is no longer there: a file converted to route (b) leaves both lists.
+# A line for a file that (p3) left copied says why after its fields, as
+# its line there does (owner decision of 2026-11-13, decisions.md, item
+# 3); the check compares the fields alone.
 identical theories/CartesianGlue/SyntaxLaws.v theories/CartesianPiSigma/SyntaxLaws.v
 identical theories/CartesianGlue/SubstLaws.v theories/CartesianPiSigma/SubstLaws.v
-identical theories/CartesianGlue/Induction.v theories/CartesianPiSigma/Induction.v
+identical theories/CartesianGlue/Induction.v theories/CartesianPiSigma/Induction.v  stays copied: it holds the Scheme and Combined Scheme commands over the rung's inductive judgments, which Rocq derives from those inductive types themselves and a functor over a row cannot state, and laws whose proofs unfold fill and the right sides of the Kan equations and compute the rung's substitutions with simpl, which a row could carry only as fields giving each definition's clauses
 identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v
-identical theories/CartesianCircle/IdentityEquiv.v theories/CartesianGlue/IdentityEquiv.v
-identical theories/CartesianCircle/TypingInversion.v theories/CartesianGlue/TypingInversion.v
+identical theories/CartesianCircle/IdentityEquiv.v theories/CartesianGlue/IdentityEquiv.v  not converted: it states the identity equivalence of bool alone, not of any type as LibCubical/IdentityEquiv.v does for C4 and C5, so that functor does not give it, and its proofs unfold its definitions and compute with cbn before applying the rung's rules; left by (p3)'s fourth batch
+identical theories/CartesianCircle/TypingInversion.v theories/CartesianGlue/TypingInversion.v  stays copied: if_inv, com_inv and split_inv go by induction on the rung's typing and inversion on its terms, and subst_ok_conv by inversion on its contexts, which a row could carry only as the lemmas themselves
 identical theories/CartesianCircle/FillTyping.v theories/CartesianGlue/FillTyping.v
 identical theories/CartesianCircle/FiberTyping.v theories/CartesianGlue/FiberTyping.v
 identical theories/CartesianCircle/WeakGlueTyping.v theories/CartesianGlue/WeakGlueTyping.v
 identical theories/CartesianCircle/ComGlueTyping.v theories/CartesianGlue/ComGlueTyping.v
-identical theories/CartesianCircle/GlueTyping.v theories/CartesianGlue/GlueTyping.v
+identical theories/CartesianCircle/GlueTyping.v theories/CartesianGlue/GlueTyping.v  not converted yet: it proves ty_subst1_shift, which its gen block passes, in the file, where C4's and C5's take it from IdentitySquare.v, so it differs from theirs, which LibCubical/GlueTypingRow.v's functor gives; left by (p3)'s eighth batch, and LibCubical/GlueTyping.v folds into that functor once it is converted (decisions.md, 2026-11-13)
 identical theories/CartesianCircle/ComPathTyping.v theories/CartesianGlue/ComPathTyping.v
 identical theories/CartesianCircle/ComPiSigmaTyping.v theories/CartesianGlue/ComPiSigmaTyping.v
 identical theories/CartesianCircle/Restriction.v theories/CartesianGlue/Restriction.v
@@ -49,7 +52,7 @@ identical theories/CartesianCircle/CheckerRules.v theories/CartesianGlue/Checker
 identical theories/CartesianCircle/CheckerIntro.v theories/CartesianGlue/CheckerIntro.v
 identical theories/CartesianCircle/CheckerGlue.v theories/CartesianGlue/CheckerGlue.v
 identical theories/CartesianCircle/HypInversion.v theories/CartesianGlue/HypInversion.v
-identical theories/CartesianCircle/TypingInversion.v theories/CartesianPiSigma/TypingInversion.v
+identical theories/CartesianCircle/TypingInversion.v theories/CartesianPiSigma/TypingInversion.v  stays copied: if_inv, com_inv and split_inv go by induction on the rung's typing and inversion on its terms, and subst_ok_conv by inversion on its contexts, which a row could carry only as the lemmas themselves
 identical theories/CartesianCircle/FillTyping.v theories/CartesianPiSigma/FillTyping.v
 identical theories/CartesianCircle/ComPathTyping.v theories/CartesianPiSigma/ComPathTyping.v
 identical theories/CartesianCircle/ComPiSigmaTyping.v theories/CartesianPiSigma/ComPiSigmaTyping.v
@@ -62,12 +65,12 @@ identical theories/CartesianCircle/SubstInstances.v theories/CartesianPiSigma/Su
 identical theories/CartesianCircle/SyntaxLaws.v theories/CartesianUniverses/SyntaxLaws.v
 identical theories/CartesianCircle/SubstLaws.v theories/CartesianUniverses/SubstLaws.v
 identical theories/CartesianCircle/SysLaws.v theories/CartesianUniverses/SysLaws.v
-identical theories/CartesianCircle/TypingInversion.v theories/CartesianUniverses/TypingInversion.v
+identical theories/CartesianCircle/TypingInversion.v theories/CartesianUniverses/TypingInversion.v  stays copied: if_inv, com_inv and split_inv go by induction on the rung's typing and inversion on its terms, and subst_ok_conv by inversion on its contexts, which a row could carry only as the lemmas themselves
 identical theories/CartesianCircle/Consistency.v theories/CartesianUniverses/Consistency.v
 identical theories/CartesianPaths_SNe/SubjectReduction.v theories/CartesianUniverses_SNe/SubjectReduction.v
-identical theories/CartesianTarget/ComLaws.v theories/CartesianUniverses/ComLaws.v
-identical theories/CartesianTarget/Induction.v theories/CartesianUniverses/Induction.v
-identical theories/CartesianCircle/TypingInversion.v theories/CartesianTarget/TypingInversion.v
-identical theories/CartesianTarget/IdentityTyping.v theories/CartesianUniverses/IdentityTyping.v
+identical theories/CartesianTarget/ComLaws.v theories/CartesianUniverses/ComLaws.v  stays copied: its proofs unfold fill and the right sides of the Kan equations (KanEquations.v) and compute the rung's substitutions on the terms they build with simpl, which a row could carry only as fields giving each definition's clauses
+identical theories/CartesianTarget/Induction.v theories/CartesianUniverses/Induction.v  stays copied: it holds only the Scheme and Combined Scheme commands over the rung's inductive judgments, which Rocq derives from those inductive types themselves and a functor over a row cannot state
+identical theories/CartesianCircle/TypingInversion.v theories/CartesianTarget/TypingInversion.v  stays copied: if_inv, com_inv and split_inv go by induction on the rung's typing and inversion on its terms, and subst_ok_conv by inversion on its contexts, which a row could carry only as the lemmas themselves
+identical theories/CartesianTarget/IdentityTyping.v theories/CartesianUniverses/IdentityTyping.v  instances of LibCubical's, not converted yet: its gen block passes laws the file proves first (hfiber_centre, fiberTy_subst1, fibX_dshift, fibX_ren, pair_sq_dsubst1), which a row can name only once they move to an earlier file of the rung, as (p3)'s tenth to thirteenth batches did for the files they converted; left by its ninth
 identical theories/CartesianTarget/Computations.v theories/CartesianUniverses/Computations.v
 identical theories/CartesianTarget/CodeOrder.v theories/CartesianUniverses/ReadingOrder.v
