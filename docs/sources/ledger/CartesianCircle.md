@@ -57,7 +57,7 @@ published version). No code is adapted.
 | `CartesianCircle/ComPathTyping.v` | written | C2's `ComPathTyping.v`; Angiuli et al., MSCS 2021, §2.10 (p. 447); its proofs are `LibCubical/ComPathTyping.v`'s since 2026-11-02 |
 | `CartesianCircle/ComPiSigmaTyping.v` | written | C2's `ComPiSigmaTyping.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446); its proofs are `LibCubical/ComPiSigmaTyping.v`'s since 2026-11-02 |
 | `CartesianCircle/Restriction.v` | written | C2's `Restriction.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
-| `CartesianCircle/PathInversion.v` | written | C2's `PathInversion.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianCircle/PathInversion.v` | written | C2's `PathInversion.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); since 2026-11-13 `LibCubical/PathInversionRow.v`'s `Make` at C3's row of path inversion |
 | `CartesianCircle/CircleTyping.v` | written | Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 11 (p. 21), the model's equation on `fhcom`; the typing of `com`'s right sides as in C2's `ComPiSigmaTyping.v`; the proofs of the right sides are `LibCubical/CircleTyping.v`'s |
 | `CartesianCircle/Presupposition.v` | written | C2's `Presupposition.v`, with the circle's rules through `CircleTyping.v`; Angiuli et al., MSCS 2021, §§2.1–2.11 and 2.13 (pp. 435–451) |
 | `CartesianCircle/NormalForms.v` | written | C2's `NormalForms.v`, with the circle's forms after Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
@@ -241,6 +241,7 @@ published version). No code is adapted.
 | `CartesianCircle/NbeFundGlue.v` | written | C2's `NbeFundGlue.v`, with `cv_typing`'s clause `cs1ind_coh` (2026-10-31); Angiuli et al., MSCS 31 (2021), §2.11 (pp. 447–449) |
 | `CartesianCircle/NbeFundamental.v` | written | C2's `NbeFundamental.v`, with the cases at the circle's rules from `NbeFundS1.v` (2026-10-31); Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.7, p. 29 |
 | `CartesianCircle/NbeCompleteness.v` | written | C2's `NbeCompleteness.v`; Hu, Jang and Pientka, JFP 33 (2023), §6.4, Theorem 6.8, p. 29 |
+| `CartesianCircle/RowPathInversion.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowKanTyping.v` with C3's satisfaction of cofibrations, equality of path data, `path_eq_inv`, restriction lemmas and substitution of one dimension in the judgments, for `LibCubical/PathInversionRow.v` |
 | `CartesianCircle/RowConsistency.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowTyping.v` with C3's booleans, normalization function, completeness theorem and its computations, for `LibCubical/ConsistencyRow.v` |
 | `CartesianCircle/Consistency.v` | written | C2's `Consistency.v`; since 2026-11-13 `LibCubical/ConsistencyRow.v`'s `Make` at C3's row of consistency |
 | `CartesianCircle/FaceDecision.v` | written | C2's `FaceDecision.v`; Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Remark 48, p. 12; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
