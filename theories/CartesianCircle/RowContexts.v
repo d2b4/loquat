@@ -4,11 +4,12 @@
     `LibCubical/ContextLaws.v`'s [Make] takes, the fields of its
     [ContextSyntax], each bound to C3's own, and the fields that two of
     the rows above it both take (`RowLaws.v`, `RowKanTyping.v`,
-    `RowEquivTyping.v`, `RowGlueTyping.v`, `RowOpenGlueRules.v`): the
-    substitution of cofibrations and the shift of their contexts, five
-    computations and laws of the substitutions, Glue types, equivalences
-    and their functions, and three computations of the substitutions at
-    [glue] and [unglue]. `RowLaws.v` extends it.
+    `RowEquivTyping.v`, `RowGlueTyping.v`, `RowOpenGlueRules.v`,
+    `RowOpenKanPath.v`): the substitution of cofibrations and the shift
+    of their contexts, five computations and laws of the substitutions,
+    Glue types, equivalences and their functions, three computations of
+    the substitutions at [glue] and [unglue], and two at [ceq] and
+    [com]. `RowLaws.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -81,4 +82,7 @@ Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
   Definition tm_dsubst_glue sigma a t b := eq_refl (tm_dsubst sigma (glue a t b)).
   Definition tm_dsubst_unglue sigma a f g := eq_refl (tm_dsubst sigma (unglue a f g)).
   Definition tm_ren_glue xi a t b := eq_refl (tm_ren xi (glue a t b)).
+  Definition csubst_ceq sigma r s := eq_refl (csubst sigma (ceq r s)).
+  Definition tm_dsubst_com sigma A r r' a t b :=
+    eq_refl (tm_dsubst sigma (com A r r' a t b)).
 End R.

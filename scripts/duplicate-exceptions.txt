@@ -345,7 +345,7 @@ identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v  
 identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianPiSigma/NbeSemJudg.v  imports C2's NbeReifyTy, NbeSubst, SubstLaws and EvalStageExt
 identical theories/CartesianGlue/NbeSemIfStage.v theories/CartesianPiSigma/NbeSemIfStage.v  imports C2's NbeSemMotive and SubstLaws
 
-# C2 and C3, top level (126): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer, NbeRegular, NbePerExt, NbePerLaws, NbeGlue, NbeSim, NbeCofinal and NbePerRen, whose cases the proofs cover unchanged.
+# C2 and C3, top level (125): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer, NbeRegular, NbePerExt, NbePerLaws, NbeGlue, NbeSim, NbeCofinal and NbePerRen, whose cases the proofs cover unchanged.
 identical theories/CartesianCircle/IdentityEquiv.v theories/CartesianGlue/IdentityEquiv.v  not converted: it states the identity equivalence of bool alone, not of any type as LibCubical/IdentityEquiv.v does for C4 and C5, so that functor does not give it, and its proofs unfold its definitions and compute with cbn before applying the rung's rules; left by (p3)'s fourth batch
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianGlue/TypingInversion.v  stays copied: if_inv, com_inv and split_inv go by induction on the rung's typing and inversion on its terms, and subst_ok_conv by inversion on its contexts, which a row could carry only as the lemmas themselves
 identical theories/CartesianCircle/FiberTyping.v theories/CartesianGlue/FiberTyping.v  imports C3's FillTyping, EquivTyping, ComGlueLaws and Functionality
@@ -356,7 +356,6 @@ identical theories/CartesianCircle/ComPiSigmaTyping.v theories/CartesianGlue/Com
 identical theories/CartesianCircle/Restriction.v theories/CartesianGlue/Restriction.v  imports C3's DimConv, KanSystems and CtxConv
 identical theories/CartesianCircle/ComPiSigmaSteps.v theories/CartesianGlue/ComPiSigmaSteps.v  imports C3's ComPiSigmaTyping and Injectivity
 identical theories/CartesianCircle/OpenSubst.v theories/CartesianGlue/OpenSubst.v  imports C3's ReflectionTypes and Functionality
-identical theories/CartesianCircle/OpenKanPath.v theories/CartesianGlue/OpenKanPath.v  imports C3's OpenKan
 identical theories/CartesianCircle/OpenKanSigma.v theories/CartesianGlue/OpenKanSigma.v  imports C3's OpenKan and ComPiSigmaSteps
 identical theories/CartesianCircle/OpenKanPi.v theories/CartesianGlue/OpenKanPi.v  imports C3's OpenKanPath and OpenKanSigma
 identical theories/CartesianCircle/OpenInstances.v theories/CartesianGlue/OpenInstances.v  imports C3's OpenSubst, CofStability, Injectivity and KanTyping
@@ -473,12 +472,11 @@ identical theories/CartesianCircle/CheckerGlue.v theories/CartesianGlue/CheckerG
 identical theories/CartesianCircle/HypInversion.v theories/CartesianGlue/HypInversion.v  imports C3's Primes, Inversion, Injectivity, TypingInversion and more
 identical theories/CartesianCircle/GluingEquiv.v theories/CartesianGlue/GluingEquiv.v  imports C3's GluingSubst, GluingPiSigma, GluingPaths, GluingValid, Equivalences, EquivTyping and more
 
-# C1c and C3, top level (33): C3's terms add Glue types and the circle to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C3's SubstLaws, Substitution, Injectivity, DimConv, Functionality, OpenKan, OpenSubst, OpenConversion, NbeRegular, NbePerLaws, NbeSim, NbeCofinal and NbePerRen. C2's copies are listed above with C3's.
+# C1c and C3, top level (32): C3's terms add Glue types and the circle to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C3's SubstLaws, Substitution, Injectivity, DimConv, Functionality, OpenKan, OpenSubst, OpenConversion, NbeRegular, NbePerLaws, NbeSim, NbeCofinal and NbePerRen. C2's copies are listed above with C3's.
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianPiSigma/TypingInversion.v  stays copied: if_inv, com_inv and split_inv go by induction on the rung's typing and inversion on its terms, and subst_ok_conv by inversion on its contexts, which a row could carry only as the lemmas themselves
 identical theories/CartesianCircle/ComPathTyping.v theories/CartesianPiSigma/ComPathTyping.v  imports C3's KanTyping
 identical theories/CartesianCircle/ComPiSigmaTyping.v theories/CartesianPiSigma/ComPiSigmaTyping.v  imports C3's FillTyping, Injectivity and Functionality
 identical theories/CartesianCircle/ComPiSigmaSteps.v theories/CartesianPiSigma/ComPiSigmaSteps.v  imports C3's ComPiSigmaTyping and Injectivity
-identical theories/CartesianCircle/OpenKanPath.v theories/CartesianPiSigma/OpenKanPath.v  imports C3's OpenKan
 identical theories/CartesianCircle/OpenInstances.v theories/CartesianPiSigma/OpenInstances.v  imports C3's OpenSubst, CofStability, Injectivity and KanTyping
 identical theories/CartesianCircle/NbeBoolLaws.v theories/CartesianPiSigma/NbeBoolLaws.v  imports C3's NbeRegular
 identical theories/CartesianCircle/NbeCtx.v theories/CartesianPiSigma/NbeCtx.v  imports C3's NbePerLaws and NbeRegular

@@ -22,7 +22,6 @@ Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
   Definition up := Loquat.CartesianGlue.Syntax.up.
   Definition hcom_def A r r' a t b := eq_refl (hcom A r r' a t b).
   Definition dup_0 sigma := eq_refl (dup sigma 0).
-  Definition csubst_ceq sigma r s := eq_refl (csubst sigma (ceq r s)).
   Definition csubst_cor sigma a b := eq_refl (csubst sigma (cor a b)).
   Definition csubst_call sigma a := eq_refl (csubst sigma (call a)).
   Definition up_0 tau := eq_refl (up tau 0).
@@ -35,7 +34,6 @@ Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
   Definition tm_dsubst_fst sigma t := eq_refl (tm_dsubst sigma (fst t)).
   Definition tm_dsubst_snd sigma t := eq_refl (tm_dsubst sigma (snd t)).
   Definition tm_dsubst_papp sigma t r := eq_refl (tm_dsubst sigma (papp t r)).
-  Definition tm_dsubst_com sigma A r r' a t b := eq_refl (tm_dsubst sigma (com A r r' a t b)).
   Definition tm_dsubst_tsplit sigma a t b u := eq_refl (tm_dsubst sigma (tsplit a t b u)).
   Definition ty_ren_TSigma xi A B := eq_refl (ty_ren xi (TSigma A B)).
   Definition ty_ren_TPi xi A B := eq_refl (ty_ren xi (TPi A B)).
