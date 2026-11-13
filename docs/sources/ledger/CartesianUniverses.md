@@ -15,7 +15,8 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | File | Kind | Follows |
 | --- | --- | --- |
 | `CartesianUniverses/Syntax.v` | written | C3's `Syntax.v`; Angiuli et al., MSCS 2021, §2.12 (pp. 449–450); D3's `DeclarativeTyping.v` |
-| `CartesianUniverses/Equivalences.v` | written | C3's `Equivalences.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
+| `CartesianUniverses/Row.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C4's names for the module types of `LibCubical` |
+| `CartesianUniverses/Equivalences.v` | written | `LibCubical/Equivalences.v` at C4's row, since 2026-11-13; the definitions were written for C2 following Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), and Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
 | `CartesianUniverses/ComGlue.v` | written | C3's `ComGlue.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449); p. 448's weak glue quoted with the paper's `com^{_:1→0}_B` |
 | `CartesianUniverses/KanEquations.v` | written | C3's `Typing.v`, its right sides of the Kan equations; Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21), the equation of `ind_S1` on `hcom_S1` being the one Fig. 11 implements on the model's `fhcom`, its one family on `i = r ∨ φ` a tube and a base here; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
 | `CartesianUniverses/SyntaxLaws.v` | written | C3's `SyntaxLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus (Abadi et al., JFP 1991, authors' version: rule Clos, §3.1, p. 11; rule Id, §3.2, p. 17; derived laws, pp. 17–18; the file's two-sort and pointwise laws have no counterpart there); the laws derived from its inductions are `LibCubical/DimSubst.v`'s since 2026-11-02 |

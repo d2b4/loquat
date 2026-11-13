@@ -8,7 +8,6 @@ identical theories/CartesianGlue/SyntaxLaws.v theories/CartesianPiSigma/SyntaxLa
 identical theories/CartesianGlue/SubstLaws.v theories/CartesianPiSigma/SubstLaws.v
 identical theories/CartesianGlue/Induction.v theories/CartesianPiSigma/Induction.v
 identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v
-identical theories/CartesianCircle/Equivalences.v theories/CartesianGlue/Equivalences.v
 identical theories/CartesianCircle/ComGlue.v theories/CartesianGlue/ComGlue.v
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianGlue/ContextLaws.v
 identical theories/CartesianCircle/ComGlueLaws.v theories/CartesianGlue/ComGlueLaws.v
@@ -75,7 +74,6 @@ identical theories/CartesianCircle/KanTyping.v theories/CartesianPaths/KanTyping
 identical theories/CartesianCircle/SyntaxLaws.v theories/CartesianUniverses/SyntaxLaws.v
 identical theories/CartesianCircle/SubstLaws.v theories/CartesianUniverses/SubstLaws.v
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianUniverses/ContextLaws.v
-identical theories/CartesianCircle/Equivalences.v theories/CartesianUniverses/Equivalences.v
 identical theories/CartesianCircle/ComGlue.v theories/CartesianUniverses/ComGlue.v
 identical theories/CartesianCircle/ComGlueLaws.v theories/CartesianUniverses/ComGlueLaws.v
 identical theories/CartesianCircle/EquivTyping.v theories/CartesianUniverses/EquivTyping.v
@@ -88,7 +86,6 @@ identical theories/CartesianPaths_SNe/SubjectReduction.v theories/CartesianUnive
 identical theories/CartesianCircle/ComGlue.v theories/CartesianTarget/ComGlue.v
 identical theories/CartesianCircle/ComGlueLaws.v theories/CartesianTarget/ComGlueLaws.v
 identical theories/CartesianCircle/ContextLaws.v theories/CartesianTarget/ContextLaws.v
-identical theories/CartesianCircle/Equivalences.v theories/CartesianTarget/Equivalences.v
 identical theories/CartesianTarget/ComLaws.v theories/CartesianUniverses/ComLaws.v
 identical theories/CartesianTarget/ComU.v theories/CartesianUniverses/ComU.v
 identical theories/CartesianTarget/IdentityEquiv.v theories/CartesianUniverses/IdentityEquiv.v
