@@ -24,10 +24,9 @@ Landed parts are in `git log -- theories/CartesianTarget`.
       a line, as `NbeKanSum.v` gives it at sums, and against every
       right side, as `NbeKanSumAny.v`. In parts, after the relation
       read at `cper` (`NbeKanIdLaws.v`):
-      - (I3c) the paths, whose gluing to the composition at the path
-        type `NbeIdOut.v` gives: related to the right side's
-        composition at the path type, as `NbeSumOutPart.v`, and
-        constant at the left end where `vidcof`'s cofibration holds.
+      - (I3c) the paths, which `NbeIdOutPart.v` relates to the right
+        side's composition at the path type: constant at the left end
+        where `vidcof`'s cofibration holds.
       - (I3d) the cofibration: `vidcof`'s at a later stage satisfied
         exactly where its shift is (`cstab`), as `NbeSumStab.v`, and on
         both sides alike.
