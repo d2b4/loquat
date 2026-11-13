@@ -843,3 +843,20 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- C1c's `ConsistencyNbe.v` restates the theorem of
+  `LibCubical/ConsistencyRow.v` (found 2026-11-13): its
+  `consistency_nbe` (`~ tm_eq [] [] ttrue tfalse TBool`, from
+  `nbe_complete` and the computations of `norm`) has the statement and
+  proof that the twenty-fourth (p3) batch moved into that functor for
+  C2's to C4's `Consistency.v`; C1c is a rung of the chain with its own
+  rows, and its file was no exception pair only because the theorem's
+  name differs. Fixing it gains the theorem proved once for C1c to C4.
+  Nothing builds on it but the audit line in `audit/Cubical.v`, which
+  names `consistency_nbe`. Fix: a `RowConsistency.v` in C1c as in the
+  other rungs, and `ConsistencyNbe.v` taking `Make` at it, keeping the
+  name `consistency_nbe` (the functor's `consistency` would clash with
+  C1c's `Consistency.v`, which proves a theorem of that name by the
+  model), for instance by a named module `Module Nbe := Make (R).` and
+  `Definition consistency_nbe := Nbe.consistency.`, checked by the
+  audit. C2-Plain's `Consistency.v`, a variant, keeps its own.
