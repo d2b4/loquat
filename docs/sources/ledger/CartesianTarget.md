@@ -325,3 +325,13 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeReach.v` | written | C4's `NbeReach.v` |
 | `CartesianTarget/NbeSemEquiv.v` | written | C4's `NbeSemEquiv.v` |
 | `CartesianTarget/NbeValidSubst.v` | written | C4's `NbeValidSubst.v` |
+| `CartesianTarget/NbeElPrem.v` | written | C4's `NbeElPrem.v` |
+| `CartesianTarget/NbeEquivContr.v` | written | C4's `NbeEquivContr.v` |
+| `CartesianTarget/NbeIsEquivEq.v` | written | C4's `NbeIsEquivEq.v` |
+| `CartesianTarget/NbeKanExt.v` | written | C4's `NbeKanExt.v` |
+| `CartesianTarget/NbeKanGlueUng.v` | written | C4's `NbeKanGlueUng.v` |
+| `CartesianTarget/NbeKanIcomAlign.v` | written | C4's `NbeKanIcomAlign.v` |
+| `CartesianTarget/NbeKanIcomB.v` | written | C4's `NbeKanIcomB.v` |
+| `CartesianTarget/NbeKanIcomPrem.v` | written | C4's `NbeKanIcomPrem.v` |
+| `CartesianTarget/NbeKanWeak.v` | written | C4's `NbeKanWeak.v` |
+| `CartesianTarget/NbeKanWhcom.v` | written | C4's `NbeKanWhcom.v` |

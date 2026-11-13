@@ -11,7 +11,11 @@ Landed parts are in `git log -- theories/CartesianTarget`.
   fundamental lemma.
   - The fundamental lemma, from the motive at every derivation
     (`NbeStatTeq.v`), next. Of C4's files on its path, those whose
-    imports C5 now has are `NbeEquivContr.v` and `NbeKanWhcom.v`. C4's
+    imports C5 now has are `NbeKanAlignTube.v`, `NbeKanCof.v`,
+    `NbeKanEl.v`, `NbeKanIcomContr.v`, `NbeKanIcomTube.v`,
+    `NbeKanRightLayers.v` and `NbeKanUHyps.v`, and `NbeComElNe.v`,
+    which reads a stuck composition at a decoding on the faces of its
+    cofibration, which C5 reads at consistent clauses. C4's
     Kan predicate at every valid line (`NbeKanLineAll.v`) needs cases at
     C5's natural numbers, empty, unit, sum and identity types, which
     `NbeKanValid.v`'s `ckv` now reads; `NbeKanLine.v` has those at

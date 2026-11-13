@@ -8,14 +8,16 @@
     Source: Written here, following C4's NbeKanWtube.v
     (CartesianUniverses), whose header gives the sources. Departure:
     [entails_shift_stage], C1a's (StageDecisions.v), is stated here for
-    C1a-Conj's cofibrations, whose satisfaction the file names in full.
+    C1a-Conj's cofibrations, the lemmas of NbeSat.v and NbeStageCases.v
+    named in full, since importing a module that loads C1a's Semantics
+    makes the short name [Semantics] C1a's here and in the files that
+    import this one.
 
     System: CartesianTarget. Layer: algorithms.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianTarget Require NbeSat NbeStageCases.
 From Loquat.CartesianTarget Require Export NbeLineStage.
 From Loquat.CartesianTarget Require Import NbeSplit NbeSemS1indNe ComGlue.
 Import ListNotations.
@@ -37,32 +39,33 @@ Proof. reflexivity. Qed.
     later stage of the point exactly where it holds at that stage of
     its line. *)
 Lemma entails_shift_stage s x D c :
-  entails [] (csubst (dcomp s (dscons x D)) (cshift c)) <-> CartesianInterval_Conj.Semantics.sat (dcomp s D) c.
+  entails [] (csubst (dcomp s (dscons x D)) (cshift c)) <-> Semantics.sat (dcomp s D) c.
 Proof.
-  split; intros H.
-  - apply NbeSat.entails_nil_sat, NbeStageCases.sat_cshift in H; exact H.
-  - apply NbeSat.sat_entails_nil, NbeStageCases.sat_cshift; exact H.
+  unfold cshift; split; intros H.
+  - exact (proj1 (Semantics.sat_csubst _ _ _) (NbeSat.entails_nil_sat _ _ H)).
+  - exact (NbeSat.sat_entails_nil (dcomp s (dscons x D)) (csubst dshift c)
+      (proj2 (Semantics.sat_csubst (dcomp s (dscons x D)) dshift c) H)).
 Qed.
 
 Section Tube.
 
 Variables (B B' : ty) (a a' c c' : cof) (f f' h h' g g' b : tm) (E E' : cenv) (D : stage).
 Hypotheses (G : cereg E) (G' : cereg E')
-  (Ea : forall s, CartesianInterval_Conj.Semantics.sat (dcomp s D) a <-> CartesianInterval_Conj.Semantics.sat (dcomp s D) a')
-  (Hp : forall s y, CartesianInterval_Conj.Semantics.sat (dcomp s D) a ->
+  (Ea : forall s, Semantics.sat (dcomp s D) a <-> Semantics.sat (dcomp s D) a')
+  (Hp : forall s y, Semantics.sat (dcomp s D) a ->
      cper B (cenv_shift s E) (dcomp s D) (cpapp (csnd (ceval h (cenv_shift s E) (dcomp s D))) y)
        (cpapp (csnd (ceval h' (cenv_shift s E') (dcomp s D))) y))
-  (Hu : forall s, CartesianInterval_Conj.Semantics.sat (dcomp s D) c ->
+  (Hu : forall s, Semantics.sat (dcomp s D) c ->
      cper B (cenv_shift s E) (dcomp s D) (ceval (unglue a f g) (cenv_shift s E) (dcomp s D))
        (ceval (unglue a' f' g') (cenv_shift s E') (dcomp s D)))
-  (Hpu : forall s y, CartesianInterval_Conj.Semantics.sat (dcomp s D) a -> CartesianInterval_Conj.Semantics.sat (dcomp s D) c ->
+  (Hpu : forall s y, Semantics.sat (dcomp s D) a -> Semantics.sat (dcomp s D) c ->
      cper B (cenv_shift s E) (dcomp s D) (cpapp (csnd (ceval h (cenv_shift s E) (dcomp s D))) y)
        (ceval (unglue a f g) (cenv_shift s E) (dcomp s D))).
 
 (** The branches at each later stage: the fiber's paths, the
     [unglue]s, and, where both cofibrations hold, the one against the
     other. *)
-Lemma wt_pp_refl s x : CartesianInterval_Conj.Semantics.sat (dcomp s D) a ->
+Lemma wt_pp_refl s x : Semantics.sat (dcomp s D) a ->
   cper (ty_dshift B) (cenv_shift s E) (dcomp s (dscons x D))
     (comp_shift s (ceval (papp (tm_dshift (snd h)) (dvar 0)) E (dscons x D)))
     (comp_shift s (ceval (papp (tm_dshift (snd h)) (dvar 0)) E (dscons x D))).
@@ -73,7 +76,7 @@ Proof.
   exact (cper_refl _ _ _ _ _ (cereg_shift s _ G) (Hp s _ Ha)).
 Qed.
 
-Lemma wt_qp s x : CartesianInterval_Conj.Semantics.sat (dcomp s D) a ->
+Lemma wt_qp s x : Semantics.sat (dcomp s D) a ->
   cper (ty_dshift B) (cenv_shift s E) (dcomp s (dscons x D))
     (comp_shift s (ceval (papp (tm_dshift (snd h')) (dvar 0)) E' (dscons x D)))
     (comp_shift s (ceval (papp (tm_dshift (snd h)) (dvar 0)) E (dscons x D))).
@@ -84,7 +87,7 @@ Proof.
   exact (cper_sym _ _ _ _ _ (cereg_shift s _ G) (Hp s _ Ha)).
 Qed.
 
-Lemma wt_uu_refl s x : CartesianInterval_Conj.Semantics.sat (dcomp s D) c ->
+Lemma wt_uu_refl s x : Semantics.sat (dcomp s D) c ->
   cper (ty_dshift B) (cenv_shift s E) (dcomp s (dscons x D))
     (comp_shift s (ceval (tm_dshift (unglue a f g)) E (dscons x D)))
     (comp_shift s (ceval (tm_dshift (unglue a f g)) E (dscons x D))).
@@ -95,7 +98,7 @@ Proof.
   exact (cper_refl _ _ _ _ _ (cereg_shift s _ G) (Hu s Hc)).
 Qed.
 
-Lemma wt_vu s x : CartesianInterval_Conj.Semantics.sat (dcomp s D) c ->
+Lemma wt_vu s x : Semantics.sat (dcomp s D) c ->
   cper (ty_dshift B) (cenv_shift s E) (dcomp s (dscons x D))
     (comp_shift s (ceval (tm_dshift (unglue a' f' g')) E' (dscons x D)))
     (comp_shift s (ceval (tm_dshift (unglue a f g)) E (dscons x D))).
@@ -106,7 +109,7 @@ Proof.
   exact (cper_sym _ _ _ _ _ (cereg_shift s _ G) (Hu s Hc)).
 Qed.
 
-Lemma wt_pu s x : CartesianInterval_Conj.Semantics.sat (dcomp s D) a -> CartesianInterval_Conj.Semantics.sat (dcomp s D) c ->
+Lemma wt_pu s x : Semantics.sat (dcomp s D) a -> Semantics.sat (dcomp s D) c ->
   cper (ty_dshift B) (cenv_shift s E) (dcomp s (dscons x D))
     (comp_shift s (ceval (papp (tm_dshift (snd h)) (dvar 0)) E (dscons x D)))
     (comp_shift s (ceval (tm_dshift (unglue a f g)) E (dscons x D))).
@@ -117,7 +120,7 @@ Proof.
   exact (Hpu s _ Ha Hc).
 Qed.
 
-Lemma wt_qu s x : CartesianInterval_Conj.Semantics.sat (dcomp s D) a -> CartesianInterval_Conj.Semantics.sat (dcomp s D) c ->
+Lemma wt_qu s x : Semantics.sat (dcomp s D) a -> Semantics.sat (dcomp s D) c ->
   cper (ty_dshift B) (cenv_shift s E) (dcomp s (dscons x D))
     (comp_shift s (ceval (papp (tm_dshift (snd h')) (dvar 0)) E' (dscons x D)))
     (comp_shift s (ceval (tm_dshift (unglue a f g)) E (dscons x D))).
@@ -130,7 +133,7 @@ Proof.
 Qed.
 
 (** Where [α] holds, the tube is related to the fiber's path. *)
-Lemma wglue_tube_path_l x : CartesianInterval_Conj.Semantics.sat D a ->
+Lemma wglue_tube_path_l x : Semantics.sat D a ->
   cper (ty_dshift B) E (dscons x D) (ceval (wglue_tube a f h c g) E (dscons x D))
     (ceval (papp (tm_dshift (snd h)) (dvar 0)) E (dscons x D)).
 Proof.
@@ -145,7 +148,7 @@ Proof.
 Qed.
 
 (** Where [β] holds, each tube is related to the [unglue]. *)
-Lemma wglue_tube_ung_l x : CartesianInterval_Conj.Semantics.sat D c ->
+Lemma wglue_tube_ung_l x : Semantics.sat D c ->
   cper (ty_dshift B) E (dscons x D) (ceval (wglue_tube a f h c g) E (dscons x D))
     (ceval (tm_dshift (unglue a f g)) E (dscons x D)).
 Proof.
@@ -160,7 +163,7 @@ Proof.
   - intros s _; exact (wt_uu_refl s x (Hcs s)).
 Qed.
 
-Lemma wglue_tube_ung_r x : CartesianInterval_Conj.Semantics.sat D c ->
+Lemma wglue_tube_ung_r x : Semantics.sat D c ->
   cper (ty_dshift B) E (dscons x D) (ceval (wglue_tube a' f' h' c' g') E' (dscons x D))
     (ceval (tm_dshift (unglue a f g)) E (dscons x D)).
 Proof.
@@ -178,7 +181,7 @@ Qed.
 (** Where [α ∨ β] holds, the two tubes are related: both are related
     to the fiber's path where [α] holds, and to the [unglue] where [β]
     does. *)
-Lemma wglue_tube_rel x : CartesianInterval_Conj.Semantics.sat D a \/ CartesianInterval_Conj.Semantics.sat D c ->
+Lemma wglue_tube_rel x : Semantics.sat D a \/ Semantics.sat D c ->
   cper (ty_dshift B) E (dscons x D) (ceval (wglue_tube a f h c g) E (dscons x D))
     (ceval (wglue_tube a' f' h' c' g') E' (dscons x D)).
 Proof.
@@ -207,14 +210,14 @@ Qed.
 (** At the source [1], the fiber's path ends at the base, and the
     [unglue] is the base. *)
 Hypotheses
-  (Hp1 : forall s, CartesianInterval_Conj.Semantics.sat (dcomp s D) a ->
+  (Hp1 : forall s, Semantics.sat (dcomp s D) a ->
      cper B (cenv_shift s E) (dcomp s D) (cpapp (csnd (ceval h (cenv_shift s E) (dcomp s D))) d1)
        (ceval b (cenv_shift s E) (dcomp s D)))
-  (Hu1 : forall s, CartesianInterval_Conj.Semantics.sat (dcomp s D) c ->
+  (Hu1 : forall s, Semantics.sat (dcomp s D) c ->
      cper B (cenv_shift s E) (dcomp s D) (ceval (unglue a f g) (cenv_shift s E) (dcomp s D))
        (ceval b (cenv_shift s E) (dcomp s D))).
 
-Lemma wglue_tube_src : CartesianInterval_Conj.Semantics.sat D a \/ CartesianInterval_Conj.Semantics.sat D c ->
+Lemma wglue_tube_src : Semantics.sat D a \/ Semantics.sat D c ->
   cper (ty_dshift B) E (dscons d1 D) (ceval (wglue_tube a f h c g) E (dscons d1 D)) (ceval b E D).
 Proof.
   intros H.
