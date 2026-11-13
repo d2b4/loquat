@@ -1,27 +1,41 @@
-(** The twenty-nine laws of `Contexts.v` at a row, over any cubical rung's
-    syntax: a module type [ContextSyntax], the section variables and
-    hypotheses of `Contexts.v` but [ren_ok], which [Make] defines, and a
-    functor [Make] over it, which takes each law at the row. A rung's
-    `RowContexts.v` gives the fields, and its `ContextLaws.v` includes
-    [Make] at that row, in place of the [gen] block each rung restated.
+(** Laws of the contexts of the cubical rows that mention no judgment,
+    over any cubical rung's syntax: contexts under a substitution of
+    dimension terms, and renamings between contexts, with the laws of
+    types and terms they use. A module type [ContextSyntax] holds C1a's
+    dimension terms, the row's syntax and its membership [in_ctx] of
+    contexts, given by its constructors and its induction principle,
+    and the laws the proofs use; a functor [Make] over it defines
+    [ren_ok] and proves the twenty-nine laws. A rung's `RowContexts.v`
+    gives the fields, and its `ContextLaws.v` includes [Make] at that
+    row.
 
-    Source: Written here: the laws are `Contexts.v`'s, whose header
-    gives their sources; the module type and functor follow the reuse
-    pilot (`docs/experiments/cubical-reuse.md`, "Variant (b)"), and
-    [ren_ok] is C1c's to C5's [ContextLaws.v]'s.
+    Source: Written here, for the shared cubical library; the laws and
+    their proofs are those of C1c's to C4's [ContextLaws.v]
+    (CartesianPiSigma, CartesianGlue, CartesianCircle,
+    CartesianUniverses), which follow Angiuli, Brunerie, Coquand,
+    Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian
+    cubical type theory, Mathematical Structures in Computer Science 31,
+    2021, published version, §2.3 (dimension substitution, p. 436) and
+    §2.6 (the weakening and exchange of term variables, p. 441, whose
+    renamings between contexts these laws serve; the paper states no law
+    of contexts), with the row's definitions unfolded by equations given
+    as fields, and its inversions of [in_ctx] replaced by one induction;
+    folded from a section file of the shared library into this functor
+    on 2026-11-13 (owner decision of that day, decisions.md); the module
+    type and functor follow the reuse pilot
+    (`docs/experiments/cubical-reuse.md`, "Variant (b)").
 
     System: LibCubical. Layer: syntax.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.LibCubical Require Contexts.
+From Loquat.LibRen Require Import Renamings.
 
 (** C1a's dimension terms and their operations, a row's syntax and its
     membership of contexts, the computations the row proves by
     [eq_refl], the constructors and induction principle of [in_ctx],
-    and the laws of the row's substitutions, as `Contexts.v` takes
-    them. *)
+    and the laws of the row's substitutions. *)
 Module Type ContextSyntax.
   Parameter Inline dim : Type.
   Parameter Inline dvar : nat -> dim.
@@ -107,47 +121,187 @@ Module Make (Import R : ContextSyntax).
 Definition ren_ok (xi : nat -> nat) (Gamma Delta : list ty) : Prop :=
   forall n A, in_ctx Gamma n A -> in_ctx Delta (xi n) (ty_ren xi A).
 
-(** [gen x] applies the library's [x] to the row's fields and to
-    [ren_ok], so that each law below has the row's statement. *)
-Local Notation gen x := (x dim dvar dsubst dscons dshift dup
-  ty tm ty_ren tm_ren ty_subst tm_subst ty_dsubst tm_dsubst var dlift
-  ty_dshift ty_dsubst1 tm_dsubst1 in_ctx dshift_ctx ren_ok
-  dscons_0 dscons_S dsubst_dvar dshift_def dsubst_id dup_dscons
-  ty_dshift_def ty_dsubst1_def tm_dsubst1_def dshift_ctx_def
-  (fun _ _ _ => eq_refl) in_here in_there in_ctx_ind
-  ty_dsubst_ext tm_dsubst_ext ty_dsubst_id ty_dsubst_comp tm_dsubst_comp
-  ty_dsubst_ren ty_ren_ext ty_ren_comp ty_subst_ren tm_subst_ren ty_subst_id
-  tm_subst_id ty_ren_dshift ty_dsubst_up_shift ty_dsubst1_shift
-  ty_subst_dsubst1 tm_subst_dsubst1).
+(** C1a's computations at variables and at [dscons]. *)
+Local Ltac dnorm :=
+  repeat progress rewrite ?dscons_0, ?dscons_S, ?dsubst_dvar, ?dshift_def.
 
-Definition ty_dsubst_dscons_dshift := gen Loquat.LibCubical.Contexts.ty_dsubst_dscons_dshift.
-Definition tm_dsubst_dscons_dshift := gen Loquat.LibCubical.Contexts.tm_dsubst_dscons_dshift.
-Definition ty_dsubst_dup_dscons := gen Loquat.LibCubical.Contexts.ty_dsubst_dup_dscons.
-Definition ty_dsubst1_dup := gen Loquat.LibCubical.Contexts.ty_dsubst1_dup.
-Definition tm_dsubst1_dup := gen Loquat.LibCubical.Contexts.tm_dsubst1_dup.
-Definition ty_line_inst := gen Loquat.LibCubical.Contexts.ty_line_inst.
-Definition tm_line_inst := gen Loquat.LibCubical.Contexts.tm_line_inst.
-Definition ty_dsubst_dscons_comp := gen Loquat.LibCubical.Contexts.ty_dsubst_dscons_comp.
-Definition ty_dsubst_dscons_shift := gen Loquat.LibCubical.Contexts.ty_dsubst_dscons_shift.
-Definition dctx_comp := gen Loquat.LibCubical.Contexts.dctx_comp.
-Definition dctx_id := gen Loquat.LibCubical.Contexts.dctx_id.
-Definition dctx_dscons_dshift := gen Loquat.LibCubical.Contexts.dctx_dscons_dshift.
-Definition dctx_dshift := gen Loquat.LibCubical.Contexts.dctx_dshift.
-Definition in_ctx_dsubst := gen Loquat.LibCubical.Contexts.in_ctx_dsubst.
-Definition in_ctx_dshift_inv := gen Loquat.LibCubical.Contexts.in_ctx_dshift_inv.
-Definition dshift_ctx_dsubst := gen Loquat.LibCubical.Contexts.dshift_ctx_dsubst.
-Definition dshift_ctx_dsubst1 := gen Loquat.LibCubical.Contexts.dshift_ctx_dsubst1.
-Definition ren_ok_in := gen Loquat.LibCubical.Contexts.ren_ok_in.
-Definition ren_ok_dshift := gen Loquat.LibCubical.Contexts.ren_ok_dshift.
-Definition ren_ok_shift := gen Loquat.LibCubical.Contexts.ren_ok_shift.
-Definition ty_ren_id := gen Loquat.LibCubical.Contexts.ty_ren_id.
-Definition tm_ren_id := gen Loquat.LibCubical.Contexts.tm_ren_id.
-Definition ty_ren_up_id := gen Loquat.LibCubical.Contexts.ty_ren_up_id.
-Definition ty_ren_up_comp := gen Loquat.LibCubical.Contexts.ty_ren_up_comp.
-Definition ren_ok_id := gen Loquat.LibCubical.Contexts.ren_ok_id.
-Definition ren_ok_comp := gen Loquat.LibCubical.Contexts.ren_ok_comp.
-Definition in_ctx_dsubst_inv := gen Loquat.LibCubical.Contexts.in_ctx_dsubst_inv.
-Definition ren_ok_dsubst := gen Loquat.LibCubical.Contexts.ren_ok_dsubst.
-Definition ty_ren_up_shift := gen Loquat.LibCubical.Contexts.ty_ren_up_shift.
+Lemma ty_dsubst_dscons_dshift r rho A :
+  ty_dsubst (dscons r rho) (ty_dshift A) = ty_dsubst rho A.
+Proof.
+  rewrite ty_dshift_def, ty_dsubst_comp; apply ty_dsubst_ext; intros; now dnorm.
+Qed.
+
+Lemma tm_dsubst_dscons_dshift r rho t :
+  tm_dsubst (dscons r rho) (tm_dsubst dshift t) = tm_dsubst rho t.
+Proof. rewrite tm_dsubst_comp; apply tm_dsubst_ext; intros; now dnorm. Qed.
+
+Lemma ty_dsubst_dup_dscons rho rho' r B :
+  ty_dsubst (dscons r rho') (ty_dsubst (dup rho) B)
+  = ty_dsubst (dscons r (fun m => dsubst rho' (rho m))) B.
+Proof. rewrite ty_dsubst_comp; apply ty_dsubst_ext, dup_dscons. Qed.
+
+Lemma ty_dsubst1_dup r rho B :
+  ty_dsubst1 r (ty_dsubst (dup rho) B) = ty_dsubst (dscons r rho) B.
+Proof.
+  rewrite ty_dsubst1_def, ty_dsubst_dup_dscons; apply ty_dsubst_ext.
+  intros [|n]; dnorm; [reflexivity | apply dsubst_id].
+Qed.
+
+Lemma tm_dsubst1_dup r rho t :
+  tm_dsubst1 r (tm_dsubst (dup rho) t) = tm_dsubst (dscons r rho) t.
+Proof.
+  rewrite tm_dsubst1_def, tm_dsubst_comp; apply tm_dsubst_ext; intros n.
+  rewrite dup_dscons; destruct n as [|m]; dnorm; [reflexivity | apply dsubst_id].
+Qed.
+
+(** A line of a path type under a substitution of terms, read at [r]. *)
+Lemma ty_line_inst r tau delta A :
+  ty_dsubst1 r (ty_subst (dlift tau) (ty_dsubst (dup delta) A))
+  = ty_subst tau (ty_dsubst (dscons r delta) A).
+Proof. now rewrite <- ty_subst_dsubst1, ty_dsubst1_dup. Qed.
+
+Lemma tm_line_inst r tau delta t :
+  tm_dsubst1 r (tm_subst (dlift tau) (tm_dsubst (dup delta) t))
+  = tm_subst tau (tm_dsubst (dscons r delta) t).
+Proof. now rewrite <- tm_subst_dsubst1, tm_dsubst1_dup. Qed.
+
+(** A substitution after another, on a line: the line's variable goes
+    to the image of its dimension term. *)
+Lemma ty_dsubst_dscons_comp delta r rho B :
+  ty_dsubst delta (ty_dsubst (dscons r rho) B)
+  = ty_dsubst (dscons (dsubst delta r) (fun m => dsubst delta (rho m))) B.
+Proof. rewrite ty_dsubst_comp; apply ty_dsubst_ext; intros [|n]; now dnorm. Qed.
+
+Lemma ty_dsubst_dscons_shift B : ty_dsubst (dscons (dvar 0) dshift) B = B.
+Proof.
+  rewrite <- (ty_dsubst_id B) at 2; apply ty_dsubst_ext; intros [|n]; now dnorm.
+Qed.
+
+(** * Contexts under a substitution of dimensions *)
+
+Lemma dctx_comp sigma tau Gamma :
+  map (ty_dsubst tau) (map (ty_dsubst sigma) Gamma)
+  = map (ty_dsubst (fun n => dsubst tau (sigma n))) Gamma.
+Proof. rewrite map_map; apply map_ext; intros A; apply ty_dsubst_comp. Qed.
+
+Lemma dctx_id Gamma : map (ty_dsubst dvar) Gamma = Gamma.
+Proof. rewrite <- (map_id Gamma) at 2; apply map_ext, ty_dsubst_id. Qed.
+
+Lemma dctx_dscons_dshift r rho Gamma :
+  map (ty_dsubst (dscons r rho)) (dshift_ctx Gamma) = map (ty_dsubst rho) Gamma.
+Proof.
+  rewrite dshift_ctx_def, map_map; apply map_ext; intros A.
+  apply ty_dsubst_dscons_dshift.
+Qed.
+
+Lemma dctx_dshift Gamma : map (ty_dsubst dshift) Gamma = dshift_ctx Gamma.
+Proof. rewrite dshift_ctx_def; apply map_ext; intros A; now rewrite ty_dshift_def. Qed.
+
+Lemma in_ctx_dsubst sigma Gamma n A :
+  in_ctx Gamma n A -> in_ctx (map (ty_dsubst sigma) Gamma) n (ty_dsubst sigma A).
+Proof.
+  induction 1 using in_ctx_ind; simpl; rewrite ty_dsubst_ren;
+    [apply in_here | now apply in_there].
+Qed.
+
+(** A variable of a context [map f Δ], at the image of its type in [Δ]. *)
+Local Lemma in_ctx_map_inv f
+  (Hf : forall A, f (ty_ren S A) = ty_ren S (f A)) Delta n B :
+  in_ctx (map f Delta) n B -> exists A, in_ctx Delta n A /\ B = f A.
+Proof.
+  remember (map f Delta) as Gamma eqn:E; intros H; revert Delta E.
+  induction H as [Gamma A | Gamma A B' n H IH] using in_ctx_ind;
+    intros [|C Delta] E; inversion E; subst.
+  - exists (ty_ren S C); split; [apply in_here | symmetry; apply Hf].
+  - destruct (IH Delta eq_refl) as [A' [HA ->]].
+    exists (ty_ren S A'); split; [now apply in_there | symmetry; apply Hf].
+Qed.
+
+Lemma in_ctx_dshift_inv Gamma n B :
+  in_ctx (dshift_ctx Gamma) n B ->
+  exists A, in_ctx Gamma n A /\ B = ty_dshift A.
+Proof.
+  rewrite dshift_ctx_def; apply in_ctx_map_inv; intros.
+  symmetry; apply ty_ren_dshift.
+Qed.
+
+Lemma dshift_ctx_dsubst sigma Gamma :
+  dshift_ctx (map (ty_dsubst sigma) Gamma)
+  = map (ty_dsubst (dup sigma)) (dshift_ctx Gamma).
+Proof.
+  rewrite !dshift_ctx_def, !map_map; apply map_ext; intros A.
+  symmetry; apply ty_dsubst_up_shift.
+Qed.
+
+Lemma dshift_ctx_dsubst1 r Gamma :
+  map (ty_dsubst (dscons r dvar)) (dshift_ctx Gamma) = Gamma.
+Proof.
+  rewrite dshift_ctx_def, map_map.
+  rewrite <- (map_id Gamma) at 2; apply map_ext; intros A.
+  rewrite <- ty_dsubst1_def; apply ty_dsubst1_shift.
+Qed.
+
+(** * Renamings between contexts *)
+
+Lemma ren_ok_in xi Gamma Delta n A :
+  ren_ok xi Gamma Delta -> in_ctx Gamma n A -> in_ctx Delta (xi n) (ty_ren xi A).
+Proof. unfold ren_ok; intros H; apply H. Qed.
+
+Lemma ren_ok_dshift xi Gamma Delta :
+  ren_ok xi Gamma Delta -> ren_ok xi (dshift_ctx Gamma) (dshift_ctx Delta).
+Proof.
+  unfold ren_ok; intros H n B Hn.
+  apply in_ctx_dshift_inv in Hn; destruct Hn as [A [HA ->]].
+  rewrite ty_ren_dshift, ty_dshift_def, <- dctx_dshift.
+  apply in_ctx_dsubst, H, HA.
+Qed.
+
+Lemma ren_ok_shift Gamma B : ren_ok S Gamma (B :: Gamma).
+Proof. unfold ren_ok; intros n A H; now apply in_there. Qed.
+
+Lemma ty_ren_id A : ty_ren (fun n => n) A = A.
+Proof. rewrite <- (ty_subst_id (ty_ren _ A)), ty_subst_ren; apply ty_subst_id. Qed.
+
+Lemma tm_ren_id u : tm_ren (fun n => n) u = u.
+Proof. rewrite <- (tm_subst_id (tm_ren _ u)), tm_subst_ren; apply tm_subst_id. Qed.
+
+Lemma ty_ren_up_id B : ty_ren (up_ren (fun n => n)) B = B.
+Proof.
+  rewrite <- (ty_ren_id B) at 2; apply ty_ren_ext; intros [| n]; reflexivity.
+Qed.
+
+Lemma ty_ren_up_comp xi zeta B :
+  ty_ren (up_ren zeta) (ty_ren (up_ren xi) B)
+  = ty_ren (up_ren (fun n => zeta (xi n))) B.
+Proof. rewrite ty_ren_comp; apply ty_ren_ext; intros n; apply up_ren_comp. Qed.
+
+Lemma ren_ok_id Gamma : ren_ok (fun n => n) Gamma Gamma.
+Proof. unfold ren_ok; intros n A H; now rewrite ty_ren_id. Qed.
+
+Lemma ren_ok_comp xi zeta Gamma Delta Theta :
+  ren_ok xi Gamma Delta -> ren_ok zeta Delta Theta ->
+  ren_ok (fun n => zeta (xi n)) Gamma Theta.
+Proof.
+  unfold ren_ok; intros H H' n A HA; rewrite <- ty_ren_comp; now apply H', H.
+Qed.
+
+Lemma in_ctx_dsubst_inv sigma Gamma n B :
+  in_ctx (map (ty_dsubst sigma) Gamma) n B ->
+  exists A, in_ctx Gamma n A /\ B = ty_dsubst sigma A.
+Proof. apply in_ctx_map_inv; intros; apply ty_dsubst_ren. Qed.
+
+Lemma ren_ok_dsubst sigma xi Gamma Delta :
+  ren_ok xi Gamma Delta ->
+  ren_ok xi (map (ty_dsubst sigma) Gamma) (map (ty_dsubst sigma) Delta).
+Proof.
+  unfold ren_ok; intros H n B Hn.
+  apply in_ctx_dsubst_inv in Hn; destruct Hn as [A [HA ->]].
+  rewrite <- ty_dsubst_ren; apply in_ctx_dsubst, H, HA.
+Qed.
+
+(** A type weakened past a bound variable, then renamed under it. *)
+Lemma ty_ren_up_shift xi C :
+  ty_ren (up_ren xi) (ty_ren S C) = ty_ren S (ty_ren xi C).
+Proof. rewrite !ty_ren_comp; now apply ty_ren_ext. Qed.
 
 End Make.

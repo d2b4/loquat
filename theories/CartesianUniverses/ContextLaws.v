@@ -1,8 +1,8 @@
 (** Laws of C4's contexts that mention no judgment: contexts under a
     substitution of dimension terms, and renamings between contexts,
     with the laws of types and terms they use. The laws are
-    LibCubical.Contexts's, taken at this rung's row of contexts
-    ([RowContexts.v]) by the functor of LibCubical's [ContextLaws.v].
+    proved by the functor of LibCubical's [ContextLaws.v], taken at
+    this rung's row of contexts ([RowContexts.v]).
 
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical

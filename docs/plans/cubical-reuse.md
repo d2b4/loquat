@@ -290,11 +290,10 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   C5's Norm then goes on copying C4's normalization as today.
   - Owner decision of 2026-11-13 (decisions.md), after a review of the
     first thirteen batches; before converting another file, the next
-    batches: (2) fold `Contexts.v` into its functor (`ContextLaws.v`),
-    the last section file no unconverted file uses; `GlueTyping.v`
-    follows after C2's and C3's copies, and `KanTyping.v` and
-    `KanSystems.v` once C1b no longer uses them; convert each further
-    wrapper file to one functor file; (3) rewrite the exception lines
+    batches: (2) fold `GlueTyping.v` into its functor after C2's and
+    C3's copies are converted, and `KanTyping.v` and `KanSystems.v`
+    once C1b no longer uses them; convert each further wrapper file to
+    one functor file; (3) rewrite the exception lines
     of skipped files whose reason still reads "imports …", and from
     then on write each skip's reason in its exception lines. Its item
     (1), build time, was withdrawn the same day.
