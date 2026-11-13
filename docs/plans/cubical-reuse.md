@@ -118,28 +118,32 @@ deduplication has been in the backlog since 2026-10-19.
   but the rung's file is no longer in the source tree, so a reader,
   coq-lsp and `check_standards.py` see it only under `_build/`, and its
   header and ledger row live with the template.
-- (f) One syntax for the extending rungs, with every type former of C5,
-  and each rung a set of flags that its typing judgment checks before
-  admitting a former, as the vision's "Design options as parameters"
-  proposes and as MetaRocq's checker flags do (`literature.md`);
-  `graded-type-theory` is reported to restrict its types this way, which
-  a reading of its source should confirm before it is relied on. Each
-  proof by cases is written once, with a case per former that holds
-  under its flag, so the normalization proof is one proof, not one per
-  rung. The cost: a rung no longer has its own terms, only a restricted
-  judgment over shared ones, so its headline theorems are stated over
-  that judgment, and "Systems own their statements" (vision.md) holds
-  of judgments, not of syntax. A rung's theorems then say less than
-  today's unless they show that a term typed under the rung's flags
-  mentions only the rung's formers.
+- (f) Not taken (owner decision of 2026-11-13): one syntax holding
+  every type former of C5, with each rung a set of flags its typing
+  judgment checks, as MetaRocq's checker flags do. It removes the
+  copies by closing the world: a new former edits the shared syntax and
+  adds a case to every shared proof, so every existing rung changes and
+  rebuilds with it. Loquat is meant to be an extensible toolkit, so a
+  route that needs every former known in advance is out.
 
 (d) goes with any of the others. Which of (b), (c) and (e) suits
 which files is what (p1) tests: (b) and (c) make the shared structure
 explicit but need lemmas wherever a proof computes, and (e) covers
 every identical file, normalization included, but shares no structure
-and keeps near-copies as they are. (f) is the only option that reaches
-normalization, 136 of the 235 cubical pairs, with one proof; (p4) tests
-it.
+and keeps near-copies as they are.
+
+## Extensibility, a requirement of every route
+
+Adding a type former, or a rung that extends another, adds files: the
+new former's own modules, and in the new rung the file that puts its
+parts together. It edits no file of an existing rung and no shared
+file that existing rungs use, and it leaves their headline theorems as
+they are, so nothing already present is rebuilt or rechecked for it.
+A route that cannot keep to this for some files says which, and those
+files stay restated in each rung. The parameters of the vision's
+"Design options as parameters" remain right for options within one
+system, such as a choice of rule; they are not how a system is
+extended.
 
 ## Choosing the mechanism
 
@@ -245,7 +249,10 @@ Open points under (b), for (p1) to settle by compiling:
     moves behind it.
   - A variant qualifies if it builds all four rungs, keeps every name
     downstream files and the audit use, adds nothing to `Print
-    Assumptions`, and builds the four rungs within 20% of today's time.
+    Assumptions`, builds the four rungs within 20% of today's time, and
+    is extensible: built first for C2 to C4, it takes C5 by adding
+    C5's own files only ("Extensibility, a requirement of every
+    route").
   - Measured as well, for each variant: the compile attempts the
     session needed until each file built, and, for each failure, the
     error and how many attempts it took to find its cause. The session
@@ -268,23 +275,30 @@ Open points under (b), for (p1) to settle by compiling:
   Norm, which resumes after (p1), goes on meanwhile, copying C4's
   normalization as today.
 - (p4) Experiment, budget six batches, on a small fragment (C1b-SNe's
-  booleans and paths, with the circle and Σ as flagged formers): can
-  the syntax, typing, evaluation, readback and the gluing relation be
-  written once under flags, as (f) proposes, and does each flag
-  setting's normalization theorem follow from the one proof?
-  - Outcomes: if so, and the flagged proof costs less than the two
-    fragments restated (lines, batches, compile attempts), (f) is
-    proposed to the owner for the normalization of C6 and of rungs
-    restated after it; if the proof needs a per-flag case analysis as
-    long as a restatement, normalization stays restated per rung, as a
-    recorded boundary; between the two, clauses per type former
-    without shared syntax are tried with what budget remains.
-  - Leaves out Kan composition at the flagged formers' interaction with
-    Glue and universes, and the decision procedure.
+  booleans and paths, then the circle): can normalization be built from
+  parts per type former, each in its own modules over an interface (its
+  clauses of evaluation and readback, its case of the gluing relation
+  and of the fundamental lemma), which a rung puts together?
+  - The test of extensibility: build the fragment without the circle,
+    then add the circle last. Count the files outside the circle's own
+    and the rung's assembly that had to change, and the existing
+    theorems rebuilt or rechecked for it; both should be zero.
+  - Outcomes: if adding the circle changes nothing outside its own
+    files and the assembly, and the parts cost no more than the
+    fragment restated (lines, batches, compile attempts), the route is
+    proposed to the owner for C6's normalization; if the circle forces
+    edits to shared parts (a relation defined by recursion over every
+    type, say), the note records which interaction forced them, and
+    normalization stays restated per rung as a recorded boundary.
+  - Before writing it, read how the literature makes such proofs
+    modular: Delaware, Oliveira and Schrijvers, "Meta-Theory à la
+    Carte" (POPL 2013), and Sterling and Angiuli's gluing argument
+    (arXiv 2101.11479v2), which proceeds connective by connective;
+    `literature.md` gets what bears on the design.
+  - Leaves out Kan composition at the circle's interaction with Glue and
+    universes, and the decision procedure.
   - 136 of the 235 cubical pairs are normalization or gluing files, so
     this decides where most of the copies go. It comes before C6.
-  - Adopting (f) is the owner's: it changes what a system owns
-    (vision.md, "Commitments") and would restate present cells.
 - (p5) The normalization route of (p4) adopted, or the copies of
   normalization recorded as a boundary, with their exception reason
   rewritten to say so.
@@ -294,6 +308,8 @@ Open points under (b), for (p1) to settle by compiling:
 
 ## Measures
 
+- Adding a type former or a rung changes no file of an existing rung
+  and no shared file that existing rungs use.
 - After the decision, no new rung adds a file identical to one of the
   rung below apart from header and imports, and none over the
   near-copy threshold without a reason in its plan.

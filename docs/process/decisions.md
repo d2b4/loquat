@@ -17,6 +17,19 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-13: owner decision, relayed by another session, overturning
+  the entry below that added option (f): Loquat is meant to be an
+  extensible toolkit, so option (f) of how the cubical rungs share code,
+  one syntax with each rung a set of flags, is not taken: it needs every
+  type former known in advance, and a new former would change every
+  existing rung. Every route must instead let a type former or a rung
+  be added as new files, editing no file of an existing rung and no
+  shared file existing rungs use ("Extensibility, a requirement of every
+  route" in [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md)).
+  The pilot (p1) checks it, and the normalization experiment (p4) now
+  tests parts per type former that a rung puts together. The vision's
+  "Design options as parameters" stays right for options within one
+  system, not for extending one.
 - 2026-11-13: owner request, relayed by another session, adding an
   option to the entry "waits on the owner: how the cubical rungs share
   code" below: (f) one syntax for the extending rungs with each rung a
