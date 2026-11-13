@@ -260,7 +260,11 @@ maintenance and the comparison of techniques.
   doi:10.1145/3591286. Families of definitions and proofs that derived
   families inherit and extend; a prototype Coq plugin (FPOP) compiles
   them into modules with hooks for extension, with STLC extended by
-  products and by fixpoints as an example. Its artifact is pinned to
+  products and by fixpoints as an example. Mutually inductive types are
+  not yet extensible (§5), and recursive functions lose definitional
+  equality inside a family, recovered as generated equations (§3.2);
+  read in full: `product-line-review.md`, "Reading: FPOP, family
+  polymorphism for a proof assistant". Its artifact is pinned to
   Coq 8.15 and OCaml 4.13 (its README, read 2026-11-13), so it does not
   run on Rocq 9.1; its successor Rocqet ("Certified Compilers à la
   Carte", PLDI 2025, doi:10.1145/3729261) is a Rocq plugin whose
