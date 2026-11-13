@@ -13,6 +13,12 @@ Before a commit to `main`:
   2026-11-06). When in doubt, remove the import and compile. A new file,
   or a new rung's copy of a file, starts from the imports it fails
   without, not from a sibling's list.
+- A new cubical file outside normalization and gluing that copies a
+  file of another rung, identically or as a near-copy (80% or more of
+  its lines unchanged), is either taken through route (b) of
+  `../plans/cubical-reuse.md` or its plan says what in its proofs
+  changes; importing its own rung's modules is no reason (owner
+  decision of 2026-11-13, `../standards/systems-and-layers.md`).
 - Each new or changed `.v` file whose header or comments cite a
   numbered result (a theorem, lemma, proposition, corollary, remark or
   definition of a paper, book or development such as LogRel-Coq)

@@ -6,8 +6,9 @@ part (p1), informed it and is done: all three routes it tried qualify,
 and its outcomes select (b) (`docs/experiments/cubical-reuse.md`). The
 owner decided (p2) in part on 2026-11-13 (decisions.md): route (b) for
 files identical across the rungs, outside normalization and gluing.
-The route for files that differ waits for (p1b), and option (d) is not
-yet decided. Delete this file in the batch that
+The route for files that differ waits for (p1b). Option (d) was
+adopted the same day, and (p3) runs right after (p1b), before C5's
+remaining Norm parts. Delete this file in the batch that
 lands its last part, or when the owner declines it.
 
 ## The problem
@@ -237,7 +238,8 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   normalization and gluing files stay allowed until (p5) decides.
 - `scripts/check_standards.py`: a near-copy check, same-named files of
   two rungs of one extension chain with most lines identical, at the
-  threshold the decision sets, as a warning (not yet decided). Under
+  threshold of 80% unchanged lines, as a warning (decided by the owner
+  on 2026-11-13 with option (d); made in (p3)'s first batch). Under
   (b), `Parameter Inline` allowed inside a `Module Type` under
   `theories/LibCubical/` (not `Axiom`); `AGENTS.md` and
   `standards/proofs.md` change with it. Decided by the owner on
@@ -331,8 +333,9 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   standard and check changes above. Decided in part on 2026-11-13
   (decisions.md): route (b) for files identical across the rungs,
   outside normalization and gluing, with `Parameter Inline` allowed in
-  `LibCubical`'s module types. Open: the route for files that differ,
-  after (p1b), and option (d).
+  `LibCubical`'s module types; and option (d), with a near-copy
+  threshold of 80% unchanged lines. Open: the route for files that
+  differ, after (p1b).
 - (p3) Identical files converted to route (b), with their exception
   lines removed, starting with C5's. Its first batch makes the
   standards change the decision allows: `check_standards.py` accepts
@@ -341,10 +344,14 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   `standards/proofs.md` say so. Each rung's `Row.v` names its aliases'
   targets in full. A file that proves by induction or inversion is
   converted only where the interface can carry what it uses as lemmas;
-  otherwise it stays, with that reason in its exception line. (p3) may
-  start once (p1b)'s note is written; where it falls against C5's
-  remaining Norm parts is the owner's to set. C5's Norm goes on copying
-  C4's normalization as today.
+  otherwise it stays, with that reason in its exception line. The same
+  first batch enforces option (d) in `check_standards.py` (decisions.md,
+  2026-11-13): a warning on near-copies at 80% unchanged lines, and a
+  failure on a new exception line for a cubical pair outside
+  normalization and gluing not in the list as of the decision, each
+  with a regression case. (p3) runs right after (p1b), before C5's
+  remaining Norm parts (owner decision of 2026-11-13); C5's Norm then
+  goes on copying C4's normalization as today.
 - (p4) Experiment, budget six batches, on a small fragment (C1b-SNe's
   booleans and paths, then the circle): can normalization be built from
   parts per type former, each in its own modules over an interface (its

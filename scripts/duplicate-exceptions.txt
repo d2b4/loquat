@@ -5,6 +5,11 @@
 #   identical <file> <file>
 # The check fails on a duplicate not listed here, and on a line here
 # that no longer matches a duplicate.
+# Since 2026-11-13 (owner decision, option (d) of
+# docs/plans/cubical-reuse.md), a new line for a cubical file outside
+# normalization and gluing (Nbe*, Eval*, Gluing*) may not give as its
+# reason that the file imports its own rung's modules: such a file takes
+# route (b) of that plan, or its line says what in its proofs changes.
 name MLTT RPext  as LogRel-Coq: a section lemma of Introductions/Empty.v and of Introductions/Nat.v, each for its own type
 name MLTT ureflValidTy  as LogRel-Coq: Validity/Irrelevance.v and Validity/ValidityTactics.v each state it
 name LibLogRel ureflValidTy  as LogRel-Coq: ValidityIrrelevance.v and ValidityTactics.v each state it

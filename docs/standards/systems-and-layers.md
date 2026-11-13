@@ -78,6 +78,18 @@ line saying how the terms differ and each file with the modules of its
 own rung it imports (owner request of 2026-10-20). A listed exception
 with no reason, or one that no longer occurs, fails the check, so the
 list only shrinks unless a batch adds a line with its reason.
+Since 2026-11-13 (owner decision, option (d) of
+[`../plans/cubical-reuse.md`](../plans/cubical-reuse.md)), importing its
+own rung's modules is no reason for a new copy of a cubical file
+outside normalization and gluing (the `Nbe*`, `Eval*` and `Gluing*`
+files, which stay allowed until part (p5) of that plan decides): a
+file identical across rungs takes route (b) of that plan, and a new
+copy states what in its proofs changes. Lines already in the
+exceptions file stay until their files are converted. A file that
+shares its name with a file of another rung of its extension chain,
+with 80% or more of its lines unchanged from it, is a near-copy;
+`scripts/check_standards.py` warns on one, and the batch that adds it
+says in its plan what in its proofs changes.
 
 **Layers are descriptive.** The stages in [`../vision.md`](../vision.md)
 (specification, syntactic metatheory, semantic metatheory, algorithms)

@@ -7,8 +7,9 @@ this file in the batch that lands its last part. Each part leaves
 `make verify` green and may split further.
 Landed parts are in `git log -- theories/CartesianTarget`.
 The pilot (p1) of [`cubical-reuse.md`](cubical-reuse.md) is done. Its
-second pilot, (p1b), runs before the parts below (owner request of
-2026-11-13, decisions.md); they resume once its note is written.
+second pilot, (p1b), and then its part (p3) run before the parts below
+(owner decisions of 2026-11-13, decisions.md); they resume once (p3)
+is done.
 
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.

@@ -17,6 +17,29 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-13: owner decision, relayed by another session, completing
+  the next entry on how the cubical rungs share code: option (d) is
+  adopted, and part (p3) of
+  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) runs right
+  after (p1b), before C5's remaining Norm parts.
+  - Option (d): importing its own rung's modules is no reason for a new
+    copy of a cubical file outside normalization and gluing
+    (`Nbe*`, `Eval*`, `Gluing*`, allowed until (p5) decides); and a file
+    sharing its name with one of another rung of its extension chain,
+    with 80% or more of its lines unchanged (lines `diff` does not mark
+    as added, over the newer file's lines), is a near-copy, warned on,
+    whose batch says in its plan what in its proofs changes.
+    `standards/systems-and-layers.md`, `review-checklist.md` and the
+    header of `scripts/duplicate-exceptions.txt` say so from today;
+    `scripts/check_standards.py` enforces it in (p3)'s first batch: a
+    warning on near-copies, and a failure on a new exception line for
+    such a cubical pair that is not in the list as of this entry (for
+    instance a frozen copy of the list's cubical lines, which may only
+    shrink), each with a regression case.
+  - The 80% threshold is chosen for this decision, after the measure
+    the reuse plan used; the owner may change it, and a warning blocks
+    nothing.
+  - Order: (p1b), then (p3), then C5's remaining Norm parts.
 - 2026-11-13: owner decision, relayed by another session, taking part
   of the question "waits on the owner: how the cubical rungs share
   code" (part (p2) of
