@@ -17,12 +17,14 @@ Landed parts are in `git log -- theories/CartesianTarget`.
     waits on that file. Compositions at sums and identity types
     evaluate through `vcom_sum` and `vcom_id`, as compositions at
     decodings through `vcom_el` (`NbeComEl.v`, `NbeComElNe.v`):
-    - (I1)-(I3) the Kan predicate at identity types, whose
-      compositions evaluate through `vcom_id` and whose pair's
-      cofibration is `vidcof`'s: read stage by stage as `NbeComSum.v`
-      and `NbeComSumNe.v` read sums, then the predicate against an
-      identity type and along a line, as `NbeKanSum.v` gives it at
-      sums, and against every right side, as `NbeKanSumAny.v`.
+    - The Kan predicate at identity types, whose compositions
+      evaluate through `vcom_id` (read stage by stage in
+      `NbeComId.v`) and whose pair's cofibration is `vidcof`'s:
+      - (I2) the stuck composition at an identity type, as
+        `NbeComSumNe.v` reads one at a sum.
+      - (I3) the predicate against an identity type and along a
+        line, as `NbeKanSum.v` gives it at sums, and against every
+        right side, as `NbeKanSumAny.v`.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
     their clauses at the new types.
     C4's readings of a stuck composition on
