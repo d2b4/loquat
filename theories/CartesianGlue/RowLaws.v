@@ -1,4 +1,4 @@
-(** C2's row of laws: the row of `Row.v`, with the substitutions of
+(** C2's row of laws: the row of `RowContexts.v`, with the substitutions of
     C2's syntax, their computation rules at the formers that
     `LibCubical/ComGlue.v` uses, and the laws that the proofs of
     `LibCubical/ComGlueLaws.v` rewrite with, the fields of
@@ -14,24 +14,16 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require SyntaxLaws.
-From Loquat.CartesianGlue Require Row ContextLaws Induction SubstLaws SyntaxLaws.
+From Loquat.CartesianGlue Require RowContexts ContextLaws Induction SubstLaws SyntaxLaws.
 From Loquat.LibCubical Require ComGlueLawsSyntax.
 
 Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
-  Include Loquat.CartesianGlue.Row.R.
-  Definition dsubst := Loquat.CartesianInterval.Syntax.dsubst.
-  Definition dup := Loquat.CartesianInterval.Syntax.dup.
+  Include Loquat.CartesianGlue.RowContexts.R.
   Definition csubst := Loquat.CartesianInterval.Syntax.csubst.
-  Definition ty_dsubst := Loquat.CartesianGlue.Syntax.ty_dsubst.
-  Definition tm_dsubst := Loquat.CartesianGlue.Syntax.tm_dsubst.
   Definition up := Loquat.CartesianGlue.Syntax.up.
-  Definition dlift := Loquat.CartesianGlue.Syntax.dlift.
-  Definition ty_subst := Loquat.CartesianGlue.Syntax.ty_subst.
-  Definition tm_subst := Loquat.CartesianGlue.Syntax.tm_subst.
   Definition hcom_def A r r' a t b := eq_refl (hcom A r r' a t b).
   Definition dsubst_d0 sigma := eq_refl (dsubst sigma d0).
   Definition dsubst_d1 sigma := eq_refl (dsubst sigma d1).
-  Definition dsubst_dvar sigma n := eq_refl (dsubst sigma (dvar n)).
   Definition dup_0 sigma := eq_refl (dup sigma 0).
   Definition csubst_ceq sigma r s := eq_refl (csubst sigma (ceq r s)).
   Definition csubst_cor sigma a b := eq_refl (csubst sigma (cor a b)).
@@ -81,12 +73,9 @@ Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
   Definition tm_subst_glue tau a t b := eq_refl (tm_subst tau (glue a t b)).
   Definition tm_subst_unglue tau a f g := eq_refl (tm_subst tau (unglue a f g)).
   Definition tm_ren_comp := Loquat.CartesianGlue.SyntaxLaws.tm_ren_comp.
-  Definition ty_ren_dshift := Loquat.CartesianGlue.SyntaxLaws.ty_ren_dshift.
   Definition tm_ren_dshift := Loquat.CartesianGlue.SyntaxLaws.tm_ren_dshift.
   Definition ty_ren_up_shift := Loquat.CartesianGlue.ContextLaws.ty_ren_up_shift.
-  Definition ty_dsubst_ren := Loquat.CartesianGlue.SyntaxLaws.ty_dsubst_ren.
   Definition tm_dsubst_ren := Loquat.CartesianGlue.SyntaxLaws.tm_dsubst_ren.
-  Definition ty_dsubst_up_shift := Loquat.CartesianGlue.SyntaxLaws.ty_dsubst_up_shift.
   Definition tm_dsubst_up_shift := Loquat.CartesianGlue.SyntaxLaws.tm_dsubst_up_shift.
   Definition csubst_up_shift := Loquat.CartesianInterval.SyntaxLaws.csubst_up_shift.
   Definition ty_subst_dshift := Loquat.CartesianGlue.SubstLaws.ty_subst_dshift.
@@ -98,8 +87,6 @@ Module R <: Loquat.LibCubical.ComGlueLawsSyntax.LawsSyntax.
   Definition tm_dsubst_dsubst1 := Loquat.CartesianGlue.SyntaxLaws.tm_dsubst_dsubst1.
   Definition ty_ren_dsubst1 := Loquat.CartesianGlue.SyntaxLaws.ty_ren_dsubst1.
   Definition tm_ren_dsubst1 := Loquat.CartesianGlue.SyntaxLaws.tm_ren_dsubst1.
-  Definition ty_subst_dsubst1 := Loquat.CartesianGlue.SubstLaws.ty_subst_dsubst1.
-  Definition tm_subst_dsubst1 := Loquat.CartesianGlue.SubstLaws.tm_subst_dsubst1.
   Definition tm_dsubst_fill := Loquat.CartesianGlue.Induction.tm_dsubst_fill.
   Definition tm_ren_fill := Loquat.CartesianGlue.Induction.tm_ren_fill.
   Definition tm_subst_fill := Loquat.CartesianGlue.Induction.tm_subst_fill.

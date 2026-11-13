@@ -8,7 +8,6 @@ identical theories/CartesianGlue/SyntaxLaws.v theories/CartesianPiSigma/SyntaxLa
 identical theories/CartesianGlue/SubstLaws.v theories/CartesianPiSigma/SubstLaws.v
 identical theories/CartesianGlue/Induction.v theories/CartesianPiSigma/Induction.v
 identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v
-identical theories/CartesianCircle/ContextLaws.v theories/CartesianGlue/ContextLaws.v
 identical theories/CartesianCircle/CtxConv.v theories/CartesianGlue/CtxConv.v
 identical theories/CartesianCircle/EquivTyping.v theories/CartesianGlue/EquivTyping.v
 identical theories/CartesianCircle/KanSystems.v theories/CartesianGlue/KanSystems.v
@@ -54,7 +53,6 @@ identical theories/CartesianCircle/CheckerRules.v theories/CartesianGlue/Checker
 identical theories/CartesianCircle/CheckerIntro.v theories/CartesianGlue/CheckerIntro.v
 identical theories/CartesianCircle/CheckerGlue.v theories/CartesianGlue/CheckerGlue.v
 identical theories/CartesianCircle/HypInversion.v theories/CartesianGlue/HypInversion.v
-identical theories/CartesianCircle/ContextLaws.v theories/CartesianPiSigma/ContextLaws.v
 identical theories/CartesianCircle/CtxConv.v theories/CartesianPiSigma/CtxConv.v
 identical theories/CartesianCircle/KanSystems.v theories/CartesianPiSigma/KanSystems.v
 identical theories/CartesianCircle/KanTyping.v theories/CartesianPiSigma/KanTyping.v
@@ -71,7 +69,6 @@ identical theories/CartesianCircle/SubstInstances.v theories/CartesianPiSigma/Su
 identical theories/CartesianCircle/KanTyping.v theories/CartesianPaths/KanTyping.v
 identical theories/CartesianCircle/SyntaxLaws.v theories/CartesianUniverses/SyntaxLaws.v
 identical theories/CartesianCircle/SubstLaws.v theories/CartesianUniverses/SubstLaws.v
-identical theories/CartesianCircle/ContextLaws.v theories/CartesianUniverses/ContextLaws.v
 identical theories/CartesianCircle/EquivTyping.v theories/CartesianUniverses/EquivTyping.v
 identical theories/CartesianCircle/KanSystems.v theories/CartesianUniverses/KanSystems.v
 identical theories/CartesianCircle/SysLaws.v theories/CartesianUniverses/SysLaws.v
@@ -79,7 +76,6 @@ identical theories/CartesianCircle/KanTyping.v theories/CartesianUniverses/KanTy
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianUniverses/TypingInversion.v
 identical theories/CartesianCircle/Consistency.v theories/CartesianUniverses/Consistency.v
 identical theories/CartesianPaths_SNe/SubjectReduction.v theories/CartesianUniverses_SNe/SubjectReduction.v
-identical theories/CartesianCircle/ContextLaws.v theories/CartesianTarget/ContextLaws.v
 identical theories/CartesianTarget/ComLaws.v theories/CartesianUniverses/ComLaws.v
 identical theories/CartesianTarget/Induction.v theories/CartesianUniverses/Induction.v
 identical theories/CartesianCircle/EquivTyping.v theories/CartesianTarget/EquivTyping.v

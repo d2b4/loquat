@@ -1,0 +1,63 @@
+(** C3's row of contexts: the row of `Row.v`, with the operations of
+    C1a's dimension terms and of C3's syntax, C3's membership of
+    contexts, and the computations and laws that `LibCubical/Contexts.v`
+    takes, the fields of `LibCubical/ContextLaws.v`'s [ContextSyntax],
+    each bound to C3's own. `RowLaws.v` extends it.
+
+    Source: Written here, as the reuse pilot's rows
+    (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
+    names its target in full, and each computation holds by
+    [eq_refl].
+
+    System: CartesianCircle. Layer: syntax.
+
+    License: MIT. *)
+
+From Loquat.CartesianInterval Require SyntaxLaws.
+From Loquat.CartesianCircle Require Row SyntaxLaws SubstLaws.
+From Loquat.LibCubical Require ContextLaws.
+
+Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
+  Include Loquat.CartesianCircle.Row.R.
+  Definition dsubst := Loquat.CartesianInterval.Syntax.dsubst.
+  Definition dscons := Loquat.CartesianInterval.Syntax.dscons.
+  Definition dshift := Loquat.CartesianInterval.Syntax.dshift.
+  Definition dup := Loquat.CartesianInterval.Syntax.dup.
+  Definition ty_subst := Loquat.CartesianCircle.Syntax.ty_subst.
+  Definition tm_subst := Loquat.CartesianCircle.Syntax.tm_subst.
+  Definition ty_dsubst := Loquat.CartesianCircle.Syntax.ty_dsubst.
+  Definition tm_dsubst := Loquat.CartesianCircle.Syntax.tm_dsubst.
+  Definition dlift := Loquat.CartesianCircle.Syntax.dlift.
+  Definition in_ctx := Loquat.CartesianCircle.Syntax.in_ctx.
+  Definition dshift_ctx := Loquat.CartesianCircle.Syntax.dshift_ctx.
+  Definition dscons_0 r rho := eq_refl (dscons r rho 0).
+  Definition dscons_S r rho n := eq_refl (dscons r rho (S n)).
+  Definition dsubst_dvar sigma n := eq_refl (dsubst sigma (dvar n)).
+  Definition dshift_def n := eq_refl (dshift n).
+  Definition dsubst_id := Loquat.CartesianInterval.SyntaxLaws.dsubst_id.
+  Definition dup_dscons := Loquat.CartesianInterval.SyntaxLaws.dup_dscons.
+  Definition ty_dshift_def A := eq_refl (ty_dshift A).
+  Definition ty_dsubst1_def r A := eq_refl (ty_dsubst1 r A).
+  Definition tm_dsubst1_def r t := eq_refl (tm_dsubst1 r t).
+  Definition dshift_ctx_def Gamma := eq_refl (dshift_ctx Gamma).
+  Definition in_here := Loquat.CartesianCircle.Syntax.in_here.
+  Definition in_there := Loquat.CartesianCircle.Syntax.in_there.
+  Definition in_ctx_ind := Loquat.CartesianCircle.Syntax.in_ctx_ind.
+  Definition ty_dsubst_ext := Loquat.CartesianCircle.SyntaxLaws.ty_dsubst_ext.
+  Definition tm_dsubst_ext := Loquat.CartesianCircle.SyntaxLaws.tm_dsubst_ext.
+  Definition ty_dsubst_id := Loquat.CartesianCircle.SyntaxLaws.ty_dsubst_id.
+  Definition ty_dsubst_comp := Loquat.CartesianCircle.SyntaxLaws.ty_dsubst_comp.
+  Definition tm_dsubst_comp := Loquat.CartesianCircle.SyntaxLaws.tm_dsubst_comp.
+  Definition ty_dsubst_ren := Loquat.CartesianCircle.SyntaxLaws.ty_dsubst_ren.
+  Definition ty_ren_ext := Loquat.CartesianCircle.SyntaxLaws.ty_ren_ext.
+  Definition ty_ren_comp := Loquat.CartesianCircle.SyntaxLaws.ty_ren_comp.
+  Definition ty_subst_ren := Loquat.CartesianCircle.SubstLaws.ty_subst_ren.
+  Definition tm_subst_ren := Loquat.CartesianCircle.SubstLaws.tm_subst_ren.
+  Definition ty_subst_id := Loquat.CartesianCircle.SubstLaws.ty_subst_id.
+  Definition tm_subst_id := Loquat.CartesianCircle.SubstLaws.tm_subst_id.
+  Definition ty_ren_dshift := Loquat.CartesianCircle.SyntaxLaws.ty_ren_dshift.
+  Definition ty_dsubst_up_shift := Loquat.CartesianCircle.SyntaxLaws.ty_dsubst_up_shift.
+  Definition ty_dsubst1_shift := Loquat.CartesianCircle.SyntaxLaws.ty_dsubst1_shift.
+  Definition ty_subst_dsubst1 := Loquat.CartesianCircle.SubstLaws.ty_subst_dsubst1.
+  Definition tm_subst_dsubst1 := Loquat.CartesianCircle.SubstLaws.tm_subst_dsubst1.
+End R.
