@@ -245,7 +245,7 @@ here on 2026-10-18, following the papers; no code adapted.
 | `Cost/Substitution.v` | written | The usual stability order, as in `STLC/Substitution.v` |
 | `Cost/Safety.v` | written | Pierce, TAPL thm. 9.3.5 and 9.3.9; Wright and Felleisen 1994; Danielsson, POPL 2008, §3 and §9.3, for one step counting ticks, call-by-value, with no heap credit |
 | `Cost/Bound.v` | written | Soundness of the time annotations of Danielsson, POPL 2008, §9.3, restated: ticks for reductions, call-by-value for call-by-need, no amortisation over heap credit, the outer grade for the sum of nested ones |
-| `Cost/Sigma.v` | written | σ-calculus laws of Abadi, Cardelli, Curien and Lévy, JFP 1991 (authors' version): Clos, §3.1, p. 11; Id and derived laws, §3.2, pp. 17–18, as in `Fuzz/Sigma.v` |
+| `Cost/Sigma.v` | written | σ-calculus laws of Abadi, Cardelli, Curien and Lévy, JFP 1991 (authors' version): Clos, §3.1, p. 11; laws derived with §3.2's rules, pp. 17–18, as in `Fuzz/Sigma.v` |
 | `Cost/Determinism.v` | written | Software Foundations vol. 2, v7.1 (2026-08-24), Norm: step_deterministic (§Determinism), value__normal (§Reduction), step_preserves_halting (§Normalization); execution lemmas written here |
 | `Cost/Normalization.v` | written | Tait 1967 (from memory), arranged as in Software Foundations vol. 2, v7.1 (2026-08-24), Norm: §The N relation, §Membership in N_T Is Invariant Under Reduction, §Completed Proof using N, with parallel substitution of related closed terms; computation types in the direct form, where Lindley and Stark, TLCA 2005, need ⊤⊤-lifting for strong normalization |
 | `Cost/Canonicity.v` | written | Pierce, TAPL lemma 9.3.4 (canonical forms) and ch. 12 (normalization), as in `STLC/Canonicity.v`; added 2026-10-20 |

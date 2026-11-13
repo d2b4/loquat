@@ -101,15 +101,6 @@ Fixpoint subst (sigma : nat -> tm) (t : tm) : tm :=
 
 Definition subst1 (u t : tm) : tm := subst (scons u var) t.
 
-(** * Extensionality *)
-
-Lemma ren_ext t : forall xi zeta,
-  (forall x, xi x = zeta x) -> ren xi t = ren zeta t.
-Proof.
-  induction t; intros xi zeta H; simpl; f_equal;
-    auto using up_ren_ext.
-Qed.
-
 Lemma up_ext sigma tau :
   (forall x, sigma x = tau x) -> forall x, up sigma x = up tau x.
 Proof. intros H [|n]; simpl; [reflexivity | now rewrite H]. Qed.

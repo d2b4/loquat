@@ -160,9 +160,6 @@ Definition walk_body : tm :=
 Definition walk_sig (f : nat) : fdecl :=
   {| fdom := TList 1 TUnit; fcod := TUnit; fcost := 0; fbody := walk_body |}.
 
-Lemma share_zero_list : share (TList 1 TUnit) (TList 1 TUnit) (TList 0 TUnit).
-Proof. constructor; [reflexivity | constructor]. Qed.
-
 Example walk_sig_ok : sig_ok walk_sig.
 Proof.
   intros f. simpl. unfold walk_body.

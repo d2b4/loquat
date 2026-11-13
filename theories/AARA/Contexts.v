@@ -41,10 +41,6 @@ Lemma split_app G G1 G2 D D1 D2 :
   split G G1 G2 -> split D D1 D2 -> split (G ++ D) (G1 ++ D1) (G2 ++ D2).
 Proof. induction 1; intros HD; simpl; [exact HD | constructor; auto]. Qed.
 
-Lemma split_length G G1 G2 :
-  split G G1 G2 -> length G1 = length G /\ length G2 = length G.
-Proof. induction 1; simpl; [auto | lia]. Qed.
-
 Lemma split_nil G1 G2 : split [] G1 G2 -> G1 = [] /\ G2 = [].
 Proof. intros H. inversion H. auto. Qed.
 

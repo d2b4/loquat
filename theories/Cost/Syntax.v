@@ -86,27 +86,6 @@ Fixpoint subst (sigma : nat -> tm) (t : tm) : tm :=
 
 Definition subst1 (u t : tm) : tm := subst (scons u var) t.
 
-(** * Extensionality *)
-
-(** Pointwise-equal arguments give equal results, without the
-    functional extensionality axiom. *)
-
-Lemma ren_ext t : forall xi zeta,
-  (forall x, xi x = zeta x) -> ren xi t = ren zeta t.
-Proof.
-  induction t; intros xi zeta H; simpl; f_equal; auto using up_ren_ext.
-Qed.
-
-Lemma up_ext sigma tau :
-  (forall x, sigma x = tau x) -> forall x, up sigma x = up tau x.
-Proof. intros H [|n]; simpl; [reflexivity | now rewrite H]. Qed.
-
-Lemma subst_ext t : forall sigma tau,
-  (forall x, sigma x = tau x) -> subst sigma t = subst tau t.
-Proof.
-  induction t; intros sigma tau H; simpl; f_equal; auto using up_ext.
-Qed.
-
 Example subst1_example :
   subst1 tru (bind TBool (ret (var 0)) (tick (ret (var 1))))
   = bind TBool (ret tru) (tick (ret tru)).
