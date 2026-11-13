@@ -204,10 +204,10 @@ files are modules the audit files name. Under (c) the lemmas live in
 
 Open points under (b), for (p1) to settle by compiling:
 
-- Whether the included statements mention the rung's own constants or
-  aliases of them. If `Row` defines `Definition has_ty := Typing.has_ty`,
-  `rewrite` and hints in downstream files may fail to match, so `Row`
-  should re-export the rung's constants, not wrap them.
+- Settled by (p1): the included statements mention the rung's own
+  constants when the interface's fields are `Parameter Inline`, though
+  each rung's `Row.v` defines aliases (an inductive type or constructor
+  cannot realize a `Parameter`); see `docs/experiments/cubical-reuse.md`.
 - Inversion lemmas enumerate a rung's constructors, so a field
   `CubJudgments` holds for C4 does not hold for C5. They go in the
   rung's extension, not the shared interface.

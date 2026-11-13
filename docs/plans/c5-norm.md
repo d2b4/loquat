@@ -29,7 +29,15 @@ request of 2026-11-13, decisions.md).
       read at `cper` (`NbeKanIdLaws.v`):
       - (I3c) the paths, which `NbeIdOutPart.v` relates to the right
         side's composition at the path type: constant at the left end
-        where `vidcof`'s cofibration holds.
+        where `vidcof`'s cofibration holds. Route, drafted 2026-11-12:
+        where the composition reads at `σ` a pair whose cofibration
+        holds at `s`, at `s ∘ σ` along a trivial direction its base,
+        and otherwise on the cofibration its tube at the target, is a
+        pair whose cofibration holds at the identity stage (by cases at
+        `σ`; off both, `vidcof`'s disjuncts, through `com_tube_at` at
+        the clause and the tube's `cstab` at `dscons y s`); then the
+        path is related to `a0` by `cper_glue` at `A`, one later stage
+        at a time, from those pairs' own clause, as `glue_id_cof`.
       - (I3d) the cofibration: `vidcof`'s at a later stage satisfied
         exactly where its shift is (`cstab`), as `NbeSumStab.v`, and on
         both sides alike.
