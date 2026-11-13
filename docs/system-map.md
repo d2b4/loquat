@@ -811,6 +811,25 @@ runs before the work that depends on it
   products' generated text, if committed, states the judgments twice.
   From a third product, generated in the build, (g2) costs less than a
   copy. Put to the owner (decisions.md, 2026-11-13).
+- **Rows by layer.** Whether the rows of route (b), today one module
+  type per shared file chained by `Include`, with fields moved down
+  where the duplicate-name check requires, can be re-cut into a few
+  rows by what their fields are (syntax and its substitutions,
+  judgments, one row per type former), so that a newly converted file
+  needs no new row, no later batch moves fields between rows, and a
+  new rung adds a row for each new former instead of copying a chain.
+  On scratch copies outside the repository: C4's and C5's rows re-cut
+  for the files converted so far, everything built with no downstream
+  file edited, then one further file converted on the new layout,
+  counting the row edits it needed (the aim is none), with line counts
+  beside the current layout. Informs the owner's choice of the rows'
+  layout for the rest of (p3) of `docs/plans/cubical-reuse.md`
+  (decisions.md, 2026-11-13). Leaves out C1b, normalization and the
+  duplicate-name check's handling of included fields. No dedicated
+  timing builds (owner request of 2026-11-13); a batch may note a time
+  it sees. Budget: two batches. It runs after (p3)'s folding and its
+  rewriting of skip reasons, and before (p3) converts another file
+  (owner decision of 2026-11-13, relayed by another session).
 
 ## Coherence defects
 

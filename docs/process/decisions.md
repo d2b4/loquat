@@ -17,6 +17,19 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-13: owner decision, relayed by another session, scheduling
+  the design batch that item 4 of the entry on how (p3) goes on left
+  open: the rows of route (b) are tried re-cut by layer, as the map's
+  experiment "Rows by layer" (budget two batches, scratch copies), after
+  (p3)'s folding (item 2) and its rewriting of skip reasons (item 3),
+  and before (p3) converts another file. If the layered rows build with
+  no downstream file edited and a further file converted on them needs
+  no row edit, the layout is adopted for the rest of (p3), and the
+  existing rows of C1c to C5 are moved to it as (p3)'s next step. If the
+  order in which rows must compile (a row aliasing a law after the file
+  that proves it) makes the layers impractical, the note says where,
+  and (p3) goes on with the per-file rows. No dedicated timing builds,
+  per the owner's request withdrawing them.
 - 2026-11-13: owner request, relayed by another session: item 1 of
   the entry below (build time measured by clean builds, three runs
   each, before and during (p3), and again when it ends) is withdrawn,
