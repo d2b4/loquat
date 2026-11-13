@@ -536,13 +536,12 @@ identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianGlue_Plain/NbeSe
 # C1b-SNe and C4-SNe, top level (1): C4-SNe's terms are C4's, which add Π, Σ, Glue types, the circle and universes to C1b-SNe's (systems-and-layers.md), and its judgments add one universe with its codes; this reaches them through C4-SNe's Reduction, whose rules give no code a step, so the proofs cover them unchanged.
 identical theories/CartesianPaths_SNe/SubjectReduction.v theories/CartesianUniverses_SNe/SubjectReduction.v  imports C4-SNe's Reduction
 
-# C4 and C5, top level (97): C5's terms add natural numbers, the empty type, unit, sums, identity types and their codes to C4's, over C1a-Conj's cofibrations (systems-and-layers.md); these reach them through C5's Syntax, SubstLaws, KanEquations, ComLaws, ComGlue, ComGlueLaws, IdentityEquiv, Typing and IdentityLaws. Eight are C3's too, against whose copies the check reports them.
+# C4 and C5, top level (96): C5's terms add natural numbers, the empty type, unit, sums, identity types and their codes to C4's, over C1a-Conj's cofibrations (systems-and-layers.md); these reach them through C5's Syntax, SubstLaws, KanEquations, ComLaws, ComGlue, ComGlueLaws, IdentityEquiv, Typing and IdentityLaws. Eight are C3's too, against whose copies the check reports them.
 identical theories/CartesianTarget/ComLaws.v theories/CartesianUniverses/ComLaws.v  imports C5's SubstLaws, ContextLaws and KanEquations
 identical theories/CartesianTarget/Induction.v theories/CartesianUniverses/Induction.v  imports C5's Typing, ComGlueLaws and IdentityLaws
 identical theories/CartesianCircle/EquivTyping.v theories/CartesianTarget/EquivTyping.v  imports C5's Substitution
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianTarget/TypingInversion.v  imports C5's DimConv and KanTyping
 identical theories/CartesianTarget/CtxConv.v theories/CartesianUniverses/CtxConv.v  imports C5's DimConv, Substitution and CofStability
-identical theories/CartesianTarget/IdentityEquivTyping.v theories/CartesianUniverses/IdentityEquivTyping.v  instances of LibCubical's, imports C5's IdentityTyping and Inversion
 identical theories/CartesianTarget/IdentityTyping.v theories/CartesianUniverses/IdentityTyping.v  instances of LibCubical's, imports C5's IdentitySquare and Inversion
 identical theories/CartesianTarget/Computations.v theories/CartesianUniverses/Computations.v  imports C5's ReadingLaws
 identical theories/CartesianTarget/NbePerLevels.v theories/CartesianUniverses/NbePerLevels.v  imports C5's NbePer

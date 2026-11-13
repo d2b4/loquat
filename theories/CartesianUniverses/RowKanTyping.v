@@ -22,7 +22,6 @@ Module R <: Loquat.LibCubical.KanTypingRow.KanTypingJudgments.
   Definition dins1 := Loquat.CartesianInterval.Syntax.dins1.
   Definition dswap := Loquat.CartesianInterval.Syntax.dswap.
   Definition dpin1 := Loquat.CartesianInterval.Syntax.dpin1.
-  Definition cshift_ctx := Loquat.CartesianInterval.Syntax.cshift_ctx.
   Definition entails_unifier := Loquat.CartesianInterval.Unify.entails_unifier.
   Definition dins1_S n := eq_refl (dins1 (S n)).
   Definition dswap_SS n := eq_refl (dswap (S (S n))).

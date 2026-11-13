@@ -86,7 +86,6 @@ Module R <: Loquat.LibCubical.ComU.UniverseSyntax.
   Definition tm_dsubst_fill := Loquat.CartesianTarget.ComLaws.tm_dsubst_fill.
   Definition tm_ren_fill := Loquat.CartesianTarget.ComLaws.tm_ren_fill.
   Definition tm_subst_fill := Loquat.CartesianTarget.ComLaws.tm_subst_fill.
-  Definition lam := Loquat.CartesianTarget.Syntax.lam.
   Definition dshift_dim := Loquat.CartesianInterval.Syntax.dshift_dim.
   Definition dup_S sigma n := eq_refl (dup sigma (S n)).
   Definition dshift_dim_dvar n := eq_refl (dshift_dim (dvar n)).

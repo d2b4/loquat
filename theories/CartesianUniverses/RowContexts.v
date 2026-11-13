@@ -2,11 +2,12 @@
     C1a's dimension terms and of C4's syntax, C4's membership of
     contexts, and the computations and laws that `LibCubical/Contexts.v`
     takes, the fields of `LibCubical/ContextLaws.v`'s [ContextSyntax],
-    each bound to C4's own, with the substitution of cofibrations and
-    five computations and laws of the substitutions, which `RowLaws.v`
-    and `RowKanTyping.v` both take, and the decoding [TEl] of codes,
-    which `RowLaws.v` and `RowIsEquivTyping.v` both take. `RowLaws.v`
-    extends it.
+    each bound to C4's own; and the fields that two of the rows above it
+    both take (`RowLaws.v`, `RowKanTyping.v`,
+    `RowIdentityEquivTyping.v`, `RowIsEquivTyping.v`): the substitution
+    of cofibrations and the shift of their contexts, five computations
+    and laws of the substitutions, the function former [lam] and the
+    decoding [TEl] of codes. `RowLaws.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -71,4 +72,6 @@ Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
   Definition ty_dsubst_dsubst1 := Loquat.CartesianUniverses.SyntaxLaws.ty_dsubst_dsubst1.
   Definition tm_dsubst_dsubst1 := Loquat.CartesianUniverses.SyntaxLaws.tm_dsubst_dsubst1.
   Definition TEl := Loquat.CartesianUniverses.Syntax.TEl.
+  Definition lam := Loquat.CartesianUniverses.Syntax.lam.
+  Definition cshift_ctx := Loquat.CartesianInterval.Syntax.cshift_ctx.
 End R.

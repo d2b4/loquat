@@ -58,10 +58,11 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/IdentitySquare.v` | written | C4's `IdentitySquare.v`; the proofs are `LibCubical/IdentitySquare.v`'s; holds `IsEquivTyping.v`'s three laws of `is_equiv` under single substitution since 2026-11-13 |
 | `CartesianTarget/GlueTyping.v` | written | `LibCubical/GlueTypingRow.v` at C5's row of the typing of Glue, since 2026-11-13, whose lemmas are `LibCubical/GlueTyping.v`'s, but `glue_inv`; C4's `GlueTyping.v` |
 | `CartesianTarget/ComGlueTyping.v` | written | C4's `ComGlueTyping.v`; its proofs are `LibCubical/ComGlueTyping.v`'s |
-| `CartesianTarget/IdentityTyping.v` | written | C4's `IdentityTyping.v`; the proofs are `LibCubical/IdentityTyping.v`'s |
-| `CartesianTarget/IdentityEquivTyping.v` | written | C4's `IdentityEquivTyping.v`; the proofs are `LibCubical/IdentityEquivTyping.v`'s |
+| `CartesianTarget/IdentityTyping.v` | written | C4's `IdentityTyping.v`; the proofs are `LibCubical/IdentityTyping.v`'s; holds `IdentityEquivTyping.v`'s four laws of the identity equivalence's types since 2026-11-13 |
+| `CartesianTarget/IdentityEquivTyping.v` | written | `LibCubical/IdentityEquivTypingRow.v` at C5's row of the typing of the identity equivalence, since 2026-11-13, whose lemmas are `LibCubical/IdentityEquivTyping.v`'s; its four laws of the identity equivalence's types moved to `IdentityTyping.v`; C4's `IdentityEquivTyping.v`; the proofs are `LibCubical/IdentityEquivTyping.v`'s |
+| `CartesianTarget/RowIdentityEquivTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's contractible types, homotopy fibers, identity equivalence and `is_equiv`, and the rules and lemmas for `LibCubical/IdentityEquivTypingRow.v` |
 | `CartesianTarget/IsEquivTyping.v` | written | `LibCubical/IsEquivTypingRow.v` at C5's row of the typing of `is_equiv`, since 2026-11-13, whose lemmas are `LibCubical/IsEquivTyping.v`'s; its three laws of `is_equiv` under single substitution moved to `IdentitySquare.v`; C4's `IsEquivTyping.v`; the proofs are `LibCubical/IsEquivTyping.v`'s |
-| `CartesianTarget/RowIsEquivTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's universes, contractible types, homotopy fibers, identity equivalence and `is_equiv`, and the rules and lemmas for `LibCubical/IsEquivTypingRow.v` |
+| `CartesianTarget/RowIsEquivTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's row of the typing of the identity equivalence with its universes, and the rules and lemmas for `LibCubical/IsEquivTypingRow.v` |
 | `CartesianTarget/CircleTyping.v` | written | C4's `CircleTyping.v`; the proofs of the right sides are `LibCubical/CircleTyping.v`'s |
 | `CartesianTarget/ComUTyping.v` | written | C4's `ComUTyping.v`; the proofs are `LibCubical/ComUTyping.v`'s |
 | `CartesianTarget/CodeInversion.v` | written | C4's `CodeInversion.v` |

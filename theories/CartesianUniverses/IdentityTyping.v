@@ -1,6 +1,8 @@
 (** The centre and the contraction of each homotopy fiber of the
     identity of any type of C4, typed, which the identity equivalence
-    ([IdentityEquivTyping.v]) and the typing of [com_u] (ComU.v) need.
+    ([IdentityEquivTyping.v]) and the typing of [com_u] (ComU.v) need;
+    and the laws of the identity equivalence's types that the row of
+    [IdentityEquivTyping.v] takes.
 
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
@@ -144,3 +146,40 @@ Lemma contraction_typed phi Gamma A :
     (TPi (fibX A)
        (TPath (ty_dshift (ty_ren S (fibX A))) (pair (var 1) (plam (var 1))) (var 0))).
 Proof. apply (gen LibCubical.IdentityTyping.contraction_typed). Qed.
+
+(** * Laws of the identity equivalence's types
+
+    The laws that the row of `IdentityEquivTyping.v`
+    ([RowIdentityEquivTyping.v]) takes for LibCubical's
+    [IdentityEquivTypingRow.v]. *)
+
+(** The contraction's type is the family of [contractible] at the centre. *)
+Lemma contraction_type_eq A :
+  TPi (fibX A) (TPath (ty_dshift (ty_ren S (fibX A))) (pair (var 1) (plam (var 1))) (var 0))
+  = ty_subst1 centre (TPi (ty_ren S (fibX A))
+      (TPath (ty_dshift (ty_ren S (ty_ren S (fibX A)))) (var 1) (var 0))).
+Proof.
+  unfold ty_subst1; cbn [ty_subst tm_subst]; rewrite ty_subst_dshift, ty_subst_up_shift.
+  fold (ty_subst1 centre (ty_ren S (fibX A))); now rewrite ty_subst1_shift.
+Qed.
+
+(** The type of the proof that the identity is an equivalence is the family of [equiv] at the
+    identity. *)
+Lemma is_equiv_id_eq A :
+  is_equiv A A id_fun = ty_subst1 id_fun (is_equiv (ty_ren S A) (ty_ren S A) (var 0)).
+Proof.
+  unfold ty_subst1, is_equiv; cbn [ty_subst].
+  rewrite ty_subst_contractible, ty_subst_hfiber, !ty_subst_up_shift.
+  fold (ty_subst1 id_fun (ty_ren S A)); now rewrite ty_subst1_shift.
+Qed.
+
+Lemma ty_ren_pi2 T B :
+  ty_ren S (ty_ren S (TPi T (ty_ren S B))) =
+  TPi (ty_ren S (ty_ren S T)) (ty_ren S (ty_ren S (ty_ren S B))).
+Proof. cbn; f_equal; rewrite !ty_ren_comp; now apply ty_ren_ext. Qed.
+
+Lemma equiv_snd_id A :
+  ty_subst1 id_fun (TPi (ty_ren S A)
+    (contractible (hfiber (ty_ren S (ty_ren S A)) (ty_ren S (ty_ren S A)) (var 1) (var 0))))
+  = is_equiv A A id_fun.
+Proof. symmetry; exact (is_equiv_id_eq A). Qed.
