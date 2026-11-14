@@ -438,3 +438,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSemComTypes.v` | written | C4's `NbeSemComTypes.v` (CartesianUniverses) |
 | `CartesianTarget/NbeSemComGlue.v` | written | C4's `NbeSemComGlue.v` (CartesianUniverses), with the hypothesis of `ckan_line_ckv` a premise |
 | `CartesianTarget/NbeSemNat.v` | written | C5's `NbeSemForm.v`, `NbeSemCodes.v` and `NbeSemLiftCon.v` for `bool`; C4 has no natural numbers, empty type or unit, new |
+| `CartesianTarget/NbeSemSum.v` | written | C5's `NbeSemForm.v` for `Σ` types and `bool`; C4 has no sums, new |
