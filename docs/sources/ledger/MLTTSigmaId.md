@@ -113,7 +113,6 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/Validity/Introductions/SigmaPair.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d`, its section `PairRed`; since 2026-11-13 its lemmas are in `LibLogRel/ValidityIntroSigmaPair.v`, which this file re-exports, restating `pairCongValid` and `sigEtaValid` |
 | `MLTTSigmaId/Validity/Introductions/Id.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Id.v` at `9ca549d`, up to `idElimMotiveScons2Red`; since 2026-11-13 its validity lemmas are in `LibLogRel/ValidityIntroId.v`, which this file re-exports, restating `IdValidU` and `reflValid` |
 | `MLTTSigmaId/Validity/Introductions/IdElim.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Id.v` at `9ca549d` [44] |
-| `MLTTSigmaId/Fundamental/Cases.v` | adapted | The same file, the cases from `FundConNil` to `FundTmEqFunEta`, as in `MLTT/Fundamental/Cases.v` |
 | `MLTTSigmaId/Fundamental/CasesId.v` | ported | The same file, the cases from `FundTyId` to `FundTmEqIdElimRefl` |
 | `MLTTSigmaId/Fundamental/Fundamental.v` | ported | The same file, from `Fundamental` to the end |
 | `MLTTSigmaId/TypingProperties/NormalisationDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/NormalisationDefinition.v` at `9ca549d` [45] |
