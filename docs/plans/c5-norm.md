@@ -37,7 +37,9 @@ is done.
     well-founded predecessors (`nwf`; `NbeComNatWf.v` for compositions;
     decisions.md, 2026-11-14), and `natrec` over a computation of its
     scrutinee, read at zero as its base and at a successor as its step
-    under the recursive call (`NbeNatrecStep.v`): next `natrec`'s
+    under the recursive call (`NbeNatrecStep.v`), and at a neutral
+    over computations (`NbeNeNatrec.v`), where both read the neutral
+    `natrec` of common readbacks (`NbeSemNatrecNe.v`): next `natrec`'s
     congruence `E_natrec`, `T_natrec`, stage by stage by induction on
     the left scrutinee's `nwf`, then its computation rules `E_natrec_zero`,
     `E_natrec_succ`, which the successor case types with it; then

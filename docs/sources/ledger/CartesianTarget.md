@@ -453,3 +453,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSemSumrec.v` | written | C5's `NbeSemIf.v` (`csem_if`), the congruence of `if`; C4 has no sums, new |
 | `CartesianTarget/NbeNeNatrec.v` | written | C5's `NbeSemEmptyrec.v`, the empty type's eliminator at a normal form, and `NbeNeSumrec.v` for branches read back under reflected variables; C4 has no natural numbers, new |
 | `CartesianTarget/NbeNatrecStep.v` | written | C5's `NbeSemSumrecInj.v`, `rcof_sumrec_inj`, whose branch binds the payload where the step binds the predecessor and the recursive call; C4 has no natural numbers, new |
+| `CartesianTarget/NbeSemNatrecNe.v` | written | C5's `NbeSemIfStage.v`, `if_branch_rb` and `if_stage_ne`, and `NbeSemSumrecNe.v`, `sumrec_branch_rb`, whose branches bind no variable or one where the step binds two; C4 has no natural numbers, new |
