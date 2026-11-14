@@ -28,21 +28,14 @@ is done.
       a line, as `NbeKanSum.v` gives it at sums, and against every
       right side, as `NbeKanSumAny.v`. In parts, after the relation
       read at `cper` (`NbeKanIdLaws.v`):
-      - (I3c) the paths, which `NbeIdOutPart.v` relates to the right
-        side's composition at the path type: constant at the left end
-        where `vidcof`'s cofibration holds. Its first half is
-        `NbeIdLeft.v`'s `id_left_at`: where the composition reads at
-        `σ` a pair whose cofibration holds at `s`, it reads at `s ∘ σ`
-        its base or its tube at the target, a pair whose cofibration
-        holds at the identity stage. Left: the path related to `a0` by
-        `cper_glue` at `A`, one later stage at a time, from those
-        pairs' own clause (`cper_id_elim`), as `glue_id_cof`.
       - (I3d) the cofibration: `vidcof`'s at a later stage satisfied
         exactly where its shift is (`cstab`), as `NbeSumStab.v`, and on
         both sides alike.
       - (I3e) `ckan_at_id` against an identity type, and `ckan_line_id`,
         as `NbeKanSumEnds.v`, `NbeKanSumInj.v`, `NbeKanSumNe.v` and
-        `NbeKanSum.v`.
+        `NbeKanSum.v`. The composition's path is related to the right
+        side's composition at the path type by `NbeIdOutPart.v`, and to
+        `a0` where its pair's cofibration holds by `NbeIdLeftPath.v`.
       - (I3f) an identity type against every right side, as
         `NbeKanSumAny.v`.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
