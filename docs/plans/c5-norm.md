@@ -39,9 +39,13 @@ is done.
     scrutinee, read at zero as its base and at a successor as its step
     under the recursive call (`NbeNatrecStep.v`), and at a neutral
     over computations (`NbeNeNatrec.v`), where both read the neutral
-    `natrec` of common readbacks (`NbeSemNatrecNe.v`): next `natrec`'s
-    congruence `E_natrec`, `T_natrec`, stage by stage by induction on
-    the left scrutinee's `nwf`, then its computation rules `E_natrec_zero`,
+    `natrec` of common readbacks (`NbeSemNatrecNe.v`), and where it
+    reads zero or a successor at every stage, related to its base or to
+    its step under the predecessor, related at `nat`, and the recursive
+    call (`NbeSemNatrecStage.v`): next `natrec`'s congruence
+    `E_natrec`, `T_natrec`, stage by stage by induction on the left
+    scrutinee's `nwf`, the step's motive converted through
+    `nat_rel_succ_pred`, then its computation rules `E_natrec_zero`,
     `E_natrec_succ`, which the successor case types with it; then
     `idJ`'s, after `id_at`'s neutral case asks a reading at an identity type,
     as `sum_at`'s asks one at a sum (decisions.md, 2026-11-14),
