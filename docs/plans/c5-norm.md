@@ -48,12 +48,21 @@ is done.
     `E_natrec_succ` (`NbeSemNatrecComp.v`), with `id_at`'s neutral case
     asking a reading at an identity type (`cneut_id`), as `sum_at`'s
     asks one at a sum (decisions.md, 2026-11-14), and `idJ` at a neutral
-    scrutinee, read as the neutral `idJ` (`NbeNeIdJ.v`); next the rest
-    of `idJ`'s rules: at a pair, with its computation rule `E_idJ_pair`,
-    and its congruence `E_idJ`, `T_idJ`, whose neutral case may need `teq_id`'s neutral clause at every stage
-    after the reading's, as `teq_sum`'s has, then the equations of composition at them (`E_com_zero`,
-    `E_com_succ`, `E_com_inl`, `E_com_inr`, `E_com_id`), whose right
-    sides they type.
+    scrutinee, read as the neutral `idJ` (`NbeNeIdJ.v`), and the
+    equations of composition at `nat`, `E_com_zero` and `E_com_succ`
+    (`NbeSemComNat.v`); next the equations of composition at sums and
+    identity types (`E_com_inl`, `E_com_inr`, `E_com_id`), whose right
+    sides the rules above type, then the rest of `idJ`'s rules: at a
+    pair, with its computation rule `E_idJ_pair`, and its congruence
+    `E_idJ`, `T_idJ`, whose neutral case may need `teq_id`'s neutral
+    clause at every stage after the reading's, as `teq_sum`'s has.
+    `idJ` at a pair waits on a route: `vidJ` evaluates `idJ_pair` with
+    the pair's path as a variable, so the step needs the open
+    `idJ_pair` related at environments whose path is constant where
+    the pair's cofibration holds, which the judgments of
+    `NbeSemJudg.v`, over every related environment, do not state
+    (`TransportTyping.v`'s `has_ty_idJ_pair` is the syntactic proof to
+    follow).
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
     their clauses at the new types.
     C4's readings of a stuck composition on
