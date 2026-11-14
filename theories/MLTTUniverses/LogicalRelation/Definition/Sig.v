@@ -9,56 +9,17 @@
     replaced by the families of term relations of Pi.v; the relation of
     the second projections is indexed by the first projections rather
     than by the proof that they are related.
+    The definitions are generic over the terms and come from
+    LibLogRel.LogRelSigProp, which this file re-exports; they are named
+    here for this system's pairs and projections.
 
     System: MLTTUniverses. Layer: semantic metatheory.
 
     License: MIT. *)
 
 From Loquat.MLTTUniverses.Syntax Require Import All.
-From Loquat.MLTTUniverses Require Import GenericAll.
-From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Pi.
+From Loquat.LibLogRel Require Export LogRelSigProp.
 
-Section Sig.
-  Context `{ta : tag}
-    `{!WfContext ta} `{!WfType ta} `{!Typing ta}
-    `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
-    `{!RedType ta} `{!RedTerm ta}.
-
-  Variables (Γ : context) (A B : term) (ΣA : ParamRedTy tSig Γ A B)
-    (RA : DomRel Γ) (RB : CodRel Γ).
-
-  (** A pair in weak-head normal form is reducible when its components
-      are related to themselves in every weakening of [Γ], or when it is
-      a neutral. *)
-  Inductive isLRPair : term -> Prop :=
-  | PairLRPair (A' B' a b : term) :
-      [Γ |- A'] ->
-      [Γ |- domL ΣA ≅ A'] ->
-      [Γ |- B'[a..]] ->
-      [Γ |- (codL ΣA)[a..] ≅ B'[a..]] ->
-      (forall Δ (ρ : Δ ≤ Γ), [|- Δ] -> RA Δ ρ a⟨ρ⟩ a⟨ρ⟩) ->
-      (forall Δ (ρ : Δ ≤ Γ), [|- Δ] -> RB Δ ρ a⟨ρ⟩ a⟨ρ⟩ b⟨ρ⟩ b⟨ρ⟩) ->
-      isLRPair (tPair A' B' a b)
-  | NeLRPair (p : term) :
-      [Γ |- p ~ p : outTy ΣA] ->
-      isLRPair p.
-
-  (** Two terms are reducibly equal pairs when they reduce to reducible
-      pairs, convertible, whose first and second projections are
-      related, in every weakening of [Γ]. *)
-  Inductive SigRedTmEq (t u : term) : Prop :=
-  | Build_SigRedTmEq (nfL nfR : term)
-      (redL : [Γ |- t :⤳*: nfL : outTy ΣA])
-      (redR : [Γ |- u :⤳*: nfR : outTy ΣA])
-      (pairL : isLRPair nfL)
-      (pairR : isLRPair nfR)
-      (eq : [Γ |- nfL ≅ nfR : outTy ΣA])
-      (eqFst : forall Δ (ρ : Δ ≤ Γ), [|- Δ] ->
-        RA Δ ρ (tFst nfL⟨ρ⟩) (tFst nfR⟨ρ⟩))
-      (eqSnd : forall Δ (ρ : Δ ≤ Γ), [|- Δ] ->
-        RB Δ ρ (tFst nfL⟨ρ⟩) (tFst nfR⟨ρ⟩) (tSnd nfL⟨ρ⟩) (tSnd nfR⟨ρ⟩)).
-
-End Sig.
-
-Arguments isLRPair {_ _ _ _ _ _ Γ A B} ΣA RA RB _.
-Arguments SigRedTmEq {_ _ _ _ _ _ _ _ _ Γ A B} ΣA RA RB t u.
+Notation isLRPair := (LogRelSigProp.isLRPairProp (term := term) (Pair := tPair)).
+Notation SigRedTmEq :=
+  (LogRelSigProp.SigRedTmEq (term := term) (Pair := tPair) (Fst := tFst) (Snd := tSnd)).

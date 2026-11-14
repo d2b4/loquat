@@ -273,9 +273,9 @@ identical theories/MLTTTarget/LogicalRelation/Definition/Empty.v theories/MLTTUn
 identical theories/MLTTTarget/LogicalRelation/Definition/Id.v theories/MLTTUniverses/LogicalRelation/Definition/Id.v  imports D5's GenericAll, Syntax/All
 identical theories/MLTTTarget/LogicalRelation/Definition/Nat.v theories/MLTTUniverses/LogicalRelation/Definition/Nat.v  imports D5's Syntax/All
 identical theories/MLTTTarget/LogicalRelation/Definition/Neutral.v theories/MLTTUniverses/LogicalRelation/Definition/Neutral.v  imports D5's Syntax/All
-identical theories/MLTTTarget/LogicalRelation/Definition/Pi.v theories/MLTTUniverses/LogicalRelation/Definition/Pi.v  imports D5's GenericAll, Syntax/All
+identical theories/MLTTTarget/LogicalRelation/Definition/Pi.v theories/MLTTUniverses/LogicalRelation/Definition/Pi.v  imports D5's Syntax/All
 identical theories/MLTTTarget/LogicalRelation/Definition/Prelude.v theories/MLTTUniverses/LogicalRelation/Definition/Prelude.v  imports D5's Syntax/All
-identical theories/MLTTTarget/LogicalRelation/Definition/Sig.v theories/MLTTUniverses/LogicalRelation/Definition/Sig.v  imports D5's GenericAll, LogicalRelation/Definition/Pi, Syntax/All
+identical theories/MLTTTarget/LogicalRelation/Definition/Sig.v theories/MLTTUniverses/LogicalRelation/Definition/Sig.v  imports D5's Syntax/All
 identical theories/MLTTTarget/LogicalRelation/Definition/Universe.v theories/MLTTUniverses/LogicalRelation/Definition/Universe.v  imports D5's Syntax/All
 
 # D3 and D5, TypingProperties/ (11): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, DeclarativeInstances and Fundamental/Fundamental.
