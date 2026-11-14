@@ -466,3 +466,5 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSemGuard.v` | written | C5's `NbeSemJudg.v`, the judgments, over substitutions whose head is guarded by a cofibration; C4 has no identity types, new |
 | `CartesianTarget/NbeSemGuardEquiv.v` | written | C5's `NbeSemJudg.v`, the judgments' rules of equivalence, conversion and stronger hypotheses, over guarded substitutions; C4 has no identity types, new |
 | `CartesianTarget/NbeSemGuardPath.v` | written | C5's `NbeSemPath.v` and `NbeSemPathLam.v`, the rules of path types, over guarded substitutions; C4 has no identity types, new |
+| `CartesianTarget/NbeSemGuardId.v` | written | C5's `NbeSemForm.v` (`csem_kripke`) and `NbeSemId.v`, the formation of identity types and identity pairs, over guarded substitutions; C4 has no identity types, new |
+| `CartesianTarget/NbeSemGuardSplit.v` | written | C5's `NbeSemSplit.v`, the typing of a split, over guarded substitutions; C4 has no identity types, new |

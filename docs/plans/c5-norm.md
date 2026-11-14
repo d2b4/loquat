@@ -57,13 +57,14 @@ is done.
     as `teq_sum`'s has (`NbePer.v`, produced by `NbeIdClause.v`);
     and judgments guarded at a head constant where a cofibration holds
     (`NbeSemGuard.v`, `NbeSemGuardEquiv.v`; decisions.md, 2026-11-14),
-    with path types in them (`NbeSemGuardPath.v`);
+    with path types (`NbeSemGuardPath.v`), identity types and pairs
+    (`NbeSemGuardId.v`) and splits (`NbeSemGuardSplit.v`) in them;
     next the rest of `idJ`'s rules, at a pair through the guarded
     judgments, since `vidJ` evaluates `idJ_pair` with the pair's path
     as the head of a context guarded by the pair's cofibration:
     - the guarded rules of the other formers `idJ_pair` uses: pairs at
-      Σ types and the singleton, identity pairs and types, `tsplit`,
-      a motive's instance at a guarded term (`ty_subst1`), and
+      Σ types and the singleton, a motive's instance at a guarded term
+      (`ty_subst1`), and
       composition with its Kan premises (`NbeSemCom.v`'s
       `csem_com_at`, whose premises are judgments);
     - `idJ_pair` judged over guarded substitutions, following
