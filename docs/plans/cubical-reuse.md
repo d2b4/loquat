@@ -10,7 +10,9 @@ Files that differ between rungs stay restated, as near-copies under
 option (d): route (g), tried by the second pilot (p1b)
 (`docs/experiments/cubical-reuse-route-g.md`), is not adopted (owner
 decision of 2026-11-13). Option (d) was adopted
-the same day, and (p3) runs next, before C5's remaining Norm parts. Delete this file in the batch that
+the same day. Part (p3), the conversion of identical files, was done
+on 2026-11-13: what it could not convert keeps a reason in its
+exception line. Delete this file in the batch that
 lands its last part, or when the owner declines it.
 
 ## The problem
@@ -278,24 +280,6 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   as near-copies under option (d); route (g) is not adopted (owner
   decision of 2026-11-13, on (p1b)'s evidence and an independent
   review of it). (p2) is decided.
-- (p3) Identical files converted to route (b), with their exception
-  lines removed from `scripts/duplicate-exceptions.txt` and
-  `scripts/duplicate-exceptions-cubical.txt`, starting with those C5
-  holds. Each file is converted in every rung that holds an identical
-  copy, C2 to C5 alike, since one functor serves them all (owner
-  decision of 2026-11-13). Each rung's `Row.v` names its aliases'
-  targets in full. A file that proves by induction or inversion is
-  converted only where the interface can carry what it uses as lemmas;
-  otherwise it stays, with that reason in its exception line. (p3) runs
-  next, before C5's remaining Norm parts (owner decision of 2026-11-13);
-  C5's Norm then goes on copying C4's normalization as today.
-  - Owner decision of 2026-11-13 (decisions.md), after a review of the
-    first thirteen batches: (2) fold `KanTyping.v` and `KanSystems.v`
-    into their functors once C1b no longer uses them (`GlueTyping.v`
-    was folded on 2026-11-13); convert each further
-    wrapper file to one functor file; (3) write each skip's reason in
-    its exception lines, in both lists. Its item (1), build time, was
-    withdrawn the same day.
 - (p4) Experiment, budget six batches, on a small fragment (C1b-SNe's
   booleans and paths, then the circle): can normalization be built from
   parts per type former, each in its own modules over an interface (its
@@ -347,7 +331,10 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   1. The D-ladder's deduplication into `LibLogRel` (the backlog's line
      of 2026-10-19).
   2. Normalization and gluing copies, C2 to C5, once (p5) adopts a
-     route for them.
+     route for them. With them, `KanTyping.v` and `KanSystems.v` are
+     folded into their functors once C1b no longer uses them, as its
+     gluing does today (owner decision of 2026-11-13, item (2) of the
+     entry on the review of (p3)'s first thirteen batches).
   Identical files that route (b) could not take in (p3), and files that
   differ between rungs, stay restated with their reasons: route (g) is
   not adopted (owner decision of 2026-11-13).
@@ -379,5 +366,5 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
 - Under (e), the rung's files leave the source tree, which the
   standards and tools assume they are in.
 - Converting files while C5's Norm is in progress conflicts with it;
-  (p3) converts only C5's files outside normalization, and (p6) waits
-  until C5's Norm is done.
+  (p3) converted only C5's files outside normalization, and (p6)'s
+  second item waits until C5's Norm is done.

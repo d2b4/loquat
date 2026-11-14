@@ -338,25 +338,25 @@ identical theories/MLTTTarget/Validity/Introductions/Var.v theories/MLTTUniverse
 identical theories/MLTTTarget/AxiomsTyping.v theories/MLTTUnivalence/AxiomsTyping.v  imports D5's Axioms, GenericConsequences, GenericDerived and more
 
 # C1c and C2, top level (6): C2's terms add Glue types to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C2's Syntax and Typing, whose cases the proofs cover unchanged, and through C2's completeness model, whose relations have Glue clauses.
-identical theories/CartesianGlue/SyntaxLaws.v theories/CartesianPiSigma/SyntaxLaws.v  imports C2's Syntax
-identical theories/CartesianGlue/SubstLaws.v theories/CartesianPiSigma/SubstLaws.v  imports C2's SyntaxLaws
+identical theories/CartesianGlue/SyntaxLaws.v theories/CartesianPiSigma/SyntaxLaws.v  stays copied: its laws go by the mutual induction ty_tm_mut on the rung's types and terms and compute its renamings and substitutions with simpl at each constructor, which a row could carry only as the laws themselves
+identical theories/CartesianGlue/SubstLaws.v theories/CartesianPiSigma/SubstLaws.v  stays copied: its laws go by the mutual induction ty_tm_mut on the rung's types and terms and compute its renamings and substitutions with simpl at each constructor, which a row could carry only as the laws themselves
 identical theories/CartesianGlue/Induction.v theories/CartesianPiSigma/Induction.v  stays copied: it holds the Scheme and Combined Scheme commands over the rung's inductive judgments, which Rocq derives from those inductive types themselves and a functor over a row cannot state, and laws whose proofs unfold fill and the right sides of the Kan equations and compute the rung's substitutions with simpl, which a row could carry only as fields giving each definition's clauses
-identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v  imports C2's NormalSystems and ComPathTyping
+identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v  stays copied: com_bool_nf goes by cases on the rung's normal forms (destruct nb, discriminate) and computes its dimension substitutions at TBool with change, which a row could carry only as these lemmas themselves
 identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianPiSigma/NbeSemJudg.v  imports C2's NbeReifyTy, NbeSubst, SubstLaws and EvalStageExt
 identical theories/CartesianGlue/NbeSemIfStage.v theories/CartesianPiSigma/NbeSemIfStage.v  imports C2's NbeSemMotive and SubstLaws
 
 # C2 and C3, top level (102): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer, NbeRegular, NbePerExt, NbePerLaws, NbeGlue, NbeSim, NbeCofinal and NbePerRen, whose cases the proofs cover unchanged.
 identical theories/CartesianCircle/IdentityEquiv.v theories/CartesianGlue/IdentityEquiv.v  not converted: it states the identity equivalence of bool alone, not of any type as LibCubical/IdentityEquiv.v does for C4 and C5, so that functor does not give it, and its proofs unfold its definitions and compute with cbn before applying the rung's rules; left by (p3)'s fourth batch
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianGlue/TypingInversion.v  stays copied: if_inv, com_inv and split_inv go by induction on the rung's typing and inversion on its terms, and subst_ok_conv by inversion on its contexts, which a row could carry only as the lemmas themselves
-identical theories/CartesianCircle/Normalization.v theories/CartesianGlue/Normalization.v  imports C3's OpenFundamental and Restriction
-identical theories/CartesianCircle/RenLaws.v theories/CartesianGlue/RenLaws.v  imports C3's ReadingLaws
+identical theories/CartesianCircle/Normalization.v theories/CartesianGlue/Normalization.v  stays copied: osub_id goes by induction on the context and inversion on the rung's wf_ctx and in_ctx, which a row could carry only as the lemma itself
+identical theories/CartesianCircle/RenLaws.v theories/CartesianGlue/RenLaws.v  stays copied: its laws go by induction on the rung's types and cases on its terms and readings, computing rd_ren, rnfo and rsys with simpl, which a row could carry only as the laws themselves
 identical theories/CartesianCircle/NbeClaws.v theories/CartesianGlue/NbeClaws.v  imports C3's NbeS1Laws
 identical theories/CartesianCircle/NbePerLawsGlue.v theories/CartesianGlue/NbePerLawsGlue.v  imports C3's NbePerGlue
 identical theories/CartesianCircle/NbeBoolLaws.v theories/CartesianGlue/NbeBoolLaws.v  imports C3's NbeRegular
 identical theories/CartesianCircle/NbePerShiftGlue.v theories/CartesianGlue/NbePerShiftGlue.v  imports C3's NbePerExt and EvalStage
 identical theories/CartesianCircle/NbeCtx.v theories/CartesianGlue/NbeCtx.v  imports C3's NbePerLaws and NbeRegular
 identical theories/CartesianCircle/NbeNeUnglue.v theories/CartesianGlue/NbeNeUnglue.v  imports C3's NbeGlueGlue, NbeNePath, NbePerShiftGlue and NbePerGlue
-identical theories/CartesianCircle/IfReadings.v theories/CartesianGlue/IfReadings.v  imports C3's Evaluation
+identical theories/CartesianCircle/IfReadings.v theories/CartesianGlue/IfReadings.v  stays copied: its laws go by cases on the rung's readings and terms and compute vif with cbn, which a row could carry only as the laws themselves
 identical theories/CartesianCircle/NbeReifyTyCases.v theories/CartesianGlue/NbeReifyTyCases.v  imports C3's NbeReify and Equivalences
 identical theories/CartesianCircle/NbeNeIf.v theories/CartesianGlue/NbeNeIf.v  imports C3's NbeReifyTy and IfReadings
 identical theories/CartesianCircle/NbeSubst.v theories/CartesianGlue/NbeSubst.v  imports C3's NbeSim, NbeCofinal, NbeCtx and more
@@ -442,18 +442,18 @@ identical theories/CartesianCircle/GluingComGlue.v theories/CartesianGlue/Gluing
 identical theories/CartesianCircle/GluingComGlueRule.v theories/CartesianGlue/GluingComGlueRule.v  imports C3's GluingComGlue and ComGlueTyping
 identical theories/CartesianCircle/GluingComGlueValid.v theories/CartesianGlue/GluingComGlueValid.v  imports C3's GluingComGlueRule, GluingPiSigma, ComGlueTyping, Injectivity and more
 identical theories/CartesianCircle/GluingSubst.v theories/CartesianGlue/GluingSubst.v  imports C3's GluingSim, GluingValid, CofStability, ContextLaws and more
-identical theories/CartesianCircle/CheckerCases.v theories/CartesianGlue/CheckerCases.v  imports C3's Inversion, Decision, HypInversion, Whd and more
-identical theories/CartesianCircle/CheckerRules.v theories/CartesianGlue/CheckerRules.v  imports C3's CheckerCases, PathInversion, TypingInversion and more
-identical theories/CartesianCircle/CheckerIntro.v theories/CartesianGlue/CheckerIntro.v  imports C3's CheckerCases, PathInversion, TypingInversion and more
-identical theories/CartesianCircle/CheckerGlue.v theories/CartesianGlue/CheckerGlue.v  imports C3's CheckerTypes, GlueTyping, EquivTyping and more
-identical theories/CartesianCircle/HypInversion.v theories/CartesianGlue/HypInversion.v  imports C3's Primes, Inversion, Injectivity, TypingInversion and more
+identical theories/CartesianCircle/CheckerCases.v theories/CartesianGlue/CheckerCases.v  stays copied: its views pi_view to glue_view and lookup go by cases on the rung's types and contexts, and its deciders read has_ty_inv's typed_as (Inversion.v), a match on the rung's terms, which a row could carry only as these definitions themselves
+identical theories/CartesianCircle/CheckerRules.v theories/CartesianGlue/CheckerRules.v  stays copied: its deciders read has_ty_inv's typed_as (Inversion.v), a match on the rung's terms that reduces at each head, which a row could carry only as these deciders themselves
+identical theories/CartesianCircle/CheckerIntro.v theories/CartesianGlue/CheckerIntro.v  stays copied: its deciders read has_ty_inv's typed_as (Inversion.v), a match on the rung's terms that reduces at each head, which a row could carry only as these deciders themselves
+identical theories/CartesianCircle/CheckerGlue.v theories/CartesianGlue/CheckerGlue.v  stays copied: its deciders read has_ty_inv's typed_as (Inversion.v), a match on the rung's terms that reduces at each head, and inject the rung's Glue types, which a row could carry only as these deciders themselves
+identical theories/CartesianCircle/HypInversion.v theories/CartesianGlue/HypInversion.v  stays copied: its lemmas unfold Injectivity.v's head_eq, a match on the rung's types, and compute it with cbn at each head, which a row could carry only as the lemmas themselves
 identical theories/CartesianCircle/GluingEquiv.v theories/CartesianGlue/GluingEquiv.v  imports C3's GluingSubst, GluingPiSigma, GluingPaths, GluingValid, Equivalences, EquivTyping and more
 
 # C1c and C3, top level (28): C3's terms add Glue types and the circle to C1c's (systems-and-layers.md), and its judgments their rules; these reach them through C3's SubstLaws, Substitution, Injectivity, DimConv, Functionality, OpenKan, OpenSubst, OpenConversion, NbeRegular, NbePerLaws, NbeSim, NbeCofinal and NbePerRen. C2's copies are listed above with C3's.
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianPiSigma/TypingInversion.v  stays copied: if_inv, com_inv and split_inv go by induction on the rung's typing and inversion on its terms, and subst_ok_conv by inversion on its contexts, which a row could carry only as the lemmas themselves
 identical theories/CartesianCircle/NbeBoolLaws.v theories/CartesianPiSigma/NbeBoolLaws.v  imports C3's NbeRegular
 identical theories/CartesianCircle/NbeCtx.v theories/CartesianPiSigma/NbeCtx.v  imports C3's NbePerLaws and NbeRegular
-identical theories/CartesianCircle/IfReadings.v theories/CartesianPiSigma/IfReadings.v  imports C3's Evaluation
+identical theories/CartesianCircle/IfReadings.v theories/CartesianPiSigma/IfReadings.v  stays copied: its laws go by cases on the rung's readings and terms and compute vif with cbn, which a row could carry only as the laws themselves
 identical theories/CartesianCircle/NbeNeIf.v theories/CartesianPiSigma/NbeNeIf.v  imports C3's NbeReifyTy and IfReadings
 identical theories/CartesianCircle/NbeSubst.v theories/CartesianPiSigma/NbeSubst.v  imports C3's NbeSim, NbeCofinal, NbeCtx and more
 identical theories/CartesianCircle/NbeSemForm.v theories/CartesianPiSigma/NbeSemForm.v  imports C3's NbeSemJudg
@@ -480,9 +480,9 @@ identical theories/CartesianCircle/NbeSemComBool.v theories/CartesianPiSigma/Nbe
 identical theories/CartesianCircle/NbeSemComPrem.v theories/CartesianPiSigma/NbeSemComPrem.v  imports C3's NbeComBool, NbeSemJudg, NbeSemPath and more
 
 # C3 and C4, top level (6): C4's terms add the universes and their codes to C3's (systems-and-layers.md), and its judgments their rules; these reach them through C4's Syntax, SyntaxLaws, SubstLaws, Equivalences, ComLaws, DimConv, Substitution, CofStability, Inversion, KanSystems, KanTyping, FillTyping, EquivTyping, ComGlueLaws, Functionality, FiberTyping, WeakGlueTyping, TypingInversion, Typing and NbeCompleteness, whose cases the proofs cover unchanged. C2's and C1c's copies are listed above with C3's.
-identical theories/CartesianCircle/SyntaxLaws.v theories/CartesianUniverses/SyntaxLaws.v  imports C4's Syntax
-identical theories/CartesianCircle/SubstLaws.v theories/CartesianUniverses/SubstLaws.v  imports C4's SyntaxLaws
-identical theories/CartesianCircle/SysLaws.v theories/CartesianUniverses/SysLaws.v  imports C4's SyntaxLaws, TypingInversion, CofStability, Inversion, Presupposition and Functionality
+identical theories/CartesianCircle/SyntaxLaws.v theories/CartesianUniverses/SyntaxLaws.v  stays copied: its laws go by the mutual induction ty_tm_mut on the rung's types and terms and compute its renamings and substitutions with simpl at each constructor, which a row could carry only as the laws themselves
+identical theories/CartesianCircle/SubstLaws.v theories/CartesianUniverses/SubstLaws.v  stays copied: its laws go by the mutual induction ty_tm_mut on the rung's types and terms and compute its renamings and substitutions with simpl at each constructor, which a row could carry only as the laws themselves
+identical theories/CartesianCircle/SysLaws.v theories/CartesianUniverses/SysLaws.v  stays copied: in_ctx_fun goes by induction and inversion on the rung's in_ctx, and disj_inj by induction on lists of equations and injection on C1a's cofibrations, which a row could carry only as the lemmas themselves
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianUniverses/TypingInversion.v  stays copied: if_inv, com_inv and split_inv go by induction on the rung's typing and inversion on its terms, and subst_ok_conv by inversion on its contexts, which a row could carry only as the lemmas themselves
 identical theories/CartesianCircle/NbeS1indStuckInst.v theories/CartesianUniverses/NbeS1indStuckInst.v  imports C4's NbeS1indStuck and NbeS1indInst, stated at C4's relation at the circle
 identical theories/CartesianCircle/NbeSemS1indCong.v theories/CartesianUniverses/NbeSemS1indCong.v  imports C4's NbeS1indVarRule and NbeS1indBeta, stated at C4's relations
@@ -496,7 +496,7 @@ identical theories/CartesianCircle/NbeSplit.v theories/CartesianGlue_Plain/NbeSp
 identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianGlue_Plain/NbeSemJudg.v  imports C2-Plain's EvalStage, NbeReifyTy and NbeSubst
 
 # C1b-SNe and C4-SNe, top level (1): C4-SNe's terms are C4's, which add Π, Σ, Glue types, the circle and universes to C1b-SNe's (systems-and-layers.md), and its judgments add one universe with its codes; this reaches them through C4-SNe's Reduction, whose rules give no code a step, so the proofs cover them unchanged.
-identical theories/CartesianPaths_SNe/SubjectReduction.v theories/CartesianUniverses_SNe/SubjectReduction.v  imports C4-SNe's Reduction
+identical theories/CartesianPaths_SNe/SubjectReduction.v theories/CartesianUniverses_SNe/SubjectReduction.v  stays copied: its theorems go by induction on the rung's reduction relation, which a row could carry only as the theorems themselves
 
 # C4 and C5, top level (92): C5's terms add natural numbers, the empty type, unit, sums, identity types and their codes to C4's, over C1a-Conj's cofibrations (systems-and-layers.md); these reach them through C5's Syntax, SubstLaws, KanEquations, ComLaws, ComGlue, ComGlueLaws, IdentityEquiv, Typing and IdentityLaws. Eight are C3's too, against whose copies the check reports them.
 identical theories/CartesianTarget/ComLaws.v theories/CartesianUniverses/ComLaws.v  stays copied: its proofs unfold fill and the right sides of the Kan equations (KanEquations.v) and compute the rung's substitutions on the terms they build with simpl, which a row could carry only as fields giving each definition's clauses

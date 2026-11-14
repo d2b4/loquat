@@ -143,10 +143,10 @@ the work it names lands or its question is answered. Not here:
   its parts are open.
 - 2026-11-13: the cubical rungs' code sharing is split in
   [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md); its open
-  parts are (p3)'s remaining items (the further conversions, on the
-  per-file rows, and the folds of LibCubical's section files that wait
-  on them), (p4) after C5's Norm, and
-  (p6) after (p3). Waits on the owner: (p4)'s route, at (p5).
+  parts are (p4) after C5's Norm, and (p6), interleaved with other
+  work since (p3) was done on 2026-11-13 (its second item holds the
+  folds of LibCubical's section files that C1b's gluing still uses).
+  Waits on the owner: (p4)'s route, at (p5).
 - 2026-11-13: `scripts/check_standards.py`'s check that no name is
   declared in two files of one system reads declarations line by line,
   so it misses the names a route (b) file brings by `Include` of a
