@@ -442,3 +442,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSemCodesSum.v` | written | C5's `NbeUrbCodes.v`, `NbeSemCodesPi.v` and `NbeSemLiftCodes.v` for the codes of `Σ` types; C4 has no sums, new |
 | `CartesianTarget/NbeSemId.v` | written | C5's `NbeSemPath.v` for path types, `NbeSemSum.v` for sums and `NbeKanIdPair.v` for pairs related at an identity type; C4 has no identity types, new |
 | `CartesianTarget/NbeSemCodesId.v` | written | C5's `NbeSemCodesPath.v` for the codes of path types and `NbeSemCodesSum.v` for codes read under no binder; C4 has no identity types, new |
+| `CartesianTarget/NbeSemEmptyrec.v` | written | C5's `NbeNeIfStuck.v`, `NbeSemIfStage.v` and `NbeSemIf.v` for `if` at a neutral scrutinee, with no branches; C4 has no empty type, new |
