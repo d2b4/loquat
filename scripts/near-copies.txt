@@ -131,7 +131,6 @@ near theories/CartesianCircle/TypeDecision.v  of theories/CartesianGlue/TypeDeci
 near theories/CartesianCircle/Typing.v  of theories/CartesianGlue/Typing.v, made before the check began on 2026-11-13
 near theories/CartesianCircle/Whd.v  of theories/CartesianGlue/Whd.v, made before the check began on 2026-11-13
 near theories/CartesianUniverses/CircleTyping.v  of theories/CartesianCircle/CircleTyping.v, made before the check began on 2026-11-13
-near theories/CartesianUniverses/ComPiSigmaSteps.v  of theories/CartesianGlue/ComPiSigmaSteps.v, made before the check began on 2026-11-13
 near theories/CartesianUniverses/ConstSystems.v  of theories/CartesianGlue/ConstSystems.v, made before the check began on 2026-11-13
 near theories/CartesianUniverses/DimStability.v  of theories/CartesianCircle/DimStability.v, made before the check began on 2026-11-13
 near theories/CartesianUniverses/NbeBeta.v  of theories/CartesianPiSigma/NbeBeta.v, made before the check began on 2026-11-13

@@ -12,9 +12,9 @@
 
     License: MIT. *)
 
+From Loquat.CartesianGlue Require OpenComputability OpenGlue Reflection RowOpenIntro
+  Typing.
 From Loquat.CartesianInterval Require Decision.
-From Loquat.CartesianGlue Require OpenComputability OpenGlue Reflection Renaming
-  RowOpenIntro Typing.
 From Loquat.LibCubical Require OpenGlueRulesRow.
 
 Module R <: Loquat.LibCubical.OpenGlueRulesRow.OpenGlueRulesJudgments.
@@ -27,7 +27,6 @@ Module R <: Loquat.LibCubical.OpenGlueRulesRow.OpenGlueRulesJudgments.
   Definition T_unglue := Loquat.CartesianGlue.Typing.T_unglue.
   Definition E_glue_face := Loquat.CartesianGlue.Typing.E_glue_face.
   Definition E_unglue_beta := Loquat.CartesianGlue.Typing.E_unglue_beta.
-  Definition has_ty_ren := Loquat.CartesianGlue.Renaming.has_ty_ren.
   Definition ocomp_glue := Loquat.CartesianGlue.OpenComputability.ocomp_glue.
   Definition reflect := Loquat.CartesianGlue.Reflection.reflect.
   Definition ocomp_unglue := Loquat.CartesianGlue.OpenComputability.ocomp_unglue.

@@ -26,8 +26,6 @@ Module R <: Loquat.LibCubical.OpenIntroRow.OpenIntroJudgments.
   Definition tm_dsubst_plam sigma t := eq_refl (tm_dsubst sigma (plam t)).
   Definition ty_dsubst1_dup := Loquat.CartesianPiSigma.ContextLaws.ty_dsubst1_dup.
   Definition tm_dsubst1_dup := Loquat.CartesianPiSigma.ContextLaws.tm_dsubst1_dup.
-  Definition E_fst_beta := Loquat.CartesianPiSigma.Typing.E_fst_beta.
-  Definition E_snd_beta := Loquat.CartesianPiSigma.Typing.E_snd_beta.
   Definition E_path_beta := Loquat.CartesianPiSigma.Typing.E_path_beta.
   Definition has_ty_wf_ty := Loquat.CartesianPiSigma.Presupposition.has_ty_wf_ty.
   Definition tm_eq_has_ty := Loquat.CartesianPiSigma.Presupposition.tm_eq_has_ty.

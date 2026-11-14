@@ -131,4 +131,5 @@ Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
   Definition tm_dsubst_papp sigma t r := eq_refl (tm_dsubst sigma (papp t r)).
   Definition tm_subst_papp tau t r := eq_refl (tm_subst tau (papp t r)).
   Definition tm_subst_com tau A r r' a t b := eq_refl (tm_subst tau (com A r r' a t b)).
+  Definition ty_subst_comp := Loquat.CartesianGlue.SubstLaws.ty_subst_comp.
 End R.

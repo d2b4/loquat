@@ -13,14 +13,13 @@
 
     License: MIT. *)
 
-From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianCircle Require ContextLaws OpenInstances OpenKanGlue OpenSubst
-  RowOpenWeakGlue SubstLaws Substitution Syntax Typing.
+  RowOpenWeakGlue SubstLaws Substitution Typing.
+From Loquat.CartesianInterval Require Instances.
 From Loquat.LibCubical Require OpenTermsPiSigmaRow.
 
 Module R <: Loquat.LibCubical.OpenTermsPiSigmaRow.OpenTermsPiSigmaJudgments.
   Include Loquat.CartesianCircle.RowOpenWeakGlue.R.
-  Definition tm_subst1 := Loquat.CartesianCircle.Syntax.tm_subst1.
   Definition tm_dsubst_lam sigma t := eq_refl (tm_dsubst sigma (lam t)).
   Definition tm_subst_lam tau t := eq_refl (tm_subst tau (lam t)).
   Definition tm_ren_lam xi t := eq_refl (tm_ren xi (lam t)).
@@ -30,7 +29,6 @@ Module R <: Loquat.LibCubical.OpenTermsPiSigmaRow.OpenTermsPiSigmaJudgments.
   Definition tm_stage_up := Loquat.CartesianCircle.OpenInstances.tm_stage_up.
   Definition tm_subst1_up := Loquat.CartesianCircle.SubstLaws.tm_subst1_up.
   Definition T_lam := Loquat.CartesianCircle.Typing.T_lam.
-  Definition E_app_beta := Loquat.CartesianCircle.Typing.E_app_beta.
   Definition subst_ok_up := Loquat.CartesianCircle.Substitution.subst_ok_up.
   Definition osub_stage := Loquat.CartesianCircle.OpenInstances.osub_stage.
   Definition dshift_ctx_dsubst1 := Loquat.CartesianCircle.ContextLaws.dshift_ctx_dsubst1.

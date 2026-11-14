@@ -27,7 +27,6 @@ Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
   Definition kan_ok_target phi Gamma A r r' (r'' : dim) a t b :=
     eq_refl (kan_ok phi Gamma A r r' a t b).
   Definition consistent := Loquat.CartesianInterval.Semantics.consistent.
-  Definition ty_dsubst1_subst1 := Loquat.CartesianPiSigma.ComPiSigmaTyping.ty_dsubst1_subst1.
   Definition ty_ren_id := Loquat.CartesianPiSigma.ContextLaws.ty_ren_id.
   Definition tm_ren_id := Loquat.CartesianPiSigma.ContextLaws.tm_ren_id.
   Definition ty_size_subst1 := Loquat.CartesianPiSigma.Model.ty_size_subst1.
@@ -41,7 +40,6 @@ Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
   Definition kan_ok_ren := Loquat.CartesianPiSigma.ComPiSigmaSteps.kan_ok_ren.
   Definition ren_ok_id := Loquat.CartesianPiSigma.ContextLaws.ren_ok_id.
   Definition ren_ok_dsubst := Loquat.CartesianPiSigma.ContextLaws.ren_ok_dsubst.
-  Definition ren_ok_dshift := Loquat.CartesianPiSigma.ContextLaws.ren_ok_dshift.
   Definition ocompty_pi := Loquat.CartesianPiSigma.OpenTypes.ocompty_pi.
   Definition ocomp_pi := Loquat.CartesianPiSigma.OpenComputability.ocomp_pi.
   Definition ocomp_app := Loquat.CartesianPiSigma.OpenComputability.ocomp_app.

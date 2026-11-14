@@ -79,4 +79,5 @@ Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
   Definition ty_ren_subst := Loquat.CartesianPiSigma.SubstLaws.ty_ren_subst.
   Definition tm_dsubst_subst := Loquat.CartesianPiSigma.SubstLaws.tm_dsubst_subst.
   Definition tm_ren_subst := Loquat.CartesianPiSigma.SubstLaws.tm_ren_subst.
+  Definition ty_subst_comp := Loquat.CartesianPiSigma.SubstLaws.ty_subst_comp.
 End R.

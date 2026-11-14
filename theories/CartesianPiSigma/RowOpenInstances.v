@@ -40,7 +40,6 @@ Module R <: Loquat.LibCubical.OpenInstancesRow.OpenInstancesJudgments.
   Definition tm_dsubst_ren := Loquat.CartesianPiSigma.SyntaxLaws.tm_dsubst_ren.
   Definition tm_ren_comp := Loquat.CartesianPiSigma.SyntaxLaws.tm_ren_comp.
   Definition tm_ren_ext := Loquat.CartesianPiSigma.SyntaxLaws.tm_ren_ext.
-  Definition tm_subst_ext := Loquat.CartesianPiSigma.SubstLaws.tm_subst_ext.
   Definition ty_subst1_up := Loquat.CartesianPiSigma.SubstLaws.ty_subst1_up.
   Definition W_pi := Loquat.CartesianPiSigma.Typing.W_pi.
   Definition subst_ok_dshift := Loquat.CartesianPiSigma.Substitution.subst_ok_dshift.

@@ -15,11 +15,11 @@
     License: MIT. *)
 
 From Loquat.CartesianGlue Require DimStability OpenComputability OpenStability OpenTypes
-  Reflection Restriction RowComPathTyping Substitution.
+  Reflection Restriction RowComPiSigmaSteps Substitution.
 From Loquat.LibCubical Require OpenSubstRow.
 
 Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
-  Include Loquat.CartesianGlue.RowComPathTyping.R.
+  Include Loquat.CartesianGlue.RowComPiSigmaSteps.R.
   Definition ocompty := Loquat.CartesianGlue.OpenTypes.ocompty.
   Definition ocomp := Loquat.CartesianGlue.OpenComputability.ocomp.
   Definition wf_ctx_dsubst := Loquat.CartesianGlue.DimStability.wf_ctx_dsubst.

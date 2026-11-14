@@ -34,7 +34,6 @@ Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
   Definition kan_ok_ren := Loquat.CartesianGlue.ComPiSigmaSteps.kan_ok_ren.
   Definition ren_ok_id := Loquat.CartesianGlue.ContextLaws.ren_ok_id.
   Definition ren_ok_dsubst := Loquat.CartesianGlue.ContextLaws.ren_ok_dsubst.
-  Definition ren_ok_dshift := Loquat.CartesianGlue.ContextLaws.ren_ok_dshift.
   Definition ocomp_pi := Loquat.CartesianGlue.OpenComputability.ocomp_pi.
   Definition ocomp_app := Loquat.CartesianGlue.OpenComputability.ocomp_app.
   Definition ocomp_fill := Loquat.CartesianGlue.OpenKanSigma.ocomp_fill.

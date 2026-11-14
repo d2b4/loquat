@@ -14,13 +14,12 @@
 
     License: MIT. *)
 
-From Loquat.CartesianInterval Require Stages.
 From Loquat.CartesianCircle Require RowContexts SubstLaws.
+From Loquat.CartesianInterval Require Stages.
 From Loquat.LibCubical Require SubstInstancesRow.
 
 Module R <: Loquat.LibCubical.SubstInstancesRow.SubstInstancesSyntax.
   Include Loquat.CartesianCircle.RowContexts.R.
   Definition dcomp := Loquat.CartesianInterval.Stages.dcomp.
-  Definition ty_subst_comp := Loquat.CartesianCircle.SubstLaws.ty_subst_comp.
   Definition tm_subst_comp := Loquat.CartesianCircle.SubstLaws.tm_subst_comp.
 End R.

@@ -13,13 +13,13 @@
     License: MIT. *)
 
 From Loquat.CartesianPiSigma Require ContextLaws DimStability OpenComputability
-  OpenStability OpenTypes Reflection Renaming RowComPathTyping SubstLaws Substitution
+  OpenStability OpenTypes Reflection Renaming RowComPiSigmaSteps SubstLaws Substitution
   Syntax.
 From Loquat.CartesianInterval Require Instances.
 From Loquat.LibCubical Require OpenSubstRow.
 
 Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
-  Include Loquat.CartesianPiSigma.RowComPathTyping.R.
+  Include Loquat.CartesianPiSigma.RowComPiSigmaSteps.R.
   Definition ocompty := Loquat.CartesianPiSigma.OpenTypes.ocompty.
   Definition ocomp := Loquat.CartesianPiSigma.OpenComputability.ocomp.
   Definition wf_ctx_dsubst := Loquat.CartesianPiSigma.DimStability.wf_ctx_dsubst.
