@@ -18,8 +18,8 @@ From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeInstances DeclarativeInduction.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId.Validity Require Import Validity Irrelevance Escape.
-From Loquat.LibLogRel Require Import FundamentalDef FundamentalCasesSig.
-From Loquat.MLTTSigmaId.Fundamental Require Import Cases CasesConv CasesId.
+From Loquat.LibLogRel Require Import FundamentalDef FundamentalCasesSig FundamentalCasesConv.
+From Loquat.MLTTSigmaId.Fundamental Require Import Cases CasesId.
 
 Set Primitive Projections.
 Set Universe Polymorphism.

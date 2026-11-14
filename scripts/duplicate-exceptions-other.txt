@@ -73,7 +73,6 @@ identical theories/MLTTSigmaId/Algorithmic/TypingShapes.v theories/MLTTSigmaId_W
 identical theories/MLTTSigmaId/Algorithmic/TypingSoundness.v theories/MLTTSigmaId_WeakJ/Algorithmic/TypingSoundness.v
 identical theories/MLTTSigmaId/AutoSubst/Extra.v theories/MLTTSigmaId_WeakJ/AutoSubst/Extra.v
 identical theories/MLTTSigmaId/Checker/DecisionBasics.v theories/MLTTSigmaId_WeakJ/Checker/DecisionBasics.v
-identical theories/MLTTSigmaId/Fundamental/CasesConv.v theories/MLTTSigmaId_WeakJ/Fundamental/CasesConv.v
 identical theories/MLTTSigmaId/LogicalRelation/Escape.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Escape.v
 identical theories/MLTTSigmaId/LogicalRelation/Examples.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Examples.v
 identical theories/MLTTSigmaId/LogicalRelation/InstKripke.v theories/MLTTSigmaId_WeakJ/LogicalRelation/InstKripke.v
