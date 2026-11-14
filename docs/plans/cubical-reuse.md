@@ -334,7 +334,10 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
      route for them. With them, `KanTyping.v` and `KanSystems.v` are
      folded into their functors once C1b no longer uses them, as its
      gluing does today (owner decision of 2026-11-13, item (2) of the
-     entry on the review of (p3)'s first thirteen batches).
+     entry on the review of (p3)'s first thirteen batches). So is
+     `ComPathTyping.v`'s section, which C1b alone uses and whose local
+     `ty_dsubst1_fill` restates `FillTypingRow.v`'s (review of section
+     7, 2026-11-13).
   Identical files that route (b) could not take in (p3), and files that
   differ between rungs, stay restated with their reasons: route (g) is
   not adopted (owner decision of 2026-11-13).
