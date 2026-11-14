@@ -36,10 +36,11 @@
       the two sides related, and [teq_id] the two ends, as [teq_path]
       does: symmetry (NbePerSym.v) moves a clause from the left closure
       to the right through them, the relation's own clauses reading
-      only the left. [teq_sum] relates a neutral's parts to the sum's
-      at every stage after the reading's, not only at it, since a
-      later stage may read another head and [sumrec]'s congruence
-      reads back its motive there.
+      only the left. [teq_sum] and [teq_id] relate a neutral's parts to
+      the sum's or the identity type's at every stage after the
+      reading's, not only at it, since a later stage may read another
+      head and [sumrec]'s and [idJ]'s congruences read back their
+      motives there.
     - [nterm] also excludes the normal forms [tzero], [tsucc _] and
       [tstar], which reflection would otherwise read as canonical.
 
@@ -174,15 +175,16 @@ Inductive teq_ (l : nat) (U : nat -> crel)
         forall s r, sat s cf ->
         RA xi (dcomp s sigma) (cpapp (cidpath (cren xi (comp_shift (dcomp s sigma) d))) r)
           (ceval a0 (cenv_ren xi (cenv_shift (dcomp s sigma) rho)) (dcomp (dcomp s sigma) delta))) /\
-      forall d xi sigma m A1 a01 a11 rho1 delta1 e, d = c \/ d = c' ->
+      forall d xi sigma tau m A1 a01 a11 rho1 delta1 e, d = c \/ d = c' ->
         d m sigma = RNe (TId A1 a01 a11) rho1 delta1 e ->
-        RA xi sigma (ceval a01 (cenv_ren xi (cne_env d sigma)) delta1)
-          (ceval a0 (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)) /\
-        RA xi sigma (ceval a11 (cenv_ren xi (cne_env d sigma)) delta1)
-          (ceval a1 (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)) /\
+        RA xi (dcomp tau sigma) (ceval a01 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta1))
+          (ceval a0 (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta)) /\
+        RA xi (dcomp tau sigma) (ceval a11 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta1))
+          (ceval a1 (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta)) /\
         forall e', nterm e' ->
-        RA xi sigma (creflect A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
-          (creflect A1 (cenv_ren xi (cne_env d sigma)) delta1 e')) ->
+        RA xi (dcomp tau sigma)
+          (creflect A (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta) e')
+          (creflect A1 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta1) e')) ->
     (forall xi sigma,
        RA xi sigma (ceval a0 (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta))
          (ceval a0' (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta'))) ->

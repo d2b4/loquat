@@ -222,7 +222,7 @@ Proof.
       [| exact G2 | apply creg_eval, G2 | apply ccof_papp_plam, G2].
     refine (cper_dshift_end _ _ _ _ _ _ G2 _ Q).
     exact (proj2 (cper_iff _ _ _ _ _ _ _ _ _ _ G2 G2 (DA xi S0)) (H0 xi S0)).
-  - intros d xi sigma m A2 a02 a12 rho2 delta2 e Hd He; exfalso.
+  - intros d xi sigma tau0 m A2 a02 a12 rho2 delta2 e Hd He; exfalso.
     destruct Hd as [-> | ->].
     + exact (cidp_cneut _ (proj1 (creg_shift sigma _ (creg_eval _ _ _ G))) _ e (idpair_cidp _ _ _ _ _)
         (NbeReflectSum.cneut_shift_at _ _ _ _ _ _ _ (creg_eval _ _ _ G) He)).

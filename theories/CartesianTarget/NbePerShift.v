@@ -335,19 +335,37 @@ Proof.
         -- apply comp_eq_eval.
            ++ eapply ceenv_trans; [apply ES; [exact Gr | apply seq_sym, dcomp_assoc] | apply EA, Gr].
            ++ eapply seq_trans; [apply dcomp_seq; [apply seq_sym, dcomp_assoc | apply seq_refl] | apply dcomp_assoc].
-      * intros d xi sigma m A1 a01 a11 rho1 delta1 e Hd Hm.
+      * intros d xi sigma tau1 m A1 a01 a11 rho1 delta1 e Hd Hm.
         assert (Hd' : exists d0, d = comp_shift tau d0 /\ (d0 = c \/ d0 = c') /\ creg d0)
           by (destruct Hd as [-> | ->]; eexists; (split; [reflexivity | split; [tauto | assumption]])).
         destruct Hd' as (d0 & -> & Hd0 & Cd0).
-        destruct (Hn d0 xi (dcomp sigma tau) m A1 a01 a11 rho1 delta1 e Hd0 Hm) as (N0 & N1 & Nr).
+        destruct (Hn d0 xi (dcomp sigma tau) tau1 m A1 a01 a11 rho1 delta1 e Hd0 Hm) as (N0 & N1 & Nr).
+        assert (S1 : seq (dcomp tau1 (dcomp sigma tau)) (dcomp (dcomp tau1 sigma) tau))
+          by (apply seq_sym, dcomp_assoc).
+        assert (ES1 : forall rho0, cereg rho0 ->
+          ceenv (cenv_ren xi (cenv_shift (dcomp tau1 (dcomp sigma tau)) rho0))
+                (cenv_ren xi (cenv_shift (dcomp tau1 sigma) (cenv_shift tau rho0)))).
+        { intros rho0 G0; eapply ceenv_trans; [| apply EA, G0].
+          apply ceenv_ren; intros k; apply comp_eq_shift_seq; [apply G0 | exact S1]. }
+        assert (SD1 : forall delta0, seq (dcomp (dcomp tau1 (dcomp sigma tau)) delta0) (dcomp (dcomp tau1 sigma) (dcomp tau delta0)))
+          by (intros delta0; eapply seq_trans; [apply dcomp_seq; [exact S1 | apply seq_refl] | apply dcomp_assoc]).
+        assert (M1 : teq_ l U A (cenv_ren xi (cenv_shift (dcomp tau1 (dcomp sigma tau)) rho)) (dcomp (dcomp tau1 (dcomp sigma tau)) delta)
+                    A' (cenv_ren xi (cenv_shift (dcomp (dcomp tau1 sigma) tau) rho')) (dcomp (dcomp (dcomp tau1 sigma) tau) delta')
+                    (RA xi (dcomp (dcomp tau1 sigma) tau)))
+          by (apply (teq_mv _ _ _ _ _ _ _ _ _ _ _ (H xi (dcomp (dcomp tau1 sigma) tau))); [reg | reg | reg | reg
+                | apply ceenv_ren; intros k; apply comp_eq_shift_seq; [apply Gr | apply seq_sym, S1]
+                | apply dcomp_seq; [apply seq_sym, S1 | apply seq_refl] | apply ceenv_refl | apply seq_refl]).
+        pose proof (teq_irr _ _ _ _ _ _ _ _ _ _ _ (H xi (dcomp tau1 (dcomp sigma tau))) M1 ltac:(reg) ltac:(reg)) as RS1.
         split; [| split].
-        -- apply (teq_cext _ _ _ _ _ _ _ (H xi (dcomp sigma tau)) ltac:(reg) ltac:(reg) _ _ _ _ N0);
-             [apply comp_eq_refl | apply comp_eq_eval; [apply EA; assumption | apply dcomp_assoc] | reg | reg].
-        -- apply (teq_cext _ _ _ _ _ _ _ (H xi (dcomp sigma tau)) ltac:(reg) ltac:(reg) _ _ _ _ N1);
-             [apply comp_eq_refl | apply comp_eq_eval; [apply EA; assumption | apply dcomp_assoc] | reg | reg].
-        -- intros e' He'.
-           apply (teq_cext _ _ _ _ _ _ _ (H xi (dcomp sigma tau)) ltac:(reg) ltac:(reg) _ _ _ _ (Nr e' He'));
-             [apply creflect_ext; [apply EA; assumption | apply dcomp_assoc] | apply comp_eq_refl | reg | reg].
+        -- apply (proj1 (RS1 _ _)) in N0.
+           apply (teq_cext _ _ _ _ _ _ _ (H xi (dcomp (dcomp tau1 sigma) tau)) ltac:(reg) ltac:(reg) _ _ _ _ N0);
+             [apply comp_eq_refl | apply comp_eq_eval; [apply ES1; assumption | apply SD1] | reg | reg].
+        -- apply (proj1 (RS1 _ _)) in N1.
+           apply (teq_cext _ _ _ _ _ _ _ (H xi (dcomp (dcomp tau1 sigma) tau)) ltac:(reg) ltac:(reg) _ _ _ _ N1);
+             [apply comp_eq_refl | apply comp_eq_eval; [apply ES1; assumption | apply SD1] | reg | reg].
+        -- intros e' He'; pose proof (proj1 (RS1 _ _) (Nr e' He')) as Ne.
+           apply (teq_cext _ _ _ _ _ _ _ (H xi (dcomp (dcomp tau1 sigma) tau)) ltac:(reg) ltac:(reg) _ _ _ _ Ne);
+             [apply creflect_ext; [apply ES1; assumption | apply SD1] | apply comp_eq_refl | reg | reg].
   - (* Glue types off their cofibration *)
     assert (EP : forall sigma rho0, cereg rho0 ->
       ceenv (cenv_shift (dcomp sigma tau) rho0) (cenv_shift sigma (cenv_shift tau rho0)))

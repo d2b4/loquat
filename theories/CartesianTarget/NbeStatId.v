@@ -46,15 +46,15 @@ Lemma cstat_id A a0 a1 rho delta A' a0' a1' rho' delta' (RA RP : (nat -> nat) ->
       forall s r, sat s cf ->
       RA xi (dcomp s sigma) (cpapp (cidpath (cren xi (comp_shift (dcomp s sigma) d))) r)
         (ceval a0 (cenv_ren xi (cenv_shift (dcomp s sigma) rho)) (dcomp (dcomp s sigma) delta))) /\
-    forall d xi sigma m A1 b0 b1 rho1 delta1 e, d = c \/ d = c' ->
+    forall d xi sigma tau m A1 b0 b1 rho1 delta1 e, d = c \/ d = c' ->
       d m sigma = RNe (TId A1 b0 b1) rho1 delta1 e ->
-      RA xi sigma (ceval b0 (cenv_ren xi (cne_env d sigma)) delta1)
-        (ceval a0 (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)) /\
-      RA xi sigma (ceval b1 (cenv_ren xi (cne_env d sigma)) delta1)
-        (ceval a1 (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)) /\
+      RA xi (dcomp tau sigma) (ceval b0 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta1))
+        (ceval a0 (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta)) /\
+      RA xi (dcomp tau sigma) (ceval b1 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta1))
+        (ceval a1 (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta)) /\
       forall e', nterm e' ->
-      RA xi sigma (creflect A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
-        (creflect A1 (cenv_ren xi (cne_env d sigma)) delta1 e')) ->
+      RA xi (dcomp tau sigma) (creflect A (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta) e')
+        (creflect A1 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta1) e')) ->
   (forall xi sigma,
      RA xi sigma (ceval a0 (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta))
        (ceval a0' (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta'))) ->

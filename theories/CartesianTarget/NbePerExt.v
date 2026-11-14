@@ -250,23 +250,23 @@ Proof.
            assert (creg d) by (destruct Hd as [-> | ->]; assumption).
            apply (proj2 (HA xi (dcomp s sigma)) _ _ _ _ (Hp d xi sigma cf Hd Hcf s r Hsat));
              first [apply comp_eq_refl | solve [ext] | reg].
-        -- intros d xi sigma m A1 a01 a11 r1 d1 e Hd Hm.
+        -- intros d xi sigma tau m A1 a01 a11 r1 d1 e Hd Hm.
            assert (creg d) by (destruct Hd as [-> | ->]; assumption).
-           destruct (Hn d xi sigma m A1 a01 a11 r1 d1 e Hd Hm) as (H01 & H11 & He).
+           destruct (Hn d xi sigma tau m A1 a01 a11 r1 d1 e Hd Hm) as (H01 & H11 & He).
            split; [| split; [| intros e' He']];
-             [apply (proj2 (HA xi sigma) _ _ _ _ H01) | apply (proj2 (HA xi sigma) _ _ _ _ H11)
-             | apply (proj2 (HA xi sigma) _ _ _ _ (He e' He'))];
+             [apply (proj2 (HA xi (dcomp tau sigma)) _ _ _ _ H01) | apply (proj2 (HA xi (dcomp tau sigma)) _ _ _ _ H11)
+             | apply (proj2 (HA xi (dcomp tau sigma)) _ _ _ _ (He e' He'))];
              first [apply comp_eq_refl | apply creflect_ext; solve [ext] | solve [ext] | reg].
         -- intros d xi sigma cf Hd Hcf s r Hsat.
            assert (creg d) by (destruct Hd as [-> | ->]; assumption).
            apply (proj2 (HA xi (dcomp s sigma)) _ _ _ _ (Hp d xi sigma cf Hd Hcf s r Hsat));
              first [apply comp_eq_refl | solve [ext] | reg].
-        -- intros d xi sigma m A1 a01 a11 r1 d1 e Hd Hm.
+        -- intros d xi sigma tau m A1 a01 a11 r1 d1 e Hd Hm.
            assert (creg d) by (destruct Hd as [-> | ->]; assumption).
-           destruct (Hn d xi sigma m A1 a01 a11 r1 d1 e Hd Hm) as (H01 & H11 & He).
+           destruct (Hn d xi sigma tau m A1 a01 a11 r1 d1 e Hd Hm) as (H01 & H11 & He).
            split; [| split; [| intros e' He']];
-             [apply (proj2 (HA xi sigma) _ _ _ _ H01) | apply (proj2 (HA xi sigma) _ _ _ _ H11)
-             | apply (proj2 (HA xi sigma) _ _ _ _ (He e' He'))];
+             [apply (proj2 (HA xi (dcomp tau sigma)) _ _ _ _ H01) | apply (proj2 (HA xi (dcomp tau sigma)) _ _ _ _ H11)
+             | apply (proj2 (HA xi (dcomp tau sigma)) _ _ _ _ (He e' He'))];
              first [apply comp_eq_refl | apply creflect_ext; solve [ext] | solve [ext] | reg].
       * intros xi sigma; apply (proj2 (HA xi sigma) _ _ _ _ (H4 xi sigma)); first [solve [ext] | reg].
       * intros xi sigma; apply (proj2 (HA xi sigma) _ _ _ _ (H5 xi sigma)); first [solve [ext] | reg].
@@ -285,17 +285,19 @@ Proof.
         apply (proj2 (HA xi (dcomp s sigma)) _ _ _ _
                  (Hp c0 xi sigma cf Hc0 (cidp_ext _ _ _ (comp_eq_shift _ _ _ (comp_eq_sym _ _ E0)) Hcf) s r Hsat));
           first [apply comp_eq_refl | solve [ext] | reg].
-      * intros d0 xi sigma m A1 a01 a11 r1 d1 e Hd Hm.
+      * intros d0 xi sigma tau m A1 a01 a11 r1 d1 e Hd Hm.
         destruct (Pick d0 Hd) as (c0 & Hc0 & E0 & R0).
         pose proof (E0 m sigma) as Q0; rewrite Hm in Q0.
         destruct (rle_ne_inv _ _ _ _ _ (proj2 Q0)) as (r2 & d2 & Hm2 & S2).
-        destruct (Hn c0 xi sigma m A1 a01 a11 r2 d2 e Hc0 Hm2) as (H01 & H11 & He).
+        destruct (Hn c0 xi sigma tau m A1 a01 a11 r2 d2 e Hc0 Hm2) as (H01 & H11 & He).
         split; [| split; [| intros e' He']];
-          [apply (proj2 (HA xi sigma) _ _ _ _ H01) | apply (proj2 (HA xi sigma) _ _ _ _ H11)
-          | apply (proj2 (HA xi sigma) _ _ _ _ (He e' He'))];
+          [apply (proj2 (HA xi (dcomp tau sigma)) _ _ _ _ H01) | apply (proj2 (HA xi (dcomp tau sigma)) _ _ _ _ H11)
+          | apply (proj2 (HA xi (dcomp tau sigma)) _ _ _ _ (He e' He'))];
           first [apply comp_eq_refl
-                | apply comp_eq_eval; [apply ceenv_ren, ceenv_cne, E0 | apply seq_sym, S2]
-                | apply creflect_ext; [apply ceenv_ren, ceenv_cne, E0 | apply seq_sym, S2]
+                | apply comp_eq_eval;
+                  [apply ceenv_ren, ceenv_shift, ceenv_cne, E0 | apply dcomp_seq; [apply seq_refl | apply seq_sym, S2]]
+                | apply creflect_ext;
+                  [apply ceenv_ren, ceenv_shift, ceenv_cne, E0 | apply dcomp_seq; [apply seq_refl | apply seq_sym, S2]]
                 | reg].
   - (* Glue types off their cofibration *)
     destruct (IHteq_ Gr Gr') as [MB0 XB0]; clear IHteq_.

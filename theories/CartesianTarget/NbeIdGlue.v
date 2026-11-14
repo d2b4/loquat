@@ -162,15 +162,15 @@ Lemma cglue_id A a0 a1 rho delta A' a0' a1' rho' delta' (RA RP : (nat -> nat) ->
       forall s r, sat s cf ->
       RA xi (dcomp s sigma) (cpapp (cidpath (cren xi (comp_shift (dcomp s sigma) d))) r)
         (ceval a0 (cenv_ren xi (cenv_shift (dcomp s sigma) rho)) (dcomp (dcomp s sigma) delta))) /\
-    forall d xi sigma m A1 b0 b1 rho1 delta1 e, d = c \/ d = c' ->
+    forall d xi sigma tau m A1 b0 b1 rho1 delta1 e, d = c \/ d = c' ->
       d m sigma = RNe (TId A1 b0 b1) rho1 delta1 e ->
-      RA xi sigma (ceval b0 (cenv_ren xi (cne_env d sigma)) delta1)
-        (ceval a0 (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)) /\
-      RA xi sigma (ceval b1 (cenv_ren xi (cne_env d sigma)) delta1)
-        (ceval a1 (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)) /\
+      RA xi (dcomp tau sigma) (ceval b0 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta1))
+        (ceval a0 (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta)) /\
+      RA xi (dcomp tau sigma) (ceval b1 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta1))
+        (ceval a1 (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta)) /\
       forall e', nterm e' ->
-      RA xi sigma (creflect A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
-        (creflect A1 (cenv_ren xi (cne_env d sigma)) delta1 e')) ->
+      RA xi (dcomp tau sigma) (creflect A (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta) e')
+        (creflect A1 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta1) e')) ->
   (forall xi sigma,
      RA xi sigma (ceval a0 (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta))
        (ceval a0' (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta'))) ->
@@ -191,16 +191,16 @@ Proof.
       [exact (glue_id_cof _ _ _ _ _ _ _ _ _ _ RA RP c d Gr Gr' DA DP E0 GA Rc Rd Sd H xi sigma cf X s r Hs)
       | exact (Cd d xi sigma cf (or_introl eq_refl) X s r Hs)].
   - (* The neutral clause. *)
-    intros dd xi sigma m A1 b0 b1 rho1 delta1 e Hdd E.
-    destruct Hdd as [-> | ->]; [| exact (Nd d xi sigma m A1 b0 b1 rho1 delta1 e (or_introl eq_refl) E)].
+    intros dd xi sigma tau m A1 b0 b1 rho1 delta1 e Hdd E.
+    destruct Hdd as [-> | ->]; [| exact (Nd d xi sigma tau m A1 b0 b1 rho1 delta1 e (or_introl eq_refl) E)].
     destruct (H sigma) as (x & R2 & D2 & Px & [Ax | (e0 & N & _)]).
     + destruct (teq_creg l U U_creg _ _ _ _ _ _ _ D2 _ _ Px) as (Rx & _).
       pose proof (cereg_mono _ (cereg_shift sigma _ Gr)) as Ms.
       destruct (proj2 (teq_sym l U U_creg U_per _ _ _ _ _ _ _ D2 Ms Ms)) as (Sy2 & Tr2).
       exact (id_clause_rcof l U U_creg U_ext U_cof _ _ _ _ _ _ _ _ RA Gr Gr' DA
-               c x sigma R2 m A1 b0 b1 rho1 delta1 e xi Rc Rx D2 (Tr2 _ _ _ Px (Sy2 _ _ Px)) Ax E).
+               c x sigma tau R2 m A1 b0 b1 rho1 delta1 e xi Rc Rx D2 (Tr2 _ _ _ Px (Sy2 _ _ Px)) Ax E).
     + exact (id_clause_cneu l U U_creg U_per U_ext U_shift U_cof _ _ _ _ _ _ _ _ RA Gr Gr' DA FA
-               c sigma e0 m A1 b0 b1 rho1 delta1 e xi Rc N E).
+               c sigma tau e0 m A1 b0 b1 rho1 delta1 e xi Rc N E).
 Qed.
 
 End Glue.

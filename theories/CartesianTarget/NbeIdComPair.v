@@ -278,7 +278,7 @@ Proof.
     apply (proj1 (cper_dshift _ _ _ r0 _ _ GE)) in HP.
     exact (cper_trans _ _ _ _ _ _ GE (cper_sym _ _ _ _ _ GE HP) HL).
   - (* neither reads a neutral *)
-    intros d xi sigma m A2 a02 a12 rho2 delta2 e Hd He; exfalso.
+    intros d xi sigma tau m A2 a02 a12 rho2 delta2 e Hd He; exfalso.
     destruct Hd as [-> | ->].
     + destruct (lip_cofs sigma) as (cf & _ & X & _).
       exact (cidp_cneut _ (proj1 (creg_shift sigma _ (creg_eval _ _ _ G))) _ e X

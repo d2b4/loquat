@@ -52,11 +52,13 @@ is done.
     equations of composition at `nat`, `E_com_zero` and `E_com_succ`
     (`NbeSemComNat.v`), and at sums, `E_com_inl` and `E_com_inr`
     (`NbeSemComSum.v`, through `NbeSumComInj.v`), and at identity
-    types, `E_com_id` (`NbeSemComId.v`, through `NbeIdComPair.v`);
+    types, `E_com_id` (`NbeSemComId.v`, through `NbeIdComPair.v`),
+    and `teq_id`'s neutral clause at every stage after the reading's,
+    as `teq_sum`'s has (`NbePer.v`, produced by `NbeIdClause.v`);
     next the rest of `idJ`'s rules: at a
     pair, with its computation rule `E_idJ_pair`, and its congruence
-    `E_idJ`, `T_idJ`, whose neutral case may need `teq_id`'s neutral
-    clause at every stage after the reading's, as `teq_sum`'s has.
+    `E_idJ`, `T_idJ`, whose neutral case reads the motive with that
+    clause.
     `idJ` at a pair waits on a route: `vidJ` evaluates `idJ_pair` with
     the pair's path as a variable, so the step needs the open
     `idJ_pair` related at environments whose path is constant where

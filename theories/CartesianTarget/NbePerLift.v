@@ -102,8 +102,8 @@ Proof.
       rewrite !liftb_path, !liftb_dshift in P; exact P.
     + intros c c'; rewrite (H3 c c').
       split; intros (Cc & Cc' & Hs & Hp & Hn); (do 4 (split; [assumption |]));
-        intros d xi sigma m A1 a01 a11 r1 d1 e Hd Hm;
-        destruct (Hn d xi sigma m A1 a01 a11 r1 d1 e Hd Hm) as (E0 & E1 & Hr);
+        intros d xi sigma tau m A1 a01 a11 r1 d1 e Hd Hm;
+        destruct (Hn d xi sigma tau m A1 a01 a11 r1 d1 e Hd Hm) as (E0 & E1 & Hr);
         (split; [exact E0 | split; [exact E1 |]]); intros e' He';
         first [exact (proj1 (QA _ _ _ _ He') (Hr _ He')) | exact (proj2 (QA _ _ _ _ He') (Hr _ He'))].
     + exact H4.

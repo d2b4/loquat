@@ -278,22 +278,24 @@ Proof.
     + (* A neutral reading of a renamed computation is the renaming of
          one of the computation, whose clause holds at the composite
          renaming. *)
-      intros d xi' sigma m A1 a01 a11 rho1 delta1 e Hd Hm.
+      intros d xi' sigma tau m A1 a01 a11 rho1 delta1 e Hd Hm.
       destruct (Hx d Hd) as (d0 & Hd0 & -> & Cd0).
       assert (Hn0 : exists rho0 e0, d0 m sigma = RNe (TId A1 a01 a11) rho0 delta1 e0).
       { unfold cren, vren in Hm. destruct (d0 m sigma); try discriminate Hm.
         injection Hm as -> _ -> _. eexists _, _; reflexivity. }
       destruct Hn0 as (rho0 & e0 & Hm0).
-      destruct (Hn d0 (fun n => xi' (xi n)) sigma m A1 a01 a11 rho0 delta1 e0 Hd0 Hm0) as (N0 & N1 & Nr).
-      assert (En : ceenv (cenv_ren (fun n => xi' (xi n)) (cne_env d0 sigma)) (cenv_ren xi' (cne_env (cren xi d0) sigma))).
+      destruct (Hn d0 (fun n => xi' (xi n)) sigma tau m A1 a01 a11 rho0 delta1 e0 Hd0 Hm0) as (N0 & N1 & Nr).
+      assert (En : ceenv (cenv_ren (fun n => xi' (xi n)) (cenv_shift tau (cne_env d0 sigma)))
+                         (cenv_ren xi' (cenv_shift tau (cne_env (cren xi d0) sigma)))).
       { intros k. eapply comp_eq_trans; [apply comp_eq_sym, (ceenv_ren_comp xi' xi _ k) |].
-        apply comp_eq_ren, comp_eq_sym, ceenv_cne_ren. }
+        apply comp_eq_ren, comp_eq_sym; eapply comp_eq_trans; [apply comp_eq_shift, (ceenv_cne_ren xi d0 sigma k) |].
+        apply comp_eq_refl. }
       split; [| split]; [apply IA | apply IA | intros e' He'; apply IA].
-      * apply (teq_cext _ _ _ _ _ _ _ (MX _ _ _ H xi' sigma) ltac:(reg) ltac:(reg) _ _ _ _ N0);
+      * apply (teq_cext _ _ _ _ _ _ _ (MX _ _ _ H xi' (dcomp tau sigma)) ltac:(reg) ltac:(reg) _ _ _ _ N0);
           [apply comp_eq_eval; [exact En | apply seq_refl] | apply comp_eq_eval; [apply Ex | apply seq_refl] | reg | reg].
-      * apply (teq_cext _ _ _ _ _ _ _ (MX _ _ _ H xi' sigma) ltac:(reg) ltac:(reg) _ _ _ _ N1);
+      * apply (teq_cext _ _ _ _ _ _ _ (MX _ _ _ H xi' (dcomp tau sigma)) ltac:(reg) ltac:(reg) _ _ _ _ N1);
           [apply comp_eq_eval; [exact En | apply seq_refl] | apply comp_eq_eval; [apply Ex | apply seq_refl] | reg | reg].
-      * apply (teq_cext _ _ _ _ _ _ _ (MX _ _ _ H xi' sigma) ltac:(reg) ltac:(reg) _ _ _ _ (Nr e' He'));
+      * apply (teq_cext _ _ _ _ _ _ _ (MX _ _ _ H xi' (dcomp tau sigma)) ltac:(reg) ltac:(reg) _ _ _ _ (Nr e' He'));
           [apply creflect_ext; [apply Ex | apply seq_refl] | apply creflect_ext; [exact En | apply seq_refl] | reg | reg].
   - (* Glue types off their cofibration: ungluing renamed, and at later
        stages [T] *)

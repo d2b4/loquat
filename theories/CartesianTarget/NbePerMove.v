@@ -427,22 +427,22 @@ Proof.
         -- intros d xi sigma cf Hd Hcf s r Hsat; assert (creg d) by (destruct Hd as [-> | ->]; assumption).
            apply (proj2 (HA xi (dcomp s sigma)) b _ _ _ _ (Hp d xi sigma cf Hd Hcf s r Hsat));
              [dref | apply (EX xi (dcomp s sigma)) | reg | reg].
-        -- intros d xi sigma m A1 a01 a11 r1 d1 e Hd Hm; assert (creg d) by (destruct Hd as [-> | ->]; assumption).
-           destruct (Hn d xi sigma m A1 a01 a11 r1 d1 e Hd Hm) as (N0 & N1 & Nr).
+        -- intros d xi sigma tau m A1 a01 a11 r1 d1 e Hd Hm; assert (creg d) by (destruct Hd as [-> | ->]; assumption).
+           destruct (Hn d xi sigma tau m A1 a01 a11 r1 d1 e Hd Hm) as (N0 & N1 & Nr).
            split; [| split; [| intros e' He']];
-             [apply (proj2 (HA xi sigma) b _ _ _ _ N0) | apply (proj2 (HA xi sigma) b _ _ _ _ N1)
-             |apply (proj2 (HA xi sigma) b _ _ _ _ (Nr e' He'))];
-             try dref; try reg; first [apply (EX xi sigma) | apply dclo_reflect; eapply dclo_id_ty, dclo_kripke, HX].
+             [apply (proj2 (HA xi (dcomp tau sigma)) b _ _ _ _ N0) | apply (proj2 (HA xi (dcomp tau sigma)) b _ _ _ _ N1)
+             |apply (proj2 (HA xi (dcomp tau sigma)) b _ _ _ _ (Nr e' He'))];
+             try dref; try reg; first [apply (EX xi (dcomp tau sigma)) | apply dclo_reflect; eapply dclo_id_ty, dclo_kripke, HX].
         -- intros d xi sigma cf Hd Hcf s r Hsat; assert (creg d) by (destruct Hd as [-> | ->]; assumption).
            apply (proj2 (HA xi (dcomp s sigma)) (negb b) _ _ _ _ (Hp d xi sigma cf Hd Hcf s r Hsat));
              [dref | apply dsim_flip, (EX xi (dcomp s sigma)) | reg | reg].
-        -- intros d xi sigma m A1 a01 a11 r1 d1 e Hd Hm; assert (creg d) by (destruct Hd as [-> | ->]; assumption).
-           destruct (Hn d xi sigma m A1 a01 a11 r1 d1 e Hd Hm) as (N0 & N1 & Nr).
+        -- intros d xi sigma tau m A1 a01 a11 r1 d1 e Hd Hm; assert (creg d) by (destruct Hd as [-> | ->]; assumption).
+           destruct (Hn d xi sigma tau m A1 a01 a11 r1 d1 e Hd Hm) as (N0 & N1 & Nr).
            split; [| split; [| intros e' He']];
-             [apply (proj2 (HA xi sigma) (negb b) _ _ _ _ N0) | apply (proj2 (HA xi sigma) (negb b) _ _ _ _ N1)
-             |apply (proj2 (HA xi sigma) (negb b) _ _ _ _ (Nr e' He'))];
+             [apply (proj2 (HA xi (dcomp tau sigma)) (negb b) _ _ _ _ N0) | apply (proj2 (HA xi (dcomp tau sigma)) (negb b) _ _ _ _ N1)
+             |apply (proj2 (HA xi (dcomp tau sigma)) (negb b) _ _ _ _ (Nr e' He'))];
              try dref; try reg; apply dsim_flip;
-             first [apply (EX xi sigma) | apply dclo_reflect; eapply dclo_id_ty, dclo_kripke, HX].
+             first [apply (EX xi (dcomp tau sigma)) | apply dclo_reflect; eapply dclo_id_ty, dclo_kripke, HX].
       * intros xi sigma; apply (proj2 (HA xi sigma) b _ _ _ _ (H4 xi sigma)); [apply (EX xi sigma) | apply (EX' xi sigma) | reg | reg].
       * intros xi sigma; apply (proj2 (HA xi sigma) b _ _ _ _ (H5 xi sigma)); [apply (EX xi sigma) | apply (EX' xi sigma) | reg | reg].
       * intros xi sigma e' He'; apply (proj2 (HA xi sigma) b _ _ _ _ (H6 xi sigma e' He')); [| | reg | reg];
@@ -458,15 +458,15 @@ Proof.
         pose proof (dcidp _ _ _ _ (dsim_flip _ _ _ (dsim_shift _ sigma _ _ E0)) Hcf) as Hcf0.
         apply (proj2 (HA xi (dcomp s sigma)) b _ _ _ _ (Hp c0 xi sigma cf Hc0 Hcf0 s r Hsat)); [| dref | reg | reg].
         apply dsim_papp, dsim_idpath, dsim_ren, dsim_shift, E0.
-      * intros d0 xi sigma m A1 a01 a11 r1 d1 e Hd Hm; destruct (Hcd d0 Hd) as (c0 & Hc0 & E0 & C0 & R0).
+      * intros d0 xi sigma tau m A1 a01 a11 r1 d1 e Hd Hm; destruct (Hcd d0 Hd) as (c0 & Hc0 & E0 & C0 & R0).
         destruct (dclo_cne _ _ _ _ _ _ _ _ _ R0 C0 E0 Hm) as (m2 & A2 & r2 & d2 & Hm2 & Hcl).
         hd Hcl; destruct A2 as [| | | | | | | | | | | | A2 a02 a12]; try contradiction.
-        pose proof (dclo_ren _ _ _ _ _ _ _ xi Hcl) as Hcl'.
+        pose proof (dclo_kripke _ _ _ _ _ _ _ xi tau Hcl) as Hcl'.
         destruct (dclo_path_ends _ _ _ _ _ _ _ _ _ _ _ (dclo_id_path _ _ _ _ _ _ _ _ _ _ _ Hcl')) as [E1 E2].
-        destruct (Hn c0 xi sigma m2 A2 a02 a12 r2 d2 e Hc0 Hm2) as (N0 & N1 & Nr).
+        destruct (Hn c0 xi sigma tau m2 A2 a02 a12 r2 d2 e Hc0 Hm2) as (N0 & N1 & Nr).
         split; [| split; [| intros e' He']];
-          [apply (proj2 (HA xi sigma) b _ _ _ _ N0) | apply (proj2 (HA xi sigma) b _ _ _ _ N1)
-          |apply (proj2 (HA xi sigma) b _ _ _ _ (Nr e' He'))];
+          [apply (proj2 (HA xi (dcomp tau sigma)) b _ _ _ _ N0) | apply (proj2 (HA xi (dcomp tau sigma)) b _ _ _ _ N1)
+          |apply (proj2 (HA xi (dcomp tau sigma)) b _ _ _ _ (Nr e' He'))];
           try dref; try reg; first [exact E1 | exact E2 | apply dclo_reflect, (dclo_id_ty _ _ _ _ _ _ _ _ _ _ _ Hcl')].
   - (* Glue types off their cofibration *)
     destruct (IHteq_ Gr Gr') as [MB0 XB0]; clear IHteq_.

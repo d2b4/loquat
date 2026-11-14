@@ -155,13 +155,13 @@ Proof.
     split; intros (Cc & Cc' & Hs & Hp & Hn); (split; [exact Cc | split; [exact Cc' | split; [| split]]]).
     + intros xi sigma; apply (id_at_mono _ _ _ _ (EP xi sigma)), Hs.
     + intros d xi sigma cf Hd Hcf s r Hsat; apply EA, (Hp d xi sigma cf Hd Hcf s r Hsat).
-    + intros d xi sigma m A1 a01 a11 rho1 delta1 e Hd Hm.
-      destruct (Hn d xi sigma m A1 a01 a11 rho1 delta1 e Hd Hm) as (He0 & He1 & He).
+    + intros d xi sigma tau m A1 a01 a11 rho1 delta1 e Hd Hm.
+      destruct (Hn d xi sigma tau m A1 a01 a11 rho1 delta1 e Hd Hm) as (He0 & He1 & He).
       split; [apply EA, He0 | split; [apply EA, He1 | intros e' He'; apply EA, He, He']].
     + intros xi sigma; apply (id_at_mono _ _ _ _ (releq_sym _ _ (EP xi sigma))), Hs.
     + intros d xi sigma cf Hd Hcf s r Hsat; apply EA, (Hp d xi sigma cf Hd Hcf s r Hsat).
-    + intros d xi sigma m A1 a01 a11 rho1 delta1 e Hd Hm.
-      destruct (Hn d xi sigma m A1 a01 a11 rho1 delta1 e Hd Hm) as (He0 & He1 & He).
+    + intros d xi sigma tau m A1 a01 a11 rho1 delta1 e Hd Hm.
+      destruct (Hn d xi sigma tau m A1 a01 a11 rho1 delta1 e Hd Hm) as (He0 & He1 & He).
       split; [apply EA, He0 | split; [apply EA, He1 | intros e' He'; apply EA, He, He']].
   - (* Glue types off their cofibration *)
     irrel_head K Hr2 H.

@@ -298,14 +298,14 @@ Proof.
         split; intros (Cc & Cc' & Hs & Hp & Hn); (do 3 (split; [assumption |])); split.
         * intros d xi sigma cf Hd Hcf s r Hsat; destruct (HA xi (dcomp s sigma)) as [_ [SA TA]].
           eapply TA; [apply (Hp d xi sigma cf Hd Hcf s r Hsat) | apply H4].
-        * intros d xi sigma m A1 a01 a11 r1 d1 e Hd Hm; destruct (HA xi sigma) as [_ [SA TA]].
-          destruct (Hn d xi sigma m A1 a01 a11 r1 d1 e Hd Hm) as (H01 & H11 & He).
+        * intros d xi sigma tau m A1 a01 a11 r1 d1 e Hd Hm; destruct (HA xi (dcomp tau sigma)) as [_ [SA TA]].
+          destruct (Hn d xi sigma tau m A1 a01 a11 r1 d1 e Hd Hm) as (H01 & H11 & He).
           split; [eapply TA; [exact H01 | apply H4] | split; [eapply TA; [exact H11 | apply H5] |]].
           intros e' He'; eapply TA; [apply SA, H6, He' | exact (He e' He')].
         * intros d xi sigma cf Hd Hcf s r Hsat; destruct (HA xi (dcomp s sigma)) as [_ [SA TA]].
           eapply TA; [apply (Hp d xi sigma cf Hd Hcf s r Hsat) | apply SA, H4].
-        * intros d xi sigma m A1 a01 a11 r1 d1 e Hd Hm; destruct (HA xi sigma) as [_ [SA TA]].
-          destruct (Hn d xi sigma m A1 a01 a11 r1 d1 e Hd Hm) as (H01 & H11 & He).
+        * intros d xi sigma tau m A1 a01 a11 r1 d1 e Hd Hm; destruct (HA xi (dcomp tau sigma)) as [_ [SA TA]].
+          destruct (Hn d xi sigma tau m A1 a01 a11 r1 d1 e Hd Hm) as (H01 & H11 & He).
           split; [eapply TA; [exact H01 | apply SA, H4] | split; [eapply TA; [exact H11 | apply SA, H5] |]].
           intros e' He'; eapply TA; [apply H6, He' | exact (He e' He')].
       + intros xi sigma; destruct (HA xi sigma) as [_ [SA _]]; apply SA, H4.
@@ -315,14 +315,14 @@ Proof.
       + intros c c' (Cc & Cc' & Hs & Hp & Hn); split; [exact Cc' | split; [exact Cc | split; [| split]]].
         * intros xi sigma; apply id_at_sym; [apply HP | apply Hs].
         * intros d xi sigma cf Hd; apply Hp; tauto.
-        * intros d xi sigma m A1 a01 a11 r1 d1 e Hd; apply Hn; tauto.
+        * intros d xi sigma tau m A1 a01 a11 r1 d1 e Hd; apply Hn; tauto.
       + intros c c' c'' (Cc & Cc' & Hs & Hp & Hn) (_ & Cc'' & Hs' & Hp' & Hn');
           split; [exact Cc | split; [exact Cc'' | split; [| split]]].
         * intros xi sigma; eapply id_at_trans; [apply HP | | apply Hs | apply Hs'].
           apply cmono_ren, cmono_shift, creg_mono, Cc'.
         * intros d xi sigma cf [-> | ->];
             [apply Hp; left; reflexivity | apply Hp'; right; reflexivity].
-        * intros d xi sigma m A1 a01 a11 r1 d1 e [-> | ->];
+        * intros d xi sigma tau m A1 a01 a11 r1 d1 e [-> | ->];
             [apply Hn; left; reflexivity | apply Hn'; right; reflexivity]. }
   - (* Glue types off their cofibration *)
     destruct (IHteq_ Hr Hr') as [KB0 [SB0 TB0]]; clear IHteq_.
