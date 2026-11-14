@@ -89,6 +89,7 @@ also goes into its standards.
 - `Local Notation Pz z := (... dup z ...)`, `Warning: Argument z was previously inferred to be in the empty scope stack ... [inconsistent-scopes,syntax,default]`: an argument of the notation is used both under a function-scoped argument such as `dup` and outside it. State the few lemmas that need it in full instead of a notation with a parameter, or put the occurrence outside it in the same scope: `(cenv_shift s%function rho)` beside `(dscons y s)`. (2026-11-07)
 - `lra` or `nra` on `Qc`, and `x < n` on naturals read in `Qc`: importing `Qcanon` opens `Qc_scope`. Open `nat_scope` for the natural part and write `(...)%Q`. Those tactics do not see through `Qc`: unfold `Qcle` and `Qclt`, rewrite `this (x + y)` and `this (x * y)` by `Qred_correct`, and name a quotient with its product, since `nra` treats `/ x` as an atom. (2026-10-21)
 - `inversion H as [...]`, "Expects a disjunctive pattern with 13 branches", in a C5 copy of a C4 file: an inversion of `wf_ty` lists one branch per rule, and C5 has five more than C4 (`W_nat`, `W_empty`, `W_unit`, `W_sum`, `W_id`). Add five `|` before the closing `]` (2026-11-08).
+- "Illegal application (Non-functional construction): The expression \"S\" of type …" at a later `(S n')` in a proof that named a hypothesis `S` (`as (cf & X & S)`): the name shadows the successor. Name it `Sx`; likewise "X' is already used" for an intro name that is a section variable's. (2026-11-13)
 
 ## Rocq over generic terms (`LibLogRel`, `LibCubical`)
 

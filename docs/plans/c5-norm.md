@@ -30,7 +30,10 @@ is done.
       read at `cper` (`NbeKanIdLaws.v`):
       - (I3d) the cofibration: `vidcof`'s at a later stage satisfied
         exactly where its shift is (`cstab`), as `NbeSumStab.v`, and on
-        both sides alike.
+        both sides alike. Where a pair's cofibration holds is
+        `NbeIdLeftBack.v`'s `id_left_iff`, read at the later stage.
+        Left: the pairs persisting to later stages, no injection read,
+        and `cstab` of the composition from that iff.
       - (I3e) `ckan_at_id` against an identity type, and `ckan_line_id`,
         as `NbeKanSumEnds.v`, `NbeKanSumInj.v`, `NbeKanSumNe.v` and
         `NbeKanSum.v`. The composition's path is related to the right
