@@ -31,9 +31,13 @@ is done.
     (`NbeSemSumrec.v`), from the cases where both scrutinees read an
     injection into one part at every stage (`NbeSemSumrecBranch.v`) or
     one neutral at a stage (`NbeSemSumrecNe.v`, whose motive reads back
-    under variables related at the sum by `NbeSumVar.v`): next the
-    other new types' eliminations, which C4 lacks, `idJ`'s
-    after `id_at`'s neutral case asks a reading at an identity type,
+    under variables related at the sum by `NbeSumVar.v`), and the
+    natural numbers' eliminator at a normal form neither zero nor a
+    successor (`NbeNeNatrec.v`): next `natrec`'s congruence `E_natrec`,
+    `T_natrec`, stage by stage by induction on the common normal form
+    the scrutinees read, then its computation rules `E_natrec_zero`,
+    `E_natrec_succ`, which the successor case types with it; then
+    `idJ`'s, after `id_at`'s neutral case asks a reading at an identity type,
     as `sum_at`'s asks one at a sum (decisions.md, 2026-11-14),
     then the equations of composition at them (`E_com_zero`,
     `E_com_succ`, `E_com_inl`, `E_com_inr`, `E_com_id`), whose right

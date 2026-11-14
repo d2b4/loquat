@@ -449,3 +449,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSumVar.v` | written | C5's `NbeSumRel.v`, its neutral clause at sums read at a reflection, and `NbeRbPi.v` (`creflect_rel`) for a reflection related to itself; C4 has no sums, new |
 | `CartesianTarget/NbeSemSumrecNe.v` | written | C5's `NbeSemIfStage.v` (`if_branch_rb`, `if_stage_ne`) for `if` at a neutral scrutinee; C4 has no sums, new |
 | `CartesianTarget/NbeSemSumrec.v` | written | C5's `NbeSemIf.v` (`csem_if`), the congruence of `if`; C4 has no sums, new |
+| `CartesianTarget/NbeNeNatrec.v` | written | C5's `NbeSemEmptyrec.v`, the empty type's eliminator at a normal form, and `NbeNeSumrec.v` for branches read back under reflected variables; C4 has no natural numbers, new |
