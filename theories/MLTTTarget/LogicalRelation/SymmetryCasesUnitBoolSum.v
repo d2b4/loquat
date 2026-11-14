@@ -3,8 +3,8 @@
     sides swapped, and the term relation of each case flipped,
     transported to the swapped data.
 
-    Source: Written here, in the form of D5's
-    MLTTTarget.LogicalRelation.SymmetryCases (after LogRel-Coq at commit
+    Source: Written here, in the form of
+    LibLogRel.LogRelSymmetryCasesProp (after LogRel-Coq at commit
     9ca549d): unit as the empty type, booleans as the natural numbers,
     and sums as identity types, whose summands' relations are flipped
     as the carrier's is.

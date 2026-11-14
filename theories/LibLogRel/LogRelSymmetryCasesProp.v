@@ -1,25 +1,55 @@
-(** The cases of the symmetry of D3's logical relation: the data of each
-    case with its two sides swapped, and the term relation of each case
-    flipped, transported to the swapped data.
+(** The cases of the symmetry of the Prop-valued logical relations of
+    D3 and D5 but Π and Σ (LogRelSymmetryParamProp.v), generic over the
+    terms: the data of each case with its two sides swapped, and the
+    term relation of each case flipped, transported to the swapped
+    data.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Symmetry.v at commit 9ca549d, its
-    symParamRedTy, symIsLRFun, symPiRedTmEq, symIsLRPair, symSigRedTmEq,
-    symNe, symNatRedTmEq and symIdRedTmEq, with the relations of the
-    domain and codomain flipped in place of their reducibility proofs.
+    symNe, symNatRedTmEq and symIdRedTmEq. Moved here from the copies of D3's LogicalRelation/SymmetryCases.v
+    in MLTTUniverses and MLTTTarget, with the terms made a parameter.
 
-    System: MLTTUniverses. Layer: semantic metatheory.
+    System: LibLogRel. Layer: semantic metatheory.
 
     License: MIT. *)
 
 From Stdlib Require Import CRelationClasses.
-From Loquat.MLTTUniverses.Syntax Require Import All.
-From Loquat.MLTTUniverses Require Import GenericAll.
-From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
+From Loquat.LibLogRel Require Import TermFormers JudgmentNotations
+  TypingBaseProperties ConvTypeBaseProperties ConvTermBaseProperties
+  ConvNeuBaseProperties RedTermBaseProperties LogRelPreludeProp
+  LogRelUniverseProp LogRelNeutralProp LogRelNatProp
+  LogRelEmptyProp LogRelIdProp.
+From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 
 Section SymmetryCases.
-  Context `{GenericTypingProperties}.
+  Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
+    {whne : term -> Type} {red : term -> term -> Set}
+    {U : nat -> term} {isCode : term -> Set} {El : term -> term} {Lift : HasLift term}
+    {isLift : term -> bool} {Nat Zero : term} {Succ : term -> term} {Empty : term}
+    {Id : term -> term -> term -> term} {Refl : term -> term -> term}
+    `{ta : tag}
+    `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
+    `{!ConvType term ta} `{!ConvTerm term ta} `{!ConvNeuConv term ta}
+    `{!RedType term ta} `{!RedTerm term ta}
+    `{!TypingBaseProperties (term := term) (ta := ta)}
+    `{!ConvTypeBaseProperties (term := term) (ta := ta)}
+    `{!ConvTermBaseProperties (term := term) (ta := ta)}
+    `{!ConvNeuBaseProperties (term := term) (whne := whne) (ta := ta)}
+    `{!RedTermBaseProperties (term := term) (red := red) (ta := ta)}.
+
+  Local Notation URedTy := (URedTy (U := U)).
+  Local Notation UCodeEq := (UCodeEq (U := U) (isCode := isCode)).
+  Local Notation URedTmEq := (URedTmEq (U := U) (isCode := isCode) (El := El)).
+  Local Notation neRedTy := (neRedTy (El := El) (isLift := isLift) (U := U)).
+  Local Notation NatRedTy := (NatRedTy (Nat := Nat)).
+  Local Notation NatRedTmEq := (NatRedTmEq (Nat := Nat) (Zero := Zero) (Succ := Succ)).
+  Local Notation NatPropEq := (NatPropEq (Nat := Nat) (Zero := Zero) (Succ := Succ)).
+  Local Notation EmptyRedTy := (EmptyRedTy (Empty := Empty)).
+  Local Notation EmptyRedTmEq := (EmptyRedTmEq (Empty := Empty)).
+  Local Notation IdRedTy := (IdRedTy (Id := Id)).
+  Local Notation IdPropEq := (IdPropEq (Id := Id) (Refl := Refl)).
+  Local Notation IdRedTmEq := (IdRedTmEq (Id := Id) (Refl := Refl)).
 
   (** ** Universes *)
 
@@ -33,7 +63,7 @@ Section SymmetryCases.
     apply Build_UCodeEq with (redL := redR) (redR := redL); symmetry; exact eq.
   Qed.
 
-  Lemma URedTmEq_sym {rec : RedRel} {j Γ t u} :
+  Lemma URedTmEq_sym {rec : RedRel term} {j Γ t u} :
     (forall Γ A B R, rec Γ A B R -> exists R', rec Γ B A R') ->
     URedTmEq rec j Γ t u -> URedTmEq rec j Γ u t.
   Proof.
@@ -63,78 +93,6 @@ Section SymmetryCases.
     apply Build_neRedTmEq with (termL := tR) (termR := tL);
       [eapply redtmwf_conv; eassumption|eapply redtmwf_conv; eassumption|].
     eapply convneu_conv; [symmetry; exact htu|exact hT].
-  Qed.
-
-  (** ** Dependent products and sums *)
-
-  Definition ParamRedTy_sym {T Γ A B} (P : ParamRedTy T Γ A B) :
-    ParamRedTy T Γ B A :=
-    {| domL := domR P ; domR := domL P ; codL := codR P ; codR := codL P ;
-       redL := redR _ _ _ _ P ; redR := redL _ _ _ _ P ;
-       domTyL := domTyR _ _ _ _ P ; codTyL := codTyR _ _ _ _ P ;
-       domTyR := domTyL _ _ _ _ P ; codTyR := codTyL _ _ _ _ P ;
-       eqdom := symmetry (eqdom _ _ _ _ P) ; eq := symmetry (eq _ _ _ _ P) |}.
-
-  (** The flipped relations of the domain and of the codomain. *)
-  Definition DomRel_sym {Γ} (RA : DomRel Γ) : DomRel Γ :=
-    fun Δ ρ a b => RA Δ ρ b a.
-
-  Definition CodRel_sym {Γ} (RB : CodRel Γ) : CodRel Γ :=
-    fun Δ ρ a b t u => RB Δ ρ b a u t.
-
-  Lemma isLRFun_sym {Γ A B} (ΠA : ParamRedTy tProd Γ A B) RA RB f :
-    isLRFun ΠA RA RB f ->
-    isLRFun (ParamRedTy_sym ΠA) (DomRel_sym RA) (CodRel_sym RB) f.
-  Proof.
-    intros [A' t hA' hc hbody|f' hf].
-    - constructor; [exact hA'| |].
-      + cbn; etransitivity; [symmetry; apply eqdom|exact hc].
-      + intros Δ a b ρ hΔ hab; exact (hbody Δ b a ρ hΔ hab).
-    - constructor; eapply convneu_conv; [exact hf|apply eq].
-  Qed.
-
-  Lemma PiRedTmEq_sym {Γ A B} (ΠA : ParamRedTy tProd Γ A B) RA RB t u :
-    PiRedTmEq ΠA RA RB u t ->
-    PiRedTmEq (ParamRedTy_sym ΠA) (DomRel_sym RA) (CodRel_sym RB) t u.
-  Proof.
-    intros [nfL nfR redu redt funu funt htu happ].
-    apply Build_PiRedTmEq with (nfL := nfR) (nfR := nfL).
-    1,2: eapply redtmwf_conv; [eassumption|apply eq].
-    1,2: apply isLRFun_sym; assumption.
-    - eapply convtm_conv; [symmetry; exact htu|apply eq].
-    - intros Δ a b ρ hΔ hab; exact (happ Δ b a ρ hΔ hab).
-  Qed.
-
-  (** A pair's codomain on the right needs the conversion of the two
-      codomains at its first component, which the relation's escape
-      gives; it is a hypothesis here. *)
-  Lemma isLRPair_sym {Γ A B} (ΣA : ParamRedTy tSig Γ A B) RA RB p :
-    (forall a, (forall Δ (ρ : Δ ≤ Γ), [|- Δ] -> RA Δ ρ a⟨ρ⟩ a⟨ρ⟩) ->
-      inhabited ([Γ |- (codL ΣA)[a..] ≅ (codR ΣA)[a..]])) ->
-    isLRPair ΣA RA RB p ->
-    isLRPair (ParamRedTy_sym ΣA) (DomRel_sym RA) (CodRel_sym RB) p.
-  Proof.
-    intros hcod [A' B' a b hA' hc hB' hcc ha hb|p' hp].
-    - destruct (hcod a ha) as [hab].
-      constructor; [exact hA'| |exact hB'| |exact ha|exact hb]; cbn.
-      + etransitivity; [symmetry; apply eqdom|exact hc].
-      + etransitivity; [symmetry; exact hab|exact hcc].
-    - constructor; eapply convneu_conv; [exact hp|apply eq].
-  Qed.
-
-  Lemma SigRedTmEq_sym {Γ A B} (ΣA : ParamRedTy tSig Γ A B) RA RB t u :
-    (forall a, (forall Δ (ρ : Δ ≤ Γ), [|- Δ] -> RA Δ ρ a⟨ρ⟩ a⟨ρ⟩) ->
-      inhabited ([Γ |- (codL ΣA)[a..] ≅ (codR ΣA)[a..]])) ->
-    SigRedTmEq ΣA RA RB u t ->
-    SigRedTmEq (ParamRedTy_sym ΣA) (DomRel_sym RA) (CodRel_sym RB) t u.
-  Proof.
-    intros hcod [nfL nfR redu redt pairu pairt htu hfst hsnd].
-    apply Build_SigRedTmEq with (nfL := nfR) (nfR := nfL).
-    1,2: eapply redtmwf_conv; [eassumption|apply eq].
-    1,2: apply isLRPair_sym; assumption.
-    - eapply convtm_conv; [symmetry; exact htu|apply eq].
-    - intros Δ ρ hΔ; exact (hfst Δ ρ hΔ).
-    - intros Δ ρ hΔ; exact (hsnd Δ ρ hΔ).
   Qed.
 
   (** ** Natural numbers and the empty type *)

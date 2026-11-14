@@ -242,12 +242,11 @@ identical theories/MLTTTarget/Checker/ConvInvariantsNeu.v theories/MLTTUniverses
 # D3 and D5, AutoSubst/ (1): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's AutoSubst/AstNotations.
 identical theories/MLTTTarget/AutoSubst/Extra.v theories/MLTTUniverses/AutoSubst/Extra.v  imports D5's AutoSubst/AstNotations
 
-# D3 and D5, LogicalRelation/ (8): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, GenericAll and LogicalRelation/Definition/Def.
+# D3 and D5, LogicalRelation/ (7): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, GenericAll and LogicalRelation/Definition/Def.
 identical theories/MLTTTarget/LogicalRelation/Conversion.v theories/MLTTUniverses/LogicalRelation/Conversion.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Irrelevance and more
 identical theories/MLTTTarget/LogicalRelation/InstKripke.v theories/MLTTUniverses/LogicalRelation/InstKripke.v  imports D5's GenericAll, LogicalRelation/Conversion, LogicalRelation/Definition/Def and more
 identical theories/MLTTTarget/LogicalRelation/NeutralCases.v theories/MLTTUniverses/LogicalRelation/NeutralCases.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Reduction and more
 identical theories/MLTTTarget/LogicalRelation/NeutralParam.v theories/MLTTUniverses/LogicalRelation/NeutralParam.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Escape and more
-identical theories/MLTTTarget/LogicalRelation/SymmetryCases.v theories/MLTTUniverses/LogicalRelation/SymmetryCases.v  imports D5's GenericAll, LogicalRelation/Definition/Def, Syntax/All
 identical theories/MLTTTarget/LogicalRelation/TransitivityParam.v theories/MLTTUniverses/LogicalRelation/TransitivityParam.v  imports D5's GenericAll, LogicalRelation/Definition/Def, Syntax/All
 identical theories/MLTTTarget/LogicalRelation/TransitivityParts.v theories/MLTTUniverses/LogicalRelation/TransitivityParts.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Irrelevance and more
 identical theories/MLTTTarget/LogicalRelation/WeakeningCases.v theories/MLTTUniverses/LogicalRelation/WeakeningCases.v  imports D5's Syntax/All

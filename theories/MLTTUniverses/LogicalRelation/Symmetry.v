@@ -21,8 +21,8 @@ From Stdlib Require Import CRelationClasses Arith.
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Irrelevance
-  SymmetryCases.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Irrelevance.
+From Loquat.LibLogRel Require Import LogRelSymmetryCasesProp LogRelSymmetryParamProp.
 
 Section Symmetry.
   Context `{GenericTypingProperties}.

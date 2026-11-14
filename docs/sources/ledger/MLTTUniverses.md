@@ -70,7 +70,6 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/Normalising.v` | written | following `MLTTUniverses/LogicalRelation/Escape.v`, by the same cases on the relation [32] |
 | `MLTTUniverses/LogicalRelation/Cumulativity.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3` [33] |
 | `MLTTUniverses/LogicalRelation/Irrelevance.v` | written | LogRel-Coq `theories/LogicalRelation/Irrelevance.v` at `9ca549d` [34] |
-| `MLTTUniverses/LogicalRelation/SymmetryCases.v` | written | LogRel-Coq `theories/LogicalRelation/Symmetry.v` at `9ca549d` [35] |
 | `MLTTUniverses/LogicalRelation/Symmetry.v` | written | LogRel-Coq `theories/LogicalRelation/Symmetry.v` at `9ca549d` [36] |
 | `MLTTUniverses/LogicalRelation/TransitivityCases.v` | written | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d` [37] |
 | `MLTTUniverses/LogicalRelation/TransitivityParam.v` | written | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d` [38] |
@@ -210,7 +209,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 32. `MLTTUniverses/LogicalRelation/Normalising.v`: reducible types and terms reduce to weak-head normal forms, at any instance of the generic interface
 33. `MLTTUniverses/LogicalRelation/Cumulativity.v`: `per_univ_elem_cumu` and `per_univ_elem_cumu_ge`, by induction on the relation
 34. `MLTTUniverses/LogicalRelation/Irrelevance.v`: irrelevance of the term relation for one left type; McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3`, `per_univ_elem_right_irrel`, by induction on one derivation and inversion of the other
-35. `MLTTUniverses/LogicalRelation/SymmetryCases.v`: `symParamRedTy`, `symIsLRFun`, `symPiRedTmEq`, `symIsLRPair`, `symSigRedTmEq`, `symNe`, `symNatRedTmEq` and `symIdRedTmEq`, with flipped relations in place of reducibility proofs
+35. Removed on 2026-11-14: `LogicalRelation/SymmetryCases.v` moved to `LibLogRel/LogRelSymmetryCasesProp.v` and `LibLogRel/LogRelSymmetryParamProp.v` (note 115 of LibLogRel's ledger).
 36. `MLTTUniverses/LogicalRelation/Symmetry.v`: `symLR`, the symmetric derivation carrying the flipped term relation; McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3`, `per_univ_elem_sym`, `per_elem_sym` and `per_univ_elem_left_irrel`, with the lower levels by well-founded induction
 37. `MLTTUniverses/LogicalRelation/TransitivityCases.v`: `transLRne`, `transNatRedTmEq`, `transLRU`, `transIdPropEq` and `transIdRedTmEq`
 38. `MLTTUniverses/LogicalRelation/TransitivityParam.v`: `transPolyRed`, `transΠ`, `transLRΠ`, `transΣ` and `transLRΣ`, given the facts about the parts as a record of hypotheses
