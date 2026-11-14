@@ -430,3 +430,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeKanIdPair.v` | written | C5's `NbeKanSumInj.v` |
 | `CartesianTarget/NbeKanIdNe.v` | written | C5's `NbeKanSumNe.v` |
 | `CartesianTarget/NbeKanId.v` | written | C5's `NbeKanSum.v` |
+| `CartesianTarget/NbeKanIdAny.v` | written | C5's `NbeKanSumAny.v` |

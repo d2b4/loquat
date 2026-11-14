@@ -13,24 +13,14 @@ is done.
 
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.
-  - The Kan predicate along every line at C5's sum and identity
-    types, which C4's `NbeKanLineAll.v` needs for its cases there,
-    with `NbeKanUnit.v`'s, `NbeKanEmpty.v`'s and `NbeKanNat.v`'s at
-    unit, the empty type and `nat`; the rest of the path to the
-    fundamental lemma (`NbeStatTeq.v`'s motive at every derivation)
-    waits on that file. Compositions at sums and identity types
-    evaluate through `vcom_sum` and `vcom_id`, as compositions at
-    decodings through `vcom_el` (`NbeComEl.v`, `NbeComElNe.v`):
-    - (I3) the Kan predicate at identity types, whose compositions
-      evaluate through `vcom_id` (read stage by stage in
-      `NbeComId.v`, stuck in `NbeComIdNe.v`) and whose pair's
-      cofibration is `vidcof`'s: against an identity type and along
-      a line, as `NbeKanSum.v` gives it at sums, and against every
-      right side, as `NbeKanSumAny.v`. In parts, after the relation
-      read at `cper` (`NbeKanIdLaws.v`), and against an identity type
-      and along a line (`NbeKanId.v`):
-      - (I3f) an identity type against every right side, as
-        `NbeKanSumAny.v`.
+  - The Kan predicate along every line, C4's `NbeKanLineAll.v`, with
+    its cases at C5's new types: at sums and identity types by
+    `NbeKanSum.v`, `NbeKanSumAny.v`, `NbeKanId.v` and `NbeKanIdAny.v`
+    (whose compositions evaluate through `vcom_sum` and `vcom_id`, as
+    compositions at decodings through `vcom_el`), and at unit, the
+    empty type and `nat` by `NbeKanUnit.v`'s, `NbeKanEmpty.v`'s and
+    `NbeKanNat.v`'s; the rest of the path to the fundamental lemma
+    (`NbeStatTeq.v`'s motive at every derivation) waits on that file.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
     their clauses at the new types.
     C4's readings of a stuck composition on
