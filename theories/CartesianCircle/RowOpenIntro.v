@@ -14,7 +14,7 @@
 
     License: MIT. *)
 
-From Loquat.CartesianCircle Require ContextLaws DimStability Injectivity OpenComputability
+From Loquat.CartesianCircle Require ContextLaws DimStability OpenComputability
   Presupposition RowOpenTerms Typing.
 From Loquat.LibCubical Require OpenIntroRow.
 
@@ -22,11 +22,7 @@ Module R <: Loquat.LibCubical.OpenIntroRow.OpenIntroJudgments.
   Include Loquat.CartesianCircle.RowOpenTerms.R.
   Definition ty_dsubst1_dup := Loquat.CartesianCircle.ContextLaws.ty_dsubst1_dup.
   Definition tm_dsubst1_dup := Loquat.CartesianCircle.ContextLaws.tm_dsubst1_dup.
-  Definition T_pair := Loquat.CartesianCircle.Typing.T_pair.
-  Definition E_fst_beta := Loquat.CartesianCircle.Typing.E_fst_beta.
-  Definition E_snd_beta := Loquat.CartesianCircle.Typing.E_snd_beta.
   Definition E_path_beta := Loquat.CartesianCircle.Typing.E_path_beta.
-  Definition wf_sigma_inv := Loquat.CartesianCircle.Injectivity.wf_sigma_inv.
   Definition has_ty_wf_ty := Loquat.CartesianCircle.Presupposition.has_ty_wf_ty.
   Definition has_ty_dsubst_nil := Loquat.CartesianCircle.DimStability.has_ty_dsubst.
   Definition ocomp_sigma := Loquat.CartesianCircle.OpenComputability.ocomp_sigma.

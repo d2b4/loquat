@@ -1,6 +1,7 @@
-(** C2's row of computable substitutions: the row of
-    `RowFillTyping.v`, with C2's computability of open types and terms,
-    its renamings, and the computations, laws, rules and lemmas that
+(** C2's row of computable substitutions: the row of `RowFiberTyping.v`
+    (since 2026-11-13; of `RowFillTyping.v` before), with C2's
+    computability of open types and terms, its renamings, and the
+    computations, laws, rules and lemmas that
     `LibCubical/OpenSubstRow.v`'s [OpenSubstJudgments] takes, each bound
     to C2's own. `RowOpenIntro.v` extends it.
 
@@ -13,11 +14,11 @@
     License: MIT. *)
 
 From Loquat.CartesianGlue Require ContextLaws DimStability OpenComputability OpenStability
-  OpenTypes Reflection Restriction RowFillTyping SubstLaws Substitution.
+  OpenTypes Reflection Restriction RowFiberTyping Substitution.
 From Loquat.LibCubical Require OpenSubstRow.
 
 Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
-  Include Loquat.CartesianGlue.RowFillTyping.R.
+  Include Loquat.CartesianGlue.RowFiberTyping.R.
   Definition ren_ok := Loquat.CartesianGlue.ContextLaws.ren_ok.
   Definition ocompty := Loquat.CartesianGlue.OpenTypes.ocompty.
   Definition ocomp := Loquat.CartesianGlue.OpenComputability.ocomp.
@@ -29,7 +30,6 @@ Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
   Definition ocompty_ren := Loquat.CartesianGlue.OpenStability.ocompty_ren.
   Definition dlift_def tau := eq_refl (dlift tau).
   Definition ren_ok_shift := Loquat.CartesianGlue.ContextLaws.ren_ok_shift.
-  Definition ty_subst_ext := Loquat.CartesianGlue.SubstLaws.ty_subst_ext.
   Definition wf_ty_inst := Loquat.CartesianGlue.Restriction.wf_ty_inst.
   Definition has_ty_inst := Loquat.CartesianGlue.Restriction.has_ty_inst.
   Definition tm_eq_inst := Loquat.CartesianGlue.Restriction.tm_eq_inst.

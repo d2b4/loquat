@@ -17,7 +17,7 @@
 
 From Loquat.CartesianInterval Require Decision KanPathSubst SyntaxLaws.
 From Loquat.CartesianCircle Require ComPathTyping Induction KanTyping NormalSystems OpenKan
-  RowOpenGlueRules Shapes SyntaxLaws Typing.
+  RowOpenGlueRules Shapes Typing.
 From Loquat.LibCubical Require OpenKanPathRow.
 
 Module R <: Loquat.LibCubical.OpenKanPathRow.OpenKanPathJudgments.
@@ -52,7 +52,6 @@ Module R <: Loquat.LibCubical.OpenKanPathRow.OpenKanPathJudgments.
   Definition dscons_shift_dup_dswap :=
     Loquat.CartesianInterval.KanPathSubst.dscons_shift_dup_dswap.
   Definition ctx_dsubst_ins1 := Loquat.CartesianCircle.KanTyping.ctx_dsubst_ins1.
-  Definition tm_dsubst1_shift := Loquat.CartesianCircle.SyntaxLaws.tm_dsubst1_shift.
   Definition ty_size_dsubst := Loquat.CartesianCircle.Shapes.ty_size_dsubst.
   Definition tm_dsubst_com_path := Loquat.CartesianCircle.Induction.tm_dsubst_com_path.
   Definition com_path_parts := Loquat.CartesianCircle.KanTyping.com_path_parts.

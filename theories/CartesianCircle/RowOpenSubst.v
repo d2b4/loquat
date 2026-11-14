@@ -1,6 +1,7 @@
-(** C3's row of computable substitutions: the row of
-    `RowFillTyping.v`, with C3's computability of open types and terms,
-    its renamings, and the computations, laws, rules and lemmas that
+(** C3's row of computable substitutions: the row of `RowFiberTyping.v`
+    (since 2026-11-13; of `RowFillTyping.v` before), with C3's
+    computability of open types and terms, its renamings, and the
+    computations, laws, rules and lemmas that
     `LibCubical/OpenSubstRow.v`'s [OpenSubstJudgments] takes, each bound
     to C3's own. `RowOpenIntro.v` extends it.
 
@@ -13,11 +14,11 @@
     License: MIT. *)
 
 From Loquat.CartesianCircle Require ContextLaws DimStability OpenComputability
-  OpenStability OpenTypes Reflection Restriction RowFillTyping SubstLaws Substitution.
+  OpenStability OpenTypes Reflection Restriction RowFiberTyping Substitution.
 From Loquat.LibCubical Require OpenSubstRow.
 
 Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
-  Include Loquat.CartesianCircle.RowFillTyping.R.
+  Include Loquat.CartesianCircle.RowFiberTyping.R.
   Definition ren_ok := Loquat.CartesianCircle.ContextLaws.ren_ok.
   Definition ocompty := Loquat.CartesianCircle.OpenTypes.ocompty.
   Definition ocomp := Loquat.CartesianCircle.OpenComputability.ocomp.
@@ -29,7 +30,6 @@ Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
   Definition ocompty_ren := Loquat.CartesianCircle.OpenStability.ocompty_ren.
   Definition dlift_def tau := eq_refl (dlift tau).
   Definition ren_ok_shift := Loquat.CartesianCircle.ContextLaws.ren_ok_shift.
-  Definition ty_subst_ext := Loquat.CartesianCircle.SubstLaws.ty_subst_ext.
   Definition wf_ty_inst := Loquat.CartesianCircle.Restriction.wf_ty_inst.
   Definition has_ty_inst := Loquat.CartesianCircle.Restriction.has_ty_inst.
   Definition tm_eq_inst := Loquat.CartesianCircle.Restriction.tm_eq_inst.

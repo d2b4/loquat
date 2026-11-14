@@ -14,9 +14,8 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Instances Stability.
-From Loquat.CartesianCircle Require ContextLaws DimStability Functionality Injectivity
-  OpenConversion OpenSubst OpenTypes Renaming RowOpenSubst SubstLaws Substitution
-  SyntaxLaws.
+From Loquat.CartesianCircle Require ContextLaws DimStability Injectivity OpenConversion
+  OpenSubst OpenTypes Renaming RowOpenSubst Substitution SyntaxLaws.
 From Loquat.LibCubical Require OpenInstancesRow.
 
 Module R <: Loquat.LibCubical.OpenInstancesRow.OpenInstancesJudgments.
@@ -37,14 +36,11 @@ Module R <: Loquat.LibCubical.OpenInstancesRow.OpenInstancesJudgments.
   Definition ty_dsubst_dup_dscons := Loquat.CartesianCircle.ContextLaws.ty_dsubst_dup_dscons.
   Definition tm_dsubst_dscons_dshift := Loquat.CartesianCircle.ContextLaws.tm_dsubst_dscons_dshift.
   Definition tm_ren_ext := Loquat.CartesianCircle.SyntaxLaws.tm_ren_ext.
-  Definition tm_subst_ext := Loquat.CartesianCircle.SubstLaws.tm_subst_ext.
-  Definition ty_subst1_up := Loquat.CartesianCircle.SubstLaws.ty_subst1_up.
   Definition wf_pi_inv := Loquat.CartesianCircle.Injectivity.wf_pi_inv.
   Definition wf_ctx_cof_weaken := Loquat.CartesianCircle.Renaming.wf_ctx_cof_weaken.
   Definition wf_ty_ren := Loquat.CartesianCircle.Renaming.wf_ty_ren.
   Definition subst_ok_dshift := Loquat.CartesianCircle.Substitution.subst_ok_dshift.
   Definition subst_ok_cof := Loquat.CartesianCircle.Substitution.subst_ok_cof.
-  Definition ty_eq_subst1_arg := Loquat.CartesianCircle.Functionality.ty_eq_subst1_arg.
   Definition osub_ok := Loquat.CartesianCircle.OpenSubst.osub_ok.
   Definition osub_dsubst := Loquat.CartesianCircle.OpenSubst.osub_dsubst.
   Definition osub_ren := Loquat.CartesianCircle.OpenSubst.osub_ren.

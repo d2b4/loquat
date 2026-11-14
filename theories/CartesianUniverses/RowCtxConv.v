@@ -1,7 +1,8 @@
 (** C4's row of the instances of judgments by a unifier: the row of
-    `RowTyping.v`, with C1a's entailed unifiers and least cofibrations,
-    C4's substitutions of term variables, and the rules, laws and lemmas
-    that `LibCubical/UnifierInst.v` takes, the fields of
+    `RowEquivTyping.v` (since 2026-11-13; of `RowTyping.v` before), with
+    C1a's entailed unifiers and least cofibrations, C4's substitutions
+    of term variables, and the rules, laws and lemmas that
+    `LibCubical/UnifierInst.v` takes, the fields of
     `LibCubical/CtxConvRow.v`'s [CtxConvJudgments], each bound to C4's
     own. `RowKanTyping.v` extends it.
 
@@ -14,11 +15,12 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Unifiers Unify.
-From Loquat.CartesianUniverses Require CofStability ContextLaws DimConv Renaming RowTyping Substitution.
+From Loquat.CartesianUniverses Require CofStability ContextLaws DimConv Renaming
+  RowEquivTyping Substitution.
 From Loquat.LibCubical Require CtxConvRow.
 
 Module R <: Loquat.LibCubical.CtxConvRow.CtxConvJudgments.
-  Include Loquat.CartesianUniverses.RowTyping.R.
+  Include Loquat.CartesianUniverses.RowEquivTyping.R.
   Definition entails_unifier := Loquat.CartesianInterval.Unify.entails_unifier.
   Definition ty_eq_dsubst_conv := Loquat.CartesianUniverses.DimConv.ty_eq_dsubst_conv.
   Definition subst_ok := Loquat.CartesianUniverses.Substitution.subst_ok.

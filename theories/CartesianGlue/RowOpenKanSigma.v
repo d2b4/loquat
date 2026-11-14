@@ -24,9 +24,7 @@ Module R <: Loquat.LibCubical.OpenKanSigmaRow.OpenKanSigmaJudgments.
   Definition dscons_comp_shift := Loquat.CartesianInterval.SyntaxLaws.dscons_comp dshift.
   Definition ty_dsubst1_subst1 := Loquat.CartesianGlue.ComPiSigmaTyping.ty_dsubst1_subst1.
   Definition ty_size_subst1 := Loquat.CartesianGlue.Shapes.ty_size_subst1.
-  Definition ty_dsubst1_fill := Loquat.CartesianGlue.FillTyping.ty_dsubst1_fill.
   Definition tm_dsubst_com_sigma := Loquat.CartesianGlue.Induction.tm_dsubst_com_sigma.
-  Definition T_snd := Loquat.CartesianGlue.Typing.T_snd.
   Definition E_com_sigma := Loquat.CartesianGlue.Typing.E_com_sigma.
   Definition has_ty_com_sigma := Loquat.CartesianGlue.ComPiSigmaTyping.has_ty_com_sigma.
   Definition com_sigma_fst := Loquat.CartesianGlue.ComPiSigmaSteps.com_sigma_fst.

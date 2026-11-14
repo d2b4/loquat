@@ -4,7 +4,7 @@
     that the proofs of `LibCubical/EquivTypingRow.v` use, the fields of
     its module type [EquivJudgments], each bound to C5's own; its
     [equiv_def], by [eq_refl], meets `LibCubical/GlueTypingRow.v`'s too.
-    `RowGlueTyping.v` extends it.
+    `RowCtxConv.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias

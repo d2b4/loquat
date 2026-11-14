@@ -1,7 +1,8 @@
-(** C5's row of the typing of Glue: the row of `RowEquivTyping.v`, with
-    C5's Glue types, the second component of an equivalence, and the
-    rules and laws that `LibCubical/GlueTypingRow.v`'s [GlueJudgments]
-    takes, each bound to C5's own.
+(** C5's row of the typing of Glue: the row of `RowFillTyping.v` (since
+    2026-11-13; of `RowEquivTyping.v` before), with C5's Glue types, the
+    second component of an equivalence, and the rules and laws that
+    `LibCubical/GlueTypingRow.v`'s [GlueJudgments] takes, each bound to
+    C5's own.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -12,11 +13,11 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval_Conj Require Stability.
-From Loquat.CartesianTarget Require Equivalences Inversion RowEquivTyping SubstLaws Typing.
+From Loquat.CartesianTarget Require Equivalences Inversion RowFillTyping Syntax Typing.
 From Loquat.LibCubical Require GlueTypingRow.
 
 Module R <: Loquat.LibCubical.GlueTypingRow.GlueJudgments.
-  Include Loquat.CartesianTarget.RowEquivTyping.R.
+  Include Loquat.CartesianTarget.RowFillTyping.R.
   Definition TGlue := Loquat.CartesianTarget.Syntax.TGlue.
   Definition equiv_snd T B :=
     TPi (ty_ren S B) (Loquat.CartesianTarget.Equivalences.contractible

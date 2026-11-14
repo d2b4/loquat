@@ -1,9 +1,10 @@
-(** C5's row of typing: the row of `RowContexts.v`, with C1a-Conj's
-    entailment and order, C5's judgments, and the rules and laws that
-    `LibCubical/KanSystems.v` takes, the fields of
-    `LibCubical/KanSystemsRow.v`'s [KanJudgments], each bound to C5's
-    own. With them, C5's well-formed contexts and its rule of variables,
-    which `RowEquivTyping.v` and `RowCtxConv.v` both take.
+(** C5's row of typing: the row of `RowLaws.v` (since 2026-11-13; of
+    `RowContexts.v` before), with C1a-Conj's entailment and order, C5's
+    judgments, and the rules and laws that `LibCubical/KanSystems.v`
+    takes, the fields of `LibCubical/KanSystemsRow.v`'s [KanJudgments],
+    each bound to C5's own. With them, C5's well-formed contexts and its
+    rule of variables, which `RowEquivTyping.v` takes, and through it
+    `RowCtxConv.v`.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -13,12 +14,12 @@
 
     License: MIT. *)
 
-From Loquat.CartesianInterval_Conj Require Entailment Stability.
-From Loquat.CartesianTarget Require CofStability RowContexts Typing.
+From Loquat.CartesianInterval_Conj Require Entailment Stability Syntax.
+From Loquat.CartesianTarget Require CofStability RowLaws Syntax Typing.
 From Loquat.LibCubical Require KanSystemsRow.
 
 Module R <: Loquat.LibCubical.KanSystemsRow.KanJudgments.
-  Include Loquat.CartesianTarget.RowContexts.R.
+  Include Loquat.CartesianTarget.RowLaws.R.
   Definition cbot := Loquat.CartesianInterval_Conj.Syntax.cbot.
   Definition entails := Loquat.CartesianInterval_Conj.Entailment.entails.
   Definition cof_le := Loquat.CartesianInterval_Conj.Stability.cof_le.

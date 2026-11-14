@@ -166,18 +166,22 @@ Proof.
   - (* At [x = 0], the pair [(a1, refl)]. *)
     rewrite ty_dsubst1_shift, tm_dsubst1_pair, tm_dsubst1_scontr_second,
       tm_dsubst1_scontr_line, tm_dsubst1_sgen_first; unfold singleton; apply E_pair; [exact HA | exact HF | |].
-    + exact (E_trans _ _ _ _ _ _ (sgen_line_x0 _ _ _ _ _ _ _ _ _ D (Entailment.E_refl _ _))
+    + exact (E_trans _ _ _ _ _ _
+        (sgen_line_x0 _ _ _ _ _ _ _ _ _ D (CartesianInterval_Conj.Entailment.E_refl _ _))
         (sdata_end1 _ _ _ _ _ _ _ D)).
     + rewrite singleton_fam_subst; unfold trefl; apply E_idpair.
       * exact (sgen_second_typed _ _ _ _ _ _ _ d0 D).
-      * split; [apply Entailment.E_refl | apply E_or_l, Entailment.E_refl].
+      * split; [apply CartesianInterval_Conj.Entailment.E_refl |].
+        apply E_or_l, CartesianInterval_Conj.Entailment.E_refl.
       * apply E_plam; [exact (sgen_plam_typed _ _ _ _ _ _ _ d0 D) |].
-        exact (E_trans _ _ _ _ _ _ (sgen_line_x0 _ _ _ _ _ _ _ _ _ D1 (Entailment.E_refl _ _))
+        exact (E_trans _ _ _ _ _ _
+          (sgen_line_x0 _ _ _ _ _ _ _ _ _ D1 (CartesianInterval_Conj.Entailment.E_refl _ _))
           (sdata_end1 _ _ _ _ _ _ _ D1)).
       * exact (sgen_second_eq _ _ _ _ _ _ _ d0 D).
   - (* At [x = 1], the pair [(a0, (α, p))]. *)
     assert (EU : tm_eq phi Gamma (sgen_line A d1 d0 a p) a0 A)
-      by exact (E_trans _ _ _ _ _ _ (sgen_line_x1 _ _ _ _ _ _ _ _ _ D (Entailment.E_refl _ _))
+      by exact (E_trans _ _ _ _ _ _
+        (sgen_line_x1 _ _ _ _ _ _ _ _ _ D (CartesianInterval_Conj.Entailment.E_refl _ _))
         (sdata_end0 _ _ _ _ _ _ _ D)).
     rewrite ty_dsubst1_shift, tm_dsubst1_pair, tm_dsubst1_scontr_second,
       tm_dsubst1_scontr_line, tm_dsubst1_sgen_first; unfold singleton; apply E_pair; [exact HA | exact HF | exact EU |].
@@ -185,7 +189,7 @@ Proof.
     + exact (sgen_second_typed _ _ _ _ _ _ _ d1 D).
     + split.
       * apply (E_or_elim _ (ceq d1 d0) a); [| apply E_hyp; now left | apply E_hyp; now left].
-        apply Entailment.E_absurd, dim_conv_sym; apply E_hyp; now left.
+        apply CartesianInterval_Conj.Entailment.E_absurd, dim_conv_sym; apply E_hyp; now left.
       * apply E_or_r, E_hyp; now left.
     + assert (Hp' : has_ty phi Gamma p (TPath (ty_dshift A) (sgen_line A d1 d0 a p) a1)).
       { apply T_conv with (TPath (ty_dshift A) a0 a1); [exact Hp |].
@@ -193,7 +197,7 @@ Proof.
           rewrite ty_dsubst1_shift; [now apply E_sym | now apply Typing.E_refl]. }
       apply E_trans with (plam (papp (tm_dshift p) (dvar 0))).
       * apply E_plam; [exact (sgen_plam_typed _ _ _ _ _ _ _ d1 D) |].
-        exact (sgen_line_x1 _ _ _ _ _ _ _ _ _ D1 (Entailment.E_refl _ _)).
+        exact (sgen_line_x1 _ _ _ _ _ _ _ _ _ D1 (CartesianInterval_Conj.Entailment.E_refl _ _)).
       * now apply E_sym, E_path_eta.
     + exact (sgen_second_eq _ _ _ _ _ _ _ d1 D).
 Qed.

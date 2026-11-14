@@ -14,19 +14,15 @@
 
     License: MIT. *)
 
-From Loquat.CartesianGlue Require ContextLaws DimStability Injectivity OpenComputability
-  Presupposition RowOpenTerms Typing.
+From Loquat.CartesianGlue Require ContextLaws DimStability OpenComputability Presupposition
+  RowOpenTerms Typing.
 From Loquat.LibCubical Require OpenIntroRow.
 
 Module R <: Loquat.LibCubical.OpenIntroRow.OpenIntroJudgments.
   Include Loquat.CartesianGlue.RowOpenTerms.R.
   Definition ty_dsubst1_dup := Loquat.CartesianGlue.ContextLaws.ty_dsubst1_dup.
   Definition tm_dsubst1_dup := Loquat.CartesianGlue.ContextLaws.tm_dsubst1_dup.
-  Definition T_pair := Loquat.CartesianGlue.Typing.T_pair.
-  Definition E_fst_beta := Loquat.CartesianGlue.Typing.E_fst_beta.
-  Definition E_snd_beta := Loquat.CartesianGlue.Typing.E_snd_beta.
   Definition E_path_beta := Loquat.CartesianGlue.Typing.E_path_beta.
-  Definition wf_sigma_inv := Loquat.CartesianGlue.Injectivity.wf_sigma_inv.
   Definition has_ty_wf_ty := Loquat.CartesianGlue.Presupposition.has_ty_wf_ty.
   Definition has_ty_dsubst_nil := Loquat.CartesianGlue.DimStability.has_ty_dsubst.
   Definition ocomp_sigma := Loquat.CartesianGlue.OpenComputability.ocomp_sigma.
