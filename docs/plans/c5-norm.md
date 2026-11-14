@@ -23,8 +23,8 @@ is done.
     natural numbers, the empty type and unit but their eliminators
     (`NbeSemNat.v`), and sums' formation and injections
     (`NbeSemSum.v`) and codes (`NbeSemCodesSum.v`), and identity types'
-    formation and pairs (`NbeSemId.v`): next the codes of identity
-    types and the new types' eliminations, which C4 lacks,
+    formation and pairs (`NbeSemId.v`) and codes (`NbeSemCodesId.v`):
+    next the new types' eliminations, which C4 lacks,
     then the equations of composition at them (`E_com_zero`,
     `E_com_succ`, `E_com_inl`, `E_com_inr`, `E_com_id`), whose right
     sides they type.
