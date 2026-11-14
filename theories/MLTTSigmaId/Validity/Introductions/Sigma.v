@@ -6,7 +6,10 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Validity/Introductions/Sigma.v at commit 9ca549d, up to
     section ProjRed; the rest of that file is in
-    MLTTSigmaId.Validity.Introductions.SigmaPair.
+    MLTTSigmaId.Validity.Introductions.SigmaPair. The lemmas are generic over
+    the terms and come from LibLogRel.ValidityIntroSigma, which this
+    file re-exports; SigValidU, fstValid and sndValid, headline
+    theorems, are restated here and proved by the library's.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
 
@@ -16,131 +19,34 @@
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
-From Loquat.MLTTSigmaId.LogicalRelation.Introductions Require Import Sigma.
-From Loquat.MLTTSigmaId.Validity Require Import Validity Induction IrrelevancePER Properties Escape.
-From Loquat.MLTTSigmaId.Validity.Introductions Require Import Universe Poly.
-From Loquat.MLTTSigmaId.Validity Require Import ValidityTactics.
+From Loquat.MLTTSigmaId.Validity Require Import Validity Escape.
+From Loquat.MLTTSigmaId.Validity.Introductions Require Import Universe.
+From Loquat.LibLogRel Require Export ValidityIntroSigma.
 
 Set Universe Polymorphism.
-Set Printing Primitive Projection Parameters.
 
-Section SigmaCongRed.
-
-Context `{GenericTypingProperties}.
-
-Lemma validΣdom {Γ Γ' F F' G G' l}
-  {VΓ : [||-v Γ ≅ Γ']}
-  (VΣ : [Γ ||-v<l> tSig F G ≅ tSig F' G' | VΓ]) :
-  [Γ ||-v<l> F ≅ F' | VΓ].
-Proof.
-  constructor; intros ? wfΔ ?? Vσ; eapply redΣdom, (validTyExt VΣ wfΔ Vσ).
-Qed.
-
-Lemma validΣcod {Γ Γ' F F' G G' l}
-  {VΓ : [||-v Γ ≅ Γ']}
-  (VΣ : [Γ ||-v<l> tSig F G ≅ tSig F' G' | VΓ]) :
-  [Γ,, F ||-v<l> G ≅ G' | validSnoc VΓ (validΣdom VΣ)].
-Proof.
-  constructor; intros ? wfΔ ?? [Vσ hd].
-  pose proof (RΠ := validTyExt VΣ wfΔ Vσ).
-  rewrite 2!subst_sig in RΠ.
-  generalize (instKripkeSubst (normRedΣ RΠ).(PolyRed.posRed) _ hd).
-  cbn -[wk1]; now rewrite 2!eta_up_single_subst.
-Qed.
-
-Lemma SigRed {Γ Γ' F G F' G' l}
-  (VΓ : [||-v Γ ≅ Γ'])
-  (VF : [ Γ ||-v< l > F ≅ F' | VΓ ])
-  (VG : [ Γ ,, F ||-v< l > G ≅ G' | validSnoc VΓ VF ])
-  {Δ σ σ'} (wfΔ : [ |-[ ta ] Δ]) (Vσ : [VΓ | Δ ||-v σ ≅ σ' : _ | wfΔ])
-  : [ Δ ||-< l > (tSig F G)[σ] ≅ (tSig F' G')[σ'] ].
-Proof.
-  rewrite 2!subst_sig; eapply LRSig', substParamRedTy; tea; intros; gtyping.
-Qed.
-
-Lemma SigValid {Γ Γ' F G F' G' l}
-  (VΓ : [||-v Γ ≅ Γ'])
-  (VF : [ Γ ||-v< l > F ≅ F' | VΓ ])
-  (VG : [ Γ ,, F ||-v< l > G ≅ G' | validSnoc VΓ VF ])
-  : [Γ ||-v< l > tSig F G ≅ tSig F' G' | VΓ].
-Proof. constructor; intros; now eapply SigRed. Qed.
-End SigmaCongRed.
-
-
-Section SigTmValidity.
-  Context `{GenericTypingProperties}.
-
-  Section Lemmas.
-  Context {Γ Γ' F  F' G  G'} {VΓ : [||-v Γ ≅ Γ']}
-    {VF : [ Γ ||-v< one > F ≅ F' | VΓ ]}
-    (VU : [ Γ ,, F ||-v< one > U | validSnoc VΓ VF ])
-    (VFeqU : [ Γ ||-v< one > F ≅ F' : U | VΓ | UValid VΓ ])
-    (VGeqU : [ Γ ,, F ||-v< one > G ≅ G' : U | validSnoc VΓ VF | VU ]).
-
-
-  Lemma SigURedTm {Δ σ σ'} (tΔ : [ |-[ ta ] Δ]) (Vσ : [VΓ | Δ ||-v σ ≅ σ' : _ | tΔ])
-    : URedTm zero Δ (tSig F G)[σ].
-  Proof.
-    exists (tSig F G)[σ].
-    2: constructor.
-    pose proof (Vuσσ := liftSubst' VF Vσ); instValid Vσ ; instValid Vuσσ; escape;
-      eapply redtmwf_refl; cbn; now eapply ty_sig.
-  Defined. (* data: a witness in Type; matches and projections on it reduce *)
-  End Lemmas.
-
-  Context {Γ Γ' F  F' G  G'} {VΓ : [||-v Γ ≅ Γ']}
+Lemma SigValidU `{GenericTypingProperties} {Γ Γ' F F' G G'} {VΓ : [||-v Γ ≅ Γ']}
     {VF : [ Γ ||-v< one > F ≅ F' | VΓ ]}
     {VU : [ Γ ,, F ||-v< one > U | validSnoc VΓ VF ]}
     (VFU : [ Γ ||-v< one > F ≅ F' : U | VΓ | UValid VΓ ])
-    (VGU : [ Γ ,, F ||-v< one > G ≅ G' : U | validSnoc VΓ VF | VU ]).
+    (VGU : [ Γ ,, F ||-v< one > G ≅ G' : U | validSnoc VΓ VF | VU ]) :
+    [ Γ ||-v< one > tSig F G ≅ tSig F' G' : U | VΓ | UValid VΓ ].
+Proof. exact (ValidityIntroSigma.SigValidU VFU VGU). Qed.
 
-  Lemma SigRedU {Δ σ σ'} (tΔ : [ |-[ ta ] Δ]) (Vσ : [VΓ | Δ ||-v σ ≅ σ' : _ | tΔ])
-    : [ Δ ||-< one > (tSig F G)[σ] ≅ (tSig F' G')[σ'] : U | validTyExt (UValid VΓ) tΔ Vσ ].
-  Proof.
-    set (RΣ := SigURedTm VU VFU VGU tΔ Vσ).
-    pose (v := validSnoc VΓ (urefl VF)).
-    unshelve epose (RΣ' := @SigURedTm _ _ F' F' G' G' _ _ _ _ _ _ _ _ _ (urefl Vσ)).
-    1-4: ltac2:(Control.enter irrValid).
-    unshelve eexists RΣ RΣ'.
-    - cbn; instValid Vσ; instValid (liftSubst' VF Vσ); escape; cbn in *; gtyping.
-    - unshelve (eapply redTyRecBwd, cumLR, SigRed; tea).
-      all: unshelve (eapply univValid; tea; irrValid).
-      eapply UValid.
-  Qed.
-
-  Lemma SigValidU : [ Γ ||-v< one > tSig F G ≅ tSig F' G' : U | VΓ | UValid VΓ ].
-  Proof. econstructor; intros Δ tΔ  σ σ' Vσσ'; eapply SigRedU. Qed.
-
-End SigTmValidity.
-
-
-Section ProjRed.
-  Context `{GenericTypingProperties}.
-
-  Context {l Γ Γ' F F' G G' } (VΓ : [||-v Γ ≅ Γ'])
+Lemma fstValid `{GenericTypingProperties} {l Γ Γ' F F' G G'} (VΓ : [||-v Γ ≅ Γ'])
     (VF : [Γ ||-v< l > F ≅ F' | VΓ ])
     (VG : [Γ ,, F ||-v< l > G ≅ G' | validSnoc VΓ VF])
-    (VΣ := SigValid VΓ VF VG).
-
-  Lemma fstValid {p p'} (Vp : [Γ ||-v<l> p ≅ p' : _ | VΓ | VΣ]):
+    {p p'} (Vp : [Γ ||-v<l> p ≅ p' : _ | VΓ | SigValid VΓ VF VG]) :
     [Γ ||-v<l> tFst p ≅ tFst p' : _ | VΓ | VF].
-  Proof.
-    constructor; intros; cbn; instValid Vσσ'.
-    (unshelve now eapply fstRed; eapply irrLR); refold; now rewrite <-?subst_sig.
-  Qed.
+Proof. exact (ValidityIntroSigma.fstValid VΓ VF VG Vp). Defined. (* data: a witness in Type, the library's, which sndValid's statement names *)
 
-  Lemma subst_fst {t σ} : tFst t[σ] = (tFst t)[σ].
-  Proof. reflexivity. Qed.
+Lemma subst_fst {t σ} : tFst t[σ] = (tFst t)[σ].
+Proof. reflexivity. Qed.
 
-  Lemma sndValid {p p'} (Vp : [Γ ||-v<l> p ≅ p' : _ | VΓ | VΣ])
-    (VGfst := substS VG (fstValid Vp)) :
+Lemma sndValid `{GenericTypingProperties} {l Γ Γ' F F' G G'} (VΓ : [||-v Γ ≅ Γ'])
+    (VF : [Γ ||-v< l > F ≅ F' | VΓ ])
+    (VG : [Γ ,, F ||-v< l > G ≅ G' | validSnoc VΓ VF])
+    {p p'} (Vp : [Γ ||-v<l> p ≅ p' : _ | VΓ | SigValid VΓ VF VG])
+    (VGfst := substS VG (ValidityIntroSigma.fstValid VΓ VF VG Vp)) :
     [Γ ||-v<l> tSnd p ≅ tSnd p' : _ | VΓ | VGfst].
-  Proof.
-    constructor; intros; cbn; instValid Vσσ'.
-    unshelve (eapply irrLREq; [|now eapply sndRed, irrLR]); refold.
-    4: exact RVΣ.
-    + refold; now rewrite 2!subst_fst, <-2!singleSubstComm'.
-    + now rewrite subst_fst, singleSubstComm'.
-  Qed.
-
-End ProjRed.
+Proof. exact (ValidityIntroSigma.sndValid VΓ VF VG Vp). Qed.
