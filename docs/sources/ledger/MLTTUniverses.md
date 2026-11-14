@@ -77,7 +77,6 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/Weakening.v` | written | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d` [42] |
 | `MLTTUniverses/LogicalRelation/Reduction.v` | written | LogRel-Coq `theories/LogicalRelation/Reduction.v` at `9ca549d` [43] |
 | `MLTTUniverses/LogicalRelation/NeutralCases.v` | written | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d` [44] |
-| `MLTTUniverses/LogicalRelation/NeutralParam.v` | written | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d` [45] |
 | `MLTTUniverses/LogicalRelation/Neutral.v` | written | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, `reflectLR`, `neNfTermEq`, `var0conv` and `neu` |
 | `MLTTUniverses/LogicalRelation/Inversion.v` | written | LogRel-Coq `theories/LogicalRelation/Inversion.v` [46] |
 | `MLTTUniverses/LogicalRelation/InstKripke.v` | written | LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d`, `instKripke` and `instKripkeFam` |
@@ -217,7 +216,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 42. `MLTTUniverses/LogicalRelation/Weakening.v`: `wkLR` and `wkLRTm`, by induction on the derivation with the lower levels by well-founded induction, the weakened term relation given by an existential
 43. `MLTTUniverses/LogicalRelation/Reduction.v`: `redSubst`, `redURedTm`, `redPiRedTm`, `redSigRedTm`, `redSubstLeftTmEq` and `redSubstTmEq`, by cases on the derivation, keeping its term relation; since 2026-10-22 `red_redtywf_trans` and `red_redtmwf_trans` are `LibLogRel/RedTypeProperties.v`'s and `LibLogRel/RedTermBaseProperties.v`'s
 44. `MLTTUniverses/LogicalRelation/NeutralCases.v`: `neu`, `neU`, `reflect`, `reflect_U`, `reflect_ne`, `reflect_Nat`, `reflect_Empty` and `reflect_Id`, for neutrals that are not lifts
-45. `MLTTUniverses/LogicalRelation/NeutralParam.v`: `funred`, `reflect_Pi`, `sigred`, `hconv_fst`, `hconv_snd` and `reflect_Sig`
+45. Removed on 2026-11-14: `LogicalRelation/NeutralParam.v`, whose lemmas followed `funred`, `reflect_Pi`, `sigred`, `hconv_fst`, `hconv_snd` and `reflect_Sig`, moved to `LibLogRel/LogRelNeutralParamProp.v` (note 118 of LibLogRel's ledger).
 46. `MLTTUniverses/LogicalRelation/Inversion.v`: and `theories/LogicalRelation/NormalRed.v` at `9ca549d`, `invLRU`, `invLRΠ`, `invLRΣ`, `normRedΠ` and `normRedΣ`, with ℕ, the empty type and identity types
 47. `MLTTUniverses/LogicalRelation/Introductions/Pi.v`: `mkParamRedTy`, `LRPiPoly`, `codSubst`, `appcongTerm` and `ArrRedTy`
 48. `MLTTUniverses/LogicalRelation/Introductions/Lambda.v`: `lamPiRedTm`, `lamPiRedTm'` and `lamCongValid`, stated for the relation, the abstractions' conversion coming from η

@@ -17,11 +17,22 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import NeutralCases
-  NeutralParam.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Symmetry
+  Transitivity NeutralCases.
+From Loquat.LibLogRel Require LogRelNeutralParamProp.
 
 Section Neutral.
   Context `{GenericTypingProperties}.
+
+  (** LibLogRel's reflection at Π and Σ, at this system's relation. *)
+  Local Notation PiRedTmEq_reflect := (LogRelNeutralParamProp.PiRedTmEq_reflect LogRel isLift
+    (fun _ _ _ _ _ h => LogRel_sym h) (fun _ _ _ _ _ _ _ _ h h' => LogRel_trans h h')
+    (fun _ _ _ _ h => LogRel_PER h) (fun _ => eq_refl) (fun _ _ => eq_refl)
+    (fun _ _ _ _ _ h => escape h) (fun _ _ _ _ _ _ _ h r => escapeTm h r)).
+  Local Notation SigRedTmEq_reflect := (LogRelNeutralParamProp.SigRedTmEq_reflect LogRel isLift
+    (fun _ _ _ _ _ h => LogRel_sym h) (fun _ _ _ _ _ _ _ _ h h' => LogRel_trans h h')
+    (fun _ _ _ _ h => LogRel_PER h) (fun _ => eq_refl) (fun _ => eq_refl)
+    (fun _ _ _ _ _ h => escape h) (fun _ _ _ _ _ _ _ h r => escapeTm h r)).
 
   (** ** Reflection *)
 

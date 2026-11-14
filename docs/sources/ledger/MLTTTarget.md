@@ -90,7 +90,6 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/LogicalRelation/Reduction.v` | written | `MLTTUniverses/LogicalRelation/Reduction.v`, with the cases of unit, booleans and sums |
 | `MLTTTarget/LogicalRelation/NeutralCases.v` | written | `MLTTUniverses/LogicalRelation/NeutralCases.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/NeutralCasesUnitBoolSum.v` | written | In the form of `MLTTTarget/LogicalRelation/NeutralCases.v`: unit as the empty type, booleans as the natural numbers, sums as identity types |
-| `MLTTTarget/LogicalRelation/NeutralParam.v` | written | `MLTTUniverses/LogicalRelation/NeutralParam.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Neutral.v` | written | `MLTTUniverses/LogicalRelation/Neutral.v`, with the cases of unit, booleans and sums |
 | `MLTTTarget/LogicalRelation/InstKripke.v` | written | `MLTTUniverses/LogicalRelation/InstKripke.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Inversion.v` | written | `MLTTUniverses/LogicalRelation/Inversion.v`, with the cases of unit, booleans and sums and their inversions, the case split and clashes as tactics |
