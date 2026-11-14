@@ -1,7 +1,7 @@
 (** Renaming and substitution through Σ types and identity types,
     generic over the terms: renaming through Σ types, pairs, the
     projections, identity types, reflexivity and J, and substitution
-    through Σ types, the projections and identity types. Each
+    through Σ types, pairs, the projections and identity types. Each
     system with Σ and identity types instantiates the class, its fields
     holding by computation on its terms; the lemmas after it rename and
     substitute these formers as the systems state it.
@@ -45,6 +45,8 @@ Class SigIdLaws {term : Set} `{Rel : HasRel term}
     IdElim A⟨ρ⟩ x⟨ρ⟩ P⟨up_ren (up_ren ρ)⟩ hr⟨ρ⟩ y⟨ρ⟩ e⟨ρ⟩ ;
   Sig_subst A B (σ : nat -> term) :
     (Sig A B)[σ] = Sig A[σ] B[Rel 0 .: σ >> ren1 ↑] ;
+  Pair_subst A B a b (σ : nat -> term) :
+    (Pair A B a b)[σ] = Pair A[σ] B[Rel 0 .: σ >> ren1 ↑] a[σ] b[σ] ;
   Fst_subst p (σ : nat -> term) : (Fst p)[σ] = Fst p[σ] ;
   Snd_subst p (σ : nat -> term) : (Snd p)[σ] = Snd p[σ] ;
   Id_subst A x y (σ : nat -> term) : (Id A x y)[σ] = Id A[σ] x[σ] y[σ] }.
@@ -93,7 +95,7 @@ Lemma wk_idElim {A x P hr y e : term} {Δ Γ : list term} (ρ : Δ ≤ Γ) :
     hr⟨ρ⟩ y⟨ρ⟩ e⟨ρ⟩ = (IdElim A x P hr y e)⟨ρ⟩.
 Proof. symmetry; exact (IdElim_ren _ _ _ _ _ _ _). Qed.
 
-(** ** Σ types substituted, at the systems' lifting of substitutions *)
+(** ** Σ types and pairs substituted, at the systems' lifting of substitutions *)
 
 Context `{Prod : HasProd term} `{Lam : HasLam term} `{App : HasApp term}
   {PLaws : PiLaws (Rel := Rel) (Prod := Prod) (Lam := Lam) (App := App)}
@@ -106,6 +108,13 @@ Lemma subst_sig (A B : term) (σ : nat -> term) :
   (Sig A B)[σ] = Sig A[σ] B[up_subst_fun σ].
 Proof.
   rewrite Sig_subst; f_equal.
+  exact (up_subst_fun_subst subst_fun up_ren_fun up_subst_fun σ B).
+Qed.
+
+Lemma subst_pair (A B a b : term) (σ : nat -> term) :
+  (Pair A B a b)[σ] = Pair A[σ] B[up_subst_fun σ] a[σ] b[σ].
+Proof.
+  rewrite Pair_subst; f_equal.
   exact (up_subst_fun_subst subst_fun up_ren_fun up_subst_fun σ B).
 Qed.
 
