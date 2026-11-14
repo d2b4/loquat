@@ -19,7 +19,6 @@ identical theories/CartesianCircle/NormalTrees.v theories/CartesianGlue/NormalTr
 identical theories/CartesianCircle/RenLaws.v theories/CartesianGlue/RenLaws.v
 identical theories/CartesianCircle/IfReadings.v theories/CartesianGlue/IfReadings.v
 identical theories/CartesianCircle/FaceDecision.v theories/CartesianGlue/FaceDecision.v
-identical theories/CartesianCircle/Primes.v theories/CartesianGlue/Primes.v
 identical theories/CartesianCircle/CheckerCases.v theories/CartesianGlue/CheckerCases.v
 identical theories/CartesianCircle/CheckerTypes.v theories/CartesianGlue/CheckerTypes.v
 identical theories/CartesianCircle/CheckerRules.v theories/CartesianGlue/CheckerRules.v
