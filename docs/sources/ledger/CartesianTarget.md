@@ -463,3 +463,6 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSumComInj.v` | written | C5's `NbeKanSumInj.v` (`sum_kan_inj`), two compositions at sums related through the composition at the part, and `NbeSumPrem.v`, the premises at the part; C4 has no sums, new |
 | `CartesianTarget/NbeSemComId.v` | written | C5's `NbeSemComSum.v`, the equations of composition at injections; C4 has no identity types, new |
 | `CartesianTarget/NbeIdComPair.v` | written | C5's `NbeSumComInj.v` (`lit_sum`), a composition at a sum against injections, with a pair's path for an injection's payload, and `NbeKanIdPair.v` (`id_kan_pair`) for the pairs' cofibrations; C4 has no identity types, new |
+| `CartesianTarget/NbeSemGuard.v` | written | C5's `NbeSemJudg.v`, the judgments, over substitutions whose head is guarded by a cofibration; C4 has no identity types, new |
+| `CartesianTarget/NbeSemGuardEquiv.v` | written | C5's `NbeSemJudg.v`, the judgments' rules of equivalence, conversion and stronger hypotheses, over guarded substitutions; C4 has no identity types, new |
+| `CartesianTarget/NbeSemGuardPath.v` | written | C5's `NbeSemPath.v` and `NbeSemPathLam.v`, the rules of path types, over guarded substitutions; C4 has no identity types, new |

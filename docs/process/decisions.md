@@ -18,6 +18,32 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-14: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): the route of `idJ` at a pair in C5's
+  completeness model, part (n4) of C5's Norm. `vidJ` evaluates
+  `idJ_pair` with the pair's path as a variable, and `idJ_pair`'s
+  typing needs that path constant at `a0` where the pair's cofibration
+  holds (`T_idpair`'s premise, used by TransportTyping.v's
+  `has_ty_idJ_pair`), which no judgment over every related substitution
+  states. Options: (a) guarded judgments: NbeSemJudg.v's judgments at a
+  context whose head, under each substitution, is related to a given
+  term at every later stage where a given cofibration holds
+  (`cgsem_tm_eq`, NbeSemGuard.v), with the rules `idJ_pair` uses
+  restated over them, a semantic `has_ty_idJ_pair` over them, and both
+  `E_idJ_pair` and the congruence's pair case read off it, at the
+  substitutions consing the pair's path; (b) every semantic judgment
+  made generic over a relation of substitutions, which rewrites every
+  rule of the model; (c) `has_ty` of `idJ_pair` added to
+  `E_idJ_pair`'s premises, as the entries of 2026-11-07 added premises,
+  which gives the computation rule but not the congruence, whose
+  scrutinee is a pair only in its values. No type of C5 relates exactly
+  the paths constant where a cofibration holds, so no ordinary context
+  can carry the guard. Chosen (a): it touches no existing file, and the
+  guarded rules are the existing ones with the substitutions'
+  relation swapped, as NbeSemGuardPath.v's path rules show. Reversing
+  it costs the guarded files only; it stops being cheap once the
+  fundamental lemma's case of `idJ` builds on them. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-14: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`), extending the entry of 2026-11-08 on the
   clauses of C5's completeness model: `[TNat]`'s clause also asks that
   a numeral's predecessors be well-founded (`nwf`, NbeNwf.v, the

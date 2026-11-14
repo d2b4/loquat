@@ -55,17 +55,24 @@ is done.
     types, `E_com_id` (`NbeSemComId.v`, through `NbeIdComPair.v`),
     and `teq_id`'s neutral clause at every stage after the reading's,
     as `teq_sum`'s has (`NbePer.v`, produced by `NbeIdClause.v`);
-    next the rest of `idJ`'s rules: at a
-    pair, with its computation rule `E_idJ_pair`, and its congruence
-    `E_idJ`, `T_idJ`, whose neutral case reads the motive with that
-    clause.
-    `idJ` at a pair waits on a route: `vidJ` evaluates `idJ_pair` with
-    the pair's path as a variable, so the step needs the open
-    `idJ_pair` related at environments whose path is constant where
-    the pair's cofibration holds, which the judgments of
-    `NbeSemJudg.v`, over every related environment, do not state
-    (`TransportTyping.v`'s `has_ty_idJ_pair` is the syntactic proof to
-    follow).
+    and judgments guarded at a head constant where a cofibration holds
+    (`NbeSemGuard.v`, `NbeSemGuardEquiv.v`; decisions.md, 2026-11-14),
+    with path types in them (`NbeSemGuardPath.v`);
+    next the rest of `idJ`'s rules, at a pair through the guarded
+    judgments, since `vidJ` evaluates `idJ_pair` with the pair's path
+    as the head of a context guarded by the pair's cofibration:
+    - the guarded rules of the other formers `idJ_pair` uses: pairs at
+      Σ types and the singleton, identity pairs and types, `tsplit`,
+      a motive's instance at a guarded term (`ty_subst1`), and
+      composition with its Kan premises (`NbeSemCom.v`'s
+      `csem_com_at`, whose premises are judgments);
+    - `idJ_pair` judged over guarded substitutions, following
+      `ScontrLine.v`, `ScontrTyping.v`, `ScontrIdentity.v` and
+      `TransportTyping.v`'s `has_ty_idJ_pair`;
+    - `E_idJ_pair`, at the substitutions consing the pair's path
+      (`cgsub_scons`), and the congruence `E_idJ`, `T_idJ`: at a pair
+      at the substitutions consing both paths, at a neutral reading the
+      motive with `teq_id`'s neutral clause.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
     their clauses at the new types.
     C4's readings of a stuck composition on
