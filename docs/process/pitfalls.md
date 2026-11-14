@@ -195,7 +195,7 @@ also goes into its standards.
 ### The MCP server
 
 - `rocq_check` on a body with `..`, "']' expected": it splits sentences there, though the tactic compiles. Write `apply L; try assumption; exact G`. (2026-10-23)
-- `rocq_check`, "Forbidden command 'Cd'": it rejects the word in any case. Name hypotheses `Rd` or `Hd`. (2026-10-31)
+- `rocq_check`, "Forbidden command 'Cd'" or "'Back'": it rejects these vernacular words as identifiers too, in any case. Name hypotheses `Rd`, `Hd` or `Hback`. (2026-10-31, `Back` 2026-11-14)
 - `rocq_check` reports `proof_finished: true`, "No goals remaining", for a body ending in `Abort.`, whatever goals remain. End a trial with `Qed.` (2026-10-31)
 - A failed `rocq_check`'s `last_valid_state_id` has the commands before the failure already run, a `{` or a `rewrite` among them. Resume without repeating them. (2026-11-05)
 - `rocq_check` output too long to read: a finished check returns every tactic from the root state, so lemma after lemma from one state repeats the file in each result, and several `Search`es in a body reached 161,055 characters and went to a file. For many short lemmas, compile a scratch copy; to search, use `rocq_query` with `max_results`. (2026-11-06)
