@@ -15,11 +15,11 @@
     License: MIT. *)
 
 From Loquat.CartesianCircle Require DimStability OpenComputability OpenStability
-  OpenTypes Reflection Restriction RowComPiSigmaTyping Substitution.
+  OpenTypes Reflection Restriction RowComPathTyping Substitution.
 From Loquat.LibCubical Require OpenSubstRow.
 
 Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
-  Include Loquat.CartesianCircle.RowComPiSigmaTyping.R.
+  Include Loquat.CartesianCircle.RowComPathTyping.R.
   Definition ocompty := Loquat.CartesianCircle.OpenTypes.ocompty.
   Definition ocomp := Loquat.CartesianCircle.OpenComputability.ocomp.
   Definition wf_ctx_dsubst := Loquat.CartesianCircle.DimStability.wf_ctx_dsubst.

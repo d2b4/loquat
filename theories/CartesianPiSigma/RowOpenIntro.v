@@ -16,12 +16,11 @@
 
 From Loquat.CartesianPiSigma Require ContextLaws DimStability OpenComputability
   OpenConversion OpenInstances OpenStability OpenTypes Presupposition RowOpenInstances
-  Syntax Typing.
+  Typing.
 From Loquat.LibCubical Require OpenIntroRow.
 
 Module R <: Loquat.LibCubical.OpenIntroRow.OpenIntroJudgments.
   Include Loquat.CartesianPiSigma.RowOpenInstances.R.
-  Definition plam := Loquat.CartesianPiSigma.Syntax.plam.
   Definition ty_dsubst_sigma sigma A B := eq_refl (ty_dsubst sigma (TSigma A B)).
   Definition tm_dsubst_pair sigma t u := eq_refl (tm_dsubst sigma (pair t u)).
   Definition tm_dsubst_plam sigma t := eq_refl (tm_dsubst sigma (plam t)).

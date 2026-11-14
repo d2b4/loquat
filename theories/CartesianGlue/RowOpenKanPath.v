@@ -15,20 +15,16 @@
 
     License: MIT. *)
 
-From Loquat.CartesianInterval Require Decision KanPathSubst SyntaxLaws.
-From Loquat.CartesianGlue Require ComPathTyping Induction KanTyping NormalSystems OpenKan
-  RowOpenGlueRules Shapes Typing.
+From Loquat.CartesianGlue Require ComPathTyping Induction KanTyping NormalSystems
+  OpenKan RowOpenGlueRules Shapes Typing.
+From Loquat.CartesianInterval Require Decision KanPathSubst.
 From Loquat.LibCubical Require OpenKanPathRow.
 
 Module R <: Loquat.LibCubical.OpenKanPathRow.OpenKanPathJudgments.
   Include Loquat.CartesianGlue.RowOpenGlueRules.R.
-  Definition com_path := Loquat.CartesianGlue.Typing.com_path.
   Definition ty_size := Loquat.CartesianGlue.Shapes.ty_size.
   Definition ocomp_on := Loquat.CartesianGlue.NormalSystems.ocomp_on.
   Definition kan_comp := Loquat.CartesianGlue.OpenKan.kan_comp.
-  Definition com_path_cof := Loquat.CartesianGlue.KanTyping.com_path_cof.
-  Definition com_path_tube := Loquat.CartesianGlue.KanTyping.com_path_tube.
-  Definition com_path_base := Loquat.CartesianGlue.KanTyping.com_path_base.
   Definition cshift_ctx_nil := eq_refl (cshift_ctx nil).
   Definition csubst_cshift_com_path_cof theta a :=
     eq_refl (csubst theta (cshift (com_path_cof a))).
@@ -39,10 +35,7 @@ Module R <: Loquat.LibCubical.OpenKanPathRow.OpenKanPathJudgments.
     eq_refl (tm_dsubst (dscons s dvar) (com_path_base b)).
   Definition ocomp_on_def a Gamma A t := eq_refl (ocomp_on a Gamma A t).
   Definition kan_comp_def A := eq_refl (kan_comp A).
-  Definition dsubst_shift_dim := Loquat.CartesianInterval.SyntaxLaws.dsubst_shift_dim.
   Definition entails_nil_eq := Loquat.CartesianInterval.Decision.entails_nil_eq.
-  Definition cof_le_intro : forall psi phi,
-    (forall c, List.In c phi -> entails psi c) -> cof_le psi phi := fun _ _ H => H.
   Definition dswap_ins1 := Loquat.CartesianInterval.KanPathSubst.dswap_ins1.
   Definition dup_ins1_dswap := Loquat.CartesianInterval.KanPathSubst.dup_ins1_dswap.
   Definition dscons_ins1_dswap := Loquat.CartesianInterval.KanPathSubst.dscons_ins1_dswap.
@@ -54,10 +47,8 @@ Module R <: Loquat.LibCubical.OpenKanPathRow.OpenKanPathJudgments.
   Definition ctx_dsubst_ins1 := Loquat.CartesianGlue.KanTyping.ctx_dsubst_ins1.
   Definition ty_size_dsubst := Loquat.CartesianGlue.Shapes.ty_size_dsubst.
   Definition tm_dsubst_com_path := Loquat.CartesianGlue.Induction.tm_dsubst_com_path.
-  Definition com_path_parts := Loquat.CartesianGlue.KanTyping.com_path_parts.
   Definition E_com_path := Loquat.CartesianGlue.Typing.E_com_path.
   Definition has_ty_com_path := Loquat.CartesianGlue.ComPathTyping.has_ty_com_path.
   Definition kan_ok_path_body := Loquat.CartesianGlue.ComPathTyping.kan_ok_path_body.
-  Definition com_path_tube_typed := Loquat.CartesianGlue.KanTyping.com_path_tube_typed.
   Definition ocomp_on_dsubst := Loquat.CartesianGlue.NormalSystems.ocomp_on_dsubst.
 End R.
