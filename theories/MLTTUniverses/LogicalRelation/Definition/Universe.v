@@ -22,62 +22,21 @@
     lower level. The lifts of the codes, which
     neither development has, are recorded in the universe case and
     written here.
+    The definitions are generic over the terms and come from
+    LibLogRel.LogRelUniverseProp, which this file re-exports; they are
+    named here for this system's universes, codes and decoding.
 
     System: MLTTUniverses. Layer: semantic metatheory.
 
     License: MIT. *)
 
 From Loquat.MLTTUniverses.Syntax Require Import All.
-From Loquat.MLTTUniverses Require Import GenericAll.
-From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Prelude.
+From Loquat.LibLogRel Require Export LogRelUniverseProp.
 
-Section Universe.
-  Context `{ta : tag}
-    `{!WfContext ta} `{!WfType ta} `{!Typing ta}
-    `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
-    `{!RedType ta} `{!RedTerm ta}.
-
-  (** [A] and [B] both reduce to the universe [U level], and [level] is
-      below the level [l] of the relation. *)
-  Record URedTy (l : nat) (Γ : context) (A B : term) : Set := {
-    URedTy_level : nat ;
-    URedTy_lt : URedTy_level < l ;
-    URedTy_redL : [Γ |- A :⤳*: U URedTy_level] ;
-    URedTy_redR : [Γ |- B :⤳*: U URedTy_level] ;
-  }.
-
-  (** A term of [U j] reduces to a code in weak-head normal form. *)
-  Record URedTm (j : nat) (Γ : context) (t : term) : Set := {
-    URedTm_te : term ;
-    URedTm_red : [Γ |- t :⤳*: URedTm_te : U j] ;
-    URedTm_code : isCode URedTm_te ;
-  }.
-
-  (** Two terms of [U j] reduce to convertible codes. *)
-  Inductive UCodeEq (j : nat) (Γ : context) (t u : term) : Prop :=
-  | Build_UCodeEq (redL : URedTm j Γ t) (redR : URedTm j Γ u)
-      (eq : [Γ |- redL.(URedTm_te _ _ _) ≅ redR.(URedTm_te _ _ _) : U j]).
-
-  (** Two terms of [U j] are reducibly equal when their [n]-fold lifts
-      reduce to convertible codes of [U (n + j)] for every [n], and the
-      decodings of their lifts, any number of times on each side, are
-      reducibly convertible by [rec], the relation of level [j], at
-      some term relation. The lifts are recorded because the decoding
-      of a lifted code reduces through the lifts of its parts, which
-      the decoding of the code alone does not reach. *)
-  Inductive URedTmEq (rec : RedRel) (j : nat) (Γ : context) (t u : term)
-    : Prop :=
-  | Build_URedTmEq
-      (code : forall n, UCodeEq (n + j) Γ (lifts n t) (lifts n u))
-      (rel : forall n m, exists R, rec Γ (tEl (lifts n t)) (tEl (lifts m u)) R).
-
-  Lemma URedTmEq_code {rec j Γ t u} :
-    URedTmEq rec j Γ t u -> UCodeEq j Γ t u.
-  Proof. intros [code _]; exact (code 0). Qed.
-
-End Universe.
-
-Arguments URedTy_level {_ _ _ _ _ _ _} _.
-Arguments URedTy_lt {_ _ _ _ _ _ _} _.
-Arguments URedTy_redL {_ _ _ _ _ _ _} _.
-Arguments URedTy_redR {_ _ _ _ _ _ _} _.
+Notation URedTy := (LogRelUniverseProp.URedTy (term := term) (U := tSort)).
+Notation URedTm := (LogRelUniverseProp.URedTm (term := term) (U := tSort) (isCode := isCode)).
+Notation UCodeEq := (LogRelUniverseProp.UCodeEq (term := term) (U := tSort) (isCode := isCode)).
+Notation URedTmEq :=
+  (LogRelUniverseProp.URedTmEq (term := term) (U := tSort) (isCode := isCode) (El := tEl)).
+Notation URedTmEq_code :=
+  (LogRelUniverseProp.URedTmEq_code (term := term) (U := tSort) (isCode := isCode) (El := tEl)).

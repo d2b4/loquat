@@ -57,7 +57,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/TypingProperties/SubstitutionBasics.v` | adapted | LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d` [21] |
 | `MLTTUniverses/TypingProperties/Substitution.v` | written | Stability under well-typed substitution by induction on derivations [22] |
 | `MLTTUniverses/LogicalRelation/Definition/Prelude.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Prelude.v` at `9ca549d` [23]; the definitions moved to `LibLogRel/LogRelPreludeProp.v` on 2026-11-14, named here for this system's terms |
-| `MLTTUniverses/LogicalRelation/Definition/Universe.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Universe.v` at `9ca549d` [24] |
+| `MLTTUniverses/LogicalRelation/Definition/Universe.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Universe.v` at `9ca549d` [24]; the definitions moved to `LibLogRel/LogRelUniverseProp.v` on 2026-11-14, named here for this system's terms |
 | `MLTTUniverses/LogicalRelation/Definition/Neutral.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Ne.v` at `9ca549d` [25]; the definitions moved to `LibLogRel/LogRelNeutralProp.v` on 2026-11-14, named here for this system's terms |
 | `MLTTUniverses/LogicalRelation/Definition/Pi.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Poly.v` [26] |
 | `MLTTUniverses/LogicalRelation/Definition/Sig.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Sig.v` at `9ca549d` [27] |
