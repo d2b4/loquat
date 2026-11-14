@@ -20,8 +20,6 @@ From Loquat.LibCubical Require OpenTermsGlueRow.
 Module R <: Loquat.LibCubical.OpenTermsGlueRow.OpenTermsGlueJudgments.
   Include Loquat.CartesianCircle.RowOpenTermsPiSigma.R.
   Definition tm_subst_app_fun tau f t := eq_refl (tm_subst tau (app (equiv_fun f) t)).
-  Definition osub_wf : forall tau Gamma Delta, osub tau Gamma Delta -> wf_ctx nil Delta :=
-    fun _ _ _ H => proj1 H.
   Definition osub_dstage := Loquat.CartesianCircle.OpenTypeEqGlue.osub_dstage.
   Definition ofund_ty_stage := Loquat.CartesianCircle.OpenTypeEqGlue.ofund_ty_stage.
   Definition ocomp_glue_intro := Loquat.CartesianCircle.OpenGlueRules.ocomp_glue_intro.

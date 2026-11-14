@@ -10,9 +10,9 @@
     computations of [up] and [scons], as laws, its membership [in_ctx]
     by its constructor [in_here] and its induction principle, and the
     laws, rules and lemmas the proofs use; a functor [Make] over it
-    defines the computable substitutions [osub] and proves the theorems,
-    among them the inversion of a membership in an extended context. A
-    rung's `RowOpenSubst.v` gives the fields, and its `OpenSubst.v`
+    defines the computable substitutions [osub], whose target is a
+    well-formed context, and proves the theorems, among them the
+    inversion of a membership in an extended context. A rung's `RowOpenSubst.v` gives the fields, and its `OpenSubst.v`
     includes [Make] at that row.
 
     Source: Written here, for the shared cubical library; the statements
@@ -164,6 +164,10 @@ Lemma osub_def tau Gamma Delta : osub tau Gamma Delta =
   (wf_ctx [] Delta /\
    forall n A, in_ctx Gamma n A -> ocomp Delta (ty_subst tau A) (tau n)).
 Proof. reflexivity. Qed.
+
+(** A computable substitution's target is well formed. *)
+Lemma osub_wf tau Gamma Delta : osub tau Gamma Delta -> wf_ctx [] Delta.
+Proof. exact (@proj1 _ _). Qed.
 
 (** A membership in an extended context is the new variable or one of
     the context's, shifted. *)

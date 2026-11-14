@@ -124,9 +124,7 @@ Module Type OpenTermsPiSigmaJudgments.
   Parameter Inline tm_dsubst_snd : forall sigma t,
     tm_dsubst sigma (snd t) = snd (tm_dsubst sigma t).
   Parameter Inline tm_subst_snd : forall tau t, tm_subst tau (snd t) = snd (tm_subst tau t).
-  Parameter Inline osub_def : forall tau Gamma Delta, osub tau Gamma Delta =
-    (wf_ctx [] Delta /\
-     forall n A, in_ctx Gamma n A -> ocomp Delta (ty_subst tau A) (tau n)).
+  Parameter Inline osub_wf : forall tau Gamma Delta, osub tau Gamma Delta -> wf_ctx [] Delta.
   Parameter Inline ofund_ty_def : forall phi Gamma A, ofund_ty phi Gamma A =
     forall rho tau Delta, sat rho phi -> osub tau (dctx rho Gamma) Delta ->
     ocompty Delta (ty_subst tau (ty_dsubst rho A)).
@@ -341,10 +339,6 @@ Module Make (Import R : OpenTermsPiSigmaJudgments).
 
 (** The row's contexts under a substitution of dimensions. *)
 Local Notation dctx sigma Gamma := (map (ty_dsubst sigma) Gamma).
-
-(** A computable substitution's target is well formed. *)
-Local Lemma osub_wf tau Gamma Delta : osub tau Gamma Delta -> wf_ctx [] Delta.
-Proof. rewrite osub_def; exact (@proj1 _ _). Qed.
 
 (** * Π *)
 

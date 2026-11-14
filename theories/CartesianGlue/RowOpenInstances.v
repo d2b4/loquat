@@ -1,7 +1,7 @@
-(** C2's row of instances and computable substitutions under
-    binders: the row of `RowOpenSubst.v`, with C2's computable
-    substitutions and families, its computations through [var] and Π
-    types, and the laws, rules and lemmas that
+(** C2's row of instances and computable substitutions under binders:
+    the row of `RowOpenSubst.v`, with C2's computable substitutions and
+    families, the well-formedness of their targets, its computations
+    through [var] and Π types, and the laws, rules and lemmas that
     `LibCubical/OpenInstancesRow.v`'s [OpenInstancesJudgments] takes,
     each bound to C2's own. `RowOpenTypeEq.v` extends it.
 
@@ -26,6 +26,7 @@ Module R <: Loquat.LibCubical.OpenInstancesRow.OpenInstancesJudgments.
   Definition ty_dsubst_pi sigma A B := eq_refl (ty_dsubst sigma (TPi A B)).
   Definition ty_subst_pi tau A B := eq_refl (ty_subst tau (TPi A B)).
   Definition osub_def := Loquat.CartesianGlue.OpenSubst.osub_def.
+  Definition osub_wf := Loquat.CartesianGlue.OpenSubst.osub_wf.
   Definition ocompfam_def Gamma A B := eq_refl (ocompfam Gamma A B).
   Definition sat_shift := Loquat.CartesianInterval.Instances.sat_shift.
   Definition sat_comp := Loquat.CartesianInterval.Instances.sat_comp.
