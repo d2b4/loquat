@@ -843,3 +843,39 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `has_ty_equiv_fun`, that an equivalence's first component is a
+  function, is stated twice in section 7 (found 2026-11-13): a local
+  lemma of each of `LibCubical/OpenWeakGlueRow.v`'s and
+  `LibCubical/ComGlueTypingRow.v`'s functors, both proved by `rewrite
+  equiv_def, equiv_fun_def; apply T_fst`. Fixing it gains one statement
+  that every rung from C2 to C5 has. What builds on it: one proof in
+  each functor; each later conversion that needs it would add a copy.
+  Fix: prove it in `LibCubical/FiberTypingRow.v`'s `Make`, whose
+  module type has `equiv_def`, `equiv_fun_def`, `T_fst` and `ty_ren`,
+  so that each rung's `FiberTyping.v` declares it; make it a field of
+  the other two module types in place of the local lemmas, aliased in
+  each rung's `RowComGlueTyping.v`, which C2's and C3's
+  `RowOpenWeakGlue.v` include through `RowOpenSubst.v`; drop the
+  fields that only the local lemmas read; no headline statement
+  changes.
+- `LibCubical/ComGlueTypingRow.v`'s functor proves a local
+  `cshift_ctx_cons` from its field `cshift_ctx_def` (found 2026-11-13),
+  though every row that gives its fields includes `RowFiberTyping.v`,
+  which binds `cshift_ctx_cons` for `LibCubical/FiberTypingRow.v`'s and
+  `WeakGlueTypingRow.v`'s module types. Fixing it gains a field in
+  place of a restated lemma. What builds on it: the tactic `inc_cof` and
+  two proofs of the functor. Fix: make `cshift_ctx_cons` a field of
+  `ComGlueJudgments` and drop the local lemma; `cshift_ctx_def` stays,
+  since a proof reads it through `incl_map`; no row and no headline
+  statement changes.
+- Three section headers of `LibCubical` cite a deleted file (found
+  2026-11-13): `CircleTyping.v`, `ComUTyping.v` and `IdentitySquare.v`
+  say "As in [FiberTyping.v], each lemma takes ...", but 3255bad8
+  folded `LibCubical/FiberTyping.v` into the functor file
+  `FiberTypingRow.v`, which no longer follows that convention, as
+  76260761 found for twelve headers citing `OpenInstances.v`. Fixing it
+  gains headers a reader can follow. What builds on it: nothing but the
+  comments. Fix: state the convention in each header, as 76260761 did,
+  and grep every bracketed reference to a `.v` file in `LibCubical`'s
+  comments for others; no statement changes.
