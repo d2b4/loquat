@@ -19,7 +19,7 @@ From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeInstances Declarati
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId.Validity Require Import Validity Irrelevance Escape.
 From Loquat.LibLogRel Require Import FundamentalDef FundamentalCases FundamentalCasesPi
-  FundamentalCasesSig FundamentalCasesConv.
+  FundamentalCasesSig FundamentalCasesConv FundamentalCasesId.
 From Loquat.MLTTSigmaId.Fundamental Require Import CasesId.
 
 Set Primitive Projections.

@@ -210,7 +210,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 40. `MLTTSigmaId_WeakJ/LogicalRelation/TransitivityConsequences.v`: since 2026-10-19 the lemmas are in `LibLogRel/LogRelTransitivityConsequences.v`, which this file re-exports, with the instance `TypeHeadLaws_term` they need; the instances and `perLRTm`, a headline theorem, are restated here
 41. `MLTTSigmaId_WeakJ/LogicalRelation/ReductionLemmas.v`: since 2026-10-19 the lemmas are in `LibLogRel/LogRelReductionLemmas.v`, as in D2
 42. `MLTTSigmaId_WeakJ/LogicalRelation/Reduction.v`: since 2026-10-19 the lemmas are in `LibLogRel/LogRelReduction.v`, as in D2
-43. `MLTTSigmaId_WeakJ/Fundamental/CasesId.v`: with the cases of `tIdElimComp` (`FundTmIdElimComp`, `FundTmEqIdElimComp`) in place of `FundTmEqIdElimRefl`
+43. `MLTTSigmaId_WeakJ/Fundamental/CasesId.v`: with the cases of `tIdElimComp` (`FundTmIdElimComp`, `FundTmEqIdElimComp`) in place of `FundTmEqIdElimRefl`; the cases that do not involve J moved to `LibLogRel/FundamentalCasesId.v` on 2026-11-14
 44. `MLTTSigmaId_WeakJ/TypingProperties/NormalisationDefinition.v`: from LogRel-Coq `theories/TypingProperties/NormalisationDefinition.v` at `9ca549d`; unchanged but for its imports; the record `normalising` is in `LibLogRel/NormalisationDefinition.v` since 2026-10-19 and named here by an abbreviation
 45. `MLTTSigmaId_WeakJ/TypingProperties/DeepNormDefinition.v`: the cases of J and `tIdElimComp` as deep neutrals written here
 46. `MLTTSigmaId_WeakJ/TypingProperties/DeepNormProperties.v`: the cases of J and `tIdElimComp` written here

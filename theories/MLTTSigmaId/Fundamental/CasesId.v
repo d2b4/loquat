@@ -1,11 +1,12 @@
-(** The cases of the fundamental lemma for D2 for identity types: the
-    type former, reflexivity, the eliminator J, their congruences and
-    the computation rule of J.
+(** The cases of the fundamental lemma for D2 for the eliminator J of
+    identity types: J, its congruence and its computation rule. The
+    other cases at identity types, which D2-W shares, are LibLogRel's
+    FundamentalCasesId.v.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Fundamental.v at commit 9ca549d, its section Fundamental
-    from FundTyId to FundTmEqIdElimRefl.
+    its lemmas FundTmIdElim, FundTmEqIdElimCong and FundTmEqIdElimRefl.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
 
@@ -17,7 +18,7 @@ From Loquat.MLTTSigmaId Require Import GenericAll.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId.Validity Require Import Validity IrrelevancePER ValidityTactics.
 From Loquat.LibLogRel Require HoistLetIn.
-From Loquat.MLTTSigmaId.Validity.Introductions Require Import Universe Id IdElim.
+From Loquat.MLTTSigmaId.Validity.Introductions Require Import Id IdElim.
 From Loquat.LibLogRel Require Import FundamentalDef.
 
 Set Primitive Projections.
@@ -27,32 +28,6 @@ Set Printing Primitive Projection Parameters.
 
 Section FundamentalCasesId.
   Context `{GenericTypingProperties}.
-
-  Lemma FundTyId : forall (Γ : context) (A x y : term),
-    FundTy Γ A -> FundTm Γ A x -> FundTm Γ A y -> FundTy Γ (tId A x y).
-  Proof.
-    intros * [] [] [].
-    unshelve econstructor; tea.
-    unshelve eapply IdValid; try irrValid.
-  Qed.
-
-
-  Lemma FundTmId : forall (Γ : context) (A x y : term),
-    FundTm Γ U A -> FundTm Γ A x -> FundTm Γ A y -> FundTm Γ U (tId A x y).
-  Proof.
-      intros * [] [] [].
-      unshelve econstructor; tea.
-      1: eapply UValid.
-      unshelve eapply IdValidU ; cycle 1; first [exact one| irrValid].
-  Qed.
-
-  Lemma FundTmRefl : forall (Γ : context) (A x : term),
-    FundTy Γ A -> FundTm Γ A x -> FundTm Γ (tId A x x) (tRefl A x).
-  Proof.
-    intros * [] []; unshelve econstructor.
-    3: now eapply reflValid.
-    now eapply IdValid.
-  Qed.
 
   Lemma FundTmIdElim : forall (Γ : context) (A x P hr y e : term),
     FundTy Γ A ->
@@ -66,34 +41,6 @@ Section FundamentalCasesId.
     1-4: irrValid.
     ltac2:(HoistLetIn.hoist_let_in @Velim).
     now unshelve econstructor.
-  Qed.
-
-  Lemma FundTyEqId : forall (Γ : context) (A A' x x' y y' : term),
-    FundTyEq Γ A A' ->
-    FundTmEq Γ A x x' -> FundTmEq Γ A y y' -> FundTyEq Γ (tId A x y) (tId A' x' y').
-  Proof.
-    intros * [] [] [].
-    unshelve econstructor; tea.
-    eapply IdValid; irrValid.
-    Unshelve. all: irrValid.
-  Qed.
-
-  Lemma FundTmEqIdCong : forall (Γ : context) (A A' x x' y y' : term),
-    FundTmEq Γ U A A' ->
-    FundTmEq Γ A x x' -> FundTmEq Γ A y y' -> FundTmEq Γ U (tId A x y) (tId A' x' y').
-  Proof.
-    intros * [] [] []; unshelve econstructor.
-    3: unshelve (eapply IdValidU; first [irrValid | tea]).
-    all: first [exact one | eassumption | irrValid].
-  Qed.
-
-  Lemma FundTmEqReflCong : forall (Γ : context) (A A' x x' : term),
-    FundTyEq Γ A A' -> FundTmEq Γ A x x' -> FundTmEq Γ (tId A x x) (tRefl A x) (tRefl A' x').
-  Proof.
-    intros * [] []; unshelve econstructor; tea.
-    2: eapply reflValid; try irrValid.
-    eapply IdValid; irrValid.
-    Unshelve. all: irrValid.
   Qed.
 
   Lemma FundTmEqIdElimCong : forall (Γ : context) (A A' x x' P P' hr hr' y y' e e' : term),
