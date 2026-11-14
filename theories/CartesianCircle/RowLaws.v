@@ -2,7 +2,8 @@
     C3's syntax, their computation rules at the formers that
     `LibCubical/ComGlue.v` uses, and the laws that the proofs of
     `LibCubical/ComGlueLaws.v` rewrite with, the fields of
-    `LibCubical/ComGlueLawsSyntax.v`, each bound to C3's own.
+    `LibCubical/ComGlueLawsSyntax.v`, each bound to C3's own. `RowTyping.v`
+    extends it.
 
     Source: Written here, as the reuse pilot's rows of laws
     (`docs/experiments/cubical-reuse.md`, "`ComGlueLaws.v` whole, with

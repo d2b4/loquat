@@ -1,26 +1,30 @@
-(** C2's row of typing: the row of `RowContexts.v`, with C1a's
-    entailment and order, C2's judgments, and the rules and laws that
+(** C2's row of typing: the row of `RowLaws.v`, with C1a's entailment
+    and order, C2's judgments, and the rules and laws that
     `LibCubical/KanSystems.v` takes, the fields of
     `LibCubical/KanSystemsRow.v`'s [KanJudgments], each bound to C2's
-    own. With them, C2's well-formed contexts and its rule of
-    variables, which `RowEquivTyping.v` and `RowCtxConv.v` both take,
-    and its rule of formation of Glue types, which `RowGlueTyping.v`
-    and `RowOpenTermsGlue.v` both take, and its rule of the first
+    own. With them, C2's well-formed contexts and its rule of variables,
+    which `RowEquivTyping.v` and `RowCtxConv.v` both take, and its rule
+    of formation of Glue types, which `RowGlueTyping.v` and
+    `RowOpenTermsGlue.v` both take, and its rule of the first
     projection, which `RowGlueTyping.v` and `RowOpenKanSigma.v` both
-    take, and its rule of application and the computation of renaming
-    at Π types, which `RowEquivTyping.v` and `RowOpenKanPi.v` both take,
+    take, and its rule of application and the computation of renaming at
+    Π types, which `RowEquivTyping.v` and `RowOpenKanPi.v` both take,
     and its rule of extension of contexts, which `RowEquivTyping.v` and
     `RowOpenSubst.v` both take, and its rule of formation of Π types,
-    which `RowEquivTyping.v` and `RowOpenInstances.v` both take,
-    and its rule of formation of Σ types and the context of a
-    well-formed type, which `RowEquivTyping.v` and `RowOpenTypeEq.v`
-    both take, and its rule of equality of path types, which
-    `RowEquivTyping.v` and `RowOpenTypeEqGlue.v` both take, and its
-    rule of equality of Glue types and the inversion of their
-    formation, which `RowGlueTyping.v` and `RowOpenTypeEqGlue.v` both
-    take, and its booleans, which `RowConsistency.v` and
-    `RowOpenTerms.v` both take, and its rule of formation of path
-    types, which `RowEquivTyping.v` and `RowOpenTerms.v` both take.
+    which `RowEquivTyping.v` and `RowOpenInstances.v` both take, and its
+    rule of formation of Σ types and the context of a well-formed type,
+    which `RowEquivTyping.v` and `RowOpenTypeEq.v` both take, and its
+    rule of equality of path types, which `RowEquivTyping.v` and
+    `RowOpenTypeEqGlue.v` both take, and its rule of equality of Glue
+    types and the inversion of their formation, which `RowGlueTyping.v`
+    and `RowOpenTypeEqGlue.v` both take, and its booleans, which
+    `RowConsistency.v` and `RowOpenTerms.v` both take, and its rule of
+    formation of path types, which `RowEquivTyping.v` and
+    `RowOpenTerms.v` both take, and C2's contractible types and homotopy
+    fibers, the definitions of these, of equivalences and of their
+    functions, the shift of a well-formed type and the substitution of
+    one term after a weakening, which `RowEquivTyping.v` or
+    `RowGlueTyping.v` and `RowOpenFiber.v` both take.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -31,11 +35,12 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Entailment Stability Syntax.
-From Loquat.CartesianGlue Require CofStability Renaming RowContexts Syntax Typing.
+From Loquat.CartesianGlue Require CofStability DimStability Equivalences Renaming RowLaws
+  SubstLaws Syntax Typing.
 From Loquat.LibCubical Require KanSystemsRow.
 
 Module R <: Loquat.LibCubical.KanSystemsRow.KanJudgments.
-  Include Loquat.CartesianGlue.RowContexts.R.
+  Include Loquat.CartesianGlue.RowLaws.R.
   Definition cbot := Loquat.CartesianInterval.Syntax.cbot.
   Definition entails := Loquat.CartesianInterval.Entailment.entails.
   Definition cof_le := Loquat.CartesianInterval.Stability.cof_le.
@@ -88,4 +93,14 @@ Module R <: Loquat.LibCubical.KanSystemsRow.KanJudgments.
   Definition TBool := Loquat.CartesianGlue.Syntax.TBool.
   Definition ttrue := Loquat.CartesianGlue.Syntax.ttrue.
   Definition tfalse := Loquat.CartesianGlue.Syntax.tfalse.
+  Definition contractible := Loquat.CartesianGlue.Equivalences.contractible.
+  Definition hfiber := Loquat.CartesianGlue.Equivalences.hfiber.
+  Definition contractible_def A := eq_refl (contractible A).
+  Definition hfiber_def T B f b := eq_refl (hfiber T B f b).
+  Definition equiv_def T B := eq_refl (equiv T B).
+  Definition wf_ty_dshift phi Gamma A (H : wf_ty phi Gamma A) :
+    wf_ty (cshift_ctx phi) (dshift_ctx Gamma) (ty_dshift A) :=
+    proj1 (proj2 Loquat.CartesianGlue.DimStability.judg_dsubst) _ _ _ H dshift.
+  Definition equiv_fun_def f := eq_refl (equiv_fun f).
+  Definition ty_subst1_shift := Loquat.CartesianGlue.SubstLaws.ty_subst1_shift.
 End R.

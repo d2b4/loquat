@@ -1,8 +1,8 @@
 (** C3's row of the term clause of the fundamental lemma of open terms
     for the rules of Π, Σ and path types and of [com]: the row of
-    `RowOpenKanPi.v`, with C3's [λ] and substitution of one term, the
-    computations of substitution at [λ], and the laws, rules and
-    lemmas that `LibCubical/OpenTermsPiSigmaRow.v`'s
+    `RowOpenFiber.v`, with C3's [λ] and substitution of one term, the
+    computations of substitution at [λ], and the laws, rules and lemmas
+    that `LibCubical/OpenTermsPiSigmaRow.v`'s
     [OpenTermsPiSigmaJudgments] takes, each bound to C3's own.
 
     Source: Written here, as the reuse pilot's rows
@@ -14,12 +14,12 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Instances.
-From Loquat.CartesianCircle Require ContextLaws OpenInstances OpenIntro OpenKanGlue
-  OpenKanPi OpenSubst RowOpenKanPi SubstLaws Substitution Syntax Typing.
+From Loquat.CartesianCircle Require ContextLaws OpenInstances OpenKanGlue OpenSubst
+  RowOpenFiber SubstLaws Substitution Syntax Typing.
 From Loquat.LibCubical Require OpenTermsPiSigmaRow.
 
 Module R <: Loquat.LibCubical.OpenTermsPiSigmaRow.OpenTermsPiSigmaJudgments.
-  Include Loquat.CartesianCircle.RowOpenKanPi.R.
+  Include Loquat.CartesianCircle.RowOpenFiber.R.
   Definition lam := Loquat.CartesianCircle.Syntax.lam.
   Definition tm_subst1 := Loquat.CartesianCircle.Syntax.tm_subst1.
   Definition tm_dsubst_lam sigma t := eq_refl (tm_dsubst sigma (lam t)).
@@ -34,14 +34,11 @@ Module R <: Loquat.LibCubical.OpenTermsPiSigmaRow.OpenTermsPiSigmaJudgments.
   Definition E_app_beta := Loquat.CartesianCircle.Typing.E_app_beta.
   Definition subst_ok_up := Loquat.CartesianCircle.Substitution.subst_ok_up.
   Definition osub_stage := Loquat.CartesianCircle.OpenInstances.osub_stage.
-  Definition ocomp_pair := Loquat.CartesianCircle.OpenIntro.ocomp_pair.
-  Definition ocomp_app_here := Loquat.CartesianCircle.OpenKanPi.ocomp_app_here.
   Definition dshift_ctx_dsubst1 := Loquat.CartesianCircle.ContextLaws.dshift_ctx_dsubst1.
   Definition tm_binder_inst := Loquat.CartesianCircle.OpenInstances.tm_binder_inst.
   Definition T_plam := Loquat.CartesianCircle.Typing.T_plam.
   Definition osub_dlift := Loquat.CartesianCircle.OpenSubst.osub_dlift.
   Definition kan_ok_inst_ctx := Loquat.CartesianCircle.OpenInstances.kan_ok_inst_ctx.
   Definition kan_ok_subst := Loquat.CartesianCircle.OpenInstances.kan_ok_subst.
-  Definition ocomp_plam := Loquat.CartesianCircle.OpenIntro.ocomp_plam.
   Definition ocomp_com := Loquat.CartesianCircle.OpenKanGlue.ocomp_com.
 End R.

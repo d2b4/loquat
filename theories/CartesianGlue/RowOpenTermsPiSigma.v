@@ -1,8 +1,8 @@
 (** C2's row of the term clause of the fundamental lemma of open terms
     for the rules of Π, Σ and path types and of [com]: the row of
-    `RowOpenKanPi.v`, with C2's [λ] and substitution of one term, the
-    computations of substitution at [λ], and the laws, rules and
-    lemmas that `LibCubical/OpenTermsPiSigmaRow.v`'s
+    `RowOpenFiber.v`, with C2's [λ] and substitution of one term, the
+    computations of substitution at [λ], and the laws, rules and lemmas
+    that `LibCubical/OpenTermsPiSigmaRow.v`'s
     [OpenTermsPiSigmaJudgments] takes, each bound to C2's own.
 
     Source: Written here, as the reuse pilot's rows
@@ -14,12 +14,12 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Instances.
-From Loquat.CartesianGlue Require ContextLaws OpenInstances OpenIntro OpenKanGlue OpenKanPi
-  OpenSubst RowOpenKanPi SubstLaws Substitution Syntax Typing.
+From Loquat.CartesianGlue Require ContextLaws OpenInstances OpenKanGlue OpenSubst
+  RowOpenFiber SubstLaws Substitution Syntax Typing.
 From Loquat.LibCubical Require OpenTermsPiSigmaRow.
 
 Module R <: Loquat.LibCubical.OpenTermsPiSigmaRow.OpenTermsPiSigmaJudgments.
-  Include Loquat.CartesianGlue.RowOpenKanPi.R.
+  Include Loquat.CartesianGlue.RowOpenFiber.R.
   Definition lam := Loquat.CartesianGlue.Syntax.lam.
   Definition tm_subst1 := Loquat.CartesianGlue.Syntax.tm_subst1.
   Definition tm_dsubst_lam sigma t := eq_refl (tm_dsubst sigma (lam t)).
@@ -34,14 +34,11 @@ Module R <: Loquat.LibCubical.OpenTermsPiSigmaRow.OpenTermsPiSigmaJudgments.
   Definition E_app_beta := Loquat.CartesianGlue.Typing.E_app_beta.
   Definition subst_ok_up := Loquat.CartesianGlue.Substitution.subst_ok_up.
   Definition osub_stage := Loquat.CartesianGlue.OpenInstances.osub_stage.
-  Definition ocomp_pair := Loquat.CartesianGlue.OpenIntro.ocomp_pair.
-  Definition ocomp_app_here := Loquat.CartesianGlue.OpenKanPi.ocomp_app_here.
   Definition dshift_ctx_dsubst1 := Loquat.CartesianGlue.ContextLaws.dshift_ctx_dsubst1.
   Definition tm_binder_inst := Loquat.CartesianGlue.OpenInstances.tm_binder_inst.
   Definition T_plam := Loquat.CartesianGlue.Typing.T_plam.
   Definition osub_dlift := Loquat.CartesianGlue.OpenSubst.osub_dlift.
   Definition kan_ok_inst_ctx := Loquat.CartesianGlue.OpenInstances.kan_ok_inst_ctx.
   Definition kan_ok_subst := Loquat.CartesianGlue.OpenInstances.kan_ok_subst.
-  Definition ocomp_plam := Loquat.CartesianGlue.OpenIntro.ocomp_plam.
   Definition ocomp_com := Loquat.CartesianGlue.OpenKanGlue.ocomp_com.
 End R.

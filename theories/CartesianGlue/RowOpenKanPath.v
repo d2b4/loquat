@@ -1,5 +1,5 @@
-(** C2's row of the Kan operation at path types for open terms: the
-    row of `RowOpenIntro.v`, with C2's [com_path] and its parts, its
+(** C2's row of the Kan operation at path types for open terms: the row
+    of `RowOpenGlueRules.v`, with C2's [com_path] and its parts, its
     sizes of types, the definitions of [ocomp_on] and [kan_comp], C1a's
     laws of substitution that [KanPathSubst.v] proves, and the lemmas of
     C2's judgments and computability that
@@ -17,11 +17,11 @@
 
 From Loquat.CartesianInterval Require Decision KanPathSubst SyntaxLaws.
 From Loquat.CartesianGlue Require ComPathTyping Induction KanTyping NormalSystems OpenKan
-  RowOpenIntro Shapes SyntaxLaws Typing.
+  RowOpenGlueRules Shapes SyntaxLaws Typing.
 From Loquat.LibCubical Require OpenKanPathRow.
 
 Module R <: Loquat.LibCubical.OpenKanPathRow.OpenKanPathJudgments.
-  Include Loquat.CartesianGlue.RowOpenIntro.R.
+  Include Loquat.CartesianGlue.RowOpenGlueRules.R.
   Definition com_path := Loquat.CartesianGlue.Typing.com_path.
   Definition ty_size := Loquat.CartesianGlue.Shapes.ty_size.
   Definition ocomp_on := Loquat.CartesianGlue.NormalSystems.ocomp_on.

@@ -1,7 +1,7 @@
-(** C2's row of the term clause of the fundamental lemma of open terms for
-    Glue types: the row of `RowOpenGlueRules.v`, with the computation of
-    substitution at an equivalence's function, and the lemmas of C2's
-    substitutions and computability that
+(** C2's row of the term clause of the fundamental lemma of open terms
+    for Glue types: the row of `RowOpenTermsPiSigma.v`, with the
+    computation of substitution at an equivalence's function, and the
+    lemmas of C2's substitutions and computability that
     `LibCubical/OpenTermsGlueRow.v`'s [OpenTermsGlueJudgments] takes,
     each bound to C2's own.
 
@@ -14,16 +14,15 @@
 
     License: MIT. *)
 
-From Loquat.CartesianGlue Require OpenGlueRules OpenTypeEqGlue RowOpenGlueRules.
+From Loquat.CartesianGlue Require OpenGlueRules OpenTypeEqGlue RowOpenTermsPiSigma.
 From Loquat.LibCubical Require OpenTermsGlueRow.
 
 Module R <: Loquat.LibCubical.OpenTermsGlueRow.OpenTermsGlueJudgments.
-  Include Loquat.CartesianGlue.RowOpenGlueRules.R.
+  Include Loquat.CartesianGlue.RowOpenTermsPiSigma.R.
   Definition tm_subst_app_fun tau f t := eq_refl (tm_subst tau (app (equiv_fun f) t)).
   Definition osub_wf : forall tau Gamma Delta, osub tau Gamma Delta -> wf_ctx nil Delta :=
     fun _ _ _ H => proj1 H.
   Definition osub_dstage := Loquat.CartesianGlue.OpenTypeEqGlue.osub_dstage.
   Definition ofund_ty_stage := Loquat.CartesianGlue.OpenTypeEqGlue.ofund_ty_stage.
   Definition ocomp_glue_intro := Loquat.CartesianGlue.OpenGlueRules.ocomp_glue_intro.
-  Definition ocomp_unglue_any := Loquat.CartesianGlue.OpenGlueRules.ocomp_unglue_any.
 End R.
