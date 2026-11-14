@@ -27,19 +27,12 @@ is done.
     and the empty type's eliminator (`NbeSemEmptyrec.v`), and sums'
     eliminator at an injection, with its computation rules
     (`NbeSemSumrecInj.v`), and at a neutral scrutinee
-    (`NbeNeSumrec.v`), and its congruence where both scrutinees read
-    an injection into one part at every stage (`NbeSemSumrecBranch.v`):
-    next the case where both read one neutral at a stage, by
-    `cne_reads` and `cneu_sumrec`. Its common readback of the motive
-    needs each side's variable, reflected at its neutral's sum,
-    related at the sum to the one reflected at the sum's own, so the
-    neutral's parts related to the sum's at every later stage and
-    renaming, which `teq_sum`'s neutral clause gives at every stage
-    after the reading's (a reflection from its closure's derivation, a
-    stuck composition from the type's own parts, `NbeSumRel.v`); then
-    the congruence `E_sumrec`, `T_sumrec` by `cper_reflect`, as
-    `NbeSemIf.v`, each case at a stage from `sum_at` and `cstab`;
-    then the other new types' eliminations, which C4 lacks, `idJ`'s
+    (`NbeNeSumrec.v`), and its congruence `E_sumrec`, `T_sumrec`
+    (`NbeSemSumrec.v`), from the cases where both scrutinees read an
+    injection into one part at every stage (`NbeSemSumrecBranch.v`) or
+    one neutral at a stage (`NbeSemSumrecNe.v`, whose motive reads back
+    under variables related at the sum by `NbeSumVar.v`): next the
+    other new types' eliminations, which C4 lacks, `idJ`'s
     after `id_at`'s neutral case asks a reading at an identity type,
     as `sum_at`'s asks one at a sum (decisions.md, 2026-11-14),
     then the equations of composition at them (`E_com_zero`,
