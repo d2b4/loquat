@@ -22,8 +22,8 @@ is done.
     (`NbeSemComTypes.v`, `NbeSemComGlue.v`), and the rules of the
     natural numbers, the empty type and unit but their eliminators
     (`NbeSemNat.v`), and sums' formation and injections
-    (`NbeSemSum.v`): next the codes of sums, the semantic rules of
-    identity types and the new types' eliminations, which C4 lacks,
+    (`NbeSemSum.v`) and codes (`NbeSemCodesSum.v`): next the semantic
+    rules of identity types and their codes and the new types' eliminations, which C4 lacks,
     then the equations of composition at them (`E_com_zero`,
     `E_com_succ`, `E_com_inl`, `E_com_inr`, `E_com_id`), whose right
     sides they type.
