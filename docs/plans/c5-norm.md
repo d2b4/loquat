@@ -58,15 +58,17 @@ is done.
     and judgments guarded at a head constant where a cofibration holds
     (`NbeSemGuard.v`, `NbeSemGuardEquiv.v`; decisions.md, 2026-11-14),
     with path types (`NbeSemGuardPath.v`), identity types and pairs
-    (`NbeSemGuardId.v`) and splits (`NbeSemGuardSplit.v`) in them;
+    (`NbeSemGuardId.v`), splits (`NbeSemGuardSplit.v`), and pairs at
+    Σ types and the singleton and a family's instance at a guarded term
+    (`NbeSemGuardSigma.v`) in them;
     next the rest of `idJ`'s rules, at a pair through the guarded
     judgments, since `vidJ` evaluates `idJ_pair` with the pair's path
     as the head of a context guarded by the pair's cofibration:
-    - the guarded rules of the other formers `idJ_pair` uses: pairs at
-      Σ types and the singleton, a motive's instance at a guarded term
-      (`ty_subst1`), and
-      composition with its Kan premises (`NbeSemCom.v`'s
-      `csem_com_at`, whose premises are judgments);
+    - the guarded rules of composition with its Kan premises
+      (`NbeSemCom.v`'s `csem_com_at`, whose premises are judgments),
+      the last former `idJ_pair` uses, at `sgen_line`'s line, judged
+      over every related substitution, and at `transport`'s, the
+      motive's instance at the guarded path;
     - `idJ_pair` judged over guarded substitutions, following
       `ScontrLine.v`, `ScontrTyping.v`, `ScontrIdentity.v` and
       `TransportTyping.v`'s `has_ty_idJ_pair`;

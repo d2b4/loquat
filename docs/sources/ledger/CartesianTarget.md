@@ -468,3 +468,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSemGuardPath.v` | written | C5's `NbeSemPath.v` and `NbeSemPathLam.v`, the rules of path types, over guarded substitutions; C4 has no identity types, new |
 | `CartesianTarget/NbeSemGuardId.v` | written | C5's `NbeSemForm.v` (`csem_kripke`) and `NbeSemId.v`, the formation of identity types and identity pairs, over guarded substitutions; C4 has no identity types, new |
 | `CartesianTarget/NbeSemGuardSplit.v` | written | C5's `NbeSemSplit.v`, the typing of a split, over guarded substitutions; C4 has no identity types, new |
+| `CartesianTarget/NbeSemGuardSigma.v` | written | C5's `NbeSemSigma.v` (`csem_pair`), `NbeSemPi.v` (`csem_family_at`) and `NbeValidSubst.v` (`csem_ty_subst1_eq`), a family's instance at a guarded term and pairs at Σ types and the singleton, over guarded substitutions; C4 has no identity types, new |
