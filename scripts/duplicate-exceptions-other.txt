@@ -149,7 +149,6 @@ identical theories/MLTTTarget/LogicalRelation/SymmetryCases.v theories/MLTTUnive
 identical theories/MLTTTarget/LogicalRelation/TransitivityParam.v theories/MLTTUniverses/LogicalRelation/TransitivityParam.v
 identical theories/MLTTTarget/LogicalRelation/TransitivityParts.v theories/MLTTUniverses/LogicalRelation/TransitivityParts.v
 identical theories/MLTTTarget/LogicalRelation/WeakeningCases.v theories/MLTTUniverses/LogicalRelation/WeakeningCases.v
-identical theories/MLTTTarget/LogicalRelation/WeakeningParam.v theories/MLTTUniverses/LogicalRelation/WeakeningParam.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Codes.v theories/MLTTUniverses/LogicalRelation/Introductions/Codes.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Empty.v theories/MLTTUniverses/LogicalRelation/Introductions/Empty.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Eta.v theories/MLTTUniverses/LogicalRelation/Introductions/Eta.v

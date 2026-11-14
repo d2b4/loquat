@@ -77,7 +77,6 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/TransitivityParts.v` | written | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d`, the record `trans` and the `factor` lemma |
 | `MLTTUniverses/LogicalRelation/Transitivity.v` | written | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d` [39] |
 | `MLTTUniverses/LogicalRelation/WeakeningCases.v` | written | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d` [40]; the lemmas moved to `LibLogRel/LogRelWeakeningCasesProp.v` on 2026-11-14, this file giving the renaming laws of this system's formers |
-| `MLTTUniverses/LogicalRelation/WeakeningParam.v` | written | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d` [41] |
 | `MLTTUniverses/LogicalRelation/Weakening.v` | written | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d` [42] |
 | `MLTTUniverses/LogicalRelation/Reduction.v` | written | LogRel-Coq `theories/LogicalRelation/Reduction.v` at `9ca549d` [43] |
 | `MLTTUniverses/LogicalRelation/NeutralCases.v` | written | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d` [44] |
@@ -217,7 +216,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 38. `MLTTUniverses/LogicalRelation/TransitivityParam.v`: `transPolyRed`, `transΠ`, `transLRΠ`, `transΣ` and `transLRΣ`, given the facts about the parts as a record of hypotheses
 39. `MLTTUniverses/LogicalRelation/Transitivity.v`: `transLR_rec` and `transLR`, by induction on the first derivation and inversion of the second; McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3`, `per_univ_elem_trans` and `per_elem_trans`, with the lower levels by well-founded induction
 40. `MLTTUniverses/LogicalRelation/WeakeningCases.v`: `wkU`, `wkURedTerm`, `wkIdRedTy` and the weakening of neutral types, natural numbers and identity proofs, over term relations in place of reducibility packs
-41. `MLTTUniverses/LogicalRelation/WeakeningParam.v`: `wkPoly`, `wkParamRedTy`, `wk_isLRFun`, `wkPiRedTerm`, `wkLRΠ`, `wk_isLRPair` and `wkLRΣ`, over term relations in place of reducibility packs
+41. Removed on 2026-11-14: `LogicalRelation/WeakeningParam.v` moved to `LibLogRel/LogRelWeakeningParamProp.v` (note 114 of LibLogRel's ledger).
 42. `MLTTUniverses/LogicalRelation/Weakening.v`: `wkLR` and `wkLRTm`, by induction on the derivation with the lower levels by well-founded induction, the weakened term relation given by an existential
 43. `MLTTUniverses/LogicalRelation/Reduction.v`: `redSubst`, `redURedTm`, `redPiRedTm`, `redSigRedTm`, `redSubstLeftTmEq` and `redSubstTmEq`, by cases on the derivation, keeping its term relation; since 2026-10-22 `red_redtywf_trans` and `red_redtmwf_trans` are `LibLogRel/RedTypeProperties.v`'s and `LibLogRel/RedTermBaseProperties.v`'s
 44. `MLTTUniverses/LogicalRelation/NeutralCases.v`: `neu`, `neU`, `reflect`, `reflect_U`, `reflect_ne`, `reflect_Nat`, `reflect_Empty` and `reflect_Id`, for neutrals that are not lifts

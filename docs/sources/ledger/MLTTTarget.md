@@ -86,7 +86,6 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/LogicalRelation/TransitivityParam.v` | written | `MLTTUniverses/LogicalRelation/TransitivityParam.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/TransitivityParts.v` | written | `MLTTUniverses/LogicalRelation/TransitivityParts.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Transitivity.v` | written | `MLTTUniverses/LogicalRelation/Transitivity.v`, with the cases of unit, booleans and sums |
-| `MLTTTarget/LogicalRelation/WeakeningParam.v` | written | `MLTTUniverses/LogicalRelation/WeakeningParam.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/WeakeningCases.v` | written | `MLTTUniverses/LogicalRelation/WeakeningCases.v`, unchanged but for its imports; the lemmas moved to `LibLogRel/LogRelWeakeningCasesProp.v` on 2026-11-14, this file giving the renaming laws of this system's formers |
 | `MLTTTarget/LogicalRelation/WeakeningCasesUnitBoolSum.v` | written | In the form of `MLTTTarget/LogicalRelation/WeakeningCases.v`: unit as the empty type, booleans as the natural numbers, sums as identity types |
 | `MLTTTarget/LogicalRelation/Weakening.v` | written | `MLTTUniverses/LogicalRelation/Weakening.v`, with the cases of unit, booleans and sums |
