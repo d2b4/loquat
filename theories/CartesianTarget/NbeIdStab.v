@@ -60,7 +60,7 @@ Proof.
   destruct (proj1 (cper_id_elim _ _ _ _ _ _ _ G0 H) (fun n => n) dvar)
     as (_ & _ & [(cf1 & _ & Y1 & _) | (e & N1 & _)]).
   - rewrite (cidp_no_part bp _ _ m Mu Y1) in Q'; discriminate.
-  - rewrite (cneut_no_part bp _ _ m Mu N1) in Q'; discriminate.
+  - rewrite (cneut_no_part bp _ _ m Mu (cneut_id_cneut _ _ N1)) in Q'; discriminate.
 Qed.
 
 (** [vcom_id] reads no injection. *)

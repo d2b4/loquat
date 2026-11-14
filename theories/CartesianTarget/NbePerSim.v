@@ -70,7 +70,7 @@ Proof.
     dclo_sigma_fst dclo_sigma_snd dclo_path_line dclo_path_ends dclo_glue_T dclo_glue_B dclo_glue_dec
     dclo_unglue dclo_glue_f dclo_glue_equiv dclo_el dclo_reflect dclo_ccons_reg dccne dcnf dcode dclo_code
     cheads_dsim dclo_cne_some dlhead bool_rel_dsim s1_rel_dsim nat_rel_dsim empty_rel_dsim unit_rel_dsim
-    dclo_sum_l dclo_sum_r dclo_id_ty dclo_id_path dcinl dcinr dcidp dcneut dcneut_sum dsim_out dsim_idpath l U U_creg U_sim A rho delta A' rho' delta' R).
+    dclo_sum_l dclo_sum_r dclo_id_ty dclo_id_path dcinl dcinr dcidp dcneut_sum dcneut_id dsim_out dsim_idpath l U U_creg U_sim A rho delta A' rho' delta' R).
 Qed.
 
 End Sim.

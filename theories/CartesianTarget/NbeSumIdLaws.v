@@ -135,9 +135,9 @@ Proof.
   - left; rewrite (cidp_unique _ Mc _ _ L' M) in Hs.
     exists cf, cg'; split; [exact L | split; [exact M' | split; [| exact (TP _ _ _ Ha Hb)]]].
     intros s; rewrite (Hs s); apply Ht.
-  - destruct (cidp_cneut _ Mc _ _ L' P).
-  - destruct (cidp_cneut _ Mc _ _ M N').
-  - right; rewrite (cneut_unique _ Mc _ _ N' P) in N; exists e'; split; assumption.
+  - destruct (cidp_cneut _ Mc _ _ L' (cneut_id_cneut _ _ P)).
+  - destruct (cidp_cneut _ Mc _ _ M (cneut_id_cneut _ _ N')).
+  - right; rewrite (cneut_unique _ Mc _ _ (cneut_id_cneut _ _ N') (cneut_id_cneut _ _ P)) in N; exists e'; split; assumption.
 Qed.
 
 (** * Examples *)

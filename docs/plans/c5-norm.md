@@ -45,10 +45,11 @@ is done.
     call (`NbeSemNatrecStage.v`), and its congruence `E_natrec`,
     `T_natrec`, by induction on the left scrutinee's `nwf`
     (`NbeSemNatrec.v`), and its computation rules `E_natrec_zero`,
-    `E_natrec_succ` (`NbeSemNatrecComp.v`); next
-    `idJ`'s, after `id_at`'s neutral case asks a reading at an identity type,
-    as `sum_at`'s asks one at a sum (decisions.md, 2026-11-14),
-    then the equations of composition at them (`E_com_zero`,
+    `E_natrec_succ` (`NbeSemNatrecComp.v`), with `id_at`'s neutral case
+    asking a reading at an identity type (`cneut_id`), as `sum_at`'s
+    asks one at a sum (decisions.md, 2026-11-14); next `idJ`'s, whose
+    neutral case may need `teq_id`'s neutral clause at every stage
+    after the reading's, as `teq_sum`'s has, then the equations of composition at them (`E_com_zero`,
     `E_com_succ`, `E_com_inl`, `E_com_inr`, `E_com_id`), whose right
     sides they type.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have

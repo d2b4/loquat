@@ -41,7 +41,7 @@ Proof.
   pose proof (comp_eq_ren_id_dvar c Rc) as Ec; pose proof (comp_eq_ren_id_dvar c' Rc') as Ec'.
   destruct (S (fun n => n) dvar) as (_ & _ & [(cf & cf' & X & X' & _) | (e & X & X')]).
   - left; split; [exists cf; exact (cidp_ext _ _ _ Ec X) | exists cf'; exact (cidp_ext _ _ _ Ec' X')].
-  - right; exists e; split; [exact (cneut_ext _ _ _ Ec X) | exact (cneut_ext _ _ _ Ec' X')].
+  - right; exists e; split; [exact (cneut_ext _ _ _ Ec (cneut_id_cneut _ _ X)) | exact (cneut_ext _ _ _ Ec' (cneut_id_cneut _ _ X'))].
 Qed.
 
 (** A clause of the tube reading a pair is the tube at the clause's

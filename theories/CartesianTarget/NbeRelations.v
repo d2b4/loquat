@@ -179,6 +179,14 @@ Definition cneut_sum (c : comp) (e : tm) : Prop :=
 Lemma cneut_sum_cneut c e : cneut_sum c e -> cneut c e.
 Proof. intros (m & A & B & rho & delta & E); exists m, (TSum A B), rho, delta; exact E. Qed.
 
+(** [c] reads, at the identity stage and some fuel, the neutral [e] at
+    an identity type, the form [vidJ] eliminates. *)
+Definition cneut_id (c : comp) (e : tm) : Prop :=
+  exists m A a0 a1 rho delta, c m dvar = RNe (TId A a0 a1) rho delta e.
+
+Lemma cneut_id_cneut c e : cneut_id c e -> cneut c e.
+Proof. intros (m & A & a0 & a1 & rho & delta & E); exists m, (TId A a0 a1), rho, delta; exact E. Qed.
+
 (** The payload of an injection, and the path of an element of an
     identity type, as computations. *)
 Definition cout (c : comp) : comp := fun m => vout (c m).
@@ -199,12 +207,13 @@ Definition sum_at (RA RB : crel) (c c' : comp) : Prop :=
    (exists e, cneut_sum c e /\ cneut_sum c' e)).
 
 (** At the identity stage, [c] and [c'] are elements of an identity type
-    with equal cofibrations and related paths, or the same neutral. *)
+    with equal cofibrations and related paths, or the same neutral at
+    an identity type. *)
 Definition id_at (RP : crel) (c c' : comp) : Prop :=
   cstab c /\ cstab c' /\
   ((exists cf cf', cidp c cf /\ cidp c' cf' /\ (forall sigma, sat sigma cf <-> sat sigma cf') /\
      RP (cidpath c) (cidpath c')) \/
-   (exists e, cneut c e /\ cneut c' e)).
+   (exists e, cneut_id c e /\ cneut_id c' e)).
 
 (** The relation at a universe, given the equality [E] of the types its
     codes decode to: at every stage, both sides read the same neutral

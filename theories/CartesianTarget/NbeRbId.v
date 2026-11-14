@@ -100,14 +100,15 @@ Proof.
     + rewrite (cread_sat_iff _ _ Hf).
       apply crb_idpair; [exact (cereg_mono _ Gr') | exact Rc' | exact (cidp_ext _ _ _ Ec' L') |].
       exact (crb_move _ _ _ _ _ _ _ _ (ceenv_ren_id_shift _ Gr') (dcomp_id_l _) (comp_eq_idpath _ _ Ec') Ht').
-  - exists e; split; apply crb_neut_id; first [assumption | eapply cneut_ext; eassumption].
+  - apply cneut_id_cneut in N, N'.
+    exists e; split; apply crb_neut_id; first [assumption | eapply cneut_ext; eassumption].
 Qed.
 
 Lemma cdef_id : cdef_at R.
 Proof.
   intros c c' Hc sigma; apply HR in Hc as (Rc & _ & Hs & _).
   pose proof (fun m => proj2 Rc m sigma (dcomp dvar sigma) (seq_sym _ _ (dcomp_id_l sigma))) as Q.
-  destruct (Hs (fun n => n) sigma) as (_ & _ & [(cf & _ & (m & p & L) & _) | (e & (m & A1 & rho1 & delta1 & L) & _)]);
+  destruct (Hs (fun n => n) sigma) as (_ & _ & [(cf & _ & (m & p & L) & _) | (e & (m & A1 & b0 & b1 & rho1 & delta1 & L) & _)]);
     exists m; intros E; specialize (Q m); rewrite E in Q; simpl in Q;
     unfold cren, comp_shift, vren, vshift in L; rewrite Q in L; discriminate L.
 Qed.

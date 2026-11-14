@@ -103,17 +103,6 @@ Proof.
     destruct S as [-> _]; exists m'; eexists; exact Ec.
 Qed.
 
-Lemma cneut_sb c d e : csb c d -> cneut c e <-> cneut d e.
-Proof.
-  intros (_ & _ & H & H'); split; intros (m & A & r & dl & X).
-  - destruct (H m) as (m' & K); pose proof (K dvar) as S; rewrite X in S.
-    destruct (d m' dvar) eqn:Ed; simpl in S; try contradiction.
-    destruct S as [<- _]; exists m'; do 3 eexists; exact Ed.
-  - destruct (H' m) as (m' & K); pose proof (K dvar) as S; rewrite X in S.
-    destruct (c m' dvar) eqn:Ec; simpl in S; try contradiction.
-    destruct S as [-> _]; exists m'; do 3 eexists; exact Ec.
-Qed.
-
 Lemma cneut_sum_sb c d e : csb c d -> cneut_sum c e <-> cneut_sum d e.
 Proof.
   intros (_ & _ & H & H'); split; intros (m & A & B & r & dl & X).
@@ -127,6 +116,21 @@ Proof.
     destruct S as [-> (sg & tau & HA & _)].
     first [destruct t; try discriminate; exists m'; do 4 eexists; exact Ec
           | subst; cbn in Ec; exists m'; do 4 eexists; exact Ec].
+Qed.
+
+Lemma cneut_id_sb c d e : csb c d -> cneut_id c e <-> cneut_id d e.
+Proof.
+  intros (_ & _ & H & H'); split; intros (m & A & a0 & a1 & r & dl & X).
+  - destruct (H m) as (m' & K); pose proof (K dvar) as S; rewrite X in S.
+    destruct (d m' dvar) eqn:Ed; simpl in S; try contradiction.
+    destruct S as [<- (sg & tau & HA & _)].
+    first [destruct t; try discriminate; exists m'; do 5 eexists; exact Ed
+          | subst; cbn in Ed; exists m'; do 5 eexists; exact Ed].
+  - destruct (H' m) as (m' & K); pose proof (K dvar) as S; rewrite X in S.
+    destruct (c m' dvar) eqn:Ec; simpl in S; try contradiction.
+    destruct S as [-> (sg & tau & HA & _)].
+    first [destruct t; try discriminate; exists m'; do 5 eexists; exact Ec
+          | subst; cbn in Ec; exists m'; do 5 eexists; exact Ec].
 Qed.
 
 Lemma vsub_out g x x' : vsub g x x' -> vsub g (vout x) (vout x').

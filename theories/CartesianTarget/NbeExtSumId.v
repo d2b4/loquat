@@ -88,6 +88,12 @@ Proof.
   destruct (req_ne_inv _ _ _ _ _ Q) as (rho' & delta' & Hd & _); exists m, A, B, rho', delta'; exact Hd.
 Qed.
 
+Lemma cneut_id_ext c d e : comp_eq c d -> cneut_id c e -> cneut_id d e.
+Proof.
+  intros E (m & A & a0 & a1 & rho & delta & H); pose proof (E m dvar) as Q; rewrite H in Q.
+  destruct (req_ne_inv _ _ _ _ _ Q) as (rho' & delta' & Hd & _); exists m, A, a0, a1, rho', delta'; exact Hd.
+Qed.
+
 Lemma cstab_ext c d : comp_eq c d -> cstab c -> cstab d.
 Proof.
   intros E H s; pose proof (comp_eq_sym _ _ E) as F; destruct (H s) as (L & R & I); split; [| split].
@@ -122,5 +128,5 @@ Proof.
   destruct H as [(cf & cf' & L & L' & Hs & Ha) | (e & N & N')].
   - left; exists cf, cf'; split; [exact (cidp_ext _ _ _ E L) | split; [exact (cidp_ext _ _ _ E' L') | split; [exact Hs |]]].
     apply (XP _ _ _ _ Ha); [apply comp_eq_idpath, E | apply comp_eq_idpath, E' | apply creg_idpath, Rd | apply creg_idpath, Rd'].
-  - right; exists e; split; [exact (cneut_ext _ _ _ E N) | exact (cneut_ext _ _ _ E' N')].
+  - right; exists e; split; [exact (cneut_id_ext _ _ _ E N) | exact (cneut_id_ext _ _ _ E' N')].
 Qed.

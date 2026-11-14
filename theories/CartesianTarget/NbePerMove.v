@@ -134,8 +134,8 @@ Hypothesis dclo_id_path : forall b A a0 a1 rho delta A' a0' a1' rho' delta',
 Hypothesis dcinl : forall b c d, dsim b c d -> cinl d -> cinl c.
 Hypothesis dcinr : forall b c d, dsim b c d -> cinr d -> cinr c.
 Hypothesis dcidp : forall b c d cf, dsim b c d -> cidp d cf -> cidp c cf.
-Hypothesis dcneut : forall b c d e, dsim b c d -> cneut d e -> cneut c e.
 Hypothesis dcneut_sum : forall b c d e, dsim b c d -> cneut_sum d e -> cneut_sum c e.
+Hypothesis dcneut_id : forall b c d e, dsim b c d -> cneut_id d e -> cneut_id c e.
 Hypothesis dsim_out : forall b c d, dsim b c d -> dsim b (cout c) (cout d).
 Hypothesis dsim_idpath : forall b c d, dsim b c d -> dsim b (cidpath c) (cidpath d).
 
@@ -203,7 +203,7 @@ Proof.
   destruct H as [(cf & cf' & L & L' & Hs & Ha) | (e & N & N')].
   - left; exists cf, cf'; split; [exact (dcidp _ _ _ _ E L) | split; [exact (dcidp _ _ _ _ E' L') | split; [exact Hs |]]].
     apply (XP b _ _ _ _ Ha); [apply dsim_idpath, E | apply dsim_idpath, E' | apply creg_idpath, Rd | apply creg_idpath, Rd'].
-  - right; exists e; split; [exact (dcneut _ _ _ _ E N) | exact (dcneut _ _ _ _ E' N')].
+  - right; exists e; split; [exact (dcneut_id _ _ _ _ E N) | exact (dcneut_id _ _ _ _ E' N')].
 Qed.
 
 Variables (l : nat) (U : nat -> crel).

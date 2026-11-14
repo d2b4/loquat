@@ -108,13 +108,6 @@ Proof.
     destruct S as [-> _]; exists m; eexists; exact Ec.
 Qed.
 
-Lemma cneut_sim c d e : csim c d -> cneut c e <-> cneut d e.
-Proof.
-  intros H; split; intros (m & A & r & dl & X); pose proof (H m dvar) as S; rewrite X in S.
-  - destruct (rsim_ne_inv _ _ _ _ _ S) as (A' & r' & d' & _ & _ & Hd & _); exists m, A', r', d'; exact Hd.
-  - destruct (rsim_ne_inv_r _ _ _ _ _ S) as (A' & r' & d' & _ & _ & Hd & _); exists m, A', r', d'; exact Hd.
-Qed.
-
 Lemma cneut_sum_sim c d e : csim c d -> cneut_sum c e <-> cneut_sum d e.
 Proof.
   intros H; split; intros (m & A & B & r & dl & X); pose proof (H m dvar) as S; rewrite X in S.
@@ -122,6 +115,16 @@ Proof.
     destruct A'; try discriminate; exists m, A'1, A'2, r', d'; exact Hd.
   - destruct (rsim_ne_inv_r _ _ _ _ _ S) as (A' & r' & d' & xi & tau & Hd & HA & _); subst A'.
     exists m, (ty_ren xi (ty_dsubst tau A)), (ty_ren xi (ty_dsubst tau B)), r', d'; exact Hd.
+Qed.
+
+Lemma cneut_id_sim c d e : csim c d -> cneut_id c e <-> cneut_id d e.
+Proof.
+  intros H; split; intros (m & A & a0 & a1 & r & dl & X); pose proof (H m dvar) as S; rewrite X in S.
+  - destruct (rsim_ne_inv _ _ _ _ _ S) as (A' & r' & d' & xi & tau & Hd & HA & _).
+    destruct A'; try discriminate; exists m, A', t, t0, r', d'; exact Hd.
+  - destruct (rsim_ne_inv_r _ _ _ _ _ S) as (A' & r' & d' & xi & tau & Hd & HA & _); subst A'.
+    exists m, (ty_ren xi (ty_dsubst tau A)), (tm_ren xi (tm_dsubst tau a0)), (tm_ren xi (tm_dsubst tau a1)), r', d';
+      exact Hd.
 Qed.
 
 Lemma csim_out c d : csim c d -> csim (cout c) (cout d).
@@ -139,11 +142,11 @@ Proof. destruct b; intros H X; apply (cinr_sim _ _ H), X. Qed.
 Lemma dcidp b c d cf : dsim b c d -> cidp d cf -> cidp c cf.
 Proof. destruct b; intros H X; apply (cidp_sim _ _ _ H), X. Qed.
 
-Lemma dcneut b c d e : dsim b c d -> cneut d e -> cneut c e.
-Proof. destruct b; intros H X; apply (cneut_sim _ _ _ H), X. Qed.
-
 Lemma dcneut_sum b c d e : dsim b c d -> cneut_sum d e -> cneut_sum c e.
 Proof. destruct b; intros H X; apply (cneut_sum_sim _ _ _ H), X. Qed.
+
+Lemma dcneut_id b c d e : dsim b c d -> cneut_id d e -> cneut_id c e.
+Proof. destruct b; intros H X; apply (cneut_id_sim _ _ _ H), X. Qed.
 
 Lemma dsim_out b c d : dsim b c d -> dsim b (cout c) (cout d).
 Proof. destruct b; apply csim_out. Qed.

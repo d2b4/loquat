@@ -109,20 +109,20 @@ Proof.
   destruct Q0 as (<- & _); exists m', r; exact Hd.
 Qed.
 
-Lemma cneu_cle c d e : cle c d -> cneut c e -> cneut d e.
-Proof.
-  intros L (m & A & rho & delta & H); destruct (L m) as (m' & Q); pose proof (Q dvar) as Q0;
-    rewrite H in Q0.
-  destruct (d m' dvar) eqn:Hd; simpl in Q0; try contradiction.
-  destruct Q0 as (<- & _ & <- & _); exists m', A, r, s; exact Hd.
-Qed.
-
 Lemma cneut_sum_cle c d e : cle c d -> cneut_sum c e -> cneut_sum d e.
 Proof.
   intros L (m & A & B & rho & delta & H); destruct (L m) as (m' & Q); pose proof (Q dvar) as Q0;
     rewrite H in Q0.
   destruct (d m' dvar) eqn:Hd; simpl in Q0; try contradiction.
   destruct Q0 as (<- & _ & <- & _); exists m', A, B, r, s; exact Hd.
+Qed.
+
+Lemma cneut_id_cle c d e : cle c d -> cneut_id c e -> cneut_id d e.
+Proof.
+  intros L (m & A & a0 & a1 & rho & delta & H); destruct (L m) as (m' & Q); pose proof (Q dvar) as Q0;
+    rewrite H in Q0.
+  destruct (d m' dvar) eqn:Hd; simpl in Q0; try contradiction.
+  destruct Q0 as (<- & _ & <- & _); exists m', A, a0, a1, r, s; exact Hd.
 Qed.
 
 Lemma cstab_cof c d : ccof c d -> cstab c -> cstab d.
@@ -160,7 +160,7 @@ Proof.
   - left; exists cf, cf'; split; [exact (cidp_cle _ _ _ (proj1 E) L) |
       split; [exact (cidp_cle _ _ _ (proj1 E') L') | split; [exact Hs |]]].
     apply (XP _ _ _ _ Ha); [apply ccof_idpath, E | apply ccof_idpath, E' | apply creg_idpath, Rd | apply creg_idpath, Rd'].
-  - right; exists e; split; [exact (cneu_cle _ _ _ (proj1 E) N) | exact (cneu_cle _ _ _ (proj1 E') N')].
+  - right; exists e; split; [exact (cneut_id_cle _ _ _ (proj1 E) N) | exact (cneut_id_cle _ _ _ (proj1 E') N')].
 Qed.
 
 (** * Examples *)

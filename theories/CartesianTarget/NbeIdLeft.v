@@ -138,7 +138,7 @@ Proof.
     as (_ & _ & [(cf1 & cf2 & Y1 & Y2 & E & _) | (e & N1 & _)]).
   - rewrite (cidp_unique _ M1 _ _ Y1 X1) in E.
     exists cf2; split; [exact (cidp_ext _ _ _ (comp_eq_ren_id_dvar _ R2) Y2) | exact E].
-  - exfalso; exact (cidp_cneut _ M1 _ _ X1 N1).
+  - exfalso; exact (cidp_cneut _ M1 _ _ X1 (cneut_id_cneut _ _ N1)).
 Qed.
 
 (** On the cofibration and along a direction not trivial, the

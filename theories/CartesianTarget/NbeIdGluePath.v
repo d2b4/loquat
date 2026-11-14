@@ -29,7 +29,7 @@ Lemma id_at_path RP c c' cf : id_at RP c c' -> cmono c -> cmono c' -> cidp c' cf
 Proof.
   intros (_ & _ & [(cf1 & cf2 & L & L' & E & Hp) | (e & N & N')]) Mc Mc' X.
   - rewrite (cidp_unique c' Mc' _ _ X L'); split; [exists cf1; split; [exact L | exact E] | exact Hp].
-  - destruct (cidp_cneut c' Mc' cf e X N').
+  - destruct (cidp_cneut c' Mc' cf e X (cneut_id_cneut _ _ N')).
 Qed.
 
 (** The paths of cofinal readings are cofinal. *)
@@ -128,7 +128,7 @@ Proof.
         as (_ & Q & _).
       destruct (Q cft Pdt) as (cf3 & X3 & _).
       exact (cidp_cneut _ ltac:(apply creg_ren, creg_shift, Rc) _ _ X3
-               (cneut_ren xi _ _ (cneu_id_cneut l U _ _ _ _ _ _ _ _ Rc N))).
+               (cneut_ren xi _ _ (cneut_id_cneut _ _ (cneu_id_cneut l U _ _ _ _ _ _ _ _ Rc N)))).
 Qed.
 
 (** The clause [id_at] of [c] and [d], at each renaming and stage. *)
@@ -138,11 +138,12 @@ Proof.
   split; [exact (glue_id_cstab l U U_creg U_ext _ _ _ _ _ _ _ _ _ _ RP c d Gr Gr' DP Rc Rd Sd H xi sigma) |].
   split; [exact (proj1 (Sd xi sigma)) |].
   destruct (glue_id_heads l U U_creg U_ext _ _ _ _ _ _ _ _ _ _ RP c d Gr Gr' DP Rc Rd H xi sigma)
-    as (_ & Q & N).
+    as (_ & Q & _).
   destruct (Sd xi sigma) as (_ & _ & [(cf & _ & L & _) | (e & Ne & _)]).
   - destruct (Q cf L) as (cf0 & L0 & E0).
     left; exists cf0, cf; split; [exact L0 | split; [exact L | split; [exact E0 | exact (glue_id_path xi sigma cf L)]]].
-  - right; exists e; split; [exact (proj2 (N e) Ne) | exact Ne].
+  - right; exists e; split; [| exact Ne].
+    exact (glue_id_neut l U U_creg U_ext _ _ _ _ _ _ _ _ _ _ RP c d Gr Gr' DP Rc Rd H xi sigma e Ne).
 Qed.
 
 End Glue.

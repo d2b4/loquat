@@ -33,10 +33,24 @@ Hypothesis U_cof : forall j, j < l -> ccofx (U j).
 
 (** * Neutrals at identity types *)
 
+Lemma cneut_id_shift_at c sigma m A a0 a1 rho delta e : creg c ->
+  c m sigma = RNe (TId A a0 a1) rho delta e -> cneut_id (comp_shift sigma c) e.
+Proof.
+  intros (_ & Hc) E.
+  pose proof (rrel_req _ _ (Hc m _ _ (seq_sym _ _ (dcomp_id_l sigma)))) as Q; rewrite E in Q.
+  destruct (req_ne_inv _ _ _ _ _ Q) as (rho' & delta' & Hd & _); exists m, A, a0, a1, rho', delta'; exact Hd.
+Qed.
+
+Lemma cneut_id_ren xi c e : cneut_id c e -> cneut_id (cren xi c) (tm_ren xi e).
+Proof.
+  intros (m & A & a0 & a1 & rho & delta & E); exists m, A, a0, a1, (fun n s => rd_ren xi (rho n s)), delta.
+  unfold cren, vren; rewrite E; reflexivity.
+Qed.
+
 (** A computation that reads a neutral at an identity type reads it, at
     the identity stage, as a neutral. *)
 Lemma cneu_id_cneut A a0 a1 rho delta c sigma e : creg c ->
-  cneu l U (TId A a0 a1) rho delta c sigma e -> cneut (comp_shift sigma c) e.
+  cneu l U (TId A a0 a1) rho delta c sigma e -> cneut_id (comp_shift sigma c) e.
 Proof.
   intros Rc N.
   destruct (cneu_head l U _ _ _ _ _ _ (I : lhead (TId A a0 a1) _ _) N)
@@ -45,7 +59,7 @@ Proof.
   pose proof (rcof_trans _ _ _ C1 (rcof_reflect_id _ _ _ _ _ _ (cereg_mono _ G1))) as C3.
   destruct (proj2 C3 0) as (m & L).
   destruct (rle_ne_inv _ _ _ _ _ L) as (rho' & delta' & E & _).
-  exact (cneut_shift_at _ _ _ _ _ _ _ Rc E).
+  exact (cneut_id_shift_at _ _ _ _ _ _ _ _ _ Rc E).
 Qed.
 
 (** The relation of a derivation of a closure shifted by [σ] to itself,
@@ -114,9 +128,10 @@ Proof.
     assert (Rs : creg (cren xi (comp_shift sigma c))) by (apply creg_ren, creg_shift, Rc).
     assert (Rs' : creg (cren xi (comp_shift sigma c'))) by (apply creg_ren, creg_shift, Rc').
     destruct (H sigma) as [(e & _ & N & N') | (R2 & D2 & Q2)].
-    + pose proof (cneut_ren xi _ _ (cneu_id_cneut _ _ _ _ _ _ _ _ Rc N)) as Ne.
-      pose proof (cneut_ren xi _ _ (cneu_id_cneut _ _ _ _ _ _ _ _ Rc' N')) as Ne'.
-      split; [exact (cstab_cneut _ _ (proj1 Rs) Ne) | split; [exact (cstab_cneut _ _ (proj1 Rs') Ne') |]].
+    + pose proof (cneut_id_ren xi _ _ (cneu_id_cneut _ _ _ _ _ _ _ _ Rc N)) as Ne.
+      pose proof (cneut_id_ren xi _ _ (cneu_id_cneut _ _ _ _ _ _ _ _ Rc' N')) as Ne'.
+      split; [exact (cstab_cneut _ _ (proj1 Rs) (cneut_id_cneut _ _ Ne)) |
+              split; [exact (cstab_cneut _ _ (proj1 Rs') (cneut_id_cneut _ _ Ne')) |]].
       right; exists (tm_ren xi e); split; assumption.
     + destruct (teq_id_inv l U _ _ _ _ _ _ _ _ _ _ _ D2) as (RA2 & RP2 & DA2 & DP2 & HR2 & _ & _).
       apply HR2 in Q2; destruct Q2 as (_ & _ & S2 & _).
@@ -135,7 +150,7 @@ Proof.
     + assert (Nd : cneu l U (TId A a0 a1) (cenv_shift sigma rho) (dcomp sigma delta) dd sigma e0)
         by (destruct Hdd as [-> | ->]; assumption).
       destruct (cidp_cneut _ (proj1 (creg_shift sigma _ Rdd)) cf e0 Hcf
-                  (cneu_id_cneut _ _ _ _ _ _ _ _ Rdd Nd)).
+                  (cneut_id_cneut _ _ (cneu_id_cneut _ _ _ _ _ _ _ _ Rdd Nd))).
     + destruct (teq_id_inv l U _ _ _ _ _ _ _ _ _ _ _ D2) as (RA2 & RP2 & DA2 & DP2 & HR2 & _ & _).
       apply HR2 in Q2; destruct Q2 as (_ & _ & _ & Cp & _).
       assert (Hdd' : comp_shift sigma dd = comp_shift sigma c \/ comp_shift sigma dd = comp_shift sigma c')

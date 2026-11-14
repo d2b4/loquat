@@ -102,7 +102,7 @@ Proof.
   destruct (teq_creg l U U_creg _ _ _ _ _ _ _ D2 _ _ Px) as (Rx & _).
   destruct Ax as [Ax | (e & N & _)]; cycle 1.
   { exfalso; exact (cidp_cneut _ ltac:(apply creg_ren, creg_shift, Rc) _ _ X2
-                      (cneut_ren xi _ _ (cneu_id_cneut l U _ _ _ _ _ _ _ _ Rc N))). }
+                      (cneut_ren xi _ _ (cneut_id_cneut _ _ (cneu_id_cneut l U _ _ _ _ _ _ _ _ Rc N)))). }
   destruct (cid_heads_rcof _ _ (rcof_ren_shift xi (dcomp tau sg) c x2 Rc Rx Ax)) as (P & _).
   destruct (P cf1 X2) as (cf2 & X3 & EC).
   destruct (teq_id_inv l U _ _ _ _ _ _ _ _ _ _ _ D2) as (RA2 & RP2 & DA2 & _ & HR2 & _).

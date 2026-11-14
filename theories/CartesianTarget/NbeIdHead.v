@@ -58,7 +58,7 @@ Qed.
 Lemma id_at_heads RP c d : cmono c -> cmono d -> id_at RP c d -> cid_heads c d.
 Proof.
   intros Mc Md (_ & _ & [(cf & cf' & L & L' & E & _) | (e & N & N')]);
-    [| exact (cid_heads_neut _ _ _ Mc Md N N')].
+    [| exact (cid_heads_neut _ _ _ Mc Md (cneut_id_cneut _ _ N) (cneut_id_cneut _ _ N'))].
   split; [| split].
   - intros cf0 X; rewrite (cidp_unique c Mc _ _ X L); exists cf'; split; [exact L' | exact E].
   - intros cf0 X; rewrite (cidp_unique d Md _ _ X L'); exists cf; split; [exact L | exact E].
@@ -148,8 +148,8 @@ Proof.
   destruct Ax as [Ax | (e & N & Nx)].
   - exact (cid_heads_rcof _ _ (rcof_ren_shift xi sigma c x Rc Rx Ax)).
   - apply (cid_heads_neut _ _ (tm_ren xi e) Mcs Mxs).
-    + exact (cneut_ren xi _ _ (cneu_id_cneut l U _ _ _ _ _ _ _ _ Rc N)).
-    + exact (cneut_ren xi _ _ (cneu_id_cneut l U _ _ _ _ _ _ _ _ Rx Nx)).
+    + exact (cneut_ren xi _ _ (cneut_id_cneut _ _ (cneu_id_cneut l U _ _ _ _ _ _ _ _ Rc N))).
+    + exact (cneut_ren xi _ _ (cneut_id_cneut _ _ (cneu_id_cneut l U _ _ _ _ _ _ _ _ Rx Nx))).
 Qed.
 
 (** The heads [c] reads persist, as [d]'s do; a pair's cofibration is
@@ -164,7 +164,7 @@ Proof.
                (exists e, cneut (cren xi (comp_shift sigma c)) e)).
   { destruct (Sd xi sigma) as (_ & _ & [(cf & _ & L & _) | (e & Ne & _)]).
     - left; destruct (Q cf L) as (cf' & L' & _); exists cf'; exact L'.
-    - right; exists e; exact (proj2 (N e) Ne). }
+    - right; exists e; exact (proj2 (N e) (cneut_id_cneut _ _ Ne)). }
   split; [| split].
   - intros X; destruct Hh as [(cf & L) | (e & Ne)];
       [destruct (cpart_cidp true _ _ Mc1 X L) | destruct (cinl_cneut _ Mc1 _ X Ne)].
@@ -181,6 +181,33 @@ Proof.
     exists cf3; split.
     + exact (cidp_ext _ _ _ (comp_eq_ren_shift_comp xi s sigma c Rc) X3).
     + intros tau; rewrite (E3 tau), (E2 tau), !Semantics.sat_csubst; symmetry; apply Ed.
+Qed.
+
+(** Where [d] reads a neutral at an identity type, so does [c]. *)
+Lemma glue_id_neut xi sigma e :
+  cneut_id (cren xi (comp_shift sigma d)) e -> cneut_id (cren xi (comp_shift sigma c)) e.
+Proof.
+  intros Nd.
+  assert (Mcs : cmono (cren xi (comp_shift sigma c))) by apply creg_ren, creg_shift, Rc.
+  assert (Mds : cmono (cren xi (comp_shift sigma d))) by apply creg_ren, creg_shift, Rd.
+  destruct (H sigma) as (x & R2 & D2 & Px & Ax).
+  destruct (teq_creg l U U_creg _ _ _ _ _ _ _ D2 _ _ Px) as (Rx & _).
+  pose proof (glue_id_x sigma x R2 xi D2 Px) as Sx.
+  destruct Ax as [Ax | (e0 & N & _)].
+  - pose proof (rcof_ren_shift xi sigma c x Rc Rx Ax) as Ac.
+    assert (Nx : cneut_id (cren xi (comp_shift dvar x)) e).
+    { pose proof (cneut_id_cneut _ _ Nd) as Nd'.
+      destruct Sx as (_ & _ & [(cf & cf' & L & L' & _) | (e1 & N1 & N2)]).
+      - destruct (cidp_cneut _ Mds _ _ L' Nd').
+      - rewrite (cneut_unique _ Mds _ _ (cneut_id_cneut _ _ N2) Nd') in N1; exact N1. }
+    destruct Nx as (m & A1 & b0 & b1 & r1 & d1 & E1).
+    destruct (proj2 Ac m) as (m' & L); cbv beta in L; rewrite E1 in L.
+    destruct (rle_ne_inv _ _ _ _ _ L) as (r2 & d2 & E2 & _).
+    exists m', A1, b0, b1, r2, d2; exact E2.
+  - pose proof (cneut_id_ren xi _ _ (cneu_id_cneut l U _ _ _ _ _ _ _ _ Rc N)) as Nc.
+    destruct (glue_id_heads xi sigma) as (_ & _ & Nh).
+    rewrite (cneut_unique _ Mcs _ _ (proj2 (Nh e) (cneut_id_cneut _ _ Nd)) (cneut_id_cneut _ _ Nc)).
+    exact Nc.
 Qed.
 
 End Glue.
