@@ -389,7 +389,8 @@ published version). No code is adapted.
 | `CartesianCircle/RowPrimes.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowSysFaces.v` with C1a's prime lists, its gluing over them and its least hypotheses, for `LibCubical/PrimesRow.v` |
 | `CartesianCircle/HypInversion.v` | written | C2's `HypInversion.v`, under any hypotheses by `Primes.v`; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), by `Injectivity.v`, from which it differs as `Injectivity.v` does, under prime hypotheses only |
 | `CartesianCircle/CheckerCases.v` | written | C2's `CheckerCases.v` |
-| `CartesianCircle/CheckerTypes.v` | written | C2's `CheckerTypes.v`; Angiuli et al., MSCS 31 (2021), published version, §2.11 |
+| `CartesianCircle/CheckerTypes.v` | written | C2's `CheckerTypes.v`; Angiuli et al., MSCS 31 (2021), published version, §2.11; its deciders are LibCubical's, by the functor of `LibCubical/CheckerTypesRow.v` at `RowCheckerTypes.v` since 2026-11-13 |
+| `CartesianCircle/RowCheckerTypes.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowPrimes.v` with C3's types of decisions (`CheckerCases.v`), for `LibCubical/CheckerTypesRow.v` |
 | `CartesianCircle/CheckerRules.v` | written | C2's `CheckerRules.v` |
 | `CartesianCircle/CheckerIntro.v` | written | C2's `CheckerIntro.v` |
 | `CartesianCircle/CheckerGlue.v` | written | C2's `CheckerGlue.v`; Angiuli et al., MSCS 31 (2021), published version, §2.11; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), through `HypInversion.v`, from which it differs as `Injectivity.v` does, under prime hypotheses only |

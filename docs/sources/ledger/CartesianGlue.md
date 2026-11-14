@@ -309,7 +309,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/RowPrimes.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowSysFaces.v` with C1a's prime lists, its gluing over them and its least hypotheses, for `LibCubical/PrimesRow.v` |
 | `CartesianGlue/HypInversion.v` | written | C1c's `Injectivity.v` and `CheckerCases.v`, under any hypotheses by `Primes.v`; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), by `Injectivity.v`, from which it differs as `Injectivity.v` does, under prime hypotheses only |
 | `CartesianGlue/CheckerCases.v` | written | C1c's `CheckerCases.v`, parts decided under given hypotheses, heads read by `whd` |
-| `CartesianGlue/CheckerTypes.v` | written | C1c's `CheckerCases.v`, its formation cases, with Glue types; Angiuli et al., MSCS 31 (2021), published version, §2.11 |
+| `CartesianGlue/CheckerTypes.v` | written | C1c's `CheckerCases.v`, its formation cases, with Glue types; Angiuli et al., MSCS 31 (2021), published version, §2.11; its deciders are LibCubical's, by the functor of `LibCubical/CheckerTypesRow.v` at `RowCheckerTypes.v` since 2026-11-13 |
+| `CartesianGlue/RowCheckerTypes.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowPrimes.v` with C2's types of decisions (`CheckerCases.v`), for `LibCubical/CheckerTypesRow.v` |
 | `CartesianGlue/CheckerRules.v` | written | C1c's `CheckerRules.v`, eliminations and `com`, heads read by `whd` |
 | `CartesianGlue/CheckerIntro.v` | written | C1c's `CheckerRules.v`, path abstraction and checked introductions; C2's `Inversion.v`, under any hypotheses |
 | `CartesianGlue/CheckerGlue.v` | written | Angiuli et al., MSCS 31 (2021), published version, §2.11; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), through `HypInversion.v`, from which it differs as `Injectivity.v` does, under prime hypotheses only |

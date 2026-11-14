@@ -11,64 +11,16 @@
     §§2.4–2.11; the case of Glue types is new, its equivalence checked
     at the type of equivalences under its cofibration.
 
+    The deciders are LibCubical's, taken at this rung's row
+    ([RowCheckerTypes.v]) by the functor of LibCubical's
+    [CheckerTypesRow.v].
+
     System: CartesianGlue. Layer: algorithms.
 
     License: MIT. *)
 
-From Stdlib Require Import List.
 From Loquat.CartesianGlue Require Export CheckerCases.
-From Loquat.CartesianGlue Require Import EquivTyping TypeDecision.
-Import ListNotations.
+From Loquat.CartesianGlue Require RowCheckerTypes.
+From Loquat.LibCubical Require CheckerTypesRow.
 
-(** * Types *)
-
-Definition form_pi phi A B : forms phi A -> forms phi B -> forms phi (TPi A B).
-Proof.
-  intros fA fB Gamma HG.
-  destruct (fA _ HG) as [HA | N]; [| right; intros H; exact (N (proj1 (wf_pi_inv _ _ _ _ H)))].
-  destruct (fB _ (C_cons _ _ _ HG HA)) as [HB | N]; [left; now apply W_pi |].
-  right; intros H; exact (N (proj2 (wf_pi_inv _ _ _ _ H))).
-Defined. (* computes: a decider, run by reduction *)
-
-Definition form_sigma phi A B : forms phi A -> forms phi B -> forms phi (TSigma A B).
-Proof.
-  intros fA fB Gamma HG.
-  destruct (fA _ HG) as [HA | N];
-    [| right; intros H; exact (N (proj1 (wf_sigma_inv _ _ _ _ H)))].
-  destruct (fB _ (C_cons _ _ _ HG HA)) as [HB | N]; [left; now apply W_sigma |].
-  right; intros H; exact (N (proj2 (wf_sigma_inv _ _ _ _ H))).
-Defined. (* computes: a decider, run by reduction *)
-
-Definition form_path phi A a0 a1 :
-  forms (cshift_ctx phi) A -> checks phi a0 -> checks phi a1 -> forms phi (TPath A a0 a1).
-Proof.
-  intros fA c0 c1 Gamma HG.
-  destruct (fA _ (wf_ctx_dshift _ _ HG)) as [HA | N];
-    [| right; intros H; exact (N (proj1 (wf_path_inv _ _ _ _ _ H)))].
-  destruct (c0 _ (ty_dsubst1 d0 A) HG (wf_ty_dsubst1 _ _ _ _ HA))
-    as [H0 | N]; [| right; intros H; exact (N (proj1 (proj2 (wf_path_inv _ _ _ _ _ H))))].
-  destruct (c1 _ (ty_dsubst1 d1 A) HG (wf_ty_dsubst1 _ _ _ _ HA))
-    as [H1 | N]; [left; now apply W_path |].
-  right; intros H; exact (N (proj2 (proj2 (wf_path_inv _ _ _ _ _ H)))).
-Defined. (* computes: a decider, run by reduction *)
-
-Lemma wf_equiv phi Gamma T B :
-  wf_ty phi Gamma T -> wf_ty phi Gamma B -> wf_ty phi Gamma (equiv T B).
-Proof.
-  intros HT HB.
-  exact (proj1 (ty_eq_wf_ty _ _ _ _ (equiv_eq _ _ _ _ _ _ HT HB (TE_refl _ _ _ HT)
-    (TE_refl _ _ _ HB)))).
-Qed.
-
-Definition form_glue phi a T f B :
-  forms phi B -> forms (a :: phi) T -> checks (a :: phi) f -> forms phi (TGlue a T f B).
-Proof.
-  intros fB fT cf Gamma HG; pose proof (wf_ctx_cof_weaken _ a _ HG) as HG'.
-  destruct (fB _ HG) as [HB | N];
-    [| right; intros H; exact (N (proj1 (wf_glue_inv _ _ _ _ _ _ H)))].
-  destruct (fT _ HG') as [HT | N];
-    [| right; intros H; exact (N (proj1 (proj2 (wf_glue_inv _ _ _ _ _ _ H))))].
-  destruct (cf _ (equiv T B) HG' (wf_equiv _ _ _ _ HT (wf_ty_cof_cons _ _ _ _ HB)))
-    as [Hf | N]; [left; now apply W_glue |].
-  right; intros H; exact (N (proj2 (proj2 (wf_glue_inv _ _ _ _ _ _ H)))).
-Defined. (* computes: a decider, run by reduction *)
+Include Loquat.LibCubical.CheckerTypesRow.Make (Loquat.CartesianGlue.RowCheckerTypes.R).

@@ -345,7 +345,7 @@ identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v  
 identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianPiSigma/NbeSemJudg.v  imports C2's NbeReifyTy, NbeSubst, SubstLaws and EvalStageExt
 identical theories/CartesianGlue/NbeSemIfStage.v theories/CartesianPiSigma/NbeSemIfStage.v  imports C2's NbeSemMotive and SubstLaws
 
-# C2 and C3, top level (106): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer, NbeRegular, NbePerExt, NbePerLaws, NbeGlue, NbeSim, NbeCofinal and NbePerRen, whose cases the proofs cover unchanged.
+# C2 and C3, top level (105): C3's terms add the circle to C2's (systems-and-layers.md), and its judgments their rules; these reach them through C3's Syntax, SubstLaws, Induction, Substitution, Injectivity, DimConv, Functionality, ComPiSigmaTyping, ReflectionTypes, Reflection, OpenKan, OpenConversion, OpenFundamental, ReadingLaws, NbePer, NbeRegular, NbePerExt, NbePerLaws, NbeGlue, NbeSim, NbeCofinal and NbePerRen, whose cases the proofs cover unchanged.
 identical theories/CartesianCircle/IdentityEquiv.v theories/CartesianGlue/IdentityEquiv.v  not converted: it states the identity equivalence of bool alone, not of any type as LibCubical/IdentityEquiv.v does for C4 and C5, so that functor does not give it, and its proofs unfold its definitions and compute with cbn before applying the rung's rules; left by (p3)'s fourth batch
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianGlue/TypingInversion.v  stays copied: if_inv, com_inv and split_inv go by induction on the rung's typing and inversion on its terms, and subst_ok_conv by inversion on its contexts, which a row could carry only as the lemmas themselves
 identical theories/CartesianCircle/Restriction.v theories/CartesianGlue/Restriction.v  imports C3's DimConv, KanSystems and CtxConv
@@ -446,7 +446,6 @@ identical theories/CartesianCircle/GluingComGlueValid.v theories/CartesianGlue/G
 identical theories/CartesianCircle/GluingSubst.v theories/CartesianGlue/GluingSubst.v  imports C3's GluingSim, GluingValid, CofStability, ContextLaws and more
 identical theories/CartesianCircle/FaceDecision.v theories/CartesianGlue/FaceDecision.v  imports C3's Typing, Restriction, CofStability, EquivTyping and more
 identical theories/CartesianCircle/CheckerCases.v theories/CartesianGlue/CheckerCases.v  imports C3's Inversion, Decision, HypInversion, Whd and more
-identical theories/CartesianCircle/CheckerTypes.v theories/CartesianGlue/CheckerTypes.v  imports C3's CheckerCases, EquivTyping and TypeDecision
 identical theories/CartesianCircle/CheckerRules.v theories/CartesianGlue/CheckerRules.v  imports C3's CheckerCases, PathInversion, TypingInversion and more
 identical theories/CartesianCircle/CheckerIntro.v theories/CartesianGlue/CheckerIntro.v  imports C3's CheckerCases, PathInversion, TypingInversion and more
 identical theories/CartesianCircle/CheckerGlue.v theories/CartesianGlue/CheckerGlue.v  imports C3's CheckerTypes, GlueTyping, EquivTyping and more
