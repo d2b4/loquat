@@ -28,17 +28,13 @@ is done.
       a line, as `NbeKanSum.v` gives it at sums, and against every
       right side, as `NbeKanSumAny.v`. In parts, after the relation
       read at `cper` (`NbeKanIdLaws.v`):
-      - (I3d) the cofibration: `vidcof`'s at a later stage satisfied
-        exactly where its shift is (`cstab`), as `NbeSumStab.v`, and on
-        both sides alike. Where a pair's cofibration holds is
-        `NbeIdLeftBack.v`'s `id_left_iff`, read at the later stage.
-        Left: the pairs persisting to later stages, no injection read,
-        and `cstab` of the composition from that iff.
       - (I3e) `ckan_at_id` against an identity type, and `ckan_line_id`,
         as `NbeKanSumEnds.v`, `NbeKanSumInj.v`, `NbeKanSumNe.v` and
-        `NbeKanSum.v`. The composition's path is related to the right
-        side's composition at the path type by `NbeIdOutPart.v`, and to
-        `a0` where its pair's cofibration holds by `NbeIdLeftPath.v`.
+        `NbeKanSum.v`. The composition keeps its heads by
+        `NbeIdStab.v`'s `cstab_com_id`, on both sides alike; its path
+        is related to the right side's composition at the path type by
+        `NbeIdOutPart.v`, and to `a0` where its pair's cofibration
+        holds by `NbeIdLeftPath.v`.
       - (I3f) an identity type against every right side, as
         `NbeKanSumAny.v`.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
