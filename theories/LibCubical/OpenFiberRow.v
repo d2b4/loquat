@@ -330,7 +330,7 @@ Local Notation fpath B F v :=
 
 (** The first component of a computable equivalence is a computable
     function. *)
-Local Lemma ocomp_equiv_fun Gamma T B f :
+Lemma ocomp_equiv_fun Gamma T B f :
   ocomp Gamma (equiv T B) f -> ocomp Gamma (TPi T (ty_ren S B)) (equiv_fun f).
 Proof.
   rewrite equiv_def, equiv_fun_def; intros H; exact (proj1 (ocomp_proj _ _ _ _ H)).

@@ -4,11 +4,12 @@
     of [com] without a hypothesis that holds; the filler of the line
     [T], computable in the Glue type where [∀z.α] holds; and [com] at a
     Glue type, which is [com_glue], the incoherent composition of a tube
-    widened by [∀z.α] ([OpenIcomGlue.v]). Each lemma takes C1a's
-    cofibrations and their entailment, the row's syntax, judgments and
-    computability, and the rules and lemmas its proof uses as arguments,
-    every one of them in the order of the section below, so that a row
-    takes a lemma as [gen x] with a notation [gen] that supplies them.
+    widened by [∀z.α] (the functor of [OpenWeakGlueRow.v]). Each lemma
+    takes C1a's cofibrations and their entailment, the row's syntax,
+    judgments and computability, and the rules and lemmas its proof uses
+    as arguments, every one of them in the order of the section below,
+    so that a row takes a lemma as [gen x] with a notation [gen] that
+    supplies them.
     The row's definitions of the premises of [com], of computability on
     a cofibration, of the computability of [com] at a type, of
     [com_glue] and of the substitutions of one dimension, and its

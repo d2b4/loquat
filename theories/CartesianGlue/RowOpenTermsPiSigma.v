@@ -1,6 +1,6 @@
 (** C2's row of the term clause of the fundamental lemma of open terms
     for the rules of Π, Σ and path types and of [com]: the row of
-    `RowOpenFiber.v`, with C2's [λ] and substitution of one term, the
+    `RowOpenWeakGlue.v`, with C2's [λ] and substitution of one term, the
     computations of substitution at [λ], and the laws, rules and lemmas
     that `LibCubical/OpenTermsPiSigmaRow.v`'s
     [OpenTermsPiSigmaJudgments] takes, each bound to C2's own.
@@ -15,11 +15,11 @@
 
 From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianGlue Require ContextLaws OpenInstances OpenKanGlue OpenSubst
-  RowOpenFiber SubstLaws Substitution Syntax Typing.
+  RowOpenWeakGlue SubstLaws Substitution Syntax Typing.
 From Loquat.LibCubical Require OpenTermsPiSigmaRow.
 
 Module R <: Loquat.LibCubical.OpenTermsPiSigmaRow.OpenTermsPiSigmaJudgments.
-  Include Loquat.CartesianGlue.RowOpenFiber.R.
+  Include Loquat.CartesianGlue.RowOpenWeakGlue.R.
   Definition lam := Loquat.CartesianGlue.Syntax.lam.
   Definition tm_subst1 := Loquat.CartesianGlue.Syntax.tm_subst1.
   Definition tm_dsubst_lam sigma t := eq_refl (tm_dsubst sigma (lam t)).

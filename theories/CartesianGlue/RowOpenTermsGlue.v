@@ -14,7 +14,7 @@
 
     License: MIT. *)
 
-From Loquat.CartesianGlue Require OpenGlueRules OpenTypeEqGlue RowOpenTermsPiSigma.
+From Loquat.CartesianGlue Require OpenTypeEqGlue RowOpenTermsPiSigma.
 From Loquat.LibCubical Require OpenTermsGlueRow.
 
 Module R <: Loquat.LibCubical.OpenTermsGlueRow.OpenTermsGlueJudgments.
@@ -22,5 +22,4 @@ Module R <: Loquat.LibCubical.OpenTermsGlueRow.OpenTermsGlueJudgments.
   Definition tm_subst_app_fun tau f t := eq_refl (tm_subst tau (app (equiv_fun f) t)).
   Definition osub_dstage := Loquat.CartesianGlue.OpenTypeEqGlue.osub_dstage.
   Definition ofund_ty_stage := Loquat.CartesianGlue.OpenTypeEqGlue.ofund_ty_stage.
-  Definition ocomp_glue_intro := Loquat.CartesianGlue.OpenGlueRules.ocomp_glue_intro.
 End R.

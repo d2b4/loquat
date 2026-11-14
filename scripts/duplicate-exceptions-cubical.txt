@@ -20,7 +20,6 @@ identical theories/CartesianCircle/ComPathTyping.v theories/CartesianGlue/ComPat
 identical theories/CartesianCircle/ComPiSigmaTyping.v theories/CartesianGlue/ComPiSigmaTyping.v
 identical theories/CartesianCircle/Restriction.v theories/CartesianGlue/Restriction.v
 identical theories/CartesianCircle/ComPiSigmaSteps.v theories/CartesianGlue/ComPiSigmaSteps.v
-identical theories/CartesianCircle/OpenWeakGlue.v theories/CartesianGlue/OpenWeakGlue.v
 identical theories/CartesianCircle/Normalization.v theories/CartesianGlue/Normalization.v
 identical theories/CartesianCircle/NormalTrees.v theories/CartesianGlue/NormalTrees.v
 identical theories/CartesianCircle/RenLaws.v theories/CartesianGlue/RenLaws.v
