@@ -28,13 +28,17 @@ is done.
       a line, as `NbeKanSum.v` gives it at sums, and against every
       right side, as `NbeKanSumAny.v`. In parts, after the relation
       read at `cper` (`NbeKanIdLaws.v`):
-      - (I3e) `ckan_at_id` against an identity type, and `ckan_line_id`,
-        as `NbeKanSumEnds.v`, `NbeKanSumInj.v`, `NbeKanSumNe.v` and
-        `NbeKanSum.v`. The composition keeps its heads by
-        `NbeIdStab.v`'s `cstab_com_id`, on both sides alike; its path
-        is related to the right side's composition at the path type by
-        `NbeIdOutPart.v`, and to `a0` where its pair's cofibration
-        holds by `NbeIdLeftPath.v`.
+      - (I3e) `ckan_at_id` against an identity type, and `ckan_line_id`.
+        The composition keeps its heads by `NbeIdStab.v`'s
+        `cstab_com_id`, on both sides alike; along a trivial direction
+        or on the cofibration the two compositions are related by
+        `NbeKanIdEnds.v`'s `id_kan_ends`; its path is related to the
+        right side's composition at the path type by `NbeIdOutPart.v`,
+        and to `a0` where its pair's cofibration holds by
+        `NbeIdLeftPath.v`. In parts:
+        - (I3e2) the pairs and their paths, as `NbeKanSumInj.v`;
+        - (I3e3) the neutral case, as `NbeKanSumNe.v`;
+        - (I3e4) `ckan_at_id` and `ckan_line_id`, as `NbeKanSum.v`.
       - (I3f) an identity type against every right side, as
         `NbeKanSumAny.v`.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
