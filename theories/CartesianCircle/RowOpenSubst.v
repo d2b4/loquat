@@ -1,9 +1,9 @@
-(** C3's row of computable substitutions: the row of `RowFiberTyping.v`
-    (since 2026-11-13; of `RowFillTyping.v` before), with C3's
-    computability of open types and terms, its renamings, and the
-    computations, laws, rules and lemmas that
-    `LibCubical/OpenSubstRow.v`'s [OpenSubstJudgments] takes, each bound
-    to C3's own. `RowOpenIntro.v` extends it.
+(** C3's row of computable substitutions: the row of
+    `RowWeakGlueTyping.v` (since 2026-11-13; of `RowFiberTyping.v`, and
+    of `RowFillTyping.v` before), with C3's computability of open types
+    and terms, its renamings, and the computations, laws, rules and
+    lemmas that `LibCubical/OpenSubstRow.v`'s [OpenSubstJudgments]
+    takes, each bound to C3's own. `RowOpenIntro.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -14,11 +14,11 @@
     License: MIT. *)
 
 From Loquat.CartesianCircle Require ContextLaws DimStability OpenComputability
-  OpenStability OpenTypes Reflection Restriction RowFiberTyping Substitution.
+  OpenStability OpenTypes Reflection Restriction RowWeakGlueTyping Substitution.
 From Loquat.LibCubical Require OpenSubstRow.
 
 Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
-  Include Loquat.CartesianCircle.RowFiberTyping.R.
+  Include Loquat.CartesianCircle.RowWeakGlueTyping.R.
   Definition ren_ok := Loquat.CartesianCircle.ContextLaws.ren_ok.
   Definition ocompty := Loquat.CartesianCircle.OpenTypes.ocompty.
   Definition ocomp := Loquat.CartesianCircle.OpenComputability.ocomp.

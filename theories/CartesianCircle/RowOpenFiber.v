@@ -23,7 +23,6 @@ From Loquat.LibCubical Require OpenFiberRow.
 Module R <: Loquat.LibCubical.OpenFiberRow.OpenFiberJudgments.
   Include Loquat.CartesianCircle.RowOpenKanPi.R.
   Definition ty_dsubst_dscons_dshift := Loquat.CartesianCircle.ContextLaws.ty_dsubst_dscons_dshift.
-  Definition hfiber_path_ty := Loquat.CartesianCircle.FiberTyping.hfiber_path_ty.
   Definition ty_dsubst_fpath sigma B F v :=
     f_equal (fun X => match X with Loquat.CartesianCircle.Syntax.TSigma _ P => P | _ => X end)
       (Loquat.CartesianCircle.ComGlueLaws.ty_dsubst_hfiber sigma B B F v).
@@ -34,7 +33,6 @@ Module R <: Loquat.LibCubical.OpenFiberRow.OpenFiberJudgments.
   Definition ty_dsubst_contractible := Loquat.CartesianCircle.ComGlueLaws.ty_dsubst_contractible.
   Definition contr_path_ty := Loquat.CartesianCircle.FiberTyping.contr_path_ty.
   Definition equiv_contr_ty := Loquat.CartesianCircle.FiberTyping.equiv_contr_ty.
-  Definition glue_to_fiber_parts := Loquat.CartesianCircle.FiberTyping.glue_to_fiber_parts.
   Definition kan_ok_contr_extend := Loquat.CartesianCircle.FiberTyping.kan_ok_contr_extend.
   Definition ocomp_app_here := Loquat.CartesianCircle.OpenKanPi.ocomp_app_here.
   Definition ocomp_pair := Loquat.CartesianCircle.OpenIntro.ocomp_pair.

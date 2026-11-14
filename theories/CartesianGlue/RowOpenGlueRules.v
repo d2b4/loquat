@@ -24,7 +24,6 @@ Module R <: Loquat.LibCubical.OpenGlueRulesRow.OpenGlueRulesJudgments.
   Definition ty_ren_glue xi a T f B := eq_refl (ty_ren xi (TGlue a T f B)).
   Definition tm_ren_app_fun xi f t := eq_refl (tm_ren xi (app (equiv_fun f) t)).
   Definition entails_dec := Loquat.CartesianInterval.Decision.entails_dec.
-  Definition T_glue := Loquat.CartesianGlue.Typing.T_glue.
   Definition T_unglue := Loquat.CartesianGlue.Typing.T_unglue.
   Definition E_glue_face := Loquat.CartesianGlue.Typing.E_glue_face.
   Definition E_unglue := Loquat.CartesianGlue.Typing.E_unglue.

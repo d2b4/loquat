@@ -176,7 +176,6 @@ near theories/CartesianUniverses/ReadingReq.v  of theories/CartesianCircle/Readi
 near theories/CartesianUniverses/Restriction.v  of theories/CartesianPiSigma/Restriction.v, made before the check began on 2026-11-13
 near theories/CartesianUniverses/SubstOrderLaws.v  of theories/CartesianCircle/SubstOrderLaws.v, made before the check began on 2026-11-13
 near theories/CartesianUniverses/SysFaces.v  of theories/CartesianCircle/SysFaces.v, made before the check began on 2026-11-13
-near theories/CartesianUniverses/WeakGlueTyping.v  of theories/CartesianGlue/WeakGlueTyping.v, made before the check began on 2026-11-13
 near theories/CartesianUniverses/KanTyping.v  of theories/CartesianPiSigma/KanTyping.v, both route (b) since 2026-11-13: the Include of LibCubical/KanTypingRow.v at the rung's own row, com_path_base, com_path_parts and dext; no proof changes, only the row named and the header
 near theories/CartesianTarget/Abstraction.v  of theories/CartesianUniverses/Abstraction.v, made before the check began on 2026-11-13
 near theories/CartesianTarget/CircleTyping.v  of theories/CartesianUniverses/CircleTyping.v, made before the check began on 2026-11-13
@@ -313,4 +312,3 @@ near theories/CartesianTarget/SubstLaws.v  of theories/CartesianUniverses/SubstL
 near theories/CartesianTarget/SubstOrder.v  of theories/CartesianUniverses/SubstOrder.v, made before the check began on 2026-11-13
 near theories/CartesianTarget/SubstOrderSup.v  of theories/CartesianUniverses/SubstOrderSup.v, made before the check began on 2026-11-13
 near theories/CartesianTarget/SyntaxLaws.v  of theories/CartesianCircle/SyntaxLaws.v, made before the check began on 2026-11-13
-near theories/CartesianTarget/WeakGlueTyping.v  of theories/CartesianUniverses/WeakGlueTyping.v, made before the check began on 2026-11-13
