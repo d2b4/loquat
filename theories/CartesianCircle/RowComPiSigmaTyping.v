@@ -14,8 +14,8 @@
 
     License: MIT. *)
 
-From Loquat.CartesianCircle Require CofStability ContextLaws DimStability FillTyping
-  Injectivity Renaming RowComGlueTyping SubstLaws Syntax SyntaxLaws Typing.
+From Loquat.CartesianCircle Require ContextLaws DimStability FillTyping Injectivity Renaming
+  RowComGlueTyping SubstLaws Syntax SyntaxLaws Typing.
 From Loquat.LibRen Require Renamings.
 From Loquat.LibCubical Require ComPiSigmaTypingRow.
 
@@ -27,11 +27,9 @@ Module R <: Loquat.LibCubical.ComPiSigmaTypingRow.ComPiSigmaJudgments.
   Definition com_pi := Loquat.CartesianCircle.Typing.com_pi.
   Definition ren_ok := Loquat.CartesianCircle.ContextLaws.ren_ok.
   Definition ty_dsubst_subst1 := Loquat.CartesianCircle.SubstLaws.ty_dsubst_subst1.
-  Definition TE_trans := Loquat.CartesianCircle.Typing.TE_trans.
   Definition wf_pi_inv := Loquat.CartesianCircle.Injectivity.wf_pi_inv.
   Definition wf_ctx_dshift_cofs := Loquat.CartesianCircle.DimStability.wf_ctx_dshift.
   Definition wf_ctx_cof_weaken := Loquat.CartesianCircle.Renaming.wf_ctx_cof_weaken.
-  Definition wf_ty_cof_cons := Loquat.CartesianCircle.CofStability.wf_ty_cof_cons.
   Definition ren_ok_shift := Loquat.CartesianCircle.ContextLaws.ren_ok_shift.
   Definition wf_ty_ren := Loquat.CartesianCircle.Renaming.wf_ty_ren.
   Definition tm_eq_ren := Loquat.CartesianCircle.Renaming.tm_eq_ren.

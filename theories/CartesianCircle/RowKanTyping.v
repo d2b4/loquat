@@ -1,4 +1,4 @@
-(** C3's row of the typing of compositions: the row of `RowCtxConv.v`,
+(** C3's row of the typing of compositions: the row of `RowRestriction.v`,
     with C1a's substitutions of cofibrations, shifts and entailed
     unifiers, the computations and laws of its substitutions of
     dimensions, and the rules and lemmas that `LibCubical/KanTyping.v`
@@ -22,12 +22,12 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Stability Stages Syntax SyntaxLaws Unifiers.
-From Loquat.CartesianCircle Require ContextLaws DimStability Injectivity KanSystems
-  Restriction RowCtxConv Typing.
+From Loquat.CartesianCircle Require ContextLaws DimStability Injectivity KanSystems Restriction
+  RowRestriction Typing.
 From Loquat.LibCubical Require KanTypingRow.
 
 Module R <: Loquat.LibCubical.KanTypingRow.KanTypingJudgments.
-  Include Loquat.CartesianCircle.RowCtxConv.R.
+  Include Loquat.CartesianCircle.RowRestriction.R.
   Definition dins1 := Loquat.CartesianInterval.Syntax.dins1.
   Definition dswap := Loquat.CartesianInterval.Syntax.dswap.
   Definition dpin1 := Loquat.CartesianInterval.Syntax.dpin1.
@@ -47,11 +47,7 @@ Module R <: Loquat.LibCubical.KanTypingRow.KanTypingJudgments.
   Definition unifier_pin1 := Loquat.CartesianInterval.Unifiers.unifier_pin1.
   Definition dctx_id := Loquat.CartesianCircle.ContextLaws.dctx_id.
   Definition dshift_ctx_dsubst := Loquat.CartesianCircle.ContextLaws.dshift_ctx_dsubst.
-  Definition wf_ty_dsubst := proj1 (proj2 Loquat.CartesianCircle.DimStability.judg_dsubst).
-  Definition has_ty_dsubst := proj1 (proj2 (proj2 Loquat.CartesianCircle.DimStability.judg_dsubst)).
-  Definition tm_eq_dsubst := proj2 (proj2 (proj2 (proj2 Loquat.CartesianCircle.DimStability.judg_dsubst))).
   Definition T_com := Loquat.CartesianCircle.Typing.T_com.
-  Definition TE_sym := Loquat.CartesianCircle.Typing.TE_sym.
   Definition wf_ty_incl := Loquat.CartesianCircle.KanSystems.wf_ty_incl.
   Definition wf_path_inv := Loquat.CartesianCircle.Injectivity.wf_path_inv.
   Definition split3_typed := Loquat.CartesianCircle.KanSystems.split3_typed.

@@ -5,8 +5,8 @@
     them and through systems, and the laws, rules and lemmas that
     `LibCubical/OpenTermsRow.v`'s [OpenTermsJudgments] takes, each
     bound to C3's own; the computability of open terms, C1a's
-    consistency and disjunction property, and the fields of
-    `RowOpenIntro.v` the functor also takes move here from
+    disjunction property, and the fields of `RowOpenIntro.v` the functor
+    also takes move here from
     `RowOpenIntro.v`, `RowOpenKanPath.v`, `RowOpenKanPi.v` and
     `RowOpenTermsGlue.v`, which take them from it. `RowOpenIntro.v`
     extends it.
@@ -20,10 +20,9 @@
 
     License: MIT. *)
 
-From Loquat.CartesianInterval Require Decision Semantics.
-From Loquat.CartesianCircle Require ContextLaws NormalForms OpenComputability
-  OpenConversion OpenIf OpenInstances OpenSubst OpenTypeEqGlue Presupposition
-  RowOpenTypeEqGlue Shapes SubstLaws Syntax Typing.
+From Loquat.CartesianInterval Require Decision.
+From Loquat.CartesianCircle Require ContextLaws NormalForms OpenComputability OpenConversion OpenIf
+  OpenInstances OpenSubst OpenTypeEqGlue Presupposition RowOpenTypeEqGlue Shapes SubstLaws Syntax.
 From Loquat.LibCubical Require OpenTermsRow.
 
 Module R <: Loquat.LibCubical.OpenTermsRow.OpenTermsJudgments.
@@ -47,15 +46,11 @@ Module R <: Loquat.LibCubical.OpenTermsRow.OpenTermsJudgments.
   Definition osub_up := Loquat.CartesianCircle.OpenSubst.osub_up.
   Definition nf_true := Loquat.CartesianCircle.NormalForms.nf_true.
   Definition nf_false := Loquat.CartesianCircle.NormalForms.nf_false.
-  Definition T_true := Loquat.CartesianCircle.Typing.T_true.
-  Definition T_false := Loquat.CartesianCircle.Typing.T_false.
   Definition ocompty_bool_wf := Loquat.CartesianCircle.OpenInstances.ocompty_bool_wf.
   Definition ocomp_bool := Loquat.CartesianCircle.OpenComputability.ocomp_bool.
   Definition ocomp_if := Loquat.CartesianCircle.OpenIf.ocomp_if.
   Definition ofund_tm := Loquat.CartesianCircle.OpenTypeEqGlue.ofund_tm.
   Definition ofund_tm_def phi Gamma t A := eq_refl (ofund_tm phi Gamma t A).
-  Definition csubst_cbot sigma := eq_refl (csubst sigma cbot).
-  Definition consistent := Loquat.CartesianInterval.Semantics.consistent.
   Definition entails_nil_or := Loquat.CartesianInterval.Decision.entails_nil_or.
   Definition tm_eq_has_ty := Loquat.CartesianCircle.Presupposition.tm_eq_has_ty.
   Definition ocomp_tm_eq := Loquat.CartesianCircle.OpenConversion.ocomp_tm_eq.

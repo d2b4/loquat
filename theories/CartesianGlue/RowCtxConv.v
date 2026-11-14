@@ -3,7 +3,7 @@
     C2's substitutions of term variables, and the rules, laws and lemmas
     that `LibCubical/UnifierInst.v` takes, the fields of
     `LibCubical/CtxConvRow.v`'s [CtxConvJudgments], each bound to C2's
-    own. `RowKanTyping.v` extends it.
+    own. `RowRestriction.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias

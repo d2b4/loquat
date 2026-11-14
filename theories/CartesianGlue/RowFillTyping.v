@@ -13,8 +13,7 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Stability Syntax SyntaxLaws.
-From Loquat.CartesianGlue Require CofStability Induction KanTyping RowKanTyping
-  Syntax SyntaxLaws Typing.
+From Loquat.CartesianGlue Require Induction KanTyping RowKanTyping Syntax SyntaxLaws Typing.
 From Loquat.LibCubical Require FillTypingRow.
 
 Module R <: Loquat.LibCubical.FillTypingRow.FillTypingJudgments.
@@ -35,7 +34,6 @@ Module R <: Loquat.LibCubical.FillTypingRow.FillTypingJudgments.
   Definition fill_dsubst1 := Loquat.CartesianGlue.Induction.fill_dsubst1.
   Definition kan_ok_dsubst := Loquat.CartesianGlue.KanTyping.kan_ok_dsubst.
   Definition has_ty_kan := Loquat.CartesianGlue.KanTyping.has_ty_kan.
-  Definition has_ty_cof_weaken := Loquat.CartesianGlue.CofStability.has_ty_cof_weaken.
   Definition T_abort := Loquat.CartesianGlue.Typing.T_abort.
   Definition E_com_refl := Loquat.CartesianGlue.Typing.E_com_refl.
   Definition E_com_tube := Loquat.CartesianGlue.Typing.E_com_tube.

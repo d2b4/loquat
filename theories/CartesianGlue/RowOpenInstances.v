@@ -13,8 +13,8 @@
 
     License: MIT. *)
 
-From Loquat.CartesianGlue Require ContextLaws DimStability OpenConversion OpenSubst
-  OpenTypes RowOpenSubst Substitution SyntaxLaws.
+From Loquat.CartesianGlue Require ContextLaws DimStability OpenConversion OpenSubst OpenTypes
+  RowOpenSubst Substitution SyntaxLaws.
 From Loquat.CartesianInterval Require Instances Stability.
 From Loquat.LibCubical Require OpenInstancesRow.
 
@@ -29,7 +29,6 @@ Module R <: Loquat.LibCubical.OpenInstancesRow.OpenInstancesJudgments.
   Definition ocompfam_def Gamma A B := eq_refl (ocompfam Gamma A B).
   Definition sat_shift := Loquat.CartesianInterval.Instances.sat_shift.
   Definition sat_comp := Loquat.CartesianInterval.Instances.sat_comp.
-  Definition sat_le := Loquat.CartesianInterval.Instances.sat_le.
   Definition cof_le_shift := Loquat.CartesianInterval.Stability.cof_le_shift.
   Definition cof_le_cons := Loquat.CartesianInterval.Stability.cof_le_cons.
   Definition dctx_dscons_dshift := Loquat.CartesianGlue.ContextLaws.dctx_dscons_dshift.

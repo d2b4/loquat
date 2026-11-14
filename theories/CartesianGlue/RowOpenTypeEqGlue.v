@@ -17,8 +17,8 @@
 
     License: MIT. *)
 
-From Loquat.CartesianGlue Require ComGlueLaws EquivTyping OpenInstances OpenStability
-  OpenTypes RowOpenTypeEq.
+From Loquat.CartesianGlue Require ComGlueLaws EquivTyping OpenInstances OpenStability OpenTypes
+  RowOpenTypeEq.
 From Loquat.CartesianInterval Require InstanceLaws Instances SyntaxLaws.
 From Loquat.LibCubical Require OpenTypeEqGlueRow.
 
@@ -30,7 +30,6 @@ Module R <: Loquat.LibCubical.OpenTypeEqGlueRow.OpenTypeEqGlueJudgments.
   Definition sat_hd : forall rho a phi, sat rho (a :: phi) -> entails nil (csubst rho a) :=
     fun _ _ _ Hs => Hs _ (or_introl eq_refl).
   Definition sat_tl := Loquat.CartesianInterval.InstanceLaws.sat_tl.
-  Definition sat_entails := Loquat.CartesianInterval.Instances.sat_entails.
   Definition csubst_id := Loquat.CartesianInterval.SyntaxLaws.csubst_id.
   Definition ty_binder_inst := Loquat.CartesianGlue.OpenInstances.ty_binder_inst.
   Definition binder_inst := Loquat.CartesianGlue.OpenInstances.binder_inst.

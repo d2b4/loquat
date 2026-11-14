@@ -1,4 +1,4 @@
-(** C2's row of the typing of compositions: the row of `RowCtxConv.v`,
+(** C2's row of the typing of compositions: the row of `RowRestriction.v`,
     with C1a's substitutions of cofibrations, shifts and entailed
     unifiers, the computations and laws of its substitutions of
     dimensions, and the rules and lemmas that `LibCubical/KanTyping.v`
@@ -22,12 +22,12 @@
     License: MIT. *)
 
 From Loquat.CartesianInterval Require Stability Stages Syntax SyntaxLaws Unifiers.
-From Loquat.CartesianGlue Require ContextLaws DimStability Injectivity KanSystems
-  Restriction RowCtxConv Typing.
+From Loquat.CartesianGlue Require ContextLaws DimStability Injectivity KanSystems Restriction
+  RowRestriction Typing.
 From Loquat.LibCubical Require KanTypingRow.
 
 Module R <: Loquat.LibCubical.KanTypingRow.KanTypingJudgments.
-  Include Loquat.CartesianGlue.RowCtxConv.R.
+  Include Loquat.CartesianGlue.RowRestriction.R.
   Definition dins1 := Loquat.CartesianInterval.Syntax.dins1.
   Definition dswap := Loquat.CartesianInterval.Syntax.dswap.
   Definition dpin1 := Loquat.CartesianInterval.Syntax.dpin1.
@@ -47,11 +47,7 @@ Module R <: Loquat.LibCubical.KanTypingRow.KanTypingJudgments.
   Definition unifier_pin1 := Loquat.CartesianInterval.Unifiers.unifier_pin1.
   Definition dctx_id := Loquat.CartesianGlue.ContextLaws.dctx_id.
   Definition dshift_ctx_dsubst := Loquat.CartesianGlue.ContextLaws.dshift_ctx_dsubst.
-  Definition wf_ty_dsubst := proj1 (proj2 Loquat.CartesianGlue.DimStability.judg_dsubst).
-  Definition has_ty_dsubst := proj1 (proj2 (proj2 Loquat.CartesianGlue.DimStability.judg_dsubst)).
-  Definition tm_eq_dsubst := proj2 (proj2 (proj2 (proj2 Loquat.CartesianGlue.DimStability.judg_dsubst))).
   Definition T_com := Loquat.CartesianGlue.Typing.T_com.
-  Definition TE_sym := Loquat.CartesianGlue.Typing.TE_sym.
   Definition wf_ty_incl := Loquat.CartesianGlue.KanSystems.wf_ty_incl.
   Definition wf_path_inv := Loquat.CartesianGlue.Injectivity.wf_path_inv.
   Definition split3_typed := Loquat.CartesianGlue.KanSystems.split3_typed.
