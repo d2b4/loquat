@@ -46,4 +46,5 @@ Module R <: Loquat.LibCubical.ComGlueTypingRow.ComGlueJudgments.
   Definition has_ty_glue_to_fiber := Loquat.CartesianCircle.FiberTyping.has_ty_glue_to_fiber.
   Definition has_ty_equiv_contr := Loquat.CartesianCircle.FiberTyping.has_ty_equiv_contr.
   Definition has_ty_wglue := Loquat.CartesianCircle.WeakGlueTyping.has_ty_wglue.
+  Definition has_ty_equiv_fun := Loquat.CartesianCircle.FiberTyping.has_ty_equiv_fun.
 End R.

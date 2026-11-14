@@ -180,11 +180,6 @@ Module Type OpenWeakGlueJudgments.
      has_ty phi Gamma b (ty_dsubst1 r A) /\
      tm_eq (a :: phi) Gamma (tm_dsubst1 r t) b (ty_dsubst1 r A)).
   Parameter Inline cshift_ctx_nil : cshift_ctx [] = [].
-  Parameter Inline equiv_def : forall T B, equiv T B =
-    TSigma (TPi T (ty_ren S B))
-      (TPi (ty_ren S B)
-         (contractible (hfiber (ty_ren S (ty_ren S T)) (ty_ren S (ty_ren S B)) (var 1) (var 0)))).
-  Parameter Inline equiv_fun_def : forall f, equiv_fun f = fst f.
 
   (** C1a's laws of cofibrations, entailment and instances, and the
       row's laws of substitution and size. *)
@@ -273,6 +268,8 @@ Module Type OpenWeakGlueJudgments.
   Parameter Inline hfiber_wf : forall phi Gamma T B f b,
     wf_ty phi Gamma T -> wf_ty phi Gamma B -> has_ty phi Gamma f (TPi T (ty_ren S B)) ->
     has_ty phi Gamma b B -> wf_ty phi Gamma (hfiber T B f b).
+  Parameter Inline has_ty_equiv_fun : forall phi Gamma T B f,
+    has_ty phi Gamma f (equiv T B) -> has_ty phi Gamma (equiv_fun f) (TPi T (ty_ren S B)).
   Parameter Inline wf_ty_incl : forall phi psi Gamma A,
     wf_ty phi Gamma A -> incl phi psi -> wf_ty psi Gamma A.
   Parameter Inline has_ty_incl : forall phi psi Gamma t A,
@@ -364,11 +361,6 @@ Local Notation icom_tube r r' c t b := (tsplit c (tm_dsubst1 r' t) (ceq r r') b)
 Local Lemma kan_ok_tube Gamma A r r' a t b :
   kan_ok [] Gamma A r r' a t b -> has_ty [cshift a] (dshift_ctx Gamma) t A.
 Proof. rewrite kan_ok_def, cshift_ctx_nil; intros H; exact (proj1 (proj2 H)). Qed.
-
-(** The first component of an equivalence is a function. *)
-Local Lemma has_ty_equiv_fun phi Gamma T B f :
-  has_ty phi Gamma f (equiv T B) -> has_ty phi Gamma (equiv_fun f) (TPi T (ty_ren S B)).
-Proof. rewrite equiv_def, equiv_fun_def; apply T_fst. Qed.
 
 (** * Two systems of a weakened line *)
 

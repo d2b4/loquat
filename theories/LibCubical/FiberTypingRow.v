@@ -3,17 +3,17 @@
     the judgments: a contraction joins its centre to any element;
     [contr_extend] extends a partial element of a contractible type;
     where [α] holds, [glue_to_fiber] puts an element of a Glue type in
-    the fiber of its equivalence over its [unglue]; and the second
-    component of an equivalence contracts each fiber; with the laws of
-    substitution of one term into the types of a contraction's paths, of
-    a fiber's path and of an equivalence's contractions, and of one
-    dimension into a path applied to a fresh dimension, which the proofs
-    use. A module type [FiberTypingJudgments] holds C1a's dimensions and
-    cofibrations, the row's syntax, judgments and definitions, its
-    computations, as laws, and the laws, rules and lemmas the proofs
-    use; a functor [Make] over it proves the lemmas. A rung's
-    `RowFiberTyping.v` gives the fields, and its `FiberTyping.v`
-    includes [Make] at that row.
+    the fiber of its equivalence over its [unglue]; the first component
+    of an equivalence is a function, and the second contracts each
+    fiber; with the laws of substitution of one term into the types of a
+    contraction's paths, of a fiber's path and of an equivalence's
+    contractions, and of one dimension into a path applied to a fresh
+    dimension, which the proofs use. A module type
+    [FiberTypingJudgments] holds C1a's dimensions and cofibrations, the
+    row's syntax, judgments and definitions, its computations, as laws,
+    and the laws, rules and lemmas the proofs use; a functor [Make] over
+    it proves the lemmas. A rung's `RowFiberTyping.v` gives the fields,
+    and its `FiberTyping.v` includes [Make] at that row.
 
     Source: Written here, for the shared cubical library; the statements
     and proofs are those of C2's to C5's [FiberTyping.v]
@@ -309,6 +309,11 @@ Proof.
     !scons_0, !ty_subst_ren, (ty_subst_var_ext _ T), (ty_subst_var_ext _ B);
     [reflexivity | ..]; intros n; cbv beta; now rewrite !scons_S.
 Qed.
+
+(** The first component of an equivalence is a function. *)
+Lemma has_ty_equiv_fun phi Gamma T B f :
+  has_ty phi Gamma f (equiv T B) -> has_ty phi Gamma (equiv_fun f) (TPi T (ty_ren S B)).
+Proof. rewrite equiv_def, equiv_fun_def; apply T_fst. Qed.
 
 (** * Paths of a contraction *)
 

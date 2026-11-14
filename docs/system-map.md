@@ -844,21 +844,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `has_ty_equiv_fun`, that an equivalence's first component is a
-  function, is stated twice in section 7 (found 2026-11-13): a local
-  lemma of each of `LibCubical/OpenWeakGlueRow.v`'s and
-  `LibCubical/ComGlueTypingRow.v`'s functors, both proved by `rewrite
-  equiv_def, equiv_fun_def; apply T_fst`. Fixing it gains one statement
-  that every rung from C2 to C5 has. What builds on it: one proof in
-  each functor; each later conversion that needs it would add a copy.
-  Fix: prove it in `LibCubical/FiberTypingRow.v`'s `Make`, whose
-  module type has `equiv_def`, `equiv_fun_def`, `T_fst` and `ty_ren`,
-  so that each rung's `FiberTyping.v` declares it; make it a field of
-  the other two module types in place of the local lemmas, aliased in
-  each rung's `RowComGlueTyping.v`, which C2's and C3's
-  `RowOpenWeakGlue.v` include through `RowOpenSubst.v`; drop the
-  fields that only the local lemmas read; no headline statement
-  changes.
 - `LibCubical/ComGlueTypingRow.v`'s functor proves a local
   `cshift_ctx_cons` from its field `cshift_ctx_def` (found 2026-11-13),
   though every row that gives its fields includes `RowFiberTyping.v`,

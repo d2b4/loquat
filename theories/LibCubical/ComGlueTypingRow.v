@@ -50,9 +50,7 @@ Module Type ComGlueJudgments.
 
   (** The row's syntax, operations, judgments and definitions. *)
   Parameter Inline ty tm : Type.
-  Parameter Inline TPi TSigma : ty -> ty -> ty.
-  Parameter Inline var : nat -> tm.
-  Parameter Inline fst : tm -> tm.
+  Parameter Inline TPi : ty -> ty -> ty.
   Parameter Inline ty_ren : (nat -> nat) -> ty -> ty.
   Parameter Inline ty_dsubst1 : dim -> ty -> ty.
   Parameter Inline tm_dsubst1 : dim -> tm -> tm.
@@ -106,11 +104,6 @@ Module Type ComGlueJudgments.
   Parameter Inline com_glue_def : forall a T f B r r' c t b, com_glue a T f B r r' c t b =
     icom_glue a T f B r r' (cor c (call a))
       (tsplit (cshift c) t (cshift (call a)) (fill T r c t b)) b.
-  Parameter Inline equiv_def : forall T B, equiv T B =
-    TSigma (TPi T (ty_ren S B))
-      (TPi (ty_ren S B)
-         (contractible (hfiber (ty_ren S (ty_ren S T)) (ty_ren S (ty_ren S B)) (var 1) (var 0)))).
-  Parameter Inline equiv_fun_def : forall f, equiv_fun f = fst f.
 
   (** C1a's rules and laws of entailment and order, and the row's laws of
       its syntax. *)
@@ -135,8 +128,6 @@ Module Type ComGlueJudgments.
       [T_unglue] asks for and others do not. *)
   Parameter Inline T_conv : forall phi Gamma t A B,
     has_ty phi Gamma t A -> ty_eq phi Gamma A B -> has_ty phi Gamma t B.
-  Parameter Inline T_fst : forall phi Gamma A B t,
-    has_ty phi Gamma t (TSigma A B) -> has_ty phi Gamma (fst t) A.
   Parameter Inline T_unglue_wf : forall phi Gamma a T f B g,
     wf_ty phi Gamma (TGlue a T f B) ->
     has_ty (a :: phi) Gamma f (equiv T B) -> has_ty phi Gamma g (TGlue a T f B) ->
@@ -209,6 +200,8 @@ Module Type ComGlueJudgments.
     wf_ty phi Gamma T -> wf_ty phi Gamma B ->
     has_ty phi Gamma f (TPi T (ty_ren S B)) -> has_ty phi Gamma b B ->
     wf_ty phi Gamma (hfiber T B f b).
+  Parameter Inline has_ty_equiv_fun : forall phi Gamma T B f,
+    has_ty phi Gamma f (equiv T B) -> has_ty phi Gamma (equiv_fun f) (TPi T (ty_ren S B)).
   Parameter Inline has_ty_contr_extend : forall phi Gamma A c b x,
     wf_ty phi Gamma A -> has_ty phi Gamma c (contractible A) -> has_ty (b :: phi) Gamma x A ->
     has_ty phi Gamma (contr_extend A c b x) A /\
@@ -245,11 +238,6 @@ Local Lemma has_ty_dsubst1_cons phi Gamma c t A r :
   has_ty (cshift c :: cshift_ctx phi) (dshift_ctx Gamma) t A ->
   has_ty (c :: phi) Gamma (tm_dsubst1 r t) (ty_dsubst1 r A).
 Proof. intros H; apply has_ty_dsubst1; now rewrite cshift_ctx_cons. Qed.
-
-(** The first component of an equivalence is a function. *)
-Local Lemma has_ty_equiv_fun phi Gamma T B f :
-  has_ty phi Gamma f (equiv T B) -> has_ty phi Gamma (equiv_fun f) (TPi T (ty_ren S B)).
-Proof. rewrite equiv_def, equiv_fun_def; apply T_fst. Qed.
 
 (** * The incoherent composition *)
 
