@@ -70,22 +70,21 @@ Qed.
 
 (** * A part along a line *)
 
-(** A line Kan at every substitution of dimensions is Kan as the type of
-    a composition at a part, at the stage [D] of the substitutions'
-    line, under the environment of the payloads. *)
-Lemma ckan_line_part phi Gamma l X X' :
+(** A line Kan at every substitution of dimensions is Kan at the stage
+    [D] of the substitutions' line, renamed past two variables, under
+    any two regular values for them: the payloads of a composition at a
+    part here, the paths of one at an identity type in NbeKanId.v. *)
+Lemma ckan_line_two phi Gamma l X X' :
   (forall zeta, ckan_line (map (csubst zeta) phi) (map (ty_dsubst zeta) Gamma) l
      (ty_dsubst zeta X) (ty_dsubst zeta X')) ->
-  forall D tau E0 tau' E0' b t b' t', cereg E0 -> cereg E0' ->
+  forall D tau E0 tau' E0' u v u' v', cereg E0 -> cereg E0' -> creg u -> creg v -> creg u' -> creg v' ->
   (forall s x, NbeSat.csat (dscons x (dcomp s D)) phi) ->
   (forall s x, csub_per Gamma (dscons x (dcomp s D)) tau (cenv_shift s E0) tau' (cenv_shift s E0')) ->
   ckan_at l (part_ty D (ty_subst tau X)) (part_ty D (ty_subst tau' X'))
-    (part_env b t E0 D) (part_env b' t' E0' D) dvar.
+    (ccons u (ccons v E0)) (ccons u' (ccons v' E0')) dvar.
 Proof.
-  intros K D tau E0 tau' E0' b t b' t' G G' Hs Ht; unfold part_ty, part_env.
+  intros K D tau E0 tau' E0' u v u' v' G G' R1 R2 R1' R2' Hs Ht; unfold part_ty.
   rewrite <- !(SyntaxLaws.ty_ren_comp _ S S), !ty_dsubst_subst, !ty_ren_subst.
-  pose proof (creg_part_b b E0 D G) as R1; pose proof (creg_part_t t E0 D G) as R2.
-  pose proof (creg_part_b b' E0' D G') as R1'; pose proof (creg_part_t t' E0' D G') as R2'.
   apply (K (dup D)); [repeat apply cereg_ccons; assumption | repeat apply cereg_ccons; assumption | |].
   - intros s x; apply csat_map_csubst.
     exact (csat_seq _ _ _ (seq_sym _ _ (seq_part D s x)) (Hs s x)).
@@ -94,6 +93,22 @@ Proof.
     apply csub_per_line_wk; [assumption | assumption | assumption | assumption |]; intros s x.
     exact (csub_per_dsubst _ _ _ _ _ _ _ _ (cereg_shift _ _ G) (cereg_shift _ _ G')
       (seq_sym _ _ (seq_part D s x)) (Ht s x)).
+Qed.
+
+(** Such a line is Kan as the type of a composition at a part, under the
+    environment of the payloads. *)
+Corollary ckan_line_part phi Gamma l X X' :
+  (forall zeta, ckan_line (map (csubst zeta) phi) (map (ty_dsubst zeta) Gamma) l
+     (ty_dsubst zeta X) (ty_dsubst zeta X')) ->
+  forall D tau E0 tau' E0' b t b' t', cereg E0 -> cereg E0' ->
+  (forall s x, NbeSat.csat (dscons x (dcomp s D)) phi) ->
+  (forall s x, csub_per Gamma (dscons x (dcomp s D)) tau (cenv_shift s E0) tau' (cenv_shift s E0')) ->
+  ckan_at l (part_ty D (ty_subst tau X)) (part_ty D (ty_subst tau' X'))
+    (part_env b t E0 D) (part_env b' t' E0' D) dvar.
+Proof.
+  intros K D tau E0 tau' E0' b t b' t' G G'; unfold part_env.
+  exact (ckan_line_two _ _ _ _ _ K D tau E0 tau' E0' _ _ _ _ G G' (creg_part_b b E0 D G)
+    (creg_part_t t E0 D G) (creg_part_b b' E0' D G') (creg_part_t t' E0' D G')).
 Qed.
 
 (** * The predicate along a line *)

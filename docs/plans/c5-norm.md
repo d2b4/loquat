@@ -27,18 +27,8 @@ is done.
       cofibration is `vidcof`'s: against an identity type and along
       a line, as `NbeKanSum.v` gives it at sums, and against every
       right side, as `NbeKanSumAny.v`. In parts, after the relation
-      read at `cper` (`NbeKanIdLaws.v`):
-      - (I3e) `ckan_at_id` against an identity type, and `ckan_line_id`.
-        The composition keeps its heads by `NbeIdStab.v`'s
-        `cstab_com_id`, on both sides alike; along a trivial direction
-        or on the cofibration the two compositions are related by
-        `NbeKanIdEnds.v`'s `id_kan_ends`; its path is related to the
-        right side's composition at the path type by `NbeIdOutPart.v`,
-        and to `a0` where its pair's cofibration holds by
-        `NbeIdLeftPath.v`; two compositions are related at the identity
-        type, given the Kan predicate at the path types, by
-        `NbeKanIdNe.v`'s `id_kan_com`. Left: `ckan_at_id` and
-        `ckan_line_id`, as `NbeKanSum.v`.
+      read at `cper` (`NbeKanIdLaws.v`), and against an identity type
+      and along a line (`NbeKanId.v`):
       - (I3f) an identity type against every right side, as
         `NbeKanSumAny.v`.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
