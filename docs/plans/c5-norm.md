@@ -35,8 +35,9 @@ is done.
         `NbeKanIdEnds.v`'s `id_kan_ends`; its path is related to the
         right side's composition at the path type by `NbeIdOutPart.v`,
         and to `a0` where its pair's cofibration holds by
-        `NbeIdLeftPath.v`. In parts:
-        - (I3e2) the pairs and their paths, as `NbeKanSumInj.v`;
+        `NbeIdLeftPath.v`; where the base and the tube read pairs, the
+        two compositions are related by `NbeKanIdPair.v`'s
+        `id_kan_pair`. In parts:
         - (I3e3) the neutral case, as `NbeKanSumNe.v`;
         - (I3e4) `ckan_at_id` and `ckan_line_id`, as `NbeKanSum.v`.
       - (I3f) an identity type against every right side, as
