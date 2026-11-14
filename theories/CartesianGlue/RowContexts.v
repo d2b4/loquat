@@ -7,7 +7,7 @@
     `RowOpenGlueRules.v`, `RowOpenKanPath.v`, `RowPathInversion.v`,
     `RowSubstInstances.v`, `RowOpenTermsGlue.v`, `RowOpenKanSigma.v`,
     `RowOpenKanPi.v`, `RowOpenSubst.v`, `RowOpenInstances.v`,
-    `RowOpenTerms.v`): the
+    `RowOpenTerms.v`, `RowOpenTermsPiSigma.v`): the
     substitution of cofibrations and the shift of their contexts, five
     computations and laws of the substitutions, Glue types, equivalences
     and their functions, three computations of the substitutions at [glue]
@@ -22,7 +22,9 @@
     after a shift and a renaming, the computations of the substitutions at
     a variable, and two laws of renaming, and the computations of the
     substitution of cofibrations at a disjunction and of terms at a
-    variable. `RowLaws.v` extends it.
+    variable, and eight computations of the substitutions at
+    application, pairs, projections, abstractions and applications of
+    a dimension, and [com]. `RowLaws.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -121,4 +123,12 @@ Module R <: Loquat.LibCubical.ContextLaws.ContextSyntax.
   Definition tm_ren_subst := Loquat.CartesianGlue.SubstLaws.tm_ren_subst.
   Definition csubst_cor sigma a b := eq_refl (csubst sigma (cor a b)).
   Definition tm_subst_var tau n := eq_refl (tm_subst tau (var n)).
+  Definition tm_subst_app tau t u := eq_refl (tm_subst tau (app t u)).
+  Definition tm_subst_pair tau t u := eq_refl (tm_subst tau (pair t u)).
+  Definition tm_subst_fst tau t := eq_refl (tm_subst tau (fst t)).
+  Definition tm_subst_snd tau t := eq_refl (tm_subst tau (snd t)).
+  Definition tm_subst_plam tau t := eq_refl (tm_subst tau (plam t)).
+  Definition tm_dsubst_papp sigma t r := eq_refl (tm_dsubst sigma (papp t r)).
+  Definition tm_subst_papp tau t r := eq_refl (tm_subst tau (papp t r)).
+  Definition tm_subst_com tau A r r' a t b := eq_refl (tm_subst tau (com A r r' a t b)).
 End R.
