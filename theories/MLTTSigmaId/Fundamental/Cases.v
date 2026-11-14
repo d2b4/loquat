@@ -18,7 +18,7 @@ From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId.Validity Require Import Validity IrrelevancePER Properties ValidityTactics.
 From Loquat.MLTTSigmaId.Validity.Introductions Require Import Universe Pi Lambda Eta Var
   Application.
-From Loquat.MLTTSigmaId.Fundamental Require Import Definitions.
+From Loquat.LibLogRel Require Import FundamentalDef.
 
 Set Primitive Projections.
 Set Universe Polymorphism.

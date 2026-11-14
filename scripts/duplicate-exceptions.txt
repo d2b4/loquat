@@ -57,9 +57,8 @@ identical theories/MLTT/AutoSubst/AstNotations.v theories/MLTTSigmaId/AutoSubst/
 identical theories/MLTT/Checker/Decidability.v theories/MLTTSigmaId/Checker/Decidability.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, DeclarativeTyping and more
 identical theories/MLTT/Checker/ConvDecisionClosed.v theories/MLTTSigmaId/Checker/ConvDecisionClosed.v  imports D1's Algorithmic/ConvCompleteness, Algorithmic/DeepNormalisation, Algorithmic/Soundness and more
 
-# D1 and D2, Fundamental/ (2): D1's terms lack D2's Σ and identity types; these reach them through D1's Syntax/All and LogicalRelation.
+# D1 and D2, Fundamental/ (1): D1's terms lack D2's Σ and identity types; these reach them through D1's Syntax/All and LogicalRelation.
 identical theories/MLTT/Fundamental/Cases.v theories/MLTTSigmaId/Fundamental/Cases.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All and more
-identical theories/MLTT/Fundamental/Definitions.v theories/MLTTSigmaId/Fundamental/Definitions.v  imports D1's LogicalRelation, Syntax/All
 
 # D1 and D2, Syntax/ (3): D1's terms lack D2's Σ and identity types; these reach them through D1's AutoSubst/Extra.
 identical theories/MLTT/Syntax/Context.v theories/MLTTSigmaId/Syntax/Context.v  imports D1's AutoSubst/Extra
@@ -93,9 +92,8 @@ identical theories/MLTT/AutoSubst/AstNotations.v theories/MLTTSigmaId_WeakJ/Auto
 identical theories/MLTT/Checker/Decidability.v theories/MLTTSigmaId_WeakJ/Checker/Decidability.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, DeclarativeTyping and more
 identical theories/MLTT/Checker/ConvDecisionClosed.v theories/MLTTSigmaId_WeakJ/Checker/ConvDecisionClosed.v  imports D1's Algorithmic/ConvCompleteness, Algorithmic/DeepNormalisation, Algorithmic/Soundness and more
 
-# D1 and D2-W, Fundamental/ (2): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's Syntax/All and LogicalRelation.
+# D1 and D2-W, Fundamental/ (1): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's Syntax/All and LogicalRelation.
 identical theories/MLTT/Fundamental/Cases.v theories/MLTTSigmaId_WeakJ/Fundamental/Cases.v  imports D1's LogicalRelation, LogicalRelation/Properties, Syntax/All and more
-identical theories/MLTT/Fundamental/Definitions.v theories/MLTTSigmaId_WeakJ/Fundamental/Definitions.v  imports D1's LogicalRelation, Syntax/All
 
 # D1 and D2-W, Syntax/ (3): D1's terms lack D2-W's Σ, identity types and tIdElimComp; these reach them through D1's AutoSubst/Extra.
 identical theories/MLTT/Syntax/Context.v theories/MLTTSigmaId_WeakJ/Syntax/Context.v  imports D1's AutoSubst/Extra
@@ -158,9 +156,8 @@ identical theories/MLTTSigmaId/AutoSubst/Extra.v theories/MLTTSigmaId_WeakJ/Auto
 # D2 and D2-W, Checker/ (1): D2-W's terms add tIdElimComp to D2's; these reach them through D2's AlgorithmicInstances and AlgorithmicJudgments.
 identical theories/MLTTSigmaId/Checker/DecisionBasics.v theories/MLTTSigmaId_WeakJ/Checker/DecisionBasics.v  imports D2's AlgorithmicInstances, AlgorithmicJudgments, GenericAll and more
 
-# D2 and D2-W, Fundamental/ (2): D2-W's terms add tIdElimComp to D2's; these reach them through D2's Validity/IrrelevancePER and Validity/Validity.
-identical theories/MLTTSigmaId/Fundamental/CasesConv.v theories/MLTTSigmaId_WeakJ/Fundamental/CasesConv.v  imports D2's Fundamental/Definitions, GenericAll, LogicalRelation and more
-identical theories/MLTTSigmaId/Fundamental/CasesSig.v theories/MLTTSigmaId_WeakJ/Fundamental/CasesSig.v  imports D2's GenericAll, Fundamental/Definitions, Validity/Escape and more
+# D2 and D2-W, Fundamental/ (1): D2-W's terms add tIdElimComp to D2's; these reach them through D2's Validity/IrrelevancePER and Validity/Validity.
+identical theories/MLTTSigmaId/Fundamental/CasesConv.v theories/MLTTSigmaId_WeakJ/Fundamental/CasesConv.v  imports D2's GenericAll, LogicalRelation/Properties, Syntax/All and more
 
 # D2 and D2-W, LogicalRelation/ (18): D2-W's terms add tIdElimComp to D2's; these reach them through D2's GenericAll and LogicalRelation/Induction.
 identical theories/MLTTSigmaId/LogicalRelation/Escape.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Escape.v  imports D2's GenericAll, LogicalRelation/Induction

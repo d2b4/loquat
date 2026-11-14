@@ -111,10 +111,8 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/Validity/Introductions/SigmaPair.v` | adapted | `MLTTSigmaId/Validity/Introductions/SigmaPair.v`, unchanged but for its imports; since 2026-11-13 its lemmas are in `LibLogRel/ValidityIntroSigmaPair.v`, which this file re-exports, restating `pairCongValid` and `sigEtaValid` |
 | `MLTTSigmaId_WeakJ/Validity/Introductions/Id.v` | adapted | `MLTTSigmaId/Validity/Introductions/Id.v`, unchanged but for its imports; since 2026-11-13 its validity lemmas are in `LibLogRel/ValidityIntroId.v`, which this file re-exports, restating `IdValidU` and `reflValid` |
 | `MLTTSigmaId_WeakJ/Validity/Introductions/IdElim.v` | adapted | `MLTTSigmaId/Validity/Introductions/IdElim.v`, with the validity of `tIdElimComp` in place of J's computation rule; `subst_subst_twice`, which nothing used, deleted on 2026-11-04 |
-| `MLTTSigmaId_WeakJ/Fundamental/Definitions.v` | adapted | `MLTTSigmaId/Fundamental/Definitions.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/Fundamental/Cases.v` | adapted | `MLTTSigmaId/Fundamental/Cases.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/Fundamental/CasesConv.v` | adapted | `MLTTSigmaId/Fundamental/CasesConv.v`, unchanged but for its imports |
-| `MLTTSigmaId_WeakJ/Fundamental/CasesSig.v` | adapted | `MLTTSigmaId/Fundamental/CasesSig.v`, unchanged but for its imports |
 | `MLTTSigmaId_WeakJ/Fundamental/CasesId.v` | adapted | `MLTTSigmaId/Fundamental/CasesId.v` [43] |
 | `MLTTSigmaId_WeakJ/Fundamental/Fundamental.v` | adapted | `MLTTSigmaId/Fundamental/Fundamental.v`, with the cases of `tIdElimComp` in place of J's computation rule |
 | `MLTTSigmaId_WeakJ/TypingProperties/NormalisationDefinition.v` | adapted | `MLTTSigmaId/TypingProperties/NormalisationDefinition.v` [44] |

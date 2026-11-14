@@ -19,7 +19,6 @@ identical theories/MLTT/AutoSubst/AstNotations.v theories/MLTTSigmaId/AutoSubst/
 identical theories/MLTT/Checker/Decidability.v theories/MLTTSigmaId/Checker/Decidability.v
 identical theories/MLTT/Checker/ConvDecisionClosed.v theories/MLTTSigmaId/Checker/ConvDecisionClosed.v
 identical theories/MLTT/Fundamental/Cases.v theories/MLTTSigmaId/Fundamental/Cases.v
-identical theories/MLTT/Fundamental/Definitions.v theories/MLTTSigmaId/Fundamental/Definitions.v
 identical theories/MLTT/Syntax/Context.v theories/MLTTSigmaId/Syntax/Context.v
 identical theories/MLTT/Syntax/Weakening.v theories/MLTTSigmaId/Syntax/Weakening.v
 identical theories/MLTT/Syntax/WeakeningSimpl.v theories/MLTTSigmaId/Syntax/WeakeningSimpl.v
@@ -41,7 +40,6 @@ identical theories/MLTT/AutoSubst/AstNotations.v theories/MLTTSigmaId_WeakJ/Auto
 identical theories/MLTT/Checker/Decidability.v theories/MLTTSigmaId_WeakJ/Checker/Decidability.v
 identical theories/MLTT/Checker/ConvDecisionClosed.v theories/MLTTSigmaId_WeakJ/Checker/ConvDecisionClosed.v
 identical theories/MLTT/Fundamental/Cases.v theories/MLTTSigmaId_WeakJ/Fundamental/Cases.v
-identical theories/MLTT/Fundamental/Definitions.v theories/MLTTSigmaId_WeakJ/Fundamental/Definitions.v
 identical theories/MLTT/Syntax/Context.v theories/MLTTSigmaId_WeakJ/Syntax/Context.v
 identical theories/MLTT/Syntax/Weakening.v theories/MLTTSigmaId_WeakJ/Syntax/Weakening.v
 identical theories/MLTT/Syntax/WeakeningSimpl.v theories/MLTTSigmaId_WeakJ/Syntax/WeakeningSimpl.v
@@ -76,7 +74,6 @@ identical theories/MLTTSigmaId/Algorithmic/TypingSoundness.v theories/MLTTSigmaI
 identical theories/MLTTSigmaId/AutoSubst/Extra.v theories/MLTTSigmaId_WeakJ/AutoSubst/Extra.v
 identical theories/MLTTSigmaId/Checker/DecisionBasics.v theories/MLTTSigmaId_WeakJ/Checker/DecisionBasics.v
 identical theories/MLTTSigmaId/Fundamental/CasesConv.v theories/MLTTSigmaId_WeakJ/Fundamental/CasesConv.v
-identical theories/MLTTSigmaId/Fundamental/CasesSig.v theories/MLTTSigmaId_WeakJ/Fundamental/CasesSig.v
 identical theories/MLTTSigmaId/LogicalRelation/Escape.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Escape.v
 identical theories/MLTTSigmaId/LogicalRelation/Examples.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Examples.v
 identical theories/MLTTSigmaId/LogicalRelation/InstKripke.v theories/MLTTSigmaId_WeakJ/LogicalRelation/InstKripke.v

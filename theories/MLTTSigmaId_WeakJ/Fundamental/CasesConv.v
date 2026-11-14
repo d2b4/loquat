@@ -6,7 +6,8 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Fundamental.v at commit 9ca549d, its section Fundamental
     from FundTmEqRefl to FundTmEqEmptyElimCong; the cases of Σ and
-    identity types are in MLTTSigmaId_WeakJ.Fundamental.CasesSig and .CasesId.
+    identity types are in LibLogRel.FundamentalCasesSig and
+    MLTTSigmaId_WeakJ.Fundamental.CasesId.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
 
@@ -18,7 +19,7 @@ From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId_WeakJ.Validity Require Import IrrelevancePER ValidityTactics.
 From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Import Nat Empty.
-From Loquat.MLTTSigmaId_WeakJ.Fundamental Require Import Definitions.
+From Loquat.LibLogRel Require Import FundamentalDef.
 
 Set Primitive Projections.
 Set Universe Polymorphism.

@@ -19,7 +19,7 @@ From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity IrrelevancePER ValidityTactics.
 From Loquat.LibLogRel Require HoistLetIn.
 From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Import Universe Id IdElim.
-From Loquat.MLTTSigmaId_WeakJ.Fundamental Require Import Definitions.
+From Loquat.LibLogRel Require Import FundamentalDef.
 
 Set Primitive Projections.
 Set Universe Polymorphism.
