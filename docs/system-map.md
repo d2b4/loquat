@@ -844,16 +844,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `LibCubical/ComGlueTypingRow.v`'s functor proves a local
-  `cshift_ctx_cons` from its field `cshift_ctx_def` (found 2026-11-13),
-  though every row that gives its fields includes `RowFiberTyping.v`,
-  which binds `cshift_ctx_cons` for `LibCubical/FiberTypingRow.v`'s and
-  `WeakGlueTypingRow.v`'s module types. Fixing it gains a field in
-  place of a restated lemma. What builds on it: the tactic `inc_cof` and
-  two proofs of the functor. Fix: make `cshift_ctx_cons` a field of
-  `ComGlueJudgments` and drop the local lemma; `cshift_ctx_def` stays,
-  since a proof reads it through `incl_map`; no row and no headline
-  statement changes.
 - Three section headers of `LibCubical` cite a deleted file (found
   2026-11-13): `CircleTyping.v`, `ComUTyping.v` and `IdentitySquare.v`
   say "As in [FiberTyping.v], each lemma takes ...", but 3255bad8

@@ -79,6 +79,8 @@ Module Type ComGlueJudgments.
   (** C1a's and the row's definitions and computations, which the row
       proves by [eq_refl]. *)
   Parameter Inline cshift_ctx_def : forall phi, cshift_ctx phi = map cshift phi.
+  Parameter Inline cshift_ctx_cons : forall a phi,
+    cshift_ctx (a :: phi) = cshift a :: cshift_ctx phi.
   Parameter Inline cshift_cor : forall a c, cshift (cor a c) = cor (cshift a) (cshift c).
   Parameter Inline ty_dsubst1_glue : forall r a T f B, ty_dsubst1 r (TGlue a T f B) =
     TGlue (csubst1 r a) (ty_dsubst1 r T) (tm_dsubst1 r f) (ty_dsubst1 r B).
@@ -224,9 +226,6 @@ Module Type ComGlueJudgments.
 End ComGlueJudgments.
 
 Module Make (Import R : ComGlueJudgments).
-
-Local Lemma cshift_ctx_cons a phi : cshift_ctx (a :: phi) = cshift a :: cshift_ctx phi.
-Proof. now rewrite !cshift_ctx_def. Qed.
 
 (** Close an inclusion of cofibration contexts, through the contexts
     that the proofs name. *)
