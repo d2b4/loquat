@@ -4,7 +4,8 @@
     takes, the fields of `LibCubical/KanSystemsRow.v`'s [KanJudgments],
     each bound to C4's own. With them, C4's well-formed contexts and its
     rule of variables, which `RowEquivTyping.v` takes, and through it
-    `RowCtxConv.v`.
+    `RowCtxConv.v`; and its booleans, which `RowConsistency.v` and
+    `RowSysFaces.v` take.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -24,6 +25,9 @@ Module R <: Loquat.LibCubical.KanSystemsRow.KanJudgments.
   Definition entails := Loquat.CartesianInterval.Entailment.entails.
   Definition cof_le := Loquat.CartesianInterval.Stability.cof_le.
   Definition abort := Loquat.CartesianUniverses.Syntax.abort.
+  Definition TBool := Loquat.CartesianUniverses.Syntax.TBool.
+  Definition ttrue := Loquat.CartesianUniverses.Syntax.ttrue.
+  Definition tfalse := Loquat.CartesianUniverses.Syntax.tfalse.
   Definition wf_ty := Loquat.CartesianUniverses.Typing.wf_ty.
   Definition has_ty := Loquat.CartesianUniverses.Typing.has_ty.
   Definition ty_eq := Loquat.CartesianUniverses.Typing.ty_eq.

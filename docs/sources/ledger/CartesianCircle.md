@@ -270,7 +270,8 @@ published version). No code is adapted.
 | `CartesianCircle/NfOfInv.v` | written | C2's `NfOfInv.v`, with the circle's normal forms |
 | `CartesianCircle/NfOfCtx.v` | written | C2's `NfOfCtx.v`, with the circle's normal forms |
 | `CartesianCircle/SysLaws.v` | written | C2's `Representatives.v`, its section on the unifiers of systems, and `Uniqueness.v`'s lemmas on contexts, lists of equations and families |
-| `CartesianCircle/SysFaces.v` | written | C2's `SysFaces.v` |
+| `CartesianCircle/SysFaces.v` | written | C2's `SysFaces.v`; its proofs are LibCubical's, by the functor of `LibCubical/SysFacesRow.v` at `RowSysFaces.v` since 2026-11-13 |
+| `CartesianCircle/RowSysFaces.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowOpenTermsGlue.v` with C1a's faces, their disjunction and unifiers, the definition of `sys_ok` and the laws of these definitions, and the rules and lemmas of its judgments, for `LibCubical/SysFacesRow.v` |
 | `CartesianCircle/NfOfUnique.v` | written | C2's `NfOfUnique.v`, with the circle's cases |
 | `CartesianCircle/GluingS1.v` | written | C2's clause at `bool` in its `Gluing.v`, as an inductive relation at the circle: normal forms other than compositions by `NfOf.v`, and a stuck composition by a composition the term equals, its tube and base glued; Sterling and Angiuli, arXiv 2101.11479v2, Figs. 10 and 11, p. 21, for the stuck composition |
 | `CartesianCircle/Gluing.v` | written | C2's `Gluing.v`, its clause at `bool` as revised in C2's (d6b5), with the clause at the circle of `GluingS1.v`; Hu, Jang and Pientka, JFP 33 (2023), §7.2 (from p. 30), through C2's and C1c's, differing from it as C2's does |

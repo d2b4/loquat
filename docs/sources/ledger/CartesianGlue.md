@@ -296,7 +296,8 @@ Licata, "Syntax and models of Cartesian cubical type theory" (MSCS 31,
 | `CartesianGlue/NfOfInv.v` | written | C2's `Inversion.v`, inverting a derivation by its head up to equality |
 | `CartesianGlue/NfOfCtx.v` | written | C2's `Substitution.v` at the identity substitution |
 | `CartesianGlue/NfOfRen.v` | written | C2's `Renaming.v`, for the relation of `NfOf.v` |
-| `CartesianGlue/SysFaces.v` | written | C2's `FaceDecision.v`, at a system's faces |
+| `CartesianGlue/SysFaces.v` | written | C2's `FaceDecision.v`, at a system's faces; its proofs are LibCubical's, by the functor of `LibCubical/SysFacesRow.v` at `RowSysFaces.v` since 2026-11-13 |
+| `CartesianGlue/RowSysFaces.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowOpenTermsGlue.v` with C1a's faces, their disjunction and unifiers, the definition of `sys_ok` and the laws of these definitions, and the rules and lemmas of its judgments, for `LibCubical/SysFacesRow.v` |
 | `CartesianGlue/NfOfUnique.v` | written | C2's `Uniqueness.v`, with systems related at the faces' instances |
 | `CartesianGlue/Plain.v` | written | No source treats the restriction; Sterling and Angiuli, LICS 2021, arXiv 2101.11479v2, Fig. 7, p. 9, for normal Glue types with partial elements |
 | `CartesianGlue/NbeSemEquiv.v` | written | `EquivTyping.v`'s `equiv_eq`; Angiuli et al., MSCS 31 (2021), §2.7 (pp. 442–443) |
