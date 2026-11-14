@@ -18,8 +18,12 @@ is done.
     line (`NbeKanLineAll.v`), the predicate as a relation between
     types (`NbeKanLineEq.v`) and at each type former
     (`NbeKanLineCong.v`), and the semantic rules of composition
-    (`NbeSemCom.v`): next C4's `NbeSemComTypes.v`, with the equations
-    of composition at the new types.
+    (`NbeSemCom.v`) and its equations at C4's types
+    (`NbeSemComTypes.v`, `NbeSemComGlue.v`): next the semantic rules
+    of the new types' introductions and eliminations, which C4 lacks,
+    then the equations of composition at them (`E_com_zero`,
+    `E_com_succ`, `E_com_inl`, `E_com_inr`, `E_com_id`), whose right
+    sides they type.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
     their clauses at the new types.
     C4's readings of a stuck composition on
