@@ -32,7 +32,6 @@ Module R <: Loquat.LibCubical.OpenKanSigmaRow.OpenKanSigmaJudgments.
   Definition kan_ok_fill := Loquat.CartesianCircle.FillTyping.kan_ok_fill nil.
   Definition kan_ok_sigma_fst := Loquat.CartesianCircle.ComPiSigmaTyping.kan_ok_sigma_fst.
   Definition kan_ok_sigma_snd := Loquat.CartesianCircle.ComPiSigmaTyping.kan_ok_sigma_snd.
-  Definition fill_tube := Loquat.CartesianCircle.FillTyping.fill_tube nil.
   Definition ocomp_proj := Loquat.CartesianCircle.OpenComputability.ocomp_proj.
   Definition wf_ctx_dshift := Loquat.CartesianCircle.DimStability.wf_ctx_dshift nil.
 End R.

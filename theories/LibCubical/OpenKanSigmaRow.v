@@ -200,9 +200,10 @@ Module Type OpenKanSigmaJudgments.
     kan_ok (map (csubst sigma) phi) (dctx sigma Gamma) (ty_dsubst (dup sigma) A)
       (dsubst sigma r) (dsubst sigma r') (csubst sigma a) (tm_dsubst (dup sigma) t)
       (tm_dsubst sigma b).
-  Parameter Inline fill_tube : forall Gamma A r r' a t b,
-    kan_ok [] Gamma A r r' a t b ->
-    tm_eq [cshift a] (dshift_ctx Gamma) (fill A r a t b) t A.
+  Parameter Inline fill_tube : forall phi Gamma A r r' a t b,
+    kan_ok phi Gamma A r r' a t b ->
+    tm_eq (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) (fill A r a t b) t A.
+  Parameter Inline cshift_ctx_nil : cshift_ctx [] = [].
   Parameter Inline tm_eq_dsubst_cof : forall phi Gamma t u A, tm_eq phi Gamma t u A -> forall sigma,
     tm_eq (map (csubst sigma) phi) (dctx sigma Gamma) (tm_dsubst sigma t) (tm_dsubst sigma u)
       (ty_dsubst sigma A).
@@ -334,7 +335,7 @@ Proof.
       [exact HGt | | exact H2].
     destruct (ocompfam_stage _ _ _ theta Hfam HGt) as (_ & _ & Heq).
     apply Heq; [exact H1 | exact (ocomp_dsubst theta _ _ _ HF) |].
-    pose proof (fill_tube _ _ _ _ _ _ _ HK1) as Ht.
+    pose proof (fill_tube [] _ _ _ _ _ _ _ HK1) as Ht; rewrite cshift_ctx_nil in Ht.
     pose proof (tm_eq_dsubst_cof _ _ _ _ _ Ht theta) as Ht'.
     rewrite tm_dsubst_fst in Ht'.
     apply E_sym, (tm_eq_cof_le _ _ _ _ _ _ Ht'), cof_le_intro; intros c [<- | []]; exact Hth. }

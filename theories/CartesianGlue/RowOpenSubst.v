@@ -1,9 +1,10 @@
 (** C2's row of computable substitutions: the row of
-    `RowWeakGlueTyping.v` (since 2026-11-13; of `RowFiberTyping.v`, and
-    of `RowFillTyping.v` before), with C2's computability of open types
-    and terms, its renamings, and the computations, laws, rules and
-    lemmas that `LibCubical/OpenSubstRow.v`'s [OpenSubstJudgments]
-    takes, each bound to C2's own. `RowOpenIntro.v` extends it.
+    `RowComGlueTyping.v` (since 2026-11-13; of `RowWeakGlueTyping.v`,
+    `RowFiberTyping.v`, and of `RowFillTyping.v` before), with C2's
+    computability of open types and terms, its renamings, and the
+    computations, laws, rules and lemmas that
+    `LibCubical/OpenSubstRow.v`'s [OpenSubstJudgments] takes, each bound
+    to C2's own. `RowOpenIntro.v` extends it.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -14,11 +15,11 @@
     License: MIT. *)
 
 From Loquat.CartesianGlue Require ContextLaws DimStability OpenComputability OpenStability
-  OpenTypes Reflection Restriction RowWeakGlueTyping Substitution.
+  OpenTypes Reflection Restriction RowComGlueTyping Substitution.
 From Loquat.LibCubical Require OpenSubstRow.
 
 Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
-  Include Loquat.CartesianGlue.RowWeakGlueTyping.R.
+  Include Loquat.CartesianGlue.RowComGlueTyping.R.
   Definition ren_ok := Loquat.CartesianGlue.ContextLaws.ren_ok.
   Definition ocompty := Loquat.CartesianGlue.OpenTypes.ocompty.
   Definition ocomp := Loquat.CartesianGlue.OpenComputability.ocomp.

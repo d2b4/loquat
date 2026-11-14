@@ -3,13 +3,15 @@
     unifiers, the computations and laws of its substitutions of
     dimensions, and the rules and lemmas that `LibCubical/KanTyping.v`
     takes, the fields of `LibCubical/KanTypingRow.v`'s
-    [KanTypingJudgments], each bound to C3's own. With them, the
-    shift of dimensions in contexts and the equality of types at an
-    instance, which `RowPathInversion.v` and `RowOpenSubst.v` both take,
-    and the composition of substitutions of dimensions in contexts,
-    which `RowPathInversion.v` and `RowOpenInstances.v` both take,
-    and the substitution of one dimension in an equality of types,
-    which `RowPathInversion.v` and `RowOpenTypeEqGlue.v` both take.
+    [KanTypingJudgments], each bound to C3's own. With them, the shift
+    of dimensions in contexts and the equality of types at an instance,
+    which `RowPathInversion.v` and `RowOpenSubst.v` both take, and the
+    composition of substitutions of dimensions in contexts, which
+    `RowPathInversion.v` and `RowOpenInstances.v` both take, and the
+    substitution of one dimension in an equality of types, which
+    `RowPathInversion.v` and `RowOpenTypeEqGlue.v` both take, and the
+    substitution of one dimension in a type, which `RowPathInversion.v`
+    and `RowComGlueTyping.v` both take.
 
     Source: Written here, as the reuse pilot's rows
     (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias
@@ -58,4 +60,5 @@ Module R <: Loquat.LibCubical.KanTypingRow.KanTypingJudgments.
   Definition ty_eq_inst := Loquat.CartesianCircle.Restriction.ty_eq_inst.
   Definition dctx_comp := Loquat.CartesianCircle.ContextLaws.dctx_comp.
   Definition ty_eq_dsubst1 := Loquat.CartesianCircle.DimStability.ty_eq_dsubst1.
+  Definition wf_ty_dsubst1 := Loquat.CartesianCircle.DimStability.wf_ty_dsubst1.
 End R.

@@ -179,7 +179,6 @@ near theories/CartesianUniverses/SysFaces.v  of theories/CartesianCircle/SysFace
 near theories/CartesianUniverses/KanTyping.v  of theories/CartesianPiSigma/KanTyping.v, both route (b) since 2026-11-13: the Include of LibCubical/KanTypingRow.v at the rung's own row, com_path_base, com_path_parts and dext; no proof changes, only the row named and the header
 near theories/CartesianTarget/Abstraction.v  of theories/CartesianUniverses/Abstraction.v, made before the check began on 2026-11-13
 near theories/CartesianTarget/CircleTyping.v  of theories/CartesianUniverses/CircleTyping.v, made before the check began on 2026-11-13
-near theories/CartesianTarget/ComGlueTyping.v  of theories/CartesianCircle/ComGlueTyping.v, made before the check began on 2026-11-13
 near theories/CartesianTarget/ComPathTyping.v  of theories/CartesianUniverses/ComPathTyping.v, made before the check began on 2026-11-13
 near theories/CartesianTarget/ComPiSigmaTyping.v  of theories/CartesianUniverses/ComPiSigmaTyping.v, made before the check began on 2026-11-13
 near theories/CartesianTarget/ComUTyping.v  of theories/CartesianUniverses/ComUTyping.v, made before the check began on 2026-11-13

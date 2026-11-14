@@ -13,7 +13,6 @@ identical theories/CartesianGlue/Induction.v theories/CartesianPiSigma/Induction
 identical theories/CartesianGlue/OpenKan.v theories/CartesianPiSigma/OpenKan.v
 identical theories/CartesianCircle/IdentityEquiv.v theories/CartesianGlue/IdentityEquiv.v  not converted: it states the identity equivalence of bool alone, not of any type as LibCubical/IdentityEquiv.v does for C4 and C5, so that functor does not give it, and its proofs unfold its definitions and compute with cbn before applying the rung's rules; left by (p3)'s fourth batch
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianGlue/TypingInversion.v  stays copied: if_inv, com_inv and split_inv go by induction on the rung's typing and inversion on its terms, and subst_ok_conv by inversion on its contexts, which a row could carry only as the lemmas themselves
-identical theories/CartesianCircle/ComGlueTyping.v theories/CartesianGlue/ComGlueTyping.v
 identical theories/CartesianCircle/ComPathTyping.v theories/CartesianGlue/ComPathTyping.v
 identical theories/CartesianCircle/ComPiSigmaTyping.v theories/CartesianGlue/ComPiSigmaTyping.v
 identical theories/CartesianCircle/Restriction.v theories/CartesianGlue/Restriction.v

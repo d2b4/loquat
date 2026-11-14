@@ -26,7 +26,6 @@ Module R <: Loquat.LibCubical.OpenGlueRulesRow.OpenGlueRulesJudgments.
   Definition entails_dec := Loquat.CartesianInterval.Decision.entails_dec.
   Definition T_unglue := Loquat.CartesianGlue.Typing.T_unglue.
   Definition E_glue_face := Loquat.CartesianGlue.Typing.E_glue_face.
-  Definition E_unglue := Loquat.CartesianGlue.Typing.E_unglue.
   Definition E_unglue_beta := Loquat.CartesianGlue.Typing.E_unglue_beta.
   Definition has_ty_ren := Loquat.CartesianGlue.Renaming.has_ty_ren.
   Definition tm_eq_ren := Loquat.CartesianGlue.Renaming.tm_eq_ren.
