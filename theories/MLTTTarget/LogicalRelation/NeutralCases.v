@@ -2,8 +2,11 @@
     a term relation, and the cases of the relation but Π, Σ, unit,
     booleans and sums: the decodings of neutral codes are reducible
     types, and convertible neutrals are related by the term relations of
-    universes, neutral types, natural numbers, the empty type and
-    identity types.
+    universes. Those of neutral types, natural numbers, the empty type
+    and identity types, generic over the terms, are
+    LibLogRel.LogRelNeutralCasesProp's, abbreviated here at this
+    system's formers, and the property is
+    LibLogRel.LogRelNeutralParamProp's.
 
     Reflection is stated for neutrals that are not lifts. The decoding
     of a lifted neutral code reduces to the decoding of the code, whose
@@ -14,8 +17,7 @@
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Neutral.v at commit 9ca549d: neu, neU,
-    reflect, reflect_U, reflect_ne, reflect_Nat, reflect_Empty and
-    reflect_Id.
+    reflect and reflect_U.
 
     The file is D3's MLTTUniverses.LogicalRelation.NeutralCases,
     unchanged but for its imports, which give D5's terms and
@@ -30,15 +32,24 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.LogicalRelation Require Import Reduction.
+From Loquat.LibLogRel Require LogRelNeutralParamProp LogRelNeutralCasesProp.
+
+(** [R] reflects the neutrals of [A] that are not lifts: LibLogRel's
+    property, at this system's test for a lift. *)
+Notation Reflects := (LogRelNeutralParamProp.Reflects isLift).
+
+(** LibLogRel's reflection at neutral types, natural numbers, the
+    empty type and identity types, at this system's formers. *)
+Notation neRedTmEq_reflect := LogRelNeutralCasesProp.neRedTmEq_reflect.
+Notation NatRedTmEq_reflect := (LogRelNeutralCasesProp.NatRedTmEq_reflect (isLift := isLift)
+  NatPos (fun _ h => convty_nat h)).
+Notation EmptyRedTmEq_reflect := (LogRelNeutralCasesProp.EmptyRedTmEq_reflect (isLift := isLift)
+  (fun _ h => convty_empty h)).
+Notation IdRedTmEq_reflect := (LogRelNeutralCasesProp.IdRedTmEq_reflect (isLift := isLift)
+  (fun _ _ _ => IdPos)).
 
 Section NeutralCases.
   Context `{GenericTypingProperties}.
-
-  (** [R] reflects the neutrals of [A] that are not lifts. *)
-  Definition Reflects (Γ : context) (A : term) (R : term -> term -> Prop)
-    : Prop :=
-    forall n n', isLift n = false -> isLift n' = false ->
-      [Γ |- n : A] -> [Γ |- n' : A] -> [Γ |- n ~ n' : A] -> R n n'.
 
   (** ** Neutral types *)
 
@@ -96,60 +107,6 @@ Section NeutralCases.
       + exact (LR_neu ln ln' hn hn' hc).
       + exact (redty_elLifts k hn (convneu_whne hc)).
       + exact (redty_elLifts m hn' (convneu_whne (symmetry hc))).
-  Qed.
-
-  (** ** Neutral types, natural numbers, the empty type and identity
-      types *)
-
-  Lemma neRedTmEq_reflect {Γ A B} (neA : neRedTy Γ A B) :
-    Reflects Γ A (neRedTmEq Γ (neRedTy_ty neA)).
-  Proof.
-    intros n n' _ _ tyn tyn' h.
-    pose proof (red_whnf_conv (neRedTy_redL _ _ _ neA) (neRedTy_eq _ _ _ neA))
-      as hA.
-    apply (Build_neRedTmEq _ _ _ _ n n').
-    - exact (redtmwf_refl (ty_conv tyn hA)).
-    - exact (redtmwf_refl (ty_conv tyn' hA)).
-    - exact (convneu_conv h hA).
-  Qed.
-
-  Lemma NatRedTmEq_reflect {Γ A} :
-    [Γ |- A :⤳*: tNat] -> Reflects Γ A (NatRedTmEq Γ).
-  Proof.
-    intros redA n n' _ _ tyn tyn' h.
-    assert (hA : [Γ |- A ≅ tNat])
-      by (eapply red_whnf_conv; [exact redA|];
-        eapply convty_nat, wfc_wft, tyr_wf_l, redA).
-    pose proof (ty_conv tyn hA) as hn; pose proof (ty_conv tyn' hA) as hn'.
-    pose proof (convneu_conv h hA) as hc.
-    apply (Build_NatRedTmEq _ n n' (redtmwf_refl hn) (redtmwf_refl hn')).
-    - apply convtm_convneu; [constructor|exact hc].
-    - constructor; assumption.
-  Qed.
-
-  Lemma EmptyRedTmEq_reflect {Γ A} :
-    [Γ |- A :⤳*: tEmpty] -> Reflects Γ A (EmptyRedTmEq Γ).
-  Proof.
-    intros redA n n' _ _ tyn tyn' h.
-    assert (hA : [Γ |- A ≅ tEmpty])
-      by (eapply red_whnf_conv; [exact redA|];
-        eapply convty_empty, wfc_wft, tyr_wf_l, redA).
-    pose proof (ty_conv tyn hA) as hn; pose proof (ty_conv tyn' hA) as hn'.
-    econstructor; [exact (redtmwf_refl hn)|exact (redtmwf_refl hn')
-      |exact hn|exact hn'|exact (convneu_conv h hA)].
-  Qed.
-
-  Lemma IdRedTmEq_reflect {Γ A B} (IA : IdRedTy Γ A B) RT :
-    Reflects Γ A (IdRedTmEq IA RT).
-  Proof.
-    intros n n' _ _ tyn tyn' h.
-    pose proof (red_whnf_conv (IdRedTy_redL _ _ _ IA) (IdRedTy_eq _ _ _ IA))
-      as hA.
-    pose proof (ty_conv tyn hA) as hn; pose proof (ty_conv tyn' hA) as hn'.
-    pose proof (convneu_conv h hA) as hc.
-    econstructor; [exact (redtmwf_refl hn)|exact (redtmwf_refl hn')| |].
-    - apply convtm_convneu; [constructor|exact hc].
-    - constructor; assumption.
   Qed.
 
 End NeutralCases.

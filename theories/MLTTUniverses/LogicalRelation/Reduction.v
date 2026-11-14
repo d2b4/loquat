@@ -22,6 +22,12 @@ From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Irrelevance
   Symmetry.
 
+From Loquat.LibLogRel Require LogRelNeutralCasesProp.
+
+(** A type is convertible to the weak-head normal form it reduces to,
+    when that form is convertible to some type: LibLogRel's. *)
+Notation red_whnf_conv := LogRelNeutralCasesProp.red_whnf_conv.
+
 Section Reduction.
   Context `{GenericTypingProperties}.
 
@@ -61,16 +67,6 @@ Section Reduction.
     intros h ne; induction n as [|n ih]; [exact (redty_refl (wft_el h))|].
     etransitivity; [|exact ih].
     exact (redty_elLift (ty_lifts n h) (whne_lifts n a ne)).
-  Qed.
-
-  (** A type is convertible to the weak-head normal form it reduces to,
-      when that form is convertible to some type. *)
-  Lemma red_whnf_conv {Γ A X Y} :
-    [Γ |- A :⤳*: X] -> [Γ |- X ≅ Y] -> [Γ |- A ≅ X].
-  Proof.
-    intros hA hXY; eapply convty_wfexp; [exact hA|apply redtywf_refl|].
-    - exact (tyr_wf_r hA).
-    - etransitivity; [exact hXY|symmetry; exact hXY].
   Qed.
 
   (** ** Types *)
