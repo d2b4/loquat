@@ -440,3 +440,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSemNat.v` | written | C5's `NbeSemForm.v`, `NbeSemCodes.v` and `NbeSemLiftCon.v` for `bool`; C4 has no natural numbers, empty type or unit, new |
 | `CartesianTarget/NbeSemSum.v` | written | C5's `NbeSemForm.v` for `Σ` types and `bool`; C4 has no sums, new |
 | `CartesianTarget/NbeSemCodesSum.v` | written | C5's `NbeUrbCodes.v`, `NbeSemCodesPi.v` and `NbeSemLiftCodes.v` for the codes of `Σ` types; C4 has no sums, new |
+| `CartesianTarget/NbeSemId.v` | written | C5's `NbeSemPath.v` for path types, `NbeSemSum.v` for sums and `NbeKanIdPair.v` for pairs related at an identity type; C4 has no identity types, new |
