@@ -1,12 +1,11 @@
 (** The typing of the right sides of the circle's equations, generic
     over the terms and the judgments: [l] and an equal [l'] at an
     endpoint of the loop, the congruence of [s1ind], its equation at
-    [loop], and its equation on a composition in [S1]. As in
-    [FiberTyping.v], each lemma takes the row's syntax, judgments and
-    definitions, and the rules and lemmas its proof uses as arguments,
-    every one of them in the order of the section below. A row's
-    inversion of [s1ind] and its syntactic laws are hypotheses that it
-    proves.
+    [loop], and its equation on a composition in [S1]. Each lemma takes
+    the row's syntax, judgments and definitions, and the rules and
+    lemmas its proof uses as arguments, every one of them in the order
+    of the section below. A row's inversion of [s1ind] and its syntactic
+    laws are hypotheses that it proves.
 
     Source: Written here, following Sterling and Angiuli, Normalization
     for Cubical Type Theory, LICS 2021, arXiv 2101.11479v2, Fig. 2

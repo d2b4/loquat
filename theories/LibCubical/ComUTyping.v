@@ -6,10 +6,10 @@
     equivalences is the coercion of the line [El t] from [r'] to [r]
     with the paper's [e] under [α], and the identity equivalence under
     [r = r'], which agree where both hold: there the coercion is the
-    identity, and [e] the identity's proof [e']. As in
-    [FiberTyping.v], each lemma takes the row's syntax, judgments and
-    definitions, and the rules and lemmas its proof uses as arguments,
-    every one of them in the order of the section below.
+    identity, and [e] the identity's proof [e']. Each lemma takes the
+    row's syntax, judgments and definitions, and the rules and lemmas
+    its proof uses as arguments, every one of them in the order of the
+    section below.
 
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical

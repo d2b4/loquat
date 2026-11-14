@@ -2,11 +2,11 @@
     type, typed, generic over the terms and the judgments: the identity
     function, and the square [q'] with its sides, in any context in
     which the fiber's point and element have the types the premise
-    states. As in [FiberTyping.v], each lemma takes C1a's cofibrations,
-    the row's syntax, judgments and definitions, and the rules and laws
-    its proof uses as arguments, every one of them in the order of the
-    section below, so that a row takes a lemma as [gen x] with a
-    notation [gen] that supplies them. The row's definitions of [hcom],
+    states. Each lemma takes C1a's cofibrations, the row's syntax,
+    judgments and definitions, and the rules and laws its proof uses as
+    arguments, every one of them in the order of the section below, so
+    that a row takes a lemma as [gen x] with a notation [gen] that
+    supplies them. The row's definitions of [hcom],
     [id_fun] and [sq_at] are hypotheses that it proves by [eq_refl], and
     the laws of its syntax are hypotheses that it proves there.
 

@@ -843,14 +843,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- Three section headers of `LibCubical` cite a deleted file (found
-  2026-11-13): `CircleTyping.v`, `ComUTyping.v` and `IdentitySquare.v`
-  say "As in [FiberTyping.v], each lemma takes ...", but 3255bad8
-  folded `LibCubical/FiberTyping.v` into the functor file
-  `FiberTypingRow.v`, which no longer follows that convention, as
-  76260761 found for twelve headers citing `OpenInstances.v`. Fixing it
-  gains headers a reader can follow. What builds on it: nothing but the
-  comments. Fix: state the convention in each header, as 76260761 did,
-  and grep every bracketed reference to a `.v` file in `LibCubical`'s
-  comments for others; no statement changes.
