@@ -114,7 +114,7 @@ published version). No code is adapted.
 | `CartesianCircle/OpenTermsCircle.v` | written | C2's `OpenTerms.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4), Fig. 10 (p. 21) |
 | `CartesianCircle/OpenFundamental.v` | written | C2's `OpenFundamental.v`; Huber, arXiv 1607.04156v2, Theorem 4.3 (p. 17), unary where it relates the images under two substitutions forced equal (Definition 4.1, p. 16), proof (p. 28) |
 | `CartesianCircle/Normalization.v` | written | C2's `Normalization.v`; Sterling and Angiuli, arXiv 2101.11479v2, §V, Theorems 41 and 42 (p. 12), the existence of an equal normal form only |
-| `CartesianCircle/NormalTrees.v` | written | C2's `NormalTrees.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23) |
+| `CartesianCircle/NormalTrees.v` | written | C2's `NormalTrees.v`; Huber, arXiv 1607.04156v2, Remark 4.18 (p. 23); its trees and theorems are LibCubical's, by the functor of `LibCubical/NormalTreesRow.v` at `RowNormalTrees.v` since 2026-11-13 |
 | `CartesianCircle/Domain.v` | written | C2's `Domain.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) |
 | `CartesianCircle/Evaluation.v` | written | C2's `Evaluation.v`; Sterling and Angiuli, arXiv 2101.11479v2, Fig. 10 (p. 21) for the reification of `fhcom`, Fig. 11 (p. 21) for `ind_S1` |
 | `CartesianCircle/FuelOrder.v` | written | C2's `FuelOrder.v`; Abel, habilitation thesis, §3.2 (p. 21) |
@@ -392,6 +392,7 @@ published version). No code is adapted.
 | `CartesianCircle/CheckerCases.v` | written | C2's `CheckerCases.v` |
 | `CartesianCircle/CheckerTypes.v` | written | C2's `CheckerTypes.v`; Angiuli et al., MSCS 31 (2021), published version, §2.11; its deciders are LibCubical's, by the functor of `LibCubical/CheckerTypesRow.v` at `RowCheckerTypes.v` since 2026-11-13 |
 | `CartesianCircle/RowCheckerTypes.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowPrimes.v` with C3's types of decisions (`CheckerCases.v`), for `LibCubical/CheckerTypesRow.v` |
+| `CartesianCircle/RowNormalTrees.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowPrimes.v` with C1a's order unfolded and normal forms of cofibrations, C3's shapes, normal forms, normalization at an instance and rules of systems, for `LibCubical/NormalTreesRow.v` |
 | `CartesianCircle/CheckerRules.v` | written | C2's `CheckerRules.v` |
 | `CartesianCircle/CheckerIntro.v` | written | C2's `CheckerIntro.v` |
 | `CartesianCircle/CheckerGlue.v` | written | C2's `CheckerGlue.v`; Angiuli et al., MSCS 31 (2021), published version, §2.11; Huber, arXiv 1607.04156v2, §3, rule Gl-E (p. 7), through `HypInversion.v`, from which it differs as `Injectivity.v` does, under prime hypotheses only |

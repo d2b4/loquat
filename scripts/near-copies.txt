@@ -37,7 +37,6 @@ near theories/CartesianGlue/NbeSemPath.v  of theories/CartesianPiSigma/NbeSemPat
 near theories/CartesianGlue/NbeSemPi.v  of theories/CartesianPiSigma/NbeSemPi.v, made before the check began on 2026-11-13
 near theories/CartesianGlue/NbeSim.v  of theories/CartesianPiSigma/NbeSim.v, made before the check began on 2026-11-13
 near theories/CartesianGlue/NormalSystems.v  of theories/CartesianPiSigma/NormalSystems.v, made before the check began on 2026-11-13
-near theories/CartesianGlue/NormalTrees.v  of theories/CartesianPiSigma/NormalTrees.v, made before the check began on 2026-11-13
 near theories/CartesianGlue/Normalization.v  of theories/CartesianPiSigma/Normalization.v, made before the check began on 2026-11-13
 near theories/CartesianGlue/OpenIf.v  of theories/CartesianPiSigma/OpenIf.v, made before the check began on 2026-11-13
 near theories/CartesianGlue/ReadingLaws.v  of theories/CartesianPiSigma/ReadingLaws.v, made before the check began on 2026-11-13
