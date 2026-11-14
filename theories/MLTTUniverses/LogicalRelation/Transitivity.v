@@ -23,11 +23,21 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Irrelevance
-  Symmetry TransitivityCases TransitivityParts.
-From Loquat.LibLogRel Require Import LogRelTransitivityParamProp.
+  Symmetry TransitivityCases.
+From Loquat.LibLogRel Require Import LogRelTransitivityParamProp
+  LogRelTransitivityPartsProp.
 
 Section Transitivity.
   Context `{GenericTypingProperties}.
+
+  (** LibLogRel's statement of transitivity for one derivation, and its
+      factor lemma, at this system's relation. *)
+  Local Notation TransAt := (LogRelTransitivityPartsProp.TransAt LogRel).
+  Local Notation param_trans := (LogRelTransitivityPartsProp.param_trans LogRel
+    (fun _ _ _ _ _ _ _ _ h h' => LogRel_irrel h h')
+    (fun _ _ _ _ _ _ _ _ h h' => LogRel_irrel_right h h')
+    (fun _ _ _ _ _ h => LogRel_sym h)
+    (fun _ _ _ _ _ _ h e => LR_rel_equiv h e)).
 
   Lemma neR_whnf {Γ A B} (neA : neRedTy Γ A B) :
     whnf (tEl (neRedTy_tyR Γ A B neA)).
@@ -60,7 +70,7 @@ Section Transitivity.
     (forall j, j < l -> forall Γ A B R, LogRel j Γ A B R -> TransAt j Γ A B R) ->
     forall Γ A B R, LR l (LogRelBelow l) Γ A B R -> TransAt l Γ A B R.
   Proof.
-    intros hlow Γ A B R h; unfold TransAt, LogRel.
+    intros hlow Γ A B R h; unfold LogRelTransitivityPartsProp.TransAt, LogRel.
     induction h as [Γ A B R [j hj redA redB] hE|Γ A B R neA hE
       |Γ A B R ΠA RA RB hdom ihdom hcod ihcod hE
       |Γ A B R ΣA RA RB hdom ihdom hcod ihcod hE

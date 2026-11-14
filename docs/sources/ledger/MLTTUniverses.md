@@ -72,7 +72,6 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/Irrelevance.v` | written | LogRel-Coq `theories/LogicalRelation/Irrelevance.v` at `9ca549d` [34] |
 | `MLTTUniverses/LogicalRelation/Symmetry.v` | written | LogRel-Coq `theories/LogicalRelation/Symmetry.v` at `9ca549d` [36] |
 | `MLTTUniverses/LogicalRelation/TransitivityCases.v` | written | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d` [37] |
-| `MLTTUniverses/LogicalRelation/TransitivityParts.v` | written | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d`, the record `trans` and the `factor` lemma |
 | `MLTTUniverses/LogicalRelation/Transitivity.v` | written | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d` [39] |
 | `MLTTUniverses/LogicalRelation/WeakeningCases.v` | written | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d` [40]; the lemmas moved to `LibLogRel/LogRelWeakeningCasesProp.v` on 2026-11-14, this file giving the renaming laws of this system's formers |
 | `MLTTUniverses/LogicalRelation/Weakening.v` | written | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d` [42] |
@@ -211,7 +210,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 35. Removed on 2026-11-14: `LogicalRelation/SymmetryCases.v` moved to `LibLogRel/LogRelSymmetryCasesProp.v` and `LibLogRel/LogRelSymmetryParamProp.v` (note 115 of LibLogRel's ledger).
 36. `MLTTUniverses/LogicalRelation/Symmetry.v`: `symLR`, the symmetric derivation carrying the flipped term relation; McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3`, `per_univ_elem_sym`, `per_elem_sym` and `per_univ_elem_left_irrel`, with the lower levels by well-founded induction
 37. `MLTTUniverses/LogicalRelation/TransitivityCases.v`: `transLRne`, `transNatRedTmEq`, `transLRU`, `transIdPropEq` and `transIdRedTmEq`
-38. Removed on 2026-11-14: `LogicalRelation/TransitivityParam.v` moved to `LibLogRel/LogRelTransitivityParamProp.v` (note 116 of LibLogRel's ledger).
+38. Removed on 2026-11-14: `LogicalRelation/TransitivityParam.v` moved to `LibLogRel/LogRelTransitivityParamProp.v` (note 116 of LibLogRel's ledger), and `LogicalRelation/TransitivityParts.v` to `LibLogRel/LogRelTransitivityPartsProp.v` (note 117).
 39. `MLTTUniverses/LogicalRelation/Transitivity.v`: `transLR_rec` and `transLR`, by induction on the first derivation and inversion of the second; McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3`, `per_univ_elem_trans` and `per_elem_trans`, with the lower levels by well-founded induction
 40. `MLTTUniverses/LogicalRelation/WeakeningCases.v`: `wkU`, `wkURedTerm`, `wkIdRedTy` and the weakening of neutral types, natural numbers and identity proofs, over term relations in place of reducibility packs
 41. Removed on 2026-11-14: `LogicalRelation/WeakeningParam.v` moved to `LibLogRel/LogRelWeakeningParamProp.v` (note 114 of LibLogRel's ledger).
