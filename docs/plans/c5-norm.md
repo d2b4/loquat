@@ -44,8 +44,8 @@ is done.
     its step under the predecessor, related at `nat`, and the recursive
     call (`NbeSemNatrecStage.v`), and its congruence `E_natrec`,
     `T_natrec`, by induction on the left scrutinee's `nwf`
-    (`NbeSemNatrec.v`): next its computation rules `E_natrec_zero`,
-    `E_natrec_succ`, which the successor case types with it; then
+    (`NbeSemNatrec.v`), and its computation rules `E_natrec_zero`,
+    `E_natrec_succ` (`NbeSemNatrecComp.v`); next
     `idJ`'s, after `id_at`'s neutral case asks a reading at an identity type,
     as `sum_at`'s asks one at a sum (decisions.md, 2026-11-14),
     then the equations of composition at them (`E_com_zero`,
