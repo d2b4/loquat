@@ -2,10 +2,10 @@
     at Π, Σ, identity types and natural numbers, for the logical
     relation of the systems built from LogRel-Coq that have Σ and
     identity types, generic over the terms. The facts of weak-head
-    normal forms it uses are the classes WhRedLaws
-    (LibLogRel.GenericDeterminism) and WhTermLaws, written here, of
-    which each system's LogicalRelation/Definition/Helper.v gives an
-    instance.
+    normal forms it uses are the classes WhRedLaws and WhTermLaws
+    (LibLogRel.GenericDeterminism), of which each system's
+    LogicalRelation/Definition/Helper.v gives an instance of the
+    second.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
@@ -32,21 +32,6 @@ From Loquat.LibLogRel Require Import Tactics TermFormers JudgmentNotations Gener
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
 
 Set Universe Polymorphism.
-
-(** ** Weak-head normal terms at the formers *)
-
-(** Functions, pairs, reflexivity, zero and successors are weak-head
-    normal forms. *)
-
-Class WhTermLaws {term : Set} (whnf : term -> Type)
-  `{Lam : HasLam term} `{Zero : HasZero term} `{Succ : HasSucc term}
-  `{Pair : HasPair term} `{Refl : HasRefl term} := {
-  whnf_Lam {A t} : whnf (Lam A t) ;
-  whnf_Zero : whnf Zero ;
-  whnf_Succ {n} : whnf (Succ n) ;
-  whnf_Pair {A B a b} : whnf (Pair A B a b) ;
-  whnf_Refl {A x} : whnf (Refl A x) ;
-}.
 
 Section WhRedTmHelper.
 

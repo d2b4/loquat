@@ -17,14 +17,15 @@
     with the terms, the weak-head normal forms and the untyped reduction
     made parameters, and the proof of whredtm_ty_det by gen_typing
     written with the lemmas it uses. The class WhRedLaws is written
-    here.
+    here; WhTermLaws, the weak-head normal forms at the term formers,
+    moved here from LibLogRel.LogRelWhRedTmHelper.
 
     System: LibLogRel. Layer: semantic metatheory.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.LibLogRel Require Import Tactics JudgmentNotations
+From Loquat.LibLogRel Require Import Tactics TermFormers JudgmentNotations
   GenericJudgments RedTypeProperties RedTermBaseProperties.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws.
@@ -42,6 +43,22 @@ Class WhRedLaws {term : Set} (isType whnf whne : term -> Type)
   red_whnf_det {t u u'} :
     whnf u -> whnf u' -> red t u -> red t u' -> u = u' ;
 }.
+
+(** Functions, pairs, reflexivity, zero and successors are weak-head
+    normal forms. Moved here from LibLogRel.LogRelWhRedTmHelper, so that
+    a system can give an instance without loading the relation. *)
+
+#[universes(polymorphic)]
+Class WhTermLaws {term : Set} (whnf : term -> Type)
+  `{Lam : HasLam term} `{Zero : HasZero term} `{Succ : HasSucc term}
+  `{Pair : HasPair term} `{Refl : HasRefl term} := {
+  whnf_Lam {A t} : whnf (Lam A t) ;
+  whnf_Zero : whnf Zero ;
+  whnf_Succ {n} : whnf (Succ n) ;
+  whnf_Pair {A B a b} : whnf (Pair A B a b) ;
+  whnf_Refl {A x} : whnf (Refl A x) ;
+}.
+
 
 Section GenericDeterminism.
 

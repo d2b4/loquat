@@ -18,8 +18,9 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Escape
-  Irrelevance Symmetry Transitivity TransitivityParam Weakening Reduction
+  Irrelevance Symmetry Transitivity Weakening Reduction
   Inversion Conversion.
+From Loquat.LibLogRel Require Import LogRelTransitivityParamProp.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Sigma SigmaPair.
 
@@ -89,7 +90,7 @@ Section SigmaEta.
     { intros t ht; pose proof ht as ht'; apply hE in ht'.
       destruct ht' as [nt nt' redt redt' pairt pairt' eqt fstt sndt].
       assert (e : nt = nt').
-      { destruct (isLRPair_whnf pairt) as [w]; destruct (isLRPair_whnf pairt') as [w'].
+      { destruct (isLRPairProp_whnf pairt) as [w]; destruct (isLRPairProp_whnf pairt') as [w'].
         eapply redtmwf_det; eassumption. }
       subst nt'; exists nt; split; [|split; [exact pairt|]].
       - unfold outTy in redt; rewrite eD, eC in redt; constructor; exact redt.

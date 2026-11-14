@@ -25,8 +25,9 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.LogicalRelation Require Import Escape Irrelevance
-  Symmetry TransitivityCases TransitivityCasesUnitBoolSum TransitivityParam
+  Symmetry TransitivityCases TransitivityCasesUnitBoolSum
   TransitivityParts.
+From Loquat.LibLogRel Require Import LogRelTransitivityParamProp.
 
 Section Transitivity.
   Context `{GenericTypingProperties}.

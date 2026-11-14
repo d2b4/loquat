@@ -1,8 +1,9 @@
 (** The facts that the induction proving transitivity of D3's logical
     relation gives about the parts of two composable dependent products
     or sums: the statement of transitivity for one derivation, and from
-    it the facts that the cases in TransitivityParam ask for, with the
-    derivations of the composed type's domain and codomains.
+    it the facts that the cases in LibLogRel.LogRelTransitivityParamProp
+    ask for, with the derivations of the composed type's domain and
+    codomains.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -17,7 +18,8 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Irrelevance Symmetry
-  TransitivityCases TransitivityParam.
+  TransitivityCases.
+From Loquat.LibLogRel Require Import LogRelTransitivityParamProp.
 
 Section TransitivityParts.
   Context `{GenericTypingProperties}.

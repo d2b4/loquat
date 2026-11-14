@@ -2,8 +2,9 @@
     deterministic, and weak-head normal forms do not reduce, lifted from
     untyped reduction. The lemmas generic over the terms come from
     LibLogRel.GenericDeterminism, which this file re-exports, given the
-    facts of D5's untyped reduction as the instance WhRedLaws_term; this
-    file keeps redtmwf_det and the lemmas that name D5's forms of
+    facts of D5's untyped reduction as the instance WhRedLaws_term, and
+    its weak-head normal forms at the term formers as WhTermLaws_term;
+    this file keeps redtmwf_det and the lemmas that name D5's forms of
     functions and pairs.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
@@ -24,6 +25,11 @@ From Loquat.LibLogRel Require Export GenericDeterminism.
 #[export] Instance WhRedLaws_term : WhRedLaws isType whnf whne RedClosureAlg :=
   {| whnf_of_whne := @whnf_whne ; whnf_of_isType := isType_whnf ;
      red_whnf_eq := red_whnf ; red_whnf_det := whred_det |}.
+
+#[export] Instance WhTermLaws_term : WhTermLaws whnf :=
+  {| whnf_Lam _ _ := whnf_tLambda ; whnf_Zero := whnf_tZero ;
+     whnf_Succ _ := whnf_tSucc ; whnf_Pair _ _ _ _ := whnf_tPair ;
+     whnf_Refl _ _ := whnf_tRefl |}.
 
 Section GenericConsequences.
   Context `{ta : tag}
