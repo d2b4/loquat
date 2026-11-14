@@ -17,9 +17,9 @@
 
     License: MIT. *)
 
+From Loquat.CartesianCircle Require ComGlueLaws EquivTyping OpenInstances OpenStability
+  OpenTypes RowOpenTypeEq.
 From Loquat.CartesianInterval Require InstanceLaws Instances SyntaxLaws.
-From Loquat.CartesianCircle Require CofStability ComGlueLaws EquivTyping OpenInstances
-  OpenStability OpenTypes RowOpenTypeEq Typing.
 From Loquat.LibCubical Require OpenTypeEqGlueRow.
 
 Module R <: Loquat.LibCubical.OpenTypeEqGlueRow.OpenTypeEqGlueJudgments.
@@ -34,8 +34,6 @@ Module R <: Loquat.LibCubical.OpenTypeEqGlueRow.OpenTypeEqGlueJudgments.
   Definition csubst_id := Loquat.CartesianInterval.SyntaxLaws.csubst_id.
   Definition ty_binder_inst := Loquat.CartesianCircle.OpenInstances.ty_binder_inst.
   Definition binder_inst := Loquat.CartesianCircle.OpenInstances.binder_inst.
-  Definition TE_trans := Loquat.CartesianCircle.Typing.TE_trans.
-  Definition wf_ty_cof_cons := Loquat.CartesianCircle.CofStability.wf_ty_cof_cons.
   Definition equiv_eq := Loquat.CartesianCircle.EquivTyping.equiv_eq.
   Definition ocompty_path := Loquat.CartesianCircle.OpenTypes.ocompty_path.
   Definition ocompty_dsubst := Loquat.CartesianCircle.OpenStability.ocompty_dsubst.

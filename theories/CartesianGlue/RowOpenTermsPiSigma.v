@@ -20,7 +20,6 @@ From Loquat.LibCubical Require OpenTermsPiSigmaRow.
 
 Module R <: Loquat.LibCubical.OpenTermsPiSigmaRow.OpenTermsPiSigmaJudgments.
   Include Loquat.CartesianGlue.RowOpenWeakGlue.R.
-  Definition lam := Loquat.CartesianGlue.Syntax.lam.
   Definition tm_subst1 := Loquat.CartesianGlue.Syntax.tm_subst1.
   Definition tm_dsubst_lam sigma t := eq_refl (tm_dsubst sigma (lam t)).
   Definition tm_subst_lam tau t := eq_refl (tm_subst tau (lam t)).

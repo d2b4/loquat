@@ -13,22 +13,18 @@
 
     License: MIT. *)
 
+From Loquat.CartesianPiSigma Require ContextLaws DimStability OpenConversion OpenSubst
+  OpenTypes RowOpenSubst SubstLaws Substitution SyntaxLaws Typing.
 From Loquat.CartesianInterval Require Instances Stability.
-From Loquat.CartesianPiSigma Require ContextLaws DimStability Functionality Injectivity
-  OpenConversion OpenSubst OpenTypes Renaming RowOpenSubst SubstLaws Substitution Syntax
-  SyntaxLaws Typing.
 From Loquat.LibCubical Require OpenInstancesRow.
 
 Module R <: Loquat.LibCubical.OpenInstancesRow.OpenInstancesJudgments.
   Include Loquat.CartesianPiSigma.RowOpenSubst.R.
-  Definition TPi := Loquat.CartesianPiSigma.Syntax.TPi.
-  Definition ty_subst1 := Loquat.CartesianPiSigma.Syntax.ty_subst1.
   Definition osub := Loquat.CartesianPiSigma.OpenSubst.osub.
   Definition ocompfam := Loquat.CartesianPiSigma.OpenTypes.ocompfam.
   Definition tm_dsubst_var sigma n := eq_refl (tm_dsubst sigma (var n)).
   Definition tm_ren_var xi n := eq_refl (tm_ren xi (var n)).
   Definition ty_dsubst_pi sigma A B := eq_refl (ty_dsubst sigma (TPi A B)).
-  Definition ty_ren_pi xi A B := eq_refl (ty_ren xi (TPi A B)).
   Definition ty_subst_pi tau A B := eq_refl (ty_subst tau (TPi A B)).
   Definition osub_def := Loquat.CartesianPiSigma.OpenSubst.osub_def.
   Definition ocompfam_def Gamma A B := eq_refl (ocompfam Gamma A B).
@@ -47,18 +43,13 @@ Module R <: Loquat.LibCubical.OpenInstancesRow.OpenInstancesJudgments.
   Definition tm_subst_ext := Loquat.CartesianPiSigma.SubstLaws.tm_subst_ext.
   Definition ty_subst1_up := Loquat.CartesianPiSigma.SubstLaws.ty_subst1_up.
   Definition W_pi := Loquat.CartesianPiSigma.Typing.W_pi.
-  Definition wf_pi_inv := Loquat.CartesianPiSigma.Injectivity.wf_pi_inv.
-  Definition wf_ctx_cof_weaken := Loquat.CartesianPiSigma.Renaming.wf_ctx_cof_weaken.
-  Definition wf_ty_ren := Loquat.CartesianPiSigma.Renaming.wf_ty_ren.
   Definition subst_ok_dshift := Loquat.CartesianPiSigma.Substitution.subst_ok_dshift.
   Definition subst_ok_cof := Loquat.CartesianPiSigma.Substitution.subst_ok_cof.
-  Definition ty_eq_subst1_arg := Loquat.CartesianPiSigma.Functionality.ty_eq_subst1_arg.
   Definition osub_ok := Loquat.CartesianPiSigma.OpenSubst.osub_ok.
   Definition osub_dsubst := Loquat.CartesianPiSigma.OpenSubst.osub_dsubst.
   Definition osub_ren := Loquat.CartesianPiSigma.OpenSubst.osub_ren.
   Definition osub_scons := Loquat.CartesianPiSigma.OpenSubst.osub_scons.
   Definition wf_ty_os := Loquat.CartesianPiSigma.OpenSubst.wf_ty_os.
   Definition ocompfam_stage := Loquat.CartesianPiSigma.OpenConversion.ocompfam_stage.
-  Definition wf_ctx_dshift_cofs := Loquat.CartesianPiSigma.DimStability.wf_ctx_dshift.
   Definition wf_ty_dsubst_nil := Loquat.CartesianPiSigma.DimStability.wf_ty_dsubst.
 End R.

@@ -134,7 +134,6 @@ near theories/CartesianCircle/Whd.v  of theories/CartesianGlue/Whd.v, made befor
 near theories/CartesianUniverses/CircleTyping.v  of theories/CartesianCircle/CircleTyping.v, made before the check began on 2026-11-13
 near theories/CartesianUniverses/ComPathTyping.v  of theories/CartesianPiSigma/ComPathTyping.v, made before the check began on 2026-11-13
 near theories/CartesianUniverses/ComPiSigmaSteps.v  of theories/CartesianGlue/ComPiSigmaSteps.v, made before the check began on 2026-11-13
-near theories/CartesianUniverses/ComPiSigmaTyping.v  of theories/CartesianGlue/ComPiSigmaTyping.v, made before the check began on 2026-11-13
 near theories/CartesianUniverses/ConstSystems.v  of theories/CartesianGlue/ConstSystems.v, made before the check began on 2026-11-13
 near theories/CartesianUniverses/DimStability.v  of theories/CartesianCircle/DimStability.v, made before the check began on 2026-11-13
 near theories/CartesianUniverses/NbeBeta.v  of theories/CartesianPiSigma/NbeBeta.v, made before the check began on 2026-11-13
@@ -180,7 +179,6 @@ near theories/CartesianUniverses/KanTyping.v  of theories/CartesianPiSigma/KanTy
 near theories/CartesianTarget/Abstraction.v  of theories/CartesianUniverses/Abstraction.v, made before the check began on 2026-11-13
 near theories/CartesianTarget/CircleTyping.v  of theories/CartesianUniverses/CircleTyping.v, made before the check began on 2026-11-13
 near theories/CartesianTarget/ComPathTyping.v  of theories/CartesianUniverses/ComPathTyping.v, made before the check began on 2026-11-13
-near theories/CartesianTarget/ComPiSigmaTyping.v  of theories/CartesianUniverses/ComPiSigmaTyping.v, made before the check began on 2026-11-13
 near theories/CartesianTarget/ComUTyping.v  of theories/CartesianUniverses/ComUTyping.v, made before the check began on 2026-11-13
 near theories/CartesianTarget/IdentitySquare.v  of theories/CartesianUniverses/IdentitySquare.v, made before the check began on 2026-11-13
 near theories/CartesianTarget/NbeAbsCong.v  of theories/CartesianUniverses/NbeAbsCong.v, made before the check began on 2026-11-13

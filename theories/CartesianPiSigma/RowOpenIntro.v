@@ -14,29 +14,22 @@
 
     License: MIT. *)
 
-From Loquat.CartesianPiSigma Require ContextLaws DimStability Injectivity
-  OpenComputability OpenConversion OpenInstances OpenStability OpenTypes Presupposition
-  RowOpenInstances SubstLaws Syntax Typing.
+From Loquat.CartesianPiSigma Require ContextLaws DimStability OpenComputability
+  OpenConversion OpenInstances OpenStability OpenTypes Presupposition RowOpenInstances
+  Syntax Typing.
 From Loquat.LibCubical Require OpenIntroRow.
 
 Module R <: Loquat.LibCubical.OpenIntroRow.OpenIntroJudgments.
   Include Loquat.CartesianPiSigma.RowOpenInstances.R.
-  Definition TSigma := Loquat.CartesianPiSigma.Syntax.TSigma.
-  Definition pair := Loquat.CartesianPiSigma.Syntax.pair.
-  Definition fst := Loquat.CartesianPiSigma.Syntax.fst.
-  Definition snd := Loquat.CartesianPiSigma.Syntax.snd.
   Definition plam := Loquat.CartesianPiSigma.Syntax.plam.
   Definition ty_dsubst_sigma sigma A B := eq_refl (ty_dsubst sigma (TSigma A B)).
   Definition tm_dsubst_pair sigma t u := eq_refl (tm_dsubst sigma (pair t u)).
   Definition tm_dsubst_plam sigma t := eq_refl (tm_dsubst sigma (plam t)).
-  Definition ty_dsubst_subst1 := Loquat.CartesianPiSigma.SubstLaws.ty_dsubst_subst1.
   Definition ty_dsubst1_dup := Loquat.CartesianPiSigma.ContextLaws.ty_dsubst1_dup.
   Definition tm_dsubst1_dup := Loquat.CartesianPiSigma.ContextLaws.tm_dsubst1_dup.
-  Definition T_pair := Loquat.CartesianPiSigma.Typing.T_pair.
   Definition E_fst_beta := Loquat.CartesianPiSigma.Typing.E_fst_beta.
   Definition E_snd_beta := Loquat.CartesianPiSigma.Typing.E_snd_beta.
   Definition E_path_beta := Loquat.CartesianPiSigma.Typing.E_path_beta.
-  Definition wf_sigma_inv := Loquat.CartesianPiSigma.Injectivity.wf_sigma_inv.
   Definition has_ty_wf_ty := Loquat.CartesianPiSigma.Presupposition.has_ty_wf_ty.
   Definition tm_eq_has_ty := Loquat.CartesianPiSigma.Presupposition.tm_eq_has_ty.
   Definition has_ty_dsubst_nil := Loquat.CartesianPiSigma.DimStability.has_ty_dsubst.

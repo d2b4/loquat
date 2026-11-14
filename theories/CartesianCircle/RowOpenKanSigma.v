@@ -19,7 +19,6 @@ From Loquat.LibCubical Require OpenKanSigmaRow.
 
 Module R <: Loquat.LibCubical.OpenKanSigmaRow.OpenKanSigmaJudgments.
   Include Loquat.CartesianCircle.RowOpenKanPath.R.
-  Definition com_sigma := Loquat.CartesianCircle.Typing.com_sigma.
   Definition ty_size_sigma A B := eq_refl (ty_size (TSigma A B)).
   Definition dscons_comp_shift := Loquat.CartesianInterval.SyntaxLaws.dscons_comp dshift.
   Definition ty_dsubst1_subst1 := Loquat.CartesianCircle.ComPiSigmaTyping.ty_dsubst1_subst1.

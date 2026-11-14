@@ -11,16 +11,13 @@
 
     License: MIT. *)
 
-From Loquat.CartesianCircle Require Renaming RowTyping SubstLaws Typing.
+From Loquat.CartesianCircle Require Renaming RowTyping Typing.
 From Loquat.LibCubical Require EquivTypingRow.
 
 Module R <: Loquat.LibCubical.EquivTypingRow.EquivJudgments.
   Include Loquat.CartesianCircle.RowTyping.R.
-  Definition ty_subst1_var0_shift := Loquat.CartesianCircle.SubstLaws.ty_subst1_var0_shift.
   Definition TE_pi := Loquat.CartesianCircle.Typing.TE_pi.
   Definition TE_sigma := Loquat.CartesianCircle.Typing.TE_sigma.
-  Definition wf_ty_weaken := Loquat.CartesianCircle.Renaming.wf_ty_weaken.
-  Definition has_ty_weaken := Loquat.CartesianCircle.Renaming.has_ty_weaken.
   Definition ty_eq_weaken := Loquat.CartesianCircle.Renaming.ty_eq_weaken.
   Definition ty_eq_dshift := Loquat.CartesianCircle.Renaming.ty_eq_dshift.
 End R.

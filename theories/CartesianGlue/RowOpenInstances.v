@@ -13,9 +13,9 @@
 
     License: MIT. *)
 
+From Loquat.CartesianGlue Require ContextLaws DimStability OpenConversion OpenSubst
+  OpenTypes RowOpenSubst Substitution SyntaxLaws.
 From Loquat.CartesianInterval Require Instances Stability.
-From Loquat.CartesianGlue Require ContextLaws DimStability Injectivity OpenConversion
-  OpenSubst OpenTypes Renaming RowOpenSubst Substitution SyntaxLaws.
 From Loquat.LibCubical Require OpenInstancesRow.
 
 Module R <: Loquat.LibCubical.OpenInstancesRow.OpenInstancesJudgments.
@@ -36,9 +36,6 @@ Module R <: Loquat.LibCubical.OpenInstancesRow.OpenInstancesJudgments.
   Definition ty_dsubst_dup_dscons := Loquat.CartesianGlue.ContextLaws.ty_dsubst_dup_dscons.
   Definition tm_dsubst_dscons_dshift := Loquat.CartesianGlue.ContextLaws.tm_dsubst_dscons_dshift.
   Definition tm_ren_ext := Loquat.CartesianGlue.SyntaxLaws.tm_ren_ext.
-  Definition wf_pi_inv := Loquat.CartesianGlue.Injectivity.wf_pi_inv.
-  Definition wf_ctx_cof_weaken := Loquat.CartesianGlue.Renaming.wf_ctx_cof_weaken.
-  Definition wf_ty_ren := Loquat.CartesianGlue.Renaming.wf_ty_ren.
   Definition subst_ok_dshift := Loquat.CartesianGlue.Substitution.subst_ok_dshift.
   Definition subst_ok_cof := Loquat.CartesianGlue.Substitution.subst_ok_cof.
   Definition osub_ok := Loquat.CartesianGlue.OpenSubst.osub_ok.
@@ -47,6 +44,5 @@ Module R <: Loquat.LibCubical.OpenInstancesRow.OpenInstancesJudgments.
   Definition osub_scons := Loquat.CartesianGlue.OpenSubst.osub_scons.
   Definition wf_ty_os := Loquat.CartesianGlue.OpenSubst.wf_ty_os.
   Definition ocompfam_stage := Loquat.CartesianGlue.OpenConversion.ocompfam_stage.
-  Definition wf_ctx_dshift_cofs := Loquat.CartesianGlue.DimStability.wf_ctx_dshift.
   Definition wf_ty_dsubst_nil := Loquat.CartesianGlue.DimStability.wf_ty_dsubst.
 End R.

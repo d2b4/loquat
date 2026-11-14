@@ -59,5 +59,4 @@ Module R <: Loquat.LibCubical.OpenTermsRow.OpenTermsJudgments.
   Definition entails_nil_or := Loquat.CartesianInterval.Decision.entails_nil_or.
   Definition tm_eq_has_ty := Loquat.CartesianGlue.Presupposition.tm_eq_has_ty.
   Definition ocomp_tm_eq := Loquat.CartesianGlue.OpenConversion.ocomp_tm_eq.
-  Definition ty_dsubst_subst1 := Loquat.CartesianGlue.SubstLaws.ty_dsubst_subst1.
 End R.

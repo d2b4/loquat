@@ -12,21 +12,20 @@
 
     License: MIT. *)
 
-From Loquat.CartesianInterval Require Instances.
 From Loquat.CartesianPiSigma Require ContextLaws DimStability OpenComputability
-  OpenStability OpenTypes Reflection Renaming RowFillTyping SubstLaws Substitution Syntax
-  Typing.
+  OpenStability OpenTypes Reflection Renaming RowComPiSigmaTyping SubstLaws Substitution
+  Syntax.
+From Loquat.CartesianInterval Require Instances.
 From Loquat.LibCubical Require OpenSubstRow.
 
 Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
-  Include Loquat.CartesianPiSigma.RowFillTyping.R.
+  Include Loquat.CartesianPiSigma.RowComPiSigmaTyping.R.
   Definition ocompty := Loquat.CartesianPiSigma.OpenTypes.ocompty.
   Definition ocomp := Loquat.CartesianPiSigma.OpenComputability.ocomp.
   Definition wf_ctx_dsubst := Loquat.CartesianPiSigma.DimStability.wf_ctx_dsubst.
   Definition ocompty_wf := Loquat.CartesianPiSigma.OpenTypes.ocompty_wf.
   Definition ocomp_typed := Loquat.CartesianPiSigma.OpenComputability.ocomp_typed.
   Definition ocomp_dsubst := Loquat.CartesianPiSigma.OpenStability.ocomp_dsubst.
-  Definition ren_ok := Loquat.CartesianPiSigma.ContextLaws.ren_ok.
   Definition ocomp_ren := Loquat.CartesianPiSigma.OpenStability.ocomp_ren.
   Definition ocompty_ren := Loquat.CartesianPiSigma.OpenStability.ocompty_ren.
   Definition sat := Loquat.CartesianInterval.Instances.sat.
@@ -35,10 +34,7 @@ Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
   Definition up_0 tau := eq_refl (up tau 0).
   Definition up_S tau n := eq_refl (up tau (S n)).
   Definition dctx_dshift := Loquat.CartesianPiSigma.ContextLaws.dctx_dshift.
-  Definition ren_ok_shift := Loquat.CartesianPiSigma.ContextLaws.ren_ok_shift.
-  Definition ty_subst_ext := Loquat.CartesianPiSigma.SubstLaws.ty_subst_ext.
   Definition ty_subst_up_shift := Loquat.CartesianPiSigma.SubstLaws.ty_subst_up_shift.
-  Definition C_cons := Loquat.CartesianPiSigma.Typing.C_cons.
   Definition wf_ty_inst := Loquat.CartesianPiSigma.Renaming.wf_ty_inst.
   Definition has_ty_inst := Loquat.CartesianPiSigma.Renaming.has_ty_inst.
   Definition ty_eq_inst := Loquat.CartesianPiSigma.Renaming.ty_eq_inst.

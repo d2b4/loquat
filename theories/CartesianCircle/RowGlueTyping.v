@@ -11,8 +11,8 @@
 
     License: MIT. *)
 
+From Loquat.CartesianCircle Require Equivalences RowEquivTyping.
 From Loquat.CartesianInterval Require Stability.
-From Loquat.CartesianCircle Require Equivalences RowEquivTyping Typing.
 From Loquat.LibCubical Require GlueTypingRow.
 
 Module R <: Loquat.LibCubical.GlueTypingRow.GlueJudgments.
@@ -21,6 +21,4 @@ Module R <: Loquat.LibCubical.GlueTypingRow.GlueJudgments.
     TPi (ty_ren S B) (Loquat.CartesianCircle.Equivalences.contractible
       (Loquat.CartesianCircle.Equivalences.hfiber (ty_ren S (ty_ren S T)) (ty_ren S (ty_ren S B)) (var 1) (var 0))).
   Definition cof_le_swap := Loquat.CartesianInterval.Stability.cof_le_swap.
-  Definition TE_refl := Loquat.CartesianCircle.Typing.TE_refl.
-  Definition E_app := Loquat.CartesianCircle.Typing.E_app.
 End R.

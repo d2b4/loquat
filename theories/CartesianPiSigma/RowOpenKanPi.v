@@ -13,16 +13,14 @@
 
     License: MIT. *)
 
-From Loquat.CartesianInterval Require Semantics.
 From Loquat.CartesianPiSigma Require ComPiSigmaSteps ComPiSigmaTyping ContextLaws
-  DimStability FillTyping Induction Model OpenComputability OpenKanSigma OpenTypes
-  RowOpenKanPath Syntax SyntaxLaws Typing.
+  DimStability Induction Model OpenComputability OpenKanSigma OpenTypes RowOpenKanPath
+  Typing.
+From Loquat.CartesianInterval Require Semantics.
 From Loquat.LibCubical Require OpenKanPiRow.
 
 Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
   Include Loquat.CartesianPiSigma.RowOpenKanPath.R.
-  Definition app := Loquat.CartesianPiSigma.Syntax.app.
-  Definition com_pi := Loquat.CartesianPiSigma.Typing.com_pi.
   Definition csubst_cbot sigma := eq_refl (csubst sigma cbot).
   Definition ty_size_pi A B := eq_refl (ty_size (TPi A B)).
   Definition tm_dsubst_app sigma t u := eq_refl (tm_dsubst sigma (app t u)).
@@ -32,16 +30,13 @@ Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
   Definition ty_dsubst1_subst1 := Loquat.CartesianPiSigma.ComPiSigmaTyping.ty_dsubst1_subst1.
   Definition ty_ren_id := Loquat.CartesianPiSigma.ContextLaws.ty_ren_id.
   Definition tm_ren_id := Loquat.CartesianPiSigma.ContextLaws.tm_ren_id.
-  Definition ty_ren_dsubst1 := Loquat.CartesianPiSigma.SyntaxLaws.ty_ren_dsubst1.
   Definition ty_size_subst1 := Loquat.CartesianPiSigma.Model.ty_size_subst1.
   Definition ty_size_ren := Loquat.CartesianPiSigma.Model.ty_size_ren.
   Definition tm_dsubst_com_pi := Loquat.CartesianPiSigma.Induction.tm_dsubst_com_pi.
   Definition tm_ren_com_pi := Loquat.CartesianPiSigma.Induction.tm_ren_com_pi.
-  Definition T_app := Loquat.CartesianPiSigma.Typing.T_app.
   Definition E_com_pi := Loquat.CartesianPiSigma.Typing.E_com_pi.
   Definition has_ty_com_pi := Loquat.CartesianPiSigma.ComPiSigmaTyping.has_ty_com_pi.
   Definition com_pi_app := Loquat.CartesianPiSigma.ComPiSigmaSteps.com_pi_app.
-  Definition kan_ok_coe := Loquat.CartesianPiSigma.FillTyping.kan_ok_coe nil.
   Definition kan_ok_pi_app := Loquat.CartesianPiSigma.ComPiSigmaSteps.kan_ok_pi_app.
   Definition kan_ok_ren := Loquat.CartesianPiSigma.ComPiSigmaSteps.kan_ok_ren.
   Definition ren_ok_id := Loquat.CartesianPiSigma.ContextLaws.ren_ok_id.

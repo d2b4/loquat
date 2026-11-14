@@ -14,13 +14,12 @@
 
     License: MIT. *)
 
-From Loquat.CartesianCircle Require ContextLaws DimStability OpenComputability
-  OpenStability OpenTypes Reflection Restriction RowComGlueTyping Substitution.
+From Loquat.CartesianCircle Require DimStability OpenComputability OpenStability
+  OpenTypes Reflection Restriction RowComPiSigmaTyping Substitution.
 From Loquat.LibCubical Require OpenSubstRow.
 
 Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
-  Include Loquat.CartesianCircle.RowComGlueTyping.R.
-  Definition ren_ok := Loquat.CartesianCircle.ContextLaws.ren_ok.
+  Include Loquat.CartesianCircle.RowComPiSigmaTyping.R.
   Definition ocompty := Loquat.CartesianCircle.OpenTypes.ocompty.
   Definition ocomp := Loquat.CartesianCircle.OpenComputability.ocomp.
   Definition wf_ctx_dsubst := Loquat.CartesianCircle.DimStability.wf_ctx_dsubst.
@@ -30,7 +29,6 @@ Module R <: Loquat.LibCubical.OpenSubstRow.OpenSubstJudgments.
   Definition ocomp_ren := Loquat.CartesianCircle.OpenStability.ocomp_ren.
   Definition ocompty_ren := Loquat.CartesianCircle.OpenStability.ocompty_ren.
   Definition dlift_def tau := eq_refl (dlift tau).
-  Definition ren_ok_shift := Loquat.CartesianCircle.ContextLaws.ren_ok_shift.
   Definition wf_ty_inst := Loquat.CartesianCircle.Restriction.wf_ty_inst.
   Definition has_ty_inst := Loquat.CartesianCircle.Restriction.has_ty_inst.
   Definition tm_eq_inst := Loquat.CartesianCircle.Restriction.tm_eq_inst.

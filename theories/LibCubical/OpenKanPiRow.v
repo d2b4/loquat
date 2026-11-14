@@ -54,6 +54,7 @@ Module Type OpenKanPiJudgments.
   Parameter Inline dup : (nat -> dim) -> nat -> dim.
   Parameter Inline csubst : (nat -> dim) -> cof -> cof.
   Parameter Inline cshift : cof -> cof.
+  Parameter Inline cshift_ctx : list cof -> list cof.
   Parameter Inline cbot : cof.
   Parameter Inline ceq : dim -> dim -> cof.
   Parameter Inline entails : list cof -> cof -> Prop.
@@ -100,6 +101,7 @@ Module Type OpenKanPiJudgments.
   Parameter Inline dscons_S : forall r sigma n, dscons r sigma (S n) = sigma n.
   Parameter Inline csubst_cbot : forall sigma, csubst sigma cbot = cbot.
   Parameter Inline cshift_cbot : cshift cbot = cbot.
+  Parameter Inline cshift_ctx_nil : cshift_ctx [] = [].
   Parameter Inline coe_def : forall A r r' b, coe A r r' b = com A r r' cbot abort b.
   Parameter Inline ty_dsubst1_def : forall r A, ty_dsubst1 r A = ty_dsubst (dscons r dvar) A.
   Parameter Inline ty_size_pi : forall A B, ty_size (TPi A B) = S (ty_size A + ty_size B).
@@ -182,9 +184,9 @@ Module Type OpenKanPiJudgments.
       (com (ty_subst1 (fill A r' cbot abort u) B) r r' a
          (app t (fill A r' cbot abort u)) (app b (coe A r' r u)))
       (ty_subst1 u (ty_dsubst1 r' B)).
-  Parameter Inline kan_ok_coe : forall Gamma A r r' b,
-    wf_ty [] (dshift_ctx Gamma) A -> has_ty [] Gamma b (ty_dsubst1 r A) ->
-    kan_ok [] Gamma A r r' cbot abort b.
+  Parameter Inline kan_ok_coe : forall phi Gamma A r r' b,
+    wf_ty (cshift_ctx phi) (dshift_ctx Gamma) A -> has_ty phi Gamma b (ty_dsubst1 r A) ->
+    kan_ok phi Gamma A r r' cbot abort b.
   Parameter Inline kan_ok_pi_app : forall phi Gamma A B r r' a t b u,
     wf_ctx phi Gamma -> kan_ok phi Gamma (TPi A B) r r' a t b ->
     has_ty phi Gamma u (ty_dsubst1 r' A) ->
@@ -275,7 +277,8 @@ Lemma ocomp_coe Gamma A r r' u :
 Proof.
   intros IH HG HA Hu; rewrite kan_comp_def in IH; rewrite coe_def.
   apply IH; [exact HG | | exact HA | rewrite cshift_cbot; apply ocomp_on_cbot | exact Hu].
-  apply kan_ok_coe; [exact (proj2 (ocompty_wf _ _ HA)) | exact (ocomp_typed _ _ _ Hu)].
+  apply kan_ok_coe; [rewrite cshift_ctx_nil; exact (proj2 (ocompty_wf _ _ HA)) |
+    exact (ocomp_typed _ _ _ Hu)].
 Qed.
 
 (** * Application and renaming *)
@@ -322,7 +325,8 @@ Proof.
   rewrite <- (ty_dsubst1_def r' B) in HBr, HBreq.
   assert (HIA : kan_comp A) by (apply IH; rewrite ty_size_pi; lia).
   pose proof (ocomp_typed _ _ _ Hu) as Hu'.
-  pose proof (kan_ok_coe _ _ r' r _ (proj2 (ocompty_wf _ _ HA)) Hu') as HKc.
+  pose proof (proj2 (ocompty_wf _ _ HA)) as HAw; rewrite <- cshift_ctx_nil in HAw.
+  pose proof (kan_ok_coe [] _ _ r' r _ HAw Hu') as HKc.
   pose proof (kan_ok_pi_app _ _ _ _ _ _ _ _ _ u HG HK Hu') as HK1.
   (* The filler [F] of the coercion of [u] from [r'], and the coercion
      to [r] and to [r'], are computable. *)

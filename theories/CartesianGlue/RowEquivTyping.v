@@ -11,16 +11,13 @@
 
     License: MIT. *)
 
-From Loquat.CartesianGlue Require Renaming RowTyping SubstLaws Typing.
+From Loquat.CartesianGlue Require Renaming RowTyping Typing.
 From Loquat.LibCubical Require EquivTypingRow.
 
 Module R <: Loquat.LibCubical.EquivTypingRow.EquivJudgments.
   Include Loquat.CartesianGlue.RowTyping.R.
-  Definition ty_subst1_var0_shift := Loquat.CartesianGlue.SubstLaws.ty_subst1_var0_shift.
   Definition TE_pi := Loquat.CartesianGlue.Typing.TE_pi.
   Definition TE_sigma := Loquat.CartesianGlue.Typing.TE_sigma.
-  Definition wf_ty_weaken := Loquat.CartesianGlue.Renaming.wf_ty_weaken.
-  Definition has_ty_weaken := Loquat.CartesianGlue.Renaming.has_ty_weaken.
   Definition ty_eq_weaken := Loquat.CartesianGlue.Renaming.ty_eq_weaken.
   Definition ty_eq_dshift := Loquat.CartesianGlue.Renaming.ty_eq_dshift.
 End R.

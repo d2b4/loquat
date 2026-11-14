@@ -103,4 +103,9 @@ Module R <: Loquat.LibCubical.KanSystemsRow.KanJudgments.
     proj1 (proj2 Loquat.CartesianGlue.DimStability.judg_dsubst) _ _ _ H dshift.
   Definition equiv_fun_def f := eq_refl (equiv_fun f).
   Definition ty_subst1_shift := Loquat.CartesianGlue.SubstLaws.ty_subst1_shift.
+  Definition ty_subst1_var0_shift := Loquat.CartesianGlue.SubstLaws.ty_subst1_var0_shift.
+  Definition wf_ty_weaken := Loquat.CartesianGlue.Renaming.wf_ty_weaken.
+  Definition has_ty_weaken := Loquat.CartesianGlue.Renaming.has_ty_weaken.
+  Definition TE_refl := Loquat.CartesianGlue.Typing.TE_refl.
+  Definition E_app := Loquat.CartesianGlue.Typing.E_app.
 End R.

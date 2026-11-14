@@ -13,13 +13,12 @@
 
     License: MIT. *)
 
-From Loquat.CartesianCircle Require ComPiSigmaSteps ComPiSigmaTyping ContextLaws FillTyping
+From Loquat.CartesianCircle Require ComPiSigmaSteps ComPiSigmaTyping ContextLaws
   Induction OpenComputability OpenKanSigma RowOpenKanSigma Shapes Typing.
 From Loquat.LibCubical Require OpenKanPiRow.
 
 Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
   Include Loquat.CartesianCircle.RowOpenKanSigma.R.
-  Definition com_pi := Loquat.CartesianCircle.Typing.com_pi.
   Definition ty_size_pi A B := eq_refl (ty_size (TPi A B)).
   Definition kan_ok_target phi Gamma A r r' (r'' : dim) a t b :=
     eq_refl (kan_ok phi Gamma A r r' a t b).
@@ -31,7 +30,6 @@ Module R <: Loquat.LibCubical.OpenKanPiRow.OpenKanPiJudgments.
   Definition E_com_pi := Loquat.CartesianCircle.Typing.E_com_pi.
   Definition has_ty_com_pi := Loquat.CartesianCircle.ComPiSigmaTyping.has_ty_com_pi.
   Definition com_pi_app := Loquat.CartesianCircle.ComPiSigmaSteps.com_pi_app.
-  Definition kan_ok_coe := Loquat.CartesianCircle.FillTyping.kan_ok_coe nil.
   Definition kan_ok_pi_app := Loquat.CartesianCircle.ComPiSigmaSteps.kan_ok_pi_app.
   Definition kan_ok_ren := Loquat.CartesianCircle.ComPiSigmaSteps.kan_ok_ren.
   Definition ren_ok_id := Loquat.CartesianCircle.ContextLaws.ren_ok_id.

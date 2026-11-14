@@ -28,7 +28,6 @@ Module R <: Loquat.LibCubical.OpenGlueRulesRow.OpenGlueRulesJudgments.
   Definition E_glue_face := Loquat.CartesianCircle.Typing.E_glue_face.
   Definition E_unglue_beta := Loquat.CartesianCircle.Typing.E_unglue_beta.
   Definition has_ty_ren := Loquat.CartesianCircle.Renaming.has_ty_ren.
-  Definition tm_eq_ren := Loquat.CartesianCircle.Renaming.tm_eq_ren.
   Definition ocomp_glue := Loquat.CartesianCircle.OpenComputability.ocomp_glue.
   Definition reflect := Loquat.CartesianCircle.Reflection.reflect.
   Definition ocomp_unglue := Loquat.CartesianCircle.OpenComputability.ocomp_unglue.
