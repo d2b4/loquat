@@ -108,13 +108,13 @@ Proof.
     destruct H' as [(M & M' & Hb) | [(M & M' & Hb) | (e' & P & P')]].
   - left; split; [exact L | split; [exact M' | exact (TA _ _ _ Ha Hb)]].
   - destruct (cinl_cinr _ Mc L' M).
-  - destruct (cinl_cneut _ Mc _ L' P).
+  - destruct (cinl_cneut _ Mc _ L' (cneut_sum_cneut _ _ P)).
   - destruct (cinl_cinr _ Mc M L').
   - right; left; split; [exact L | split; [exact M' | exact (TB _ _ _ Ha Hb)]].
-  - destruct (cinr_cneut _ Mc _ L' P).
-  - destruct (cinl_cneut _ Mc _ M N').
-  - destruct (cinr_cneut _ Mc _ M N').
-  - right; right; rewrite (cneut_unique _ Mc _ _ N' P) in N; exists e'; split; assumption.
+  - destruct (cinr_cneut _ Mc _ L' (cneut_sum_cneut _ _ P)).
+  - destruct (cinl_cneut _ Mc _ M (cneut_sum_cneut _ _ N')).
+  - destruct (cinr_cneut _ Mc _ M (cneut_sum_cneut _ _ N')).
+  - right; right; rewrite (cneut_unique _ Mc _ _ (cneut_sum_cneut _ _ N') (cneut_sum_cneut _ _ P)) in N; exists e'; split; assumption.
 Qed.
 
 Lemma id_at_sym RP c c' : per RP -> id_at RP c c' -> id_at RP c' c.

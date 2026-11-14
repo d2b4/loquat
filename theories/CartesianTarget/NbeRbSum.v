@@ -115,14 +115,15 @@ Proof.
   destruct (Hs (fun n => n) dvar) as (_ & _ & [(L & L' & H) | [(L & L' & H) | (e & N & N')]]).
   - destruct (BA _ _ H) as (t & Ht & Ht'); exact (Hp true _ _ t L L' Ht Ht' eq_refl eq_refl).
   - destruct (BB _ _ H) as (t & Ht & Ht'); exact (Hp false _ _ t L L' Ht Ht' eq_refl eq_refl).
-  - exists e; split; apply crb_neut; first [assumption | eapply cneut_ext; eassumption].
+  - apply cneut_sum_cneut in N, N'.
+    exists e; split; apply crb_neut; first [assumption | eapply cneut_ext; eassumption].
 Qed.
 
 Lemma cdef_sum : cdef_at R.
 Proof.
   intros c c' Hc sigma; apply HR in Hc as (Rc & _ & Hs & _).
   pose proof (fun m => proj2 Rc m sigma (dcomp dvar sigma) (seq_sym _ _ (dcomp_id_l sigma))) as Q.
-  destruct (Hs (fun n => n) sigma) as (_ & _ & [((m & L) & _) | [((m & L) & _) | (e & (m & A1 & rho1 & delta1 & L) & _)]]);
+  destruct (Hs (fun n => n) sigma) as (_ & _ & [((m & L) & _) | [((m & L) & _) | (e & (m & A1 & B1 & rho1 & delta1 & L) & _)]]);
     exists m; intros E; specialize (Q m); rewrite E in Q; simpl in Q;
     unfold cren, comp_shift, vren, vshift in L; rewrite Q in L; discriminate L.
 Qed.

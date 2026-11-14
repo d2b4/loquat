@@ -29,7 +29,8 @@ Lemma sum_at_part b RA RB c c' : sum_at RA RB c c' -> cmono c -> cmono c' -> cpa
 Proof.
   intros (_ & _ & [(L & L' & Ha) | [(L & L' & Ha) | (e & N & N')]]) Mc Mc' X; destruct b; simpl in X |- *.
   all: first [split; assumption | destruct (cinl_cinr _ Mc' L' X) | destruct (cinl_cinr _ Mc' X L')
-             | destruct (cinl_cneut _ Mc' _ X N') | destruct (cinr_cneut _ Mc' _ X N')].
+             | destruct (cinl_cneut _ Mc' _ X (cneut_sum_cneut _ _ N'))
+             | destruct (cinr_cneut _ Mc' _ X (cneut_sum_cneut _ _ N'))].
 Qed.
 
 (** The payloads of cofinal readings are cofinal. *)
@@ -133,7 +134,7 @@ Proof.
       destruct (glue_sum_heads l U U_creg U_ext _ _ _ _ _ _ _ _ RA RB c d Gr Gr' DA DB Rc Rd H xi (dcomp tau sigma))
         as (P & _ & _).
       exact (cpart_cneut b _ _ ltac:(apply creg_ren, creg_shift, Rc) (proj2 (P b) Pdt)
-               (cneut_ren xi _ _ (cneu_sum_cneut l U _ _ _ _ _ _ _ Rc N))).
+               (cneut_ren xi _ _ (cneut_sum_cneut _ _ (cneu_sum_cneut l U _ _ _ _ _ _ _ Rc N)))).
 Qed.
 
 End Out.
@@ -178,12 +179,13 @@ Proof.
     split; [exact (glue_sum_cstab l U U_creg U_ext _ _ _ _ _ _ _ _ RA RB c d Gr Gr' DA DB Rc Rd Sd H xi sigma) |].
     split; [exact (proj1 (Sd xi sigma)) |].
     destruct (glue_sum_heads l U U_creg U_ext _ _ _ _ _ _ _ _ RA RB c d Gr Gr' DA DB Rc Rd H xi sigma)
-      as (P & N & _).
+      as (P & _ & _).
     pose proof (glue_sum_out _ _ _ _ _ _ _ _ RA RB c d Gr Gr' DA DB GX Rc Rd Sd H) as O.
     destruct (Sd xi sigma) as (_ & _ & [(L & _ & _) | [(L & _ & _) | (e & Ne & _)]]).
     + left; split; [exact (proj2 (P true) L) | split; [exact L | exact (O true xi sigma L)]].
     + right; left; split; [exact (proj2 (P false) L) | split; [exact L | exact (O false xi sigma L)]].
-    + right; right; exists e; split; [exact (proj2 (N e) Ne) | exact Ne].
+    + right; right; exists e; split; [| exact Ne].
+      exact (glue_sum_neut l U U_creg U_ext _ _ _ _ _ _ _ _ RA RB c d Gr Gr' DA DB Rc Rd H xi sigma e Ne).
   - (* The neutral clause. *)
     intros dd xi sigma m A1 B1 rho1 delta1 e Hdd E e' He.
     destruct Hdd as [-> | ->];

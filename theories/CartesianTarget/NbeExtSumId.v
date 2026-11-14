@@ -82,6 +82,12 @@ Proof.
   destruct (req_ne_inv _ _ _ _ _ Q) as (rho' & delta' & Hd & _); exists m, A, rho', delta'; exact Hd.
 Qed.
 
+Lemma cneut_sum_ext c d e : comp_eq c d -> cneut_sum c e -> cneut_sum d e.
+Proof.
+  intros E (m & A & B & rho & delta & H); pose proof (E m dvar) as Q; rewrite H in Q.
+  destruct (req_ne_inv _ _ _ _ _ Q) as (rho' & delta' & Hd & _); exists m, A, B, rho', delta'; exact Hd.
+Qed.
+
 Lemma cstab_ext c d : comp_eq c d -> cstab c -> cstab d.
 Proof.
   intros E H s; pose proof (comp_eq_sym _ _ E) as F; destruct (H s) as (L & R & I); split; [| split].
@@ -104,7 +110,7 @@ Proof.
     apply (XA _ _ _ _ Ha); [apply comp_eq_out, E | apply comp_eq_out, E' | apply creg_out, Rd | apply creg_out, Rd'].
   - right; left; split; [exact (cinr_ext _ _ E L) | split; [exact (cinr_ext _ _ E' L') |]].
     apply (XB _ _ _ _ Ha); [apply comp_eq_out, E | apply comp_eq_out, E' | apply creg_out, Rd | apply creg_out, Rd'].
-  - right; right; exists e; split; [exact (cneut_ext _ _ _ E N) | exact (cneut_ext _ _ _ E' N')].
+  - right; right; exists e; split; [exact (cneut_sum_ext _ _ _ E N) | exact (cneut_sum_ext _ _ _ E' N')].
 Qed.
 
 Lemma id_at_ext RP c c' d d' :

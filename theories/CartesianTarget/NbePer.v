@@ -19,8 +19,9 @@
     - At [TSum A B] and [TId A a0 a1], where evaluation shows the head
       of a value (an injection, a pair) or reflects a neutral composition,
       the relations ask at every stage and renaming that both sides read
-      the same head with related parts, or the same neutral ([sum_at],
-      [id_at]); a head persists at later stages ([cstab]). Their elements
+      the same head with related parts, or the same neutral, at a sum
+      for [TSum], the form [sumrec] eliminates ([sum_at], [id_at]); a
+      head persists at later stages ([cstab]). Their elements
       need no normal form at those types beyond the parts.
     - A pair of [TId] carries a cofibration whose path is constant where
       it holds ([T_idpair]). The relation asks both sides' cofibrations

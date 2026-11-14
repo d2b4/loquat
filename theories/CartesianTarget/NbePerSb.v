@@ -75,6 +75,9 @@ Proof. destruct b; intros H X; [apply (cidp_sb _ _ _ H) | apply (cidp_sb _ _ _ H
 Lemma dsb_cneut b c d e : dsb b c d -> cneut d e -> cneut c e.
 Proof. destruct b; intros H X; [apply (cneut_sb _ _ _ H) | apply (cneut_sb _ _ _ H)]; exact X. Qed.
 
+Lemma dsb_cneut_sum b c d e : dsb b c d -> cneut_sum d e -> cneut_sum c e.
+Proof. destruct b; intros H X; [apply (cneut_sum_sb _ _ _ H) | apply (cneut_sum_sb _ _ _ H)]; exact X. Qed.
+
 Lemma dsb_out b c d : dsb b c d -> dsb b (cout c) (cout d).
 Proof. destruct b; apply csb_out. Qed.
 
@@ -101,7 +104,7 @@ Proof.
     dcb_sigma_fst dcb_sigma_snd dcb_path_line dcb_path_ends dcb_glue_T dcb_glue_B dcb_glue_dec
     dcb_unglue dcb_glue_f dcb_glue_equiv dcb_el dcb_reflect dcb_ccons dsb_ccne dsb_cnf dsb_code dcb_code
     cheads_dsb dcb_cne dcb_lhead bool_rel_dsb s1_rel_dsb nat_rel_dsb empty_rel_dsb unit_rel_dsb
-    dcb_sum_l dcb_sum_r dcb_id_ty dcb_id_path dsb_cinl dsb_cinr dsb_cidp dsb_cneut dsb_out dsb_idpath
+    dcb_sum_l dcb_sum_r dcb_id_ty dcb_id_path dsb_cinl dsb_cinr dsb_cidp dsb_cneut dsb_cneut_sum dsb_out dsb_idpath
     l U U_creg U_sb A rho delta A' rho' delta' R).
 Qed.
 

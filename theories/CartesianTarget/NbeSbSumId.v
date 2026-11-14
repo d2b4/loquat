@@ -112,6 +112,21 @@ Proof.
     destruct S as [-> _]; exists m'; do 3 eexists; exact Ec.
 Qed.
 
+Lemma cneut_sum_sb c d e : csb c d -> cneut_sum c e <-> cneut_sum d e.
+Proof.
+  intros (_ & _ & H & H'); split; intros (m & A & B & r & dl & X).
+  - destruct (H m) as (m' & K); pose proof (K dvar) as S; rewrite X in S.
+    destruct (d m' dvar) eqn:Ed; simpl in S; try contradiction.
+    destruct S as [<- (sg & tau & HA & _)].
+    first [destruct t; try discriminate; exists m'; do 4 eexists; exact Ed
+          | subst; cbn in Ed; exists m'; do 4 eexists; exact Ed].
+  - destruct (H' m) as (m' & K); pose proof (K dvar) as S; rewrite X in S.
+    destruct (c m' dvar) eqn:Ec; simpl in S; try contradiction.
+    destruct S as [-> (sg & tau & HA & _)].
+    first [destruct t; try discriminate; exists m'; do 4 eexists; exact Ec
+          | subst; cbn in Ec; exists m'; do 4 eexists; exact Ec].
+Qed.
+
 Lemma vsub_out g x x' : vsub g x x' -> vsub g (vout x) (vout x').
 Proof.
   intros H sigma; unfold vout; pose proof (H sigma) as H0.

@@ -116,6 +116,14 @@ Proof.
   destruct Q0 as (<- & _ & <- & _); exists m', A, r, s; exact Hd.
 Qed.
 
+Lemma cneut_sum_cle c d e : cle c d -> cneut_sum c e -> cneut_sum d e.
+Proof.
+  intros L (m & A & B & rho & delta & H); destruct (L m) as (m' & Q); pose proof (Q dvar) as Q0;
+    rewrite H in Q0.
+  destruct (d m' dvar) eqn:Hd; simpl in Q0; try contradiction.
+  destruct Q0 as (<- & _ & <- & _); exists m', A, B, r, s; exact Hd.
+Qed.
+
 Lemma cstab_cof c d : ccof c d -> cstab c -> cstab d.
 Proof.
   intros E H s; destruct (H s) as (Hl & Hr & Hi); split; [| split].
@@ -138,7 +146,7 @@ Proof.
     apply (XA _ _ _ _ Ha); [apply ccof_out, E | apply ccof_out, E' | apply creg_out, Rd | apply creg_out, Rd'].
   - right; left; split; [exact (cinr_cle _ _ (proj1 E) L) | split; [exact (cinr_cle _ _ (proj1 E') L') |]].
     apply (XB _ _ _ _ Ha); [apply ccof_out, E | apply ccof_out, E' | apply creg_out, Rd | apply creg_out, Rd'].
-  - right; right; exists e; split; [exact (cneu_cle _ _ _ (proj1 E) N) | exact (cneu_cle _ _ _ (proj1 E') N')].
+  - right; right; exists e; split; [exact (cneut_sum_cle _ _ _ (proj1 E) N) | exact (cneut_sum_cle _ _ _ (proj1 E') N')].
 Qed.
 
 Lemma id_at_cof RP c c' d d' :

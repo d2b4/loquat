@@ -59,7 +59,7 @@ Qed.
 (** Computations related at a sum. *)
 Lemma sum_at_heads RA RB c d : cmono c -> cmono d -> sum_at RA RB c d -> chead_eq c d.
 Proof.
-  intros Mc Md (_ & _ & [(L & L' & _) | [(L & L' & _) | (e & N & N')]]); [| | exact (chead_eq_neut _ _ _ Mc Md N N')].
+  intros Mc Md (_ & _ & [(L & L' & _) | [(L & L' & _) | (e & N & N')]]); [| | exact (chead_eq_neut _ _ _ Mc Md (cneut_sum_cneut _ _ N) (cneut_sum_cneut _ _ N'))].
   all: split; [| split]; [intros [|]; simpl; split; intros X | intros e; split; intros X | intros cf X].
   all: first [assumption
              | solve [destruct (cinl_cinr _ Mc L X)] | solve [destruct (cinl_cinr _ Md L' X)]
@@ -186,8 +186,36 @@ Proof.
     destruct (sum_at_heads _ _ _ _ Mxs Mds Sx) as (_ & _ & I).
     apply (I c0); exists m', r; exact E'.
   - apply (chead_eq_neut _ _ (tm_ren xi e) Mcs Mxs).
-    + exact (cneut_ren xi _ _ (cneu_sum_cneut l U _ _ _ _ _ _ _ Rc N)).
-    + exact (cneut_ren xi _ _ (cneu_sum_cneut l U _ _ _ _ _ _ _ Rx Nx)).
+    + exact (cneut_ren xi _ _ (cneut_sum_cneut _ _ (cneu_sum_cneut l U _ _ _ _ _ _ _ Rc N))).
+    + exact (cneut_ren xi _ _ (cneut_sum_cneut _ _ (cneu_sum_cneut l U _ _ _ _ _ _ _ Rx Nx))).
+Qed.
+
+(** Where [d] reads a neutral at a sum, so does [c]. *)
+Lemma glue_sum_neut xi sigma e :
+  cneut_sum (cren xi (comp_shift sigma d)) e -> cneut_sum (cren xi (comp_shift sigma c)) e.
+Proof.
+  intros Nd.
+  assert (Mcs : cmono (cren xi (comp_shift sigma c))) by apply creg_ren, creg_shift, Rc.
+  assert (Mds : cmono (cren xi (comp_shift sigma d))) by apply creg_ren, creg_shift, Rd.
+  destruct (H sigma) as (x & R2 & D2 & Px & Ax).
+  destruct (teq_creg l U U_creg _ _ _ _ _ _ _ D2 _ _ Px) as (Rx & _).
+  pose proof (glue_sum_x sigma x R2 xi D2 Px) as Sx.
+  destruct Ax as [Ax | (e0 & N & _)].
+  - pose proof (rcof_ren_shift xi sigma c x Rc Rx Ax) as Ac.
+    assert (Nx : cneut_sum (cren xi (comp_shift dvar x)) e).
+    { pose proof (cneut_sum_cneut _ _ Nd) as Nd'.
+      destruct Sx as (_ & _ & [(_ & L' & _) | [(_ & L' & _) | (e1 & N1 & N2)]]).
+      - destruct (cinl_cneut _ Mds _ L' Nd').
+      - destruct (cinr_cneut _ Mds _ L' Nd').
+      - rewrite (cneut_unique _ Mds _ _ (cneut_sum_cneut _ _ N2) Nd') in N1; exact N1. }
+    destruct Nx as (m & A1 & B1 & r1 & d1 & E1).
+    destruct (proj2 Ac m) as (m' & L); cbv beta in L; rewrite E1 in L.
+    destruct (rle_ne_inv _ _ _ _ _ L) as (r2 & d2 & E2 & _).
+    exists m', A1, B1, r2, d2; exact E2.
+  - pose proof (cneut_sum_ren xi _ _ (cneu_sum_cneut l U _ _ _ _ _ _ _ Rc N)) as Nc.
+    destruct (glue_sum_heads xi sigma) as (_ & Nh & _).
+    rewrite (cneut_unique _ Mcs _ _ (proj2 (Nh e) (cneut_sum_cneut _ _ Nd)) (cneut_sum_cneut _ _ Nc)).
+    exact Nc.
 Qed.
 
 (** The heads [c] reads persist, as [d]'s do. *)

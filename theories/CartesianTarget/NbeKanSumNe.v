@@ -38,7 +38,7 @@ Proof.
   destruct (S (fun n => n) dvar) as (_ & _ & [(X & X' & _) | [(X & X' & _) | (e & X & X')]]).
   - left; exists true; split; [exact (cinl_ext _ _ Ec X) | exact (cinl_ext _ _ Ec' X')].
   - left; exists false; split; [exact (cinr_ext _ _ Ec X) | exact (cinr_ext _ _ Ec' X')].
-  - right; exists e; split; [exact (cneut_ext _ _ _ Ec X) | exact (cneut_ext _ _ _ Ec' X')].
+  - right; exists e; split; [exact (cneut_ext _ _ _ Ec (cneut_sum_cneut _ _ X)) | exact (cneut_ext _ _ _ Ec' (cneut_sum_cneut _ _ X'))].
 Qed.
 
 (** A value reads at most one head. *)

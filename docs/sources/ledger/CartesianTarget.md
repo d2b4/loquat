@@ -445,3 +445,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSemEmptyrec.v` | written | C5's `NbeNeIfStuck.v`, `NbeSemIfStage.v` and `NbeSemIf.v` for `if` at a neutral scrutinee, with no branches; C4 has no empty type, new |
 | `CartesianTarget/NbeSemSumrecInj.v` | written | C5's `NbeNeIf.v` for `if` at a constant scrutinee and `NbeBeta.v` and `NbeSemPi.v` for β; C4 has no sums, new |
 | `CartesianTarget/NbeNeSumrec.v` | written | C5's `NbeNeIfStuck.v` for `if` at a neutral scrutinee and `NbeNePair.v` for the projections of a neutral at a type former; C4 has no sums, new |
+| `CartesianTarget/NbeSemSumrecBranch.v` | written | C5's `NbeNeIf.v` (`cper_if_branch`) and `NbeSemIfStage.v` (`if_stage_const`) for `if` at a constant scrutinee; C4 has no sums, new |

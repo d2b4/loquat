@@ -169,6 +169,14 @@ Definition cidp (c : comp) (cf : cof) : Prop := exists m p, c m dvar = RIdPair c
 (** [c] reads, at the identity stage and some fuel, the neutral [e]. *)
 Definition cneut (c : comp) (e : tm) : Prop := exists m A rho delta, c m dvar = RNe A rho delta e.
 
+(** [c] reads, at the identity stage and some fuel, the neutral [e] at
+    a sum, the form [vsumrec] eliminates. *)
+Definition cneut_sum (c : comp) (e : tm) : Prop :=
+  exists m A B rho delta, c m dvar = RNe (TSum A B) rho delta e.
+
+Lemma cneut_sum_cneut c e : cneut_sum c e -> cneut c e.
+Proof. intros (m & A & B & rho & delta & E); exists m, (TSum A B), rho, delta; exact E. Qed.
+
 (** The payload of an injection, and the path of an element of an
     identity type, as computations. *)
 Definition cout (c : comp) : comp := fun m => vout (c m).
@@ -181,12 +189,12 @@ Definition cstab (c : comp) : Prop :=
               forall sigma, sat sigma cf' <-> sat sigma (csubst s cf).
 
 (** At the identity stage, [c] and [c'] are the same injection with
-    related payloads, or the same neutral. *)
+    related payloads, or the same neutral at a sum. *)
 Definition sum_at (RA RB : crel) (c c' : comp) : Prop :=
   cstab c /\ cstab c' /\
   ((cinl c /\ cinl c' /\ RA (cout c) (cout c')) \/
    (cinr c /\ cinr c' /\ RB (cout c) (cout c')) \/
-   (exists e, cneut c e /\ cneut c' e)).
+   (exists e, cneut_sum c e /\ cneut_sum c' e)).
 
 (** At the identity stage, [c] and [c'] are elements of an identity type
     with equal cofibrations and related paths, or the same neutral. *)

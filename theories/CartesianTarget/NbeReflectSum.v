@@ -36,6 +36,20 @@ Proof.
   unfold cren, vren; rewrite E; reflexivity.
 Qed.
 
+Lemma cneut_sum_shift_at c sigma m A B rho delta e : creg c -> c m sigma = RNe (TSum A B) rho delta e ->
+  cneut_sum (comp_shift sigma c) e.
+Proof.
+  intros (_ & Hc) E.
+  pose proof (rrel_req _ _ (Hc m _ _ (seq_sym _ _ (dcomp_id_l sigma)))) as Q; rewrite E in Q.
+  destruct (req_ne_inv _ _ _ _ _ Q) as (rho' & delta' & Hd & _); exists m, A, B, rho', delta'; exact Hd.
+Qed.
+
+Lemma cneut_sum_ren xi c e : cneut_sum c e -> cneut_sum (cren xi c) (tm_ren xi e).
+Proof.
+  intros (m & A & B & rho & delta & E); exists m, A, B, (fun n s => rd_ren xi (rho n s)), delta.
+  unfold cren, vren; rewrite E; reflexivity.
+Qed.
+
 (** A computation that reads a neutral reads no head, so the heads it
     reads persist. *)
 Lemma cstab_cneut d e : cmono d -> cneut d e -> cstab d.
@@ -59,7 +73,7 @@ Hypothesis U_cof : forall j, j < l -> ccofx (U j).
 (** A computation that reads a neutral at a sum reads it, at the
     identity stage, as a neutral. *)
 Lemma cneu_sum_cneut A B rho delta c sigma e : creg c ->
-  cneu l U (TSum A B) rho delta c sigma e -> cneut (comp_shift sigma c) e.
+  cneu l U (TSum A B) rho delta c sigma e -> cneut_sum (comp_shift sigma c) e.
 Proof.
   intros Rc N.
   destruct (cneu_head l U _ _ _ _ _ _ (I : lhead (TSum A B) _ _) N) as (A1 & rho1 & delta1 & R1 & G1 & Hh & T1 & C1).
@@ -67,7 +81,7 @@ Proof.
   pose proof (rcof_trans _ _ _ C1 (rcof_reflect_sum _ _ _ _ _ (cereg_mono _ G1))) as C3.
   destruct (proj2 C3 0) as (m & L).
   destruct (rle_ne_inv _ _ _ _ _ L) as (rho' & delta' & E & _).
-  exact (cneut_shift_at _ _ _ _ _ _ _ Rc E).
+  exact (cneut_sum_shift_at _ _ _ _ _ _ _ _ Rc E).
 Qed.
 
 (** The parts of a derivation of a shifted sum to itself relate, at the
@@ -134,9 +148,10 @@ Proof.
     assert (Rs : creg (cren xi (comp_shift sigma c))) by (apply creg_ren, creg_shift, Rc).
     assert (Rs' : creg (cren xi (comp_shift sigma c'))) by (apply creg_ren, creg_shift, Rc').
     destruct (H sigma) as [(e & _ & N & N') | (R2 & D2 & Q2)].
-    + pose proof (cneut_ren xi _ _ (cneu_sum_cneut _ _ _ _ _ _ _ Rc N)) as Ne.
-      pose proof (cneut_ren xi _ _ (cneu_sum_cneut _ _ _ _ _ _ _ Rc' N')) as Ne'.
-      split; [exact (cstab_cneut _ _ (proj1 Rs) Ne) | split; [exact (cstab_cneut _ _ (proj1 Rs') Ne') |]].
+    + pose proof (cneut_sum_ren xi _ _ (cneu_sum_cneut _ _ _ _ _ _ _ Rc N)) as Ne.
+      pose proof (cneut_sum_ren xi _ _ (cneu_sum_cneut _ _ _ _ _ _ _ Rc' N')) as Ne'.
+      split; [exact (cstab_cneut _ _ (proj1 Rs) (cneut_sum_cneut _ _ Ne)) |
+              split; [exact (cstab_cneut _ _ (proj1 Rs') (cneut_sum_cneut _ _ Ne')) |]].
       right; right; exists (tm_ren xi e); split; assumption.
     + destruct (teq_sum_inv l U _ _ _ _ _ _ _ _ _ D2) as (RA2 & RB2 & DA2 & DB2 & HR2).
       apply HR2 in Q2; destruct Q2 as (_ & _ & S2 & _).

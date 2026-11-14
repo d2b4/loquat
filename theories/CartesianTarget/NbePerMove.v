@@ -135,6 +135,7 @@ Hypothesis dcinl : forall b c d, dsim b c d -> cinl d -> cinl c.
 Hypothesis dcinr : forall b c d, dsim b c d -> cinr d -> cinr c.
 Hypothesis dcidp : forall b c d cf, dsim b c d -> cidp d cf -> cidp c cf.
 Hypothesis dcneut : forall b c d e, dsim b c d -> cneut d e -> cneut c e.
+Hypothesis dcneut_sum : forall b c d e, dsim b c d -> cneut_sum d e -> cneut_sum c e.
 Hypothesis dsim_out : forall b c d, dsim b c d -> dsim b (cout c) (cout d).
 Hypothesis dsim_idpath : forall b c d, dsim b c d -> dsim b (cidpath c) (cidpath d).
 
@@ -191,7 +192,7 @@ Proof.
     apply (XA b _ _ _ _ Ha); [apply dsim_out, E | apply dsim_out, E' | apply creg_out, Rd | apply creg_out, Rd'].
   - right; left; split; [exact (dcinr _ _ _ E L) | split; [exact (dcinr _ _ _ E' L') |]].
     apply (XB b _ _ _ _ Ha); [apply dsim_out, E | apply dsim_out, E' | apply creg_out, Rd | apply creg_out, Rd'].
-  - right; right; exists e; split; [exact (dcneut _ _ _ _ E N) | exact (dcneut _ _ _ _ E' N')].
+  - right; right; exists e; split; [exact (dcneut_sum _ _ _ _ E N) | exact (dcneut_sum _ _ _ _ E' N')].
 Qed.
 
 Lemma dm_id_at RP b c c' d d' : dresp dsim RP -> id_at RP c c' ->

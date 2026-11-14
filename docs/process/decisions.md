@@ -17,6 +17,30 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-14: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): C5's relation at sums asks the neutral it
+  reads to be read at a sum. `sum_at`'s neutral case asked only that
+  both sides read the same neutral (`cneut`), at any type, so a
+  computation reading `RNe T ρ δ e` with `T` no sum was related at a
+  sum, and `vsumrec` reads it as `abort`, which no relation at the
+  motive holds: `sumrec`'s congruence failed at it. Options: (a) the
+  neutral case asks a reading `RNe (TSum A B) ρ δ e` (`cneut_sum`,
+  `NbeRelations.v`); (b) a clause of `teq_sum` asking every neutral
+  reading of either side, at every stage and fuel, to be at a sum;
+  (c) `vsumrec` at a neutral of any type, which needs the summands'
+  types the syntax of `sumrec` does not carry. Chosen (a): `sum_at`'s
+  laws carry it with one typed variant of each neutral lemma, and
+  every producer already reads a neutral at a sum (reflection at a sum
+  and a stuck composition at a sum read `RNe (TSum _ _)`), so 15 files
+  changed; besides `sum_at`, the statements changed are
+  `cneu_sum_cneut`'s, which concludes `cneut_sum`, and the section of
+  `NbePerMove.v`, which gains the hypothesis `dcneut_sum`. `[TId]`'s
+  `id_at` has the same gap for `idJ`, whose `vidJ` reads `RNe (TId _ _
+  _)`; it gets the same change when `idJ`'s congruence comes
+  (`docs/plans/c5-norm.md`). Reversing costs those 15 files; it stops
+  being cheap once C5's fundamental lemma builds on `sumrec`'s
+  congruence. Decided under the reversible-decision rule; the owner
+  may overturn it.
 - 2026-11-13: owner decision, relayed by another session, extending
   the freeze of option (d) (the entry below "completing the next entry
   on how the cubical rungs share code") to the rest of
