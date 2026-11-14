@@ -26,8 +26,12 @@ is done.
     formation and pairs (`NbeSemId.v`) and codes (`NbeSemCodesId.v`),
     and the empty type's eliminator (`NbeSemEmptyrec.v`), and sums'
     eliminator at an injection, with its computation rules
-    (`NbeSemSumrecInj.v`): next sums' eliminator at a neutral
-    scrutinee (`cneu_sumrec`), then its congruence stage by stage,
+    (`NbeSemSumrecInj.v`), and at a neutral scrutinee
+    (`NbeNeSumrec.v`): next its congruence stage by stage, from
+    `sum_at` at each stage (an injection by `rcof_sumrec_inj`, a
+    neutral by `cne_reads` and `cneu_sumrec`, its branches read back
+    at the variables reflected at the summands, which `cper_sum_iff`'s
+    neutral clause relates),
     then the other new types' eliminations, which C4 lacks,
     then the equations of composition at them (`E_com_zero`,
     `E_com_succ`, `E_com_inl`, `E_com_inr`, `E_com_id`), whose right
