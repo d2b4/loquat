@@ -13,14 +13,11 @@ is done.
 
 - (n4) The completeness model, with clauses at the new types, and its
   fundamental lemma.
-  - The Kan predicate along every line, C4's `NbeKanLineAll.v`, with
-    its cases at C5's new types: at sums and identity types by
-    `NbeKanSum.v`, `NbeKanSumAny.v`, `NbeKanId.v` and `NbeKanIdAny.v`
-    (whose compositions evaluate through `vcom_sum` and `vcom_id`, as
-    compositions at decodings through `vcom_el`), and at unit, the
-    empty type and `nat` by `NbeKanUnit.v`'s, `NbeKanEmpty.v`'s and
-    `NbeKanNat.v`'s; the rest of the path to the fundamental lemma
-    (`NbeStatTeq.v`'s motive at every derivation) waits on that file.
+  - The rest of the path to the fundamental lemma (`NbeStatTeq.v`'s
+    motive at every derivation), from the Kan predicate at every valid
+    line (`NbeKanLineAll.v`): next C4's `NbeKanLineEq.v`,
+    `NbeKanLineCong.v` and `NbeSemCom.v`, with their cases at the new
+    types.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
     their clauses at the new types.
     C4's readings of a stuck composition on

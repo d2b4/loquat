@@ -431,3 +431,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeKanIdNe.v` | written | C5's `NbeKanSumNe.v` |
 | `CartesianTarget/NbeKanId.v` | written | C5's `NbeKanSum.v` |
 | `CartesianTarget/NbeKanIdAny.v` | written | C5's `NbeKanSumAny.v` |
+| `CartesianTarget/NbeKanLineAll.v` | written | C4's `NbeKanLineAll.v` (CartesianUniverses), with the cases at unit, the empty type, `nat`, sums and identity types, new |
