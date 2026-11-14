@@ -15,7 +15,9 @@
     of substitutions that AutoSubst generates for the terms made
     section variables; the variables of the terms are [ids] where the
     copies wrote their constructor, and the proofs that used AutoSubst's
-    simplification use the laws instead.
+    simplification use the laws instead. subst_scons2, from
+    theories/Validity/Introductions/Id.v at the same commit, moved here
+    from the copies of that file in MLTTSigmaId and MLTTSigmaId_WeakJ.
 
     System: LibLogRel. Layer: syntax.
 
@@ -99,6 +101,9 @@ Proof. subst_pointwise. Qed.
 
 Lemma liftSubst_scons_eq {t u v : term} σ :
   t[u]⇑[v .: σ] = t[u[v .: σ] .: σ].
+Proof. subst_pointwise. Qed.
+
+Lemma subst_scons2 (P e y : term) σ : P[e .: y..][σ] = P[e[σ] .: (y[σ] .: σ)].
 Proof. subst_pointwise. Qed.
 
 End SubstLemmas.

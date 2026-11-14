@@ -1,10 +1,11 @@
 (** Renaming and substitution through Σ types and identity types,
     generic over the terms: renaming through Σ types, pairs, the
     projections, identity types, reflexivity and J, and substitution
-    through Σ types, pairs, the projections and identity types. Each
-    system with Σ and identity types instantiates the class, its fields
-    holding by computation on its terms; the lemmas after it rename and
-    substitute these formers as the systems state it.
+    through Σ types, pairs, the projections, identity types and
+    reflexivity. Each system with Σ and identity types instantiates the
+    class, its fields holding by computation on its terms; the lemmas
+    after it rename and substitute these formers as the systems state
+    it.
 
     Source: Written here, for the deduplication of the systems built
     from LogRel-Coq: the laws are the equations by which AutoSubst's
@@ -49,7 +50,8 @@ Class SigIdLaws {term : Set} `{Rel : HasRel term}
     (Pair A B a b)[σ] = Pair A[σ] B[Rel 0 .: σ >> ren1 ↑] a[σ] b[σ] ;
   Fst_subst p (σ : nat -> term) : (Fst p)[σ] = Fst p[σ] ;
   Snd_subst p (σ : nat -> term) : (Snd p)[σ] = Snd p[σ] ;
-  Id_subst A x y (σ : nat -> term) : (Id A x y)[σ] = Id A[σ] x[σ] y[σ] }.
+  Id_subst A x y (σ : nat -> term) : (Id A x y)[σ] = Id A[σ] x[σ] y[σ] ;
+  Refl_subst A x (σ : nat -> term) : (Refl A x)[σ] = Refl A[σ] x[σ] }.
 
 Section SigIdLaws.
 
