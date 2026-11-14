@@ -76,7 +76,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/TransitivityParam.v` | written | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d` [38] |
 | `MLTTUniverses/LogicalRelation/TransitivityParts.v` | written | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d`, the record `trans` and the `factor` lemma |
 | `MLTTUniverses/LogicalRelation/Transitivity.v` | written | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d` [39] |
-| `MLTTUniverses/LogicalRelation/WeakeningCases.v` | written | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d` [40] |
+| `MLTTUniverses/LogicalRelation/WeakeningCases.v` | written | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d` [40]; the lemmas moved to `LibLogRel/LogRelWeakeningCasesProp.v` on 2026-11-14, this file giving the renaming laws of this system's formers |
 | `MLTTUniverses/LogicalRelation/WeakeningParam.v` | written | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d` [41] |
 | `MLTTUniverses/LogicalRelation/Weakening.v` | written | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d` [42] |
 | `MLTTUniverses/LogicalRelation/Reduction.v` | written | LogRel-Coq `theories/LogicalRelation/Reduction.v` at `9ca549d` [43] |

@@ -250,7 +250,7 @@ identical theories/MLTTTarget/LogicalRelation/NeutralParam.v theories/MLTTUniver
 identical theories/MLTTTarget/LogicalRelation/SymmetryCases.v theories/MLTTUniverses/LogicalRelation/SymmetryCases.v  imports D5's GenericAll, LogicalRelation/Definition/Def, Syntax/All
 identical theories/MLTTTarget/LogicalRelation/TransitivityParam.v theories/MLTTUniverses/LogicalRelation/TransitivityParam.v  imports D5's GenericAll, LogicalRelation/Definition/Def, Syntax/All
 identical theories/MLTTTarget/LogicalRelation/TransitivityParts.v theories/MLTTUniverses/LogicalRelation/TransitivityParts.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Irrelevance and more
-identical theories/MLTTTarget/LogicalRelation/WeakeningCases.v theories/MLTTUniverses/LogicalRelation/WeakeningCases.v  imports D5's GenericAll, LogicalRelation/Definition/Def, Syntax/All
+identical theories/MLTTTarget/LogicalRelation/WeakeningCases.v theories/MLTTUniverses/LogicalRelation/WeakeningCases.v  imports D5's Syntax/All
 identical theories/MLTTTarget/LogicalRelation/WeakeningParam.v theories/MLTTUniverses/LogicalRelation/WeakeningParam.v  imports D5's GenericAll, LogicalRelation/Definition/Def, Syntax/All
 
 # D3 and D5, LogicalRelation/Introductions/ (13): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, GenericAll and LogicalRelation/Definition/Def.
