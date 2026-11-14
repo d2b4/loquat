@@ -843,3 +843,21 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `osub_wf`, that a computable substitution's target is a well-formed
+  context, is stated four times in section 7 (found 2026-11-13): a
+  local lemma of each of `LibCubical/OpenTermsRow.v`'s and
+  `LibCubical/OpenTermsPiSigmaRow.v`'s functors, both proved by
+  `rewrite osub_def` and the first projection, and a definition of
+  each of C2's and C3's `RowOpenTermsGlue.v` (`fun _ _ _ H => proj1
+  H`), which `LibCubical/OpenTermsGlueRow.v`'s module type takes as a
+  field. Fixing it gains one statement beside the definition of `osub`
+  in `LibCubical/OpenSubstRow.v`, which every rung's `OpenSubst.v`
+  (C1c to C3) includes. What builds on it: the two functors' proofs and
+  `OpenTermsGlueRow.v`'s; each later (p3) conversion above
+  `OpenSubst.v` that needs it would add a fifth copy. Fix: prove
+  `osub_wf` in `OpenSubstRow.v`'s `Make`, make it a field of the two
+  module types in place of the local lemmas, alias it once in the
+  lowest row of C2's and C3's chain above `RowOpenSubst.v` that the
+  rows of the three functor files all include, and drop
+  `RowOpenTermsGlue.v`'s definition; no headline statement changes.
