@@ -433,4 +433,5 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeKanIdAny.v` | written | C5's `NbeKanSumAny.v` |
 | `CartesianTarget/NbeKanLineAll.v` | written | C4's `NbeKanLineAll.v` (CartesianUniverses), with the cases at unit, the empty type, `nat`, sums and identity types, new |
 | `CartesianTarget/NbeKanLineEq.v` | written | C4's `NbeKanLineEq.v` (CartesianUniverses), with `line_split` over C1a-Conj's cofibrations, new |
+| `CartesianTarget/NbeSemCom.v` | written | C4's `NbeSemCom.v` (CartesianUniverses), with NbeSat.v's `csat` for C1a's satisfaction |
 | `CartesianTarget/NbeKanLineCong.v` | written | C4's `NbeKanLineCong.v` (CartesianUniverses), with the cases at C5's new types (`ckanv_nat`, `ckanv_empty`, `ckanv_unit`, `ckanv_sum`, `ckanv_id`) and the circle's, new |

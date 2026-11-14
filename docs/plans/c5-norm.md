@@ -17,8 +17,9 @@ is done.
     motive at every derivation), from the Kan predicate at every valid
     line (`NbeKanLineAll.v`), the predicate as a relation between
     types (`NbeKanLineEq.v`) and at each type former
-    (`NbeKanLineCong.v`): next C4's `NbeSemCom.v`, with its cases at
-    the new types.
+    (`NbeKanLineCong.v`), and the semantic rules of composition
+    (`NbeSemCom.v`): next C4's `NbeSemComTypes.v`, with the equations
+    of composition at the new types.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
     their clauses at the new types.
     C4's readings of a stuck composition on

@@ -263,6 +263,7 @@ near theories/CartesianTarget/NbeSemCodes.v  of theories/CartesianUniverses/NbeS
 near theories/CartesianTarget/NbeSemCodesGlue.v  of theories/CartesianUniverses/NbeSemCodesGlue.v, made before the check began on 2026-11-13
 near theories/CartesianTarget/NbeSemCodesPath.v  of theories/CartesianUniverses/NbeSemCodesPath.v, made before the check began on 2026-11-13
 near theories/CartesianTarget/NbeSemCodesPi.v  of theories/CartesianUniverses/NbeSemCodesPi.v, made before the check began on 2026-11-13
+near theories/CartesianTarget/NbeSemCom.v  of theories/CartesianUniverses/NbeSemCom.v, 2026-11-14: NbeSat.v's csat for C1a's Instances.sat (csat_shift, csat_comp, csat_entails_eq); the premise that two equivalent cofibrations hold at the same later stages by csat_entails and csat_cons, for C1a's stage_iff; the tube's cofibration at the stage by csat_entails, for C1a's decide_csubst; C1a-Conj's Stability fully qualified
 near theories/CartesianTarget/NbeSemComBool.v  of theories/CartesianUniverses/NbeSemComBool.v, made before the check began on 2026-11-13
 near theories/CartesianTarget/NbeSemComPrem.v  of theories/CartesianUniverses/NbeSemComPrem.v, made before the check began on 2026-11-13
 near theories/CartesianTarget/NbeSemComplete.v  of theories/CartesianUniverses/NbeSemComplete.v, made before the check began on 2026-11-13
