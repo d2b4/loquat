@@ -223,7 +223,7 @@ Proof.
     + (* A neutral reading of a renamed computation is the renaming of
          one of the computation, whose clause holds at the composite
          renaming. *)
-      intros d xi' sigma m A1 B1 rho1 delta1 e Hd Hm e' He'.
+      intros d xi' sigma tau m A1 B1 rho1 delta1 e Hd Hm e' He'.
       assert (Hx : exists d0, (d0 = c \/ d0 = c') /\ d = cren xi d0 /\ creg d0)
         by (destruct Hd as [-> | ->]; eexists; (split; [| split; [reflexivity | eassumption]]); tauto).
       destruct Hx as (d0 & Hd0 & -> & Cd0).
@@ -231,15 +231,17 @@ Proof.
       { unfold cren, vren in Hm. destruct (d0 m sigma); try discriminate Hm.
         injection Hm as -> _ -> _. eexists _, _; reflexivity. }
       destruct Hn0 as (rho0 & e0 & Hm0).
-      destruct (Hn d0 (fun n => xi' (xi n)) sigma m A1 B1 rho0 delta1 e0 Hd0 Hm0 e' He') as [Na Nb].
-      assert (En : ceenv (cenv_ren (fun n => xi' (xi n)) (cne_env d0 sigma)) (cenv_ren xi' (cne_env (cren xi d0) sigma))).
+      destruct (Hn d0 (fun n => xi' (xi n)) sigma tau m A1 B1 rho0 delta1 e0 Hd0 Hm0 e' He') as [Na Nb].
+      assert (En : ceenv (cenv_ren (fun n => xi' (xi n)) (cenv_shift tau (cne_env d0 sigma)))
+                         (cenv_ren xi' (cenv_shift tau (cne_env (cren xi d0) sigma)))).
       { intros k. eapply comp_eq_trans; [apply comp_eq_sym, (ceenv_ren_comp xi' xi _ k) |].
-        apply comp_eq_ren, comp_eq_sym, ceenv_cne_ren. }
+        apply comp_eq_ren, comp_eq_sym; eapply comp_eq_trans; [apply comp_eq_shift, (ceenv_cne_ren xi d0 sigma k) |].
+        apply comp_eq_refl. }
       split; [apply IA | apply IB].
-      * apply (teq_cext _ _ _ _ _ _ _ (MX _ _ _ H xi' sigma) ltac:(reg) ltac:(reg) _ _ _ _ Na); [| exact (creflect_ext _ _ _ _ _ _ En (seq_refl _)) | reg | reg].
-        apply creflect_ext; [exact (ceenv_sym _ _ (ceenv_ren_comp xi' xi (cenv_shift sigma rho))) | apply seq_refl].
-      * apply (teq_cext _ _ _ _ _ _ _ (MX _ _ _ H1 xi' sigma) ltac:(reg) ltac:(reg) _ _ _ _ Nb); [| exact (creflect_ext _ _ _ _ _ _ En (seq_refl _)) | reg | reg].
-        apply creflect_ext; [exact (ceenv_sym _ _ (ceenv_ren_comp xi' xi (cenv_shift sigma rho))) | apply seq_refl].
+      * apply (teq_cext _ _ _ _ _ _ _ (MX _ _ _ H xi' (dcomp tau sigma)) ltac:(reg) ltac:(reg) _ _ _ _ Na); [| exact (creflect_ext _ _ _ _ _ _ En (seq_refl _)) | reg | reg].
+        apply creflect_ext; [exact (ceenv_sym _ _ (ceenv_ren_comp xi' xi (cenv_shift (dcomp tau sigma) rho))) | apply seq_refl].
+      * apply (teq_cext _ _ _ _ _ _ _ (MX _ _ _ H1 xi' (dcomp tau sigma)) ltac:(reg) ltac:(reg) _ _ _ _ Nb); [| exact (creflect_ext _ _ _ _ _ _ En (seq_refl _)) | reg | reg].
+        apply creflect_ext; [exact (ceenv_sym _ _ (ceenv_ren_comp xi' xi (cenv_shift (dcomp tau sigma) rho))) | apply seq_refl].
   - (* identity types *)
     ren_head K GY I.
     apply H3 in Hc; destruct Hc as (Cc & Cc' & Hs & Hp & Hn).

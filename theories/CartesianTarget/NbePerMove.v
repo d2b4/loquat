@@ -380,11 +380,11 @@ Proof.
       * intros xi sigma; apply (proj1 (HB xi sigma) b); [reg | reg | eapply dclo_sum_r, dclo_kripke, HX | eapply dclo_sum_r, dclo_kripke, HX'].
       * intros c c'; rewrite (H3 c c').
         split; intros (Cc & Cc' & Hs & Hn); (do 3 (split; [assumption |]));
-          intros d xi sigma m A1 B1 r1 d1 e Hd Hm e' He';
+          intros d xi sigma tau m A1 B1 r1 d1 e Hd Hm e' He';
           assert (creg d) by (destruct Hd as [-> | ->]; assumption);
-          destruct (Hn d xi sigma m A1 B1 r1 d1 e Hd Hm e' He') as [Na Nb]; split;
-          [apply (proj2 (HA xi sigma) b _ _ _ _ Na) | apply (proj2 (HB xi sigma) b _ _ _ _ Nb)
-          |apply (proj2 (HA xi sigma) (negb b) _ _ _ _ Na) | apply (proj2 (HB xi sigma) (negb b) _ _ _ _ Nb)];
+          destruct (Hn d xi sigma tau m A1 B1 r1 d1 e Hd Hm e' He') as [Na Nb]; split;
+          [apply (proj2 (HA xi (dcomp tau sigma)) b _ _ _ _ Na) | apply (proj2 (HB xi (dcomp tau sigma)) b _ _ _ _ Nb)
+          |apply (proj2 (HA xi (dcomp tau sigma)) (negb b) _ _ _ _ Na) | apply (proj2 (HB xi (dcomp tau sigma)) (negb b) _ _ _ _ Nb)];
           try dref; try reg; try apply dsim_flip; apply dclo_reflect;
           first [eapply dclo_sum_l, dclo_kripke, HX | eapply dclo_sum_r, dclo_kripke, HX].
       * intros xi sigma e' He'; apply (proj2 (HA xi sigma) b _ _ _ _ (H4 xi sigma e' He')); [| | reg | reg];
@@ -395,18 +395,18 @@ Proof.
       split; [exact Rd | split; [exact Rd' | split]].
       * intros xi sigma; apply (dm_sum_at _ _ b _ _ _ _ (proj2 (HA xi sigma)) (proj2 (HB xi sigma)) (Hs xi sigma));
           [apply dsim_ren, dsim_shift, Ed | apply dsim_ren, dsim_shift, Ed' | reg | reg].
-      * intros d0 xi sigma m A1 B1 r1 d1 e Hd Hm e' He'.
+      * intros d0 xi sigma tau m A1 B1 r1 d1 e Hd Hm e' He'.
         assert (Hcd : exists c0, (c0 = c \/ c0 = c') /\ dsim b d0 c0 /\ creg c0 /\ creg d0)
           by (destruct Hd as [-> | ->]; [exists c; split; [left; reflexivity | split; [| split]; assumption]
                                          | exists c'; split; [right; reflexivity | split; [| split]; assumption]]).
         destruct Hcd as (c0 & Hc0 & E0 & C0 & R0).
         destruct (dclo_cne _ _ _ _ _ _ _ _ _ R0 C0 E0 Hm) as (m2 & A2 & r2 & d2 & Hm2 & Hcl).
         hd Hcl; destruct A2 as [| | | | | | | | | | | A2 B2 |]; try contradiction.
-        destruct (Hn c0 xi sigma m2 A2 B2 r2 d2 e Hc0 Hm2 e' He') as [Na Nb]; split.
-        -- apply (proj2 (HA xi sigma) b _ _ _ _ Na); [dref | | reg | reg].
-           apply dclo_reflect, (dclo_sum_l _ _ _ _ _ _ _ _ _ (dclo_ren _ _ _ _ _ _ _ xi Hcl)).
-        -- apply (proj2 (HB xi sigma) b _ _ _ _ Nb); [dref | | reg | reg].
-           apply dclo_reflect, (dclo_sum_r _ _ _ _ _ _ _ _ _ (dclo_ren _ _ _ _ _ _ _ xi Hcl)).
+        destruct (Hn c0 xi sigma tau m2 A2 B2 r2 d2 e Hc0 Hm2 e' He') as [Na Nb]; split.
+        -- apply (proj2 (HA xi (dcomp tau sigma)) b _ _ _ _ Na); [dref | | reg | reg].
+           apply dclo_reflect, (dclo_sum_l _ _ _ _ _ _ _ _ _ (dclo_kripke _ _ _ _ _ _ _ xi tau Hcl)).
+        -- apply (proj2 (HB xi (dcomp tau sigma)) b _ _ _ _ Nb); [dref | | reg | reg].
+           apply dclo_reflect, (dclo_sum_r _ _ _ _ _ _ _ _ _ (dclo_kripke _ _ _ _ _ _ _ xi tau Hcl)).
   - (* identity types *)
     pose proof (fun xi sigma => H0 xi sigma (cereg_ren xi _ (cereg_shift sigma _ Gr))
                                   (cereg_ren xi _ (cereg_shift sigma _ Gr'))) as HA.

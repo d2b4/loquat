@@ -80,7 +80,7 @@ Proof.
     split; [apply S | split; [apply S |]]; left.
     split; [exists 0; reflexivity | split; [exists 0; reflexivity |]].
     exact (cper_kripke _ _ _ _ _ _ _ _ _ _ _ G (cereg_ren _ _ (cereg_shift _ _ G)) (ex_intro _ _ (DA xi sigma)) P).
-  - intros d xi sigma m A2 B2 rho2 delta2 e [-> | ->] H; discriminate H.
+  - intros d xi sigma tau m A2 B2 rho2 delta2 e [-> | ->] H; discriminate H.
 Qed.
 
 Lemma ccof_eval_inl t rho delta : cereg rho ->
@@ -123,7 +123,7 @@ Proof.
     split; [apply S | split; [apply S |]]; right; left.
     split; [exists 0; reflexivity | split; [exists 0; reflexivity |]].
     exact (cper_kripke _ _ _ _ _ _ _ _ _ _ _ G (cereg_ren _ _ (cereg_shift _ _ G)) (ex_intro _ _ (DB xi sigma)) P).
-  - intros d xi sigma m A2 B2 rho2 delta2 e [-> | ->] H; discriminate H.
+  - intros d xi sigma tau m A2 B2 rho2 delta2 e [-> | ->] H; discriminate H.
 Qed.
 
 Lemma ccof_eval_inr t rho delta : cereg rho ->

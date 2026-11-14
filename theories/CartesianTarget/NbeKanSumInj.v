@@ -169,7 +169,7 @@ Proof.
     split; [apply cstab_ren, (cstab_com_sum _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G' Prr) |].
     unfold Y in PK; destruct bp; [left | right; left]; (split; [exact H1 | split; [exact H2 | exact PK]]).
   - (* neither reads a neutral *)
-    intros d xi sigma m A2 B2 rho2 delta2 e Hd He e' Ne; exfalso.
+    intros d xi sigma tau m A2 B2 rho2 delta2 e Hd He e' Ne; exfalso.
     destruct Hd as [-> | ->].
     + exact (cpart_cneut bp _ e (proj1 (creg_shift sigma _ (creg_eval _ _ _ G)))
         (inj_reads _ bp _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ sigma G P Hw Hf)

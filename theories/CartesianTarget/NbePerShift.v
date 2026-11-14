@@ -252,15 +252,41 @@ Proof.
       * intros xi sigma; apply sum_at_shift_comp; [| | exact Cc | exact Cc' | exact (Hs xi (dcomp sigma tau))].
         -- exact (teq_cext _ _ _ _ _ _ _ (H xi (dcomp sigma tau)) ltac:(reg) ltac:(reg)).
         -- exact (teq_cext _ _ _ _ _ _ _ (H1 xi (dcomp sigma tau)) ltac:(reg) ltac:(reg)).
-      * intros d xi sigma m A1 B1 rho1 delta1 e Hd Hm e' He'.
+      * intros d xi sigma tau1 m A1 B1 rho1 delta1 e Hd Hm e' He'.
         assert (Hd' : exists d0, d = comp_shift tau d0 /\ (d0 = c \/ d0 = c') /\ creg d0)
           by (destruct Hd as [-> | ->]; eexists; (split; [reflexivity | split; [tauto | assumption]])).
         destruct Hd' as (d0 & -> & Hd0 & Cd0).
-        destruct (Hn d0 xi (dcomp sigma tau) m A1 B1 rho1 delta1 e Hd0 Hm e' He') as [Na Nb]; split.
-        -- apply (teq_cext _ _ _ _ _ _ _ (H xi (dcomp sigma tau)) ltac:(reg) ltac:(reg) _ _ _ _ Na);
-             [apply creflect_ext; [apply EA; assumption | apply dcomp_assoc] | apply comp_eq_refl | reg | reg].
-        -- apply (teq_cext _ _ _ _ _ _ _ (H1 xi (dcomp sigma tau)) ltac:(reg) ltac:(reg) _ _ _ _ Nb);
-             [apply creflect_ext; [apply EA; assumption | apply dcomp_assoc] | apply comp_eq_refl | reg | reg].
+        destruct (Hn d0 xi (dcomp sigma tau) tau1 m A1 B1 rho1 delta1 e Hd0 Hm e' He') as [Na Nb].
+        assert (S : seq (dcomp tau1 (dcomp sigma tau)) (dcomp (dcomp tau1 sigma) tau))
+          by (apply seq_sym, dcomp_assoc).
+        assert (ES : forall rho0, cereg rho0 ->
+          ceenv (cenv_ren xi (cenv_shift (dcomp tau1 (dcomp sigma tau)) rho0))
+                (cenv_ren xi (cenv_shift (dcomp tau1 sigma) (cenv_shift tau rho0)))).
+        { intros rho0 G0; eapply ceenv_trans; [| apply EA, G0].
+          apply ceenv_ren; intros k; apply comp_eq_shift_seq; [apply G0 | exact S]. }
+        assert (SD : forall delta0, seq (dcomp (dcomp tau1 (dcomp sigma tau)) delta0) (dcomp (dcomp tau1 sigma) (dcomp tau delta0)))
+          by (intros delta0; eapply seq_trans; [apply dcomp_seq; [exact S | apply seq_refl] | apply dcomp_assoc]).
+        split.
+        -- assert (M : teq_ l U A (cenv_ren xi (cenv_shift (dcomp tau1 (dcomp sigma tau)) rho)) (dcomp (dcomp tau1 (dcomp sigma tau)) delta)
+                    A' (cenv_ren xi (cenv_shift (dcomp (dcomp tau1 sigma) tau) rho')) (dcomp (dcomp (dcomp tau1 sigma) tau) delta')
+                    (RA xi (dcomp (dcomp tau1 sigma) tau)))
+             by (apply (teq_mv _ _ _ _ _ _ _ _ _ _ _ (H xi (dcomp (dcomp tau1 sigma) tau))); [reg | reg | reg | reg
+                   | apply ceenv_ren; intros k; apply comp_eq_shift_seq; [apply Gr | apply seq_sym, S]
+                   | apply dcomp_seq; [apply seq_sym, S | apply seq_refl] | apply ceenv_refl | apply seq_refl]).
+           pose proof (teq_irr _ _ _ _ _ _ _ _ _ _ _ (H xi (dcomp tau1 (dcomp sigma tau))) M ltac:(reg) ltac:(reg)) as RS.
+           apply (proj1 (RS _ _)) in Na.
+           apply (teq_cext _ _ _ _ _ _ _ (H xi (dcomp (dcomp tau1 sigma) tau)) ltac:(reg) ltac:(reg) _ _ _ _ Na);
+             [apply creflect_ext; [apply ES; assumption | apply SD] | apply comp_eq_refl | reg | reg].
+        -- assert (M : teq_ l U B (cenv_ren xi (cenv_shift (dcomp tau1 (dcomp sigma tau)) rho)) (dcomp (dcomp tau1 (dcomp sigma tau)) delta)
+                    B' (cenv_ren xi (cenv_shift (dcomp (dcomp tau1 sigma) tau) rho')) (dcomp (dcomp (dcomp tau1 sigma) tau) delta')
+                    (RB xi (dcomp (dcomp tau1 sigma) tau)))
+             by (apply (teq_mv _ _ _ _ _ _ _ _ _ _ _ (H1 xi (dcomp (dcomp tau1 sigma) tau))); [reg | reg | reg | reg
+                   | apply ceenv_ren; intros k; apply comp_eq_shift_seq; [apply Gr | apply seq_sym, S]
+                   | apply dcomp_seq; [apply seq_sym, S | apply seq_refl] | apply ceenv_refl | apply seq_refl]).
+           pose proof (teq_irr _ _ _ _ _ _ _ _ _ _ _ (H1 xi (dcomp tau1 (dcomp sigma tau))) M ltac:(reg) ltac:(reg)) as RS.
+           apply (proj1 (RS _ _)) in Nb.
+           apply (teq_cext _ _ _ _ _ _ _ (H1 xi (dcomp (dcomp tau1 sigma) tau)) ltac:(reg) ltac:(reg) _ _ _ _ Nb);
+             [apply creflect_ext; [apply ES; assumption | apply SD] | apply comp_eq_refl | reg | reg].
   - (* identity types *)
     assert (EA : forall xi sigma rho0, cereg rho0 ->
       ceenv (cenv_ren xi (cenv_shift (dcomp sigma tau) rho0)) (cenv_ren xi (cenv_shift sigma (cenv_shift tau rho0))))

@@ -39,12 +39,12 @@ Lemma cstat_sum A B rho delta A' B' rho' delta' (RA RB : (nat -> nat) -> stage -
   releq R (fun c c' => creg c /\ creg c' /\
     (forall xi sigma, sum_at (RA xi sigma) (RB xi sigma)
        (cren xi (comp_shift sigma c)) (cren xi (comp_shift sigma c'))) /\
-    forall d xi sigma m A1 B1 rho1 delta1 e, d = c \/ d = c' ->
+    forall d xi sigma tau m A1 B1 rho1 delta1 e, d = c \/ d = c' ->
       d m sigma = RNe (TSum A1 B1) rho1 delta1 e -> forall e', nterm e' ->
-      RA xi sigma (creflect A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
-        (creflect A1 (cenv_ren xi (cne_env d sigma)) delta1 e') /\
-      RB xi sigma (creflect B (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
-        (creflect B1 (cenv_ren xi (cne_env d sigma)) delta1 e')) ->
+      RA xi (dcomp tau sigma) (creflect A (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta) e')
+        (creflect A1 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta1) e') /\
+      RB xi (dcomp tau sigma) (creflect B (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta) e')
+        (creflect B1 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta1) e')) ->
   (forall xi sigma, cstat l U A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) (RA xi sigma)) ->
   (forall xi sigma, cstat l U B (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) (RB xi sigma)) ->
   cstat l U (TSum A B) rho delta R.

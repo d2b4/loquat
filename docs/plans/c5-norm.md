@@ -34,12 +34,10 @@ is done.
     needs each side's variable, reflected at its neutral's sum,
     related at the sum to the one reflected at the sum's own, so the
     neutral's parts related to the sum's at every later stage and
-    renaming; `teq_sum`'s neutral clause relates them only at the
-    stage of the reading, and a later stage may read another head. So
-    that clause first gains a stage after the reading's (a reflection
-    satisfies it from its closure's derivation, a stuck composition
-    from the type's own parts), with its PER laws;
-    then the congruence `E_sumrec`, `T_sumrec` by `cper_reflect`, as
+    renaming, which `teq_sum`'s neutral clause gives at every stage
+    after the reading's (a reflection from its closure's derivation, a
+    stuck composition from the type's own parts, `NbeSumRel.v`); then
+    the congruence `E_sumrec`, `T_sumrec` by `cper_reflect`, as
     `NbeSemIf.v`, each case at a stage from `sum_at` and `cstab`;
     then the other new types' eliminations, which C4 lacks, `idJ`'s
     after `id_at`'s neutral case asks a reading at an identity type,

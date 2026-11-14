@@ -84,8 +84,8 @@ Proof.
     + intros xi sigma; apply H2; reg.
     + intros c c'; rewrite (H3 c c').
       split; intros (Cc & Cc' & Hs & Hn); (do 3 (split; [assumption |]));
-        intros d xi sigma m A1 B1 r1 d1 e Hd Hm e' He';
-        destruct (Hn d xi sigma m A1 B1 r1 d1 e Hd Hm e' He') as [HA HB];
+        intros d xi sigma tau m A1 B1 r1 d1 e Hd Hm e' He';
+        destruct (Hn d xi sigma tau m A1 B1 r1 d1 e Hd Hm e' He') as [HA HB];
         (split; [apply QA | apply QB]); assumption.
     + intros xi sigma e' He'; apply (creflect_rel_lvl l); [reg | reg | exact He' | apply H0; reg].
     + intros xi sigma e' He'; apply (creflect_rel_lvl l); [reg | reg | exact He' | apply H2; reg].

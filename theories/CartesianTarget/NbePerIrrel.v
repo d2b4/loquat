@@ -138,12 +138,12 @@ Proof.
     intros c c'; rewrite (H3 c c'); match goal with HR : releq R2 _ |- _ => rewrite (HR c c') end.
     split; intros (Cc & Cc' & Hs & Hn); (split; [exact Cc | split; [exact Cc' | split]]).
     + intros xi sigma; apply (sum_at_mono _ _ _ _ _ _ (EA xi sigma) (EB xi sigma)), Hs.
-    + intros d xi sigma m A1 B1 rho1 delta1 e Hd Hm e' He'.
-      destruct (Hn d xi sigma m A1 B1 rho1 delta1 e Hd Hm e' He') as [Ha Hb].
+    + intros d xi sigma tau m A1 B1 rho1 delta1 e Hd Hm e' He'.
+      destruct (Hn d xi sigma tau m A1 B1 rho1 delta1 e Hd Hm e' He') as [Ha Hb].
       split; [apply EA, Ha | apply EB, Hb].
     + intros xi sigma; apply (sum_at_mono _ _ _ _ _ _ (releq_sym _ _ (EA xi sigma)) (releq_sym _ _ (EB xi sigma))), Hs.
-    + intros d xi sigma m A1 B1 rho1 delta1 e Hd Hm e' He'.
-      destruct (Hn d xi sigma m A1 B1 rho1 delta1 e Hd Hm e' He') as [Ha Hb].
+    + intros d xi sigma tau m A1 B1 rho1 delta1 e Hd Hm e' He'.
+      destruct (Hn d xi sigma tau m A1 B1 rho1 delta1 e Hd Hm e' He') as [Ha Hb].
       split; [apply EA, Ha | apply EB, Hb].
   - (* identity types *)
     irrel_head K Hr2 I.

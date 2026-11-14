@@ -50,9 +50,9 @@ Proof.
               | intros cf (m & p & Hm); discriminate Hm].
     + destruct bp; [left | right; left]; (split; [exists 0; reflexivity | split; [exact (cpart_ren _ xi _ (Hp s)) |]]);
         refine (cper_ext _ _ _ _ _ _ _ Gx Eo (comp_eq_refl _) Ro Ro' Hpay).
-  - intros d xi s m A2 B2 rho2 delta2 e [-> | ->] Hd e' He.
+  - intros d xi s tau m A2 B2 rho2 delta2 e [-> | ->] Hd e' He.
     + destruct bp; discriminate Hd.
-    + exact (Nx x xi s m A2 B2 rho2 delta2 e (or_introl eq_refl) Hd e' He).
+    + exact (Nx x xi s tau m A2 B2 rho2 delta2 e (or_introl eq_refl) Hd e' He).
 Qed.
 
 (** * [sumrec] at a scrutinee that reads an injection at every stage *)

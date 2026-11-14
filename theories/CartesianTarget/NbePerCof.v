@@ -179,10 +179,10 @@ Proof.
       * intros xi sigma; apply HB; cof.
       * intros c c'; rewrite (H3 c c').
         split; intros (Cc & Cc' & Hs & Hn); (do 3 (split; [assumption |]));
-          intros d xi sigma m A1 B1 r1 d1 e Hd Hm e' He';
-          destruct (Hn d xi sigma m A1 B1 r1 d1 e Hd Hm e' He') as [Ha Hb];
+          intros d xi sigma tau m A1 B1 r1 d1 e Hd Hm e' He';
+          destruct (Hn d xi sigma tau m A1 B1 r1 d1 e Hd Hm e' He') as [Ha Hb];
           assert (creg d) by (destruct Hd as [-> | ->]; assumption);
-          (split; [apply (proj2 (HA xi sigma) _ _ _ _ Ha) | apply (proj2 (HB xi sigma) _ _ _ _ Hb)]);
+          (split; [apply (proj2 (HA xi (dcomp tau sigma)) _ _ _ _ Ha) | apply (proj2 (HB xi (dcomp tau sigma)) _ _ _ _ Hb)]);
           first [apply ccof_refl | apply ccof_reflect; [cof | cof | cof | apply seq_refl] | cof].
       * intros xi sigma e' He'; apply (proj2 (HA xi sigma) _ _ _ _ (H4 xi sigma e' He'));
           first [apply ccof_reflect; [cof | cof | cof | apply seq_refl] | cof].
@@ -192,17 +192,19 @@ Proof.
       split; [exact Rd | split; [exact Rd' | split]].
       * intros xi sigma;
           apply (sum_at_cof _ _ _ _ _ _ (proj2 (HA xi sigma)) (proj2 (HB xi sigma)) (Hs xi sigma)); cof.
-      * intros d0 xi sigma m A1 B1 r1 d1 e Hd Hm e' He'.
+      * intros d0 xi sigma tau m A1 B1 r1 d1 e Hd Hm e' He'.
         assert (Hcd : exists c0, (c0 = c \/ c0 = c') /\ ccof c0 d0 /\ creg c0 /\ creg d0)
           by (destruct Hd as [-> | ->]; [exists c; split; [left; reflexivity | split; [| split]; assumption]
                                          | exists c'; split; [right; reflexivity | split; [| split]; assumption]]).
         destruct Hcd as (c0 & Hc0 & E0 & C0 & R0).
         destruct (proj2 E0 m) as (m2 & Q0); pose proof (Q0 sigma) as Q1; rewrite Hm in Q1.
         destruct (rle_ne_inv _ _ _ _ _ Q1) as (r2 & d2 & Hm2 & S2).
-        destruct (Hn c0 xi sigma m2 A1 B1 r2 d2 e Hc0 Hm2 e' He') as [Ha Hb].
-        split; [apply (proj2 (HA xi sigma) _ _ _ _ Ha) | apply (proj2 (HB xi sigma) _ _ _ _ Hb)];
+        destruct (Hn c0 xi sigma tau m2 A1 B1 r2 d2 e Hc0 Hm2 e' He') as [Ha Hb].
+        split; [apply (proj2 (HA xi (dcomp tau sigma)) _ _ _ _ Ha) | apply (proj2 (HB xi (dcomp tau sigma)) _ _ _ _ Hb)];
           first [apply ccof_refl
-                | apply ccof_reflect; [cof | cof | apply cenv_cof_ren, cenv_cof_cne, E0 | apply seq_sym, S2]
+                | apply ccof_reflect;
+                  [cof | cof | apply cenv_cof_ren, cenv_cof_shift, cenv_cof_cne, E0
+                  | apply dcomp_seq; [apply seq_refl | apply seq_sym, S2]]
                 | cof].
   - (* identity types *)
     pose proof (fun xi sigma => H0 xi sigma (cereg_ren xi _ (cereg_shift sigma _ Gr))

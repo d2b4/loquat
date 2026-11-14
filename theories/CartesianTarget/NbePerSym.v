@@ -263,9 +263,9 @@ Proof.
       + intros; apply HB.
       + intros c c'; rewrite (H3 c c').
         split; intros (Cc & Cc' & Hs & Hn); (do 3 (split; [assumption |]));
-          intros d xi sigma m A1 B1 r1 d1 e Hd Hm e' He';
-          destruct (HA xi sigma) as [_ [SA TA]], (HB xi sigma) as [_ [SB TB]];
-          destruct (Hn d xi sigma m A1 B1 r1 d1 e Hd Hm e' He') as [Ha Hb].
+          intros d xi sigma tau m A1 B1 r1 d1 e Hd Hm e' He';
+          destruct (HA xi (dcomp tau sigma)) as [_ [SA TA]], (HB xi (dcomp tau sigma)) as [_ [SB TB]];
+          destruct (Hn d xi sigma tau m A1 B1 r1 d1 e Hd Hm e' He') as [Ha Hb].
         * split; [eapply TA; [apply SA, H4, He' | exact Ha] | eapply TB; [apply SB, H5, He' | exact Hb]].
         * split; [eapply TA; [apply H4, He' | exact Ha] | eapply TB; [apply H5, He' | exact Hb]].
       + intros xi sigma e' He'; destruct (HA xi sigma) as [_ [SA _]]; apply SA, H4, He'.
@@ -273,12 +273,12 @@ Proof.
     { apply (per_releq _ _ H3); split.
       + intros c c' (Cc & Cc' & Hs & Hn); split; [exact Cc' | split; [exact Cc | split]].
         * intros xi sigma; apply sum_at_sym; [apply HA | apply HB | apply Hs].
-        * intros d xi sigma m A1 B1 r1 d1 e Hd; apply Hn; tauto.
+        * intros d xi sigma tau m A1 B1 r1 d1 e Hd; apply Hn; tauto.
       + intros c c' c'' (Cc & Cc' & Hs & Hn) (_ & Cc'' & Hs' & Hn');
           split; [exact Cc | split; [exact Cc'' | split]].
         * intros xi sigma; eapply sum_at_trans; [apply HA | apply HB | | apply Hs | apply Hs'].
           apply cmono_ren, cmono_shift, creg_mono, Cc'.
-        * intros d xi sigma m A1 B1 r1 d1 e [-> | ->];
+        * intros d xi sigma tau m A1 B1 r1 d1 e [-> | ->];
             [apply Hn; left; reflexivity | apply Hn'; right; reflexivity]. }
   - (* identity types *)
     assert (HA : forall xi sigma,

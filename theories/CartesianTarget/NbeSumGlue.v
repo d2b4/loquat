@@ -152,12 +152,12 @@ Lemma cglue_sum A B rho delta A' B' rho' delta' (RA RB : (nat -> nat) -> stage -
   releq R (fun c c' => creg c /\ creg c' /\
     (forall xi sigma, sum_at (RA xi sigma) (RB xi sigma)
        (cren xi (comp_shift sigma c)) (cren xi (comp_shift sigma c'))) /\
-    forall d xi sigma m A1 B1 rho1 delta1 e, d = c \/ d = c' ->
+    forall d xi sigma tau m A1 B1 rho1 delta1 e, d = c \/ d = c' ->
       d m sigma = RNe (TSum A1 B1) rho1 delta1 e -> forall e', nterm e' ->
-      RA xi sigma (creflect A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
-        (creflect A1 (cenv_ren xi (cne_env d sigma)) delta1 e') /\
-      RB xi sigma (creflect B (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
-        (creflect B1 (cenv_ren xi (cne_env d sigma)) delta1 e')) ->
+      RA xi (dcomp tau sigma) (creflect A (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta) e')
+        (creflect A1 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta1) e') /\
+      RB xi (dcomp tau sigma) (creflect B (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta) e')
+        (creflect B1 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta1) e')) ->
   (forall xi sigma, crefl_at l U A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) (RA xi sigma)) ->
   (forall xi sigma, crefl_at l U B (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) (RB xi sigma)) ->
   (forall xi sigma, cglue_at l U A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) (RA xi sigma)) ->
@@ -187,24 +187,24 @@ Proof.
     + right; right; exists e; split; [| exact Ne].
       exact (glue_sum_neut l U U_creg U_ext _ _ _ _ _ _ _ _ RA RB c d Gr Gr' DA DB Rc Rd H xi sigma e Ne).
   - (* The neutral clause. *)
-    intros dd xi sigma m A1 B1 rho1 delta1 e Hdd E e' He.
+    intros dd xi sigma tau m A1 B1 rho1 delta1 e Hdd E e' He.
     destruct Hdd as [-> | ->];
-      [| exact (Cd d xi sigma m A1 B1 rho1 delta1 e (or_introl eq_refl) E e' He)].
+      [| exact (Cd d xi sigma tau m A1 B1 rho1 delta1 e (or_introl eq_refl) E e' He)].
     destruct (H sigma) as (x & R2 & D2 & Px & [Ax | (e0 & N & _)]).
     + destruct (teq_creg l U U_creg _ _ _ _ _ _ _ D2 _ _ Px) as (Rx & _).
       pose proof (cereg_mono _ (cereg_shift sigma _ Gr)) as Ms.
       destruct (proj2 (teq_sym l U U_creg U_per _ _ _ _ _ _ _ D2 Ms Ms)) as (Sy2 & Tr2).
       pose proof (Tr2 _ _ _ Px (Sy2 _ _ Px)) as Pxx.
       split;
-        [exact (sum_clause_rcof l U U_creg U_ext U_cof _ _ _ _ _ _ _ _ _ _ Gr Gr' DX true _ _ _ _ _ _ _ _ _ _ _ _
+        [exact (sum_clause_rcof l U U_creg U_ext U_cof _ _ _ _ _ _ _ _ _ _ Gr Gr' DX true _ _ _ _ _ _ _ _ _ _ _ _ _
                   Rc Rx D2 Pxx Ax E He)
-        | exact (sum_clause_rcof l U U_creg U_ext U_cof _ _ _ _ _ _ _ _ _ _ Gr Gr' DX false _ _ _ _ _ _ _ _ _ _ _ _
+        | exact (sum_clause_rcof l U U_creg U_ext U_cof _ _ _ _ _ _ _ _ _ _ Gr Gr' DX false _ _ _ _ _ _ _ _ _ _ _ _ _
                   Rc Rx D2 Pxx Ax E He)].
     + split;
         [exact (sum_clause_cneu l U U_creg U_per U_ext U_shift U_cof _ _ _ _ _ _ _ _ _ _ Gr Gr' DX FX
-                  true _ _ _ _ _ _ _ _ _ _ _ Rc N E He)
+                  true _ _ _ _ _ _ _ _ _ _ _ _ Rc N E He)
         | exact (sum_clause_cneu l U U_creg U_per U_ext U_shift U_cof _ _ _ _ _ _ _ _ _ _ Gr Gr' DX FX
-                  false _ _ _ _ _ _ _ _ _ _ _ Rc N E He)].
+                  false _ _ _ _ _ _ _ _ _ _ _ _ Rc N E He)].
 Qed.
 
 End Glue.

@@ -35,7 +35,10 @@
       the two sides related, and [teq_id] the two ends, as [teq_path]
       does: symmetry (NbePerSym.v) moves a clause from the left closure
       to the right through them, the relation's own clauses reading
-      only the left.
+      only the left. [teq_sum] relates a neutral's parts to the sum's
+      at every stage after the reading's, not only at it, since a
+      later stage may read another head and [sumrec]'s congruence
+      reads back its motive there.
     - [nterm] also excludes the normal forms [tzero], [tsucc _] and
       [tstar], which reflection would otherwise read as canonical.
 
@@ -140,12 +143,14 @@ Inductive teq_ (l : nat) (U : nat -> crel)
     releq R (fun c c' => creg c /\ creg c' /\
       (forall xi sigma, sum_at (RA xi sigma) (RB xi sigma)
          (cren xi (comp_shift sigma c)) (cren xi (comp_shift sigma c'))) /\
-      forall d xi sigma m A1 B1 rho1 delta1 e, d = c \/ d = c' ->
+      forall d xi sigma tau m A1 B1 rho1 delta1 e, d = c \/ d = c' ->
         d m sigma = RNe (TSum A1 B1) rho1 delta1 e -> forall e', nterm e' ->
-        RA xi sigma (creflect A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
-          (creflect A1 (cenv_ren xi (cne_env d sigma)) delta1 e') /\
-        RB xi sigma (creflect B (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
-          (creflect B1 (cenv_ren xi (cne_env d sigma)) delta1 e')) ->
+        RA xi (dcomp tau sigma)
+          (creflect A (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta) e')
+          (creflect A1 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta1) e') /\
+        RB xi (dcomp tau sigma)
+          (creflect B (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta) e')
+          (creflect B1 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta1) e')) ->
     (forall xi sigma e', nterm e' ->
        RA xi sigma (creflect A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
          (creflect A' (cenv_ren xi (cenv_shift sigma rho')) (dcomp sigma delta') e')) ->

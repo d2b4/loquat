@@ -40,14 +40,14 @@ Lemma cper_sum_iff l A B rho delta R c c' : cereg rho ->
     (forall xi sigma, sum_at (cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta))
        (cper B (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta))
        (cren xi (comp_shift sigma c)) (cren xi (comp_shift sigma c'))) /\
-    (forall d xi sigma m A2 B2 rho2 delta2 e, d = c \/ d = c' ->
+    (forall d xi sigma tau m A2 B2 rho2 delta2 e, d = c \/ d = c' ->
       d m sigma = RNe (TSum A2 B2) rho2 delta2 e -> forall e', nterm e' ->
-      cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)
-        (creflect A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
-        (creflect A2 (cenv_ren xi (cne_env d sigma)) delta2 e') /\
-      cper B (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)
-        (creflect B (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
-        (creflect B2 (cenv_ren xi (cne_env d sigma)) delta2 e')).
+      cper A (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta)
+        (creflect A (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta) e')
+        (creflect A2 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta2) e') /\
+      cper B (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta)
+        (creflect B (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta) e')
+        (creflect B2 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta2) e')).
 Proof.
   intros G D; rewrite (cper_iff _ _ _ _ _ _ _ _ c c' G G D).
   destruct (teq_sum_inv _ _ _ _ _ _ _ _ _ _ _ D) as (RA & RB & DA & DB & HR).
@@ -63,12 +63,12 @@ Proof.
   split; intros (Rc & Rc' & S & N); (split; [exact Rc | split; [exact Rc' | split]]).
   - intros xi sigma; exact (sum_at_mono _ _ _ _ _ _ (releq_sym _ _ (IA xi sigma))
       (releq_sym _ _ (IB xi sigma)) (S xi sigma)).
-  - intros d xi sigma m A2 B2 rho2 delta2 e Hd He e' Ne.
-    destruct (N d xi sigma m A2 B2 rho2 delta2 e Hd He e' Ne) as (NA & NB).
+  - intros d xi sigma tau m A2 B2 rho2 delta2 e Hd He e' Ne.
+    destruct (N d xi sigma tau m A2 B2 rho2 delta2 e Hd He e' Ne) as (NA & NB).
     split; [apply IA, NA | apply IB, NB].
   - intros xi sigma; exact (sum_at_mono _ _ _ _ _ _ (IA xi sigma) (IB xi sigma) (S xi sigma)).
-  - intros d xi sigma m A2 B2 rho2 delta2 e Hd He e' Ne.
-    destruct (N d xi sigma m A2 B2 rho2 delta2 e Hd He e' Ne) as (NA & NB).
+  - intros d xi sigma tau m A2 B2 rho2 delta2 e Hd He e' Ne.
+    destruct (N d xi sigma tau m A2 B2 rho2 delta2 e Hd He e' Ne) as (NA & NB).
     split; [apply IA, NA | apply IB, NB].
 Qed.
 
@@ -77,14 +77,14 @@ Corollary cper_sum_elim A B rho delta c c' : cereg rho -> cper (TSum A B) rho de
   (forall xi sigma, sum_at (cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta))
      (cper B (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta))
      (cren xi (comp_shift sigma c)) (cren xi (comp_shift sigma c'))) /\
-  (forall d xi sigma m A2 B2 rho2 delta2 e, d = c \/ d = c' ->
+  (forall d xi sigma tau m A2 B2 rho2 delta2 e, d = c \/ d = c' ->
     d m sigma = RNe (TSum A2 B2) rho2 delta2 e -> forall e', nterm e' ->
-    cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)
-      (creflect A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
-      (creflect A2 (cenv_ren xi (cne_env d sigma)) delta2 e') /\
-    cper B (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)
-      (creflect B (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
-      (creflect B2 (cenv_ren xi (cne_env d sigma)) delta2 e')).
+    cper A (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta)
+      (creflect A (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta) e')
+      (creflect A2 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta2) e') /\
+    cper B (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta)
+      (creflect B (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta) e')
+      (creflect B2 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta2) e')).
 Proof.
   intros G P; pose proof P as (l & R & D & _).
   destruct (proj1 (cper_sum_iff _ _ _ _ _ _ _ _ G D) P) as (_ & _ & S & N); split; assumption.
@@ -97,14 +97,14 @@ Corollary cper_sum_intro l A B rho delta c c' : cereg rho ->
   (forall xi sigma, sum_at (cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta))
      (cper B (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta))
      (cren xi (comp_shift sigma c)) (cren xi (comp_shift sigma c'))) ->
-  (forall d xi sigma m A2 B2 rho2 delta2 e, d = c \/ d = c' ->
+  (forall d xi sigma tau m A2 B2 rho2 delta2 e, d = c \/ d = c' ->
     d m sigma = RNe (TSum A2 B2) rho2 delta2 e -> forall e', nterm e' ->
-    cper A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)
-      (creflect A (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
-      (creflect A2 (cenv_ren xi (cne_env d sigma)) delta2 e') /\
-    cper B (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta)
-      (creflect B (cenv_ren xi (cenv_shift sigma rho)) (dcomp sigma delta) e')
-      (creflect B2 (cenv_ren xi (cne_env d sigma)) delta2 e')) ->
+    cper A (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta)
+      (creflect A (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta) e')
+      (creflect A2 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta2) e') /\
+    cper B (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta)
+      (creflect B (cenv_ren xi (cenv_shift (dcomp tau sigma) rho)) (dcomp (dcomp tau sigma) delta) e')
+      (creflect B2 (cenv_ren xi (cenv_shift tau (cne_env d sigma))) (dcomp tau delta2) e')) ->
   cper (TSum A B) rho delta c c'.
 Proof.
   intros G (R & D) Rc Rc' S N; apply (proj2 (cper_sum_iff _ _ _ _ _ _ _ _ G D)).
