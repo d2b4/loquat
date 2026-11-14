@@ -40,10 +40,11 @@ Proof. rewrite (csubst_ext _ _ a (seq_sym _ _ (dcomp_assoc sigma tau delta))); r
 
 Lemma cnumeric_shift tau c : creg c -> cnumeric c -> cnumeric (comp_shift tau c).
 Proof.
-  intros Cc (Nc & Sc); split; [intros m sigma; apply Nc |].
-  intros sigma s t Ht; destruct (Sc _ s t Ht) as (t' & Ht' & St).
-  exists t'; split; [| exact St].
-  apply (cnf_seq c (dcomp s (dcomp sigma tau))); [exact Cc | apply seq_dcomp_assoc; apply seq_refl | exact Ht'].
+  intros Cc (Nc & Sc & W); split; [intros m sigma; apply Nc | split].
+  - intros sigma s t Ht; destruct (Sc _ s t Ht) as (t' & Ht' & St).
+    exists t'; split; [| exact St].
+    apply (cnf_seq c (dcomp s (dcomp sigma tau))); [exact Cc | apply seq_dcomp_assoc; apply seq_refl | exact Ht'].
+  - exact (nwf_shift _ tau (fun s s' t E H => cnf_seq c s s' t Cc E H) W).
 Qed.
 
 Lemma nat_rel_shift tau c c' : nat_rel c c' -> nat_rel (comp_shift tau c) (comp_shift tau c').

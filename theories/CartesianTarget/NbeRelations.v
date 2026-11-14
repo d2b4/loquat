@@ -11,7 +11,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List Arith.
-From Loquat.CartesianTarget Require Export StageLaws Computations NbePerS1 NbeKanClause.
+From Loquat.CartesianTarget Require Export StageLaws Computations NbePerS1 NbeKanClause NbeNwf.
 Import ListNotations.
 
 (** * Normal forms at [bool] *)
@@ -140,10 +140,12 @@ Fixpoint nsame (t t' : tm) {struct t} : Prop :=
   end.
 
 (** A computation that behaves as a natural number: it reads only
-    normal forms, and at each later stage one of the same shape. *)
+    normal forms, at each later stage one of the same shape, and its
+    predecessors are well-founded. *)
 Definition cnumeric (c : comp) : Prop :=
   (forall m sigma, rnfs (c m sigma)) /\
-  forall sigma s t, cnf c sigma t -> exists t', cnf c (dcomp s sigma) t' /\ nsame t t'.
+  (forall sigma s t, cnf c sigma t -> exists t', cnf c (dcomp s sigma) t' /\ nsame t t') /\
+  nwf (cnf c).
 
 (** The relation at [nat]. *)
 Definition nat_rel : crel := fun c c' =>

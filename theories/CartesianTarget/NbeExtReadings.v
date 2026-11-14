@@ -84,11 +84,12 @@ Qed.
 
 Lemma cnumeric_ext c d : comp_eq c d -> cnumeric c -> cnumeric d.
 Proof.
-  intros E (Hn & Hs); split.
+  intros E (Hn & Hs & W); split; [| split].
   - intros m sigma; apply (rnfs_ext _ _ (E m sigma)), Hn.
   - intros sigma s t H.
     destruct (Hs sigma s t (cnf_ext _ _ _ _ (comp_eq_sym _ _ E) H)) as (t' & Ht' & Q).
     exists t'; split; [exact (cnf_ext _ _ _ _ E Ht') | exact Q].
+  - apply (nwf_incl _ _ W); intros sigma t H; exact (cnf_ext _ _ _ _ (comp_eq_sym _ _ E) H).
 Qed.
 
 Lemma nat_rel_ext c c' d d' : nat_rel c c' -> comp_eq c d -> comp_eq c' d' ->

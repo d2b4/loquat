@@ -6,7 +6,7 @@
     of its cofibration ([com_nat_stuck]). A later stage that satisfies
     the cofibration factors through the unifier of one of its clauses,
     so the composition keeps the shape of what it reads at every later
-    stage ([com_nat_numeric]). A part of C5's Norm
+    stage ([com_nat_stable]). A part of C5's Norm
     (docs/plans/c5-norm.md).
 
     Source: Written here, following C5's NbeComRead.v at [bool], whose
@@ -172,7 +172,7 @@ Lemma nat_tube_numeric sigma y s x : Semantics.sat (dcomp sigma delta) a ->
   cnf (ctube t rho delta sigma y) dvar x ->
   exists x', cnf (ctube t rho delta (dcomp s sigma) (dsubst s y)) dvar x' /\ nsame x x'.
 Proof.
-  intros Ea H; destruct (Ht sigma y Ea) as (R & _ & (_ & St) & _).
+  intros Ea H; destruct (Ht sigma y Ea) as (R & _ & (_ & St & _) & _).
   destruct (St dvar s x H) as (x' & H1 & Hx); exists x'; split; [| exact Hx].
   apply (evnf_ext (fun m => ctube t rho delta sigma y m s));
     [| exact (cnf_seq _ _ _ _ R (dcomp_id_r s) H1)].
@@ -220,10 +220,10 @@ Proof.
   exact (face_mgu_factor C (dscons y s) (dvar (S j)) Ok Hsc).
 Qed.
 
-(** So a composition at [nat] behaves as a natural number. *)
-Lemma com_nat_numeric : cnumeric c.
+(** So a composition at [nat] keeps its shape at later stages. *)
+Lemma com_nat_stable sigma s x : cnf c sigma x -> exists x', cnf c (dcomp s sigma) x' /\ nsame x x'.
 Proof.
-  split; [exact com_nat_rnfs |]; intros sigma s x H.
+  intros H.
   assert (Sd : seq (dcomp (dcomp s sigma) delta) (dcomp s (dcomp sigma delta)))
     by (apply dcomp_assoc_seq, seq_refl).
   assert (Ds : forall q, dsubst (dcomp (dcomp s sigma) delta) q
@@ -233,7 +233,7 @@ Proof.
                Semantics.sat (dcomp (dcomp s sigma) delta) a).
   { intros Ha; apply (sat_mono _ s) in Ha; refine (proj1 (sat_ext _ _ _ _) Ha).
     intros i; symmetry; apply Sd. }
-  pose proof (proj2 (proj1 (proj2 (proj2 Hb)))) as Nb.
+  pose proof (proj1 (proj2 (proj1 (proj2 (proj2 Hb))))) as Nb.
   destruct (stage_cases r r' a (dcomp sigma delta)) as [Er | [(Er & Ea) | (Er & Ea)]].
   - assert (Er' : dsubst (dcomp (dcomp s sigma) delta) r = dsubst (dcomp (dcomp s sigma) delta) r')
       by (rewrite !Ds, Er; reflexivity).

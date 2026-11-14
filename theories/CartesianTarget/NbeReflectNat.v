@@ -33,7 +33,7 @@ Qed.
 Lemma cnumeric_unshift c sigma s t : creg c -> cnumeric (comp_shift sigma c) ->
   cnf c sigma t -> exists t', cnf c (dcomp s sigma) t' /\ nsame t t'.
 Proof.
-  intros R (_ & S) H.
+  intros R (_ & S & _) H.
   destruct (S dvar s t (cnf_seq _ _ _ _ R (seq_sym _ _ (dcomp_id_l sigma)) H)) as (t' & H' & E).
   exists t'; split; [exact (cnf_seq _ _ _ _ R (dcomp_seq _ _ _ _ (dcomp_id_r s) (seq_refl sigma)) H') | exact E].
 Qed.
@@ -43,11 +43,14 @@ Qed.
 Lemma cnumeric_same c d : (forall sigma, exists t, cnf c sigma t /\ cnf d sigma t) ->
   (forall m sigma, rnfs (c m sigma)) -> cnumeric d -> cnumeric c.
 Proof.
-  intros H B (_ & S); split; [exact B |]; intros sigma s t Hc.
-  destruct (H sigma) as (t1 & H1 & H1'); rewrite <- (cnf_unique _ _ _ _ Hc H1) in H1'.
-  destruct (S _ s _ H1') as (t' & Hd & E).
-  destruct (H (dcomp s sigma)) as (t2 & H2 & H2').
-  exists t'; split; [rewrite (cnf_unique _ _ _ _ Hd H2'); exact H2 | exact E].
+  intros H B (_ & S & W); split; [exact B | split].
+  - intros sigma s t Hc.
+    destruct (H sigma) as (t1 & H1 & H1'); rewrite <- (cnf_unique _ _ _ _ Hc H1) in H1'.
+    destruct (S _ s _ H1') as (t' & Hd & E).
+    destruct (H (dcomp s sigma)) as (t2 & H2 & H2').
+    exists t'; split; [rewrite (cnf_unique _ _ _ _ Hd H2'); exact H2 | exact E].
+  - apply (nwf_incl _ _ W); intros sigma t Hc.
+    destruct (H sigma) as (t1 & H1 & H1'); rewrite (cnf_unique _ _ _ _ Hc H1); exact H1'.
 Qed.
 
 (** Readings that settle at every stage, and that are related at each
@@ -58,11 +61,16 @@ Lemma cnumeric_of c : creg c -> (forall m sigma, rnfs (c m sigma)) ->
   (forall sigma, (exists e, nterm e /\ cnf c sigma e) \/ cnumeric (comp_shift sigma c)) ->
   cnumeric c.
 Proof.
-  intros R B D H; split; [exact B |]; intros sigma s t Hc.
-  destruct (H sigma) as [(e & Ne & He) | N].
-  - rewrite (cnf_unique _ _ _ _ Hc He); destruct (D (dcomp s sigma)) as (t' & Ht').
-    exists t'; split; [exact Ht' | apply nsame_nterm, Ne].
-  - exact (cnumeric_unshift _ _ _ _ R N Hc).
+  intros R B D H; split; [exact B | split].
+  - intros sigma s t Hc; destruct (H sigma) as [(e & Ne & He) | N].
+    + rewrite (cnf_unique _ _ _ _ Hc He); destruct (D (dcomp s sigma)) as (t' & Ht').
+      exists t'; split; [exact Ht' | apply nsame_nterm, Ne].
+    + exact (cnumeric_unshift _ _ _ _ R N Hc).
+  - constructor; intros sigma t Hc; destruct (H sigma) as [(e & Ne & He) | (_ & _ & W)].
+    + rewrite <- (cnf_unique _ _ _ _ Hc He) in Ne.
+      destruct (nsame_nterm _ tzero Ne) as (u & E & _); discriminate.
+    + apply (nwf_incl _ _ (nwf_inv _ W dvar t (cnf_seq _ _ _ _ R (seq_sym _ _ (dcomp_id_l sigma)) Hc))).
+      intros s u Hu; exact (cnf_seq _ _ _ _ R (dcomp_seq _ _ _ _ (seq_sym _ _ (dcomp_id_r s)) (seq_refl sigma)) Hu).
 Qed.
 
 Section Nat.

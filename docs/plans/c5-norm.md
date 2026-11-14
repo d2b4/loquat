@@ -33,9 +33,11 @@ is done.
     one neutral at a stage (`NbeSemSumrecNe.v`, whose motive reads back
     under variables related at the sum by `NbeSumVar.v`), and the
     natural numbers' eliminator at a normal form neither zero nor a
-    successor (`NbeNeNatrec.v`): next `natrec`'s congruence `E_natrec`,
-    `T_natrec`, stage by stage by induction on the common normal form
-    the scrutinees read, then its computation rules `E_natrec_zero`,
+    successor (`NbeNeNatrec.v`), with `nat`'s clause asking
+    well-founded predecessors (`nwf`; `NbeComNatWf.v` for compositions;
+    decisions.md, 2026-11-14): next `natrec`'s congruence `E_natrec`,
+    `T_natrec`, stage by stage by induction on the left scrutinee's
+    `nwf`, then its computation rules `E_natrec_zero`,
     `E_natrec_succ`, which the successor case types with it; then
     `idJ`'s, after `id_at`'s neutral case asks a reading at an identity type,
     as `sum_at`'s asks one at a sum (decisions.md, 2026-11-14),

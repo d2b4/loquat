@@ -22,13 +22,15 @@ From Loquat.CartesianTarget Require Export NbeSimDir.
 Lemma cnumeric_sim c d : csim c d -> cnumeric c <-> cnumeric d.
 Proof.
   intros H; pose proof (fun sigma t => cnf_sim c d sigma t H) as E.
-  split; intros (Hn & Hs); split.
+  split; intros (Hn & Hs & W); split; [| split | | split].
   - intros m sigma; apply (rnfs_sim _ _ (H m sigma)), Hn.
   - intros sigma s t Ht; destruct (Hs sigma s t (proj2 (E _ _) Ht)) as (t' & Ht' & N).
     exists t'; split; [apply E, Ht' | exact N].
+  - apply (nwf_incl _ _ W); intros sigma t Ht; apply E, Ht.
   - intros m sigma; apply (rnfs_sim _ _ (H m sigma)), Hn.
   - intros sigma s t Ht; destruct (Hs sigma s t (proj1 (E _ _) Ht)) as (t' & Ht' & N).
     exists t'; split; [apply E, Ht' | exact N].
+  - apply (nwf_incl _ _ W); intros sigma t Ht; apply E, Ht.
 Qed.
 
 Lemma nat_rel_sim c c' d d' : creg c -> creg c' -> creg d -> creg d' ->

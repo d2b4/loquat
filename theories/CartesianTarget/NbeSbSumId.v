@@ -23,13 +23,15 @@ From Loquat.CartesianTarget Require Export NbeSbS1.
 Lemma cnumeric_sb c d : csb c d -> cnumeric c <-> cnumeric d.
 Proof.
   intros Q; pose proof (fun sigma t => csb_cnf c d sigma t Q) as E; pose proof Q as (_ & _ & H & H').
-  split; intros (Hn & Hs); split.
+  split; intros (Hn & Hs & W); split; [| split | | split].
   - intros m sigma; destruct (H' m) as (m' & K); exact (rnfs_sup _ _ _ (K sigma) (Hn m' sigma)).
   - intros sigma s t Ht; destruct (Hs sigma s t (proj2 (E _ _) Ht)) as (t' & Ht' & N).
     exists t'; split; [apply E, Ht' | exact N].
+  - apply (nwf_incl _ _ W); intros sigma t Ht; apply E, Ht.
   - intros m sigma; destruct (H m) as (m' & K); exact (rnfs_sub _ _ _ (K sigma) (Hn m' sigma)).
   - intros sigma s t Ht; destruct (Hs sigma s t (proj1 (E _ _) Ht)) as (t' & Ht' & N).
     exists t'; split; [apply E, Ht' | exact N].
+  - apply (nwf_incl _ _ W); intros sigma t Ht; apply E, Ht.
 Qed.
 
 (** Every reading of [d] is a normal form or undefined exactly when

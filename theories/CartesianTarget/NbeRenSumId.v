@@ -52,11 +52,16 @@ Qed.
 
 Lemma cnumeric_ren xi c : creg c -> cnumeric c -> cnumeric (cren xi c).
 Proof.
-  intros Cc (Nc & Sc); split; [apply rnfs_ren, Nc |].
-  intros sigma s t Ht.
-  destruct (cnf_ren_inv xi c sigma t (proj1 Cc) (fun m => Nc m sigma) Ht) as (t0 & H0 & ->).
-  destruct (Sc sigma s t0 H0) as (t0' & H0' & Ns).
-  exists (tm_ren xi t0'); split; [apply cnf_ren, H0' | apply nsame_ren, Ns].
+  intros Cc (Nc & Sc & W); split; [apply rnfs_ren, Nc | split].
+  - intros sigma s t Ht.
+    destruct (cnf_ren_inv xi c sigma t (proj1 Cc) (fun m => Nc m sigma) Ht) as (t0 & H0 & ->).
+    destruct (Sc sigma s t0 H0) as (t0' & H0' & Ns).
+    exists (tm_ren xi t0'); split; [apply cnf_ren, H0' | apply nsame_ren, Ns].
+  - apply (nwf_rel (fun t t0 => t = tm_ren xi t0)) with (P := cnf c); [| exact W |].
+    + intros u t0 E; destruct t0; try discriminate; injection E as ->; eexists; split; reflexivity.
+    + intros sigma t Ht.
+      destruct (cnf_ren_inv xi c sigma t (proj1 Cc) (fun m => Nc m sigma) Ht) as (t0 & H0 & ->).
+      exists t0; split; [exact H0 | reflexivity].
 Qed.
 
 Lemma nat_rel_ren xi c c' : nat_rel c c' -> nat_rel (cren xi c) (cren xi c').

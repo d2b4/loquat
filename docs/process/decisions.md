@@ -18,6 +18,28 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-14: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`), extending the entry of 2026-11-08 on the
+  clauses of C5's completeness model: `[TNat]`'s clause also asks that
+  a numeral's predecessors be well-founded (`nwf`, NbeNwf.v, the
+  third conjunct of `cnumeric`). Found while planning `natrec`'s
+  congruence: where the scrutinees read a successor at a stage, the
+  recursive call must be related at every later stage, and there the
+  predecessor may read a longer numeral, since `nsame` lets a neutral
+  under the successors become one at a later stage; so induction on the
+  normal form read at one stage, the plan's route, does not close, and
+  a computation reading more successors at each later stage was related
+  at `nat`. Options: (a) add `nwf`, an inductive predicate over the
+  readings, on which `natrec`'s congruence inducts; (b) replace the
+  clause by an inductive relation with zero, successor and neutral
+  cases, as the circle's `s1per`, which reopens every law of the
+  relation at `nat`; (c) keep the clause and give up `E_natrec`, which
+  the fundamental lemma needs. Chosen (a): it adds one conjunct, which
+  the laws carry by inclusion of readings, and a composition's
+  predecessors are its tube's or its base's (NbeComNatWf.v). Reversing
+  it costs that conjunct's proofs; it stops being cheap once
+  `natrec`'s congruence builds on it. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-14: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): C5's relation at sums asks the neutral it
   reads to be read at a sum. `sum_at`'s neutral case asked only that
   both sides read the same neutral (`cneut`), at any type, so a

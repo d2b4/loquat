@@ -16,7 +16,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Unify.
-From Loquat.CartesianTarget Require Import NbeComNat NbeStageCases NbeReflectNat NbeShiftSumId
+From Loquat.CartesianTarget Require Import NbeComNatWf NbeStageCases NbeReflectNat NbeShiftSumId
   NbeRbS1.
 From Loquat.CartesianTarget Require Export NbeKanLine.
 Import ListNotations.

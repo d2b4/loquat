@@ -397,6 +397,8 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeKanUnit.v` | written | C5's `NbeKanBool.v` and `NbeKanLine.v` |
 | `CartesianTarget/NbeKanEmpty.v` | written | C5's `NbeComRead.v`, `NbeComBool.v`, `NbeSemComPrem.v` and `NbeKanBool.v` |
 | `CartesianTarget/NbeComNat.v` | written | C5's `NbeComRead.v` |
+| `CartesianTarget/NbeComNatWf.v` | written | C5's `NbeComNat.v`, whose stages it reads; the well-founded predecessors `nwf` are `NbeNwf.v`'s, new |
+| `CartesianTarget/NbeNwf.v` | written | For C5's `NbeRelations.v`, whose relation at `nat` asks well-founded predecessors; C4 has no natural numbers, new |
 | `CartesianTarget/NbeKanNat.v` | written | C5's `NbeComBool.v`, `NbeKanBool.v` and `NbeKanEmpty.v` |
 | `CartesianTarget/NbeRcomNat.v` | written | C5's `NbeComStage.v` and `NbeComRead.v` |
 | `CartesianTarget/NbeComSum.v` | written | C5's `NbeComEl.v` |

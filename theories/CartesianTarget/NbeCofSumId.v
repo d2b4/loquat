@@ -20,10 +20,11 @@ From Loquat.CartesianTarget Require Export NbeCofReadings NbeExtSumId.
 
 Lemma cnumeric_cof c d : creg c -> creg d -> ccof c d -> cnumeric c -> cnumeric d.
 Proof.
-  intros (Mc & _) (Md & _) [L L'] (Hn & Hs); split.
+  intros (Mc & _) (Md & _) [L L'] (Hn & Hs & W); split; [| split].
   - intros m sigma; destruct (L' m) as (m' & H); apply (rnfs_le (c m' sigma)); [apply H | apply Hn].
   - intros sigma s t H; destruct (Hs sigma s t (cnf_cle d c sigma t Mc L' H)) as (t' & Ht' & Q).
     exists t'; split; [apply (cnf_cle c); assumption | exact Q].
+  - apply (nwf_incl _ _ W); intros sigma t H; exact (cnf_cle d c sigma t Mc L' H).
 Qed.
 
 Lemma nat_rel_cof c c' d d' : nat_rel c c' -> ccof c d -> ccof c' d' ->

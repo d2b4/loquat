@@ -46,10 +46,11 @@ Proof.
   assert (N : forall rho0 sigma, cnf (ceval tzero rho0 delta) sigma tzero)
     by (intros rho0 sigma; exists 1; intros [| m] Hm; [inversion Hm | reflexivity]).
   assert (S : forall rho0, cnumeric (ceval tzero rho0 delta)).
-  { intros rho0; split.
+  { intros rho0; split; [| split].
     - intros [| m] sigma; [left; reflexivity | right; exists tzero; reflexivity].
     - intros sigma s t H; rewrite <- (cnf_unique _ _ _ _ (N rho0 sigma) H).
-      exists tzero; split; [apply N | reflexivity]. }
+      exists tzero; split; [apply N | reflexivity].
+    - constructor; intros sigma t H; discriminate (cnf_unique _ _ _ _ (N rho0 sigma) H). }
   split; [apply creg_eval, G | split; [apply creg_eval, G' |]].
   split; [apply S | split; [apply S |]].
   intros sigma; exists tzero; split; apply N.
@@ -100,20 +101,24 @@ Proof.
   injection Eu as ->; rewrite E; reflexivity.
 Qed.
 
-Lemma cnumeric_succ c : cnumeric c -> cnumeric (csucc c).
+Lemma cnumeric_succ c : creg c -> cnumeric c -> cnumeric (csucc c).
 Proof.
-  intros (B & S); split; [intros m sigma; apply rnfs_succ, B |].
-  intros sigma s t H.
-  destruct (cnf_succ_inv _ _ _ (fun m => B m sigma) H) as (u & -> & Hu).
-  destruct (S _ s _ Hu) as (u' & Hu' & E).
-  exists (tsucc u'); split; [exact (cnf_succ _ _ _ (fun m => B m _) Hu') | exists u'; split; [reflexivity | exact E]].
+  intros Rc (B & S & W); split; [intros m sigma; apply rnfs_succ, B | split].
+  - intros sigma s t H.
+    destruct (cnf_succ_inv _ _ _ (fun m => B m sigma) H) as (u & -> & Hu).
+    destruct (S _ s _ Hu) as (u' & Hu' & E).
+    exists (tsucc u'); split; [exact (cnf_succ _ _ _ (fun m => B m _) Hu') | exists u'; split; [reflexivity | exact E]].
+  - constructor; intros sigma t _.
+    apply (nwf_incl _ _ (nwf_shift _ sigma (fun s s' u E H => cnf_seq c s s' u Rc E H) W)).
+    intros s u H; destruct (cnf_succ_inv _ _ _ (fun m => B m _) H) as (u' & E & Hu).
+    injection E as ->; exact Hu.
 Qed.
 
 Lemma nat_rel_succ c c' : nat_rel c c' -> nat_rel (csucc c) (csucc c').
 Proof.
   intros (R & R' & N & N' & Q).
   split; [apply creg_succ, R | split; [apply creg_succ, R' |]].
-  split; [apply cnumeric_succ, N | split; [apply cnumeric_succ, N' |]].
+  split; [apply cnumeric_succ; assumption | split; [apply cnumeric_succ; assumption |]].
   intros sigma; destruct (Q sigma) as (t & H & H'); exists (tsucc t).
   split; [exact (cnf_succ _ _ _ (fun m => proj1 N m sigma) H) | exact (cnf_succ _ _ _ (fun m => proj1 N' m sigma) H')].
 Qed.
