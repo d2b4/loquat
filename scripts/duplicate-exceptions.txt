@@ -270,7 +270,7 @@ identical theories/MLTTTarget/LogicalRelation/Introductions/Universe.v theories/
 
 # D3 and D5, LogicalRelation/Definition/ (8): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All and GenericAll.
 identical theories/MLTTTarget/LogicalRelation/Definition/Empty.v theories/MLTTUniverses/LogicalRelation/Definition/Empty.v  imports D5's Syntax/All
-identical theories/MLTTTarget/LogicalRelation/Definition/Id.v theories/MLTTUniverses/LogicalRelation/Definition/Id.v  imports D5's GenericAll, Syntax/All
+identical theories/MLTTTarget/LogicalRelation/Definition/Id.v theories/MLTTUniverses/LogicalRelation/Definition/Id.v  imports D5's Syntax/All
 identical theories/MLTTTarget/LogicalRelation/Definition/Nat.v theories/MLTTUniverses/LogicalRelation/Definition/Nat.v  imports D5's Syntax/All
 identical theories/MLTTTarget/LogicalRelation/Definition/Neutral.v theories/MLTTUniverses/LogicalRelation/Definition/Neutral.v  imports D5's Syntax/All
 identical theories/MLTTTarget/LogicalRelation/Definition/Pi.v theories/MLTTUniverses/LogicalRelation/Definition/Pi.v  imports D5's Syntax/All

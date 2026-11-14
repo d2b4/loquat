@@ -69,7 +69,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/LogicalRelation/Definition/Sig.v` | written | `MLTTUniverses/LogicalRelation/Definition/Sig.v`, unchanged but for its imports; the definitions moved to `LibLogRel/LogRelSigProp.v` on 2026-11-14, named here for this system's terms |
 | `MLTTTarget/LogicalRelation/Definition/Nat.v` | written | `MLTTUniverses/LogicalRelation/Definition/Nat.v`, unchanged but for its imports; the definitions moved to `LibLogRel/LogRelNatProp.v` on 2026-11-14, named here for this system's terms |
 | `MLTTTarget/LogicalRelation/Definition/Empty.v` | written | `MLTTUniverses/LogicalRelation/Definition/Empty.v`, unchanged but for its imports; the definitions moved to `LibLogRel/LogRelEmptyProp.v` on 2026-11-14, named here for this system's terms |
-| `MLTTTarget/LogicalRelation/Definition/Id.v` | written | `MLTTUniverses/LogicalRelation/Definition/Id.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Definition/Id.v` | written | `MLTTUniverses/LogicalRelation/Definition/Id.v`, unchanged but for its imports; the definitions moved to `LibLogRel/LogRelIdProp.v` on 2026-11-14, named here for this system's terms |
 | `MLTTTarget/LogicalRelation/Definition/Unit.v` | written | The unit type's case, in the form of `MLTTTarget/LogicalRelation/Definition/Empty.v`, each side reducible on its own since unit has η |
 | `MLTTTarget/LogicalRelation/Definition/Bool.v` | written | The booleans' case, in the form of `MLTTTarget/LogicalRelation/Definition/Nat.v` with no recursive case |
 | `MLTTTarget/LogicalRelation/Definition/Sum.v` | written | The sums' case, in the form of `MLTTTarget/LogicalRelation/Definition/Id.v`, with the summands' relations as parameters |
