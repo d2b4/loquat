@@ -103,7 +103,7 @@ Section WeakeningCases.
       exact (Build_NatRedTmEq _ nfL⟨ρ⟩ nfR⟨ρ⟩ (redtmwf_wk ρ wfΔ redL)
         (redtmwf_wk ρ wfΔ redR) (convtm_wk ρ wfΔ eq) ihprop).
     - constructor.
-    - intros n n' hn ihn; constructor; exact ihn.
+    - intros n n' hn ihn; exact (succReq _ ihn).
     - intros n n' tyn tyn' hn.
       constructor; [exact (ty_wk ρ wfΔ tyn)|exact (ty_wk ρ wfΔ tyn')
         |exact (convneu_wk ρ wfΔ hn)].

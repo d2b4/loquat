@@ -153,6 +153,8 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/FundamentalCasesSig.v` | adapted | The same file, the cases from `FundTySig` to `FundTmEqSndBeta` [104] |
 | `LibLogRel/FundamentalCasesConv.v` | adapted | The same file, the cases from `FundTmEqRefl` to `FundTmEqEmptyElimCong` [105] |
 | `LibLogRel/FundamentalCasesId.v` | adapted | The same file, the cases at identity types from `FundTyId` to `FundTmEqReflCong` that do not involve J [107] |
+| `LibLogRel/LogRelNatProp.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Nat.v` at `9ca549d`, `NatRedTy`, `NatRedTmEq` and `NatPropEq`, in `Prop` [108] |
+| `LibLogRel/LogRelEmptyProp.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Empty.v` at `9ca549d`, `EmptyRedTy` and `EmptyRedTmEq`, in `Prop` [108] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
@@ -263,3 +265,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 105. `LibLogRel/FundamentalCasesConv.v`: moved from the copies of `Fundamental/CasesConv.v` in D2 and D2-W on 2026-11-14, in the form of `FundamentalCasesSig.v` [104], with the section context of `ValidityIntroNat.v`, whose laws of the recursor and of the successor case's type (`ElimLaws`, `ElimSuccHypLaws`) the cases' validity lemmas ask; the natural numbers, zero, the successor, the recursor, the empty type and its eliminator read as their instances, the contexts `Γ,, Nat` and `Γ,, Empty` and the substitutions at zero and at a successor with the former annotated as a term, and proofs unchanged. The rows' copies, which held no headline theorem, are deleted, and their `Fundamental/Fundamental.v` imports the library's.
 106. `LibLogRel/FundamentalCases.v` and `LibLogRel/FundamentalCasesPi.v`: moved from the copies of `Fundamental/Cases.v` in D2 and D2-W on 2026-11-14, in the form of `FundamentalCasesSig.v` [104], split by subject, the cases at Π types in the second, as one file over the section context would have had 299 lines; `lrefl` is qualified as `Utils.lrefl`, since importing `Utils` there redeclares a notation. D1's copy stays, over D1's terms.
 107. `LibLogRel/FundamentalCasesId.v`: moved from the copies of `Fundamental/CasesId.v` in D2 and D2-W on 2026-11-14, in the form of `FundamentalCasesSig.v` [104], the cases that do not involve J (`FundTyId`, `FundTmId`, `FundTmRefl`, `FundTyEqId`, `FundTmEqIdCong`, `FundTmEqReflCong`); the cases of J stay in the rows, whose J differ.
+108. `LibLogRel/LogRelNatProp.v` and `LibLogRel/LogRelEmptyProp.v`: moved from the copies of `LogicalRelation/Definition/Nat.v` and `Empty.v` in D3 and D5 on 2026-11-14, generic over the terms, ℕ, zero, the successor and the empty type made implicit arguments; the rows' files name them for their terms
