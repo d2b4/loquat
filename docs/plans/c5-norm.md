@@ -51,9 +51,9 @@ is done.
     scrutinee, read as the neutral `idJ` (`NbeNeIdJ.v`), and the
     equations of composition at `nat`, `E_com_zero` and `E_com_succ`
     (`NbeSemComNat.v`), and at sums, `E_com_inl` and `E_com_inr`
-    (`NbeSemComSum.v`, through `NbeSumComInj.v`); next the equation of
-    composition at identity types (`E_com_id`), whose right side the
-    rules above type, then the rest of `idJ`'s rules: at a
+    (`NbeSemComSum.v`, through `NbeSumComInj.v`), and at identity
+    types, `E_com_id` (`NbeSemComId.v`, through `NbeIdComPair.v`);
+    next the rest of `idJ`'s rules: at a
     pair, with its computation rule `E_idJ_pair`, and its congruence
     `E_idJ`, `T_idJ`, whose neutral case may need `teq_id`'s neutral
     clause at every stage after the reading's, as `teq_sum`'s has.
