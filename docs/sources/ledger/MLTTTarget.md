@@ -62,9 +62,9 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/AxiomsTyping.v` | written | `MLTTUnivalence/AxiomsTyping.v`, at every instance of D5's generic typing interface; since 2026-11-02 `ty_wk1` and `ty_var1` are `LibLogRel/SigIdGenericDerived.v`'s; since 2026-11-04 the proofs are `LibLogRel/UnivalenceAxiomsTyping.v`'s |
 | `MLTTTarget/AxiomsWeakening.v` | written | `MLTTUnivalence/Weakening.v` [19] |
 | `MLTTTarget/ExamplesAxioms.v` | written | `MLTTUnivalence/Examples.v`, with univalence at the code of a sum |
-| `MLTTTarget/LogicalRelation/Definition/Prelude.v` | written | `MLTTUniverses/LogicalRelation/Definition/Prelude.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Definition/Prelude.v` | written | `MLTTUniverses/LogicalRelation/Definition/Prelude.v`, unchanged but for its imports; the definitions moved to `LibLogRel/LogRelPreludeProp.v` on 2026-11-14, named here for this system's terms |
 | `MLTTTarget/LogicalRelation/Definition/Universe.v` | written | `MLTTUniverses/LogicalRelation/Definition/Universe.v`, unchanged but for its imports |
-| `MLTTTarget/LogicalRelation/Definition/Neutral.v` | written | `MLTTUniverses/LogicalRelation/Definition/Neutral.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Definition/Neutral.v` | written | `MLTTUniverses/LogicalRelation/Definition/Neutral.v`, unchanged but for its imports; the definitions moved to `LibLogRel/LogRelNeutralProp.v` on 2026-11-14, named here for this system's terms |
 | `MLTTTarget/LogicalRelation/Definition/Pi.v` | written | `MLTTUniverses/LogicalRelation/Definition/Pi.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Definition/Sig.v` | written | `MLTTUniverses/LogicalRelation/Definition/Sig.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Definition/Nat.v` | written | `MLTTUniverses/LogicalRelation/Definition/Nat.v`, unchanged but for its imports; the definitions moved to `LibLogRel/LogRelNatProp.v` on 2026-11-14, named here for this system's terms |

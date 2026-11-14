@@ -14,34 +14,15 @@
     The file is D3's MLTTUniverses.LogicalRelation.Definition.Prelude,
     unchanged but for its imports, which give D5's terms and
     judgments.
+    The definitions are generic over the terms and come from
+    LibLogRel.LogRelPreludeProp, which this file re-exports; the
+    reducibility relation is named here for this system's terms.
 
     System: MLTTTarget. Layer: semantic metatheory.
 
     License: MIT. *)
 
 From Loquat.MLTTTarget.Syntax Require Import All.
+From Loquat.LibLogRel Require Export LogRelPreludeProp.
 
-(** [R Γ A B eqTm] says that [A] and [B] are reducibly convertible in
-    [Γ], with reducible equality of terms [eqTm]. Since [eqTm] is a
-    relation in [Prop], a reducibility relation quantifies over the
-    relations of every level without a larger Rocq universe; McTT's
-    model of universes uses [Prop]'s impredicativity in the same way. *)
-Definition RedRel : Type :=
-  context -> term -> term -> (term -> term -> Prop) -> Prop.
-
-(** Two term relations are equivalent when they relate the same terms.
-    Each case of the logical relation accepts any relation equivalent
-    to the one it defines, as McTT's does, so that no lemma needs
-    extensionality of relations. *)
-Definition RelEquiv (R R' : term -> term -> Prop) : Prop :=
-  forall t u, R t u <-> R' t u.
-
-Lemma RelEquiv_refl R : RelEquiv R R.
-Proof. intros t u; reflexivity. Qed.
-
-Lemma RelEquiv_sym R R' : RelEquiv R R' -> RelEquiv R' R.
-Proof. intros h t u; symmetry; apply h. Qed.
-
-Lemma RelEquiv_trans R R' R'' :
-  RelEquiv R R' -> RelEquiv R' R'' -> RelEquiv R R''.
-Proof. intros h h' t u; etransitivity; [apply h | apply h']. Qed.
+Notation RedRel := (LogRelPreludeProp.RedRel term).

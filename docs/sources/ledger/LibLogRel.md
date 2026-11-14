@@ -155,6 +155,8 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/FundamentalCasesId.v` | adapted | The same file, the cases at identity types from `FundTyId` to `FundTmEqReflCong` that do not involve J [107] |
 | `LibLogRel/LogRelNatProp.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Nat.v` at `9ca549d`, `NatRedTy`, `NatRedTmEq` and `NatPropEq`, in `Prop` [108] |
 | `LibLogRel/LogRelEmptyProp.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Empty.v` at `9ca549d`, `EmptyRedTy` and `EmptyRedTmEq`, in `Prop` [108] |
+| `LibLogRel/LogRelPreludeProp.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Prelude.v` at `9ca549d`, its `RedRel`, here valued in `Prop`; McTT `theories/Core/Semantic/PER/Definitions.v` at `2643df3` (MIT), whose `per_univ_elem` takes its term relation up to equivalence (`RelEquiv`) [109] |
+| `LibLogRel/LogRelNeutralProp.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Ne.v` at `9ca549d`, `neRedTy` and `neRedTmEq`, in `Prop`, with neutral types the decodings of neutral codes that are not lifts [109] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
@@ -266,3 +268,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 106. `LibLogRel/FundamentalCases.v` and `LibLogRel/FundamentalCasesPi.v`: moved from the copies of `Fundamental/Cases.v` in D2 and D2-W on 2026-11-14, in the form of `FundamentalCasesSig.v` [104], split by subject, the cases at Π types in the second, as one file over the section context would have had 299 lines; `lrefl` is qualified as `Utils.lrefl`, since importing `Utils` there redeclares a notation. D1's copy stays, over D1's terms.
 107. `LibLogRel/FundamentalCasesId.v`: moved from the copies of `Fundamental/CasesId.v` in D2 and D2-W on 2026-11-14, in the form of `FundamentalCasesSig.v` [104], the cases that do not involve J (`FundTyId`, `FundTmId`, `FundTmRefl`, `FundTyEqId`, `FundTmEqIdCong`, `FundTmEqReflCong`); the cases of J stay in the rows, whose J differ.
 108. `LibLogRel/LogRelNatProp.v` and `LibLogRel/LogRelEmptyProp.v`: moved from the copies of `LogicalRelation/Definition/Nat.v` and `Empty.v` in D3 and D5 on 2026-11-14, generic over the terms, ℕ, zero, the successor and the empty type made implicit arguments; the rows' files name them for their terms
+109. `LibLogRel/LogRelPreludeProp.v` and `LibLogRel/LogRelNeutralProp.v`: moved from the copies of `LogicalRelation/Definition/Prelude.v` and `Neutral.v` in D3 and D5 on 2026-11-14, generic over the terms, the decoding, the test for a lift and the universes made implicit arguments; the rows' files name them for their terms

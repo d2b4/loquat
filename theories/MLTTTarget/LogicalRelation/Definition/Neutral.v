@@ -12,49 +12,19 @@
     The file is D3's MLTTUniverses.LogicalRelation.Definition.Neutral,
     unchanged but for its imports, which give D5's terms and
     judgments.
+    The definitions are generic over the terms and come from
+    LibLogRel.LogRelNeutralProp, which this file re-exports; they are
+    named here for this system's decoding, lifts and universes.
 
     System: MLTTTarget. Layer: semantic metatheory.
 
     License: MIT. *)
 
 From Loquat.MLTTTarget.Syntax Require Import All.
-From Loquat.MLTTTarget Require Import GenericAll.
+From Loquat.LibLogRel Require Export LogRelNeutralProp.
 
-Section Neutral.
-  Context `{ta : tag}
-    `{!WfContext ta} `{!WfType ta} `{!Typing ta}
-    `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
-    `{!RedType ta} `{!RedTerm ta}.
-
-  (** [A] and [B] reduce to the decodings of the codes [tyL] and [tyR],
-      neither of them a lift, each neutral at some universe, and the
-      decodings are convertible. The decoding of a lifted code reduces
-      further, so the decodings are in weak-head normal form when the
-      codes are neutral, which their neutral conversion gives. *)
-  Record neRedTy (Γ : context) (A B : term) : Set := {
-    neRedTy_tyL : term ;
-    neRedTy_tyR : term ;
-    neRedTy_redL : [Γ |- A :⤳*: tEl neRedTy_tyL] ;
-    neRedTy_redR : [Γ |- B :⤳*: tEl neRedTy_tyR] ;
-    neRedTy_liftL : isLift neRedTy_tyL = false ;
-    neRedTy_liftR : isLift neRedTy_tyR = false ;
-    neRedTy_levelL : nat ;
-    neRedTy_neL : [Γ |- neRedTy_tyL ~ neRedTy_tyL : U neRedTy_levelL] ;
-    neRedTy_levelR : nat ;
-    neRedTy_neR : [Γ |- neRedTy_tyR ~ neRedTy_tyR : U neRedTy_levelR] ;
-    neRedTy_eq : [Γ |- tEl neRedTy_tyL ≅ tEl neRedTy_tyR] ;
-  }.
-
-  (** Two terms of a neutral type [ty] are reducibly equal when they
-      reduce to neutrals convertible as neutrals at [ty]. *)
-  Inductive neRedTmEq (Γ : context) (ty t u : term) : Prop :=
-  | Build_neRedTmEq (termL termR : term)
-      (redL : [Γ |- t :⤳*: termL : ty])
-      (redR : [Γ |- u :⤳*: termR : ty])
-      (eq : [Γ |- termL ~ termR : ty]).
-
-  (** The neutral type on the left. *)
-  Definition neRedTy_ty {Γ A B} (neA : neRedTy Γ A B) : term :=
-    tEl (neRedTy_tyL Γ A B neA).
-
-End Neutral.
+Notation neRedTy :=
+  (LogRelNeutralProp.neRedTy (term := term) (El := tEl) (isLift := isLift) (U := tSort)).
+Notation neRedTmEq := (LogRelNeutralProp.neRedTmEq (term := term)).
+Notation neRedTy_ty :=
+  (LogRelNeutralProp.neRedTy_ty (term := term) (El := tEl) (isLift := isLift) (U := tSort)).
