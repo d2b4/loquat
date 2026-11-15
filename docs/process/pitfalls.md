@@ -285,6 +285,14 @@ also goes into its standards.
 - A C5 copy of a C4 file that requires `Loquat.CartesianInterval_Conj Semantics` without importing it (2026-11-15, `NbeS1indRule.v`, `NbeS1indStuck.v`): "The term \"a\" has type \"cof\" while it is expected to have type ..." at `Semantics.sat`, which then names C1a's. Drop the line: `Semantics.sat` reaches C1a-Conj's through the C5 files imported. A partly qualified name that C1a-Conj's module lacks, such as `Semantics.sat_csubst_dcomp`, `SyntaxLaws.csubst_comp` or `Stages.map_csubst_id`, still resolves to C1a's: write `NbeStageCases.sat_csubst_dcomp` and `CartesianInterval_Conj.Syntax.csubst_comp` or `map_csubst_id`. `cof_le_incl` in place of C1a's `cof_le_mid` needs its two lists given when the goal does not fix them.
 - C5's `ccode_coh` has clauses at the codes of sums and identity types since 2026-11-15: a C4 proof that closes `ccode_coh`'s tail with `split; intros * E; discriminate E` leaves a conjunction; close the tail by `repeat split; intros * E; discriminate E`, and read the Glue clause one `proj1` deeper.
 - C1a's `Instances.sat_le` and `Instances.sat_up` in a C5 copy of a C4 gluing file (2026-11-15): C5 states them as `GluingEnvModel.v`'s `csat_le` (by C1a-Conj's `entails_complete`, `sat_csubst` and `sat_mono`) and `csat_up` (by `Semantics.sat_shift`). A C4 proof that rewrites `csubst_comp` in an `Instances.sat` hypothesis at `cshift c` ("Found no subterm matching csubst ?M (csubst ?M ?M)") reads it in C5 by `proj1 (CartesianInterval_Conj.Semantics.sat_csubst _ _ _)`, as `GluingWeaken.v`'s `genv_dshift` does. C4's gluing files carry many imports C5's copies do not need: test each by removing it, then remove the unneeded ones together and keep back any that fail jointly.
+- Numbers and C1a lemmas fixed in a C4 proof, in a C5 copy (2026-11-15,
+  `NfOfLift.v`, `GluingGlueForm.v`): `ty_eq_glue_former _ _ _ _ _ (TU l)
+  (5 + l) eq_refl` fails with "former_head (TU l) = Some (5 + l)", since
+  C5's `former_head` numbers its new formers 5 to 9, before `TU j`, whose
+  head is `10 + j` (NbeDistinct.v); and C1a's `entails_nil_eq`, which turned
+  a stage's `ceq d0 d1` into a contradiction, is not needed: C5's
+  satisfaction of an equation is the equation of its instances, so
+  `pose proof (Hs _ (or_introl eq_refl)) as E; discriminate E` closes it.
 
 ## C3's completeness model at the circle
 

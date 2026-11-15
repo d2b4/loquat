@@ -1,0 +1,197 @@
+(** The rule of [if] in C5's semantic judgments (GluingSemantic.v), at every
+    motive. The scrutinee reads, at the identity stage, a normal form it is
+    related to. At [true] or [false] the [if] is glued to the branch's
+    computation, by its computation rule in the terms and in the model. At
+    any other normal form, which is then neutral, it is the reflection of
+    the [if] of its readbacks, the motive's being the normal type its clause
+    holds and the branches' their reifications; reflection stands at the
+    motive's closure under the scrutinee, and the result crosses to the
+    closure of the type's instance along the model ([glu_along]). A part of
+    C5's Norm (docs/plans/c5-norm.md).
+
+    Source: Written here, following C4's GluingIf.v
+    (CartesianUniverses), whose header gives the sources.
+
+    System: CartesianTarget. Layer: algorithms.
+
+    License: MIT. *)
+
+From Stdlib Require Import List PeanoNat.
+From Loquat.CartesianTarget Require Export GluingBoolParts GluingBranch.
+From Loquat.CartesianTarget Require Import GluingReflect NbeNeIfStuck Presupposition.
+Import ListNotations.
+
+(** * The cases *)
+
+Section If.
+  Variables (phi : list cof) (Gamma : list ty) (C : ty) (u v1 v2 : tm).
+  Hypotheses (HC : wf_ty phi (TBool :: Gamma) C) (Tu : has_ty phi Gamma u TBool)
+    (T1 : has_ty phi Gamma v1 (ty_subst1 ttrue C)) (T2 : has_ty phi Gamma v2 (ty_subst1 tfalse C))
+    (IC : gsem_ty phi (TBool :: Gamma) C) (Iu : gsem_tm phi Gamma u TBool)
+    (I1 : gsem_tm phi Gamma v1 (ty_subst1 ttrue C)) (I2 : gsem_tm phi Gamma v2 (ty_subst1 tfalse C)).
+  Variables (Delta : list ty) (tau : nat -> tm) (rho : cenv) (delta : stage).
+  Hypothesis Hg : genv phi Gamma Delta tau rho delta.
+
+  Local Notation C0 := (ty_subst (up tau) (ty_dsubst delta C)).
+  Local Notation u' := (tm_subst tau (tm_dsubst delta u)).
+  Local Notation v1' := (tm_subst tau (tm_dsubst delta v1)).
+  Local Notation v2' := (tm_subst tau (tm_dsubst delta v2)).
+  Local Notation b := (ceval u rho delta).
+  Local Notation c := (ceval (tif C u v1 v2) rho delta).
+
+  Let Gr : cereg rho := proj1 (proj2 (proj2 (proj2 Hg))).
+  Let HD : wf_ctx [] Delta := proj1 (proj2 (proj2 Hg)).
+  Let HG : wf_ctx phi Gamma := proj1 (proj2 Hg).
+  Let Rb : creg b := creg_eval u _ delta Gr.
+  Let Pb : cper TBool rho delta b b := genv_tm_cper _ _ _ _ _ _ _ _ Tu Hg.
+
+  Lemma gif_wf : wf_ty [] (TBool :: Delta) C0.
+  Proof.
+    pose proof (genv_wf_ty _ _ _ _ _ _ (genv_motive _ _ _ _ _ _ Hg) _ HC) as H.
+    rewrite ty_motive_eq in H; exact H.
+  Qed.
+
+  (** The scrutinee is related to what it reads. *)
+  Lemma gif_scrut t : cnf b dvar t -> nf_of Delta TBool u' t.
+  Proof.
+    intros (m & Ht).
+    destruct (gsem_tm_inst _ _ _ _ (gsem_W_bool _ _) Iu _ _ _ _ Hg) as (l & Gu).
+    refine (gl_reify _ _ _ _ _ _ _ _ _ Gr Gu (genv_tm_tie _ _ _ _ _ _ _ _ Tu Hg) Pb _).
+    exists (S m); exact (Ht (S m) (Nat.le_succ_diag_r m)).
+  Qed.
+
+  (** A constant scrutinee: the [if] is glued as its branch. *)
+  Lemma gif_const t v L P E : t = ttrue /\ v = v1 \/ t = tfalse /\ v = v2 -> cnf b dvar t ->
+    glu L (ty_subst1 u C) rho delta P E ->
+    E Delta (ty_subst1 u' C0) (tif C0 u' v1' v2') c.
+  Proof.
+    intros Hsel Ct D.
+    assert (Ht : t = ttrue \/ t = tfalse) by (destruct Hsel as [(-> & _) | (-> & _)]; [now left | now right]).
+    assert (Tv : has_ty phi Gamma v (ty_subst1 t C)) by (destruct Hsel as [(-> & ->) | (-> & ->)]; assumption).
+    assert (Iv : gsem_tm phi Gamma v (ty_subst1 t C)) by (destruct Hsel as [(-> & ->) | (-> & ->)]; assumption).
+    assert (Tt : has_ty phi Gamma t TBool) by (destruct Ht as [-> | ->]; [apply T_true | apply T_false]; exact HG).
+    assert (It : gsem_tm phi Gamma t TBool) by (destruct Ht as [-> | ->]; [apply gsem_T_true | apply gsem_T_false]).
+    assert (Et : tm_subst tau (tm_dsubst delta t) = t) by (destruct Ht as [-> | ->]; reflexivity).
+    (* In the model, the motive at the scrutinee is the motive at the constant. *)
+    destruct (proj1 (cper_bool_iff _ _ _ _ Gr) Pb) as (_ & _ & Bb & _ & _).
+    assert (Hall : forall s, cnf b s t).
+    { intros s; exact (cnf_seq _ _ _ _ Rb (dcomp_id_r s) (proj2 Bb dvar s t Ht Ct)). }
+    destruct (gl_branch_scrut _ _ _ _ _ _ _ _ _ _ _ _ (W_bool _ _ HG) HC Tu Tt Tv (gsem_W_bool _ _) IC It Iv Hg
+      (cper_bool_const b t rho delta Ht Gr Rb (proj1 Bb) Hall)
+      (cper_if_branch _ _ _ C u v1 v2 rho delta t v Gr Gr Hsel Hall)) as (l & G).
+    (* In the terms, the [if] is its branch. *)
+    rewrite Et in G.
+    pose proof (nf_of_canon _ _ _ Ht (gif_scrut t Ct)) as Eu.
+    pose proof (ty_eq_subst1_arg _ _ _ _ _ _ HD gif_wf (proj1 (tm_eq_has_ty _ _ _ _ _ Eu)) Eu) as Ty.
+    pose proof (genv_has_ty _ _ _ _ _ _ Hg _ _ T1) as Hv1.
+    pose proof (genv_has_ty _ _ _ _ _ _ Hg _ _ T2) as Hv2.
+    rewrite ty_inst_subst1 in Hv1, Hv2; cbn [tm_dsubst tm_subst] in Hv1, Hv2.
+    assert (Ered : tm_eq [] Delta (tif C0 t v1' v2') (tm_subst tau (tm_dsubst delta v)) (ty_subst1 t C0)).
+    { destruct Hsel as [(-> & ->) | (-> & ->)].
+      - apply E_if_true, T_if; [exact gif_wf | apply T_true, HD | exact Hv1 | exact Hv2].
+      - apply E_if_false, T_if; [exact gif_wf | apply T_false, HD | exact Hv1 | exact Hv2]. }
+    assert (Eif : tm_eq [] Delta (tif C0 u' v1' v2') (tif C0 t v1' v2') (ty_subst1 u' C0))
+      by exact (E_if _ _ _ _ _ _ _ _ _ _ (TE_refl _ _ _ gif_wf) Eu (Typing.E_refl _ _ _ _ Hv1) (Typing.E_refl _ _ _ _ Hv2)).
+    pose proof (E_trans _ _ _ _ _ _ (E_conv _ _ _ _ _ _ Eif Ty) Ered) as Es.
+    pose proof (gl_conv _ _ _ _ _ _ _ _ _ _ Gr G (TE_sym _ _ _ _ Ty) (E_sym _ _ _ _ _ Es)) as G'.
+    exact (gl_self _ _ _ _ _ _ _ _ _ _ _ Gr (creg_eval _ _ _ Gr) D G').
+  Qed.
+
+  (** A branch at a constant, at the closure a neutral [if] reads it in: its
+      readback, and the normal form it is related to. *)
+  Lemma gif_branch t v : t = ttrue /\ v = v1 \/ t = tfalse /\ v = v2 ->
+    exists n, crb C (ccons (fun _ _ => RNf t) (cenv_shift dvar rho)) (dcomp dvar delta)
+        (comp_shift dvar (ceval v rho delta)) n /\
+      nf_of Delta (ty_subst1 t C0) (tm_subst tau (tm_dsubst delta v)) n.
+  Proof.
+    intros Hsel.
+    assert (Ht : t = ttrue \/ t = tfalse) by (destruct Hsel as [(-> & _) | (-> & _)]; [now left | now right]).
+    assert (Tv : has_ty phi Gamma v (ty_subst1 t C)) by (destruct Hsel as [(-> & ->) | (-> & ->)]; assumption).
+    assert (Iv : gsem_tm phi Gamma v (ty_subst1 t C)) by (destruct Hsel as [(-> & ->) | (-> & ->)]; assumption).
+    assert (Tt : has_ty phi Gamma t TBool) by (destruct Ht as [-> | ->]; [apply T_true | apply T_false]; exact HG).
+    assert (It : gsem_tm phi Gamma t TBool) by (destruct Ht as [-> | ->]; [apply gsem_T_true | apply gsem_T_false]).
+    assert (Et : tm_subst tau (tm_dsubst delta t) = t) by (destruct Ht as [-> | ->]; reflexivity).
+    pose proof (cper_rnf t rho delta Gr) as Hxx.
+    destruct (cper_reg _ _ _ _ _ Hxx) as (Rx & _).
+    assert (Hx : cper TBool rho delta (fun _ _ => RNf t) (ceval t rho delta)).
+    { apply cper_bool_const; [exact Ht | exact Gr | exact Rx | intros m s; right; exists t; reflexivity |].
+      intros s; exists 0; intros m _; reflexivity. }
+    exact (gl_branch_const _ _ _ _ _ _ _ _ _ _ (W_bool _ _ HG) HC Tt Tv (gsem_W_bool _ _) IC It Iv Hg Et Hx).
+  Qed.
+
+  (** A neutral scrutinee: the [if] of the readbacks, reflected. *)
+  Lemma gif_ne e L P E : ~ (e = ttrue \/ e = tfalse) -> cnf b dvar e ->
+    glu L (ty_subst1 u C) rho delta P E ->
+    E Delta (ty_subst1 u' C0) (tif C0 u' v1' v2') c.
+  Proof.
+    intros He Ct D.
+    destruct (proj1 (cper_bool_iff _ _ _ _ Gr) Pb) as (_ & _ & Bb & _ & _).
+    pose proof (cnf_rnf _ _ _ Rb (proj1 Bb) Ct) as Hb.
+    pose proof (nf_of_bool_ne _ _ _ (gif_scrut e Ct) (fun H => He (or_introl H)) (fun H => He (or_intror H))) as Hne.
+    destruct IC as (lC & ICl).
+    (* The motive's normal type. *)
+    pose proof (ICl _ _ _ _ (genv_motive _ _ _ _ _ _ Hg)) as Hm.
+    rewrite ty_motive_eq in Hm.
+    pose proof (cereg_ccons _ _ (proj1 (cper_reg _ _ _ _ _ (cper_rnf (var 0) _ delta Gr)))
+      (cereg_ren S _ (cereg_shift dvar _ Gr))) as Gm.
+    destruct (gty_at _ _ _ _ _ _ Gm Hm) as (Pm & Em & Dm & Hpm).
+    destruct (glu_tyof _ _ _ _ _ _ _ Dm Gm _ _ Hpm) as (TC & Rm & Nm & _).
+    (* The branches' normal forms, and the [if]'s reading. *)
+    destruct (gif_branch ttrue v1 (or_introl (Logic.conj eq_refl eq_refl))) as (t1 & H1 & N1).
+    destruct (gif_branch tfalse v2 (or_intror (Logic.conj eq_refl eq_refl))) as (t2 & H2 & N2).
+    pose proof (no_if _ _ _ _ _ _ _ _ _ Nm Hne N1 N2) as Hn.
+    pose proof (rcof_if_ne C u v1 v2 rho delta dvar e TC t1 t2 Gr He Hb Rm H1 H2) as Rc.
+    (* Reflection, at the motive's closure under the scrutinee. *)
+    destruct (gsem_tm_inst _ _ _ _ (gsem_W_bool _ _) Iu _ _ _ _ Hg) as (lu & Gu).
+    pose proof (ICl _ _ _ _ (genv_cons _ _ _ _ _ _ _ _ _ _ Hg (W_bool _ _ HG) Pb
+      (genv_tm_tie _ _ _ _ _ _ _ _ Tu Hg) Gu)) as Hu.
+    rewrite <- ty_subst1_up in Hu.
+    pose proof (cereg_ccons _ _ Rb Gr) as Gc.
+    destruct (gty_at _ _ _ _ _ _ Gc Hu) as (P1 & E1 & D1 & Hp1).
+    pose proof (cereg_ccons _ _ (creg_shift dvar _ Rb) (cereg_shift dvar _ Gr)) as Gs.
+    pose proof (ceenv_ccons _ _ _ _ (comp_eq_sym _ _ (comp_eq_shift_dvar _ Rb))
+      (ceenv_sym _ _ (ceenv_shift_dvar _ Gr))) as Es.
+    pose proof (seq_sym _ _ (dcomp_id_l delta)) as Sd.
+    pose proof (genv_tm_cper _ _ _ _ _ _ _ _ (T_if _ _ _ _ _ _ HC Tu T1 T2) Hg) as Pc.
+    destruct (genv_family_at _ _ _ _ _ _ _ _ _ HC Tu Hg) as (k & C2).
+    pose proof (proj1 (cper_teq _ _ _ _ _ _ _ _ _ Gr Gc (cteq_sym _ _ _ _ _ _ _ Gc Gr C2)) Pc) as Pc1.
+    pose proof (glu_reflect _ _ _ _ _ _ _ _ _ _ _ (glu_ext _ _ _ _ _ _ _ _ Gc Gs Es Sd D1) Gs Hp1 Hn
+      (cper_eenv _ _ _ _ _ _ _ Gc Gs Es Sd Pc1) Rc) as Hr.
+    exact (glu_along _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Gc Gr C2 Pc D1 D Hr).
+  Qed.
+End If.
+
+Theorem gsem_T_if phi Gamma C u v1 v2 : wf_ty phi (TBool :: Gamma) C -> has_ty phi Gamma u TBool ->
+  has_ty phi Gamma v1 (ty_subst1 ttrue C) -> has_ty phi Gamma v2 (ty_subst1 tfalse C) ->
+  gsem_ty phi (TBool :: Gamma) C -> gsem_tm phi Gamma u TBool ->
+  gsem_tm phi Gamma v1 (ty_subst1 ttrue C) -> gsem_tm phi Gamma v2 (ty_subst1 tfalse C) ->
+  gsem_tm phi Gamma (tif C u v1 v2) (ty_subst1 u C).
+Proof.
+  intros HC Tu T1 T2 IC Iu I1 I2.
+  pose proof (has_ty_wf_ctx _ _ _ _ Tu) as HG.
+  destruct (gsem_ty_subst1 _ _ _ _ _ (W_bool _ _ HG) HC Tu (gsem_W_bool _ _) IC Iu) as (L & HL).
+  apply (gsem_tm_intro _ _ _ _ L); intros Delta tau rho delta Hg.
+  pose proof Hg as (_ & _ & _ & Gr & _).
+  destruct (gty_at _ _ _ _ _ _ Gr (HL _ _ _ _ Hg)) as (P & E & D & _).
+  exists P, E; split; [exact D |].
+  rewrite ty_inst_subst1; cbn [tm_dsubst tm_subst].
+  destruct (proj1 (cper_bool_iff _ _ _ _ Gr) (genv_tm_cper _ _ _ _ _ _ _ _ Tu Hg)) as (_ & _ & _ & _ & Hs).
+  destruct (Hs dvar) as (t & Ct & _).
+  assert (Dt : t = ttrue \/ t = tfalse \/ ~ (t = ttrue \/ t = tfalse))
+    by (destruct t; first [left; reflexivity | right; left; reflexivity | right; right; intros [H | H]; discriminate]).
+  destruct Dt as [-> | [-> | Dt]].
+  - exact (gif_const _ _ _ _ _ _ HC Tu T1 T2 IC Iu I1 I2 _ _ _ _ Hg _ _ _ _ _ (or_introl (Logic.conj eq_refl eq_refl)) Ct D).
+  - exact (gif_const _ _ _ _ _ _ HC Tu T1 T2 IC Iu I1 I2 _ _ _ _ Hg _ _ _ _ _ (or_intror (Logic.conj eq_refl eq_refl)) Ct D).
+  - exact (gif_ne _ _ _ _ _ _ HC Tu T1 T2 IC Iu I1 I2 _ _ _ _ Hg _ _ _ _ Dt Ct D).
+Qed.
+
+(** * Examples *)
+
+(** [if true then false else true] is glued in the empty context. *)
+Example gsem_if_true : gsem_tm [] [] (tif TBool ttrue tfalse ttrue) TBool.
+Proof.
+  pose proof (C_nil []) as Hc.
+  exact (gsem_T_if [] [] TBool ttrue tfalse ttrue (W_bool _ _ (C_cons _ _ _ Hc (W_bool _ _ Hc)))
+    (T_true _ _ Hc) (T_false _ _ Hc) (T_true _ _ Hc) (gsem_W_bool _ _) (gsem_T_true _ _)
+    (gsem_T_false _ _) (gsem_T_true _ _)).
+Qed.

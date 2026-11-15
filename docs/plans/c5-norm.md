@@ -22,9 +22,6 @@ is done.
       `GluingFundamental.v`, with the rules of C5's new types, in parts,
       in order (C4's import order of the files that
       `GluingFundamental.v` needs):
-      - (n5d5b) Composition at `bool`, the Glue rules and codes, lifts,
-        cofibrations and `if`: C4's `RowComPiSigmaSteps.v` to
-        `GluingIf.v`.
       - (n5d5c) The Kan predicate of the gluing relation, C4's
         `GluingKanBound.v` to `GluingKanAll.v`, with its cases at C5's
         new types, which are new proofs; split further when reached.
@@ -35,9 +32,9 @@ is done.
         (`GluingFundamental.v`).
   - (n5e) Soundness and normalization, C4's `Soundness.v` and the
     files that read it.
-  The `dup (face_mgu e)` sites of C4's `GluingComBool.v` and
-  `GluingKanEl.v` are restated over clauses as C5's `GluingReifyS1.v`
-  restates `decide_face_shift` (`face_mgu C`, a `clause_ok C = true`
+  The `dup (face_mgu e)` sites of C4's `GluingKanEl.v` are restated over
+  clauses as C5's `GluingReifyS1.v` and `GluingComBool.v` restate
+  `decide_face_shift` (`face_mgu C`, a `clause_ok C = true`
   premise, `clause_tail_sat`). C5's `s1per_rb` asks for regular
   computations (`creg`) where C4's asked for `cmono`; a caller with only
   `cmono` needs a circle-only readback invariance under `vrel` instead.

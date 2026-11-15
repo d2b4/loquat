@@ -371,3 +371,10 @@ near theories/CartesianTarget/GluingPiRules.v  of theories/CartesianUniverses/Gl
 near theories/CartesianTarget/GluingS1Rules.v  of theories/CartesianUniverses/GluingS1Rules.v, 2026-11-15: C1a-Conj's E_or_l, E_or_r and E_refl for a loop's endpoints; no proof changes otherwise
 near theories/CartesianTarget/GluingUniv.v  of theories/CartesianUniverses/GluingUniv.v, 2026-11-15: creadc for cread, and Logic.conj for conj; no proof changes otherwise
 near theories/CartesianTarget/GluingWeaken.v  of theories/CartesianUniverses/GluingWeaken.v, 2026-11-15: a stage's satisfaction under a dimension weakening by C1a-Conj's sat_csubst, where C4 rewrites the instance; no proof changes otherwise
+near theories/CartesianTarget/GluingIf.v  of theories/CartesianUniverses/GluingIf.v, 2026-11-15: Logic.conj for conj, which C1a-Conj's syntax shadows; no proof changes otherwise
+near theories/CartesianTarget/GluingSigmaRules.v  of theories/CartesianUniverses/GluingSigmaRules.v, 2026-11-15: Logic.conj for conj, which C1a-Conj's syntax shadows; no proof changes otherwise
+near theories/CartesianTarget/GluingCodeLift.v  of theories/CartesianUniverses/GluingCodeLift.v, 2026-11-15: Logic.conj for conj, which C1a-Conj's syntax shadows; no proof changes otherwise
+near theories/CartesianTarget/GluingKan.v  of theories/CartesianUniverses/GluingKan.v, 2026-11-15: C1a-Conj's E_hyp and E_refl for C1a's, and Logic.conj for conj; no proof changes otherwise
+near theories/CartesianTarget/GluingGlueRules.v  of theories/CartesianUniverses/GluingGlueRules.v, 2026-11-15: an example's stage refutes 0 = 1 by C5's satisfaction of an equation, which is definitional, for C1a's entails_nil_eq; Logic.conj for conj
+near theories/CartesianTarget/GluingGlueClosure.v  of theories/CartesianUniverses/GluingGlueClosure.v, 2026-11-15: C1a-Conj's csubst_ext for C1a's Stages.csubst_seq; no proof changes otherwise
+near theories/CartesianTarget/GluingCodeGlue.v  of theories/CartesianUniverses/GluingCodeGlue.v, 2026-11-15: C1a-Conj's entails_head, and an example's stage refutes 0 = 1 by C5's definitional satisfaction of an equation for C1a's entails_nil_eq

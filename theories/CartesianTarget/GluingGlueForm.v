@@ -1,0 +1,48 @@
+(** The semantic formation rule of C5's Glue types (GluingSemantic.v). A
+    glued substitution gives the type's parts at its closure
+    (GluingGlueGenv.v), and these glue the instance there
+    (GluingGlueClosure.v). A part of C5's Norm (docs/plans/c5-norm.md).
+
+    Source: Written here, following C4's GluingGlueForm.v
+    (CartesianUniverses), whose header gives the sources.
+
+    System: CartesianTarget. Layer: algorithms.
+
+    License: MIT. *)
+
+From Stdlib Require Import List PeanoNat.
+From Loquat.CartesianTarget Require Export GluingGlueGenv.
+From Loquat.CartesianTarget Require Import GluingGlueClosure.
+Import ListNotations.
+
+(** * Formation *)
+
+Theorem gsem_W_glue phi Gamma a T f B : wf_ty phi Gamma (TGlue a T f B) ->
+  gsem_ty phi Gamma B -> gsem_ty (a :: phi) Gamma T -> gsem_tm (a :: phi) Gamma f (equiv T B) ->
+  gsem_ty phi Gamma (TGlue a T f B).
+Proof.
+  intros HT IB IT If.
+  destruct (gglue_setup _ _ _ _ _ _ HT IB IT If) as (Tf & IF & l & Hl).
+  destruct (Hl l (Nat.le_refl l)) as (Ib & It' & Ie').
+  apply (gsem_ty_intro _ _ _ l); intros Delta tau rho delta Hg.
+  pose proof Hg as (_ & _ & _ & Gr & _).
+  pose proof (genv_wf_ty _ _ _ _ _ _ Hg _ HT) as HX.
+  pose proof (genv_ty_rel _ _ _ _ _ _ _ HT Hg) as HR.
+  cbn [ty_dsubst ty_subst] in HX, HR |- *.
+  exact (gty_one_glue_given _ _ _ _ _ _ _ _ _ _ _ Gr (gglue_given_genv _ _ _ _ _ _ _ Tf It' Ie' IF _ _ _ _ Hg) (Ib _ _ _ _ Hg) HX HR).
+Qed.
+
+(** * Examples *)
+
+(** A Glue type at the false cofibration needs nothing of its equivalence's
+    judgment, no substitution reaching it. *)
+Example gsem_glue_bot f : has_ty [ceq d0 d1] [] f (equiv TBool TBool) ->
+  gsem_ty [] [] (TGlue (ceq d0 d1) TBool f TBool).
+Proof.
+  intros Tf.
+  pose proof (W_bool [] [] (C_nil [])) as WB.
+  pose proof (W_bool [ceq d0 d1] [] (C_nil [ceq d0 d1])) as WT.
+  apply (gsem_W_glue _ _ _ _ _ _ (W_glue _ _ _ _ _ _ WB WT Tf) (gsem_W_bool _ _) (gsem_W_bool _ _)).
+  intros Delta tau rho delta (Hs & _).
+  pose proof (Hs _ (or_introl eq_refl)) as E; discriminate E.
+Qed.

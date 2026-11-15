@@ -643,3 +643,17 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingGlueAt.v` | written | C4's `GluingGlueAt.v` |
 | `CartesianTarget/GluingBranch.v` | written | C4's `GluingBranch.v` |
 | `CartesianTarget/GluingBoolParts.v` | written | C4's `GluingBoolParts.v` |
+| `CartesianTarget/GluingCof.v` | written | C4's `GluingCof.v`, with NbeSat.v's `csat_absurd` and `csat_split_stage` for C1a's stage lemmas |
+| `CartesianTarget/GluingIf.v` | written | C4's `GluingIf.v` |
+| `CartesianTarget/GluingSigmaRules.v` | written | C4's `GluingSigmaRules.v` |
+| `CartesianTarget/GluingGlueGenv.v` | written | C4's `GluingGlueGenv.v` |
+| `CartesianTarget/GluingComBool.v` | written | C4's `GluingComBool.v`, its stuck composition over the clauses of C1a-Conj's normal form for C4's faces |
+| `CartesianTarget/GluingKan.v` | written | C4's `GluingKan.v` |
+| `CartesianTarget/GluingGlueClosure.v` | written | C4's `GluingGlueClosure.v` |
+| `CartesianTarget/GluingGlueForm.v` | written | C4's `GluingGlueForm.v` |
+| `CartesianTarget/GluingGlueRules.v` | written | C4's `GluingGlueRules.v` |
+| `CartesianTarget/GluingCodePath.v` | written | C4's `GluingCodePath.v` |
+| `CartesianTarget/NfOfLift.v` | written | C4's `NfOfLift.v`, with the codes of C5's new types and systems over clauses |
+| `CartesianTarget/GluingCodeLift.v` | written | C4's `GluingCodeLift.v` |
+| `CartesianTarget/GluingCodeGlueGiven.v` | written | C4's `GluingCodeGlueGiven.v`, with C1a-Conj's faces and `ccanon_entails` |
+| `CartesianTarget/GluingCodeGlue.v` | written | C4's `GluingCodeGlue.v` |
