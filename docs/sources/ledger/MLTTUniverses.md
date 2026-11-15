@@ -222,7 +222,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 48. `MLTTUniverses/LogicalRelation/Introductions/Lambda.v`: `lamPiRedTm`, `lamPiRedTm'` and `lamCongValid`, stated for the relation, the abstractions' conversion coming from η
 49. `MLTTUniverses/LogicalRelation/Introductions/Eta.v`: `isLRFun_isWfFun`, `redtm_app_helper`, `ηeqEqTerm` and `etaValid`, stated for the relation
 50. `MLTTUniverses/LogicalRelation/Conversion.v`: `irrLRConv`, from irrelevance, symmetry and transitivity
-51. `MLTTUniverses/LogicalRelation/Introductions/Universe.v`: `redUOne` and `UnivEq`, for Tarski universes at every level; the lifts of codes in `RedTmEq_U_intro_red`, `RedTmEq_U_El_lifts` and `RedTmEq_U_code` written here
+51. `MLTTUniverses/LogicalRelation/Introductions/Universe.v`: `redUOne` and `UnivEq`, for Tarski universes at every level; the lifts of codes in `RedTmEq_U_intro_red`, `RedTmEq_U_El_lifts` and `RedTmEq_U_code` written here; the proofs of `UCodeEq_conv`, `RedTmEq_U_conv_lifts` and `RedTmEq_U_intro_red` moved to `LibLogRel/LogRelIntroUniverseProp.v` on 2026-11-15
 52. `MLTTUniverses/LogicalRelation/Introductions/Nat.v`: `natRed`, `natTermRed`, `zeroRed`, `succRed` and `natElimRedEq`; the recursor's proof moved to `LibLogRel/LogRelIntroNatProp.v` on 2026-11-14
 53. `MLTTUniverses/LogicalRelation/Introductions/Empty.v`: `emptyRed`, `emptyTermRed` and `emptyElimRedEq`; the eliminator's proof moved to `LibLogRel/LogRelIntroEmptyProp.v` on 2026-11-14
 54. `MLTTUniverses/LogicalRelation/Introductions/Sigma.v`: `mkParamRedTy` for Σ, `redΣdom`, `redΣcodfst`, `fstRed` and `sndRed`
