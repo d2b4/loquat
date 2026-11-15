@@ -34,9 +34,17 @@ is done.
             on one side are `GluingComSumEq.v`'s `com_sum_inj`; the stuck
             composition, glued as a neutral where they are not, is
             `GluingComSumNe.v`'s `gcom_sum_ne`):
-            - (n5d5c6b3) the composition reading an injection, related
-              by the part's Kan predicate at the payloads' environment,
-              and `gkan_sum` over the stages;
+            - (n5d5c6b3) the composition reading an injection, in parts,
+              in order (the premises of the composition at the part, of
+              the tube's projection and the base's payload under the
+              payloads, are `GluingSumPrem.v`'s `gsum_part_prem`):
+              - (n5d5c6b3b) its payload glued at the part at every later
+                stage, by the part's Kan predicate at the payloads'
+                environment, as NbeSumOut.v and NbeSumOutPart.v relate it
+                in the completeness model, with `com_sum_inj`'s equation;
+              - (n5d5c6b3c) `gkan_sum` over the stages: `gcom_sum_ne`
+                where the base and the tube do not read injections into
+                one part, (n5d5c6b3b) where they do;
           - (n5d5c6c) identity types, from their parts.
         - (n5d5c7) The induction over valid lines with its cases at C5's
           new types: C4's `NbeUnatOfTeq.v` to `GluingKanAll.v`.
