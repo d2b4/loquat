@@ -40,9 +40,18 @@ is done.
             GluingIdOverlap.v's `gio_overlap` (their agreement at the
             unifier of two clauses joined) and GluingIdSource.v's
             `gis_source` (the paths at the source equal to the base's)):
-            - (n5d5c6c3) `gkan_id`, as `gkan_sum`: the premises at the path
-              type (NbeIdPrem.v in the completeness model), the path glued
-              at it, and the case split of NbeKanIdNe.v's `id_kan_com`.
+            - (n5d5c6c3) `gkan_id`, as `gkan_sum`, in parts, in order (the
+              base's path and the tube's system of paths glued at the
+              environment of the composition at the path type are
+              GluingIdEnv.v's `gie_base` and `gie_tube`):
+              - (n5d5c6c3b) the premises of the composition at the path
+                type (NbeIdPrem.v's `ckan_prem_id_path` in the completeness
+                model), as GluingSumPrem.v's `gsum_part_prem`;
+              - (n5d5c6c3c) the composition at the identity type glued as
+                the pair of the joined cofibration and the composition at
+                the path type, as GluingSumOut.v's `gsum_out`;
+              - (n5d5c6c3d) `gkan_id`, by the case split of NbeKanIdNe.v's
+                `id_kan_com`, as GluingKanSum.v's `gkan_sum`.
         - (n5d5c7) The induction over valid lines with its cases at C5's
           new types: C4's `NbeUnatOfTeq.v` to `GluingKanAll.v`.
       - (n5d5d) The circle's eliminator, C4's `GluingS1Stuck.v` to

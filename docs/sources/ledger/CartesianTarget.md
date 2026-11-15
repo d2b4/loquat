@@ -750,3 +750,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingIdClausePairs.v` | written | C5's `GluingIdPart.v` and `GluingComIdClauses.v` |
 | `CartesianTarget/GluingIdOverlap.v` | written | C5's `GluingComIdNe.v` and `GluingComIdClauses.v` (`entails_overlap`) |
 | `CartesianTarget/GluingIdSource.v` | written | C5's `GluingIdOverlap.v` (`gio_overlap`) |
+| `CartesianTarget/GluingIdEnv.v` | written | C5's `GluingSumPart.v` (`gsp_to_part`, `gsp_tube`, `gsp_base`) |
