@@ -195,6 +195,7 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/ValiditySubstitutionProp.v` | written | LogRel-Coq `theories/Validity/Properties.v` (`consSubst`, `liftSubst'`, `substS`, `substSTm`) at `9ca549d`, over the `Prop`-valued relations [143] |
 | `LibLogRel/ValidityIntroVarProp.v` | written | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d`, over the `Prop`-valued relations [144] |
 | `LibLogRel/ValidityIntroEtaProp.v` | written | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, `etaValid`, over the `Prop`-valued relations [145] |
+| `LibLogRel/ValidityIntroSigmaEtaProp.v` | written | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d`, `sigEtaValid`, over the `Prop`-valued relations [146] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
@@ -343,3 +344,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 143. `LibLogRel/ValiditySubstitutionProp.v`: moved from `Validity/Substitution.v` of D3 and D5 on 2026-11-15, generic over the terms, their lifting of substitutions and the relation, whose laws, escape, weakening of terms and relation of the last variable are hypotheses; the systems' lemmas are its instances.
 144. `LibLogRel/ValidityIntroVarProp.v`: moved from `Validity/Introductions/Var.v` of D3 and D5 on 2026-11-15, generic over the terms and over the relation, of which it asks nothing; the systems' `VCtx_var` and `VTmEq_var` are its instances.
 145. `LibLogRel/ValidityIntroEtaProp.v`: moved from `Validity/Introductions/Eta.v` of D3 and D5 on 2026-11-15, generic over the terms and over the relation, whose η, transitivity and the reflexivity on the left of a valid context's relation are hypotheses; the systems' `VTmEq_eta` are its instances.
+146. `LibLogRel/ValidityIntroSigmaEtaProp.v`: moved from `Validity/Introductions/SigmaEta.v` of D3 and D5 on 2026-11-15, generic over the terms and over the relation, whose η for pairs, transitivity and reflexivity on the left are hypotheses; the systems' `VTmEq_pair_eta` are its instance

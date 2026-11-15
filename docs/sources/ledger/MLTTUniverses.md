@@ -108,7 +108,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Validity/Introductions/Eta.v` | written | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, `etaValid`; since 2026-11-15 its theorem is an instance of `LibLogRel/ValidityIntroEtaProp.v`'s |
 | `MLTTUniverses/Validity/Introductions/Sigma.v` | written | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d`, `SigValid`, `SigValidU`, `fstValid` and `sndValid` |
 | `MLTTUniverses/Validity/Introductions/SigmaPair.v` | written | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d` [67] |
-| `MLTTUniverses/Validity/Introductions/SigmaEta.v` | written | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d`, `sigEtaValid`, without validity of the Σ type's parts |
+| `MLTTUniverses/Validity/Introductions/SigmaEta.v` | written | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d`, `sigEtaValid`, without validity of the Σ type's parts; since 2026-11-15 its theorem is an instance of `LibLogRel/ValidityIntroSigmaEtaProp.v`'s |
 | `MLTTUniverses/Validity/Introductions/Id.v` | written | LogRel-Coq `theories/Validity/Introductions/Id.v` at `9ca549d`, `IdValid`, `IdValidU` and `reflValid` |
 | `MLTTUniverses/Validity/Introductions/IdElim.v` | written | LogRel-Coq `theories/Validity/Introductions/Id.v` at `9ca549d` [68] |
 | `MLTTUniverses/Validity/Expansion.v` | written | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, `redSubstValid`, for D3's validity; since 2026-11-15 its lemmas are instances of `LibLogRel/ValidityExpansionProp.v`'s |
