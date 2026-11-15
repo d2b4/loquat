@@ -66,7 +66,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/Definition/Id.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Id.v` at `9ca549d` [28]; the definitions moved to `LibLogRel/LogRelIdProp.v` on 2026-11-14, named here for this system's terms |
 | `MLTTUniverses/LogicalRelation/Definition/Def.v` | written | LogRel-Coq `theories/LogicalRelation/Definition/Def.v` at `9ca549d` [29] |
 | `MLTTUniverses/LogicalRelation/Examples.v` | written | The test of the experiment "Predicative hierarchy for D3's relation" [30] |
-| `MLTTUniverses/LogicalRelation/Escape.v` | written | LogRel-Coq `theories/LogicalRelation/Escape.v` at `9ca549d` [31] |
+| `MLTTUniverses/LogicalRelation/Escape.v` | written | LogRel-Coq `theories/LogicalRelation/Escape.v` at `9ca549d` [31]; since 2026-11-14 its cases are `LibLogRel/LogRelEscapeCasesProp.v`'s |
 | `MLTTUniverses/LogicalRelation/Normalising.v` | written | following `MLTTUniverses/LogicalRelation/Escape.v`, by the same cases on the relation [32] |
 | `MLTTUniverses/LogicalRelation/Cumulativity.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3` [33] |
 | `MLTTUniverses/LogicalRelation/Irrelevance.v` | written | LogRel-Coq `theories/LogicalRelation/Irrelevance.v` at `9ca549d` [34] |
