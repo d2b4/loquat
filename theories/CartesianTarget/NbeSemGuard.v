@@ -118,19 +118,21 @@ Proof.
     (K _ (csat_seq _ _ _ (seq_sym _ _ Q) Hs))).
 Qed.
 
-(** Where the guard's cofibration holds, the head is related to [k]. *)
+(** Where the guard's cofibration holds, the head is related to [k]:
+    each side's head is related to [k] under its own guard, so [k]
+    needs no typing of its own. *)
 Theorem cgsem_head phi Gamma P a k : csem_ctx (a :: phi) (P :: Gamma) ->
-  csem_has_ty (a :: phi) Gamma k P ->
+  csem_wf_ty (a :: phi) Gamma P ->
   cgsem_tm_eq (a :: phi) Gamma P a k (var 0) (tm_ren S k) (ty_ren S P).
 Proof.
-  intros HG Hk; destruct (proj1 Hk) as (_ & l & HP); split.
+  intros HG (_ & l & HP); split.
   { split; [exact HG |]; exists l; intros delta tau rho tau' rho' Hs G G' ((E & _) & _).
     rewrite !ty_subst_ren; exact (HP _ _ _ _ _ Hs G G' E). }
-  intros delta tau rho tau' rho' Hs G G' ((E & _) & K & _).
+  intros delta tau rho tau' rho' Hs G G' ((E & H0) & _ & K').
   rewrite ty_subst_ren, tm_subst_ren; cbn [tm_subst].
   assert (Ha : csat delta [a]) by (apply csat_cons; [apply csat_nil | apply Hs; left; reflexivity]).
-  destruct (cguard_here _ _ _ _ _ _ _ G K Ha) as (_ & Hh).
-  exact (cper_trans _ _ _ _ _ _ G Hh (proj2 Hk _ _ _ _ _ Hs G G' E)).
+  destruct (cguard_here _ _ _ _ _ _ _ G' K' Ha) as (_ & Hh).
+  exact (cper_trans _ _ _ _ _ _ G H0 (proj2 (cper_teq _ _ _ _ _ _ _ _ _ G G' (HP _ _ _ _ _ Hs G G' E)) Hh)).
 Qed.
 
 (** A term related at [P] and to [k] where [a] holds instantiates the
@@ -205,5 +207,5 @@ Example cgsem_head_true : cgsem_tm_eq [ctop] [] TBool ctop ttrue (var 0) ttrue T
 Proof.
   assert (H0 : csem_ctx [ctop] []) by apply csem_ctx_nil.
   exact (cgsem_head [] [] TBool ctop ttrue
-    (csem_ctx_cons _ _ _ H0 (csem_bool _ _ H0)) (csem_true _ _ H0)).
+    (csem_ctx_cons _ _ _ H0 (csem_bool _ _ H0)) (csem_bool _ _ H0)).
 Qed.

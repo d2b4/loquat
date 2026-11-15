@@ -203,5 +203,5 @@ Proof.
   - apply cgsem_ty_of, csem_wf_id; [apply csem_bool | apply csem_true | apply csem_true]; apply HG.
   - split; apply CartesianInterval_Conj.Entailment.E_hyp; left; reflexivity.
   - exact (cgsem_tm_of _ _ _ _ _ _ _ _ Hv).
-  - exact (cgsem_head [] [] _ ctop _ (HG _) (Hp _)).
+  - exact (cgsem_head [] [] _ ctop _ (HG _) (proj1 (Hp _))).
 Qed.

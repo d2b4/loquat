@@ -118,7 +118,7 @@ Local Notation kg := (plam (tm_dshift a0)).
 Local Notation T := (ty_subst1 (pair a0 (idpair a p)) C).
 Local Notation T' := (ty_subst1 (pair (tm_ren S a0) (idpair a (var 0))) (ty_ren (up_ren S) C)).
 
-Let J := cgsem_idJ_under _ _ _ _ _ _ _ _ _ HU KA H0 H1 Hp Hk KC Hc.
+Let J := cgsem_idJ_under _ _ _ _ _ a _ _ HU KA H0 H1 KC Hc.
 Let Hp0 := csem_dc_id _ _ _ _ _ Hp.
 Let Hk0 := csem_dc_id _ _ _ _ _ Hk.
 
