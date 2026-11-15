@@ -229,7 +229,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 55. `MLTTUniverses/LogicalRelation/Introductions/SigmaPair.v`: `pairFstRed`, `pairSndRed`, `mkPair_isLRPair`, `pairSigRedTm` and `pairCongRed`
 56. `MLTTUniverses/LogicalRelation/Introductions/SigmaEta.v`: `sigEtaRed`, the projections transported to every weakening through the normal forms, and `theories/Validity/Introductions/Sigma.v`, `sigEtaValid`, stated for the relation
 57. `MLTTUniverses/LogicalRelation/Introductions/Codes.v`: and `theories/LogicalRelation/InstKripke.v` at `9ca549d`, `UnivEq` and `instKripkeFam`, for the codes of universes, Π and Σ
-58. `MLTTUniverses/LogicalRelation/Introductions/Lift.v`: from the lifts recorded in the universe case and cumulativity
+58. `MLTTUniverses/LogicalRelation/Introductions/Lift.v`: from the lifts recorded in the universe case and cumulativity; the lift's proof moved to `LibLogRel/LogRelIntroLiftProp.v` on 2026-11-15
 59. `MLTTUniverses/Validity/Validity.v`: (`per_ctx_env`) and `theories/Core/Completeness/LogicalRelation/Definitions.v` (`rel_exp_under_ctx`) at `2643df3`, for substitutions into well-formed contexts, homogeneous in contexts
 60. `MLTTUniverses/Validity/Properties.v`: `per_ctx_env_right_irrel`, `per_ctx_env_left_irrel`, `per_ctx_env_sym` and `per_ctx_env_trans`; pointwise equality and weakening written here
 61. `MLTTUniverses/Validity/Escape.v`: `soundCtxId`, `idSubst`, `escapeValidTy` and `escapeValidTm`, for D3's validity
