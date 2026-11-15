@@ -70,15 +70,16 @@ is done.
     the pair's data at every substitution of dimensions
     (`NbeSemGuardSdata.v`, `NbeSemGuardSgen.v`, with splits' readings, absurd and disjoint
     hypotheses in `NbeSemGuardSplit.v` and path beta in
-    `NbeSemGuardPath.v`);
+    `NbeSemGuardPath.v`), and `scontr_path` typed and constant where
+    the pair's cofibration holds (`NbeSemGuardScontr.v`, with
+    abstraction's congruence and η in `NbeSemGuardPath.v`), and
+    `idJ_pair` typed from the pair's data, with `scontr_path` at every
+    substitution of dimensions (`NbeSemGuardIdJ.v`);
     next the rest of `idJ`'s rules, at a pair through the guarded
     judgments, since `vidJ` evaluates `idJ_pair` with the pair's path
-    as the head of a context guarded by the pair's cofibration:
-    - `idJ_pair` judged over guarded substitutions, following
-      `ScontrTyping.v`, `ScontrIdentity.v` and `TransportTyping.v`'s
-      `has_ty_idJ_pair`, from `NbeSemGuardSdata.v`'s `cgsdata` at the
-      pair's path, a variable constant where the guard holds
-      (`cgsem_head`);
+    as the head of a context guarded by the pair's cofibration, the
+    data `cgsdata` at that path, a variable constant where the guard
+    holds (`cgsem_head`):
     - `E_idJ_pair`, at the substitutions consing the pair's path
       (`cgsub_scons`), and the congruence `E_idJ`, `T_idJ`: at a pair
       at the substitutions consing both paths, at a neutral reading the

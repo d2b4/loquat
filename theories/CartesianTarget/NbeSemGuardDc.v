@@ -54,6 +54,10 @@ Lemma cgv_dshift phi Gamma PT cg kg t u A : cgv_eq phi Gamma PT cg kg t u A ->
     (tm_dshift t) (tm_dshift u) (ty_dshift A).
 Proof. intros H; exact (H dshift). Qed.
 
+Lemma cgv_le psi phi Gamma PT cg kg t u A : cof_le psi phi ->
+  cgv_eq phi Gamma PT cg kg t u A -> cgv_eq psi Gamma PT cg kg t u A.
+Proof. intros Hi H zeta; exact (cgsem_tm_le _ _ _ _ _ _ _ _ _ (cof_le_csubst _ _ zeta Hi) (H zeta)). Qed.
+
 (** * Weakening, Kan at every substitution of dimensions *)
 
 Lemma csem_subst_dc_wk phi Gamma P :

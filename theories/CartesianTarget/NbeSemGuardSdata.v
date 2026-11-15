@@ -2,9 +2,9 @@
     model (NbeSemGuard.v): ScontrData.v's data, a path constant where a
     cofibration holds, as guarded judgments at every substitution of
     dimensions ([cgsdata], NbeSemGuardDc.v's [cgv_eq]), at every
-    substitution of dimensions, and the path's instances, its end and
-    its constancy read off it. A part of C5's Norm
-    (docs/plans/c5-norm.md).
+    substitution of dimensions and at fewer hypotheses, and the path's
+    instances, its ends and its constancy read off it. A part of C5's
+    Norm (docs/plans/c5-norm.md).
 
     Source: Written here, following C5's ScontrData.v, restated over
     guarded substitutions.
@@ -51,6 +51,14 @@ Lemma cgsdata_shift phi Gamma PT cg kg A a0 a1 a p :
     (ty_dshift A) (tm_dshift a0) (tm_dshift a1) (cshift a) (tm_dshift p).
 Proof. exact (cgsdata_dsubst dshift phi Gamma PT cg kg A a0 a1 a p). Qed.
 
+Lemma cgsdata_le psi phi Gamma PT cg kg A a0 a1 a p : cof_le psi phi ->
+  cgsdata phi Gamma PT cg kg A a0 a1 a p -> cgsdata psi Gamma PT cg kg A a0 a1 a p.
+Proof.
+  intros Hi (H0 & H1 & Hp & E).
+  exact (Logic.conj (cgv_le _ _ _ _ _ _ _ _ _ Hi H0) (Logic.conj (cgv_le _ _ _ _ _ _ _ _ _ Hi H1)
+    (Logic.conj (cgv_le _ _ _ _ _ _ _ _ _ Hi Hp) (cgv_le _ _ _ _ _ _ _ _ _ (cof_le_cons _ _ a Hi) E)))).
+Qed.
+
 Section Data.
 
 Variables (phi : list cof) (Gamma : list ty) (PT : ty) (cg : cof) (kg : tm)
@@ -72,6 +80,13 @@ Qed.
 Lemma cgsdata_end1 : J phi (papp p d1) a1 A.
 Proof.
   pose proof (cgsem_papp_end true _ _ _ _ _ _ _ _ _ (cgv_at _ _ _ _ _ _ _ _ (proj1 (proj2 (proj2 D)))))
+    as H.
+  cbn [dend tend] in H; now rewrite ty_dsubst1_shift in H.
+Qed.
+
+Lemma cgsdata_end0 : J phi (papp p d0) a0 A.
+Proof.
+  pose proof (cgsem_papp_end false _ _ _ _ _ _ _ _ _ (cgv_at _ _ _ _ _ _ _ _ (proj1 (proj2 (proj2 D)))))
     as H.
   cbn [dend tend] in H; now rewrite ty_dsubst1_shift in H.
 Qed.

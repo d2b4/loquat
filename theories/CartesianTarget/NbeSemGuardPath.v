@@ -1,8 +1,8 @@
 (** Path types in the guarded judgments of C5's completeness model
     (NbeSemGuard.v): formation, application at a dimension and at an
     end, abstraction, whose body is judged under a dimension binder
-    at the guard shifted past it, and path beta. A part of C5's Norm
-    (docs/plans/c5-norm.md).
+    at the guard shifted past it, its congruence, path beta and η. A
+    part of C5's Norm (docs/plans/c5-norm.md).
 
     Source: Written here, following C5's NbeSemPath.v and
     NbeSemPathLam.v, restated over guarded substitutions.
@@ -197,6 +197,36 @@ Proof.
        (seq_dsubst1 delta r)) _).
   refine (cper_r_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G') (ccof_papp_plam _ _ _ _ G') _).
   exact (cper_l_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G) (ccof_sym _ _ (ccof_eval_papp _ _ _ _ G)) L1).
+Qed.
+
+(** * Congruence and η *)
+
+Theorem cgsem_plam_cong phi Gamma P a k A t t' a0 a1 :
+  cgsem_tm_eq phi Gamma P a k (plam t) (plam t) (TPath A a0 a1) ->
+  cgsem_tm_eq (cshift_ctx phi) (dshift_ctx Gamma) (ty_dshift P) (cshift a) (tm_dshift k) t t' A ->
+  cgsem_tm_eq phi Gamma P a k (plam t) (plam t') (TPath A a0 a1).
+Proof.
+  intros (HP & Hl) H; split; [exact HP |].
+  intros delta tau rho tau' rho' Hs G G' E.
+  pose proof (Hl _ _ _ _ _ Hs G G' E) as Pl; cbn [ty_subst tm_subst] in Pl |- *.
+  refine (cper_path_of_line _ _ _ _ _ _ _ _ G Pl (creg_eval _ _ _ G') _).
+  intros sigma r; apply cper_plam_line; [apply cereg_shift, G | exact G | exact G' |].
+  apply (proj2 H); [apply csat_shift, csat_comp, Hs | apply cereg_shift, G | apply cereg_shift, G' |].
+  exact (cgsub_line _ _ _ _ _ _ _ _ _ _ (proj1 HP) Hs G G' E sigma r).
+Qed.
+
+Theorem cgsem_path_eta phi Gamma P a k A a0 a1 t :
+  cgsem_tm_eq phi Gamma P a k t t (TPath A a0 a1) ->
+  cgsem_tm_eq phi Gamma P a k t (plam (papp (tm_dshift t) (dvar 0))) (TPath A a0 a1).
+Proof.
+  intros (HP & H); split; [exact HP |]; intros delta tau rho tau' rho' Hs G G' E.
+  pose proof (H _ _ _ _ _ Hs G G' E) as P'.
+  change (tm_subst tau' (plam (papp (tm_dshift t) (dvar 0))))
+    with (plam (papp (tm_subst (dlift tau') (tm_dshift t)) (dvar 0))).
+  rewrite tm_subst_dshift; cbn [ty_subst] in P' |- *.
+  refine (cper_path_of_line _ _ _ _ _ _ _ _ G P' (creg_eval _ _ _ G') _).
+  intros sigma r.
+  exact (cper_eta_line _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) G' (cper_path_line _ _ _ _ _ _ _ _ _ G P')).
 Qed.
 
 (** * Examples *)
