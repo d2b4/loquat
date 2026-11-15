@@ -3,7 +3,9 @@
     untyped reduction. The lemmas generic over the terms come from
     LibLogRel.GenericDeterminism, which this file re-exports, given the
     facts of D3's untyped reduction as the instance WhRedLaws_term, and
-    its weak-head normal forms at the term formers as WhTermLaws_term;
+    its weak-head normal forms at the term formers as WhTermLaws_term,
+    and the laws of its neutrals and term formers as
+    TermFormerLaws_term;
     this file keeps redtmwf_det and the lemmas that name D3's forms of
     functions and pairs.
 
@@ -20,6 +22,7 @@ From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericTyping GenericTypingProperties
   GenericTypingBundle GenericConsequences.
+From Loquat.LibLogRel Require TermFormerLaws.
 From Loquat.LibLogRel Require Export GenericDeterminism.
 
 #[export] Instance WhRedLaws_term : WhRedLaws isType whnf whne RedClosureAlg :=
@@ -30,6 +33,22 @@ From Loquat.LibLogRel Require Export GenericDeterminism.
   {| whnf_Lam _ _ := whnf_tLambda ; whnf_Zero := whnf_tZero ;
      whnf_Succ _ := whnf_tSucc ; whnf_Pair _ _ _ _ := whnf_tPair ;
      whnf_Refl _ _ := whnf_tRefl |}.
+
+(** Neutrals are not values, and the term formers are injective, as
+    LibLogRel's TermFormerLaws states for its generic cases. *)
+#[export] Instance TermFormerLaws_term : TermFormerLaws.TermFormerLaws whne.
+Proof.
+  constructor.
+  - intros h; inversion h.
+  - intros n h; inversion h.
+  - intros A x h; inversion h.
+  - intros n e; discriminate e.
+  - intros n n' e; now injection e.
+  - intros A A' x x' e; injection e; intros -> ->; split; reflexivity.
+  - intros A A' B B' e; injection e; intros -> ->; split; reflexivity.
+  - intros A A' B B' e; injection e; intros -> ->; split; reflexivity.
+  - intros A A' x x' y y' e; injection e; intros -> -> ->; repeat split.
+Qed.
 
 Section GenericConsequences.
   Context `{ta : tag}

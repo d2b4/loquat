@@ -81,7 +81,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/LogicalRelation/SymmetryCasesUnitBoolSum.v` | written | In the form of `LibLogRel/LogRelSymmetryCasesProp.v`: unit as the empty type, booleans as the natural numbers, sums as identity types |
 | `MLTTTarget/LogicalRelation/Symmetry.v` | written | `MLTTUniverses/LogicalRelation/Symmetry.v`, with the cases of unit, booleans and sums |
 | `MLTTTarget/LogicalRelation/TransitivityCases.v` | written | `MLTTUniverses/LogicalRelation/TransitivityCases.v`, with the cases of unit, booleans and sums in `LR_rel_equiv` |
-| `MLTTTarget/LogicalRelation/TransitivityCasesUnitBoolSum.v` | written | In the form of `MLTTTarget/LogicalRelation/TransitivityCases.v`: unit as the empty type, booleans as the natural numbers, sums as identity types |
+| `MLTTTarget/LogicalRelation/TransitivityCasesUnitBoolSum.v` | written | In the form of `LibLogRel/LogRelTransitivityCasesProp.v`: unit as the empty type, booleans as the natural numbers, sums as identity types |
 | `MLTTTarget/LogicalRelation/Transitivity.v` | written | `MLTTUniverses/LogicalRelation/Transitivity.v`, with the cases of unit, booleans and sums |
 | `MLTTTarget/LogicalRelation/WeakeningCases.v` | written | `MLTTUniverses/LogicalRelation/WeakeningCases.v`, unchanged but for its imports; the lemmas moved to `LibLogRel/LogRelWeakeningCasesProp.v` on 2026-11-14, this file giving the renaming laws of this system's formers |
 | `MLTTTarget/LogicalRelation/WeakeningCasesUnitBoolSum.v` | written | In the form of `MLTTTarget/LogicalRelation/WeakeningCases.v`: unit as the empty type, booleans as the natural numbers, sums as identity types |

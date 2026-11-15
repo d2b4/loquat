@@ -2,10 +2,10 @@
     type, booleans and binary sums: the data of two such types composed,
     and their term relations composed.
 
-    Source: Written here, in the form of D5's
-    MLTTTarget.LogicalRelation.TransitivityCases (after LogRel-Coq at
-    commit 9ca549d): unit as the empty type, booleans as the natural
-    numbers, and sums as identity types, whose summands' relations
+    Source: Written here, in the form of LibLogRel's
+    LogRelTransitivityCasesProp (after LogRel-Coq at commit
+    9ca549d): unit as the empty type, booleans as the natural numbers,
+    and sums as identity types, whose summands' relations
     compose by the transitivity that the induction gives at the
     summands, where identity types use the carrier's partial
     equivalence.
