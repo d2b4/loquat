@@ -29,7 +29,15 @@ is done.
         - (n5d5c6) The Kan predicate at the lines of C5's new types,
           new, in parts, in order (the natural numbers, the empty type and
           unit are leaves, `GluingKanGnf.v`):
-          - (n5d5c6b) sums, from their parts;
+          - (n5d5c6b) sums, from their parts, in parts, in order (the
+            equations of a composition whose base and tube are injections
+            on one side are `GluingComSumEq.v`'s `com_sum_inj`):
+            - (n5d5c6b2) the stuck composition: its neutral's readback is
+              a normal form of it (`no_com_sum`), by reification of the
+              tube at each clause and of the base;
+            - (n5d5c6b3) the composition reading an injection, related
+              by the part's Kan predicate at the payloads' environment,
+              and `gkan_sum` over the stages;
           - (n5d5c6c) identity types, from their parts.
         - (n5d5c7) The induction over valid lines with its cases at C5's
           new types: C4's `NbeUnatOfTeq.v` to `GluingKanAll.v`.
