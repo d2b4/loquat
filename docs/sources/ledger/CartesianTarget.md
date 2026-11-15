@@ -495,7 +495,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeKanCoeEquivSnd.v` | written | C4's `NbeKanCoeEquivSnd.v` |
 | `CartesianTarget/NbeKanCoeFun.v` | written | C4's `NbeKanCoeFun.v` |
 | `CartesianTarget/NbeKanCoeIsEquiv.v` | written | C4's `NbeKanCoeIsEquiv.v` |
-| `CartesianTarget/NbeKanCon.v` | written | C4's `NbeKanCon.v`, with the clauses at the codes of `nat`, the empty type and unit |
+| `CartesianTarget/NbeKanCon.v` | written | C4's `NbeKanCon.v`, with the clauses at the codes of `nat`, the empty type and unit, and their predicates against every right side |
 | `CartesianTarget/NbeKanIsEquiv.v` | written | C4's `NbeKanIsEquiv.v` |
 | `CartesianTarget/NbeKanIsEquivFun.v` | written | C4's `NbeKanIsEquivFun.v` |
 | `CartesianTarget/NbeKanIsEquivLine.v` | written | C4's `NbeKanIsEquivLine.v` |
@@ -507,3 +507,10 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSemIdSquare.v` | written | C4's `NbeSemIdSquare.v` |
 | `CartesianTarget/NbeValidDeep.v` | written | C4's `NbeValidDeep.v`, with `cvt`'s clauses at sums and identity types |
 | `CartesianTarget/NbeValidForm.v` | written | C4's `NbeValidForm.v` |
+| `CartesianTarget/NbeKanValidAny.v` | written | C4's `NbeKanValidAny.v`, with the cases at sums and identity types |
+| `CartesianTarget/NbeKanElAny.v` | written | C4's `NbeKanElAny.v`, with sums and identity types of decodings |
+| `CartesianTarget/NbeKanCodePi.v` | written | C4's `NbeKanCodePi.v` |
+| `CartesianTarget/NbeKanCodePath.v` | written | C4's `NbeKanCodePath.v` |
+| `CartesianTarget/NbeKanCodeLift.v` | written | C4's `NbeKanCodeLift.v` |
+| `CartesianTarget/NbeKanCodeGlue.v` | written | C4's `NbeKanCodeGlue.v` |
+| `CartesianTarget/NbeKanCodeSumId.v` | written | C4's `NbeKanCodePi.v` and `NbeKanCodePath.v`; C4 has no sums or identity types, new |

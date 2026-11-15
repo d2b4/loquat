@@ -112,12 +112,12 @@ is done.
     codes off their cofibration (`NbeKanUGlueOff.v`, through the
     identity equivalence, `NbeSemIdEquiv.v`, and `NbeKanCoe*.v`), and
     the clauses at codes of formers without parts, `nat`, the empty
-    type and unit among them (`NbeKanCon.v`). Next, in order:
-    - the Kan predicate against every right side at every valid type
-      (C4's `NbeKanValidAny.v`, with C5's `NbeKanSumAny.v` and
-      `NbeKanIdAny.v`), at decodings (`NbeKanElAny.v`) and at the
-      codes of the formers with parts (C4's `NbeKanCode*.v`, with
-      sums' and identity types' codes);
+    type and unit among them (`NbeKanCon.v`), and the Kan predicate
+    against every right side at every valid type, sums and identity
+    types among them (`NbeKanValidAny.v`), at decodings
+    (`NbeKanElAny.v`) and at the codes of the formers with parts
+    (`NbeKanCode*.v`, sums' and identity types' in
+    `NbeKanCodeSumId.v`). Next, in order:
     - the fundamental lemma's cases at codes, decodings, lifts, Glue
       types and equalities of types (C4's `NbeFundCodes.v`,
       `NbeFundEl.v`, `NbeFundLift.v`, `NbeFundGlue.v`,

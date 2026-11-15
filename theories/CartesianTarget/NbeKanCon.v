@@ -3,13 +3,14 @@
     [TNat], [TEmpty] or [TUnit], is its own abstraction under every
     substitution of dimensions, and related to no other type at its
     head. So it is Kan against every right side, given the predicate
-    at [X] itself ([ckan_at_con_any]): the right side is Kan as its
-    head along the line, which is [X], or a decoding, taken by
-    NbeKanElNe.v's [ckan_at_el_any] with the sides swapped, each code
-    the decoding reads being [X] at its head (NbeKanGlueAny.v's
-    [ckan_prem_el_read]). The clause follows at every code whose
-    decoding is [X] ([ucl_con], [ukel_con]), at every regular
-    environment, so under every context ([csem_kan_cbool],
+    at [X] itself ([ckan_at_con_any]; at C5's new formers
+    [ckan_at_nat_any], [ckan_at_empty_any], [ckan_at_unit_any]): the
+    right side is Kan as its head along the line, which is [X], or a
+    decoding, taken by NbeKanElNe.v's [ckan_at_el_any] with the sides
+    swapped, each code the decoding reads being [X] at its head
+    (NbeKanGlueAny.v's [ckan_prem_el_read]). The clause follows at
+    every code whose decoding is [X] ([ucl_con], [ukel_con]), at every
+    regular environment, so under every context ([csem_kan_cbool],
     [csem_kan_cs1], [csem_kan_cU], and at C5's new formers without
     parts [csem_kan_cnat], [csem_kan_cempty], [csem_kan_cunit], from
     NbeKanNat.v's, NbeKanEmpty.v's and NbeKanUnit.v's predicates). At
@@ -150,6 +151,24 @@ Proof.
   intros G G'; apply ckan_at_con_any; [reflexivity | reflexivity | con_inv | | exact G | exact G'].
   intros E E' D GE GE'.
   exact (ckan_at_univ _ _ _ _ _ GE GE' (cuniv_all_el _ _ _ _ GE GE') (cuhyps_kan_all _ _ _ _ GE GE')).
+Qed.
+
+Lemma ckan_at_nat_any l A' rho rho' delta : cereg rho -> cereg rho' -> ckan_at l TNat A' rho rho' delta.
+Proof.
+  intros G G'; apply ckan_at_con_any; [reflexivity | reflexivity | con_inv | | exact G | exact G'].
+  intros E E' D GE GE'; exact (ckan_at_nat _ _ _ _ GE GE').
+Qed.
+
+Lemma ckan_at_empty_any l A' rho rho' delta : cereg rho -> cereg rho' -> ckan_at l TEmpty A' rho rho' delta.
+Proof.
+  intros G G'; apply ckan_at_con_any; [reflexivity | reflexivity | con_inv | | exact G | exact G'].
+  intros E E' D GE GE'; exact (ckan_at_empty _ _ _ _ GE GE').
+Qed.
+
+Lemma ckan_at_unit_any l A' rho rho' delta : cereg rho -> cereg rho' -> ckan_at l TUnit A' rho rho' delta.
+Proof.
+  intros G G'; apply ckan_at_con_any; [reflexivity | reflexivity | con_inv | | exact G | exact G'].
+  intros E E' D GE GE'; exact (ckan_at_unit _ _ _ _ GE GE').
 Qed.
 
 Example cpi_parts_bool l rho delta : cereg rho -> cpi_parts l TBool TBool rho delta.
