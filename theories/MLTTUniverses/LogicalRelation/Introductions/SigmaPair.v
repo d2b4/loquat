@@ -1,6 +1,8 @@
 (** Reducible pairs of D3: the projections of a pair of reducibly equal
     components are reducibly equal to them, and such pairs are reducibly
-    equal at their Σ type.
+    equal at their Σ type. The projections and the second components
+    under a weakening are instances of LibLogRel's
+    LogRelIntroSigmaPairProp.v.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -16,9 +18,10 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Irrelevance
-  Symmetry Transitivity Weakening Reduction Inversion Conversion.
+  Symmetry Weakening Reduction Inversion Conversion.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Sigma.
+From Loquat.LibLogRel Require LogRelIntroSigmaPairProp.
 
 Section SigmaPair.
   Context `{GenericTypingProperties}.
@@ -46,57 +49,47 @@ Section SigmaPair.
     Lemma pair_fst :
       [Γ ||-<l> tFst (tPair A B a b) ≅ tFst (tPair A' B' a' b') : A].
     Proof.
-      destruct (RedTyEq_sig_wf hΣ) as [[tyB tyB']].
-      destruct (escape_RedTyEq (RedTyEq_sig_dom hΣ)) as [[tyA tyA' cA]].
-      destruct (escape_RedTyEq (RedTyEq_sig_cod hΣ ha)) as [[_ _ cB]].
-      destruct (escape_RedTmEq ha) as [[tya tya' _]].
-      destruct (escape_RedTmEq hb) as [[tyb tyb' _]].
-      eapply RedTmEq_redSubst; [exact ha| |].
-      - eapply redtm_fst_beta; eassumption.
-      - eapply redtm_conv; [|symmetry; exact cA].
-        eapply redtm_fst_beta; [exact tyA'|exact tyB'| |].
-        + eapply ty_conv; [exact tya'|exact cA].
-        + eapply ty_conv; [exact tyb'|exact cB].
+      exact (LogRelIntroSigmaPairProp.pair_fst_prop (Sig := tSig) (Pair := tPair) (Fst := tFst) (Snd := tSnd)
+        RedTyEq RedTmEq
+        (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ _ h => escape_RedTmEq h)
+        (fun _ _ _ _ h => RedTyEq_refl_l h) (fun _ _ _ _ _ h => RedTmEq_refl_l h)
+        (fun _ _ _ _ _ _ h h' => RedTmEq_conv h h')
+        (fun _ _ _ _ _ _ h => RedTyEq_sig_wf h) (fun _ _ _ _ _ _ h => RedTyEq_sig_dom h)
+        (fun _ _ _ _ _ _ _ _ h h' => RedTyEq_sig_cod h h')
+        (fun _ _ _ _ _ _ _ h r r' => RedTmEq_redSubst h r r')
+        (fun _ _ _ _ _ tA tB ta tb => redtm_fst_beta tA tB ta tb)
+        (fun _ _ _ _ _ tA tB ta tb => redtm_snd_beta tA tB ta tb)
+        (fun _ _ _ _ _ r c => redtm_conv r c) (fun _ _ _ h => redtm_refl h)
+        (fun _ _ _ _ h c => ty_conv h c) (fun _ _ _ c => ltac:(symmetry; exact c)) hΣ ha hb).
     Qed.
 
     Lemma pair_snd :
       [Γ ||-<l> tSnd (tPair A B a b) ≅ tSnd (tPair A' B' a' b')
         : B[(tFst (tPair A B a b))..]].
     Proof.
-      destruct (RedTyEq_sig_wf hΣ) as [[tyB tyB']].
-      destruct (escape_RedTyEq (RedTyEq_sig_dom hΣ)) as [[tyA tyA' cA]].
-      destruct (escape_RedTyEq (RedTyEq_sig_cod hΣ ha)) as [[_ _ cB]].
-      destruct (escape_RedTyEq (RedTyEq_sig_cod hΣ pair_fst)) as [[_ _ cBf]].
-      destruct (escape_RedTmEq ha) as [[tya tya' _]].
-      destruct (escape_RedTmEq hb) as [[tyb tyb' _]].
-      pose proof (redtm_fst_beta tyA tyB tya tyb) as fL.
-      assert (hfa : [Γ ||-<l> tFst (tPair A B a b) ≅ a : A]).
-      { eapply RedTmEq_redSubst; [exact (RedTmEq_refl_l ha)|exact fL|].
-        apply redtm_refl, tya. }
-      eapply RedTmEq_redSubst.
-      - eapply RedTmEq_conv; [|exact hb].
-        exact (RedTyEq_sig_cod (RedTyEq_refl_l hΣ) hfa).
-      - eapply redtm_snd_beta; eassumption.
-      - eapply redtm_conv; [|symmetry; exact cBf].
-        eapply redtm_snd_beta; [exact tyA'|exact tyB'| |].
-        + eapply ty_conv; [exact tya'|exact cA].
-        + eapply ty_conv; [exact tyb'|exact cB].
+      exact (LogRelIntroSigmaPairProp.pair_snd_prop (Sig := tSig) (Pair := tPair) (Fst := tFst) (Snd := tSnd)
+        RedTyEq RedTmEq
+        (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ _ h => escape_RedTmEq h)
+        (fun _ _ _ _ h => RedTyEq_refl_l h) (fun _ _ _ _ _ h => RedTmEq_refl_l h)
+        (fun _ _ _ _ _ _ h h' => RedTmEq_conv h h')
+        (fun _ _ _ _ _ _ h => RedTyEq_sig_wf h) (fun _ _ _ _ _ _ h => RedTyEq_sig_dom h)
+        (fun _ _ _ _ _ _ _ _ h h' => RedTyEq_sig_cod h h')
+        (fun _ _ _ _ _ _ _ h r r' => RedTmEq_redSubst h r r')
+        (fun _ _ _ _ _ tA tB ta tb => redtm_fst_beta tA tB ta tb)
+        (fun _ _ _ _ _ tA tB ta tb => redtm_snd_beta tA tB ta tb)
+        (fun _ _ _ _ _ r c => redtm_conv r c) (fun _ _ _ h => redtm_refl h)
+        (fun _ _ _ _ h c => ty_conv h c) (fun _ _ _ c => ltac:(symmetry; exact c)) hΣ ha hb).
     Qed.
 
   End Pair.
-
-  Lemma subst_wk_up {Γ Δ} (A B x : term) (ρ : Δ ≤ Γ) :
-    B⟨wk_up A ρ⟩[x..] = B[x .: (ρ >> tRel)].
-  Proof. now bsimpl. Qed.
 
   (** The second components, in every weakening. *)
   Lemma pair_wk {l Γ Δ A B a b b'} (ρ : Δ ≤ Γ) :
     [|- Δ] -> [Γ ||-<l> b ≅ b' : B[a..]] ->
     [Δ ||-<l> b⟨ρ⟩ ≅ b'⟨ρ⟩ : B⟨wk_up A ρ⟩[a⟨ρ⟩..]].
   Proof.
-    intros wfΔ hb; pose proof (RedTmEq_wk ρ wfΔ hb) as h.
-    replace (B⟨wk_up A ρ⟩[a⟨ρ⟩..]) with B[a..]⟨ρ⟩ by (now bsimpl).
-    exact h.
+    exact (LogRelIntroSigmaPairProp.pair_wk_prop RedTyEq RedTmEq
+      (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h) ρ).
   Qed.
 
   (** ** Pairs *)
@@ -159,7 +152,7 @@ Section SigmaPair.
       + intros Δ ρ wfΔ; apply hRB; [exact wfΔ| |].
         * apply hRA; [exact wfΔ|].
           exact (RedTmEq_wk ρ wfΔ (RedTmEq_refl_l ha)).
-        * rewrite <- subst_wk_up with (A := A).
+        * rewrite (subst1_ren_wk_up (A := A) ρ).
           exact (pair_wk ρ wfΔ (RedTmEq_refl_l hb)).
     - apply PairLRPair.
       + exact tyA'.
@@ -170,14 +163,14 @@ Section SigmaPair.
         exact (RedTmEq_wk ρ wfΔ ha').
       + intros Δ ρ wfΔ; apply hRB; [exact wfΔ| |].
         * apply hRA; [exact wfΔ|]; exact (RedTmEq_wk ρ wfΔ ha').
-        * rewrite <- subst_wk_up with (A := A).
+        * rewrite (subst1_ren_wk_up (A := A) ρ).
           exact (pair_wk ρ wfΔ hb').
     - eapply convtm_eta_sig; [exact tyA|exact tyB|exact tyL| |exact tyR| |exact cfst|exact csnd].
       + exact (PairWfPair _ _ _ A B a b tyA (lrefl cA) tya tyBa tyBa (lrefl cB) tyb).
       + exact (PairWfPair _ _ _ A' B' a' b' tyA' cA tya' tyBa' tyB'a' cB' tyb'a').
     - exact hfst.
     - intros Δ ρ wfΔ; apply (hRB _ _ _ _ _ _ wfΔ (hfst Δ ρ wfΔ)).
-      rewrite <- subst_wk_up with (A := A).
+      rewrite (subst1_ren_wk_up (A := A) ρ).
       exact (pair_snd (RedTyEq_wk ρ wfΔ hΣ) (RedTmEq_wk ρ wfΔ ha)
         (pair_wk (A := A) ρ wfΔ hb)).
   Qed.
