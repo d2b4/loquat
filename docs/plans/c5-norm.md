@@ -18,17 +18,6 @@ is done.
   C4's files of the same names:
   - (n5d) The gluing relation and its laws, C4's `Gluing*.v`, in
     parts, in order (C4's import order of its `Gluing*.v` files):
-    - (n5d4) Reflection and reification, then the semantic judgments,
-      in two parts:
-      - (n5d4a) Reflection and reification, C4's `GluingReflect*.v`,
-        with the cases at sums and identity types. `NfOf.v`'s clause at
-        a pair of an identity type asks for its type's endpoints related
-        to normal forms and its path constant under its cofibration
-        (`T_idpair`'s premise), which the clause at identity types of
-        `GluingClauses.v` gives; the payload, the path and the endpoints
-        are glued at every later stage (decision of 2026-11-15).
-      - (n5d4b) The semantic judgments (`GluingSemantic.v`,
-        `GluingEnv*.v`).
     - (n5d5) The rules, C4's files from `GluingBranch.v` to
       `GluingFundamental.v`, with the rules of C5's new types.
   - (n5e) Soundness and normalization, C4's `Soundness.v` and the

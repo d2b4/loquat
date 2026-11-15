@@ -625,3 +625,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingReflectSum.v` | written | the case at Σ of C4's `GluingReflectSigma.v`, for sums |
 | `CartesianTarget/GluingReflectId.v` | written | the case at Σ of C4's `GluingReflectSigma.v`, for identity types |
 | `CartesianTarget/GluingReflect.v` | written | C4's `GluingReflect.v`, with the natural numbers, the empty type, unit, sums and identity types |
+| `CartesianTarget/GluingEnvModel.v` | written | C4's `GluingEnvModel.v`, with `csat_le` for C1a's `Instances.sat_le` |
+| `CartesianTarget/GluingEnv.v` | written | C4's `GluingEnv.v` |
+| `CartesianTarget/GluingEnvExtend.v` | written | C4's `GluingEnvExtend.v` |
+| `CartesianTarget/GluingSemantic.v` | written | C4's `GluingSemantic.v` |

@@ -153,3 +153,9 @@ the work it names lands or its question is answered. Not here:
   `LibCubical` functor; the review of section 7 of 2026-11-13 compared
   them by hand. Open: whether the check should read each functor's
   names for the files that include it.
+- 2026-11-15: `scripts/check_standards.py`'s plan check finds only a
+  line saying a part landed, so it missed the bullet of C5's part
+  (n5d4a), left in `docs/plans/c5-norm.md` by the batch that landed it
+  and deleted with (n5d4b). Open: whether the check should fail on a
+  plan bullet whose label a commit subject names as landed
+  ("part (x) of").
