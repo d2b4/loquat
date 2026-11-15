@@ -711,3 +711,24 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingKanGlueOff.v` | written | C4's `GluingKanGlueOff.v` |
 | `CartesianTarget/GluingKanMotiveGlue.v` | written | C4's `GluingKanMotiveGlue.v` |
 | `CartesianTarget/GluingKanMotiveHeads.v` | written | C4's `GluingKanMotiveHeads.v` |
+| `CartesianTarget/GluingKanOff.v` | written | C4's `GluingKanOff.v` |
+| `CartesianTarget/GluingKanEl.v` | written | C4's `GluingKanEl.v`, its tube read at the clauses of the cofibration's canonical form, as GluingComBool.v reads it |
+| `CartesianTarget/NbeElAbsRen.v` | written | C4's `NbeElAbsRen.v` |
+| `CartesianTarget/GluingKanCode.v` | written | C4's `GluingKanCode.v` |
+| `CartesianTarget/GluingKanMotiveEl.v` | written | C4's `GluingKanMotiveEl.v` |
+| `CartesianTarget/GluingKanMotiveLeaves.v` | written | C4's `GluingKanMotiveLeaves.v` |
+| `CartesianTarget/GluingCodeLine.v` | written | C4's `GluingCodeLine.v` |
+| `CartesianTarget/GluingCoeFunTy.v` | written | C4's `GluingCoeFunTy.v` |
+| `CartesianTarget/GluingCoeFun.v` | written | C4's `GluingCoeFun.v` |
+| `CartesianTarget/GluingComRule.v` | written | C4's `GluingComRule.v` |
+| `CartesianTarget/GluingIdSquare.v` | written | C4's `GluingIdSquare.v` |
+| `CartesianTarget/GluingIdEquiv.v` | written | C4's `GluingIdEquiv.v` |
+| `CartesianTarget/GluingEquivCodes.v` | written | C4's `GluingEquivCodes.v` |
+| `CartesianTarget/GluingEquivPair.v` | written | C4's `GluingEquivPair.v` |
+| `CartesianTarget/GluingIsEquivPoint.v` | written | C4's `GluingIsEquivPoint.v` |
+| `CartesianTarget/GluingIsEquivLine.v` | written | C4's `GluingIsEquivLine.v` |
+| `CartesianTarget/GluingCoeIsEquiv.v` | written | C4's `GluingCoeIsEquiv.v` |
+| `CartesianTarget/GluingCoeEquiv.v` | written | C4's `GluingCoeEquiv.v` |
+| `CartesianTarget/GluingComUParts.v` | written | C4's `GluingComUParts.v` |
+| `CartesianTarget/GluingComUGiven.v` | written | C4's `GluingComUGiven.v` |
+| `CartesianTarget/GluingKanUniv.v` | written | C4's `GluingKanUniv.v` |

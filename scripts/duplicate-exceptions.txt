@@ -481,7 +481,7 @@ identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianGlue_Plain/NbeSe
 # C1b-SNe and C4-SNe, top level (1): C4-SNe's terms are C4's, which add Π, Σ, Glue types, the circle and universes to C1b-SNe's (systems-and-layers.md), and its judgments add one universe with its codes; this reaches them through C4-SNe's Reduction, whose rules give no code a step, so the proofs cover them unchanged.
 identical theories/CartesianPaths_SNe/SubjectReduction.v theories/CartesianUniverses_SNe/SubjectReduction.v  stays copied: its theorems go by induction on the rung's reduction relation, which a row could carry only as the theorems themselves
 
-# C4 and C5, top level (139): C5's terms add natural numbers, the empty type, unit, sums, identity types and their codes to C4's, over C1a-Conj's cofibrations (systems-and-layers.md); these reach them through C5's Syntax, SubstLaws, KanEquations, ComLaws, ComGlue, ComGlueLaws, IdentityEquiv, Typing and IdentityLaws. Eight are C3's too, against whose copies the check reports them.
+# C4 and C5, top level (151): C5's terms add natural numbers, the empty type, unit, sums, identity types and their codes to C4's, over C1a-Conj's cofibrations (systems-and-layers.md); these reach them through C5's Syntax, SubstLaws, KanEquations, ComLaws, ComGlue, ComGlueLaws, IdentityEquiv, Typing and IdentityLaws. Eight are C3's too, against whose copies the check reports them.
 identical theories/CartesianTarget/ComLaws.v theories/CartesianUniverses/ComLaws.v  stays copied: its proofs unfold fill and the right sides of the Kan equations (KanEquations.v) and compute the rung's substitutions on the terms they build with simpl, which a row could carry only as fields giving each definition's clauses
 identical theories/CartesianTarget/Induction.v theories/CartesianUniverses/Induction.v  stays copied: it holds only the Scheme and Combined Scheme commands over the rung's inductive judgments, which Rocq derives from those inductive types themselves and a functor over a row cannot state
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianTarget/TypingInversion.v  stays copied: if_inv, com_inv and split_inv go by induction on the rung's typing and inversion on its terms, and subst_ok_conv by inversion on its contexts, which a row could carry only as the lemmas themselves
@@ -621,3 +621,15 @@ identical theories/CartesianTarget/GluingContrExtend.v theories/CartesianUnivers
 identical theories/CartesianTarget/GluingFillAt.v theories/CartesianUniverses/GluingFillAt.v  imports C5's GluingKanStage, GluingKanTieValid, NbeKanPiAny and more
 identical theories/CartesianTarget/GluingComGlueAligned.v theories/CartesianUniverses/GluingComGlueAligned.v  imports C5's GluingComGlueAt and GluingKanFiber
 identical theories/CartesianTarget/GluingKanMotiveGlue.v theories/CartesianUniverses/GluingKanMotiveGlue.v  imports C5's GluingKanMotive, GluingKanGlueOff and NbeKanGlueClauses
+identical theories/CartesianTarget/NbeElAbsRen.v theories/CartesianUniverses/NbeElAbsRen.v  imports C5's NbeElAbs, NbeComEl, NbeAbsSlots and more
+identical theories/CartesianTarget/GluingKanCode.v theories/CartesianUniverses/GluingKanCode.v  imports C5's GluingKanEl, NbeKanEl, NbeKanSelf and more
+identical theories/CartesianTarget/GluingKanMotiveLeaves.v theories/CartesianUniverses/GluingKanMotiveLeaves.v  imports C5's GluingKanMotiveEl, GluingKanEl, NbeReflectNe and more
+identical theories/CartesianTarget/GluingCoeFunTy.v theories/CartesianUniverses/GluingCoeFunTy.v  imports C5's GluingCodeLine, GluingPathConst, NbeKanCoeFun and more
+identical theories/CartesianTarget/GluingIdSquare.v theories/CartesianUniverses/GluingIdSquare.v  imports C5's GluingComRule, GluingCof, GluingKan and more
+identical theories/CartesianTarget/GluingIdEquiv.v theories/CartesianUniverses/GluingIdEquiv.v  imports C5's GluingIdSquare, GluingKan, GluingUniv and more
+identical theories/CartesianTarget/GluingEquivCodes.v theories/CartesianUniverses/GluingEquivCodes.v  imports C5's GluingCoeFunTy, GluingEquivTy, GluingIdEquiv and more
+identical theories/CartesianTarget/GluingEquivPair.v theories/CartesianUniverses/GluingEquivPair.v  imports C5's GluingCodeLine, GluingEquivCodes, GluingEquivTy and more
+identical theories/CartesianTarget/GluingIsEquivPoint.v theories/CartesianUniverses/GluingIsEquivPoint.v  imports C5's GluingCoeFun, GluingEquivPair, NbeKanIsEquivFun and more
+identical theories/CartesianTarget/GluingIsEquivLine.v theories/CartesianUniverses/GluingIsEquivLine.v  imports C5's GluingIsEquivPoint, NbeKanIcomX, EvalSimilar and more
+identical theories/CartesianTarget/GluingCoeIsEquiv.v theories/CartesianUniverses/GluingCoeIsEquiv.v  imports C5's GluingIsEquivLine, GluingEquivCodes, GluingIdEquiv and more
+identical theories/CartesianTarget/GluingCoeEquiv.v theories/CartesianUniverses/GluingCoeEquiv.v  imports C5's ComUTyping, GluingCoeIsEquiv, GluingEquivPair and more
