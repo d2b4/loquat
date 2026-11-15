@@ -28,23 +28,8 @@ is done.
         order):
         - (n5d5c6) The Kan predicate at the lines of C5's new types,
           new, in parts, in order (the natural numbers, the empty type and
-          unit are leaves, `GluingKanGnf.v`):
-          - (n5d5c6b) sums, from their parts, in parts, in order (the
-            equations of a composition whose base and tube are injections
-            on one side are `GluingComSumEq.v`'s `com_sum_inj`; the stuck
-            composition, glued as a neutral where they are not, is
-            `GluingComSumNe.v`'s `gcom_sum_ne`):
-            - (n5d5c6b3) the composition reading an injection, in parts,
-              in order (the premises of the composition at the part, of
-              the tube's projection and the base's payload under the
-              payloads, are `GluingSumPrem.v`'s `gsum_part_prem`):
-              - (n5d5c6b3b) its payload glued at the part at every later
-                stage, by the part's Kan predicate at the payloads'
-                environment, as NbeSumOut.v and NbeSumOutPart.v relate it
-                in the completeness model, with `com_sum_inj`'s equation;
-              - (n5d5c6b3c) `gkan_sum` over the stages: `gcom_sum_ne`
-                where the base and the tube do not read injections into
-                one part, (n5d5c6b3b) where they do;
+          unit are leaves, `GluingKanGnf.v`; sums are `GluingKanSum.v`'s
+          `gkan_sum`, from their parts):
           - (n5d5c6c) identity types, from their parts.
         - (n5d5c7) The induction over valid lines with its cases at C5's
           new types: C4's `NbeUnatOfTeq.v` to `GluingKanAll.v`.
