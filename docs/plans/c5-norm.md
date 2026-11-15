@@ -31,10 +31,9 @@ is done.
           unit are leaves, `GluingKanGnf.v`):
           - (n5d5c6b) sums, from their parts, in parts, in order (the
             equations of a composition whose base and tube are injections
-            on one side are `GluingComSumEq.v`'s `com_sum_inj`):
-            - (n5d5c6b2) the stuck composition: its neutral's readback is
-              a normal form of it (`no_com_sum`), by reification of the
-              tube at each clause and of the base;
+            on one side are `GluingComSumEq.v`'s `com_sum_inj`; the stuck
+            composition, glued as a neutral where they are not, is
+            `GluingComSumNe.v`'s `gcom_sum_ne`):
             - (n5d5c6b3) the composition reading an injection, related
               by the part's Kan predicate at the payloads' environment,
               and `gkan_sum` over the stages;

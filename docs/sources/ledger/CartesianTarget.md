@@ -736,3 +736,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingComGnf.v` | written | C5's `GluingComBool.v` |
 | `CartesianTarget/GluingKanGnf.v` | written | C5's `GluingKanLeaves.v` |
 | `CartesianTarget/GluingComSumEq.v` | written | C5's `GluingComNat.v` |
+| `CartesianTarget/GluingComSumNe.v` | written | C5's `GluingKanEl.v` (`gcom_el_ne`) |
