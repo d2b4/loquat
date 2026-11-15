@@ -87,7 +87,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/LogicalRelation/WeakeningCasesUnitBoolSum.v` | written | In the form of `MLTTTarget/LogicalRelation/WeakeningCases.v`: unit as the empty type, booleans as the natural numbers, sums as identity types |
 | `MLTTTarget/LogicalRelation/Weakening.v` | written | `MLTTUniverses/LogicalRelation/Weakening.v`, with the cases of unit, booleans and sums |
 | `MLTTTarget/LogicalRelation/Conversion.v` | written | `MLTTUniverses/LogicalRelation/Conversion.v`, unchanged but for its imports |
-| `MLTTTarget/LogicalRelation/Reduction.v` | written | `MLTTUniverses/LogicalRelation/Reduction.v`, with the cases of unit, booleans and sums |
+| `MLTTTarget/LogicalRelation/Reduction.v` | written | `MLTTUniverses/LogicalRelation/Reduction.v`, with the cases of unit, booleans and sums; the shared cases are `LibLogRel/LogRelReductionCasesProp.v`'s |
 | `MLTTTarget/LogicalRelation/NeutralCases.v` | written | `MLTTUniverses/LogicalRelation/NeutralCases.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/NeutralCasesUnitBoolSum.v` | written | In the form of `MLTTTarget/LogicalRelation/NeutralCases.v`: unit as the empty type, booleans as the natural numbers, sums as identity types |
 | `MLTTTarget/LogicalRelation/Neutral.v` | written | `MLTTUniverses/LogicalRelation/Neutral.v`, with the cases of unit, booleans and sums |

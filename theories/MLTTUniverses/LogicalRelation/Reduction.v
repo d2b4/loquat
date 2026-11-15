@@ -10,7 +10,8 @@
     redwfSubst, redURedTm, redPiRedTm, redSigRedTm, redSubstLeftTmEq,
     redSubstTmEq and redwfSubstTmEq, by cases on the derivation rather
     than by induction, the term relation being kept. The lemmas on
-    lifts are written here.
+    lifts are written here. The cases shared with D5, but the
+    universe's term case, are LibLogRel.LogRelReductionCasesProp's.
 
     System: MLTTUniverses. Layer: semantic metatheory.
 
@@ -19,10 +20,10 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Irrelevance
-  Symmetry.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Symmetry.
 
 From Loquat.LibLogRel Require LogRelNeutralCasesProp.
+From Loquat.LibLogRel Require Import LogRelReductionCasesProp.
 
 (** A type is convertible to the weak-head normal form it reduces to,
     when that form is convertible to some type: LibLogRel's. *)
@@ -76,37 +77,18 @@ Section Reduction.
   Lemma LR_redSubst {l rec Γ A A' B R} :
     LR l rec Γ A B R -> [Γ |- A' ⤳* A] -> LR l rec Γ A' B R.
   Proof.
-    intros h hred; destruct h as [Γ A B R [j hj redA redB] hE
-      |Γ A B R [tyL tyR redA redB liftL liftR jL neL jR neR eq] hE
-      |Γ A B R [dL dR cL cR redA redB ???? edom e] RA RB hdom hcod hE
-      |Γ A B R [dL dR cL cR redA redB ???? edom e] RA RB hdom hcod hE
-      |Γ A B R [redA redB] hE|Γ A B R [redA redB] hE
-      |Γ A B R [tyL tyR xL xR yL yR redA redB e] RT hT hPER hx hy hE].
-    - exact (LRU {| URedTy_level := j; URedTy_lt := hj;
-        URedTy_redL := red_redtywf_trans hred redA; URedTy_redR := redB |} hE).
-    - exact (LRne _ _ {| neRedTy_redL := red_redtywf_trans hred redA;
-        neRedTy_redR := redB; neRedTy_liftL := liftL; neRedTy_liftR := liftR;
-        neRedTy_neL := neL; neRedTy_neR := neR; neRedTy_eq := eq |} hE).
-    - unshelve eapply (LRPi _ _ {| redL := red_redtywf_trans hred redA;
-        redR := redB; eqdom := edom; eq := e |} RA RB hdom hcod);
-        [assumption..|].
-      eapply RelEquiv_trans; [exact hE|]; intros t u; split;
-        apply PiRedTmEq_irrel_impl; try reflexivity; intros;
-        apply RelEquiv_refl.
-    - unshelve eapply (LRSig _ _ {| redL := red_redtywf_trans hred redA;
-        redR := redB; eqdom := edom; eq := e |} RA RB hdom hcod);
-        [assumption..|].
-      eapply RelEquiv_trans; [exact hE|]; intros t u; split;
-        apply SigRedTmEq_irrel_impl; try reflexivity; intros;
-        apply RelEquiv_refl.
-    - exact (LRNat _ _ {| NatRedTy_redL := red_redtywf_trans hred redA;
-        NatRedTy_redR := redB |} hE).
-    - exact (LREmpty _ _ {| EmptyRedTy_redL := red_redtywf_trans hred redA;
-        EmptyRedTy_redR := redB |} hE).
-    - unshelve eapply (LRId _ _ {| IdRedTy_redL := red_redtywf_trans hred redA;
-        IdRedTy_redR := redB; IdRedTy_eq := e |} RT hT hPER hx hy).
-      eapply RelEquiv_trans; [exact hE|]; intros t u; split;
-        apply IdRedTmEq_irrel_impl; try reflexivity; apply RelEquiv_refl.
+    intros h hred; destruct h as [???? hU hE|???? hne hE|???? ΠA RA RB hdom hcod hE
+      |???? ΣA RA RB hdom hcod hE|???? NA hE|???? NA hE|???? IA RT hT hPER hx hy hE].
+    - exact (LRU (URedTy_redSubst hU hred) hE).
+    - exact (LRne _ _ (neRedTy_redSubst hne hred) hE).
+    - exact (LRPi _ _ (ParamRedTy_redSubst ΠA hred) RA RB hdom hcod
+        (RelEquiv_trans _ _ _ hE (PiRedTmEq_redSubst ΠA hred RA RB))).
+    - exact (LRSig _ _ (ParamRedTy_redSubst ΣA hred) RA RB hdom hcod
+        (RelEquiv_trans _ _ _ hE (SigRedTmEq_redSubst ΣA hred RA RB))).
+    - exact (LRNat _ _ (NatRedTy_redSubst NA hred) hE).
+    - exact (LREmpty _ _ (EmptyRedTy_redSubst NA hred) hE).
+    - exact (LRId _ _ (IdRedTy_redSubst IA hred) RT hT hPER hx hy
+        (RelEquiv_trans _ _ _ hE (IdRedTmEq_redSubst IA hred RT))).
   Qed.
 
   Theorem LogRel_redSubst {l Γ A A' B R} :
@@ -138,7 +120,7 @@ Section Reduction.
       |Γ A B R neA hE
       |Γ A B R ΠA RA RB hdom hcod hE
       |Γ A B R ΣA RA RB hdom hcod hE
-      |Γ A B R [redA redB] hE|Γ A B R [redA redB] hE
+      |Γ A B R NA hE|Γ A B R NA hE
       |Γ A B R IA RT hT hPER hx hy hE];
       apply hE; apply hE in huv; cbn in *.
     (* Universes: the decodings reduce, at the lower level. *)
@@ -157,32 +139,12 @@ Section Reduction.
       + intros n m; destruct (rel n m) as [R' hR'].
         exists R'; rewrite (LogRelBelow_lt l j hj) in hR' |- *.
         apply (LR_redSubst hR'); eapply redty_el, (redtm_lifts n hredU).
-    - destruct huv as [tL tR redt redu eq].
-      apply (Build_neRedTmEq _ _ _ _ tL tR); [|exact redu|exact eq].
-      eapply red_redtmwf_trans; [|exact hred|exact redt].
-      exact (red_whnf_conv (neRedTy_redL _ _ _ neA) (neRedTy_eq _ _ _ neA)).
-    - destruct huv as [nfL nfR redt redu funL funR htu eqApp].
-      apply (Build_PiRedTmEq _ _ _ _ _ _ _ _ nfL nfR); try assumption.
-      eapply red_redtmwf_trans; [|exact hred|exact redt].
-      exact (red_whnf_conv (redL _ _ _ _ ΠA) (eq _ _ _ _ ΠA)).
-    - destruct huv as [nfL nfR redt redu pairL pairR htu eqFst eqSnd].
-      apply (Build_SigRedTmEq _ _ _ _ _ _ _ _ nfL nfR); try assumption.
-      eapply red_redtmwf_trans; [|exact hred|exact redt].
-      exact (red_whnf_conv (redL _ _ _ _ ΣA) (eq _ _ _ _ ΣA)).
-    - destruct huv as [t' u' nfL nfR redt redu eq prop].
-      apply (Build_NatRedTmEq _ nfL nfR); try assumption.
-      eapply red_redtmwf_trans; [|exact hred|exact redt].
-      eapply red_whnf_conv; [exact redA|].
-      eapply convty_nat, wfc_wft, tyr_wf_l, redA.
-    - destruct huv as [nfL nfR redt redu tyL tyR eq].
-      econstructor; [|exact redu|exact tyL|exact tyR|exact eq].
-      eapply red_redtmwf_trans; [|exact hred|exact redt].
-      eapply red_whnf_conv; [exact redA|].
-      eapply convty_empty, wfc_wft, tyr_wf_l, redA.
-    - destruct huv as [nfL nfR redt redu eq prop].
-      econstructor; [|exact redu|exact eq|exact prop].
-      eapply red_redtmwf_trans; [|exact hred|exact redt].
-      exact (red_whnf_conv (IdRedTy_redL _ _ _ IA) (IdRedTy_eq _ _ _ IA)).
+    - exact (neRedTmEq_redSubstTm neA huv hred).
+    - exact (PiRedTmEq_redSubstTm ΠA RA RB huv hred).
+    - exact (SigRedTmEq_redSubstTm ΣA RA RB huv hred).
+    - exact (NatRedTmEq_redSubstTm (fun _ h => convty_nat h) NA huv hred).
+    - exact (EmptyRedTmEq_redSubstTm (fun _ h => convty_empty h) NA huv hred).
+    - exact (IdRedTmEq_redSubstTm IA RT huv hred).
   Qed.
 
   (** On both sides, by symmetry; the right-hand term reduces at the
