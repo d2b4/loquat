@@ -16,11 +16,26 @@ is done.
   normal form of `NormalForms.v`, and under hypotheses a normal tree;
   with `audit/cells.txt`'s C5 Norm line. Its parts, in order, after
   C4's files of the same names:
-  - (n5d) The gluing relation and its laws, C4's `Gluing*.v`, split
-    when started. `NfOf.v`'s clause at a pair of an identity type asks
-    for its type's endpoints related to normal forms and its path
-    constant under its cofibration (`T_idpair`'s premise), which the
-    gluing at identity types is to give.
+  - (n5d) The gluing relation and its laws, C4's `Gluing*.v`, in
+    parts, in order (C4's import order of its `Gluing*.v` files):
+    - (n5d2) The clauses and the family, C4's `GluingClauses.v` and
+      `Gluing.v`, with clauses at C5's new types: the natural numbers,
+      the empty type and unit as `bool`'s (each reading a normal form
+      of the term); sums and identity types with their parts at every
+      renaming and stage, as `teq_sum` and `teq_id` hold them, an
+      injection's payload glued at its part, and an identity type's
+      pair's path glued at its path type. `NfOf.v`'s clause at a pair
+      of an identity type asks for its type's endpoints related to
+      normal forms and its path constant under its cofibration
+      (`T_idpair`'s premise), which the gluing at identity types is to
+      give.
+    - (n5d3) The laws proved by induction on the family, C4's files
+      from `GluingEnvStage.v` to `GluingTotal.v`, each with cases at
+      the new clauses.
+    - (n5d4) Reflection and reification, C4's `GluingReflect*.v`, and
+      the semantic judgments (`GluingSemantic.v`, `GluingEnv*.v`).
+    - (n5d5) The rules, C4's files from `GluingBranch.v` to
+      `GluingFundamental.v`, with the rules of C5's new types.
   - (n5e) Soundness and normalization, C4's `Soundness.v` and the
     files that read it.
   C4's `GluingReifyS1.v` breaks under clauses here, whatever (n4)'s

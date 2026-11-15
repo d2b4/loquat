@@ -569,3 +569,10 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSemS1indCong.v` | written | C4's `NbeSemS1indCong.v` |
 | `CartesianTarget/NbeSemS1indNf.v` | written | C4's `NbeSemS1indNf.v` |
 | `CartesianTarget/NbeSemS1indRhs.v` | written | C4's `NbeSemS1indRhs.v` |
+| `CartesianTarget/GluingS1.v` | written | C4's `GluingS1.v` |
+| `CartesianTarget/GluingS1Per.v` | written | C4's `GluingS1Per.v`, with `decide_agree` over C1a-Conj's cofibrations |
+| `CartesianTarget/GluingReifyS1.v` | written | C4's `GluingReifyS1.v`, over the clauses of the canonical cofibration |
+| `CartesianTarget/GluingTie.v` | written | C4's `GluingTie.v` |
+| `CartesianTarget/GluingTieLaws.v` | written | C4's `GluingTieLaws.v` |
+| `CartesianTarget/GluingTyRel.v` | written | C4's `GluingTyRel.v` |
+| `CartesianTarget/GluingEquivNf.v` | written | C4's `GluingEquivNf.v` |

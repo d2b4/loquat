@@ -1,0 +1,131 @@
+(** The relation in C5's completeness model between a term under the
+    environment of its context and a computation, at every later stage and
+    renaming: [gtie Γ T u c] says that [u], read in the environment of [Γ], is
+    related at [T] to [c]. Gluing relates a term to a computation only through
+    their normal forms, which do not say that a family reads alike at the two,
+    so a glued substitution extended by [u] and [c] needs this relation for
+    each substituted type to read as its closure does. Here: the relation, and
+    its closure under later stages and renamings and under judgmental
+    equality. GluingTyRel.v relates a type to a closure. Part (n5d1) of C5's
+    Norm (docs/plans/c5-norm.md).
+
+    Source: Written here, following C4's GluingTie.v (CartesianUniverses),
+    unchanged but for its system.
+
+    System: CartesianTarget. Layer: algorithms.
+
+    License: MIT. *)
+
+From Stdlib Require Import List.
+From Loquat.CartesianTarget Require Export NbeFundamentalEnv.
+From Loquat.CartesianTarget Require Import NbeSemComplete NbeGlueCodes NbeRenLaws Renaming.
+Import ListNotations.
+
+(** * The model at a context's environment *)
+
+(** The relation at a context's environment moves along an equality of types. *)
+Lemma cper_at_env_conv Gamma A B c c' : ty_eq [] Gamma A B ->
+  cper A (cenv_id Gamma) dvar c c' -> cper B (cenv_id Gamma) dvar c c'.
+Proof.
+  intros H; destruct (cteq_at_env _ _ _ H) as (l & D).
+  pose proof (cereg_cenv_ctx Gamma (fun k => k)) as Gr.
+  exact (proj1 (cper_teq _ _ _ _ _ _ _ _ _ Gr Gr D)).
+Qed.
+
+(** * The relation *)
+
+Definition gtie (Gamma : list ty) (T : ty) (u : tm) (c : comp) : Prop :=
+  forall tau xi Delta, ren_ok xi (dctx tau Gamma) Delta -> wf_ctx [] Delta ->
+    cper (ty_ren xi (ty_dsubst tau T)) (cenv_id Delta) dvar
+      (ceval (tm_ren xi (tm_dsubst tau u)) (cenv_id Delta) dvar) (cren xi (comp_shift tau c)).
+
+(** At the identity. *)
+Lemma gtie_id Gamma T u c : wf_ctx [] Gamma -> creg c -> gtie Gamma T u c ->
+  cper T (cenv_id Gamma) dvar (ceval u (cenv_id Gamma) dvar) c.
+Proof.
+  intros HG Rc H.
+  pose proof (cereg_cenv_ctx Gamma (fun k => k)) as Gr.
+  assert (Hi : ren_ok (fun k => k) (dctx dvar Gamma) Gamma).
+  { rewrite dctx_id; intros n A Hn; rewrite ty_ren_id; exact Hn. }
+  pose proof (H dvar _ Gamma Hi HG) as P.
+  rewrite ty_ren_id, ty_dsubst_id, tm_ren_id, tm_dsubst_id in P.
+  exact (cper_ext _ _ _ _ _ _ _ Gr (comp_eq_refl _) (comp_eq_trans _ _ _ (comp_eq_ren_id _) (comp_eq_shift_dvar _ Rc))
+    (creg_eval _ _ _ Gr) Rc P).
+Qed.
+
+(** At a later stage and renaming. *)
+Lemma gtie_later tau0 xi0 Gamma Delta0 T u c : ren_ok xi0 (dctx tau0 Gamma) Delta0 -> creg c -> gtie Gamma T u c ->
+  gtie Delta0 (ty_ren xi0 (ty_dsubst tau0 T)) (tm_ren xi0 (tm_dsubst tau0 u)) (cren xi0 (comp_shift tau0 c)).
+Proof.
+  intros H0 Rc H tau xi Delta Hxi HD.
+  pose proof (ren_ok_dsubst tau _ _ _ H0) as H1; rewrite dctx_comp in H1.
+  pose proof (H (dcomp tau tau0) (fun k => xi (xi0 k)) Delta (ren_ok_comp _ _ _ _ _ H1 Hxi) HD) as P.
+  rewrite ty_dsubst_ren, tm_dsubst_ren, ty_ren_comp, tm_ren_comp, ty_dsubst_comp, tm_dsubst_comp.
+  pose proof (cereg_cenv_ctx Delta (fun k => k)) as Gr.
+  refine (cper_ext _ _ _ _ _ _ _ Gr (comp_eq_refl _) _ (creg_eval _ _ _ Gr)
+    (creg_ren _ _ (creg_shift _ _ (creg_ren _ _ (creg_shift _ _ Rc)))) P).
+  refine (comp_eq_trans _ _ _ _ (comp_eq_sym _ _ (comp_eq_ren_comp _ _ _))).
+  apply comp_eq_ren, comp_eq_sym.
+  exact (comp_eq_shift_comp _ _ _ Rc).
+Qed.
+
+(** A judgment at a later stage and renaming. *)
+Lemma has_ty_later tau xi Gamma Delta t A : ren_ok xi (dctx tau Gamma) Delta -> wf_ctx [] Delta -> has_ty [] Gamma t A ->
+  has_ty [] Delta (tm_ren xi (tm_dsubst tau t)) (ty_ren xi (ty_dsubst tau A)).
+Proof. intros Hxi HD H; exact (has_ty_ren _ _ _ _ _ _ Hxi HD (has_ty_dsubst tau _ _ _ H)). Qed.
+
+Lemma ty_eq_later tau xi Gamma Delta A B : ren_ok xi (dctx tau Gamma) Delta -> wf_ctx [] Delta -> ty_eq [] Gamma A B ->
+  ty_eq [] Delta (ty_ren xi (ty_dsubst tau A)) (ty_ren xi (ty_dsubst tau B)).
+Proof. intros Hxi HD H; exact (ty_eq_ren _ _ _ _ _ _ Hxi HD (ty_eq_dsubst tau _ _ _ H)). Qed.
+
+Lemma tm_eq_later tau xi Gamma Delta t u A : ren_ok xi (dctx tau Gamma) Delta -> wf_ctx [] Delta -> tm_eq [] Gamma t u A ->
+  tm_eq [] Delta (tm_ren xi (tm_dsubst tau t)) (tm_ren xi (tm_dsubst tau u)) (ty_ren xi (ty_dsubst tau A)).
+Proof. intros Hxi HD H; exact (tm_eq_ren _ _ _ _ _ _ _ Hxi HD (tm_eq_dsubst tau _ _ _ _ H)). Qed.
+
+(** Along judgmental equality. *)
+Lemma gtie_conv Gamma T T' u u' c : ty_eq [] Gamma T T' -> tm_eq [] Gamma u u' T -> gtie Gamma T u c -> gtie Gamma T' u' c.
+Proof.
+  intros EX Eu H tau xi Delta Hxi HD.
+  pose proof (cereg_cenv_ctx Delta (fun k => k)) as Gr.
+  refine (cper_at_env_conv _ _ _ _ _ (ty_eq_later _ _ _ _ _ _ Hxi HD EX) _).
+  exact (cper_trans _ _ _ _ _ _ Gr (cper_sym _ _ _ _ _ Gr (csem_at_env _ _ _ _ (tm_eq_later _ _ _ _ _ _ _ Hxi HD Eu)))
+    (H tau xi Delta Hxi HD)).
+Qed.
+
+(** Along an equality of types alone. *)
+Lemma gtie_ty Gamma T T' u c : ty_eq [] Gamma T T' -> gtie Gamma T u c -> gtie Gamma T' u c.
+Proof.
+  intros EX H tau xi Delta Hxi HD.
+  exact (cper_at_env_conv _ _ _ _ _ (ty_eq_later _ _ _ _ _ _ Hxi HD EX) (H tau xi Delta Hxi HD)).
+Qed.
+
+(** A term's relation to a computation holds of any cofinal one. *)
+Lemma gtie_ccof Gamma T u c c' : creg c' -> ccof c c' -> gtie Gamma T u c -> gtie Gamma T u c'.
+Proof.
+  intros R C H tau xi Delta Hxi Wd.
+  exact (cper_r_ccof _ _ _ _ _ _ (cereg_cenv_ctx Delta (fun k => k)) (creg_ren xi _ (creg_shift tau _ R))
+    (ccof_ren xi _ _ (ccof_shift tau _ _ C)) (H _ _ _ Hxi Wd)).
+Qed.
+
+(** Along pointwise equal computations. *)
+Lemma gtie_ext Gamma T u c c' : creg c' -> comp_eq c c' -> gtie Gamma T u c -> gtie Gamma T u c'.
+Proof.
+  intros R E; exact (gtie_ccof _ _ _ _ _ R (ccof_comp_eq _ _ E)).
+Qed.
+
+Lemma gtie_dsubst tau Gamma T u c : creg c -> gtie Gamma T u c ->
+  gtie (dctx tau Gamma) (ty_dsubst tau T) (tm_dsubst tau u) (comp_shift tau c).
+Proof.
+  intros Rc H.
+  pose proof (gtie_later tau (fun n => n) _ _ _ _ _ (ren_ok_id _) Rc H) as P; rewrite ty_ren_id, tm_ren_id in P.
+  exact (gtie_ext _ _ _ _ _ (creg_shift _ _ Rc) (comp_eq_ren_id _) P).
+Qed.
+
+Lemma gtie_ren xi Gamma Delta T u c : creg c -> ren_ok xi Gamma Delta -> gtie Gamma T u c ->
+  gtie Delta (ty_ren xi T) (tm_ren xi u) (cren xi c).
+Proof.
+  intros Rc Hxi H.
+  assert (H0 : ren_ok xi (dctx dvar Gamma) Delta) by (rewrite dctx_id; exact Hxi).
+  pose proof (gtie_later _ _ _ _ _ _ _ H0 Rc H) as P; rewrite ty_dsubst_id, tm_dsubst_id in P.
+  exact (gtie_ext _ _ _ _ _ (creg_ren _ _ Rc) (comp_eq_ren _ _ _ (comp_eq_shift_dvar _ Rc)) P).
+Qed.
