@@ -26,8 +26,6 @@ is done.
         `GluingKanBound.v` to `GluingKanAll.v`, with its cases at C5's
         new types, which are new proofs, in parts, in order (C4's import
         order):
-        - (n5d5c3) Path lines and the induction's motive: C4's
-          `GluingKanPathLine.v` to `GluingKanMotive.v`.
         - (n5d5c4) Glue lines: C4's `GluingKanGlueLine.v` to
           `GluingKanMotiveHeads.v`.
         - (n5d5c5) Decodings, codes and the composition in a universe:

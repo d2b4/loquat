@@ -682,3 +682,9 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingKanSigmaFill.v` | written | C4's `GluingKanSigmaFill.v` |
 | `CartesianTarget/GluingKanSigmaSnd.v` | written | C4's `GluingKanSigmaSnd.v` |
 | `CartesianTarget/GluingKanSigma.v` | written | C4's `GluingKanSigma.v` |
+| `CartesianTarget/GluingKanPathLine.v` | written | C4's `GluingKanPathLine.v` |
+| `CartesianTarget/GluingKanPathTie.v` | written | C4's `GluingKanPathTie.v` |
+| `CartesianTarget/GluingKanPathEnd.v` | written | C4's `GluingKanPathEnd.v`, with C1a-Conj's cofibrations and NbeStageCases.v's `sat_cshift` |
+| `CartesianTarget/GluingKanPathTube.v` | written | C4's `GluingKanPathTube.v`, with NbeStageCases.v's `decide_csat` and NbeSat.v's `sat_stage_dec` |
+| `CartesianTarget/GluingKanPath.v` | written | C4's `GluingKanPath.v` |
+| `CartesianTarget/GluingKanMotive.v` | written | C4's `GluingKanMotive.v` |
