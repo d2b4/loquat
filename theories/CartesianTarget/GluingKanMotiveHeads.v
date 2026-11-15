@@ -1,0 +1,57 @@
+(** The unfoldings of the Kan predicate's induction (GluingKanMotive.v) at
+    Glue types on their cofibrations and at decodings of codes. At the
+    closure, a line equal to a decoding of a code is equal to the code's
+    decoding ([cteq_el_code_l]). At the line, a Glue line on its
+    cofibration along the whole line is Kan where its [T] is
+    (GluingKanGlueOn.v's [gkan_glue_on]), and its [T] is equal to the
+    closure, so the motive holds given the predicate at the lines that
+    are not Glue types on their cofibrations ([gkan_mot_glue_unfold]),
+    by induction on the line. A part of C5's Norm
+    (docs/plans/c5-norm.md).
+
+    Source: Written here, following C4's GluingKanMotiveHeads.v
+    (CartesianUniverses), whose header gives the sources.
+
+    System: CartesianTarget. Layer: algorithms.
+
+    License: MIT. *)
+
+From Loquat.CartesianTarget Require Export GluingKanMotiveGlue.
+From Loquat.CartesianTarget Require Import GluingKanGlueOn.
+Import List.ListNotations.
+
+(** * At the closure *)
+
+(** A decoding of a code equal to a closure has the code's decoding equal to it. *)
+Lemma cteq_el_code_l l t E D A1 delta1 Y rho delta : cereg E ->
+  ccode (ceval t E D) dvar A1 delta1 ->
+  cteq l (TEl t) E D Y rho delta -> cteq l A1 (ccode_env (ceval t E D) dvar) delta1 Y rho delta.
+Proof.
+  intros GE K (R & H); unfold teq in H.
+  inversion H; subst.
+  - exfalso; exact (H0 _ _ K).
+  - exists R; exact (H2 _ _ K).
+  - exfalso; exact (H0 _ _ K).
+  - destruct H1 as (e & _ & He & _); exfalso.
+    exact (ccne_ccode _ _ _ _ _ (proj1 (creg_eval _ _ _ GE)) He K).
+Qed.
+
+(** * At the line *)
+
+(** A Glue type on its cofibration at the stage. *)
+Definition glue_on (A : ty) (delta : stage) : Prop :=
+  match A with TGlue a _ _ _ => decide [] (csubst delta a) = true | _ => False end.
+
+(** The predicate at every line equal to the closure that is not a Glue type on its
+    cofibration along the line gives the motive. *)
+Theorem gkan_mot_glue_unfold l X E D : cereg E ->
+  (forall A rho delta, cereg rho -> ~ glue_on A (dup delta) ->
+     cteq l A (cenv_shift dshift rho) (dup delta) X E D -> gkan l A rho delta) ->
+  gkan_mot l X E D.
+Proof.
+  intros GE H A; induction A; intros rho delta G C; try (apply H; [exact G | cbn; tauto | exact C]).
+  destruct (decide [] (csubst (dup delta) c)) eqn:Hc.
+  - apply (gkan_glue_on l c A1 t A2 rho delta G (eq_trans (NbeStageCases.decide_call_generic c delta) Hc)).
+    exact (IHA1 rho delta G (cteq_glue_on_l _ _ _ _ _ _ _ _ _ _ (cereg_shift _ _ G) GE Hc C)).
+  - apply H; [exact G | unfold glue_on; rewrite Hc; discriminate | exact C].
+Qed.

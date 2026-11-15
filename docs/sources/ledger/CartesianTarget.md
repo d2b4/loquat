@@ -688,3 +688,26 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingKanPathTube.v` | written | C4's `GluingKanPathTube.v`, with NbeStageCases.v's `decide_csat` and NbeSat.v's `sat_stage_dec` |
 | `CartesianTarget/GluingKanPath.v` | written | C4's `GluingKanPath.v` |
 | `CartesianTarget/GluingKanMotive.v` | written | C4's `GluingKanMotive.v` |
+| `CartesianTarget/GluingKanGlueLine.v` | written | C4's `GluingKanGlueLine.v` |
+| `CartesianTarget/GluingKanGlueUnglue.v` | written | C4's `GluingKanGlueUnglue.v` |
+| `CartesianTarget/GluingTieUnglue.v` | written | C4's `GluingTieUnglue.v` |
+| `CartesianTarget/GluingIcomTubeAt.v` | written | C4's `GluingIcomTubeAt.v` |
+| `CartesianTarget/GluingContrParts.v` | written | C4's `GluingContrParts.v` |
+| `CartesianTarget/GluingEquivPoint.v` | written | C4's `GluingEquivPoint.v` |
+| `CartesianTarget/GluingIcomFiberPoint.v` | written | C4's `GluingIcomFiberPoint.v` |
+| `CartesianTarget/GluingElParts.v` | written | C4's `GluingElParts.v` |
+| `CartesianTarget/GluingGlueToFiber.v` | written | C4's `GluingGlueToFiber.v` |
+| `CartesianTarget/GluingEquivContr.v` | written | C4's `GluingEquivContr.v` |
+| `CartesianTarget/GluingContrExtend.v` | written | C4's `GluingContrExtend.v` |
+| `CartesianTarget/GluingKanFiber.v` | written | C4's `GluingKanFiber.v` |
+| `CartesianTarget/GluingKanGlueOn.v` | written | C4's `GluingKanGlueOn.v` |
+| `CartesianTarget/GluingIcomFiberAt.v` | written | C4's `GluingIcomFiberAt.v` |
+| `CartesianTarget/GluingWglueHcom.v` | written | C4's `GluingWglueHcom.v` |
+| `CartesianTarget/GluingWglueAt.v` | written | C4's `GluingWglueAt.v` |
+| `CartesianTarget/GluingIcomAt.v` | written | C4's `GluingIcomAt.v` |
+| `CartesianTarget/GluingFillAt.v` | written | C4's `GluingFillAt.v` |
+| `CartesianTarget/GluingComGlueAt.v` | written | C4's `GluingComGlueAt.v` |
+| `CartesianTarget/GluingComGlueAligned.v` | written | C4's `GluingComGlueAligned.v` |
+| `CartesianTarget/GluingKanGlueOff.v` | written | C4's `GluingKanGlueOff.v` |
+| `CartesianTarget/GluingKanMotiveGlue.v` | written | C4's `GluingKanMotiveGlue.v` |
+| `CartesianTarget/GluingKanMotiveHeads.v` | written | C4's `GluingKanMotiveHeads.v` |
