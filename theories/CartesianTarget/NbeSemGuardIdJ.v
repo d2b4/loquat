@@ -2,7 +2,8 @@
     (NbeSemGuard.v): [J] at a pair [(a0, (α, p))], the transport of its
     base along [scontr_path], typed from the pair's data at every
     substitution of dimensions (NbeSemGuardSdata.v's [cgsdata]), with
-    [scontr_path] at every substitution of dimensions. [vidJ] evaluates [idJ_pair] with the pair's path as the guarded head of
+    [scontr_path] at every substitution of dimensions, congruent in
+    its motive and base ([cgsem_idJ_pair_cong]). [vidJ] evaluates [idJ_pair] with the pair's path as the guarded head of
     the context, so this judgment gives [idJ]'s rules at a pair. A part
     of C5's Norm (docs/plans/c5-norm.md).
 
@@ -47,19 +48,20 @@ Qed.
 
 (** * [J] at a pair *)
 
-Theorem cgsem_idJ_pair phi Gamma PT cg kg A a0 a1 a p C c :
+Theorem cgsem_idJ_pair_cong phi Gamma PT cg kg A a0 a1 a p C C' c c' :
   (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
   cgsdata phi Gamma PT cg kg A a0 a1 a p -> ckv phi (PT :: Gamma) A A ->
   (forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta (PT :: Gamma)) (tm_dsubst zeta a1)
      (ty_dsubst zeta A)) ->
-  ckv phi (singleton A a1 :: PT :: Gamma) C C ->
-  cgv_eq phi Gamma PT cg kg c c (ty_subst1 (pair a1 (trefl a1)) C) ->
-  cgsem_tm_eq phi Gamma PT cg kg (idJ_pair A C c a p) (idJ_pair A C c a p)
+  ckv phi (singleton A a1 :: PT :: Gamma) C C' ->
+  cgv_eq phi Gamma PT cg kg c c' (ty_subst1 (pair a1 (trefl a1)) C) ->
+  cgsem_tm_eq phi Gamma PT cg kg (idJ_pair A C c a p) (idJ_pair A C' c' a p)
     (ty_subst1 (pair a0 (idpair a p)) C).
 Proof.
   intros HU D K Ha1 KC Hc; unfold idJ_pair.
-  refine (cgsem_transport_dc _ _ _ _ _ (singleton A a1) C a (scontr_path A a p) (pair a1 (trefl a1))
-    (pair a0 (idpair a p)) c HU KC (cgv_scontr_path _ _ _ _ _ _ _ _ _ _ HU D K Ha1) _ Hc).
+  refine (cgsem_transport_dc_cong _ _ _ _ _ (singleton A a1) C C' a a (scontr_path A a p) (scontr_path A a p)
+    (pair a1 (trefl a1)) (pair a0 (idpair a p)) c c' HU KC (E_hyp _ _ (in_eq _ _)) (E_hyp _ _ (in_eq _ _))
+    (cgv_scontr_path _ _ _ _ _ _ _ _ _ _ HU D K Ha1) _ Hc).
   (* Where [α] holds, the path is constant at [(a1, refl)]. *)
   assert (Hi : cof_le (cshift a :: cshift_ctx phi) (cshift_ctx phi)) by apply cof_le_tl.
   assert (Hi2 : cof_le (cshift_ctx (cshift a :: cshift_ctx phi)) (cshift_ctx (cshift_ctx phi)))
@@ -76,3 +78,14 @@ Proof.
     (csem_tm_le _ _ _ _ _ _ Hi2 (csem_has_ty_dc_dsubst dshift _ _ _ _ Ha1 dshift)) (dvar 0)
     (E_hyp _ _ (in_eq _ _))).
 Qed.
+
+Theorem cgsem_idJ_pair phi Gamma PT cg kg A a0 a1 a p C c :
+  (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
+  cgsdata phi Gamma PT cg kg A a0 a1 a p -> ckv phi (PT :: Gamma) A A ->
+  (forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta (PT :: Gamma)) (tm_dsubst zeta a1)
+     (ty_dsubst zeta A)) ->
+  ckv phi (singleton A a1 :: PT :: Gamma) C C ->
+  cgv_eq phi Gamma PT cg kg c c (ty_subst1 (pair a1 (trefl a1)) C) ->
+  cgsem_tm_eq phi Gamma PT cg kg (idJ_pair A C c a p) (idJ_pair A C c a p)
+    (ty_subst1 (pair a0 (idpair a p)) C).
+Proof. exact (fun HU D K Ha1 => cgsem_idJ_pair_cong phi Gamma PT cg kg A a0 a1 a p C C c c HU D K Ha1). Qed.

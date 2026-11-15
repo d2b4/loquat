@@ -80,11 +80,22 @@ is done.
     substitutions lifted under a computation (`NbeSemGuardUp.v`),
     and `idJ_pair` typed at `Γ` and `E_idJ_pair`, by `cper_glue` at
     each stage through the guarded judgment at the pair's path, the
-    data weakened under it (`NbeSemIdJPair.v`, `NbeSemGuardWk.v`);
-    next the congruence `E_idJ`, `T_idJ`: at a scrutinee reading a
-    pair at a stage likewise, at both sides' paths, as
-    `idJ_pair_stage` does at a constant pair; at a neutral, reading
-    the motive with `teq_id`'s neutral clause.
+    data weakened under it (`NbeSemIdJPair.v`, `NbeSemGuardWk.v`),
+    and `transport` and `idJ_pair` in the guarded judgments congruent
+    in motive and base (`cgsem_transport_cong`,
+    `cgsem_transport_dc_cong`, `cgsem_idJ_pair_cong`);
+    next the congruence `E_idJ`, `T_idJ`, in parts:
+    - `sgen_line` and `scontr_path` in the guarded judgments congruent
+      in the type, ends, cofibration and path (two `cgsdata`, related);
+    - `idJ_pair` congruent in all its data, at a cofibration given as
+      data rather than a syntactic pair's, so that a scrutinee's
+      reading supplies it;
+    - at a stage where both scrutinees read pairs, with cofibrations
+      equal at every stage (`id_at`), both sides lifted under their
+      paths (a two-sided `cgsub_up_l`), as `idJ_pair_stage` does at a
+      constant pair;
+    - at a neutral, reading the motive with `teq_id`'s neutral clause,
+      as `NbeSemSumrecNe.v`; then the assembly, as `csem_sumrec`.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
     their clauses at the new types.
     C4's readings of a stuck composition on

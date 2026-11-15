@@ -9,7 +9,7 @@
     and tube premises at the dimension-shifted context come from the
     path and the base at every substitution of dimensions and the
     path's constancy where its cofibration holds
-    ([cgsem_transport_dc]). A part of C5's Norm (docs/plans/c5-norm.md).
+    ([cgsem_transport_dc_cong]). A part of C5's Norm (docs/plans/c5-norm.md).
 
     Source: Written here, following C5's TransportTyping.v
     ([has_ty_idJ_pair]), whose premises of [has_ty_transport] these
@@ -97,20 +97,21 @@ Proof. intros K; exact (ckv_dsubst _ dshift _ _ _ K). Qed.
 
 (** * Transport from judgments at every substitution of dimensions *)
 
-(** [cgsem_transport]'s premises under the dimension binder: the path
-    at [dvar 0] from the path at the dimension shift, and the tube from
-    the base there, converted along the path's constancy at [u] where
-    [a] holds. *)
-Theorem cgsem_transport_dc phi Gamma PT cg kg S C a q u v b :
+(** [cgsem_transport_cong]'s premises under the dimension binder: the
+    path at [dvar 0] from the path at the dimension shift, and the tube
+    from the base there, converted along the path's constancy at [u]
+    where [a] holds. *)
+Theorem cgsem_transport_dc_cong phi Gamma PT cg kg S C C' a a' q q' u v b b' :
   (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
-  ckv phi (S :: PT :: Gamma) C C ->
-  cgv_eq phi Gamma PT cg kg q q (TPath (ty_dshift S) u v) ->
+  ckv phi (S :: PT :: Gamma) C C' ->
+  entails (a :: phi) a' -> entails (a' :: phi) a ->
+  cgv_eq phi Gamma PT cg kg q q' (TPath (ty_dshift S) u v) ->
   cgsem_tm_eq (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) (ty_dshift PT) (cshift cg) (tm_dshift kg)
     (papp (tm_dshift q) (dvar 0)) (tm_dshift u) (ty_dshift S) ->
-  cgv_eq phi Gamma PT cg kg b b (ty_subst1 u C) ->
-  cgsem_tm_eq phi Gamma PT cg kg (transport C a q b) (transport C a q b) (ty_subst1 v C).
+  cgv_eq phi Gamma PT cg kg b b' (ty_subst1 u C) ->
+  cgsem_tm_eq phi Gamma PT cg kg (transport C a q b) (transport C' a' q' b') (ty_subst1 v C).
 Proof.
-  intros HU K Hq Hk Hb.
+  intros HU K Ha Ha' Hq Hk Hb.
   pose proof (ckv_dshift _ _ _ _ K) as K1.
   pose proof (cgv_dshift _ _ _ _ _ _ _ _ Hq) as Hq1; rewrite ty_dshift_path in Hq1.
   pose proof (cgsem_papp _ _ _ _ _ _ _ _ _ _ (dvar 0) (dvar 0) Hq1 (E_refl _ _)) as Hw.
@@ -120,11 +121,26 @@ Proof.
     rewrite ty_dsubst_subst1 in Hb1.
   assert (HC1 : csem_ty_eq (cshift a :: cshift_ctx phi) (dshift_ctx (S :: PT :: Gamma))
     (ty_dshift C) (ty_dshift C)).
-  { refine (csem_ty_le _ _ _ _ _ _ (ckv_eq _ _ _ _ K1)); intros z Hz; apply E_hyp; now right. }
-  refine (cgsem_transport _ _ _ _ _ _ _ _ _ _ _ _ HU K1 (ckv_eq _ _ _ _ K) (cgv_at _ _ _ _ _ _ _ _ Hq)
-    Hw _ (cgv_at _ _ _ _ _ _ _ _ Hb)).
+  { refine (csem_ty_le _ _ _ _ _ _ (csem_ty_wf_l _ _ _ _ (ckv_eq _ _ _ _ K1))); intros z Hz; apply E_hyp; now right. }
+  pose proof (cgv_at _ _ _ _ _ _ _ _ Hq) as Hq0.
+  refine (cgsem_transport_cong _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HU K1 (csem_ty_wf_l _ _ _ _ (ckv_eq _ _ _ _ K))
+    Ha Ha' (cgsem_tm_trans _ _ _ _ _ _ _ _ _ Hq0 (cgsem_tm_sym _ _ _ _ _ _ _ _ Hq0)) Hw _
+    (cgv_at _ _ _ _ _ _ _ _ Hb)).
   refine (cgsem_tm_conv _ _ _ _ _ _ _ _ _ _ (cgsem_ty_subst1 _ _ _ _ _ _ _ _ _ _ HC1 (cgsem_tm_sym _ _ _ _ _ _ _ _ Hk))).
   refine (cgsem_tm_le _ _ _ _ _ _ _ _ _ _ Hb1); intros z Hz; apply E_hyp; now right.
+Qed.
+
+Theorem cgsem_transport_dc phi Gamma PT cg kg S C a q u v b :
+  (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
+  ckv phi (S :: PT :: Gamma) C C ->
+  cgv_eq phi Gamma PT cg kg q q (TPath (ty_dshift S) u v) ->
+  cgsem_tm_eq (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) (ty_dshift PT) (cshift cg) (tm_dshift kg)
+    (papp (tm_dshift q) (dvar 0)) (tm_dshift u) (ty_dshift S) ->
+  cgv_eq phi Gamma PT cg kg b b (ty_subst1 u C) ->
+  cgsem_tm_eq phi Gamma PT cg kg (transport C a q b) (transport C a q b) (ty_subst1 v C).
+Proof.
+  intros HU K; apply (cgsem_transport_dc_cong _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HU K);
+    apply E_hyp; left; reflexivity.
 Qed.
 
 (** * Examples *)
