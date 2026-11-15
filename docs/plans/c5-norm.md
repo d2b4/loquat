@@ -36,12 +36,17 @@ is done.
             `GluingComIdNe.v`'s `gcom_id_ne`):
             - (n5d5c6c2b2) the facts that GluingComIdClauses.v's
               `com_id_pair_clauses` takes at the clauses' unifiers, from
-              the gluing: the tube's pair, its path typed and constant
-              under its cofibration at each clause (`gid_tm`), the paths
-              and cofibrations of two clauses equal at the unifier of the
-              two joined, as readings of one value at that stage agree
-              (`gl_reify`, `nf_of_unique`, `face_mgu_factor`), and the
-              paths at the source equal to the base's on the cofibration;
+              the gluing, in parts, in order (the tube's pair at each
+              consistent clause, its path typed and constant under its
+              cofibration, as functions of the clause, is
+              GluingIdClausePairs.v's `gip_clauses`; the base's pair is
+              GluingIdPart.v's `gip_base`):
+              - (n5d5c6c2b2b) the paths and cofibrations of two clauses
+                equal at the unifier of the two joined, as readings of one
+                value at that stage agree (`gl_reify`, `nf_of_unique`,
+                `face_mgu_factor`);
+              - (n5d5c6c2b2c) the paths at the source equal to the base's
+                on the cofibration;
             - (n5d5c6c3) `gkan_id`, as `gkan_sum`: the premises at the path
               type (NbeIdPrem.v in the completeness model), the path glued
               at it, and the case split of NbeKanIdNe.v's `id_kan_com`.
