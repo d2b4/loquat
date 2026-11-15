@@ -17,7 +17,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianTarget Require Import NbeKanLineAll NbeSemGuardId NbeSemGuardSigma ScontrTyping.
+From Loquat.CartesianTarget Require Import NbeKanLineAll NbeSemGuardId NbeSemGuardSigma ScontrTyping NbeKanValidDsubst.
 From Loquat.CartesianTarget Require Export NbeSemGuardSgen.
 
 (** * The path of the pair at [r] *)

@@ -489,3 +489,21 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeIdJVar.v` | written | C5's `NbeSumVar.v` (`sum_var_part0`, `cper_sum_var`), the variables `vsumrec` reflects, and `NbeSemIdJRead.v` (`csem_motive_curry`), the pair of the identity type's components; C4 has no identity types, new |
 | `CartesianTarget/NbeSemIdJNe.v` | written | C5's `NbeSemSumrecNe.v` (`sumrec_stage_ne`), the case of a neutral of `sumrec`'s congruence; C4 has no identity types, new |
 | `CartesianTarget/NbeSemIdJ.v` | written | C5's `NbeSemSumrec.v` (`csem_sumrec`), the congruence of `sumrec`, whose scrutinee reads an injection or a neutral at each stage where `idJ`'s reads a pair or a neutral; C4 has no identity types, new |
+| `CartesianTarget/NbeFundMotive.v` | written | C4's `NbeFundMotive.v` |
+| `CartesianTarget/NbeKanCoeEquivPair.v` | written | C4's `NbeKanCoeEquivPair.v` |
+| `CartesianTarget/NbeKanCoeEquivRefl.v` | written | C4's `NbeKanCoeEquivRefl.v` |
+| `CartesianTarget/NbeKanCoeEquivSnd.v` | written | C4's `NbeKanCoeEquivSnd.v` |
+| `CartesianTarget/NbeKanCoeFun.v` | written | C4's `NbeKanCoeFun.v` |
+| `CartesianTarget/NbeKanCoeIsEquiv.v` | written | C4's `NbeKanCoeIsEquiv.v` |
+| `CartesianTarget/NbeKanCon.v` | written | C4's `NbeKanCon.v`, with the clauses at the codes of `nat`, the empty type and unit |
+| `CartesianTarget/NbeKanIsEquiv.v` | written | C4's `NbeKanIsEquiv.v` |
+| `CartesianTarget/NbeKanIsEquivFun.v` | written | C4's `NbeKanIsEquivFun.v` |
+| `CartesianTarget/NbeKanIsEquivLine.v` | written | C4's `NbeKanIsEquivLine.v` |
+| `CartesianTarget/NbeKanUEquiv.v` | written | C4's `NbeKanUEquiv.v` |
+| `CartesianTarget/NbeKanUGlueOff.v` | written | C4's `NbeKanUGlueOff.v` |
+| `CartesianTarget/NbeKanValidEquiv.v` | written | C4's `NbeKanValidEquiv.v` |
+| `CartesianTarget/NbeSemIdEquiv.v` | written | C4's `NbeSemIdEquiv.v` |
+| `CartesianTarget/NbeSemIdFiber.v` | written | C4's `NbeSemIdFiber.v` |
+| `CartesianTarget/NbeSemIdSquare.v` | written | C4's `NbeSemIdSquare.v` |
+| `CartesianTarget/NbeValidDeep.v` | written | C4's `NbeValidDeep.v`, with `cvt`'s clauses at sums and identity types |
+| `CartesianTarget/NbeValidForm.v` | written | C4's `NbeValidForm.v` |

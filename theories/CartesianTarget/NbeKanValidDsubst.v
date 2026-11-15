@@ -127,3 +127,8 @@ Proof.
       rewrite dctx_comp, !tm_dsubst_comp, <- ty_dsubst_equiv, ty_dsubst_comp, map_map,
         (map_ext _ _ (CartesianInterval_Conj.Syntax.csubst_comp z zeta)); apply Hf.
 Qed.
+
+(** The weakening by a dimension, the line of a composition. *)
+Lemma ckv_dshift phi Gamma A A' : ckv phi Gamma A A' ->
+  ckv (cshift_ctx phi) (dshift_ctx Gamma) (ty_dshift A) (ty_dshift A').
+Proof. intros K; exact (ckv_dsubst _ dshift _ _ _ K). Qed.

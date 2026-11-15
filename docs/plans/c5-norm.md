@@ -106,8 +106,27 @@ is done.
     under the singleton's pair at a variable, `NbeIdJVar.v`, with
     reflexivity's rules in `NbeSemIdJRefl.v`), and its congruence
     `E_idJ`, `T_idJ` (`csem_idJ`, `NbeSemIdJ.v`), given the Kan
-    hypotheses `cper_idJ_stage` asks; next the fundamental lemma, as
-    C4's `NbeFundamental.v`, its cases at C5's rules from these.
+    hypotheses `cper_idJ_stage` asks, and the fundamental lemma's
+    motive (`NbeFundMotive.v`), with deep validity at sums and
+    identity types (`NbeValidDeep.v`), the Kan clauses of `com_u`'s
+    codes off their cofibration (`NbeKanUGlueOff.v`, through the
+    identity equivalence, `NbeSemIdEquiv.v`, and `NbeKanCoe*.v`), and
+    the clauses at codes of formers without parts, `nat`, the empty
+    type and unit among them (`NbeKanCon.v`). Next, in order:
+    - the Kan predicate against every right side at every valid type
+      (C4's `NbeKanValidAny.v`, with C5's `NbeKanSumAny.v` and
+      `NbeKanIdAny.v`), at decodings (`NbeKanElAny.v`) and at the
+      codes of the formers with parts (C4's `NbeKanCode*.v`, with
+      sums' and identity types' codes);
+    - the fundamental lemma's cases at codes, decodings, lifts, Glue
+      types and equalities of types (C4's `NbeFundCodes.v`,
+      `NbeFundEl.v`, `NbeFundLift.v`, `NbeFundGlue.v`,
+      `NbeFundTyEq.v`);
+    - the circle's eliminator at a composition (C4's `NbeS1ind*.v`,
+      `NbeSemFill.v`, `NbeSemS1indRhs.v`, `NbeSemS1indComRule.v`,
+      `NbeFundS1.v`), several batches;
+    - the fundamental lemma, as C4's `NbeFundamental.v`, its cases at
+      C5's rules from these.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
     their clauses at the new types.
     C4's readings of a stuck composition on

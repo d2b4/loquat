@@ -90,11 +90,6 @@ Proof.
   rewrite !(ty_subst_ext _ _ _ E), !ty_subst_var_ren in H; exact H.
 Qed.
 
-(** The line of a composition, as [sgen_line]'s [ty_dshift A]. *)
-Lemma ckv_dshift phi Gamma A A' : ckv phi Gamma A A' ->
-  ckv (cshift_ctx phi) (dshift_ctx Gamma) (ty_dshift A) (ty_dshift A').
-Proof. intros K; exact (ckv_dsubst _ dshift _ _ _ K). Qed.
-
 (** * Transport from judgments at every substitution of dimensions *)
 
 (** [cgsem_transport_cong]'s premises under the dimension binder: the

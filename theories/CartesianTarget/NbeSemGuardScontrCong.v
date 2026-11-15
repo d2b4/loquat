@@ -18,7 +18,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianTarget Require Import NbeKanLineEq NbeSemGuardId NbeSemGuardSigma ScontrTyping.
+From Loquat.CartesianTarget Require Import NbeKanLineEq NbeSemGuardId NbeSemGuardSigma ScontrTyping NbeKanValidDsubst.
 From Loquat.CartesianTarget Require Export NbeSemGuardScontr.
 Import ListNotations.
 
