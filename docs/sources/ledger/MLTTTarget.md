@@ -97,8 +97,8 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/LogicalRelation/Introductions/Lambda.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Lambda.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Introductions/Eta.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Eta.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Introductions/Universe.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Universe.v`, unchanged but for its imports; the proofs of `UCodeEq_conv`, `RedTmEq_U_conv_lifts` and `RedTmEq_U_intro_red` are `LibLogRel/LogRelIntroUniverseProp.v`'s |
-| `MLTTTarget/LogicalRelation/Introductions/Nat.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Nat.v`, unchanged but for its imports; the recursor's proof is `LibLogRel/LogRelIntroNatProp.v`'s |
-| `MLTTTarget/LogicalRelation/Introductions/Empty.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Empty.v`, unchanged but for its imports; the eliminator's proof is `LibLogRel/LogRelIntroEmptyProp.v`'s |
+| `MLTTTarget/LogicalRelation/Introductions/Nat.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Nat.v`, unchanged but for its imports; the recursor's proof is `LibLogRel/LogRelIntroNatProp.v`'s, the code's `LibLogRel/LogRelIntroConstCodeProp.v`'s |
+| `MLTTTarget/LogicalRelation/Introductions/Empty.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Empty.v`, unchanged but for its imports; the eliminator's proof is `LibLogRel/LogRelIntroEmptyProp.v`'s, the code's `LibLogRel/LogRelIntroConstCodeProp.v`'s |
 | `MLTTTarget/LogicalRelation/Introductions/Sigma.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Sigma.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Introductions/SigmaPair.v` | written | `MLTTUniverses/LogicalRelation/Introductions/SigmaPair.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Introductions/SigmaEta.v` | written | `MLTTUniverses/LogicalRelation/Introductions/SigmaEta.v`, unchanged but for its imports |
@@ -106,8 +106,8 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/LogicalRelation/Introductions/IdElim.v` | written | `MLTTUniverses/LogicalRelation/Introductions/IdElim.v`, unchanged but for its imports; the eliminator's proof is `LibLogRel/LogRelIntroIdElimProp.v`'s |
 | `MLTTTarget/LogicalRelation/Introductions/Codes.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Codes.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Introductions/Lift.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Lift.v`, unchanged but for its imports; the lift's proof is `LibLogRel/LogRelIntroLiftProp.v`'s |
-| `MLTTTarget/LogicalRelation/Introductions/Unit.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/Empty.v` and `Nat.v`, with η for unit |
-| `MLTTTarget/LogicalRelation/Introductions/Bool.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/Nat.v` and `Empty.v` |
+| `MLTTTarget/LogicalRelation/Introductions/Unit.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/Empty.v` and `Nat.v`, with η for unit; the code's proof is `LibLogRel/LogRelIntroConstCodeProp.v`'s |
+| `MLTTTarget/LogicalRelation/Introductions/Bool.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/Nat.v` and `Empty.v`; the code's proof is `LibLogRel/LogRelIntroConstCodeProp.v`'s |
 | `MLTTTarget/LogicalRelation/Introductions/Sum.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/Id.v` |
 | `MLTTTarget/LogicalRelation/Introductions/SumElim.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/IdElim.v`; split from `Sum.v` |
 | `MLTTTarget/Validity/Validity.v` | written | `MLTTUniverses/Validity/Validity.v`, unchanged but for its imports |

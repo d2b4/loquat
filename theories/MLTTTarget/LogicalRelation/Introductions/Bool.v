@@ -5,6 +5,8 @@
     MLTTTarget.LogicalRelation.Introductions.Nat and .Empty (after
     LogRel-Coq at commit 9ca549d, its natRed, zeroRed and natElimRedEq),
     for the booleans of MLTTTarget.LogicalRelation.Definition.Bool.
+    The code's proof ([RedTmEq_cBool]) is LibLogRel's
+    LogRelIntroConstCodeProp.v.
 
     System: MLTTTarget. Layer: semantic metatheory.
 
@@ -17,6 +19,7 @@ From Loquat.MLTTTarget.LogicalRelation Require Import Escape Symmetry
   Transitivity Reduction Neutral Conversion Inversion.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Universe.
+From Loquat.LibLogRel Require LogRelIntroConstCodeProp.
 
 Section Bool.
   Context `{GenericTypingProperties}.
@@ -65,15 +68,12 @@ Section Bool.
     [|- Γ] -> j < l -> [Γ ||-<l> cBool j : U j].
   Proof.
     intros wfΓ hj.
-    pose proof (redtmwf_lifts (a := cBool j) (fun n => cBool (n + j))
-      (inhabits (redtmwf_refl (ty_cBool wfΓ))) (fun n => inhabits (ty_cBool wfΓ))
-      (fun n => inhabits (redtm_liftBool wfΓ))) as r.
-    refine (RedTmEq_U_intro_red _ _ (fun _ => tBool) (fun _ => tBool) hj r r
-      (fun _ => BoolCode) (fun _ => BoolCode) _ _ _ _).
-    - intros n; constructor; apply convtm_cBool, wfΓ.
-    - intros n; constructor; apply redty_elBool, wfΓ.
-    - intros n; constructor; apply redty_elBool, wfΓ.
-    - intros; exact (RedTyEq_bool wfΓ).
+    exact (LogRelIntroConstCodeProp.RedTmEq_cConst_prop RedTyEq RedTmEq
+      (fun _ _ _ _ _ hj c r => RedTmEq_U_intro hj c r)
+      (fun _ _ _ _ _ _ h hA hB => RedTyEq_redSubst h hA hB)
+      (fun _ _ _ _ h => redty_el h) (fun _ _ _ _ h => redtm_lift h)
+      cBool tBool hj (fun _ => ty_cBool wfΓ) (fun _ => redtm_liftBool wfΓ) (fun _ => BoolCode)
+      (fun _ => convtm_cBool wfΓ) (fun _ => redty_elBool wfΓ) (RedTyEq_bool wfΓ)).
   Qed.
 
   (** ** The eliminator *)

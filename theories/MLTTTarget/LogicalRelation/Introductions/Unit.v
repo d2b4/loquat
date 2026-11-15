@@ -6,6 +6,8 @@
     MLTTTarget.LogicalRelation.Introductions.Empty and .Nat (after
     LogRel-Coq at commit 9ca549d, its emptyRed and natRed), for the
     unit type of MLTTTarget.LogicalRelation.Definition.Unit.
+    The code's proof ([RedTmEq_cUnit]) is LibLogRel's
+    LogRelIntroConstCodeProp.v.
 
     System: MLTTTarget. Layer: semantic metatheory.
 
@@ -18,6 +20,7 @@ From Loquat.MLTTTarget.LogicalRelation Require Import Escape Reduction
   Inversion.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Universe.
+From Loquat.LibLogRel Require LogRelIntroConstCodeProp.
 
 Section Unit.
   Context `{GenericTypingProperties}.
@@ -72,15 +75,12 @@ Section Unit.
     [|- Γ] -> j < l -> [Γ ||-<l> cUnit j : U j].
   Proof.
     intros wfΓ hj.
-    pose proof (redtmwf_lifts (a := cUnit j) (fun n => cUnit (n + j))
-      (inhabits (redtmwf_refl (ty_cUnit wfΓ))) (fun n => inhabits (ty_cUnit wfΓ))
-      (fun n => inhabits (redtm_liftUnit wfΓ))) as r.
-    refine (RedTmEq_U_intro_red _ _ (fun _ => tUnit) (fun _ => tUnit) hj r r
-      (fun _ => UnitCode) (fun _ => UnitCode) _ _ _ _).
-    - intros n; constructor; apply convtm_cUnit, wfΓ.
-    - intros n; constructor; apply redty_elUnit, wfΓ.
-    - intros n; constructor; apply redty_elUnit, wfΓ.
-    - intros; exact (RedTyEq_unit wfΓ).
+    exact (LogRelIntroConstCodeProp.RedTmEq_cConst_prop RedTyEq RedTmEq
+      (fun _ _ _ _ _ hj c r => RedTmEq_U_intro hj c r)
+      (fun _ _ _ _ _ _ h hA hB => RedTyEq_redSubst h hA hB)
+      (fun _ _ _ _ h => redty_el h) (fun _ _ _ _ h => redtm_lift h)
+      cUnit tUnit hj (fun _ => ty_cUnit wfΓ) (fun _ => redtm_liftUnit wfΓ) (fun _ => UnitCode)
+      (fun _ => convtm_cUnit wfΓ) (fun _ => redty_elUnit wfΓ) (RedTyEq_unit wfΓ)).
   Qed.
 
 End Unit.

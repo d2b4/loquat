@@ -6,7 +6,8 @@
     theories/LogicalRelation/Introductions/Empty.v at commit 9ca549d, its
     emptyRed, emptyTermRed and emptyElimRedEq.
     The eliminator's proof is LibLogRel.LogRelIntroEmptyProp's, at
-    this system's relation.
+    this system's relation, and the code's ([RedTmEq_cEmpty]) is
+    LibLogRel.LogRelIntroConstCodeProp's.
 
     The file is D3's MLTTUniverses.LogicalRelation.Introductions.Empty,
     unchanged but for its imports, which give D5's terms and
@@ -23,7 +24,7 @@ From Loquat.MLTTTarget.LogicalRelation Require Import Escape Symmetry
   Transitivity Reduction Neutral Conversion Inversion.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Universe.
-From Loquat.LibLogRel Require LogRelIntroEmptyProp.
+From Loquat.LibLogRel Require LogRelIntroEmptyProp LogRelIntroConstCodeProp.
 
 Section Empty.
   Context `{GenericTypingProperties}.
@@ -54,15 +55,12 @@ Section Empty.
     [|- Γ] -> j < l -> [Γ ||-<l> cEmpty j : U j].
   Proof.
     intros wfΓ hj.
-    pose proof (redtmwf_lifts (a := cEmpty j) (fun n => cEmpty (n + j))
-      (inhabits (redtmwf_refl (ty_cEmpty wfΓ))) (fun n => inhabits (ty_cEmpty wfΓ))
-      (fun n => inhabits (redtm_liftEmpty wfΓ))) as r.
-    refine (RedTmEq_U_intro_red _ _ (fun _ => tEmpty) (fun _ => tEmpty) hj r r
-      (fun _ => EmptyCode) (fun _ => EmptyCode) _ _ _ _).
-    - intros n; constructor; apply convtm_cEmpty, wfΓ.
-    - intros n; constructor; apply redty_elEmpty, wfΓ.
-    - intros n; constructor; apply redty_elEmpty, wfΓ.
-    - intros; exact (RedTyEq_empty wfΓ).
+    exact (LogRelIntroConstCodeProp.RedTmEq_cConst_prop RedTyEq RedTmEq
+      (fun _ _ _ _ _ hj c r => RedTmEq_U_intro hj c r)
+      (fun _ _ _ _ _ _ h hA hB => RedTyEq_redSubst h hA hB)
+      (fun _ _ _ _ h => redty_el h) (fun _ _ _ _ h => redtm_lift h)
+      cEmpty tEmpty hj (fun _ => ty_cEmpty wfΓ) (fun _ => redtm_liftEmpty wfΓ) (fun _ => EmptyCode)
+      (fun _ => convtm_cEmpty wfΓ) (fun _ => redty_elEmpty wfΓ) (RedTyEq_empty wfΓ)).
   Qed.
 
   (** ** The eliminator *)

@@ -6,7 +6,8 @@
     theories/LogicalRelation/Introductions/Nat.v at commit 9ca549d, its
     natRed, natTermRed, zeroRed, succRed and natElimRedEq; the
     recursor's proof is LibLogRel's LogRelIntroNatProp.v, of which
-    [RedTmEq_natElim] is the instance at this relation.
+    [RedTmEq_natElim] is the instance at this relation; the code's
+    ([RedTmEq_cNat]) is LibLogRel's LogRelIntroConstCodeProp.v.
 
     The file is D3's MLTTUniverses.LogicalRelation.Introductions.Nat,
     unchanged but for its imports, which give D5's terms and
@@ -23,7 +24,7 @@ From Loquat.MLTTTarget.LogicalRelation Require Import Escape Symmetry
   Transitivity Reduction Neutral Conversion Inversion.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Universe Pi.
-From Loquat.LibLogRel Require LogRelIntroNatProp.
+From Loquat.LibLogRel Require LogRelIntroNatProp LogRelIntroConstCodeProp.
 
 Section Nat.
   Context `{GenericTypingProperties}.
@@ -74,15 +75,12 @@ Section Nat.
   Theorem RedTmEq_cNat {l Γ j} : [|- Γ] -> j < l -> [Γ ||-<l> cNat j : U j].
   Proof.
     intros wfΓ hj.
-    pose proof (redtmwf_lifts (a := cNat j) (fun n => cNat (n + j))
-      (inhabits (redtmwf_refl (ty_cNat wfΓ))) (fun n => inhabits (ty_cNat wfΓ))
-      (fun n => inhabits (redtm_liftNat wfΓ))) as r.
-    refine (RedTmEq_U_intro_red _ _ (fun _ => tNat) (fun _ => tNat) hj r r
-      (fun _ => NatCode) (fun _ => NatCode) _ _ _ _).
-    - intros n; constructor; apply convtm_cNat, wfΓ.
-    - intros n; constructor; apply redty_elNat, wfΓ.
-    - intros n; constructor; apply redty_elNat, wfΓ.
-    - intros; exact (RedTyEq_nat wfΓ).
+    exact (LogRelIntroConstCodeProp.RedTmEq_cConst_prop RedTyEq RedTmEq
+      (fun _ _ _ _ _ hj c r => RedTmEq_U_intro hj c r)
+      (fun _ _ _ _ _ _ h hA hB => RedTyEq_redSubst h hA hB)
+      (fun _ _ _ _ h => redty_el h) (fun _ _ _ _ h => redtm_lift h)
+      cNat tNat hj (fun _ => ty_cNat wfΓ) (fun _ => redtm_liftNat wfΓ) (fun _ => NatCode)
+      (fun _ => convtm_cNat wfΓ) (fun _ => redty_elNat wfΓ) (RedTyEq_nat wfΓ)).
   Qed.
 
   (** ** The recursor *)
