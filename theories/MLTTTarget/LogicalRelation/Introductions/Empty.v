@@ -5,6 +5,8 @@
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Introductions/Empty.v at commit 9ca549d, its
     emptyRed, emptyTermRed and emptyElimRedEq.
+    The eliminator's proof is LibLogRel.LogRelIntroEmptyProp's, at
+    this system's relation.
 
     The file is D3's MLTTUniverses.LogicalRelation.Introductions.Empty,
     unchanged but for its imports, which give D5's terms and
@@ -21,6 +23,7 @@ From Loquat.MLTTTarget.LogicalRelation Require Import Escape Symmetry
   Transitivity Reduction Neutral Conversion Inversion.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Universe.
+From Loquat.LibLogRel Require LogRelIntroEmptyProp.
 
 Section Empty.
   Context `{GenericTypingProperties}.
@@ -71,35 +74,16 @@ Section Empty.
     [Γ ||-<l> e ≅ e' : tEmpty] ->
     [Γ ||-<l> tEmptyElim P e ≅ tEmptyElim Q e' : P[e..]].
   Proof.
-    intros tyP tyQ cPQ hPQ hee'.
-    assert (hPP : forall m m', [Γ ||-<l> m ≅ m' : tEmpty] ->
-      [Γ ||-<l> P[m..] ≅ P[m'..]]).
-    { intros m m' hm; exact (RedTyEq_trans (hPQ _ _ hm)
-        (RedTyEq_sym (hPQ _ _ (RedTmEq_refl_l (RedTmEq_sym hm))))). }
-    destruct (escape_RedTmEq hee') as [[tye _ _]].
-    assert (wfΓ : [|- Γ]) by exact (wfc_ty tye).
-    destruct (RedTmEq_empty_inv hee') as [nfL nfR redL redR tyL tyR c].
-    pose proof (RedTmEq_empty_intro (l := l) wfΓ
-      (Build_EmptyRedTmEq _ _ _ nfL nfR (redtmwf_refl tyL) (redtmwf_refl tyR)
-        tyL tyR c)) as hnf.
-    assert (htnf : [Γ ||-<l> e ≅ nfL : tEmpty]).
-    { eapply RedTmEq_trans; [|exact (RedTmEq_sym hnf)].
-      eapply RedTmEq_redSubst; [exact hnf|exact (tmr_wf_red redL)|].
-      apply redtm_refl, tyR. }
-    destruct (escape_RedTyEq (hPQ _ _ hee')) as [[_ _ cee']].
-    destruct (escape_RedTyEq (hPQ _ _ hnf)) as [[_ _ cnf]].
-    eapply RedTmEq_redSubst.
-    - eapply RedTmEq_conv; [exact (hPP _ _ htnf)|].
-      apply (RedTmEq_neu (n := tEmptyElim P nfL) (n' := tEmptyElim Q nfR)
-        (RedTyEq_refl_l (hPP _ _ hnf)) eq_refl eq_refl).
-      + eapply ty_emptyElim; eassumption.
-      + eapply ty_conv; [eapply ty_emptyElim; eassumption|].
-        symmetry; exact cnf.
-      + eapply convneu_emptyElim; eassumption.
-    - eapply redtm_emptyelim; [exact tyP|exact (tmr_wf_red redL)].
-    - eapply redtm_conv; [eapply redtm_emptyelim; [exact tyQ|]|].
-      + exact (tmr_wf_red redR).
-      + symmetry; exact cee'.
+    exact (LogRelIntroEmptyProp.RedTmEq_emptyElim_prop RedTyEq RedTmEq
+      (fun _ _ _ _ _ h => escape_RedTmEq h) (fun _ _ _ _ h => escape_RedTyEq h)
+      (fun _ _ _ _ h => RedTyEq_sym h) (fun _ _ _ _ _ h h' => RedTyEq_trans h h')
+      (fun _ _ _ _ h => RedTyEq_refl_l h) (fun _ _ _ _ _ h => RedTmEq_sym h)
+      (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h') (fun _ _ _ _ _ h => RedTmEq_refl_l h)
+      (fun _ _ _ _ _ _ h h' => RedTmEq_conv h h')
+      (fun _ _ _ _ _ _ _ h r r' => RedTmEq_redSubst h r r')
+      (fun _ _ _ _ _ h e e' t t' c => RedTmEq_neu h e e' t t' c)
+      (fun _ _ _ _ h => RedTmEq_empty_inv h) (fun _ _ _ _ w h => RedTmEq_empty_intro w h)
+      (fun _ _ => eq_refl)).
   Qed.
 
 End Empty.

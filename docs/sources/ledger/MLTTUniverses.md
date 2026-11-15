@@ -224,7 +224,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 50. `MLTTUniverses/LogicalRelation/Conversion.v`: `irrLRConv`, from irrelevance, symmetry and transitivity
 51. `MLTTUniverses/LogicalRelation/Introductions/Universe.v`: `redUOne` and `UnivEq`, for Tarski universes at every level; the lifts of codes in `RedTmEq_U_intro_red`, `RedTmEq_U_El_lifts` and `RedTmEq_U_code` written here
 52. `MLTTUniverses/LogicalRelation/Introductions/Nat.v`: `natRed`, `natTermRed`, `zeroRed`, `succRed` and `natElimRedEq`
-53. `MLTTUniverses/LogicalRelation/Introductions/Empty.v`: `emptyRed`, `emptyTermRed` and `emptyElimRedEq`
+53. `MLTTUniverses/LogicalRelation/Introductions/Empty.v`: `emptyRed`, `emptyTermRed` and `emptyElimRedEq`; the eliminator's proof moved to `LibLogRel/LogRelIntroEmptyProp.v` on 2026-11-14
 54. `MLTTUniverses/LogicalRelation/Introductions/Sigma.v`: `mkParamRedTy` for Σ, `redΣdom`, `redΣcodfst`, `fstRed` and `sndRed`
 55. `MLTTUniverses/LogicalRelation/Introductions/SigmaPair.v`: `pairFstRed`, `pairSndRed`, `mkPair_isLRPair`, `pairSigRedTm` and `pairCongRed`
 56. `MLTTUniverses/LogicalRelation/Introductions/SigmaEta.v`: `sigEtaRed`, the projections transported to every weakening through the normal forms, and `theories/Validity/Introductions/Sigma.v`, `sigEtaValid`, stated for the relation
