@@ -489,7 +489,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeIdJVar.v` | written | C5's `NbeSumVar.v` (`sum_var_part0`, `cper_sum_var`), the variables `vsumrec` reflects, and `NbeSemIdJRead.v` (`csem_motive_curry`), the pair of the identity type's components; C4 has no identity types, new |
 | `CartesianTarget/NbeSemIdJNe.v` | written | C5's `NbeSemSumrecNe.v` (`sumrec_stage_ne`), the case of a neutral of `sumrec`'s congruence; C4 has no identity types, new |
 | `CartesianTarget/NbeSemIdJ.v` | written | C5's `NbeSemSumrec.v` (`csem_sumrec`), the congruence of `sumrec`, whose scrutinee reads an injection or a neutral at each stage where `idJ`'s reads a pair or a neutral; C4 has no identity types, new |
-| `CartesianTarget/NbeFundMotive.v` | written | C4's `NbeFundMotive.v` |
+| `CartesianTarget/NbeFundMotive.v` | written | C4's `NbeFundMotive.v`, with `ccode_coh`'s clauses at the codes of sums and identity types new |
 | `CartesianTarget/NbeKanCoeEquivPair.v` | written | C4's `NbeKanCoeEquivPair.v` |
 | `CartesianTarget/NbeKanCoeEquivRefl.v` | written | C4's `NbeKanCoeEquivRefl.v` |
 | `CartesianTarget/NbeKanCoeEquivSnd.v` | written | C4's `NbeKanCoeEquivSnd.v` |
@@ -514,3 +514,9 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeKanCodeLift.v` | written | C4's `NbeKanCodeLift.v` |
 | `CartesianTarget/NbeKanCodeGlue.v` | written | C4's `NbeKanCodeGlue.v` |
 | `CartesianTarget/NbeKanCodeSumId.v` | written | C4's `NbeKanCodePi.v` and `NbeKanCodePath.v`; C4 has no sums or identity types, new |
+| `CartesianTarget/NbeFundCodes.v` | written | C4's `NbeFundCodes.v` |
+| `CartesianTarget/NbeFundEl.v` | written | C4's `NbeFundEl.v` |
+| `CartesianTarget/NbeFundLift.v` | written | C4's `NbeFundLift.v` |
+| `CartesianTarget/NbeFundGlue.v` | written | C4's `NbeFundGlue.v`, with the Kan clauses of `com_u`'s codes (`cuhyps_kan_all`) |
+| `CartesianTarget/NbeFundTyEq.v` | written | C4's `NbeFundTyEq.v` |
+| `CartesianTarget/NbeFundSumId.v` | written | C4's `NbeFundCodes.v`, `NbeFundEl.v`, `NbeFundLift.v` and `NbeFundTyEq.v` at booleans and Π types; C4 has no natural numbers, empty type, unit, sums or identity types, new |

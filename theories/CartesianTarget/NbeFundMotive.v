@@ -79,7 +79,8 @@ Definition cs1ind_coh (phi : list cof) (Gamma : list ty) (e : tm) : Prop :=
 
 (** The premises of a code's typing that the equality of its decoding
     with its type reads ([TE_El_pi] to [TE_El_glue]), whose only
-    premise is that typing, at a level of the code's parts. *)
+    premise is that typing, at a level of the code's parts; and of
+    C5's codes of sums and identity types ([TE_El_sum], [TE_El_id]). *)
 Definition ccode_coh (phi : list cof) (Gamma : list ty) (e : tm) : Prop :=
   (forall a b, e = cpi a b \/ e = csigma a b -> exists j,
      cv_has phi Gamma a (TU j) /\ cv_has phi (TEl a :: Gamma) b (TU j)) /\
@@ -88,7 +89,10 @@ Definition ccode_coh (phi : list cof) (Gamma : list ty) (e : tm) : Prop :=
      cv_has phi Gamma a0 (TEl (tm_dsubst1 d0 a)) /\ cv_has phi Gamma a1 (TEl (tm_dsubst1 d1 a))) /\
   (forall c t f b, e = cglue c t f b -> exists j,
      cv_has phi Gamma b (TU j) /\ cv_has (c :: phi) Gamma t (TU j) /\
-     cv_has (c :: phi) Gamma f (equiv (TEl t) (TEl b))).
+     cv_has (c :: phi) Gamma f (equiv (TEl t) (TEl b))) /\
+  (forall a b, e = csum a b -> exists j, cv_has phi Gamma a (TU j) /\ cv_has phi Gamma b (TU j)) /\
+  (forall a a0 a1, e = cid a a0 a1 -> exists j,
+     cv_has phi Gamma a (TU j) /\ cv_has phi Gamma a0 (TEl a) /\ cv_has phi Gamma a1 (TEl a)).
 
 Definition cv_typing (phi : list cof) (Gamma : list ty) (t : tm) (A : ty) : Prop :=
   cv_has phi Gamma t A /\ csplit_coh phi Gamma t A /\ ccom_coh phi Gamma t /\ cs1ind_coh phi Gamma t /\
@@ -101,20 +105,24 @@ Definition cv_tmeq (phi : list cof) (Gamma : list ty) (t u : tm) (A : ty) : Prop
 Notation cv_typing_ty H := (proj2 (proj2 (proj2 (proj2 (proj2 H))))).
 
 (** A typing of a term that is neither a split, a composition, an
-    eliminator of the circle nor a code of a Π, Σ, path or Glue type. *)
+    eliminator of the circle nor a code of a Π, Σ, path, Glue, sum or
+    identity type. *)
 Lemma cv_typing_intro phi Gamma t A : cv_has phi Gamma t A -> cv_ty phi Gamma A ->
   (forall a t1 b u, t <> tsplit a t1 b u) -> (forall B r r' a t1 b, t <> com B r r' a t1 b) ->
   (forall C b l x, t <> s1ind C b l x) -> (forall a b, t <> cpi a b) -> (forall a b, t <> csigma a b) ->
-  (forall a a0 a1, t <> cpath a a0 a1) -> (forall c t1 f b, t <> cglue c t1 f b) -> cv_typing phi Gamma t A.
+  (forall a a0 a1, t <> cpath a a0 a1) -> (forall c t1 f b, t <> cglue c t1 f b) ->
+  (forall a b, t <> csum a b) -> (forall a a0 a1, t <> cid a a0 a1) -> cv_typing phi Gamma t A.
 Proof.
-  intros H HA Hs Hc Hi Hp Hg Hl Hu; split; [exact H | split; [| split; [| split; [| split; [| exact HA]]]]].
+  intros H HA Hs Hc Hi Hp Hg Hl Hu Hsum Hid; split; [exact H | split; [| split; [| split; [| split; [| exact HA]]]]].
   - intros a t1 b u E; destruct (Hs _ _ _ _ E).
   - intros B r r' a t1 b E; destruct (Hc _ _ _ _ _ _ E).
   - intros C b l x E; destruct (Hi _ _ _ _ E).
-  - split; [| split].
+  - split; [| split; [| split; [| split]]].
     + intros a b [E | E]; [destruct (Hp _ _ E) | destruct (Hg _ _ E)].
     + intros a a0 a1 E; destruct (Hl _ _ _ E).
     + intros c t1 f b E; destruct (Hu _ _ _ _ E).
+    + intros a b E; destruct (Hsum _ _ E).
+    + intros a a0 a1 E; destruct (Hid _ _ _ E).
 Qed.
 
 (** * Contexts *)

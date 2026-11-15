@@ -117,11 +117,12 @@ is done.
     types among them (`NbeKanValidAny.v`), at decodings
     (`NbeKanElAny.v`) and at the codes of the formers with parts
     (`NbeKanCode*.v`, sums' and identity types' in
-    `NbeKanCodeSumId.v`). Next, in order:
-    - the fundamental lemma's cases at codes, decodings, lifts, Glue
-      types and equalities of types (C4's `NbeFundCodes.v`,
-      `NbeFundEl.v`, `NbeFundLift.v`, `NbeFundGlue.v`,
-      `NbeFundTyEq.v`);
+    `NbeKanCodeSumId.v`), and the fundamental lemma's cases at codes,
+    decodings, lifts, Glue types and equalities of types
+    (`NbeFundCodes.v`, `NbeFundEl.v`, `NbeFundLift.v`,
+    `NbeFundGlue.v`, `NbeFundTyEq.v`), at C5's new types among them
+    (`NbeFundSumId.v`, with `ccode_coh`'s clauses at the codes of sums
+    and identity types). Next, in order:
     - the circle's eliminator at a composition (C4's `NbeS1ind*.v`,
       `NbeSemFill.v`, `NbeSemS1indRhs.v`, `NbeSemS1indComRule.v`,
       `NbeFundS1.v`), several batches;

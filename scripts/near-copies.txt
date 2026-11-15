@@ -304,3 +304,8 @@ near theories/CartesianTarget/SubstLaws.v  of theories/CartesianUniverses/SubstL
 near theories/CartesianTarget/SubstOrder.v  of theories/CartesianUniverses/SubstOrder.v, made before the check began on 2026-11-13
 near theories/CartesianTarget/SubstOrderSup.v  of theories/CartesianUniverses/SubstOrderSup.v, made before the check began on 2026-11-13
 near theories/CartesianTarget/SyntaxLaws.v  of theories/CartesianCircle/SyntaxLaws.v, made before the check began on 2026-11-13
+near theories/CartesianTarget/NbeFundCodes.v  of theories/CartesianUniverses/NbeFundCodes.v, 2026-11-15: C1a-Conj's Stability and Entailment and Logic.conj for C1a's and conj; ccode_none and the code typings close ccode_coh's two new clauses, at sums' and identity types' codes, by ccode_rest
+near theories/CartesianTarget/NbeFundEl.v  of theories/CartesianUniverses/NbeFundEl.v, 2026-11-15: the Glue clause of ccode_coh read one proj1 deeper, past its new clauses at sums' and identity types' codes
+near theories/CartesianTarget/NbeFundGlue.v  of theories/CartesianUniverses/NbeFundGlue.v, 2026-11-15: composition at a Glue line closes C5's premise of csem_com_glue, the Kan clauses of com_u's codes, by cuhyps_kan_all; C1a-Conj's Stability
+near theories/CartesianTarget/NbeFundLift.v  of theories/CartesianUniverses/NbeFundLift.v, 2026-11-15: C1a-Conj's Stability and Entailment for C1a's; no proof changes otherwise
+near theories/CartesianTarget/NbeFundTyEq.v  of theories/CartesianUniverses/NbeFundTyEq.v, 2026-11-15: C1a-Conj's Stability and Logic.conj for C1a's and conj; no proof changes otherwise

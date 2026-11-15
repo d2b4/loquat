@@ -88,7 +88,7 @@ Proof.
 Qed.
 
 (** The path types of two valid types, between the same ends. *)
-Lemma csv_path phi Gamma A A' a0 a1 : ckv phi Gamma A A' ->
+Lemma csv_path_ckv phi Gamma A A' a0 a1 : ckv phi Gamma A A' ->
   (forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta Gamma) (tm_dsubst zeta a0) (ty_dsubst zeta A)) ->
   (forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta Gamma) (tm_dsubst zeta a1) (ty_dsubst zeta A)) ->
   forall zeta, csem_ty_eq (map (csubst zeta) phi) (dctx zeta Gamma)
@@ -120,7 +120,7 @@ Theorem cgsem_idJ_under_cong phi Gamma A A' a0 a1 a a' C C' c c' :
     (ty_subst1 (pair (tm_ren S a0) (idpair a (var 0))) (ty_ren (up_ren S) C)).
 Proof.
   intros HU KA H0 H1 Ea KC Hc.
-  pose proof (csv_path _ _ _ _ _ _ KA H0 H1) as HPP.
+  pose proof (csv_path_ckv _ _ _ _ _ _ KA H0 H1) as HPP.
   assert (HP : forall zeta, csem_wf_ty (map (csubst zeta) phi) (dctx zeta Gamma)
                  (ty_dsubst zeta (TPath (ty_dshift A) a0 a1))) by (intros zeta; exact (csem_ty_wf_l _ _ _ _ (HPP zeta))).
   assert (HB : forall zeta, csem_wf_ty (map (csubst zeta) phi) (dctx zeta Gamma) (ty_dsubst zeta (singleton A a1)))
