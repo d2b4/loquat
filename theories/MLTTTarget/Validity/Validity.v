@@ -3,7 +3,8 @@
     reducibly convertible and equal under related substitutions (VTyEq,
     VTmEq). D1 and D2 take their validity from LogRel-Coq; D5's, as
     D3's, is in [Prop] and homogeneous in contexts, as its relation is.
-    These are the judgments the fundamental lemma proves.
+    These are the judgments the fundamental lemma proves. They are
+    LibLogRel's ValidityProp.v at D5's relation.
 
     Source: Written here, following McTT (Jang, Gaulin, Hu and Pientka,
     McTT: A Verified Kernel for a Proof Assistant, ICFP 2025) at commit
@@ -24,13 +25,20 @@
     License: MIT. *)
 
 From Loquat.MLTTTarget.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
-From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
+From Loquat.LibLogRel Require ValidityProp.
 
-(** A relation on pairs of substitutions into the context of its first
-    argument. *)
-Definition SubstRel := context -> (nat -> term) -> (nat -> term) -> Prop.
+(** LibLogRel's validity (ValidityProp.v), at Def.v's relation: a relation
+    on pairs of substitutions into the context of its first argument;
+    valid contexts with their relations; and reducibly convertible types
+    and reducibly equal terms under related substitutions. *)
+Notation SubstRel := (@ValidityProp.SubstRel term).
+Notation VCtx := (ValidityProp.VCtx RedTyEq RedTmEq).
+Notation VCtxNil := (ValidityProp.VCtxNil RedTyEq RedTmEq).
+Notation VCtxCons := (ValidityProp.VCtxCons RedTyEq RedTmEq).
+Notation VCtxOk := (ValidityProp.VCtxOk RedTyEq RedTmEq).
+Notation VTyEq := (ValidityProp.VTyEq RedTyEq RedTmEq).
+Notation VTmEq := (ValidityProp.VTmEq RedTyEq RedTmEq).
 
 Section Validity.
   Context `{ta : tag}
@@ -38,39 +46,9 @@ Section Validity.
     `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
     `{!RedType ta} `{!RedTerm ta}.
 
-  (** [VCtx Γ S]: [Γ] is valid, and [S] relates the substitutions
-      that its validity relates. The empty context relates any two
-      substitutions into a well-formed context; [Γ ,, A] relates two
-      substitutions when their tails are related and their heads are
-      reducibly equal at [A] under the left tail, [A] being reducible
-      at some level under related tails. *)
-  Inductive VCtx : context -> SubstRel -> Prop :=
-  | VCtxNil {S : SubstRel} :
-      (forall Δ σ σ', S Δ σ σ' <-> inhabited ([|- Δ])) ->
-      VCtx ε S
-  | VCtxCons {Γ A l} {S S' : SubstRel} :
-      VCtx Γ S ->
-      (forall Δ σ σ', S Δ σ σ' -> [Δ ||-<l> A[σ] ≅ A[σ']]) ->
-      (forall Δ σ σ', S' Δ σ σ' <->
-        S Δ (↑ >> σ) (↑ >> σ') /\ [Δ ||-<l> σ 0 ≅ σ' 0 : A[↑ >> σ]]) ->
-      VCtx (Γ ,, A) S'.
-
-  (** Valid contexts, and reducibly convertible types and reducibly
-      equal terms under related substitutions. *)
-  Definition VCtxOk (Γ : context) : Prop := exists S, VCtx Γ S.
-
-  Definition VTyEq (l : nat) (Γ : context) (A B : term) : Prop :=
-    exists S, VCtx Γ S /\
-      forall Δ σ σ', S Δ σ σ' -> [Δ ||-<l> A[σ] ≅ B[σ']].
-
-  Definition VTmEq (l : nat) (Γ : context) (t u A : term) : Prop :=
-    exists S, VCtx Γ S /\
-      forall Δ σ σ', S Δ σ σ' ->
-        [Δ ||-<l> A[σ] ≅ A[σ']] /\ [Δ ||-<l> t[σ] ≅ u[σ'] : A[σ]].
-
   (** The empty context is valid. *)
   Example valid_empty : VCtxOk ε.
-  Proof. exists (fun Δ _ _ => inhabited ([|- Δ])); constructor; reflexivity. Qed.
+  Proof. exact (ValidityProp.valid_empty_prop RedTyEq RedTmEq). Qed.
 
 End Validity.
 

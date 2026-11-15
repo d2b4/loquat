@@ -22,6 +22,7 @@ From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Symmetry
   Transitivity Cumulativity Irrelevance Conversion.
 From Loquat.MLTTUniverses.Validity Require Import Validity Properties.
+From Loquat.LibLogRel Require ValidityProp.
 
 Section Structural.
   Context `{GenericTypingProperties}.
@@ -147,7 +148,7 @@ Section Structural.
     assert (hA'A : forall Δ σ σ', S Δ σ σ' -> [Δ ||-<l> A'[σ] ≅ A[σ]])
       by (intros Δ σ σ' hσ;
           exact (RedTyEq_sym (hAA' _ _ _ (VCtx_refl_l h hσ)))).
-    apply (VCtxCons (l := l) h').
+    apply (ValidityProp.VCtxCons (l := l) RedTyEq RedTmEq h').
     - intros Δ σ σ' hσ; exact (RedTyEq_trans (hA'A _ _ _ hσ) (hAA' _ _ _ hσ)).
     - intros Δ σ σ'; rewrite hS0, (VCtx_irrel h0 h); split.
       + intros [htl hhd]; split; [exact htl|].

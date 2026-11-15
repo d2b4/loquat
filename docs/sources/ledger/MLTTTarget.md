@@ -110,8 +110,8 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/LogicalRelation/Introductions/Bool.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/Nat.v` and `Empty.v`; the code's proof is `LibLogRel/LogRelIntroConstCodeProp.v`'s |
 | `MLTTTarget/LogicalRelation/Introductions/Sum.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/Id.v` |
 | `MLTTTarget/LogicalRelation/Introductions/SumElim.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/IdElim.v`; split from `Sum.v` |
-| `MLTTTarget/Validity/Validity.v` | written | `MLTTUniverses/Validity/Validity.v`, unchanged but for its imports |
-| `MLTTTarget/Validity/Properties.v` | written | `MLTTUniverses/Validity/Properties.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Validity.v` | written | `MLTTUniverses/Validity/Validity.v`, unchanged but for its imports; its definitions abbreviations of `LibLogRel/ValidityProp.v`'s |
+| `MLTTTarget/Validity/Properties.v` | written | `MLTTUniverses/Validity/Properties.v`, unchanged but for its imports; its lemmas instances of `LibLogRel/ValidityProp.v`'s |
 | `MLTTTarget/Validity/Escape.v` | written | `MLTTUniverses/Validity/Escape.v`, unchanged but for its imports |
 | `MLTTTarget/Validity/Structural.v` | written | `MLTTUniverses/Validity/Structural.v`, unchanged but for its imports |
 | `MLTTTarget/Validity/Substitution.v` | written | `MLTTUniverses/Validity/Substitution.v`, unchanged but for its imports |
