@@ -111,7 +111,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Validity/Introductions/SigmaEta.v` | written | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d`, `sigEtaValid`, without validity of the Σ type's parts |
 | `MLTTUniverses/Validity/Introductions/Id.v` | written | LogRel-Coq `theories/Validity/Introductions/Id.v` at `9ca549d`, `IdValid`, `IdValidU` and `reflValid` |
 | `MLTTUniverses/Validity/Introductions/IdElim.v` | written | LogRel-Coq `theories/Validity/Introductions/Id.v` at `9ca549d` [68] |
-| `MLTTUniverses/Validity/Expansion.v` | written | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, `redSubstValid`, for D3's validity |
+| `MLTTUniverses/Validity/Expansion.v` | written | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d`, `redSubstValid`, for D3's validity; since 2026-11-15 its lemmas are instances of `LibLogRel/ValidityExpansionProp.v`'s |
 | `MLTTUniverses/Validity/Introductions/Decoding.v` | written | The code `cU` and the computation rules of decoding [69] |
 | `MLTTUniverses/Validity/Introductions/LiftCodes.v` | written | The computation rules of lifts [70] |
 | `MLTTUniverses/Fundamental/Definitions.v` | written | LogRel-Coq `theories/Fundamental.v` at `9ca549d` [71] |

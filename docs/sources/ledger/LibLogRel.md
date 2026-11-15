@@ -191,6 +191,7 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/ValidityProp.v` | written | McTT `theories/Core/Semantic/PER/Definitions.v` (`per_ctx_env`), `theories/Core/Completeness/LogicalRelation/Definitions.v` (`rel_exp_under_ctx`) and `theories/Core/Semantic/PER/Lemmas.v` at `2643df3`, over the `Prop`-valued relations [139] |
 | `LibLogRel/ValidityEscapeProp.v` | written | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d` (`soundCtxId`, `idSubst`, `escapeValidTy`, `escapeValidTm`), over the `Prop`-valued relations [140] |
 | `LibLogRel/ValidityStructuralProp.v` | written | LogRel-Coq `theories/Validity/Irrelevance.v`, `theories/Validity/Properties.v` and `theories/Validity/Validity.v` (`validSnoc`) at `9ca549d`, over the `Prop`-valued relations [141] |
+| `LibLogRel/ValidityExpansionProp.v` | written | LogRel-Coq `theories/Validity/Properties.v` (`redSubstValid`) at `9ca549d`, over the `Prop`-valued relations [142] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
@@ -335,3 +336,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 139. `LibLogRel/ValidityProp.v`: moved from `Validity/Validity.v` and `Validity/Properties.v` of D3 and D5 on 2026-11-15, generic over the terms and over the relation, whose level change, symmetry, transitivity, conversion and weakening are hypotheses; the systems' names are abbreviations of its definitions at their relations, and their lemmas its instances.
 140. `LibLogRel/ValidityEscapeProp.v`: moved from `Validity/Escape.v` of D3 and D5 on 2026-11-15, generic over the terms and over the relation, whose escape, weakening of terms and relation of the last variable to itself are hypotheses; the systems' `VCtx_id`, `VTyEq_RedTyEq` and `VTmEq_RedTmEq` are its instances.
 141. `LibLogRel/ValidityStructuralProp.v`: moved from `Validity/Structural.v` of D3 and D5 on 2026-11-15, generic over the terms and over the relation, whose level change, reflexivity on the left, symmetry, transitivity, conversion and cumulativity are hypotheses; the systems' lemmas are its instances.
+142. `LibLogRel/ValidityExpansionProp.v`: moved from `Validity/Expansion.v` of D3 and D5 on 2026-11-15, generic over the terms and over the relation, whose level change, reflexivity on the left and closure under a reduction on the left are hypotheses; the systems' lemmas are its instances.
