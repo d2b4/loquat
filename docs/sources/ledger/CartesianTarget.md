@@ -524,6 +524,8 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeFundNat.v` | written | C4's `NbeFundamental.v` at booleans and `NbeFundS1.v` at an eliminator's motive; C4 has no natural numbers, empty type or unit, new |
 | `CartesianTarget/NbeFundSum.v` | written | C4's `NbeFundamental.v` at Σ types and composition at a Π type; C4 has no sums, new |
 | `CartesianTarget/NbeFundId.v` | written | C4's `NbeFundamental.v` at path types and C5's `NbeSemS1indRhs.v`; C4 has no identity types, new |
+| `CartesianTarget/NbeKanPair.v` | written | C5's `ckv` laws (`NbeKanValid.v`, `NbeKanValidDsubst.v`, `NbeValidSubst.v`, `NbeSemGuardDc.v`) and `ckanv` laws (`NbeKanLineCong.v`); new |
+| `CartesianTarget/NbeFundamental.v` | written | C4's `NbeFundamental.v` |
 | `CartesianTarget/NbeS1indCom.v` | written | C4's `NbeS1indCom.v` |
 | `CartesianTarget/NbeS1indComEnd.v` | written | C4's `NbeS1indComEnd.v` |
 | `CartesianTarget/NbeS1indComTy.v` | written | C4's `NbeS1indComTy.v` |

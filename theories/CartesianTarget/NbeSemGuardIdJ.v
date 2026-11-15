@@ -5,7 +5,8 @@
     [scontr_path] at every substitution of dimensions, also between two
     pairs' data ([cgv_scontr_path_cong]), congruent in its motive, base
     and pair's data ([cgsem_idJ_pair_cong], at two pairs' data related
-    by NbeSemGuardScontrCong.v's [cgsrel]). [vidJ] evaluates
+    by NbeSemGuardScontrCong.v's [cgsrel], types and motives related by
+    NbeKanPair.v's [ckp]). [vidJ] evaluates
     [idJ_pair] with the pair's path as the guarded head of the context,
     so this judgment gives [idJ]'s rules at a pair. A part of C5's Norm
     (docs/plans/c5-norm.md).
@@ -18,7 +19,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianTarget Require Import NbeKanLineAll TypingLaws NbeKanValidDsubst.
+From Loquat.CartesianTarget Require Import NbeKanLineAll TypingLaws NbeKanValidDsubst NbeKanPair.
 From Loquat.CartesianTarget Require Export NbeSemGuardScontrCong.
 
 (** * At every substitution of dimensions *)
@@ -54,7 +55,7 @@ Qed.
 Theorem cgv_scontr_path_cong phi Gamma PT cg kg A A' a0 a1 a0' a1' a a' p p' :
   (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
   cgsdata phi Gamma PT cg kg A a0 a1 a p -> cgsdata phi Gamma PT cg kg A' a0' a1' a' p' ->
-  cgsrel phi Gamma PT cg kg A a0 a1 a a' p p' -> ckv phi (PT :: Gamma) A A' ->
+  cgsrel phi Gamma PT cg kg A a0 a1 a a' p p' -> ckp phi (PT :: Gamma) A A' ->
   (forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta (PT :: Gamma)) (tm_dsubst zeta a1)
      (ty_dsubst zeta A)) ->
   cgv_eq phi Gamma PT cg kg (scontr_path A a p) (scontr_path A' a' p')
@@ -65,7 +66,7 @@ Proof.
   rewrite ty_dsubst_up_shift, ty_dsubst_singleton, tm_dsubst_trefl.
   exact (cgsem_scontr_path_cong _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (cgsdata_dsubst zeta _ _ _ _ _ _ _ _ _ _ D) (cgsdata_dsubst zeta _ _ _ _ _ _ _ _ _ _ D')
-    (cgsrel_dsubst zeta _ _ _ _ _ _ _ _ _ _ _ _ R) HU (ckv_dsubst _ zeta _ _ _ K) (Ha1 zeta)
+    (cgsrel_dsubst zeta _ _ _ _ _ _ _ _ _ _ _ _ R) HU (ckp_dsubst zeta _ _ _ _ K) (Ha1 zeta)
     (csem_has_ty_dc_dsubst zeta _ _ _ _ Ha1 dshift)).
 Qed.
 
@@ -74,15 +75,15 @@ Qed.
 Theorem cgsem_idJ_pair_cong phi Gamma PT cg kg A A' a0 a1 a0' a1' a a' p p' C C' c c' :
   (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
   cgsdata phi Gamma PT cg kg A a0 a1 a p -> cgsdata phi Gamma PT cg kg A' a0' a1' a' p' ->
-  cgsrel phi Gamma PT cg kg A a0 a1 a a' p p' -> ckv phi (PT :: Gamma) A A' ->
+  cgsrel phi Gamma PT cg kg A a0 a1 a a' p p' -> ckp phi (PT :: Gamma) A A' ->
   (forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta (PT :: Gamma)) (tm_dsubst zeta a1)
      (ty_dsubst zeta A)) ->
-  ckv phi (singleton A a1 :: PT :: Gamma) C C' ->
+  ckp phi (singleton A a1 :: PT :: Gamma) C C' ->
   cgv_eq phi Gamma PT cg kg c c' (ty_subst1 (pair a1 (trefl a1)) C) ->
   cgsem_tm_eq phi Gamma PT cg kg (idJ_pair A C c a p) (idJ_pair A' C' c' a' p')
     (ty_subst1 (pair a0 (idpair a p)) C).
 Proof.
-  intros HU D D' R K' Ha1 KC Hc; unfold idJ_pair; pose proof (ckv_l _ _ _ _ K') as K.
+  intros HU D D' R K' Ha1 KC Hc; unfold idJ_pair; pose proof (ckp_l _ _ _ _ K') as K.
   refine (cgsem_transport_dc_cong _ _ _ _ _ (singleton A a1) C C' a a' (scontr_path A a p)
     (scontr_path A' a' p') (pair a1 (trefl a1)) (pair a0 (idpair a p)) c c' HU KC (proj1 (proj1 R))
     (proj2 (proj1 R)) (cgv_scontr_path_cong _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HU D D' R K' Ha1) _ Hc).
@@ -113,6 +114,6 @@ Theorem cgsem_idJ_pair phi Gamma PT cg kg A a0 a1 a p C c :
   cgsem_tm_eq phi Gamma PT cg kg (idJ_pair A C c a p) (idJ_pair A C c a p)
     (ty_subst1 (pair a0 (idpair a p)) C).
 Proof.
-  exact (fun HU D K => cgsem_idJ_pair_cong phi Gamma PT cg kg A A a0 a1 a0 a1 a a p p C C c c HU D D
-    (cgsrel_refl _ _ _ _ _ _ _ _ _ _ D) K).
+  intros HU D K Ha1 KC; exact (cgsem_idJ_pair_cong phi Gamma PT cg kg A A a0 a1 a0 a1 a a p p C C c c HU D D
+    (cgsrel_refl _ _ _ _ _ _ _ _ _ _ D) (ckp_ckv _ _ _ _ HU K) Ha1 (ckp_ckv _ _ _ _ HU KC)).
 Qed.

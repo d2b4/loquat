@@ -18,6 +18,25 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-15: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): `idJ`'s congruence (`E_idJ`) in C5's
+  fundamental lemma, part (n4) of C5's Norm. `csem_idJ` and the
+  guarded judgments under it asked `ckv A A'` and `ckv C C'`, which the
+  motive of a type equality (`cv_tyeq`) does not give, since `ckv` of a
+  pair is not closed under `TE_split`. Options: (a) a weaker pair
+  predicate, `ckp` (NbeKanPair.v): equal and Kan as a relation at
+  every substitution of dimensions (`csv`, `ckanv`), its left side
+  valid, which `cv_tyeq` gives and which has every law of `ckv` those
+  congruences read, `ckanv` under substitutions of terms new; (b)
+  `cv_tyeq` strengthened to carry `ckv` of the pair, which fails at
+  `TE_split`; (c) a congruence in the type annotations of `idJ` alone,
+  composed with `csem_idJ` at equal types by transitivity, which needs
+  the same Kan relation between the motives. Chosen (a): the
+  congruences' proofs change only in the names of the laws, and the
+  callers at equal types pass `ckp_ckv`. Reversing it costs
+  NbeKanPair.v and the signatures of seven files; it stops being cheap
+  once (n5) builds on `csem_idJ`. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-15: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): the motive of a typing in C5's fundamental
   lemma, part (n4) of C5's Norm. `E_natrec_zero` and `E_natrec_succ`
   premise only the typing of their `natrec`, whose motive gives the

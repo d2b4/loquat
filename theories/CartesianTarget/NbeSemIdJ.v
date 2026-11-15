@@ -18,7 +18,7 @@
 
 From Stdlib Require Import Arith List.
 From Loquat.CartesianTarget Require Import NbeSemIdJStage NbeSemIdJNe NbeSemSumrec NbeSemSigma
-  NbeSemGuardSigma NbeKanIdLaws NbeSemEquiv NbeSemIdJPair ScontrTyping NbeKanUCong NbeSemIdJRefl.
+  NbeSemGuardSigma NbeKanIdLaws NbeSemIdJPair ScontrTyping NbeKanUCong NbeSemIdJRefl NbeKanPair.
 
 (** The pair of an endpoint and an element of the identity type, an
     element of the singleton. *)
@@ -37,18 +37,18 @@ Qed.
     pair of the left endpoint and the left scrutinee. *)
 Theorem csem_idJ phi Gamma A A' a0 a1 C C' c c' u u' :
   (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
-  ckv phi Gamma A A' ->
+  ckp phi Gamma A A' ->
   (forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta Gamma) (tm_dsubst zeta a0) (ty_dsubst zeta A)) ->
   (forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta Gamma) (tm_dsubst zeta a1) (ty_dsubst zeta A)) ->
-  ckv phi (singleton A a1 :: Gamma) C C' ->
+  ckp phi (singleton A a1 :: Gamma) C C' ->
   (forall zeta, csem_tm_eq (map (csubst zeta) phi) (dctx zeta Gamma) (tm_dsubst zeta c) (tm_dsubst zeta c')
      (ty_dsubst zeta (ty_subst1 (pair a1 (trefl a1)) C))) ->
   csem_tm_eq phi Gamma u u' (TId A a0 a1) ->
   csem_tm_eq phi Gamma (idJ A C c u) (idJ A' C' c' u') (ty_subst1 (pair a0 u) C).
 Proof.
   intros HU KA H0 H1 KC Hc Hu.
-  pose proof (csv_id _ _ _ _ (ckv_csv _ _ _ _ KA)) as HAe.
-  pose proof (csv_id _ _ _ _ (ckv_csv _ _ _ _ KC)) as HC.
+  pose proof (ckp_eq _ _ _ _ KA) as HAe.
+  pose proof (ckp_eq _ _ _ _ KC) as HC.
   pose proof (H0 dvar) as H00; rewrite map_csubst_id, dctx_id, tm_dsubst_id, ty_dsubst_id in H00.
   pose proof (H1 dvar) as H10; rewrite map_csubst_id, dctx_id, tm_dsubst_id, ty_dsubst_id in H10.
   pose proof (Hc dvar) as Hc0; rewrite map_csubst_id, dctx_id, !tm_dsubst_id, ty_dsubst_id in Hc0.

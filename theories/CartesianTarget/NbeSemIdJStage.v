@@ -25,7 +25,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Import Typing EvalSimilar NbeSemIdJPair NbeIdPart NbeKanLine NbeSemIdJRead
-  NbeSemGuardWk NbeIdJPair NbeKanUCong NbeKanValidDsubst.
+  NbeSemGuardWk NbeIdJPair NbeKanUCong NbeKanPair.
 
 (** * Substitution laws *)
 
@@ -84,12 +84,12 @@ Section Core.
 
 Variables (phi : list cof) (Gamma : list ty) (A A' : ty) (a0 a1 : tm) (C C' : ty) (c c' u u' : tm).
 Hypothesis HU : forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta.
-Hypothesis KA : ckv phi Gamma A A'.
+Hypothesis KA : ckp phi Gamma A A'.
 Hypothesis H0 : forall zeta,
   csem_has_ty (map (csubst zeta) phi) (dctx zeta Gamma) (tm_dsubst zeta a0) (ty_dsubst zeta A).
 Hypothesis H1 : forall zeta,
   csem_has_ty (map (csubst zeta) phi) (dctx zeta Gamma) (tm_dsubst zeta a1) (ty_dsubst zeta A).
-Hypothesis KC : ckv phi (singleton A a1 :: Gamma) C C'.
+Hypothesis KC : ckp phi (singleton A a1 :: Gamma) C C'.
 Hypothesis Hc : forall zeta, csem_tm_eq (map (csubst zeta) phi) (dctx zeta Gamma) (tm_dsubst zeta c) (tm_dsubst zeta c')
   (ty_dsubst zeta (ty_subst1 (pair a1 (trefl a1)) C)).
 
@@ -109,8 +109,8 @@ Lemma cper_idJ_read delta tau rho tau' rho' x x' cf a' :
 Proof.
   intros Hs G G' E P P' Pu X Ecf.
   (* The guarded judgment at the stage's context, at the two cofibrations. *)
-  pose proof (ckv_dsubst A delta phi Gamma A' KA) as KA'.
-  pose proof (ckv_dsubst C delta _ _ C' KC) as KC'; cbn [map] in KC'; rewrite TypingLaws.ty_dsubst_singleton in KC'.
+  pose proof (ckp_dsubst delta phi Gamma A A' KA) as KA'.
+  pose proof (ckp_dsubst delta _ _ C C' KC) as KC'; cbn [map] in KC'; rewrite TypingLaws.ty_dsubst_singleton in KC'.
   assert (Ea : cof_eq (map (csubst delta) phi) cf a')
     by (split; apply entails_complete; intros s Hs'; apply Ecf, Hs'; left; reflexivity).
   assert (Hc' : forall zeta, csem_tm_eq (map (csubst zeta) (map (csubst delta) phi)) (dctx zeta (dctx delta Gamma))
@@ -138,7 +138,7 @@ Proof.
   (* Its type, the motive's instance at the scrutinee. *)
   pose proof (csub_per_refl_l _ _ _ _ _ _ (csem_ctx_csctx _ _ _ HG0 Hs) G G' E) as El.
   destruct (cteq_read_motive _ _ _ _ _ _ u _ _ _ _ cf (H0 delta) (H1 delta)
-    (csem_ty_wf_l _ _ _ _ (ckv_csv _ _ _ _ KC delta)) Hs G El Pu X) as (l & T).
+    (csem_ty_wf_l _ _ _ _ (ckp_csv _ _ _ _ KC delta)) Hs G El Pu X) as (l & T).
   apply (proj1 (cper_teq _ _ _ _ _ _ _ _ _ Gw G T)) in R.
   rewrite !tm_subst_up_idJ_under_dc in R; exact R.
 Qed.

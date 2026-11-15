@@ -15,7 +15,7 @@
 
     License: MIT. *)
 
-From Loquat.CartesianTarget Require Import NbeKanLineAll NbePathEnds NbeSemGuardSigma TransportTyping.
+From Loquat.CartesianTarget Require Import NbeKanLineAll NbePathEnds NbeSemGuardSigma TransportTyping NbeKanPair.
 From Loquat.CartesianTarget Require Export NbeSemGuardCom.
 
 (** * Transport *)
@@ -25,7 +25,7 @@ From Loquat.CartesianTarget Require Export NbeSemGuardCom.
     related substitution. *)
 Theorem cgsem_transport_cong phi Gamma PT cg kg S C C' a a' q q' u v b b' :
   (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
-  ckv (cshift_ctx phi) (dshift_ctx (S :: PT :: Gamma)) (ty_dshift C) (ty_dshift C') ->
+  ckp (cshift_ctx phi) (dshift_ctx (S :: PT :: Gamma)) (ty_dshift C) (ty_dshift C') ->
   csem_wf_ty phi (S :: PT :: Gamma) C ->
   entails (a :: phi) a' -> entails (a' :: phi) a ->
   cgsem_tm_eq phi Gamma PT cg kg q q (TPath (ty_dshift S) u v) ->
@@ -37,7 +37,7 @@ Theorem cgsem_transport_cong phi Gamma PT cg kg S C C' a a' q q' u v b b' :
   cgsem_tm_eq phi Gamma PT cg kg (transport C a q b) (transport C' a' q' b') (ty_subst1 v C).
 Proof.
   intros HU K HC Ha Ha' Hq Hw Ht Hb.
-  destruct (ckv_eq _ _ _ _ K) as (_ & l & HCl).
+  destruct (ckp_eq _ _ _ _ K) as (_ & l & HCl).
   pose proof (cgsem_papp_end false _ _ _ _ _ _ _ _ _ Hq) as H0.
   pose proof (cgsem_papp_end true _ _ _ _ _ _ _ _ _ Hq) as H1.
   cbn [dend tend] in H0, H1; rewrite ty_dsubst1_shift in H0, H1.
@@ -49,7 +49,7 @@ Proof.
   rewrite <- ty_dsubst1_transport_line; unfold transport.
   apply (cgsem_com_line _ _ _ _ _ l);
     [exact (cgline_lvl_subst1 _ _ _ _ _ _ _ _ _ _ _ HCl Hw)
-    | exact (cgkan_line_subst1 _ _ _ _ _ _ _ _ _ _ _ (ckan_line_ckv HU _ _ _ l _ K) Hw)
+    | exact (cgkan_line_subst1 _ _ _ _ _ _ _ _ _ _ _ (ckan_line_ckp _ _ l _ _ K) Hw)
     | | apply E_refl | apply E_refl | exact Ha | exact Ha'
     | exact Ht | rewrite ty_dsubst1_transport_line; exact Hb0].
   rewrite tm_dsubst1_shift, ty_dsubst1_transport_line.
@@ -70,6 +70,6 @@ Theorem cgsem_transport phi Gamma PT cg kg S C a q u v b :
   cgsem_tm_eq phi Gamma PT cg kg b b (ty_subst1 u C) ->
   cgsem_tm_eq phi Gamma PT cg kg (transport C a q b) (transport C a q b) (ty_subst1 v C).
 Proof.
-  intros HU K HC; apply (cgsem_transport_cong _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HU K HC);
+  intros HU K HC; apply (cgsem_transport_cong _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HU (ckp_ckv _ _ _ _ HU K) HC);
     apply E_hyp; left; reflexivity.
 Qed.

@@ -1948,7 +1948,7 @@ Print Assumptions Loquat.Certificates.DecUniverses.c4_deciders.
 (** * CartesianTarget (C5) *)
 
 From Loquat.CartesianTarget Require Computations NbePerLevels NbePerIrrel NbePerExt NbePerSym
-  NbePerTransitivity NbePerLaws.
+  NbePerTransitivity NbePerLaws NbeFundamental.
 From Loquat.CartesianTarget Require CofStability DimStability Renaming
   Substitution DimConv SubjectReduction Determinism Fuel FuelLaws EvalRen
   EvalStageExt EvalStage EvalSimilar EvalSubstOrder EvalSubstSup LiftFuel
@@ -1984,6 +1984,7 @@ Print Assumptions Loquat.CartesianTarget.NbePerExt.teq_ext.
 Print Assumptions Loquat.CartesianTarget.NbePerSym.teq_sym.
 Print Assumptions Loquat.CartesianTarget.NbePerTransitivity.teq_trans.
 Print Assumptions Loquat.CartesianTarget.NbePerLaws.uels_laws.
+Print Assumptions Loquat.CartesianTarget.NbeFundamental.cfundamental.
 Print Assumptions Loquat.CartesianTarget.CofStability.judg_cof_le.
 Print Assumptions Loquat.CartesianTarget.CofStability.has_ty_cof_cut.
 Print Assumptions Loquat.CartesianTarget.DimStability.judg_dsubst.

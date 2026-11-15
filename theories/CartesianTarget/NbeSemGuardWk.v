@@ -7,12 +7,13 @@
     ([cgsdata_wk]), no term at [Γ] being the path, and [idJ_pair] under
     the pair's path, what [vidJ] evaluates at a pair (NbeIdJPair.v's
     [idJ_under]), is congruent in the guarded judgments between two
-    pairs' cofibrations equal under [phi] ([cgsem_idJ_under_cong]), as
+    pairs' cofibrations equal under [phi], its types and motives
+    related by NbeKanPair.v's [ckp] ([cgsem_idJ_under_cong]), as
     at two scrutinees that read pairs only in their values, and typed
     ([cgsem_idJ_under]). A part of C5's Norm
     (docs/plans/c5-norm.md).
 
-    Source: Written here, following C5's NbeSemGuardDc.v ([ckv_wk]),
+    Source: Written here, following C5's NbeSemGuardDc.v ([ckp_wk]),
     whose weakening of Kan validity these extend to judgments.
 
     System: CartesianTarget. Layer: algorithms.
@@ -21,7 +22,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Import TypingLaws NbeValidSubst NbeIdJPair
-  NbeKanUCong NbeSemPath.
+  NbeKanUCong NbeSemPath NbeKanPair.
 From Loquat.CartesianTarget Require Export NbeSemGuardIdJ.
 
 (** * Weakening under the head *)
@@ -87,15 +88,16 @@ Proof.
   apply cgv_head; intros zeta; exact (csem_ty_le _ _ _ _ _ (cof_le_tl _ _) (HP zeta)).
 Qed.
 
-(** The path types of two valid types, between the same ends. *)
-Lemma csv_path_ckv phi Gamma A A' a0 a1 : ckv phi Gamma A A' ->
+(** The path types of two types related by [ckp], between the same
+    ends. *)
+Lemma csv_path_ckp phi Gamma A A' a0 a1 : ckp phi Gamma A A' ->
   (forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta Gamma) (tm_dsubst zeta a0) (ty_dsubst zeta A)) ->
   (forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta Gamma) (tm_dsubst zeta a1) (ty_dsubst zeta A)) ->
   forall zeta, csem_ty_eq (map (csubst zeta) phi) (dctx zeta Gamma)
     (ty_dsubst zeta (TPath (ty_dshift A) a0 a1)) (ty_dsubst zeta (TPath (ty_dshift A') a0 a1)).
 Proof.
   intros K H0 H1 zeta.
-  pose proof (ckv_csv _ _ _ _ (ckv_dshift _ _ _ _ (ckv_dsubst _ zeta _ _ _ K)) dvar) as HA.
+  pose proof (ckp_csv _ _ _ _ (ckp_dshift _ _ _ _ (ckp_dsubst zeta _ _ _ _ K)) dvar) as HA.
   rewrite (map_ext _ (fun z => z) csubst_id), map_id, (map_ext _ (fun z => z) ty_dsubst_id), map_id,
     !ty_dsubst_id in HA.
   cbn [ty_dsubst]; rewrite !ty_dsubst_up_shift.
@@ -108,11 +110,11 @@ Qed.
     cofibrations equal under [phi], guarded by the left one. *)
 Theorem cgsem_idJ_under_cong phi Gamma A A' a0 a1 a a' C C' c c' :
   (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
-  ckv phi Gamma A A' ->
+  ckp phi Gamma A A' ->
   (forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta Gamma) (tm_dsubst zeta a0) (ty_dsubst zeta A)) ->
   (forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta Gamma) (tm_dsubst zeta a1) (ty_dsubst zeta A)) ->
   cof_eq phi a a' ->
-  ckv phi (singleton A a1 :: Gamma) C C' ->
+  ckp phi (singleton A a1 :: Gamma) C C' ->
   (forall zeta, csem_tm_eq (map (csubst zeta) phi) (dctx zeta Gamma) (tm_dsubst zeta c) (tm_dsubst zeta c')
      (ty_dsubst zeta (ty_subst1 (pair a1 (trefl a1)) C))) ->
   cgsem_tm_eq phi Gamma (TPath (ty_dshift A) a0 a1) a (plam (tm_dshift a0))
@@ -120,16 +122,16 @@ Theorem cgsem_idJ_under_cong phi Gamma A A' a0 a1 a a' C C' c c' :
     (ty_subst1 (pair (tm_ren S a0) (idpair a (var 0))) (ty_ren (up_ren S) C)).
 Proof.
   intros HU KA H0 H1 Ea KC Hc.
-  pose proof (csv_path_ckv _ _ _ _ _ _ KA H0 H1) as HPP.
+  pose proof (csv_path_ckp _ _ _ _ _ _ KA H0 H1) as HPP.
   assert (HP : forall zeta, csem_wf_ty (map (csubst zeta) phi) (dctx zeta Gamma)
                  (ty_dsubst zeta (TPath (ty_dshift A) a0 a1))) by (intros zeta; exact (csem_ty_wf_l _ _ _ _ (HPP zeta))).
   assert (HB : forall zeta, csem_wf_ty (map (csubst zeta) phi) (dctx zeta Gamma) (ty_dsubst zeta (singleton A a1)))
-    by (intros zeta; exact (proj1 (ckv_csv _ _ _ _ KC zeta))).
+    by (intros zeta; exact (proj1 (ckp_csv _ _ _ _ KC zeta))).
   assert (HB' : forall zeta, csem_wf_ty (map (csubst zeta) phi) (dctx zeta (TPath (ty_dshift A) a0 a1 :: Gamma))
                   (ty_dsubst zeta (ty_ren S (singleton A a1)))).
   { intros zeta; pose proof (csem_ty_subst_dc _ _ _ _ _ _ (csem_subst_dc_wk _ _ _ HP) HB zeta) as E.
     rewrite ty_subst_var_ren in E; exact E. }
-  pose proof (ckv_wk_up _ _ _ _ _ _ HP HB' KC) as KC'; rewrite ty_ren_singleton in KC'.
+  pose proof (ckp_wk_up _ _ _ _ _ _ HP HB' KC) as KC'; rewrite ty_ren_singleton in KC'.
   pose proof (cgv_wk _ _ _ a (plam (tm_dshift a0)) _ _ _ HP Hc) as Hc'.
   rewrite ty_ren_subst1 in Hc'; cbn [tm_ren] in Hc'; rewrite tm_ren_trefl in Hc'.
   (* The path types at [A] and [A'], weakened, convert guarded terms. *)
@@ -147,8 +149,8 @@ Proof.
   (* The right pair's data, at [A'], its path the head, constant where [α'], so [α], holds. *)
   assert (D' : cgsdata phi Gamma (TPath (ty_dshift A) a0 a1) a (plam (tm_dshift a0))
                  (ty_ren S A') (tm_ren S a0) (tm_ren S a1) a' (var 0)).
-  { pose proof (fun zeta => csem_tm_conv _ _ _ _ _ _ (H0 zeta) (ckv_csv _ _ _ _ KA zeta)) as H0'.
-    pose proof (fun zeta => csem_tm_conv _ _ _ _ _ _ (H1 zeta) (ckv_csv _ _ _ _ KA zeta)) as H1'.
+  { pose proof (fun zeta => csem_tm_conv _ _ _ _ _ _ (H0 zeta) (ckp_csv _ _ _ _ KA zeta)) as H0'.
+    pose proof (fun zeta => csem_tm_conv _ _ _ _ _ _ (H1 zeta) (ckp_csv _ _ _ _ KA zeta)) as H1'.
     split; [exact (cgv_wk _ _ _ _ _ _ _ _ HP H0') |]; split; [exact (cgv_wk _ _ _ _ _ _ _ _ HP H1') |].
     rewrite <- E'; split; [exact (Cv _ _ _ (fun _ H => E_hyp _ _ H) (cgv_var0 _ _ _ _ _ HP)) |].
     replace (plam (tm_dshift (tm_ren S a0))) with (tm_ren S (plam (tm_dshift a0)))
@@ -156,7 +158,7 @@ Proof.
     apply (Cv _ _ _ (cof_le_tl _ _)), (cgv_le _ _ _ _ _ _ _ _ _ (cof_le_swap _ _ _ (proj2 Ea))), cgv_head.
     intros zeta; exact (csem_ty_le _ _ _ _ _ (cof_le_tl _ _) (HP zeta)). }
   refine (cgsem_idJ_pair_cong _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HU (cgsdata_wk _ _ _ _ _ _ H0 H1 HP) D'
-    _ (ckv_wk _ _ _ _ _ HP KA) (csem_wk_dc _ _ _ _ _ _ HP H1) KC' Hc').
+    _ (ckp_wk _ _ _ _ _ HP KA) (csem_wk_dc _ _ _ _ _ _ HP H1) KC' Hc').
   split; [exact Ea |]; rewrite <- E'; exact (cgv_var0 _ _ _ _ _ HP).
 Qed.
 
@@ -172,5 +174,6 @@ Theorem cgsem_idJ_under phi Gamma A a0 a1 a C c :
     (idJ_under A C c a) (idJ_under A C c a)
     (ty_subst1 (pair (tm_ren S a0) (idpair a (var 0))) (ty_ren (up_ren S) C)).
 Proof.
-  intros HU KA H0 H1; exact (cgsem_idJ_under_cong _ _ _ _ _ _ _ _ _ _ _ _ HU KA H0 H1 (CartesianInterval_Conj.CofEquality.cof_eq_refl _ _)).
+  intros HU KA H0 H1 KC; exact (cgsem_idJ_under_cong _ _ _ _ _ _ _ _ _ _ _ _ HU (ckp_ckv _ _ _ _ HU KA) H0 H1
+    (CartesianInterval_Conj.CofEquality.cof_eq_refl _ _) (ckp_ckv _ _ _ _ HU KC)).
 Qed.

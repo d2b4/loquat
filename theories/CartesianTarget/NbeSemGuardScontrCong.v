@@ -2,7 +2,9 @@
     completeness model (NbeSemGuard.v), congruent in the type, ends,
     cofibration and path: two pairs' data (NbeSemGuardSdata.v's
     [cgsdata]), their cofibrations equal and their paths related at
-    every substitution of dimensions ([cgsrel]), give related lines,
+    every substitution of dimensions ([cgsrel]), and their types a
+    pair that the motive of a type equality relates (NbeKanPair.v's
+    [ckp]), give related lines,
     pairs in the singleton type and paths [scontr_path], as the
     congruence of [J] (E_idJ) needs at two pairs (NbeSemGuardIdJ.v's
     [cgv_scontr_path_cong] at every substitution of dimensions). A part
@@ -18,7 +20,8 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianTarget Require Import NbeKanLineEq NbeSemGuardId NbeSemGuardSigma ScontrTyping NbeKanValidDsubst.
+From Loquat.CartesianTarget Require Import NbeKanLineEq NbeSemGuardId NbeSemGuardSigma ScontrTyping NbeKanValidDsubst
+  NbeKanPair.
 From Loquat.CartesianTarget Require Export NbeSemGuardScontr.
 Import ListNotations.
 
@@ -135,22 +138,21 @@ Variables (phi : list cof) (Gamma : list ty) (PT : ty) (cg : cof) (kg : tm)
 Hypothesis D : cgsdata phi Gamma PT cg kg A a0 a1 a p.
 Hypothesis D' : cgsdata phi Gamma PT cg kg A' a0' a1' a' p'.
 Hypothesis R : cgsrel phi Gamma PT cg kg A a0 a1 a a' p p'.
-Hypothesis HU : forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta.
-Hypothesis K : ckv phi (PT :: Gamma) A A'.
+Hypothesis K : ckp phi (PT :: Gamma) A A'.
 
 Theorem cgsem_sgen_line_cong x y :
   cgsem_tm_eq phi Gamma PT cg kg (sgen_line A x y a p) (sgen_line A' x y a' p') A.
 Proof.
-  pose proof (ckv_dshift _ _ _ _ K) as K1.
+  pose proof (ckp_dshift _ _ _ _ K) as K1.
   pose proof (cof_eq_or _ (ceq x d0) _ _ (cof_eq_or _ (ceq x d1) _ _ (proj1 R))) as Hc.
   pose proof (cgsem_sgen_tube_cong _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (cgsdata_shift _ _ _ _ _ _ _ _ _ _ D) (cgsdata_shift _ _ _ _ _ _ _ _ _ _ D')
-    (cgsrel_shift _ _ _ _ _ _ _ _ _ _ _ _ R) (cgsem_ty_of _ _ _ _ _ _ _ (ckv_eq _ _ _ _ K1))
+    (cgsrel_shift _ _ _ _ _ _ _ _ _ _ _ _ R) (cgsem_ty_of _ _ _ _ _ _ _ (ckp_eq _ _ _ _ K1))
     _ (dshift_dim x) (dvar 0) (cof_le_tl _ _) (E_hyp _ _ (in_eq _ _))) as Ht.
   pose proof (cgsem_papp _ _ _ _ _ _ _ _ _ _ d1 d1 (cgv_at _ _ _ _ _ _ _ _ (proj2 R))
     (CartesianInterval_Conj.Entailment.E_refl _ _)) as Hb.
-  pose proof (cgsem_com_cong _ _ _ _ _ _ _ d1 d1 y y _ _ _ _ _ _ (ckv_csv _ _ _ _ K1)
-    (ckanv_ckv _ _ _ _ HU K1) (cgsem_sgen_tube1_at _ _ _ _ _ _ _ _ _ _ D x)
+  pose proof (cgsem_com_cong _ _ _ _ _ _ _ d1 d1 y y _ _ _ _ _ _ (ckp_csv _ _ _ _ K1)
+    (proj1 (proj2 K1)) (cgsem_sgen_tube1_at _ _ _ _ _ _ _ _ _ _ D x)
     (CartesianInterval_Conj.Entailment.E_refl _ _) (CartesianInterval_Conj.Entailment.E_refl _ _)
     (proj1 Hc) (proj2 Hc) Ht Hb) as E.
   rewrite ty_dsubst1_shift in E; exact E.
@@ -168,7 +170,7 @@ Hypothesis D : cgsdata phi Gamma PT cg kg A a0 a1 a p.
 Hypothesis D' : cgsdata phi Gamma PT cg kg A' a0' a1' a' p'.
 Hypothesis R : cgsrel phi Gamma PT cg kg A a0 a1 a a' p p'.
 Hypothesis HU : forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta.
-Hypothesis K : ckv phi (PT :: Gamma) A A'.
+Hypothesis K : ckp phi (PT :: Gamma) A A'.
 Hypothesis Ha1 : csem_has_ty phi (PT :: Gamma) a1 A.
 
 Local Notation J psi t u B := (cgsem_tm_eq psi Gamma PT cg kg t u B).
@@ -177,10 +179,10 @@ Local Notation line A a p r := (sgen_line (ty_dshift A) (dshift_dim r) (dvar 0) 
 Lemma cgsem_sgen_plam_cong r :
   J phi (plam (line A a p r)) (plam (line A' a' p' r)) (TPath (ty_dshift A) (sgen_line A r d0 a p) a1).
 Proof.
-  apply cgsem_plam_cong; [exact (cgsem_sgen_plam _ _ _ _ _ _ _ _ _ _ D HU (ckv_l _ _ _ _ K) r) |].
+  apply cgsem_plam_cong; [exact (cgsem_sgen_plam _ _ _ _ _ _ _ _ _ _ D HU (ckp_l _ _ _ _ K) r) |].
   exact (cgsem_sgen_line_cong _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (cgsdata_shift _ _ _ _ _ _ _ _ _ _ D) (cgsdata_shift _ _ _ _ _ _ _ _ _ _ D')
-    (cgsrel_shift _ _ _ _ _ _ _ _ _ _ _ _ R) HU (ckv_dshift _ _ _ _ K) (dshift_dim r) (dvar 0)).
+    (cgsrel_shift _ _ _ _ _ _ _ _ _ _ _ _ R) (ckp_dshift _ _ _ _ K) (dshift_dim r) (dvar 0)).
 Qed.
 
 Lemma cgsem_sgen_pair_cong r :
@@ -188,9 +190,9 @@ Lemma cgsem_sgen_pair_cong r :
     (pair (sgen_line A' r d0 a' p') (idpair (cor (ceq r d0) a') (plam (line A' a' p' r))))
     (singleton A a1).
 Proof.
-  pose proof (ckv_l _ _ _ _ K) as KA.
+  pose proof (ckp_l _ _ _ _ K) as KA.
   apply cgsem_pair_singleton; [exact (ckv_eq _ _ _ _ KA) | exact Ha1
-    | exact (cgsem_sgen_line_cong _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ D D' R HU K r d0) |].
+    | exact (cgsem_sgen_line_cong _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ D D' R K r d0) |].
   apply cgsem_idpair; [exact (cgsem_sgen_tid _ _ _ _ _ _ _ _ _ _ D HU KA r)
     | exact (cof_eq_or _ _ _ _ (proj1 R)) | exact (cgsem_sgen_plam_cong r)
     | exact (cgsem_sgen_plam_eq _ _ _ _ _ _ _ _ _ _ D HU KA r)].
@@ -206,7 +208,7 @@ Hypothesis D : cgsdata phi Gamma PT cg kg A a0 a1 a p.
 Hypothesis D' : cgsdata phi Gamma PT cg kg A' a0' a1' a' p'.
 Hypothesis R : cgsrel phi Gamma PT cg kg A a0 a1 a a' p p'.
 Hypothesis HU : forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta.
-Hypothesis K : ckv phi (PT :: Gamma) A A'.
+Hypothesis K : ckp phi (PT :: Gamma) A A'.
 Hypothesis Ha1 : csem_has_ty phi (PT :: Gamma) a1 A.
 Hypothesis Ha1s : csem_has_ty (cshift_ctx phi) (dshift_ctx (PT :: Gamma)) (tm_dshift a1) (ty_dshift A).
 
@@ -215,12 +217,12 @@ Theorem cgsem_scontr_path_cong :
     (TPath (ty_dshift (singleton A a1)) (pair a1 (trefl a1)) (pair a0 (idpair a p))).
 Proof.
   unfold scontr_path; apply cgsem_plam_cong;
-    [exact (cgsem_scontr_path _ _ _ _ _ _ _ _ _ _ D HU (ckv_l _ _ _ _ K) Ha1 Ha1s) |].
+    [exact (cgsem_scontr_path _ _ _ _ _ _ _ _ _ _ D HU (ckp_l _ _ _ _ K) Ha1 Ha1s) |].
   change (ty_dshift (singleton A a1)) with (ty_dsubst dshift (singleton A a1)).
   rewrite ty_dsubst_singleton, !tm_dsubst1_scontr_line.
   exact (cgsem_sgen_pair_cong _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (cgsdata_shift _ _ _ _ _ _ _ _ _ _ D) (cgsdata_shift _ _ _ _ _ _ _ _ _ _ D')
-    (cgsrel_shift _ _ _ _ _ _ _ _ _ _ _ _ R) HU (ckv_dshift _ _ _ _ K) Ha1s (dvar 0)).
+    (cgsrel_shift _ _ _ _ _ _ _ _ _ _ _ _ R) HU (ckp_dshift _ _ _ _ K) Ha1s (dvar 0)).
 Qed.
 
 End Path.
