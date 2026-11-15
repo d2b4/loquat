@@ -529,6 +529,10 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeFundamentalEnv.v` | written | C4's `NbeFundamentalEnv.v` |
 | `CartesianTarget/NbeCompleteness.v` | written | C4's `NbeCompleteness.v`, `nbe_complete`, `nbe_norm`, `nbe_complete_ty` and `nbe_norm_ty` |
 | `CartesianTarget/NbeDistinct.v` | written | C4's `NbeDistinct.v`, at C5's five new type formers |
+| `CartesianTarget/NfOf.v` | written | C4's `NfOf.v`, over C5's clauses, with the clauses of C5's new types after C5's `Evaluation.v` |
+| `CartesianTarget/NfOfInvNe.v` | written | The neutral half of C4's `NfOfInv.v`, with the heads of C5's new types |
+| `CartesianTarget/NfOfInv.v` | written | C4's `NfOfInv.v` but its neutral half, with the heads of C5's new types |
+| `CartesianTarget/NfOfNbe.v` | written | C4's `NfOfNbe.v` |
 | `CartesianTarget/NbeS1indCom.v` | written | C4's `NbeS1indCom.v` |
 | `CartesianTarget/NbeS1indComEnd.v` | written | C4's `NbeS1indComEnd.v` |
 | `CartesianTarget/NbeS1indComTy.v` | written | C4's `NbeS1indComTy.v` |

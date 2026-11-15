@@ -2007,3 +2007,14 @@ Print Assumptions Loquat.CartesianTarget.NbeCompleteness.nbe_norm_ty.
 Print Assumptions Loquat.CartesianTarget.NbeDistinct.ty_eq_former.
 Print Assumptions Loquat.CartesianTarget.NbeDistinct.ty_eq_U_level.
 Print Assumptions Loquat.CartesianTarget.NbeDistinct.ty_eq_id_path.
+
+From Loquat.CartesianTarget Require NfOfInv NfOfNbe.
+
+Print Assumptions Loquat.CartesianTarget.NfOf.nf_of_typed_all.
+Print Assumptions Loquat.CartesianTarget.NfOfNbe.nbety_unique.
+Print Assumptions Loquat.CartesianTarget.NfOfNbe.nbety_ctx.
+Print Assumptions Loquat.CartesianTarget.NfOfNbe.cenv_per_ren.
+Print Assumptions Loquat.CartesianTarget.NfOfNbe.nbety_ren.
+Print Assumptions Loquat.CartesianTarget.NfOfInvNe.ne_of_inv.
+Print Assumptions Loquat.CartesianTarget.NfOfInv.nf_of_inv.
+Print Assumptions Loquat.CartesianTarget.NfOfInv.nfty_of_inv.

@@ -14,7 +14,18 @@ is done.
 - (n5) Gluing for soundness, which gives normalization: a term judged
   under no cofibration hypotheses equals the readback of its value, a
   normal form of `NormalForms.v`, and under hypotheses a normal tree;
-  with `audit/cells.txt`'s C5 Norm line.
+  with `audit/cells.txt`'s C5 Norm line. Its parts, in order, after
+  C4's files of the same names:
+  - (n5b) `NfOfCtx.v` and `NfOfRen.v`: the relation of `NfOf.v`
+    under conversion of the context and under renaming, with the
+    cases of C5's new types.
+  - (n5c) `NfOfUnique.v`: terms with one normal form are equal; the
+    clauses of `idJ` and of compositions at sums and identity types
+    relate their type's parts to normal forms, which it reads.
+  - (n5d) The gluing relation and its laws, C4's `Gluing*.v`, split
+    when started.
+  - (n5e) Soundness and normalization, C4's `Soundness.v` and the
+    files that read it.
   C4's `GluingReifyS1.v` breaks under clauses here, whatever (n4)'s
   route: `rsys_nfsys` needs a `clause_ok C = false` case giving
   `nfs_absurd` (check `NormalForms.v`'s `clause_absurd` against
