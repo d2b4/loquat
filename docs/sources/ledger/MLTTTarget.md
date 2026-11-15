@@ -149,7 +149,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/TypingProperties/SubjectReduction.v` | adapted | `MLTTUniverses/TypingProperties/SubjectReduction.v` up to its section on many steps, with the cases of booleans, sums and their codes |
 | `MLTTTarget/TypingProperties/SubjectReductionSteps.v` | adapted | `MLTTUniverses/TypingProperties/SubjectReduction.v`, its section on many steps, unchanged |
 | `MLTTTarget/TypingProperties/NormalisationDefinition.v` | adapted | `MLTTUniverses/TypingProperties/NormalisationDefinition.v`, unchanged but for its imports |
-| `MLTTTarget/LogicalRelation/Normalising.v` | written | `MLTTUniverses/LogicalRelation/Normalising.v`, with the cases of unit, booleans and sums |
+| `MLTTTarget/LogicalRelation/Normalising.v` | written | `MLTTUniverses/LogicalRelation/Normalising.v`, with the cases of unit, booleans and sums; the shared cases are `LibLogRel/LogRelNormalisingCasesProp.v`'s |
 | `MLTTTarget/TypingProperties/Normalisation.v` | written | `MLTTUniverses/TypingProperties/Normalisation.v`, unchanged but for its imports |
 | `MLTTTarget/TypingProperties/NormalisationType.v` | written | `MLTTUniverses/TypingProperties/NormalisationType.v`, unchanged but for its imports |
 | `MLTTTarget/AlgorithmicJudgments.v` | adapted | `MLTTUniverses/AlgorithmicJudgments.v`, with the rules of unit, booleans, sums and their codes |

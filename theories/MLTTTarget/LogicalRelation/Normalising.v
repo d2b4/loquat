@@ -15,46 +15,22 @@
     normalising term to normalise, and [tEl tZero] does not.
 
     The file is D3's MLTTUniverses.LogicalRelation.Normalising, with
-    the cases of unit, booleans and sums added.
+    the cases of unit, booleans and sums added. The cases it shares
+    with D3 are LibLogRel.LogRelNormalisingCasesProp's, at this
+    system's weak-head normal forms.
 
     System: MLTTTarget. Layer: semantic metatheory.
 
     License: MIT. *)
 
-From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.TypingProperties Require Import NormalisationDefinition.
+From Loquat.LibLogRel Require Import LogRelNormalisingCasesProp.
 
 Section Normalising.
   Context `{GenericTypingProperties}.
-
-  (** ** Helpers *)
-
-  (** A type or term with a typed reduction to a weak-head normal form
-      normalises. *)
-  Lemma redty_norm {Γ A A'} :
-    [Γ |- A :⤳*: A'] -> whnf A' -> normalising A.
-  Proof. intros h hnf; exists A'; [exact (redty_sound (tyr_wf_red h))|exact hnf]. Qed.
-
-  Lemma redtm_norm {Γ A t t'} :
-    [Γ |- t :⤳*: t' : A] -> whnf t' -> normalising t.
-  Proof. intros h hnf; exists t'; [exact (redtm_sound (tmr_wf_red h))|exact hnf]. Qed.
-
-  Lemma redtm_norm2 {Γ A t u t' u'} :
-    [Γ |- t :⤳*: t' : A] -> [Γ |- u :⤳*: u' : A] -> whnf t' × whnf u' ->
-    inhabited (normalising t × normalising u).
-  Proof.
-    intros ht hu [wt wu]; constructor; split; eapply redtm_norm; eassumption.
-  Qed.
-
-  (** Both sides of a neutral conversion are neutral. *)
-  Lemma convneu_whnf {Γ A t u} : [Γ |- t ~ u : A] -> whnf t × whnf u.
-  Proof.
-    intros h; split; apply whnf_whne; [exact (convneu_whne h)|].
-    eapply convneu_whne; symmetry; exact h.
-  Qed.
 
   (** ** Normalisation *)
 
@@ -64,67 +40,50 @@ Section Normalising.
   Lemma LR_norm {l rec Γ A B R} :
     LR l rec Γ A B R -> inhabited (normalising A × normalising B).
   Proof.
-    intros h; destruct h as [????[j ? redA redB]
-      |????[nL nR redA redB liftL liftR kL neL kR neR eqn]
-      |????[???? redA redB] ??|????[???? redA redB] ??|???? [redA redB]
-      |???? [redA redB]|???? [?????? redA redB] ?|???? [redA redB] ?
-      |???? [redA redB] ?|???? [???? redA redB ?] ?????].
-    all: constructor; split;
-      [eapply redty_norm; [exact redA|]|eapply redty_norm; [exact redB|]].
-    all: try (apply whnf_whne; constructor;
-      [eapply convneu_whne; eassumption|assumption]).
-    all: constructor.
+    intros h; destruct h as [???? hU|???? hne|???? ΠA|???? ΣA|???? NA|???? NA|???? IA
+      |???? UA ?|???? BA ?|???? SA ?????].
+    - exact (URedTy_norm (fun _ => whnf_tSort) hU).
+    - exact (neRedTy_norm (fun _ w hl => whnf_whne (whne_tEl w hl)) hne).
+    - exact (ParamRedTy_norm (fun _ _ => whnf_tProd) ΠA).
+    - exact (ParamRedTy_norm (fun _ _ => whnf_tSig) ΣA).
+    - exact (NatRedTy_norm whnf_tNat NA).
+    - exact (EmptyRedTy_norm whnf_tEmpty NA).
+    - exact (IdRedTy_norm (fun _ _ _ => whnf_tId) IA).
+    - destruct UA as [redA redB]; exact (redty_norm2 redA redB whnf_tUnit whnf_tUnit).
+    - destruct BA as [redA redB]; exact (redty_norm2 redA redB whnf_tBool whnf_tBool).
+    - destruct SA as [???? redA redB ?]; exact (redty_norm2 redA redB whnf_tSum whnf_tSum).
   Qed.
 
   (** Reducibly equal terms normalise: each case of the relation
       reduces them to a code, a neutral, or a term in weak-head normal
-      form of the type's former. The predicates on the normal forms
-      are in [Prop], so their cases are taken under [inhabited]. *)
+      form of the type's former. *)
   Lemma LR_norm_tm {l rec Γ A B R t u} :
     LR l rec Γ A B R -> R t u -> inhabited (normalising t × normalising u).
   Proof.
-    intros h hR; destruct h as [????[j ? redA redB] hE
-      |????[nL nR redA redB liftL liftR kL neL kR neR eqn] hE
-      |???? ΠA ?? ?? hE|???? ΣA ?? ?? hE|???? [redA] hE|???? [redA] hE
+    intros h hR; destruct h as [???? hU hE|???? hne hE
+      |???? ΠA ?? ?? hE|???? ΣA ?? ?? hE|???? NA hE|???? NA hE
       |???? IA RT ???? hE|???? UA hE|???? BA hE|???? SA RL RR ?? hE].
-    all: apply hE in hR; cbn in *.
-    - destruct (URedTmEq_code hR) as [[te redt codet] [ue redu codeu] _].
-      exact (redtm_norm2 redt redu (isCode_whnf _ codet, isCode_whnf _ codeu)).
-    - destruct hR as [tL tR redt redu htu].
-      exact (redtm_norm2 redt redu (convneu_whnf htu)).
-    - destruct hR as [nfL nfR redt redu funL funR ??].
-      assert (w : inhabited (whnf nfL × whnf nfR)) by (destruct funL, funR;
-        constructor; split; first [solve [constructor]
-          | apply whnf_whne; eapply convneu_whne; eassumption]).
-      destruct w as [w]; exact (redtm_norm2 redt redu w).
-    - destruct hR as [nfL nfR redt redu pairL pairR ???].
-      assert (w : inhabited (whnf nfL × whnf nfR)) by (destruct pairL, pairR;
-        constructor; split; first [solve [constructor]
-          | apply whnf_whne; eapply convneu_whne; eassumption]).
-      destruct w as [w]; exact (redtm_norm2 redt redu w).
-    - destruct hR as [?? nfL nfR redt redu ? prop].
-      assert (w : inhabited (whnf nfL × whnf nfR)) by (destruct prop;
-        constructor; first [solve [split; constructor] | eapply convneu_whnf; eassumption]).
-      destruct w as [w]; exact (redtm_norm2 redt redu w).
-    - destruct hR as [nfL nfR redt redu ?? htu].
-      exact (redtm_norm2 redt redu (convneu_whnf htu)).
-    - destruct hR as [nfL nfR redt redu ? prop].
-      assert (w : inhabited (whnf nfL × whnf nfR)) by (destruct prop;
-        constructor; first [solve [split; constructor] | eapply convneu_whnf; eassumption]).
-      destruct w as [w]; exact (redtm_norm2 redt redu w).
+    all: apply hE in hR.
+    - exact (URedTmEq_norm (fun _ c => isCode_whnf _ c) hR).
+    - exact (neRedTmEq_norm hR).
+    - exact (PiRedTmEq_norm hR).
+    - exact (SigRedTmEq_norm hR).
+    - exact (NatRedTmEq_norm hR).
+    - exact (EmptyRedTmEq_norm hR).
+    - exact (IdRedTmEq_norm hR).
     - destruct hR as [nfL nfR redt redu unitL unitR].
-      assert (w : inhabited (whnf nfL × whnf nfR)) by (destruct unitL, unitR;
-        constructor; split; first [solve [constructor]
+      assert (w : inhabited (whnf nfL) /\ inhabited (whnf nfR)) by (destruct unitL, unitR;
+        split; constructor; first [solve [constructor]
           | apply whnf_whne; eapply convneu_whne; eassumption]).
-      destruct w as [w]; exact (redtm_norm2 redt redu w).
+      exact (redtm_norm2 redt redu (proj1 w) (proj2 w)).
     - destruct hR as [nfL nfR redt redu ? prop].
-      assert (w : inhabited (whnf nfL × whnf nfR)) by (destruct prop;
-        constructor; first [solve [split; constructor] | eapply convneu_whnf; eassumption]).
-      destruct w as [w]; exact (redtm_norm2 redt redu w).
+      assert (w : inhabited (whnf nfL) /\ inhabited (whnf nfR)) by (destruct prop;
+        first [solve [split; constructor; constructor] | eapply convneu_whnf; eassumption]).
+      exact (redtm_norm2 redt redu (proj1 w) (proj2 w)).
     - destruct hR as [nfL nfR redt redu ? prop].
-      assert (w : inhabited (whnf nfL × whnf nfR)) by (destruct prop;
-        constructor; first [solve [split; constructor] | eapply convneu_whnf; eassumption]).
-      destruct w as [w]; exact (redtm_norm2 redt redu w).
+      assert (w : inhabited (whnf nfL) /\ inhabited (whnf nfR)) by (destruct prop;
+        first [solve [split; constructor; constructor] | eapply convneu_whnf; eassumption]).
+      exact (redtm_norm2 redt redu (proj1 w) (proj2 w)).
   Qed.
 
   (** The same at the relation of each level. *)
