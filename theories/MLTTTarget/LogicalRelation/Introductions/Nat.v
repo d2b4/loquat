@@ -4,7 +4,9 @@
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Introductions/Nat.v at commit 9ca549d, its
-    natRed, natTermRed, zeroRed, succRed and natElimRedEq.
+    natRed, natTermRed, zeroRed, succRed and natElimRedEq; the
+    recursor's proof is LibLogRel's LogRelIntroNatProp.v, of which
+    [RedTmEq_natElim] is the instance at this relation.
 
     The file is D3's MLTTUniverses.LogicalRelation.Introductions.Nat,
     unchanged but for its imports, which give D5's terms and
@@ -21,6 +23,7 @@ From Loquat.MLTTTarget.LogicalRelation Require Import Escape Symmetry
   Transitivity Reduction Neutral Conversion Inversion.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Universe Pi.
+From Loquat.LibLogRel Require LogRelIntroNatProp.
 
 Section Nat.
   Context `{GenericTypingProperties}.
@@ -88,6 +91,21 @@ Section Nat.
     (arr P P[tSucc (tRel 0)]⇑)[n..] = arr P[n..] P[(tSucc n)..].
   Proof. now bsimpl. Qed.
 
+  (** The step applied to a predecessor and to the recursive call, at
+      the family's instance at the successor. *)
+  Lemma RedTmEq_app_step {l Γ P hs hs' n n' r r'} :
+    [Γ ||-<l> hs ≅ hs' : elimSuccHypTy P] -> [Γ ||-<l> n ≅ n' : tNat] ->
+    [Γ ||-<l> r ≅ r' : P[n..]] ->
+    [Γ ||-<l> tApp (tApp hs n) r ≅ tApp (tApp hs' n') r' : P[(tSucc n)..]].
+  Proof.
+    intros hhs hrn ih.
+    pose proof (RedTmEq_app hhs hrn) as h1.
+    rewrite elimSuccHypTy_subst1 in h1.
+    pose proof (RedTmEq_app h1 ih) as h2.
+    replace (P[(tSucc n)..]⟨↑⟩[r..]) with P[(tSucc n)..] in h2 by (now bsimpl).
+    exact h2.
+  Qed.
+
   Section NatElim.
     Context {l Γ P Q hz hz' hs hs'}
       (tyP : [Γ ,, tNat |- P]) (tyQ : [Γ ,, tNat |- Q])
@@ -98,87 +116,24 @@ Section Nat.
       (hSuc : [Γ ||-<l> elimSuccHypTy P ≅ elimSuccHypTy Q])
       (hhs : [Γ ||-<l> hs ≅ hs' : elimSuccHypTy P]).
 
-    Lemma hPP {m m'} : [Γ ||-<l> m ≅ m' : tNat] -> [Γ ||-<l> P[m..] ≅ P[m'..]].
-    Proof.
-      intros hm; exact (RedTyEq_trans (hPQ _ _ hm)
-        (RedTyEq_sym (hPQ _ _ (RedTmEq_refl_l (RedTmEq_sym hm))))).
-    Qed.
-
-    Lemma NatElim_aux n n' : NatRedTmEq Γ n n' ->
-      [Γ ||-<l> tNatElim P hz hs n ≅ tNatElim Q hz' hs' n' : P[n..]].
-    Proof.
-      destruct (escape_RedTmEq hhz) as [[tyhz tyhz' chz]].
-      destruct (escape_RedTmEq hhs) as [[tyhs tyhs' chs]].
-      assert (wfΓ : [|- Γ]) by exact (wfc_ty tyhz).
-      destruct (escape_RedTyEq (hPQ _ _ (RedTmEq_zero wfΓ))) as [[_ _ cz]].
-      destruct (escape_RedTyEq hSuc) as [[_ _ cs]].
-      pose proof (ty_conv tyhz' cz) as tyhzQ.
-      pose proof (ty_conv tyhs' cs) as tyhsQ.
-      (* The reductions of the right-hand side, at the left-hand type. *)
-      assert (redQ : forall m m' m'', [Γ |- P[m..] ≅ Q[m'..]] ->
-        [Γ |- m' ⤳* m'' : tNat] ->
-        [Γ |- tNatElim Q hz' hs' m' ⤳* tNatElim Q hz' hs' m'' : P[m..]]).
-      { intros m m' m'' c r.
-        eapply redtm_conv; [eapply redtm_natelim; eassumption|].
-        symmetry; exact c. }
-      revert n n'; apply (NatRedTmEq_mut_ind Γ
-        (fun n n' _ =>
-          [Γ ||-<l> tNatElim P hz hs n ≅ tNatElim Q hz' hs' n' : P[n..]])
-        (fun n n' _ => [Γ ||-<l> n ≅ n' : tNat] ->
-          [Γ ||-<l> tNatElim P hz hs n ≅ tNatElim Q hz' hs' n' : P[n..]])).
-      (* A term reduces to a normal form. *)
-      - intros t u nfL nfR redL redR eq prop ih.
-        pose proof (RedTmEq_nat_intro (l := l) wfΓ
-          (Build_NatRedTmEq _ _ _ redL redR eq prop)) as htu.
-        pose proof (RedTmEq_nat_intro (l := l) wfΓ
-          (Build_NatRedTmEq _ nfL nfR (redtmwf_refl (tmr_wf_r redL))
-            (redtmwf_refl (tmr_wf_r redR)) eq prop)) as hnf.
-        assert (htnf : [Γ ||-<l> t ≅ nfL : tNat]).
-        { eapply RedTmEq_trans; [|exact (RedTmEq_sym hnf)].
-          eapply RedTmEq_redSubst; [exact hnf|exact (tmr_wf_red redL)|].
-          apply redtm_refl, (tmr_wf_r redR). }
-        destruct (escape_RedTyEq (hPQ _ _ htu)) as [[_ _ ctu]].
-        eapply RedTmEq_redSubst.
-        + eapply RedTmEq_conv; [exact (hPP htnf)|exact (ih hnf)].
-        + eapply redtm_natelim; [exact tyP|exact tyhz|exact tyhs|].
-          exact (tmr_wf_red redL).
-        + eapply redQ; [exact ctu|exact (tmr_wf_red redR)].
-      (* Zero. *)
-      - intros _; eapply RedTmEq_redSubst;
-          [exact hhz|eapply redtm_natElimZero; eassumption|].
-        eapply redtm_conv; [eapply redtm_natElimZero; eassumption|].
-        symmetry; exact cz.
-      (* Successor: the step function applied to the predecessor and to
-         the recursive call. *)
-      - intros n n' hn ih _.
-        pose proof (RedTmEq_nat_intro (l := l) wfΓ hn) as hrn.
-        destruct (escape_RedTmEq hrn) as [[tyn tyn' _]].
-        destruct (escape_RedTyEq (hPQ _ _ (RedTmEq_succ hrn))) as [[_ _ csucc]].
-        pose proof (RedTmEq_app hhs hrn) as h1.
-        rewrite elimSuccHypTy_subst1 in h1.
-        pose proof (RedTmEq_app h1 ih) as h2.
-        replace (P[(tSucc n)..]⟨↑⟩[(tNatElim P hz hs n)..])
-          with P[(tSucc n)..] in h2 by (now bsimpl).
-        eapply RedTmEq_redSubst;
-          [exact h2|eapply redtm_natElimSucc; eassumption|].
-        eapply redtm_conv; [eapply redtm_natElimSucc; eassumption|].
-        symmetry; exact csucc.
-      (* A neutral: the recursor applied to it is neutral. *)
-      - intros n n' tyn tyn' c hrn.
-        destruct (escape_RedTyEq (hPQ _ _ hrn)) as [[_ _ cn]].
-        apply (RedTmEq_neu (n := tNatElim P hz hs n)
-          (n' := tNatElim Q hz' hs' n') (RedTyEq_refl_l (hPP hrn))
-          eq_refl eq_refl).
-        + eapply ty_natElim; eassumption.
-        + eapply ty_conv; [eapply ty_natElim; eassumption|].
-          symmetry; exact cn.
-        + eapply convneu_natElim; eassumption.
-    Qed.
-
+    (** LibLogRel's eliminator at this relation. *)
     Theorem RedTmEq_natElim {n n'} :
       [Γ ||-<l> n ≅ n' : tNat] ->
       [Γ ||-<l> tNatElim P hz hs n ≅ tNatElim Q hz' hs' n' : P[n..]].
-    Proof. intros hn; exact (NatElim_aux n n' (RedTmEq_nat_inv hn)). Qed.
+    Proof.
+      exact (LogRelIntroNatProp.RedTmEq_natElim_prop RedTyEq RedTmEq
+        (fun _ _ _ _ _ h => escape_RedTmEq h) (fun _ _ _ _ h => escape_RedTyEq h)
+        (fun _ _ _ _ h => RedTyEq_sym h) (fun _ _ _ _ _ h h' => RedTyEq_trans h h')
+        (fun _ _ _ _ h => RedTyEq_refl_l h) (fun _ _ _ _ _ h => RedTmEq_sym h)
+        (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h') (fun _ _ _ _ _ h => RedTmEq_refl_l h)
+        (fun _ _ _ _ _ _ h h' => RedTmEq_conv h h')
+        (fun _ _ _ _ _ _ _ h r r' => RedTmEq_redSubst h r r')
+        (fun _ _ _ _ _ h e e' t t' c => RedTmEq_neu h e e' t t' c)
+        (fun _ _ _ _ h => RedTmEq_nat_inv h) (fun _ _ _ _ w h => RedTmEq_nat_intro w h)
+        (fun _ _ w => RedTmEq_zero w) (fun _ _ _ _ h => RedTmEq_succ h)
+        (fun _ _ _ _ _ _ _ _ _ h hn hr => RedTmEq_app_step h hn hr)
+        (fun _ _ _ _ => eq_refl) tyP tyQ cPQ hPQ hhz hSuc hhs).
+    Qed.
 
   End NatElim.
 

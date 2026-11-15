@@ -97,7 +97,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/LogicalRelation/Introductions/Lambda.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Lambda.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Introductions/Eta.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Eta.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Introductions/Universe.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Universe.v`, unchanged but for its imports |
-| `MLTTTarget/LogicalRelation/Introductions/Nat.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Nat.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Introductions/Nat.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Nat.v`, unchanged but for its imports; the recursor's proof is `LibLogRel/LogRelIntroNatProp.v`'s |
 | `MLTTTarget/LogicalRelation/Introductions/Empty.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Empty.v`, unchanged but for its imports; the eliminator's proof is `LibLogRel/LogRelIntroEmptyProp.v`'s |
 | `MLTTTarget/LogicalRelation/Introductions/Sigma.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Sigma.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Introductions/SigmaPair.v` | written | `MLTTUniverses/LogicalRelation/Introductions/SigmaPair.v`, unchanged but for its imports |

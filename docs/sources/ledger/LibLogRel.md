@@ -177,6 +177,7 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/LogRelTransitivityCasesProp.v` | written | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d`, `transLRne`, `transNatRedTmEq`, `transIdPropEq` and `transIdRedTmEq`, over the term relations of the `Prop`-valued relations [125] |
 | `LibLogRel/LogRelNormalisingCasesProp.v` | written | following D3's `LogicalRelation/Escape.v`, by the same cases on the relation, over the shapes and term relations of the `Prop`-valued relations [126] |
 | `LibLogRel/LogRelIntroEmptyProp.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Empty.v` at `9ca549d`, `emptyElimRedEq`, over the `Prop`-valued relations [127] |
+| `LibLogRel/LogRelIntroNatProp.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Nat.v` at `9ca549d`, `natElimRedEq`, over the `Prop`-valued relations [128] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
@@ -307,3 +308,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 125. `LibLogRel/LogRelTransitivityCasesProp.v`: moved from the cases of `LogicalRelation/TransitivityCases.v` in D3 and D5 on 2026-11-14, generic over the terms, with the laws of neutrals and term formers from the class `TermFormerLaws`, of which D3's and D5's `GenericDeterminism.v` now give instances; the universes' cases, which reduce each system's codes, and `LR_rel_equiv` stay in the systems' files.
 126. `LibLogRel/LogRelNormalisingCasesProp.v`: moved from the cases of `LogicalRelation/Normalising.v` in D3 and D5 on 2026-11-14, generic over the terms, with the weak-head normal forms of each shape's types and of codes as hypotheses; the systems keep `LR_norm` and `LR_norm_tm`, dispatching on their relation to these cases, and D5 its cases of unit, booleans and sums.
 127. `LibLogRel/LogRelIntroEmptyProp.v`: moved from the proof of `RedTmEq_emptyElim` in `LogicalRelation/Introductions/Empty.v` of D3 and D5 on 2026-11-14, generic over the terms and over the relation, whose laws are hypotheses; the systems keep `RedTmEq_emptyElim`, an instance
+128. `LibLogRel/LogRelIntroNatProp.v`: moved from the proof of `RedTmEq_natElim` (its `NatElim_aux`) in `LogicalRelation/Introductions/Nat.v` of D3 and D5 on 2026-11-14, generic over the terms and over the relation, whose laws, clauses at the natural numbers and the step's application are hypotheses; the systems keep `RedTmEq_natElim`, an instance, and `RedTmEq_app_step`, the step's application at their relation
