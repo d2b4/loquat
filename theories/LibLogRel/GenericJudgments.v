@@ -10,8 +10,7 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/GenericTyping.v at commit 9ca549d: TypeConvWf to TermRedWf,
     WellSubst, ConvSubst, ConvCtx, well_subst_ext, well_typed, and
-    WellClass to ConvClass, well_typed_well_formed and
-    well_formed_well_typed, TypeRedWhnf, TermRedWhnf and
+    WellClass to ConvClass, well_typed_well_formed, TypeRedWhnf, TermRedWhnf and
     RedClosureClass. Moved here from the copies of
     GenericTyping.v and GenericConsequences.v in
     MLTT, MLTTSigmaId, MLTTSigmaId_WeakJ, MLTTUniverses and MLTTTarget,
@@ -136,17 +135,6 @@ Section RedDefinitions.
   |}.
 
   #[warning="-uniform-inheritance"]Coercion well_typed_well_formed : well_typed >-> well_formed.
-
-  Definition well_formed_well_typed Γ t (w : well_formed Γ t) : (well_typed Γ t + [Γ |- t]) :=
-  (match (well_formed_class _ _ w) as c return
-      (match c with
-      | istype => [Γ |-[ ta ] t]
-      | isterm A => [Γ |-[ ta ] t : A]
-      end -> well_typed Γ t + [Γ |-[ ta ] t])
-  with
-  | istype => inr
-  | isterm A => fun w' => inl {| well_typed_type := A ; well_typed_typed := w' |}
-    end) (well_formed_typed _ _ w).
 
 End RedDefinitions.
 

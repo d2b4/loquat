@@ -14,7 +14,7 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Induction.v at commit 9ca549d: invLRTyEqL,
-    invLREqL, invLREqL_whred, invLREqL_whred', invLRU, invLRne, invLRΠ,
+    invLREqL, invLREqL_whred, invLREqL_whred', invLRU, invLRΠ,
     invLRΣ and invLRId. Moved here from the
     copies of Inversion.v in MLTTSigmaId and MLTTSigmaId_WeakJ, with the
     terms made a parameter, the match on isType and the projections
@@ -164,12 +164,6 @@ Section Inversions.
   Proof.
     intros lr; pose proof (invLREq_whnf lr isType_U) as i.
     rewrite tyHeadOf_U in i; now destruct i.
-  Qed.
-
-  Lemma invLRne {Γ l A B} : whne A -> [Γ ||-<l> A ≅ B] -> neRedTy (term := term) (U := U) Γ A B.
-  Proof.
-    intros ne lr; pose proof (invLREq_whnf lr (isType_whne ne)) as i.
-    rewrite (tyHeadOf_whne ne) in i; now destruct i.
   Qed.
 
   Lemma invLRΠ {Γ l dom cod B} : [Γ ||-<l> Prod dom cod ≅ B] -> [Γ ||-Π<l> Prod dom cod ≅ B].

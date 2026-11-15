@@ -14,5 +14,4 @@
 From Loquat.MLTTSigmaId Require Export GenericTyping GenericTypingProperties
   GenericTypingBundle GenericTypingRenToWk GenericDeterminism.
 From Loquat.LibLogRel Require Export GenericProperties SigIdGenericConsequences.
-From Loquat.LibLogRel Require Export SigIdGenericDerived SigIdGenericComp
-  SigIdGenericEta.
+From Loquat.LibLogRel Require Export SigIdGenericDerived SigIdGenericEta.

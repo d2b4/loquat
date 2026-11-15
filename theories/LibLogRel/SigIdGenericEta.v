@@ -2,21 +2,21 @@
     from LogRel-Coq that have Σ and identity types, generic over the
     terms, that compute a renaming or a substitution through a term
     former: the typing of an η-expansion, the congruence of
-    abstraction, and application under a weakening. The rules of the
-    identity function and of composition are LibLogRel.SigIdGenericComp.
+    abstraction, and application under a weakening, with the conversion
+    of two types weakened by one type.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/GenericTyping.v at commit 9ca549d: the lemmas
-    typing_eta, lambda_cong, ty_app_ren, convneu_app_ren and
-    redtmwf_appwk. Moved here from the copies of GenericDerivedComp.v
-    and GenericConsequences.v in MLTTSigmaId, MLTTSigmaId_WeakJ,
+    typing_eta, lambda_cong, ty_app_ren and convneu_app_ren. Moved here
+    from the copies of GenericDerivedComp.v and GenericConsequences.v in MLTTSigmaId, MLTTSigmaId_WeakJ,
     MLTTUniverses and MLTTTarget, with the terms
     made a parameter, the term formers found by instance resolution
     (LibLogRel.TermFormers) and the η-expansion App f⟨↑⟩ (Rel 0)
     written out, and the proofs by gen_typing, renToWk, asimpl and bsimpl
     written with the lemmas they use and the laws of
-    LibLogRel.Syntax.PiLaws.
+    LibLogRel.Syntax.PiLaws. The lemmas convty_wk1 and ty_up1 are
+    written here.
 
     System: LibLogRel. Layer: semantic metatheory.
 
@@ -28,7 +28,7 @@ From Loquat.LibLogRel Require Import Utils Tactics TermFormers
   ConvTypeBaseProperties ConvTermBaseProperties ConvNeuBaseProperties
   RedTermBaseProperties SigIdTypeProperties SigIdTypingProperties
   SigIdConvTermProperties SigIdConvNeuProperties SigIdRedTermProperties
-  SigIdGenericConsequences SigIdGenericDerived SigIdGenericComp
+  SigIdGenericConsequences SigIdGenericDerived
   GenericJudgments.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws
@@ -85,6 +85,15 @@ Section SigIdGenericEta.
       find by itself. *)
   Let Prod_ren := @Prod_ren _ _ _ _ _ _ _ PLaws.
   Let Lam_ren := @Lam_ren _ _ _ _ _ _ _ PLaws.
+
+  Lemma convty_wk1 {Γ A B B'} :
+    [Γ |- A] -> [Γ |- B ≅ B'] -> [Γ ,, A |- B⟨↑⟩ ≅ B'⟨↑⟩].
+  Proof.
+    intros.
+    rewrite <- !(wk1_ren_on Γ A).
+    eapply convty_wk; tea.
+    now eapply wfc_cons; [eapply wfc_wft|].
+  Qed.
 
   Lemma ty_up1 {Γ A X u T} :
     [Γ |- A] -> [Γ |- X] -> [Γ ,, X |- u : T] ->
@@ -183,19 +192,6 @@ Section SigIdGenericEta.
     rewrite wk_prod.
     eapply convneu_wk; [now eapply wfc_convtm|].
     now eapply convneu_conv.
-  Qed.
-
-  Lemma redtmwf_appwk {Γ Δ A B B' t u a} (ρ : Δ ≤ Γ) :
-    [Γ |- t :⤳*: u : Prod A B] ->
-    [Δ |- a : A⟨ρ⟩] ->
-    B' = B⟨up_ren ρ⟩[a..] ->
-    [Δ |- App t⟨ρ⟩ a :⤳*: App u⟨ρ⟩ a : B'].
-  Proof.
-    intros redtu Ha ->.
-    pose proof (redtmwf_wk ρ (wfc_ty Ha) redtu) as Hw.
-    assert (E : (Prod A B)⟨ρ⟩ = Prod A⟨ρ⟩ B⟨up_ren ρ⟩) by exact (Prod_ren _ _ _).
-    rewrite E in Hw.
-    now eapply redtmwf_app.
   Qed.
 
 End SigIdGenericEta.

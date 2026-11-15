@@ -2,8 +2,7 @@
     well-typed reduction. Conversion up to equality of indices is
     generic over the terms and comes from LibLogRel.GenericProperties,
     and the lemmas on well-typed reduction, but for redtywf_el, from
-    LibLogRel.SigIdGenericConsequences, and redtmwf_appwk from
-    LibLogRel.SigIdGenericEta; this file re-exports the first two. The first lemmas on well-formed
+    LibLogRel.SigIdGenericConsequences; this file re-exports the first two. The first lemmas on well-formed
     reduction of types (tyr_wf_l, redty_red, redtywf_red, redtywf_refl
     and redtywf_trans) from LibLogRel.RedTypeProperties, and those on
     well-formed reduction of terms (tmr_wf_l, redtm_red, redtmwf_red,

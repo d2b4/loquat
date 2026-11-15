@@ -5,7 +5,8 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Reduction.v at commit 9ca549d, up to
-    redwfSubstTmEq, but for red_redtywf_trans and red_redtmwf_trans,
+    redwfSubstTmEq, but for redwfSubst and redwfSubstTmEq, which nothing
+    used, and red_redtywf_trans and red_redtmwf_trans,
     which LibLogRel.RedTypeProperties and LibLogRel.RedTermBaseProperties
     state. Moved here from the copies of ReductionLemmas.v in
     MLTTSigmaId and MLTTSigmaId_WeakJ, with the terms made a parameter and
@@ -115,14 +116,6 @@ Section Reduction.
       econstructor; tea; now eapply red_redtywf_trans.
   Qed.
 
-  Lemma redwfSubst {Γ A B B' l} :
-    [Γ ||-<l> B ≅ B'] ->
-    [Γ |- A :⤳*: B] ->
-    [Γ ||-<l> A ≅ B'].
-  Proof.
-    intros ? []; now eapply redSubst.
-  Qed.
-
 
   Lemma redURedTm {Γ l l' A B t u} {h : URedTy (term := term) (U := U) l Γ A B} :
     [Γ |- t ⤳* u : A] ->
@@ -211,14 +204,6 @@ Section Reduction.
     + now eapply redSubstTmEq.
     + eapply redSubstLeftTmEq; tea; now eapply lrefl, irrLR.
     + eapply redSubstLeftTmEq; tea; now eapply urefl, irrLRConv.
-  Qed.
-
-  Lemma redwfSubstTmEq {Γ A t u v l} (RA : [Γ ||-<l> A]) :
-    [Γ ||-<l> u ≅ v : A | RA] ->
-    [Γ |- t :⤳*: u : A ] ->
-    [Γ ||-<l> t ≅ v : A | RA].
-  Proof.
-    intros ? []; now eapply redSubstLeftTmEq.
   Qed.
 
 End Reduction.

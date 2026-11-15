@@ -10,7 +10,7 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/GenericTyping.v at commit 9ca549d: WfContextProperties and
     its hints, and the meta-conversion lemmas typing_meta_conv to
-    redtmwf_meta_conv_ty. Moved here from the copies of
+    redtm_meta_conv. Moved here from the copies of
     GenericTypingProperties.v, GenericTypingBundle.v and
     GenericConsequences.v in MLTT, MLTTSigmaId, MLTTSigmaId_WeakJ,
     MLTTUniverses and MLTTTarget.
@@ -81,14 +81,6 @@ Section GenericTyping.
     [Γ |- t ⤳* u' : A'].
   Proof.
     now intros ? -> ->.
-  Qed.
-
-  Lemma redtmwf_meta_conv_ty (Γ : list term) (t u A A' : term) :
-    [Γ |- t :⤳*: u : A] ->
-    A' = A ->
-    [Γ |- t :⤳*: u : A'].
-  Proof.
-    now intros ? ->.
   Qed.
 
 End GenericTyping.

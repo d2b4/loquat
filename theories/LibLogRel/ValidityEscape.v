@@ -8,7 +8,7 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Validity/Properties.v at commit 9ca549d, from soundCtxId
-    to the end. Moved here from the copies of Validity/Escape.v in
+    to the end but escapeValidTy, which nothing used. Moved here from the copies of Validity/Escape.v in
     MLTTSigmaId and MLTTSigmaId_WeakJ, with the terms made a
     parameter, the term formers found by instance resolution, the
     identity substitution written ids, the substitution functions the
@@ -218,11 +218,6 @@ Proof.
   econstructor; intros; rewrite 2!ren_subst.
   (unshelve now eapply irrLREq, validTmExt; tea; rewrite ren_subst); tea.
   now eapply wkrenSubst.
-Qed.
-
-Lemma escapeValidTy {Γ Γ' A A' l} (VΓ : [||-v Γ ≅ Γ']) : [_ ||-v<l> A ≅ A' | VΓ ] -> [Γ |- A] × [Γ |- A'] × [Γ |-  A ≅ A'].
-Proof.
-  intros VA;  generalize (validTyExt VA _ (idSubst VΓ)); rewrite 2!subst_rel; intros; now escape.
 Qed.
 
 Lemma escapeValidTm {Γ Γ' A A' l t t'} (VΓ : [||-v Γ ≅ Γ'])

@@ -3,16 +3,14 @@
     terms: the typing of the last two variables, the formation,
     conversion and application of simple arrows, the typing of the
     identity function, and weakening of a type and of a term by one
-    type. The derived rules that compute
-    a renaming or a substitution through a term former (redtm_id_beta,
-    convtm_id, ty_comp and redtm_comp_beta) stay in each system's
-    GenericDerived.v, which re-exports this file.
+    type. Each system's GenericDerived.v re-exports
+    this file.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/GenericTyping.v at commit 9ca549d: the lemmas ty_var0,
     wft_simple_arr, convty_simple_arr, ty_simple_app,
-    convneu_simple_app, ty_id, ty_id' and wft_wk1. Moved here from the
+    ty_id and wft_wk1. Moved here from the
     copies of GenericDerived.v in MLTTSigmaId and MLTTSigmaId_WeakJ,
     with the terms made a parameter, the term formers found by instance
     resolution (LibLogRel.TermFormers), the simple arrow Prod A B⟨↑⟩ and
@@ -135,16 +133,6 @@ Section SigIdGenericDerived.
     eapply ty_app; tea.
   Qed.
 
-  Lemma convneu_simple_app {Γ f g t u A B} :
-      [ Γ |- f ~ g : Prod A B⟨↑⟩ ] ->
-      [ Γ |- t ≅ u : A ] ->
-      [ Γ |- App f t ~ App g u : B ].
-  Proof.
-    intros.
-    replace B with B⟨↑⟩[t..] by now apply shift_subst1.
-    now eapply convneu_app.
-  Qed.
-
   Lemma ty_id {Γ A B C} :
     [Γ |- A] ->
     [Γ |- A ≅ B] ->
@@ -154,15 +142,6 @@ Section SigIdGenericDerived.
     intros.
     eapply ty_conv.
     2: eapply convty_simple_arr; cycle 1; tea.
-    eapply ty_lam; tea.
-    now eapply ty_var0.
-  Qed.
-
-  Lemma ty_id' {Γ A} :
-    [Γ |- A] ->
-    [Γ |- Lam A (Rel 0) : Prod A A⟨↑⟩].
-  Proof.
-    intros.
     eapply ty_lam; tea.
     now eapply ty_var0.
   Qed.

@@ -13,7 +13,7 @@
     instance of TypeHeadLaws that reads the head off this system's
     isType; the instances whredTyLR and whredTmLR and the lemma
     whredL_conv come from LibLogRel.LogRelEscape, also re-exported. The
-    inversions at a type former, invLRU, invLRne, invLRΠ, invLRΣ and
+    inversions at a type former, invLRU, invLRΠ, invLRΣ and
     invLRId, also come from LibLogRel.LogRelInversion.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.

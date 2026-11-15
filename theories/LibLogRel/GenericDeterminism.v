@@ -10,8 +10,8 @@
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/GenericTyping.v at commit 9ca549d: the lemmas redtm_whnf to
-    whredtm_whnf but redtmwf_det. Moved here from the copies of
+    theories/GenericTyping.v at commit 9ca549d: the lemmas redty_whnf to
+    whredty_whnf but redtmwf_det. Moved here from the copies of
     GenericDeterminism.v in MLTT, MLTTSigmaId and MLTTSigmaId_WeakJ, and
     later from those of MLTTUniverses and MLTTTarget,
     with the terms, the weak-head normal forms and the untyped reduction
@@ -75,18 +75,6 @@ Section GenericDeterminism.
 
   (** *** Lifting determinism properties from untyped reduction to typed reduction. *)
 
-  Lemma redtm_whnf {Γ t u A} : [Γ |- t ⤳* u : A] -> whnf t -> t = u.
-  Proof.
-    intros.
-    apply red_whnf_eq; [|assumption].
-    now eapply redtm_sound.
-  Qed.
-
-  Lemma redtmwf_whnf {Γ t u A} : [Γ |- t :⤳*: u : A] -> whnf t -> t = u.
-  Proof.
-    intros []; now eapply redtm_whnf.
-  Qed.
-
   Lemma redty_whnf {Γ A B} : [Γ |- A ⤳* B] -> whnf A -> A = B.
   Proof.
     intros.
@@ -142,12 +130,6 @@ Section GenericDeterminism.
     whnf A -> A = whA.(tyred_whnf).
   Proof.
     destruct whA; cbn; now eapply redtywf_whnf.
-  Qed.
-
-  Lemma whredtm_whnf {Γ A t} (wht : TermRedWhnf whnf Γ A t) :
-    whnf t -> t = wht.(tmred_whnf).
-  Proof.
-    destruct wht; cbn; now eapply redtmwf_whnf.
   Qed.
 
 End GenericDeterminism.

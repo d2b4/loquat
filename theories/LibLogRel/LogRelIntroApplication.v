@@ -1,6 +1,5 @@
 (** Reducibility of application, for the systems built from LogRel-Coq
     that have Σ and identity types, generic over the terms: the
-    codomain of a reducible Π type at a reducible argument, and the
     congruence of application.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
@@ -107,22 +106,6 @@ Section Application.
 
   #[local] Existing Instance perLRTy.
   #[local] Existing Instance perLRTm.
-
-  Lemma codSubst {Γ u u' F F' G G' l l'}
-    (RΠ : [Γ ||-<l> Prod F G ≅ Prod F' G'])
-    {RF : [Γ ||-<l'> F ≅ F']}
-    (Ruu' : [Γ ||-<l'> u ≅ u' : F | RF ]) :
-    [Γ ||-<l> G[u..] ≅ G'[u'..]].
-  Proof.
-    set (RΠ' :=normRedΠ RΠ).
-    eapply instKripkeSubst; [|now eapply irrLR].
-    intros; eapply RΠ'.(PolyRed.posRed); now eapply irrLR.
-    Unshelve.
-    3: eapply instKripke.
-    2,4: eapply RΠ'.(PolyRed.shpRed).
-    2: tea.
-    escape; now eapply wfc_wft.
-  Qed.
 
   Lemma appcongTerm {Γ t t' u u' F F' G G' l l'}
     (RΠ : [Γ ||-<l> Prod F G ≅ Prod F' G'])

@@ -9,8 +9,8 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Definition/Universe.v at commit 9ca549d:
-    TypeLevel, TypeLevelLt, LtSubst, elim, ltInd, the records URedTy,
-    URedTm and URedTmEq, and URedTy.wfCtx.
+    TypeLevel, TypeLevelLt, elim, and the records URedTy, URedTm and
+    URedTmEq.
     Moved here from the copies of that file in MLTT, MLTTSigmaId and
     MLTTSigmaId_WeakJ, with the terms made a parameter, the universe
     and the weak-head normal types made implicit arguments, and the
@@ -44,23 +44,10 @@ Inductive TypeLevelLt : TypeLevel -> TypeLevel -> Set :=
 
 Notation "A << B" := (TypeLevelLt A B).
 
-Definition LtSubst {l} (h : l = one) : zero << l.
-Proof.
-  rewrite h.
-  constructor.
-Qed.
-
 Definition elim {l : TypeLevel} (h : l << zero) : False :=
   match h in _ << lz return (match lz with | zero => False | one => True end) with
     | Oi => I
   end.
-
-Definition ltInd (P : TypeLevel -> Type) (ih : (forall l, (forall l', l' << l -> P l') -> P l))
-  : forall l, P l.
-Proof.
-  assert (P zero) by (apply ih; intros ? []%elim).
-  intros []; tea; apply ih; intros ? h; now inversion h.
-Qed.
 
 (** ** Reducibility of the universe *)
 
@@ -76,15 +63,6 @@ Module URedTy.
   }.
 
   Arguments URedTy {_ _ _ _ _}.
-
-  Definition wfCtx {term : Set} {RenT : Ren1 (nat -> nat) term term}
-    {Laws : RenamingLaws term} {U : term} `{ta : tag}
-    `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
-    `{!ConvType term ta} `{!ConvTerm term ta} `{!ConvNeuConv term ta}
-    `{!RedType term ta} `{!RedTerm term ta}
-    `{!WfContextProperties (term := term)}
-    {l} {Γ : list term} {A B : term} : URedTy (U := U) l Γ A B -> [|- Γ].
-  Proof. intros []; timeout 1 gen_typing. Qed.
 
 End URedTy.
 

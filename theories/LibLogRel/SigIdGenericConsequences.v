@@ -3,9 +3,7 @@
     the terms: well-typed reduction of types is stable under weakening,
     well-typed reduction of terms is closed under application and the
     computation of the eliminator of natural numbers at zero, and
-    conversion is closed under well-typed expansion. The lemma
-    redtmwf_appwk, which computes a renaming of a Π type, is in
-    LibLogRel.SigIdGenericEta; the
+    conversion is closed under well-typed expansion. The
     weakening and conversion of well-formed reduction of terms,
     redtmwf_wk and redtmwf_conv, are in LibLogRel.RedTermBaseProperties,
     so that D3 and D5 share them.
@@ -14,7 +12,7 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/GenericTyping.v at commit 9ca549d: the lemmas redtywf_wk
     to redtmwf_natElimZero but redtmwf_wk, redtmwf_conv and
-    redtmwf_appwk. Moved here from the copies
+    redtmwf_appwk, which nothing used. Moved here from the copies
     of GenericConsequences.v in MLTTSigmaId and MLTTSigmaId_WeakJ, with
     the terms made a parameter, the term formers found by instance
     resolution (LibLogRel.TermFormers), the type of successor cases,

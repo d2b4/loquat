@@ -111,8 +111,4 @@ Section PolyRedPi.
     eapply mkParamRedTy; tea; intros; [now eapply wft_prod | now eapply convty_prod].
   Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
-  Definition LRPiPoly {Γ l A A' B B'} (wfΓ : [|- Γ]) (PAB : PolyRed Γ l A A' B B') :
-    [Γ ||-<l> Prod A B ≅ Prod A' B'] :=
-    LRPi' (LRPiPoly0 wfΓ PAB).
-
 End PolyRedPi.
