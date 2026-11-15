@@ -48,8 +48,12 @@ is done.
               `gid_path_prem`, and the path of the composition at the
               identity type, glued at the line's path type, is
               GluingIdOut.v's `gid_out`):
-              - (n5d5c6c3d) `gkan_id`, by the case split of NbeKanIdNe.v's
-                `id_kan_com`, as GluingKanSum.v's `gkan_sum`.
+              - (n5d5c6c3d) `gkan_id`, in parts, in order (the cofibration
+                that the composition reads, where its base and its tube at
+                every consistent clause read pairs, is equivalent to
+                `com_id`'s joined one: GluingIdCof.v's `gid_cof`):
+                - (n5d5c6c3d2) `gkan_id`, by the case split of NbeKanIdNe.v's
+                  `id_kan_com`, as GluingKanSum.v's `gkan_sum`.
         - (n5d5c7) The induction over valid lines with its cases at C5's
           new types: C4's `NbeUnatOfTeq.v` to `GluingKanAll.v`.
       - (n5d5d) The circle's eliminator, C4's `GluingS1Stuck.v` to
