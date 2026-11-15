@@ -60,15 +60,16 @@ is done.
     with path types (`NbeSemGuardPath.v`), identity types and pairs
     (`NbeSemGuardId.v`), splits (`NbeSemGuardSplit.v`), and pairs at
     Σ types and the singleton and a family's instance at a guarded term
-    (`NbeSemGuardSigma.v`) in them;
+    (`NbeSemGuardSigma.v`), and composition (`NbeSemGuardCom.v`, at lines Kan at guarded
+    substitutions, `NbeSemGuardLine.v`), in them;
     next the rest of `idJ`'s rules, at a pair through the guarded
     judgments, since `vidJ` evaluates `idJ_pair` with the pair's path
     as the head of a context guarded by the pair's cofibration:
-    - the guarded rules of composition with its Kan premises
-      (`NbeSemCom.v`'s `csem_com_at`, whose premises are judgments),
-      the last former `idJ_pair` uses, at `sgen_line`'s line, judged
-      over every related substitution, and at `transport`'s, the
-      motive's instance at the guarded path;
+    - the Kan premises of `idJ_pair`'s compositions: `cgkan_line` and
+      `cgline_lvl` of `transport`'s line, the motive's instance at
+      `scontr_path`, a path only guarded, from the motive's `ckv` at
+      the path's guarded relation, and `ckv` of `sgen_line`'s line, the
+      weakened `ty_dshift A`, by `NbeValidSubst.v`'s `ckv_subst`;
     - `idJ_pair` judged over guarded substitutions, following
       `ScontrLine.v`, `ScontrTyping.v`, `ScontrIdentity.v` and
       `TransportTyping.v`'s `has_ty_idJ_pair`;
