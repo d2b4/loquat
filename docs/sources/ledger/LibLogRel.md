@@ -172,6 +172,7 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/LogRelInstKripkeProp.v` | written | LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d`, `instKripke` and `instKripkeFam`, for the `Prop`-valued relations [120] |
 | `LibLogRel/LogRelConversionProp.v` | written | LogRel-Coq `theories/LogicalRelation/Irrelevance.v` at `9ca549d`, `irrLRConv`, for the `Prop`-valued relations [121] |
 | `LibLogRel/LogRelEscapeCasesProp.v` | written | LogRel-Coq `theories/LogicalRelation/Escape.v` at `9ca549d`, the cases of `escape` and `escapeEqTerm`, for the `Prop`-valued relations [122] |
+| `LibLogRel/LogRelIrrelevancePartsProp.v` | written | LogRel-Coq `theories/LogicalRelation/Irrelevance.v` at `9ca549d`, the term relations of Π, Σ and identity types carried between derivations with one left type, for the `Prop`-valued relations [123] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
@@ -297,3 +298,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 120. `LibLogRel/LogRelInstKripkeProp.v`: moved from the copies of `LogicalRelation/InstKripke.v` in D3 and D5 on 2026-11-14, generic over the terms and over the relation, whose symmetry, transitivity and escape, and the reflection of the last variable, are section hypotheses. The systems abbreviate the three lemmas at their own relation.
 121. `LibLogRel/LogRelConversionProp.v`: moved from the copies of `LogicalRelation/Conversion.v` in D3 and D5 on 2026-11-14, generic over the terms and over the relation, whose symmetry, transitivity, irrelevance on either side and closure under equivalent term relations are section hypotheses. The systems abbreviate four lemmas at their own relation and restate `RedTmEq_conv`, a headline theorem, proved by the library's.
 122. `LibLogRel/LogRelEscapeCasesProp.v`: moved from the cases of `LogicalRelation/Escape.v` in D3 and D5 on 2026-11-14, generic over the terms, with the conversions of universes, natural numbers, the empty type and decodings, and the positive types the neutral conversion asks, as section hypotheses. The systems keep `escape` and `escapeTm`, dispatching on their relation to these cases, and D5 its cases of unit, booleans and sums.
+123. `LibLogRel/LogRelIrrelevancePartsProp.v`: moved from `LogicalRelation/Irrelevance.v` in D3 and D5 on 2026-11-14, generic over the terms: `outTy_eq`, `CodRel_equiv'`, `DomCod_equiv_sym` and the `irrel_impl` lemmas of Π, Σ and identity types. The systems keep their induction on the relation, and D5 its lemma of sums.

@@ -13,6 +13,10 @@
     per_univ_elem_right_irrel, by induction on one derivation and
     inversion of the other.
 
+    The term relations of Π, Σ and identity types are carried between
+    derivations by LibLogRel's LogRelIrrelevancePartsProp, which this
+    file re-exports.
+
     System: MLTTUniverses. Layer: semantic metatheory.
 
     License: MIT. *)
@@ -20,6 +24,7 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
+From Loquat.LibLogRel Require Export LogRelIrrelevancePartsProp.
 
 (** The reduction of the left type that a derivation's case gives. *)
 Ltac pose_left_red H r :=
@@ -31,111 +36,6 @@ Ltac pose_left_red H r :=
 
 Section Irrelevance.
   Context `{GenericTypingProperties}.
-
-  (** ** The term relations of each case *)
-
-  (** Functions and pairs: equal weak-head normal forms of the left
-      types, and equivalent relations of the domain and of the codomain
-      at related terms, give equivalent term relations. One direction
-      is proved, the hypotheses being symmetric. *)
-  Lemma outTy_eq {T Γ A C B B'} (P : ParamRedTy T Γ A B)
-    (P' : ParamRedTy T Γ C B') :
-    domL P = domL P' -> codL P = codL P' -> outTy P = outTy P'.
-  Proof. intros eD eC; unfold outTy; now rewrite eD, eC. Qed.
-
-  (** The codomains' relations agree at terms related on either side. *)
-  Lemma CodRel_equiv' {Γ} (RA RA' : DomRel Γ) (RB RB' : CodRel Γ) :
-    (forall Δ (ρ : Δ ≤ Γ), [|- Δ] -> RelEquiv (RA Δ ρ) (RA' Δ ρ)) ->
-    (forall Δ a b (ρ : Δ ≤ Γ), [|- Δ] -> RA Δ ρ a b ->
-      RelEquiv (RB Δ ρ a b) (RB' Δ ρ a b)) ->
-    forall Δ a b (ρ : Δ ≤ Γ), [|- Δ] -> RA' Δ ρ a b ->
-      RelEquiv (RB Δ ρ a b) (RB' Δ ρ a b).
-  Proof. intros hA hB Δ a b ρ hΔ hab; apply hB; [exact hΔ|]; apply hA; assumption. Qed.
-
-  Lemma PiRedTmEq_irrel_impl {Γ A C B B'}
-    (ΠA : ParamRedTy tProd Γ A B) (ΠA' : ParamRedTy tProd Γ C B')
-    (RA RA' : DomRel Γ) (RB RB' : CodRel Γ) :
-    domL ΠA = domL ΠA' -> codL ΠA = codL ΠA' ->
-    (forall Δ (ρ : Δ ≤ Γ), [|- Δ] -> RelEquiv (RA Δ ρ) (RA' Δ ρ)) ->
-    (forall Δ a b (ρ : Δ ≤ Γ), [|- Δ] -> RA Δ ρ a b ->
-      RelEquiv (RB Δ ρ a b) (RB' Δ ρ a b)) ->
-    forall t u, PiRedTmEq ΠA RA RB t u -> PiRedTmEq ΠA' RA' RB' t u.
-  Proof.
-    intros eD eC hA hB t u [nfL nfR redt redu funL funR htu happ].
-    pose proof (outTy_eq ΠA ΠA' eD eC) as eT.
-    assert (hfun : forall f, isLRFun ΠA RA RB f -> isLRFun ΠA' RA' RB' f).
-    { intros ? [A' f' hA' hdA hf|g hf].
-      - constructor; [exact hA'|rewrite <- eD; exact hdA|].
-        intros Δ a b ρ hΔ hab; apply (CodRel_equiv' RA RA' RB RB' hA hB);
-          [exact hΔ|exact hab|]; apply hf; [exact hΔ|]; apply hA; assumption.
-      - constructor; rewrite <- eT; exact hf. }
-    econstructor; [rewrite <- eT; eassumption|rewrite <- eT; eassumption
-      |apply hfun; eassumption|apply hfun; eassumption
-      |rewrite <- eT; eassumption|].
-    intros Δ a b ρ hΔ hab; apply (CodRel_equiv' RA RA' RB RB' hA hB);
-      [exact hΔ|exact hab|]; apply happ; [exact hΔ|]; apply hA; assumption.
-  Qed.
-
-  Lemma SigRedTmEq_irrel_impl {Γ A C B B'}
-    (ΣA : ParamRedTy tSig Γ A B) (ΣA' : ParamRedTy tSig Γ C B')
-    (RA RA' : DomRel Γ) (RB RB' : CodRel Γ) :
-    domL ΣA = domL ΣA' -> codL ΣA = codL ΣA' ->
-    (forall Δ (ρ : Δ ≤ Γ), [|- Δ] -> RelEquiv (RA Δ ρ) (RA' Δ ρ)) ->
-    (forall Δ a b (ρ : Δ ≤ Γ), [|- Δ] -> RA Δ ρ a b ->
-      RelEquiv (RB Δ ρ a b) (RB' Δ ρ a b)) ->
-    forall t u, SigRedTmEq ΣA RA RB t u -> SigRedTmEq ΣA' RA' RB' t u.
-  Proof.
-    intros eD eC hA hB t u [nfL nfR redt redu pairL pairR htu hfst hsnd].
-    pose proof (outTy_eq ΣA ΣA' eD eC) as eT.
-    assert (hpair : forall p, isLRPair ΣA RA RB p -> isLRPair ΣA' RA' RB' p).
-    { intros ? [A2 B2 a b hA' hdA hB0 hcB ha hb|p hp].
-      - constructor; [exact hA'|rewrite <- eD; exact hdA|exact hB0
-          |rewrite <- eC; exact hcB| |].
-        + intros Δ ρ hΔ; apply hA; [exact hΔ|]; apply ha; exact hΔ.
-        + intros Δ ρ hΔ; apply hB; [exact hΔ|apply ha; exact hΔ|].
-          apply hb; exact hΔ.
-      - constructor; rewrite <- eT; exact hp. }
-    econstructor; [rewrite <- eT; eassumption|rewrite <- eT; eassumption
-      |apply hpair; eassumption|apply hpair; eassumption
-      |rewrite <- eT; eassumption| |].
-    - intros Δ ρ hΔ; apply hA; [exact hΔ|]; apply hfst; exact hΔ.
-    - intros Δ ρ hΔ; apply hB; [exact hΔ|apply hfst; exact hΔ|].
-      apply hsnd; exact hΔ.
-  Qed.
-
-  (** The symmetric hypotheses, for the other direction. *)
-  Lemma DomCod_equiv_sym {Γ} (RA RA' : DomRel Γ) (RB RB' : CodRel Γ) :
-    (forall Δ (ρ : Δ ≤ Γ), [|- Δ] -> RelEquiv (RA Δ ρ) (RA' Δ ρ)) ->
-    (forall Δ a b (ρ : Δ ≤ Γ), [|- Δ] -> RA Δ ρ a b ->
-      RelEquiv (RB Δ ρ a b) (RB' Δ ρ a b)) ->
-    (forall Δ (ρ : Δ ≤ Γ), [|- Δ] -> RelEquiv (RA' Δ ρ) (RA Δ ρ)) *
-    (forall Δ a b (ρ : Δ ≤ Γ), [|- Δ] -> RA' Δ ρ a b ->
-      RelEquiv (RB' Δ ρ a b) (RB Δ ρ a b)).
-  Proof.
-    intros hA hB; split.
-    - intros Δ ρ hΔ; apply RelEquiv_sym, hA; exact hΔ.
-    - intros Δ a b ρ hΔ hab; apply RelEquiv_sym, hB; [exact hΔ|].
-      apply hA; assumption.
-  Qed.
-
-  Lemma IdRedTmEq_irrel_impl {Γ A C B B'}
-    (IA : IdRedTy Γ A B) (IA' : IdRedTy Γ C B') (RT RT' : term -> term -> Prop) :
-    IdRedTy_tyL IA = IdRedTy_tyL IA' ->
-    IdRedTy_lhsL IA = IdRedTy_lhsL IA' ->
-    IdRedTy_rhsL IA = IdRedTy_rhsL IA' ->
-    RelEquiv RT RT' ->
-    forall t u, IdRedTmEq IA RT t u -> IdRedTmEq IA' RT' t u.
-  Proof.
-    intros eT ex ey hT t u [nfL nfR redt redu htu hprop].
-    assert (eO : IdRedTy_outTy IA = IdRedTy_outTy IA')
-      by (unfold IdRedTy_outTy; now rewrite eT, ex, ey).
-    econstructor; [rewrite <- eO; eassumption|rewrite <- eO; eassumption
-      |rewrite <- eO; eassumption|].
-    destruct hprop as [A' A'' x x' ?????? hl hl' hr hr'|n n' ???].
-    - constructor; try assumption; rewrite <- ?eT, <- ?ex, <- ?ey;
-        try assumption; apply hT; assumption.
-    - constructor; rewrite <- eO; assumption.
-  Qed.
 
   (** ** Irrelevance *)
 

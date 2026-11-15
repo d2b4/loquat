@@ -69,7 +69,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/Escape.v` | written | LogRel-Coq `theories/LogicalRelation/Escape.v` at `9ca549d` [31]; since 2026-11-14 its cases are `LibLogRel/LogRelEscapeCasesProp.v`'s |
 | `MLTTUniverses/LogicalRelation/Normalising.v` | written | following `MLTTUniverses/LogicalRelation/Escape.v`, by the same cases on the relation [32] |
 | `MLTTUniverses/LogicalRelation/Cumulativity.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3` [33] |
-| `MLTTUniverses/LogicalRelation/Irrelevance.v` | written | LogRel-Coq `theories/LogicalRelation/Irrelevance.v` at `9ca549d` [34] |
+| `MLTTUniverses/LogicalRelation/Irrelevance.v` | written | LogRel-Coq `theories/LogicalRelation/Irrelevance.v` at `9ca549d` [34]; since 2026-11-14 the term relations' parts are `LibLogRel/LogRelIrrelevancePartsProp.v`'s |
 | `MLTTUniverses/LogicalRelation/Symmetry.v` | written | LogRel-Coq `theories/LogicalRelation/Symmetry.v` at `9ca549d` [36] |
 | `MLTTUniverses/LogicalRelation/TransitivityCases.v` | written | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d` [37] |
 | `MLTTUniverses/LogicalRelation/Transitivity.v` | written | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d` [39] |
