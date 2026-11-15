@@ -43,10 +43,9 @@ is done.
             - (n5d5c6c3) `gkan_id`, as `gkan_sum`, in parts, in order (the
               base's path and the tube's system of paths glued at the
               environment of the composition at the path type are
-              GluingIdEnv.v's `gie_base` and `gie_tube`):
-              - (n5d5c6c3b) the premises of the composition at the path
-                type (NbeIdPrem.v's `ckan_prem_id_path` in the completeness
-                model), as GluingSumPrem.v's `gsum_part_prem`;
+              GluingIdEnv.v's `gie_base` and `gie_tube`; the premises of
+              the composition at the path type are GluingIdPrem.v's
+              `gid_path_prem`):
               - (n5d5c6c3c) the composition at the identity type glued as
                 the pair of the joined cofibration and the composition at
                 the path type, as GluingSumOut.v's `gsum_out`;
