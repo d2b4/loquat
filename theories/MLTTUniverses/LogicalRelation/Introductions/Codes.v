@@ -1,6 +1,8 @@
 (** Reducible codes of D3's universes, dependent products and dependent
     sums: each is a reducible term of [U j] when its parts are, the
-    lifts of a code reducing to the code of the lifts of its parts.
+    lifts of a code reducing to the code of the lifts of its parts. A
+    universe's code is an instance of LibLogRel's
+    LogRelIntroConstCodeProp.v ([RedTmEq_cConst_from_prop]).
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
@@ -20,6 +22,7 @@ From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Symmetry
   Transitivity Reduction Neutral Conversion.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Universe Pi Sigma.
+From Loquat.LibLogRel Require LogRelIntroConstCodeProp.
 
 Section Codes.
   Context `{GenericTypingProperties}.
@@ -31,16 +34,13 @@ Section Codes.
   Proof.
     intros wfΓ hk hj.
     assert (hkn : forall n, k < n + j) by (intros; lia).
-    pose proof (redtmwf_lifts (a := cU j k) (fun n => cU (n + j) k)
-      (inhabits (redtmwf_refl (ty_cU wfΓ hk)))
-      (fun n => inhabits (ty_cU wfΓ (hkn n)))
-      (fun n => inhabits (redtm_liftU wfΓ (hkn n)))) as r.
-    refine (RedTmEq_U_intro_red _ _ (fun _ => U k) (fun _ => U k) hj r r
-      (fun _ => UCode) (fun _ => UCode) _ _ _ _).
-    - intros n; constructor; apply convtm_cU; [exact wfΓ|apply hkn].
-    - intros n; constructor; apply redty_elU; [exact wfΓ|apply hkn].
-    - intros n; constructor; apply redty_elU; [exact wfΓ|apply hkn].
-    - intros; exact (RedTyEq_U wfΓ hk).
+    exact (LogRelIntroConstCodeProp.RedTmEq_cConst_from_prop RedTyEq RedTmEq
+      (fun _ _ _ _ _ hj c r => RedTmEq_U_intro hj c r)
+      (fun _ _ _ _ _ _ h hA hB => RedTyEq_redSubst h hA hB)
+      (fun _ _ _ _ h => redty_el h) (fun _ _ _ _ h => redtm_lift h)
+      (fun n => cU n k) (U k) hj (fun n => ty_cU wfΓ (hkn n))
+      (fun n => redtm_liftU wfΓ (hkn n)) (fun _ => UCode)
+      (fun n => convtm_cU wfΓ (hkn n)) (fun n => redty_elU wfΓ (hkn n)) (RedTyEq_U wfΓ hk)).
   Qed.
 
   (** ** Families of codes *)
