@@ -126,7 +126,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Validity/Introductions/Sigma.v` | written | `MLTTUniverses/Validity/Introductions/Sigma.v`, unchanged but for its imports |
 | `MLTTTarget/Validity/Introductions/SigmaPair.v` | written | `MLTTUniverses/Validity/Introductions/SigmaPair.v`, unchanged but for its imports |
 | `MLTTTarget/Validity/Introductions/SigmaEta.v` | written | `MLTTUniverses/Validity/Introductions/SigmaEta.v`, unchanged but for its imports; its theorem an instance of `LibLogRel/ValidityIntroSigmaEtaProp.v`'s |
-| `MLTTTarget/Validity/Introductions/Id.v` | written | `MLTTUniverses/Validity/Introductions/Id.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Introductions/Id.v` | written | `MLTTUniverses/Validity/Introductions/Id.v`, unchanged but for its imports; its theorems instances of `LibLogRel/ValidityIntroIdProp.v`'s |
 | `MLTTTarget/Validity/Introductions/IdElim.v` | written | `MLTTUniverses/Validity/Introductions/IdElim.v`, unchanged but for its imports |
 | `MLTTTarget/Validity/Introductions/Unit.v` | written | In the form of `MLTTTarget/Validity/Introductions/Nat.v` and `Empty.v`, with η for unit |
 | `MLTTTarget/Validity/Introductions/Bool.v` | written | In the form of `MLTTTarget/Validity/Introductions/Nat.v`, without a successor case |
