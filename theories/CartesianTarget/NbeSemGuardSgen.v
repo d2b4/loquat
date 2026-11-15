@@ -78,6 +78,40 @@ Proof.
     apply cof_le_cons, Hi.
 Qed.
 
+(** The tube at [y] where one of its cofibrations holds: the path's
+    end at [x = 0], the path at [y] at [x = 1], the end where [α]
+    holds. *)
+Lemma cgsem_sgen_tube_x0 x y : entails phi (ceq x d0) -> J phi (tube_at x y) (papp p d1) A.
+Proof.
+  intros Hx; assert (Hc : entails phi (cor (ceq x d0) (cor (ceq x d1) a))) by now apply E_or_l.
+  exact (cgsem_split_l _ _ _ _ _ _ _ _ _ _ (cgsem_sgen_tube_at _ x y (fun z Hz => E_hyp _ _ Hz) Hc) Hx).
+Qed.
+
+Lemma cgsem_sgen_tube_x1 x y : entails phi (ceq x d1) -> J phi (tube_at x y) (papp p y) A.
+Proof.
+  intros Hx; assert (Hc : entails phi (cor (ceq x d0) (cor (ceq x d1) a))) by now apply E_or_r, E_or_l.
+  assert (Hi : cof_le phi phi) by exact (fun z Hz => E_hyp _ _ Hz).
+  apply (cgsem_split_to _ _ _ _ _ _ _ _ _ _ _ (cgsem_sgen_tube_at _ x y Hi Hc) Hc).
+  - apply cgsem_tm_absurd; [exact (proj1 (proj1 (cgsem_sgen_papp_le _ y (cof_le_tl _ _)))) |].
+    apply (entails_bot01 _ x); [apply E_hyp; now left | exact (entails_le _ _ _ Hx (cof_le_tl _ _))].
+  - exact (cgsem_sgen_inner_to _ x y (cof_le_tl _ _) (E_hyp _ _ (in_eq _ _))).
+Qed.
+
+Lemma cgsem_sgen_tube_cof x y : entails phi a -> J phi (tube_at x y) (papp p d1) A.
+Proof.
+  intros Ha; assert (Hc : entails phi (cor (ceq x d0) (cor (ceq x d1) a))) by now apply E_or_r, E_or_r.
+  assert (Hi : cof_le phi phi) by exact (fun z Hz => E_hyp _ _ Hz).
+  set (b := cor (ceq x d1) a).
+  assert (Hb : entails (b :: phi) b) by (apply E_hyp; now left).
+  assert (Lb : cof_le (b :: phi) phi) by apply cof_le_tl.
+  refine (cgsem_split_to _ _ _ _ _ _ _ _ _ _ _ (cgsem_sgen_tube_at _ x y Hi Hc) Hc _
+    (cgsem_split_to _ _ _ _ _ _ _ _ _ _ _ (cgsem_sgen_inner_at _ x y Lb Hb) Hb _ _)).
+  - exact (cgsem_sgen_papp_le _ d1 (cof_le_tl _ _)).
+  - refine (cgsem_tm_le _ _ _ _ _ _ _ _ _ _ (cgsdata_const2 _ _ _ _ _ _ _ _ _ _ D y d1)).
+    apply cof_le_cons_r; [apply (cgsem_le_cons _ _ Lb) | exact (entails_le _ _ _ Ha (cgsem_le_cons _ _ Lb))].
+  - exact (cgsem_sgen_papp_le _ d1 (cgsem_le_cons _ _ Lb)).
+Qed.
+
 End Tube.
 
 (** * The line *)
@@ -146,38 +180,20 @@ Qed.
 
 Lemma cgsem_sgen_line_x0 x y : entails phi (ceq x d0) -> J phi (sgen_line A x y a p) (papp p d1) A.
 Proof.
-  intros Hx; assert (Hc : entails phi (cor (ceq x d0) (cor (ceq x d1) a))) by now apply E_or_l.
-  exact (cgsem_tm_trans _ _ _ _ _ _ _ _ _ (cgsem_sgen_line_tube x y Hc)
-    (cgsem_split_l _ _ _ _ _ _ _ _ _ _
-      (cgsem_sgen_tube_at _ _ _ _ _ _ _ _ _ _ D _ x y (fun z Hz => E_hyp _ _ Hz) Hc) Hx)).
+  intros Hx; exact (cgsem_tm_trans _ _ _ _ _ _ _ _ _ (cgsem_sgen_line_tube x y (E_or_l _ _ _ Hx))
+    (cgsem_sgen_tube_x0 _ _ _ _ _ _ _ _ _ _ D x y Hx)).
 Qed.
 
 Lemma cgsem_sgen_line_x1 x y : entails phi (ceq x d1) -> J phi (sgen_line A x y a p) (papp p y) A.
 Proof.
-  intros Hx; assert (Hc : entails phi (cor (ceq x d0) (cor (ceq x d1) a))) by now apply E_or_r, E_or_l.
-  assert (Hi : cof_le phi phi) by exact (fun z Hz => E_hyp _ _ Hz).
-  refine (cgsem_tm_trans _ _ _ _ _ _ _ _ _ (cgsem_sgen_line_tube x y Hc)
-    (cgsem_split_to _ _ _ _ _ _ _ _ _ _ _ (cgsem_sgen_tube_at _ _ _ _ _ _ _ _ _ _ D _ x y Hi Hc) Hc _ _)).
-  - apply cgsem_tm_absurd;
-      [exact (proj1 (proj1 (cgsem_sgen_papp_le _ _ _ _ _ _ _ _ _ _ D _ y (cof_le_tl _ _)))) |].
-    apply (entails_bot01 _ x); [apply E_hyp; now left | exact (entails_le _ _ _ Hx (cof_le_tl _ _))].
-  - exact (cgsem_sgen_inner_to _ _ _ _ _ _ _ _ _ _ D _ x y (cof_le_tl _ _) (E_hyp _ _ (in_eq _ _))).
+  intros Hx; exact (cgsem_tm_trans _ _ _ _ _ _ _ _ _
+    (cgsem_sgen_line_tube x y (E_or_r _ _ _ (E_or_l _ _ _ Hx))) (cgsem_sgen_tube_x1 _ _ _ _ _ _ _ _ _ _ D x y Hx)).
 Qed.
 
 Lemma cgsem_sgen_line_cof x y : entails phi a -> J phi (sgen_line A x y a p) (papp p d1) A.
 Proof.
-  intros Ha; assert (Hc : entails phi (cor (ceq x d0) (cor (ceq x d1) a))) by now apply E_or_r, E_or_r.
-  assert (Hi : cof_le phi phi) by exact (fun z Hz => E_hyp _ _ Hz).
-  set (b := cor (ceq x d1) a).
-  assert (Hb : entails (b :: phi) b) by (apply E_hyp; now left).
-  assert (Lb : cof_le (b :: phi) phi) by apply cof_le_tl.
-  refine (cgsem_tm_trans _ _ _ _ _ _ _ _ _ (cgsem_sgen_line_tube x y Hc)
-    (cgsem_split_to _ _ _ _ _ _ _ _ _ _ _ (cgsem_sgen_tube_at _ _ _ _ _ _ _ _ _ _ D _ x y Hi Hc) Hc _
-      (cgsem_split_to _ _ _ _ _ _ _ _ _ _ _ (cgsem_sgen_inner_at _ _ _ _ _ _ _ _ _ _ D _ x y Lb Hb) Hb _ _))).
-  - exact (cgsem_sgen_papp_le _ _ _ _ _ _ _ _ _ _ D _ d1 (cof_le_tl _ _)).
-  - refine (cgsem_tm_le _ _ _ _ _ _ _ _ _ _ (cgsdata_const2 _ _ _ _ _ _ _ _ _ _ D y d1)).
-    apply cof_le_cons_r; [apply (cgsem_le_cons _ _ _ Lb) | exact (entails_le _ _ _ Ha (cgsem_le_cons _ _ _ Lb))].
-  - exact (cgsem_sgen_papp_le _ _ _ _ _ _ _ _ _ _ D _ d1 (cgsem_le_cons _ _ _ Lb)).
+  intros Ha; exact (cgsem_tm_trans _ _ _ _ _ _ _ _ _
+    (cgsem_sgen_line_tube x y (E_or_r _ _ _ (E_or_r _ _ _ Ha))) (cgsem_sgen_tube_cof _ _ _ _ _ _ _ _ _ _ D x y Ha)).
 Qed.
 
 Lemma cgsem_sgen_line_y1 x : J phi (sgen_line A x d1 a p) (papp p d1) A.

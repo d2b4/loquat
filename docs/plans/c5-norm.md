@@ -83,10 +83,10 @@ is done.
     data weakened under it (`NbeSemIdJPair.v`, `NbeSemGuardWk.v`),
     and `transport` and `idJ_pair` in the guarded judgments congruent
     in motive and base (`cgsem_transport_cong`,
-    `cgsem_transport_dc_cong`, `cgsem_idJ_pair_cong`);
+    `cgsem_transport_dc_cong`, `cgsem_idJ_pair_cong`), and
+    `sgen_line` and `scontr_path` congruent between two pairs' data
+    (`cgsrel`, `NbeSemGuardScontrCong.v`);
     next the congruence `E_idJ`, `T_idJ`, in parts:
-    - `sgen_line` and `scontr_path` in the guarded judgments congruent
-      in the type, ends, cofibration and path (two `cgsdata`, related);
     - `idJ_pair` congruent in all its data, at a cofibration given as
       data rather than a syntactic pair's, so that a scrutinee's
       reading supplies it;
