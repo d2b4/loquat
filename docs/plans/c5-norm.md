@@ -122,10 +122,10 @@ is done.
     (`NbeFundCodes.v`, `NbeFundEl.v`, `NbeFundLift.v`,
     `NbeFundGlue.v`, `NbeFundTyEq.v`), at C5's new types among them
     (`NbeFundSumId.v`, with `ccode_coh`'s clauses at the codes of sums
-    and identity types). Next, in order:
-    - the circle's eliminator at a composition (C4's `NbeS1ind*.v`,
-      `NbeSemFill.v`, `NbeSemS1indRhs.v`, `NbeSemS1indComRule.v`,
-      `NbeFundS1.v`), several batches;
+    and identity types), and the circle's eliminator at a composition
+    (`NbeS1ind*.v`, `NbeSemFill.v`, `NbeSemS1indRhs.v`,
+    `NbeSemS1indComRule.v`) with the fundamental lemma's cases at the
+    circle (`NbeFundS1.v`). Next:
     - the fundamental lemma, as C4's `NbeFundamental.v`, its cases at
       C5's rules from these.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have

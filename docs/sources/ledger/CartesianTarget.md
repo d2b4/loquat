@@ -520,3 +520,35 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeFundGlue.v` | written | C4's `NbeFundGlue.v`, with the Kan clauses of `com_u`'s codes (`cuhyps_kan_all`) |
 | `CartesianTarget/NbeFundTyEq.v` | written | C4's `NbeFundTyEq.v` |
 | `CartesianTarget/NbeFundSumId.v` | written | C4's `NbeFundCodes.v`, `NbeFundEl.v`, `NbeFundLift.v` and `NbeFundTyEq.v` at booleans and Π types; C4 has no natural numbers, empty type, unit, sums or identity types, new |
+| `CartesianTarget/NbeFundS1.v` | written | C4's `NbeFundS1.v` |
+| `CartesianTarget/NbeS1indCom.v` | written | C4's `NbeS1indCom.v` |
+| `CartesianTarget/NbeS1indComEnd.v` | written | C4's `NbeS1indComEnd.v` |
+| `CartesianTarget/NbeS1indComTy.v` | written | C4's `NbeS1indComTy.v` |
+| `CartesianTarget/NbeS1indCtx.v` | written | C4's `NbeS1indCtx.v` |
+| `CartesianTarget/NbeS1indInst.v` | written | C4's `NbeS1indInst.v` |
+| `CartesianTarget/NbeS1indLine.v` | written | C4's `NbeS1indLine.v` |
+| `CartesianTarget/NbeS1indMove.v` | written | C4's `NbeS1indMove.v` |
+| `CartesianTarget/NbeS1indRule.v` | written | C4's `NbeS1indRule.v` |
+| `CartesianTarget/NbeS1indSelf.v` | written | C4's `NbeS1indSelf.v` |
+| `CartesianTarget/NbeS1indSelfOn.v` | written | C4's `NbeS1indSelfOn.v` |
+| `CartesianTarget/NbeS1indSelfSub.v` | written | C4's `NbeS1indSelfSub.v` |
+| `CartesianTarget/NbeS1indSelfTube.v` | written | C4's `NbeS1indSelfTube.v` |
+| `CartesianTarget/NbeS1indSide.v` | written | C4's `NbeS1indSide.v` |
+| `CartesianTarget/NbeS1indSideTerm.v` | written | C4's `NbeS1indSideTerm.v` |
+| `CartesianTarget/NbeS1indSides.v` | written | C4's `NbeS1indSides.v` |
+| `CartesianTarget/NbeS1indStuck.v` | written | C4's `NbeS1indStuck.v` |
+| `CartesianTarget/NbeS1indStuckInst.v` | written | C4's `NbeS1indStuckInst.v` |
+| `CartesianTarget/NbeS1indStuckSrc.v` | written | C4's `NbeS1indStuckSrc.v` |
+| `CartesianTarget/NbeS1indSub.v` | written | C4's `NbeS1indSub.v` |
+| `CartesianTarget/NbeS1indTermCom.v` | written | C4's `NbeS1indTermCom.v` |
+| `CartesianTarget/NbeS1indTermInst.v` | written | C4's `NbeS1indTermInst.v` |
+| `CartesianTarget/NbeS1indTermLine.v` | written | C4's `NbeS1indTermLine.v` |
+| `CartesianTarget/NbeS1indTermStuck.v` | written | C4's `NbeS1indTermStuck.v` |
+| `CartesianTarget/NbeS1indTermSyntax.v` | written | C4's `NbeS1indTermSyntax.v` |
+| `CartesianTarget/NbeS1indVar.v` | written | C4's `NbeS1indVar.v` |
+| `CartesianTarget/NbeS1indVarRule.v` | written | C4's `NbeS1indVarRule.v` |
+| `CartesianTarget/NbeSemFill.v` | written | C4's `NbeSemFill.v` |
+| `CartesianTarget/NbeSemS1indComRule.v` | written | C4's `NbeSemS1indComRule.v` |
+| `CartesianTarget/NbeSemS1indCong.v` | written | C4's `NbeSemS1indCong.v` |
+| `CartesianTarget/NbeSemS1indNf.v` | written | C4's `NbeSemS1indNf.v` |
+| `CartesianTarget/NbeSemS1indRhs.v` | written | C4's `NbeSemS1indRhs.v` |
