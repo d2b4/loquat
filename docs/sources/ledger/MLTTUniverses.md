@@ -99,7 +99,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Validity/Escape.v` | written | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d` [61] |
 | `MLTTUniverses/Validity/Structural.v` | written | LogRel-Coq `theories/Validity/Irrelevance.v` [62] |
 | `MLTTUniverses/Validity/Introductions/Var.v` | written | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d`, for D3's validity; since 2026-11-15 its lemmas are instances of `LibLogRel/ValidityIntroVarProp.v`'s |
-| `MLTTUniverses/Validity/Introductions/Universe.v` | written | LogRel-Coq `theories/Validity/Introductions/Universe.v` at `9ca549d` [63] |
+| `MLTTUniverses/Validity/Introductions/Universe.v` | written | LogRel-Coq `theories/Validity/Introductions/Universe.v` at `9ca549d`; since 2026-11-15 its theorems are instances of `LibLogRel/ValidityIntroUniverseProp.v`'s [63] |
 | `MLTTUniverses/Validity/Substitution.v` | written | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d` [64]; since 2026-11-15 its lemmas are instances of `LibLogRel/ValiditySubstitutionProp.v`'s |
 | `MLTTUniverses/Validity/Introductions/Nat.v` | written | LogRel-Coq `theories/Validity/Introductions/Nat.v` at `9ca549d` [65] |
 | `MLTTUniverses/Validity/Introductions/Empty.v` | written | LogRel-Coq `theories/Validity/Introductions/Empty.v` at `9ca549d`, `emptyValid`, `emptyValidU` and `emptyElimCongValid` |

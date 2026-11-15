@@ -195,6 +195,7 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/ValidityIntroVarProp.v` | written | LogRel-Coq `theories/Validity/Introductions/Var.v` at `9ca549d`, over the `Prop`-valued relations [144] |
 | `LibLogRel/ValidityIntroEtaProp.v` | written | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, `etaValid`, over the `Prop`-valued relations [145] |
 | `LibLogRel/ValidityIntroSigmaEtaProp.v` | written | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d`, `sigEtaValid`, over the `Prop`-valued relations [146] |
+| `LibLogRel/ValidityIntroUniverseProp.v` | written | LogRel-Coq `theories/Validity/Introductions/Universe.v` at `9ca549d`, `UValid` and `univValid`, over the `Prop`-valued relations; the lifts written here [148] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
@@ -345,3 +346,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 145. `LibLogRel/ValidityIntroEtaProp.v`: moved from `Validity/Introductions/Eta.v` of D3 and D5 on 2026-11-15, generic over the terms and over the relation, whose η, transitivity and the reflexivity on the left of a valid context's relation are hypotheses; the systems' `VTmEq_eta` are its instances.
 146. `LibLogRel/ValidityIntroSigmaEtaProp.v`: moved from `Validity/Introductions/SigmaEta.v` of D3 and D5 on 2026-11-15, generic over the terms and over the relation, whose η for pairs, transitivity and reflexivity on the left are hypotheses; the systems' `VTmEq_pair_eta` are its instance
 147. Deleted on 2026-11-15, fixing the first finding of the review `99fd46dd`: twenty-four declarations kept from LogRel-Coq that nothing in `theories/` or `audit/` read, whose D1 copies `4f8c06e2` had deleted. `LibLogRel/SigIdGenericComp.v` lost all its lemmas, `redtm_id_beta`, `convtm_id`, `ty_comp`, `redtm_comp_beta`, `convtm_comp_app`, `convtm_comp` and the helper `ty_wk_arr`, but `convty_wk1`, written here, which moved to `LibLogRel/SigIdGenericEta.v`, its one reader; the file is deleted. The other files' rows name what each lost.
+148. `LibLogRel/ValidityIntroUniverseProp.v`: moved from `Validity/Introductions/Universe.v` of D3 and D5 on 2026-11-15, generic over the terms and over the relation, whose rules for the universe, decodings and lifts are hypotheses, and over the universe at each level, the decoding and the lift, with their substitution laws (`FormerLaws`, `LiftLaws`); the systems' `VTyEq_U`, `VTyEq_El`, `VTmEq_cLift` and `VTyEq_El_lift` are its instances

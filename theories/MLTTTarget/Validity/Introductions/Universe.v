@@ -2,7 +2,8 @@
     is a valid type at every level above [j]; the decodings of valid
     codes are valid types at the level of their universe; the lift of
     valid codes is valid, and its decoding valid-convertible to that of
-    the code.
+    the code. The theorems are instances of LibLogRel's
+    ValidityIntroUniverseProp.v.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -23,23 +24,27 @@ From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Universe Lift.
-From Loquat.MLTTTarget.Validity Require Import Validity Properties.
+From Loquat.MLTTTarget.Validity Require Import Validity.
+From Loquat.LibLogRel Require ValidityIntroUniverseProp.
 
 Section Universe.
   Context `{GenericTypingProperties}.
 
   Theorem VTyEq_U {l Γ j} : [||-v Γ] -> j < l -> [Γ ||-v<l> U j].
   Proof.
-    intros [S h] hj; exists S; split; [exact h|]; intros Δ σ σ' hσ.
-    destruct (VCtx_wf h hσ) as [wfΔ]; exact (RedTyEq_U wfΔ hj).
+    exact (ValidityIntroUniverseProp.VTyEq_U_prop (Sort := tSort)
+      (FLaws := FormerLaws_term) RedTyEq RedTmEq
+      (fun _ _ _ wfΓ hj => RedTyEq_U wfΓ hj)).
   Qed.
 
   (** The decodings of valid codes. *)
   Theorem VTyEq_El {l Γ j a a'} :
     [Γ ||-v<l> a ≅ a' : U j] -> [Γ ||-v<j> tEl a ≅ tEl a'].
   Proof.
-    intros [S [h ha]]; exists S; split; [exact h|]; intros Δ σ σ' hσ.
-    exact (RedTmEq_U_El (proj2 (ha _ _ _ hσ))).
+    exact (ValidityIntroUniverseProp.VTyEq_El_prop (Sort := tSort)
+      (El := tEl) (Lift := cLift) (FLaws := FormerLaws_term)
+      (LLaws := LiftLaws_term) RedTyEq RedTmEq
+      (fun _ _ _ _ _ h => RedTmEq_U_El h)).
   Qed.
 
   (** Lifts. *)
@@ -47,16 +52,20 @@ Section Universe.
     S j < l' -> [Γ ||-v<l> a ≅ a' : U j] ->
     [Γ ||-v<l'> cLift a ≅ cLift a' : U (S j)].
   Proof.
-    intros hj [S [h ha]]; exists S; split; [exact h|]; intros Δ σ σ' hσ.
-    destruct (VCtx_wf h hσ) as [wfΔ]; split; [exact (RedTyEq_U wfΔ hj)|].
-    exact (RedTmEq_cLift hj (proj2 (ha _ _ _ hσ))).
+    exact (ValidityIntroUniverseProp.VTmEq_Lift_prop (Sort := tSort)
+      (El := tEl) (Lift := cLift) (FLaws := FormerLaws_term)
+      (LLaws := LiftLaws_term) RedTyEq RedTmEq
+      (fun _ _ _ wfΓ hj => RedTyEq_U wfΓ hj)
+      (fun _ _ _ _ _ _ hj h => RedTmEq_cLift hj h)).
   Qed.
 
   Theorem VTyEq_El_lift {l Γ j a a'} :
     [Γ ||-v<l> a ≅ a' : U j] -> [Γ ||-v<j> tEl (cLift a) ≅ tEl a'].
   Proof.
-    intros [S [h ha]]; exists S; split; [exact h|]; intros Δ σ σ' hσ.
-    exact (RedTyEq_El_lift (proj2 (ha _ _ _ hσ))).
+    exact (ValidityIntroUniverseProp.VTyEq_El_lift_prop (Sort := tSort)
+      (El := tEl) (Lift := cLift) (FLaws := FormerLaws_term)
+      (LLaws := LiftLaws_term) RedTyEq RedTmEq
+      (fun _ _ _ _ _ h => RedTyEq_El_lift h)).
   Qed.
 
 End Universe.
