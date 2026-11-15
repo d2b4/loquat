@@ -3,7 +3,10 @@
     reducibly equal arguments to reducibly equal results, are reducibly
     equal at the Π type. The codomain under a weakening and the
     bodies related to themselves are instances of LibLogRel's
-    LogRelIntroPiProp.v.
+    LogRelIntroPiProp.v; β-reduction under a weakening, the bodies'
+    typing over a type convertible to the domain, and the applications
+    and η-expansions of two such abstractions are instances of its
+    LogRelIntroLambdaProp.v.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -29,7 +32,7 @@ From Loquat.MLTTTarget.LogicalRelation Require Import Escape
   Irrelevance Symmetry Transitivity Weakening Reduction Neutral
   Inversion Conversion.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import Pi.
-From Loquat.LibLogRel Require LogRelIntroPiProp.
+From Loquat.LibLogRel Require LogRelIntroPiProp LogRelIntroLambdaProp.
 
 Section Lambda.
   Context `{GenericTypingProperties}.
@@ -77,20 +80,13 @@ Section Lambda.
       inhabited ([Γ ,, A |- G] × [Γ ,, A |- G ≅ G] × [Γ ,, A |- t : G]
         × [Γ ,, A |- u : G] × [Γ ,, A |- t ≅ u : G]).
     Proof.
-      intros tyA cFA.
-      assert (wfΓA : [|- Γ ,, A]) by (apply wfc_cons; [eapply wfc_wft|]; exact tyA).
-      pose proof (RedTyEq_wk (@wk1 Γ A) wfΓA (RedTyEq_prod_dom hΠ)) as hF1.
-      assert (c : [Γ ,, A |- A⟨↑⟩ ≅ F⟨@wk1 Γ A⟩]).
-      { pose proof (convty_wk (@wk1 Γ A) wfΓA cFA) as c.
-        symmetry in c;
-        rewrite wk1_ren_on in c; exact c. }
-      pose proof (htu _ _ _ (@wk1 Γ A) wfΓA (RedTmEq_var0 hF1 c tyA)) as h.
-      replace t[tRel 0 .: (@wk1 Γ A >> tRel)] with t in h by (now bsimpl).
-      replace u[tRel 0 .: (@wk1 Γ A >> tRel)] with u in h by (now bsimpl).
-      replace G[tRel 0 .: (@wk1 Γ A >> tRel)] with G in h by (now bsimpl).
-      destruct (escape_RedTmEq h) as [[tyt tyu ctu]].
-      destruct h as [R [hR _]]; destruct (escape hR) as [[tyG _ cG]].
-      constructor; exact (tyG, cG, tyt, tyu, ctu).
+      exact (LogRelIntroLambdaProp.lam_body_wf_prop
+        (fun _ _ _ _ ρ w c => convty_wk ρ w c) (fun _ _ _ c => CRelationClasses.symmetry c)
+        RedTyEq RedTmEq (fun _ _ _ _ h => escape_RedTyEq h)
+        (fun _ _ _ _ _ h => escape_RedTmEq h) (fun _ _ _ _ _ ρ w h => RedTyEq_wk ρ w h)
+        (fun _ _ _ _ _ h => let 'ex_intro _ R (conj h' _) := h in ex_intro _ R h')
+        (fun _ _ _ _ h => RedTyEq_prod_dom h) (fun _ _ _ _ h c tA => RedTmEq_var0 h c tA)
+        hΠ htu).
     Qed.
 
   End Body.
@@ -100,14 +96,8 @@ Section Lambda.
     [|- Δ] -> [Γ |- A] -> [Γ ,, A |- t : G] -> [Δ |- a : A⟨ρ⟩] ->
     [Δ |- tApp (tLambda A t)⟨ρ⟩ a ⤳* t[a .: (ρ >> tRel)] : G[a .: (ρ >> tRel)]].
   Proof.
-    intros wfΔ tyA tyt tya.
-    pose proof (wft_wk ρ wfΔ tyA) as tyAρ.
-    assert (wfΔA : [|- Δ ,, A⟨ρ⟩]) by (apply wfc_cons; assumption).
-    pose proof (ty_wk (wk_up A ρ) wfΔA tyt) as tytρ.
-    rewrite <- wk_lam.
-    replace t[a .: (ρ >> tRel)] with t⟨wk_up A ρ⟩[a..] by (now bsimpl).
-    replace G[a .: (ρ >> tRel)] with G⟨wk_up A ρ⟩[a..] by (now bsimpl).
-    exact (redtm_beta tyAρ tytρ tya).
+    exact (LogRelIntroLambdaProp.redtm_beta_wk_prop (fun _ _ _ ρ w h => wft_wk ρ w h)
+      (fun _ _ _ _ ρ w h => ty_wk ρ w h) (fun _ _ _ _ _ tA tt tu => redtm_beta tA tt tu) ρ).
   Qed.
 
   (** ** Abstractions *)
@@ -135,27 +125,19 @@ Section Lambda.
     assert (tyR : [Γ |- tLambda A' u : tProd F G]).
     { eapply ty_conv; [exact (ty_lam tyA' tyuA')|].
       apply convty_prod; [exact tyA'|symmetry; exact cFA'|exact cGA']. }
-    assert (happ : forall Δ a b (ρ : Δ ≤ Γ), [|- Δ] -> [Δ ||-<l> a ≅ b : F⟨ρ⟩] ->
-      [Δ ||-<l> tApp (tLambda A t)⟨ρ⟩ a ≅ tApp (tLambda A' u)⟨ρ⟩ b
-        : G[a .: (ρ >> tRel)]]).
-    { intros Δ a b ρ wfΔ hab.
-      destruct (escape_RedTmEq hab) as [[tya tyb _]].
-      destruct (escape_RedTyEq (RedTyEq_cod_wk ρ wfΔ hΠ hab)) as [[_ _ cG]].
-      eapply RedTmEq_redSubst; [exact (htu _ _ _ ρ wfΔ hab)| |].
-      - exact (redtm_beta_wk ρ wfΔ tyA tytA (ty_conv tya (convty_wk ρ wfΔ cFA))).
-      - eapply redtm_conv; [|symmetry; exact cG].
-        exact (redtm_beta_wk ρ wfΔ tyA' tyuA' (ty_conv tyb (convty_wk ρ wfΔ cFA'))). }
-    assert (ceta : inhabited
-      ([Γ ,, F |- eta_expand (tLambda A t) ≅ eta_expand (tLambda A' u) : G])).
-    { assert (wfΓF : [|- Γ ,, F]) by (apply wfc_cons; [eapply wfc_wft|]; exact tyF).
-      pose proof (RedTyEq_wk (@wk1 Γ F) wfΓF hF) as hF1.
-      destruct (escape_RedTyEq hF1) as [[_ _ c1]].
-      assert (c : [Γ ,, F |- F⟨↑⟩ ≅ F⟨@wk1 Γ F⟩]) by (rewrite wk1_ren_on in *; exact c1).
-      pose proof (happ _ _ _ (@wk1 Γ F) wfΓF (RedTmEq_var0 hF1 c tyF)) as h.
-      destruct (escape_RedTmEq h) as [[_ _ ch]].
-      replace G[tRel 0 .: (@wk1 Γ F >> tRel)] with G in ch by (now bsimpl).
-      rewrite 2!wk1_ren_on in ch; constructor; exact ch. }
-    destruct ceta as [ceta].
+    pose proof (LogRelIntroLambdaProp.lam_app_eta_prop
+      (fun _ _ _ ρ w h => wft_wk ρ w h) (fun _ _ _ _ ρ w h => ty_wk ρ w h)
+      (fun _ _ _ _ h c => ty_conv h c) (fun _ _ _ _ ρ w c => convty_wk ρ w c)
+      (fun _ _ _ c => CRelationClasses.symmetry c)
+      (fun _ _ _ _ _ tA tt tu => redtm_beta tA tt tu) (fun _ _ _ _ _ r c => redtm_conv r c)
+      RedTyEq RedTmEq (fun _ _ _ _ h => escape_RedTyEq h)
+      (fun _ _ _ _ _ h => escape_RedTmEq h) (fun _ _ _ _ _ ρ w h => RedTyEq_wk ρ w h)
+      (fun _ _ _ _ _ h => let 'ex_intro _ R (conj h' _) := h in ex_intro _ R h')
+      (fun _ _ _ _ h => RedTyEq_prod_dom h)
+      (fun _ _ _ _ _ _ _ _ h hu => RedTyEq_cod_subst h hu)
+      (fun _ _ _ _ h c tA => RedTmEq_var0 h c tA)
+      (fun _ _ _ _ _ _ _ h r r' => RedTmEq_redSubst h r r')
+      hΠ htu tyA tyA' cFA cFA') as [happ [ceta]].
     pose proof hΠ as [R h]; exists R; split; [exact h|].
     destruct (LogRel_prod_inv h) as [ΠA [RA [RB [eD [eC [hdom [hcod hE]]]]]]].
     pose proof (redtywf_whnf (redR _ _ _ _ ΠA) whnf_tProd) as eR.
