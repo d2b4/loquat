@@ -843,3 +843,53 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- `LibLogRel` states twenty-four declarations, kept from LogRel-Coq,
+  that nothing in `theories/` or `audit/` reads and that are no headline
+  theorems; `4f8c06e2` deleted D1's copies of most of them and missed
+  these library copies, which other systems' same-named declarations
+  hid from a count by name until (p6) moved those into the library. In
+  `theories/LibLogRel/`: `GenericDeterminism.v`'s `redtm_whnf`,
+  `redtmwf_whnf` and `whredtm_whnf`; `GenericJudgments.v`'s
+  `well_formed_well_typed`; `GenericProperties.v`'s
+  `redtmwf_meta_conv_ty`; `LogRelIntroApplication.v`'s `codSubst`;
+  `LogRelIntroPi.v`'s `LRPiPoly`; `LogRelInversion.v`'s `invLRne`;
+  `LogRelReductionLemmas.v`'s `redwfSubst` and `redwfSubstTmEq`;
+  `LogRelUniverse.v`'s `LtSubst`, `ltInd` and `wfCtx`;
+  `SigIdGenericComp.v`'s `ty_wk_arr`, `redtm_id_beta`, `convtm_id`,
+  `ty_comp`, `redtm_comp_beta`, `convtm_comp_app` and `convtm_comp`
+  (all its lemmas but `convty_wk1`); `SigIdGenericDerived.v`'s
+  `convneu_simple_app` and `ty_id'`; `SigIdGenericEta.v`'s
+  `redtmwf_appwk`; `ValidityEscape.v`'s `escapeValidTy`. Found by a
+  reader scan from the uses outside the library, hints, instances and
+  tactics counted as uses; the GenericDeterminism and SigIdGenericComp
+  lemmas read only each other. Fixing it removes about 290 lines no
+  proof needs and the headers' credits for them; nothing builds on
+  them. Fix in one batch: delete them, rescan for what the deletions
+  orphan, fix the headers and ledger notes that name them, and grep D1
+  to D5 for unused copies, as `reviewing.md` asks.
+- Twenty-three imports of `LibLogRel` files load a module that no other
+  import of the file reaches and that the file does not need: each
+  removal alone compiled against the built tree.
+  `LogRelIntroApplication.v`'s `LogRelReduction`;
+  `LogRelIntroEmpty.v`'s `LogRelInstKripke` and `LogRelWeakening`;
+  `LogRelIntroId.v`'s `LogRelInstKripke`, `LogRelReduction`,
+  `LogRelWeakening` and `LogRelIntroUniverse`; `LogRelIntroSigma.v`'s
+  `LogRelIntroUniverse` and `LogRelIntroPoly`;
+  `LogRelIntroUniverse.v`'s `SigIdGenericEta`; `LogRelPrelude.v`'s
+  `NotationsLogRel`; `NotationsLogRel.v`'s `JudgmentNotations`;
+  `SigIdConvNeuProperties.v`'s, `SigIdRedTermProperties.v`'s,
+  `SigIdTypingProperties.v`'s and `WellTypedForms.v`'s
+  `SubstNotations`; `ValidityIntroEmpty.v`'s, `ValidityIntroLambda.v`'s
+  and `ValidityIntroSimpleArr.v`'s `ValidityIntroVar`;
+  `ValidityIntroPi.v`'s `LogRelIntroPi`; `ValidityIntroPoly.v`'s
+  `ValidityIntroUniverse`; `ValidityIntroUniverse.v`'s and
+  `ValidityIntroVar.v`'s `ValidityEscape`. The check covered the 174
+  files the window since `97917c6d` touched, compile-testing only
+  imports that a closure and token filter left. Fixing it spares those
+  loads and states each file's dependencies truly; a file above that
+  relied on a module loaded only through a removed import then takes
+  the import itself. Fix in one batch: remove them, rebuild, and keep
+  any whose removal breaks a file above; also the first finding's
+  deletions may leave imports unneeded, so rerun the check on the files
+  it touches if both land together.
