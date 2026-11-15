@@ -11,6 +11,9 @@
     read back alike ([gl_reify], [nf_of_unique]); and the pairs'
     cofibrations, moved there, are equivalent to its one cofibration, by
     the stability of a pair's reading ([cper_id_cstab], [gio_cof]).
+    Those moves are stated at any stage that factors through a clause's
+    unifier, of which the unifier of two clauses joined is one;
+    GluingIdSource.v uses them at the source.
 
     Source: Written here, following C5's GluingComIdNe.v (the tube at a
     clause reified) and GluingComIdClauses.v ([entails_overlap]).
@@ -83,26 +86,27 @@ Proof.
   exact (PT s x Ha).
 Qed.
 
-(** * At the unifier of two clauses joined *)
+(** * At a stage through a clause's unifier *)
 
+(** A stage [th] that factors through a clause's unifier, as the
+    unifier of two clauses joined does, of tail [s] and head [x]. *)
 Section Move.
-Variables (C J : list Normal.eqn).
-Hypothesis Fac : forall n, dsubst (face_mgu J) (face_mgu C n) = face_mgu J n.
-Local Notation th := (face_mgu J).
+Variables (C : list Normal.eqn) (th s : stage) (x : dim).
+Hypotheses (Fac : forall n, dsubst th (face_mgu C n) = th n) (Fs : forall i, th (S i) = s i) (Fx : th 0 = x).
 
-Lemma gio_fs : seq (dcomp th (sC C)) (sC J).
-Proof. intros i; unfold NbeStageCases.face_stage, dcomp; cbn; exact (Fac (S i)). Qed.
+Lemma gio_fs : seq (dcomp th (sC C)) s.
+Proof. intros i; unfold NbeStageCases.face_stage, dcomp; cbn; rewrite <- Fs; exact (Fac (S i)). Qed.
 
-Lemma gio_env : ceenv (cenv_shift th (Es (sC C))) (Es (sC J)).
+Lemma gio_env : ceenv (cenv_shift th (Es (sC C))) (Es s).
 Proof. exact (ceenv_trans _ _ _ (ceenv_shift_comp _ _ _ G) (ceenv_shift_seq _ _ _ G gio_fs)). Qed.
 
-Lemma gio_seq : seq (dcomp th (Dp (sC C) (face_mgu C 0))) (Dp (sC J) (face_mgu J 0)).
+Lemma gio_seq : seq (dcomp th (Dp (sC C) (face_mgu C 0))) (Dp s x).
 Proof.
-  intros [| i]; [exact (Fac 0) |]; unfold dcomp; cbn [dscons].
+  intros [| i]; [exact (eq_trans (Fac 0) Fx) |]; unfold dcomp; cbn [dscons].
   rewrite dsubst_comp; apply dsubst_ext; intros k; exact (gio_fs k).
 Qed.
 
-Lemma gio_tube : comp_eq (comp_shift th (tc C)) (tc J).
+Lemma gio_tube : comp_eq (comp_shift th (tc C)) (ctube T rho delta s x).
 Proof.
   exact (comp_eq_trans _ _ _ (comp_eq_shift_eval _ _ _ _ (GS _)) (comp_eq_eval _ _ _ _ _ gio_env gio_seq)).
 Qed.
@@ -113,13 +117,13 @@ Proof. rewrite (proj1 dsubst_comp_all); exact (proj1 dsubst_ext_all Z _ _ Fac). 
 Lemma gio_dctx : dctx th (W (face_mgu C)) = W th.
 Proof. rewrite map_map; apply map_ext; exact gio_ty. Qed.
 
-Lemma gio_path : comp_eq (comp_shift th (cidpath (tc C))) (cidpath (tc J)).
+Lemma gio_path : comp_eq (comp_shift th (cidpath (tc C))) (cidpath (ctube T rho delta s x)).
 Proof. exact (comp_eq_idpath _ _ gio_tube). Qed.
 
 Hypotheses (HC : In C Cs) (Hok : clause_ok C = true).
 
-(** The path of the clause's pair, at the unifier of the two joined. *)
-Lemma gio_gl : gl l Y (Es (sC J)) (Dp (sC J) (face_mgu J 0)) (W th) (ty_dsubst th X) (tm_dsubst th (p C)) (cidpath (tc J)).
+(** The path of the clause's pair, at the stage. *)
+Lemma gio_gl : gl l Y (Es s) (Dp s x) (W th) (ty_dsubst th X) (tm_dsubst th (p C)) (cidpath (ctube T rho delta s x)).
 Proof.
   destruct (Hcp C HC Hok) as (_ & _ & _ & _ & Hg).
   pose proof (gl_dsubst _ th _ _ _ _ _ _ _ (GS _) (creg_idpath _ (creg_eval _ _ _ (GS _))) Hg) as K.
@@ -128,21 +132,21 @@ Proof.
     (creg_idpath _ (creg_eval _ _ _ (GS _))) gio_path K).
 Qed.
 
-Lemma gio_gtie : gtie (W th) (ty_dsubst th X) (tm_dsubst th (p C)) (cidpath (tc J)).
+Lemma gio_gtie : gtie (W th) (ty_dsubst th X) (tm_dsubst th (p C)) (cidpath (ctube T rho delta s x)).
 Proof.
   pose proof (gtie_dsubst th _ _ _ _ (creg_idpath _ (creg_eval _ _ _ (GS _))) (gio_tie C HC Hok)) as K.
   rewrite gio_dctx, gio_ty in K.
   exact (gtie_ext _ _ _ _ _ (creg_idpath _ (creg_eval _ _ _ (GS _))) gio_path K).
 Qed.
 
-Lemma gio_sat_j : Semantics.sat (dcomp (sC J) delta) a.
+Lemma gio_sat_j : Semantics.sat (dcomp s delta) a.
 Proof.
   exact (proj1 (Semantics.sat_ext _ _ _ (fun n => gio_seq (S n))) (Semantics.sat_mono _ th _ (gio_sat C HC Hok))).
 Qed.
 
-(** The cofibration of the clause's pair, at the unifier of the two
-    joined, is equivalent to the reading's there. *)
-Lemma gio_cof : exists cfJ, cidp (tc J) cfJ /\ entails [csubst th (c C)] cfJ /\ entails [cfJ] (csubst th (c C)).
+(** The cofibration of the clause's pair, at the stage, is equivalent
+    to the reading's there. *)
+Lemma gio_cof : exists cfJ, cidp (ctube T rho delta s x) cfJ /\ entails [csubst th (c C)] cfJ /\ entails [cfJ] (csubst th (c C)).
 Proof.
   destruct (Hcp C HC Hok) as ((cf' & Hc & H1 & H2) & _).
   pose proof (cper_id_cstab _ _ _ _ _ _ _ (GS _) (gio_model (sC C) (face_mgu C 0) (gio_sat C HC Hok))) as St.
@@ -173,13 +177,14 @@ Proof.
     by (intros n; exact (face_mgu_factor C _ (dvar n) Hok S1)).
   assert (F2 : forall n, dsubst (face_mgu (C ++ C')) (face_mgu C' n) = face_mgu (C ++ C') n)
     by (intros n; exact (face_mgu_factor C' _ (dvar n) Hok' S2)).
-  destruct (gio_cof C _ F1 HC Hok) as (cfA & HA & A1 & _).
-  destruct (gio_cof C' _ F2 HC' Hok') as (cfB & HB & _ & B2).
+  assert (Fs : forall i, face_mgu (C ++ C') (S i) = sC (C ++ C') i) by reflexivity.
+  destruct (gio_cof C _ _ _ F1 Fs eq_refl HC Hok) as (cfA & HA & A1 & _).
+  destruct (gio_cof C' _ _ _ F2 Fs eq_refl HC' Hok') as (cfB & HB & _ & B2).
   split.
-  - pose proof (cper_id_path _ _ _ _ _ _ _ _ (GS _) (gio_model (sC (C ++ C')) (face_mgu (C ++ C') 0) (gio_sat_j C _ F1 HC Hok)) HA) as (_ & Pc).
+  - pose proof (cper_id_path _ _ _ _ _ _ _ _ (GS _) (gio_model _ _ (gio_sat_j C _ _ _ F1 Fs eq_refl HC Hok)) HA) as (_ & Pc).
     destruct (cper_crb_self _ _ _ _ (GS _) Pc) as (n & Rn).
-    pose proof (gl_reify _ _ _ _ _ _ _ _ _ (GS _) (gio_gl C _ F1 HC Hok) (gio_gtie C _ F1 HC Hok) Pc Rn) as N1.
-    pose proof (gl_reify _ _ _ _ _ _ _ _ _ (GS _) (gio_gl C' _ F2 HC' Hok') (gio_gtie C' _ F2 HC' Hok') Pc Rn) as N2.
+    pose proof (gl_reify _ _ _ _ _ _ _ _ _ (GS _) (gio_gl C _ _ _ F1 Fs eq_refl HC Hok) (gio_gtie C _ _ _ F1 Fs eq_refl HC Hok) Pc Rn) as N1.
+    pose proof (gl_reify _ _ _ _ _ _ _ _ _ (GS _) (gio_gl C' _ _ _ F2 Fs eq_refl HC' Hok') (gio_gtie C' _ _ _ F2 Fs eq_refl HC' Hok') Pc Rn) as N2.
     exact (nf_of_unique _ _ _ _ _ N1 N2).
   - rewrite (cidp_unique _ (proj1 (creg_eval _ _ _ (GS _))) _ _ HA HB) in A1.
     exact (entails1_trans _ _ _ A1 B2).

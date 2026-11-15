@@ -33,17 +33,13 @@ is done.
           - (n5d5c6c) identity types, from their parts, in parts, in order
             (the stuck composition, glued as a neutral where the base and
             the tube at every consistent clause are not all pairs, is
-            `GluingComIdNe.v`'s `gcom_id_ne`):
-            - (n5d5c6c2b2) the facts that GluingComIdClauses.v's
-              `com_id_pair_clauses` takes at the clauses' unifiers, from
-              the gluing, in parts, in order (the tube's pair at each
-              consistent clause, its path typed and constant under its
-              cofibration, as functions of the clause, is
-              GluingIdClausePairs.v's `gip_clauses`; the base's pair is
-              GluingIdPart.v's `gip_base`; their agreement at the unifier of
-              two clauses joined is GluingIdOverlap.v's `gio_overlap`):
-              - (n5d5c6c2b2c) the paths at the source equal to the base's
-                on the cofibration;
+            `GluingComIdNe.v`'s `gcom_id_ne`; where they are all pairs,
+            the facts that GluingComIdClauses.v's `com_id_pair_clauses`
+            takes are GluingIdClausePairs.v's `gip_clauses` (the tube's
+            pairs), GluingIdPart.v's `gip_base` (the base's),
+            GluingIdOverlap.v's `gio_overlap` (their agreement at the
+            unifier of two clauses joined) and GluingIdSource.v's
+            `gis_source` (the paths at the source equal to the base's)):
             - (n5d5c6c3) `gkan_id`, as `gkan_sum`: the premises at the path
               type (NbeIdPrem.v in the completeness model), the path glued
               at it, and the case split of NbeKanIdNe.v's `id_kan_com`.
