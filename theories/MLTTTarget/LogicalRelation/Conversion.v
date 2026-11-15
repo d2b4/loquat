@@ -1,8 +1,12 @@
 (** Reducible equality in D5's logical relation: the term relation of
     every derivation is reducible equality at its left type
-    (LogRel_RedTmEq), and
-    reducible equality is transported along reducibly convertible
-    types.
+    (LogRel_RedTmEq), and reducible equality is transported along
+    reducibly convertible types. The lemmas are generic over the terms
+    and the relation and come from LibLogRel.LogRelConversionProp,
+    abbreviated here at this system's relation, its symmetry,
+    transitivity and irrelevance, and its closure under equivalent term
+    relations; conversion (RedTmEq_conv), a headline theorem, is
+    restated here and proved by the library's.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -23,44 +27,34 @@ From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.LogicalRelation Require Import TransitivityCases
   Irrelevance Symmetry Transitivity.
+From Loquat.LibLogRel Require LogRelConversionProp.
 
+(** LibLogRel's lemmas at this system's relation. *)
+Notation LogRel_RedTmEq := (LogRelConversionProp.LogRel_RedTmEq_prop LogRel
+  (fun _ _ _ _ _ h => LogRel_sym h) (fun _ _ _ _ _ _ _ _ h h' => LogRel_trans h h')
+  (fun _ _ _ _ _ _ _ _ h h' => LogRel_irrel h h')).
+Notation RedTyEq_LogRel := (LogRelConversionProp.RedTyEq_LogRel_prop LogRel
+  (fun _ _ _ _ _ h => LogRel_sym h) (fun _ _ _ _ _ _ _ _ h h' => LogRel_trans h h')
+  (fun _ _ _ _ _ _ _ _ h h' => LogRel_irrel h h')
+  (fun _ _ _ _ _ _ h e => LR_rel_equiv h e)).
+Notation RedTyEq_refl_l := (LogRelConversionProp.RedTyEq_refl_l_prop LogRel
+  (fun _ _ _ _ _ h => LogRel_sym h) (fun _ _ _ _ _ _ _ _ h h' => LogRel_trans h h')).
+Notation RedTmEq_refl_l := (LogRelConversionProp.RedTmEq_refl_l_prop LogRel
+  (fun _ _ _ _ _ h => LogRel_sym h) (fun _ _ _ _ _ _ _ _ h h' => LogRel_trans h h')
+  (fun _ _ _ _ _ _ _ _ h h' => LogRel_irrel h h')).
+
+(** Conversion, a headline theorem, restated at this system's notation. *)
 Section Conversion.
   Context `{GenericTypingProperties}.
-
-  (** ** Term relations as reducible equality *)
-
-  (** The term relation of a derivation is reducible equality at its
-      left type. *)
-  Lemma LogRel_RedTmEq {l Γ A B R} :
-    LogRel l Γ A B R -> RelEquiv R (fun t u => [Γ ||-<l> t ≅ u : A]).
-  Proof.
-    intros h t u; split.
-    - intros hR; exists R; split; [|exact hR].
-      exact (proj1 (LogRel_trans h (LogRel_sym h))).
-    - intros [R' [h' hR']]; exact (proj1 (LogRel_irrel h' h t u) hR').
-  Qed.
-
-  Lemma RedTyEq_LogRel {l Γ A B} :
-    [Γ ||-<l> A ≅ B] -> LogRel l Γ A B (fun t u => [Γ ||-<l> t ≅ u : A]).
-  Proof. intros [R h]; exact (LR_rel_equiv h (LogRel_RedTmEq h)). Qed.
-
-  Lemma RedTyEq_refl_l {l Γ A B} : [Γ ||-<l> A ≅ B] -> [Γ ||-<l> A].
-  Proof. intros h; exact (RedTyEq_trans h (RedTyEq_sym h)). Qed.
-
-  (** ** Conversion *)
 
   (** Reducible equality at a type is reducible equality at every type
       reducibly convertible to it. *)
   Lemma RedTmEq_conv {l l' Γ t u A B} :
     [Γ ||-<l> A ≅ B] -> [Γ ||-<l'> t ≅ u : B] -> [Γ ||-<l> t ≅ u : A].
   Proof.
-    intros [R h] [R' [h' hR']]; exists R; split.
-    - exact (proj1 (LogRel_trans h (LogRel_sym h))).
-    - exact (proj2 (LogRel_irrel_right h h' t u) hR').
+    exact (LogRelConversionProp.RedTmEq_conv_prop LogRel
+      (fun _ _ _ _ _ h => LogRel_sym h) (fun _ _ _ _ _ _ _ _ h h' => LogRel_trans h h')
+      (fun _ _ _ _ _ _ _ _ h h' => LogRel_irrel_right h h')).
   Qed.
-
-  Lemma RedTmEq_refl_l {l Γ t u A} :
-    [Γ ||-<l> t ≅ u : A] -> [Γ ||-<l> t : A].
-  Proof. intros h; exact (RedTmEq_trans h (RedTmEq_sym h)). Qed.
 
 End Conversion.
