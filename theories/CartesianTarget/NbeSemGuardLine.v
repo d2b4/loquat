@@ -3,13 +3,15 @@
     dimension binder whose sides are equal at a level ([cgline_lvl]),
     and Kan ([cgkan_line], NbeKanLine.v's [ckan_line]), at every pair
     of guarded substitutions; the lines judged over every related
-    substitution at [P :: Γ] are such lines; and a line's instance at
-    a direction. They are the premises of composition in the guarded
+    substitution at [P :: Γ] are such lines, and so is a family's
+    instance under the binder at a guarded term ([cgkan_line_subst1]);
+    and a line's instance at a direction. They are the premises of composition in the guarded
     judgments (NbeSemGuardCom.v). A part of C5's Norm
     (docs/plans/c5-norm.md).
 
     Source: Written here, following C5's NbeKanLine.v ([ckan_line])
-    and NbeSemJudg.v ([csem_ty_lvl]), restated over guarded
+    and NbeSemJudg.v ([csem_ty_lvl]), and, for a family's instance,
+    NbeSemGuardSigma.v's [cgsem_family_at], restated over guarded
     substitutions.
 
     System: CartesianTarget. Layer: algorithms.
@@ -56,4 +58,31 @@ Proof.
   rewrite !ty_subst_dsubst1; unfold ty_dsubst1; apply (proj2 (cteq_ty_dsubst _ _ _ _ _ _ _ _ _ G G')).
   refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ G G' G G' (ceenv_refl _) _ (ceenv_refl _) _ T);
     apply seq_dsubst1.
+Qed.
+
+(** * Instances of a family at a guarded term *)
+
+(** A family judged under a dimension binder over every related
+    substitution, at a guarded term: a line Kan at guarded
+    substitutions, and its sides equal there. *)
+Lemma cgkan_line_subst1 phi Gamma PT cg kg l S D D' w w' :
+  ckan_line (cshift_ctx phi) (S :: dshift_ctx (PT :: Gamma)) l D D' ->
+  cgsem_tm_eq (cshift_ctx phi) (dshift_ctx Gamma) (ty_dshift PT) (cshift cg) (tm_dshift kg) w w' S ->
+  cgkan_line phi Gamma PT cg kg l (ty_subst1 w D) (ty_subst1 w' D').
+Proof.
+  intros K Hw delta tau rho tau' rho' G G' Hl El.
+  rewrite !ty_subst_subst1, !ty_subst1_up.
+  apply (K _ _ _ _ _ G G' Hl); intros sigma x; split; [exact (proj1 (El sigma x)) |].
+  exact (proj2 Hw _ _ _ _ _ (Hl sigma x) (cereg_shift _ _ G) (cereg_shift _ _ G') (El sigma x)).
+Qed.
+
+Lemma cgline_lvl_subst1 phi Gamma PT cg kg l S D D' w w' :
+  csem_ty_lvl (cshift_ctx phi) (S :: dshift_ctx (PT :: Gamma)) l D D' ->
+  cgsem_tm_eq (cshift_ctx phi) (dshift_ctx Gamma) (ty_dshift PT) (cshift cg) (tm_dshift kg) w w' S ->
+  cgline_lvl phi Gamma PT cg kg l (ty_subst1 w D) (ty_subst1 w' D').
+Proof.
+  intros HD Hw delta tau rho tau' rho' Hs G G' E.
+  rewrite !ty_subst_subst1, !ty_subst1_up.
+  apply (HD _ _ _ _ _ Hs G G'); split; [exact (proj1 E) |].
+  exact (proj2 Hw _ _ _ _ _ Hs G G' E).
 Qed.
