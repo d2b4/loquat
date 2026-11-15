@@ -62,16 +62,20 @@ Proof. intros HA H zeta; exact (csem_tm_ctx_conv _ _ _ _ _ _ _ (HA zeta) (H zeta
 
 (** * Typings of codes *)
 
-(** A typing of a term that is no split, composition or eliminator of
-    the circle, with the premises of a code. *)
+(** A typing of a term that is no split, composition, eliminator of
+    the circle, successor or eliminator of the natural numbers, with
+    the premises of a code. *)
 Lemma cv_typing_code phi Gamma t l : cv_has phi Gamma t (TU l) -> cv_ty phi Gamma (TU l) ->
   (forall a t1 b u, t <> tsplit a t1 b u) -> (forall B r r' a t1 b, t <> com B r r' a t1 b) ->
-  (forall C b k x, t <> s1ind C b k x) -> ccode_coh phi Gamma t -> cv_typing phi Gamma t (TU l).
+  (forall C b k x, t <> s1ind C b k x) -> (forall n, t <> tsucc n) ->
+  (forall C z s n, t <> natrec C z s n) -> ccode_coh phi Gamma t -> cv_typing phi Gamma t (TU l).
 Proof.
-  intros H KU Hs Hc Hi Hd; split; [exact H | split; [| split; [| split; [| split; [exact Hd | exact KU]]]]].
+  intros H KU Hs Hc Hi Hsu Hn Hd.
+  split; [exact H | split; [| split; [| split; [| split; [exact Hd | split; [| exact KU]]]]]].
   - intros a t1 b u E; destruct (Hs _ _ _ _ E).
   - intros B r r' a t1 b E; destruct (Hc _ _ _ _ _ _ E).
   - intros C b k x E; destruct (Hi _ _ _ _ E).
+  - split; [intros n E; destruct (Hsu _ E) | intros C z s n E; destruct (Hn _ _ _ _ E)].
 Qed.
 
 Ltac ccode_typing := apply cv_typing_code; [| | intros * E; discriminate E ..| ].

@@ -125,9 +125,28 @@ is done.
     and identity types), and the circle's eliminator at a composition
     (`NbeS1ind*.v`, `NbeSemFill.v`, `NbeSemS1indRhs.v`,
     `NbeSemS1indComRule.v`) with the fundamental lemma's cases at the
-    circle (`NbeFundS1.v`). Next:
+    circle (`NbeFundS1.v`), and its cases at the terms of the natural
+    numbers, the empty type and unit (`NbeFundNat.v`, the motive
+    keeping the premises of a successor and of `natrec`, `cnat_coh`;
+    decisions.md, 2026-11-15), of sums (`NbeFundSum.v`) and of
+    identity types but `E_idJ` (`NbeFundId.v`, an identity type's ends
+    read from its well-formedness in the model). Next:
+    - `idJ`'s congruence between types and motives that `cv_tyeq`
+      relates (`E_idJ`). `csem_idJ` asks `ckv A A'` and `ckv C C'`,
+      which `cv_tyeq` does not give, since `ckv` of a pair is not
+      closed under `TE_split`; with equal sides `cv_idJ` gives
+      `T_idJ`. Restate `csem_idJ`, through `cper_idJ_stage`,
+      `cgsem_idJ_under_cong` and the guarded judgments' congruences
+      that take a pair (`NbeSemGuardTransport.v`, `NbeSemGuardDc.v`,
+      `NbeSemGuardScontrCong.v`, `NbeSemGuardIdJ.v`,
+      `NbeSemIdJStage.v`), over a pair each side of which is valid,
+      equal and Kan as a relation (`csv`, `ckanv`). Those congruences
+      read the pair by `ckv_csv`, `ckanv_ckv`, `ckv_eq`, `ckv_l`,
+      `ckv_dshift`, `ckv_dsubst`, `ckv_le` and `ckv_wk_up`; the last
+      needs `ckanv` under substitutions of terms, as `ckv_subst`.
     - the fundamental lemma, as C4's `NbeFundamental.v`, its cases at
-      C5's rules from these.
+      C5's rules from these, `NbeFundNat.v`'s, `NbeFundSum.v`'s and
+      `NbeFundId.v`'s.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
     their clauses at the new types.
     C4's readings of a stuck composition on

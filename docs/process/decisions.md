@@ -17,6 +17,24 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-15: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): the motive of a typing in C5's fundamental
+  lemma, part (n4) of C5's Norm. `E_natrec_zero` and `E_natrec_succ`
+  premise only the typing of their `natrec`, whose motive gives the
+  `natrec` in the model but not its base, step and scrutinee, which
+  `csem_natrec_zero` and `csem_natrec_succ` ask, nor the predecessor
+  of a successor scrutinee. Options: (a) a clause in the motive
+  (`cnat_coh`, NbeFundMotive.v) keeping the premises of `T_succ` and of
+  `T_natrec`, the predecessor of a successor scrutinee among them, as
+  `cs1ind_coh` keeps `T_s1ind`'s for `E_s1ind_loop`; (b) premises
+  added to the two rules, as `E_sumrec_inl` has, which reopens C5's
+  Stab inductions; (c) semantic inversions of `natrec` and of the
+  successor in the model. Chosen (a): it touches only the fundamental
+  lemma's files, where (b) touches C5's specification and (c) the
+  model. Reversing it costs NbeFundMotive.v's clause and the few
+  places that take the motive apart; it stops being cheap once (n5)
+  reads the motive. Decided under the reversible-decision rule; the
+  owner may overturn it.
 - 2026-11-14: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): the route of `idJ` at a pair in C5's
   completeness model, part (n4) of C5's Norm. `vidJ` evaluates

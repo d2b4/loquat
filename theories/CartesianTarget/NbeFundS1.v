@@ -52,8 +52,9 @@ Proof.
   - intros C1 b1 l1 x1 E; injection E as <- <- <- <-.
     exact (Logic.conj HC (Logic.conj (proj1 Hb) (Logic.conj (proj1 Hl) (Logic.conj (proj1 H0) (Logic.conj (proj1 H1)
       (Logic.conj (proj1 Hx) (proj1 (proj2 (proj2 Hx))))))))).
-  - split; [| exact (cv_ty_subst1 _ _ _ _ _ (proj1 Hx) HC)].
-    split; [intros * [E | E]; discriminate E | repeat split; intros * E; discriminate E].
+  - split; [| split; [| exact (cv_ty_subst1 _ _ _ _ _ (proj1 Hx) HC)]].
+    + split; [intros * [E | E]; discriminate E | repeat split; intros * E; discriminate E].
+    + split; intros * E; discriminate E.
 Qed.
 
 (** * Equalities *)

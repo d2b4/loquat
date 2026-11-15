@@ -107,7 +107,7 @@ Lemma cfund_com_glue phi Gamma a T f B r r' c t b :
   cv_tmeq phi Gamma (com (TGlue a T f B) r r' c t b) (com_glue a T f B r r' c t b)
     (ty_dsubst1 r' (TGlue a T f B)).
 Proof.
-  intros (_ & _ & Hcoh & _ & _ & KA); split; [| exact KA]; clear KA.
+  intros (_ & _ & Hcoh & _ & _ & _ & KA); split; [| exact KA]; clear KA.
   destruct (Hcoh _ _ _ _ _ _ eq_refl) as (KG & Ht & Hb & Htb); clear Hcoh.
   intros zeta; pose proof (cv_ty_dsubst (dup zeta) _ _ _ KG) as KG'.
   rewrite <- CartesianInterval_Conj.Stability.cshift_ctx_dsubst, <- dshift_ctx_dsubst in KG'; cbn [ty_dsubst] in KG'.
