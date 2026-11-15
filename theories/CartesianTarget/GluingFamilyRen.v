@@ -105,10 +105,10 @@ Section Family.
           (comp_eq_ren_papp _ _ _) (proj2 (LA dvar r _ _ Hxi HD) _ _ _ (H r))).
     (* sums *)
     - exact (glu_sum_ren l G Gext xi _ _ _ _ _ _ _ _ _ _ Gr HA HB
-        (IHA _ dvar (cereg_ren _ _ (cereg_shift _ _ Gr)) xi) (IHB _ dvar (cereg_ren _ _ (cereg_shift _ _ Gr)) xi) HP HE).
+        (fun s => IHA _ s (cereg_ren _ _ (cereg_shift _ _ Gr)) xi) (fun s => IHB _ s (cereg_ren _ _ (cereg_shift _ _ Gr)) xi) HP HE).
     (* identity types *)
     - exact (glu_id_ren l G Gext xi _ _ _ _ _ _ _ _ _ _ _ Gr HA HB
-        (IHA _ dvar (cereg_ren _ _ (cereg_shift _ _ Gr)) xi) (IHB _ dvar (cereg_ren _ _ (cereg_shift _ _ Gr)) xi) HP HE).
+        (fun s => IHA _ s (cereg_ren _ _ (cereg_shift _ _ Gr)) xi) (fun s => IHB _ s (cereg_ren _ _ (cereg_shift _ _ Gr)) xi) HP HE).
     (* a Glue type off its cofibration *)
     - assert (Gs := fun s => cereg_shift s _ Gr).
       assert (Gsx := fun s => cereg_shift s _ Gx).

@@ -174,22 +174,29 @@ Definition gsum_ty A B rho delta PA PB : gtype :=
     exists T1 T2, ty_eq [] Gamma T (TSum T1 T2) /\ gsum_parts A B rho delta PA PB Gamma T1 T2.
 
 (** A term of a sum type: at the identity stage, its computation reads an
-    injection, which the term equals, with its payload glued at the part;
-    or a neutral, a normal form of the term. *)
+    injection, which the term equals, with its payload glued at the part
+    at every later stage, as [gfam] holds arguments, for reification,
+    which reads the payload under later stages and has no injectivity of
+    [tinl] to name another; or a neutral, a normal form of the term. *)
 Definition gsum_tm A B rho delta PA (EA : (nat -> nat) -> stage -> gterm) PB
     (EB : (nat -> nat) -> stage -> gterm) : gterm :=
   fun Gamma T u c => gbase (TSum A B) rho delta Gamma T u c /\
     exists T1 T2, ty_eq [] Gamma T (TSum T1 T2) /\ gsum_parts A B rho delta PA PB Gamma T1 T2 /\
     ((cinl c /\ exists v, tm_eq [] Gamma u (tinl v) (TSum T1 T2) /\
-        EA (fun n => n) dvar Gamma T1 v (cout c)) \/
+        gout EA (fun n => n) dvar Gamma T1 v (cout c)) \/
      (cinr c /\ exists v, tm_eq [] Gamma u (tinr v) (TSum T1 T2) /\
-        EB (fun n => n) dvar Gamma T2 v (cout c)) \/
+        gout EB (fun n => n) dvar Gamma T2 v (cout c)) \/
      (exists e, cneut_sum c e /\ nf_of Gamma T u e)).
 
 (** An identity type's parts: its type related to its closure in the
     completeness model; its type and its path type glued to their
     closures at every renaming and stage, as [teq_id] holds them; and its
-    endpoints glued to theirs. *)
+    endpoints glued to theirs at every later stage and related to them in
+    the completeness model ([gend]), for the reification of a pair, whose
+    normal form names the endpoints' normal forms. *)
+Definition gend (EA : (nat -> nat) -> stage -> gterm) (Gamma : list ty) (T : ty) (t : tm) (c : comp) : Prop :=
+  gout EA (fun n => n) dvar Gamma T t c /\ gtie Gamma T t c.
+
 Definition gid_parts A a0 a1 rho delta (PA : (nat -> nat) -> stage -> gtype)
     (EA : (nat -> nat) -> stage -> gterm) (PP : (nat -> nat) -> stage -> gtype)
     (Gamma : list ty) (T1 : ty) (t0 t1 : tm) : Prop :=
@@ -197,8 +204,7 @@ Definition gid_parts A a0 a1 rho delta (PA : (nat -> nat) -> stage -> gtype)
   (forall sigma xi Delta, ren_ok xi (dctx sigma Gamma) Delta -> wf_ctx [] Delta ->
      PA xi sigma Delta (ty_ren xi (ty_dsubst sigma T1)) /\
      PP xi sigma Delta (ty_ren xi (ty_dsubst sigma (TPath (ty_dshift T1) t0 t1)))) /\
-  EA (fun n => n) dvar Gamma T1 t0 (ceval a0 rho delta) /\
-  EA (fun n => n) dvar Gamma T1 t1 (ceval a1 rho delta).
+  gend EA Gamma T1 t0 (ceval a0 rho delta) /\ gend EA Gamma T1 t1 (ceval a1 rho delta).
 
 Definition gid_ty A a0 a1 rho delta PA EA PP : gtype :=
   fun Gamma T => tyof (TId A a0 a1) rho delta Gamma T /\
@@ -207,15 +213,15 @@ Definition gid_ty A a0 a1 rho delta PA EA PP : gtype :=
 (** A term of an identity type: at the identity stage, its computation
     reads a pair, which the term equals, with a cofibration equivalent to
     the reading's, a path constant under it ([T_idpair]'s premise), and
-    the path glued at the path type; or a neutral, a normal form of the
-    term. *)
+    the path glued at the path type at every later stage; or a neutral, a
+    normal form of the term. *)
 Definition gid_tm A a0 a1 rho delta PA EA PP (EP : (nat -> nat) -> stage -> gterm) : gterm :=
   fun Gamma T u c => gbase (TId A a0 a1) rho delta Gamma T u c /\
     exists T1 t0 t1, ty_eq [] Gamma T (TId T1 t0 t1) /\ gid_parts A a0 a1 rho delta PA EA PP Gamma T1 t0 t1 /\
     ((exists cf cf' p, cidp c cf' /\ entails [cf] cf' /\ entails [cf'] cf /\
         tm_eq [] Gamma u (idpair cf p) (TId T1 t0 t1) /\
         tm_eq [cf] Gamma p (plam (tm_dshift t0)) (TPath (ty_dshift T1) t0 t1) /\
-        EP (fun n => n) dvar Gamma (TPath (ty_dshift T1) t0 t1) p (cidpath c)) \/
+        gout EP (fun n => n) dvar Gamma (TPath (ty_dshift T1) t0 t1) p (cidpath c)) \/
      (exists e, cneut_id c e /\ nf_of Gamma T u e)).
 
 (** A code is related to its readback, and its decoding is glued, at a

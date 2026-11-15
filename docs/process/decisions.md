@@ -18,6 +18,26 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-15: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`), revising part of the entry below on the clauses
+  of C5's gluing family at sums and identity types. A term's payload at
+  a sum, its path at an identity type and the type's endpoints were
+  glued at the identity stage only (`EA (fun n => n) dvar`);
+  reification, part (n5d4), reifies each by the part's own
+  reification, which asks it glued at every later stage (`gl`), and a
+  later stage's clause names another payload, equal to the first only
+  through `tinl`, whose injectivity under judgmental equality no lemma
+  gives before normalization. Options: (a) hold them glued at every
+  later stage (`gout`), as `gfam` holds a Π or Σ type's arguments; (b)
+  add a projection-like eliminator law and keep the clause. Chosen:
+  (a), which asks nothing new of the typing rules: the fundamental
+  lemma's cases at an injection, a pair and an identity type have
+  these terms glued at every stage anyway (`gout_of_gl`). Reversing
+  costs the clauses' cases in `GluingFamilyMove.v`, `GluingSumIdExt.v`,
+  `GluingSumIdRen.v`, `GluingAgreeSum.v` and `GluingAgreeId.v`; it
+  stops being cheap once (n5d5)'s rules of injections, pairs and
+  identity types build on it. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-15: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): the clauses of C5's gluing family at its new
   types (`GluingClauses.v`, `Gluing.v`), part (n5d2) of C5's Norm.
   Options at the natural numbers: (a) as `bool`'s, a computation whose

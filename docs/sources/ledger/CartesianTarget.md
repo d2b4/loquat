@@ -615,3 +615,13 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingEquivFun.v` | written | C4's `GluingEquivFun.v` |
 | `CartesianTarget/GluingGlueStage.v` | written | C4's `GluingGlueStage.v`, over C1a-Conj's cofibrations |
 | `CartesianTarget/GluingUnglue.v` | written | C4's `GluingUnglue.v`, over C1a-Conj's cofibrations |
+| `CartesianTarget/GluingReflectEl.v` | written | C4's `GluingReflectEl.v` |
+| `CartesianTarget/GluingReflectVar.v` | written | C4's `GluingReflectVar.v` |
+| `CartesianTarget/GluingReflectPath.v` | written | C4's `GluingReflectPath.v` |
+| `CartesianTarget/GluingTieGlue.v` | written | C4's `GluingTieGlue.v`, over C1a-Conj's cofibrations |
+| `CartesianTarget/GluingReflectGlue.v` | written | C4's `GluingReflectGlue.v`, over C1a-Conj's cofibrations |
+| `CartesianTarget/GluingReflectPi.v` | written | C4's `GluingReflectPi.v` |
+| `CartesianTarget/GluingReflectSigma.v` | written | C4's `GluingReflectSigma.v` |
+| `CartesianTarget/GluingReflectSum.v` | written | the case at Σ of C4's `GluingReflectSigma.v`, for sums |
+| `CartesianTarget/GluingReflectId.v` | written | the case at Σ of C4's `GluingReflectSigma.v`, for identity types |
+| `CartesianTarget/GluingReflect.v` | written | C4's `GluingReflect.v`, with the natural numbers, the empty type, unit, sums and identity types |

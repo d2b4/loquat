@@ -17,7 +17,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Export GluingAgreeParts GluingTieMove.
-From Loquat.CartesianTarget Require Import NbeRbSum.
+From Loquat.CartesianTarget Require Import NbeRbSum NbeGlueCodes.
 Import ListNotations.
 
 Section Family.
@@ -26,27 +26,39 @@ Section Family.
     cereg rho -> cereg rho' -> ceenv rho rho' -> seq delta delta' ->
     G j A rho delta Gamma T -> G j A rho' delta' Gamma T.
 
-  (** A part's relations agree on a pair related at the identity renaming
-      and stage, read along the move of a computation to that stage. *)
-  Lemma gpart_agree_dvar A rho delta A' rho' delta' (PA PA' : (nat -> nat) -> stage -> gtype)
-      (EA EA' : (nat -> nat) -> stage -> gterm) (RA : (nat -> nat) -> stage -> crel) (f : comp -> comp) c c' :
+  (** A computation at a later stage is equal to its renamed move there. *)
+  Lemma comp_eq_later tau c : creg c ->
+    comp_eq (comp_shift tau c) (cren (fun n => n) (comp_shift (dcomp tau dvar) c)).
+  Proof.
+    intros Rc; refine (comp_eq_trans _ _ _ (comp_eq_shift tau _ _ (comp_eq_sym _ _ (comp_eq_shift_dvar _ Rc))) _).
+    exact (comp_eq_trans _ _ _ (comp_eq_shift_comp _ _ _ Rc) (comp_eq_sym _ _ (comp_eq_ren_id _))).
+  Qed.
+
+  (** A part's relations agree, at a later stage, on a pair related at the
+      identity renaming and that stage, read along the move of a
+      computation there. *)
+  Lemma gpart_agree_later A rho delta A' rho' delta' (PA PA' : (nat -> nat) -> stage -> gtype)
+      (EA EA' : (nat -> nat) -> stage -> gterm) (RA : (nat -> nat) -> stage -> crel) (f : comp -> comp) c c' tau :
     cereg rho -> cereg rho' ->
-    glu_ l G A (cenv_ren (fun n => n) (cenv_shift dvar rho)) (dcomp dvar delta)
-      (PA (fun n => n) dvar) (EA (fun n => n) dvar) ->
-    glu_ l G A' (cenv_ren (fun n => n) (cenv_shift dvar rho')) (dcomp dvar delta')
-      (PA' (fun n => n) dvar) (EA' (fun n => n) dvar) ->
-    gagree (RA (fun n => n) dvar) (PA (fun n => n) dvar) (EA (fun n => n) dvar)
-      (PA' (fun n => n) dvar) (EA' (fun n => n) dvar) ->
+    glu_ l G A (cenv_ren (fun n => n) (cenv_shift (dcomp tau dvar) rho)) (dcomp (dcomp tau dvar) delta)
+      (PA (fun n => n) (dcomp tau dvar)) (EA (fun n => n) (dcomp tau dvar)) ->
+    glu_ l G A' (cenv_ren (fun n => n) (cenv_shift (dcomp tau dvar) rho')) (dcomp (dcomp tau dvar) delta')
+      (PA' (fun n => n) (dcomp tau dvar)) (EA' (fun n => n) (dcomp tau dvar)) ->
+    gagree (RA (fun n => n) (dcomp tau dvar)) (PA (fun n => n) (dcomp tau dvar)) (EA (fun n => n) (dcomp tau dvar))
+      (PA' (fun n => n) (dcomp tau dvar)) (EA' (fun n => n) (dcomp tau dvar)) ->
     (forall d, creg d -> creg (f d)) -> (forall d d', comp_eq d d' -> comp_eq (f d) (f d')) ->
     creg c -> creg c' ->
-    RA (fun n => n) dvar (f (cren (fun n => n) (comp_shift dvar c))) (f (cren (fun n => n) (comp_shift dvar c'))) ->
-    forall Delta X v, EA (fun n => n) dvar Delta X v (f c) <-> EA' (fun n => n) dvar Delta X v (f c').
+    RA (fun n => n) (dcomp tau dvar) (f (cren (fun n => n) (comp_shift (dcomp tau dvar) c)))
+      (f (cren (fun n => n) (comp_shift (dcomp tau dvar) c'))) ->
+    forall Delta X v, EA (fun n => n) (dcomp tau dvar) Delta X v (f (comp_shift tau c)) <->
+      EA' (fun n => n) (dcomp tau dvar) Delta X v (f (comp_shift tau c')).
   Proof.
     intros Gr Gr' D D' S Rf Ef Rc Rc' Ro Delta X v.
     exact (gagree_along l G Gext _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ Delta X v D D'
       (cereg_ren _ _ (cereg_shift _ _ Gr)) (cereg_ren _ _ (cereg_shift _ _ Gr')) S Ro
-      (Rf _ Rc) (Rf _ Rc') (Rf _ (creg_ren _ _ (creg_shift _ _ Rc))) (Rf _ (creg_ren _ _ (creg_shift _ _ Rc')))
-      (Ef _ _ (comp_eq_sym _ _ (comp_eq_ren_id_dvar _ Rc))) (Ef _ _ (comp_eq_sym _ _ (comp_eq_ren_id_dvar _ Rc')))).
+      (Rf _ (creg_shift _ _ Rc)) (Rf _ (creg_shift _ _ Rc'))
+      (Rf _ (creg_ren _ _ (creg_shift _ _ Rc))) (Rf _ (creg_ren _ _ (creg_shift _ _ Rc')))
+      (Ef _ _ (comp_eq_later _ _ Rc)) (Ef _ _ (comp_eq_later _ _ Rc'))).
   Qed.
 
   (** * Sums *)
@@ -62,9 +74,9 @@ Section Family.
     (forall Gamma T, gty_rel Gamma T A rho delta <-> gty_rel Gamma T A' rho' delta') ->
     (forall Gamma T, gty_rel Gamma T B rho delta <-> gty_rel Gamma T B' rho' delta') ->
     gty_same (tyof (TSum A B) rho delta) (tyof (TSum A' B') rho' delta') ->
-    (forall c c', R c c' -> creg c /\ creg c' /\
-       sum_at (RA (fun n => n) dvar) (RB (fun n => n) dvar)
-         (cren (fun n => n) (comp_shift dvar c)) (cren (fun n => n) (comp_shift dvar c'))) ->
+    (forall c c', R c c' -> creg c /\ creg c' /\ forall s,
+       sum_at (RA (fun n => n) s) (RB (fun n => n) s)
+         (cren (fun n => n) (comp_shift s c)) (cren (fun n => n) (comp_shift s c'))) ->
     gagree R (gsum_ty A B rho delta PA PB) (gsum_tm A B rho delta PA EA PB EB)
       (gsum_ty A' B' rho' delta' PA' PB') (gsum_tm A' B' rho' delta' PA' EA' PB' EB').
   Proof.
@@ -79,23 +91,45 @@ Section Family.
     split.
     - intros Gamma T; split; intros (Ht & T1 & T2 & E1 & Hp);
         (split; [apply St; exact Ht | exists T1, T2; split; [exact E1 | apply Sp; exact Hp]]).
-    - intros Gamma T u c c' Hc; destruct (HR c c' Hc) as (Rc & Rc' & _ & _ & Hs).
+    - intros Gamma T u c c' Hc; destruct (HR c c' Hc) as (Rc & Rc' & Hs).
       assert (Mc := creg_mono _ Rc); assert (Mc' := creg_mono _ Rc').
       assert (Ex := comp_eq_ren_id_dvar _ Rc); assert (Ex' := comp_eq_ren_id_dvar _ Rc').
-      assert (Pa := gpart_agree_dvar _ _ _ _ _ _ _ _ _ _ _ cout c c' Gr Gr' (DA _ _) (DA' _ _) (SA _ _)
-        creg_out comp_eq_out Rc Rc').
-      assert (Pb := gpart_agree_dvar _ _ _ _ _ _ _ _ _ _ _ cout c c' Gr Gr' (DB _ _) (DB' _ _) (SB _ _)
-        creg_out comp_eq_out Rc Rc').
-      assert (Hs2 : (cinl c /\ cinl c' /\ forall Delta X v,
-          EA (fun n => n) dvar Delta X v (cout c) <-> EA' (fun n => n) dvar Delta X v (cout c')) \/
-        (cinr c /\ cinr c' /\ forall Delta X v,
-          EB (fun n => n) dvar Delta X v (cout c) <-> EB' (fun n => n) dvar Delta X v (cout c')) \/
+      assert (Ms := fun s => creg_mono _ (creg_ren (fun n => n) _ (creg_shift s _ Rc))).
+      destruct (Hs dvar) as (Sc & _ & Hs0); apply (cstab_ext _ _ Ex) in Sc.
+      (* At a later stage, the computation still reads the injection, and
+         the payloads are related there. *)
+      assert (Pa : cinl c -> forall tau Delta X v,
+          EA (fun n => n) (dcomp tau dvar) Delta X v (cout (comp_shift tau c)) <->
+          EA' (fun n => n) (dcomp tau dvar) Delta X v (cout (comp_shift tau c'))).
+      { intros L tau; apply (gpart_agree_later _ _ _ _ _ _ _ _ _ _ _ cout c c' tau Gr Gr' (DA _ _) (DA' _ _)
+          (SA _ _) creg_out comp_eq_out Rc Rc').
+        pose proof (cinl_ext _ _ (comp_eq_sym _ _ (comp_eq_ren_id _)) (proj1 (Sc (dcomp tau dvar)) L)) as L2.
+        destruct (Hs (dcomp tau dvar)) as (_ & _ & [(_ & _ & Ro) | [(R2 & _) | (e & N & _)]]); [exact Ro | |].
+        - destruct (cinl_cinr _ (Ms _) L2 R2).
+        - destruct (cinl_cneut _ (Ms _) _ L2 (cneut_sum_cneut _ _ N)). }
+      assert (Pb : cinr c -> forall tau Delta X v,
+          EB (fun n => n) (dcomp tau dvar) Delta X v (cout (comp_shift tau c)) <->
+          EB' (fun n => n) (dcomp tau dvar) Delta X v (cout (comp_shift tau c'))).
+      { intros L tau; apply (gpart_agree_later _ _ _ _ _ _ _ _ _ _ _ cout c c' tau Gr Gr' (DB _ _) (DB' _ _)
+          (SB _ _) creg_out comp_eq_out Rc Rc').
+        pose proof (cinr_ext _ _ (comp_eq_sym _ _ (comp_eq_ren_id _)) (proj1 (proj2 (Sc (dcomp tau dvar))) L)) as L2.
+        destruct (Hs (dcomp tau dvar)) as (_ & _ & [(R2 & _) | [(_ & _ & Ro) | (e & N & _)]]); [| exact Ro |].
+        - destruct (cinl_cinr _ (Ms _) R2 L2).
+        - destruct (cinr_cneut _ (Ms _) _ L2 (cneut_sum_cneut _ _ N)). }
+      assert (Hs2 : (cinl c /\ cinl c' /\ forall tau Delta X v,
+          EA (fun n => n) (dcomp tau dvar) Delta X v (cout (comp_shift tau c)) <->
+          EA' (fun n => n) (dcomp tau dvar) Delta X v (cout (comp_shift tau c'))) \/
+        (cinr c /\ cinr c' /\ forall tau Delta X v,
+          EB (fun n => n) (dcomp tau dvar) Delta X v (cout (comp_shift tau c)) <->
+          EB' (fun n => n) (dcomp tau dvar) Delta X v (cout (comp_shift tau c'))) \/
         (exists e, cneut_sum c e /\ cneut_sum c' e)).
-      { destruct Hs as [(L & L' & Ro) | [(L & L' & Ro) | (e & N & N')]].
-        - left; exact (Logic.conj (cinl_ext _ _ Ex L) (Logic.conj (cinl_ext _ _ Ex' L') (Pa Ro))).
-        - right; left; exact (Logic.conj (cinr_ext _ _ Ex L) (Logic.conj (cinr_ext _ _ Ex' L') (Pb Ro))).
+      { destruct Hs0 as [(L & L' & _) | [(L & L' & _) | (e & N & N')]].
+        - apply (cinl_ext _ _ Ex) in L; apply (cinl_ext _ _ Ex') in L'.
+          left; exact (Logic.conj L (Logic.conj L' (Pa L))).
+        - apply (cinr_ext _ _ Ex) in L; apply (cinr_ext _ _ Ex') in L'.
+          right; left; exact (Logic.conj L (Logic.conj L' (Pb L))).
         - right; right; exists e; exact (Logic.conj (cneut_sum_ext _ _ _ Ex N) (cneut_sum_ext _ _ _ Ex' N')). }
-      clear Hs Pa Pb.
+      clear Hs Hs0 Pa Pb.
       split; intros (Hb & T1 & T2 & E1 & Hp & H);
         (split; [first [exact (gbase_dir _ _ _ _ _ _ _ _ _ _ _ St Rc' Hb)
                        | exact (gbase_dir _ _ _ _ _ _ _ _ _ _ _ (gty_same_sym _ _ St) Rc Hb)] |]);
@@ -103,22 +137,22 @@ Section Family.
         destruct H as [(Hl & v & Ev & Hv) | [(Hl & v & Ev & Hv) | (e & Hn & Hf)]];
         destruct Hs2 as [(L & L' & Q) | [(L & L' & Q) | (e' & N & N')]].
       (* from the left *)
-      + left; split; [exact L' |]; exists v; exact (Logic.conj Ev (proj1 (Q _ _ _) Hv)).
+      + left; split; [exact L' |]; exists v; exact (Logic.conj Ev (fun tau => proj1 (Q tau _ _ _) (Hv tau))).
       + destruct (cinl_cinr _ Mc Hl L).
       + destruct (cinl_cneut _ Mc _ Hl (cneut_sum_cneut _ _ N)).
       + destruct (cinl_cinr _ Mc L Hl).
-      + right; left; split; [exact L' |]; exists v; exact (Logic.conj Ev (proj1 (Q _ _ _) Hv)).
+      + right; left; split; [exact L' |]; exists v; exact (Logic.conj Ev (fun tau => proj1 (Q tau _ _ _) (Hv tau))).
       + destruct (cinr_cneut _ Mc _ Hl (cneut_sum_cneut _ _ N)).
       + destruct (cinl_cneut _ Mc _ L (cneut_sum_cneut _ _ Hn)).
       + destruct (cinr_cneut _ Mc _ L (cneut_sum_cneut _ _ Hn)).
       + right; right; exists e; split; [| exact Hf].
         rewrite (cneut_unique _ Mc _ _ (cneut_sum_cneut _ _ Hn) (cneut_sum_cneut _ _ N)); exact N'.
       (* from the right *)
-      + left; split; [exact L |]; exists v; exact (Logic.conj Ev (proj2 (Q _ _ _) Hv)).
+      + left; split; [exact L |]; exists v; exact (Logic.conj Ev (fun tau => proj2 (Q tau _ _ _) (Hv tau))).
       + destruct (cinl_cinr _ Mc' Hl L').
       + destruct (cinl_cneut _ Mc' _ Hl (cneut_sum_cneut _ _ N')).
       + destruct (cinl_cinr _ Mc' L' Hl).
-      + right; left; split; [exact L |]; exists v; exact (Logic.conj Ev (proj2 (Q _ _ _) Hv)).
+      + right; left; split; [exact L |]; exists v; exact (Logic.conj Ev (fun tau => proj2 (Q tau _ _ _) (Hv tau))).
       + destruct (cinr_cneut _ Mc' _ Hl (cneut_sum_cneut _ _ N')).
       + destruct (cinl_cneut _ Mc' _ L' (cneut_sum_cneut _ _ Hn)).
       + destruct (cinr_cneut _ Mc' _ L' (cneut_sum_cneut _ _ Hn)).
@@ -136,9 +170,9 @@ Section Family.
     (forall Gamma T, gty_rel Gamma T A rho delta <-> gty_rel Gamma T A' rho' delta') ->
     (forall Gamma T, gty_rel Gamma T B rho delta <-> gty_rel Gamma T B' rho' delta') ->
     gty_same (tyof (TSum A B) rho delta) (tyof (TSum A' B') rho' delta') ->
-    (forall c c', R c c' -> creg c /\ creg c' /\
-       sum_at (RA (fun n => n) dvar) (RB (fun n => n) dvar)
-         (cren (fun n => n) (comp_shift dvar c)) (cren (fun n => n) (comp_shift dvar c'))) ->
+    (forall c c', R c c' -> creg c /\ creg c' /\ forall s,
+       sum_at (RA (fun n => n) s) (RB (fun n => n) s)
+         (cren (fun n => n) (comp_shift s c)) (cren (fun n => n) (comp_shift s c'))) ->
     glu_ l G (TSum A B) rho delta P E -> glu_ l G (TSum A' B') rho' delta' P' E' -> gagree R P E P' E'.
   Proof.
     intros Gr Gr' IA IB GA GB St HR D1 D2.

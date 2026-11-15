@@ -155,14 +155,33 @@ Section Family.
         (fun Gamma T => gty_rel_agree l Gamma T A rho delta A' rho' delta' Gr Gr' (fun xi s => ex_intro _ _ (HA xi s)))
         (fun Gamma T => gty_rel_agree l Gamma T B rho delta B' rho' delta' Gr Gr' (fun xi s => ex_intro _ _ (HB xi s)))
         St _ D1 D2).
-      intros c c' Hc; destruct (proj1 (HR c c') Hc) as (Rc & Rc' & Hs & _); exact (Logic.conj Rc (Logic.conj Rc' (Hs _ dvar))).
+      intros c c' Hc; destruct (proj1 (HR c c') Hc) as (Rc & Rc' & Hs & _); exact (Logic.conj Rc (Logic.conj Rc' (fun s => Hs _ s))).
     (* identity types *)
-    - refine (glu_id_agree l (gels l) Gx _ _ _ _ _ _ _ _ _ _ _ _ R _ _ _ _ Gr Gr'
+    - (* An endpoint's relation to a term in the completeness model moves
+         to the other's value. *)
+      assert (Tie : forall a a', RA (fun n => n) dvar
+          (ceval a (cenv_ren (fun n => n) (cenv_shift dvar rho)) (dcomp dvar delta))
+          (ceval a' (cenv_ren (fun n => n) (cenv_shift dvar rho')) (dcomp dvar delta')) ->
+        forall Gamma T t, gty_rel Gamma T A rho delta ->
+          (gtie Gamma T t (ceval a rho delta) <-> gtie Gamma T t (ceval a' rho' delta'))).
+      { intros a a' Ra Gamma T t Ht.
+        assert (Gi := cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr)).
+        assert (Gi' := cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr')).
+        pose proof (cper_ext _ _ _ _ _ _ _ Gi (comp_eq_eval a _ _ _ _ (ceenv_ren_id_shift _ Gr) (dcomp_id_l _))
+          (comp_eq_eval a' _ _ _ _ (ceenv_ren_id_shift _ Gr') (dcomp_id_l _)) (creg_eval _ _ _ Gr) (creg_eval _ _ _ Gr')
+          (proj2 (cper_iff l _ _ _ _ _ _ _ _ _ Gi Gi' (HA _ _)) Ra)) as Q0.
+        pose proof (gty_rel_eenv _ _ _ _ _ _ _ Gr Gi (ceenv_sym _ _ (ceenv_ren_id_shift _ Gr))
+          (seq_sym _ _ (dcomp_id_l _)) Ht) as Hti.
+        assert (FA : cteq_fam l A rho delta A' rho' delta') by exact (fun xi s => ex_intro _ _ (HA xi s)).
+        split; intros Y.
+        - exact (gtie_part_move l _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr' FA Q0 Hti Y).
+        - exact (gtie_part_move l _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr' FA (cper_sym _ _ _ _ _ Gi Q0) Hti Y). }
+      refine (glu_id_agree l (gels l) Gx _ _ _ _ _ _ _ _ _ _ _ _ R _ _ _ _ Gr Gr'
         (fun xi s => IHA xi s (HA xi s) (cereg_ren _ _ (cereg_shift _ _ Gr)) (cereg_ren _ _ (cereg_shift _ _ Gr')))
         (fun xi s => IHB xi s (HB xi s) (cereg_ren _ _ (cereg_shift _ _ Gr)) (cereg_ren _ _ (cereg_shift _ _ Gr')))
         (fun Gamma T => gty_rel_agree l Gamma T A rho delta A' rho' delta' Gr Gr' (fun xi s => ex_intro _ _ (HA xi s)))
-        St (H0 _ _) (H1 _ _) _ D1 D2).
-      intros c c' Hc; destruct (proj1 (HR c c') Hc) as (Rc & Rc' & Hs & _); exact (Logic.conj Rc (Logic.conj Rc' (Hs _ dvar))).
+        St (fun s => H0 _ s) (fun s => H1 _ s) (Tie _ _ (H0 _ dvar)) (Tie _ _ (H1 _ dvar)) _ D1 D2).
+      intros c c' Hc; destruct (proj1 (HR c c') Hc) as (Rc & Rc' & Hs & _); exact (Logic.conj Rc (Logic.conj Rc' (fun s => Hs _ s))).
     (* a Glue type off its cofibration *)
     - destruct (glu_glue_inv _ _ _ _ _ _ _ _ _ _ D1) as [[Hon _] | [_ (PB & EB & PT & ET & PF & EF & DB & DT & DF & HP1 & HE1)]]; [congruence |].
       destruct (glu_glue_inv _ _ _ _ _ _ _ _ _ _ D2) as [[Hon _] | [_ (PB' & EB' & PT' & ET' & PF' & EF' & DB' & DT' & DF' & HP2 & HE2)]]; [congruence |].

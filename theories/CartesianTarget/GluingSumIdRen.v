@@ -1,8 +1,9 @@
 (** The cases at sums and identity types of the closure of C5's gluing
     family under renaming (GluingFamilyRen.v): a part of such a type at a
     renamed closure is the part at the composite renaming, and a term's
-    payload, endpoint or path, glued at the identity renaming, is glued at
-    the renaming by the induction's hypothesis at that part. A part of
+    payload, endpoint or path, glued at the identity renaming (the payload
+    and the path at every later stage), is glued at the renaming by the
+    induction's hypothesis at that part. A part of
     C5's Norm (docs/plans/c5-norm.md).
 
     Source: Written here, following the cases at Π and Σ of C4's
@@ -56,11 +57,12 @@ Section Family.
     cereg rho -> cereg rho' -> ceenv rho rho' -> seq delta delta' ->
     G j A rho delta Gamma T -> G j A rho' delta' Gamma T.
 
-  (** The induction's hypothesis at a part's identity renaming and stage. *)
+  (** The induction's hypothesis at a part's identity renaming, at every
+      stage. *)
   Definition glu_ren_at xi A rho delta (PA : (nat -> nat) -> stage -> gtype)
       (EA : (nat -> nat) -> stage -> gterm) : Prop :=
-    exists P' E', glu_ l G A (cenv_ren xi (cenv_ren (fun n => n) (cenv_shift dvar rho))) (dcomp dvar delta) P' E' /\
-      glu_renames xi (PA (fun n => n) dvar) (EA (fun n => n) dvar) P' E'.
+    forall s, exists P' E', glu_ l G A (cenv_ren xi (cenv_ren (fun n => n) (cenv_shift s rho))) (dcomp s delta) P' E' /\
+      glu_renames xi (PA (fun n => n) s) (EA (fun n => n) s) P' E'.
 
   (** A part's derivations at the renamed closure, at the composite. *)
   Lemma glu_part_move xi A rho delta PA EA : cereg rho ->
@@ -75,19 +77,35 @@ Section Family.
 
   (** A term glued at a part's identity renaming is glued, renamed, at the
       renaming, along an equal computation. *)
-  Lemma glu_part_ren xi A rho delta PA EA : cereg rho ->
+  Lemma glu_part_ren xi A rho delta PA EA s : cereg rho ->
     (forall z s, glu_ l G A (cenv_ren z (cenv_shift s rho)) (dcomp s delta) (PA z s) (EA z s)) ->
     glu_ren_at xi A rho delta PA EA ->
     forall Gamma Delta T v c c', ren_ok xi Gamma Delta -> wf_ctx [] Delta -> creg c' -> comp_eq (cren xi c) c' ->
-    EA (fun n => n) dvar Gamma T v c -> EA xi dvar Delta (ty_ren xi T) (tm_ren xi v) c'.
+    EA (fun n => n) s Gamma T v c -> EA xi s Delta (ty_ren xi T) (tm_ren xi v) c'.
   Proof.
-    intros Gr HA (P1 & E1 & D1 & L1) Gamma Delta T v c c' Hxi HD Rc' Ec H.
+    intros Gr HA IA Gamma Delta T v c c' Hxi HD Rc' Ec H.
+    destruct (IA s) as (P1 & E1 & D1 & L1).
     pose proof (proj2 (L1 _ _ Hxi HD) _ _ _ H) as H'.
-    assert (Gi := cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr)).
-    assert (Gv := cereg_ren xi _ (cereg_shift dvar _ Gr)).
+    assert (Gi := cereg_ren (fun n => n) _ (cereg_shift s _ Gr)).
+    assert (Gv := cereg_ren xi _ (cereg_shift s _ Gr)).
     assert (S1 := proj2 (proj2 (glu_laws l G Gext _ _ _ _ _ D1 (cereg_ren _ _ Gi)) _ _ _ _ Gv
-      (ceenv_ren_comp _ _ _) (seq_refl _) (HA xi dvar))).
-    exact (glu_tm_eq l G Gext _ _ _ _ _ _ _ _ _ _ (HA xi dvar) Gv Rc' Ec (proj1 (S1 _ _ _ _) H')).
+      (ceenv_ren_comp _ _ _) (seq_refl _) (HA xi s))).
+    exact (glu_tm_eq l G Gext _ _ _ _ _ _ _ _ _ _ (HA xi s) Gv Rc' Ec (proj1 (S1 _ _ _ _) H')).
+  Qed.
+
+  (** A term glued at a part's identity renaming at every later stage is
+      so, renamed, at the renaming: renaming commutes with restaging. *)
+  Lemma glu_part_ren_out xi A rho delta PA EA : cereg rho ->
+    (forall z s, glu_ l G A (cenv_ren z (cenv_shift s rho)) (dcomp s delta) (PA z s) (EA z s)) ->
+    glu_ren_at xi A rho delta PA EA ->
+    forall Gamma Delta T v c c', ren_ok xi Gamma Delta -> wf_ctx [] Delta -> creg c' -> comp_eq (cren xi c) c' ->
+    gout EA (fun n => n) dvar Gamma T v c -> gout (fun z => EA (fun n => z (xi n))) (fun n => n) dvar Delta
+      (ty_ren xi T) (tm_ren xi v) c'.
+  Proof.
+    intros Gr HA IA Gamma Delta T v c c' Hxi HD Rc' Ec H tau.
+    rewrite ty_dsubst_ren, tm_dsubst_ren.
+    exact (glu_part_ren _ _ _ _ _ _ _ Gr HA IA _ _ _ _ _ _ (ren_ok_dsubst _ _ _ _ Hxi) (wf_ctx_dsubst _ _ HD)
+      (creg_shift _ _ Rc') (comp_eq_shift tau _ _ Ec) (H tau)).
   Qed.
 
   (** * Sums *)
@@ -121,10 +139,10 @@ Section Family.
       destruct H as [(Hl & v & Ev & Hv) | [(Hl & v & Ev & Hv) | (e & Hn & Hf)]].
       + left; split; [exact (cinl_ren _ _ Hl) |]; exists (tm_ren xi v); split;
           [exact (tm_eq_ren _ _ _ _ _ _ _ Hxi HD Ev)
-          | exact (glu_part_ren _ _ _ _ _ _ Gr HA IA _ _ _ _ _ _ Hxi HD Ro Eo Hv)].
+          | exact (glu_part_ren_out _ _ _ _ _ _ Gr HA IA _ _ _ _ _ _ Hxi HD Ro Eo Hv)].
       + right; left; split; [exact (cinr_ren _ _ Hl) |]; exists (tm_ren xi v); split;
           [exact (tm_eq_ren _ _ _ _ _ _ _ Hxi HD Ev)
-          | exact (glu_part_ren _ _ _ _ _ _ Gr HB IB _ _ _ _ _ _ Hxi HD Ro Eo Hv)].
+          | exact (glu_part_ren_out _ _ _ _ _ _ Gr HB IB _ _ _ _ _ _ Hxi HD Ro Eo Hv)].
       + right; right; exists (tm_ren xi e); split;
           [exact (cneut_sum_ren _ _ _ Hn) | exact (nf_of_ren _ _ _ _ _ _ Hxi HD Hf)].
   Qed.
@@ -146,8 +164,12 @@ Section Family.
       destruct (H s (fun n => z (xi n)) Theta (ren_ok_comp _ _ _ _ _ (ren_ok_dsubst s _ _ _ Hxi) Hz) HT)
         as [K1 K2].
       rewrite <- ty_ren_idpath, !ty_dsubst_ren, !ty_ren_comp; exact (Logic.conj K1 K2).
-    - exact (glu_part_ren _ _ _ _ _ _ Gr HA IA _ _ _ _ _ _ Hxi HD (creg_eval _ _ _ Gx) (comp_eq_ren_eval _ _ _ _) H0).
-    - exact (glu_part_ren _ _ _ _ _ _ Gr HA IA _ _ _ _ _ _ Hxi HD (creg_eval _ _ _ Gx) (comp_eq_ren_eval _ _ _ _) H1).
+    - exact (Logic.conj (glu_part_ren_out _ _ _ _ _ _ Gr HA IA _ _ _ _ _ _ Hxi HD (creg_eval _ _ _ Gx)
+        (comp_eq_ren_eval _ _ _ _) (proj1 H0)) (gtie_ext _ _ _ _ _ (creg_eval _ _ _ Gx) (comp_eq_ren_eval _ _ _ _)
+        (gtie_ren _ _ _ _ _ _ (creg_eval _ _ _ Gr) Hxi (proj2 H0)))).
+    - exact (Logic.conj (glu_part_ren_out _ _ _ _ _ _ Gr HA IA _ _ _ _ _ _ Hxi HD (creg_eval _ _ _ Gx)
+        (comp_eq_ren_eval _ _ _ _) (proj1 H1)) (gtie_ext _ _ _ _ _ (creg_eval _ _ _ Gx) (comp_eq_ren_eval _ _ _ _)
+        (gtie_ren _ _ _ _ _ _ (creg_eval _ _ _ Gr) Hxi (proj2 H1)))).
   Qed.
 
   Lemma glu_id_ren xi A a0 a1 rho delta PA EA PP EP P E : cereg rho ->
@@ -181,7 +203,7 @@ Section Family.
         * exact (tm_eq_ren _ _ _ _ _ _ _ Hxi HD Ep).
         * pose proof (tm_eq_ren _ _ _ _ _ _ _ Hxi (wf_ctx_cof_weaken _ _ _ HD) Epp) as K.
           rewrite ty_ren_idpath in K; cbn [tm_ren] in K; rewrite tm_ren_dshift in K; exact K.
-        * pose proof (glu_part_ren _ _ _ _ _ _ Gr HB IB _ _ _ _ _ _ Hxi HD
+        * pose proof (glu_part_ren_out _ _ _ _ _ _ Gr HB IB _ _ _ _ _ _ Hxi HD
             (creg_idpath _ (creg_ren xi _ (proj1 Hb))) (comp_eq_sym _ _ (cidpath_ren xi c)) Hw) as K.
           rewrite ty_ren_idpath in K; exact K.
       + right; exists (tm_ren xi e); split;

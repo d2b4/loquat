@@ -137,12 +137,14 @@ Section Family.
         by (intros; exact (dcomp_seq _ _ _ _ (seq_refl _) Ed)).
       assert (Rs := fun xi s => cereg_ren xi _ (cereg_shift s _ Gr)).
       assert (Rs' := fun xi s => cereg_ren xi _ (cereg_shift s _ Gr')).
-      assert (Lw := proj1 (glu_laws l G Gext _ _ _ _ _ (HA (fun n => n) dvar) (Rs _ _))).
-      assert (Se : forall a Gamma T t, EA (fun n => n) dvar Gamma T t (ceval a rho delta) <->
-                                       EA (fun n => n) dvar Gamma T t (ceval a rho' delta')).
-      { intros a Gamma T t; pose proof (comp_eq_eval a _ _ _ _ Er Ed) as Ea; split; intros H.
-        - exact (Lw _ _ _ _ _ (creg_eval a _ _ Gr') Ea H).
-        - exact (Lw _ _ _ _ _ (creg_eval a _ _ Gr) (comp_eq_sym _ _ Ea) H). }
+      assert (Lw := fun tau => proj1 (glu_laws l G Gext _ _ _ _ _ (HA (fun n => n) (dcomp tau dvar)) (Rs _ _))).
+      assert (Se : forall a Gamma T t, gend EA Gamma T t (ceval a rho delta) <-> gend EA Gamma T t (ceval a rho' delta')).
+      { intros a Gamma T t; pose proof (comp_eq_eval a _ _ _ _ Er Ed) as Ea; split; intros [H Y]; split.
+        - intros tau; exact (Lw tau _ _ _ _ _ (creg_shift _ _ (creg_eval a _ _ Gr')) (comp_eq_shift _ _ _ Ea) (H tau)).
+        - exact (gtie_ext _ _ _ _ _ (creg_eval a _ _ Gr') Ea Y).
+        - intros tau; exact (Lw tau _ _ _ _ _ (creg_shift _ _ (creg_eval a _ _ Gr))
+            (comp_eq_shift _ _ _ (comp_eq_sym _ _ Ea)) (H tau)).
+        - exact (gtie_ext _ _ _ _ _ (creg_eval a _ _ Gr) (comp_eq_sym _ _ Ea) Y). }
       assert (Sp : forall Gamma T1 t0 t1,
         gid_parts A a0 a1 rho delta PA EA PB Gamma T1 t0 t1 <-> gid_parts A a0 a1 rho' delta' PA EA PB Gamma T1 t0 t1).
       { intros Gamma T1 t0 t1; split; intros (G1 & H & H0 & H1); (split; [| split; [exact H |]]).

@@ -3,8 +3,8 @@
     a glued term's relation holds along pointwise equal computations, and
     two derivations at pointwise equal environments and equal stages
     define the same relations. A sum's term is an injection, whose payload
-    moves at its part, or a neutral; an identity type's is a pair, whose
-    path moves at the path type, or a neutral, and its endpoints move at
+    moves at its part at every stage, or a neutral; an identity type's is
+    a pair, whose path moves at the path type at every stage, or a neutral, and its endpoints move at
     the type along the equal values of their terms. Part (n5d2) of C5's
     Norm (docs/plans/c5-norm.md).
 
@@ -35,7 +35,7 @@ Section Family.
     glu_laws_at l G (TSum A B) rho delta P E.
   Proof.
     intros Gr IHA IHB HP HE.
-    assert (Gi := cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr)).
+    assert (Gs := fun tau => cereg_ren (fun n => n) _ (cereg_shift (dcomp tau dvar) _ Gr)).
     split.
     - intros Gamma X u c c' Rc' Ec H; apply HE in H; apply HE.
       destruct H as ((Rc & Hu & Ht) & T1 & T2 & E1 & Hp & H).
@@ -43,9 +43,11 @@ Section Family.
       exists T1, T2; split; [exact E1 | split; [exact Hp |]].
       destruct H as [(Hl & v & Ev & Hv) | [(Hl & v & Ev & Hv) | (e & Hn & Hf)]].
       + left; split; [exact (cinl_ext _ _ Ec Hl) |]; exists v; split; [exact Ev |].
-        exact (proj1 (IHA _ _ Gi) _ _ _ _ _ (creg_out _ Rc') (comp_eq_out _ _ Ec) Hv).
+        intros tau; exact (proj1 (IHA _ _ (Gs tau)) _ _ _ _ _ (creg_shift _ _ (creg_out _ Rc'))
+                             (comp_eq_shift _ _ _ (comp_eq_out _ _ Ec)) (Hv tau)).
       + right; left; split; [exact (cinr_ext _ _ Ec Hl) |]; exists v; split; [exact Ev |].
-        exact (proj1 (IHB _ _ Gi) _ _ _ _ _ (creg_out _ Rc') (comp_eq_out _ _ Ec) Hv).
+        intros tau; exact (proj1 (IHB _ _ (Gs tau)) _ _ _ _ _ (creg_shift _ _ (creg_out _ Rc'))
+                             (comp_eq_shift _ _ _ (comp_eq_out _ _ Ec)) (Hv tau)).
       + right; right; exists e; split; [exact (cneut_sum_ext _ _ _ Ec Hn) | exact Hf].
     - intros rho' delta' P' E' Gr' Er Ed D'.
       destruct (glu_sum_inv _ _ _ _ _ _ _ _ D') as (PA' & EA' & PB' & EB' & HA' & HB' & HP' & HE').
@@ -81,14 +83,14 @@ Section Family.
         * split; [exact (gbase_move _ _ _ _ Er Ed _ _ _ _ _ Hb) |].
           exists T1, T2; split; [exact E1 | split; [exact (proj1 (Sp _ _ _) Hp) |]].
           destruct H as [(Hl & v & Ev & Hv) | [(Hl & v & Ev & Hv) | Hn]].
-          -- left; split; [exact Hl |]; exists v; exact (Logic.conj Ev (proj1 (proj2 (SA _ _) _ _ _ _) Hv)).
-          -- right; left; split; [exact Hl |]; exists v; exact (Logic.conj Ev (proj1 (proj2 (SB _ _) _ _ _ _) Hv)).
+          -- left; split; [exact Hl |]; exists v; exact (Logic.conj Ev (fun tau => proj1 (proj2 (SA _ _) _ _ _ _) (Hv tau))).
+          -- right; left; split; [exact Hl |]; exists v; exact (Logic.conj Ev (fun tau => proj1 (proj2 (SB _ _) _ _ _ _) (Hv tau))).
           -- right; right; exact Hn.
         * split; [exact (gbase_move _ _ _ _ (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ Hb) |].
           exists T1, T2; split; [exact E1 | split; [exact (proj2 (Sp _ _ _) Hp) |]].
           destruct H as [(Hl & v & Ev & Hv) | [(Hl & v & Ev & Hv) | Hn]].
-          -- left; split; [exact Hl |]; exists v; exact (Logic.conj Ev (proj2 (proj2 (SA _ _) _ _ _ _) Hv)).
-          -- right; left; split; [exact Hl |]; exists v; exact (Logic.conj Ev (proj2 (proj2 (SB _ _) _ _ _ _) Hv)).
+          -- left; split; [exact Hl |]; exists v; exact (Logic.conj Ev (fun tau => proj2 (proj2 (SA _ _) _ _ _ _) (Hv tau))).
+          -- right; left; split; [exact Hl |]; exists v; exact (Logic.conj Ev (fun tau => proj2 (proj2 (SB _ _) _ _ _ _) (Hv tau))).
           -- right; right; exact Hn.
   Qed.
 
@@ -105,7 +107,7 @@ Section Family.
     glu_laws_at l G (TId A a0 a1) rho delta P E.
   Proof.
     intros Gr IHA IHP HP HE.
-    assert (Gi := cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr)).
+    assert (Gs := fun tau => cereg_ren (fun n => n) _ (cereg_shift (dcomp tau dvar) _ Gr)).
     split.
     - intros Gamma X u c c' Rc' Ec H; apply HE in H; apply HE.
       destruct H as ((Rc & Hu & Ht) & T1 & t0 & t1 & E1 & Hp & H).
@@ -114,7 +116,8 @@ Section Family.
       destruct H as [(cf & cf' & p & Hc & F1 & F2 & Eu & Ep & Hw) | (e & Hn & Hf)].
       + left; exists cf, cf', p; split; [exact (cidp_ext _ _ _ Ec Hc) |].
         do 4 (split; [assumption |]).
-        exact (proj1 (IHP _ _ Gi) _ _ _ _ _ (creg_idpath _ Rc') (comp_eq_idpath _ _ Ec) Hw).
+        intros tau; exact (proj1 (IHP _ _ (Gs tau)) _ _ _ _ _ (creg_shift _ _ (creg_idpath _ Rc'))
+                             (comp_eq_shift _ _ _ (comp_eq_idpath _ _ Ec)) (Hw tau)).
       + right; exists e; split; [exact (cneut_id_ext _ _ _ Ec Hn) | exact Hf].
     - intros rho' delta' P' E' Gr' Er Ed D'.
       destruct (glu_id_inv _ _ _ _ _ _ _ _ _ D') as (PA' & EA' & PP' & EP' & HA' & HP2 & HP' & HE').
@@ -130,13 +133,15 @@ Section Family.
         by (intros xi s; exact (proj2 (IHP xi s (cereg_ren _ _ (cereg_shift _ _ Gr))) _ _ _ _
                                    (Gr2 xi s) (Sr xi s) (Sd s) (HP2 xi s))).
       (* An endpoint moves along the equal values of its term. *)
-      assert (Se : forall a Gamma T t, EA (fun n => n) dvar Gamma T t (ceval a rho delta) <->
-                                       EA' (fun n => n) dvar Gamma T t (ceval a rho' delta')).
-      { intros a Gamma T t; pose proof (comp_eq_eval a _ _ _ _ Er Ed) as Ea; split; intros H.
-        - apply (proj1 (proj2 (SA _ _) _ _ _ _)).
-          exact (proj1 (IHA _ _ Gi) _ _ _ _ _ (creg_eval a _ _ Gr') Ea H).
-        - apply (proj1 (IHA _ _ Gi) _ _ _ _ _ (creg_eval a _ _ Gr) (comp_eq_sym _ _ Ea)).
-          exact (proj2 (proj2 (SA _ _) _ _ _ _) H). }
+      assert (Se : forall a Gamma T t, gend EA Gamma T t (ceval a rho delta) <-> gend EA' Gamma T t (ceval a rho' delta')).
+      { intros a Gamma T t; pose proof (comp_eq_eval a _ _ _ _ Er Ed) as Ea; split; intros [H Y]; split.
+        - intros tau; apply (proj1 (proj2 (SA _ _) _ _ _ _)).
+          exact (proj1 (IHA _ _ (Gs tau)) _ _ _ _ _ (creg_shift _ _ (creg_eval a _ _ Gr')) (comp_eq_shift _ _ _ Ea) (H tau)).
+        - exact (gtie_ext _ _ _ _ _ (creg_eval a _ _ Gr') Ea Y).
+        - intros tau; apply (proj1 (IHA _ _ (Gs tau)) _ _ _ _ _ (creg_shift _ _ (creg_eval a _ _ Gr))
+            (comp_eq_shift _ _ _ (comp_eq_sym _ _ Ea))).
+          exact (proj2 (proj2 (SA _ _) _ _ _ _) (H tau)).
+        - exact (gtie_ext _ _ _ _ _ (creg_eval a _ _ Gr) (comp_eq_sym _ _ Ea) Y). }
       assert (Sp : forall Gamma T1 t0 t1,
         gid_parts A a0 a1 rho delta PA EA PP Gamma T1 t0 t1 <-> gid_parts A a0 a1 rho' delta' PA' EA' PP' Gamma T1 t0 t1).
       { intros Gamma T1 t0 t1; split; intros (G1 & H & H0 & H1).
@@ -159,11 +164,11 @@ Section Family.
           exists T1, t0, t1; split; [exact E1 | split; [exact (proj1 (Sp _ _ _ _) Hp) |]].
           destruct H as [(cf & cf' & p & Hc & F1 & F2 & Eu & Ep & Hw) | Hn]; [left | right; exact Hn].
           exists cf, cf', p; do 5 (split; [assumption |]).
-          exact (proj1 (proj2 (SP _ _) _ _ _ _) Hw).
+          intros tau; exact (proj1 (proj2 (SP _ _) _ _ _ _) (Hw tau)).
         * split; [exact (gbase_move _ _ _ _ (ceenv_sym _ _ Er) (seq_sym _ _ Ed) _ _ _ _ _ Hb) |].
           exists T1, t0, t1; split; [exact E1 | split; [exact (proj2 (Sp _ _ _ _) Hp) |]].
           destruct H as [(cf & cf' & p & Hc & F1 & F2 & Eu & Ep & Hw) | Hn]; [left | right; exact Hn].
           exists cf, cf', p; do 5 (split; [assumption |]).
-          exact (proj2 (proj2 (SP _ _) _ _ _ _) Hw).
+          intros tau; exact (proj2 (proj2 (SP _ _) _ _ _ _) (Hw tau)).
   Qed.
 End Family.
