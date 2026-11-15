@@ -741,3 +741,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingSumPrem.v` | written | C5's `GluingKanSigmaFst.v` (`gsig_fst_prem`) and `NbeSumPrem.v` |
 | `CartesianTarget/GluingSumOut.v` | written | C5's `NbeSumOutPart.v` and `GluingKanSigma.v` |
 | `CartesianTarget/GluingKanSum.v` | written | C5's `NbeKanSumNe.v` (`sum_kan_com`) and `GluingKanSigma.v` (`gkan_sigma`) |
+| `CartesianTarget/GluingComIdNe.v` | written | C5's `GluingComSumNe.v` (`gcom_sum_ne`) and `NbeComIdNe.v` |

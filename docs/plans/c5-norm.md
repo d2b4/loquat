@@ -30,7 +30,22 @@ is done.
           new, in parts, in order (the natural numbers, the empty type and
           unit are leaves, `GluingKanGnf.v`; sums are `GluingKanSum.v`'s
           `gkan_sum`, from their parts):
-          - (n5d5c6c) identity types, from their parts.
+          - (n5d5c6c) identity types, from their parts, in parts, in order
+            (the stuck composition, glued as a neutral where the base and
+            the tube at every consistent clause are not all pairs, is
+            `GluingComIdNe.v`'s `gcom_id_ne`):
+            - (n5d5c6c2) the equation of a composition whose base and tube
+              at every consistent clause are pairs: `E_com_id` asks the
+              tube as one pair under the cofibration, and an element of an
+              identity type has no projections, so the clauses' pairs are
+              to be joined into one, the paths by `tsplit` and the
+              cofibration as the disjunction of each clause's under the
+              clause; on an overlap of two clauses their cofibrations agree
+              as their readings do, and their paths as their normal forms
+              do (`gl_reify`). May split further;
+            - (n5d5c6c3) `gkan_id`, as `gkan_sum`: the premises at the path
+              type (NbeIdPrem.v in the completeness model), the path glued
+              at it, and the case split of NbeKanIdNe.v's `id_kan_com`.
         - (n5d5c7) The induction over valid lines with its cases at C5's
           new types: C4's `NbeUnatOfTeq.v` to `GluingKanAll.v`.
       - (n5d5d) The circle's eliminator, C4's `GluingS1Stuck.v` to
