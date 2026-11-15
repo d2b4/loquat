@@ -745,3 +745,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingClauseSys.v` | written | C5's `Evaluation.v` (`rbsys`), `Domain.v` (`vidcof`) and `NfOfClauses.v` (`tm_eq_clauses`) |
 | `CartesianTarget/GluingIdJoin.v` | written | C5's `GluingComSumEq.v` (`tm_eq_inj_proj`) |
 | `CartesianTarget/GluingComIdEq.v` | written | C5's `GluingComSumEq.v` (`com_sum_inj`) and `KanEquations.v` (`com_id`), after Angiuli et al., MSCS 2021, §2.16 |
+| `CartesianTarget/GluingComIdClauses.v` | written | C5's `NfOfClauses.v` (`tm_eq_clauses`) and `GluingComIdEq.v` |

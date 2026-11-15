@@ -34,13 +34,14 @@ is done.
             (the stuck composition, glued as a neutral where the base and
             the tube at every consistent clause are not all pairs, is
             `GluingComIdNe.v`'s `gcom_id_ne`):
-            - (n5d5c6c2b) the agreements that GluingComIdEq.v's
-              `com_id_pair` takes as hypotheses, from the gluing: the
-              clauses' pairs lifted from each clause's unifier
-              (`tm_eq_unifier_le`), their paths and cofibrations equal on
-              the overlap of two clauses, and the paths at the source equal
-              to the base's on the cofibration, as readings of one value
-              agree (`gl_reify`);
+            - (n5d5c6c2b2) the facts that GluingComIdClauses.v's
+              `com_id_pair_clauses` takes at the clauses' unifiers, from
+              the gluing: the tube's pair, its path typed and constant
+              under its cofibration at each clause (`gid_tm`), the paths
+              and cofibrations of two clauses equal at the unifier of the
+              two joined, as readings of one value at that stage agree
+              (`gl_reify`, `nf_of_unique`, `face_mgu_factor`), and the
+              paths at the source equal to the base's on the cofibration;
             - (n5d5c6c3) `gkan_id`, as `gkan_sum`: the premises at the path
               type (NbeIdPrem.v in the completeness model), the path glued
               at it, and the case split of NbeKanIdNe.v's `id_kan_com`.

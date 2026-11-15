@@ -26,7 +26,6 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval_Conj Require Import Clauses.
 From Loquat.CartesianTarget Require Import NfOfClauses GluingClauseSys GluingIdJoin Presupposition.
-From Loquat.CartesianTarget Require NbeSemIdJRead.
 Import ListNotations.
 
 (** * The composition *)
