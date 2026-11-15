@@ -18,17 +18,12 @@ is done.
   C4's files of the same names:
   - (n5d) The gluing relation and its laws, C4's `Gluing*.v`, in
     parts, in order (C4's import order of its `Gluing*.v` files):
-    - (n5d3) The laws proved by induction on the family after
-      `GluingExt.v`, C4's files from `GluingFamilyMove.v` and
-      `GluingTotal.v` to `GluingUnglue.v` in its import order, each
-      with cases at the new clauses (sums and identity types under
-      renaming, as `GluingClausesRen.v` has Π and Σ). `NfOf.v`'s clause
-      at a pair of an identity type asks for its type's endpoints
-      related to normal forms and its path constant under its
-      cofibration (`T_idpair`'s premise), which the clause at identity
-      types of `GluingClauses.v` gives.
     - (n5d4) Reflection and reification, C4's `GluingReflect*.v`, and
       the semantic judgments (`GluingSemantic.v`, `GluingEnv*.v`).
+      `NfOf.v`'s clause at a pair of an identity type asks for its
+      type's endpoints related to normal forms and its path constant
+      under its cofibration (`T_idpair`'s premise), which the clause at
+      identity types of `GluingClauses.v` gives.
     - (n5d5) The rules, C4's files from `GluingBranch.v` to
       `GluingFundamental.v`, with the rules of C5's new types.
   - (n5e) Soundness and normalization, C4's `Soundness.v` and the

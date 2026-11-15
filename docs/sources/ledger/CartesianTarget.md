@@ -596,3 +596,22 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingPathGlueExt.v` | written | C4's `GluingPathGlueExt.v` |
 | `CartesianTarget/GluingSumIdExt.v` | written | C4's `GluingPairExt.v`, for sums and identity types |
 | `CartesianTarget/GluingExt.v` | written | C4's `GluingExt.v`, with C5's new clauses |
+| `CartesianTarget/GluingFamilyMove.v` | written | C4's `GluingFamilyMove.v`, with C5's new clauses |
+| `CartesianTarget/GluingTotal.v` | written | C4's `GluingTotal.v`, with C5's new clauses |
+| `CartesianTarget/GluingLevels.v` | written | C4's `GluingLevels.v` |
+| `CartesianTarget/GluingConv.v` | written | C4's `GluingConv.v`, with C5's new clauses |
+| `CartesianTarget/GluingPartsStage.v` | written | C4's `GluingPartsStage.v` |
+| `CartesianTarget/GluingAgreeParts.v` | written | C4's `GluingAgreeParts.v` |
+| `CartesianTarget/GluingTieMove.v` | written | C4's `GluingTieMove.v` |
+| `CartesianTarget/GluingAgreeSigma.v` | written | C4's `GluingAgreeSigma.v` |
+| `CartesianTarget/GluingPairRen.v` | written | C4's `GluingPairRen.v` |
+| `CartesianTarget/GluingSumIdRen.v` | written | C4's `GluingPairRen.v`, for sums and identity types |
+| `CartesianTarget/GluingFamilyRen.v` | written | C4's `GluingFamilyRen.v`, with C5's new clauses |
+| `CartesianTarget/GluingTeq.v` | written | C4's `GluingTeq.v`, with C5's new clauses |
+| `CartesianTarget/GluingAgreeSum.v` | written | the case at Π of C4's `GluingAgreeFamily.v`, for sums |
+| `CartesianTarget/GluingAgreeId.v` | written | the case at Π of C4's `GluingAgreeFamily.v`, for identity types |
+| `CartesianTarget/GluingAgreeFamily.v` | written | C4's `GluingAgreeFamily.v`, with C5's new clauses |
+| `CartesianTarget/GluingPartsElim.v` | written | C4's `GluingPartsElim.v` |
+| `CartesianTarget/GluingEquivFun.v` | written | C4's `GluingEquivFun.v` |
+| `CartesianTarget/GluingGlueStage.v` | written | C4's `GluingGlueStage.v`, over C1a-Conj's cofibrations |
+| `CartesianTarget/GluingUnglue.v` | written | C4's `GluingUnglue.v`, over C1a-Conj's cofibrations |
