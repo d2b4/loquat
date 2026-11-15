@@ -732,3 +732,6 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingComUParts.v` | written | C4's `GluingComUParts.v` |
 | `CartesianTarget/GluingComUGiven.v` | written | C4's `GluingComUGiven.v` |
 | `CartesianTarget/GluingKanUniv.v` | written | C4's `GluingKanUniv.v` |
+| `CartesianTarget/GluingComNat.v` | written | C5's `GluingComBool.v` (`rstuck_nf_of`) |
+| `CartesianTarget/GluingComGnf.v` | written | C5's `GluingComBool.v` |
+| `CartesianTarget/GluingKanGnf.v` | written | C5's `GluingKanLeaves.v` |
