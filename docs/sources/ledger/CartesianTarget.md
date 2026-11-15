@@ -533,6 +533,8 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NfOfInvNe.v` | written | The neutral half of C4's `NfOfInv.v`, with the heads of C5's new types |
 | `CartesianTarget/NfOfInv.v` | written | C4's `NfOfInv.v` but its neutral half, with the heads of C5's new types |
 | `CartesianTarget/NfOfNbe.v` | written | C4's `NfOfNbe.v` |
+| `CartesianTarget/NfOfCtx.v` | written | C4's `NfOfCtx.v`, its relation's cases by one tactic, with C5's new clauses |
+| `CartesianTarget/NfOfRen.v` | written | C4's `NfOfRen.v`, its relation's cases by one tactic, with C5's new clauses |
 | `CartesianTarget/NbeS1indCom.v` | written | C4's `NbeS1indCom.v` |
 | `CartesianTarget/NbeS1indComEnd.v` | written | C4's `NbeS1indComEnd.v` |
 | `CartesianTarget/NbeS1indComTy.v` | written | C4's `NbeS1indComTy.v` |

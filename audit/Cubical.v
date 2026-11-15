@@ -2018,3 +2018,8 @@ Print Assumptions Loquat.CartesianTarget.NfOfNbe.nbety_ren.
 Print Assumptions Loquat.CartesianTarget.NfOfInvNe.ne_of_inv.
 Print Assumptions Loquat.CartesianTarget.NfOfInv.nf_of_inv.
 Print Assumptions Loquat.CartesianTarget.NfOfInv.nfty_of_inv.
+
+From Loquat.CartesianTarget Require NfOfCtx NfOfRen.
+
+Print Assumptions Loquat.CartesianTarget.NfOfCtx.nf_of_ctx_all.
+Print Assumptions Loquat.CartesianTarget.NfOfRen.nf_of_ren_all.

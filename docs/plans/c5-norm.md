@@ -16,9 +16,6 @@ is done.
   normal form of `NormalForms.v`, and under hypotheses a normal tree;
   with `audit/cells.txt`'s C5 Norm line. Its parts, in order, after
   C4's files of the same names:
-  - (n5b) `NfOfCtx.v` and `NfOfRen.v`: the relation of `NfOf.v`
-    under conversion of the context and under renaming, with the
-    cases of C5's new types.
   - (n5c) `NfOfUnique.v`: terms with one normal form are equal; the
     clauses of `idJ` and of compositions at sums and identity types
     relate their type's parts to normal forms, which it reads.
