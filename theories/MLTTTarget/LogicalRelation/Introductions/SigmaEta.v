@@ -1,6 +1,8 @@
 (** Extensionality of pairs in D5's logical relation: reducible terms of
     a Σ type whose projections are reducibly equal are reducibly equal,
-    so the η-expansion of a reducible pair is reducibly equal to it.
+    so the η-expansion of a reducible pair is reducibly equal to it. The
+    projections of terms reducibly equal to related ones and the
+    η-expansion are instances of LibLogRel's LogRelIntroSigmaEtaProp.v.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -27,6 +29,7 @@ From Loquat.MLTTTarget.LogicalRelation Require Import Escape
 From Loquat.LibLogRel Require Import LogRelTransitivityParamProp.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Sigma SigmaPair.
+From Loquat.LibLogRel Require LogRelIntroSigmaEtaProp.
 
 Section SigmaEta.
   Context `{GenericTypingProperties}.
@@ -40,14 +43,12 @@ Section SigmaEta.
     [Γ ||-<l> tFst np ≅ tFst nq : F] /\
     [Γ ||-<l> tSnd np ≅ tSnd nq : G[(tFst np)..]].
   Proof.
-    intros hΣ hp hq hf hs.
-    pose proof (RedTmEq_fst hp) as hfp; pose proof (RedTmEq_fst hq) as hfq.
-    split; [exact (RedTmEq_trans (RedTmEq_sym hfp) (RedTmEq_trans hf hfq))|].
-    pose proof (RedTyEq_sig_cod hΣ (RedTmEq_sym hfp)) as c1.
-    pose proof (RedTyEq_sig_cod hΣ (RedTmEq_trans (RedTmEq_sym hfp) hf)) as c2.
-    refine (RedTmEq_trans (RedTmEq_conv c1 (RedTmEq_sym (RedTmEq_snd hp))) _).
-    refine (RedTmEq_trans (RedTmEq_conv c1 hs) _).
-    exact (RedTmEq_conv c2 (RedTmEq_snd hq)).
+    exact (LogRelIntroSigmaEtaProp.sig_ext_parts_prop (Sig := tSig) (Fst := tFst) (Snd := tSnd)
+      RedTyEq RedTmEq
+      (fun _ _ _ _ _ h => RedTmEq_sym h) (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h')
+      (fun _ _ _ _ _ _ h h' => RedTmEq_conv h h')
+      (fun _ _ _ _ _ _ _ _ h h' => RedTyEq_sig_cod h h')
+      (fun _ _ _ _ _ _ h => RedTmEq_fst h) (fun _ _ _ _ _ _ h => RedTmEq_snd h)).
   Qed.
 
   (** ** Extensionality of pairs *)
@@ -166,20 +167,22 @@ Section SigmaEta.
     [Γ ||-<l> p : tSig F G] ->
     [Γ ||-<l> tPair F G (tFst p) (tSnd p) ≅ p : tSig F G].
   Proof.
-    intros hp.
-    assert (hΣ : [Γ ||-<l> tSig F G]) by (destruct hp as [R [h _]]; exists R; exact h).
-    pose proof (RedTmEq_fst hp) as hf; pose proof (RedTmEq_snd hp) as hs.
-    destruct (RedTyEq_sig_wf hΣ) as [[tyG _]].
-    destruct (escape_RedTyEq (RedTyEq_sig_dom hΣ)) as [[tyF _ _]].
-    destruct (escape_RedTmEq hf) as [[tyf _ _]].
-    destruct (escape_RedTmEq hs) as [[tys _ _]].
-    pose proof (RedTmEq_redSubst hf (redtm_fst_beta tyF tyG tyf tys)
-      (redtm_refl tyf)) as hfβ.
-    apply (RedTmEq_sig_ext (RedTmEq_pair hΣ hf hs) hp hfβ).
-    pose proof (RedTmEq_conv (RedTyEq_sig_cod hΣ hfβ) hs) as hs'.
-    destruct (escape_RedTmEq hs') as [[tys' _ _]].
-    exact (RedTmEq_redSubst hs' (redtm_snd_beta tyF tyG tyf tys)
-      (redtm_refl tys')).
+    exact (LogRelIntroSigmaEtaProp.pair_eta_prop
+      (Sig := tSig) (Pair := tPair) (Fst := tFst) (Snd := tSnd)
+      RedTyEq RedTmEq
+      (fun _ _ _ _ _ h => RedTmEq_sym h) (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h')
+      (fun _ _ _ _ _ _ h h' => RedTmEq_conv h h')
+      (fun _ _ _ _ _ _ _ _ h h' => RedTyEq_sig_cod h h')
+      (fun _ _ _ _ _ _ h => RedTmEq_fst h) (fun _ _ _ _ _ _ h => RedTmEq_snd h)
+      (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ _ h => escape_RedTmEq h)
+      (fun _ _ _ _ _ h => let 'ex_intro _ R (conj h' _) := h in ex_intro _ R h')
+      (fun _ _ _ _ _ _ h => RedTyEq_sig_wf h) (fun _ _ _ _ _ _ h => RedTyEq_sig_dom h)
+      (fun _ _ _ _ _ _ _ h r r' => RedTmEq_redSubst h r r')
+      (fun _ _ _ _ _ tA tB ta tb => redtm_fst_beta tA tB ta tb)
+      (fun _ _ _ _ _ tA tB ta tb => redtm_snd_beta tA tB ta tb)
+      (fun _ _ _ h => redtm_refl h)
+      (fun _ _ _ _ _ _ _ _ _ _ h ha hb => RedTmEq_pair h ha hb)
+      (fun _ _ _ _ _ _ hp hq hf hs => RedTmEq_sig_ext hp hq hf hs)).
   Qed.
 
 End SigmaEta.

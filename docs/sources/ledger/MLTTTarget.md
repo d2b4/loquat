@@ -101,7 +101,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/LogicalRelation/Introductions/Empty.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Empty.v`, unchanged but for its imports; the eliminator's proof is `LibLogRel/LogRelIntroEmptyProp.v`'s, the code's `LibLogRel/LogRelIntroConstCodeProp.v`'s |
 | `MLTTTarget/LogicalRelation/Introductions/Sigma.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Sigma.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Introductions/SigmaPair.v` | written | `MLTTUniverses/LogicalRelation/Introductions/SigmaPair.v`, unchanged but for its imports; its proofs of what `LibLogRel/LogRelIntroSigmaPairProp.v` proves are that library's instances since 2026-11-15 |
-| `MLTTTarget/LogicalRelation/Introductions/SigmaEta.v` | written | `MLTTUniverses/LogicalRelation/Introductions/SigmaEta.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Introductions/SigmaEta.v` | written | `MLTTUniverses/LogicalRelation/Introductions/SigmaEta.v`, unchanged but for its imports; its proofs of what `LibLogRel/LogRelIntroSigmaEtaProp.v` proves are that library's instances since 2026-11-15 |
 | `MLTTTarget/LogicalRelation/Introductions/Id.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Id.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Introductions/IdElim.v` | written | `MLTTUniverses/LogicalRelation/Introductions/IdElim.v`, unchanged but for its imports; the eliminator's proof is `LibLogRel/LogRelIntroIdElimProp.v`'s |
 | `MLTTTarget/LogicalRelation/Introductions/Codes.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Codes.v`, unchanged but for its imports; the universe code's proof is `LibLogRel/LogRelIntroConstCodeProp.v`'s |
