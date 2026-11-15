@@ -92,20 +92,20 @@ is done.
     with no term the path (`cgsem_idJ_under_cong`), and a computation
     related at an identity type that reads a pair related to that
     pair (η) and its path constant where the read cofibration holds
-    (`NbeIdPairRead.v`);
+    (`NbeIdPairRead.v`), and, at a stage where the left scrutinee
+    reads a pair, the substitutions lifted under both read paths
+    guarded at the stage's context (`cgsub_read`) and the guarded
+    judgment's type there the motive's instance at the scrutinee
+    (`cteq_read_motive`, through the motive curried over the identity
+    type's components; `NbeSemIdJRead.v`);
     next the congruence `E_idJ`, `T_idJ`, in parts:
     - at a stage where both scrutinees read pairs, with cofibrations
       equal at every stage (`id_at`), as `idJ_pair_stage` does at a
-      constant pair: the read cofibration is a value, so the guarded
-      judgment is taken at the stage's context (`map (csubst D) phi`,
-      `dctx D Gamma`, the substitutions moved by `csub_per_dsubst`),
-      in two parts: (a) the guarded substitutions there, both sides
-      lifted under their read paths (`csub_per_up`, `cguard_up`), the
-      guard from the read path's constancy (NbeIdPairRead.v's
-      `cper_idpath_const`), and the motive's instance at the scrutinee
-      related to the guarded judgment's type through η
-      (`cper_id_eta`); (b) the stage case, through `rcof_idJ_pair` on
-      both sides;
+      constant pair: `cgsem_idJ_under_cong` at the stage's context
+      (`map (csubst D) phi`, `dctx D Gamma`) applied to
+      `cgsub_read`'s substitutions, its type converted by
+      `cteq_read_motive`, and `rcof_idJ_pair` on both sides, glued
+      by `cper_glue` at each later stage;
     - at a neutral, reading the motive with `teq_id`'s neutral clause,
       as `NbeSemSumrecNe.v`; then the assembly, as `csem_sumrec`.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
