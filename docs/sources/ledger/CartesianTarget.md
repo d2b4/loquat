@@ -482,3 +482,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSemGuardUp.v` | written | C5's `NbeSemMotive.v` (`csub_per_up_l`), the lifted substitution under a computation, over guarded substitutions; C4 has no identity types, new |
 | `CartesianTarget/NbeSemGuardWk.v` | written | C5's `NbeSemGuardDc.v` (`ckv_wk`), weakening under the guarded head, extended from Kan validity to judgments, and `cgsdata` of a pair's data with the head as its path; C4 has no identity types, new |
 | `CartesianTarget/NbeSemIdJPair.v` | written | C5's `NbeSemSumrecInj.v` (`csem_sumrec_inj`), an eliminator's computation rule, and `NbeSemNatrecStage.v` (`cper_cnatrec_succ`), gluing at each stage; C4 has no identity types, new |
+| `CartesianTarget/NbeIdPairRead.v` | written | C5's `NbeSemId.v` (`csem_idpair`), the identity type's clauses read off a related computation, and `NbeSemSumrecBranch.v` (`cper_sum_eta`), η at a reading; C4 has no identity types, new |
