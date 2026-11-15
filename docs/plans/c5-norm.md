@@ -100,12 +100,14 @@ is done.
     type's components; `NbeSemIdJRead.v`), and related `idJ`s
     related at a stage where both scrutinees read pairs, each glued
     to the guarded instance at every later stage
-    (`cper_idJ_stage`, `NbeSemIdJStage.v`);
-    next the congruence `E_idJ`, `T_idJ`: its case at a neutral,
-    reading the motive with `teq_id`'s neutral clause, as
-    `NbeSemSumrecNe.v`; then the assembly, as `csem_sumrec`, the
-    pair case from `cper_idJ_stage` at the stage moved by
-    `cper_ext`.
+    (`cper_idJ_stage`, `NbeSemIdJStage.v`), and related `idJ`s
+    neutrals of one closure at a stage where both scrutinees read a
+    neutral (`idJ_stage_ne`, `NbeSemIdJNe.v`, the motive read back
+    under the singleton's pair at a variable, `NbeIdJVar.v`, with
+    reflexivity's rules in `NbeSemIdJRefl.v`);
+    next the congruence `E_idJ`, `T_idJ`, assembled as `csem_sumrec`,
+    the pair case from `cper_idJ_stage` at the stage moved by
+    `cper_ext`, the neutral case from `idJ_stage_ne`.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
     their clauses at the new types.
     C4's readings of a stuck composition on

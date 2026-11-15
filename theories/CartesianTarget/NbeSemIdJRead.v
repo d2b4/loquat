@@ -11,8 +11,9 @@
     [cper_idpath_const]). And the guarded judgment's type at the left
     one is the motive's instance at the scrutinee
     ([cteq_read_motive]): the motive, curried over the identity type's
-    two components ([csem_motive_curry]), is taken at the read pair and
-    at the scrutinee, related by η (NbeIdPairRead.v's [cper_id_eta]).
+    two components through their pair ([csem_curry_pair],
+    [csem_motive_curry]), is taken at the read pair and at the
+    scrutinee, related by η (NbeIdPairRead.v's [cper_id_eta]).
     A part of C5's Norm (docs/plans/c5-norm.md).
 
     Source: Written here, following C5's NbeSemIdJPair.v
@@ -123,11 +124,14 @@ Qed.
     point and an element of the identity type from it. *)
 Definition idj_curry : nat -> tm := scons (pair (var 1) (var 0)) (fun k => var (S (S k))).
 
-Lemma csem_motive_curry phi Gamma A a1 C C' :
-  csem_has_ty phi Gamma a1 A -> csem_ty_eq phi (singleton A a1 :: Gamma) C C' ->
-  csem_ty_eq phi (TId (ty_ren S A) (var 0) (tm_ren S a1) :: A :: Gamma) (ty_subst idj_curry C) (ty_subst idj_curry C').
+(** The pair of the two components, an element of the singleton type
+    weakened past them. *)
+Lemma csem_curry_pair phi Gamma A a1 :
+  csem_has_ty phi Gamma a1 A ->
+  csem_has_ty phi (TId (ty_ren S A) (var 0) (tm_ren S a1) :: A :: Gamma) (pair (var 1) (var 0))
+    (ty_subst (fun k => var (S (S k))) (singleton A a1)).
 Proof.
-  intros H1 HC.
+  intros H1.
   pose proof (csem_ty_wf_l _ _ _ _ (proj1 H1)) as HA.
   assert (HB : csem_wf_ty phi (A :: Gamma) (TId (ty_ren S A) (var 0) (tm_ren S a1))).
   { apply csem_wf_id; [exact (csem_ty_wk _ _ _ _ _ HA HA) | apply csem_var | exact (csem_tm_wk _ _ _ _ _ _ HA H1)];
@@ -135,8 +139,6 @@ Proof.
   set (B := TId (ty_ren S A) (var 0) (tm_ren S a1)) in *.
   set (A2 := ty_ren S (ty_ren S A)).
   assert (HA1 : csem_wf_ty phi (B :: A :: Gamma) A2) by exact (csem_ty_wk _ _ _ _ _ HB (csem_ty_wk _ _ _ _ _ HA HA)).
-  assert (S2 : csem_subst phi (B :: A :: Gamma) (fun k => var (S (S k))) Gamma)
-    by (split; [exact (proj1 HA1) | intros delta tau rho tau' rho' Hs G G' E; exact (proj1 (proj1 E))]).
   assert (E1 : ty_subst (fun k => var (S (S k))) (singleton A a1)
                = TSigma A2 (TId (ty_ren S A2) (var 0) (tm_ren S (tm_ren S (tm_ren S a1))))).
   { unfold singleton, A2; cbn [ty_subst tm_subst up scons];
@@ -148,14 +150,21 @@ Proof.
     - exact (csem_ctx_cons _ _ _ (proj1 HA1) HA1).
     - constructor.
     - apply (csem_tm_wk _ _ _ _ _ _ HA1), (csem_tm_wk _ _ _ _ _ _ HB), (csem_tm_wk _ _ _ _ _ _ HA H1). }
-  assert (Hp : csem_has_ty phi (B :: A :: Gamma) (pair (var 1) (var 0))
-                 (ty_subst (fun k => var (S (S k))) (singleton A a1))).
-  { rewrite E1; apply csem_pair; [exact HA1 | exact HB2 | |].
-    - apply csem_var; [exact (proj1 HA1) | repeat constructor].
-    - replace (ty_subst1 (var 1) _) with (ty_ren S B); [apply csem_var; [exact (proj1 HA1) | constructor] |].
-      unfold B, ty_subst1; cbn [ty_subst ty_ren tm_ren tm_subst scons];
-        fold (ty_subst1 (var 1) (ty_ren S A2)); rewrite ty_subst1_shift; f_equal.
-      fold (tm_subst1 (var 1) (tm_ren S (tm_ren S (tm_ren S a1)))); rewrite tm_subst1_shift; reflexivity. }
+  rewrite E1; apply csem_pair; [exact HA1 | exact HB2 | |].
+  - apply csem_var; [exact (proj1 HA1) | repeat constructor].
+  - replace (ty_subst1 (var 1) _) with (ty_ren S B); [apply csem_var; [exact (proj1 HA1) | constructor] |].
+    unfold B, ty_subst1; cbn [ty_subst ty_ren tm_ren tm_subst scons];
+      fold (ty_subst1 (var 1) (ty_ren S A2)); rewrite ty_subst1_shift; f_equal.
+    fold (tm_subst1 (var 1) (tm_ren S (tm_ren S (tm_ren S a1)))); rewrite tm_subst1_shift; reflexivity.
+Qed.
+
+Lemma csem_motive_curry phi Gamma A a1 C C' :
+  csem_has_ty phi Gamma a1 A -> csem_ty_eq phi (singleton A a1 :: Gamma) C C' ->
+  csem_ty_eq phi (TId (ty_ren S A) (var 0) (tm_ren S a1) :: A :: Gamma) (ty_subst idj_curry C) (ty_subst idj_curry C').
+Proof.
+  intros H1 HC; pose proof (csem_curry_pair _ _ _ _ H1) as Hp.
+  assert (S2 : csem_subst phi (TId (ty_ren S A) (var 0) (tm_ren S a1) :: A :: Gamma) (fun k => var (S (S k))) Gamma)
+    by (split; [exact (proj1 (proj1 Hp)) | intros delta tau rho tau' rho' Hs G G' E; exact (proj1 (proj1 E))]).
   exact (csem_ty_subst _ _ _ _ _ _ (csem_subst_cons _ _ _ _ (singleton A a1) _ S2 Hp) HC).
 Qed.
 
