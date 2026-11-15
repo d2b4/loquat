@@ -74,16 +74,21 @@ is done.
     the pair's cofibration holds (`NbeSemGuardScontr.v`, with
     abstraction's congruence and η in `NbeSemGuardPath.v`), and
     `idJ_pair` typed from the pair's data, with `scontr_path` at every
-    substitution of dimensions (`NbeSemGuardIdJ.v`);
+    substitution of dimensions (`NbeSemGuardIdJ.v`), and `idJ` at a
+    scrutinee reading a pair at a stage, cofinal there with
+    `idJ_pair` under the pair's path (`NbeIdJPair.v`), and guarded
+    substitutions lifted under a computation (`NbeSemGuardUp.v`);
     next the rest of `idJ`'s rules, at a pair through the guarded
     judgments, since `vidJ` evaluates `idJ_pair` with the pair's path
     as the head of a context guarded by the pair's cofibration, the
     data `cgsdata` at that path, a variable constant where the guard
     holds (`cgsem_head`):
-    - `E_idJ_pair`, at the substitutions consing the pair's path
-      (`cgsub_scons`), and the congruence `E_idJ`, `T_idJ`: at a pair
-      at the substitutions consing both paths, at a neutral reading the
-      motive with `teq_id`'s neutral clause.
+    - `E_idJ_pair`, by `cper_glue` at each stage from `rcof_idJ_pair`
+      and the guarded judgment at the lifted substitution under the
+      path (`cgsub_up_l`) and at the one consing the syntactic path;
+    - the congruence `E_idJ`, `T_idJ`: at a pair likewise at both
+      sides' paths, at a neutral reading the motive with `teq_id`'s
+      neutral clause.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
     their clauses at the new types.
     C4's readings of a stuck composition on
