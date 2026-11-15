@@ -85,11 +85,10 @@ is done.
     in motive and base (`cgsem_transport_cong`,
     `cgsem_transport_dc_cong`, `cgsem_idJ_pair_cong`), and
     `sgen_line` and `scontr_path` congruent between two pairs' data
-    (`cgsrel`, `NbeSemGuardScontrCong.v`);
+    (`cgsrel`, `NbeSemGuardScontrCong.v`), and `idJ_pair` congruent
+    in all its data, at two pairs' data related by `cgsrel`
+    (`cgsem_idJ_pair_cong`);
     next the congruence `E_idJ`, `T_idJ`, in parts:
-    - `idJ_pair` congruent in all its data, at a cofibration given as
-      data rather than a syntactic pair's, so that a scrutinee's
-      reading supplies it;
     - at a stage where both scrutinees read pairs, with cofibrations
       equal at every stage (`id_at`), both sides lifted under their
       paths (a two-sided `cgsub_up_l`), as `idJ_pair_stage` does at a

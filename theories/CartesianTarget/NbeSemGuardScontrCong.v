@@ -57,6 +57,11 @@ Proof.
     (entails_le _ _ _ Ha' (cof_le_cons _ _ a' Hi))) (cgv_le _ _ _ _ _ _ _ _ _ Hi Hp)).
 Qed.
 
+(** A pair's data related to itself. *)
+Lemma cgsrel_refl phi Gamma PT cg kg A a0 a1 a p :
+  cgsdata phi Gamma PT cg kg A a0 a1 a p -> cgsrel phi Gamma PT cg kg A a0 a1 a a p p.
+Proof. intros D; split; [split; apply E_hyp; now left | exact (proj1 (proj2 (proj2 D)))]. Qed.
+
 (** A disjunction with equal right sides. *)
 Lemma cof_eq_or phi b a a' : cof_eq phi a a' -> cof_eq phi (cor b a) (cor b a').
 Proof.
