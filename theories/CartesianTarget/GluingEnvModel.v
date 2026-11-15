@@ -30,6 +30,13 @@ Proof.
   apply CartesianInterval_Conj.Semantics.sat_csubst, CartesianInterval_Conj.Semantics.sat_mono, H, Hc'.
 Qed.
 
+(** Satisfaction under a dimension binder. *)
+Lemma csat_up rho phi : csat rho phi -> csat (dup rho) (cshift_ctx phi).
+Proof.
+  intros H c Hc; unfold cshift_ctx in Hc; apply in_map_iff in Hc.
+  destruct Hc as (c' & <- & Hc'); exact (CartesianInterval_Conj.Semantics.sat_shift _ _ (H c' Hc')).
+Qed.
+
 Lemma wf_ty_inst phi Gamma A rho :
   wf_ty phi Gamma A -> csat rho phi -> wf_ty [] (dctx rho Gamma) (ty_dsubst rho A).
 Proof.

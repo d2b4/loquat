@@ -625,7 +625,21 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingReflectSum.v` | written | the case at Σ of C4's `GluingReflectSigma.v`, for sums |
 | `CartesianTarget/GluingReflectId.v` | written | the case at Σ of C4's `GluingReflectSigma.v`, for identity types |
 | `CartesianTarget/GluingReflect.v` | written | C4's `GluingReflect.v`, with the natural numbers, the empty type, unit, sums and identity types |
-| `CartesianTarget/GluingEnvModel.v` | written | C4's `GluingEnvModel.v`, with `csat_le` for C1a's `Instances.sat_le` |
+| `CartesianTarget/GluingEnvModel.v` | written | C4's `GluingEnvModel.v`, with `csat_le` and `csat_up` for C1a's `Instances.sat_le` and `sat_up` |
 | `CartesianTarget/GluingEnv.v` | written | C4's `GluingEnv.v` |
 | `CartesianTarget/GluingEnvExtend.v` | written | C4's `GluingEnvExtend.v` |
 | `CartesianTarget/GluingSemantic.v` | written | C4's `GluingSemantic.v` |
+| `CartesianTarget/GluingPiParts.v` | written | C4's `GluingPiParts.v` |
+| `CartesianTarget/GluingBindAt.v` | written | C4's `GluingBindAt.v` |
+| `CartesianTarget/GluingPiSigma.v` | written | C4's `GluingPiSigma.v` |
+| `CartesianTarget/GluingS1Rules.v` | written | C4's `GluingS1Rules.v` |
+| `CartesianTarget/GluingUniv.v` | written | C4's `GluingUniv.v` |
+| `CartesianTarget/GluingCodeBind.v` | written | C4's `GluingCodeBind.v` |
+| `CartesianTarget/GluingPathParts.v` | written | C4's `GluingPathParts.v` |
+| `CartesianTarget/GluingPathRules.v` | written | C4's `GluingPathRules.v` |
+| `CartesianTarget/GluingPiRules.v` | written | C4's `GluingPiRules.v` |
+| `CartesianTarget/GluingWeaken.v` | written | C4's `GluingWeaken.v` |
+| `CartesianTarget/GluingEquivTy.v` | written | C4's `GluingEquivTy.v` |
+| `CartesianTarget/GluingGlueAt.v` | written | C4's `GluingGlueAt.v` |
+| `CartesianTarget/GluingBranch.v` | written | C4's `GluingBranch.v` |
+| `CartesianTarget/GluingBoolParts.v` | written | C4's `GluingBoolParts.v` |

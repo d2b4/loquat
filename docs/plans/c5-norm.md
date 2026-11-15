@@ -19,7 +19,20 @@ is done.
   - (n5d) The gluing relation and its laws, C4's `Gluing*.v`, in
     parts, in order (C4's import order of its `Gluing*.v` files):
     - (n5d5) The rules, C4's files from `GluingBranch.v` to
-      `GluingFundamental.v`, with the rules of C5's new types.
+      `GluingFundamental.v`, with the rules of C5's new types, in parts,
+      in order (C4's import order of the files that
+      `GluingFundamental.v` needs):
+      - (n5d5b) Composition at `bool`, the Glue rules and codes, lifts,
+        cofibrations and `if`: C4's `RowComPiSigmaSteps.v` to
+        `GluingIf.v`.
+      - (n5d5c) The Kan predicate of the gluing relation, C4's
+        `GluingKanBound.v` to `GluingKanAll.v`, with its cases at C5's
+        new types, which are new proofs; split further when reached.
+      - (n5d5d) The circle's eliminator, C4's `GluingS1Stuck.v` to
+        `GluingS1indRule.v`.
+      - (n5d5e) The rules of the natural numbers, the empty type, unit,
+        sums and identity types, new, then the fundamental lemma
+        (`GluingFundamental.v`).
   - (n5e) Soundness and normalization, C4's `Soundness.v` and the
     files that read it.
   The `dup (face_mgu e)` sites of C4's `GluingComBool.v` and

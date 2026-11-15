@@ -362,3 +362,12 @@ near theories/CartesianTarget/GluingReflectPi.v  of theories/CartesianUniverses/
 near theories/CartesianTarget/GluingReflectSigma.v  of theories/CartesianUniverses/GluingReflectSigma.v, 2026-11-15: the completeness model's inversion at Σ at C5's index among its seventeen rules; Logic.conj for conj, which C1a-Conj's syntax shadows
 near theories/CartesianTarget/GluingEnv.v  of theories/CartesianUniverses/GluingEnv.v, 2026-11-15: NbeSat.v's csat and csat_nil for C1a's Instances.sat and sat_nil; no proof changes otherwise
 near theories/CartesianTarget/GluingSemantic.v  of theories/CartesianUniverses/GluingSemantic.v, 2026-11-15: Logic.conj for conj, which C1a-Conj's syntax shadows; no proof changes otherwise
+near theories/CartesianTarget/GluingBindAt.v  of theories/CartesianUniverses/GluingBindAt.v, 2026-11-15: Logic.conj for conj, which C1a-Conj's syntax shadows; no proof changes otherwise
+near theories/CartesianTarget/GluingBoolParts.v  of theories/CartesianUniverses/GluingBoolParts.v, 2026-11-15: Logic.conj for conj, which C1a-Conj's syntax shadows; no proof changes otherwise
+near theories/CartesianTarget/GluingGlueAt.v  of theories/CartesianUniverses/GluingGlueAt.v, 2026-11-15: a cofibration holding at a stage is NbeStageCases.v's decide_csat and NbeSat.v's csat_cons, and C1a-Conj's E_hyp; no proof changes otherwise
+near theories/CartesianTarget/GluingPathParts.v  of theories/CartesianUniverses/GluingPathParts.v, 2026-11-15: NbeSat.v's csat_shift and GluingEnvModel.v's csat_up for C1a's Instances lemmas; Logic.conj for conj
+near theories/CartesianTarget/GluingPathRules.v  of theories/CartesianUniverses/GluingPathRules.v, 2026-11-15: Logic.conj for conj, which C1a-Conj's syntax shadows; no proof changes otherwise
+near theories/CartesianTarget/GluingPiRules.v  of theories/CartesianUniverses/GluingPiRules.v, 2026-11-15: Logic.conj for conj, which C1a-Conj's syntax shadows; no proof changes otherwise
+near theories/CartesianTarget/GluingS1Rules.v  of theories/CartesianUniverses/GluingS1Rules.v, 2026-11-15: C1a-Conj's E_or_l, E_or_r and E_refl for a loop's endpoints; no proof changes otherwise
+near theories/CartesianTarget/GluingUniv.v  of theories/CartesianUniverses/GluingUniv.v, 2026-11-15: creadc for cread, and Logic.conj for conj; no proof changes otherwise
+near theories/CartesianTarget/GluingWeaken.v  of theories/CartesianUniverses/GluingWeaken.v, 2026-11-15: a stage's satisfaction under a dimension weakening by C1a-Conj's sat_csubst, where C4 rewrites the instance; no proof changes otherwise
