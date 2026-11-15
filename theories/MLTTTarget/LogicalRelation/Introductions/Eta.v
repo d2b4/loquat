@@ -2,6 +2,8 @@
     functions whose applications to reducibly equal arguments are
     reducibly equal, in every weakening, are reducibly equal, so the
     η-expansion of a reducible function is reducibly equal to it.
+    Application under a weakening and η are instances of LibLogRel's
+    LogRelIntroEtaProp.v.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -26,6 +28,7 @@ From Loquat.MLTTTarget.LogicalRelation Require Import Escape
   Inversion Conversion.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Pi Lambda.
+From Loquat.LibLogRel Require LogRelIntroEtaProp.
 
 Section Eta.
   Context `{GenericTypingProperties}.
@@ -35,20 +38,18 @@ Section Eta.
     [|- Δ] -> [Γ ||-<l> f ≅ f' : tProd F G] -> [Δ ||-<l> a ≅ b : F⟨ρ⟩] ->
     [Δ ||-<l> tApp f⟨ρ⟩ a ≅ tApp f'⟨ρ⟩ b : G[a .: (ρ >> tRel)]].
   Proof.
-    intros wfΔ hf hab; pose proof (RedTmEq_wk ρ wfΔ hf) as hfρ.
-    rewrite <- wk_prod in hfρ.
-    replace G[a .: (ρ >> tRel)] with G⟨wk_up F ρ⟩[a..] by (now bsimpl).
-    exact (RedTmEq_app hfρ hab).
+    exact (LogRelIntroEtaProp.RedTmEq_app_wk_prop RedTmEq
+      (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h)
+      (fun _ _ _ _ _ _ _ _ h h' => RedTmEq_app h h') ρ).
   Qed.
 
   Lemma redtm_app_wk {Γ Δ F G f nf a} (ρ : Δ ≤ Γ) :
     [|- Δ] -> [Γ |- f ⤳* nf : tProd F G] -> [Δ |- a : F⟨ρ⟩] ->
     [Δ |- tApp f⟨ρ⟩ a ⤳* tApp nf⟨ρ⟩ a : G[a .: (ρ >> tRel)]].
   Proof.
-    intros wfΔ hr tya; pose proof (redtm_wk ρ wfΔ hr) as hrρ.
-    rewrite <- wk_prod in hrρ.
-    replace G[a .: (ρ >> tRel)] with G⟨wk_up F ρ⟩[a..] by (now bsimpl).
-    exact (redtm_app hrρ tya).
+    exact (LogRelIntroEtaProp.redtm_app_wk_prop
+      (fun _ _ _ _ _ ρ w h => redtm_wk ρ w h)
+      (fun _ _ _ _ _ _ h h' => redtm_app h h') ρ).
   Qed.
 
   (** ** Function extensionality *)
@@ -156,33 +157,27 @@ Section Eta.
 
   Lemma eta_expand_subst_wk {Γ Δ} (ρ : Δ ≤ Γ) f a :
     (eta_expand f)[a .: (ρ >> tRel)] = tApp f⟨ρ⟩ a.
-  Proof.
-    cbn; f_equal; bsimpl; now rewrite rinstInst'_term.
-  Qed.
+  Proof. exact (LogRelIntroEtaProp.eta_expand_subst_wk_prop ρ f a). Qed.
 
   (** The η-expansion of a reducible function is reducibly equal to
       it. *)
   Theorem RedTmEq_eta {l Γ F G f} :
     [Γ ||-<l> f : tProd F G] -> [Γ ||-<l> tLambda F (eta_expand f) ≅ f : tProd F G].
   Proof.
-    intros hf.
-    assert (hΠ : [Γ ||-<l> tProd F G]) by (destruct hf as [R [h _]]; exists R; exact h).
-    destruct (escape_RedTyEq (RedTyEq_prod_dom hΠ)) as [[tyF _ cF]].
-    assert (hbody : forall Δ a b (ρ : Δ ≤ Γ), [|- Δ] -> [Δ ||-<l> a ≅ b : F⟨ρ⟩] ->
-      [Δ ||-<l> (eta_expand f)[a .: (ρ >> tRel)] ≅ (eta_expand f)[b .: (ρ >> tRel)]
-        : G[a .: (ρ >> tRel)]]).
-    { intros Δ a b ρ wfΔ hab; rewrite 2!eta_expand_subst_wk.
-      exact (RedTmEq_app_wk ρ wfΔ hf hab). }
-    destruct (lam_body_wf hΠ hbody tyF cF) as [[_ [_ [tyt _]]]].
-    pose proof (RedTmEq_lam hΠ tyF tyF cF cF hbody) as hlam.
-    apply (RedTmEq_funext hlam hf).
-    intros Δ a b ρ wfΔ hab.
-    destruct (escape_RedTmEq hab) as [[tya _ _]].
-    pose proof (RedTmEq_app_wk ρ wfΔ hf hab) as happ.
-    destruct (escape_RedTmEq happ) as [[_ tyr _]].
-    pose proof (redtm_beta_wk ρ wfΔ tyF tyt tya) as hβ.
-    rewrite eta_expand_subst_wk in hβ.
-    exact (RedTmEq_redSubst happ hβ (redtm_refl tyr)).
+    exact (LogRelIntroEtaProp.RedTmEq_eta_prop RedTyEq RedTmEq
+      (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ _ h => escape_RedTmEq h)
+      (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h)
+      (fun _ _ _ _ _ _ _ _ h h' => RedTmEq_app h h')
+      (fun _ _ _ _ _ h => let 'ex_intro _ R (conj h' _) := h in ex_intro _ R h')
+      (fun _ _ _ _ h => RedTyEq_prod_dom h)
+      (fun _ _ _ _ _ _ hΠ htu _ tyA cA =>
+        let 'inhabits (_, (_, (tyt, _))) := lam_body_wf hΠ htu tyA cA in
+        inhabits tyt)
+      (fun _ _ _ _ _ _ _ _ hΠ tA tA' c c' htu => RedTmEq_lam hΠ tA tA' c c' htu)
+      (fun _ _ _ _ _ _ hf hg h => RedTmEq_funext hf hg h)
+      (fun _ _ _ _ _ _ ρ w tA tt ta => redtm_beta_wk ρ w tA tt ta)
+      (fun _ _ _ _ _ _ _ h r r' => RedTmEq_redSubst h r r')
+      (fun _ _ _ h => redtm_refl h)).
   Qed.
 
 End Eta.
