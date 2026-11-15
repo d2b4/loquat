@@ -742,3 +742,6 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingSumOut.v` | written | C5's `NbeSumOutPart.v` and `GluingKanSigma.v` |
 | `CartesianTarget/GluingKanSum.v` | written | C5's `NbeKanSumNe.v` (`sum_kan_com`) and `GluingKanSigma.v` (`gkan_sigma`) |
 | `CartesianTarget/GluingComIdNe.v` | written | C5's `GluingComSumNe.v` (`gcom_sum_ne`) and `NbeComIdNe.v` |
+| `CartesianTarget/GluingClauseSys.v` | written | C5's `Evaluation.v` (`rbsys`), `Domain.v` (`vidcof`) and `NfOfClauses.v` (`tm_eq_clauses`) |
+| `CartesianTarget/GluingIdJoin.v` | written | C5's `GluingComSumEq.v` (`tm_eq_inj_proj`) |
+| `CartesianTarget/GluingComIdEq.v` | written | C5's `GluingComSumEq.v` (`com_sum_inj`) and `KanEquations.v` (`com_id`), after Angiuli et al., MSCS 2021, §2.16 |
