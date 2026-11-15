@@ -2023,3 +2023,10 @@ From Loquat.CartesianTarget Require NfOfCtx NfOfRen.
 
 Print Assumptions Loquat.CartesianTarget.NfOfCtx.nf_of_ctx_all.
 Print Assumptions Loquat.CartesianTarget.NfOfRen.nf_of_ren_all.
+
+From Loquat.CartesianTarget Require NfOfClauses NfOfUnique.
+
+Print Assumptions Loquat.CartesianTarget.NfOfClauses.tm_eq_clauses.
+Print Assumptions Loquat.CartesianTarget.NfOfClauses.ty_eq_clauses.
+Print Assumptions Loquat.CartesianTarget.NfOfClauses.com_stuck_eq.
+Print Assumptions Loquat.CartesianTarget.NfOfUnique.nf_of_unique_all.

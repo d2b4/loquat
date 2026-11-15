@@ -16,11 +16,11 @@ is done.
   normal form of `NormalForms.v`, and under hypotheses a normal tree;
   with `audit/cells.txt`'s C5 Norm line. Its parts, in order, after
   C4's files of the same names:
-  - (n5c) `NfOfUnique.v`: terms with one normal form are equal; the
-    clauses of `idJ` and of compositions at sums and identity types
-    relate their type's parts to normal forms, which it reads.
   - (n5d) The gluing relation and its laws, C4's `Gluing*.v`, split
-    when started.
+    when started. `NfOf.v`'s clause at a pair of an identity type asks
+    for its type's endpoints related to normal forms and its path
+    constant under its cofibration (`T_idpair`'s premise), which the
+    gluing at identity types is to give.
   - (n5e) Soundness and normalization, C4's `Soundness.v` and the
     files that read it.
   C4's `GluingReifyS1.v` breaks under clauses here, whatever (n4)'s

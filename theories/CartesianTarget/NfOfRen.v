@@ -88,6 +88,8 @@ Ltac ren_prep G :=
       repeat match goal with
       | H : has_ty [] G _ _ |- _ => pose proof (has_ty_ren _ _ _ _ _ _ Hxi HD H); clear H
       | H : tm_eq [] G _ _ _ |- _ => pose proof (tm_eq_ren _ _ _ _ _ _ _ Hxi HD H); clear H
+      | H : tm_eq [?c] G _ _ _ |- _ =>
+          pose proof (tm_eq_ren _ _ _ _ _ _ _ Hxi (wf_ctx_cof_weaken _ c _ HD) H); clear H
       | H : ty_eq [] G _ _ |- _ => pose proof (ty_eq_ren _ _ _ _ _ _ Hxi HD H); clear H
       | H : wf_ty [] G _ |- _ => pose proof (wf_ty_ren _ _ _ _ _ Hxi HD H); clear H
       end

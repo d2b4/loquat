@@ -113,6 +113,19 @@ Lemma ctx_rel_tm_eq Gamma Gamma' t u A : ctx_rel Gamma Gamma' ->
   tm_eq [] Gamma t u A -> tm_eq [] Gamma' t u A.
 Proof. intros H; exact (ctx_sub_tm_eq _ _ (proj1 H) t u A). Qed.
 
+(** Under a cofibration hypothesis, for the pair of an identity
+    type. *)
+Lemma ctx_rel_tm_eq_cof Gamma Gamma' c t u A : ctx_rel Gamma Gamma' ->
+  tm_eq [c] Gamma t u A -> tm_eq [c] Gamma' t u A.
+Proof.
+  intros H E.
+  assert (Hs : subst_ok [c] var Gamma Gamma').
+  { intros n B Hn; apply has_ty_cof_weaken, (proj2 (proj1 H) n B Hn). }
+  pose proof (proj2 (proj2 (proj2 (proj2 judg_subst))) _ _ _ _ _ E _ _ Hs
+    (wf_ctx_cof_weaken _ c _ (proj1 (proj1 H)))) as E'.
+  now rewrite !tm_subst_id, ty_subst_id in E'.
+Qed.
+
 Lemma ctx_rel_cons Gamma Gamma' A : ctx_rel Gamma Gamma' -> wf_ty [] Gamma A ->
   ctx_rel (A :: Gamma) (A :: Gamma').
 Proof.
@@ -185,6 +198,8 @@ Ltac ctx_auto :=
         apply (ctx_rel_nbety _ _ _ _ HG); [ctx_wf | eassumption]
     | HG : ctx_rel ?G ?G' |- has_ty [] ?G' _ _ => apply (ctx_rel_has_ty _ _ _ _ HG); eassumption
     | HG : ctx_rel ?G ?G' |- tm_eq [] ?G' _ _ _ => apply (ctx_rel_tm_eq _ _ _ _ _ HG); eassumption
+    | HG : ctx_rel ?G ?G' |- tm_eq [_] ?G' _ _ _ =>
+        apply (ctx_rel_tm_eq_cof _ _ _ _ _ _ HG); eassumption
     | HG : ctx_rel ?G ?G' |- ty_eq [] ?G' _ _ => apply (ctx_rel_ty_eq _ _ _ _ HG); eassumption
     | HG : ctx_rel ?G ?G' |- wf_ty [] ?G' _ => apply (ctx_rel_wf_ty _ _ _ HG); eassumption
     | HG : ctx_rel ?G ?G' |- wf_ctx [] ?G' => exact (proj1 (proj1 HG))

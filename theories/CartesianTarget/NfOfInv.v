@@ -103,7 +103,8 @@ Definition nf_root (Gamma : list ty) (A : ty) (w x : tm) : Prop :=
         nf_of Gamma B1 v t
   | idpair c t =>
       exists A1 a0 a1 p NA t0 t1, A = TId A1 a0 a1 /\ tm_eq [] Gamma w (idpair c p) A /\
-        nfty_of Gamma A1 NA /\ nbety Gamma (TId A1 a0 a1) (TId NA t0 t1) /\
+        tm_eq [c] Gamma p (plam (tm_dshift a0)) (TPath (ty_dshift A1) a0 a1) /\ nfty_of Gamma A1 NA /\ nbety Gamma (TId A1 a0 a1) (TId NA t0 t1) /\
+        nf_of Gamma A1 a0 t0 /\ nf_of Gamma A1 a1 t1 /\
         nf_of Gamma (TPath (ty_dshift A1) a0 a1) p t
   | _ => ne_type A /\ ne_of Gamma w x A
   end.

@@ -535,6 +535,9 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NfOfNbe.v` | written | C4's `NfOfNbe.v` |
 | `CartesianTarget/NfOfCtx.v` | written | C4's `NfOfCtx.v`, its relation's cases by one tactic, with C5's new clauses |
 | `CartesianTarget/NfOfRen.v` | written | C4's `NfOfRen.v`, its relation's cases by one tactic, with C5's new clauses |
+| `CartesianTarget/NfOfClauses.v` | written | LibCubical's `SysFacesRow.v`, over C1a-Conj's clauses |
+| `CartesianTarget/NfOfUniqueLaws.v` | written | C4's lemmas of `NfOfUnique.v` and `SysLaws.v`, with C5's identity types |
+| `CartesianTarget/NfOfUnique.v` | written | C4's `NfOfUnique.v`, over C5's clauses, with the cases of C5's new clauses |
 | `CartesianTarget/NbeS1indCom.v` | written | C4's `NbeS1indCom.v` |
 | `CartesianTarget/NbeS1indComEnd.v` | written | C4's `NbeS1indComEnd.v` |
 | `CartesianTarget/NbeS1indComTy.v` | written | C4's `NbeS1indComTy.v` |

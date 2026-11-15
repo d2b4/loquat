@@ -16,7 +16,11 @@
     branches; a stuck composition at [nat], the empty type, a sum and an
     identity type; [zero], [succ], [star], the injections and a pair of
     an identity type, the latter two relating their type's parts to the
-    parts of its reading ([nbety]) as C4's clauses at Σ do; the codes of
+    parts of its reading ([nbety]) as C4's clauses at Σ do, the pair
+    also its type's endpoints to normal forms, since its path's type
+    names them, with its path constant under its cofibration, the
+    premise of its typing rule, which no inversion of a typing reads
+    before soundness; the codes of
     the new types; and the normal types of the new types. The
     composition at the new types is related only where it is stuck, so
     no side condition of NormalForms.v's [ne_com_nat] is stated: the
@@ -241,8 +245,10 @@ with nf_of : list ty -> ty -> tm -> tm -> Prop :=
     nf_of Gamma (TSum A B) u (tinr t)
 | nf_ne_sum Gamma A B u e : ne_of Gamma u e (TSum A B) -> nf_of Gamma (TSum A B) u e
 | nf_idpair Gamma A a0 a1 u c p t NA t0 t1 :
-    tm_eq [] Gamma u (idpair c p) (TId A a0 a1) -> nfty_of Gamma A NA ->
-    nbety Gamma (TId A a0 a1) (TId NA t0 t1) ->
+    tm_eq [] Gamma u (idpair c p) (TId A a0 a1) ->
+    tm_eq [c] Gamma p (plam (tm_dshift a0)) (TPath (ty_dshift A) a0 a1) ->
+    nfty_of Gamma A NA -> nbety Gamma (TId A a0 a1) (TId NA t0 t1) ->
+    nf_of Gamma A a0 t0 -> nf_of Gamma A a1 t1 ->
     nf_of Gamma (TPath (ty_dshift A) a0 a1) p t ->
     nf_of Gamma (TId A a0 a1) u (idpair c t)
 | nf_ne_id Gamma A a0 a1 u e : ne_of Gamma u e (TId A a0 a1) -> nf_of Gamma (TId A a0 a1) u e

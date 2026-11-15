@@ -18,6 +18,24 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-15: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): C5's relation of normal forms (`NfOf.v`) at a
+  pair of an identity type, part (n5c) of C5's Norm. Uniqueness
+  (`NfOfUnique.v`) needs the two pairs' paths at one path type, so the
+  identity type's endpoints equal, and `E_idpair` needs the first
+  path constant under its cofibration, `T_idpair`'s premise; neither
+  follows from the clause as (n5a) stated it without inverting an
+  equality of identity types or a typing of `idpair`, which C5 lacks
+  before soundness. Options: (a) the clause also relates the type's
+  endpoints to normal forms, as `idJ`'s and a stuck composition's at
+  identity types do, and states the path constant under the
+  cofibration; (b) inversion of identity type equality first, from
+  normalization, which is circular before (n5e). Chosen: (a). The
+  gluing at identity types, part (n5d), is to give the two new
+  premises. Reversing it costs restating the clause and its cases in
+  `NfOfInv.v` and `NfOfUnique.v`; it stops being cheap once (n5d)'s
+  gluing builds on the clause. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-15: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): `idJ`'s congruence (`E_idJ`) in C5's
   fundamental lemma, part (n4) of C5's Norm. `csem_idJ` and the
   guarded judgments under it asked `ckv A A'` and `ckv C C'`, which the
