@@ -97,17 +97,15 @@ is done.
     guarded at the stage's context (`cgsub_read`) and the guarded
     judgment's type there the motive's instance at the scrutinee
     (`cteq_read_motive`, through the motive curried over the identity
-    type's components; `NbeSemIdJRead.v`);
-    next the congruence `E_idJ`, `T_idJ`, in parts:
-    - at a stage where both scrutinees read pairs, with cofibrations
-      equal at every stage (`id_at`), as `idJ_pair_stage` does at a
-      constant pair: `cgsem_idJ_under_cong` at the stage's context
-      (`map (csubst D) phi`, `dctx D Gamma`) applied to
-      `cgsub_read`'s substitutions, its type converted by
-      `cteq_read_motive`, and `rcof_idJ_pair` on both sides, glued
-      by `cper_glue` at each later stage;
-    - at a neutral, reading the motive with `teq_id`'s neutral clause,
-      as `NbeSemSumrecNe.v`; then the assembly, as `csem_sumrec`.
+    type's components; `NbeSemIdJRead.v`), and related `idJ`s
+    related at a stage where both scrutinees read pairs, each glued
+    to the guarded instance at every later stage
+    (`cper_idJ_stage`, `NbeSemIdJStage.v`);
+    next the congruence `E_idJ`, `T_idJ`: its case at a neutral,
+    reading the motive with `teq_id`'s neutral clause, as
+    `NbeSemSumrecNe.v`; then the assembly, as `csem_sumrec`, the
+    pair case from `cper_idJ_stage` at the stage moved by
+    `cper_ext`.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
     their clauses at the new types.
     C4's readings of a stuck composition on
