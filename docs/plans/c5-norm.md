@@ -40,11 +40,8 @@ is done.
               consistent clause, its path typed and constant under its
               cofibration, as functions of the clause, is
               GluingIdClausePairs.v's `gip_clauses`; the base's pair is
-              GluingIdPart.v's `gip_base`):
-              - (n5d5c6c2b2b) the paths and cofibrations of two clauses
-                equal at the unifier of the two joined, as readings of one
-                value at that stage agree (`gl_reify`, `nf_of_unique`,
-                `face_mgu_factor`);
+              GluingIdPart.v's `gip_base`; their agreement at the unifier of
+              two clauses joined is GluingIdOverlap.v's `gio_overlap`):
               - (n5d5c6c2b2c) the paths at the source equal to the base's
                 on the cofibration;
             - (n5d5c6c3) `gkan_id`, as `gkan_sum`: the premises at the path
