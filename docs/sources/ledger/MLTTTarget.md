@@ -122,7 +122,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Validity/Introductions/Nat.v` | written | `MLTTUniverses/Validity/Introductions/Nat.v`, unchanged but for its imports, which take `elimSuccHypTy_subst` from `TypingProperties/SubstitutionPremises.v` |
 | `MLTTTarget/Validity/Introductions/Pi.v` | written | `MLTTUniverses/Validity/Introductions/Pi.v`, unchanged but for its imports |
 | `MLTTTarget/Validity/Introductions/Lambda.v` | written | `MLTTUniverses/Validity/Introductions/Lambda.v`, unchanged but for its imports |
-| `MLTTTarget/Validity/Introductions/Eta.v` | written | `MLTTUniverses/Validity/Introductions/Eta.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Introductions/Eta.v` | written | `MLTTUniverses/Validity/Introductions/Eta.v`, unchanged but for its imports; its theorem an instance of `LibLogRel/ValidityIntroEtaProp.v`'s |
 | `MLTTTarget/Validity/Introductions/Sigma.v` | written | `MLTTUniverses/Validity/Introductions/Sigma.v`, unchanged but for its imports |
 | `MLTTTarget/Validity/Introductions/SigmaPair.v` | written | `MLTTUniverses/Validity/Introductions/SigmaPair.v`, unchanged but for its imports |
 | `MLTTTarget/Validity/Introductions/SigmaEta.v` | written | `MLTTUniverses/Validity/Introductions/SigmaEta.v`, unchanged but for its imports |

@@ -1,5 +1,6 @@
 (** Validity of η for D3: the η-expansion of a valid function is
-    valid-equal to it.
+    valid-equal to it. The theorem is an instance of LibLogRel's
+    ValidityIntroEtaProp.v.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -17,6 +18,7 @@ From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Transitivity.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import Eta.
 From Loquat.MLTTUniverses.Validity Require Import Validity Properties.
+From Loquat.LibLogRel Require ValidityIntroEtaProp.
 
 Section Eta.
   Context `{GenericTypingProperties}.
@@ -25,14 +27,9 @@ Section Eta.
     [Γ ||-v<l> f : tProd F G] ->
     [Γ ||-v<l> tLambda F (eta_expand f) ≅ f : tProd F G].
   Proof.
-    intros [S [h hf]]; exists S; split; [exact h|]; intros Δ σ σ' hσ.
-    destruct (hf _ _ _ hσ) as [hΠ hfσ]; split; [exact hΠ|].
-    destruct (hf _ _ _ (VCtx_refl_l h hσ)) as [_ hfσσ].
-    rewrite subst_prod in hfσ, hfσσ |- *.
-    replace ((tLambda F (eta_expand f))[σ])
-      with (tLambda F[σ] (tApp f[σ]⟨↑⟩ (tRel 0)))
-      by (cbn; now rewrite shift_up_eq).
-    exact (RedTmEq_trans (RedTmEq_eta hfσσ) hfσ).
+    exact (ValidityIntroEtaProp.VTmEq_eta_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda) (App := tApp)
+      (PLaws := PiLaws_term) RedTyEq RedTmEq (fun _ _ _ _ _ h => RedTmEq_eta h)
+      (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h') (fun _ _ _ _ _ h h' => VCtx_refl_l h h')).
   Qed.
 
 End Eta.
