@@ -576,3 +576,23 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingTieLaws.v` | written | C4's `GluingTieLaws.v` |
 | `CartesianTarget/GluingTyRel.v` | written | C4's `GluingTyRel.v` |
 | `CartesianTarget/GluingEquivNf.v` | written | C4's `GluingEquivNf.v` |
+| `CartesianTarget/Gluing.v` | written | C4's `Gluing.v`, with clauses at C5's new types |
+| `CartesianTarget/GluingClauses.v` | written | C4's `GluingClauses.v`, with the clauses at sums and identity types |
+| `CartesianTarget/GluingInversion.v` | written | C4's `GluingInversion.v`, with the inversions at C5's new clauses |
+| `CartesianTarget/GluingEnvStage.v` | written | C4's `GluingEnvStage.v` |
+| `CartesianTarget/GluingTieEval.v` | written | C4's `GluingTieEval.v` |
+| `CartesianTarget/GluingRenaming.v` | written | C4's `GluingRenaming.v` |
+| `CartesianTarget/GluingConvParts.v` | written | C4's `GluingConvParts.v`, with C5's new clauses |
+| `CartesianTarget/GluingClausesRen.v` | written | C4's `GluingClausesRen.v` |
+| `CartesianTarget/GluingMove.v` | written | C4's `GluingMove.v` |
+| `CartesianTarget/GluingComBase.v` | written | C4's `GluingComBase.v`, over C1a-Conj's cofibrations |
+| `CartesianTarget/GluingReflectBase.v` | written | C4's `GluingReflectBase.v`, with the natural numbers, the empty type and unit |
+| `CartesianTarget/GluingAgree.v` | written | C4's `GluingAgree.v` |
+| `CartesianTarget/GluingAgreeGlue.v` | written | C4's `GluingAgreeGlue.v`, over C1a-Conj's cofibrations |
+| `CartesianTarget/GluingAgreePair.v` | written | C4's `GluingAgreePair.v` |
+| `CartesianTarget/GluingParts.v` | written | C4's `GluingParts.v`, with C5's new clauses |
+| `CartesianTarget/GluingPairExt.v` | written | C4's `GluingPairExt.v` |
+| `CartesianTarget/GluingPartsGlue.v` | written | C4's `GluingPartsGlue.v`, over the clauses of a cofibration's faces |
+| `CartesianTarget/GluingPathGlueExt.v` | written | C4's `GluingPathGlueExt.v` |
+| `CartesianTarget/GluingSumIdExt.v` | written | C4's `GluingPairExt.v`, for sums and identity types |
+| `CartesianTarget/GluingExt.v` | written | C4's `GluingExt.v`, with C5's new clauses |

@@ -18,6 +18,28 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-15: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): the clauses of C5's gluing family at its new
+  types (`GluingClauses.v`, `Gluing.v`), part (n5d2) of C5's Norm.
+  Options at the natural numbers: (a) as `bool`'s, a computation whose
+  readings at the identity stage are normal forms of the term (`gnf`);
+  (b) McTT's `glu_nat`, an inductive relation over numerals and
+  neutrals (`theories/Core/Soundness/LogicalRelation/Definitions.v` at
+  2643df3). Chosen: (a), for the natural numbers, the empty type and
+  unit: C5's values of the natural numbers are normal forms read back
+  as they stand, so a numeral's predecessor is its own normal form and
+  `NfOfInv.v` gives the term's predecessor, where McTT's domain needs
+  the induction; (a) also reuses every law of `bool`'s clause. At sums
+  and identity types: the parts glued at every renaming and stage, as
+  `teq_sum` and `teq_id` hold them (an identity type's at its type and
+  at its path type), a term an injection with its payload glued at its
+  part, or a pair whose cofibration is equivalent to the reading's,
+  whose path is constant under it and glued at the path type, or a
+  neutral that is a normal form of the term. Reversing costs the
+  clauses' cases in the laws (`GluingConvParts.v`, `GluingParts.v`,
+  `GluingReflectBase.v`, `GluingExt.v`, `GluingSumIdExt.v`); it stops
+  being cheap once (n5d5)'s rule of `natrec` builds on (a). Decided
+  under the reversible-decision rule; the owner may overturn it.
+- 2026-11-15: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): C5's relation of normal forms (`NfOf.v`) at a
   pair of an identity type, part (n5c) of C5's Norm. Uniqueness
   (`NfOfUnique.v`) needs the two pairs' paths at one path type, so the

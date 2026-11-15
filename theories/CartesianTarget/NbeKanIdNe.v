@@ -151,8 +151,8 @@ Proof.
   rewrite HTs in HTs'; injection HTs' as <-.
   destruct (crbty_prem_line l (TId A a0 a1) (TId A' a0' a1') r r1 r' r1' a a' t t' b b' rho rho' delta sigma
     G G' P) as (T0 & H0 & H0').
-  rewrite <- (crbty_unique _ _ _ _ _ (cereg_mono _ GE) HT H0) in H0'.
-  rewrite (crbty_unique _ _ _ _ _ (cereg_mono _ GE') HT' H0') in HR.
+  rewrite <- (crbty_unique_mono _ _ _ _ _ (cereg_mono _ GE) HT H0) in H0'.
+  rewrite (crbty_unique_mono _ _ _ _ _ (cereg_mono _ GE') HT' H0') in HR.
   (* at closures equal to the identity type's at the stage *)
   pose proof (ckan_prem_line _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (dsubst (dcomp sigma delta) r') Gs Gs' PS)
     as Line.

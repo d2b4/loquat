@@ -23,7 +23,7 @@
 
 From Stdlib Require Import List Arith.
 From Loquat.CartesianTarget Require Export GluingS1.
-From Loquat.CartesianTarget Require Import NbeRbS1 NbeSat NbeSbS1 Presupposition NfOfInv.
+From Loquat.CartesianTarget Require Import GluingS1Per NbeRbS1 NbeSat NbeSbS1 Presupposition NfOfInv.
 From Loquat.CartesianTarget Require NbeStageCases.
 Import ListNotations.
 
@@ -58,14 +58,6 @@ Lemma decide_face_shift a C : In C (nf (cshift (ccanon a))) -> clause_ok C = tru
 Proof.
   intros HC Hok; apply decide_complete, sat_entails_nil.
   apply NbeStageCases.sat_cshift, (clause_tail_sat _ _ HC Hok).
-Qed.
-
-(** Entailment between single hypotheses composes. *)
-Lemma entails_one_trans a b c : entails [a] b -> entails [b] c -> entails [a] c.
-Proof.
-  intros E1 E2; apply entails_complete; intros sigma Hs.
-  apply (Semantics.entails_sound _ _ E2); intros x [<- | []].
-  exact (Semantics.entails_sound _ _ E1 sigma Hs).
 Qed.
 
 (** * Reification *)

@@ -6,7 +6,9 @@
     Source: Written here, following C4's GluingS1Per.v
     (CartesianUniverses). Departure: cofibrations are C1a-Conj's, so the
     cofibrations' agreement under decision ([decide_agree]), which C1a
-    states, is proved here from its soundness and completeness.
+    states, is proved here from its soundness and completeness, with the
+    composition of entailments between single hypotheses
+    ([entails_one_trans]), which C1a's cut gives.
 
     System: CartesianTarget. Layer: algorithms.
 
@@ -34,6 +36,14 @@ Proof.
   - rewrite <- Da; apply decide_complete, entails_complete; intros rho _.
     apply (entails_sound _ _ E2); intros x [<- | []].
     exact (entails_sound _ _ (decide_sound _ _ Da') rho (fun _ (H : In _ []) => match H with end)).
+Qed.
+
+(** Entailment between single hypotheses composes. *)
+Lemma entails_one_trans a b c : entails [a] b -> entails [b] c -> entails [a] c.
+Proof.
+  intros E1 E2; apply entails_complete; intros sigma Hs.
+  apply (Semantics.entails_sound _ _ E2); intros x [<- | []].
+  exact (Semantics.entails_sound _ _ E1 sigma Hs).
 Qed.
 
 (** The stages of a tube: a later stage where the cofibration, shifted

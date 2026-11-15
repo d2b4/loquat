@@ -32,7 +32,7 @@ Proof.
   rewrite E in H; discriminate H.
 Qed.
 
-Lemma crbty_unique X rho delta T T' : cenv_mono rho -> crbty X rho delta T -> crbty X rho delta T' -> T = T'.
+Lemma crbty_unique_mono X rho delta T T' : cenv_mono rho -> crbty X rho delta T -> crbty X rho delta T' -> T = T'.
 Proof.
   intros Mr (m & H) (m' & H').
   apply (readback_ty_le m (Nat.max m m') X _ (cat rho (Nat.max m m')) delta delta T ltac:(lia)
@@ -165,8 +165,8 @@ Proof.
   assert (GE' : cereg E') by (apply cereg_shift, cereg_shift, G').
   destruct (crbty_prem_line l (TSum A B) (TSum A' B') r r1 r' r1' a a' t t' b b' rho rho' delta sigma
     G G' P) as (T & H & H').
-  rewrite <- (crbty_unique _ _ _ _ _ (cereg_mono _ GE) (crbty_sum_of _ _ _ _ _ _ (cereg_mono _ GE) HA HB) H) in H'.
-  pose proof (crbty_unique _ _ _ _ _ (cereg_mono _ GE') (crbty_sum_of _ _ _ _ _ _ (cereg_mono _ GE') HA' HB') H')
+  rewrite <- (crbty_unique_mono _ _ _ _ _ (cereg_mono _ GE) (crbty_sum_of _ _ _ _ _ _ (cereg_mono _ GE) HA HB) H) in H'.
+  pose proof (crbty_unique_mono _ _ _ _ _ (cereg_mono _ GE') (crbty_sum_of _ _ _ _ _ _ (cereg_mono _ GE') HA' HB') H')
     as Q.
   injection Q as -> ->; split; reflexivity.
 Qed.
