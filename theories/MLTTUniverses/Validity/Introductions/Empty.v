@@ -5,7 +5,9 @@
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Validity/Introductions/Empty.v at commit 9ca549d
-    (emptyValid, emptyValidU, emptyElimCongValid).
+    (emptyValid, emptyValidU, emptyElimCongValid). The theorems are
+    instances of LibLogRel's ValidityIntroEmptyProp, at D3's terms and
+    relation.
 
     System: MLTTUniverses. Layer: semantic metatheory.
 
@@ -14,27 +16,37 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Escape.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Escape
+  Irrelevance Conversion Neutral Symmetry Transitivity Weakening.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Universe Empty.
-From Loquat.MLTTUniverses.Validity Require Import Validity Properties
-  Structural Substitution.
+From Loquat.MLTTUniverses.Validity Require Import Validity.
+From Loquat.LibLogRel Require ValidityIntroEmptyProp.
 
 Section Empty.
   Context `{GenericTypingProperties}.
 
+  (** The relation's laws that the library's lemmas take. *)
+  Local Notation h_level := (fun _ _ _ _ _ _ h h' => RedTmEq_level h h').
+  Local Notation h_refl_l := (fun _ _ _ _ h => RedTyEq_refl_l h).
+  Local Notation h_tysym := (fun _ _ _ _ h => RedTyEq_sym h).
+  Local Notation h_tmsym := (fun _ _ _ _ _ h => RedTmEq_sym h).
+  Local Notation h_tmtrans := (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h').
+  Local Notation h_conv := (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h').
+  Local Notation h_tytrans := (fun _ _ _ _ _ _ h h' => RedTyEq_trans h h').
+
   Theorem VTyEq_empty {l Γ} : [||-v Γ] -> [Γ ||-v<l> tEmpty].
   Proof.
-    intros [S h]; exists S; split; [exact h|]; intros Δ σ σ' hσ.
-    destruct (VCtx_wf h hσ) as [wfΔ]; exact (RedTyEq_empty wfΔ).
+    exact (ValidityIntroEmptyProp.VTyEq_empty_prop (Empty := tEmpty) (fun _ => eq_refl)
+      RedTyEq RedTmEq (fun _ _ wfΓ => RedTyEq_empty wfΓ)).
   Qed.
 
   Theorem VTmEq_cEmpty {l Γ j} :
     [||-v Γ] -> j < l -> [Γ ||-v<l> cEmpty j : U j].
   Proof.
-    intros [S h] hj; exists S; split; [exact h|]; intros Δ σ σ' hσ.
-    destruct (VCtx_wf h hσ) as [wfΔ].
-    split; [exact (RedTyEq_U wfΔ hj)|exact (RedTmEq_cEmpty wfΔ hj)].
+    exact (ValidityIntroEmptyProp.VTmEq_code_prop (Sort := tSort) (FLaws := FormerLaws_term)
+      cEmpty (fun _ _ => eq_refl) RedTyEq RedTmEq (fun _ _ _ wfΓ hj => RedTyEq_U wfΓ hj)
+      (fun _ _ _ wfΓ hj => RedTmEq_cEmpty wfΓ hj)).
   Qed.
 
   (** The eliminator. *)
@@ -42,19 +54,11 @@ Section Empty.
     [Γ ,, tEmpty ||-v<l> P ≅ Q] -> [Γ ||-v<l> e ≅ e' : tEmpty] ->
     [Γ ||-v<l> tEmptyElim P e ≅ tEmptyElim Q e' : P[e..]].
   Proof.
-    intros hPQ he.
-    pose proof (VTyEq_subst1 (VTyEq_refl_l hPQ)
-      (VTmEq_trans he (VTmEq_sym he))) as hPe.
-    destruct (VTyEq_ctx hPQ) as [S' h'].
-    destruct he as [S [h he]]; exists S; split; [exact h|].
-    intros Δ σ σ' hσ; split; [exact (VTyEq_at hPe h _ _ _ hσ)|].
-    destruct (VCtx_up h' h hσ) as [_ hup].
-    destruct (escape_RedTyEq (VTyEq_at hPQ h' _ _ _ hup)) as [[tyP tyQ cPQ]].
-    destruct (he _ _ _ hσ) as [_ heσ].
-    rewrite singleSubstComm'; cbn.
-    refine (RedTmEq_emptyElim tyP tyQ cPQ _ heσ).
-    intros m m' hm; rewrite 2!up_single_subst.
-    exact (VTyEq_at hPQ h' _ _ _ (VCtx_scons h' h hσ hm)).
+    exact (ValidityIntroEmptyProp.VTmEq_emptyElim_prop (Empty := tEmpty) (EmptyElim := tEmptyElim)
+      (fun _ => eq_refl) (fun _ _ _ => eq_refl) RedTyEq RedTmEq h_level h_refl_l h_tysym
+      h_tmsym h_tmtrans h_conv h_tytrans (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h)
+      (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ h c t => RedTmEq_var0 h c t)
+      (fun _ _ _ _ _ _ tyP tyQ cPQ h he => RedTmEq_emptyElim tyP tyQ cPQ h he)).
   Qed.
 
 End Empty.
