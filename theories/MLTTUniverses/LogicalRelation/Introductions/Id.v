@@ -1,5 +1,6 @@
 (** Reducible identity types of D3: the type and its code, and
-    reflexivity.
+    reflexivity. The code and reflexivity are instances of LibLogRel's
+    LogRelIntroIdProp.v.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -17,6 +18,7 @@ From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Symmetry
   Transitivity Reduction Conversion Irrelevance Inversion.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Universe.
+From Loquat.LibLogRel Require LogRelIntroIdProp.
 
 Section Id.
   Context `{GenericTypingProperties}.
@@ -87,52 +89,19 @@ Section Id.
     [Γ ||-<j> x ≅ x' : tEl a] -> [Γ ||-<j> y ≅ y' : tEl a] ->
     [Γ ||-<l> cId a x y ≅ cId a' x' y' : U j].
   Proof.
-    intros hj haa' hxx' hyy'.
-    pose proof (RedTmEq_U_El haa') as hEl.
-    destruct (escape_RedTmEq haa') as [[tya tya' _]].
-    destruct (escape_RedTmEq hxx') as [[tyx tyx' cxx']].
-    destruct (escape_RedTmEq hyy') as [[tyy tyy' cyy']].
-    (* The decodings of the lifts are reducibly convertible to that of
-       [a], so the endpoints are typed at them. *)
-    assert (hL : forall n, [Γ ||-<j> tEl (lifts n a) ≅ tEl a]) by (intros n;
-      exact (RedTyEq_trans (RedTmEq_U_El_lifts n 0 haa') (RedTyEq_sym hEl))).
-    assert (hR : forall n, [Γ ||-<j> tEl (lifts n a') ≅ tEl a])
-      by (intros n; exact (RedTyEq_sym (RedTmEq_U_El_lifts 0 n haa'))).
-    assert (hty : forall b n z, [Γ ||-<j> tEl (lifts n b) ≅ tEl a] ->
-      [Γ |- z : tEl a] -> inhabited ([Γ |- z : tEl (lifts n b)])).
-    { intros b n z h hz; destruct (escape_RedTyEq h) as [[_ _ c]].
-      constructor; eapply ty_conv; [exact hz|symmetry; exact c]. }
-    assert (hred : forall b z w, [Γ |- b : U j] -> [Γ |- z : tEl a] ->
-      [Γ |- w : tEl a] -> (forall n, [Γ ||-<j> tEl (lifts n b) ≅ tEl a]) ->
-      forall n, inhabited
-        ([Γ |- lifts n (cId b z w) :⤳*: cId (lifts n b) z w : U (n + j)])).
-    { intros b z w tyb tyz tyw hb.
-      apply (redtmwf_lifts (fun n => cId (lifts n b) z w)).
-      - destruct (hty b 0 z (hb 0) tyz) as [hz],
-          (hty b 0 w (hb 0) tyw) as [hw].
-        exact (inhabits (redtmwf_refl (ty_cId tyb hz hw))).
-      - intros n; destruct (hty b n z (hb n) tyz) as [hz],
-          (hty b n w (hb n) tyw) as [hw].
-        exact (inhabits (ty_cId (ty_lifts n tyb) hz hw)).
-      - intros n; destruct (hty b n z (hb n) tyz) as [hz],
-          (hty b n w (hb n) tyw) as [hw].
-        exact (inhabits (redtm_liftId (ty_lifts n tyb) hz hw)). }
-    refine (RedTmEq_U_intro_red _ _ (fun n => tId (tEl (lifts n a)) x y)
-      (fun n => tId (tEl (lifts n a')) x' y') hj
-      (hred a x y tya tyx tyy hL) (hred a' x' y' tya' tyx' tyy' hR)
-      (fun _ => IdCode) (fun _ => IdCode) _ _ _ _).
-    - intros n; destruct (RedTmEq_U_conv_lifts n haa') as [c],
-        (escape_RedTyEq (hL n)) as [[_ _ cL]].
-      constructor; apply convtm_cId; [exact c| |];
-        (eapply convtm_conv; [eassumption|symmetry; exact cL]).
-    - intros n; destruct (hty a n x (hL n) tyx) as [hx],
-        (hty a n y (hL n) tyy) as [hy].
-      exact (inhabits (redty_elId (ty_lifts n tya) hx hy)).
-    - intros n; destruct (hty a' n x' (hR n) tyx') as [hx],
-        (hty a' n y' (hR n) tyy') as [hy].
-      exact (inhabits (redty_elId (ty_lifts n tya') hx hy)).
-    - intros n m; apply (RedTyEq_Id (RedTmEq_U_El_lifts n m haa'));
-        apply (RedTmEq_conv (l' := j) (hL n)); assumption.
+    exact (LogRelIntroIdProp.RedTmEq_cId_prop
+      (U := fun k => U k) (isCode := isCode) (El := tEl) (cId := cId) RedTyEq RedTmEq
+      (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ _ h => escape_RedTmEq h)
+      (fun _ _ _ _ h => RedTyEq_sym h) (fun _ _ _ _ _ _ h h' => RedTyEq_trans h h')
+      (fun _ _ _ _ h => RedTyEq_refl_l h) (fun _ _ _ _ _ h => RedTmEq_refl_l h)
+      (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h')
+      (fun _ _ _ _ _ n m h => RedTmEq_U_El_lifts n m h)
+      (fun _ _ _ _ _ n h => RedTmEq_U_conv_lifts n h)
+      (fun _ _ _ _ _ cL cR TL TR => RedTmEq_U_intro_red cL cR TL TR)
+      (fun _ _ _ _ _ _ _ _ hA ht hu => RedTyEq_Id hA ht hu)
+      (fun _ _ _ n h => ty_lifts n h) (fun _ _ _ c => redtmwf_lifts c)
+      (fun _ _ _ => IdCode) (fun _ _ _ _ _ => ty_cId) (fun _ _ _ _ _ _ _ _ => convtm_cId)
+      (fun _ _ _ _ _ => redty_elId) (fun _ _ _ _ _ => redtm_liftId)).
   Qed.
 
   (** ** Reflexivity *)
@@ -176,12 +145,21 @@ Section Id.
     [Γ ||-<l> A ≅ A'] -> [Γ ||-<l> x ≅ x' : A] ->
     [Γ ||-<l> tRefl A x ≅ tRefl A' x' : tId A x x].
   Proof.
-    intros hA hxx'.
-    pose proof (RedTmEq_refl_l hxx') as hx.
-    destruct (escape_RedTyEq hA) as [[wfA wfA' cA]].
-    apply RedTmEq_refl_gen; try assumption.
-    - exact (RedTyEq_Id (RedTyEq_refl_l hA) hx hx).
-    - etransitivity; [exact cA|symmetry; exact cA].
+    exact (LogRelIntroIdProp.RedTmEq_refl_prop
+      (U := fun k => U k) (isCode := isCode) (El := tEl) (cId := cId) RedTyEq RedTmEq
+      (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ _ h => escape_RedTmEq h)
+      (fun _ _ _ _ h => RedTyEq_sym h) (fun _ _ _ _ _ _ h h' => RedTyEq_trans h h')
+      (fun _ _ _ _ h => RedTyEq_refl_l h) (fun _ _ _ _ _ h => RedTmEq_refl_l h)
+      (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h')
+      (fun _ _ _ _ _ n m h => RedTmEq_U_El_lifts n m h)
+      (fun _ _ _ _ _ n h => RedTmEq_U_conv_lifts n h)
+      (fun _ _ _ _ _ cL cR TL TR => RedTmEq_U_intro_red cL cR TL TR)
+      (fun _ _ _ _ _ _ _ _ hA ht hu => RedTyEq_Id hA ht hu)
+      (fun _ _ _ n h => ty_lifts n h) (fun _ _ _ c => redtmwf_lifts c)
+      (fun _ _ _ => IdCode) (fun _ _ _ _ _ => ty_cId) (fun _ _ _ _ _ _ _ _ => convtm_cId)
+      (fun _ _ _ _ _ => redty_elId) (fun _ _ _ _ _ => redtm_liftId)
+      (fun _ _ _ _ _ _ _ _ _ h w0 w1 c0 c1 h1 h2 h3 h4 =>
+        RedTmEq_refl_gen h w0 w1 c0 c1 h1 h2 h3 h4)).
   Qed.
 
 End Id.
