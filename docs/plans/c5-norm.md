@@ -63,15 +63,13 @@ is done.
     (`NbeSemGuardSigma.v`), and composition (`NbeSemGuardCom.v`, at
     lines Kan at guarded substitutions, `NbeSemGuardLine.v`), and
     `transport` at a guarded path, its line the motive's instance there
-    (`NbeSemGuardTransport.v`), in them;
+    (`NbeSemGuardTransport.v`), in them, and guarded judgments at every
+    substitution of dimensions, with `ckv` of weakened types and
+    `transport`'s premises under the binder from them
+    (`NbeSemGuardDc.v`);
     next the rest of `idJ`'s rules, at a pair through the guarded
     judgments, since `vidJ` evaluates `idJ_pair` with the pair's path
     as the head of a context guarded by the pair's cofibration:
-    - the premises of `idJ_pair`'s compositions: `ckv` of
-      `sgen_line`'s line, the weakened `ty_dshift A`, by
-      `NbeValidSubst.v`'s `ckv_subst`, and the guarded judgments at the
-      dimension-shifted context that `cgsem_transport`'s path and tube
-      premises ask, from judgments at every substitution of dimensions;
     - `idJ_pair` judged over guarded substitutions, following
       `ScontrLine.v`, `ScontrTyping.v`, `ScontrIdentity.v` and
       `TransportTyping.v`'s `has_ty_idJ_pair`;
