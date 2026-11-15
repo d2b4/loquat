@@ -34,7 +34,7 @@ Section Family.
     comp_eq (comp_shift tau (ceval a rho delta))
       (ceval a (cenv_ren (fun n => n) (cenv_shift (dcomp tau dvar) rho)) (dcomp (dcomp tau dvar) delta)).
   Proof.
-    intros Gr; refine (comp_eq_trans _ _ _ (comp_eq_later tau _ (creg_eval _ _ _ Gr)) _).
+    intros Gr; refine (comp_eq_trans _ _ _ (comp_eq_later_move tau _ (creg_eval _ _ _ Gr)) _).
     refine (comp_eq_trans _ _ _ (comp_eq_ren _ _ _ (comp_eq_shift_eval _ _ _ _ Gr)) _).
     exact (comp_eq_ren_eval _ _ _ _).
   Qed.

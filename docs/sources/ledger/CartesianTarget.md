@@ -657,3 +657,17 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingCodeLift.v` | written | C4's `GluingCodeLift.v` |
 | `CartesianTarget/GluingCodeGlueGiven.v` | written | C4's `GluingCodeGlueGiven.v`, with C1a-Conj's faces and `ccanon_entails` |
 | `CartesianTarget/GluingCodeGlue.v` | written | C4's `GluingCodeGlue.v` |
+| `CartesianTarget/GluingKanBound.v` | written | C4's `GluingKanBound.v` |
+| `CartesianTarget/GluingKanFill.v` | written | C4's `GluingKanFill.v` |
+| `CartesianTarget/GluingKanLeaves.v` | written | C4's `GluingKanLeaves.v` |
+| `CartesianTarget/GluingKanStage.v` | written | C4's `GluingKanStage.v` |
+| `CartesianTarget/GluingKanAt.v` | written | C4's `GluingKanAt.v` |
+| `CartesianTarget/GluingFormTy.v` | written | C4's `GluingFormTy.v` |
+| `CartesianTarget/GluingKanPiApp.v` | written | C4's `GluingKanPiApp.v`, with `eval_sim`'s application six conjuncts deeper |
+| `CartesianTarget/GluingPathConst.v` | written | C4's `GluingPathConst.v` |
+| `CartesianTarget/GluingFiberRel.v` | written | C4's `GluingFiberRel.v` |
+| `CartesianTarget/GluingKanTie.v` | written | C4's `GluingKanTie.v`, with C1a-Conj's `cof_le_cut` and NbeStageCases.v's `sat_csubst_dcomp` |
+| `CartesianTarget/NbeKanValidWf.v` | written | C4's `NbeKanValidWf.v`, with `cvalid_wf`'s cases at C5's new types |
+| `CartesianTarget/GluingFiberTy.v` | written | C4's `GluingFiberTy.v` |
+| `CartesianTarget/GluingContrTy.v` | written | C4's `GluingContrTy.v` |
+| `CartesianTarget/GluingKanTieValid.v` | written | C4's `GluingKanTieValid.v` |

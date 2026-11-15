@@ -27,7 +27,7 @@ Section Family.
     G j A rho delta Gamma T -> G j A rho' delta' Gamma T.
 
   (** A computation at a later stage is equal to its renamed move there. *)
-  Lemma comp_eq_later tau c : creg c ->
+  Lemma comp_eq_later_move tau c : creg c ->
     comp_eq (comp_shift tau c) (cren (fun n => n) (comp_shift (dcomp tau dvar) c)).
   Proof.
     intros Rc; refine (comp_eq_trans _ _ _ (comp_eq_shift tau _ _ (comp_eq_sym _ _ (comp_eq_shift_dvar _ Rc))) _).
@@ -58,7 +58,7 @@ Section Family.
       (cereg_ren _ _ (cereg_shift _ _ Gr)) (cereg_ren _ _ (cereg_shift _ _ Gr')) S Ro
       (Rf _ (creg_shift _ _ Rc)) (Rf _ (creg_shift _ _ Rc'))
       (Rf _ (creg_ren _ _ (creg_shift _ _ Rc))) (Rf _ (creg_ren _ _ (creg_shift _ _ Rc')))
-      (Ef _ _ (comp_eq_later _ _ Rc)) (Ef _ _ (comp_eq_later _ _ Rc'))).
+      (Ef _ _ (comp_eq_later_move _ _ Rc)) (Ef _ _ (comp_eq_later_move _ _ Rc'))).
   Qed.
 
   (** * Sums *)

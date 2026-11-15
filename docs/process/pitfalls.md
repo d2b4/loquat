@@ -293,6 +293,14 @@ also goes into its standards.
   a stage's `ceq d0 d1` into a contradiction, is not needed: C5's
   satisfaction of an equation is the equation of its instances, so
   `pose proof (Hs _ (or_introl eq_refl)) as E; discriminate E` closes it.
+- "The term \"F\" has type \"tm\" while it is expected to have type
+  \"stage\"" at a C4 lemma in a C5 copy (2026-11-15, `GluingFiberRel.v`,
+  `comp_eq_later`): a C5-only file (`GluingAgreeSum.v`) had declared the
+  name of a C4 lemma not yet restated, with another statement, and the
+  copy's imports reached it first. Before naming a helper in a C5-only
+  file, grep C4 (`theories/CartesianUniverses/`) for the name; when a
+  clash appears, rename the C5-only one (`comp_eq_later_move`), since the
+  copy keeps C4's names.
 
 ## C3's completeness model at the circle
 

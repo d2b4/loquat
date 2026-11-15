@@ -24,7 +24,22 @@ is done.
       `GluingFundamental.v` needs):
       - (n5d5c) The Kan predicate of the gluing relation, C4's
         `GluingKanBound.v` to `GluingKanAll.v`, with its cases at C5's
-        new types, which are new proofs; split further when reached.
+        new types, which are new proofs, in parts, in order (C4's import
+        order):
+        - (n5d5c2) Π and Σ lines: C4's `GluingKanPiLine.v` to
+          `GluingKanSigma.v`.
+        - (n5d5c3) Path lines and the induction's motive: C4's
+          `GluingKanPathLine.v` to `GluingKanMotive.v`.
+        - (n5d5c4) Glue lines: C4's `GluingKanGlueLine.v` to
+          `GluingKanMotiveHeads.v`.
+        - (n5d5c5) Decodings, codes and the composition in a universe:
+          C4's `GluingKanOff.v` to `GluingKanUniv.v`.
+        - (n5d5c6) The Kan predicate at the lines of C5's new types: the
+          natural numbers, the empty type and unit as leaves, as `bool`
+          in `GluingKanLeaves.v`, and sums and identity types from their
+          parts; new.
+        - (n5d5c7) The induction over valid lines with its cases at C5's
+          new types: C4's `NbeUnatOfTeq.v` to `GluingKanAll.v`.
       - (n5d5d) The circle's eliminator, C4's `GluingS1Stuck.v` to
         `GluingS1indRule.v`.
       - (n5d5e) The rules of the natural numbers, the empty type, unit,
