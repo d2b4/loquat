@@ -114,7 +114,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Validity/Properties.v` | written | `MLTTUniverses/Validity/Properties.v`, unchanged but for its imports; its lemmas instances of `LibLogRel/ValidityProp.v`'s |
 | `MLTTTarget/Validity/Escape.v` | written | `MLTTUniverses/Validity/Escape.v`, unchanged but for its imports; its first three lemmas instances of `LibLogRel/ValidityEscapeProp.v`'s |
 | `MLTTTarget/Validity/Structural.v` | written | `MLTTUniverses/Validity/Structural.v`, unchanged but for its imports; its lemmas instances of `LibLogRel/ValidityStructuralProp.v`'s |
-| `MLTTTarget/Validity/Substitution.v` | written | `MLTTUniverses/Validity/Substitution.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Substitution.v` | written | `MLTTUniverses/Validity/Substitution.v`, unchanged but for its imports; its lemmas instances of `LibLogRel/ValiditySubstitutionProp.v`'s |
 | `MLTTTarget/Validity/Expansion.v` | written | `MLTTUniverses/Validity/Expansion.v`, unchanged but for its imports; its lemmas instances of `LibLogRel/ValidityExpansionProp.v`'s |
 | `MLTTTarget/Validity/Introductions/Var.v` | written | `MLTTUniverses/Validity/Introductions/Var.v`, unchanged but for its imports |
 | `MLTTTarget/Validity/Introductions/Universe.v` | written | `MLTTUniverses/Validity/Introductions/Universe.v`, unchanged but for its imports |

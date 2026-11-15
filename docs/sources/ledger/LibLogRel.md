@@ -192,6 +192,7 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/ValidityEscapeProp.v` | written | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d` (`soundCtxId`, `idSubst`, `escapeValidTy`, `escapeValidTm`), over the `Prop`-valued relations [140] |
 | `LibLogRel/ValidityStructuralProp.v` | written | LogRel-Coq `theories/Validity/Irrelevance.v`, `theories/Validity/Properties.v` and `theories/Validity/Validity.v` (`validSnoc`) at `9ca549d`, over the `Prop`-valued relations [141] |
 | `LibLogRel/ValidityExpansionProp.v` | written | LogRel-Coq `theories/Validity/Properties.v` (`redSubstValid`) at `9ca549d`, over the `Prop`-valued relations [142] |
+| `LibLogRel/ValiditySubstitutionProp.v` | written | LogRel-Coq `theories/Validity/Properties.v` (`consSubst`, `liftSubst'`, `substS`, `substSTm`) at `9ca549d`, over the `Prop`-valued relations [143] |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
@@ -337,3 +338,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 140. `LibLogRel/ValidityEscapeProp.v`: moved from `Validity/Escape.v` of D3 and D5 on 2026-11-15, generic over the terms and over the relation, whose escape, weakening of terms and relation of the last variable to itself are hypotheses; the systems' `VCtx_id`, `VTyEq_RedTyEq` and `VTmEq_RedTmEq` are its instances.
 141. `LibLogRel/ValidityStructuralProp.v`: moved from `Validity/Structural.v` of D3 and D5 on 2026-11-15, generic over the terms and over the relation, whose level change, reflexivity on the left, symmetry, transitivity, conversion and cumulativity are hypotheses; the systems' lemmas are its instances.
 142. `LibLogRel/ValidityExpansionProp.v`: moved from `Validity/Expansion.v` of D3 and D5 on 2026-11-15, generic over the terms and over the relation, whose level change, reflexivity on the left and closure under a reduction on the left are hypotheses; the systems' lemmas are its instances.
+143. `LibLogRel/ValiditySubstitutionProp.v`: moved from `Validity/Substitution.v` of D3 and D5 on 2026-11-15, generic over the terms, their lifting of substitutions and the relation, whose laws, escape, weakening of terms and relation of the last variable are hypotheses; the systems' lemmas are its instances.
