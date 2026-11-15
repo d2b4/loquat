@@ -526,6 +526,9 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeFundId.v` | written | C4's `NbeFundamental.v` at path types and C5's `NbeSemS1indRhs.v`; C4 has no identity types, new |
 | `CartesianTarget/NbeKanPair.v` | written | C5's `ckv` laws (`NbeKanValid.v`, `NbeKanValidDsubst.v`, `NbeValidSubst.v`, `NbeSemGuardDc.v`) and `ckanv` laws (`NbeKanLineCong.v`); new |
 | `CartesianTarget/NbeFundamental.v` | written | C4's `NbeFundamental.v` |
+| `CartesianTarget/NbeFundamentalEnv.v` | written | C4's `NbeFundamentalEnv.v` |
+| `CartesianTarget/NbeCompleteness.v` | written | C4's `NbeCompleteness.v`, `nbe_complete`, `nbe_norm`, `nbe_complete_ty` and `nbe_norm_ty` |
+| `CartesianTarget/NbeDistinct.v` | written | C4's `NbeDistinct.v`, at C5's five new type formers |
 | `CartesianTarget/NbeS1indCom.v` | written | C4's `NbeS1indCom.v` |
 | `CartesianTarget/NbeS1indComEnd.v` | written | C4's `NbeS1indComEnd.v` |
 | `CartesianTarget/NbeS1indComTy.v` | written | C4's `NbeS1indComTy.v` |

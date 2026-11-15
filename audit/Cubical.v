@@ -1997,3 +1997,13 @@ Print Assumptions Loquat.CartesianTarget.DimConv.judg_dsubst_conv.
 Print Assumptions Loquat.CartesianTarget.SubjectReduction.red_tm_eq.
 Print Assumptions Loquat.CartesianTarget.SubjectReduction.reds_tm_eq.
 Print Assumptions Loquat.CartesianTarget.Determinism.red_det.
+
+From Loquat.CartesianTarget Require NbeCompleteness NbeDistinct.
+
+Print Assumptions Loquat.CartesianTarget.NbeCompleteness.nbe_complete.
+Print Assumptions Loquat.CartesianTarget.NbeCompleteness.nbe_norm.
+Print Assumptions Loquat.CartesianTarget.NbeCompleteness.nbe_complete_ty.
+Print Assumptions Loquat.CartesianTarget.NbeCompleteness.nbe_norm_ty.
+Print Assumptions Loquat.CartesianTarget.NbeDistinct.ty_eq_former.
+Print Assumptions Loquat.CartesianTarget.NbeDistinct.ty_eq_U_level.
+Print Assumptions Loquat.CartesianTarget.NbeDistinct.ty_eq_id_path.

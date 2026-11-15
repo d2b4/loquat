@@ -11,14 +11,6 @@ second pilot, (p1b), and then its part (p3) run before the parts below
 (owner decisions of 2026-11-13, decisions.md); they resume once (p3)
 is done.
 
-- (n4b) The completeness model read at a judgment and at a context's
-  environment, from `NbeFundamental.v`'s `cfundamental`, as C4's
-  `NbeFundamentalEnv.v`, and the completeness of normalization by
-  evaluation, as C4's `NbeCompleteness.v` and `NbeDistinct.v`, with
-  their theorems in `audit/Cubical.v`. C4's readings of a stuck
-  composition on faces (C1a's `StageCases.v`) are C5's at consistent
-  clauses (`NbeStageCases.v`, as in `NbeComRead.v`); C4's
-  `ReadingOrder.v` is C5's `CodeOrder.v`.
 - (n5) Gluing for soundness, which gives normalization: a term judged
   under no cofibration hypotheses equals the readback of its value, a
   normal form of `NormalForms.v`, and under hypotheses a normal tree;
