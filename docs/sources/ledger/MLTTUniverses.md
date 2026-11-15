@@ -91,7 +91,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/Introductions/SigmaPair.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/SigmaPair.v` at `9ca549d` [55] |
 | `MLTTUniverses/LogicalRelation/Introductions/SigmaEta.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Sigma.v` at `9ca549d` [56] |
 | `MLTTUniverses/LogicalRelation/Introductions/Id.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Id.v` at `9ca549d`, `IdRed`, `IdCongRedU` and `reflCongRed0` |
-| `MLTTUniverses/LogicalRelation/Introductions/IdElim.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Id.v` at `9ca549d`, `idElimPropCongRed` and `idElimCongRed` |
+| `MLTTUniverses/LogicalRelation/Introductions/IdElim.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Id.v` at `9ca549d`, `idElimPropCongRed` and `idElimCongRed` [121] |
 | `MLTTUniverses/LogicalRelation/Introductions/Codes.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Universe.v` [57] |
 | `MLTTUniverses/LogicalRelation/Introductions/Lift.v` | written | The lift of reducibly equal codes and the decoding of a lift [58] |
 | `MLTTUniverses/Validity/Validity.v` | written | McTT `theories/Core/Semantic/PER/Definitions.v` [59] |
@@ -292,3 +292,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 118. `MLTTUniverses/Checker/Decidability.v`: D2's file, which follows LogRel-Coq `theories/Decidability.v` at `9ca549d`; the declarative decisions and their preconditions are `inhabited` judgments; added 2026-10-20
 119. `MLTTUniverses/Algorithmic/NeuElimFacts.v`: the declarative facts of J's neutral conversion, once derived in each of `ConvConv.v`, `ConvSymmetry.v`, `ConvTransitivityBasics.v` and `Checker/ConvInvariantsNeu.v`; added 2026-10-20
 120. `MLTTUniverses/GenericDeterminism.v`: since 2026-10-22 the lemmas `redtm_whnf` to `whredtm_whnf` but `redtmwf_det` are in `LibLogRel/GenericDeterminism.v`, and the instance `WhRedLaws_term` is written here, as in D2
+121. `MLTTUniverses/LogicalRelation/Introductions/IdElim.v`: `idElimPropCongRed` and `idElimCongRed`; the eliminator's proof moved to `LibLogRel/LogRelIntroIdElimProp.v` on 2026-11-14

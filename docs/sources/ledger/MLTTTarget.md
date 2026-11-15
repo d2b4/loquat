@@ -103,7 +103,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/LogicalRelation/Introductions/SigmaPair.v` | written | `MLTTUniverses/LogicalRelation/Introductions/SigmaPair.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Introductions/SigmaEta.v` | written | `MLTTUniverses/LogicalRelation/Introductions/SigmaEta.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Introductions/Id.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Id.v`, unchanged but for its imports |
-| `MLTTTarget/LogicalRelation/Introductions/IdElim.v` | written | `MLTTUniverses/LogicalRelation/Introductions/IdElim.v`, unchanged but for its imports |
+| `MLTTTarget/LogicalRelation/Introductions/IdElim.v` | written | `MLTTUniverses/LogicalRelation/Introductions/IdElim.v`, unchanged but for its imports; the eliminator's proof is `LibLogRel/LogRelIntroIdElimProp.v`'s |
 | `MLTTTarget/LogicalRelation/Introductions/Codes.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Codes.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Introductions/Lift.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Lift.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Introductions/Unit.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/Empty.v` and `Nat.v`, with η for unit |
