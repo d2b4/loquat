@@ -104,10 +104,10 @@ is done.
     neutrals of one closure at a stage where both scrutinees read a
     neutral (`idJ_stage_ne`, `NbeSemIdJNe.v`, the motive read back
     under the singleton's pair at a variable, `NbeIdJVar.v`, with
-    reflexivity's rules in `NbeSemIdJRefl.v`);
-    next the congruence `E_idJ`, `T_idJ`, assembled as `csem_sumrec`,
-    the pair case from `cper_idJ_stage` at the stage moved by
-    `cper_ext`, the neutral case from `idJ_stage_ne`.
+    reflexivity's rules in `NbeSemIdJRefl.v`), and its congruence
+    `E_idJ`, `T_idJ` (`csem_idJ`, `NbeSemIdJ.v`), given the Kan
+    hypotheses `cper_idJ_stage` asks; next the fundamental lemma, as
+    C4's `NbeFundamental.v`, its cases at C5's rules from these.
     `NbeKanValid.v`'s `ckv` and `NbeKanValidParts.v`'s `cvalid` have
     their clauses at the new types.
     C4's readings of a stuck composition on
