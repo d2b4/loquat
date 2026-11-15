@@ -26,7 +26,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.LibLogRel Require Import TermFormers JudgmentNotations.
-From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
+From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
 Import UnscopedNotations.
 
 (** Contexts as the systems write them. *)

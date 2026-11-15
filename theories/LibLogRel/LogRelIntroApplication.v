@@ -33,7 +33,7 @@ From Loquat.LibLogRel Require Import Utils Tactics TermFormers TermFormerLaws
   LogRelInversion LogRelFold LogRelIrrelevanceSigId LogRelIrrelevance
   LogRelSymmetry LogRelTransitivityLemmas LogRelTransitivityLemmasSigId
   LogRelTransitivity LogRelTransitivityConsequences PackedPER
-  LogRelInstKripke LogRelNormalRed LogRelReductionLemmas LogRelReduction.
+  LogRelInstKripke LogRelNormalRed LogRelReductionLemmas.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws
   RawWeakening ContextAccess WellWeakening WellWeakeningLemmas

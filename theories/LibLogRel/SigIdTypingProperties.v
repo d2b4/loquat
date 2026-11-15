@@ -28,7 +28,7 @@
 
 From Loquat.LibLogRel Require Import TermFormers JudgmentNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws WellWeakening ContextAccess.
-From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
+From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
 Import UnscopedNotations.
 
 (** Contexts as the systems write them. *)

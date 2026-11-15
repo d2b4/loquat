@@ -28,7 +28,7 @@ From Loquat.LibLogRel Require Import Utils Tactics TermFormers TermFormerLaws
   RedTypeProperties RedTermBaseProperties SigIdTypingProperties
   SigIdConvTermProperties SigIdConvNeuProperties SigIdRedTermProperties
   SigIdTypeProperties SigIdGenericConsequences SigIdGenericDerived
-  SigIdGenericEta GenericDeterminism LogRelPrelude LogRelUniverse LogRelNe
+  GenericDeterminism LogRelPrelude LogRelUniverse LogRelNe
   LogRelPoly LogRelPi LogRelNat LogRelEmpty LogRelSig LogRelId LogRelDef
   LogRelHelper LogRelHelperId LogRelInduction LogRelWhRedTy
   LogRelWhRedTyHelper LogRelWhRedTm LogRelWhRedTmHelper LogRelEscape

@@ -39,7 +39,7 @@ From Loquat.LibLogRel Require Import Utils Tactics TermFormers TermFormerLaws
   LogRelWeakening LogRelReductionLemmas WhRenLaws ValidityDef
   ValidityInduction ValidityIrrelevance ValidityIrrelevancePER
   ValidityProperties ValidityEscape LogRelInstKripke LogRelNormalRed
-  LogRelIntroUniverse LogRelIntroPoly LogRelIntroPi PERTacticsUF PERTactics
+  LogRelIntroUniverse LogRelIntroPoly PERTacticsUF PERTactics
   ValidityTactics ValidityIntroUniverse ValidityIntroPoly.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws

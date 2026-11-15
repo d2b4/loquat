@@ -843,29 +843,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- Twenty-three imports of `LibLogRel` files load a module that no other
-  import of the file reaches and that the file does not need: each
-  removal alone compiled against the built tree.
-  `LogRelIntroApplication.v`'s `LogRelReduction`;
-  `LogRelIntroEmpty.v`'s `LogRelInstKripke` and `LogRelWeakening`;
-  `LogRelIntroId.v`'s `LogRelInstKripke`, `LogRelReduction`,
-  `LogRelWeakening` and `LogRelIntroUniverse`; `LogRelIntroSigma.v`'s
-  `LogRelIntroUniverse` and `LogRelIntroPoly`;
-  `LogRelIntroUniverse.v`'s `SigIdGenericEta`; `LogRelPrelude.v`'s
-  `NotationsLogRel`; `NotationsLogRel.v`'s `JudgmentNotations`;
-  `SigIdConvNeuProperties.v`'s, `SigIdRedTermProperties.v`'s,
-  `SigIdTypingProperties.v`'s and `WellTypedForms.v`'s
-  `SubstNotations`; `ValidityIntroEmpty.v`'s, `ValidityIntroLambda.v`'s
-  and `ValidityIntroSimpleArr.v`'s `ValidityIntroVar`;
-  `ValidityIntroPi.v`'s `LogRelIntroPi`; `ValidityIntroPoly.v`'s
-  `ValidityIntroUniverse`; `ValidityIntroUniverse.v`'s and
-  `ValidityIntroVar.v`'s `ValidityEscape`. The check covered the 174
-  files the window since `97917c6d` touched, compile-testing only
-  imports that a closure and token filter left. Fixing it spares those
-  loads and states each file's dependencies truly; a file above that
-  relied on a module loaded only through a removed import then takes
-  the import itself. Fix in one batch: remove them, rebuild, and keep
-  any whose removal breaks a file above; also the first finding's
-  deletions may leave imports unneeded, so rerun the check on the files
-  it touches if both land together.
