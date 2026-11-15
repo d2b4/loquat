@@ -1,10 +1,14 @@
 (** Splits in the guarded judgments of C5's completeness model
     (NbeSemGuard.v): a split of two branches that agree where both
-    cofibrations hold, under hypotheses entailing one of them. A part
-    of C5's Norm (docs/plans/c5-norm.md).
+    cofibrations hold, under hypotheses entailing one of them, and its
+    reading at either side; any judgment under absurd hypotheses; a
+    judgment under each side of a disjunction the hypotheses entail;
+    and a split equal to a term both its branches equal. A
+    part of C5's Norm (docs/plans/c5-norm.md).
 
-    Source: Written here, following C5's NbeSemSplit.v, restated over
-    guarded substitutions.
+    Source: Written here, following C5's NbeSemSplit.v and
+    NbeSemForm.v ([csem_tm_absurd]), restated over guarded
+    substitutions, and CofStability.v's [tm_eq_or].
 
     System: CartesianTarget. Layer: algorithms.
 
@@ -62,4 +66,76 @@ Proof.
     apply (proj1 (cper_teq _ _ _ _ _ _ _ _ _ G' G T)) in R.
     exact (cper_trans _ _ _ _ _ _ G L (cper_trans _ _ _ _ _ _ G
       (proj2 Hu _ _ _ _ _ Hs1 G G' E) (cper_sym _ _ _ _ _ G R))).
+Qed.
+
+(** * The readings at either side *)
+
+Theorem cgsem_split_l phi Gamma PT cg k A a t b u :
+  cgsem_tm_eq phi Gamma PT cg k (tsplit a t b u) (tsplit a t b u) A -> entails phi a ->
+  cgsem_tm_eq phi Gamma PT cg k (tsplit a t b u) t A.
+Proof.
+  intros (HA & H) Ha; split; [exact HA |]; intros delta tau rho tau' rho' Hs G G' E.
+  pose proof (H _ _ _ _ _ Hs G G' E) as P; cbn [tm_subst] in P |- *.
+  exact (cper_r_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G')
+    (ccof_split_l _ _ _ _ _ _ G' (sat_entails_nil _ _ (csat_entails _ _ _ Hs Ha))) P).
+Qed.
+
+Theorem cgsem_split_r phi Gamma PT cg k A a t b u :
+  cgsem_tm_eq phi Gamma PT cg k (tsplit a t b u) (tsplit a t b u) A ->
+  cgsem_tm_eq (b :: phi) Gamma PT cg k u u A -> cgsem_tm_eq (b :: a :: phi) Gamma PT cg k t u A ->
+  entails phi b -> cgsem_tm_eq phi Gamma PT cg k (tsplit a t b u) u A.
+Proof.
+  intros (HA & _) Hu Htu Hb; split; [exact HA |]; intros delta tau rho tau' rho' Hs G G' E.
+  cbn [tm_subst].
+  pose proof (csat_cons _ _ _ Hs (csat_entails _ _ _ Hs Hb)) as Hs1.
+  pose proof (cgsem_split_side _ _ _ _ _ _ _ _ _ _ _ _ _ Hu Htu Hs1 G
+    (cgsub_refl_l _ _ _ _ _ _ _ _ _ _ (proj1 HA) Hs G G' E)) as L.
+  exact (cper_trans _ _ _ _ _ _ G L (proj2 Hu _ _ _ _ _ Hs1 G G' E)).
+Qed.
+
+(** * Absurd hypotheses, and a disjunction of hypotheses *)
+
+Lemma cgsem_tm_absurd phi Gamma PT cg k t u A :
+  csem_ctx phi (PT :: Gamma) -> entails phi cbot -> cgsem_tm_eq phi Gamma PT cg k t u A.
+Proof.
+  intros HG Hb; split.
+  - split; [exact HG |]; exists 0; intros delta tau rho tau' rho' Hs; exfalso; exact (csat_absurd _ _ Hs Hb).
+  - intros delta tau rho tau' rho' Hs; exfalso; exact (csat_absurd _ _ Hs Hb).
+Qed.
+
+(** A judgment under each side of a disjunction that the hypotheses
+    entail, as CofStability.v's [tm_eq_or]. *)
+Lemma cgsem_tm_or phi Gamma PT cg k A a b t u :
+  entails phi (cor a b) -> cgsem_ty_eq phi Gamma PT cg k A A ->
+  cgsem_tm_eq (a :: phi) Gamma PT cg k t u A -> cgsem_tm_eq (b :: phi) Gamma PT cg k t u A ->
+  cgsem_tm_eq phi Gamma PT cg k t u A.
+Proof.
+  intros Hab HA Ha Hb; split; [exact HA |]; intros delta tau rho tau' rho' Hs G G' E.
+  destruct (csat_split_stage _ _ _ _ Hs Hab) as [[_ Hs1] | [_ Hs1]];
+    [exact (proj2 Ha _ _ _ _ _ Hs1 G G' E) | exact (proj2 Hb _ _ _ _ _ Hs1 G G' E)].
+Qed.
+
+(** * Splits reading one term on both sides *)
+
+Lemma cgsem_split_to phi Gamma PT cg kg A a t b u w :
+  cgsem_tm_eq phi Gamma PT cg kg (tsplit a t b u) (tsplit a t b u) A -> entails phi (cor a b) ->
+  cgsem_tm_eq (a :: phi) Gamma PT cg kg t w A -> cgsem_tm_eq (b :: phi) Gamma PT cg kg u w A ->
+  cgsem_tm_eq phi Gamma PT cg kg (tsplit a t b u) w A.
+Proof.
+  intros Hs Hab Ht Hu.
+  assert (L : forall c psi, cof_le (c :: psi) psi) by (intros c psi z Hz; apply E_hyp; now right).
+  assert (Hh : forall c psi, entails (c :: psi) c) by (intros c psi; apply E_hyp; now left).
+  apply (cgsem_tm_or _ _ _ _ _ _ a b _ _ Hab (proj1 Hs)).
+  - exact (cgsem_tm_trans _ _ _ _ _ _ _ _ _
+      (cgsem_split_l _ _ _ _ _ _ _ _ _ _ (cgsem_tm_le _ _ _ _ _ _ _ _ _ (L _ _) Hs) (Hh _ _)) Ht).
+  - refine (cgsem_tm_trans _ _ _ _ _ _ _ _ _ (cgsem_split_r _ _ _ _ _ _ _ _ _ _
+      (cgsem_tm_le _ _ _ _ _ _ _ _ _ (L _ _) Hs) _ _ (Hh _ _)) Hu).
+    + exact (cgsem_tm_le _ _ _ _ _ _ _ _ _ (L _ _)
+        (cgsem_tm_trans _ _ _ _ _ _ _ _ _ Hu (cgsem_tm_sym _ _ _ _ _ _ _ _ Hu))).
+    + assert (La : cof_le (b :: a :: b :: phi) (a :: phi))
+        by (intros z [<- | Hz]; apply E_hyp; [right; now left | right; right; now right]).
+      assert (Lb : cof_le (b :: a :: b :: phi) (b :: phi))
+        by (intros z [<- | Hz]; apply E_hyp; [now left | right; right; now right]).
+      exact (cgsem_tm_trans _ _ _ _ _ _ _ _ _ (cgsem_tm_le _ _ _ _ _ _ _ _ _ La Ht)
+        (cgsem_tm_sym _ _ _ _ _ _ _ _ (cgsem_tm_le _ _ _ _ _ _ _ _ _ Lb Hu))).
 Qed.

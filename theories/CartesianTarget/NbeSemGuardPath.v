@@ -1,7 +1,7 @@
 (** Path types in the guarded judgments of C5's completeness model
     (NbeSemGuard.v): formation, application at a dimension and at an
-    end, and abstraction, whose body is judged under a dimension binder
-    at the guard shifted past it. A part of C5's Norm
+    end, abstraction, whose body is judged under a dimension binder
+    at the guard shifted past it, and path beta. A part of C5's Norm
     (docs/plans/c5-norm.md).
 
     Source: Written here, following C5's NbeSemPath.v and
@@ -167,6 +167,36 @@ Proof.
     split; [exact Rc | split; [exact Rc | split; [exact (L _ _ G El) |]]].
     exact (Logic.conj (End false) (Logic.conj (End false) (Logic.conj (End true) (End true)))). }
   exact (cper_path_of_line _ _ _ _ _ _ _ _ G P0 (creg_eval _ _ _ G') (L _ _ G' E)).
+Qed.
+
+(** * Path beta *)
+
+Theorem cgsem_path_beta phi Gamma P c k A a0 a1 t r :
+  cgsem_tm_eq phi Gamma P c k (plam t) (plam t) (TPath A a0 a1) ->
+  cgsem_tm_eq phi Gamma P c k (papp (plam t) r) (tm_dsubst1 r t) (ty_dsubst1 r A).
+Proof.
+  intros (HP & Hl); split; [exact (cgsem_wf_dsubst1 _ _ _ _ _ _ _ _ r HP) |].
+  intros delta tau rho tau' rho' Hs G G' E.
+  pose proof (Hl _ _ _ _ _ Hs G G' E) as P'; cbn [ty_subst tm_subst] in P'.
+  destruct (cper_reg _ _ _ _ _ P') as (Rc & Rc').
+  pose proof (cper_path_line _ _ _ _ _ _ _ dvar (dsubst delta r) G P') as L.
+  apply (proj1 (cper_line_dsubst1 _ _ _ _ _ _ _ G)).
+  rewrite tm_subst_dsubst1; unfold tm_dsubst1.
+  change (tm_subst tau (papp (plam t) r)) with (papp (plam (tm_subst (dlift tau) t)) r).
+  set (u := tm_subst (dlift tau) t) in *; set (u' := tm_subst (dlift tau') t) in *.
+  assert (L1 : cper (ty_subst (dlift tau) A) rho (dscons (dsubst delta r) delta)
+    (cpapp (ceval (plam u) rho delta) (dsubst delta r))
+    (cpapp (ceval (plam u') rho' delta) (dsubst delta r))).
+  { refine (cper_ext _ _ _ _ _ _ _ G (comp_eq_papp _ _ _ (comp_eq_shift_dvar _ Rc))
+      (comp_eq_papp _ _ _ (comp_eq_shift_dvar _ Rc')) (creg_papp _ _ Rc) (creg_papp _ _ Rc') _).
+    refine (cper_eenv _ _ _ _ _ _ _ (cereg_shift _ _ G) G (ceenv_shift_dvar _ G) _ L).
+    intros [|n]; [reflexivity | apply (dcomp_id_l delta n)]. }
+  refine (cper_r_sim _ _ _ _ _ _ G (creg_eval _ _ _ G') (fun m => eval_dsubst_sim m u' _ _ _) _).
+  refine (cper_r_eq _ _ _ _ _ _ G (creg_eval u' rho' (dcomp delta (dscons r dvar)) G')
+    (comp_eq_eval u' rho' rho' (dscons (dsubst delta r) delta) _ (ceenv_refl _)
+       (seq_dsubst1 delta r)) _).
+  refine (cper_r_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G') (ccof_papp_plam _ _ _ _ G') _).
+  exact (cper_l_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G) (ccof_sym _ _ (ccof_eval_papp _ _ _ _ G)) L1).
 Qed.
 
 (** * Examples *)

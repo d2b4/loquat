@@ -66,13 +66,19 @@ is done.
     (`NbeSemGuardTransport.v`), in them, and guarded judgments at every
     substitution of dimensions, with `ckv` of weakened types and
     `transport`'s premises under the binder from them
-    (`NbeSemGuardDc.v`);
+    (`NbeSemGuardDc.v`), and `sgen_line` typed and its equations, from
+    the pair's data at every substitution of dimensions
+    (`NbeSemGuardSdata.v`, `NbeSemGuardSgen.v`, with splits' readings, absurd and disjoint
+    hypotheses in `NbeSemGuardSplit.v` and path beta in
+    `NbeSemGuardPath.v`);
     next the rest of `idJ`'s rules, at a pair through the guarded
     judgments, since `vidJ` evaluates `idJ_pair` with the pair's path
     as the head of a context guarded by the pair's cofibration:
     - `idJ_pair` judged over guarded substitutions, following
-      `ScontrLine.v`, `ScontrTyping.v`, `ScontrIdentity.v` and
-      `TransportTyping.v`'s `has_ty_idJ_pair`;
+      `ScontrTyping.v`, `ScontrIdentity.v` and `TransportTyping.v`'s
+      `has_ty_idJ_pair`, from `NbeSemGuardSdata.v`'s `cgsdata` at the
+      pair's path, a variable constant where the guard holds
+      (`cgsem_head`);
     - `E_idJ_pair`, at the substitutions consing the pair's path
       (`cgsub_scons`), and the congruence `E_idJ`, `T_idJ`: at a pair
       at the substitutions consing both paths, at a neutral reading the
