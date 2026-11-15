@@ -1,7 +1,9 @@
 (** Abstractions in D3's logical relation: abstractions over types
     convertible to the domain of a reducible Π type, whose bodies map
     reducibly equal arguments to reducibly equal results, are reducibly
-    equal at the Π type.
+    equal at the Π type. The codomain under a weakening and the
+    bodies related to themselves are instances of LibLogRel's
+    LogRelIntroPiProp.v.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -23,6 +25,7 @@ From Loquat.MLTTUniverses.LogicalRelation Require Import Escape
   Irrelevance Symmetry Transitivity Weakening Reduction Neutral
   Inversion Conversion.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import Pi.
+From Loquat.LibLogRel Require LogRelIntroPiProp.
 
 Section Lambda.
   Context `{GenericTypingProperties}.
@@ -32,13 +35,9 @@ Section Lambda.
     [|- Δ] -> [Γ ||-<l> tProd F G] -> [Δ ||-<l> a ≅ b : F⟨ρ⟩] ->
     [Δ ||-<l> G[a .: (ρ >> tRel)] ≅ G[b .: (ρ >> tRel)]].
   Proof.
-    intros wfΔ hΠ hab.
-    pose proof (RedTyEq_wk ρ wfΔ hΠ) as hΠρ.
-    rewrite <- wk_prod in hΠρ.
-    pose proof (RedTyEq_cod_subst hΠρ hab) as h.
-    replace G[a .: (ρ >> tRel)] with G⟨wk_up F ρ⟩[a..] by (now bsimpl).
-    replace G[b .: (ρ >> tRel)] with G⟨wk_up F ρ⟩[b..] by (now bsimpl).
-    exact h.
+    exact (LogRelIntroPiProp.RedTyEq_cod_wk_prop RedTyEq RedTmEq
+      (fun _ _ _ _ _ ρ w h => RedTyEq_wk ρ w h)
+      (fun _ _ _ _ _ _ _ _ h hu => RedTyEq_cod_subst h hu) ρ).
   Qed.
 
   Section Body.
@@ -52,19 +51,20 @@ Section Lambda.
       [|- Δ] -> [Δ ||-<l> a ≅ b : F⟨ρ⟩] ->
       [Δ ||-<l> t[a .: (ρ >> tRel)] ≅ t[b .: (ρ >> tRel)] : G[a .: (ρ >> tRel)]].
     Proof.
-      intros wfΔ hab.
-      pose proof (htu _ _ _ ρ wfΔ (RedTmEq_refl_l (RedTmEq_sym hab))) as hbb.
-      exact (RedTmEq_trans (htu _ _ _ ρ wfΔ hab)
-        (RedTmEq_conv (RedTyEq_cod_wk ρ wfΔ hΠ hab) (RedTmEq_sym hbb))).
+      exact (LogRelIntroPiProp.lam_body_l_prop RedTyEq RedTmEq
+        (fun _ _ _ _ _ ρ w h => RedTyEq_wk ρ w h) (fun _ _ _ _ _ h => RedTmEq_sym h)
+        (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h') (fun _ _ _ _ _ h => RedTmEq_refl_l h)
+        (fun _ _ _ _ _ _ h h' => RedTmEq_conv h h')
+        (fun _ _ _ _ _ _ _ _ h hu => RedTyEq_cod_subst h hu) hΠ htu ρ).
     Qed.
 
     Lemma lam_body_r {Δ a b} (ρ : Δ ≤ Γ) :
       [|- Δ] -> [Δ ||-<l> a ≅ b : F⟨ρ⟩] ->
       [Δ ||-<l> u[a .: (ρ >> tRel)] ≅ u[b .: (ρ >> tRel)] : G[a .: (ρ >> tRel)]].
     Proof.
-      intros wfΔ hab.
-      pose proof (htu _ _ _ ρ wfΔ (RedTmEq_refl_l hab)) as haa.
-      exact (RedTmEq_trans (RedTmEq_sym haa) (htu _ _ _ ρ wfΔ hab)).
+      exact (LogRelIntroPiProp.lam_body_r_prop RedTmEq (fun _ _ _ _ _ h => RedTmEq_sym h)
+        (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h') (fun _ _ _ _ _ h => RedTmEq_refl_l h)
+        htu ρ).
     Qed.
 
     (** The bodies are well-typed and convertible over any type

@@ -1,6 +1,7 @@
 (** Reducible Π types of D3: the Π type of a reducible domain and
-    codomain family, the domain of a reducible Π type, application of reducibly equal functions to
-    reducibly equal arguments, and simple arrows.
+    codomain family, the domain of a reducible Π type, application of
+    reducibly equal functions to reducibly equal arguments, and simple
+    arrows, an instance of LibLogRel's LogRelIntroPiProp.v.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
@@ -15,9 +16,9 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import TransitivityCases
-  Escape Irrelevance Symmetry Transitivity Weakening Reduction Neutral
-  Inversion Conversion InstKripke.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Irrelevance
+  Symmetry Transitivity Weakening Reduction Inversion Conversion InstKripke.
+From Loquat.LibLogRel Require LogRelIntroPiProp.
 
 Section Pi.
   Context `{GenericTypingProperties}.
@@ -121,16 +122,9 @@ Section Pi.
   Theorem RedTyEq_arr {l Γ A A' B B'} :
     [Γ ||-<l> A ≅ A'] -> [Γ ||-<l> B ≅ B'] -> [Γ ||-<l> arr A B ≅ arr A' B'].
   Proof.
-    intros hA hB.
-    destruct (escape_RedTyEq hA) as [[tyA _ _]].
-    apply RedTyEq_prod; [eapply wfc_wft; exact tyA| |].
-    - intros Δ ρ wfΔ; exact (RedTyEq_wk ρ wfΔ hA).
-    - intros Δ a b ρ wfΔ _.
-      replace (B⟨↑⟩[a .: (ρ >> tRel)]) with B⟨ρ⟩
-        by (bsimpl; now rewrite rinstInst'_term).
-      replace (B'⟨↑⟩[b .: (ρ >> tRel)]) with B'⟨ρ⟩
-        by (bsimpl; now rewrite rinstInst'_term).
-      exact (RedTyEq_wk ρ wfΔ hB).
+    exact (LogRelIntroPiProp.RedTyEq_arr_prop RedTyEq RedTmEq
+      (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ _ ρ w h => RedTyEq_wk ρ w h)
+      (fun _ _ _ _ _ _ w hF hG => RedTyEq_prod w hF hG)).
   Qed.
 
 End Pi.
