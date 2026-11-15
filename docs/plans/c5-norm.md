@@ -45,10 +45,9 @@ is done.
               environment of the composition at the path type are
               GluingIdEnv.v's `gie_base` and `gie_tube`; the premises of
               the composition at the path type are GluingIdPrem.v's
-              `gid_path_prem`):
-              - (n5d5c6c3c) the composition at the identity type glued as
-                the pair of the joined cofibration and the composition at
-                the path type, as GluingSumOut.v's `gsum_out`;
+              `gid_path_prem`, and the path of the composition at the
+              identity type, glued at the line's path type, is
+              GluingIdOut.v's `gid_out`):
               - (n5d5c6c3d) `gkan_id`, by the case split of NbeKanIdNe.v's
                 `id_kan_com`, as GluingKanSum.v's `gkan_sum`.
         - (n5d5c7) The induction over valid lines with its cases at C5's

@@ -8,7 +8,7 @@
     paths and of the base's path, has the premises of the Kan predicate
     ([gid_path_prem]): the line's path type is related to [id_line] at
     the composition's own stage ([gid_rel]), the composition is well
-    typed ([gid_kan], by GluingComIdClauses.v's [com_id_pair_clauses]),
+    typed ([gid_pair], by GluingComIdClauses.v's [com_id_pair_clauses]),
     the tube and the base are glued and tied there (GluingIdEnv.v's
     [gie_tube] and [gie_base]), and the model's premises are NbeIdPrem.v's
     [ckan_prem_id_path].
@@ -95,8 +95,13 @@ Hypotheses (Ea : decide [] (csubst delta a) = false)
 (** * The premises *)
 
 (** Off the cofibration, the composition at the path type, of the system
-    of the tube's paths and of the base's path, is well typed. *)
-Lemma gid_kan : kan_ok [] Delta X q (dsubst delta r') (csubst delta a) (tsys p Cs) b0.
+    of the tube's paths and of the base's path, is well typed, and the
+    composition at the identity type is the pair of the joined
+    cofibration and that composition. *)
+Lemma gid_pair : kan_ok [] Delta X q (dsubst delta r') (csubst delta a) (tsys p Cs) b0 /\
+  tm_eq [] Delta (com (TId L e0 e1) q (dsubst delta r') (csubst delta a) t b)
+    (com_id L e0 e1 q (dsubst delta r') (csubst delta a) (tcof c Cs) (tsys p Cs) cb b0)
+    (ty_dsubst1 (dsubst delta r') (TId L e0 e1)).
 Proof.
   pose proof (kan_ok_conv _ _ _ _ _ _ _ _ (gp_kan _ _ _ _ _ _ _ _ _ _ _ _ _ H) QL) as HK.
   assert (Hent : entails [cshift (csubst delta a)] (dnf Cs)).
@@ -105,9 +110,9 @@ Proof.
     Logic.conj (proj1 (proj2 K)) (Logic.conj (proj1 (proj2 (proj2 K))) (proj1 (proj2 (proj2 (proj2 K)))))).
   pose (Hov := fun C C' HC HC' Hok Hok' Hj =>
     gio_overlap l A a0 a1 rho delta Delta A' r r' a t b T Bm G H L e0 e1 QL c p Hcp C C' HC HC' Hok Hok' Hj).
-  exact (proj1 (com_id_pair_clauses Delta L e0 e1 q (dsubst delta r') (csubst delta a) t b c p Cs cb b0 HK Hent Hcl Hov
+  exact (com_id_pair_clauses Delta L e0 e1 q (dsubst delta r') (csubst delta a) t b c p Cs cb b0 HK Hent Hcl Hov
     (gis_source l A a0 a1 rho delta Delta A' r r' a t b T Bm G H L e0 e1 QL c p Hcp cb b0 Eb Gb)
-    (gl_typed _ _ _ _ _ _ _ _ Gb) Eb0 Eb)).
+    (gl_typed _ _ _ _ _ _ _ _ Gb) Eb0 Eb).
 Qed.
 
 (** Off the cofibration, where the base and the tube at every stage that
@@ -126,7 +131,7 @@ Proof.
   - intros s x; exact (gty_one_model _ _ _ _ _ _ _ _ _ (GS s) (cereg_shift _ _ GE)
       (gie_to_path _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ G H s x)
       (gip_line l A a0 a1 rho delta Delta A' r r' a t b T Bm G H L e0 e1 PA PP EA EP DP Hs s x)).
-  - rewrite !dsubst_id, csubst_id; exact gid_kan.
+  - rewrite !dsubst_id, csubst_id; exact (proj1 gid_pair).
   - intros s x Hs'; apply (proj1 (sp_sat delta s a)) in Hs'.
     apply gl_one_of_gl; [apply cereg_shift, GE | apply creg_eval, cereg_shift, GE |].
     exact (proj1 (gie_tube l A a0 a1 rho delta Delta A' r r' a t b T Bm G H L e0 e1 QL c p Hcp Ea s x Hs')).
