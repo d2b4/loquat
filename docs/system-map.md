@@ -843,3 +843,38 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- Nine lemmas of the circle's eliminator in the completeness models
+  of C3, C4 and C5 are not headline theorems, and nothing in
+  `theories/` or `audit/` reads them. Each is a law that its file's
+  header lists and that no later proof took up: in
+  `NbeS1indMove.v`, C3's `c1sim_cs1` and `c1sim_s1stuck` and
+  C4's and C5's `c1sim_s1per` and `c1sim_s1stuck`; in
+  `NbeS1indSelfSub.v`, C3's, C4's and C5's `s1self_sub_base`.
+  C5's copies came in the window since `c93b160c` with C5's Norm. C4's
+  `GluingS1*.v` do not read them, so C5's later parts (n5d5d) will not
+  either. A reader scan of each system found them: the window's other
+  unread declarations wait on C5's open parts, where C4's counterparts
+  are read. Fixing it removes about 90 lines that no proof needs.
+  Nothing builds on them. Fix in one batch: delete them from all three
+  systems, fix the headers that name them, and rescan the two files'
+  other lemmas for any that the deletions leave unread.
+- C5's completeness model states seven guarded rules and laws that
+  nothing reads, beside the forms that its fundamental lemma
+  (`cfundamental`, landed) does read: in
+  `theories/CartesianTarget/`, `NbeSemGuardTransport.v`'s
+  `cgsem_transport`, `NbeSemGuardDc.v`'s `cgsem_transport_dc` and
+  `NbeSemGuardIdJ.v`'s `cgsem_idJ_pair` and `cgv_scontr_path`. Each is
+  the diagonal instance of its `_cong` form and is proved by applying it.
+  The others are `NbeSemGuardScontrCong.v`'s `cgsrel_le` and
+  `cgsrel_refl` (read only by `cgsem_idJ_pair`) and `NbeKanPair.v`'s
+  `ckp_le`. Also, `NbeDistinct.v`'s `ty_eq_empty_unit` and
+  `ty_eq_nat_sum` are neither read nor audited. They are distinctness
+  corollaries of `ty_eq_former` at C5's new formers. `audit/Cubical.v`
+  lists their sibling `ty_eq_id_path`, and C4's corollaries of the same
+  kind. Fixing it removes about 80 lines no proof needs and makes C5's
+  audit list match its distinctness results. Nothing builds on them,
+  and the completeness side is done, so none waits on an open part.
+  Fix in one batch: delete the seven and fix the headers that name
+  them; then list the two corollaries in `audit/Cubical.v` beside
+  `ty_eq_id_path`.
