@@ -1,0 +1,214 @@
+(** A Π line in C5's gluing family: the parts of its generic instance
+    ([gpi_line_parts]), glued at every point of the line under every
+    renaming, and for an argument glued at the line's target, the
+    premises of its coercion ([pl_coe_prem]), the coercion's tie
+    ([pl_coe_tie]) and its filler at the generic point ([pl_fill_gl],
+    [pl_fill_tie]). The filler at each point is in GluingKanPiPoint.v.
+    A part of C5's Norm (docs/plans/c5-norm.md).
+
+    Source: Written here, following C4's GluingKanPiLine.v
+    (CartesianUniverses), whose header gives the sources.
+
+    System: CartesianTarget. Layer: algorithms.
+
+    License: MIT. *)
+
+From Stdlib Require Import List PeanoNat.
+From Loquat.CartesianTarget Require Export GluingKanAt.
+From Loquat.CartesianTarget Require Import GluingKanTieValid NbeSemComplete NbeKanGlueClauses
+  Presupposition NbeNeApp.
+Import ListNotations.
+
+(** * The generic instance's parts *)
+
+Section Line.
+Variables (l : nat) (A1 B1 : ty) (rho : cenv) (delta : stage) (Delta : list ty) (A' : ty)
+  (r r' : dim) (a : cof) (t b T B : tm).
+Hypotheses (G : cereg rho) (H : gcom_prem l (TPi A1 B1) rho delta Delta A' r r' a t b T B).
+
+Local Notation Eg := (cenv_shift dshift rho).
+Local Notation Dg := (dscons (dvar 0) (dcomp dshift delta)).
+
+Theorem gpi_line_parts : exists L1 L2 PA EA PB EB,
+  (forall xi s, glu l A1 (cenv_ren xi (cenv_shift s Eg)) (dcomp s Dg) (PA xi s) (EA xi s)) /\
+  (forall xi s x, cper A1 (cenv_ren xi (cenv_shift s Eg)) (dcomp s Dg) x x ->
+     glu l B1 (ccons x (cenv_ren xi (cenv_shift s Eg))) (dcomp s Dg) (PB xi s x) (EB xi s x)) /\
+  ty_eq [] (dshift_ctx Delta) A' (TPi L1 L2) /\ gfam A1 Eg Dg PA EA PB (dshift_ctx Delta) L1 L2.
+Proof.
+  destruct (gp_line _ _ _ _ _ _ _ _ _ _ _ _ _ H dshift (dvar 0)) as (P & E & D & Hp).
+  rewrite ty_dsubst_dscons_shift, dctx_dshift in Hp.
+  destruct (glu_pi_inv _ _ _ _ _ _ _ _ D) as (PA & EA & PB & EB & DA & DB & SP & _).
+  destruct (proj1 (SP _ _) Hp) as (_ & L1 & L2 & Q & Hf).
+  exists L1, L2, PA, EA, PB, EB; split; [exact DA | split; [exact DB | split; [exact Q | exact Hf]]].
+Qed.
+
+Section Body.
+Variables (L1 L2 : ty) (PA : (nat -> nat) -> stage -> gtype) (EA : (nat -> nat) -> stage -> gterm)
+  (PB : (nat -> nat) -> stage -> comp -> gtype).
+Hypotheses (DA : forall xi s, glu l A1 (cenv_ren xi (cenv_shift s Eg)) (dcomp s Dg) (PA xi s) (EA xi s))
+  (QL : ty_eq [] (dshift_ctx Delta) A' (TPi L1 L2))
+  (Hf : gfam A1 Eg Dg PA EA PB (dshift_ctx Delta) L1 L2).
+
+Variables (xi : nat -> nat) (Delta' : list ty) (e : comp) (b0 : tm).
+
+Local Notation y := (dsubst delta r').
+Local Notation Ex := (cenv_ren xi (cenv_shift dvar rho)).
+Local Notation D0 := (dcomp dvar delta).
+Local Notation Ee := (ccons e Ex).
+Local Notation AS := (ty_ren S A1).
+
+Hypotheses (Hxi : ren_ok xi Delta Delta') (HD : wf_ctx [] Delta')
+  (He : cper A1 Ex (dcomp dvar (dscons y delta)) e e)
+  (Gb : gl l A1 Ex (dcomp dvar (dscons y delta)) Delta' (ty_ren xi (ty_dsubst1 y L1)) b0 e)
+  (Tb : gtie Delta' (ty_ren xi (ty_dsubst1 y L1)) b0 e).
+
+Lemma pl_Re : creg e.
+Proof. exact (proj1 (cper_reg _ _ _ _ _ He)). Qed.
+
+Lemma pl_GX s : cereg (cenv_shift s Ex).
+Proof. apply cereg_shift, cereg_ren, cereg_shift, G. Qed.
+
+Lemma pl_GE s : cereg (cenv_shift s Ee).
+Proof. apply cereg_shift, cereg_ccons; [exact pl_Re | apply cereg_ren, cereg_shift, G]. Qed.
+
+Lemma pl_ren s x : ren_ok xi (dctx (dscons x s) (dshift_ctx Delta)) (dctx s Delta').
+Proof. rewrite dctx_dscons_dshift; exact (ren_ok_dsubst _ _ _ _ Hxi). Qed.
+
+Lemma pl_wf s : wf_ctx [] (dctx s Delta').
+Proof. exact (proj1 judg_dsubst _ _ HD s). Qed.
+
+Lemma pl_line_self s x : cteq l A1 (cenv_shift s Ex) (dscons x (dcomp s D0)) A1 (cenv_shift s Ex) (dscons x (dcomp s D0)).
+Proof. exact (cteq_pi_line_dom l A1 B1 A1 B1 rho rho delta G G (gp_self _ _ _ _ _ _ _ _ _ _ _ _ _ H) xi dvar s x). Qed.
+
+Lemma pl_line_ren s x : cteq l A1 (cenv_shift s Ex) (dscons x (dcomp s D0)) AS (cenv_shift s Ee) (dscons x (dcomp s D0)).
+Proof. exact (proj2 (cteq_ty_ren_r _ _ _ _ _ S _ _ (pl_GX s) (pl_GE s)) (pl_line_self s x)). Qed.
+
+(** The domain at a point of the line, as [ty_ren S A1] reads it. *)
+Lemma pl_dom s x : gty_one l AS (cenv_shift s Ee) (dscons x (dcomp s D0)) (dctx s Delta') (ty_dsubst (dscons x s) (ty_ren xi L1)).
+Proof.
+  pose proof (proj1 (proj2 Hf _ xi _ (pl_ren s x) (pl_wf s))) as Hp.
+  rewrite ty_dsubst_ren.
+  refine (gty_one_model _ _ _ _ _ _ _ _ _ (pl_GX s) (pl_GE s) (pl_line_ren s x)
+    (gty_one_ext _ _ _ _ _ _ _ _ _ (pl_GX s) (line_env rho G xi s x) (line_seq delta s x) (ex_intro _ _ (ex_intro _ _ (Logic.conj (DA xi _) Hp))))).
+  apply cereg_ren, cereg_shift, cereg_shift, G.
+Qed.
+
+Lemma pl_dim q : dsubst D0 q = dsubst delta q.
+Proof. rewrite dsubst_dcomp, dsubst_id; reflexivity. Qed.
+
+Lemma pl_G0 : cereg Ex.
+Proof. apply cereg_ren, cereg_shift, G. Qed.
+
+Lemma pl_Ge : cereg Ee.
+Proof. apply cereg_ccons; [exact pl_Re | exact pl_G0]. Qed.
+
+(** The target's stage, as the line's point at the identity reads it. *)
+Lemma pl_tseq : seq (dscons y (dcomp dvar D0)) (dcomp dvar (dscons y delta)).
+Proof.
+  intros [| i]; unfold dcomp; cbn [dscons]; rewrite ?dsubst_id; reflexivity.
+Qed.
+
+(** The argument, at the line's source for its coercion. *)
+Lemma pl_arg_cper : cper AS Ee (dscons y D0) e (ceval (var 0) Ee D0).
+Proof.
+  apply (proj2 (cper_ty_ren _ _ _ _ _ _ pl_Ge)).
+  refine (cper_r_ccof _ _ _ _ _ _ pl_G0 (creg_eval _ _ _ pl_Ge) (ccof_sym _ _ (ccof_var 0 _ D0 pl_Ge)) _).
+  refine (cper_eenv _ _ _ _ _ _ _ pl_G0 pl_G0 (ceenv_refl _) _ He).
+  intros [| i]; unfold dcomp; cbn [dscons]; rewrite ?dsubst_id; reflexivity.
+Qed.
+
+Lemma pl_line_cteq : cteq l A1 Ex (dcomp dvar (dscons y delta)) AS Ee (dscons y D0).
+Proof.
+  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ (pl_GX dvar) (pl_GE dvar) pl_G0 pl_Ge (ceenv_shift_dvar _ pl_G0) pl_tseq
+    (ceenv_shift_dvar _ pl_Ge) (dscons_seq _ _ _ (dcomp_id_l _)) (pl_line_ren dvar y)).
+Qed.
+
+Lemma pl_wf_L1 : wf_ty [] (dshift_ctx Delta') (ty_ren xi L1).
+Proof.
+  destruct (wf_pi_inv _ _ _ _ (proj2 (ty_eq_wf_ty _ _ _ _ QL))) as (W & _).
+  exact (wf_ty_ren _ _ _ _ _ (ren_ok_dshift _ _ _ Hxi) (wf_ctx_dshift _ _ HD) W).
+Qed.
+
+Local Notation E0 := (cenv_shift dshift Ee).
+
+Lemma pl_GE0 : cereg E0.
+Proof. apply cereg_shift, pl_Ge. Qed.
+
+(** The domain's instances, related to the closure [ty_ren S A1] reads. *)
+Lemma pl_tail tau z : ceenv (cenv_ren z (cenv_shift tau (cenv_ren xi (cenv_shift dshift rho))))
+  (cenv_ren z (cenv_shift tau (cenv_shift dshift Ex))).
+Proof.
+  apply ceenv_ren, ceenv_shift.
+  refine (ceenv_trans _ _ _ (ceenv_ren _ _ _ (ceenv_shift_seq _ _ _ G _)) (ceenv_ren_shift xi dshift dvar rho G)).
+  intros i; reflexivity.
+Qed.
+
+Lemma pl_stage_up tau : seq (dcomp tau (dup delta)) (dcomp tau (dup D0)).
+Proof.
+  apply dcomp_seq; [apply seq_refl |].
+  intros [| i]; [reflexivity |]; unfold dcomp, dup; cbn [dscons]; unfold dshift_dim.
+  rewrite dsubst_id; reflexivity.
+Qed.
+
+Lemma pl_rel : gty_rel (dshift_ctx Delta') (ty_ren xi L1) AS E0 (dup D0).
+Proof.
+  pose proof (gty_rel_ren xi _ _ _ _ _ _ (cereg_shift _ _ G) (ren_ok_dshift _ _ _ Hxi) (proj1 Hf)) as Hr.
+  intros tau xi2 Theta H2 HT.
+  destruct (Hr tau xi2 Theta H2 HT) as (k & C); exists k.
+  pose proof (cereg_cenv_ctx Theta (fun n => n)) as GT.
+  assert (Gr : cereg (cenv_ren xi2 (cenv_shift tau E0))) by (apply cereg_ren, cereg_shift, pl_GE0).
+  apply (proj2 (cteq_ty_ren_r _ _ _ _ _ S _ _ GT Gr)).
+  refine (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ GT _ GT _ (ceenv_refl _) (seq_refl _) _ _ C).
+  - apply cereg_ren, cereg_shift, cereg_ren, cereg_shift, G.
+  - exact (cereg_ren xi2 _ (cereg_shift tau _ (cereg_shift dshift _ pl_G0))).
+  - exact (pl_tail tau xi2).
+  - exact (pl_stage_up tau).
+Qed.
+
+Theorem pl_coe_prem :
+  gcom_prem l AS Ee D0 Delta' (ty_ren xi L1) r' r cbot abort b0 abort (var 0).
+Proof.
+  pose proof pl_arg_cper as Pe.
+  assert (Hs : forall s x, cteq l AS (cenv_shift s Ee) (dscons x (dcomp s D0)) AS (cenv_shift s Ee) (dscons x (dcomp s D0))).
+  { intros s x; refine (cteq_refl _ _ _ _ _ _ _ (pl_GE s) (pl_GX s) (cteq_sym _ _ _ _ _ _ _ (pl_GX s) (pl_GE s) (pl_line_ren s x))). }
+  refine (gcom_prem_coe l AS Ee D0 Delta' (ty_ren xi L1) r' r b0 (var 0) pl_rel pl_dom Hs pl_wf_L1 _ _ _ _); rewrite pl_dim.
+  - rewrite <- ty_ren_dsubst1; exact (gl_typed _ _ _ _ _ _ _ _ Gb).
+  - rewrite <- ty_ren_dsubst1.
+    pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ pl_G0 pl_Ge pl_line_cteq Pe Gb) as Hg.
+    rewrite Nat.max_id in Hg; exact Hg.
+  - rewrite <- ty_ren_dsubst1.
+    exact (gtie_ccof _ _ _ _ _ (creg_eval _ _ _ pl_Ge) (ccof_sym _ _ (ccof_var 0 _ D0 pl_Ge)) Tb).
+  - exact (cper_refl _ _ _ _ _ pl_Ge (cper_sym _ _ _ _ _ pl_Ge Pe)).
+Qed.
+
+(** * The argument's coercion and filler *)
+
+Local Notation FL := (ty_dsubst (dup dshift) AS).
+Local Notation Fv := (fill AS r' cbot abort (var 0)).
+Local Notation Fl := (fill (ty_ren xi L1) y cbot abort b0).
+
+(** The Kan predicate of the filler's line. *)
+Hypothesis (GF : forall s, gkan l FL (cenv_shift s E0) (dcomp s (dup D0))).
+
+
+Theorem pl_coe_tie : gtie Delta' (ty_dsubst1 (dsubst delta r) (ty_ren xi L1))
+  (coe (ty_ren xi L1) y (dsubst delta r) b0) (ceval (coe AS r' r (var 0)) Ee D0).
+Proof.
+  pose proof (gcoe_tie _ _ _ _ _ _ _ _ _ _ pl_Ge pl_coe_prem) as Hg.
+  rewrite !pl_dim in Hg; exact Hg.
+Qed.
+
+Theorem pl_fill_gl : gl l FL E0 (dscons (dvar 0) (dup D0)) (dshift_ctx Delta') (ty_ren xi L1) Fl (ceval Fv E0 (dup D0)).
+Proof.
+  pose proof (gfill_gl _ _ _ _ _ _ _ _ _ _ _ _ _ pl_Ge pl_coe_prem GF) as Hg.
+  rewrite pl_dim in Hg; exact Hg.
+Qed.
+
+Theorem pl_fill_tie : gtie (dshift_ctx Delta') (ty_ren xi L1) Fl (ceval Fv E0 (dup D0)).
+Proof.
+  pose proof (gfill_tie _ _ _ _ _ _ _ _ _ _ _ _ _ pl_Ge pl_coe_prem) as Hg.
+  rewrite pl_dim in Hg; exact Hg.
+Qed.
+
+End Body.
+End Line.

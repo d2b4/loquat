@@ -56,6 +56,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/RowFillTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowKanTyping.v` with C1a's shift of a dimension, C5's filling, coercion and premises of `com`, and the rules and lemmas for `LibCubical/FillTypingRow.v` |
 | `CartesianTarget/Functionality.v` | written | C4's `Functionality.v`, with the cases of C5's new rules; Angiuli et al., MSCS 2021, §2.5, the functionality principles (p. 441), for every variable at once, and §2.6 (p. 441) |
 | `CartesianTarget/ComPathTyping.v` | written | C4's `ComPathTyping.v`; its proofs are LibCubical's, by the functor of `LibCubical/ComPathTypingRow.v` at `RowComPathTyping.v` since 2026-11-13 (`LibCubical/ComPathTyping.v`'s before) |
+| `CartesianTarget/ComPiSigmaSteps.v` | written | C4's `ComPiSigmaSteps.v`; its proofs are LibCubical's, by the functor of `LibCubical/ComPiSigmaStepsRow.v` at `RowComPiSigmaSteps.v` |
 | `CartesianTarget/ComPiSigmaTyping.v` | written | C4's `ComPiSigmaTyping.v`; its proofs are LibCubical's, by the functor of `LibCubical/ComPiSigmaTypingRow.v` at `RowComPiSigmaTyping.v` since 2026-11-13 (`LibCubical/ComPiSigmaTyping.v`'s from 2026-11-02) |
 | `CartesianTarget/FiberTyping.v` | written | C4's `FiberTyping.v`; its proofs are LibCubical's, by the functor of `LibCubical/FiberTypingRow.v` at `RowFiberTyping.v` since 2026-11-13, which also proves the laws of syntax the file proved before |
 | `CartesianTarget/RowFiberTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowIsEquivTyping.v` with C5's `contr_extend` and `glue_to_fiber`, their definitions, computations of substitution and dimension shift, and the laws, rules and lemmas of C5's judgments, for `LibCubical/FiberTypingRow.v` |
@@ -67,6 +68,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/RowComGlueTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowWeakGlueTyping.v` with C5's `icom_glue` and `com_glue`, their definitions, the computations of substitution of one dimension at Glue types and `unglue`, and the laws, rules and lemmas of C5's judgments, for `LibCubical/ComGlueTypingRow.v` |
 | `CartesianTarget/RowComPiSigmaTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowComGlueTyping.v` with C5's computations of substitution of one dimension at Π and Σ types and their terms, the definitions of `com_sigma` and `com_pi`, and the laws, rules and lemmas of C5's judgments, for `LibCubical/ComPiSigmaTypingRow.v` |
 | `CartesianTarget/RowComPathTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowComPiSigmaTyping.v` with C5's `com_path` and its parts, their definitions and computations under substitution of dimensions, and the laws, rules and lemmas of C5's judgments, for `LibCubical/ComPathTypingRow.v` |
+| `CartesianTarget/RowComPiSigmaSteps.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowComPathTyping.v` with C5's computations of substitution of terms through `com`, application, variables and `abort`, and the laws, rules and lemmas of C5's judgments, for `LibCubical/ComPiSigmaStepsRow.v` |
 | `CartesianTarget/IdentityTyping.v` | written | C4's `IdentityTyping.v`; the proofs were `LibCubical/IdentityTyping.v`'s until 2026-11-13; since then `LibCubical/IdentityTypingRow.v` at C5's row of the typing of the fibers of the identity, which proves its lemmas, its `fibX`, `fiberTy`, the laws its row takes and `IdentityEquivTyping.v`'s four laws of the identity equivalence's types moved to `IdentitySquare.v` |
 | `CartesianTarget/IdentityEquivTyping.v` | written | `LibCubical/IdentityEquivTypingRow.v` at C5's row of the typing of the identity equivalence, since 2026-11-13, which proves its lemmas; its four laws of the identity equivalence's types moved to `IdentityTyping.v`; C4's `IdentityEquivTyping.v`; the proofs are `LibCubical/IdentityEquivTyping.v`'s |
 | `CartesianTarget/RowIdentityTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's row of the typing of the fibers of the identity, with the identity function, the centre and the contraction, and the rules, laws and lemmas for `LibCubical/IdentityTypingRow.v` |
@@ -671,3 +673,12 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingFiberTy.v` | written | C4's `GluingFiberTy.v` |
 | `CartesianTarget/GluingContrTy.v` | written | C4's `GluingContrTy.v` |
 | `CartesianTarget/GluingKanTieValid.v` | written | C4's `GluingKanTieValid.v` |
+| `CartesianTarget/GluingKanPiLine.v` | written | C4's `GluingKanPiLine.v` |
+| `CartesianTarget/GluingKanPiPoint.v` | written | C4's `GluingKanPiPoint.v` |
+| `CartesianTarget/GluingKanPiModel.v` | written | C4's `GluingKanPiModel.v` |
+| `CartesianTarget/GluingKanPiFam.v` | written | C4's `GluingKanPiFam.v` |
+| `CartesianTarget/GluingKanPi.v` | written | C4's `GluingKanPi.v` |
+| `CartesianTarget/GluingKanSigmaFst.v` | written | C4's `GluingKanSigmaFst.v` |
+| `CartesianTarget/GluingKanSigmaFill.v` | written | C4's `GluingKanSigmaFill.v` |
+| `CartesianTarget/GluingKanSigmaSnd.v` | written | C4's `GluingKanSigmaSnd.v` |
+| `CartesianTarget/GluingKanSigma.v` | written | C4's `GluingKanSigma.v` |
