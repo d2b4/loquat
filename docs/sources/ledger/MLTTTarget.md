@@ -133,7 +133,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Validity/Introductions/Sum.v` | written | In the form of `MLTTTarget/Validity/Introductions/Pi.v` and `Bool.v` |
 | `MLTTTarget/Validity/Introductions/SumElim.v` | written | In the form of `MLTTTarget/Validity/Introductions/IdElim.v` and `Bool.v`, the branches moved to the right summands' contexts |
 | `MLTTTarget/Validity/Introductions/Decoding.v` | written | `MLTTUniverses/Validity/Introductions/Decoding.v`, unchanged but for its imports; its theorems instances of `LibLogRel/ValidityIntroDecodingProp.v`'s |
-| `MLTTTarget/Validity/Introductions/LiftCodes.v` | written | `MLTTUniverses/Validity/Introductions/LiftCodes.v`, unchanged but for its imports |
+| `MLTTTarget/Validity/Introductions/LiftCodes.v` | written | `MLTTUniverses/Validity/Introductions/LiftCodes.v`, unchanged but for its imports; since 2026-11-15 its theorems are instances of `LibLogRel/ValidityIntroLiftCodesProp.v`'s |
 | `MLTTTarget/Validity/Introductions/CodesUnitBoolSum.v` | written | In the form of `MLTTTarget/Validity/Introductions/Decoding.v` and `LiftCodes.v`, for the codes of unit, booleans and sums |
 | `MLTTTarget/Fundamental/Definitions.v` | written | `MLTTUniverses/Fundamental/Definitions.v`, unchanged but for its imports |
 | `MLTTTarget/Fundamental/CasesTyping.v` | written | `MLTTUniverses/Fundamental/CasesTyping.v`, unchanged but for its imports |
