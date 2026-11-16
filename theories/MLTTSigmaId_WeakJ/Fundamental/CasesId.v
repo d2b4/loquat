@@ -1,13 +1,12 @@
-(** The cases of the fundamental lemma for D2-W for the eliminator J of
-    identity types: J, its congruence and the term tIdElimComp
+(** The cases of the fundamental lemma for D2-W at the term tIdElimComp
     (FundTmIdElimComp, FundTmEqIdElimComp). The other cases at identity
-    types, which D2 shares, are LibLogRel's FundamentalCasesId.v.
+    types, which D2 shares, are LibLogRel's FundamentalCasesId.v and,
+    for J and its congruence, FundamentalCasesIdElim.v.
 
-    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
-    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/Fundamental.v at commit 9ca549d, its section Fundamental
-    its lemmas FundTmIdElim and FundTmEqIdElimCong; the cases of tIdElimComp,
-    which replace upstream's FundTmEqIdElimRefl, are written here.
+    Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
+    Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
+    theories/Fundamental.v at commit 9ca549d, its section Fundamental:
+    the cases of tIdElimComp replace upstream's FundTmEqIdElimRefl.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
 
@@ -20,7 +19,8 @@ From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity IrrelevancePER ValidityTactics.
 From Loquat.LibLogRel Require HoistLetIn.
 From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Import Id IdElim.
-From Loquat.LibLogRel Require Import FundamentalDef FundamentalCasesId.
+From Loquat.LibLogRel Require Import FundamentalDef FundamentalCasesId
+  FundamentalCasesIdElim.
 
 Set Primitive Projections.
 Set Universe Polymorphism.
@@ -29,47 +29,6 @@ Set Printing Primitive Projection Parameters.
 
 Section FundamentalCasesId.
   Context `{GenericTypingProperties}.
-
-  Lemma FundTmIdElim : forall (Γ : context) (A x P hr y e : term),
-    FundTy Γ A ->
-    FundTm Γ A x ->
-    FundTy ((Γ,, A),, tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)) P ->
-    FundTm Γ P[tRefl A x .: x..] hr ->
-    FundTm Γ A y -> FundTm Γ (tId A x y) e -> FundTm Γ P[e .: y..] (tIdElim A x P hr y e).
-  Proof.
-    intros * [] [?? Vx] [? VP] [?? Vhr] [?? Vy] [?? Ve].
-    unshelve epose proof (Velim := IdElimValid (hr:=hr) (hr':=hr) _ _ _ _ VP _ _ _ Ve).
-    1-4: irrValid.
-    ltac2:(HoistLetIn.hoist_let_in @Velim).
-    now unshelve econstructor.
-  Qed.
-
-  Lemma FundTmEqIdElimCong : forall (Γ : context) (A A' x x' P P' hr hr' y y' e e' : term),
-    FundTy Γ A ->
-    FundTm Γ A x ->
-    FundTyEq Γ A A' ->
-    FundTmEq Γ A x x' ->
-    FundTyEq ((Γ,, A),, tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)) P P' ->
-    FundTmEq Γ P[tRefl A x .: x..] hr hr' ->
-    FundTmEq Γ A y y' ->
-    FundTmEq Γ (tId A x y) e e' -> FundTmEq Γ P[e .: y..] (tIdElim A x P hr y e) (tIdElim A' x' P' hr' y' e').
-  Proof.
-    intros * [] [?? Vx] [? VA'] [?? Vx'] [? VP] [?? Vhr] [?? Vy] [?? Ve].
-    unshelve epose proof (VΓext :=idElimMotiveCtxEq (x:=x) (x':=x') _ VA' _); [irrValid|].
-    unfold idElimMotiveCtxEqStmt in *.
-    assert (VPext : [ _ ||-v<one> P ≅ P' | VΓext]) by irrValid.
-    unshelve epose proof (VId := IdValid (x:=x) (x':=x') (y:=y) (y':=y') _ VA' _ _).
-    1-2: irrValid.
-    assert (Ve' : [_ ||-v<one> e ≅ e' : _ | _ | VId]) by irrValid.
-    unshelve epose proof (Velim := IdElimValid (hr:=hr) (hr':=hr') _ _ _ _ VPext _ _ VId Ve').
-    1-4: irrValid.
-    ltac2:(HoistLetIn.hoist_let_in @Velim).
-    unshelve econstructor; tea.
-    1: irrValid.
-    eapply irrValidTm; tea.
-    irrValid.
-    Unshelve. tea.
-  Qed.
 
 
   Lemma FundTmIdElimComp : forall (Γ : context) (A x P hr : term),
@@ -81,7 +40,8 @@ Section FundamentalCasesId.
       (tIdElimComp A x P hr).
   Proof.
     intros * FA Fx FP Fhr.
-    pose proof (FJ := FundTmIdElim _ _ _ _ _ _ _ FA Fx FP Fhr Fx (FundTmRefl _ _ _ FA Fx)).
+    pose proof (FJ := FundTmIdElim IdElim_subst idElimCongRedAny
+      _ _ _ _ _ _ _ FA Fx FP Fhr Fx (FundTmRefl _ _ _ FA Fx)).
     assert (FPhr : FundTy Γ P[tRefl A x .: x..]) by (destruct Fhr; now econstructor).
     destruct (FundTyId _ _ _ _ FPhr FJ Fhr) as [? VIc].
     destruct FA, Fx as [?? Vx], FP as [? VP], Fhr as [?? Vhr].
@@ -104,7 +64,8 @@ Section FundamentalCasesId.
       (tIdElimComp A x P hr) (tIdElimComp A' x' P' hr').
   Proof.
     intros * FA Fx FAA' Fxx' FPP' Fhrhr'.
-    pose proof (FJ := FundTmEqIdElimCong _ _ _ _ _ _ _ _ _ _ _ _ _ FA Fx FAA' Fxx' FPP'
+    pose proof (FJ := FundTmEqIdElimCong IdElim_subst
+      idElimCongRedAny _ _ _ _ _ _ _ _ _ _ _ _ _ FA Fx FAA' Fxx' FPP'
       Fhrhr' Fxx' (FundTmEqReflCong _ _ _ _ _ FAA' Fxx')).
     destruct FA, Fx as [?? Vx], FAA' as [? VA'], Fxx' as [?? Vx'], FPP' as [? VP],
       Fhrhr' as [?? Vhr], FJ as [?? VJ].

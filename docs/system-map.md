@@ -844,26 +844,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- D2 and D2-W state J's validity and its two cases of the fundamental
-  lemma that do not involve J's computation rule word for word, in
-  files that differ elsewhere, so `scripts/duplicate-exceptions.txt`
-  does not see them: `IdElimValid` in `Validity/Introductions/IdElim.v`
-  (36 lines) and `FundTmIdElim` and `FundTmEqIdElimCong` in
-  `Fundamental/CasesId.v` (40 lines). 1c68ff71 kept "J's cases" in the
-  rows since D2's J computes on reflexivity and D2-W's has
-  `tIdElimComp`; that holds of `IdElimValid`'s neighbour
-  (`IdElimReflValid` or `IdElimCompValid`) and of `FundTmEqIdElimRefl`
-  or the cases of `tIdElimComp`, not of these three. Fixing it states
-  them once, so a change to J's validity is made once. What builds on
-  them: each row's `IdElimReflValid` or `IdElimCompValid`, its
-  `Fundamental.v`, and D3's and D5's J, which `ValidityIntroIdElimProp.v`
-  already shares over a Prop-valued relation. Fix in one batch: state
-  `IdElimValid` in `LibLogRel/ValidityIntroId.v` (or a new
-  `ValidityIntroIdElim.v`), generic over the terms, with the row's
-  relation lemma `idElimCongRed` (which differs between the rows) a
-  hypothesis, and `FundTmIdElim` and `FundTmEqIdElimCong` in
-  `LibLogRel/FundamentalCasesId.v`; the rows' copies become its
-  instances or go, their headers and ledger rows updated.
 - D1, D2 and D2-W prove `Fundamental_subst` and
   `Fundamental_subst_conv` (`Fundamental/Fundamental.v`, 39 lines)
   word for word, and in D2 and D2-W over `LibLogRel`'s `FundSubst`,

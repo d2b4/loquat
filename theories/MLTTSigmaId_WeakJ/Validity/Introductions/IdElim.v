@@ -5,7 +5,11 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Validity/Introductions/Id.v at commit 9ca549d, from
     IdElimValid to the end; the lemmas before it are in
-    MLTTSigmaId_WeakJ.Validity.Introductions.Id. IdElimCompValid,
+    MLTTSigmaId_WeakJ.Validity.Introductions.Id. IdElimValid, a headline
+    theorem, is stated here and proved by LibLogRel's
+    ValidityIntroIdElim, given J's substitution law (IdElim_subst) and
+    its congruence in the relation at any proof that refl is reducible
+    (idElimCongRedAny, from idElimCongRed). IdElimCompValid,
     which replaces upstream's IdElimReflValid, is written here.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
@@ -18,14 +22,31 @@ From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions Require Import Id.
 From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity Induction Irrelevance IrrelevancePER
-  Properties.
+  Properties ValidityTactics.
 From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Import Id.
+From Loquat.LibLogRel Require Import ValidityIntroIdElim.
 
 Set Universe Polymorphism.
 Set Printing Primitive Projection Parameters.
 
 Section IdElim.
 Context `{GenericTypingProperties}.
+
+  (** J's substitution law and its congruence in the relation at any
+      proof that refl is reducible: the hypotheses of LibLogRel's
+      ValidityIntroIdElim and FundamentalCasesIdElim at this row's J. *)
+  Lemma IdElim_subst A x P hr y e σ :
+    (tIdElim A x P hr y e)[σ] =
+      tIdElim A[σ] x[σ] P[up_term_term (up_term_term σ)] hr[σ] y[σ] e[σ].
+  Proof. reflexivity. Qed.
+
+  Lemma idElimCongRedAny : IdElimCongRedStmt.
+  Proof.
+    intros Γ l A A' x x' P P' hr hr' y y' e e' RA Rxx' RIAxx RP0 RP0' RPP0 RP
+      Rrfl Rhrhr' Ryy' RIAxy Ree'.
+    unshelve eapply idElimCongRed; tea.
+    eapply irrLR; exact Rhrhr'.
+  Qed.
 
   Lemma IdElimValid {Γ Γ' l A A' x x' P P' hr hr' y y' e e'}
     (VΓ : [||-v Γ ≅ Γ'])
@@ -42,25 +63,9 @@ Context `{GenericTypingProperties}.
     (VPye := substIdElimMotive VΓ VA Vx VΓext VP Vy VId Ve) :
     [_ ||-v<l> tIdElim A x P hr y e ≅ tIdElim A' x' P' hr' y' e' : _ | _ | VPye].
   Proof.
-    constructor; intros; cbn.
-    instValid Vσσ'.
-    pose proof (Vuu0 := liftSubst' (idElimMotiveCtxIdValid VΓ VA Vx) (liftSubst' VA Vσσ')).
-    set (wfΔ' := wfc_cons _ _) in Vuu0.
-    epose proof (Vuu := irrelevanceSubst _ VΓext _ wfΔ' Vuu0).
-    instValid Vuu.
-    eapply irrLREq; [now rewrite <-up_twice_subst|].
-    (unshelve (eapply idElimCongRed; tea)); tea.
-    - intros * Ry ? Re.
-      epose proof (Vext := idElimMotiveScons2Red Vx VΓext Vσσ' Ry Re).
-      instValid Vext; now rewrite 2!subst_upup_scons2.
-    - erewrite idElimMotive_Idsubst_eq; now eapply escape.
-    - erewrite idElimMotive_Idsubst_eq.
-      pose (t := idElimMotiveCtxIdValid _ (symValidTy' VA) (symValidTm' Vx)).
-      pose proof (Vuu1 := liftSubst' t (liftSubst' (symValidTy' VA) (symSubst _ _ _ wfΔ Vσσ'))).
-      set (wfΔ'' := wfc_cons _ _) in Vuu1.
-      now unshelve eapply (escape (validTyExt (symValidTy' VP) _ (irrelevanceSubst _ _ _ _ Vuu1))).
-    - erewrite idElimMotive_Idsubst_eq; now eapply escapeEq.
-    - eapply irrLREq; tea; clear; now bsimpl.
+    refine (ValidityIntroIdElim.IdElimValid IdElim_subst idElimCongRedAny
+      VΓ VA Vx VΓext VP _ Vy VId Ve).
+    irrValid.
   Qed.
 
   Lemma IdElimCompValid {Γ Γ' l A A' x x' P P' hr hr'}

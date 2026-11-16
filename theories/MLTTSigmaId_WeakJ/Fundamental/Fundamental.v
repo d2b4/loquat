@@ -23,7 +23,9 @@ From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeInstances Dec
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity Irrelevance Escape.
 From Loquat.LibLogRel Require Import FundamentalDef FundamentalCases FundamentalCasesPi
-  FundamentalCasesSig FundamentalCasesConv FundamentalCasesId.
+  FundamentalCasesSig FundamentalCasesConv FundamentalCasesId
+  FundamentalCasesIdElim.
+From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Import IdElim.
 From Loquat.MLTTSigmaId_WeakJ.Fundamental Require Import CasesId.
 
 Set Primitive Projections.
@@ -71,7 +73,7 @@ Lemma Fundamental : (forall Γ : context, [ |-[ de ] Γ ] -> FundCon (ta := ta) 
   + intros; now eapply FundTmSnd.
   + intros; now eapply FundTmId.
   + intros; now eapply FundTmRefl.
-  + intros; now eapply FundTmIdElim.
+  + intros; now eapply (FundTmIdElim IdElim_subst idElimCongRedAny).
   + intros; now eapply FundTmIdElimComp.
   + intros; now eapply FundTmConv.
   + intros; now apply FundTyEqPiCong.
@@ -100,7 +102,7 @@ Lemma Fundamental : (forall Γ : context, [ |-[ de ] Γ ] -> FundCon (ta := ta) 
   + intros; now apply FundTmEqSndBeta.
   + intros; now apply FundTmEqIdCong.
   + intros; now apply FundTmEqReflCong.
-  + intros; now apply FundTmEqIdElimCong.
+  + intros; now apply (FundTmEqIdElimCong IdElim_subst idElimCongRedAny).
   + intros; now apply FundTmEqIdElimComp.
   + intros; now apply FundTmEqRefl.
   + intros; now eapply FundTmEqConv.
