@@ -10,7 +10,10 @@
     simpleArrValid). D5's validity is not indexed by derivations, so
     the inversions to the domain and codomain (validΠdom, validΠcod)
     are not needed: application takes the codomain's reducibility from
-    that of the function's type under the substitutions.
+    that of the function's type under the substitutions. The theorems,
+    and the substitution lemma [up_subst_scons_wk] that the files of
+    abstractions and Σ types read, are instances of LibLogRel's
+    ValidityIntroPiProp, at D5's terms and relation.
 
     The file is D3's MLTTUniverses.Validity.Introductions.Pi,
     unchanged but for its imports, which give D5's terms and
@@ -23,45 +26,46 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTTarget.LogicalRelation Require Import Escape.
+From Loquat.MLTTTarget.LogicalRelation Require Import Irrelevance
+  Conversion Symmetry Transitivity Weakening.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Universe Pi Codes.
-From Loquat.MLTTTarget.Validity Require Import Validity Properties
-  Structural Substitution.
+From Loquat.MLTTTarget.Validity Require Import Validity.
+From Loquat.LibLogRel Require ValidityIntroPiProp.
 
 Section Pi.
   Context `{GenericTypingProperties}.
 
+  (** The relation's laws that the library's lemmas take. *)
+  Local Notation h_level := (fun _ _ _ _ _ _ h h' => RedTmEq_level h h').
+  Local Notation h_refl_l := (fun _ _ _ _ h => RedTyEq_refl_l h).
+  Local Notation h_tysym := (fun _ _ _ _ h => RedTyEq_sym h).
+  Local Notation h_tmsym := (fun _ _ _ _ _ h => RedTmEq_sym h).
+  Local Notation h_tmtrans := (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h').
+  Local Notation h_conv := (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h').
+  Local Notation h_wk := (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h).
+
   (** The codomain of a Π type under a weakened substitution. *)
   Lemma up_subst_scons_wk {Δ Δ'} (ρ : Δ' ≤ Δ) t a σ :
     t[up_term_term σ][a .: (ρ >> tRel)] = t[a .: fun n => (σ n)⟨ρ⟩].
-  Proof.
-    bsimpl; apply ext_term; intros [|n]; cbn; [reflexivity|].
-    now rewrite rinstInst'_term.
-  Qed.
+  Proof. exact (ValidityIntroPiProp.up_subst_scons_wk_prop (Rel := tRel) ρ t a σ). Qed.
 
   Theorem VTyEq_prod {l Γ F F' G G'} :
     [Γ ||-v<l> F ≅ F'] -> [Γ ,, F ||-v<l> G ≅ G'] ->
     [Γ ||-v<l> tProd F G ≅ tProd F' G'].
   Proof.
-    intros [S [h hF]] [S' [h' hG]]; exists S; split; [exact h|].
-    intros Δ σ σ' hσ; destruct (VCtx_wf h hσ) as [wfΔ].
-    rewrite 2!subst_prod; apply (RedTyEq_prod wfΔ).
-    - intros Δ' ρ wfΔ'.
-      pose proof (hF _ _ _ (VCtx_wk ρ h wfΔ' hσ)); now bsimpl.
-    - intros Δ' a b ρ wfΔ' hab.
-      replace F[σ]⟨ρ⟩ with F[fun n => (σ n)⟨ρ⟩] in hab by (now bsimpl).
-      rewrite 2!up_subst_scons_wk.
-      exact (hG _ _ _ (VCtx_scons h' h (VCtx_wk ρ h wfΔ' hσ) hab)).
+    exact (ValidityIntroPiProp.VTyEq_prod_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
+      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq h_level h_refl_l h_wk
+      (fun _ _ _ _ _ _ wfΓ hF hG => RedTyEq_prod wfΓ hF hG)).
   Qed.
 
   (** Simple arrows. *)
   Theorem VTyEq_arr {l Γ A A' B B'} :
     [Γ ||-v<l> A ≅ A'] -> [Γ ||-v<l> B ≅ B'] -> [Γ ||-v<l> arr A B ≅ arr A' B'].
   Proof.
-    intros [S [h hA]] hB; exists S; split; [exact h|]; intros Δ σ σ' hσ.
-    rewrite 2!subst_arr.
-    exact (RedTyEq_arr (hA _ _ _ hσ) (VTyEq_at hB h _ _ _ hσ)).
+    exact (ValidityIntroPiProp.VTyEq_arr_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
+      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq h_level h_refl_l
+      (fun _ _ _ _ _ _ hA hB => RedTyEq_arr hA hB)).
   Qed.
 
   (** Application. *)
@@ -69,14 +73,10 @@ Section Pi.
     [Γ ||-v<l> t ≅ t' : tProd F G] -> [Γ ||-v<l> u ≅ u' : F] ->
     [Γ ||-v<l> tApp t u ≅ tApp t' u' : G[u..]].
   Proof.
-    intros htt' huu'.
-    pose proof (VTmEq_trans huu' (VTmEq_sym huu')) as huu.
-    destruct htt' as [S [h htt']]; exists S; split; [exact h|].
-    intros Δ σ σ' hσ; destruct (htt' _ _ _ hσ) as [hΠ htσ].
-    destruct (VTmEq_at huu' h _ _ _ hσ) as [_ huσ].
-    destruct (VTmEq_at huu h _ _ _ hσ) as [_ huuσ].
-    rewrite subst_prod in hΠ, htσ; rewrite 2!singleSubstComm'.
-    exact (conj (RedTyEq_cod_subst hΠ huuσ) (RedTmEq_app htσ huσ)).
+    exact (ValidityIntroPiProp.VTmEq_app_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
+      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq h_level h_refl_l h_tysym h_tmsym
+      h_tmtrans h_conv (fun _ _ _ _ _ _ _ _ hΠ hu => RedTyEq_cod_subst hΠ hu)
+      (fun _ _ _ _ _ _ _ _ ht hu => RedTmEq_app ht hu)).
   Qed.
 
   (** The code of Π types. *)
@@ -84,17 +84,11 @@ Section Pi.
     [Γ ||-v<l> a ≅ a' : U j] -> [Γ ,, tEl a ||-v<l> b ≅ b' : U j] -> j < l ->
     [Γ ||-v<l> cProd a b ≅ cProd a' b' : U j].
   Proof.
-    intros [S [h ha]] [S' [h' hb]] hj; exists S; split; [exact h|].
-    intros Δ σ σ' hσ; destruct (VCtx_wf h hσ) as [wfΔ]; cbn.
-    split; [exact (RedTyEq_U wfΔ hj)|apply (RedTmEq_cProd wfΔ hj)].
-    - intros Δ' ρ wfΔ'.
-      destruct (ha _ _ _ (VCtx_wk ρ h wfΔ' hσ)) as [_ haρ]; revert haρ.
-      now bsimpl.
-    - intros Δ' t u ρ wfΔ' htu.
-      replace (tEl a[σ])⟨ρ⟩ with (tEl a)[fun n => (σ n)⟨ρ⟩] in htu
-        by (now bsimpl).
-      rewrite 2!up_subst_scons_wk.
-      exact (proj2 (hb _ _ _ (VCtx_scons h' h (VCtx_wk ρ h wfΔ' hσ) htu))).
+    exact (ValidityIntroPiProp.VTmEq_code_prod_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
+      (App := tApp) (PLaws := PiLaws_term) (Sort := tSort) (FLaws := FormerLaws_term) (El := tEl)
+      cProd (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) RedTyEq RedTmEq h_level h_refl_l h_wk
+      (fun _ _ _ wfΓ hj => RedTyEq_U wfΓ hj)
+      (fun _ _ _ _ _ _ _ wfΓ hj ha hb => RedTmEq_cProd wfΓ hj ha hb)).
   Qed.
 
 End Pi.

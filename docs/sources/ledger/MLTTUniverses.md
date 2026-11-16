@@ -103,7 +103,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Validity/Substitution.v` | written | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d` [64]; since 2026-11-15 its lemmas are instances of `LibLogRel/ValiditySubstitutionProp.v`'s |
 | `MLTTUniverses/Validity/Introductions/Nat.v` | written | LogRel-Coq `theories/Validity/Introductions/Nat.v` at `9ca549d` [65] |
 | `MLTTUniverses/Validity/Introductions/Empty.v` | written | LogRel-Coq `theories/Validity/Introductions/Empty.v` at `9ca549d`, `emptyValid`, `emptyValidU` and `emptyElimCongValid`; since 2026-11-15 its theorems are instances of `LibLogRel/ValidityIntroEmptyProp.v`'s |
-| `MLTTUniverses/Validity/Introductions/Pi.v` | written | LogRel-Coq `theories/Validity/Introductions/Pi.v` [66] |
+| `MLTTUniverses/Validity/Introductions/Pi.v` | written | LogRel-Coq `theories/Validity/Introductions/Pi.v` [66]; since 2026-11-15 its theorems are instances of `LibLogRel/ValidityIntroPiProp.v`'s |
 | `MLTTUniverses/Validity/Introductions/Lambda.v` | written | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, `lamCongValid`, `lamValid` and `betaValid` |
 | `MLTTUniverses/Validity/Introductions/Eta.v` | written | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d`, `etaValid`; since 2026-11-15 its theorem is an instance of `LibLogRel/ValidityIntroEtaProp.v`'s |
 | `MLTTUniverses/Validity/Introductions/Sigma.v` | written | LogRel-Coq `theories/Validity/Introductions/Sigma.v` at `9ca549d`, `SigValid`, `SigValidU`, `fstValid` and `sndValid` |
