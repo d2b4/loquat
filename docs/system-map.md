@@ -843,3 +843,41 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- The (p6) moves into `LibLogRel` left restated lemmas that nothing in
+  `theories/` or `audit/` reads: `var0` and `var0conv` in
+  `LogicalRelation/Neutral.v`, `elimSuccHypTy_subst` in
+  `LogicalRelation/Introductions/Nat.v` and `subst_fst` in
+  `Validity/Introductions/Sigma.v`, in D2 and in D2-W; and their
+  siblings `up_subst_scons_wk` in `Validity/Introductions/Pi.v` and
+  `VTmEq_natElim_ty` in `Validity/Introductions/Nat.v` of D3 and of D5
+  (left by 316397fb and 3230df0a), and `conv_ctx_refl_l` in D1's
+  `TypingProperties/Boundary.v` and `conv_neu_refl` in D1's
+  `TypingProperties/NeutralConv.v`. None is a headline theorem. Fixing
+  it removes fourteen declarations no proof needs, and headers that
+  give a reason for them that no longer holds (D2's and D2-W's
+  `Neutral.v`, "so that eapply ..."; D3's and D5's `Pi.v`, "the
+  substitution lemma that the files of Σ types read"). Nothing builds on them. Fix in one
+  batch: delete the fourteen, deleting from both copies of any pair in
+  `scripts/duplicate-exceptions.txt`, update those headers, the D1
+  headers that name them as the end of the adapted part, and any
+  ledger row naming them; rerun the reader scan after deleting, since a
+  deletion can orphan a helper.
+- D4's and D5's restatements of `LibLogRel`'s univalence lemmas at
+  their own terms are read by nothing in `theories/` or `audit/`:
+  `isContr_ren`, `isProp_ren`, `fiber_ren`, `isEquiv_ren`,
+  `Equiv_ren`, `isProp_subst`, `fiber_subst` and `isEquiv_subst` in
+  `Axioms.v`; `wft_isContr`, `wft_isProp`, `wft_fiber`,
+  `wft_isEquiv` and `wft_Equiv` in `AxiomsTyping.v`; and
+  `in_ctx_app_closed`, `in_axioms_UA` and `in_axioms_Resize` in D5's
+  `AxiomsWeakening.v` and D4's `Weakening.v`; sixteen in each
+  system, each proved by applying the library's lemma of the same
+  name, which the library's own proofs read. The review 45c7c8be read
+  them as restatements by design, but nothing uses the restatement.
+  Fixing it removes thirty-two declarations no proof needs. Nothing
+  builds on them. Fix in one batch: delete them from both systems,
+  keeping D4's and D5's `AxiomsTyping.v` identical (their group in
+  `scripts/duplicate-exceptions.txt`), and drop from the headers any
+  sentence that names them; the lemmas the files keep (`UA_ren`,
+  `Resize_ren`, `isContr_subst`, `Equiv_subst`, `wft_UA`,
+  `wft_Resize`, `wfc_axioms` and the two axiom theorems) are read.
