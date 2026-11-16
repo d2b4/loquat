@@ -113,7 +113,7 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d` [30] |
 | `MLTT/TypingProperties/Substitution.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d` [31] |
 | `MLTT/TypingProperties/SubstConsequences.v` | adapted | LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d` [32] |
-| `MLTT/TypingProperties/Stability.v` | adapted | The same file, its sections `Stability` and `ElimSuccHyp`; `_convCtxSym`, which nothing used, deleted |
+| `MLTT/TypingProperties/Stability.v` | adapted | The same file, its sections `Stability` and `ElimSuccHyp`; `_convCtxSym`, which nothing used, deleted; `_stability` an instance of `LibLogRel/SubstStability.v`'s since 2026-11-16 |
 | `MLTT/TypingProperties/Boundary.v` | adapted | The same file, its section `Boundary` to `boundary_ctx_conv_l`, without the Σ and identity cases |
 | `MLTT/TypingProperties/ConvCtx.v` | adapted | The same file, its sections `ConvCtx` and `TypingStronger`, without `idElimMotiveCtxConv`; `conv_well_subst`, which nothing used, deleted |
 | `MLTT/TypingProperties/TypeConstructors.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d` [33] |
@@ -207,7 +207,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 29. `MLTT/TypingProperties/DeepNormDefinition.v`: the example `dnorm_succ_zero` written here
 30. `MLTT/TypingProperties/PropertiesDefinition.v`: the classes `TypingSubst`, `TypeReductionComplete`, `TypeConstructorsInj`, `ConvNeutralConv`, `NeutralInj`, `Normalisation`, `DeepNormalisation`, `ConvImplies` and `TypingImplies`, without the Σ and identity cases; `TypeReductionComplete`, `ConvNeutralConv`, `Normalisation`, `DeepNormalisation`, `ConvImplies` and `TypingImplies` are in `LibLogRel/PropertiesDefinition.v` since 2026-10-19 and named here by abbreviations
 31. `MLTT/TypingProperties/Substitution.v`: its section `Subst` and the instance `TypingSubstLogRel`, exported instead of local
-32. `MLTT/TypingProperties/SubstConsequences.v`: its section `MoreSubst`, without `scons2_well_subst` and `typing_subst2`; `subst_wk`, `well_subst_up`, `id_subst` and `subst_refl` instances of `LibLogRel/SubstBasics.v`'s since 2026-11-16, `subst_wk`, which nothing read, deleted on 2026-11-16
+32. `MLTT/TypingProperties/SubstConsequences.v`: its section `MoreSubst`, without `scons2_well_subst` and `typing_subst2`; `subst_wk`, `well_subst_up`, `id_subst` and `subst_refl` instances of `LibLogRel/SubstBasics.v`'s since 2026-11-16, `subst_wk`, which nothing read, deleted on 2026-11-16; `ctx_refl`, `conv_well_subst1`, `_stability1` and `_conv_well_subst` instances of `LibLogRel/SubstStability.v`'s since 2026-11-16
 33. `MLTT/TypingProperties/TypeConstructors.v`: its section `TypeConstructors` and two instances, exported instead of local, without the Σ and identity cases
 34. `MLTT/TypingProperties/TypeInjectivity.v`: its first section `TypeConstructors`, without the Σ and identity cases
 35. `MLTT/TypingProperties/SubjectReduction.v`: the two closed corollaries are written here

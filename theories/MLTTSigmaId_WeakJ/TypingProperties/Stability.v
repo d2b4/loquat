@@ -7,16 +7,21 @@
     theories/TypingProperties/SubstConsequences.v at commit 9ca549d, its
     sections Stability and ElimSuccHyp.
 
+    _stability and _convCtxSym are instances of LibLogRel's
+    SubstStability, where their proofs are, generic over the terms.
+
     System: MLTTSigmaId_WeakJ. Layer: syntactic metatheory.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping DeclarativeInduction.
+From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping
+  DeclarativeInduction.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import
   DeclarativeBoundaries WeakDeclarativeInstance PropertiesDefinition
   SubstConsequences.
+From Loquat.LibLogRel Require SubstStability.
 
 Set Printing Primitive Projection Parameters.
 
@@ -27,6 +32,19 @@ Import WeakDeclarativeTypingProperties.
 Section Stability.
 
   Context `{!TypingSubst de}.
+
+  (** The library's hypotheses at the declarative rules and the
+      substitution theorem. *)
+  Local Notation h_var := (fun _ _ _ wfΓ hin => wfVar wfΓ hin).
+  Local Notation h_refl := (fun _ _ h => TypeRefl h).
+  Local Notation h_ty := (fun _ _ _ _ wfΔ hσ h => ty_subst wfΔ hσ h).
+  Local Notation h_tm := (fun _ _ _ _ _ wfΔ hσ h => tm_subst wfΔ hσ h).
+  Local Notation h_tyeq :=
+    (fun _ _ _ _ _ wfΔ hσ h => ty_conv_subst wfΔ (subst_refl _ _ _ hσ) h).
+  Local Notation h_tmeq :=
+    (fun _ _ _ _ _ _ wfΔ hσ h => tm_conv_subst wfΔ (subst_refl _ _ _ hσ) h).
+  Local Notation Stab X := (X h_var SubstConsequences.h_cons h_refl h_ty h_tm
+    h_tyeq h_tmeq).
 
   Let PCon (Γ : context) := True.
   Let PTy (Γ : context) (A : term) := forall Δ,
@@ -40,28 +58,16 @@ Section Stability.
 
   Theorem _stability : WfDeclInductionConcl PCon PTy PTm PTyEq PTmEq.
   Proof.
-    red; prod_splitter; intros Γ * Hty; red.
-    1: easy.
-    all: intros ?? Hconv; eapply (_conv_well_subst _) in Hconv ; tea.
-    all: pose proof (Hconv' := Hconv); apply  subst_refl in Hconv'.
-    4: eapply tm_conv_subst in Hty.
-    3: eapply ty_conv_subst in Hty.
-    2: eapply tm_subst in Hty.
-    1: eapply ty_subst in Hty.
-    all: tea.
-    all: repeat (rewrite idSubst_term in Hty ; [..|reflexivity]).
-    all: eassumption.
+    red; prod_splitter.
+    - intros; exact I.
+    - intros * h; exact (Stab SubstStability.stability_ty h).
+    - intros * h; exact (Stab SubstStability.stability_tm h).
+    - intros * h; exact (Stab SubstStability.stability_tyeq h).
+    - intros * h; exact (Stab SubstStability.stability_tmeq h).
   Qed.
 
   Definition _convCtxSym {Γ Δ} : [|- Δ] -> [|- Γ] -> [|- Δ ≅ Γ] -> [|- Γ ≅ Δ].
-  Proof.
-    induction 3.
-    all: constructor; inversion H; inversion H0; subst; refold.
-    1: now eauto.
-    eapply _stability ; tea.
-    1: now symmetry.
-    now eauto.
-  Qed.
+  Proof. exact (Stab SubstStability.conv_ctx_sym). Qed.
 
 End Stability.
 

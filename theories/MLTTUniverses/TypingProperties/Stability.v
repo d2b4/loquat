@@ -15,65 +15,61 @@
     MLTTSigmaId.TypingProperties.SubstConsequences and
     MLTTSigmaId.TypingProperties.Stability; here they follow from D3's
     substitution theorem, by induction on derivations, so they take no
-    class of properties as a parameter.
+    class of properties as a parameter. All but the section ElimSuccHyp
+    are instances of LibLogRel's SubstStability, where their proofs
+    are, generic over the terms.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import CRelationClasses.
-From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction.
-From Loquat.MLTTUniverses.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries WeakDeclarativeInstance SubstitutionBasics
-  Substitution.
+From Loquat.MLTTUniverses.TypingProperties Require Import
+  WeakDeclarativeInstance SubstitutionBasics Substitution.
 
 Import DeclarativeTypingData WeakDeclarativeTypingProperties.
+
+From Loquat.LibLogRel Require SubstStability.
+
+(** The library's hypotheses at the declarative rules and D3's
+    substitution theorem. *)
+Local Notation h_var := (fun _ _ _ wfΓ hin => wfVar wfΓ hin).
+Local Notation h_cons := SubstitutionBasics.h_cons.
+Local Notation h_refl := (fun _ _ h => TypeRefl h).
+Local Notation h_ty :=
+  (fun _ _ _ _ wfΔ hσ h => fst (snd typing_subst) _ _ h _ _ wfΔ hσ).
+Local Notation h_tm :=
+  (fun _ _ _ _ _ wfΔ hσ h => fst (snd (snd typing_subst)) _ _ _ h _ _ wfΔ hσ).
+Local Notation h_tyeq :=
+  (fun _ _ _ _ _ wfΔ hσ h =>
+    fst (snd (snd (snd typing_subst))) _ _ _ h _ _ wfΔ hσ).
+Local Notation h_tmeq :=
+  (fun _ _ _ _ _ _ wfΔ hσ h =>
+    snd (snd (snd (snd typing_subst))) _ _ _ _ h _ _ wfΔ hσ).
+Local Notation Stab X :=
+  (X h_var h_cons h_refl h_ty h_tm h_tyeq h_tmeq).
 
 (** ** The identity substitution between convertible contexts *)
 
 Lemma ctx_refl Γ :
   [|- Γ] ->
   [|- Γ ≅ Γ].
-Proof.
-  induction 1.
-  all: constructor; tea.
-  now econstructor.
-Qed.
+Proof. exact (Stab SubstStability.ctx_refl). Qed.
 
 Lemma _conv_well_subst (Γ Δ : context) :
   [|- Γ] ->
   [ |- Γ ≅ Δ] ->
   [Γ |-s tRel : Δ].
-Proof.
-  intros HΓ.
-  induction 1 as [| * ? HA] in HΓ |- *.
-  - now econstructor.
-  - assert [Γ |- A] by now inversion HΓ.
-    assert [|- Γ] by now inversion HΓ.
-    econstructor ; tea.
-    + eapply well_subst_ext, well_subst_up ; eauto.
-      reflexivity.
-    + eapply wfTermConv.
-      1: econstructor; [gen_typing| now econstructor].
-      rewrite <- rinstInst'_term; do 2 erewrite <- wk1_ren_on.
-      now eapply typing_wk.
-Qed.
+Proof. exact (Stab SubstStability.conv_well_subst). Qed.
 
 Lemma conv_well_subst1 (Γ : context) A A' :
   [Γ |- A] ->
   [Γ |- A ≅ A'] ->
   [Γ,, A |-s tRel : Γ,, A'].
-Proof.
-  intros HA Hconv.
-  eapply _conv_well_subst.
-  1: gen_typing.
-  constructor; tea.
-  eapply ctx_refl; gen_typing.
-Qed.
+Proof. exact (Stab SubstStability.conv_well_subst1). Qed.
 
 (** ** Stability *)
 
@@ -91,28 +87,16 @@ Section Stability.
 
   Theorem _stability : WfDeclInductionConcl PCon PTy PTm PTyEq PTmEq.
   Proof.
-    destruct typing_subst as (_ & hty & htm & htyeq & htmeq).
-    red; prod_splitter; intros Γ * Hty; red.
-    1: easy.
-    all: intros Δ hΔ Hconv; eapply _conv_well_subst in Hconv ; tea.
-    4: eapply htmeq in Hty.
-    3: eapply htyeq in Hty.
-    2: eapply htm in Hty.
-    1: eapply hty in Hty.
-    all: unfold SbTy, SbTm, SbTyEq, SbTmEq in Hty; specialize (Hty Δ tRel hΔ Hconv).
-    all: repeat (rewrite idSubst_term in Hty ; [..|reflexivity]).
-    all: eassumption.
+    red; prod_splitter.
+    - intros; exact I.
+    - intros * h; exact (Stab SubstStability.stability_ty h).
+    - intros * h; exact (Stab SubstStability.stability_tm h).
+    - intros * h; exact (Stab SubstStability.stability_tyeq h).
+    - intros * h; exact (Stab SubstStability.stability_tmeq h).
   Qed.
 
   Definition _convCtxSym {Γ Δ} : [|- Δ] -> [|- Γ] -> [|- Δ ≅ Γ] -> [|- Γ ≅ Δ].
-  Proof.
-    induction 3.
-    all: constructor; inversion H; inversion H0; subst; refold.
-    1: now eauto.
-    eapply _stability ; tea.
-    1: now symmetry.
-    now eauto.
-  Qed.
+  Proof. exact (Stab SubstStability.conv_ctx_sym). Qed.
 
 End Stability.
 
@@ -125,21 +109,7 @@ Theorem _stability1 (Γ : context) A A' :
   × (forall (T T' : term), [Γ,, A' |-[ de ] T ≅ T'] -> [Γ,, A |-[de] T ≅ T'])
   × (forall (T t u : term),
         [Γ,, A' |-[ de ] t ≅ u : T] -> [Γ,, A |-[de] t ≅ u : T]).
-Proof.
-  intros HA Hconv.
-  destruct typing_subst as (_ & hty & htm & htyeq & htmeq).
-  eapply conv_well_subst1 in Hconv ; tea.
-  assert [|- Γ,, A] by gen_typing.
-  repeat match goal with |- _ × _ => split end.
-  all: intros * Hty.
-  4: eapply htmeq in Hty.
-  3: eapply htyeq in Hty.
-  2: eapply htm in Hty.
-  1: eapply hty in Hty.
-  all: unfold SbTy, SbTm, SbTyEq, SbTmEq in Hty; specialize (Hty _ tRel ltac:(eassumption) Hconv).
-  all: repeat (rewrite idSubst_term in Hty ; [..|reflexivity]).
-  all: eassumption.
-Qed.
+Proof. exact (Stab SubstStability.stability1). Qed.
 
 (** ** The successor case of the recursor *)
 

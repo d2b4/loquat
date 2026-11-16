@@ -9,8 +9,9 @@
     section MoreSubst.
 
     well_subst_up, id_subst and subst_refl are instances of
-    LibLogRel's SubstBasics, where their proofs are, generic over the
-    terms.
+    LibLogRel's SubstBasics, and ctx_refl, conv_well_subst1, _stability1
+    and _conv_well_subst of LibLogRel's SubstStability, where their
+    proofs are, generic over the terms.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
 
@@ -19,9 +20,9 @@
 
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping.
-From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeProperties
+From Loquat.MLTTSigmaId.TypingProperties Require Import
   DeclarativeBoundaries WeakDeclarativeInstance PropertiesDefinition.
-From Loquat.LibLogRel Require SubstBasics.
+From Loquat.LibLogRel Require SubstBasics SubstStability.
 
 (** Many lemmas in this file, prefixed by an underscore, have extraneous premises, which we cannot remove immediately because of circular dependencies. The stronger version which one wants to use is the one without underscore. *)
 
@@ -32,15 +33,6 @@ Import WeakDeclarativeTypingProperties.
 Section MoreSubst.
 
   Context `{!TypingSubst de}.
-
-  Lemma ctx_refl Γ :
-    [|- Γ] ->
-    [|- Γ ≅ Γ].
-  Proof.
-    induction 1.
-    all: constructor; tea.
-    now econstructor.
-  Qed.
 
   (** The library's hypotheses at the declarative rules. *)
   Local Notation h_var := (fun _ _ _ wfΓ hin => wfVar wfΓ hin).
@@ -62,6 +54,22 @@ Section MoreSubst.
     [Γ |-s σ : Δ] ->
     [Γ |-s σ ≅ σ : Δ].
   Proof. exact (SubstBasics.subst_refl (fun _ _ _ h => TermRefl h)). Qed.
+
+  (** The library's further hypotheses: type reflexivity and the
+      substitution theorem. *)
+  Local Notation h_refl := (fun _ _ h => TypeRefl h).
+  Local Notation h_ty := (fun _ _ _ _ wfΔ hσ h => ty_subst wfΔ hσ h).
+  Local Notation h_tm := (fun _ _ _ _ _ wfΔ hσ h => tm_subst wfΔ hσ h).
+  Local Notation h_tyeq :=
+    (fun _ _ _ _ _ wfΔ hσ h => ty_conv_subst wfΔ (subst_refl _ _ _ hσ) h).
+  Local Notation h_tmeq :=
+    (fun _ _ _ _ _ _ wfΔ hσ h => tm_conv_subst wfΔ (subst_refl _ _ _ hσ) h).
+  Local Notation Stab X := (X h_var h_cons h_refl h_ty h_tm h_tyeq h_tmeq).
+
+  Lemma ctx_refl Γ :
+    [|- Γ] ->
+    [|- Γ ≅ Γ].
+  Proof. exact (Stab SubstStability.ctx_refl). Qed.
 
   Theorem typing_subst1 Γ T :
   (forall (t : term), [Γ |- t : T] ->
@@ -139,18 +147,7 @@ Section MoreSubst.
     [Γ |- A'] ->
     [Γ |- A ≅ A'] ->
     [Γ,, A |-s tRel : Γ,, A'].
-  Proof.
-    intros HA HA' Hconv.
-    econstructor.
-    - change (↑ >> tRel) with (tRel⟨↑⟩).
-      eapply well_subst_up ; tea.
-      now eapply id_subst ; gen_typing.
-    - refold.
-      eapply wfTermConv.
-      1: constructor; [gen_typing|now econstructor].
-      rewrite <- rinstInst'_term; do 2 erewrite <- wk1_ren_on; eapply typing_wk; tea.
-      gen_typing.
-  Qed.
+  Proof. intros hA _; exact (Stab SubstStability.conv_well_subst1 hA). Qed.
 
   Theorem _stability1 (Γ : context) A A' :
     [Γ |- A] ->
@@ -161,39 +158,12 @@ Section MoreSubst.
     × (forall (T T' : term), [Γ,, A' |-[ de ] T ≅ T'] -> [Γ,, A |-[de] T ≅ T'])
     × (forall (T t u : term),
           [Γ,, A' |-[ de ] t ≅ u : T] -> [Γ,, A |-[de] t ≅ u : T]).
-  Proof.
-    intros * ? ? Hconv.
-    eapply (conv_well_subst1 _) in Hconv ; tea.
-    pose proof (Hconv' := Hconv).
-    apply subst_refl in Hconv'.
-    assert [|- Γ,, A] by gen_typing.
-    repeat match goal with |- _ × _ => split end.
-    all: intros * Hty.
-    4: eapply tm_conv_subst in Hty.
-    3: eapply ty_conv_subst in Hty.
-    2: eapply tm_subst in Hty.
-    1: eapply ty_subst in Hty.
-    all: repeat (rewrite idSubst_term in Hty ; [..|reflexivity]).
-    all: eassumption.
-  Qed.
+  Proof. intros hA _; exact (Stab SubstStability.stability1 hA). Qed.
 
   Lemma _conv_well_subst (Γ Δ : context) :
     [|- Γ] ->
     [ |- Γ ≅ Δ] ->
     [Γ |-s tRel : Δ].
-  Proof.
-    intros HΓ.
-    induction 1 as [| * ? HA] in HΓ |- *.
-    - now econstructor.
-    - assert [Γ |- A] by now inversion HΓ.
-      assert [|- Γ] by now inversion HΓ.
-      econstructor ; tea.
-      + eapply well_subst_ext, well_subst_up ; eauto.
-        reflexivity.
-      + eapply wfTermConv.
-        1: econstructor; [gen_typing| now econstructor].
-        rewrite <- rinstInst'_term; do 2 erewrite <- wk1_ren_on.
-        now eapply typing_wk.
-  Qed.
+  Proof. exact (Stab SubstStability.conv_well_subst). Qed.
 
 End MoreSubst.
