@@ -843,3 +843,20 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- D3 states seven validity lemmas that nothing in `theories/` or
+  `audit/` reads since the (p6) batches moved their readers into
+  `LibLogRel`: `VTyEq_at`, `VTmEq_at`, `VTyEq_ctx`, `VTmEq_ctx`,
+  `VTyEq_ctx_conv` and `VTmEq_ctx_conv` in `Validity/Structural.v`,
+  and `VCtx_wf` in `Validity/Properties.v` (about 30 lines with blank
+  lines and comments), each an instance of a lemma of
+  `LibLogRel/ValidityStructuralProp.v` or `ValidityProp.v`. At 3bf59447 D3's `Validity/Introductions/`
+  files read each of them. D5's copies are still read, by its
+  `Bool.v`, `Unit.v`, `Sum.v`, `SumElim.v` and `CodesUnitBoolSum.v`.
+  Fixing it removes dead code from D3. Nothing builds on them. Fix in
+  one batch: delete D3's seven; D5's two files then differ from D3's,
+  so delete their pair's `identical` lines from
+  `scripts/duplicate-exceptions.txt` and
+  `scripts/duplicate-exceptions-other.txt`, fix the group's count,
+  and change D5's two ledger rows to say they keep the seven for
+  unit, booleans and sums, and D3's to record the deletion.
