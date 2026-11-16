@@ -2,7 +2,8 @@
     substitution: a well-typed substitution preserves well-formedness,
     typing and conversion, and convertible substitutions give
     convertible results. It follows from the fundamental lemma, as in
-    LogRel-Coq, rather than from an induction on derivations. The
+    LogRel-Coq, rather than from an induction on derivations, by
+    LibLogRel's FundamentalSubstTyping at the declarative judgments. The
     instance TypingSubstLogRel has the fields ty_subst, tm_subst,
     ty_conv_subst and tm_conv_subst.
 
@@ -22,8 +23,8 @@ From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeInstances Dec
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import DeclarativeBoundaries
   WeakDeclarativeInstance PropertiesDefinition.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
-From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Irrelevance Induction.
 From Loquat.MLTTSigmaId_WeakJ.Fundamental Require Import Fundamental.
+From Loquat.LibLogRel Require Import FundamentalSubstTyping.
 
 Set Printing Primitive Projection Parameters.
 
@@ -44,30 +45,18 @@ Import WeakDeclarativeTypingProperties WeakDeclarativeTypingData.
     (fun Γ A B => forall Δ σ σ', [|- Δ] -> [Δ |-s σ ≅ σ' : Γ] -> [Δ |- A[σ] ≅ B[σ']])
     (fun Γ A t u => forall Δ σ σ', [|- Δ] -> [Δ |-s σ ≅ σ' : Γ] -> [Δ |- t[σ] ≅ u[σ'] : A[σ]]).
   Proof.
-    unshelve (repeat split ; [shelve|..]).
-    - intros Γ ? Ht * HΔ Hσ.
-      unshelve eapply Fundamental_subst in Hσ as [].
-      1,3: boundary.
-      apply Fundamental in Ht as [VΓ VA].
-      unshelve eapply escape, VA ; tea.
-      unshelve eapply irrelevanceSubst ; eassumption.
-    - intros * Ht * HΔ Hσ.
-      unshelve eapply Fundamental_subst in Hσ as [].
-      1,3: boundary.
-      apply Fundamental in Ht as [VΓ [VA] [Vt]].
-      unshelve eapply escapeTerm, Vt ; tea.
-      unshelve eapply irrelevanceSubst ; eassumption.
-    - intros * Ht * HΔ Hσ.
-      unshelve eapply Fundamental_subst_conv in Hσ as [].
-      1,3: boundary.
-      apply Fundamental in Ht as [VΓ VA] ; cbn in *.
-      unshelve eapply LogRelEscape.escapeEq.
-      2: unshelve eapply VA ; tea; now eapply irrelevanceSubst.
-    - intros * Ht * HΔ Hσ.
-      unshelve eapply Fundamental_subst_conv in Hσ as [? Vσ].
-      1,3: boundary.
-      apply Fundamental in Ht as [VΓ VA Vtu] ; cbn in *.
-      eapply (irrelevanceSubst _ VΓ _ HΔ) in Vσ; instValid Vσ; now escape.
+    unshelve (repeat split ; [shelve|..]); intros * Ht * HΔ Hσ.
+    (* LibLogRel's FundamentalSubstTyping, its judgments given and its
+       hypotheses closed by the fundamental lemma and the boundaries. *)
+    4: eapply (typing_subst_tm_conv (ta := de));
+      [..|exact Ht|exact HΔ|exact Hσ|].
+    3: eapply (typing_subst_ty_conv (ta := de));
+      [..|exact Ht|exact HΔ|exact Hσ|].
+    2: eapply (typing_subst_tm (ta := de));
+      [..|exact Ht|exact HΔ|exact Hσ|].
+    1: eapply (typing_subst_ty (ta := de));
+      [..|exact Ht|exact HΔ|exact Hσ|].
+    all: first [boundary | exact wf_cons_inv | intros; now apply Fundamental].
   Qed.
 
 End Subst.
