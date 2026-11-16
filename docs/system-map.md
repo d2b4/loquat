@@ -843,12 +843,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- The backlog's line of 2026-10-20 on the duplicate-exception groups
-  still names `Fundamental/` among the groups of D1 with D2, D1 with
-  D2-W and D2 with D2-W, which `scripts/duplicate-exceptions.txt` no
-  longer has: the (p6) batches of the window moved those files into
-  `LibLogRel` (55e71497 to 1c68ff71). A later session
-  would look for groups that are gone. Nothing builds on it. Fix: drop
-  `Fundamental/` from those three groups in the line, checking each
-  group it names against the file's group comments.
