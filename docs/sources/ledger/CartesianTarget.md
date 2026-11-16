@@ -793,3 +793,5 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingNatrecIh.v` | written | new: C5's `GluingS1indIh.v` (`s1ind_ih`, `s1ind_ih_nf`), at `natrec` |
 | `CartesianTarget/GluingNatrecRec.v` | written | new: C5's `GluingSemantic.v` (`gsem_tm_intro`) and `GluingS1indExt.v` (`genv_stuck_base`), at `natrec`'s recursive call |
 | `CartesianTarget/GluingNatrecSucc.v` | written | new: C5's `GluingNatrecZero.v` (`gnatrec_zero`, `gnatrec_sel`) and `NbeSemNatrecComp.v` (`csem_natrec_succ`), at `natrec` over a scrutinee reading a successor |
+| `CartesianTarget/GluingNatrecInd.v` | written | new: C5's `NbeSemNatrec.v` (`natrec_nwf`) and `GluingS1indInd.v` (`s1ind_ih_gs1`), at `natrec` |
+| `CartesianTarget/GluingNatrecRule.v` | written | new: C5's `GluingS1indRule.v` (`gsem_T_s1ind`), at `natrec` |
