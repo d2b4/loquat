@@ -19,8 +19,7 @@
 
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTTarget.Syntax Require Import All.
-From Loquat.MLTTTarget Require Import GenericAll DeclarativeInstances
-  AlgorithmicJudgments.
+From Loquat.MLTTTarget Require Import DeclarativeInstances AlgorithmicJudgments.
 
 (** ** Instances *)
 

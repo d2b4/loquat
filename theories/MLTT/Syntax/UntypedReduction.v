@@ -18,7 +18,7 @@ From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTT Require Import Notations.
 From Loquat.MLTT.AutoSubst Require Import Extra.
 From Loquat.LibLogRel.Syntax Require Import BasicAst.
-From Loquat.MLTT.Syntax Require Import Context NormalForms Weakening.
+From Loquat.MLTT.Syntax Require Import NormalForms.
 
 (** ** Reductions *)
 

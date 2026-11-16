@@ -17,7 +17,7 @@
 
 From Stdlib Require Import Setoid Morphisms Relation_Definitions.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
-From Loquat.MLTTTarget.AutoSubst Require Import Ast AstSubst AstExt AstComp.
+From Loquat.MLTTTarget.AutoSubst Require Import Ast AstSubst.
 
 Lemma rinstInst_up_term_term (xi : nat -> nat) (sigma : nat -> term)
   (Eq : forall x, funcomp (tRel) xi x = sigma x) :

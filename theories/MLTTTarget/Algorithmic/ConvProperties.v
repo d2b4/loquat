@@ -23,8 +23,7 @@
 
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTTarget.Syntax Require Import All.
-From Loquat.MLTTTarget Require Import GenericAll AlgorithmicJudgments
-  AlgorithmicInstances.
+From Loquat.MLTTTarget Require Import AlgorithmicJudgments AlgorithmicInstances.
 
 Import AlgorithmicTypedConvData.
 

@@ -15,7 +15,7 @@ From Equations Require Import Equations.
 From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTT.AutoSubst Require Import Extra.
 From Loquat.LibLogRel.Syntax Require Import BasicAst.
-From Loquat.MLTT.Syntax Require Import Context NormalForms.
+From Loquat.MLTT.Syntax Require Import NormalForms.
 
 (** ** Normal and neutral forms are stable by renaming *)
 

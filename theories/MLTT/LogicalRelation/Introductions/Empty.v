@@ -13,7 +13,7 @@
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll LogicalRelation.
 From Loquat.MLTT.LogicalRelation Require Import Properties.
-From Loquat.MLTT.LogicalRelation.Introductions Require Import Universe Application.
+From Loquat.MLTT.LogicalRelation.Introductions Require Import Universe.
 From Equations Require Import Equations.
 
 Set Universe Polymorphism.

@@ -15,7 +15,6 @@
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll LogicalRelation.
-From Loquat.MLTT.LogicalRelation Require Import Properties.
 From Loquat.MLTT.Validity Require Import Validity.
 From Equations Require Import Equations.
 

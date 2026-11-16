@@ -15,7 +15,7 @@
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll LogicalRelation.
-From Loquat.MLTT.LogicalRelation Require Import Induction Escape Irrelevance.
+From Loquat.MLTT.LogicalRelation Require Import Induction Irrelevance.
 
 Set Universe Polymorphism.
 Set Printing Universes.

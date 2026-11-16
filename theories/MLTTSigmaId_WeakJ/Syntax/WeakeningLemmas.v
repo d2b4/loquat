@@ -20,7 +20,6 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTTSigmaId_WeakJ Require Import Notations.
 From Loquat.MLTTSigmaId_WeakJ.AutoSubst Require Import Extra.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import Weakening WeakeningSimpl.
 From Loquat.LibLogRel.Syntax Require Export WellWeakeningLemmas.

@@ -13,8 +13,7 @@
     License: MIT. *)
 
 From Loquat.MLTTUniverses.Syntax Require Import All.
-From Loquat.MLTTUniverses Require Import GenericAll AlgorithmicJudgments
-  AlgorithmicInstances.
+From Loquat.MLTTUniverses Require Import AlgorithmicJudgments AlgorithmicInstances.
 
 Import AlgorithmicTypingData AlgorithmicTypedConvData.
 

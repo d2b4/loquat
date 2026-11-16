@@ -15,7 +15,6 @@
 
 From Stdlib Require Import Lia.
 From Loquat.MLTTUniverses.Syntax Require Import All.
-From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
 
 Section Cumulativity.

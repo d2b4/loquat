@@ -21,7 +21,6 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.LibLogRel Require Import Tactics.
-From Loquat.MLTTSigmaId Require Import Notations.
 From Loquat.MLTTSigmaId.AutoSubst Require Import Extra.
 From Loquat.LibLogRel.Syntax Require Export RawWeakening RenamingSections
   RenamingLaws WellWeakening.

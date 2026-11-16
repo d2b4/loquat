@@ -16,8 +16,7 @@ From Stdlib Require Import CRelationClasses.
 From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTTUniverses Require Import Notations.
 From Loquat.MLTTUniverses.AutoSubst Require Import Extra.
-From Loquat.MLTTUniverses.Syntax Require Import Context NormalForms
-  NormalFormsCanonical Weakening.
+From Loquat.MLTTUniverses.Syntax Require Import NormalForms.
 
 (** ** Reductions *)
 

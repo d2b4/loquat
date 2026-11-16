@@ -28,7 +28,6 @@
 From Stdlib Require Import RelationClasses Arith Lia.
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.LibLogRel Require Import NotationsLogRel.
-From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Export Prelude
   Universe Neutral Pi Sig Nat Empty Id.
 

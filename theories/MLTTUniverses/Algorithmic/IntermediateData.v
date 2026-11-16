@@ -24,8 +24,7 @@
 
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTUniverses.Syntax Require Import All.
-From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
-  DeclarativeInstances AlgorithmicJudgments AlgorithmicInstances.
+From Loquat.MLTTUniverses Require Import DeclarativeTyping DeclarativeInstances AlgorithmicJudgments AlgorithmicInstances.
 
 Import DeclarativeTypingData AlgorithmicTypedConvData.
 
