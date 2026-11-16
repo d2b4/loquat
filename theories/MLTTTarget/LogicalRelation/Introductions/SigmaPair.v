@@ -25,7 +25,7 @@ From Loquat.MLTTTarget.LogicalRelation Require Import Escape Irrelevance
   Symmetry Weakening Reduction Inversion Conversion.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Sigma.
-From Loquat.LibLogRel Require LogRelIntroSigmaPairProp.
+From Loquat.LibLogRel Require LogRelIntroSigmaPairProp LogRelIntroParamPartsProp.
 
 Section SigmaPair.
   Context `{GenericTypingProperties}.
@@ -127,14 +127,11 @@ Section SigmaPair.
     injection eR as eDR eCR.
     apply hE.
     (* The relations of the parts are reducible equality. *)
-    assert (hRA : forall Δ (ρ : Δ ≤ Γ) x y, [|- Δ] ->
-      [Δ ||-<l> x ≅ y : A⟨ρ⟩] -> RA Δ ρ x y).
-    { intros Δ ρ x y wfΔ hxy; pose proof (hdom Δ ρ wfΔ) as hd.
-      rewrite <- eDR in hd; exact (LogRel_irrel_tm hxy hd). }
-    assert (hRB : forall Δ (ρ : Δ ≤ Γ) x y t u (wfΔ : [|- Δ]) (hxy : RA Δ ρ x y),
-      [Δ ||-<l> t ≅ u : B[x .: (ρ >> tRel)]] -> RB Δ ρ x y t u).
-    { intros Δ ρ x y t u wfΔ hxy htu; pose proof (hcod Δ x y ρ wfΔ hxy) as hc.
-      rewrite <- eCR in hc; exact (LogRel_irrel_tm htu hc). }
+    rewrite <- eDR in hdom; rewrite <- eCR in hcod.
+    pose proof (LogRelIntroParamPartsProp.param_tm_dom LogRel hdom
+      (fun _ _ _ _ _ _ _ _ h h' => LogRel_irrel h h')) as hRA.
+    pose proof (LogRelIntroParamPartsProp.param_tm_cod LogRel hcod
+      (fun _ _ _ _ _ _ _ _ h h' => LogRel_irrel h h')) as hRB.
     (* The projections, in every weakening. *)
     assert (hfst : forall Δ (ρ : Δ ≤ Γ), [|- Δ] ->
       RA Δ ρ (tFst (tPair A B a b)⟨ρ⟩) (tFst (tPair A' B' a' b')⟨ρ⟩)).

@@ -22,7 +22,7 @@
 
 From Loquat.LibLogRel Require Import TermFormers JudgmentNotations GenericJudgments
   GenericProperties WellTypedForms LogRelPreludeProp LogRelPiProp LogRelSigProp
-  LogRelIntroSigmaEtaProp.
+  LogRelIntroSigmaEtaProp LogRelIntroParamPartsProp.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws RawWeakening
   WellWeakening WellWeakeningLemmas WeakeningSubstLemmas SigIdLaws.
@@ -138,26 +138,11 @@ Section IntroSigExtProp.
       destruct (sig_inv h) as [ΣA [RA [RB [eD [eC [hdom [hcod hE]]]]]]].
       destruct (sig_red_inj (redR _ _ _ _ ΣA)) as [eDR eCR].
       (* The relations of the parts are reducible equality. *)
-      assert (hRA : forall Δ (ρ : Δ ≤ Γ) a b, [|- Δ] -> RA Δ ρ a b ->
-        RedTmEq l Δ a b F⟨ρ⟩ F⟨ρ⟩).
-      { intros Δ ρ a b wfΔ hab; pose proof (hdom Δ ρ wfΔ) as hd.
-        rewrite <- eDR in hd; exists (RA Δ ρ); exact (conj hd hab). }
-      assert (hRA' : forall Δ (ρ : Δ ≤ Γ) a b, [|- Δ] ->
-        RedTmEq l Δ a b F⟨ρ⟩ F⟨ρ⟩ -> RA Δ ρ a b).
-      { intros Δ ρ a b wfΔ [R' [h' hab]]; pose proof (hdom Δ ρ wfΔ) as hd.
-        rewrite <- eDR in hd; exact (proj1 (irrel h' hd _ _) hab). }
-      assert (hRB : forall Δ (ρ : Δ ≤ Γ) a b x y (wfΔ : [|- Δ]) (hab : RA Δ ρ a b),
-        RedTmEq l Δ x y G[a .: (ρ >> ids)] G[a .: (ρ >> ids)] -> RB Δ ρ a b x y).
-      { intros Δ ρ a b x y wfΔ hab [R' [h' hxy]]; pose proof (hcod Δ a b ρ wfΔ hab) as hc.
-        rewrite <- eCR in hc; exact (proj1 (irrel h' hc _ _) hxy). }
-      assert (hRB' : forall Δ (ρ : Δ ≤ Γ) a b x y (wfΔ : [|- Δ]) (hab : RA Δ ρ a b),
-        RB Δ ρ a b x y -> RedTmEq l Δ x y G[a .: (ρ >> ids)] G[a .: (ρ >> ids)]).
-      { intros Δ ρ a b x y wfΔ hab hxy.
-        pose proof (hRA' _ _ _ _ wfΔ (tm_refl_l (hRA _ _ _ _ wfΔ hab))) as haa.
-        pose proof (hcod Δ a b ρ wfΔ hab) as hc; pose proof (hcod Δ a a ρ wfΔ haa) as hc'.
-        rewrite <- eCR in hc, hc'.
-        exists (RB Δ ρ a a); split; [exact hc'|].
-        apply (irrel hc hc'); exact hxy. }
+      rewrite <- eDR in hdom; rewrite <- eCR in hcod.
+      pose proof (param_dom_tm LogRel hdom) as hRA.
+      pose proof (param_tm_dom LogRel hdom (@irrel)) as hRA'.
+      pose proof (param_tm_cod LogRel hcod (@irrel)) as hRB.
+      pose proof (param_cod_tm LogRel hdom hcod (@irrel) (@tm_refl_l)) as hRB'.
       (* A reducible term of the Σ type is reducibly equal to its normal
          form. *)
       assert (hnf : forall t, R t t -> exists nt,

@@ -32,7 +32,8 @@ From Loquat.MLTTTarget.LogicalRelation Require Import Escape
   Irrelevance Symmetry Transitivity Weakening Reduction Neutral
   Inversion Conversion.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import Pi.
-From Loquat.LibLogRel Require LogRelIntroPiProp LogRelIntroLambdaProp.
+From Loquat.LibLogRel Require LogRelIntroPiProp LogRelIntroLambdaProp
+  LogRelIntroParamPartsProp.
 
 Section Lambda.
   Context `{GenericTypingProperties}.
@@ -142,14 +143,11 @@ Section Lambda.
     destruct (LogRel_prod_inv h) as [ΠA [RA [RB [eD [eC [hdom [hcod hE]]]]]]].
     pose proof (redtywf_whnf (redR _ _ _ _ ΠA) whnf_tProd) as eR.
     injection eR as eDR eCR.
-    assert (hRA : forall Δ (ρ : Δ ≤ Γ) a b, [|- Δ] -> RA Δ ρ a b ->
-      [Δ ||-<l> a ≅ b : F⟨ρ⟩]).
-    { intros Δ ρ a b wfΔ hab; pose proof (hdom Δ ρ wfΔ) as hd.
-      rewrite <- eDR in hd; exists (RA Δ ρ); exact (conj hd hab). }
-    assert (hRB : forall Δ (ρ : Δ ≤ Γ) a b x y (wfΔ : [|- Δ]) (hab : RA Δ ρ a b),
-      [Δ ||-<l> x ≅ y : G[a .: (ρ >> tRel)]] -> RB Δ ρ a b x y).
-    { intros Δ ρ a b x y wfΔ hab hxy; pose proof (hcod Δ a b ρ wfΔ hab) as hc.
-      rewrite <- eCR in hc; exact (LogRel_irrel_tm hxy hc). }
+    (* The relations of the parts are reducible equality. *)
+    rewrite <- eDR in hdom; rewrite <- eCR in hcod.
+    pose proof (LogRelIntroParamPartsProp.param_dom_tm LogRel hdom) as hRA.
+    pose proof (LogRelIntroParamPartsProp.param_tm_cod LogRel hcod
+      (fun _ _ _ _ _ _ _ _ h h' => LogRel_irrel h h')) as hRB.
     apply hE.
     exists (tLambda A t) (tLambda A' u).
     all: try (unfold outTy; rewrite eD, eC).

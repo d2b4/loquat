@@ -886,21 +886,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `LibLogRel/LogRelIntroFunextProp.v`'s `RedTmEq_funext_prop` and
-  `LogRelIntroSigExtProp.v`'s `RedTmEq_sig_ext_prop` each open with the
-  same four asserts, under the same comment "The relations of the parts
-  are reducible equality" (about 20 lines each): from an inversion of
-  the relation at a `ParamRedTy` (its `hdom`, `hcod` and the equations
-  `eDR`, `eCR` of its reduct), the domain's relation `RA` is reducible
-  equality at `F⟨ρ⟩` both ways, and the codomain's `RB` at
-  `G[a .: (ρ >> ids)]` both ways, by irrelevance. Both files came in the
-  window since `d08109a8` with (p6). D3's and D5's
-  `LogicalRelation/Introductions/Lambda.v` and `SigmaPair.v` state two
-  of the four again, inline, at their relations. Fixing it states the
-  parts' relations once, for every former given as a `ParamRedTy`,
-  which the (p6) moves of `Lambda.v` and `SigmaPair.v` can then reuse.
-  Nothing outside the two proofs reads the asserts. Fix in one batch: a
-  lemma over `ParamRedTy` in `LogRelIntroParamProp.v` (or a file beside
-  it) giving the four facts, used by both proofs, and by D3's and D5's
-  `Lambda.v` and `SigmaPair.v` if their relations instantiate it.
