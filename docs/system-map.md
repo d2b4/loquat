@@ -843,3 +843,13 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- The backlog's line of 2026-10-20 (the owner's request to merge the
+  groups of `scripts/duplicate-exceptions.txt` restated over different
+  terms) lists, for D3 with D5, the group `Fundamental/`, which
+  de080a88 emptied when it moved `Fundamental/CasesTyping.v` into
+  `LibLogRel` and the two `Definitions.v` stopped being identical; the
+  batch removed the group's comment but not its name in the backlog.
+  Fixing it keeps the line a true list of what is left to merge.
+  Nothing builds on it. Fix in one batch: delete `Fundamental/` from the
+  line's D3 with D5 list.
