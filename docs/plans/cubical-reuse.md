@@ -258,7 +258,11 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
 - `scripts/duplicate-exceptions.txt`: "imports its own rung's modules"
   stops being a reason for a new copy of a file outside normalization.
   Lines already there stay until their files are converted; lines for
-  normalization and gluing files stay allowed until (p5) decides.
+  normalization and gluing files stay allowed up to C5's Norm and no
+  further (owner decision of 2026-11-16): a new cubical near-copy after
+  it follows the no-copy rule of `systems-and-layers.md`, naming the
+  library file it waits on (`waits on`) or recording a boundary
+  (`boundary:`), not the warning path through `scripts/near-copies.txt`.
 - `scripts/check_standards.py`: a near-copy check, same-named files of
   two rungs of one extension chain with most lines identical, at the
   threshold of 80% unchanged lines, as a warning (decided by the owner
@@ -301,7 +305,10 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   - It stops when either of these happens, and its note says which:
     adding sums edits a file of the universe, of Π or of the booleans,
     or the definition of the relation; or the hand-written text exceeds
-    the restated fragment by more than a quarter.
+    the restated fragment by more than a quarter. Only the version the
+    pilot continues in counts toward that quarter, not the second
+    interface built for the comparison below (follow-up of 2026-11-16,
+    item 7).
     "The definition of the relation" means a relation that several
     products share: writing a new product's own closed relation, as D3
     and D5 each have one, is not an edit (owner recommendations of
@@ -380,14 +387,20 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     inversion uses but not computation-rule fields (equations such as
     `ty_dsubst (TPi A B) = …`), so they do not bound the fields.
     Converting `LibCubical` to either convention is not part of the
-    pilot.
+    pilot. Per-former law classes take no superclasses, since the known
+    cost of classes at scale comes from inheritance lattices; and if the
+    product that is not a prefix shares a carrier type with another
+    product, the note says how their instances were kept apart, since
+    Rocq does not enforce one instance per type (follow-up of
+    2026-11-16, items 8 and 9).
   - Route (g2), flat products whose features state their clauses as
     equations (`docs/experiments/cubical-reuse-route-g.md`), is a
     candidate way to close the pilot's products, not a reversal of the
     decision of 2026-11-13 not to adopt route (g) (same follow-up, item
     C). Its pilot code was never committed; a copy kept outside the
-    repository was built against `7caf3031` and may not build against
-    today's tree. Its measured cost at the two products built, against
+    repository, under the user's cache directory and named for route
+    (g)'s pilot and 2026-11-13, was built against `7caf3031` and may
+    not build against today's tree. Its measured cost at the two products built, against
     today's copies: 3% more lines by hand for the syntax and 8% more
     words for the judgments, or 36% more lines and 86% more words with
     the generated text counted (the note's "Verdict"). "Cheaper from the
@@ -453,7 +466,12 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   after 20 (p6) batches counted after `75e91ecc`, one dated report,
   here, gives the identical pairs removed, the lines removed from the
   rungs per batch, and whether a fix to a moved lemma now lands in one
-  file. If the rung lines removed per batch fall below about 80 (half
+  file, and three reference counts, counted by hand while the tooling
+  of the owner's recommendations' item 11 does not exist: constants
+  referenced by two or more systems, constants referenced by one system
+  only, and system lemmas whose statement repeats a library lemma's
+  (follow-up of 2026-11-16, item 4). If the rung lines removed per
+  batch fall below about 80 (half
   the rate of about 160 until `75e91ecc`), what is left of the first
   item is recorded as a boundary, and the item ends.
   A (p6) batch's commit message begins "Reuse (p6):", by which sessions

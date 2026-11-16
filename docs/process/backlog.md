@@ -159,13 +159,6 @@ the work it names lands or its question is answered. Not here:
   and deleted with (n5d4b). Open: whether the check should fail on a
   plan bullet whose label a commit subject names as landed
   ("part (x) of").
-- 2026-11-16: `docs/design.md`'s section "Normalization per type former
-  is an experiment" still describes (p4) as decided on 2026-11-13 (six
-  batches, the circle last, a closed baseline under flags), not as
-  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) now states
-  it (the universe first, eight batches, the interface built both as
-  classes and as module types, flags a fallback). A later batch
-  rewrites the section from the plan.
 - 2026-11-16: tooling from the owner's recommendations of 2026-11-16
   (decisions.md), one batch each, taken when interleaving allows and
   not ahead of cells. (9) A script in `scripts/`, run by hand, that

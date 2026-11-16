@@ -56,6 +56,11 @@ class of theories. None of these is standard practice in Rocq, where
 the large developments keep one closed syntax and generate their
 boilerplate, and the encodings that make syntax itself open are costly.
 
+The aim is an extensible base, which in the owner's words (2026-11-16)
+is "more a collection of features" than a strict ladder: systems
+compose features, built as if there will be more systems than the
+ones planned now.
+
 Systems are related in two ways, which start from different defaults.
 
 - **Extension.** A system that extends another starts from shared parts
@@ -65,7 +70,10 @@ Systems are related in two ways, which start from different defaults.
   check that every case is covered. Where two features interact, such
   as a universe and the codes of each former, or Glue types and
   composition, the parts for the pair are a module of their own. A part
-  that cannot be kept local is restated, with the reason in its plan.
+  that cannot be kept local is restated only as a boundary, after a
+  library attempt, with the attempt's result in its plan
+  (`standards/systems-and-layers.md`, "No new system or feature starts
+  from a copy").
   Making the syntax itself open is a further experiment, not the
   default.
 - **Variation.** A system that does the same thing another way, to

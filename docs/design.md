@@ -42,8 +42,11 @@ reasons in order.
 5. **The migration is partway done.** The cubical rungs' identical files
    outside normalization are moving to shared functors. Normalization
    and gluing, about three quarters of the cubical code and of its
-   copies, wait on an experiment. Files that differ between rungs stay
-   restated, and the dependent ladder's deduplication waits its turn.
+   copies, go on by copy and edit only until C5's Norm is done; a
+   feature pilot then decides how later normalization is built. Files
+   that differ between rungs stay restated with their reasons, and the
+   dependent ladder's deduplication goes on now, interleaved with other
+   work.
 
 ## What is being built
 
@@ -125,7 +128,7 @@ of the product-line split (Pohl et al.).
 | `LibSteps` | Facts about reduction sequences that hold for any reduction relation, which eight systems stated alike | 2026-10-19 |
 | `LibRen` | Lifting a renaming of de Bruijn indices under a binder, which nine systems stated alike | 2026-10-20 |
 | `LibGrades` | Preordered semirings of grades and grade vectors, for Graded, Fuzz and NumFuzz | 2026-10-20 |
-| `LibLogRel` | LogRel-Coq's files that do not mention terms, and parts made generic over the terms | 2026-10-19 |
+| `LibLogRel` | LogRel-Coq's development made generic over the terms and the judgments: generic typing, the logical relation and its laws, validity and the fundamental lemma, which D1 to D5 and D2-W instantiate | 2026-10-19 |
 | `LibCubical` | What the cubical rungs restate from each other, generic over their terms and judgments | Asked for 2026-10-22; first file 2026-11-02 |
 | `LibCert` | The certificates of the map's columns; `Certificates` gives one for each `present` cell they cover | 2026-10-22 |
 
@@ -392,8 +395,17 @@ outside normalization and gluing
 takes route (b), and that it imports its own rung's modules no longer
 counts as a reason. The list for pairs with no cubical file
 (`scripts/duplicate-exceptions-other.txt`) gains a line only with an
-owner decision. Lines for cubical normalization and gluing files are in
-neither list, so those files may still be copied.
+owner decision. Since 2026-11-16 no new system or feature starts from a
+copy: two files of any names, one keeping 80% or more of the other's
+body, are a near-copy pair, and the check fails on a new pair unless
+the batch that adds it names the library file the copy waits on or
+records a boundary, which needs a library attempt first
+([`standards/systems-and-layers.md`](standards/systems-and-layers.md)).
+Two kinds of pair are exempt: those of a variant built for an
+experiment, and those of the cubical rungs' normalization and gluing up
+to C5's Norm, which finishes by copy and edit. That exemption ends with
+C5's Norm: anything begun after it, a later rung's normalization
+included, follows the rule.
 
 - **Answers:** agents do not reuse unless made to.
 - **Grounding:** the Library Learning result above, and the review's
@@ -423,15 +435,24 @@ starts from shared parts, not from a copy.
 
 ### Normalization per type former is an experiment
 
-Whether normalization can be built from parts per type former, each in
-its own modules over an interface and assembled per rung, is part (p4)
-of the reuse plan: six batches on a small fragment, adding the circle
-last and counting the files outside the circle's own and the rung's
-assembly that had to change. The plan also builds a closed baseline,
-one syntax under flags (route (f)), on the same fragment, so the note
-can say what openness costs. By the owner's decision (p4) runs once
-C5's normalization is done and before C6; until the owner decides on
-its result (part (p5)), C5's normalization goes on copying C4's.
+Whether normalization can be built from features, each with its own
+modules over an interface (its clauses, its case of the gluing relation
+and of the fundamental lemma, its induction and inversion principles),
+which a system puts together, is part (p4) of the reuse plan: a pilot
+of eight batches, run after C5's Norm and before C6, on booleans and Π
+with their universe codes first and sums last, with at least one
+product that is not a prefix of the others. Its first deliverable is
+the interface convention, decided on evidence: the same per-former
+interface is built both as classes and as module types on the first
+stage, and the pilot goes on in the version its measures favour. It
+stops if adding sums edits a file of the universe, of Π or of the
+booleans, or a relation several products share, or if the hand-written
+text exceeds the restated fragment by more than a quarter. Only if it
+stops does the fallback run: one syntax with each system a set of
+flags (route (f)), with its own budget of six batches. The owner
+decides on the pilot's evidence at part (p5). Until the pilot, C5's
+Norm finishes by copy and edit, and that is the last normalization to
+take the copying exemption.
 
 - **Answers:** extension and feature interaction, where they are
   hardest.
@@ -447,7 +468,7 @@ its result (part (p5)), C5's normalization goes on copying C4's.
   constructors" (pp. 10–11). No mechanized precedent covers a
   dependent theory, so (p4) would be the first (review, suggestion 4).
   Graded type theory is the strongest mechanized precedent for the
-  closed baseline: one syntax, maintained and extended.
+  fallback: one closed syntax, maintained and extended.
 
 ### Extensibility is a first-rank measure
 
@@ -541,7 +562,7 @@ of `scripts/near-copies.txt`:
 | Copies | Entries | Status |
 | --- | --- | --- |
 | Cubical, outside normalization and gluing | 67 | Frozen; leaving through route (b), part (p3) |
-| Cubical normalization and gluing | 214 | Allowed until (p5) decides on (p4) |
+| Cubical normalization and gluing | 214 | Allowed up to C5's Norm, no further; (p5) decides on (p4) how the copies go |
 | No cubical file (D1 to D5, D2-W) | 209 | Frozen; deduplication into `LibLogRel` is (p6)'s first item, after (p3) |
 | Cubical near-copies | 313 | Listed with reasons; 226 are normalization or gluing |
 
@@ -566,8 +587,9 @@ Open questions:
 - **Statements that grow.** Inversion lemmas, canonical forms and
   normal forms stay per rung under every route Loquat has adopted.
 - **The dependent ladder.** The deduplication begun on 2026-10-19
-  moved the files that do not mention terms. The 209 copies that
-  remain need the typing judgments made generic over the terms
+  goes on as the first item of the reuse plan's part (p6), one batch
+  between every two others; its copies that remain are the frozen
+  lines of `scripts/duplicate-exceptions-other.txt`
   ([`process/backlog.md`](process/backlog.md)).
 
 ## Where each part is recorded

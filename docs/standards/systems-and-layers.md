@@ -83,15 +83,19 @@ Since 2026-11-13 (owner decision, option (d) of
 [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md)), importing its
 own rung's modules is no reason for a new copy of a cubical file
 outside normalization and gluing (the `Nbe*`, `Eval*` and `Gluing*`
-files, which stay allowed until part (p5) of that plan decides): a
+files, which stay allowed up to C5's Norm and no further, as the
+paragraph "No new system or feature starts from a copy" below says): a
 file identical across rungs takes route (b) of that plan, and a new
 copy states what in its proofs changes. Lines already in the
 exceptions file stay until their files are converted. A file that
 shares its name with a file of another rung of its extension chain,
 with 80% or more of its lines unchanged from it, is a near-copy;
 the batch that adds it says in its plan what in its proofs changes,
-and lists it with that in `scripts/near-copies.txt`.
-`scripts/check_standards.py` warns on a near-copy not listed there,
+and lists it with that in `scripts/near-copies.txt`. That warning path
+holds only for the near-copies it already lists: a new cubical
+near-copy outside C5's Norm follows the no-copy rule below, naming the
+library file it waits on (`waits on`) or recording a boundary
+(`boundary:`). `scripts/check_standards.py` warns on a near-copy not listed there,
 and fails on a listed file that is no longer one; the near-copies
 present when the check began, on 2026-11-13, are listed as such. It
 also fails on an exceptions line for a cubical pair outside
@@ -109,8 +113,9 @@ gains a line, with the exceptions file, only in a batch that cites the
 owner's decision for it. This holds for a variant as for a rung: a
 variant restates what its technique changes, and a file that comes out
 identical is shared or decided by the owner. Lines for cubical
-normalization and gluing pairs are in neither frozen list until part
-(p5) decides, and `name` lines are not frozen.
+normalization and gluing pairs are in neither frozen list up to C5's
+Norm; after it, no such pair is added, and `name` lines are not
+frozen.
 
 **No new system or feature starts from a copy** (owner decision of
 2026-11-16, [`../process/decisions.md`](../process/decisions.md), which
@@ -240,9 +245,9 @@ rather than restating them.
 binder, and its extensionality, which nine systems with unscoped terms
 stated alike until 2026-10-20.
 `MLTTSigmaId` is D2, the second rung of the ladder. Its terms have
-constructors that D1's lack, so every file that mentions terms is
-restated in it; the files that do not mention terms come from the
-library `LibLogRel`.
+constructors that D1's lack, so a file that mentions terms is restated
+in it unless `LibLogRel` holds it generic over the terms; the files
+that do not mention terms come from `LibLogRel` too.
 `MLTTUniverses` is D3, the third rung, built from D2's files in the
 same way. `MLTTUnivalence` is D4, the fourth rung. Its terms
 and judgments are D3's, so it imports `MLTTUniverses` whole, as an

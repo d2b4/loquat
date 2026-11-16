@@ -6,10 +6,9 @@ over C1a-Conj's cofibrations with the rules of C5's new types. Delete
 this file in the batch that lands its last part. Each part leaves
 `make verify` green and may split further.
 Landed parts are in `git log -- theories/CartesianTarget`.
-The pilot (p1) of [`cubical-reuse.md`](cubical-reuse.md) is done. Its
-second pilot, (p1b), and then its part (p3) run before the parts below
-(owner decisions of 2026-11-13, decisions.md); they resume once (p3)
-is done.
+The pilots (p1) and (p1b) of [`cubical-reuse.md`](cubical-reuse.md)
+and its part (p3), which ran before the parts below (owner decisions of
+2026-11-13, decisions.md), are done.
 Norm finishes by copy and edit (owner decision of 2026-11-16,
 decisions.md, item 1): of C4's files only `GluingFundamental.v` and
 `Soundness.v` are left to copy, the rest being new. Checkpoint: if
