@@ -22,8 +22,6 @@ is done.
       `GluingFundamental.v`, with the rules of C5's new types, in parts,
       in order (C4's import order of the files that
       `GluingFundamental.v` needs):
-      - (n5d5d) The circle's eliminator, C4's `GluingS1Stuck.v` to
-        `GluingS1indRule.v`.
       - (n5d5e) The rules of the natural numbers, the empty type, unit,
         sums and identity types, new, then the fundamental lemma
         (`GluingFundamental.v`).

@@ -763,3 +763,22 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingKanMotiveValidSumId.v` | written | C5's `GluingKanMotiveValidSigma.v` (`gkan_motv_path_parts`) |
 | `CartesianTarget/GluingKanMotiveInd.v` | written | C4's `GluingKanMotiveInd.v`; the cases at sums and identity types new |
 | `CartesianTarget/GluingKanAll.v` | written | C4's `GluingKanAll.v` |
+| `CartesianTarget/GluingS1indParts.v` | written | C4's `GluingS1indParts.v` |
+| `CartesianTarget/GluingS1indBranch.v` | written | C4's `GluingS1indBranch.v` |
+| `CartesianTarget/GluingS1indNf.v` | written | C4's `GluingS1indNf.v` |
+| `CartesianTarget/GluingS1indIh.v` | written | C4's `GluingS1indIh.v` |
+| `CartesianTarget/GluingS1Stuck.v` | written | C4's `GluingS1Stuck.v` |
+| `CartesianTarget/GluingS1indExt.v` | written | C4's `GluingS1indExt.v` |
+| `CartesianTarget/GluingS1indFill.v` | written | C4's `GluingS1indFill.v` |
+| `CartesianTarget/GluingS1indLine.v` | written | C4's `GluingS1indLine.v` |
+| `CartesianTarget/NbeS1indComPrem.v` | written | C4's `NbeS1indComPrem.v` |
+| `CartesianTarget/GluingS1indCom.v` | written | C4's `GluingS1indCom.v` |
+| `CartesianTarget/NbeS1indBaseVar.v` | written | C4's `NbeS1indBaseVar.v` |
+| `CartesianTarget/GluingS1indBase.v` | written | C4's `GluingS1indBase.v` |
+| `CartesianTarget/NbeS1indTubeVar.v` | written | C4's `NbeS1indTubeVar.v` |
+| `CartesianTarget/GluingS1indTube.v` | written | C4's `GluingS1indTube.v` |
+| `CartesianTarget/GluingS1indEnd.v` | written | C4's `GluingS1indEnd.v` |
+| `CartesianTarget/GluingS1indStuckRel.v` | written | C4's `GluingS1indStuckRel.v` |
+| `CartesianTarget/GluingS1indStuckIh.v` | written | C4's `GluingS1indStuckIh.v` |
+| `CartesianTarget/GluingS1indInd.v` | written | C4's `GluingS1indInd.v` |
+| `CartesianTarget/GluingS1indRule.v` | written | C4's `GluingS1indRule.v` |

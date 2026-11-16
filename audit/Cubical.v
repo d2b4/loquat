@@ -2037,3 +2037,7 @@ From Loquat.CartesianTarget Require GluingKanAll.
 
 Print Assumptions Loquat.CartesianTarget.GluingKanAll.gkan_all.
 Print Assumptions Loquat.CartesianTarget.GluingKanAll.gsem_T_com.
+
+From Loquat.CartesianTarget Require GluingS1indRule.
+
+Print Assumptions Loquat.CartesianTarget.GluingS1indRule.gsem_T_s1ind.
