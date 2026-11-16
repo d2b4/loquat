@@ -114,7 +114,7 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/TypingProperties/Substitution.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d` [31] |
 | `MLTT/TypingProperties/SubstConsequences.v` | adapted | LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d` [32] |
 | `MLTT/TypingProperties/Stability.v` | adapted | The same file, its sections `Stability` and `ElimSuccHyp`; `_convCtxSym`, which nothing used, deleted |
-| `MLTT/TypingProperties/Boundary.v` | adapted | The same file, its section `Boundary` to `conv_ctx_refl_l`, without the Σ and identity cases |
+| `MLTT/TypingProperties/Boundary.v` | adapted | The same file, its section `Boundary` to `boundary_ctx_conv_l`, without the Σ and identity cases |
 | `MLTT/TypingProperties/ConvCtx.v` | adapted | The same file, its sections `ConvCtx` and `TypingStronger`, without `idElimMotiveCtxConv`; `conv_well_subst`, which nothing used, deleted |
 | `MLTT/TypingProperties/TypeConstructors.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d` [33] |
 | `MLTT/TypingProperties/TypeInjectivity.v` | adapted | LogRel-Coq `theories/TypingProperties/TypeInjectivityConsequences.v` at `9ca549d`; `conv_univ_r`, which nothing used, deleted [34] |
@@ -216,7 +216,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 38. `MLTT/TypingProperties/WhClassification.v`: its section `WhClassification`, without the Σ and identity cases
 39. `MLTT/TypingProperties/Consistency.v`: its section `Consistency`, without the cases of projections and J, and with `subject_reduction_raw` for `boundary` in `wty_norm`; the two closed corollaries are written here
 40. `MLTT/TypingProperties/Canonicity.v`: the proof is an induction on reducibility at `tNat`, since deep normalisation is not adapted
-41. `MLTT/TypingProperties/NeutralConv.v`: its section `NeuConvProperties` up to `conv_neu_refl`, without the cases of projections and J
+41. `MLTT/TypingProperties/NeutralConv.v`: its section `NeuConvProperties` up to `conv_neu_neu_inj`, without the cases of projections and J
 42. `MLTT/TypingProperties/DeclarativeInstance.v`: the conversion fields that do not mention neutral conversion proved as in `WeakDeclarativeInstance.v`
 43. `MLTT/AlgorithmicJudgments.v`: its section `Definitions`, without the Σ and identity rules; untyped conversion is in `UntypedConversion.v`
 44. `MLTT/AlgorithmicInstances.v`: its Smpl hooks replaced by one redefinition of the refolding step

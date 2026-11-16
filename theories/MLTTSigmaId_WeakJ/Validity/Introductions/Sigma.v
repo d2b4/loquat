@@ -40,9 +40,6 @@ Lemma fstValid `{GenericTypingProperties} {l Γ Γ' F F' G G'} (VΓ : [||-v Γ �
     [Γ ||-v<l> tFst p ≅ tFst p' : _ | VΓ | VF].
 Proof. exact (ValidityIntroSigma.fstValid VΓ VF VG Vp). Defined. (* data: a witness in Type, the library's, which sndValid's statement names *)
 
-Lemma subst_fst {t σ} : tFst t[σ] = (tFst t)[σ].
-Proof. reflexivity. Qed.
-
 Lemma sndValid `{GenericTypingProperties} {l Γ Γ' F F' G G'} (VΓ : [||-v Γ ≅ Γ'])
     (VF : [Γ ||-v< l > F ≅ F' | VΓ ])
     (VG : [Γ ,, F ||-v< l > G ≅ G' | validSnoc VΓ VF])

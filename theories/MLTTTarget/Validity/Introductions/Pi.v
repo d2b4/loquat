@@ -10,10 +10,9 @@
     simpleArrValid). D5's validity is not indexed by derivations, so
     the inversions to the domain and codomain (validΠdom, validΠcod)
     are not needed: application takes the codomain's reducibility from
-    that of the function's type under the substitutions. The theorems,
-    and the substitution lemma [up_subst_scons_wk] that the files of Σ
-    types read, are instances of LibLogRel's
-    ValidityIntroPiProp, at D5's terms and relation.
+    that of the function's type under the substitutions. The theorems
+    are instances of LibLogRel's ValidityIntroPiProp, at D5's terms and
+    relation.
 
     The file is D3's MLTTUniverses.Validity.Introductions.Pi,
     unchanged but for its imports, which give D5's terms and
@@ -44,11 +43,6 @@ Section Pi.
   Local Notation h_tmtrans := (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h').
   Local Notation h_conv := (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h').
   Local Notation h_wk := (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h).
-
-  (** The codomain of a Π type under a weakened substitution. *)
-  Lemma up_subst_scons_wk {Δ Δ'} (ρ : Δ' ≤ Δ) t a σ :
-    t[up_term_term σ][a .: (ρ >> tRel)] = t[a .: fun n => (σ n)⟨ρ⟩].
-  Proof. exact (ValidityIntroPiProp.up_subst_scons_wk_prop (Rel := tRel) ρ t a σ). Qed.
 
   Theorem VTyEq_prod {l Γ F F' G G'} :
     [Γ ||-v<l> F ≅ F'] -> [Γ ,, F ||-v<l> G ≅ G'] ->

@@ -8,9 +8,8 @@
     reflect_Nat to the end; the lemmas before it are in
     MLTTSigmaId.LogicalRelation.NeutralLemmas. The lemmas are generic over
     the terms and come from LibLogRel.LogRelNeutral, which this file
-    re-exports; reflect_Id and reflectLR, headline theorems, and var0conv
-    and var0, at this system's variables, are restated here and proved by
-    the library's.
+    re-exports; reflect_Id and reflectLR, headline theorems, are restated
+    here and proved by the library's.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
 
@@ -28,9 +27,7 @@ Set Universe Polymorphism.
 (** The lemmas are generic over the terms and come from
     LibLogRel.LogRelNeutral, which this file re-exports; reflect_Id and
     reflectLR, headline theorems, are stated here for this system's
-    logical relation, and var0conv and var0 at tRel 0, so that eapply
-    meets the variable rather than the library's Rel 0, which it would
-    unify with the head of a substitution. *)
+    logical relation. *)
 
 Theorem reflect_Id `{GenericTypingProperties} {l Γ A B}
   (IA : [Γ ||-Id<l> A ≅ B]) : reflect (LRId' IA).
@@ -39,17 +36,3 @@ Proof. exact (LogRelNeutral.reflect_Id IA). Qed.
 Theorem reflectLR `{GenericTypingProperties} {l Γ A B}
   (RA : [Γ ||-<l> A ≅ B]) : reflect RA.
 Proof. exact (LogRelNeutral.reflectLR RA). Qed.
-
-Lemma var0conv `{GenericTypingProperties} {l Γ A A' B'}
-  (RA : [Γ ,, A ||-<l> A' ≅ B']) :
-  [Γ,, A |- A⟨↑⟩ ≅ A'] ->
-  [Γ |- A] ->
-  [Γ ,, A ||-<l> tRel 0 : A' | RA].
-Proof. exact (LogRelNeutral.var0conv RA). Qed.
-
-Lemma var0 `{GenericTypingProperties} {l Γ A A' B'}
-  (RA : [Γ ,, A ||-<l> A' ≅ B']) :
-  A⟨↑⟩ = A' ->
-  [Γ |- A] ->
-  [Γ ,, A ||-<l> tRel 0 : A' | RA].
-Proof. exact (LogRelNeutral.var0 RA). Qed.

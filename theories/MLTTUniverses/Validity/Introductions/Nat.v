@@ -114,22 +114,6 @@ Section Nat.
 
   (** ** The β rules of the recursor *)
 
-  (** The typing of the recursor's arguments under a substitution. *)
-  Lemma VTmEq_natElim_ty {l Γ P hz hs S Δ σ σ'} :
-    [Γ ,, tNat ||-v<l> P] -> [Γ ||-v<l> hz : P[tZero..]] ->
-    [Γ ||-v<l> hs : elimSuccHypTy P] -> VCtx Γ S -> S Δ σ σ' ->
-    inhabited ([Δ ,, tNat |- P[up_term_term σ]] ×
-      [Δ |- hz[σ] : P[up_term_term σ][tZero..]] ×
-      [Δ |- hs[σ] : elimSuccHypTy P[up_term_term σ]]).
-  Proof.
-    intros hP hhz hhs h hσ.
-    destruct (ValidityIntroNatProp.VTmEq_natElim_ty_prop (Nat := tNat) (Zero := tZero)
-      elimSuccHypTy e_nat e_zero e_hyp_subst RedTyEq RedTmEq h_level h_refl_l h_tysym
-      h_tmsym h_tmtrans h_conv h_wk h_escty h_esctm h_var0 hP hhz hhs h hσ)
-      as [[[tyP tyz] tys]].
-    exact (inhabits (tyP, (tyz, tys))).
-  Qed.
-
   Theorem VTmEq_natElim_zero {l Γ P hz hs} :
     [Γ ,, tNat ||-v<l> P] -> [Γ ||-v<l> hz : P[tZero..]] ->
     [Γ ||-v<l> hs : elimSuccHypTy P] ->

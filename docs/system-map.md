@@ -844,25 +844,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- The (p6) moves into `LibLogRel` left restated lemmas that nothing in
-  `theories/` or `audit/` reads: `var0` and `var0conv` in
-  `LogicalRelation/Neutral.v`, `elimSuccHypTy_subst` in
-  `LogicalRelation/Introductions/Nat.v` and `subst_fst` in
-  `Validity/Introductions/Sigma.v`, in D2 and in D2-W; and their
-  siblings `up_subst_scons_wk` in `Validity/Introductions/Pi.v` and
-  `VTmEq_natElim_ty` in `Validity/Introductions/Nat.v` of D3 and of D5
-  (left by 316397fb and 3230df0a), and `conv_ctx_refl_l` in D1's
-  `TypingProperties/Boundary.v` and `conv_neu_refl` in D1's
-  `TypingProperties/NeutralConv.v`. None is a headline theorem. Fixing
-  it removes fourteen declarations no proof needs, and headers that
-  give a reason for them that no longer holds (D2's and D2-W's
-  `Neutral.v`, "so that eapply ..."; D3's and D5's `Pi.v`, "the
-  substitution lemma that the files of Σ types read"). Nothing builds on them. Fix in one
-  batch: delete the fourteen, deleting from both copies of any pair in
-  `scripts/duplicate-exceptions.txt`, update those headers, the D1
-  headers that name them as the end of the adapted part, and any
-  ledger row naming them; rerun the reader scan after deleting, since a
-  deletion can orphan a helper.
 - D4's and D5's restatements of `LibLogRel`'s univalence lemmas at
   their own terms are read by nothing in `theories/` or `audit/`:
   `isContr_ren`, `isProp_ren`, `fiber_ren`, `isEquiv_ren`,

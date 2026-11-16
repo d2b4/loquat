@@ -7,8 +7,7 @@
     lemmas are generic over the terms and come from
     LibLogRel.LogRelIntroNat, which this file re-exports;
     natElimRedEq, a headline theorem, is restated here and proved by
-    the library's, and elimSuccHypTy_subst, a lemma on this system's
-    definition of elimSuccHypTy, stays here.
+    the library's.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
 
@@ -21,19 +20,6 @@ From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
 From Loquat.LibLogRel Require Export LogRelIntroNat.
 
 Set Universe Polymorphism.
-
-(** The substitution of the type of the successor case, by computation
-    on this system's definition. *)
-Lemma elimSuccHypTy_subst {P} σ :
-  elimSuccHypTy P[up_term_term σ] = (elimSuccHypTy P)[σ].
-Proof.
-  unfold elimSuccHypTy.
-  cbn. rewrite shift_up_eq.
-  erewrite liftSubstComm.
-  rewrite up_liftSubst_eq.
-  now rewrite wk1_ren.
-  Unshelve. all: tea; constructor.
-Qed.
 
 (** The lemmas are generic over the terms and come from
     LibLogRel.LogRelIntroNat, which this file re-exports; natElimRedEq,

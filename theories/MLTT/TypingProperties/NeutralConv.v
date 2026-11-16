@@ -1,12 +1,12 @@
 (** Properties of the declarative neutral conversion of the MLTT core:
-    stability under weakening, soundness, boundaries, generation and
-    reflexivity, and the equivalence of injectivity of neutral
-    destructors with completeness of neutral conversion.
+    stability under weakening, soundness, boundaries and generation, and
+    the equivalence of injectivity of neutral destructors with
+    completeness of neutral conversion.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/NeutralConvProperties.v at commit
-    9ca549d, its section NeuConvProperties up to conv_neu_refl, without
+    9ca549d, its section NeuConvProperties up to conv_neu_neu_inj, without
     the cases of projections and J.
 
     System: MLTT. Layer: syntactic metatheory.
@@ -22,7 +22,7 @@ From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstance
   DeclarativeInduction.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
   DeclarativeBoundaries PropertiesDefinition SubstConsequences Stability
-  Boundary ConvCtx.
+  Boundary.
 
 Set Printing Primitive Projection Parameters.
 
@@ -176,19 +176,6 @@ Section NeuConvProperties.
     destruct net ; cbn in Hconv ; prod_hyp_splitter ; subst.
     all: depelim net' ; cbn ; refold.
     all: repeat eexists ; eauto using conv_neu_sound.
-  Qed.
-
-  Lemma conv_neu_refl Γ A n :
-    whne n ->
-    [Γ |- n : A] ->
-    [Γ |- n ~ n : A].
-  Proof.
-    intros wn Hty.
-    induction wn in A, Hty |- *.
-    all: eapply termGen' in Hty ; cbn in * ; prod_hyp_splitter ; subst.
-    all: eapply neuConvConv ; tea.
-    all: econstructor ; eauto.
-    all: now econstructor.
   Qed.
 
 End NeuConvProperties.
