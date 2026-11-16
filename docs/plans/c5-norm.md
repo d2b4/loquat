@@ -41,10 +41,24 @@ in its commit message.
           - (n5d5e2c) Its case at a successor, through the step under
             the predecessor and the recursive call (the motive of the
             induction and its cases at zero and at a neutral are
-            `GluingNatrecIh.v`'s), and the induction on
-            the scrutinee's well-founded predecessors (NbeNwf.v's
-            `nwf`), since the recursive call must be glued at every
-            later stage, where the predecessor can read a longer numeral.
+            `GluingNatrecIh.v`'s; the substitution extended by the
+            predecessor and the recursive call, from `natrec_ih` at the
+            predecessor at every later stage, is `GluingNatrecRec.v`'s
+            `genv_natrec_rec`), and the induction on the scrutinee's
+            well-founded predecessors (NbeNwf.v's `nwf`), since the
+            recursive call must be glued at every later stage, where the
+            predecessor can read a longer numeral. In parts, in order:
+            - (n5d5e2c2) `natrec_ih` at a scrutinee reading a successor
+              at the identity stage, from `natrec_ih` at its predecessor
+              at every later stage: the step glued at
+              `genv_natrec_rec` (the step's semantic judgment), moved
+              to the motive at the scrutinee in the model
+              (`cper_cnatrec_succ` through `ccof_natrec`, the step's
+              type by `csem_ty_eq_of` and `gl_model`) and along
+              `natrec`'s computation rule at a successor.
+            - (n5d5e2c3) `natrec_ih` at every glued scrutinee, by
+              induction on `nwf` of its readings, as NbeSemNatrec.v's
+              `natrec_nwf`.
           - (n5d5e2d) The rule `gsem_T_natrec`.
         - (n5d5e3) Sums: formation, the injections, the eliminator and
           the code.
