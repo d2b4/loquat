@@ -1,7 +1,8 @@
 (** Reducible Π types of D5: the Π type of a reducible domain and
     codomain family, the domain of a reducible Π type, application of
     reducibly equal functions to reducibly equal arguments, and simple
-    arrows, an instance of LibLogRel's LogRelIntroPiProp.v.
+    arrows: instances of LibLogRel's LogRelIntroParamProp.v,
+    LogRelIntroParamElimProp.v and LogRelIntroPiProp.v.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
@@ -21,11 +22,25 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.LogicalRelation Require Import Escape Irrelevance
-  Symmetry Transitivity Weakening Reduction Inversion Conversion InstKripke.
-From Loquat.LibLogRel Require LogRelIntroPiProp.
+  Symmetry Transitivity Weakening Reduction Inversion Conversion Neutral.
+From Loquat.LibLogRel Require LogRelIntroPiProp LogRelIntroParamProp
+  LogRelIntroParamElimProp.
 
 Section Pi.
   Context `{GenericTypingProperties}.
+
+  (** The relation's laws that the library's lemmas take. *)
+  Local Notation h_sym := (fun _ _ _ _ _ h => LogRel_sym h).
+  Local Notation h_trans := (fun _ _ _ _ _ _ _ _ h h' => LogRel_trans h h').
+  Local Notation h_esc := (fun _ _ _ _ _ h => escape h).
+  Local Notation h_esctm := (fun _ _ _ _ _ h => escape_RedTmEq h).
+  Local Notation h_irrel := (fun _ _ _ _ _ _ _ _ h h' => LogRel_irrel_tm h h').
+  Local Notation h_inv := (fun _ _ _ _ _ _ h => LogRel_prod_inv h).
+
+  (** A Π type reduces only to itself. *)
+  Lemma prod_red_inj {Γ F G F' G'} :
+    [Γ |- tProd F G :⤳*: tProd F' G'] -> F = F' /\ G = G'.
+  Proof. intros r; injection (redtywf_whnf r whnf_tProd); split; assumption. Qed.
 
   (** ** Π types *)
 
@@ -38,19 +53,12 @@ Section Pi.
       [Δ ||-<l> G[a .: (ρ >> tRel)] ≅ G'[b .: (ρ >> tRel)]]) ->
     [Γ ||-<l> tProd F G ≅ tProd F' G'].
   Proof.
-    intros wfΓ hF hG.
-    destruct (escape_RedTyEq (instKripke wfΓ hF)) as [[tyF tyF' cF]].
-    destruct (escape_RedTyEq (instKripkeFam wfΓ hF hG)) as [[tyG _ cG]].
-    destruct (escape_RedTyEq (instKripkeFam_at wfΓ hF hG tyF' ltac:(symmetry; exact cF)))
-      as [[_ tyG' _]].
-    pose (ΠA := Build_ParamRedTy tProd Γ (tProd F G) (tProd F' G') F F' G G'
-      (redtywf_refl (wft_prod tyF tyG)) (redtywf_refl (wft_prod tyF' tyG'))
-      tyF tyG tyF' tyG' cF (convty_prod tyF cF cG)).
-    exists (PiRedTmEq ΠA (fun Δ ρ a b => [Δ ||-<l> a ≅ b : F⟨ρ⟩])
-      (fun Δ ρ a b t u => [Δ ||-<l> t ≅ u : G[a .: (ρ >> tRel)]])).
-    eapply LRPi; [| |apply RelEquiv_refl].
-    - intros Δ ρ wfΔ; exact (RedTyEq_LogRel (hF Δ ρ wfΔ)).
-    - intros Δ a b ρ wfΔ hab; exact (RedTyEq_LogRel (hG Δ a b ρ wfΔ hab)).
+    exact (LogRelIntroParamProp.RedTyEq_param_prop LogRel h_sym h_trans h_esc
+      (fun _ _ _ _ h c t => RedTmEq_var0 h c t) (fun _ _ _ _ h => RedTyEq_LogRel h)
+      tProd (fun _ _ _ ΠA RA RB => PiRedTmEq ΠA RA RB)
+      (fun l _ _ _ _ ΠA RA RB hd hc he => LRPi l (LogRelBelow l) ΠA RA RB hd hc he)
+      (fun _ _ _ h h' => wft_prod h h') (fun _ _ _ _ _ h c c' => convty_prod h c c')
+      (fun _ _ h => redtywf_refl h)).
   Qed.
 
   (** ** Codomains at reducible arguments *)
@@ -59,32 +67,18 @@ Section Pi.
   Theorem RedTyEq_prod_dom {l Γ F F' G G'} :
     [Γ ||-<l> tProd F G ≅ tProd F' G'] -> [Γ ||-<l> F ≅ F'].
   Proof.
-    intros [R h].
-    destruct (LogRel_prod_inv h) as [ΠA [RA [RB [_ [_ [hdom _]]]]]].
-    pose proof (redtywf_whnf (redR _ _ _ _ ΠA) whnf_tProd) as eR.
-    injection eR as eDR eCR.
-    pose proof (hdom Γ wk_id (wfc_wft (domTyL _ _ _ _ ΠA))) as hF.
-    rewrite <- eDR, !wk_id_ren_on in hF; exists (RA Γ wk_id); exact hF.
+    exact (LogRelIntroParamProp.param_dom_prop LogRel tProd
+      (fun _ _ _ ΠA RA RB => PiRedTmEq ΠA RA RB) h_inv
+      (fun _ _ _ _ _ r => prod_red_inj r)).
   Qed.
 
   Theorem RedTyEq_cod_subst {l Γ F F' G G' u u'} :
     [Γ ||-<l> tProd F G ≅ tProd F' G'] -> [Γ ||-<l> u ≅ u' : F] ->
     [Γ ||-<l> G[u..] ≅ G'[u'..]].
   Proof.
-    intros [R h] huu'.
-    destruct (LogRel_prod_inv h) as [ΠA [RA [RB [_ [_ [hdom [hcod _]]]]]]].
-    pose proof (redtywf_whnf (redR _ _ _ _ ΠA) whnf_tProd) as eR.
-    injection eR as eDR eCR.
-    destruct (escape_RedTmEq huu') as [[tyu _ _]].
-    assert (wfΓ : [|- Γ]) by (eapply wfc_ty; exact tyu).
-    pose proof (hdom Γ wk_id wfΓ) as hF; rewrite !wk_id_ren_on in hF.
-    pose proof (hcod Γ u u' wk_id wfΓ (LogRel_irrel_tm huu' hF)) as hc.
-    rewrite <- eCR in hc.
-    replace (G[u .: (wk_id (Γ := Γ)) >> tRel]) with G[u..] in hc
-      by (now bsimpl).
-    replace (G'[u' .: (wk_id (Γ := Γ)) >> tRel]) with G'[u'..] in hc
-      by (now bsimpl).
-    exists (RB Γ wk_id u u'); exact hc.
+    exact (LogRelIntroParamProp.param_cod_prop LogRel h_esctm h_irrel tProd
+      (fun _ _ _ ΠA RA RB => PiRedTmEq ΠA RA RB) h_inv
+      (fun _ _ _ _ _ r => prod_red_inj r)).
   Qed.
 
   (** ** Application *)
@@ -93,32 +87,11 @@ Section Pi.
     [Γ ||-<l> t ≅ t' : tProd F G] -> [Γ ||-<l> u ≅ u' : F] ->
     [Γ ||-<l> tApp t u ≅ tApp t' u' : G[u..]].
   Proof.
-    intros [R [h htt']] huu'.
-    destruct (LogRel_prod_inv h) as [ΠA [RA [RB [eD [eC [hdom [hcod hE]]]]]]].
-    pose proof (redtywf_whnf (redR _ _ _ _ ΠA) whnf_tProd) as eR.
-    injection eR as eDR eCR.
-    apply hE in htt'; destruct htt' as [nfL nfR redt redt' _ _ _ eqApp].
-    destruct (escape_RedTmEq huu') as [[tyu tyu' _]].
-    assert (wfΓ : [|- Γ]) by (eapply wfc_ty; exact tyu).
-    pose proof (hdom Γ wk_id wfΓ) as hF.
-    rewrite <- eDR, !wk_id_ren_on in hF.
-    pose proof (LogRel_irrel_tm huu' hF) as hu.
-    pose proof (hcod Γ u u' wk_id wfΓ hu) as hc.
-    pose proof (eqApp Γ u u' wk_id wfΓ hu) as happ.
-    rewrite <- eCR in hc.
-    replace (G[u .: (wk_id (Γ := Γ)) >> tRel]) with G[u..] in hc
-      by (now bsimpl).
-    replace (G[u' .: (wk_id (Γ := Γ)) >> tRel]) with G[u'..] in hc
-      by (now bsimpl).
-    rewrite !wk_id_ren_on in happ.
-    pose proof (proj1 (LogRel_trans hc (LogRel_sym hc))) as hc'.
-    destruct (escape hc) as [[_ _ cG]].
-    unfold outTy in redt, redt'; rewrite eD, eC in redt, redt'.
-    exists (RB Γ wk_id u u'); split; [exact hc'|].
-    eapply (LogRel_redSubstTmEq hc' happ).
-    - eapply redtm_app; [exact (tmr_wf_red redt)|exact tyu].
-    - eapply redtm_conv; [eapply redtm_app; [exact (tmr_wf_red redt')|exact tyu']|].
-      symmetry; exact cG.
+    exact (LogRelIntroParamElimProp.RedTmEq_app_prop (Prod := tProd) (Lam := tLambda)
+      (App := tApp) LogRel h_sym h_trans h_esc h_esctm h_irrel
+      (fun _ _ _ _ _ _ _ _ _ h h' r r' => LogRel_redSubstTmEq h h' r r') h_inv
+      (fun _ _ _ _ _ r => prod_red_inj r) (fun _ _ _ _ _ _ r t => redtm_app r t)
+      (fun _ _ _ _ _ r c => redtm_conv r c)).
   Qed.
 
   (** ** Simple arrows *)
