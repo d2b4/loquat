@@ -844,3 +844,38 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
+
+- Twenty-three imports in twenty files of section 6 are not needed, and
+  removing each spares its file a module it loads by no other route.
+  Eight are D3's (`theories/MLTTUniverses/`): `AutoSubst/AstLaws.v`'s
+  `AstComp`, `Syntax/NormalFormsCanonical.v`'s `Context`,
+  `Syntax/UntypedReduction.v`'s `Weakening`, `Syntax/Weakening.v`'s
+  `NormalForms` and `NormalFormsCanonical`, `Syntax/WeakeningSimpl.v`'s
+  `Notations`, and `AlgorithmicInstances.v`'s and
+  `LogicalRelation/Definition/Def.v`'s `GenericAll`. Most were left by
+  the (p6) batches since `9060de84`, which moved the proofs that needed
+  them into `LibLogRel`. D5's copies of the first six files have the
+  same seven, D2's and D2-W's `Syntax/Weakening.v` import `Notations`,
+  and D1 has six: `Syntax/UntypedReduction.v`'s `Weakening`,
+  `Syntax/Weakening.v`'s `Context` and `NormalForms`,
+  `Syntax/WeakeningSimpl.v`'s `Notations`, `AlgorithmicInstances.v`'s
+  `GenericAll` and `LogicalRelation/Definition/Def.v`'s `Poly`. Each
+  removal alone compiles against the built tree. Fixing it shortens
+  these files' load closures; nothing builds on the imports. Fix in one
+  batch: remove them, the two of each `Syntax/Weakening.v` together,
+  rebuild, give any file above that relied on one of them the import
+  itself, keep the identical pairs of `scripts/duplicate-exceptions.txt`
+  identical, and rerun the static filter on D1 and D2's other files.
+- Four lemmas of D3 and their copies in D5 are not headline theorems,
+  and nothing in `theories/` or `audit/` reads them since the (p6)
+  batches moved their readers into `LibLogRel`:
+  `LogicalRelation/Introductions/Eta.v`'s `RedTmEq_app_wk` and
+  `eta_expand_subst_wk`, `LogicalRelation/Introductions/Universe.v`'s
+  `UCodeEq_conv` (which `LibLogRel`'s `UCodeEq_conv_prop` now states
+  generically) and `Validity/Introductions/Var.v`'s `VCtx_var` (likewise
+  `VCtx_var_prop`). The three files are identical pairs in
+  `scripts/duplicate-exceptions.txt`. Fixing it removes eight lemmas no
+  proof needs. Nothing builds on them. Fix in one batch: delete them
+  from both systems, fix the header of `Universe.v` that names
+  `UCodeEq_conv`, and rescan the three files' other declarations for
+  any the deletions leave unread.
