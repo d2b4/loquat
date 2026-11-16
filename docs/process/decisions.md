@@ -17,6 +17,66 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-16: owner decisions, relayed by another session, on reuse:
+  Loquat favours library-based reuse over copying, and builds an
+  extensible base, a collection of features that systems compose,
+  not a strict ladder of rungs. In the owner's words: "I want to
+  favor library based reuse techniques over copying in general", and
+  "I want to build a proper extensible base and so want to build as
+  if there will be more systems than simply c5 and c6. I'm not sure I
+  want the library to be built as if it is a strict ladder, it is more
+  a collection of features." The relaying session's review, of the
+  code at `75e91ecc`, found that C5 imports about 9% of what it uses
+  (through `LibCubical`, C1a and its `_Conj` variant), that about 66%
+  of the lines of its Norm files match C4's files of the same names,
+  and that (p6)'s 65 commits until then took 10,468 lines out of the
+  D-ladder's rungs and added 3,403, while `LibLogRel` gained 11,385.
+  Five changes, approved by the owner:
+  1. C5's Norm finishes as planned, by copy and edit
+     ([`../plans/c5-norm.md`](../plans/c5-norm.md)): only
+     `GluingFundamental.v` and `Soundness.v` are left to copy, the
+     rest being new mathematics under any route. Checkpoint: if Norm
+     has not landed after about 120 more commits whose subject begins
+     "C5:", counted after `e8175606`, the batch that reaches the count
+     records where Norm stands in the backlog and says so in its
+     commit message.
+  2. Standing rule: no new system or feature starts from a copy (the
+     duplicate check's near-copy threshold of 80%, extended to every
+     system, to files of other names, and, for anything begun after
+     C5's Norm, to `Nbe*`, `Eval*` and `Gluing*` files). It lands in
+     its own batch, which records it here.
+  3. Part (p6) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md)
+     continues, with a checkpoint: after 20 more (p6) batches, counted
+     after `75e91ecc`, one dated report, in the plan's (p6) section,
+     gives the identical pairs removed, the lines removed from the rungs
+     per batch, and whether a fix to a moved lemma now lands in one
+     file. If the rung lines removed per batch fall below about 80
+     (half the rate of about 160 until `75e91ecc`), what is left of
+     (p6)'s first item is recorded as a boundary and the item ends.
+  4. Part (p4) becomes a feature pilot that starts with the universe,
+     replacing its fragment of C1b-SNe's booleans and paths and the
+     circle: budget six batches, run after C5's Norm. Normalization is
+     built from features, each with its own modules over an interface
+     (its clauses, its case of the gluing relation and of the
+     fundamental lemma, its own induction and inversion principles):
+     booleans and Π with their universe codes first, then sums last,
+     with their code and their Kan case. At least one product is not a
+     prefix of the others (booleans and sums without Π, say). It stops
+     when adding sums edits a file of the universe, of Π or of the
+     booleans, or the definition of the relation, or when the
+     hand-written text exceeds the restated fragment by more than a
+     quarter, and its note says which. The note compares the result
+     with C5's Norm, where 70 commits were copying and 107 new
+     mathematics.
+  5. Flags, (f), is the fallback, with its own budget of six batches,
+     run only if item 4 stops: C5's 53 newer typing rules gated behind
+     one flag, C4 proved a fragment of C5, and C4's Safe, then its
+     Norm, derived from C5's. It stops if C4's Norm needs cases
+     reproved with the flag off. This replaces (p4)'s "the baseline
+     takes what remains of the six batches"; it is not run if item 4
+     succeeds, since a collection of features is the aim.
+  Unchanged: C5's Norm, then (p4), then the owner's decision (p5); the
+  interleaving of (p6); reviews and coherence fixes first.
 - 2026-11-15: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`), revising part of the entry below on the clauses
   of C5's gluing family at sums and identity types. A term's payload at

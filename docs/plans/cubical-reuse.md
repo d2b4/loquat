@@ -135,8 +135,9 @@ deduplication has been in the backlog since 2026-10-19.
   existing rung changes and rebuilds with it. In return Rocq checks
   each case analysis for coverage in one place, and large developments
   such as MetaRocq and LogRel-Coq keep one closed syntax. The vision's "Extension and
-  variation" starts exploration from open designs, so (f) comes later,
-  as the closed baseline the open routes are compared against in (p4).
+  variation" starts exploration from open designs, so (f) comes later:
+  since 2026-11-16, as (p4)'s fallback, run only if (p4)'s feature
+  pilot stops (decisions.md).
 - (g) Product Lines of Theorems' recipe (Delaware, Cook and Batory,
   OOPSLA 2011; `product-line-review.md`, "Reading: Product Lines of
   Theorems"), in plain Rocq: each type former a feature whose syntax and
@@ -280,29 +281,28 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   as near-copies under option (d); route (g) is not adopted (owner
   decision of 2026-11-13, on (p1b)'s evidence and an independent
   review of it). (p2) is decided.
-- (p4) Experiment, budget six batches, on a small fragment (C1b-SNe's
-  booleans and paths, then the circle): can normalization be built from
-  parts per type former, each in its own modules over an interface (its
-  clauses of evaluation and readback, its case of the gluing relation
-  and of the fundamental lemma), which a rung puts together?
-  - The test of extensibility: build the fragment without the circle,
-    then add the circle last. Count the files outside the circle's own
-    and the rung's assembly that had to change, and the existing
-    theorems rebuilt or rechecked for it; the aim is zero for both.
-  - The closed baseline, (f): the same fragment as one syntax under
-    flags, with the circle added last in the same way, so the note can
-    say what openness costs and what it saves. The open route comes
-    first; the baseline takes what remains of the six batches, and if
-    none remains it is the next experiment, before any decision on
-    C6's normalization.
-  - Outcomes: if adding the circle changes nothing outside its own
-    files and the assembly, and the parts cost no more than the
-    fragment restated (lines, batches, compile attempts), the open
-    route is proposed to the owner for C6's normalization. If the circle forces
-    edits to shared parts (a relation defined by recursion over every
-    type, say), the note records which interaction forced them, and
-    compares the open route's edits with the baseline's and with
-    restating per rung, so the choice for C6 rests on the three.
+- (p4) A feature pilot that starts with the universe, budget six
+  batches, run after C5's Norm and before C6 (owner decision of
+  2026-11-16, decisions.md, item 4, replacing the fragment of C1b-SNe's
+  booleans and paths and the circle that the decision of 2026-11-13
+  gave it). Loquat favours library-based reuse over copying, and
+  builds a collection of features that systems compose, not a strict
+  ladder of rungs (same decision). The question: can normalization be
+  built from features, each with its own modules over an interface (its
+  clauses, its case of the gluing relation and of the fundamental
+  lemma, and its own induction and inversion principles), which a
+  system puts together?
+  - The fragment: booleans and Π with their universe codes first; then
+    sums, last, with their code and their Kan case.
+  - Features, not a ladder: at least one product is not a prefix of
+    the others, for example booleans and sums without Π.
+  - It stops when either of these happens, and its note says which:
+    adding sums edits a file of the universe, of Π or of the booleans,
+    or the definition of the relation; or the hand-written text exceeds
+    the restated fragment by more than a quarter.
+  - The note compares the result with C5's Norm, where 70 commits were
+    copying and 107 were new mathematics (the relaying session's count
+    at `75e91ecc`).
   - Before writing it, read how the literature makes such proofs
     modular: Delaware, Oliveira and Schrijvers, "Meta-Theory à la
     Carte" (POPL 2013), and Sterling and Angiuli's gluing argument
@@ -311,11 +311,17 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     in full on 2026-11-13: `product-line-review.md`, "Reading: Sterling
     and Angiuli's normalization proof", says which of its parts are per
     former and which are closed over all formers.
-  - Leaves out Kan composition at the circle's interaction with Glue and
-    universes, and the decision procedure.
+  - Leaves out the decision procedure.
   - 136 of the 235 cubical pairs are normalization or gluing files, so
-    this decides where most of the copies go. It runs right after
-    C5's Norm is done, before C6 (owner decision of 2026-11-13).
+    this decides where most of the copies go.
+  - The fallback, flags (f), with its own budget of six batches, run
+    only if the pilot stops (same decision, item 5): C5's 53 newer
+    typing rules gated behind one flag, C4 proved a fragment of C5,
+    and C4's Safe, then its Norm, derived from C5's. It stops if C4's
+    Norm needs cases reproved with the flag off. This replaces the
+    closed baseline's taking what remained of the pilot's six batches;
+    it is not run if the pilot succeeds, since a collection of
+    features is the aim.
 - (p5) The owner decides on (p4)'s evidence whether its route is
   adopted. If it is, the existing rungs' normalization and gluing
   copies, C2 to C5, are converted to it, not only C6's built on it,
@@ -341,6 +347,13 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   Identical files that route (b) could not take in (p3), and files that
   differ between rungs, stay restated with their reasons: route (g) is
   not adopted (owner decision of 2026-11-13).
+  Checkpoint (owner decision of 2026-11-16, decisions.md, item 3):
+  after 20 (p6) batches counted after `75e91ecc`, one dated report,
+  here, gives the identical pairs removed, the lines removed from the
+  rungs per batch, and whether a fix to a moved lemma now lands in one
+  file. If the rung lines removed per batch fall below about 80 (half
+  the rate of about 160 until `75e91ecc`), what is left of the first
+  item is recorded as a boundary, and the item ends.
   A (p6) batch's commit message begins "Reuse (p6):", by which sessions
   count the batches since the last one. Delete (p6), and with it
   `selecting-work.md`'s "Interleaved refactoring", when its last item is

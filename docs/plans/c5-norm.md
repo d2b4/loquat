@@ -10,6 +10,14 @@ The pilot (p1) of [`cubical-reuse.md`](cubical-reuse.md) is done. Its
 second pilot, (p1b), and then its part (p3) run before the parts below
 (owner decisions of 2026-11-13, decisions.md); they resume once (p3)
 is done.
+Norm finishes by copy and edit (owner decision of 2026-11-16,
+decisions.md, item 1): of C4's files only `GluingFundamental.v` and
+`Soundness.v` are left to copy, the rest being new. Checkpoint: if
+Norm is still open after about 120 commits whose subject begins
+"C5:", counted after `e8175606`
+(`git log --oneline e8175606..main | grep -c ' C5:'`), the batch that
+reaches the count records where Norm stands in the backlog and says so
+in its commit message.
 
 - (n5) Gluing for soundness, which gives normalization: a term judged
   under no cofibration hypotheses equals the readback of its value, a
