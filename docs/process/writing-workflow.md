@@ -7,37 +7,47 @@ These steps add a system, or one property of an existing system.
    pinned commit, from a read-only checkout outside the repository, and
    record the commit in the system's ledger file under
    `docs/sources/ledger/`.
-2. **Write the header first.** Create `theories/<System>/<File>.v` with
+2. **Name where it lives.** Before creating a file, name where its
+   lemmas should live: in a library (`LibLogRel` for section 6,
+   `LibCubical` or C1a's `CartesianInterval` for section 7, `LibRen`,
+   `LibSteps`, `LibGrades` or `LibCert` elsewhere), when their statement
+   holds for more than one system or a sibling already states it; or in
+   the system's own directory, saying why (the feature is the system's
+   alone, or its statement differs). The map's "Features and their
+   libraries" says where each feature is held today. The plan in
+   `GOAL.md` names the choice (owner decision of 2026-11-16).
+3. **Write the header first.** Create `theories/<System>/<File>.v` with
    the header docstring that `docs/standards/file-layout.md` describes,
    and add its row to the system's file under `docs/sources/ledger/`
    (a new system gets a new file, listed in `docs/sources/ledger.md`).
    dune finds the file without a listing.
-3. **Specification before metatheory.** For a new system, write syntax,
+4. **Specification before metatheory.** For a new system, write syntax,
    typing and reduction or equality, with an `Example` for each
    judgment, and compile before stating any theorem.
-4. **State before proving.** Write each theorem with a temporary
+5. **State before proving.** Write each theorem with a temporary
    `Proof. Admitted.` and a `(* TODO: stuck *)` marker, compile, and fix
    the statement until it says what the map's property says.
-5. **Search before writing a helper.** Before stating a helper lemma,
+6. **Search before writing a helper.** Before stating a helper lemma,
    search for its statement with `Search` (through coq-lsp's query, or
-   `rocq_query`), in `LibLogRel` first, then the system's own files and
-   the libraries its row imports; use what is found instead of
-   restating it (owner request of 2026-10-20).
-6. **Prove**, choosing the binder representation and proof techniques
+   `rocq_query`), in the shared libraries first (`LibLogRel` and
+   `LibCubical`, owner decision of 2026-11-16), then the system's own
+   files and the other libraries its row imports; use what is found
+   instead of restating it (owner request of 2026-10-20).
+7. **Prove**, choosing the binder representation and proof techniques
    that suit the system (`docs/standards/binders.md` lists the binder
    options). Step through proofs with coq-lsp.
-7. **Audit.** Add each headline theorem to its audit file: `audit/Assumptions.v`
+8. **Audit.** Add each headline theorem to its audit file: `audit/Assumptions.v`
    for sections 1 to 5 of the map, `audit/Dependent.v` for section 6,
    `audit/DependentDec.v` for section 6's algorithms, and
    `audit/Cubical.v` for section 7. A cell that becomes `present` gets
    a line in `audit/cells.txt` naming its audit entries.
-8. **For a variant**, update or write its experiment note in
+9. **For a variant**, update or write its experiment note in
    `docs/experiments/` when the variant reaches the properties of the
    system it is compared with.
-9. **Run `make verify`**, then the review checklist. Commit the files,
-   the ledger rows, the audit lines and the updated map cells in one
-   commit whose message carries the plan, with "Current batch" in
-   `GOAL.md` cleared to `(none)`.
+10. **Run `make verify`**, then the review checklist. Commit the files,
+    the ledger rows, the audit lines and the updated map cells in one
+    commit whose message carries the plan, with "Current batch" in
+    `GOAL.md` cleared to `(none)`.
 
 If a proof stalls after several attempts, commit it as a stub, so the
 next session starts from the stuck point: keep its `Admitted` with the

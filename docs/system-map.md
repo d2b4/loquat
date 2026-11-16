@@ -584,6 +584,49 @@ batch adapts code.
   normalization or canonicity proof for a full cubical type theory was
   found.
 
+## Features and their libraries
+
+Each type former and shared technique, the systems that have it, and
+where its shared part is held: the library file, or the systems whose
+own files restate it (owner decision of 2026-11-16, item D of the
+follow-up, `docs/process/decisions.md`). A system's syntax and typing
+rules are its own in every section; the rows name the metatheory a
+library can hold for several systems: renaming, reduction sequences and
+grades in sections 1 to 5, the logical relation, validity and
+fundamental lemma in section 6, and typing laws, Kan composition and
+the open-terms model in section 7. Files are under `theories/`; a
+library file named as `X*.v` stands for its family. The table is
+updated by the batch that adds a feature, moves one into a library, or
+restates one; `scripts/check_map.py` does not read it.
+
+| Feature | Systems | Library file | Restated in |
+| --- | --- | --- | --- |
+| Renaming of de Bruijn terms and its laws | STLC, Linear, Graded, Fuzz, NumFuzz, Cost, AARA, Session, System T, System F; C1b to C5 | `LibRen/Renamings.v` | D1 to D5 and D2-W (each system's `AutoSubst/`, generated) |
+| Reduction sequences | STLC and its scoped and intrinsic variants, System T, System F, Graded, Fuzz, NumFuzz, Cost, Session | `LibSteps/Steps.v` | AARA (steps counted, its own) |
+| Grades and grade vectors | Graded, Fuzz, NumFuzz | `LibGrades/Grades.v`, `LibGrades/VectorsAt.v` | — |
+| Decider certificates | every `present` Dec cell | `LibCert/Decider.v`, `LibCert/PropDeciders.v`, `LibCert/TypeDeciders.v` | — |
+| Generic typing judgments and their per-former classes | D1 to D5, D2-W | `LibLogRel/GenericJudgments.v`, `LibLogRel/TermFormers.v`, `LibLogRel/GenericProperties.v` | — |
+| The logical relation and its laws | D1 to D5, D2-W (D4 by D3's) | `LibLogRel/LogRel*.v` (D2, D2-W, and D1's former parts), `LibLogRel/LogRel*Prop.v` (D3, D5) | D1 (its definition and laws) |
+| Validity and the fundamental lemma | D1 to D5, D2-W | `LibLogRel/Validity*.v`, `LibLogRel/Fundamental*.v` (D2, D2-W; their `*Prop.v` forms for D3, D5) | D1 |
+| Π | D1 to D5, D2-W; C1c to C5 | `LibLogRel/LogRelPi*.v`, `LibLogRel/ValidityIntroPi*.v`, `LibLogRel/FundamentalCasesPi.v`; `LibCubical/ComPiSigmaTypingRow.v`, `LibCubical/OpenKanPiRow.v` (C1c to C3) | D1's validity and fundamental cases |
+| Σ | D2 to D5, D2-W; C1c to C5 | `LibLogRel/LogRelSig*.v`, `LibLogRel/ValidityIntroSigma*.v`, `LibLogRel/FundamentalCasesSig.v`; `LibCubical/ComPiSigmaTypingRow.v`, `LibCubical/OpenKanSigmaRow.v` (C2, C3) | C1c's open Kan case |
+| Natural numbers | System T; D1 to D5, D2-W; C5 | `LibLogRel/LogRelNat*.v`, `LibLogRel/ValidityIntroNat*.v` | System T; D1's validity and fundamental cases; C5 |
+| Empty type | D1 to D5, D2-W; C5 | `LibLogRel/LogRelEmpty*.v`, `LibLogRel/ValidityIntroEmpty*.v` | D1's validity and fundamental cases; C5 |
+| Identity types | D2 to D5 (judgmental J), D2-W (weak J); C5 (Swan's) | `LibLogRel/LogRelId*.v`, `LibLogRel/ValidityIntroId*.v`, `LibLogRel/FundamentalCasesId*.v` | C5 |
+| Universes and their codes | D1 (one), D3 to D5 (a hierarchy); C4, C5 | `LibLogRel/LogRelUniverse*.v`, `LibLogRel/LogRelIntroCodeParamProp.v`, `LibLogRel/ValidityIntroUniverse*.v`; `LibCubical/ComU.v`, `LibCubical/ComUTyping.v` | C4 and C5's normalization |
+| Booleans | STLC and its variants; D5; C1b to C5 | — | each of them |
+| Unit and binary sums | D5; C5 | — | each of them |
+| Univalence and resizing as context variables | D4, D5 | `LibLogRel/UnivalenceAxioms*.v` | — |
+| The interval and its cofibrations | C1a to C5 | C1a's `CartesianInterval/`, read by every cubical row; C1a-Conj's `CartesianInterval_Conj/` for C5 | — |
+| Dimension and term substitution | C1b to C5 | `LibCubical/DimSubst.v`, `LibCubical/TermSubst.v` (C1c to C5) | C1b (its term substitution's laws) |
+| Kan composition: coercion, composition, filling | C1b to C5 | `LibCubical/KanTyping.v`, `LibCubical/KanSystems.v` (C1b); `LibCubical/KanTypingRow.v`, `LibCubical/KanSystemsRow.v`, `LibCubical/FillTypingRow.v` (C1c to C5) | — |
+| Path types | C1b to C5 | `LibCubical/ComPathTyping.v` (C1b), `LibCubical/ComPathTypingRow.v` (C1c to C5), `LibCubical/OpenKanPathRow.v` (C1c to C3), `LibCubical/PathInversionRow.v` (C2, C3) | — |
+| Glue types and equivalences | C2, C2-Plain, C3 to C5 | `LibCubical/GlueTypingRow.v`, `LibCubical/WeakGlueTypingRow.v`, `LibCubical/ComGlue*.v`, `LibCubical/Equivalences.v`, `LibCubical/EquivTypingRow.v`, `LibCubical/FiberTypingRow.v` | C2-Plain (its fragment's own rules) |
+| The circle | C3 to C5 | `LibCubical/CircleTyping.v` | — |
+| The open-terms completeness model | C1b to C3 | `LibCubical/Open*Row.v`, `LibCubical/OpenGlue.v`, `LibCubical/OpenKanGlue.v` (C2, C3; C1c for its formers but Σ) | C1b; C1c's case at Σ |
+| Normalization by evaluation and gluing | C1b to C5 and their variants | — | each of them (`Nbe*`, `Eval*`, `Gluing*`; the subject of part (p4) of `docs/plans/cubical-reuse.md`) |
+| Polymorphism | System F | — | System F |
+
 ## Experiments
 
 Each experiment compares techniques by building variants of one

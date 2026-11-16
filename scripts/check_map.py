@@ -40,6 +40,19 @@ def read_lines(path):
     return lines
 
 
+def system_lines(lines):
+    """The map's lines with every table row outside the numbered
+    sections ("## 1. ...") blanked, so that other tables, such as the
+    section "Features and their libraries", are not read as system
+    rows."""
+    out, numbered = [], False
+    for line in lines:
+        if line.startswith("## "):
+            numbered = re.match(r"## [0-9]+\. ", line) is not None
+        out.append("" if line.startswith("| ") and not numbered else line)
+    return out
+
+
 def row_key(line):
     """A table row's key: its ID (`D3`, `C1b-SNe`) or, without one, the
     directory its System cell names; None for headers and other rows.
@@ -191,7 +204,7 @@ def run(root):
     def warn(msg):
         print(f"map: warning: {msg}", file=sys.stderr)
 
-    lines = read_lines(os.path.join(root, MAP))
+    lines = system_lines(read_lines(os.path.join(root, MAP)))
 
     # Notes rule (system-map.md, "Notes").
     for key, n in note_lines(lines):

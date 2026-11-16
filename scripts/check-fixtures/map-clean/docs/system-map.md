@@ -28,6 +28,15 @@ Notes.
 - D1 has a note.
   continued, line 2.
 
+## Features and their libraries
+
+A table outside the numbered sections, which the check does not read
+as system rows.
+
+| Feature | Systems | Library file | Restated in |
+| --- | --- | --- | --- |
+| X1. Booleans (`LibX/`) | present | `LibX/Bool.v` | — |
+
 ## Coherence defects
 
 None.
