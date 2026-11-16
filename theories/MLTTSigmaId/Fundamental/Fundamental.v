@@ -2,7 +2,8 @@
     every declarative judgment is valid, for any instance of the generic
     typing interface (Fundamental), and so are well-typed and
     convertible substitutions (Fundamental_subst,
-    Fundamental_subst_conv).
+    Fundamental_subst_conv), these as instances of LibLogRel's
+    FundamentalSubst.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -17,10 +18,9 @@
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeInstances DeclarativeInduction.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
-From Loquat.MLTTSigmaId.Validity Require Import Validity Irrelevance Escape.
 From Loquat.LibLogRel Require Import FundamentalDef FundamentalCases FundamentalCasesPi
   FundamentalCasesSig FundamentalCasesConv FundamentalCasesId
-  FundamentalCasesIdElim.
+  FundamentalCasesIdElim FundamentalSubst.
 From Loquat.MLTTSigmaId.Validity.Introductions Require Import IdElim.
 From Loquat.MLTTSigmaId.Fundamental Require Import CasesId.
 
@@ -107,24 +107,18 @@ Lemma Fundamental : (forall Γ : context, [ |-[ de ] Γ ] -> FundCon (ta := ta) 
 
 (** ** Well-typed substitutions are also valid *)
 
+  (** The inversion of a context extension, a hypothesis of LibLogRel's
+      FundamentalSubst. *)
+  Lemma wf_cons_inv Γ A : [|-[de] Γ,, A] -> [|-[de] Γ] × [Γ |-[de] A].
+  Proof. now inversion 1. Qed.
+
   Corollary Fundamental_subst Γ Δ σ (wfΓ : [|-[ta] Γ ]) :
     [|-[de] Δ] ->
     [Γ |-[de]s σ : Δ] ->
     FundSubst Γ Δ wfΓ σ.
   Proof.
-    intros HΔ.
-    induction 1 as [|σ Δ A Hσ IH Hσ0].
-    - exists validEmpty.
-      now constructor.
-    - inversion HΔ as [|?? HΔ' HA] ; subst ; clear HΔ ; refold.
-      destruct IH ; tea.
-      apply Fundamental in Hσ0 as [?? Hσ0].
-      eapply Fundamental in HA as [].
-      unshelve econstructor.
-      1: now eapply validSnoc.
-      unshelve econstructor.
-      + now eapply irrelevanceSubst.
-      + now eapply redValidTm'.
+    apply FundamentalSubst.Fundamental_subst.
+    all: first [exact wf_cons_inv|intros; now apply Fundamental].
   Qed.
 
   Corollary Fundamental_subst_conv Γ Δ σ σ' (wfΓ : [|-[ta] Γ ]) :
@@ -132,20 +126,8 @@ Lemma Fundamental : (forall Γ : context, [ |-[ de ] Γ ] -> FundCon (ta := ta) 
     [Γ |-[de]s σ ≅ σ' : Δ] ->
     FundSubstConv Γ Δ wfΓ σ σ'.
   Proof.
-    intros HΔ.
-    induction 1 as [|σ τ Δ A Hσ IH Hσ0].
-    - unshelve econstructor.
-      1: eapply validEmpty.
-      all: now econstructor.
-    - inversion HΔ as [|?? HΔ' HA] ; subst ; clear HΔ ; refold.
-      destruct IH ; tea.
-      apply Fundamental in Hσ0 as [?? Hστ] ; cbn in *.
-      eapply Fundamental in HA as [? HA].
-      unshelve econstructor.
-      + now eapply validSnoc.
-      + unshelve econstructor.
-        1: now eapply irrelevanceSubst.
-        eapply irrLREq; [reflexivity| now eapply redValidTm].
+    apply FundamentalSubst.Fundamental_subst_conv.
+    all: first [exact wf_cons_inv|intros; now apply Fundamental].
   Qed.
 
 End Fundamental.

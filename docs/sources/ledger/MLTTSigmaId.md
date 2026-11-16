@@ -114,7 +114,7 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/Validity/Introductions/Id.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Id.v` at `9ca549d`, up to `idElimMotiveScons2Red`; since 2026-11-13 its validity lemmas are in `LibLogRel/ValidityIntroId.v`, which this file re-exports, restating `IdValidU` and `reflValid` |
 | `MLTTSigmaId/Validity/Introductions/IdElim.v` | adapted | LogRel-Coq `theories/Validity/Introductions/Id.v` at `9ca549d` [44] |
 | `MLTTSigmaId/Fundamental/CasesId.v` | ported | The same file, the case `FundTmEqIdElimRefl`; the others at identity types moved to `LibLogRel/FundamentalCasesId.v` on 2026-11-14, and J's and its congruence's to `LibLogRel/FundamentalCasesIdElim.v` on 2026-11-15 |
-| `MLTTSigmaId/Fundamental/Fundamental.v` | ported | The same file, from `Fundamental` to the end |
+| `MLTTSigmaId/Fundamental/Fundamental.v` | ported | The same file, from `Fundamental` to the end; the proofs of `Fundamental_subst` and `Fundamental_subst_conv` moved to `LibLogRel/FundamentalSubst.v` on 2026-11-15 |
 | `MLTTSigmaId/TypingProperties/NormalisationDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/NormalisationDefinition.v` at `9ca549d` [45] |
 | `MLTTSigmaId/TypingProperties/DeepNormDefinition.v` | adapted | The same file, deep normalisation up to its induction principle; the example `dnorm_succ_zero` written here |
 | `MLTTSigmaId/TypingProperties/DeepNormProperties.v` | adapted | The same file, its lemmas `dnf_whnf`, `dnf_ren` and `dnf_det` |

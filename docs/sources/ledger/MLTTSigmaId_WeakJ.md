@@ -111,7 +111,7 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/Validity/Introductions/Id.v` | adapted | `MLTTSigmaId/Validity/Introductions/Id.v`, unchanged but for its imports; since 2026-11-13 its validity lemmas are in `LibLogRel/ValidityIntroId.v`, which this file re-exports, restating `IdValidU` and `reflValid` |
 | `MLTTSigmaId_WeakJ/Validity/Introductions/IdElim.v` | adapted | `MLTTSigmaId/Validity/Introductions/IdElim.v`, with the validity of `tIdElimComp` in place of J's computation rule; `subst_subst_twice`, which nothing used, deleted on 2026-11-04; `IdElimValid`'s proof moved to `LibLogRel/ValidityIntroIdElim.v` on 2026-11-15, as D2's |
 | `MLTTSigmaId_WeakJ/Fundamental/CasesId.v` | written | The cases of `tIdElimComp`, in place of D2's `FundTmEqIdElimRefl` in `MLTTSigmaId/Fundamental/CasesId.v` [43] |
-| `MLTTSigmaId_WeakJ/Fundamental/Fundamental.v` | adapted | `MLTTSigmaId/Fundamental/Fundamental.v`, with the cases of `tIdElimComp` in place of J's computation rule |
+| `MLTTSigmaId_WeakJ/Fundamental/Fundamental.v` | adapted | `MLTTSigmaId/Fundamental/Fundamental.v`, with the cases of `tIdElimComp` in place of J's computation rule; the proofs of `Fundamental_subst` and `Fundamental_subst_conv` moved to `LibLogRel/FundamentalSubst.v` on 2026-11-15 |
 | `MLTTSigmaId_WeakJ/TypingProperties/NormalisationDefinition.v` | adapted | `MLTTSigmaId/TypingProperties/NormalisationDefinition.v` [44] |
 | `MLTTSigmaId_WeakJ/TypingProperties/DeepNormDefinition.v` | adapted | `MLTTSigmaId/TypingProperties/DeepNormDefinition.v`, from the same LogRel-Coq file [45] |
 | `MLTTSigmaId_WeakJ/TypingProperties/DeepNormProperties.v` | adapted | `MLTTSigmaId/TypingProperties/DeepNormProperties.v`, from the same LogRel-Coq file [46] |

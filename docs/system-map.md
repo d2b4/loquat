@@ -844,18 +844,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- D1, D2 and D2-W prove `Fundamental_subst` and
-  `Fundamental_subst_conv` (`Fundamental/Fundamental.v`, 39 lines)
-  word for word, and in D2 and D2-W over `LibLogRel`'s `FundSubst`,
-  `FundSubstConv`, `WellSubst` and `ConvSubst`: only the row's
-  fundamental lemma and the inversion of its context formation are the
-  row's. Fixing it states them once for D2 and D2-W. What builds on
-  them: each row's `TypingProperties/Substitution.v`. Fix in one batch:
-  state both in `LibLogRel` beside `FundamentalDef.v`, taking the
-  fundamental lemma for types and terms and the inversion of a
-  context extension as hypotheses, and make D2's and D2-W's copies
-  instances; D1's are over its own `Fundamental/Definitions.v` records,
-  so the batch says whether they can take the library's too, or why not.
 - The backlog's line of 2026-10-20 on the duplicate-exception groups
   still names `Fundamental/` among the groups of D1 with D2, D1 with
   D2-W and D2 with D2-W, which `scripts/duplicate-exceptions.txt` no
