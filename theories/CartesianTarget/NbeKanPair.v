@@ -6,8 +6,8 @@
     though [ckv] of a pair is not closed under [TE_split]. The laws are
     those of [ckv] that the congruences of [idJ] read of a pair: its
     equality, its Kan predicate along a line, its left side, and the
-    pair under a shift or a substitution of dimensions, under weaker
-    hypotheses and under weakening, the last through the Kan predicate
+    pair under a shift or a substitution of dimensions and under
+    weakening, the last through the Kan predicate
     under a semantic substitution of terms ([ckan_line_subst]). A part
     of C5's Norm (docs/plans/c5-norm.md).
 
@@ -68,13 +68,6 @@ Lemma ckp_dshift phi Gamma A A' : ckp phi Gamma A A' ->
 Proof.
   intros (H & K & L); exact (Logic.conj (csv_dsubst dshift _ _ _ _ H)
     (Logic.conj (ckanv_dshift _ _ _ _ K) (ckv_dshift _ _ _ _ L))).
-Qed.
-
-Lemma ckp_le psi phi Gamma A A' : CartesianInterval_Conj.Stability.cof_le psi phi ->
-  ckp phi Gamma A A' -> ckp psi Gamma A A'.
-Proof.
-  intros Hle (H & K & L); exact (Logic.conj (csv_le _ _ _ _ _ Hle H)
-    (Logic.conj (ckanv_le _ _ _ _ _ Hle K) (ckv_le _ _ _ _ _ Hle L))).
 Qed.
 
 (** * Substitutions of terms *)

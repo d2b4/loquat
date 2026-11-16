@@ -52,19 +52,6 @@ Lemma cgsrel_shift phi Gamma PT cg kg A a0 a1 a a' p p' :
     (ty_dshift A) (tm_dshift a0) (tm_dshift a1) (cshift a) (cshift a') (tm_dshift p) (tm_dshift p').
 Proof. exact (cgsrel_dsubst dshift phi Gamma PT cg kg A a0 a1 a a' p p'). Qed.
 
-Lemma cgsrel_le psi phi Gamma PT cg kg A a0 a1 a a' p p' : cof_le psi phi ->
-  cgsrel phi Gamma PT cg kg A a0 a1 a a' p p' -> cgsrel psi Gamma PT cg kg A a0 a1 a a' p p'.
-Proof.
-  intros Hi ((Ha & Ha') & Hp).
-  exact (Logic.conj (Logic.conj (entails_le _ _ _ Ha (cof_le_cons _ _ a Hi))
-    (entails_le _ _ _ Ha' (cof_le_cons _ _ a' Hi))) (cgv_le _ _ _ _ _ _ _ _ _ Hi Hp)).
-Qed.
-
-(** A pair's data related to itself. *)
-Lemma cgsrel_refl phi Gamma PT cg kg A a0 a1 a p :
-  cgsdata phi Gamma PT cg kg A a0 a1 a p -> cgsrel phi Gamma PT cg kg A a0 a1 a a p p.
-Proof. intros D; split; [split; apply E_hyp; now left | exact (proj1 (proj2 (proj2 D)))]. Qed.
-
 (** A disjunction with equal right sides. *)
 Lemma cof_eq_or phi b a a' : cof_eq phi a a' -> cof_eq phi (cor b a) (cor b a').
 Proof.

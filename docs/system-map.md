@@ -844,25 +844,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C5's completeness model states seven guarded rules and laws that
-  nothing reads, beside the forms that its fundamental lemma
-  (`cfundamental`, landed) does read: in
-  `theories/CartesianTarget/`, `NbeSemGuardTransport.v`'s
-  `cgsem_transport`, `NbeSemGuardDc.v`'s `cgsem_transport_dc` and
-  `NbeSemGuardIdJ.v`'s `cgsem_idJ_pair` and `cgv_scontr_path`. Each is
-  the diagonal instance of its `_cong` form and is proved by applying it.
-  The others are `NbeSemGuardScontrCong.v`'s `cgsrel_le` and
-  `cgsrel_refl` (read only by `cgsem_idJ_pair`) and `NbeKanPair.v`'s
-  `ckp_le`. Also, `NbeDistinct.v`'s `ty_eq_empty_unit` and
-  `ty_eq_nat_sum` are neither read nor audited. They are distinctness
-  corollaries of `ty_eq_former` at C5's new formers. `audit/Cubical.v`
-  lists their sibling `ty_eq_id_path`, and C4's corollaries of the same
-  kind. Fixing it removes about 80 lines no proof needs and makes C5's
-  audit list match its distinctness results. Nothing builds on them,
-  and the completeness side is done, so none waits on an open part.
-  Fix in one batch: delete the seven and fix the headers that name
-  them; then list the two corollaries in `audit/Cubical.v` beside
-  `ty_eq_id_path`.
 - Thirteen near-copies of section 7 are not listed in
   `scripts/near-copies.txt`, so `make verify` warns on each. Twelve are
   in `theories/CartesianTarget/` and keep 83% to 92% of their lines from

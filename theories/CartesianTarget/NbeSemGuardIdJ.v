@@ -2,7 +2,7 @@
     (NbeSemGuard.v): [J] at a pair [(a0, (α, p))], the transport of its
     base along [scontr_path], typed from the pair's data at every
     substitution of dimensions (NbeSemGuardSdata.v's [cgsdata]), with
-    [scontr_path] at every substitution of dimensions, also between two
+    [scontr_path] at every substitution of dimensions between two
     pairs' data ([cgv_scontr_path_cong]), congruent in its motive, base
     and pair's data ([cgsem_idJ_pair_cong], at two pairs' data related
     by NbeSemGuardScontrCong.v's [cgsrel], types and motives related by
@@ -35,23 +35,7 @@ Proof.
   exact H.
 Qed.
 
-Theorem cgv_scontr_path phi Gamma PT cg kg A a0 a1 a p :
-  (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
-  cgsdata phi Gamma PT cg kg A a0 a1 a p -> ckv phi (PT :: Gamma) A A ->
-  (forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta (PT :: Gamma)) (tm_dsubst zeta a1)
-     (ty_dsubst zeta A)) ->
-  cgv_eq phi Gamma PT cg kg (scontr_path A a p) (scontr_path A a p)
-    (TPath (ty_dshift (singleton A a1)) (pair a1 (trefl a1)) (pair a0 (idpair a p))).
-Proof.
-  intros HU D K Ha1 zeta.
-  rewrite tm_dsubst_scontr_path; cbn [ty_dsubst tm_dsubst].
-  rewrite ty_dsubst_up_shift, ty_dsubst_singleton, tm_dsubst_trefl.
-  exact (cgsem_scontr_path _ _ _ _ _ _ _ _ _ _ (cgsdata_dsubst zeta _ _ _ _ _ _ _ _ _ _ D) HU
-    (ckv_dsubst _ zeta _ _ _ K) (Ha1 zeta) (csem_has_ty_dc_dsubst zeta _ _ _ _ Ha1 dshift)).
-Qed.
-
-(** [scontr_path] congruent at every substitution of dimensions, as
-    NbeSemGuardIdJ.v's [cgv_scontr_path]. *)
+(** [scontr_path] congruent at every substitution of dimensions. *)
 Theorem cgv_scontr_path_cong phi Gamma PT cg kg A A' a0 a1 a0' a1' a a' p p' :
   (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
   cgsdata phi Gamma PT cg kg A a0 a1 a p -> cgsdata phi Gamma PT cg kg A' a0' a1' a' p' ->
@@ -102,18 +86,4 @@ Proof.
     (ckv_le _ _ _ _ _ Hi (ckv_dshift _ _ _ _ K)) (csem_tm_le _ _ _ _ _ _ Hi (Ha1 dshift))
     (csem_tm_le _ _ _ _ _ _ Hi2 (csem_has_ty_dc_dsubst dshift _ _ _ _ Ha1 dshift)) (dvar 0)
     (E_hyp _ _ (in_eq _ _))).
-Qed.
-
-Theorem cgsem_idJ_pair phi Gamma PT cg kg A a0 a1 a p C c :
-  (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
-  cgsdata phi Gamma PT cg kg A a0 a1 a p -> ckv phi (PT :: Gamma) A A ->
-  (forall zeta, csem_has_ty (map (csubst zeta) phi) (dctx zeta (PT :: Gamma)) (tm_dsubst zeta a1)
-     (ty_dsubst zeta A)) ->
-  ckv phi (singleton A a1 :: PT :: Gamma) C C ->
-  cgv_eq phi Gamma PT cg kg c c (ty_subst1 (pair a1 (trefl a1)) C) ->
-  cgsem_tm_eq phi Gamma PT cg kg (idJ_pair A C c a p) (idJ_pair A C c a p)
-    (ty_subst1 (pair a0 (idpair a p)) C).
-Proof.
-  intros HU D K Ha1 KC; exact (cgsem_idJ_pair_cong phi Gamma PT cg kg A A a0 a1 a0 a1 a a p p C C c c HU D D
-    (cgsrel_refl _ _ _ _ _ _ _ _ _ _ D) (ckp_ckv _ _ _ _ HU K) Ha1 (ckp_ckv _ _ _ _ HU KC)).
 Qed.

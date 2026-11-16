@@ -55,21 +55,3 @@ Proof.
   rewrite tm_dsubst1_shift, ty_dsubst1_transport_line.
   refine (cgsem_tm_le _ _ _ _ _ _ _ _ _ _ Hbb); intros z Hz; apply E_hyp; now right.
 Qed.
-
-(** [transport] at a guarded path from [u] to [v], its motive judged
-    over every related substitution. *)
-Theorem cgsem_transport phi Gamma PT cg kg S C a q u v b :
-  (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
-  ckv (cshift_ctx phi) (dshift_ctx (S :: PT :: Gamma)) (ty_dshift C) (ty_dshift C) ->
-  csem_wf_ty phi (S :: PT :: Gamma) C ->
-  cgsem_tm_eq phi Gamma PT cg kg q q (TPath (ty_dshift S) u v) ->
-  cgsem_tm_eq (cshift_ctx phi) (dshift_ctx Gamma) (ty_dshift PT) (cshift cg) (tm_dshift kg)
-    (papp (tm_dshift q) (dvar 0)) (papp (tm_dshift q) (dvar 0)) (ty_dshift S) ->
-  cgsem_tm_eq (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) (ty_dshift PT) (cshift cg)
-    (tm_dshift kg) (tm_dshift b) (tm_dshift b) (ty_subst1 (papp (tm_dshift q) (dvar 0)) (ty_dshift C)) ->
-  cgsem_tm_eq phi Gamma PT cg kg b b (ty_subst1 u C) ->
-  cgsem_tm_eq phi Gamma PT cg kg (transport C a q b) (transport C a q b) (ty_subst1 v C).
-Proof.
-  intros HU K HC; apply (cgsem_transport_cong _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HU (ckp_ckv _ _ _ _ HU K) HC);
-    apply E_hyp; left; reflexivity.
-Qed.

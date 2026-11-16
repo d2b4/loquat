@@ -126,19 +126,6 @@ Proof.
   refine (cgsem_tm_le _ _ _ _ _ _ _ _ _ _ Hb1); intros z Hz; apply E_hyp; now right.
 Qed.
 
-Theorem cgsem_transport_dc phi Gamma PT cg kg S C a q u v b :
-  (forall j rho rho' delta, cereg rho -> cereg rho' -> cuhyps_kan j rho rho' delta) ->
-  ckv phi (S :: PT :: Gamma) C C ->
-  cgv_eq phi Gamma PT cg kg q q (TPath (ty_dshift S) u v) ->
-  cgsem_tm_eq (cshift a :: cshift_ctx phi) (dshift_ctx Gamma) (ty_dshift PT) (cshift cg) (tm_dshift kg)
-    (papp (tm_dshift q) (dvar 0)) (tm_dshift u) (ty_dshift S) ->
-  cgv_eq phi Gamma PT cg kg b b (ty_subst1 u C) ->
-  cgsem_tm_eq phi Gamma PT cg kg (transport C a q b) (transport C a q b) (ty_subst1 v C).
-Proof.
-  intros HU K; apply (cgsem_transport_dc_cong _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ HU (ckp_ckv _ _ _ _ HU K));
-    apply E_hyp; left; reflexivity.
-Qed.
-
 (** * Examples *)
 
 (** NbeSemGuard.v's boolean guarded by [true] where [⊤] holds, at every

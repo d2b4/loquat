@@ -2007,6 +2007,8 @@ Print Assumptions Loquat.CartesianTarget.NbeCompleteness.nbe_norm_ty.
 Print Assumptions Loquat.CartesianTarget.NbeDistinct.ty_eq_former.
 Print Assumptions Loquat.CartesianTarget.NbeDistinct.ty_eq_U_level.
 Print Assumptions Loquat.CartesianTarget.NbeDistinct.ty_eq_id_path.
+Print Assumptions Loquat.CartesianTarget.NbeDistinct.ty_eq_empty_unit.
+Print Assumptions Loquat.CartesianTarget.NbeDistinct.ty_eq_nat_sum.
 
 From Loquat.CartesianTarget Require NfOfInv NfOfNbe.
 
