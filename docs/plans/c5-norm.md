@@ -26,36 +26,11 @@ is done.
         `GluingKanBound.v` to `GluingKanAll.v`, with its cases at C5's
         new types, which are new proofs, in parts, in order (C4's import
         order):
-        - (n5d5c6) The Kan predicate at the lines of C5's new types,
-          new, in parts, in order (the natural numbers, the empty type and
-          unit are leaves, `GluingKanGnf.v`; sums are `GluingKanSum.v`'s
-          `gkan_sum`, from their parts):
-          - (n5d5c6c) identity types, from their parts, in parts, in order
-            (the stuck composition, glued as a neutral where the base and
-            the tube at every consistent clause are not all pairs, is
-            `GluingComIdNe.v`'s `gcom_id_ne`; where they are all pairs,
-            the facts that GluingComIdClauses.v's `com_id_pair_clauses`
-            takes are GluingIdClausePairs.v's `gip_clauses` (the tube's
-            pairs), GluingIdPart.v's `gip_base` (the base's),
-            GluingIdOverlap.v's `gio_overlap` (their agreement at the
-            unifier of two clauses joined) and GluingIdSource.v's
-            `gis_source` (the paths at the source equal to the base's)):
-            - (n5d5c6c3) `gkan_id`, as `gkan_sum`, in parts, in order (the
-              base's path and the tube's system of paths glued at the
-              environment of the composition at the path type are
-              GluingIdEnv.v's `gie_base` and `gie_tube`; the premises of
-              the composition at the path type are GluingIdPrem.v's
-              `gid_path_prem`, and the path of the composition at the
-              identity type, glued at the line's path type, is
-              GluingIdOut.v's `gid_out`):
-              - (n5d5c6c3d) `gkan_id`, in parts, in order (the cofibration
-                that the composition reads, where its base and its tube at
-                every consistent clause read pairs, is equivalent to
-                `com_id`'s joined one: GluingIdCof.v's `gid_cof`):
-                - (n5d5c6c3d2) `gkan_id`, by the case split of NbeKanIdNe.v's
-                  `id_kan_com`, as GluingKanSum.v's `gkan_sum`.
         - (n5d5c7) The induction over valid lines with its cases at C5's
-          new types: C4's `NbeUnatOfTeq.v` to `GluingKanAll.v`.
+          new types: C4's `NbeUnatOfTeq.v` to `GluingKanAll.v`. The cases
+          at sums and identity types are GluingKanSum.v's `gkan_sum` and
+          GluingKanId.v's `gkan_id`, which take the predicate at their
+          parts' lines (`gsum_parts_kan`, `gid_path_kan`).
       - (n5d5d) The circle's eliminator, C4's `GluingS1Stuck.v` to
         `GluingS1indRule.v`.
       - (n5d5e) The rules of the natural numbers, the empty type, unit,

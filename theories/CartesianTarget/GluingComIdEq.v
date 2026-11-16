@@ -9,7 +9,8 @@
     premises of the Kan predicate where the tube's paths at the source
     agree with [b0] on the cofibration ([com_id_tube]), and is constant
     on [com_id]'s cofibration, along its tube by [tsys_id_const] and along
-    a trivial direction by the base's ([com_id_typed]). The agreements on
+    a trivial direction by the base's ([com_id_const]), so that [com_id]
+    is typed ([com_id_typed]). The agreements on
     overlaps are hypotheses here; the gluing gives them.
 
     Source: Written here, following C5's GluingComSumEq.v ([com_sum_inj],
@@ -143,8 +144,9 @@ Proof.
   exact (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _ E0' dshift).
 Qed.
 
-(** [com_id] of the joined pair is typed: on its cofibration its path is constant. *)
-Lemma com_id_typed : has_ty [] Delta (com_id A a0 a1 r r' a (tcof c Cs) (tsys p Cs) cb b0) (ty_dsubst1 r' I).
+(** On the whole of [com_id]'s cofibration, the composition of the paths is constant. *)
+Lemma com_id_const : tm_eq [cor (cand a (csubst1 r' (tcof c Cs))) (cand (ceq r r') cb)] Delta
+  (com P r r' a (tsys p Cs) b0) refl' X'.
 Proof.
   set (cf := cor (cand a (csubst1 r' (tcof c Cs))) (cand (ceq r r') cb)).
   pose proof (proj2 (proj2 (proj2 (proj2 judg_cof_le))) _ _ _ _ _ com_id_const_tube (cand a (csubst1 r' (tcof c Cs)) :: [cf])
@@ -153,24 +155,35 @@ Proof.
     (cof_le_head _ _)) as E2.
   pose proof (wf_ty_dsubst1 [] Delta I r' HW) as HWr.
   pose proof (Hk [cf] _ _ Hcom) as Hc.
-  unfold com_id, ty_dsubst1, tm_dsubst1 in *; rewrite ?NbeSemIdJRead.ty_dsubst_tpath_shift, ?NbeSemIdJRead.tm_dsubst_plam_const in *; cbn [ty_dsubst] in *.
-  apply (T_idpair _ _ _ _ _ _ _ HWr (Hk [] _ _ Hcom)).
+  unfold ty_dsubst1, tm_dsubst1 in *; rewrite ?NbeSemIdJRead.ty_dsubst_tpath_shift, ?NbeSemIdJRead.tm_dsubst_plam_const in *; cbn [ty_dsubst] in *.
   pose proof (proj1 (proj2 judg_cof_le) _ _ _ HWr [cf] (fun _ (H : In _ []) => match H with end)) as HWc.
   destruct (wf_id_inv _ _ _ _ _ HWc) as (HA & H0 & H1).
   assert (Hends : tm_eq [cf] Delta (tm_dsubst (dscons r' dvar) a0) (tm_dsubst (dscons r' dvar) a1) (ty_dsubst (dscons r' dvar) A)).
   { apply (tm_eq_or _ _ _ _ _ _ _ (entails_head _ _) HA H0 H1).
     - exact (const_path_ends _ _ _ _ _ HWr _ (fun _ (H : In _ []) => match H with end) (proj2 (tm_eq_has_ty _ _ _ _ _ E1))).
     - exact (const_path_ends _ _ _ _ _ HWr _ (fun _ (H : In _ []) => match H with end) (proj2 (tm_eq_has_ty _ _ _ _ _ E2))). }
-  apply (tm_eq_or _ _ _ _ _ _ _ (entails_head _ _) (wf_id_path _ _ _ _ _ HWr _ (fun _ (H : In _ []) => match H with end)) Hc
+  exact (tm_eq_or _ _ _ _ _ _ _ (entails_head _ _) (wf_id_path _ _ _ _ _ HWr _ (fun _ (H : In _ []) => match H with end)) Hc
     (const_path_typed _ _ _ _ _ HWr _ (fun _ (H : In _ []) => match H with end) Hends) E1 E2).
+Qed.
+
+(** [com_id] of the joined pair is typed. *)
+Lemma com_id_typed : has_ty [] Delta (com_id A a0 a1 r r' a (tcof c Cs) (tsys p Cs) cb b0) (ty_dsubst1 r' I).
+Proof.
+  pose proof com_id_const as E.
+  pose proof (wf_ty_dsubst1 [] Delta I r' HW) as HWr.
+  pose proof (Hk [] _ _ Hcom) as Hc.
+  unfold com_id, ty_dsubst1, tm_dsubst1 in *; rewrite ?NbeSemIdJRead.ty_dsubst_tpath_shift, ?NbeSemIdJRead.tm_dsubst_plam_const in *; cbn [ty_dsubst] in *.
+  exact (T_idpair _ _ _ _ _ _ _ HWr Hc E).
 Qed.
 
 (** A composition at an identity type whose tube is a pair at every consistent clause of its
     cofibration and whose base is a pair is [com_id] of the joined pair and the base. *)
 Theorem com_id_pair : kan_ok [] Delta P r r' a (tsys p Cs) b0 /\
-  tm_eq [] Delta (com I r r' a t b) (com_id A a0 a1 r r' a (tcof c Cs) (tsys p Cs) cb b0) (ty_dsubst1 r' I).
+  tm_eq [] Delta (com I r r' a t b) (com_id A a0 a1 r r' a (tcof c Cs) (tsys p Cs) cb b0) (ty_dsubst1 r' I) /\
+  tm_eq [cor (cand a (csubst1 r' (tcof c Cs))) (cand (ceq r r') cb)] Delta
+    (com P r r' a (tsys p Cs) b0) (tm_dsubst1 r' (plam (tm_dshift a0))) (ty_dsubst1 r' P).
 Proof.
-  split; [exact com_id_tube |].
+  split; [exact com_id_tube | split; [| exact com_id_const]].
   pose proof (idpair_join _ _ _ _ _ _ _ _ _ HI1 Hent Htt Hcl Hov) as Et.
   exact (E_com_id _ _ _ _ _ _ _ _ _ _ _ _ _ _ (has_ty_kan _ _ _ _ _ _ _ _ HK) com_id_typed Et Eb).
 Qed.

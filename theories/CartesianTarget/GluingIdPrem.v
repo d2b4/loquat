@@ -97,11 +97,15 @@ Hypotheses (Ea : decide [] (csubst delta a) = false)
 (** Off the cofibration, the composition at the path type, of the system
     of the tube's paths and of the base's path, is well typed, and the
     composition at the identity type is the pair of the joined
-    cofibration and that composition. *)
+    cofibration and that composition, which is constant under the
+    joined cofibration. *)
 Lemma gid_pair : kan_ok [] Delta X q (dsubst delta r') (csubst delta a) (tsys p Cs) b0 /\
   tm_eq [] Delta (com (TId L e0 e1) q (dsubst delta r') (csubst delta a) t b)
     (com_id L e0 e1 q (dsubst delta r') (csubst delta a) (tcof c Cs) (tsys p Cs) cb b0)
-    (ty_dsubst1 (dsubst delta r') (TId L e0 e1)).
+    (ty_dsubst1 (dsubst delta r') (TId L e0 e1)) /\
+  tm_eq [cor (cand (csubst delta a) (csubst1 (dsubst delta r') (tcof c Cs))) (cand (ceq q (dsubst delta r')) cb)] Delta
+    (com X q (dsubst delta r') (csubst delta a) (tsys p Cs) b0) (tm_dsubst1 (dsubst delta r') (plam (tm_dshift e0)))
+    (ty_dsubst1 (dsubst delta r') X).
 Proof.
   pose proof (kan_ok_conv _ _ _ _ _ _ _ _ (gp_kan _ _ _ _ _ _ _ _ _ _ _ _ _ H) QL) as HK.
   assert (Hent : entails [cshift (csubst delta a)] (dnf Cs)).

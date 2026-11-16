@@ -14,7 +14,9 @@
     term (GluingReflectId.v's [gtie_idpath]), so the two computations
     are related in the completeness model ([gtie_cper]), and the path is
     glued at the line's path type ([gid_out]), as NbeIdOutPart.v's
-    [cper_id_out_path] relates it in the completeness model.
+    [cper_id_out_path] relates it in the completeness model; it is
+    constant under the joined cofibration (GluingComIdEq.v's
+    [com_id_const]).
 
     Source: Written here, following C5's GluingSumOut.v ([gsum_out], the
     payload of a composition at a sum glued at the part), with a pair's
@@ -102,13 +104,15 @@ Theorem gid_out : (forall s, gkan l Xp (cenv_shift s Ep) (dcomp s dvar)) ->
   tm_eq [] Delta (com A' q q' (csubst delta a) t b)
     (com_id L e0 e1 q q' (csubst delta a) (tcof c Cs) (tsys p Cs) cb b0) (ty_dsubst1 q' (TId L e0 e1)) /\
   gl l Y rho D' Delta (ty_dsubst1 q' X) v (cidpath cc) /\
-  gtie Delta (ty_dsubst1 q' X) v (cidpath cc).
+  gtie Delta (ty_dsubst1 q' X) v (cidpath cc) /\
+  tm_eq [cor (cand (csubst delta a) (csubst1 q' (tcof c Cs))) (cand (ceq q q') cb)] Delta v
+    (tm_dsubst1 q' (plam (tm_dshift e0))) (ty_dsubst1 q' X).
 Proof.
   intros K v.
   pose proof (gid_path_prem l A a0 a1 rho delta Delta A' r r' a t b T Bm G H L e0 e1 PA PP EA EP DP QL Hs c p Hcp
     cb cb' b0 Hb Eb Eb0 Gb Ea Hf) as Pp.
-  pose proof (proj2 (gid_pair l A a0 a1 rho delta Delta A' r r' a t b T Bm G H L e0 e1 QL c p Hcp cb b0 Eb Eb0 Gb Ea))
-    as Eq.
+  destruct (proj2 (gid_pair l A a0 a1 rho delta Delta A' r r' a t b T Bm G H L e0 e1 QL c p Hcp cb b0 Eb Eb0 Gb Ea))
+    as (Eq & Cv).
   (* The composition at the path type, glued and tied to its value. *)
   pose proof (gcom_gl _ _ _ _ _ _ _ _ _ _ _ _ _ GE K Pp) as Gp.
   pose proof (gcom_tie _ _ _ _ _ _ _ _ _ _ _ _ _ GE Pp) as Tp.
@@ -136,7 +140,7 @@ Proof.
   apply (proj1 (cper_teq _ _ _ _ _ _ _ _ _ GE G gid_out_path)) in Pc.
   pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ GE G gid_out_path Pc Gp) as Gv.
   rewrite Nat.max_id in Gv.
-  split; [exact Ev | split; [exact Gv | exact Tv]].
+  split; [exact Ev | split; [exact Gv | split; [exact Tv | exact Cv]]].
 Qed.
 
 End Out.

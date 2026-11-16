@@ -189,6 +189,8 @@ Qed.
 (** [GluingComIdEq.v]'s [com_id_pair] from the facts at each clause's
     unifier and at the unifier of two clauses joined. *)
 Theorem com_id_pair_clauses : kan_ok [] Delta P r r' a (tsys p Cs) b0 /\
-  tm_eq [] Delta (com I r r' a t b) (com_id A a0 a1 r r' a (tcof c Cs) (tsys p Cs) cb b0) (ty_dsubst1 r' I).
+  tm_eq [] Delta (com I r r' a t b) (com_id A a0 a1 r r' a (tcof c Cs) (tsys p Cs) cb b0) (ty_dsubst1 r' I) /\
+  tm_eq [cor (cand a (csubst1 r' (tcof c Cs))) (cand (ceq r r') cb)] Delta
+    (com P r r' a (tsys p Cs) b0) (tm_dsubst1 r' (plam (tm_dshift a0))) (ty_dsubst1 r' P).
 Proof. exact (com_id_pair Delta A a0 a1 r r' a t b c p Cs cb b0 HK Hent cl_hyp cl_ov Htb Hb0 Eb0 Eb). Qed.
 End Com.

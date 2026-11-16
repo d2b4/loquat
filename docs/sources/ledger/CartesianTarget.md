@@ -754,3 +754,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingIdPrem.v` | written | C5's `GluingSumPrem.v` (`gsum_part_prem`) |
 | `CartesianTarget/GluingIdOut.v` | written | C5's `GluingSumOut.v` (`gsum_out`) |
 | `CartesianTarget/GluingIdCof.v` | written | C5's `NbeIdLeft.v` (`sat_vidcof`) and `NbeKanIdLaws.v` (`tube_clause_ridpair`) |
+| `CartesianTarget/GluingKanId.v` | written | C5's `NbeKanIdNe.v` (`id_kan_com`) and `GluingKanSum.v` (`gkan_sum`) |
