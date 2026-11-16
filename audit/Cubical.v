@@ -2041,3 +2041,11 @@ Print Assumptions Loquat.CartesianTarget.GluingKanAll.gsem_T_com.
 From Loquat.CartesianTarget Require GluingS1indRule.
 
 Print Assumptions Loquat.CartesianTarget.GluingS1indRule.gsem_T_s1ind.
+
+From Loquat.CartesianTarget Require GluingBaseRules GluingEmptyrec.
+
+Print Assumptions Loquat.CartesianTarget.GluingBaseRules.gsem_T_succ.
+Print Assumptions Loquat.CartesianTarget.GluingBaseRules.gsem_T_cnat.
+Print Assumptions Loquat.CartesianTarget.GluingBaseRules.gsem_T_cempty.
+Print Assumptions Loquat.CartesianTarget.GluingBaseRules.gsem_T_cunit.
+Print Assumptions Loquat.CartesianTarget.GluingEmptyrec.gsem_T_emptyrec.
