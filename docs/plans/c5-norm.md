@@ -32,12 +32,8 @@ is done.
           `GluingNatPred.v`), in parts, in order:
           - (n5d5e2b) The motive of the induction and its cases at
             zero and at a neutral, in parts, in order (the case at zero
-            under a glued substitution is `GluingNatrecZero.v`):
-            - (n5d5e2b2) The step at the closure a neutral [natrec]
-              reads it in, under the predecessor's variable and the
-              recursive call reflected at the motive: its readback and
-              the normal form it is related to, as
-              `GluingS1indBranch.v`'s `gl_loop_branch`.
+            under a glued substitution is `GluingNatrecZero.v`, the
+            step's readback at a neutral `GluingNatrecStep.v`):
             - (n5d5e2b3) A neutral scrutinee, as `GluingIf.v`'s
               `gif_ne`; then the motive of the induction, with the
               rule's motive, base and step weakened under the
