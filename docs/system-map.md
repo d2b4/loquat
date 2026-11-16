@@ -844,21 +844,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Nine lemmas of the circle's eliminator in the completeness models
-  of C3, C4 and C5 are not headline theorems, and nothing in
-  `theories/` or `audit/` reads them. Each is a law that its file's
-  header lists and that no later proof took up: in
-  `NbeS1indMove.v`, C3's `c1sim_cs1` and `c1sim_s1stuck` and
-  C4's and C5's `c1sim_s1per` and `c1sim_s1stuck`; in
-  `NbeS1indSelfSub.v`, C3's, C4's and C5's `s1self_sub_base`.
-  C5's copies came in the window since `c93b160c` with C5's Norm. C4's
-  `GluingS1*.v` do not read them, so C5's later parts (n5d5d) will not
-  either. A reader scan of each system found them: the window's other
-  unread declarations wait on C5's open parts, where C4's counterparts
-  are read. Fixing it removes about 90 lines that no proof needs.
-  Nothing builds on them. Fix in one batch: delete them from all three
-  systems, fix the headers that name them, and rescan the two files'
-  other lemmas for any that the deletions leave unread.
 - C5's completeness model states seven guarded rules and laws that
   nothing reads, beside the forms that its fundamental lemma
   (`cfundamental`, landed) does read: in
@@ -878,3 +863,18 @@ techniques.
   Fix in one batch: delete the seven and fix the headers that name
   them; then list the two corollaries in `audit/Cubical.v` beside
   `ty_eq_id_path`.
+- Thirteen near-copies of section 7 are not listed in
+  `scripts/near-copies.txt`, so `make verify` warns on each. Twelve are
+  in `theories/CartesianTarget/` and keep 83% to 92% of their lines from
+  C4's same-named files: `NbeKanCodeLift.v` and `NbeKanCodePi.v` (added
+  by `766ae26c`), and `NbeKanCoeEquivPair.v`, `NbeKanCoeEquivRefl.v`,
+  `NbeKanCoeEquivSnd.v`, `NbeKanCoeIsEquiv.v`, `NbeKanIsEquivFun.v`,
+  `NbeKanUEquiv.v`, `NbeKanUGlueOff.v`, `NbeKanValidEquiv.v`,
+  `NbeSemIdFiber.v` and `NbeSemIdSquare.v` (added by `c4983d72`). The
+  thirteenth is C3's `OpenTermsPiSigma.v`, 80% of C2's since both
+  became route (b) stubs in `8fbd6633`. Their batches did not list them
+  as `review-checklist.md` asks, and the review `54c17e20` missed the
+  warnings. Fixing it states what in each proof changes, as the list
+  does for the others, and ends the warnings. Nothing builds on it. Fix
+  in one batch: diff each file against its partner and add a line for
+  each to `scripts/near-copies.txt`.

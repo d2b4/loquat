@@ -151,7 +151,6 @@ near theories/CartesianUniverses/NbeS1indGlue.v  of theories/CartesianCircle/Nbe
 near theories/CartesianUniverses/NbeS1indInst.v  of theories/CartesianCircle/NbeS1indInst.v, made before the check began on 2026-11-13
 near theories/CartesianUniverses/NbeS1indLine.v  of theories/CartesianCircle/NbeS1indLine.v, made before the check began on 2026-11-13
 near theories/CartesianUniverses/NbeS1indSelfOn.v  of theories/CartesianCircle/NbeS1indSelfOn.v, made before the check began on 2026-11-13
-near theories/CartesianUniverses/NbeS1indSelfSub.v  of theories/CartesianCircle/NbeS1indSelfSub.v, made before the check began on 2026-11-13
 near theories/CartesianUniverses/NbeS1indSelfTube.v  of theories/CartesianCircle/NbeS1indSelfTube.v, made before the check began on 2026-11-13
 near theories/CartesianUniverses/NbeS1indSide.v  of theories/CartesianCircle/NbeS1indSide.v, made before the check began on 2026-11-13
 near theories/CartesianUniverses/NbeS1indStuck.v  of theories/CartesianCircle/NbeS1indStuck.v, made before the check began on 2026-11-13

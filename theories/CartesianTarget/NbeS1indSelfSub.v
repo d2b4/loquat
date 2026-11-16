@@ -2,7 +2,7 @@
     [s1var] is the [s1ind] of a variable read in the larger context of
     [s1ind_comt]'s environment, related to NbeS1indVar.v's [s1sub] in
     the context of [s1var], under that environment shifted to a later
-    stage: at the base ([s1self_sub_base], [s1self_sub_at]) and along
+    stage ([s1self_sub_at]) and along
     the tube ([s1self_sub_tube]), given the scrutinees related. The rest
     is NbeS1indVar.v's [s1var_rest_sub]; the branch at [base] is the
     substitution's own entry, read past the four entries of the
@@ -110,12 +110,6 @@ Proof.
     apply (cper_l_eq _ _ _ (comp_shift sigma (ceval (tm_subst tau (var 1)) rho delta)));
       [exact GR | apply creg_eval, GR | apply comp_eq_shift_eval, G | exact P].
 Qed.
-
-(** At the base, given the scrutinees related. *)
-Theorem s1self_sub_base :
-  cper TS1 env dvar (ceval (s1line_rest d tau 0) env dvar) (ceval (var 0) env dvar) ->
-  csub_per (s1vctx (ty_dsubst d Cr) (dctx d Gs)) dvar (s1self d tau) env (s1sub (var 0) d tau) env.
-Proof. intros P0; exact (Logic.conj s1self_tail_base P0). Qed.
 
 (** At a later stage [t], given the scrutinees related there. *)
 Theorem s1self_sub_at t :

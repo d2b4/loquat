@@ -1,8 +1,7 @@
 (** What moves along C3's [c1sim] (NbeS1indRule.v), the chains of
     steps to a computation similar to one cofinal to the last: shifts,
     tubes and bases ([c1sim_shift], [c1sim_tube_base]); the circle's
-    relation [cs1] and its clauses [chcom] and [s1stuck]
-    ([c1sim_cs1], [c1sim_chcom], [c1sim_s1stuck]); and [s1vrel]
+    clause [chcom] ([c1sim_chcom]); and [s1vrel]
     itself ([s1vrel_sim]), with it at the pairs of [s1coh]
     ([s1coh_vrel_sim]) and at the tube at the source against the base
     ([s1src_vrel_sim]). The scrutinees of the [s1ind]s in the case
@@ -40,29 +39,12 @@ Proof.
   split; [exact (c1sim_step _ _ _ Mt (conj Lt Ut) St) | exact (c1sim_step _ _ _ Mb (conj Lb Ub) Sb)].
 Qed.
 
-(** * The circle's relation and its clauses *)
-
-Lemma c1sim_cs1_l c d x : cmono x -> c1sim c d -> cs1 c x -> cs1 d x.
-Proof.
-  intros Mx; induction 1 as [c d e M Q Se | c e d _ IH1 _ IH2]; intros S; [| exact (IH2 (IH1 S))].
-  refine (cs1_sim_l _ _ (cs1_move _ _ _ _ M Mx Q (c1cof_comp_eq _ _ (comp_eq_refl _)) S) _ _ Se (csim_refl _)).
-Qed.
-
-Lemma c1sim_cs1 c c' d d' : cmono c' -> cmono d -> c1sim c d -> c1sim c' d' -> cs1 c c' -> cs1 d d'.
-Proof.
-  intros M' Md P P' S; apply cs1_sym, (c1sim_cs1_l c' d' d Md P'), cs1_sym, (c1sim_cs1_l c d c' M' P S).
-Qed.
+(** * The clause [chcom] of the circle's relation *)
 
 Lemma c1sim_chcom c d r r' a : c1sim c d -> chcom c r r' a -> chcom d r r' a.
 Proof.
   induction 1 as [c d e M (L & _) Se | c e d _ IH1 _ IH2]; intros H; [| exact (IH2 (IH1 H))].
   exact (proj2 (chcom_sim _ _ _ _ _ Se) (chcom_cle _ _ _ _ _ (cmono_c0mono _ M) (cle1_c0le _ _ L) H)).
-Qed.
-
-Lemma c1sim_s1stuck c d r r' a : c1sim c d -> s1stuck c r r' a -> s1stuck d r r' a.
-Proof.
-  induction 1 as [c d e M (L & _) Se | c e d _ IH1 _ IH2]; intros H; [| exact (IH2 (IH1 H))].
-  exact (proj2 (s1stuck_sim _ _ _ _ _ Se) (s1stuck_cle _ _ _ _ _ M L H)).
 Qed.
 
 (** * The relation of the [s1ind]s *)
