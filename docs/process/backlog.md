@@ -109,7 +109,7 @@ the work it names lands or its question is answered. Not here:
   (top level, `Algorithmic/`, `Checker/`,
   `LogicalRelation/` and its `Definition/` and `Introductions/`,
   `TypingProperties/`, `Validity/` and its `Introductions/`); D3 with D5 (top
-  level, `Algorithmic/`, `Checker/`, `Fundamental/`,
+  level, `Algorithmic/`, `Checker/`,
   `LogicalRelation/` and its `Definition/` and `Introductions/`,
   `TypingProperties/`, `Validity/` and its `Introductions/`); D4 with
   D5 (`AxiomsTyping.v`). The groups of `Syntax/` and `AutoSubst/` left,
