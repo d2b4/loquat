@@ -886,3 +886,44 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- One substitution law is stated three times in `LibLogRel`: `B[a .:
+  (wk_id (Γ := Γ)) >> ids] = B[a..]`, as `LogRelIntroParamProp.v`'s
+  `subst_scons_wk_id` (read there and by `LogRelIntroParamElimProp.v`),
+  `LogRelIntroSigExtProp.v`'s `Local` `subst_wk_id` and
+  `LogRelNeutralParamProp.v`'s sectioned `subst_wk_id`; the first two
+  came in the window since `d08109a8` with (p6). It is the converse of
+  `Syntax/WeakeningSubstLemmas.v`'s `eq_subst_scons` with `wk_id`'s
+  renaming dropped, and no system restates it. Fixing it leaves one
+  statement for the (p6) moves still to come to reuse. Nothing outside
+  the four files reads them. Fix in one batch: state it once in
+  `Syntax/WeakeningSubstLemmas.v` beside `eq_subst_scons`, delete the
+  three, rename their uses, and test the four files' imports.
+- `LibLogRel/LogRelIntroFunextProp.v`'s `RedTmEq_funext_prop` and
+  `LogRelIntroSigExtProp.v`'s `RedTmEq_sig_ext_prop` each open with the
+  same four asserts, under the same comment "The relations of the parts
+  are reducible equality" (about 20 lines each): from an inversion of
+  the relation at a `ParamRedTy` (its `hdom`, `hcod` and the equations
+  `eDR`, `eCR` of its reduct), the domain's relation `RA` is reducible
+  equality at `F⟨ρ⟩` both ways, and the codomain's `RB` at
+  `G[a .: (ρ >> ids)]` both ways, by irrelevance. Both files came in the
+  window since `d08109a8` with (p6). D3's and D5's
+  `LogicalRelation/Introductions/Lambda.v` and `SigmaPair.v` state two
+  of the four again, inline, at their relations. Fixing it states the
+  parts' relations once, for every former given as a `ParamRedTy`,
+  which the (p6) moves of `Lambda.v` and `SigmaPair.v` can then reuse.
+  Nothing outside the two proofs reads the asserts. Fix in one batch: a
+  lemma over `ParamRedTy` in `LogRelIntroParamProp.v` (or a file beside
+  it) giving the four facts, used by both proofs, and by D3's and D5's
+  `Lambda.v` and `SigmaPair.v` if their relations instantiate it.
+- `LibLogRel/LogRelIntroParamProp.v`'s header cites LogRel-Coq's files
+  `Poly.v`, `Pi.v` and `Sigma.v` (under
+  `theories/LogicalRelation/Introductions/`, at `9ca549d`) for
+  `mkParamRedTy`, `LRPiPoly` and `codSubst`, and its ledger row in
+  `docs/sources/ledger/LibLogRel.md` repeats it; at `9ca549d`
+  `codSubst` is in `Application.v`, and what the file follows in
+  `Sigma.v` is `redΣdom` (for `param_dom_prop`), which neither names.
+  D3's and D5's `Introductions/Pi.v` cite `Application.v` correctly.
+  Fixing it makes the locator checkable. Nothing builds on it. Fix in
+  one batch, with the first entry or alone: name `Application.v` for
+  `codSubst` and `redΣdom` for `Sigma.v`, in the header and the row.
