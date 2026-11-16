@@ -755,3 +755,11 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingIdOut.v` | written | C5's `GluingSumOut.v` (`gsum_out`) |
 | `CartesianTarget/GluingIdCof.v` | written | C5's `NbeIdLeft.v` (`sat_vidcof`) and `NbeKanIdLaws.v` (`tube_clause_ridpair`) |
 | `CartesianTarget/GluingKanId.v` | written | C5's `NbeKanIdNe.v` (`id_kan_com`) and `GluingKanSum.v` (`gkan_sum`) |
+| `CartesianTarget/NbeUnatOfTeq.v` | written | C4's `NbeUnatOfTeq.v` |
+| `CartesianTarget/GluingKanMotiveValid.v` | written | C4's `GluingKanMotiveValid.v`; the leaves at `nat`, the empty type and unit new |
+| `CartesianTarget/GluingKanMotiveValidPi.v` | written | C4's `GluingKanMotiveValidPi.v` |
+| `CartesianTarget/GluingKanMotiveValidSigma.v` | written | C4's `GluingKanMotiveValidSigma.v` |
+| `CartesianTarget/GluingKanMotiveValidGlue.v` | written | C4's `GluingKanMotiveValidGlue.v` |
+| `CartesianTarget/GluingKanMotiveValidSumId.v` | written | C5's `GluingKanMotiveValidSigma.v` (`gkan_motv_path_parts`) |
+| `CartesianTarget/GluingKanMotiveInd.v` | written | C4's `GluingKanMotiveInd.v`; the cases at sums and identity types new |
+| `CartesianTarget/GluingKanAll.v` | written | C4's `GluingKanAll.v` |

@@ -2032,3 +2032,8 @@ Print Assumptions Loquat.CartesianTarget.NfOfClauses.tm_eq_clauses.
 Print Assumptions Loquat.CartesianTarget.NfOfClauses.ty_eq_clauses.
 Print Assumptions Loquat.CartesianTarget.NfOfClauses.com_stuck_eq.
 Print Assumptions Loquat.CartesianTarget.NfOfUnique.nf_of_unique_all.
+
+From Loquat.CartesianTarget Require GluingKanAll.
+
+Print Assumptions Loquat.CartesianTarget.GluingKanAll.gkan_all.
+Print Assumptions Loquat.CartesianTarget.GluingKanAll.gsem_T_com.

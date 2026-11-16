@@ -22,15 +22,6 @@ is done.
       `GluingFundamental.v`, with the rules of C5's new types, in parts,
       in order (C4's import order of the files that
       `GluingFundamental.v` needs):
-      - (n5d5c) The Kan predicate of the gluing relation, C4's
-        `GluingKanBound.v` to `GluingKanAll.v`, with its cases at C5's
-        new types, which are new proofs, in parts, in order (C4's import
-        order):
-        - (n5d5c7) The induction over valid lines with its cases at C5's
-          new types: C4's `NbeUnatOfTeq.v` to `GluingKanAll.v`. The cases
-          at sums and identity types are GluingKanSum.v's `gkan_sum` and
-          GluingKanId.v's `gkan_id`, which take the predicate at their
-          parts' lines (`gsum_parts_kan`, `gid_path_kan`).
       - (n5d5d) The circle's eliminator, C4's `GluingS1Stuck.v` to
         `GluingS1indRule.v`.
       - (n5d5e) The rules of the natural numbers, the empty type, unit,
