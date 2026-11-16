@@ -197,9 +197,6 @@ Qed.
 Lemma isContr_subst X σ : (isContr X)[σ] = isContr X[σ].
 Proof. unfold isContr; push; now rewrite ?shift_up_subst. Qed.
 
-Lemma isProp_subst X σ : (isProp X)[σ] = isProp X[σ].
-Proof. unfold isProp; push; now rewrite ?shift_up_subst. Qed.
-
 Lemma fiber_subst X Y f y σ :
   (fiber X Y f y)[σ] = fiber X[σ] Y[σ] f[σ] y[σ].
 Proof. unfold fiber; push; now rewrite ?shift_up_subst. Qed.

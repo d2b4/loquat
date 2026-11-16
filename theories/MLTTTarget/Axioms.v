@@ -27,7 +27,6 @@
 
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.LibLogRel Require Import TermFormers.
-From Loquat.LibLogRel.Syntax Require Import FormerLaws.
 From Loquat.LibLogRel Require UnivalenceAxioms.
 
 (** ** The formers and their laws at D5's terms *)
@@ -88,22 +87,6 @@ Notation D5Context_cons := UnivalenceAxioms.AxiomsContext_cons.
 
 (** ** Renaming *)
 
-Lemma isContr_ren X ρ : (isContr X)⟨ρ⟩ = isContr X⟨ρ⟩.
-Proof. apply UnivalenceAxioms.isContr_ren. Qed.
-
-Lemma isProp_ren X ρ : (isProp X)⟨ρ⟩ = isProp X⟨ρ⟩.
-Proof. apply UnivalenceAxioms.isProp_ren. Qed.
-
-Lemma fiber_ren X Y f y ρ :
-  (fiber X Y f y)⟨ρ⟩ = fiber X⟨ρ⟩ Y⟨ρ⟩ f⟨ρ⟩ y⟨ρ⟩.
-Proof. apply UnivalenceAxioms.fiber_ren. Qed.
-
-Lemma isEquiv_ren X Y f ρ : (isEquiv X Y f)⟨ρ⟩ = isEquiv X⟨ρ⟩ Y⟨ρ⟩ f⟨ρ⟩.
-Proof. apply UnivalenceAxioms.isEquiv_ren. Qed.
-
-Lemma Equiv_ren X Y ρ : (Equiv X Y)⟨ρ⟩ = Equiv X⟨ρ⟩ Y⟨ρ⟩.
-Proof. apply UnivalenceAxioms.Equiv_ren. Qed.
-
 (** The axioms are closed. *)
 Lemma UA_ren l ρ : (UA l)⟨ρ⟩ = UA l.
 Proof. apply UnivalenceAxioms.UA_ren. Qed.
@@ -115,16 +98,6 @@ Proof. apply UnivalenceAxioms.Resize_ren. Qed.
 
 Lemma isContr_subst X σ : (isContr X)[σ] = isContr X[σ].
 Proof. apply UnivalenceAxioms.isContr_subst. Qed.
-
-Lemma isProp_subst X σ : (isProp X)[σ] = isProp X[σ].
-Proof. apply UnivalenceAxioms.isProp_subst. Qed.
-
-Lemma fiber_subst X Y f y σ :
-  (fiber X Y f y)[σ] = fiber X[σ] Y[σ] f[σ] y[σ].
-Proof. apply UnivalenceAxioms.fiber_subst. Qed.
-
-Lemma isEquiv_subst X Y f σ : (isEquiv X Y f)[σ] = isEquiv X[σ] Y[σ] f[σ].
-Proof. apply UnivalenceAxioms.isEquiv_subst. Qed.
 
 Lemma Equiv_subst X Y σ : (Equiv X Y)[σ] = Equiv X[σ] Y[σ].
 Proof. apply UnivalenceAxioms.Equiv_subst. Qed.

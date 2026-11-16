@@ -25,19 +25,6 @@ From Loquat.LibLogRel Require UnivalenceAxiomsWeakening.
 Notation resize_index := UnivalenceAxiomsWeakening.resize_index.
 Notation ua_index := UnivalenceAxiomsWeakening.ua_index.
 
-(** A variable of a closed type keeps its type after the context is
-    extended. *)
-Lemma in_ctx_app_closed {Γ n d} Ξ :
-  (forall ρ, d⟨ρ⟩ = d) -> in_ctx Γ n d -> in_ctx (Γ ,,, Ξ) (length Ξ + n) d.
-Proof. apply UnivalenceAxiomsWeakening.in_ctx_app_closed. Qed.
-
-Lemma in_axioms_UA n l : l <= n -> in_ctx (axioms n) (ua_index n l) (UA l).
-Proof. apply UnivalenceAxiomsWeakening.in_axioms_UA. Qed.
-
-Lemma in_axioms_Resize n l : l <= n ->
-  in_ctx (axioms n) (resize_index n l) (Resize l).
-Proof. apply UnivalenceAxiomsWeakening.in_axioms_Resize. Qed.
-
 (** ** The axioms in a context of D4 *)
 
 Section AxiomVariables.

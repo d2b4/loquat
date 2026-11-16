@@ -1,8 +1,7 @@
-(** The axioms of D5 are well formed: contractibility, propositions,
-    fibres and equivalences are types whenever their parts are,
-    univalence and resizing are types in every well-formed context, and
-    the context that assumes them is well formed. The proofs use only
-    the generic typing interface of D5, so they hold at every instance.
+(** The axioms of D5 are well formed: univalence and resizing are types in
+    every well-formed context, and the context that assumes them is well
+    formed. The proofs use only the generic typing interface of D5, so they
+    hold at every instance.
 
     Source: Written here, following the HoTT book (Univalent Foundations
     Program, Homotopy Type Theory: Univalent Foundations of Mathematics,
@@ -20,7 +19,6 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericTyping GenericTypingProperties
   GenericTypingBundle.
-From Loquat.LibLogRel Require Import SigIdGenericDerived.
 From Loquat.MLTTTarget Require Import Axioms.
 From Loquat.LibLogRel Require UnivalenceAxiomsTyping.
 
@@ -39,23 +37,6 @@ Section AxiomsTyping.
   `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties ta} `{!ConvNeuLevelProperties}
   `{!RedTypeProperties ta} `{!RedTypeElProperties}
   `{!RedTermBaseProperties ta} `{!RedTermProperties ta} `{!RedTermLevelProperties}.
-
-  Lemma wft_isContr {Γ X} : [Γ |- X] -> [Γ |- isContr X].
-  Proof. apply UnivalenceAxiomsTyping.wft_isContr. Qed.
-
-  Lemma wft_isProp {Γ X} : [Γ |- X] -> [Γ |- isProp X].
-  Proof. apply UnivalenceAxiomsTyping.wft_isProp. Qed.
-
-  Lemma wft_fiber {Γ X Y f y} : [Γ |- X] -> [Γ |- Y] ->
-    [Γ |- f : arr X Y] -> [Γ |- y : Y] -> [Γ |- fiber X Y f y].
-  Proof. apply UnivalenceAxiomsTyping.wft_fiber. Qed.
-
-  Lemma wft_isEquiv {Γ X Y f} : [Γ |- X] -> [Γ |- Y] ->
-    [Γ |- f : arr X Y] -> [Γ |- isEquiv X Y f].
-  Proof. apply UnivalenceAxiomsTyping.wft_isEquiv. Qed.
-
-  Lemma wft_Equiv {Γ X Y} : [Γ |- X] -> [Γ |- Y] -> [Γ |- Equiv X Y].
-  Proof. apply UnivalenceAxiomsTyping.wft_Equiv. Qed.
 
   Lemma wft_UA {Γ} l : [|- Γ] -> [Γ |- UA l].
   Proof.

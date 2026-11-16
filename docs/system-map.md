@@ -843,22 +843,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- D4's and D5's restatements of `LibLogRel`'s univalence lemmas at
-  their own terms are read by nothing in `theories/` or `audit/`:
-  `isContr_ren`, `isProp_ren`, `fiber_ren`, `isEquiv_ren`,
-  `Equiv_ren`, `isProp_subst`, `fiber_subst` and `isEquiv_subst` in
-  `Axioms.v`; `wft_isContr`, `wft_isProp`, `wft_fiber`,
-  `wft_isEquiv` and `wft_Equiv` in `AxiomsTyping.v`; and
-  `in_ctx_app_closed`, `in_axioms_UA` and `in_axioms_Resize` in D5's
-  `AxiomsWeakening.v` and D4's `Weakening.v`; sixteen in each
-  system, each proved by applying the library's lemma of the same
-  name, which the library's own proofs read. The review 45c7c8be read
-  them as restatements by design, but nothing uses the restatement.
-  Fixing it removes thirty-two declarations no proof needs. Nothing
-  builds on them. Fix in one batch: delete them from both systems,
-  keeping D4's and D5's `AxiomsTyping.v` identical (their group in
-  `scripts/duplicate-exceptions.txt`), and drop from the headers any
-  sentence that names them; the lemmas the files keep (`UA_ren`,
-  `Resize_ren`, `isContr_subst`, `Equiv_subst`, `wft_UA`,
-  `wft_Resize`, `wfc_axioms` and the two axiom theorems) are read.
