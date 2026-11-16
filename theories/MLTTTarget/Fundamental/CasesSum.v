@@ -2,9 +2,9 @@
     its congruence, the injections, the eliminator and its β rules, the
     code of sums, and the decoding and lift of that code.
 
-    Source: Written here, in the form of D5's
-    MLTTTarget.Fundamental.CasesTyping and of
-    LibLogRel.FundamentalCasesConvProp and .FundamentalCasesConvCodesProp
+    Source: Written here, in the form of
+    LibLogRel.FundamentalCasesTypingProp, .FundamentalCasesTypingCodesProp,
+    .FundamentalCasesConvProp and .FundamentalCasesConvCodesProp
     (D3's, following LogRel-Coq at commit 9ca549d, file
     theories/Fundamental.v), for the validity of
     MLTTTarget.Validity.Introductions.Sum, .SumElim and

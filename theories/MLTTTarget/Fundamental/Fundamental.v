@@ -6,8 +6,9 @@
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Fundamental.v at commit 9ca549d (Fundamental), by one
     mutual induction on derivations whose cases are those of
-    MLTTTarget.Fundamental.CasesTyping, .CasesUnitBool and .CasesSum
-    and of LibLogRel.FundamentalCasesConvProp,
+    MLTTTarget.Fundamental.CasesUnitBool and .CasesSum and of
+    LibLogRel.FundamentalCasesTypingProp, .FundamentalCasesTypingSigIdProp,
+    .FundamentalCasesTypingCodesProp, .FundamentalCasesConvProp,
     .FundamentalCasesConvElProp, .FundamentalCasesConvSigIdProp and
     .FundamentalCasesConvCodesProp at D5's validity.
 
@@ -23,13 +24,14 @@ From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction.
 From Loquat.MLTTTarget.Validity Require Import Structural.
 From Loquat.MLTTTarget.Validity.Introductions Require Import Universe
-  Pi Lambda Eta Nat Empty Sigma SigmaPair SigmaEta Id IdElim Decoding LiftCodes.
-From Loquat.LibLogRel Require Import FundamentalCasesConvProp
+  Var Pi Lambda Eta Nat Empty Sigma SigmaPair SigmaEta Id IdElim Decoding LiftCodes.
+From Loquat.LibLogRel Require Import FundamentalCasesTypingProp
+  FundamentalCasesTypingSigIdProp FundamentalCasesTypingCodesProp
+  FundamentalCasesConvProp
   FundamentalCasesConvElProp FundamentalCasesConvSigIdProp
   FundamentalCasesConvCodesProp.
 From Loquat.MLTTTarget.Fundamental Require Import Definitions
-  CasesTyping CasesUnitBool
-  CasesSum.
+  CasesUnitBool CasesSum.
 
 Section Fundamental.
   Context `{GenericTypingProperties}.
@@ -65,32 +67,39 @@ Section Fundamental.
   Proof.
     apply WfDeclInduction; intros.
     (* contexts *)
-    - exact FundConNil.
-    - eapply FundConCons; eassumption.
+    - exact (FundConNil_prop _ _).
+    - eapply (FundConCons_prop _ _ (fun _ _ _ => VCtx_snoc)); eassumption.
     (* types *)
-    - eapply FundTyU; eassumption.
-    - eapply FundTyPi; eassumption.
-    - eapply FundTyNat; eassumption.
-    - eapply FundTyEmpty; eassumption.
-    - eapply FundTySig; eassumption.
-    - eapply FundTyId; eassumption.
+    - eapply (FundTyU_prop _ _ (fun _ _ _ => VTyEq_U)); eassumption.
+    - eapply (FundTyPi_prop _ _ h_tycumu (fun _ _ _ _ _ _ => VTyEq_prod)); eassumption.
+    - eapply (FundTyNat_prop _ _ (fun _ _ => VTyEq_nat)); eassumption.
+    - eapply (FundTyEmpty_prop _ _ (fun _ _ => VTyEq_empty)); eassumption.
+    - eapply (FundTySig_prop _ _ h_tycumu (fun _ _ _ _ _ _ => VTyEq_sig)); eassumption.
+    - eapply (FundTyId_prop _ _ h_tycumu h_tmcumu
+        (fun _ _ _ _ _ _ _ _ => VTyEq_Id)); eassumption.
     - eapply FundTyUnit; eassumption.
     - eapply FundTyBool; eassumption.
     - eapply FundTySum; eassumption.
-    - eapply FundTyEl; eassumption.
+    - eapply (FundTyEl_prop _ _ (fun _ _ _ _ _ => VTyEq_El)); eassumption.
     (* terms *)
-    - eapply FundTmVar; eassumption.
-    - eapply FundTmLambda; eassumption.
-    - eapply FundTmApp; eassumption.
-    - eapply FundTmZero; eassumption.
-    - eapply FundTmSucc; eassumption.
-    - eapply FundTmNatElim; eassumption.
-    - eapply FundTmEmptyElim; eassumption.
-    - eapply FundTmPair; eassumption.
-    - eapply FundTmFst; eassumption.
-    - eapply FundTmSnd; eassumption.
-    - eapply FundTmRefl; eassumption.
-    - eapply FundTmIdElim; eassumption.
+    - eapply (FundTmVar_prop _ _ (fun _ _ _ => VTmEq_var)); eassumption.
+    - eapply (FundTmLambda_prop _ _ h_tycumu h_tmcumu
+        (fun _ _ _ _ _ _ _ _ => VTmEq_lam)); eassumption.
+    - eapply (FundTmApp_prop _ _ h_tmcumu (fun _ _ _ _ _ _ _ _ => VTmEq_app)); eassumption.
+    - eapply (FundTmZero_prop _ _ (fun _ _ => VTmEq_zero)); eassumption.
+    - eapply (FundTmSucc_prop _ _ (fun _ _ _ _ => VTmEq_succ)); eassumption.
+    - eapply (FundTmNatElim_prop _ _ elimSuccHypTy h_tycumu h_tmcumu
+        (fun _ _ _ _ _ _ _ _ _ _ => VTmEq_natElim)); eassumption.
+    - eapply (FundTmEmptyElim_prop _ _ h_tycumu h_tmcumu
+        (fun _ _ _ _ _ _ => VTmEq_emptyElim)); eassumption.
+    - eapply (FundTmPair_prop _ _ h_tycumu h_tmcumu
+        (fun _ _ _ _ _ _ _ _ _ _ _ _ => VTmEq_pair)); eassumption.
+    - eapply (FundTmFst_prop (Sig := tSig) _ _ (fun _ _ _ _ _ _ => VTmEq_fst)); eassumption.
+    - eapply (FundTmSnd_prop (Sig := tSig) _ _ (fun _ _ _ _ _ _ => VTmEq_snd)); eassumption.
+    - eapply (FundTmRefl_prop _ _ h_tycumu h_tmcumu
+        (fun _ _ _ _ _ _ => VTmEq_refl)); eassumption.
+    - eapply (FundTmIdElim_prop _ _ h_tycumu h_tmcumu
+        (fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ => VTmEq_IdElim)); eassumption.
     - eapply FundTmTt; eassumption.
     - eapply FundTmTrue; eassumption.
     - eapply FundTmFalse; eassumption.
@@ -98,17 +107,18 @@ Section Fundamental.
     - eapply FundTmInl; eassumption.
     - eapply FundTmInr; eassumption.
     - eapply FundTmSumElim; eassumption.
-    - eapply FundTmcU; eassumption.
-    - eapply FundTmcNat; eassumption.
-    - eapply FundTmcEmpty; eassumption.
-    - eapply FundTmcProd; eassumption.
-    - eapply FundTmcSig; eassumption.
-    - eapply FundTmcId; eassumption.
+    - eapply (FundTmcU_prop _ _ cU (fun _ _ _ _ => VTmEq_cU)); eassumption.
+    - eapply (FundTmcNat_prop _ _ cNat (fun _ _ _ => VTmEq_cNat)); eassumption.
+    - eapply (FundTmcEmpty_prop _ _ cEmpty (fun _ _ _ => VTmEq_cEmpty)); eassumption.
+    - eapply (FundTmcProd_prop _ _ cProd h_tmcumu (fun _ _ _ _ _ _ _ => VTmEq_cProd)); eassumption.
+    - eapply (FundTmcSig_prop _ _ cSig h_tmcumu (fun _ _ _ _ _ _ _ => VTmEq_cSig)); eassumption.
+    - eapply (FundTmcId_prop _ _ cId h_tmcumu h_ellevel
+        (fun _ _ _ _ _ _ _ _ _ => VTmEq_cId)); eassumption.
     - eapply FundTmcUnit; eassumption.
     - eapply FundTmcBool; eassumption.
     - eapply FundTmcSum; eassumption.
-    - eapply FundTmcLift; eassumption.
-    - eapply FundTmConv; eassumption.
+    - eapply (FundTmcLift_prop _ _ (fun _ _ _ _ _ _ => VTmEq_cLift)); eassumption.
+    - eapply (FundTmConv_prop _ _ h_tysym h_tmconv); eassumption.
     (* conversion of types *)
     - eapply (FundTyEqPiCong_prop _ _ h_tycumu (fun _ _ _ _ _ _ => VTyEq_prod)); eassumption.
     - eapply (FundTyEqSigCong_prop _ _ h_tycumu (fun _ _ _ _ _ _ => VTyEq_sig)); eassumption.

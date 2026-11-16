@@ -1,8 +1,7 @@
 (** The statements of D3's fundamental lemma: a well-formed context is
     valid, and a well-formed type, a typed term and a conversion are
-    valid at some level. Also the tactic that raises the levels of
-    valid judgments to a common one, and VTmEq_El_level, which brings
-    the terms of a decoding to the level of the decoded code.
+    valid at some level. Also VTmEq_El_level, which brings the terms of
+    a decoding to the level of the decoded code.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -17,7 +16,6 @@
 
     License: MIT. *)
 
-From Stdlib Require Import Lia.
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.Validity Require Import Validity Structural.
@@ -53,10 +51,3 @@ Section Definitions.
     intros ha hx; exact (VTmEq_conv (VTyEq_refl_l (VTyEq_El ha)) hx).
   Qed.
 End Definitions.
-
-(** Close a valid judgment at a level by one in context at a level
-    below it. *)
-Ltac fund_up :=
-  first
-  [ eapply VTyEq_cumu; [|eassumption]; lia
-  | eapply VTmEq_cumu; [|eassumption]; lia ].

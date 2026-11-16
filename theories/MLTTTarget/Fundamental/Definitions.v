@@ -13,8 +13,9 @@
     system's relation, which LibLogRel's cases over the Prop-valued
     relations conclude.
 
-    The file is D3's MLTTUniverses.Fundamental.Definitions, unchanged but
-    for its imports, which give D5's terms and judgments.
+    The file is D3's MLTTUniverses.Fundamental.Definitions, with D5's
+    imports, which give D5's terms and judgments, and the tactic, which
+    D5's cases for unit, booleans and sums use and D3 no longer does.
 
     System: MLTTTarget. Layer: semantic metatheory.
 
