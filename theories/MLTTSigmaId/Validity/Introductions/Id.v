@@ -1,6 +1,5 @@
 (** Validity of the rules for identity types: the type former and its
-    congruence, at a type level and in the universe, refl, and the
-    lemmas on the motive of J.
+    congruence, at a type level and in the universe, and refl.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -10,8 +9,8 @@
     generic over the terms and come from LibLogRel.ValidityIntroId,
     which this file re-exports; IdValidU and reflValid, headline
     theorems, are restated here and proved by the library's. The
-    equations between substitutions that IdElim uses stay here, proved
-    by AutoSubst.
+    equations between substitutions that IdElim uses are
+    LibLogRel.ValidityIntroIdElim's and LibLogRel.Syntax.SubstLemmas'.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
 
@@ -45,15 +44,3 @@ Lemma reflValid `{GenericTypingProperties} {Γ Γ' l A A' B x x'}
     (VId : [_ ||-v<l> tId A x x ≅ B | VΓ]) :
     [_ ||-v<l> tRefl A x ≅ tRefl A' x' : _ | _ | VId].
 Proof. exact (ValidityIntroId.reflValid VΓ VA Vx VId). Qed.
-
-Lemma subst_upup_scons2 (P e y : term) (σ : nat -> term) : P[up_term_term (up_term_term σ)][e .: y..] = P [e .: (y .: σ)].
-Proof. now asimpl. Qed.
-
-Lemma up_twice_subst t a b σ :
-  t[up_term_term (up_term_term σ)][a[σ] .: b[σ]..] =
-  t[a .: b..][σ].
-Proof. now bsimpl. Qed.
-
-Lemma idElimMotive_Idsubst_eq {Γ Δ A x σ} :
-  tId A[σ]⟨@wk1 Δ A[σ]⟩ x[σ]⟨@wk1 Δ A[σ]⟩ (tRel 0) = (tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0))[up_term_term σ].
-Proof. now bsimpl. Qed.

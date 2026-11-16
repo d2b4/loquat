@@ -10,7 +10,9 @@
     ValidityIntroIdElim, given J's substitution law (IdElim_subst) and
     its congruence in the relation at any proof that refl is reducible
     (idElimCongRedAny, from idElimCongRed). IdElimCompValid,
-    which replaces upstream's IdElimReflValid, is written here.
+    which replaces upstream's IdElimReflValid, is written here, with
+    the library's equations between substitutions (up_twice_subst,
+    idElimMotive_Idsubst_eq, subst_upup_scons2).
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
 
@@ -98,7 +100,8 @@ Context `{GenericTypingProperties}.
     unshelve eapply idElimCompCongRed; tea.
     - intros * Ry ? Re.
       epose proof (Vext := idElimMotiveScons2Red Vx VΓext Vσσ' Ry Re).
-      instValid Vext; now rewrite 2!subst_upup_scons2.
+      instValid Vext;
+        now rewrite 2!(subst_upup_scons2 subst_term upRen_term_term up_term_term).
     - erewrite idElimMotive_Idsubst_eq; now eapply escape.
     - erewrite idElimMotive_Idsubst_eq.
       pose (t := idElimMotiveCtxIdValid _ (symValidTy' VA) (symValidTm' Vx)).

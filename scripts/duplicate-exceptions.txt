@@ -22,7 +22,6 @@
 name MLTT RPext  as LogRel-Coq: a section lemma of Introductions/Empty.v and of Introductions/Nat.v, each for its own type
 name MLTT ureflValidTy  as LogRel-Coq: Validity/Irrelevance.v and Validity/ValidityTactics.v each state it
 name LibLogRel ureflValidTy  as LogRel-Coq: ValidityIrrelevance.v and ValidityTactics.v each state it
-name MLTTSigmaId subst_refl  as LogRel-Coq: TypingProperties/SubstConsequences.v and the Id validity (here Validity/Introductions/IdElim.v) each state it
 name MLTTUniverses pair_snd  different notions: a typing lemma of the checker (Checker/TypingDecisionBasics.v) and a section lemma of the logical relation (LogicalRelation/Introductions/SigmaPair.v)
 name MLTTTarget pair_snd  different notions: a typing lemma of the checker (Checker/TypingDecisionBasics.v) and a section lemma of the logical relation (LogicalRelation/Introductions/SigmaPair.v)
 name CartesianInterval sat  two forms of one notion: satisfaction of a cofibration in the cube model (Semantics.v) and of a list of cofibrations without hypotheses at an instance of dimensions (Instances.v, moved from C1b, whose proofs use its entailment form), equivalent by Unifiers.instances_sat_iff; a file that imports both qualifies one

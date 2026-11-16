@@ -8,7 +8,9 @@
     theorem, is stated here and proved by LibLogRel's
     ValidityIntroIdElim, given J's substitution law (IdElim_subst) and
     its congruence in the relation at any proof that refl is reducible
-    (idElimCongRedAny, from idElimCongRed).
+    (idElimCongRedAny, from idElimCongRed). IdElimReflValid rewrites
+    with the library's equations between substitutions (up_twice_subst,
+    idElimMotive_Idsubst_eq).
 
     System: MLTTSigmaId. Layer: semantic metatheory.
 
@@ -67,9 +69,6 @@ Context `{GenericTypingProperties}.
     irrValid.
   Qed.
 
-  Lemma subst_refl A x σ : (tRefl A x)[σ] = tRefl A[σ] x[σ].
-  Proof. reflexivity. Qed.
-
   Lemma IdElimReflValid {Γ Γ' l A x P  P' hr y B z}
     (VΓ : [||-v Γ ≅ Γ' ])
     (VA : [_ ||-v<l> A ≅ B | VΓ])
@@ -95,7 +94,7 @@ Context `{GenericTypingProperties}.
       instValid (lrefl Vσσ') ; instValid Vuu ; escape.
       eapply redtm_idElimRefl; tea.
       - now erewrite idElimMotive_Idsubst_eq.
-      - now rewrite <-subst_refl, up_twice_subst.
+      - now rewrite <-SigIdLaws.Refl_subst, up_twice_subst.
     + unfold idElimMotiveCtxEqStmt in *. (* TODO: there should be something cleaner here !!! *)
       unshelve (eapply irrValidTm; [|tea]); tea.
       1: now eapply lrefl.

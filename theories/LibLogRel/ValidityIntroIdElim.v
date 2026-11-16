@@ -15,7 +15,7 @@
     formers found by instance resolution; IdElimValid, a headline
     theorem, is restated in the rows, and up_twice_subst and
     idElimMotive_Idsubst_eq, which the rows proved by AutoSubst, are
-    proved by the substitution laws.
+    proved by the substitution laws and read by the rows' J.
 
     System: LibLogRel. Layer: semantic metatheory.
 
