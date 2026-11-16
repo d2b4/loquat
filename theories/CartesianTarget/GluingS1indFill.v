@@ -3,9 +3,8 @@
     composition [X] (GluingS1Stuck.v) has the premises of the Kan
     predicate at the circle ([gcom_prem_s1]) in the environment where
     [s1ind_comt] reads [X]'s base and tube ([cs1env], NbeHcomS1ind.v),
-    and so the filler of its parts is glued and tied at every point of
-    its line ([gl_fill_s1], [gtie_fill_s1]), as GluingFillAt.v gives. A
-    part of C5's Norm (docs/plans/c5-norm.md).
+    from which GluingS1indLine.v glues the filler of its parts. A part
+    of C5's Norm (docs/plans/c5-norm.md).
 
     Source: Written here, following C4's GluingS1indFill.v
     (CartesianUniverses), whose header gives the sources.
@@ -15,8 +14,8 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianTarget Require Export GluingS1Stuck GluingFillAt NbeFillS1.
-From Loquat.CartesianTarget Require Import GluingKanLeaves NbeSemComplete NbeSemS1 NbeKanS1Read GluingS1Rules
+From Loquat.CartesianTarget Require Export GluingS1Stuck GluingKanStage NbeFillS1.
+From Loquat.CartesianTarget Require Import NbeSemComplete NbeSemS1 NbeKanS1Read GluingS1Rules
   NbeSbS1 Presupposition.
 Import ListNotations.
 
@@ -93,25 +92,6 @@ Proof.
       split; [exact (fill_s1_tube X wb wl (chtube X) (chbase X) wb wl rho rho r a a G G RX Rt Ru Rb Rb Rl Rl stuck_self) |].
       exact (fill_s1_tube_base X wb wl (chtube X) (chbase X) rho r a a G RX Rb Rl stuck_self).
   - intros tau xi D _ _; exists 0; exact (cteq_s1 _ _ _ _ _).
-Qed.
-
-Local Notation F := (fill TS1 r a tube (var 0)).
-
-(** The filler of the term's parts, glued at a point to the filler's value there. *)
-Theorem gl_fill_s1 x :
-  gl_one l TS1 env (dscons x dvar) Delta TS1 (tm_dsubst1 x (fill TS1 r a t b)) (ceval F env (dscons x dvar)).
-Proof.
-  pose proof (gl_fill_at l TS1 env dvar Delta TS1 r r' a t b tube (var 0) x E gcom_prem_s1
-    (fun s => gkan_s1 _ _ _ (cereg_shift _ _ (cereg_shift _ _ E)))) as P.
-  rewrite dsubst_id, csubst_id in P; apply P.
-  exact (proj1 (fill_s1 X wb wl (chtube X) (chbase X) wb wl rho rho r a a G G RX Rt Ru Rb Rb Rl Rl stuck_self dvar x)).
-Qed.
-
-(** And tied to it. *)
-Theorem gtie_fill_s1 x : gtie Delta TS1 (tm_dsubst1 x (fill TS1 r a t b)) (ceval F env (dscons x dvar)).
-Proof.
-  pose proof (gtie_fill_at l TS1 env dvar Delta TS1 r r' a t b tube (var 0) x E gcom_prem_s1) as P.
-  rewrite dsubst_id, csubst_id in P; exact P.
 Qed.
 
 End Fill.

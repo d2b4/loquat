@@ -593,7 +593,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/GluingS1indBranch.v` | written | here, following C3's `GluingS1indNf.v` and C4's `NbeSemS1indNe.v`: the branch at `loop` at the fresh dimension |
 | `CartesianUniverses/GluingS1indNf.v` | written | here, following C3's `GluingS1indNf.v` and C4's `GluingIf.v`: `s1ind` under a glued substitution, at a scrutinee reading a normal form |
 | `CartesianUniverses/GluingS1Stuck.v` | written | here, after C3's `GluingS1indFill.v`, which has no ties: a term glued and tied at the circle to a stuck composition, its tube and base glued and tied to the reading's |
-| `CartesianUniverses/GluingS1indFill.v` | written | here, after C3's `GluingS1indFill.v`: a stuck composition's premises at the circle in `s1ind_comt`'s environment, and its filler glued and tied at every point |
+| `CartesianUniverses/GluingS1indFill.v` | written | here, after C3's `GluingS1indFill.v`: a stuck composition's premises at the circle in `s1ind_comt`'s environment |
 | `CartesianUniverses/GluingS1indLine.v` | written | here, after C3's `GluingS1indLine.v`: the line of `s1ind_comt` equal in the model to the motive at the filler, at every renaming and stage, so valid, related to its instance and glued at every point |
 | `CartesianUniverses/NbeS1indComPrem.v` | written | here, after C4's `NbeS1indCom.v` and `NbeS1indTermInst.v`: the model's premises of `s1ind_comt`'s composition at a stuck composition against itself, by `s1var_rule` |
 | `CartesianUniverses/GluingS1indCom.v` | written | here, after C3's `GluingS1indHcomCase.v`: the premises of `s1ind_comt`'s composition from the glued `s1ind`s of its tube and base, and the composition glued by `gkan_all` |
