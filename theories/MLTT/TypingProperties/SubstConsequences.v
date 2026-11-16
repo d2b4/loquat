@@ -10,9 +10,10 @@
     which serve Σ and identity types.
 
     well_subst_up, id_subst and subst_refl are instances of
-    LibLogRel's SubstBasics, and ctx_refl, conv_well_subst1, _stability1
-    and _conv_well_subst of LibLogRel's SubstStability, where their
-    proofs are, generic over the terms.
+    LibLogRel's SubstBasics, ctx_refl, conv_well_subst1, _stability1
+    and _conv_well_subst of LibLogRel's SubstStability, and
+    typing_subst1 and typing_substmap1 of LibLogRel's SubstSingle, where their proofs are,
+    generic over the terms.
 
     System: MLTT. Layer: syntactic metatheory.
 
@@ -21,9 +22,9 @@
 
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping.
-From Loquat.MLTT.TypingProperties Require Import DeclarativeBoundaries
+From Loquat.MLTT.TypingProperties Require Import
   WeakDeclarativeInstance PropertiesDefinition.
-From Loquat.LibLogRel Require SubstBasics SubstStability.
+From Loquat.LibLogRel Require SubstBasics SubstStability SubstSingle.
 
 (** Many lemmas in this file, prefixed by an underscore, have extraneous premises, which we cannot remove immediately because of circular dependencies. The stronger version which one wants to use is the one without underscore. *)
 
@@ -67,6 +68,14 @@ Section MoreSubst.
     (fun _ _ _ _ _ _ wfΔ hσ h => tm_conv_subst wfΔ (subst_refl _ _ _ hσ) h).
   Local Notation Stab X := (X h_var h_cons h_refl h_ty h_tm h_tyeq h_tmeq).
 
+  (** And for SubstSingle, term reflexivity and the substitution
+      theorem at convertible substitutions. *)
+  Local Notation h_tmrefl := (fun _ _ _ h => TermRefl h).
+  Local Notation h_tyc := (fun _ _ _ _ _ _ wfΔ hσ h => ty_conv_subst wfΔ hσ h).
+  Local Notation h_tmc :=
+    (fun _ _ _ _ _ _ _ wfΔ hσ h => tm_conv_subst wfΔ hσ h).
+  Local Notation Sing X := (X h_var h_tmrefl h_cons h_ty h_tm h_tyc h_tmc).
+
   Lemma ctx_refl Γ :
     [|- Γ] ->
     [|- Γ ≅ Γ].
@@ -81,15 +90,7 @@ Section MoreSubst.
     forall (A B : term), [Γ,, T |- A ≅ B] -> [Γ |- A[t..] ≅ B[t'..]]) ×
   (forall (t t' : term), [Γ |- t ≅ t' : T] ->
     forall (A u v : term), [Γ,, T |- u ≅ v : A] -> [Γ |- u[t..] ≅ v[t'..] : A[t..]]).
-  Proof.
-    repeat match goal with |- _ × _ => split end.
-    all: intros * Ht * Hty.
-    all: assert ([|- Γ]) by gen_typing.
-    all: assert ([Γ |-s tRel : Γ]) as Hsubst by now eapply id_subst.
-    3-4: apply subst_refl in Hsubst.
-    all: first [eapply ty_subst| eapply tm_subst | eapply ty_conv_subst | eapply tm_conv_subst] ; tea.
-    all: econstructor ; cbn ; refold ; now asimpl.
-  Qed.
+  Proof. exact (Sing SubstSingle.typing_subst1 Γ T). Qed.
 
   Theorem typing_substmap1 Γ T :
   (forall (t : term), [Γ ,, T |- t : T⟨↑⟩] ->
@@ -104,16 +105,7 @@ Section MoreSubst.
   (forall (t t' : term), [Γ ,, T |- t ≅ t' : T⟨↑⟩] ->
     forall (A u v : term), [Γ,, T |- u ≅ v : A] ->
       [Γ,, T |- u[t]⇑ ≅ v[t']⇑ : A[t]⇑]).
-  Proof.
-    repeat match goal with |- _ × _ => split end.
-    all: intros * Ht * Hty.
-    all: assert ([|- Γ,, T] × [|- Γ]) as [] by (split; repeat boundary).
-    all : assert (Hsubst : [Γ ,, T |-s ↑ >> tRel : Γ])
-            by (change (?x >> ?y) with y⟨x⟩; eapply well_subst_up; [boundary| now eapply id_subst]).
-    3-4: apply subst_refl in Hsubst.
-    all: first [eapply ty_subst| eapply tm_subst | eapply ty_conv_subst | eapply tm_conv_subst] ; tea.
-    all: econstructor ; cbn ; refold; bsimpl; try rewrite <- rinstInst'_term; tea.
-  Qed.
+  Proof. exact (Sing SubstSingle.typing_substmap1 Γ T). Qed.
 
   Lemma conv_well_subst1 (Γ : context) A A' :
     [Γ |- A] ->
