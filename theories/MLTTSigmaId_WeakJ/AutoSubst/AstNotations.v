@@ -132,10 +132,6 @@ Tactic Notation "auto_case" := auto_case ltac:(asimpl; cbn; eauto).
 Ltac substify := auto_unfold; try setoid_rewrite rinstInst'_term_pointwise;
                   try setoid_rewrite rinstInst'_term.
 
-Ltac renamify := auto_unfold;
-                  try setoid_rewrite_left rinstInst'_term_pointwise;
-                  try setoid_rewrite_left rinstInst'_term.
-
 #[global] Hint Opaque subst_term: rewrite.
 
 #[global] Hint Opaque ren_term: rewrite.

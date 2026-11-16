@@ -178,12 +178,6 @@ Ltac2 valid_ty_rel st h c :=
   end.
 
 
-Ltac2 valid_tm_matcher ty pfopt :=
-  lazy_match! ty with
-  | termEqValidity ?g ?g' ?_l ?a ?a' ?_vg ?va ?t ?t' => Some (pair g a, pair g' a', mkvty preterm:($va), t, t'), pfopt
-  | _ => None, None
-  end.
-
 Ltac2 valid_tm_rel st h c :=
   lazy_match! c with
   | termEqValidity ?g ?_g' ?_l ?a ?_a' ?_vg ?va ?t ?t' =>

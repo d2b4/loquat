@@ -92,12 +92,6 @@ Ltac2 valid_ty_rel st h c :=
   end.
 
 
-Ltac2 valid_tm_matcher ty pfopt :=
-  lazy_match! ty with
-  | termEqValidity ?g ?g' ?_l ?a ?a' ?_vg ?va ?t ?t' => Some (pair g a, pair g' a', mkvty preterm:($va), t, t'), pfopt
-  | _ => None, None
-  end.
-
 Definition ureflValidTy `{GenericTypingProperties} {Γ Γ' l A B} {VΓ : [||-v Γ ≅ Γ']} (VΓ' := urefl VΓ) :
   [Γ ||-v<l> A ≅ B | VΓ] -> [_ ||-v<l> B ≅ B | VΓ'].
 Proof. apply ureflValidTy. Defined. (* data: a witness in Type; matches and projections on it reduce *)

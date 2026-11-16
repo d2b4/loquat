@@ -82,9 +82,6 @@ Module BiMap.
   Ltac2 mem (eqa : 'a -> 'a -> bool) (a : 'a) (m : ('a,'b) t) : bool :=
     match (assoc eqa a m) with | Some _ => true | _ => false end.
 
-  Ltac2 mem_inv (eqb : 'b -> 'b -> bool) (b : 'b) (m : ('a,'b) t) : bool :=
-    match (assoc_inv eqb b m) with | Some _ => true | _ => false end.
-
   Ltac2 push (a : 'a) (b : 'b) (m : ('a,'b) t) : ('a,'b) t :=
     (a,b) :: m.
 

@@ -886,21 +886,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- Tactics that nothing reads. `renamify`, in the `AutoSubst/AstNotations.v`
-  of D1, D2, D2-W, D3 and D5, lost its last readers in `ae4fa4f2`, in
-  the window since `84d37d4d`, which replaced its uses by the laws of
-  `RenamingLaws`; `substify`, in the same files of D2, D2-W and D3, has
-  had none since the batches of 2026-11-04 and 2026-11-05 that moved
-  their validity proofs into `LibLogRel` (D1's and D5's are read). The
-  Ltac2 `valid_tm_matcher`, in D1's `Validity/ValidityTactics.v` and in
-  `LibLogRel/ValidityTactics.v`, which `scripts/near-copy-pairs-frozen.txt`
-  pairs, and `mem_inv`, in `LibLogRel/PERTacticsUF.v`, are read by no
-  file either, as upstream's are not. No file of the rows, of their
-  importers (D4, the translation of D2-W into D2, `CartesianUniverses/`,
-  `Certificates/`) or of the audit names any of them. Fixing it removes
-  eleven definitions that a reader of each row's tactics would take for
-  tactics in use. Nothing builds on them. Fix in one batch: delete the
-  eleven, check that each `AstNotations.v` pair listed in
-  `scripts/duplicate-exceptions.txt` stays as listed, and check the
-  frozen near-copy pair's line still holds.
