@@ -11,9 +11,10 @@
     the context's validity. Pointwise equality and weakening of the
     target context are written here.
 
-    The file is D3's MLTTUniverses.Validity.Properties,
-    unchanged but for its imports, which give D5's terms and
-    judgments.
+    The file is D3's MLTTUniverses.Validity.Properties, with its
+    imports giving D5's terms and judgments, and with VCtx_wf, which
+    D5's validity of unit, booleans and sums reads and D3, whose
+    readers moved into LibLogRel, no longer states.
 
     System: MLTTTarget. Layer: semantic metatheory.
 

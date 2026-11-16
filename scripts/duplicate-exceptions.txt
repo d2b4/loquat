@@ -290,11 +290,9 @@ identical theories/MLTTTarget/Fundamental/CasesConvCodes.v theories/MLTTUniverse
 identical theories/MLTTTarget/Fundamental/CasesTyping.v theories/MLTTUniverses/Fundamental/CasesTyping.v  imports D5's Fundamental/Definitions, GenericAll, Syntax/All and more
 identical theories/MLTTTarget/Fundamental/Definitions.v theories/MLTTUniverses/Fundamental/Definitions.v  imports D5's GenericAll, Syntax/All, Validity/Introductions/Universe and more
 
-# D3 and D5, Validity/ (6): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, GenericAll and LogicalRelation/Definition/Def.
+# D3 and D5, Validity/ (4): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, GenericAll and LogicalRelation/Definition/Def.
 identical theories/MLTTTarget/Validity/Escape.v theories/MLTTUniverses/Validity/Escape.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Escape and more
 identical theories/MLTTTarget/Validity/Expansion.v theories/MLTTUniverses/Validity/Expansion.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Escape and more
-identical theories/MLTTTarget/Validity/Properties.v theories/MLTTUniverses/Validity/Properties.v  imports D5's GenericAll, LogicalRelation/Conversion, LogicalRelation/Definition/Def and more
-identical theories/MLTTTarget/Validity/Structural.v theories/MLTTUniverses/Validity/Structural.v  imports D5's GenericAll, LogicalRelation/Conversion, LogicalRelation/Cumulativity and more
 identical theories/MLTTTarget/Validity/Substitution.v theories/MLTTUniverses/Validity/Substitution.v  imports D5's GenericAll, LogicalRelation/Conversion, LogicalRelation/Definition/Def and more
 identical theories/MLTTTarget/Validity/Validity.v theories/MLTTUniverses/Validity/Validity.v  imports D5's GenericAll, LogicalRelation/Definition/Def, Syntax/All
 

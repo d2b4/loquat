@@ -13,9 +13,11 @@
     theories/Validity/Properties.v and theories/Validity/Validity.v
     (validSnoc) at commit 9ca549d, for D5's validity.
 
-    The file is D3's MLTTUniverses.Validity.Structural,
-    unchanged but for its imports, which give D5's terms and
-    judgments.
+    The file is D3's MLTTUniverses.Validity.Structural, with its
+    imports giving D5's terms and judgments, and with VTyEq_at,
+    VTmEq_at, VTyEq_ctx, VTmEq_ctx, VTyEq_ctx_conv and VTmEq_ctx_conv,
+    which D5's validity of unit, booleans and sums reads and D3, whose
+    readers moved into LibLogRel, no longer states.
 
     System: MLTTTarget. Layer: semantic metatheory.
 

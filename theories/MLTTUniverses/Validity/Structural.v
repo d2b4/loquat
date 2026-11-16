@@ -1,5 +1,5 @@
-(** Structural properties of D3's validity: any relation of the context
-    serves, valid convertibility and equality are symmetric and
+(** Structural properties of D3's validity: the type of a valid term
+    is valid, valid convertibility and equality are symmetric and
     transitive and hold at every higher level, terms valid at a type
     are valid at any type valid-convertible to it, a valid type
     extends a valid context, and the last type of a context may be
@@ -36,29 +36,11 @@ Section Structural.
   Local Notation h_tmtrans := (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h').
   Local Notation h_conv := (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h').
   Local Notation h_tytrans := (fun _ _ _ _ _ _ h h' => RedTyEq_trans h h').
-  Local Notation At X := (X RedTyEq RedTmEq h_level h_refl_l).
   Local Notation Sym X := (X RedTyEq RedTmEq h_tysym h_tmsym h_conv).
   Local Notation Laws X :=
     (X RedTyEq RedTmEq h_level h_refl_l h_tysym h_tmsym h_tmtrans h_conv h_tytrans).
 
-  (** ** Any relation of the context serves *)
-
-  Lemma VTyEq_at {l Γ A B S} :
-    [Γ ||-v<l> A ≅ B] -> VCtx Γ S ->
-    forall Δ σ σ', S Δ σ σ' -> [Δ ||-<l> A[σ] ≅ B[σ']].
-  Proof. exact (At ValidityStructuralProp.VTyEq_at_prop). Qed.
-
-  Lemma VTmEq_at {l Γ t u A S} :
-    [Γ ||-v<l> t ≅ u : A] -> VCtx Γ S ->
-    forall Δ σ σ', S Δ σ σ' ->
-      [Δ ||-<l> A[σ] ≅ A[σ']] /\ [Δ ||-<l> t[σ] ≅ u[σ'] : A[σ]].
-  Proof. exact (At ValidityStructuralProp.VTmEq_at_prop). Qed.
-
-  Lemma VTyEq_ctx {l Γ A B} : [Γ ||-v<l> A ≅ B] -> [||-v Γ].
-  Proof. exact (ValidityStructuralProp.VTyEq_ctx_prop RedTyEq RedTmEq). Qed.
-
-  Lemma VTmEq_ctx {l Γ t u A} : [Γ ||-v<l> t ≅ u : A] -> [||-v Γ].
-  Proof. exact (ValidityStructuralProp.VTmEq_ctx_prop RedTyEq RedTmEq). Qed.
+  (** ** The type of a valid term *)
 
   (** The type of valid terms is valid. *)
   Lemma VTmEq_ty {l Γ t u A} : [Γ ||-v<l> t ≅ u : A] -> [Γ ||-v<l> A].
@@ -123,13 +105,5 @@ Section Structural.
     (forall Δ σ σ', S Δ σ σ' -> [Δ ||-<l> A[σ] ≅ A'[σ']]) ->
     VCtx (Γ' ,, A') S'.
   Proof. exact (Laws ValidityStructuralProp.VCtx_conv_snoc_prop). Qed.
-
-  Lemma VTyEq_ctx_conv {l Γ Γ' A B S} :
-    VCtx Γ S -> VCtx Γ' S -> [Γ ||-v<l> A ≅ B] -> [Γ' ||-v<l> A ≅ B].
-  Proof. exact (At ValidityStructuralProp.VTyEq_ctx_conv_prop). Qed.
-
-  Lemma VTmEq_ctx_conv {l Γ Γ' t u A S} :
-    VCtx Γ S -> VCtx Γ' S -> [Γ ||-v<l> t ≅ u : A] -> [Γ' ||-v<l> t ≅ u : A].
-  Proof. exact (At ValidityStructuralProp.VTmEq_ctx_conv_prop). Qed.
 
 End Structural.

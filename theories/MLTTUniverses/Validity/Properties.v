@@ -26,11 +26,6 @@ From Loquat.LibLogRel Require ValidityProp.
 Section Properties.
   Context `{GenericTypingProperties}.
 
-  (** Related substitutions go into a well-formed context. *)
-  Lemma VCtx_wf {Γ S Δ σ σ'} :
-    VCtx Γ S -> S Δ σ σ' -> inhabited ([|- Δ]).
-  Proof. exact (ValidityProp.VCtx_wf_prop RedTyEq RedTmEq). Qed.
-
   (** The relation holds of substitutions pointwise equal to related
       ones. *)
   Lemma VCtx_ext {Γ S Δ σ σ' τ τ'} :

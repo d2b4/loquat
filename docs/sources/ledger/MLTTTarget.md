@@ -111,9 +111,9 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/LogicalRelation/Introductions/Sum.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/Id.v` |
 | `MLTTTarget/LogicalRelation/Introductions/SumElim.v` | written | In the form of `MLTTTarget/LogicalRelation/Introductions/IdElim.v`; split from `Sum.v` |
 | `MLTTTarget/Validity/Validity.v` | written | `MLTTUniverses/Validity/Validity.v`, unchanged but for its imports; its definitions abbreviations of `LibLogRel/ValidityProp.v`'s |
-| `MLTTTarget/Validity/Properties.v` | written | `MLTTUniverses/Validity/Properties.v`, unchanged but for its imports; its lemmas instances of `LibLogRel/ValidityProp.v`'s |
+| `MLTTTarget/Validity/Properties.v` | written | `MLTTUniverses/Validity/Properties.v`, unchanged but for its imports and for `VCtx_wf`, which D5's files for unit, booleans and sums read and D3 deleted on 2026-11-16; its lemmas instances of `LibLogRel/ValidityProp.v`'s |
 | `MLTTTarget/Validity/Escape.v` | written | `MLTTUniverses/Validity/Escape.v`, unchanged but for its imports; its first three lemmas instances of `LibLogRel/ValidityEscapeProp.v`'s |
-| `MLTTTarget/Validity/Structural.v` | written | `MLTTUniverses/Validity/Structural.v`, unchanged but for its imports; its lemmas instances of `LibLogRel/ValidityStructuralProp.v`'s |
+| `MLTTTarget/Validity/Structural.v` | written | `MLTTUniverses/Validity/Structural.v`, unchanged but for its imports and for `VTyEq_at`, `VTmEq_at`, `VTyEq_ctx`, `VTmEq_ctx`, `VTyEq_ctx_conv` and `VTmEq_ctx_conv`, which D5's files for unit, booleans and sums read and D3 deleted on 2026-11-16; its lemmas instances of `LibLogRel/ValidityStructuralProp.v`'s |
 | `MLTTTarget/Validity/Substitution.v` | written | `MLTTUniverses/Validity/Substitution.v`, unchanged but for its imports; its lemmas instances of `LibLogRel/ValiditySubstitutionProp.v`'s |
 | `MLTTTarget/Validity/Expansion.v` | written | `MLTTUniverses/Validity/Expansion.v`, unchanged but for its imports; its lemmas instances of `LibLogRel/ValidityExpansionProp.v`'s |
 | `MLTTTarget/Validity/Introductions/Var.v` | written | `MLTTUniverses/Validity/Introductions/Var.v`, unchanged but for its imports; its theorem an instance of `LibLogRel/ValidityIntroVarProp.v`'s |

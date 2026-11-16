@@ -182,8 +182,6 @@ identical theories/MLTTTarget/Fundamental/CasesTyping.v theories/MLTTUniverses/F
 identical theories/MLTTTarget/Fundamental/Definitions.v theories/MLTTUniverses/Fundamental/Definitions.v
 identical theories/MLTTTarget/Validity/Escape.v theories/MLTTUniverses/Validity/Escape.v
 identical theories/MLTTTarget/Validity/Expansion.v theories/MLTTUniverses/Validity/Expansion.v
-identical theories/MLTTTarget/Validity/Properties.v theories/MLTTUniverses/Validity/Properties.v
-identical theories/MLTTTarget/Validity/Structural.v theories/MLTTUniverses/Validity/Structural.v
 identical theories/MLTTTarget/Validity/Substitution.v theories/MLTTUniverses/Validity/Substitution.v
 identical theories/MLTTTarget/Validity/Validity.v theories/MLTTUniverses/Validity/Validity.v
 identical theories/MLTTTarget/Validity/Introductions/Decoding.v theories/MLTTUniverses/Validity/Introductions/Decoding.v
