@@ -844,18 +844,3 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Thirteen near-copies of section 7 are not listed in
-  `scripts/near-copies.txt`, so `make verify` warns on each. Twelve are
-  in `theories/CartesianTarget/` and keep 83% to 92% of their lines from
-  C4's same-named files: `NbeKanCodeLift.v` and `NbeKanCodePi.v` (added
-  by `766ae26c`), and `NbeKanCoeEquivPair.v`, `NbeKanCoeEquivRefl.v`,
-  `NbeKanCoeEquivSnd.v`, `NbeKanCoeIsEquiv.v`, `NbeKanIsEquivFun.v`,
-  `NbeKanUEquiv.v`, `NbeKanUGlueOff.v`, `NbeKanValidEquiv.v`,
-  `NbeSemIdFiber.v` and `NbeSemIdSquare.v` (added by `c4983d72`). The
-  thirteenth is C3's `OpenTermsPiSigma.v`, 80% of C2's since both
-  became route (b) stubs in `8fbd6633`. Their batches did not list them
-  as `review-checklist.md` asks, and the review `54c17e20` missed the
-  warnings. Fixing it states what in each proof changes, as the list
-  does for the others, and ends the warnings. Nothing builds on it. Fix
-  in one batch: diff each file against its partner and add a line for
-  each to `scripts/near-copies.txt`.
