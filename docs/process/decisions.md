@@ -17,6 +17,40 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-16: owner decision, relayed by another session, correcting
+  item B of the follow-up entry below. Item B said to group (p4)'s
+  interface fields by type former "as `LibLogRel` groups them", which
+  reads as choosing type classes; the owner did not mean to decide
+  that. Route (b), `LibCubical`'s module types and functors, chosen on
+  2026-11-13, stays decided for the files it covers. Whether new
+  library code uses classes or module types grouped per former is open,
+  and (p4) decides it on evidence:
+  - Its first deliverable builds the same per-former interface twice
+    on its first stage (booleans and Π with their universe codes):
+    (i) classes, one per type former for its names, computation
+    equations and laws, consumed in sections, after `LibLogRel`; and
+    (ii) module types, one per type former, with functors for the
+    shared files, after route (b), but each field declared once, in its
+    former's module type. Both are carried through the per-former laws
+    and one shared case, the gluing relation's case for Π or the
+    fundamental lemma's.
+  - For each version the note measures fields per former and how often
+    each is declared; hand-written lines and words, instances or
+    functor applications included; the equations needed where `cbn`
+    stopped and the proofs they changed; compile attempts and time per
+    file, from the batches' own builds; what an error looks like when
+    an instance or a field is missing, one example each; and what
+    assembling a product that is not a prefix (booleans and sums
+    without Π) requires.
+  - The pilot then continues, with sums and their Kan case, in the
+    version the measures favour, the note recording why; the owner may
+    overturn the choice at (p5). If the measures do not separate them,
+    it continues with (ii), which extends the route already chosen.
+  - Budget: two more batches, eight in all; the stop criteria are
+    unchanged. The rest of item B (fields per former measured;
+    induction and inversion principles do not bound the
+    computation-rule fields; `LibCubical` not converted in the pilot)
+    and items A, C and D stand.
 - 2026-11-16: owner decision, relayed by another session, refining
   the reuse decisions of the same day (the two entries below): four
   items, approved by the owner after an independent review of the code

@@ -173,3 +173,10 @@ the work it names lands or its question is answered. Not here:
   system restates", would select D1's validity and fundamental lemma
   and its logical relation's definition, which D2 to D5 take from
   `LibLogRel`. `selecting-work.md` is unchanged until the owner decides.
+- 2026-11-16: `docs/design.md`'s section "Normalization per type former
+  is an experiment" still describes (p4) as decided on 2026-11-13 (six
+  batches, the circle last, a closed baseline under flags), not as
+  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) now states
+  it (the universe first, eight batches, the interface built both as
+  classes and as module types, flags a fallback). A later batch
+  rewrites the section from the plan.

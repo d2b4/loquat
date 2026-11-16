@@ -282,11 +282,12 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   as near-copies under option (d); route (g) is not adopted (owner
   decision of 2026-11-13, on (p1b)'s evidence and an independent
   review of it). (p2) is decided.
-- (p4) A feature pilot that starts with the universe, budget six
-  batches, run after C5's Norm and before C6 (owner decision of
-  2026-11-16, decisions.md, item 4, replacing the fragment of C1b-SNe's
-  booleans and paths and the circle that the decision of 2026-11-13
-  gave it). Loquat favours library-based reuse over copying, and
+- (p4) A feature pilot that starts with the universe, budget eight
+  batches (six, raised by two by the owner's correction of 2026-11-16
+  to the follow-up's item B), run after C5's Norm and before C6 (owner
+  decision of 2026-11-16, decisions.md, item 4, replacing the fragment
+  of C1b-SNe's booleans and paths and the circle that the decision of
+  2026-11-13 gave it). Loquat favours library-based reuse over copying, and
   builds a collection of features that systems compose, not a strict
   ladder of rungs (same decision). The question: can normalization be
   built from features, each with its own modules over an interface (its
@@ -315,19 +316,41 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   - Leaves out the decision procedure.
   - 136 of the 235 cubical pairs are normalization or gluing files, so
     this decides where most of the copies go.
-  - Its first deliverable, within the six batches, is its interface
-    convention (owner decision of 2026-11-16, item B of the follow-up,
-    decisions.md): the interface's fields grouped by type former and
-    stated once per former, as `LibLogRel` groups them
-    (`TermFormers.v`'s `Has*` classes and per-former law classes such as
-    `BaseFormerLaws`), not re-declared in each shared file's module type
-    as `LibCubical` does today (its 50 module types declare 2,989
-    `Parameter Inline` fields, 839 of them distinct; `ty` alone is
-    declared 36 times). The pilot measures the fields per former and how
-    often each is re-declared. Induction and inversion principles take
-    away inversion uses but not computation-rule fields (equations such
-    as `ty_dsubst (TPi A B) = …`), so they do not bound the fields.
-    Converting `LibCubical` to the convention is not part of the pilot.
+  - Its first deliverable, within its batches, is its interface
+    convention, decided on evidence (owner decision of 2026-11-16,
+    item B of the follow-up as corrected the same day, decisions.md):
+    the same per-former interface is built twice on the first stage,
+    booleans and Π with their universe codes, and both versions are
+    carried through the per-former laws and one shared case (the
+    gluing relation's case for Π, or the fundamental lemma's).
+    (i) Classes: one class per type former for its names, computation
+    equations and laws, consumed in sections, after `LibLogRel`
+    (`TermFormers.v`'s `Has*` classes and per-former law classes such
+    as `BaseFormerLaws`). (ii) Module types: one module type per type
+    former, with functors for the shared files, after `LibCubical`'s
+    route (b), but each field declared once, in its former's module
+    type, not again in each shared file's module type as `LibCubical`
+    does today (its 50 module types declare 2,989 `Parameter Inline`
+    fields, 839 of them distinct; `ty` alone is declared 36 times).
+    Route (b) stays decided for the files it covers; which mechanism
+    new library code uses is what this deliverable decides. For each
+    version the note gives: the fields per former and how often each
+    is declared; the hand-written lines and words, instances or functor
+    applications included; the equations needed where `cbn` stopped,
+    and the proofs that changed because of them; compile attempts and
+    compile time per file, as seen in the batches' own builds, with no
+    dedicated timing builds; what an error looks like when an instance
+    or a field is missing, one example each; and what assembling a
+    product that is not a prefix (for example booleans and sums without
+    Π) requires. The pilot then goes on, with sums and their Kan case,
+    in the version the measures favour, and the note records why; the
+    owner may overturn the choice at (p5). If the measures do not
+    separate the two, it goes on with (ii), which extends the route
+    already chosen. Induction and inversion principles take away
+    inversion uses but not computation-rule fields (equations such as
+    `ty_dsubst (TPi A B) = …`), so they do not bound the fields.
+    Converting `LibCubical` to either convention is not part of the
+    pilot.
   - Route (g2), flat products whose features state their clauses as
     equations (`docs/experiments/cubical-reuse-route-g.md`), is a
     candidate way to close the pilot's products, not a reversal of the
@@ -362,7 +385,7 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     fallback; its cheap first step is entailment's conservativity on
     cofibrations without `cand`, through the two libraries'
     `entails_sound` and `entails_complete`. The fallback replaces the
-    closed baseline's taking what remained of the pilot's six batches;
+    closed baseline's taking what remained of the pilot's eight batches;
     it is not run if the pilot succeeds, since a collection of features
     is the aim.
 - (p5) The owner decides on (p4)'s evidence whether its route is
