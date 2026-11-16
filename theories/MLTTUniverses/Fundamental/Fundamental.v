@@ -6,9 +6,10 @@
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Fundamental.v at commit 9ca549d (Fundamental), by one
     mutual induction on derivations whose cases are those of
-    MLTTUniverses.Fundamental.CasesTyping and .CasesConvCodes and of
-    LibLogRel.FundamentalCasesConvProp, .FundamentalCasesConvElProp and
-    .FundamentalCasesConvSigIdProp at D3's validity.
+    MLTTUniverses.Fundamental.CasesTyping and of
+    LibLogRel.FundamentalCasesConvProp, .FundamentalCasesConvElProp,
+    .FundamentalCasesConvSigIdProp and .FundamentalCasesConvCodesProp at
+    D3's validity.
 
     System: MLTTUniverses. Layer: semantic metatheory.
 
@@ -19,20 +20,23 @@ From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction.
 From Loquat.MLTTUniverses.Validity Require Import Structural.
 From Loquat.MLTTUniverses.Validity.Introductions Require Import Universe Pi
-  Lambda Eta Nat Empty Sigma SigmaPair SigmaEta Id IdElim Decoding.
+  Lambda Eta Nat Empty Sigma SigmaPair SigmaEta Id IdElim Decoding LiftCodes.
 From Loquat.LibLogRel Require Import FundamentalCasesConvProp
-  FundamentalCasesConvElProp FundamentalCasesConvSigIdProp.
+  FundamentalCasesConvElProp FundamentalCasesConvSigIdProp
+  FundamentalCasesConvCodesProp.
 From Loquat.MLTTUniverses.Fundamental Require Import Definitions
-  CasesTyping CasesConvCodes.
+  CasesTyping.
 
 Section Fundamental.
   Context `{GenericTypingProperties}.
   Import DeclarativeTypingData.
 
   (** The cumulativity of validity, as LibLogRel's
-      FundamentalCasesConvSigIdProp takes it. *)
+      FundamentalCasesConvSigIdProp takes it, and the lowering of the
+      terms of a decoding to the level of its code. *)
   Local Notation h_tycumu := (fun _ _ _ _ _ => VTyEq_cumu).
   Local Notation h_tmcumu := (fun _ _ _ _ _ _ => VTmEq_cumu).
+  Local Notation h_ellevel := (fun _ _ _ _ _ _ _ _ => VTmEq_El_level).
 
   (** The equivalence rules and the rules of the type formers, of
       decoding, of functions, ℕ and the empty type, as LibLogRel's
@@ -102,7 +106,7 @@ Section Fundamental.
         (fun _ _ _ _ _ => VTyEq_El_cProd)); eassumption.
     - eapply (FundTyEqElSig_prop _ _ cSig h_tmcumu
         (fun _ _ _ _ _ => VTyEq_El_cSig)); eassumption.
-    - eapply (FundTyEqElId_prop _ _ cId (fun _ _ _ _ _ _ _ _ => VTmEq_El_level)
+    - eapply (FundTyEqElId_prop _ _ cId h_ellevel
         (fun _ _ _ _ _ _ => VTyEq_El_cId)); eassumption.
     - eapply (FundTyEqElLift_prop _ _ (fun _ _ _ _ _ => VTyEq_El_lift)); eassumption.
     - eapply (FundTyEqSym_prop _ _ h_tysym); eassumption.
@@ -148,16 +152,26 @@ Section Fundamental.
     - eapply (FundTmEqIdElimRefl_prop
         _ _ h_tycumu h_tmcumu
         (fun _ _ _ _ _ _ _ _ _ => VTmEq_IdElim_refl)); eassumption.
-    - eapply FundTmEqcProdCong; eassumption.
-    - eapply FundTmEqcSigCong; eassumption.
-    - eapply FundTmEqcIdCong; eassumption.
-    - eapply FundTmEqcLiftCong; eassumption.
-    - eapply FundTmEqcLiftU; eassumption.
-    - eapply FundTmEqcLiftNat; eassumption.
-    - eapply FundTmEqcLiftEmpty; eassumption.
-    - eapply FundTmEqcLiftProd; eassumption.
-    - eapply FundTmEqcLiftSig; eassumption.
-    - eapply FundTmEqcLiftId; eassumption.
+    - eapply (FundTmEqcProdCong_prop _ _ cProd h_tmcumu
+        (fun _ _ _ _ _ _ _ => VTmEq_cProd)); eassumption.
+    - eapply (FundTmEqcSigCong_prop _ _ cSig h_tmcumu
+        (fun _ _ _ _ _ _ _ => VTmEq_cSig)); eassumption.
+    - eapply (FundTmEqcIdCong_prop _ _ cId h_tmcumu h_ellevel
+        (fun _ _ _ _ _ _ _ _ _ => VTmEq_cId)); eassumption.
+    - eapply (FundTmEqcLiftCong_prop _ _
+        (fun _ _ _ _ _ _ => VTmEq_cLift)); eassumption.
+    - eapply (FundTmEqcLiftU_prop _ _ cU
+        (fun _ _ _ _ => VTmEq_cLift_cU)); eassumption.
+    - eapply (FundTmEqcLiftNat_prop _ _ cNat
+        (fun _ _ _ => VTmEq_cLift_cNat)); eassumption.
+    - eapply (FundTmEqcLiftEmpty_prop _ _ cEmpty
+        (fun _ _ _ => VTmEq_cLift_cEmpty)); eassumption.
+    - eapply (FundTmEqcLiftProd_prop _ _ cProd h_tmcumu
+        (fun _ _ _ _ _ => VTmEq_cLift_cProd)); eassumption.
+    - eapply (FundTmEqcLiftSig_prop _ _ cSig h_tmcumu
+        (fun _ _ _ _ _ => VTmEq_cLift_cSig)); eassumption.
+    - eapply (FundTmEqcLiftId_prop _ _ cId h_tmcumu h_ellevel
+        (fun _ _ _ _ _ _ => VTmEq_cLift_cId)); eassumption.
     - eapply (FundTmEqRefl_prop _ _); eassumption.
     - eapply (FundTmEqConv_prop _ _ h_tysym h_tmconv); eassumption.
     - eapply (FundTmEqSym_prop _ _ h_tmsym); eassumption.

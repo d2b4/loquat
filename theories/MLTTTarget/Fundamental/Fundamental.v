@@ -6,10 +6,10 @@
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Fundamental.v at commit 9ca549d (Fundamental), by one
     mutual induction on derivations whose cases are those of
-    MLTTTarget.Fundamental.CasesTyping, .CasesConvCodes, .CasesUnitBool
-    and .CasesSum and of LibLogRel.FundamentalCasesConvProp,
-    .FundamentalCasesConvElProp and .FundamentalCasesConvSigIdProp at
-    D5's validity.
+    MLTTTarget.Fundamental.CasesTyping, .CasesUnitBool and .CasesSum
+    and of LibLogRel.FundamentalCasesConvProp,
+    .FundamentalCasesConvElProp, .FundamentalCasesConvSigIdProp and
+    .FundamentalCasesConvCodesProp at D5's validity.
 
     The file is D3's MLTTUniverses.Fundamental.Fundamental, with the
     cases of unit, booleans, sums and their codes added.
@@ -23,11 +23,12 @@ From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction.
 From Loquat.MLTTTarget.Validity Require Import Structural.
 From Loquat.MLTTTarget.Validity.Introductions Require Import Universe
-  Pi Lambda Eta Nat Empty Sigma SigmaPair SigmaEta Id IdElim Decoding.
+  Pi Lambda Eta Nat Empty Sigma SigmaPair SigmaEta Id IdElim Decoding LiftCodes.
 From Loquat.LibLogRel Require Import FundamentalCasesConvProp
-  FundamentalCasesConvElProp FundamentalCasesConvSigIdProp.
+  FundamentalCasesConvElProp FundamentalCasesConvSigIdProp
+  FundamentalCasesConvCodesProp.
 From Loquat.MLTTTarget.Fundamental Require Import Definitions
-  CasesTyping CasesConvCodes CasesUnitBool
+  CasesTyping CasesUnitBool
   CasesSum.
 
 Section Fundamental.
@@ -35,9 +36,11 @@ Section Fundamental.
   Import DeclarativeTypingData.
 
   (** The cumulativity of validity, as LibLogRel's
-      FundamentalCasesConvSigIdProp takes it. *)
+      FundamentalCasesConvSigIdProp takes it, and the lowering of the
+      terms of a decoding to the level of its code. *)
   Local Notation h_tycumu := (fun _ _ _ _ _ => VTyEq_cumu).
   Local Notation h_tmcumu := (fun _ _ _ _ _ _ => VTmEq_cumu).
+  Local Notation h_ellevel := (fun _ _ _ _ _ _ _ _ => VTmEq_El_level).
 
   (** The equivalence rules and the rules of the type formers, of
       decoding, of functions, ℕ and the empty type, as LibLogRel's
@@ -121,7 +124,7 @@ Section Fundamental.
         (fun _ _ _ _ _ => VTyEq_El_cProd)); eassumption.
     - eapply (FundTyEqElSig_prop _ _ cSig h_tmcumu
         (fun _ _ _ _ _ => VTyEq_El_cSig)); eassumption.
-    - eapply (FundTyEqElId_prop _ _ cId (fun _ _ _ _ _ _ _ _ => VTmEq_El_level)
+    - eapply (FundTyEqElId_prop _ _ cId h_ellevel
         (fun _ _ _ _ _ _ => VTyEq_El_cId)); eassumption.
     - eapply FundTyEqElUnit; eassumption.
     - eapply FundTyEqElBool; eassumption.
@@ -179,17 +182,27 @@ Section Fundamental.
     - eapply FundTmEqSumElimCong; eassumption.
     - eapply FundTmEqSumElimInl; eassumption.
     - eapply FundTmEqSumElimInr; eassumption.
-    - eapply FundTmEqcProdCong; eassumption.
-    - eapply FundTmEqcSigCong; eassumption.
-    - eapply FundTmEqcIdCong; eassumption.
+    - eapply (FundTmEqcProdCong_prop _ _ cProd h_tmcumu
+        (fun _ _ _ _ _ _ _ => VTmEq_cProd)); eassumption.
+    - eapply (FundTmEqcSigCong_prop _ _ cSig h_tmcumu
+        (fun _ _ _ _ _ _ _ => VTmEq_cSig)); eassumption.
+    - eapply (FundTmEqcIdCong_prop _ _ cId h_tmcumu h_ellevel
+        (fun _ _ _ _ _ _ _ _ _ => VTmEq_cId)); eassumption.
     - eapply FundTmEqcSumCong; eassumption.
-    - eapply FundTmEqcLiftCong; eassumption.
-    - eapply FundTmEqcLiftU; eassumption.
-    - eapply FundTmEqcLiftNat; eassumption.
-    - eapply FundTmEqcLiftEmpty; eassumption.
-    - eapply FundTmEqcLiftProd; eassumption.
-    - eapply FundTmEqcLiftSig; eassumption.
-    - eapply FundTmEqcLiftId; eassumption.
+    - eapply (FundTmEqcLiftCong_prop _ _
+        (fun _ _ _ _ _ _ => VTmEq_cLift)); eassumption.
+    - eapply (FundTmEqcLiftU_prop _ _ cU
+        (fun _ _ _ _ => VTmEq_cLift_cU)); eassumption.
+    - eapply (FundTmEqcLiftNat_prop _ _ cNat
+        (fun _ _ _ => VTmEq_cLift_cNat)); eassumption.
+    - eapply (FundTmEqcLiftEmpty_prop _ _ cEmpty
+        (fun _ _ _ => VTmEq_cLift_cEmpty)); eassumption.
+    - eapply (FundTmEqcLiftProd_prop _ _ cProd h_tmcumu
+        (fun _ _ _ _ _ => VTmEq_cLift_cProd)); eassumption.
+    - eapply (FundTmEqcLiftSig_prop _ _ cSig h_tmcumu
+        (fun _ _ _ _ _ => VTmEq_cLift_cSig)); eassumption.
+    - eapply (FundTmEqcLiftId_prop _ _ cId h_tmcumu h_ellevel
+        (fun _ _ _ _ _ _ => VTmEq_cLift_cId)); eassumption.
     - eapply FundTmEqcLiftUnit; eassumption.
     - eapply FundTmEqcLiftBool; eassumption.
     - eapply FundTmEqcLiftSum; eassumption.
