@@ -6,8 +6,9 @@
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Fundamental.v at commit 9ca549d (Fundamental), by one
     mutual induction on derivations whose cases are those of
-    MLTTTarget.Fundamental.CasesTyping, .CasesConv, .CasesConvSigId,
-    .CasesConvCodes, .CasesUnitBool and .CasesSum.
+    MLTTTarget.Fundamental.CasesTyping, .CasesConv, .CasesConvCodes,
+    .CasesUnitBool and .CasesSum and of
+    LibLogRel.FundamentalCasesConvSigIdProp at D5's validity.
 
     The file is D3's MLTTUniverses.Fundamental.Fundamental, with the
     cases of unit, booleans, sums and their codes added.
@@ -19,13 +20,22 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction.
+From Loquat.MLTTTarget.Validity Require Import Structural.
+From Loquat.MLTTTarget.Validity.Introductions Require Import Sigma
+  SigmaPair SigmaEta Id IdElim.
+From Loquat.LibLogRel Require Import FundamentalCasesConvSigIdProp.
 From Loquat.MLTTTarget.Fundamental Require Import Definitions
-  CasesTyping CasesConv CasesConvSigId CasesConvCodes CasesUnitBool
+  CasesTyping CasesConv CasesConvCodes CasesUnitBool
   CasesSum.
 
 Section Fundamental.
   Context `{GenericTypingProperties}.
   Import DeclarativeTypingData.
+
+  (** The cumulativity of validity, as LibLogRel's
+      FundamentalCasesConvSigIdProp takes it. *)
+  Local Notation h_tycumu := (fun _ _ _ _ _ => VTyEq_cumu).
+  Local Notation h_tmcumu := (fun _ _ _ _ _ _ => VTmEq_cumu).
 
   Theorem Fundamental :
     (forall Γ : context, [ |-[ de ] Γ ] -> FundCon (ta := ta) Γ)
@@ -112,15 +122,30 @@ Section Fundamental.
     - eapply FundTmEqNatElimZero; eassumption.
     - eapply FundTmEqNatElimSucc; eassumption.
     - eapply FundTmEqEmptyElimCong; eassumption.
-    - eapply FundTmEqPairCong; eassumption.
-    - eapply FundTmEqPairEta; eassumption.
-    - eapply FundTmEqFstCong; eassumption.
-    - eapply FundTmEqFstBeta; eassumption.
-    - eapply FundTmEqSndCong; eassumption.
-    - eapply FundTmEqSndBeta; eassumption.
-    - eapply FundTmEqReflCong; eassumption.
-    - eapply FundTmEqIdElim; eassumption.
-    - eapply FundTmEqIdElimRefl; eassumption.
+    - eapply (FundTmEqPairCong_prop
+        _ _ h_tycumu h_tmcumu
+        (fun _ _ _ _ _ _ _ _ _ _ _ _ => VTmEq_pair)); eassumption.
+    - eapply (FundTmEqPairEta_prop
+        _ _ (fun _ _ _ _ _ => VTmEq_pair_eta)); eassumption.
+    - eapply (FundTmEqFstCong_prop (Sig := tSig) _ _
+        (fun _ _ _ _ _ _ => VTmEq_fst)); eassumption.
+    - eapply (FundTmEqFstBeta_prop
+        _ _ h_tycumu h_tmcumu
+        (fun _ _ _ _ _ _ => VTmEq_fst_beta)); eassumption.
+    - eapply (FundTmEqSndCong_prop (Sig := tSig) _ _
+        (fun _ _ _ _ _ _ => VTmEq_snd)); eassumption.
+    - eapply (FundTmEqSndBeta_prop
+        _ _ h_tycumu h_tmcumu
+        (fun _ _ _ _ _ _ => VTmEq_snd_beta)); eassumption.
+    - eapply (FundTmEqReflCong_prop
+        _ _ h_tycumu h_tmcumu
+        (fun _ _ _ _ _ _ => VTmEq_refl)); eassumption.
+    - eapply (FundTmEqIdElim_prop
+        _ _ h_tycumu h_tmcumu
+        (fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ => VTmEq_IdElim)); eassumption.
+    - eapply (FundTmEqIdElimRefl_prop
+        _ _ h_tycumu h_tmcumu
+        (fun _ _ _ _ _ _ _ _ _ => VTmEq_IdElim_refl)); eassumption.
     - eapply FundTmEqUnitEta; eassumption.
     - eapply FundTmEqBoolElimCong; eassumption.
     - eapply FundTmEqBoolElimTrue; eassumption.

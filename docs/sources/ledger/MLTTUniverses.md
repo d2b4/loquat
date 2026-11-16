@@ -117,9 +117,8 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Fundamental/Definitions.v` | written | LogRel-Coq `theories/Fundamental.v` at `9ca549d` [71] |
 | `MLTTUniverses/Fundamental/CasesTyping.v` | written | LogRel-Coq `theories/Fundamental.v` at `9ca549d`, the cases for contexts, types and terms; the cases for codes are new |
 | `MLTTUniverses/Fundamental/CasesConv.v` | written | LogRel-Coq `theories/Fundamental.v` at `9ca549d` [72] |
-| `MLTTUniverses/Fundamental/CasesConvSigId.v` | written | LogRel-Coq `theories/Fundamental.v` at `9ca549d`, the cases for conversion of terms of Σ and identity types |
 | `MLTTUniverses/Fundamental/CasesConvCodes.v` | written | the cases for conversion of codes and their lifts [73] |
-| `MLTTUniverses/Fundamental/Fundamental.v` | written | LogRel-Coq `theories/Fundamental.v` at `9ca549d`, `Fundamental`, by D3's mutual induction on derivations |
+| `MLTTUniverses/Fundamental/Fundamental.v` | written | LogRel-Coq `theories/Fundamental.v` at `9ca549d`, `Fundamental`, by D3's mutual induction on derivations [123] |
 | `MLTTUniverses/TypingProperties/SubstitutionConv.v` | adapted | LogRel-Coq at `9ca549d` [74] |
 | `MLTTUniverses/TypingProperties/TypeConstructors.v` | adapted | LogRel-Coq at `9ca549d` [75] |
 | `MLTTUniverses/TypingProperties/Boundary.v` | written | following the corollaries `boundary_tm` [76] |
@@ -242,7 +241,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 68. `MLTTUniverses/Validity/Introductions/IdElim.v`: `substIdElimMotive`, `IdElimValid` and `IdElimReflValid`, the right motive's context obtained by conversion of the last types of a context
 69. `MLTTUniverses/Validity/Introductions/Decoding.v`: by weak-head expansion as in LogRel-Coq `theories/Validity/Introductions/Nat.v` at `9ca549d` (`natElimZeroValid`)
 70. `MLTTUniverses/Validity/Introductions/LiftCodes.v`: by weak-head expansion as in LogRel-Coq `theories/Validity/Introductions/Nat.v` at `9ca549d` (`natElimZeroValid`)
-71. `MLTTUniverses/Fundamental/Definitions.v`: `FundCon` to `FundTmEq`, asking for a level instead of validity derivations
+71. `MLTTUniverses/Fundamental/Definitions.v`: `FundCon` to `FundTmEq`, asking for a level instead of validity derivations; since 2026-11-15 each is `LibLogRel/FundamentalDefProp.v`'s at D3's relation
 72. `MLTTUniverses/Fundamental/CasesConv.v`: the cases for conversion of types and of terms of functions, natural numbers and the empty type, and the equivalence rules; the cases for decoding are new
 73. `MLTTUniverses/Fundamental/CasesConvCodes.v`: new with D3's universes, in the shape of LogRel-Coq `theories/Fundamental.v` at `9ca549d`
 74. `MLTTUniverses/TypingProperties/SubstitutionConv.v`: `Fundamental_subst_conv` in `theories/Fundamental.v`, rewritten for D3's validity as `VCtx_ConvSubst`; `_typing_subst` in `theories/TypingProperties/Substitution.v`; `subst_refl` and `typing_subst1` in `theories/TypingProperties/SubstConsequences.v`; conclusions stated as `inhabited`
@@ -294,3 +293,4 @@ Notes, continuing the Follows cell of the row marked with their number:
 120. `MLTTUniverses/GenericDeterminism.v`: since 2026-10-22 the lemmas `redtm_whnf` to `whredtm_whnf` but `redtmwf_det` are in `LibLogRel/GenericDeterminism.v`, and the instance `WhRedLaws_term` is written here, as in D2
 121. `MLTTUniverses/LogicalRelation/Introductions/IdElim.v`: `idElimPropCongRed` and `idElimCongRed`; the eliminator's proof moved to `LibLogRel/LogRelIntroIdElimProp.v` on 2026-11-14
 122. `MLTTUniverses/LogicalRelation/Introductions/Id.v`: the proofs of `RedTmEq_cId` and `RedTmEq_refl` moved to `LibLogRel/LogRelIntroIdProp.v` on 2026-11-15, the file keeping `redtm_app_wk` and `RedTmEq_eta` as the library's instances and the other two deleted as unread
+123. `MLTTUniverses/Fundamental/Fundamental.v`: since 2026-11-15 its cases for conversion of terms of Σ and identity types are `LibLogRel/FundamentalCasesConvSigIdProp.v`'s, given D3's validity of each rule and cumulativity; `Fundamental/CasesConvSigId.v`, which stated them, removed (note 164 of LibLogRel's ledger).

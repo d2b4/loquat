@@ -9,6 +9,9 @@
     theories/Fundamental.v at commit 9ca549d (FundCon, FundTy, FundTm,
     FundTyEq, FundTmEq). D3's validity is not indexed by derivations of
     the context and type, so each statement asks only for a level.
+    The statements are LibLogRel.FundamentalDefProp's at this
+    system's relation, which LibLogRel's cases over the Prop-valued
+    relations conclude.
 
     System: MLTTUniverses. Layer: semantic metatheory.
 
@@ -19,23 +22,28 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.Validity Require Import Validity Structural.
 From Loquat.MLTTUniverses.Validity.Introductions Require Import Universe.
+From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
+From Loquat.LibLogRel Require FundamentalDefProp.
 
 Section Definitions.
   Context `{GenericTypingProperties}.
 
-  Definition FundCon (Γ : context) : Prop := [||-v Γ].
+  (** The judgments of the fundamental lemma: LibLogRel's at this
+      system's relation. *)
+  Definition FundCon (Γ : context) : Prop :=
+    FundamentalDefProp.FundConProp RedTyEq RedTmEq Γ.
 
   Definition FundTy (Γ : context) (A : term) : Prop :=
-    exists l, [Γ ||-v<l> A].
+    FundamentalDefProp.FundTyProp RedTyEq RedTmEq Γ A.
 
   Definition FundTyEq (Γ : context) (A B : term) : Prop :=
-    exists l, [Γ ||-v<l> A ≅ B].
+    FundamentalDefProp.FundTyEqProp RedTyEq RedTmEq Γ A B.
 
   Definition FundTm (Γ : context) (A t : term) : Prop :=
-    exists l, [Γ ||-v<l> t : A].
+    FundamentalDefProp.FundTmProp RedTyEq RedTmEq Γ A t.
 
   Definition FundTmEq (Γ : context) (A t u : term) : Prop :=
-    exists l, [Γ ||-v<l> t ≅ u : A].
+    FundamentalDefProp.FundTmEqProp RedTyEq RedTmEq Γ A t u.
 
   (** Terms of the decoding of a code of [U j] are valid at level [j]. *)
   Lemma VTmEq_El_level {l l' Γ j a a' x x'} :
