@@ -843,3 +843,21 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- Two theorems of the circle's eliminator in the gluing families of C4
+  and C5 are not headline theorems, and nothing in `theories/` or
+  `audit/` reads them: `GluingS1indFill.v`'s `gl_fill_s1` and
+  `gtie_fill_s1`, in `theories/CartesianUniverses/` and
+  `theories/CartesianTarget/` (four theorems, about 25 lines, with the
+  `Local Notation F` that only they use). They glue and tie the filler
+  of a stuck composition's parts, as C3's `glued_fill_s1` does, but C4's
+  and C5's `GluingS1indLine.v` read `gcom_prem_s1`, from the same file,
+  instead, so no later proof took them up. C5's copy came in the window
+  since `54c17e20` with C5's Norm, whose circle rule
+  (`GluingS1indRule.v`) has landed, so nothing will read it. C3's
+  `glued_fill_s1` is read and stays. Fixing it removes dead proofs and
+  may spare the file's imports of `GluingFillAt` (and `NbeFillS1`).
+  Nothing builds on them. Fix in one batch: delete them from both
+  systems, rewrite both headers, which name them as the file's results,
+  then test each import of the two files and rescan the files' other
+  lemmas for any the deletions leave unread.
