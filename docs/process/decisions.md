@@ -17,6 +17,57 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-16: owner decision, relayed by another session, refining
+  the reuse decisions of the same day (the two entries below): four
+  items, approved by the owner after an independent review of the code
+  at `38a61e65` and `b5132f17`. Items A, B and C change part (p4) of
+  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md); item D,
+  libraries made visible in the writing workflow and the system map,
+  lands in its own batch.
+  - A. The flags fallback (item 5 below) is rescoped. C4 and C5 differ
+    in their terms (`ty`, `tm`) as well as their cofibrations (C4's from
+    `CartesianInterval`, C5's from `CartesianInterval_Conj`, whose
+    `ccanon` writes `cand` even for a cofibration without one), so
+    proving C4 a fragment of C5 needs translations of terms,
+    cofibrations and normal forms, an estimated 3 to 5 of the six
+    batches. The fallback instead gates C5's 53 newer typing rules
+    behind one flag and derives the flag-off system's Safe and Norm
+    from C5's, with `cand` allowed: option (f), one syntax with each
+    system a set of flags. It proves nothing about C4's existing files;
+    linking them is a separate later item, whose cheap first step is
+    entailment's conservativity on cofibrations without `cand`, through
+    the two libraries' `entails_sound` and `entails_complete`.
+  - B. (p4)'s first deliverable, within its six batches, is its
+    interface convention: fields grouped by type former and stated once
+    per former, as `LibLogRel`'s `TermFormers.v` groups them (`Has*`
+    classes, per-former law classes such as `BaseFormerLaws`), not
+    re-declared in each shared file's module type as `LibCubical` does
+    (50 module types, 2,989 `Parameter Inline` fields, 839 distinct,
+    `ty` declared 36 times). The pilot measures fields per former and
+    their re-declarations. Induction and inversion principles remove
+    inversion uses but not computation-rule fields, so they do not
+    bound the fields. Converting `LibCubical` is not part of the pilot.
+  - C. Route (g2) is a candidate way to close (p4)'s products, not a
+    reversal of the decision of 2026-11-13 not to adopt route (g). Its
+    pilot code was never committed. Its measured cost at two products
+    is 3% more lines by hand for the syntax and 8% more words for the
+    judgments, 36% more lines and 86% more words with the generated
+    text; "cheaper from the third
+    product" is the note's projection and holds only if the build
+    generates the products. That decision's third reason (C4's universe
+    rules untested) is what (p4) now tests; its fourth (committed
+    products state every rule twice, generated ones leave the source
+    tree) stands at any number of systems. If (p4) uses (g2), its note
+    says which of the two it chose and at what cost, for the owner's
+    decision at (p5).
+  - D. Libraries visible in the process: the writing workflow's search
+    step covers `LibCubical` as well as `LibLogRel`, and a step before a
+    new file is created names where its lemma should live; the system
+    map gets a table of features by system naming the library file that
+    holds each, or "restated", with `scripts/check_map.py`'s parser
+    changed to match; `selecting-work.md` is not changed yet, and a
+    dated backlog line proposes a selection item that reads the table.
+
 - 2026-11-16: owner decision, relayed by another session, item 2 of
   the entry below on reuse: no new system or feature starts from a
   copy. A new file that keeps 80% or more of the lines of an existing

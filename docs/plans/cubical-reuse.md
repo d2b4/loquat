@@ -137,7 +137,8 @@ deduplication has been in the backlog since 2026-10-19.
   such as MetaRocq and LogRel-Coq keep one closed syntax. The vision's "Extension and
   variation" starts exploration from open designs, so (f) comes later:
   since 2026-11-16, as (p4)'s fallback, run only if (p4)'s feature
-  pilot stops (decisions.md).
+  pilot stops, with one flag over C5's newer rules rather than C4
+  proved a fragment of C5 (decisions.md).
 - (g) Product Lines of Theorems' recipe (Delaware, Cook and Batory,
   OOPSLA 2011; `product-line-review.md`, "Reading: Product Lines of
   Theorems"), in plain Rocq: each type former a feature whose syntax and
@@ -314,14 +315,56 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   - Leaves out the decision procedure.
   - 136 of the 235 cubical pairs are normalization or gluing files, so
     this decides where most of the copies go.
+  - Its first deliverable, within the six batches, is its interface
+    convention (owner decision of 2026-11-16, item B of the follow-up,
+    decisions.md): the interface's fields grouped by type former and
+    stated once per former, as `LibLogRel` groups them
+    (`TermFormers.v`'s `Has*` classes and per-former law classes such as
+    `BaseFormerLaws`), not re-declared in each shared file's module type
+    as `LibCubical` does today (its 50 module types declare 2,989
+    `Parameter Inline` fields, 839 of them distinct; `ty` alone is
+    declared 36 times). The pilot measures the fields per former and how
+    often each is re-declared. Induction and inversion principles take
+    away inversion uses but not computation-rule fields (equations such
+    as `ty_dsubst (TPi A B) = …`), so they do not bound the fields.
+    Converting `LibCubical` to the convention is not part of the pilot.
+  - Route (g2), flat products whose features state their clauses as
+    equations (`docs/experiments/cubical-reuse-route-g.md`), is a
+    candidate way to close the pilot's products, not a reversal of the
+    decision of 2026-11-13 not to adopt route (g) (same follow-up, item
+    C). Its pilot code was never committed; a copy kept outside the
+    repository was built against `7caf3031` and may not build against
+    today's tree. Its measured cost at the two products built, against
+    today's copies: 3% more lines by hand for the syntax and 8% more
+    words for the judgments, or 36% more lines and 86% more words with
+    the generated text counted (the note's "Verdict"). "Cheaper from the
+    third product" is that note's projection, and holds only if the
+    build generates the products. Of that decision's reasons, the third
+    (C4's universe rules untested) is what this pilot now tests; the
+    fourth (committed products state every rule twice, and generated
+    ones leave the source tree) stands at any number of systems. If the
+    pilot uses (g2), its note says which of the two it chose and what
+    that cost, for the owner's decision at (p5).
   - The fallback, flags (f), with its own budget of six batches, run
-    only if the pilot stops (same decision, item 5): C5's 53 newer
-    typing rules gated behind one flag, C4 proved a fragment of C5,
-    and C4's Safe, then its Norm, derived from C5's. It stops if C4's
-    Norm needs cases reproved with the flag off. This replaces the
+    only if the pilot stops (same decision, item 5, rescoped by the
+    follow-up's item A): option (f) as described below, one syntax with
+    each system a set of flags. C5's 53 newer typing rules are gated
+    behind one flag, and the flag-off system's Safe and Norm are
+    derived from C5's, with `cand` allowed in its cofibrations. It
+    stops if the flag-off system's Norm needs cases reproved with the
+    flag off. It proves nothing about C4's existing files: C4 and C5
+    differ in their terms (`ty`, `tm`) as well as their cofibrations
+    (C4's from `CartesianInterval`, C5's from `CartesianInterval_Conj`,
+    whose `ccanon` writes `cand` even for a cofibration without one),
+    so proving C4 a fragment of C5 needs translations of terms,
+    cofibrations and normal forms, about 3 to 5 of the six batches.
+    Linking C4's files is a separate later item, not part of the
+    fallback; its cheap first step is entailment's conservativity on
+    cofibrations without `cand`, through the two libraries'
+    `entails_sound` and `entails_complete`. The fallback replaces the
     closed baseline's taking what remained of the pilot's six batches;
-    it is not run if the pilot succeeds, since a collection of
-    features is the aim.
+    it is not run if the pilot succeeds, since a collection of features
+    is the aim.
 - (p5) The owner decides on (p4)'s evidence whether its route is
   adopted. If it is, the existing rungs' normalization and gluing
   copies, C2 to C5, are converted to it, not only C6's built on it,
