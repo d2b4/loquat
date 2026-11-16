@@ -1,6 +1,5 @@
 (** Basic notations and definitions for the MLTT core: universe-polymorphic
-    pairs, n-ary conjunctions and dependent sums in Type, and the
-    reflexive transitive closure of a relation.
+    pairs, n-ary conjunctions and dependent sums in Type.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -137,24 +136,3 @@ Notation "x .π1" := (@projT1 _ _ x) (at level 3, format "x '.π1'").
 Notation "x .π2" := (@projT2 _ _ x) (at level 3, format "x '.π2'").
 
 #[global] Hint Constructors sigT : core.
-
-(** ** Reflexive and Transitivite closure of a (proof-relevant) relation *)
-
-Section ReflexiveTransitiveClosure.
-  Universe u v.
-  Context {A : Type@{u}} (R : A -> A -> Type@{v}).
-
-  Inductive reflTransClos : A -> A -> Type@{v} :=
-  | rtc_refl {x} : reflTransClos x x
-  | rtc_step {x y z} : R x y -> reflTransClos y z -> reflTransClos x z.
-
-  #[global] Instance rtc_reflexive : Reflexive reflTransClos.
-  Proof. constructor; apply rtc_refl. Defined. (* data: a witness in Type; matches and projections on it reduce *)
-
-  #[global] Instance rtc_transitive : Transitive reflTransClos.
-  Proof.
-    intros ?? z r; induction r in z |- *.
-    + easy.
-    + intros ?%IHr. eapply rtc_step; eassumption.
-  Defined. (* data: a witness in Type; matches and projections on it reduce *)
-End ReflexiveTransitiveClosure.

@@ -22,7 +22,7 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `LibLogRel/Utils.v` | adapted | LogRel-Coq `theories/Utils.v` at `9ca549d` [1] |
+| `LibLogRel/Utils.v` | adapted | LogRel-Coq `theories/Utils.v` at `9ca549d`; `reflTransClos`, `rtc_reflexive` and `rtc_transitive`, which nothing used, deleted [1] |
 | `LibLogRel/Tactics.v` | adapted | LogRel-Coq `theories/Utils.v` at `9ca549d` [2] |
 | `LibLogRel/PERTacticsUF.v` | adapted | LogRel-Coq `theories/PERTactics.v` at `9ca549d`, up to its module `PER`; Ltac2 ships with `rocq-core` |
 | `LibLogRel/PERTactics.v` | adapted | The same file, its module `PER` |
@@ -215,7 +215,7 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 
 Notes, continuing the Follows cell of the row marked with their number:
 
-1. `LibLogRel/Utils.v`: notations, pairs and sums in `Type`, reflexive transitive closure; packed PERs in `PackedPER.v`
+1. `LibLogRel/Utils.v`: notations, pairs and sums in `Type`; packed PERs in `PackedPER.v`. The reflexive transitive closure, which LogRel-Coq's adapted files did not read, was deleted on 2026-11-16
 2. `LibLogRel/Tactics.v`: its tactics; `refold` extended by redefinition instead of the Smpl plugin, `fixme` axiom removed
 3. `LibLogRel/HoistLetIn.v`: its module `HoistLetIn`, as the file's top level; moved from the three copies of `Validity/ValidityTacticsMore.v` in D1, D2 and D2-W on 2026-10-20, without its commented-out debugging lines
 4. `LibLogRel/PackedPER.v`: pairs with primitive projections and indexed partial equivalence relations, with their packed forms; `mk_packed_iper`, `mk_packed_ciper` and the packed form of a general IPER (`packed_iper`, `packed_iper_per`), which nothing used, deleted on 2026-11-04

@@ -843,14 +843,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `LibLogRel/Utils.v` states the reflexive transitive closure
-  `reflTransClos` with its instances `rtc_reflexive` and
-  `rtc_transitive` (15 lines), which nothing in `theories/` or
-  `audit/` reads; LogRel-Coq's readers of it were not adapted. A scan
-  by name missed it, since its two instances read it. Fixing it
-  removes dead code from the file every ladder file loads. Nothing
-  builds on it. Fix in one batch: delete the section, the closure
-  from the header's summary and from row 1 of
-  `docs/sources/ledger/LibLogRel.md`'s summary, adding a ledger row
-  for the deletion.
