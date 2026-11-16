@@ -785,3 +785,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingBaseRules.v` | written | new: C5's `GluingSemantic.v` (`gsem_W_bool`, `gsem_bool_const`) and `GluingUniv.v` (`gsem_T_cbool`), at the natural numbers, the empty type and unit |
 | `CartesianTarget/GluingEmptyrec.v` | written | new: C5's `GluingIf.v` (`gif_ne`) and `GluingBoolParts.v` (`nf_of_bool_ne`, `genv_motive`), at the empty type |
 | `CartesianTarget/GluingNatPred.v` | written | new: C5's `NbeSemNatrecStage.v` (`nat_rel_pred`) and `GluingS1indExt.v` (`genv_s1_ext`), at the predecessor of a scrutinee of the natural numbers |
+| `CartesianTarget/GluingNatrecZero.v` | written | new: C5's `GluingS1indNf.v` (`gs1ind_sel`, `gs1ind_base`) and `GluingIf.v` (`gif_const`), at `natrec` over a scrutinee reading zero |

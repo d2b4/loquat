@@ -30,10 +30,19 @@ is done.
           (the scrutinee a term of the substitution's codomain glued to
           a computation, its predecessor [tpred u] glued to [cpred X] by
           `GluingNatPred.v`), in parts, in order:
-          - (n5d5e2b) The motive of the induction, with the rule's
-            motive, base and step weakened under the scrutinee, and its
-            cases at a scrutinee reading zero and a neutral at the
-            identity stage.
+          - (n5d5e2b) The motive of the induction and its cases at
+            zero and at a neutral, in parts, in order (the case at zero
+            under a glued substitution is `GluingNatrecZero.v`):
+            - (n5d5e2b2) The step at the closure a neutral [natrec]
+              reads it in, under the predecessor's variable and the
+              recursive call reflected at the motive: its readback and
+              the normal form it is related to, as
+              `GluingS1indBranch.v`'s `gl_loop_branch`.
+            - (n5d5e2b3) A neutral scrutinee, as `GluingIf.v`'s
+              `gif_ne`; then the motive of the induction, with the
+              rule's motive, base and step weakened under the
+              scrutinee, and its cases at a scrutinee reading zero and
+              a neutral at the identity stage.
           - (n5d5e2c) Its case at a successor, through the step under
             the predecessor and the recursive call, and the induction on
             the scrutinee's well-founded predecessors (NbeNwf.v's
