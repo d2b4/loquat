@@ -886,3 +886,52 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- The window's (p6) moves into `LibLogRel` (16db9e00, d39b0718)
+  left restatements that nothing in `theories/` or `audit/` reads:
+  `conv_well_subst1` and `_conv_well_subst` in
+  `TypingProperties/SubstConsequences.v` of D1, D2 and D2-W and in
+  `TypingProperties/Stability.v` of D3 and D5 (read, at 8b9ddcf9, by
+  the proofs that `SubstStability.v` replaced), and `Fundamental_subst`
+  in `Fundamental/Fundamental.v` of D2 and D2-W, which their
+  `Substitution.v` read until `FundamentalSubstTyping.v` took its place
+  (D1's is still read; `Fundamental_subst_conv`, beside it, is audited
+  and stays). None is a headline theorem. Fixing it removes twelve
+  declarations no proof needs, and the header sentences naming them.
+  Nothing builds on them. Fix in one batch: delete the twelve, from
+  both copies of any pair in `scripts/duplicate-exceptions.txt`, drop
+  them from the headers and ledger rows that name them, and rerun the
+  reader scan after deleting, since a deletion can orphan a helper.
+- `_stability1` in `TypingProperties/SubstConsequences.v` of D1, D2
+  and D2-W keeps LogRel-Coq's premise `[Γ |- A']`, which its proof
+  discards (`intros hA _`) since d39b0718 proved it by `LibLogRel`'s
+  `SubstStability.stability1`, whose premises are `[Γ |- A]` and
+  `[Γ |- A ≅ A']`; D3's and D5's `_stability1` already state those
+  two. Each use of `_stability1` in D1's, D2's and D2-W's
+  `TypingProperties/Boundary.v` (four in D1, eight in each of the
+  others) and `ConvCtx.v` (one each) proves a premise nothing needs. Fixing it
+  states the lemma as the library does, and as D3 and D5 do. Nothing
+  outside those files builds on it. Fix in one batch: drop the premise
+  in the three systems, keeping D2's and D2-W's identical files
+  identical, and adjust the callers.
+- D2's and D2-W's `Fundamental/CasesId.v` require
+  `LibLogRel.HoistLetIn`, whose tactic `hoist_let_in` they stopped using
+  when 605cf52d moved J's validity and its fundamental cases into
+  `LibLogRel`; no other import of theirs loads it, and a copy of D2's
+  file compiles without it. Fixing it spares both files a module.
+  Nothing builds on the import. Fix in one batch, with any batch
+  touching the two files: drop the line from both.
+- The "Features and their libraries" table has no row for the
+  declarative judgments' stability under substitution and context
+  conversion (well-typed substitutions under binders, the identity and
+  single substitutions, context conversion and changing a context's
+  last type), which the window's (p6) batches (ae4fa4f2, 16db9e00,
+  d39b0718, 9cdf3e87) moved into `LibLogRel/SubstBasics.v` and
+  `SubstStability.v` for D1 to D5 and D2-W, with
+  `FundamentalSubstTyping.v` (D2, D2-W) and `FundamentalSubstProp.v`
+  (D3, D5); the table's text asks the batch that moves a feature into
+  a library to update it. Fixing it lets the table answer where this
+  metatheory is held. Nothing builds on it. Fix in one batch: add the
+  row, naming in "Restated in" what stays per system (D1's stability
+  under substitution, by its own fundamental lemma, and D1's
+  `ConvCtxSym`).
