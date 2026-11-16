@@ -379,6 +379,19 @@ normal type from a structure of size α generalized over sizes β ≥ α
 (Section I-D, p. 3). There is no worked construction, so C4's case
 remains the experiment's main unknown.
 
+*Correction of 2026-11-16* (owner's note of that day on part (p4)).
+There is a worked construction: Sterling's thesis, *First Steps in
+Synthetic Tait Computability* (CMU-CS-21-142, 2021), chapter 7, extends
+the paper's proof to a cumulative hierarchy of univalent universes
+((7.0∗1), PDF p. 159). It also shows that Glue's is not the only
+boundary case of injectivity, as this review says below ("Injectivity
+of type constructors", and finding 4's "with a glue case for every
+former"): universes bring neutral types, and the predicate `isPi` has a
+case at the lifted neutral type, `isPi(up⋄ₙ[φ](A, A_φ)) = ∃_ : φ.
+isPi(A_φ)`, as at Glue (§7.2.2, PDF pp. 166–167). Part (p4) of
+`plans/cubical-reuse.md` now cites the thesis for the universe part and
+says how C4 meets that boundary.
+
 **What this means for part (p4).**
 - The per-former unit is a record: carrier, composition and coercion,
   normal form of the type, reflection and reification. That is an

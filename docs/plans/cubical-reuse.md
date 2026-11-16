@@ -301,7 +301,12 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   - The fragment: booleans and Π with their universe codes first; then
     sums, last, with their code and their Kan case.
   - Features, not a ladder: at least one product is not a prefix of
-    the others, for example booleans and sums without Π.
+    the others. The first stage builds one, Π and its universe code
+    without booleans, beside booleans and Π, so that the comparison
+    below measures its assembly before the convention is chosen; the
+    earlier example, booleans and sums without Π, cannot be built before
+    sums, and is assembled after them, in the version the pilot goes on
+    in (owner's note of 2026-11-16, item 2).
   - It stops when either of these happens, and its note says which:
     adding sums edits a file of the universe, of Π or of the booleans,
     or the definition of the relation; or the hand-written text exceeds
@@ -309,6 +314,24 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     pilot continues in counts toward that quarter, not the second
     interface built for the comparison below (follow-up of 2026-11-16,
     item 7).
+    The restated fragment, the quarter's baseline (owner's note of
+    2026-11-16, item 2), is a list of C5's files under
+    `theories/CartesianTarget/`, at the commit the pilot starts from:
+    those that state the fragment's formers (booleans, Π, the universe
+    and its codes for them, sums with their code and Kan case) in the
+    syntax, typing, completeness model, gluing, normal forms, readback
+    and fundamental lemma, and the shared files of C5's Norm that the
+    pilot's features restate. The pilot's first batch writes the list
+    and its count into this plan before writing any code, and the list
+    does not change afterwards; it cannot be written now, since C5's
+    Norm, which the pilot runs after, still adds files. Both sides are
+    measured alike, over whole files, comments included: non-blank
+    lines, `grep -cv '^[[:space:]]*$'`, and words, `wc -w`, summed over
+    the files. The hand-written side is the pilot's files under
+    `theories/`, instances, functor applications and interaction modules
+    included, and no generated text. The pilot stops when its
+    non-blank lines exceed 1.25 times the baseline's; the note reports
+    the words too.
     "The definition of the relation" means a relation that several
     products share: writing a new product's own closed relation, as D3
     and D5 each have one, is not an edit (owner recommendations of
@@ -340,6 +363,25 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     in full on 2026-11-13: `product-line-review.md`, "Reading: Sterling
     and Angiuli's normalization proof", says which of its parts are per
     former and which are closed over all formers.
+  - The universe part follows Sterling's thesis, *First Steps in
+    Synthetic Tait Computability* (CMU-CS-21-142, 2021), chapter 7,
+    which extends Sterling and Angiuli's proof to a cumulative hierarchy
+    of univalent universes ((7.0∗1), PDF p. 159; owner's note of
+    2026-11-16, item 1). Universes bring neutral types, and the thesis's
+    predicate `isPi`, by which it proves Π's normal type constructor
+    injective, has a boundary case at the lifted neutral type,
+    `isPi(up⋄ₙ[φ](A, A_φ)) = ∃_ : φ. isPi(A_φ)`, as at Glue (§7.2.2, PDF
+    pp. 166–167). So the pilot's fragment, with universes and no Glue,
+    meets a boundary case in its closed layer: Glue's is not the only
+    one. C4 meets the boundary otherwise. Its injectivity under no
+    cofibration hypotheses compares normal forms as raw syntax, where a
+    neutral type and a Π type have different heads
+    (`CartesianUniverses/Injectivity.v`), and under hypotheses it moves
+    to the unifier of each face, where none remain
+    (`InjectivityFaces.v`); the boundary is met once there, for every
+    former, not as a case of each former's predicate. The pilot's
+    closed layer should expect the case in one of the two forms, and
+    the note says which it took.
   - Leaves out the decision procedure.
   - 136 of the 235 cubical pairs are normalization or gluing files, so
     this decides where most of the copies go.
@@ -368,8 +410,8 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     compile time per file, as seen in the batches' own builds, with no
     dedicated timing builds; what an error looks like when an instance
     or a field is missing, one example each; and what assembling a
-    product that is not a prefix (for example booleans and sums without
-    Π) requires. Three things to watch in the comparison (same
+    product that is not a prefix (Π and its universe code without
+    booleans, above) requires. Three things to watch in the comparison (same
     recommendations, item 5): shared definitions, counted as the product
     files that unfold a definition from a shared file, since under
     module types `Include` gives the product its own copy of the body

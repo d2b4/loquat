@@ -320,3 +320,12 @@ maintenance and the comparison of techniques.
   semantics; with Sterling and Angiuli's normalization proof (arXiv
   2101.11479v2), the background to arguing normalization connective by
   connective, which part (p4) of `plans/cubical-reuse.md` tests.
+- **Sterling**, *First Steps in Synthetic Tait Computability: The
+  Objective Metatheory of Cubical Type Theory*, PhD thesis, Carnegie
+  Mellon University, CMU-CS-21-142, October 2021. Chapter 7 extends
+  Sterling and Angiuli's normalization proof to a cumulative hierarchy
+  of univalent universes ((7.0∗1), PDF p. 159); its injectivity of Π's
+  normal type constructor has boundary cases at the lifted neutral type
+  and at Glue (§7.2.2, PDF pp. 166–167). Part (p4) of
+  `plans/cubical-reuse.md` follows it for the universe. Chapter 7's
+  opening and §7.2.2 read on 2026-11-16.

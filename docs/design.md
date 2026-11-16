@@ -199,7 +199,10 @@ predicts two hard cases for Loquat (review, "Feature interaction"): a
 universe with the codes of each former, since computability at the
 universe is defined by recursion over the codes, and Glue with every
 other former, which gives each former's injectivity proof a glue case
-in Sterling and Angiuli's normalization proof. Graded type theory
+in Sterling and Angiuli's normalization proof; neutral types, which
+universes bring, give it a like case in Sterling's thesis, which adds
+the universes (chapter 7, §7.2.2; correction of 2026-11-16 to the
+review). Graded type theory
 reports a third kind (Abel, Danielsson and Eriksson, Remark A.5): its
 authors kept one eliminator to weak Σ-types, because allowing it at
 strong Σ-types would have meant changing strong Σ's case of the
