@@ -311,7 +311,7 @@ identical theories/MLTTTarget/Validity/Introductions/Lambda.v theories/MLTTUnive
 identical theories/MLTTTarget/Validity/Introductions/LiftCodes.v theories/MLTTUniverses/Validity/Introductions/LiftCodes.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Escape and more
 identical theories/MLTTTarget/Validity/Introductions/Nat.v theories/MLTTUniverses/Validity/Introductions/Nat.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Escape and more
 identical theories/MLTTTarget/Validity/Introductions/Pi.v theories/MLTTUniverses/Validity/Introductions/Pi.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Irrelevance and more
-identical theories/MLTTTarget/Validity/Introductions/Sigma.v theories/MLTTUniverses/Validity/Introductions/Sigma.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Escape and more
+identical theories/MLTTTarget/Validity/Introductions/Sigma.v theories/MLTTUniverses/Validity/Introductions/Sigma.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Irrelevance and more
 identical theories/MLTTTarget/Validity/Introductions/SigmaEta.v theories/MLTTUniverses/Validity/Introductions/SigmaEta.v  imports D5's GenericAll, LogicalRelation/Conversion, LogicalRelation/Definition/Def and more
 identical theories/MLTTTarget/Validity/Introductions/SigmaPair.v theories/MLTTUniverses/Validity/Introductions/SigmaPair.v  imports D5's GenericAll, LogicalRelation/Conversion, LogicalRelation/Definition/Def and more
 identical theories/MLTTTarget/Validity/Introductions/Universe.v theories/MLTTUniverses/Validity/Introductions/Universe.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Introductions/Lift and more

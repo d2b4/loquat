@@ -1,6 +1,8 @@
 (** Validity of D3's Σ types: the Σ type of a valid domain and a
     codomain valid over it is valid, and so are the projections of
-    valid terms of a Σ type and the code [cSig] of valid codes.
+    valid terms of a Σ type and the code [cSig] of valid codes. The
+    theorems are instances of LibLogRel's ValidityIntroSigmaProp.v, and
+    that for the code of ValidityIntroPiProp.v's lemma for codes.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -16,29 +18,34 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Escape.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Irrelevance
+  Conversion Symmetry Transitivity Weakening.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Universe Sigma Codes.
-From Loquat.MLTTUniverses.Validity Require Import Validity Properties
-  Structural Substitution.
-From Loquat.MLTTUniverses.Validity.Introductions Require Import Pi.
+From Loquat.MLTTUniverses.Validity Require Import Validity.
+From Loquat.LibLogRel Require ValidityIntroPiProp ValidityIntroSigmaProp.
 
 Section Sigma.
   Context `{GenericTypingProperties}.
+
+  (** The relation's laws that the library's lemmas take. *)
+  Local Notation h_level := (fun _ _ _ _ _ _ h h' => RedTmEq_level h h').
+  Local Notation h_refl_l := (fun _ _ _ _ h => RedTyEq_refl_l h).
+  Local Notation h_tysym := (fun _ _ _ _ h => RedTyEq_sym h).
+  Local Notation h_tmsym := (fun _ _ _ _ _ h => RedTmEq_sym h).
+  Local Notation h_tmtrans := (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h').
+  Local Notation h_conv := (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h').
+  Local Notation h_wk := (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h).
 
   Theorem VTyEq_sig {l Γ F F' G G'} :
     [Γ ||-v<l> F ≅ F'] -> [Γ ,, F ||-v<l> G ≅ G'] ->
     [Γ ||-v<l> tSig F G ≅ tSig F' G'].
   Proof.
-    intros [S [h hF]] [S' [h' hG]]; exists S; split; [exact h|].
-    intros Δ σ σ' hσ; destruct (VCtx_wf h hσ) as [wfΔ].
-    rewrite 2!subst_sig; apply (RedTyEq_sig wfΔ).
-    - intros Δ' ρ wfΔ'.
-      pose proof (hF _ _ _ (VCtx_wk ρ h wfΔ' hσ)); now bsimpl.
-    - intros Δ' a b ρ wfΔ' hab.
-      replace F[σ]⟨ρ⟩ with F[fun n => (σ n)⟨ρ⟩] in hab by (now bsimpl).
-      rewrite 2!up_subst_scons_wk.
-      exact (hG _ _ _ (VCtx_scons h' h (VCtx_wk ρ h wfΔ' hσ) hab)).
+    exact (ValidityIntroSigmaProp.VTyEq_sig_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
+      (App := tApp) (PLaws := PiLaws_term) (Sig := tSig) (Pair := tPair) (Fst := tFst)
+      (Snd := tSnd) (Id := tId) (Refl := tRefl) (IdElim := tIdElim) (SILaws := SigIdLaws_term)
+      RedTyEq RedTmEq h_level h_refl_l h_wk
+      (fun _ _ _ _ _ _ wfΓ hF hG => RedTyEq_sig wfΓ hF hG)).
   Qed.
 
   (** ** Projections *)
@@ -46,23 +53,22 @@ Section Sigma.
   Theorem VTmEq_fst {l Γ F G p p'} :
     [Γ ||-v<l> p ≅ p' : tSig F G] -> [Γ ||-v<l> tFst p ≅ tFst p' : F].
   Proof.
-    intros [S [h hp]]; exists S; split; [exact h|].
-    intros Δ σ σ' hσ; destruct (hp _ _ _ hσ) as [hΣ hpσ].
-    rewrite subst_sig in hΣ, hpσ; cbn.
-    exact (conj (RedTyEq_sig_dom hΣ) (RedTmEq_fst hpσ)).
+    exact (ValidityIntroSigmaProp.VTmEq_fst_prop (Rel := tRel) (Sig := tSig) (Pair := tPair)
+      (Fst := tFst) (Snd := tSnd) (Id := tId) (Refl := tRefl) (IdElim := tIdElim)
+      (SILaws := SigIdLaws_term) RedTyEq RedTmEq (fun _ _ _ _ _ _ h => RedTyEq_sig_dom h)
+      (fun _ _ _ _ _ _ h => RedTmEq_fst h)).
   Qed.
 
   Theorem VTmEq_snd {l Γ F G p p'} :
     [Γ ||-v<l> p ≅ p' : tSig F G] ->
     [Γ ||-v<l> tSnd p ≅ tSnd p' : G[(tFst p)..]].
   Proof.
-    intros hpp'.
-    pose proof (VTmEq_trans hpp' (VTmEq_sym hpp')) as hpp.
-    destruct hpp' as [S [h hp]]; exists S; split; [exact h|].
-    intros Δ σ σ' hσ; destruct (hp _ _ _ hσ) as [hΣ hpσ].
-    destruct (VTmEq_at hpp h _ _ _ hσ) as [_ hppσ].
-    rewrite subst_sig in hΣ, hpσ, hppσ; rewrite 2!singleSubstComm'; cbn.
-    exact (conj (RedTyEq_sig_cod hΣ (RedTmEq_fst hppσ)) (RedTmEq_snd hpσ)).
+    exact (ValidityIntroSigmaProp.VTmEq_snd_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
+      (App := tApp) (PLaws := PiLaws_term) (Sig := tSig) (Pair := tPair) (Fst := tFst)
+      (Snd := tSnd) (Id := tId) (Refl := tRefl) (IdElim := tIdElim) (SILaws := SigIdLaws_term)
+      RedTyEq RedTmEq h_level h_refl_l h_tysym h_tmsym h_tmtrans h_conv
+      (fun _ _ _ _ _ _ _ _ hΣ hu => RedTyEq_sig_cod hΣ hu)
+      (fun _ _ _ _ _ _ h => RedTmEq_fst h) (fun _ _ _ _ _ _ h => RedTmEq_snd h)).
   Qed.
 
   (** ** The code of Σ types *)
@@ -71,17 +77,11 @@ Section Sigma.
     [Γ ||-v<l> a ≅ a' : U j] -> [Γ ,, tEl a ||-v<l> b ≅ b' : U j] -> j < l ->
     [Γ ||-v<l> cSig a b ≅ cSig a' b' : U j].
   Proof.
-    intros [S [h ha]] [S' [h' hb]] hj; exists S; split; [exact h|].
-    intros Δ σ σ' hσ; destruct (VCtx_wf h hσ) as [wfΔ]; cbn.
-    split; [exact (RedTyEq_U wfΔ hj)|apply (RedTmEq_cSig wfΔ hj)].
-    - intros Δ' ρ wfΔ'.
-      destruct (ha _ _ _ (VCtx_wk ρ h wfΔ' hσ)) as [_ haρ]; revert haρ.
-      now bsimpl.
-    - intros Δ' t u ρ wfΔ' htu.
-      replace (tEl a[σ])⟨ρ⟩ with (tEl a)[fun n => (σ n)⟨ρ⟩] in htu
-        by (now bsimpl).
-      rewrite 2!up_subst_scons_wk.
-      exact (proj2 (hb _ _ _ (VCtx_scons h' h (VCtx_wk ρ h wfΔ' hσ) htu))).
+    exact (ValidityIntroPiProp.VTmEq_code_prod_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
+      (App := tApp) (PLaws := PiLaws_term) (Sort := tSort) (FLaws := FormerLaws_term) (El := tEl)
+      cSig (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) RedTyEq RedTmEq h_level h_refl_l h_wk
+      (fun _ _ _ wfΓ hj => RedTyEq_U wfΓ hj)
+      (fun _ _ _ _ _ _ _ wfΓ hj ha hb => RedTmEq_cSig wfΓ hj ha hb)).
   Qed.
 
 End Sigma.
