@@ -2,7 +2,8 @@
     conversion, with the well-formedness of the contexts as premises:
     D3's boundary lemmas for conversions are [inhabited] statements, so
     the premises stand in for them and the results stay derivations.
-    Also reflexivity and symmetry of context conversion, the conversion
+    Also reflexivity, symmetry and transitivity of context conversion,
+    the variables of convertible contexts, the conversion
     of the last type of a context, and the type of the successor case
     of the recursor. The versions without the premises, as [inhabited]
     statements, are in MLTTUniverses.TypingProperties.ConvCtx.
@@ -99,6 +100,15 @@ Section Stability.
   Proof. exact (Stab SubstStability.conv_ctx_sym). Qed.
 
 End Stability.
+
+(** Transitivity of context conversion and the variables of convertible
+    contexts, with redundant hypotheses on the well-formed contexts. *)
+Lemma _convCtxTrans {Γ1 Γ2 Γ3} : [|- Γ1] -> [|- Γ1 ≅ Γ2] -> [|- Γ2 ≅ Γ3] -> [|- Γ1 ≅ Γ3].
+Proof. exact (Stab SubstStability.conv_ctx_trans). Qed.
+
+Lemma _in_ctx_conv_r {Γ' Γ n decl} : [|- Γ'] -> [|- Γ' ≅ Γ] -> in_ctx Γ n decl ->
+  ∑ decl', (in_ctx Γ' n decl') × [Γ' |- decl' ≅ decl].
+Proof. exact (Stab SubstStability.in_ctx_conv_r). Qed.
 
 (** Changing the last type of a context to a convertible one. *)
 Theorem _stability1 (Γ : context) A A' :

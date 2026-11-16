@@ -125,8 +125,8 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/TypingProperties/NormalisationType.v` | written | following the Type-valued normalisation of LogRel-Coq [80] |
 | `MLTTUniverses/TypingProperties/Consistency.v` | written | following LogRel-Coq `theories/TypingProperties/NormalisationConsequences.v` at `9ca549d` [81] |
 | `MLTTUniverses/TypingProperties/Canonicity.v` | written | following `MLTTSigmaId/TypingProperties/Canonicity.v`, with the conversion under `inhabited` and the numeral under `exists`, where upstream's `nat_canonicity` has `∑` |
-| `MLTTUniverses/TypingProperties/Stability.v` | adapted | `MLTTSigmaId/TypingProperties/Stability.v` and `SubstConsequences.v` [82] |
-| `MLTTUniverses/TypingProperties/ConvCtx.v` | adapted | `MLTTSigmaId/TypingProperties/ConvCtx.v`; `in_ctx_conv_l`, which nothing used, deleted on 2026-11-05 [83] |
+| `MLTTUniverses/TypingProperties/Stability.v` | adapted | `MLTTSigmaId/TypingProperties/Stability.v` and `SubstConsequences.v`; `_convCtxTrans` and `_in_ctx_conv_r` added as instances of `LibLogRel/SubstStability.v`'s on 2026-11-16 [82] |
+| `MLTTUniverses/TypingProperties/ConvCtx.v` | adapted | `MLTTSigmaId/TypingProperties/ConvCtx.v`; `in_ctx_conv_l`, which nothing used, deleted on 2026-11-05; `conv_ctx_trans` and `in_ctx_conv_r` by instances of `LibLogRel/SubstStability.v`'s since 2026-11-16 [83] |
 | `MLTTUniverses/TypingProperties/TypeUniqueness.v` | written | following the generation lemma and injectivity of type constructors of LogRel-Coq at `9ca549d` [84] |
 | `MLTTUniverses/AlgorithmicJudgments.v` | adapted | `MLTTSigmaId/AlgorithmicJudgments.v`, from LogRel-Coq `theories/AlgorithmicJudgments.v` at `9ca549d` [85] |
 | `MLTTUniverses/AlgorithmicInstances.v` | adapted | `MLTTSigmaId/AlgorithmicInstances.v`, from the same file; unchanged but for its imports; added 2026-10-20 |

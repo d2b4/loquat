@@ -8,6 +8,10 @@
     theories/TypingProperties/SubstConsequences.v at commit 9ca549d, its
     sections ConvCtx and TypingStronger.
 
+    The proofs of ConvCtxTrans, in_ctx_conv_r and in_ctx_conv_l are
+    instances of LibLogRel's SubstStability, generic over the terms,
+    through TypingProperties.Stability.
+
     System: MLTTSigmaId. Layer: syntactic metatheory.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -64,13 +68,7 @@ Section ConvCtx.
 
   #[global] Instance ConvCtxTrans : Transitive ConvCtx.
   Proof.
-    intros Γ1 Γ2 Γ3 H1 H2.
-    induction H1 in Γ3, H2 |- *.
-    all: inversion H2 ; subst ; clear H2.
-    all: constructor.
-    1: eauto.
-    etransitivity ; tea.
-    now eapply stability.
+    intros Γ1 Γ2 Γ3 H1 H2; apply (_convCtxTrans (Γ2 := Γ2)); [boundary|exact H1|exact H2].
   Qed.
 
 
@@ -79,26 +77,7 @@ Lemma in_ctx_conv_r Γ' Γ n decl :
   in_ctx Γ n decl ->
   ∑ decl', (in_ctx Γ' n decl') × ([Γ' |-[de] decl' ≅ decl]).
 Proof.
-  intros Hconv Hin.
-  induction Hin in Γ', Hconv |- *.
-  all: inversion Hconv ; subst ; clear Hconv.
-  1: eexists ; split.
-  - now econstructor.
-  - cbn.
-    renToWk.
-    eapply typing_wk ; tea.
-    econstructor.
-    all: now boundary.
-  - edestruct IHHin as [d'' [??]].
-    1: eassumption.
-    cbn in *.
-    econstructor ; split.
-    1: now econstructor.
-    cbn.
-    renToWk.
-    eapply typing_wk ; tea.
-    econstructor.
-    all: now boundary.
+  intros Hconv Hin; apply (_in_ctx_conv_r (Γ := Γ)); [boundary|exact Hconv|exact Hin].
 Qed.
 
 Lemma in_ctx_conv_l Γ' Γ n decl' :
@@ -106,12 +85,7 @@ Lemma in_ctx_conv_l Γ' Γ n decl' :
   in_ctx Γ' n decl' ->
   ∑ decl, (in_ctx Γ n decl) × ([Γ' |-[de] decl' ≅ decl]).
 Proof.
-  intros ? Hin.
-  eapply in_ctx_conv_r in Hin as [? []].
-  2: now symmetry.
-  eexists ; split ; tea.
-  symmetry.
-  now eapply stability.
+  intros Hconv Hin; apply (_in_ctx_conv_l (Γ := Γ)); [boundary|now eapply boundary_ctx_conv_l; symmetry|exact Hconv|exact Hin].
 Qed.
 
 End ConvCtx.

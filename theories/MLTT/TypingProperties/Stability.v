@@ -7,8 +7,10 @@
     theories/TypingProperties/SubstConsequences.v at commit 9ca549d, its
     sections Stability and ElimSuccHyp.
 
-    _stability is an instance of LibLogRel's SubstStability, where its
-    proof is, generic over the terms.
+    _stability, _convCtxTrans, _in_ctx_conv_r and
+    _in_ctx_conv_l are instances of LibLogRel's SubstStability, where
+    their proofs are, generic over the terms; the last three, with
+    premises on the contexts, serve TypingProperties.ConvCtx.
 
     System: MLTT. Layer: syntactic metatheory.
 
@@ -64,6 +66,19 @@ Section Stability.
     - intros * h; exact (Stab SubstStability.stability_tyeq h).
     - intros * h; exact (Stab SubstStability.stability_tmeq h).
   Qed.
+
+  (** Transitivity of context conversion and the variables of convertible
+      contexts, with redundant hypotheses on the well-formed contexts. *)
+  Lemma _convCtxTrans {Γ1 Γ2 Γ3} : [|- Γ1] -> [|- Γ1 ≅ Γ2] -> [|- Γ2 ≅ Γ3] -> [|- Γ1 ≅ Γ3].
+  Proof. exact (Stab SubstStability.conv_ctx_trans). Qed.
+
+  Lemma _in_ctx_conv_r {Γ' Γ n decl} : [|- Γ'] -> [|- Γ' ≅ Γ] -> in_ctx Γ n decl ->
+    ∑ decl', (in_ctx Γ' n decl') × [Γ' |- decl' ≅ decl].
+  Proof. exact (Stab SubstStability.in_ctx_conv_r). Qed.
+
+  Lemma _in_ctx_conv_l {Γ' Γ n decl'} : [|- Γ'] -> [|- Γ] -> [|- Γ' ≅ Γ] -> in_ctx Γ' n decl' ->
+    ∑ decl, (in_ctx Γ n decl) × [Γ' |- decl' ≅ decl].
+  Proof. exact (Stab SubstStability.in_ctx_conv_l). Qed.
 
 End Stability.
 

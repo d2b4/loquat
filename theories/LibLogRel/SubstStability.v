@@ -1,7 +1,8 @@
 (** Stability of the declarative judgments under context conversion,
     for the systems built from LogRel-Coq, generic over the terms and
     over the judgments of one tag: context conversion is reflexive on
-    well-formed contexts and symmetric between them, the identity
+    well-formed contexts, symmetric and transitive between them, the
+    variables of convertible contexts have convertible types, the identity
     substitution goes from a context to any context convertible to it,
     and types, terms and their conversions stay derivable when their
     context is replaced by a convertible well-formed one, in particular
@@ -15,8 +16,11 @@
     theories/TypingProperties/SubstConsequences.v at commit 9ca549d,
     its lemmas ctx_refl, conv_well_subst1, _stability1 and
     _conv_well_subst and its section Stability (_stability, whose four
-    parts are stability_ty to stability_tmeq here, and _convCtxSym).
-    Moved here from TypingProperties/SubstConsequences.v and
+    parts are stability_ty to stability_tmeq here, and _convCtxSym),
+    and from its section ConvCtx the proofs of ConvCtxTrans,
+    in_ctx_conv_r and in_ctx_conv_l, as conv_ctx_trans, in_ctx_conv_r
+    and in_ctx_conv_l here, with premises on the contexts. Moved here
+    from TypingProperties/ConvCtx.v of the five systems below and from TypingProperties/SubstConsequences.v and
     Stability.v of MLTT, MLTTSigmaId and MLTTSigmaId_WeakJ and
     TypingProperties/Stability.v of MLTTUniverses and MLTTTarget, with
     the terms made a parameter, the substitution's laws rewritten in
@@ -146,6 +150,41 @@ Section SubstStability.
     pose proof (ih wfΔ' wfΓ') as ih'.
     constructor; [exact ih'|].
     apply (stability_tyeq (Γ := Δ)); [now symmetry|exact wfΓ'|exact ih'].
+  Qed.
+
+  (** Context conversion is transitive from a well-formed context. *)
+  Lemma conv_ctx_trans {Γ1 Γ2 Γ3} : [|- Γ1] -> [|- Γ1 ≅ Γ2] -> [|- Γ2 ≅ Γ3] -> [|- Γ1 ≅ Γ3].
+  Proof.
+    intros wfΓ1 h1 h2; induction h1 as [|Γ1 A1 Γ2 A2 h1 ih hA] in Γ3, wfΓ1, h2 |- *.
+    all: inversion h2 as [|? ? Γ3' A3 h2' hA']; subst; clear h2.
+    1: constructor.
+    destruct (consInv _ _ wfΓ1) as [wfΓ1' _].
+    constructor; [exact (ih _ wfΓ1' h2')|].
+    etransitivity; [exact hA|].
+    exact (stability_tyeq hA' _ wfΓ1' h1).
+  Qed.
+
+  (** The variables of convertible contexts have convertible types. *)
+  Lemma in_ctx_conv_r {Γ' Γ n decl} : [|- Γ'] -> [|- Γ' ≅ Γ] -> in_ctx Γ n decl ->
+    ∑ decl', in_ctx Γ' n decl' × [Γ' |- decl' ≅ decl].
+  Proof.
+    intros wfΓ' hconv hin; induction hin as [Γ d|Γ d d' n hin ih] in Γ', wfΓ', hconv |- *.
+    all: inversion hconv as [|Γ'' A'' ? ? hΓ hA]; subst; clear hconv.
+    all: assert (e : forall t, t⟨wk1 (Γ := Γ'') A''⟩ = t⟨↑⟩) by (intros t; apply ren_ext; exact wk1_ren).
+    - exists A''⟨↑⟩; split; [constructor|].
+      pose proof (convty_wk (wk1 (Γ := Γ'') A'') wfΓ' hA) as h; rewrite 2!e in h; exact h.
+    - destruct (ih _ (fst (consInv _ _ wfΓ')) hΓ) as [d'' [hin' hd]].
+      exists d''⟨↑⟩; split; [now constructor|].
+      pose proof (convty_wk (wk1 (Γ := Γ'') A'') wfΓ' hd) as h; rewrite 2!e in h; exact h.
+  Qed.
+
+  Lemma in_ctx_conv_l {Γ' Γ n decl'} : [|- Γ'] -> [|- Γ] -> [|- Γ' ≅ Γ] -> in_ctx Γ' n decl' ->
+    ∑ decl, in_ctx Γ n decl × [Γ' |- decl' ≅ decl].
+  Proof.
+    intros wfΓ' wfΓ h hin.
+    destruct (in_ctx_conv_r wfΓ (conv_ctx_sym wfΓ' wfΓ h) hin) as [d [hin' hd]].
+    exists d; split; [exact hin'|].
+    symmetry; exact (stability_tyeq hd _ wfΓ' h).
   Qed.
 
   (** Changing the last type of a context to a convertible one. *)

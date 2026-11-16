@@ -28,7 +28,7 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/AutoSubst/Extra.v` | adapted | LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d` [1] |
 | `MLTTSigmaId/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
 | `MLTTSigmaId/Notations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d` [2] |
-| `MLTTSigmaId/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, normal and neutral forms and their restricted classes; `isNat_zero`, `isNat_succ`, `isNat_ne`, `isId_refl`, `isId_ne` and `isNat_uniq`, which nothing used, deleted on 2026-11-04 |
+| `MLTTSigmaId/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, normal and neutral forms and their restricted classes; `isNat_zero`, `isNat_succ`, `isNat_ne`, `isId_refl`, `isId_ne` and `isNat_uniq`, which nothing used, deleted on 2026-11-04; `ConvCtxTrans`, `in_ctx_conv_r` and `in_ctx_conv_l` by instances of `LibLogRel/SubstStability.v`'s since 2026-11-16 |
 | `MLTTSigmaId/Syntax/NormalFormsCanonical.v` | adapted | The same file, canonical forms; `not_can_whne` and `not_whne_can`, which nothing used, deleted on 2026-11-04; the stacks (`dest_entry`, `ty_entry`, `nat_entry`, `zip1`, `stack`, `zip`), which nothing used, deleted on 2026-11-15 |
 | `MLTTSigmaId/Syntax/NormalFormsRen.v` | adapted | The same file, its renaming lemmas; `isPair_ren`, which nothing used, deleted on 2026-11-04 |
 | `MLTTSigmaId/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d` [3] |
@@ -121,7 +121,7 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d` [46] |
 | `MLTTSigmaId/TypingProperties/Substitution.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d` [47] |
 | `MLTTSigmaId/TypingProperties/SubstConsequences.v` | ported | LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d`, its section `MoreSubst`; `subst_wk`, `well_subst_up`, `id_subst` and `subst_refl` instances of `LibLogRel/SubstBasics.v`'s since 2026-11-16, `subst_wk`, which nothing read, deleted on 2026-11-16; `ctx_refl`, `conv_well_subst1`, `_stability1` and `_conv_well_subst` instances of `LibLogRel/SubstStability.v`'s since 2026-11-16 |
-| `MLTTSigmaId/TypingProperties/Stability.v` | ported | The same file, its sections `Stability` and `ElimSuccHyp`; `_stability` and `_convCtxSym` instances of `LibLogRel/SubstStability.v`'s since 2026-11-16 |
+| `MLTTSigmaId/TypingProperties/Stability.v` | ported | The same file, its sections `Stability` and `ElimSuccHyp`; `_stability` and `_convCtxSym` instances of `LibLogRel/SubstStability.v`'s since 2026-11-16, and `_convCtxTrans`, `_in_ctx_conv_r` and `_in_ctx_conv_l` added as instances the same day |
 | `MLTTSigmaId/TypingProperties/Boundary.v` | adapted | The same file, from `idElimMotiveCtx` to `conv_ctx_refl_l`; over 250 lines, kept whole as one subject; `conv_ctx_refl_l`, which nothing used, deleted on 2026-11-04 |
 | `MLTTSigmaId/TypingProperties/ConvCtx.v` | adapted | The same file, its sections `ConvCtx` and `TypingStronger`; `conv_well_subst`, which nothing used, deleted on 2026-11-04 |
 | `MLTTSigmaId/TypingProperties/TypeConstructors.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d` [48] |

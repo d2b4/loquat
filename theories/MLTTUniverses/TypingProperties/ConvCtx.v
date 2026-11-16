@@ -12,20 +12,21 @@
     TypingStronger, and _idElimMotiveCtxConv of
     theories/TypingProperties/Boundary.v, as adapted for D2 in
     MLTTSigmaId.TypingProperties.ConvCtx. conv_ctx_wf is written here:
-    LogRel-Coq reads it off its boundary lemmas.
+    LogRel-Coq reads it off its boundary lemmas. The proofs of
+    conv_ctx_trans and in_ctx_conv_r are instances of LibLogRel's
+    SubstStability, generic over the terms, through
+    TypingProperties.Stability.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import CRelationClasses.
-From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction.
 From Loquat.MLTTUniverses.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries WeakDeclarativeInstance Boundary Stability.
+  WeakDeclarativeInstance Boundary Stability.
 
 Import DeclarativeTypingData WeakDeclarativeTypingProperties.
 
@@ -74,15 +75,8 @@ Qed.
 Lemma conv_ctx_trans {Γ1 Γ2 Γ3} :
   [|- Γ1 ≅ Γ2] -> [|- Γ2 ≅ Γ3] -> inhabited ([|- Γ1 ≅ Γ3]).
 Proof.
-  intros H1 H2.
-  induction H1 in Γ3, H2 |- *.
-  all: inversion H2 ; subst ; clear H2.
-  1: now repeat constructor.
-  destruct (IHConvCtx _ H3) as [h].
-  destruct (stability) as (_ & _ & _ & hst & _).
-  destruct (hst _ _ _ H5 _ H1) as [h'].
-  constructor; constructor; tea.
-  now etransitivity.
+  intros H1 H2; destruct (conv_ctx_wf H1) as [[wf1 _]].
+  constructor; exact (_convCtxTrans wf1 H1 H2).
 Qed.
 
 (** ** Variables of convertible contexts *)
@@ -92,24 +86,8 @@ Lemma in_ctx_conv_r Γ' Γ n decl :
   in_ctx Γ n decl ->
   inhabited (∑ decl', (in_ctx Γ' n decl') × ([Γ' |-[de] decl' ≅ decl])).
 Proof.
-  intros Hconv Hin.
-  induction Hin in Γ', Hconv |- *.
-  all: inversion Hconv as [|Γ'' A'' ? ? HΓ HA]; subst; clear Hconv.
-  all: destruct (conv_ctx_wf HΓ) as [[wfΓ' _]].
-  all: destruct (boundary_ty_conv_l HA) as [hA].
-  1: constructor; eexists ; split.
-  - now econstructor.
-  - cbn.
-    renToWk.
-    eapply typing_wk ; tea.
-    now econstructor.
-  - destruct (IHHin _ HΓ) as [[d'' [??]]].
-    constructor; econstructor ; split.
-    1: now econstructor.
-    cbn.
-    renToWk.
-    eapply typing_wk ; tea.
-    now econstructor.
+  intros Hconv Hin; destruct (conv_ctx_wf Hconv) as [[wf _]].
+  constructor; exact (_in_ctx_conv_r wf Hconv Hin).
 Qed.
 
 (** ** Changing the last type of a context *)
