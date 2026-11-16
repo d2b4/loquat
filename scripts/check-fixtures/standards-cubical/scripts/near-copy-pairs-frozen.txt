@@ -1,0 +1,3 @@
+# Fixture: a frozen pair, and a frozen line that names no pair.
+pair theories/CartesianCircle/Near.v theories/CartesianGlue/Near.v
+pair theories/CartesianCircle/Gone.v theories/CartesianGlue/Gone.v

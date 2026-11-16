@@ -8,4 +8,9 @@ standards: scripts/near-copies.txt lists 'near theories/CartesianCircle/NoReason
 standards: warning: theories/CartesianCircle/Near.v is a near-copy of theories/CartesianGlue/Near.v (90% of its lines unchanged): its batch says what in its proofs changes, and scripts/near-copies.txt lists it
 standards: scripts/near-copies.txt lists 'near theories/CartesianCircle/Stale.v', which is no longer a near-copy
 standards: scripts/near-copies.txt lists 'near theories/CartesianCircle/NoReason.v', which is no longer a near-copy
+standards: scripts/near-copy-pairs.txt lists 'pair theories/CartesianGlue/Iface.v theories/LibCubical/Iface.v' with no reason naming the library file it waits on or a boundary
+standards: theories/CartesianCircle/Near.v and theories/CartesianTarget/Renamed.v are near-copies (83% of one's lines kept in the other): no new file starts from a copy; scripts/near-copy-pairs.txt lists the pair only with the library file it waits on or the boundary it records
+standards: theories/CartesianGlue/Near.v and theories/CartesianTarget/Renamed.v are near-copies (91% of one's lines kept in the other): no new file starts from a copy; scripts/near-copy-pairs.txt lists the pair only with the library file it waits on or the boundary it records
+standards: scripts/near-copy-pairs-frozen.txt lists 'pair theories/CartesianCircle/Gone.v theories/CartesianGlue/Gone.v', which is no longer a near-copy pair: delete it
+standards: scripts/near-copy-pairs.txt lists 'pair theories/CartesianGlue/Stale.v theories/LibCubical/Iface.v', which is no longer a near-copy pair: delete it
 status 1

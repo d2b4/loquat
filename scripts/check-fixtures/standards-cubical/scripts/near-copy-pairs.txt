@@ -1,0 +1,5 @@
+# Fixture: a pair waiting on a library file, a pair with a reason in
+# neither form, and a boundary that names no pair.
+pair theories/CartesianCircle/Listed.v theories/CartesianGlue/Listed.v waits on theories/LibCubical/Iface.v, which states the interface
+pair theories/CartesianGlue/Iface.v theories/LibCubical/Iface.v because it is shorter
+pair theories/CartesianGlue/Stale.v theories/LibCubical/Iface.v boundary: the fixture's attempt of one batch, no longer a pair

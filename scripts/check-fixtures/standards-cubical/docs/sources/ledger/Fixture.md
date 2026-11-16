@@ -15,6 +15,7 @@
 | `CartesianGlue/Old.v` | written | fixture |
 | `CartesianGlue/Same.v` | written | fixture |
 | `CartesianGlue/Stale.v` | written | fixture |
+| `CartesianTarget/Renamed.v` | written | fixture |
 | `LibCubical/Iface.v` | written | fixture |
 | `LibCubical/IfaceAxiom.v` | written | fixture |
 | `LibCubical/IfacePlain.v` | written | fixture |

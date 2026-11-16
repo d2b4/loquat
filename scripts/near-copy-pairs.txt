@@ -1,0 +1,11 @@
+# Near-copy pairs added since 2026-11-16 (owner decision of that day,
+# item 2; standards: systems-and-layers.md, "No new system or feature
+# starts from a copy"). A new file keeping 80% or more of the lines of
+# another, or kept 80% in it, is listed here only if its plan names the
+# library file it waits on, or records a boundary, after a library
+# attempt of at most two batches, with that attempt's result. One per
+# line, the files in sorted order, then the reason in one of two forms:
+#   pair <file> <file> waits on theories/Lib<Name>/<File>.v ...
+#   pair <file> <file> boundary: <the attempt and its result>
+# scripts/check_standards.py fails on a line in neither form, and on a
+# line that no longer names a near-copy pair.

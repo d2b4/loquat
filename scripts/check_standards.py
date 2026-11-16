@@ -7,6 +7,7 @@ holds this script; scripts/test_checks.py passes the trees of
 scripts/check-fixtures/. Standard library only.
 """
 
+import collections
 import difflib
 import locale
 import os
@@ -80,6 +81,30 @@ CUBICAL_CHAIN = ["CartesianInterval", "CartesianPaths", "CartesianPiSigma",
 NEAR_COPY = 0.8
 # Files of normalization and of the gluing relation, by name.
 NORMALIZATION = r"(Nbe|Eval|Gluing)"
+# Near-copy pairs over every file under theories/, of any name and
+# system (owner decision of 2026-11-16, systems-and-layers.md): the
+# pairs present that day, frozen, and the pairs added since, each
+# naming the library file it waits on or the boundary it records.
+NEAR_PAIRS_FROZEN = "scripts/near-copy-pairs-frozen.txt"
+NEAR_PAIRS = "scripts/near-copy-pairs.txt"
+# The reasons a listed pair may give.
+NEAR_PAIR_REASON = r"(waits on theories/Lib[A-Za-z]+/\S+\.v|boundary: .*\S)"
+# Variants built for an experiment, which the map's "Experiments"
+# section names; their pairs are exempt. A batch that starts such a
+# variant adds its directory here.
+EXPERIMENT_VARIANTS = ["CartesianGlue_Plain", "CartesianInterval_Conj",
+                       "CartesianPaths_SNe", "CartesianUniverses_SNe",
+                       "MLTTSigmaId_WeakJ", "STLC_Intrinsic", "STLC_NbE",
+                       "STLC_Scoped"]
+# Normalization files of the cubical rungs up to C5, whose pairs stay
+# exempt until C5's Norm is done; with them C5's Soundness.v, which
+# C5's Norm copies (docs/plans/c5-norm.md).
+NORM_EXEMPT = r"(Nbe|Eval|Gluing|Soundness\.v$)"
+# The rungs it covers, fixed: a later rung's normalization takes no
+# exemption, even once CUBICAL_CHAIN names it.
+NORM_EXEMPT_SYSTEMS = ["CartesianInterval", "CartesianPaths", "CartesianPiSigma",
+                       "CartesianGlue", "CartesianCircle", "CartesianUniverses",
+                       "CartesianTarget"]
 
 # The whitespace of POSIX [[:space:]], which the shell version matched.
 SP = r"[ \t\n\r\f\v]"
@@ -415,6 +440,94 @@ class Checker:
                 self.report(f"{NEAR_COPIES} lists '{key}', which is no longer a near-copy")
 
 
+    # Near-copy pairs over every file under theories/ (owner decision of
+    # 2026-11-16, systems-and-layers.md): two files, not identical apart
+    # from header and imports, one of which keeps NEAR_COPY or more of the
+    # lines of its body in the other's, as difflib matches whole lines; a
+    # body is what check_file returns, the file without its header, its
+    # imports and its blank lines, which any two files share. Such a pair
+    # fails unless NEAR_PAIRS_FROZEN holds it or NEAR_PAIRS lists it with
+    # a reason of the form NEAR_PAIR_REASON, or it is exempt. Lines whose
+    # text is in more than COMMON files are left out of the index that
+    # picks the candidates, and counted as matching, so no pair is missed
+    # that shares a line of the index.
+    def check_near_pairs(self, bodies):
+        COMMON = 40
+        frozen = {}
+        if os.path.isfile(self.path(NEAR_PAIRS_FROZEN)):
+            for line in read_lines(self.path(NEAR_PAIRS_FROZEN))[0]:
+                if line and not line.startswith("#"):
+                    frozen[" ".join(line.split()[:3])] = False
+        listed = {}
+        if os.path.isfile(self.path(NEAR_PAIRS)):
+            for line in read_lines(self.path(NEAR_PAIRS))[0]:
+                if line == "" or line.startswith("#"):
+                    continue
+                words = line.split(maxsplit=3)
+                key = " ".join(words[:3])
+                listed[key] = False
+                if len(words) < 4 or not re.match(NEAR_PAIR_REASON, words[3]):
+                    self.report(f"{NEAR_PAIRS} lists '{key}' with no reason naming "
+                                "the library file it waits on or a boundary")
+        body = dict(bodies)
+        files = [f for f, b in bodies if f.startswith("theories/") and b != ""]
+        lines = {f: body[f].splitlines() for f in files}
+        counts = {f: collections.Counter(lines[f]) for f in files}
+        df = collections.Counter()
+        for f in files:
+            df.update(counts[f].keys())
+        index = collections.defaultdict(list)
+        for f in files:
+            for x in counts[f]:
+                if df[x] <= COMMON:
+                    index[x].append(f)
+        seen = set()
+        for f in files:
+            common = sum(c for x, c in counts[f].items() if df[x] > COMMON)
+            shared = collections.Counter()
+            for x, c in counts[f].items():
+                if df[x] <= COMMON:
+                    for g in index[x]:
+                        if g != f:
+                            shared[g] += min(c, counts[g][x])
+            for g, n in shared.items():
+                key = " ".join(["pair"] + collated([f, g]))
+                if (n + common < NEAR_COPY * len(lines[f]) or key in seen
+                        or body[f] == body[g] or near_pair_exempt(f, g)):
+                    continue
+                seen.add(key)
+                a, b = key.split(" ")[1:]
+                match = difflib.SequenceMatcher(None, lines[a], lines[b], autojunk=False)
+                same = sum(m.size for m in match.get_matching_blocks())
+                share = max(same / max(len(lines[a]), 1), same / max(len(lines[b]), 1))
+                if share < NEAR_COPY:
+                    continue
+                if key in frozen:
+                    frozen[key] = True
+                elif key in listed:
+                    listed[key] = True
+                else:
+                    self.report(f"{a} and {b} are near-copies ({int(share * 100)}% of "
+                                "one's lines kept in the other): no new file starts "
+                                f"from a copy; {NEAR_PAIRS} lists the pair only with the "
+                                "library file it waits on or the boundary it records")
+        for kind, table in ((NEAR_PAIRS_FROZEN, frozen), (NEAR_PAIRS, listed)):
+            for key, used in table.items():
+                if not used:
+                    self.report(f"{kind} lists '{key}', which is no longer a near-copy "
+                                "pair: delete it")
+
+
+def near_pair_exempt(f, g):
+    """A pair with a file of a variant built for an experiment, or of
+    the cubical rungs' normalization up to C5's Norm."""
+    sa, sb = f.split("/")[1], g.split("/")[1]
+    if sa in EXPERIMENT_VARIANTS or sb in EXPERIMENT_VARIANTS:
+        return True
+    return (sa in NORM_EXEMPT_SYSTEMS and sb in NORM_EXEMPT_SYSTEMS
+            and any(re.match(NORM_EXEMPT, os.path.basename(h)) for h in (f, g)))
+
+
 def is_cubical(f):
     parts = f.split("/")
     return len(parts) > 2 and (parts[1].startswith("Cartesian") or parts[1] == "LibCubical")
@@ -487,6 +600,7 @@ def run(root, system_imports=SYSTEM_IMPORTS):
     checker.check_ledger(vfiles)
     checker.check_duplicates(systems, bodies)
     checker.check_near_copies(bodies)
+    checker.check_near_pairs(bodies)
     checker.check_plans()
     if checker.ok:
         print(f"standards: {len(vfiles)} files checked, no violations")

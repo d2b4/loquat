@@ -20,6 +20,11 @@ Before a commit to `main`:
   changes (a near-copy also in its line in `scripts/near-copies.txt`);
   importing its own rung's modules is no reason (owner decision of
   2026-11-13, `../standards/systems-and-layers.md`).
+- A new near-copy pair, of any system or name, in
+  `scripts/near-copy-pairs.txt`: the batch's plan names the library
+  file it waits on, or records a boundary after a library attempt of at
+  most two batches with that attempt's result (owner decision of
+  2026-11-16, `../standards/systems-and-layers.md`).
 - A new `identical` line of `scripts/duplicate-exceptions.txt` for a
   pair with no cubical file names, in its reason, the owner's decision
   that allows the copy, and its batch adds the pair to

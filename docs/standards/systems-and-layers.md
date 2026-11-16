@@ -112,6 +112,31 @@ identical is shared or decided by the owner. Lines for cubical
 normalization and gluing pairs are in neither frozen list until part
 (p5) decides, and `name` lines are not frozen.
 
+**No new system or feature starts from a copy** (owner decision of
+2026-11-16, [`../process/decisions.md`](../process/decisions.md), which
+favours library-based reuse over copying). Two files under `theories/`,
+of any system and any name, not identical apart from header and
+imports, are a near-copy pair when one keeps 80% or more of the lines
+of its body (the file without its header, imports and blank lines) in
+the other's. `scripts/check_standards.py` fails on such a pair unless
+`scripts/near-copy-pairs-frozen.txt`, which froze the 642 pairs of
+2026-11-16 and only shrinks, holds it, or the plan of the batch that
+adds it does one of two things, and `scripts/near-copy-pairs.txt` lists
+the pair with it: names the library file the copy waits on
+(`waits on theories/Lib…/….v`), or records a boundary (`boundary: …`),
+which needs a library attempt of at most two batches and that
+attempt's result. A line in either file that no longer names a pair
+fails too. Two kinds of pair are exempt: those with a file of a
+variant built for an experiment (the directories the script's
+`EXPERIMENT_VARIANTS` names, each named by the map's "Experiments"
+section; a batch that starts such a variant adds its directory), and
+those of the cubical rungs' normalization, the `Nbe*`, `Eval*` and
+`Gluing*` files and C5's `Soundness.v`, up to C5's Norm, which goes on
+by copy and edit ([`../plans/c5-norm.md`](../plans/c5-norm.md)); the
+latter exemption ends for anything begun after C5's Norm, so a later
+system's normalization takes no exemption. The near-copy warning of
+the cubical chain above stays as it is.
+
 **Layers are descriptive.** The stages in [`../vision.md`](../vision.md)
 (specification, syntactic metatheory, semantic metatheory, algorithms)
 help a reader find where a proof sits; a system may organize its files

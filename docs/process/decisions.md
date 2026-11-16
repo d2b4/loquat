@@ -17,6 +17,52 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-16: owner decision, relayed by another session, item 2 of
+  the entry below on reuse: no new system or feature starts from a
+  copy. A new file that keeps 80% or more of the lines of an existing
+  file fails the duplicate check, unless its plan names the library
+  file it waits on, or records a boundary, which needs a library
+  attempt of at most two batches and that attempt's result. Variants
+  built for an experiment are exempt. The check covers every system,
+  not only the cubical chain, and compares against all files, not only
+  same-named ones, so a renamed copy is caught; the exemption for
+  `Nbe*`, `Eval*` and `Gluing*` files ends for anything begun after
+  C5's Norm. Landed as `scripts/check_standards.py`'s check of near-copy
+  pairs, `scripts/near-copy-pairs-frozen.txt` (the 642 pairs of that
+  day) and `scripts/near-copy-pairs.txt` (pairs added since, with
+  their reasons), stated in `systems-and-layers.md`. How the check
+  reads the rule was decided under the reversible-decision rule; the
+  owner may overturn it. Each part costs a few lines of the script and
+  a regenerated frozen list to reverse, until batches cite the frozen
+  list's lines:
+  1. The share is of a file's body, the file without its header,
+     imports and blank lines, not of all its lines as the cubical
+     chain's near-copy warning counts. Headers and blank lines are not
+     copied proof, and they made the fixtures' small files near-copies
+     of each other by their headers alone; on the tree, counting all
+     lines found 493 pairs outside the exemptions, counting bodies 642,
+     since a header that differs no longer dilutes a copied body.
+  2. A pair counts when either file keeps 80% of its body in the
+     other's, the owner's "keeps 80% or more of the lines of an
+     existing file" read both ways, since the tree does not record
+     which file of a pair is the newer.
+  3. Pairs present that day are frozen, as `scripts/duplicate-exceptions-other.txt`
+     froze identical pairs: the rule is for new files. A frozen line
+     that no longer names a pair fails, so the list shrinks as (p6)
+     and the other deduplication go on.
+  4. "Variants built for an experiment" are the eight variant
+     directories of that day (`CartesianGlue_Plain`,
+     `CartesianInterval_Conj`, `CartesianPaths_SNe`,
+     `CartesianUniverses_SNe`, `MLTTSigmaId_WeakJ`, `STLC_Intrinsic`,
+     `STLC_NbE`, `STLC_Scoped`), each named by the map's "Experiments"
+     section, listed in the script; a batch starting such a variant
+     adds its directory. The translation
+     `MLTTSigmaId_WeakJ_to_MLTTSigmaId` is no variant and is not exempt.
+  5. The normalization exemption covers the `Nbe*`, `Eval*` and
+     `Gluing*` files of the cubical rungs C1a to C5, fixed by name in
+     the script, and C5's `Soundness.v`, which item 1 of the entry
+     below has C5's Norm copy: without it the rule would block what
+     item 1 asks. A later rung's normalization takes no exemption.
 - 2026-11-16: owner decisions, relayed by another session, on reuse:
   Loquat favours library-based reuse over copying, and builds an
   extensible base, a collection of features that systems compose,
