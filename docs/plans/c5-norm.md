@@ -48,17 +48,12 @@ in its commit message.
             well-founded predecessors (NbeNwf.v's `nwf`), since the
             recursive call must be glued at every later stage, where the
             predecessor can read a longer numeral. In parts, in order:
-            - (n5d5e2c2) `natrec_ih` at a scrutinee reading a successor
-              at the identity stage, from `natrec_ih` at its predecessor
-              at every later stage: the step glued at
-              `genv_natrec_rec` (the step's semantic judgment), moved
-              to the motive at the scrutinee in the model
-              (`cper_cnatrec_succ` through `ccof_natrec`, the step's
-              type by `csem_ty_eq_of` and `gl_model`) and along
-              `natrec`'s computation rule at a successor.
             - (n5d5e2c3) `natrec_ih` at every glued scrutinee, by
               induction on `nwf` of its readings, as NbeSemNatrec.v's
-              `natrec_nwf`.
+              `natrec_nwf`. Its cases are `natrec_ih_zero`,
+              `natrec_ih_ne` and `natrec_ih_succ` (GluingNatrecSucc.v),
+              which take the scrutinee's normal form at the identity
+              stage.
           - (n5d5e2d) The rule `gsem_T_natrec`.
         - (n5d5e3) Sums: formation, the injections, the eliminator and
           the code.
