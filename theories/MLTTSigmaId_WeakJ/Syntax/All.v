@@ -15,5 +15,5 @@ From Loquat.LibLogRel Require Export Utils Tactics.
 From Loquat.MLTTSigmaId_WeakJ Require Export Notations.
 From Loquat.LibLogRel.Syntax Require Export BasicAst.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Export Context NormalForms
-  NormalFormsCanonical NormalFormsRen Weakening WeakeningSimpl
+  NormalFormsRen Weakening WeakeningSimpl
   WeakeningLemmas UntypedReduction UntypedReductionLemmas.

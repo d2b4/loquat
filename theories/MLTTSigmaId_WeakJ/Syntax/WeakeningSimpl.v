@@ -17,7 +17,7 @@
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId_WeakJ.AutoSubst Require Import Extra.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import NormalForms
-  NormalFormsCanonical NormalFormsRen Weakening.
+  NormalFormsRen Weakening.
 
 Section RenWlWhnf.
 

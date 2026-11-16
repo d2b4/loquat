@@ -28,7 +28,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
 | `MLTTUniverses/Notations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d` [5] |
 | `MLTTUniverses/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`; `isNat_zero`, `isNat_succ`, `isNat_ne`, `isId_refl`, `isId_ne` and `isNat_uniq`, which nothing used, deleted on 2026-11-05 [6] |
-| `MLTTUniverses/Syntax/NormalFormsCanonical.v` | adapted | The same file, canonical forms and stacks; the codes and the destructors `eEl` and `eLift` written here; `can_whne_exclusive`, `whnf_can_whne`, `not_can_whne` and `not_whne_can`, which nothing used, deleted on 2026-11-05 |
+| `MLTTUniverses/Syntax/NormalFormsCanonical.v` | adapted | The same file, canonical forms; the codes written here; `can_whne_exclusive`, `whnf_can_whne`, `not_can_whne` and `not_whne_can`, which nothing used, deleted on 2026-11-05; the stacks (`dest_entry`, `ty_entry`, `nat_entry`, `zip1`, `stack`, `zip`), which nothing used, deleted on 2026-11-15, with the destructors `eEl` and `eLift` written here |
 | `MLTTUniverses/Syntax/NormalFormsRen.v` | adapted | The same file, its renaming lemmas; `isLift_ren` and `isCode_ren` written here; `isPair_ren`, which nothing used, deleted on 2026-11-04 |
 | `MLTTUniverses/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d` [7] |
 | `MLTTUniverses/Syntax/WeakeningSimpl.v` | adapted | The same file, normal forms under weakening and `bsimpl`; `isPair_ren_wl`, which nothing used, deleted on 2026-11-04 |

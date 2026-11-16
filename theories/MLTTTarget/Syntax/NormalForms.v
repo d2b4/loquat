@@ -4,8 +4,8 @@
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/Syntax/NormalForms.v at commit 9ca549d. Canonical forms and
-    stacks are in MLTTTarget.Syntax.NormalFormsCanonical, and the
+    theories/Syntax/NormalForms.v at commit 9ca549d. Canonical forms are
+    in MLTTTarget.Syntax.NormalFormsCanonical, and the
     renaming lemmas in MLTTTarget.Syntax.NormalFormsRen. The normal
     forms of codes, of decoding, of lifts, of unit, of booleans and of
     sums are written here, and so are the instances that give

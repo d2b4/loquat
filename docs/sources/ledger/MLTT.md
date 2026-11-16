@@ -28,7 +28,7 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/AutoSubst/Extra.v` | adapted | LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d`; `arr_ren1`, which nothing used, deleted [2] |
 | `MLTT/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
 | `MLTT/Notations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d` [3] |
-| `MLTT/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, without the Σ and identity forms; `isNat_zero`, `isNat_succ`, `isNat_ne`, `isNat_uniq`, `not_can_whne` and `not_whne_can`, which nothing used, deleted |
+| `MLTT/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, without the Σ and identity forms; `isNat_zero`, `isNat_succ`, `isNat_ne`, `isNat_uniq`, `not_can_whne` and `not_whne_can`, which nothing used, deleted; the stacks (`dest_entry`, `ty_entry`, `nat_entry`, `zip1`, `stack`, `zip`), which nothing used, deleted on 2026-11-15 |
 | `MLTT/Syntax/NormalFormsRen.v` | adapted | The same file, its renaming lemmas |
 | `MLTT/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d` [4] |
 | `MLTT/Syntax/WeakeningSimpl.v` | adapted | The same file, normal forms under weakening and `bsimpl` |

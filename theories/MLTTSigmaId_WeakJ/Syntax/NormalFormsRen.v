@@ -15,7 +15,7 @@
 
 From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTSigmaId_WeakJ.AutoSubst Require Import Extra.
-From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import NormalForms NormalFormsCanonical.
+From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import NormalForms.
 
 (** ** Normal and neutral forms are stable by renaming *)
 

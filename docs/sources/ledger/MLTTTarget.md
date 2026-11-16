@@ -27,7 +27,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
 | `MLTTTarget/Notations.v` | adapted | `MLTTUniverses/Notations.v`, from LogRel-Coq `theories/Notations.v` at `9ca549d` [3] |
 | `MLTTTarget/Syntax/NormalForms.v` | adapted | `MLTTUniverses/Syntax/NormalForms.v`, from LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`; `isNat_zero`, `isNat_succ`, `isNat_ne`, `isId_refl`, `isId_ne`, `isNat_uniq`, `isBool_uniq` and `isSum_uniq`, which nothing used, deleted on 2026-11-05 [4] |
-| `MLTTTarget/Syntax/NormalFormsCanonical.v` | adapted | `MLTTUniverses/Syntax/NormalFormsCanonical.v`, from the same file; `can_whne_exclusive`, `whnf_can_whne`, `not_can_whne` and `not_whne_can`, which nothing used, deleted on 2026-11-05 [5] |
+| `MLTTTarget/Syntax/NormalFormsCanonical.v` | adapted | `MLTTUniverses/Syntax/NormalFormsCanonical.v`, from the same file; `can_whne_exclusive`, `whnf_can_whne`, `not_can_whne` and `not_whne_can`, which nothing used, deleted on 2026-11-05; the stacks (`dest_entry`, `ty_entry`, `nat_entry`, `zip1`, `stack`, `zip`), which nothing used, deleted on 2026-11-15 [5] |
 | `MLTTTarget/Syntax/NormalFormsRen.v` | adapted | `MLTTUniverses/Syntax/NormalFormsRen.v`, from the same file; `isBool_ren` and `isSum_ren` written here; `isPair_ren`, which nothing used, deleted on 2026-11-04 |
 | `MLTTTarget/Syntax/Weakening.v` | adapted | `MLTTUniverses/Syntax/Weakening.v`, from LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`; `wk_up_ren`, which nothing used, deleted on 2026-11-04 |
 | `MLTTTarget/Syntax/WeakeningSimpl.v` | adapted | `MLTTUniverses/Syntax/WeakeningSimpl.v`, from the same file; `isPair_ren_wl`, which nothing used, deleted on 2026-11-04 |
@@ -202,7 +202,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 2. `MLTTTarget/AutoSubst/Extra.v`: the parts that mention no terms are in `LibLogRel/AutoSubst/SubstNotations.v`, and the substitution equations that mention no term constructor but the variables in `LibLogRel/Syntax/SubstLemmas.v`, since 2026-10-19 Since 2026-11-04 `subst_arr`, `subst_prod` and `subst_sig` are `LibLogRel/Syntax/PiLaws.v`'s and `Syntax/SigIdLaws.v`'s, named here, with the instance `SigIdLaws_term` and the instance `FormerLaws_term`, moved here from the axioms' file, and the unused `arr_ren1` is deleted.
 3. `MLTTTarget/Notations.v`: the classes and their notations are in `LibLogRel/JudgmentNotations.v` since 2026-10-19, named here for the terms by abbreviations, as is `class`
 4. `MLTTTarget/Syntax/NormalForms.v`: the normal forms of unit, booleans and sums, `isBool` and `isSum` written here
-5. `MLTTTarget/Syntax/NormalFormsCanonical.v`: the canonical forms and destructors of booleans and sums written here
+5. `MLTTTarget/Syntax/NormalFormsCanonical.v`: the canonical forms of unit, booleans and sums written here; the destructors of booleans and sums, written here with the stacks, deleted with them on 2026-11-15
 6. `MLTTTarget/Syntax/UntypedReduction.v`: the reductions of booleans, sums and their codes written here; `cored`, which nothing used, deleted on 2026-11-04; its tactic `inv_whne`, which shadowed `Syntax/NormalForms.v`'s, deleted on 2026-11-05
 7. `MLTTTarget/DeclarativeTyping.v`: the rules of unit (with η), booleans, sums and their codes written here
 8. `MLTTTarget/DeclarativeInstances.v`: the neutral conversion of the eliminators of booleans and sums written here

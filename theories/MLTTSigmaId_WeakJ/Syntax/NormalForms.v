@@ -1,12 +1,14 @@
 (** Weak-head normal forms and neutral terms of D2-W, the restricted
-    classes of normal forms at each type former, and the uniqueness of
-    their witnesses.
+    classes of normal forms at each type former, the uniqueness of
+    their witnesses, and canonical forms.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/Syntax/NormalForms.v at commit 9ca549d. Canonical forms and
-    stacks are in MLTTSigmaId_WeakJ.Syntax.NormalFormsCanonical, and the
-    renaming lemmas in MLTTSigmaId_WeakJ.Syntax.NormalFormsRen. J and
+    theories/Syntax/NormalForms.v at commit 9ca549d. Its stacks of
+    eliminators, which nothing here read, are left out, and the renaming
+    lemmas are in MLTTSigmaId_WeakJ.Syntax.NormalFormsRen. D2 keeps the
+    canonical forms in a file of their own, which here would be
+    identical to D2's but for the terms. J and
     tIdElimComp are neutral whatever their arguments, as written here.
 
     System: MLTTSigmaId_WeakJ. Layer: syntax.
@@ -15,7 +17,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Equations Require Import Equations. (* for depelim *)
-From Loquat.LibLogRel Require Import Tactics.
+From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTTSigmaId_WeakJ.AutoSubst Require Import Extra.
 
 (** ** Weak-head normal forms and neutrals. *)
@@ -164,4 +166,35 @@ Lemma isId_uniq {t} (p q : isId t) : p = q.
 Proof.
   destruct p; depind q; try easy; try now inversion w.
   f_equal; eapply whne_uniq.
+Qed.
+
+(** ** Canonical forms *)
+
+Inductive isCanonical : term -> Type :=
+  | can_tSort {s} : isCanonical (tSort s)
+  | can_tProd {A B} : isCanonical (tProd A B)
+  | can_tLambda {A t} : isCanonical (tLambda A t)
+  | can_tNat : isCanonical tNat
+  | can_tZero : isCanonical tZero
+  | can_tSucc {n} : isCanonical (tSucc n)
+  | can_tEmpty : isCanonical tEmpty
+  | can_tSig {A B} : isCanonical (tSig A B)
+  | can_tPair {A B a b}: isCanonical (tPair A B a b)
+  | can_tId {A x y}: isCanonical (tId A x y)
+  | can_tRefl {A x}: isCanonical (tRefl A x).
+
+#[global] Hint Constructors isCanonical : gen_typing.
+
+Lemma can_whne_exclusive t : isCanonical t -> whne t -> False.
+Proof.
+  intros Hcan Hne.
+  inversion Hcan ; subst ; inversion Hne.
+Qed.
+
+Lemma whnf_can_whne t : whnf t <~> isCanonical t + whne t.
+Proof.
+  split.
+  - intros [].
+    all: try solve [left ; now constructor | now right].
+  - intros [[]|[]] ; now repeat constructor.
 Qed.

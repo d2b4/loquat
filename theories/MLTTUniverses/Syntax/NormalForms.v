@@ -7,8 +7,8 @@
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/Syntax/NormalForms.v at commit 9ca549d. Canonical forms and
-    stacks are in MLTTUniverses.Syntax.NormalFormsCanonical, and the
+    theories/Syntax/NormalForms.v at commit 9ca549d. Canonical forms are
+    in MLTTUniverses.Syntax.NormalFormsCanonical, and the
     renaming lemmas in MLTTUniverses.Syntax.NormalFormsRen. The normal
     forms of codes, of decoding and of lifts are written here, and so
     are the instances that give LibLogRel.Syntax.Lifts its formers and
