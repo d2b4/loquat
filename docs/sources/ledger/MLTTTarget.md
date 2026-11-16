@@ -119,7 +119,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Validity/Introductions/Var.v` | written | `MLTTUniverses/Validity/Introductions/Var.v`, unchanged but for its imports; its theorem an instance of `LibLogRel/ValidityIntroVarProp.v`'s |
 | `MLTTTarget/Validity/Introductions/Universe.v` | written | `MLTTUniverses/Validity/Introductions/Universe.v`, unchanged but for its imports; its theorems instances of `LibLogRel/ValidityIntroUniverseProp.v`'s |
 | `MLTTTarget/Validity/Introductions/Empty.v` | written | `MLTTUniverses/Validity/Introductions/Empty.v`, unchanged but for its imports; its theorems instances of `LibLogRel/ValidityIntroEmptyProp.v`'s |
-| `MLTTTarget/Validity/Introductions/Nat.v` | written | `MLTTUniverses/Validity/Introductions/Nat.v`, unchanged but for its imports, which take `elimSuccHypTy_subst` from `TypingProperties/SubstitutionPremises.v` |
+| `MLTTTarget/Validity/Introductions/Nat.v` | written | `MLTTUniverses/Validity/Introductions/Nat.v`, unchanged but for its imports, which take `elimSuccHypTy_subst` from `TypingProperties/SubstitutionPremises.v`; its theorems instances of `LibLogRel/ValidityIntroNatProp.v`'s |
 | `MLTTTarget/Validity/Introductions/Pi.v` | written | `MLTTUniverses/Validity/Introductions/Pi.v`, unchanged but for its imports; its theorems instances of `LibLogRel/ValidityIntroPiProp.v`'s |
 | `MLTTTarget/Validity/Introductions/Lambda.v` | written | `MLTTUniverses/Validity/Introductions/Lambda.v`, unchanged but for its imports; its theorems instances of `LibLogRel/ValidityIntroLambdaProp.v`'s |
 | `MLTTTarget/Validity/Introductions/Eta.v` | written | `MLTTUniverses/Validity/Introductions/Eta.v`, unchanged but for its imports; its theorem an instance of `LibLogRel/ValidityIntroEtaProp.v`'s |

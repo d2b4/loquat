@@ -11,7 +11,8 @@
     natValidU, zeroValid, succValid, natElimCongValid,
     natElimZeroValid, natElimSuccValid). The validity of
     the successor case's type comes from that of Π types, as in
-    LogRel-Coq.
+    LogRel-Coq. The theorems are instances of LibLogRel's
+    ValidityIntroNatProp, at D5's terms and relation.
 
     The file is D3's MLTTUniverses.Validity.Introductions.Nat,
     unchanged but for its imports, which give D5's terms and
@@ -24,58 +25,78 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTTarget.LogicalRelation Require Import Escape.
+From Loquat.MLTTTarget.LogicalRelation Require Import Escape
+  Irrelevance Conversion Neutral Symmetry Transitivity Weakening.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Universe Nat.
 From Loquat.MLTTTarget.TypingProperties Require Import SubstitutionPremises.
-From Loquat.MLTTTarget.Validity Require Import Validity Properties
-  Structural Substitution Expansion.
+From Loquat.MLTTTarget.Validity Require Import Validity Expansion.
 From Loquat.MLTTTarget.Validity.Introductions Require Import Pi.
+From Loquat.LibLogRel Require ValidityIntroNatProp.
 
 Section Nat.
   Context `{GenericTypingProperties}.
 
+  (** The relation's laws that the library's lemmas take. *)
+  Local Notation h_level := (fun _ _ _ _ _ _ h h' => RedTmEq_level h h').
+  Local Notation h_refl_l := (fun _ _ _ _ h => RedTyEq_refl_l h).
+  Local Notation h_tysym := (fun _ _ _ _ h => RedTyEq_sym h).
+  Local Notation h_tmsym := (fun _ _ _ _ _ h => RedTmEq_sym h).
+  Local Notation h_tmtrans := (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h').
+  Local Notation h_conv := (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h').
+  Local Notation h_tytrans := (fun _ _ _ _ _ _ h h' => RedTyEq_trans h h').
+  Local Notation h_wk := (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h).
+  Local Notation h_escty := (fun _ _ _ _ h => escape_RedTyEq h).
+  Local Notation h_esctm := (fun _ _ _ _ _ h => escape_RedTmEq h).
+  Local Notation h_var0 := (fun _ _ _ _ h c t => RedTmEq_var0 h c t).
+
+  (** The syntax's equations and the relation's rules for ℕ. *)
+  Local Notation e_nat := (fun _ => eq_refl).
+  Local Notation e_zero := (fun _ => eq_refl).
+  Local Notation e_succ := (fun _ _ => eq_refl).
+  Local Notation e_elim := (fun _ _ _ _ _ => eq_refl).
+  Local Notation e_hyp := (fun _ => eq_refl).
+  Local Notation e_hyp_subst := (fun P σ => eq_sym (@elimSuccHypTy_subst P σ)).
+  Local Notation h_nat := (fun _ _ w => RedTyEq_nat w).
+  Local Notation h_succ := (fun _ _ _ _ h => RedTmEq_succ h).
+  Local Notation h_elim := (fun _ _ _ _ _ _ _ _ _ _ tyP tyQ cPQ hPQ hz hSuc hs hn =>
+    RedTmEq_natElim tyP tyQ cPQ hPQ hz hSuc hs hn).
+  Local Notation red := (fun Γ t u A => [Γ |- t ⤳* u : A]).
+
   Theorem VTyEq_nat {l Γ} : [||-v Γ] -> [Γ ||-v<l> tNat].
   Proof.
-    intros [S h]; exists S; split; [exact h|]; intros Δ σ σ' hσ.
-    destruct (VCtx_wf h hσ) as [wfΔ]; exact (RedTyEq_nat wfΔ).
+    exact (ValidityIntroNatProp.VTyEq_nat_prop (Nat := tNat) e_nat RedTyEq RedTmEq h_nat).
   Qed.
 
   Theorem VTmEq_zero {l Γ} : [||-v Γ] -> [Γ ||-v<l> tZero : tNat].
   Proof.
-    intros [S h]; exists S; split; [exact h|]; intros Δ σ σ' hσ.
-    destruct (VCtx_wf h hσ) as [wfΔ].
-    split; [exact (RedTyEq_nat wfΔ)|exact (RedTmEq_zero wfΔ)].
+    exact (ValidityIntroNatProp.VTmEq_zero_prop (Nat := tNat) (Zero := tZero) e_nat e_zero
+      RedTyEq RedTmEq h_nat (fun _ _ w => RedTmEq_zero w)).
   Qed.
 
   Theorem VTmEq_succ {l Γ n n'} :
     [Γ ||-v<l> n ≅ n' : tNat] -> [Γ ||-v<l> tSucc n ≅ tSucc n' : tNat].
   Proof.
-    intros [S [h hn]]; exists S; split; [exact h|]; intros Δ σ σ' hσ.
-    destruct (hn _ _ _ hσ) as [hN hnσ].
-    split; [exact hN|exact (RedTmEq_succ hnσ)].
+    exact (ValidityIntroNatProp.VTmEq_succ_prop (Nat := tNat) (Succ := tSucc) e_nat e_succ
+      RedTyEq RedTmEq h_succ).
   Qed.
 
   Theorem VTmEq_cNat {l Γ j} : [||-v Γ] -> j < l -> [Γ ||-v<l> cNat j : U j].
   Proof.
-    intros [S h] hj; exists S; split; [exact h|]; intros Δ σ σ' hσ.
-    destruct (VCtx_wf h hσ) as [wfΔ].
-    split; [exact (RedTyEq_U wfΔ hj)|exact (RedTmEq_cNat wfΔ hj)].
+    exact (ValidityIntroNatProp.VTmEq_nat_code_prop (Sort := tSort) (FLaws := FormerLaws_term)
+      cNat (fun _ _ => eq_refl) RedTyEq RedTmEq (fun _ _ _ wfΓ hj => RedTyEq_U wfΓ hj)
+      (fun _ _ _ wfΓ hj => RedTmEq_cNat wfΓ hj)).
   Qed.
 
   (** The type of the successor case. *)
   Theorem VTyEq_elimSuccHypTy {l Γ P Q} :
     [Γ ,, tNat ||-v<l> P ≅ Q] -> [Γ ||-v<l> elimSuccHypTy P ≅ elimSuccHypTy Q].
   Proof.
-    intros hPQ; pose proof hPQ as [S' [h' hPQ']].
-    inversion h' as [|Γ0 A0 l0 S S1 h hA hS]; subst.
-    apply (VTyEq_prod (VTyEq_nat (ex_intro _ S h))), (VTyEq_arr hPQ).
-    exists S'; split; [exact h'|]; intros Δ σ σ' hσ.
-    destruct (proj1 (hS _ _ _) hσ) as [htl hhd].
-    pose proof (VCtx_scons h' h htl (RedTmEq_succ hhd)) as hsσ.
-    replace P[tSucc (tRel 0)]⇑[σ] with P[tSucc (σ 0) .: ↑ >> σ] by (now bsimpl).
-    replace Q[tSucc (tRel 0)]⇑[σ'] with Q[tSucc (σ' 0) .: ↑ >> σ'] by (now bsimpl).
-    exact (hPQ' _ _ _ hsσ).
+    exact (ValidityIntroNatProp.VTyEq_elimSuccHypTy_prop (Rel := tRel) (Prod := tProd)
+      (Nat := tNat) (Succ := tSucc) elimSuccHypTy e_nat e_hyp
+      (fun P σ => ltac:(now bsimpl)) RedTyEq RedTmEq
+      h_level h_refl_l h_nat h_succ (fun _ _ _ _ _ _ h h' => VTyEq_prod h h')
+      (fun _ _ _ _ _ _ h h' => VTyEq_arr h h')).
   Qed.
 
   (** The recursor. *)
@@ -86,25 +107,13 @@ Section Nat.
     [Γ ||-v<l> n ≅ n' : tNat] ->
     [Γ ||-v<l> tNatElim P hz hs n ≅ tNatElim Q hz' hs' n' : P[n..]].
   Proof.
-    intros hPQ hhz hhs hn.
-    pose proof (VTyEq_elimSuccHypTy hPQ) as hSuc.
-    pose proof (VTyEq_subst1 (VTyEq_refl_l hPQ)
-      (VTmEq_trans hn (VTmEq_sym hn))) as hPn.
-    destruct (VTyEq_ctx hPQ) as [S' h'].
-    destruct hn as [S [h hn]]; exists S; split; [exact h|].
-    intros Δ σ σ' hσ; split; [exact (VTyEq_at hPn h _ _ _ hσ)|].
-    destruct (VCtx_up h' h hσ) as [_ hup].
-    destruct (escape_RedTyEq (VTyEq_at hPQ h' _ _ _ hup)) as [[tyP tyQ cPQ]].
-    destruct (VTmEq_at hhz h _ _ _ hσ) as [_ hzσ].
-    pose proof (VTyEq_at hSuc h _ _ _ hσ) as hSucσ.
-    destruct (VTmEq_at hhs h _ _ _ hσ) as [_ hsσ].
-    destruct (hn _ _ _ hσ) as [_ hnσ].
-    rewrite <- 2!elimSuccHypTy_subst in hSucσ.
-    rewrite <- elimSuccHypTy_subst in hsσ.
-    rewrite singleSubstComm' in hzσ |- *; cbn.
-    refine (RedTmEq_natElim tyP tyQ cPQ _ hzσ hSucσ hsσ hnσ).
-    intros m m' hm; rewrite 2!up_single_subst.
-    exact (VTyEq_at hPQ h' _ _ _ (VCtx_scons h' h hσ hm)).
+    exact (ValidityIntroNatProp.VTmEq_natElim_prop (Rel := tRel) (Prod := tProd)
+      (Nat := tNat) (Zero := tZero) (Succ := tSucc) (NatElim := tNatElim) elimSuccHypTy
+      e_nat e_zero e_elim e_hyp e_hyp_subst (fun P σ => ltac:(now bsimpl)) RedTyEq RedTmEq
+      h_level h_refl_l h_tysym h_tmsym h_tmtrans h_conv h_tytrans h_wk h_escty h_var0 h_nat
+      h_succ h_elim
+      (fun _ _ _ _ _ _ h h' => VTyEq_prod h h')
+      (fun _ _ _ _ _ _ h h' => VTyEq_arr h h')).
   Qed.
 
   (** ** The β rules of the recursor *)
@@ -117,14 +126,12 @@ Section Nat.
       [Δ |- hz[σ] : P[up_term_term σ][tZero..]] ×
       [Δ |- hs[σ] : elimSuccHypTy P[up_term_term σ]]).
   Proof.
-    intros hP hhz hhs h hσ; destruct (VTyEq_ctx hP) as [S' h'].
-    destruct (VCtx_up h' h hσ) as [_ hup].
-    destruct (escape_RedTyEq (VTyEq_at hP h' _ _ _ (VCtx_refl_l h' hup)))
-      as [[tyP _ _]].
-    destruct (escape_RedTmEq (proj2 (VTmEq_at hhz h _ _ _ hσ))) as [[tyz _ _]].
-    destruct (escape_RedTmEq (proj2 (VTmEq_at hhs h _ _ _ hσ))) as [[tys _ _]].
-    rewrite singleSubstComm' in tyz; rewrite <- elimSuccHypTy_subst in tys.
-    exact (inhabits (tyP, tyz, tys)).
+    intros hP hhz hhs h hσ.
+    destruct (ValidityIntroNatProp.VTmEq_natElim_ty_prop (Nat := tNat) (Zero := tZero)
+      elimSuccHypTy e_nat e_zero e_hyp_subst RedTyEq RedTmEq h_level h_refl_l h_tysym
+      h_tmsym h_tmtrans h_conv h_wk h_escty h_esctm h_var0 hP hhz hhs h hσ)
+      as [[[tyP tyz] tys]].
+    exact (inhabits (tyP, (tyz, tys))).
   Qed.
 
   Theorem VTmEq_natElim_zero {l Γ P hz hs} :
@@ -132,11 +139,11 @@ Section Nat.
     [Γ ||-v<l> hs : elimSuccHypTy P] ->
     [Γ ||-v<l> tNatElim P hz hs tZero ≅ hz : P[tZero..]].
   Proof.
-    intros hP hhz hhs; destruct (VTmEq_ctx hhz) as [S h].
-    apply (VTmEq_red_l h hhz); intros Δ σ σ' hσ.
-    destruct (VTmEq_natElim_ty hP hhz hhs h hσ) as [[tyP [tyz tys]]].
-    rewrite singleSubstComm'; cbn.
-    exact (inhabits (redtm_natElimZero tyP tyz tys)).
+    exact (ValidityIntroNatProp.VTmEq_natElim_zero_prop (Nat := tNat) (Zero := tZero)
+      (NatElim := tNatElim) elimSuccHypTy e_nat e_zero e_elim e_hyp_subst RedTyEq RedTmEq
+      h_level h_refl_l h_tysym h_tmsym h_tmtrans h_conv h_wk h_escty h_esctm h_var0 red
+      (fun _ _ _ _ tyP tyz tys => redtm_natElimZero tyP tyz tys)
+      (fun _ _ _ _ _ _ _ h h' r => VTmEq_red_l h h' r)).
   Qed.
 
   Theorem VTmEq_natElim_succ {l Γ P hz hs n} :
@@ -145,18 +152,17 @@ Section Nat.
     [Γ ||-v<l> tNatElim P hz hs (tSucc n) ≅
       tApp (tApp hs n) (tNatElim P hz hs n) : P[(tSucc n)..]].
   Proof.
-    intros hP hhz hhs hn; destruct (VTmEq_ctx hn) as [S h].
-    pose proof (VTmEq_app hhs hn) as hsn.
-    rewrite subst_arr in hsn.
-    replace P[tSucc (tRel 0)]⇑[n..] with P[(tSucc n)..] in hsn by (now bsimpl).
-    pose proof (VTmEq_app hsn (VTmEq_natElim hP hhz hhs hn)) as happ.
-    replace P[(tSucc n)..]⟨↑⟩[(tNatElim P hz hs n)..] with P[(tSucc n)..]
-      in happ by (now bsimpl).
-    apply (VTmEq_red_l h happ); intros Δ σ σ' hσ.
-    destruct (VTmEq_natElim_ty hP hhz hhs h hσ) as [[tyP [tyz tys]]].
-    destruct (escape_RedTmEq (proj2 (VTmEq_at hn h _ _ _ hσ))) as [[tyn _ _]].
-    rewrite singleSubstComm'; cbn.
-    exact (inhabits (redtm_natElimSucc tyP tyz tys tyn)).
+    exact (ValidityIntroNatProp.VTmEq_natElim_succ_prop (Rel := tRel) (Prod := tProd)
+      (Lam := tLambda) (App := tApp) (Nat := tNat) (Zero := tZero) (Succ := tSucc)
+      (NatElim := tNatElim) elimSuccHypTy e_nat e_zero e_succ e_elim e_hyp e_hyp_subst
+      (fun P σ => ltac:(now bsimpl))
+      RedTyEq RedTmEq h_level h_refl_l h_tysym h_tmsym h_tmtrans h_conv h_tytrans h_wk
+      h_escty h_esctm h_var0 h_nat h_succ h_elim red
+      (fun _ _ _ _ _ tyP tyz tys tyn => redtm_natElimSucc tyP tyz tys tyn)
+      (fun _ _ _ _ _ _ h h' => VTyEq_prod h h')
+      (fun _ _ _ _ _ _ h h' => VTyEq_arr h h')
+      (fun _ _ _ _ _ _ _ _ h h' => VTmEq_app h h')
+      (fun _ _ _ _ _ _ _ h h' r => VTmEq_red_l h h' r)).
   Qed.
 
 End Nat.
