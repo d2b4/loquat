@@ -25,7 +25,21 @@ is done.
       - (n5d5e) The rules of the natural numbers, the empty type, unit,
         sums and identity types, new, then the fundamental lemma
         (`GluingFundamental.v`), in parts, in order:
-        - (n5d5e2) The natural numbers' recursor.
+        - (n5d5e2) The natural numbers' recursor, read at the context
+          extended by the scrutinee as GluingS1indIh.v reads [s1ind]
+          (the scrutinee a term of the substitution's codomain glued to
+          a computation, its predecessor [tpred u] glued to [cpred X] by
+          `GluingNatPred.v`), in parts, in order:
+          - (n5d5e2b) The motive of the induction, with the rule's
+            motive, base and step weakened under the scrutinee, and its
+            cases at a scrutinee reading zero and a neutral at the
+            identity stage.
+          - (n5d5e2c) Its case at a successor, through the step under
+            the predecessor and the recursive call, and the induction on
+            the scrutinee's well-founded predecessors (NbeNwf.v's
+            `nwf`), since the recursive call must be glued at every
+            later stage, where the predecessor can read a longer numeral.
+          - (n5d5e2d) The rule `gsem_T_natrec`.
         - (n5d5e3) Sums: formation, the injections, the eliminator and
           the code.
         - (n5d5e4) Identity types: formation, pairs, J and the code.
