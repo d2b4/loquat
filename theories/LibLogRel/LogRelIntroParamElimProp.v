@@ -22,11 +22,10 @@
     License: MIT. *)
 
 From Loquat.LibLogRel Require Import JudgmentNotations GenericJudgments GenericProperties
-  ConvTypeBaseProperties LogRelPreludeProp LogRelPiProp LogRelSigProp
-  LogRelIntroParamProp.
+  ConvTypeBaseProperties LogRelPreludeProp LogRelPiProp LogRelSigProp.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws RawWeakening
-  WellWeakening WellWeakeningLemmas.
+  WellWeakening WellWeakeningLemmas WeakeningSubstLemmas.
 Import UnscopedNotations.
 
 Section IntroParamElimProp.

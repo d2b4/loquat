@@ -12,9 +12,9 @@
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
-    theories/LogicalRelation/Introductions/Poly.v, Pi.v and Sigma.v at
-    commit 9ca549d: mkParamRedTy and LRPiPoly, codSubst, here over the
-    Prop-valued relation. Moved here from D3's
+    theories/LogicalRelation/Introductions/Poly.v, Pi.v, Application.v
+    and Sigma.v at commit 9ca549d: mkParamRedTy and LRPiPoly, codSubst,
+    redΣdom, here over the Prop-valued relation. Moved here from D3's
     LogicalRelation/Introductions/Pi.v and Sigma.v and their copies in
     MLTTTarget, with the terms, the former and the relation made
     parameters.
@@ -100,10 +100,6 @@ Section IntroParamProp.
   Hypothesis convty_T : forall {Γ F F' G G'},
     [Γ |- F] -> [Γ |- F ≅ F'] -> [Γ ,, F |- G ≅ G'] -> [Γ |- T F G ≅ T F' G'].
   Hypothesis redtywf_refl : forall {Γ A}, [Γ |- A] -> [Γ |- A :⤳*: A].
-
-  (** The codomain at a term and the identity weakening. *)
-  Lemma subst_scons_wk_id {Γ} a (B : term) : B[a .: (wk_id (Γ := Γ)) >> ids] = B[a..].
-  Proof. rewrite (eq_subst_scons (Γ := Γ) a B), wk_id_ren_on; reflexivity. Qed.
 
   (** ** The type *)
 

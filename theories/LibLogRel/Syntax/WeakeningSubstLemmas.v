@@ -8,8 +8,9 @@
     theories/Syntax/Weakening.v at commit 9ca549d: subst_ren_wk_up,
     subst1_ren_wk_up, subst_ren_wk_up2, subst_ren_subst_mixed,
     subst_ren_subst_mixed2, wk_up_ren_subst, shift_subst_scons,
-    shift_subst1, var0_wk1_id, eq_subst_scons, wk1_subst and ren_subst.
-    Moved here from the copies of Syntax/WeakeningLemmas.v in MLTT,
+    shift_subst1, var0_wk1_id, eq_subst_scons, wk1_subst and ren_subst;
+    subst_scons_wk_id, its converse at the identity weakening, is
+    written here. Moved here from the copies of Syntax/WeakeningLemmas.v in MLTT,
     MLTTSigmaId, MLTTSigmaId_WeakJ, MLTTUniverses and MLTTTarget, with
     the terms, their renaming, substitution and variables, and the laws
     of renaming and substitution made section variables; the variables
@@ -102,6 +103,10 @@ Proof. subst_pointwise. Qed.
 
 Lemma eq_subst_scons {Γ} a B :
   B[a..] = B[a⟨(wk_id (Γ := Γ))⟩ .: (wk_id (Γ := Γ)) >> ids].
+Proof. subst_pointwise. Qed.
+
+Lemma subst_scons_wk_id {Γ} a B :
+  B[a .: (wk_id (Γ := Γ)) >> ids] = B[a..].
 Proof. subst_pointwise. Qed.
 
 Lemma wk1_subst A Γ F σ : (A⟨@wk1 _ _ _ Γ F⟩)[σ] = A[↑ >> σ].

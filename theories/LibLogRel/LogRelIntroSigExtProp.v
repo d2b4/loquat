@@ -72,10 +72,6 @@ Section IntroSigExtProp.
   Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ), [|- Δ] ->
     RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
 
-  (** The codomain at a term and the identity weakening. *)
-  Local Lemma subst_wk_id {Γ} a (B : term) : B[a .: (wk_id (Γ := Γ)) >> ids] = B[a..].
-  Proof. rewrite (eq_subst_scons (Γ := Γ) a B), wk_id_ren_on; reflexivity. Qed.
-
   (** ** Extensionality of pairs *)
 
   Section SigExt.
@@ -211,7 +207,7 @@ Section IntroSigExtProp.
           pose proof (hRA _ _ _ _ wfΓ ra) as ha0.
           pose proof (hRB' _ _ _ _ _ _ wfΓ ra (hb Γ wk_id wfΓ)) as hb0.
           rewrite !wk_id_ren_on in ha0, hb0.
-          rewrite subst_wk_id in hb0.
+          rewrite subst_scons_wk_id in hb0.
           destruct (escape_tm ha0) as [[tya _ _]].
           destruct (escape_tm hb0) as [[tyb _ _]].
           destruct (escape_ty (sig_cod hΣ ha0)) as [[tyGa _ _]].

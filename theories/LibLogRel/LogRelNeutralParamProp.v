@@ -143,9 +143,6 @@ Section Param.
   Lemma wf_ctx : [|- Γ].
   Proof. exact (wfc_wft (domTyL _ _ _ _ P)). Qed.
 
-  Lemma subst_wk_id (Q a : term) : Q[a .: (wk_id (Γ := Γ)) >> ids] = Q[a..].
-  Proof. apply subst_ext; intros [|n]; [reflexivity|]; cbn; now rewrite ?wk_to_ren_id. Qed.
-
   Lemma subst1_wk {Δ} (ρ : Δ ≤ Γ) (Q a : term) :
     Q[a..]⟨ρ⟩ = Q[a⟨ρ⟩ .: (ρ >> ids)].
   Proof. exact (subst_ren_subst_mixed ρ). Qed.
@@ -265,7 +262,7 @@ Section ReflecSig.
       (hsnd Γ wk_id wfΓ)) as [[_ _ hsc]].
     rewrite (wk_id_ren_on Γ n), (wk_id_ren_on Γ n'),
       (wk_id_ren_on Γ (domL ΣA)) in hfc.
-    rewrite (wk_id_ren_on Γ n), (wk_id_ren_on Γ n'), subst_wk_id in hsc.
+    rewrite (wk_id_ren_on Γ n), (wk_id_ren_on Γ n'), subst_scons_wk_id in hsc.
     apply (Build_SigRedTmEq _ _ _ _ _ _ _ _ n n').
     all: try first [exact (redtmwf_refl hn)|exact (redtmwf_refl hn')
       |(apply NeLRPair; exact hnn)|(apply NeLRPair; exact hnn')
