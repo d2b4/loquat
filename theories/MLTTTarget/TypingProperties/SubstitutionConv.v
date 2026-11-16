@@ -11,10 +11,13 @@
     subst_refl and typing_subst1_conv from subst_refl and typing_subst1
     in theories/TypingProperties/SubstConsequences.v.
 
+    subst_refl is an instance of LibLogRel's SubstBasics, and
+    typing_subst_conv and typing_subst1_conv of LibLogRel's
+    FundamentalSubstProp, where their proofs and VCtx_ConvSubst are,
+    generic over the terms and the relation.
+
     The file is D3's MLTTUniverses.TypingProperties.SubstitutionConv, unchanged
     but for its imports, which give D5's terms and judgments.
-
-    subst_refl is an instance of LibLogRel's SubstBasics.
 
     System: MLTTTarget. Layer: semantic metatheory.
 
@@ -24,13 +27,14 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping
   DeclarativeInstances.
-From Loquat.MLTTTarget.TypingProperties Require Import DeclarativeBoundaries
+From Loquat.MLTTTarget.TypingProperties Require Import
   WeakDeclarativeInstance SubstitutionBasics.
+From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.LogicalRelation Require Import Escape Irrelevance
   Conversion.
-From Loquat.MLTTTarget.Validity Require Import Validity Escape.
+From Loquat.MLTTTarget.Validity Require Import Escape.
 From Loquat.MLTTTarget.Fundamental Require Import Fundamental.
-From Loquat.LibLogRel Require SubstBasics.
+From Loquat.LibLogRel Require SubstBasics FundamentalSubstProp.
 
 Import DeclarativeTypingData WeakDeclarativeTypingProperties
   WeakDeclarativeTypingData.
@@ -39,21 +43,19 @@ Import DeclarativeTypingData WeakDeclarativeTypingProperties
 Lemma subst_refl {Γ Δ σ} : [Γ |-s σ : Δ] -> [Γ |-s σ ≅ σ : Δ].
 Proof. exact (SubstBasics.subst_refl (fun _ _ _ h => TermRefl h)). Qed.
 
-(** Convertible substitutions into a well-formed context are related by
-    every validity relation of their codomain. *)
-Lemma VCtx_ConvSubst {Γ S Δ σ σ'} :
-  VCtx Γ S -> [|- Δ] -> [Δ |-s σ ≅ σ' : Γ] -> S Δ σ σ'.
-Proof.
-  intros hΓ hΔ hσ; induction hσ as [σ σ'|σ σ' Γ A hσ ih hσ0] in S, hΓ |- *.
-  - inversion hΓ as [S0 hS|]; subst.
-    apply hS; constructor; exact hΔ.
-  - inversion hΓ as [|Γ' A' l S0 S1 hS0 hA hS1]; subst.
-    apply hS1; split; [now apply ih|].
-    destruct (Fundamental (H := DeclarativeTypingProperties)) as (_ & _ & _ & _ & hfund).
-    destruct (hfund _ _ _ _ hσ0) as [l' hv].
-    eapply RedTmEq_level; [exact (VTmEq_RedTmEq hv)|].
-    eapply RedTyEq_refl_l, (hA _ _ (↑ >> σ')), ih; exact hS0.
-Qed.
+(** The library's hypotheses at the system's relation over the declarative
+    rules. *)
+Local Notation RTy := (RedTyEq (ta := de)).
+Local Notation RTm := (RedTmEq (ta := de)).
+Local Notation h_level := (fun _ _ _ _ _ _ h h' => RedTmEq_level h h').
+Local Notation h_refl_l := (fun _ _ _ _ h => RedTyEq_refl_l h).
+Local Notation h_escty := (fun _ _ _ _ h => escape_RedTyEq h).
+Local Notation h_esctm := (fun _ _ _ _ _ h => escape_RedTmEq h).
+Local Notation h_vtm := (fun _ _ _ _ _ h => VTmEq_RedTmEq h).
+Local Notation FD := (Fundamental (H := DeclarativeTypingProperties)).
+Local Notation Subst X :=
+  (X RTy RTm h_level h_refl_l h_escty h_esctm h_vtm (fst (snd FD))
+    (fst (snd (snd FD))) (fst (snd (snd (snd FD)))) (snd (snd (snd (snd FD))))).
 
 (** Types, terms and conversions under convertible substitutions. *)
 Theorem typing_subst_conv {Γ Δ σ σ'} :
@@ -63,23 +65,7 @@ Theorem typing_subst_conv {Γ Δ σ σ'} :
   (forall A B, [Γ |- A ≅ B] -> inhabited ([Δ |- A[σ] ≅ B[σ']])) ×
   (forall A t u, [Γ |- t ≅ u : A] ->
     inhabited ([Δ |- t[σ] ≅ u[σ'] : A[σ]])).
-Proof.
-  intros hΔ hσ.
-  destruct (Fundamental (H := DeclarativeTypingProperties)) as (_ & hty & htm & htyeq & htmeq).
-  refine (_, _, _, _); intros * h.
-  - destruct (hty _ _ h) as [l [S [hS hA]]].
-    destruct (escape_RedTyEq (hA _ _ _ (VCtx_ConvSubst hS hΔ hσ))) as [[]].
-    now constructor.
-  - destruct (htm _ _ _ h) as [l [S [hS ht]]].
-    destruct (escape_RedTmEq (proj2 (ht _ _ _ (VCtx_ConvSubst hS hΔ hσ)))) as [[]].
-    now constructor.
-  - destruct (htyeq _ _ _ h) as [l [S [hS hA]]].
-    destruct (escape_RedTyEq (hA _ _ _ (VCtx_ConvSubst hS hΔ hσ))) as [[]].
-    now constructor.
-  - destruct (htmeq _ _ _ _ h) as [l [S [hS ht]]].
-    destruct (escape_RedTmEq (proj2 (ht _ _ _ (VCtx_ConvSubst hS hΔ hσ)))) as [[]].
-    now constructor.
-Qed.
+Proof. exact (Subst FundamentalSubstProp.typing_subst_conv_prop). Qed.
 
 (** Substitution of convertible terms for the last variable. *)
 Corollary typing_subst1_conv Γ T t t' : [Γ |- t ≅ t' : T] ->
@@ -89,11 +75,6 @@ Corollary typing_subst1_conv Γ T t t' : [Γ |- t ≅ t' : T] ->
   (forall A u v, [Γ,, T |- u ≅ v : A] ->
     inhabited ([Γ |- u[t..] ≅ v[t'..] : A[t..]])).
 Proof.
-  intros Ht.
-  assert [|- Γ] by now eapply boundary_tm_conv_ctx.
-  assert [Γ |-s t.. ≅ t'.. : Γ,, T].
-  { econstructor.
-    - asimpl; now eapply subst_refl, id_subst.
-    - cbn; now asimpl. }
-  now eapply typing_subst_conv.
+  exact (Subst FundamentalSubstProp.typing_subst1_conv_prop
+    (fun _ h => subst_refl (id_subst _ h)) Γ T t t').
 Qed.
