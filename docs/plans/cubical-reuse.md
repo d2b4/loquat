@@ -302,6 +302,26 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     adding sums edits a file of the universe, of Π or of the booleans,
     or the definition of the relation; or the hand-written text exceeds
     the restated fragment by more than a quarter.
+    "The definition of the relation" means a relation that several
+    products share: writing a new product's own closed relation, as D3
+    and D5 each have one, is not an edit (owner recommendations of
+    2026-11-16, item 2). Nor is editing or adding an interaction module
+    that names sums (next bullet) an edit to a file of the universe, of
+    Π or of the booleans.
+  - Interaction modules (same recommendations, item 3): a file that
+    needs the constructors of two features belongs to neither; it is an
+    interaction module, named for both. The note counts the interaction
+    modules each added former required.
+  - Cofibrations are a parameter (same recommendations, item 4): the
+    pilot's features take their dimension terms, cofibrations and
+    entailment as a parameter, and import neither `CartesianInterval`
+    nor `CartesianInterval_Conj`. The note says whether the features
+    instantiate at both cofibration languages, or why one was enough.
+  - The note reports in three layers, each saying what adding a former
+    edited in it (same recommendations, item 1): the interface and
+    typing; the per-former cases of the gluing relation and of the
+    fundamental lemma; and the closed parts, normal forms, readback and
+    the final induction.
   - The note compares the result with C5's Norm, where 70 commits were
     copying and 107 were new mathematics (the relaying session's count
     at `75e91ecc`).
@@ -342,9 +362,19 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     dedicated timing builds; what an error looks like when an instance
     or a field is missing, one example each; and what assembling a
     product that is not a prefix (for example booleans and sums without
-    Π) requires. The pilot then goes on, with sums and their Kan case,
-    in the version the measures favour, and the note records why; the
-    owner may overturn the choice at (p5). If the measures do not
+    Π) requires. Three things to watch in the comparison (same
+    recommendations, item 5): shared definitions, counted as the product
+    files that unfold a definition from a shared file, since under
+    module types `Include` gives the product its own copy of the body
+    while under classes it sees the library's; the instance form, since
+    under classes a shared lemma applies the instance variable as the
+    function, where a goal stated through the method's name defeats
+    `setoid_rewrite` and goals mix the two forms; and a shared base
+    under module types, where the per-former module types take the base
+    syntax as a parameter, since including it in each makes them
+    impossible to combine. The pilot then goes on, with sums and their
+    Kan case, in the version the measures favour, and the note records
+    why; the owner may overturn the choice at (p5). If the measures do not
     separate the two, it goes on with (ii), which extends the route
     already chosen. Induction and inversion principles take away
     inversion uses but not computation-rule fields (equations such as

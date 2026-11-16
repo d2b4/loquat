@@ -17,6 +17,40 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-16: owner recommendations on libraries and extensibility,
+  relayed by another session, approved by the owner after two reviews of
+  Loquat kept in the owner's notes. Three groups: additions to part (p4)
+  of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) (items 1
+  to 5, landed with this entry); standing rules for the process and the
+  standards (items 6 to 8 and two more, a restated feature being a gap
+  and the simple systems and the two families left apart), with two
+  rules recorded for (p5) and not yet adopted, in a batch of their own;
+  and tooling (items 9 to 11), one batch each, taken when interleaving
+  allows and not ahead of cells. The (p4) items:
+  - 1. The pilot's note reports in three layers, each saying what adding
+    a former edited in it: the interface and typing; the per-former
+    cases of the gluing relation and the fundamental lemma; the closed
+    parts (normal forms, readback, the final induction).
+  - 2. The stop criterion's "the definition of the relation" means a
+    relation shared by several products; writing a new product's own
+    closed relation, as D3 and D5 each have one, is not an edit.
+  - 3. A file that needs two features' constructors is an interaction
+    module, named for both, belonging to neither; editing or adding one
+    that names sums is not an edit to a file of the universe, Π or the
+    booleans; the note counts the interaction modules each added former
+    required.
+  - 4. The pilot's features take dimension terms, cofibrations and
+    entailment as a parameter and import neither `CartesianInterval`
+    nor `CartesianInterval_Conj`; the note says whether they
+    instantiate at both cofibration languages, or why one was enough.
+  - 5. The comparison of classes and module types watches shared
+    definitions (the product files that unfold a definition from a
+    shared file), the instance form (under classes a shared lemma
+    applies the instance variable as the function, which defeats
+    `setoid_rewrite` on goals stated through the method's name), and a
+    shared base under module types (per-former module types take the
+    base syntax as a parameter, since including it in each makes them
+    impossible to combine).
 - 2026-11-16: owner decision, relayed by another session, correcting
   item B of the follow-up entry below. Item B said to group (p4)'s
   interface fields by type former "as `LibLogRel` groups them", which
