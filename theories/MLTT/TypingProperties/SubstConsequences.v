@@ -9,7 +9,7 @@
     section MoreSubst, without scons2_well_subst and typing_subst2,
     which serve Σ and identity types.
 
-    subst_wk, well_subst_up, id_subst and subst_refl are instances of
+    well_subst_up, id_subst and subst_refl are instances of
     LibLogRel's SubstBasics, where their proofs are, generic over the
     terms.
 
@@ -47,12 +47,6 @@ Section MoreSubst.
   Local Notation h_var := (fun _ _ _ wfΓ hin => wfVar wfΓ hin).
   Local Lemma h_cons Γ A : [|- Γ ,, A] -> [|- Γ] × [Γ |- A].
   Proof. intros h; inversion h; split; assumption. Qed.
-
-  Lemma subst_wk (Γ Δ Δ' : context) (ρ : Δ' ≤ Δ) σ :
-    [|- Δ'] ->
-    [Δ |-s σ : Γ] ->
-    [Δ' |-s σ⟨ρ⟩ : Γ].
-  Proof. exact (SubstBasics.subst_wk ρ σ). Qed.
 
   Corollary well_subst_up (Γ Δ : context) A σ :
     [Δ |- A] ->

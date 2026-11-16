@@ -886,20 +886,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- `subst_wk`, a well-typed substitution composed with a weakening of
-  its target, is restated as an instance of `LibLogRel/SubstBasics.v`'s
-  in D3's and D5's `TypingProperties/SubstitutionBasics.v` and in D1's,
-  D2's and D2-W's `TypingProperties/SubstConsequences.v`, all five added
-  or turned into instances by `ae4fa4f2` in the window since `488d6e3f`.
-  No file of the five rows, of their importers (D4, the translation of
-  D2-W into D2, `Certificates/`) or of the audit reads any of the five
-  instances; the library's own proofs read the
-  library's. Fixing it removes five declarations that a reader of each
-  row's interface would take for lemmas in use. Nothing builds on them.
-  Fix in one batch: delete the five instances, fix the five headers and
-  their ledger notes that name `subst_wk`, and rerun the reader scan over
-  the five rows and their importers, since D2's and D2-W's
-  `Fundamental/Fundamental.v` corollary `Fundamental_subst` shows as
-  unread too (D1's is read by its `Substitution.v`), for the fix to
-  delete or to keep with a reason.
