@@ -2,7 +2,9 @@
     sums: each is a reducible term of [U j] when its parts are, the
     lifts of a code reducing to the code of the lifts of its parts. A
     universe's code is an instance of LibLogRel's
-    LogRelIntroConstCodeProp.v ([RedTmEq_cConst_from_prop]).
+    LogRelIntroConstCodeProp.v ([RedTmEq_cConst_from_prop]), and the
+    codes of dependent products and sums are instances of its
+    LogRelIntroCodeParamProp.v ([RedTmEq_cParam_prop]).
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
@@ -26,7 +28,7 @@ From Loquat.MLTTTarget.LogicalRelation Require Import Escape Symmetry
   Transitivity Reduction Neutral Conversion.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Universe Pi Sigma.
-From Loquat.LibLogRel Require LogRelIntroConstCodeProp.
+From Loquat.LibLogRel Require LogRelIntroConstCodeProp LogRelIntroCodeParamProp.
 
 Section Codes.
   Context `{GenericTypingProperties}.
@@ -47,100 +49,22 @@ Section Codes.
       (fun n => convtm_cU wfΓ (hkn n)) (fun n => redty_elU wfΓ (hkn n)) (RedTyEq_U wfΓ hk)).
   Qed.
 
-  (** ** Families of codes *)
-
-  Section Family.
-    Context {l j Γ a a' b b'} (wfΓ : [|- Γ]) (hj : j < l)
-      (ha : forall Δ (ρ : Δ ≤ Γ), [|- Δ] -> [Δ ||-<l> a⟨ρ⟩ ≅ a'⟨ρ⟩ : U j])
-      (hb : forall Δ t u (ρ : Δ ≤ Γ), [|- Δ] ->
-        [Δ ||-<j> t ≅ u : (tEl a)⟨ρ⟩] ->
-        [Δ ||-<l> b[t .: (ρ >> tRel)] ≅ b'[u .: (ρ >> tRel)] : U j]).
-
-    (** The decodings of the domains, in every weakening. *)
-    Lemma codeKripkeEl :
-      forall Δ (ρ : Δ ≤ Γ), [|- Δ] -> [Δ ||-<j> (tEl a)⟨ρ⟩ ≅ (tEl a')⟨ρ⟩].
-    Proof. intros Δ ρ wfΔ; exact (RedTmEq_U_El (ha Δ ρ wfΔ)). Qed.
-
-    Lemma codeKripke : [Γ ||-<l> a ≅ a' : U j].
-    Proof.
-      pose proof (ha Γ wk_id wfΓ) as h; rewrite 2!wk_id_ren_on in h; exact h.
-    Qed.
-
-    (** The codomains are related over any type convertible to the
-        domain's decoding. *)
-    Lemma codeKripkeFam_at {F} :
-      [Γ |- F] -> [Γ |- F ≅ tEl a] -> [Γ ,, F ||-<l> b ≅ b' : U j].
-    Proof.
-      intros tyF cF.
-      assert (wfΓF : [|- Γ ,, F]) by (apply wfc_cons; assumption).
-      pose proof (RedTyEq_refl_l (codeKripkeEl _ (@wk1 Γ F) wfΓF)) as hF1.
-      assert (c : [Γ ,, F |- F⟨↑⟩ ≅ (tEl a)⟨@wk1 Γ F⟩]).
-      { pose proof (convty_wk (@wk1 Γ F) wfΓF cF) as c.
-        rewrite !wk1_ren_on in c; rewrite !wk1_ren_on; exact c. }
-      pose proof (hb _ _ _ (@wk1 Γ F) wfΓF (RedTmEq_var0 hF1 c tyF))
-        as hinst.
-      rewrite 2!var0_wk1_id in hinst; exact hinst.
-    Qed.
-
-    (** The decodings of the lifts of the domains, in every weakening. *)
-    Lemma codeKripkeElLifts n m :
-      forall Δ (ρ : Δ ≤ Γ), [|- Δ] ->
-        [Δ ||-<j> (tEl (lifts n a))⟨ρ⟩ ≅ (tEl (lifts m a'))⟨ρ⟩].
-    Proof.
-      intros Δ ρ wfΔ; rewrite 2!el_lifts_wk.
-      exact (RedTmEq_U_El_lifts n m (ha Δ ρ wfΔ)).
-    Qed.
-
-    Lemma codeKripkeElLifts_l n :
-      forall Δ (ρ : Δ ≤ Γ), [|- Δ] ->
-        [Δ ||-<j> (tEl a)⟨ρ⟩ ≅ (tEl (lifts n a))⟨ρ⟩].
-    Proof.
-      intros Δ ρ wfΔ; exact (RedTyEq_trans (codeKripkeElLifts 0 0 Δ ρ wfΔ)
-        (RedTyEq_sym (codeKripkeElLifts n 0 Δ ρ wfΔ))).
-    Qed.
-
-    (** The decodings of the lifts of the codomains, at reducibly equal
-        arguments. *)
-    Lemma codeKripkeElFamLifts n m :
-      forall Δ t u (ρ : Δ ≤ Γ), [|- Δ] ->
-        [Δ ||-<j> t ≅ u : (tEl (lifts n a))⟨ρ⟩] ->
-        [Δ ||-<j> (tEl (lifts n b))[t .: (ρ >> tRel)] ≅
-          (tEl (lifts m b'))[u .: (ρ >> tRel)]].
-    Proof.
-      intros Δ t u ρ wfΔ htu; rewrite 2!el_lifts_subst.
-      apply (RedTmEq_U_El_lifts (l := l) n m), (hb Δ t u ρ wfΔ).
-      exact (RedTmEq_conv (l' := j) (codeKripkeElLifts_l n Δ ρ wfΔ) htu).
-    Qed.
-
-    (** The typings and conversions that the lifts of the codes' rules
-        ask for. *)
-    Lemma codeFam_lifts_wf n : inhabited (
-      [Γ |- lifts n a : U (n + j)] × [Γ |- lifts n a' : U (n + j)] ×
-      [Γ |- lifts n a ≅ lifts n a' : U (n + j)] ×
-      [Γ ,, tEl (lifts n a) |- lifts n b : U (n + j)] ×
-      [Γ ,, tEl (lifts n a') |- lifts n b' : U (n + j)] ×
-      [Γ ,, tEl (lifts n a) |- lifts n b ≅ lifts n b' : U (n + j)]).
-    Proof.
-      destruct (escape_RedTmEq codeKripke) as [[tya tya' _]].
-      destruct (RedTmEq_U_conv_lifts n codeKripke) as [caa'].
-      pose proof (RedTmEq_U_El codeKripke) as hEl.
-      destruct (escape_RedTyEq (RedTyEq_trans hEl
-        (RedTyEq_sym (RedTmEq_U_El_lifts n 0 codeKripke)))) as [[_ wfL cL]].
-      destruct (escape_RedTyEq (RedTmEq_U_El_lifts 0 n codeKripke))
-        as [[_ wfR cR]].
-      pose proof (codeKripkeFam_at wfL ltac:(symmetry; exact cL)) as hL.
-      destruct (escape_RedTmEq hL) as [[tyb _ _]].
-      destruct (RedTmEq_U_conv_lifts n hL) as [cbb'].
-      destruct (escape_RedTmEq (codeKripkeFam_at wfR ltac:(symmetry; exact cR)))
-        as [[_ tyb' _]].
-      repeat constructor;
-        [exact (ty_lifts n tya)|exact (ty_lifts n tya')|exact caa'
-        |exact (ty_lifts n tyb)|exact (ty_lifts n tyb')|exact cbb'].
-    Qed.
-
-  End Family.
-
   (** ** Dependent products and sums *)
+
+  (** LibLogRel's code of a binding former, at this system's relation,
+      lemmas and judgments. *)
+  Local Notation cParam := (LogRelIntroCodeParamProp.RedTmEq_cParam_prop RedTyEq RedTmEq
+    (fun _ _ _ _ _ hj c r => RedTmEq_U_intro hj c r)
+    (fun _ _ _ _ _ _ h hA hB => RedTyEq_redSubst h hA hB)
+    (fun _ _ _ _ h => redty_el h)
+    (fun _ _ _ _ _ n m h => RedTmEq_U_El_lifts n m h)
+    (fun _ _ _ _ _ n h => RedTmEq_U_conv_lifts n h)
+    (fun _ _ _ _ h => RedTyEq_refl_l h) (fun _ _ _ _ h => RedTyEq_sym h)
+    (fun _ _ _ _ _ h h' => RedTyEq_trans h h')
+    (fun _ _ _ _ h c t => RedTmEq_var0 h c t)
+    (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h')
+    (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ _ h => escape_RedTmEq h)
+    (fun _ _ _ n h => ty_lifts n h) (fun _ _ _ c h0 h1 h2 => redtmwf_lifts c h0 h1 h2)).
 
   Theorem RedTmEq_cProd {l j Γ a a' b b'} :
     [|- Γ] -> j < l ->
@@ -149,34 +73,10 @@ Section Codes.
       [Δ ||-<l> b[t .: (ρ >> tRel)] ≅ b'[u .: (ρ >> tRel)] : U j]) ->
     [Γ ||-<l> cProd a b ≅ cProd a' b' : U j].
   Proof.
-    intros wfΓ hj ha hb.
-    assert (hred : forall a b, (forall n, inhabited
-      ([Γ |- lifts n a : U (n + j)] × [Γ ,, tEl (lifts n a) |- lifts n b : U (n + j)])) ->
-      forall n, inhabited
-        ([Γ |- lifts n (cProd a b) :⤳*: cProd (lifts n a) (lifts n b) : U (n + j)])).
-    { intros a0 b0 h; apply (redtmwf_lifts (fun n => cProd (lifts n a0) (lifts n b0))).
-      - destruct (h 0) as [[tya tyb]].
-        exact (inhabits (redtmwf_refl (ty_cProd tya tyb))).
-      - intros n; destruct (h n) as [[tya tyb]].
-        exact (inhabits (ty_cProd tya tyb)).
-      - intros n; destruct (h n) as [[tya tyb]].
-        exact (inhabits (redtm_liftProd tya tyb)). }
-    refine (RedTmEq_U_intro_red _ _
-      (fun n => tProd (tEl (lifts n a)) (tEl (lifts n b)))
-      (fun n => tProd (tEl (lifts n a')) (tEl (lifts n b'))) hj
-      (hred a b _) (hred a' b' _) (fun _ => ProdCode) (fun _ => ProdCode) _ _ _ _).
-    - intros n; destruct (codeFam_lifts_wf wfΓ ha hb n) as [[? [? [? [? [? ?]]]]]].
-      constructor; split; assumption.
-    - intros n; destruct (codeFam_lifts_wf wfΓ ha hb n) as [[? [? [? [? [? ?]]]]]].
-      constructor; split; assumption.
-    - intros n; destruct (codeFam_lifts_wf wfΓ ha hb n) as [[? [? [? [? [? ?]]]]]].
-      constructor; apply convtm_cProd; assumption.
-    - intros n; destruct (codeFam_lifts_wf wfΓ ha hb n) as [[? [? [? [? [? ?]]]]]].
-      constructor; eapply redty_elProd; eassumption.
-    - intros n; destruct (codeFam_lifts_wf wfΓ ha hb n) as [[? [? [? [? [? ?]]]]]].
-      constructor; eapply redty_elProd; eassumption.
-    - intros n m; exact (RedTyEq_prod wfΓ (codeKripkeElLifts ha n m)
-        (codeKripkeElFamLifts ha hb n m)).
+    exact (cParam cProd tProd (fun _ _ => ProdCode) (fun _ _ _ _ h h' => ty_cProd h h')
+      (fun _ _ _ _ _ _ h c c' => convtm_cProd h c c')
+      (fun _ _ _ _ h h' => redtm_liftProd h h') (fun _ _ _ _ h h' => redty_elProd h h')
+      (fun _ _ _ _ _ _ wf hF hG => RedTyEq_prod wf hF hG)).
   Qed.
 
   Theorem RedTmEq_cSig {l j Γ a a' b b'} :
@@ -186,34 +86,10 @@ Section Codes.
       [Δ ||-<l> b[t .: (ρ >> tRel)] ≅ b'[u .: (ρ >> tRel)] : U j]) ->
     [Γ ||-<l> cSig a b ≅ cSig a' b' : U j].
   Proof.
-    intros wfΓ hj ha hb.
-    assert (hred : forall a b, (forall n, inhabited
-      ([Γ |- lifts n a : U (n + j)] × [Γ ,, tEl (lifts n a) |- lifts n b : U (n + j)])) ->
-      forall n, inhabited
-        ([Γ |- lifts n (cSig a b) :⤳*: cSig (lifts n a) (lifts n b) : U (n + j)])).
-    { intros a0 b0 h; apply (redtmwf_lifts (fun n => cSig (lifts n a0) (lifts n b0))).
-      - destruct (h 0) as [[tya tyb]].
-        exact (inhabits (redtmwf_refl (ty_cSig tya tyb))).
-      - intros n; destruct (h n) as [[tya tyb]].
-        exact (inhabits (ty_cSig tya tyb)).
-      - intros n; destruct (h n) as [[tya tyb]].
-        exact (inhabits (redtm_liftSig tya tyb)). }
-    refine (RedTmEq_U_intro_red _ _
-      (fun n => tSig (tEl (lifts n a)) (tEl (lifts n b)))
-      (fun n => tSig (tEl (lifts n a')) (tEl (lifts n b'))) hj
-      (hred a b _) (hred a' b' _) (fun _ => SigCode) (fun _ => SigCode) _ _ _ _).
-    - intros n; destruct (codeFam_lifts_wf wfΓ ha hb n) as [[? [? [? [? [? ?]]]]]].
-      constructor; split; assumption.
-    - intros n; destruct (codeFam_lifts_wf wfΓ ha hb n) as [[? [? [? [? [? ?]]]]]].
-      constructor; split; assumption.
-    - intros n; destruct (codeFam_lifts_wf wfΓ ha hb n) as [[? [? [? [? [? ?]]]]]].
-      constructor; apply convtm_cSig; assumption.
-    - intros n; destruct (codeFam_lifts_wf wfΓ ha hb n) as [[? [? [? [? [? ?]]]]]].
-      constructor; eapply redty_elSig; eassumption.
-    - intros n; destruct (codeFam_lifts_wf wfΓ ha hb n) as [[? [? [? [? [? ?]]]]]].
-      constructor; eapply redty_elSig; eassumption.
-    - intros n m; exact (RedTyEq_sig wfΓ (codeKripkeElLifts ha n m)
-        (codeKripkeElFamLifts ha hb n m)).
+    exact (cParam cSig tSig (fun _ _ => SigCode) (fun _ _ _ _ h h' => ty_cSig h h')
+      (fun _ _ _ _ _ _ h c c' => convtm_cSig h c c')
+      (fun _ _ _ _ h h' => redtm_liftSig h h') (fun _ _ _ _ h h' => redty_elSig h h')
+      (fun _ _ _ _ _ _ wf hF hG => RedTyEq_sig wf hF hG)).
   Qed.
 
 End Codes.
