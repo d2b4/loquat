@@ -11,8 +11,8 @@
     the inversions to the domain and codomain (validΠdom, validΠcod)
     are not needed: application takes the codomain's reducibility from
     that of the function's type under the substitutions. The theorems,
-    and the substitution lemma [up_subst_scons_wk] that the files of
-    abstractions and Σ types read, are instances of LibLogRel's
+    and the substitution lemma [up_subst_scons_wk] that the files of Σ
+    types read, are instances of LibLogRel's
     ValidityIntroPiProp, at D5's terms and relation.
 
     The file is D3's MLTTUniverses.Validity.Introductions.Pi,

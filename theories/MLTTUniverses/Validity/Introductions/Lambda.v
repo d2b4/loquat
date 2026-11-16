@@ -7,7 +7,8 @@
     theories/Validity/Introductions/Lambda.v at commit 9ca549d
     (lamCongValid, lamValid, betaValid). The abstractions here may carry
     two annotations, each valid-convertible to the domain, as D3's
-    congruence rule for abstractions allows.
+    congruence rule for abstractions allows. The theorems are instances
+    of LibLogRel's ValidityIntroLambdaProp, at D3's terms and relation.
 
     System: MLTTUniverses. Layer: semantic metatheory.
 
@@ -16,35 +17,37 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Reduction.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Reduction
+  Irrelevance Conversion Neutral Symmetry Transitivity Weakening.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Lambda.
-From Loquat.MLTTUniverses.Validity Require Import Validity Properties
-  Structural Substitution.
+From Loquat.MLTTUniverses.Validity Require Import Validity.
 From Loquat.MLTTUniverses.Validity.Introductions Require Import Pi.
+From Loquat.LibLogRel Require ValidityIntroLambdaProp.
 
 Section Lambda.
   Context `{GenericTypingProperties}.
+
+  (** The relation's laws that the library's lemmas take. *)
+  Local Notation h_level := (fun _ _ _ _ _ _ h h' => RedTmEq_level h h').
+  Local Notation h_refl_l := (fun _ _ _ _ h => RedTyEq_refl_l h).
+  Local Notation h_tysym := (fun _ _ _ _ h => RedTyEq_sym h).
+  Local Notation h_tmsym := (fun _ _ _ _ _ h => RedTmEq_sym h).
+  Local Notation h_tmtrans := (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h').
+  Local Notation h_conv := (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h').
+  Local Notation h_tytrans := (fun _ _ _ _ _ _ h h' => RedTyEq_trans h h').
+  Local Notation h_wk := (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h).
+  Local Notation h_escty := (fun _ _ _ _ h => escape_RedTyEq h).
 
   Theorem VTmEq_lam {l Γ F F' F'' G t u} :
     [Γ ||-v<l> F ≅ F'] -> [Γ ||-v<l> F ≅ F''] -> [Γ ,, F ||-v<l> t ≅ u : G] ->
     [Γ ||-v<l> tLambda F' t ≅ tLambda F'' u : tProd F G].
   Proof.
-    intros hF' hF'' htu.
-    pose proof (VTyEq_prod (VTyEq_refl_l hF') (VTmEq_ty htu)) as hΠ.
-    destruct (VTmEq_ctx htu) as [S' h'].
-    destruct (VTyEq_ctx hF') as [S h]; exists S; split; [exact h|].
-    intros Δ σ σ' hσ; split; [exact (VTyEq_at hΠ h _ _ _ hσ)|].
-    pose proof (VTyEq_at hΠ h _ _ _ (VCtx_refl_l h hσ)) as hΠσ.
-    destruct (escape_RedTyEq (VTyEq_at hF' h _ _ _ (VCtx_refl_l h hσ)))
-      as [[_ tyF' cF']].
-    destruct (escape_RedTyEq (VTyEq_at hF'' h _ _ _ hσ)) as [[_ tyF'' cF'']].
-    rewrite subst_prod in hΠσ |- *; cbn.
-    apply (RedTmEq_lam hΠσ tyF' tyF'' cF' cF'').
-    intros Δ' a b ρ wfΔ' hab.
-    replace F[σ]⟨ρ⟩ with F[fun n => (σ n)⟨ρ⟩] in hab by (now bsimpl).
-    rewrite 3!up_subst_scons_wk.
-    exact (proj2 (VTmEq_at htu h' _ _ _ (VCtx_scons h' h (VCtx_wk ρ h wfΔ' hσ) hab))).
+    exact (ValidityIntroLambdaProp.VTmEq_lam_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
+      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq h_level h_refl_l h_tysym h_tmsym
+      h_tmtrans h_conv h_tytrans h_wk h_escty
+      (fun _ _ _ _ hF hG => VTyEq_prod hF hG)
+      (fun _ _ _ _ _ _ _ _ hΠ tyA tyA' cA cA' hb => RedTmEq_lam hΠ tyA tyA' cA cA' hb)).
   Qed.
 
   (** β-conversion. *)
@@ -52,20 +55,12 @@ Section Lambda.
     [Γ ,, F ||-v<l> t : G] -> [Γ ||-v<l> a : F] ->
     [Γ ||-v<l> tApp (tLambda F t) a ≅ t[a..] : G[a..]].
   Proof.
-    intros ht ha.
-    destruct (VTmEq_ctx ht) as [S' h'].
-    destruct (VTmEq_subst1 ht ha) as [S [h hta]]; exists S; split; [exact h|].
-    intros Δ σ σ' hσ; destruct (hta _ _ _ hσ) as [hG htaσ]; split; [exact hG|].
-    destruct (VCtx_up h' h hσ) as [_ hup].
-    destruct (escape_RedTmEq (proj2 (VTmEq_at ht h' _ _ _ (VCtx_refl_l h' hup))))
-      as [[tyt _ _]].
-    destruct (VTmEq_at ha h _ _ _ (VCtx_refl_l h hσ)) as [hFσ haσ].
-    destruct (escape_RedTyEq hFσ) as [[tyF _ _]].
-    destruct (escape_RedTmEq haσ) as [[tya _ _]].
-    destruct (escape_RedTmEq htaσ) as [[_ tyr _]].
-    eapply RedTmEq_redSubst; [exact htaσ| |apply redtm_refl, tyr].
-    rewrite 2!singleSubstComm'; cbn.
-    exact (redtm_beta tyF tyt tya).
+    exact (ValidityIntroLambdaProp.VTmEq_beta_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
+      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq h_level h_refl_l h_tysym h_tmsym
+      h_tmtrans h_conv h_wk h_escty (fun _ _ _ _ _ h => escape_RedTmEq h)
+      (fun _ _ _ _ h c t => RedTmEq_var0 h c t)
+      (fun _ _ _ _ _ _ _ tyF tyt tya tyu h =>
+        RedTmEq_redSubst h (redtm_beta tyF tyt tya) (redtm_refl tyu))).
   Qed.
 
 End Lambda.
