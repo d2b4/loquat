@@ -843,3 +843,32 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- D2 and D2-W restate, over their own terms, three substitution laws
+  that `LibLogRel` now states generically: `subst_upup_scons2`,
+  `up_twice_subst` and `idElimMotive_Idsubst_eq` in
+  `Validity/Introductions/Id.v` (12 lines each row), which
+  `LibLogRel/Syntax/SubstLemmas.v` and
+  `LibLogRel/ValidityIntroIdElim.v` prove by the substitution laws,
+  as that file's header says; 605cf52d moved `IdElimValid` and left the
+  rows' copies, whose only readers are now each row's
+  `IdElimReflValid` (D2) or `IdElimCompValid` (D2-W) in
+  `Validity/Introductions/IdElim.v`. D2's `IdElim.v` also states
+  `subst_refl`, a computation that `Refl_subst'` already gives.
+  Fixing it states the laws once, so J's validity in the rows reads
+  the library's. What builds on them: those two lemmas only. Fix in
+  one batch: rewrite with the library's lemmas at the rows' instances
+  (or move both laws of `ValidityIntroIdElim.v` beside
+  `subst_upup_scons2` in `Syntax/SubstLemmas.v`, outside the section's
+  hypotheses), delete the rows' copies, and update headers and ledger
+  rows.
+- `LibLogRel/Utils.v` states the reflexive transitive closure
+  `reflTransClos` with its instances `rtc_reflexive` and
+  `rtc_transitive` (15 lines), which nothing in `theories/` or
+  `audit/` reads; LogRel-Coq's readers of it were not adapted. A scan
+  by name missed it, since its two instances read it. Fixing it
+  removes dead code from the file every ladder file loads. Nothing
+  builds on it. Fix in one batch: delete the section, the closure
+  from the header's summary and from row 1 of
+  `docs/sources/ledger/LibLogRel.md`'s summary, adding a ledger row
+  for the deletion.
