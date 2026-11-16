@@ -3,8 +3,8 @@
     code of sums, and the decoding and lift of that code.
 
     Source: Written here, in the form of D5's
-    MLTTTarget.Fundamental.CasesTyping, .CasesConv and .CasesConvCodes
-    (D3's, following LogRel-Coq at commit 9ca549d, file
+    MLTTTarget.Fundamental.CasesTyping and .CasesConvCodes and of
+    LibLogRel.FundamentalCasesConvProp (D3's, following LogRel-Coq at commit 9ca549d, file
     theories/Fundamental.v), for the validity of
     MLTTTarget.Validity.Introductions.Sum, .SumElim and
     .CodesUnitBoolSum.

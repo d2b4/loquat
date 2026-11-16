@@ -137,11 +137,10 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Validity/Introductions/CodesUnitBoolSum.v` | written | In the form of `MLTTTarget/Validity/Introductions/Decoding.v` and `LiftCodes.v`, for the codes of unit, booleans and sums |
 | `MLTTTarget/Fundamental/Definitions.v` | written | `MLTTUniverses/Fundamental/Definitions.v`, unchanged but for its imports |
 | `MLTTTarget/Fundamental/CasesTyping.v` | written | `MLTTUniverses/Fundamental/CasesTyping.v`, unchanged but for its imports |
-| `MLTTTarget/Fundamental/CasesConv.v` | written | `MLTTUniverses/Fundamental/CasesConv.v`, unchanged but for its imports |
 | `MLTTTarget/Fundamental/CasesConvCodes.v` | written | `MLTTUniverses/Fundamental/CasesConvCodes.v`, unchanged but for its imports |
-| `MLTTTarget/Fundamental/CasesUnitBool.v` | written | In the form of `MLTTTarget/Fundamental/CasesTyping.v`, `CasesConv.v` and `CasesConvCodes.v`, for unit and booleans |
-| `MLTTTarget/Fundamental/CasesSum.v` | written | In the form of `MLTTTarget/Fundamental/CasesTyping.v`, `CasesConv.v` and `CasesConvCodes.v`, for sums |
-| `MLTTTarget/Fundamental/Fundamental.v` | written | `MLTTUniverses/Fundamental/Fundamental.v`, with the cases of unit, booleans, sums and their codes; since 2026-11-15 its Σ and identity cases are LibLogRel's, as D3's, and `Fundamental/CasesConvSigId.v` is removed |
+| `MLTTTarget/Fundamental/CasesUnitBool.v` | written | In the form of `MLTTTarget/Fundamental/CasesTyping.v` and `CasesConvCodes.v` and of `LibLogRel/FundamentalCasesConvProp.v`, for unit and booleans |
+| `MLTTTarget/Fundamental/CasesSum.v` | written | In the form of `MLTTTarget/Fundamental/CasesTyping.v` and `CasesConvCodes.v` and of `LibLogRel/FundamentalCasesConvProp.v`, for sums |
+| `MLTTTarget/Fundamental/Fundamental.v` | written | `MLTTUniverses/Fundamental/Fundamental.v`, with the cases of unit, booleans, sums and their codes; since 2026-11-15 its Σ and identity cases are LibLogRel's, as D3's, and `Fundamental/CasesConvSigId.v` is removed; since 2026-11-16 so are its other cases for conversion but those of codes, and `Fundamental/CasesConv.v` is removed |
 | `MLTTTarget/TypingProperties/SubstitutionConv.v` | adapted | `MLTTUniverses/TypingProperties/SubstitutionConv.v`, unchanged but for its imports |
 | `MLTTTarget/TypingProperties/TypeConstructors.v` | adapted | `MLTTUniverses/TypingProperties/TypeConstructors.v`, with the cases of unit, booleans and sums |
 | `MLTTTarget/TypingProperties/Boundary.v` | written | `MLTTUniverses/TypingProperties/Boundary.v`, unchanged but for its imports |

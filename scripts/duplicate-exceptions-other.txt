@@ -177,7 +177,6 @@ identical theories/MLTTTarget/TypingProperties/WeakeningCases.v theories/MLTTUni
 identical theories/MLTTTarget/TypingProperties/WeakeningCasesUniv.v theories/MLTTUniverses/TypingProperties/WeakeningCasesUniv.v
 identical theories/MLTTTarget/TypingProperties/Stability.v theories/MLTTUniverses/TypingProperties/Stability.v
 identical theories/MLTTTarget/TypingProperties/DeepNormProperties.v theories/MLTTUniverses/TypingProperties/DeepNormProperties.v
-identical theories/MLTTTarget/Fundamental/CasesConv.v theories/MLTTUniverses/Fundamental/CasesConv.v
 identical theories/MLTTTarget/Fundamental/CasesConvCodes.v theories/MLTTUniverses/Fundamental/CasesConvCodes.v
 identical theories/MLTTTarget/Fundamental/CasesTyping.v theories/MLTTUniverses/Fundamental/CasesTyping.v
 identical theories/MLTTTarget/Fundamental/Definitions.v theories/MLTTUniverses/Fundamental/Definitions.v
