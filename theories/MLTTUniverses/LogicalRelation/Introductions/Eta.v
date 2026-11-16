@@ -29,16 +29,7 @@ From Loquat.LibLogRel Require LogRelIntroEtaProp.
 Section Eta.
   Context `{GenericTypingProperties}.
 
-  (** Application under a weakening. *)
-  Lemma RedTmEq_app_wk {l Γ Δ F G f f' a b} (ρ : Δ ≤ Γ) :
-    [|- Δ] -> [Γ ||-<l> f ≅ f' : tProd F G] -> [Δ ||-<l> a ≅ b : F⟨ρ⟩] ->
-    [Δ ||-<l> tApp f⟨ρ⟩ a ≅ tApp f'⟨ρ⟩ b : G[a .: (ρ >> tRel)]].
-  Proof.
-    exact (LogRelIntroEtaProp.RedTmEq_app_wk_prop RedTmEq
-      (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h)
-      (fun _ _ _ _ _ _ _ _ h h' => RedTmEq_app h h') ρ).
-  Qed.
-
+  (** Reduction of an application under a weakening. *)
   Lemma redtm_app_wk {Γ Δ F G f nf a} (ρ : Δ ≤ Γ) :
     [|- Δ] -> [Γ |- f ⤳* nf : tProd F G] -> [Δ |- a : F⟨ρ⟩] ->
     [Δ |- tApp f⟨ρ⟩ a ⤳* tApp nf⟨ρ⟩ a : G[a .: (ρ >> tRel)]].
@@ -150,10 +141,6 @@ Section Eta.
   Qed.
 
   (** ** η *)
-
-  Lemma eta_expand_subst_wk {Γ Δ} (ρ : Δ ≤ Γ) f a :
-    (eta_expand f)[a .: (ρ >> tRel)] = tApp f⟨ρ⟩ a.
-  Proof. exact (LogRelIntroEtaProp.eta_expand_subst_wk_prop ρ f a). Qed.
 
   (** The η-expansion of a reducible function is reducibly equal to
       it. *)

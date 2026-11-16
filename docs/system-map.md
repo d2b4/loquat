@@ -843,17 +843,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- Four lemmas of D3 and their copies in D5 are not headline theorems,
-  and nothing in `theories/` or `audit/` reads them since the (p6)
-  batches moved their readers into `LibLogRel`:
-  `LogicalRelation/Introductions/Eta.v`'s `RedTmEq_app_wk` and
-  `eta_expand_subst_wk`, `LogicalRelation/Introductions/Universe.v`'s
-  `UCodeEq_conv` (which `LibLogRel`'s `UCodeEq_conv_prop` now states
-  generically) and `Validity/Introductions/Var.v`'s `VCtx_var` (likewise
-  `VCtx_var_prop`). The three files are identical pairs in
-  `scripts/duplicate-exceptions.txt`. Fixing it removes eight lemmas no
-  proof needs. Nothing builds on them. Fix in one batch: delete them
-  from both systems, fix the header of `Universe.v` that names
-  `UCodeEq_conv`, and rescan the three files' other declarations for
-  any the deletions leave unread.

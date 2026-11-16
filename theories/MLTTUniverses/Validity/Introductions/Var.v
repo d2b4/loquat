@@ -1,6 +1,6 @@
 (** Validity of D3's variables: a variable of a valid context is valid
     at its type, at the level at which the context's validity makes
-    that type reducible. Both lemmas are instances of LibLogRel's
+    that type reducible. The theorem is an instance of LibLogRel's
     ValidityIntroVarProp.v.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
@@ -20,14 +20,6 @@ From Loquat.LibLogRel Require ValidityIntroVarProp.
 
 Section Var.
   Context `{GenericTypingProperties}.
-
-  (** Related substitutions send each variable to reducibly equal terms
-      at its type. *)
-  Lemma VCtx_var {Γ S n A} :
-    VCtx Γ S -> in_ctx Γ n A ->
-    exists l, forall Δ σ σ', S Δ σ σ' ->
-      [Δ ||-<l> A[σ] ≅ A[σ']] /\ [Δ ||-<l> σ n ≅ σ' n : A[σ]].
-  Proof. exact (ValidityIntroVarProp.VCtx_var_prop RedTyEq RedTmEq). Qed.
 
   Theorem VTmEq_var {Γ n A} :
     [||-v Γ] -> in_ctx Γ n A -> exists l, [Γ ||-v<l> tRel n : A].

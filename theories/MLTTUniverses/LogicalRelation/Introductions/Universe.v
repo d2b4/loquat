@@ -1,10 +1,9 @@
 (** Reducible universes of D3: the universe [U j] is reducible at every
     level above [j], reducibly equal codes of [U j] have reducibly
     convertible decodings at level [j], and codes with reducibly
-    convertible decodings are reducibly equal. The conversion of
-    codes that reduce to convertible codes ([UCodeEq_conv]) and of the
-    lifts of reducibly equal codes ([RedTmEq_U_conv_lifts]), and the
-    introduction from reductions ([RedTmEq_U_intro_red]), are
+    convertible decodings are reducibly equal. The conversion of the
+    lifts of reducibly equal codes ([RedTmEq_U_conv_lifts]) and the
+    introduction from reductions ([RedTmEq_U_intro_red]) are
     LibLogRel's (LogRelIntroUniverseProp.v), at this relation.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
@@ -59,15 +58,6 @@ Section Universe.
   Proof.
     intros [R [h hab]]; destruct (LogRel_U_inv h) as [_ hE].
     apply hE in hab; destruct hab as [hcode _]; exact (hcode n).
-  Qed.
-
-  (** Terms that reduce to convertible codes are convertible, so the
-      lifts of reducibly equal codes are. *)
-  Lemma UCodeEq_conv {j Γ t u} :
-    UCodeEq j Γ t u -> inhabited ([Γ |- t ≅ u : U j]).
-  Proof.
-    exact (LogRelIntroUniverseProp.UCodeEq_conv_prop (fun _ _ h => wft_U h)
-      (fun _ _ h => convty_uni h)).
   Qed.
 
   Theorem RedTmEq_U_conv_lifts {l Γ j a b} n :
