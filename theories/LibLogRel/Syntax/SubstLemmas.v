@@ -17,7 +17,9 @@
     copies wrote their constructor, and the proofs that used AutoSubst's
     simplification use the laws instead. subst_scons2, from
     theories/Validity/Introductions/Id.v at the same commit, moved here
-    from the copies of that file in MLTTSigmaId and MLTTSigmaId_WeakJ.
+    from the copies of that file in MLTTSigmaId and MLTTSigmaId_WeakJ;
+    subst_upup_scons2, from the same file, for J's validity in
+    ValidityIntroIdElimProp.
 
     System: LibLogRel. Layer: syntax.
 
@@ -105,5 +107,13 @@ Proof. subst_pointwise. Qed.
 
 Lemma subst_scons2 (P e y : term) σ : P[e .: y..][σ] = P[e[σ] .: (y[σ] .: σ)].
 Proof. subst_pointwise. Qed.
+
+Lemma subst_upup_scons2 (P e y : term) σ :
+  P[up_subst_fun (up_subst_fun σ)][e .: y..] = P[e .: (y .: σ)].
+Proof.
+  subst_step; try subst_pointwise.
+  rewrite ?ren_as_subst, ?subst_comp, ?subst_var; cbv [funcomp shift]; cbn;
+    rewrite ?subst_var; reflexivity.
+Qed.
 
 End SubstLemmas.
