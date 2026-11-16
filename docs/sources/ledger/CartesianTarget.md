@@ -788,3 +788,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingNatrecZero.v` | written | new: C5's `GluingS1indNf.v` (`gs1ind_sel`, `gs1ind_base`) and `GluingIf.v` (`gif_const`), at `natrec` over a scrutinee reading zero |
 | `CartesianTarget/GluingNatVar.v` | written | new: C5's `GluingEmptyrec.v` (`gl_var0_empty`, `genv_motive_empty`) and `GluingReflectVar.v` (`gout_var`), at a variable reflected at a glued type and at the natural numbers' variable |
 | `CartesianTarget/GluingNatrecStep.v` | written | new: C5's `GluingS1indBranch.v` (`gl_loop_branch`) and `NbeSemNatrecNe.v` (`natrec_step_rb`), at the step of a neutral `natrec` |
+| `CartesianTarget/GluingNatrecNe.v` | written | new: C5's `GluingIf.v` (`gif_scrut`, `gif_branch`, `gif_ne`) and `GluingBoolParts.v` (`nf_of_bool_ne`), at a `natrec` whose scrutinee reads a neutral |

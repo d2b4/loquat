@@ -33,12 +33,13 @@ is done.
           - (n5d5e2b) The motive of the induction and its cases at
             zero and at a neutral, in parts, in order (the case at zero
             under a glued substitution is `GluingNatrecZero.v`, the
-            step's readback at a neutral `GluingNatrecStep.v`):
-            - (n5d5e2b3) A neutral scrutinee, as `GluingIf.v`'s
-              `gif_ne`; then the motive of the induction, with the
-              rule's motive, base and step weakened under the
-              scrutinee, and its cases at a scrutinee reading zero and
-              a neutral at the identity stage.
+            step's readback at a neutral `GluingNatrecStep.v`, the case
+            at a neutral `GluingNatrecNe.v`):
+            - (n5d5e2b3b) The motive of the induction, with the rule's
+              motive, base and step weakened under the scrutinee, and
+              its cases at a scrutinee reading zero
+              (`GluingNatrecZero.v`'s `gnatrec_zero`) and a neutral
+              (`GluingNatrecNe.v`'s `gnatrec_ne`) at the identity stage.
           - (n5d5e2c) Its case at a successor, through the step under
             the predecessor and the recursive call, and the induction on
             the scrutinee's well-founded predecessors (NbeNwf.v's
