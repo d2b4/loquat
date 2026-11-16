@@ -166,3 +166,16 @@ the work it names lands or its question is answered. Not here:
   it (the universe first, eight batches, the interface built both as
   classes and as module types, flags a fallback). A later batch
   rewrites the section from the plan.
+- 2026-11-16: tooling from the owner's recommendations of 2026-11-16
+  (decisions.md), one batch each, taken when interleaving allows and
+  not ahead of cells. (9) A script in `scripts/`, run by hand, that
+  counts the files importing a given file, directly or through others,
+  from `Require` lines; a batch that changes a library file states that
+  count; no batch runs a build only to time it. (10)
+  `scripts/check_map.py` checks each library file that the map's
+  feature table names against the tree, and a review reads every
+  `boundary:` line added since the last review and reports any whose
+  reason every copy could give. (11) The (p6) checkpoint report counts,
+  per library, the constants two or more systems reference, those only
+  one references, and the system lemmas whose statement repeats a
+  library lemma's.
