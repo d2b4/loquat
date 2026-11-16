@@ -843,3 +843,18 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- The section "Stacks" of LogRel-Coq's `Syntax/NormalForms.v`, kept
+  in each copy, is read by nothing in `theories/` or `audit/`: the
+  variants `dest_entry`, `ty_entry` and `nat_entry`, and `zip1`,
+  `stack` and `zip`, in D1's `Syntax/NormalForms.v` and in D2's, D2-W's,
+  D3's and D5's `Syntax/NormalFormsCanonical.v`. None is a headline
+  theorem, and none of the five files is in
+  `scripts/duplicate-exceptions.txt`. Fixing it removes thirty
+  declarations no proof needs and about thirty lines from each file.
+  Nothing builds on them. Fix in one batch: delete the section from the
+  five files, and the words on stacks from their headers, from the
+  headers of D2's, D2-W's, D3's and D5's `Syntax/NormalForms.v` that
+  say where the stacks are, and from the ledger rows of D2's and D3's
+  `NormalFormsCanonical.v`, the D2-W row's note on J leaving the stacks
+  included.
