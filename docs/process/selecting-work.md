@@ -8,6 +8,22 @@ messages begin "Reuse (p6):"), the next batch is (p6)'s first open
 item, ahead of the list below, but after a review that is due (item
 0). Remove this paragraph when (p6) is done.
 
+**Restated features** (owner recommendations of 2026-11-16, R6). A
+feature restated in two or more systems with no library file (a row of
+the map's "Features and their libraries" whose library cell is "—")
+is a gap, taken in the refactoring slot: when the last two batches on
+`main` are not refactoring batches (commit messages beginning
+"Reuse"), the next batch, after a review that is due, is a refactoring
+batch. While (p6) has an item that can be started, the slot takes it,
+as the paragraph above says; otherwise it takes one such gap, in map
+order, and its commit message begins "Reuse (restated):". The batch
+moves the feature's shared part into a library, or records in the
+map's row why the feature stays restated.
+The second-user condition of
+[`../standards/systems-and-layers.md`](../standards/systems-and-layers.md)
+("Extract at the second user") applies: only statements that hold
+unchanged in two systems move.
+
 Take the first item in this list that can be started:
 
 0. **A review, when one is due** ([reviewing.md](reviewing.md)).

@@ -15,7 +15,13 @@ These steps add a system, or one property of an existing system.
    the system's own directory, saying why (the feature is the system's
    alone, or its statement differs). The map's "Features and their
    libraries" says where each feature is held today. The plan in
-   `GOAL.md` names the choice (owner decision of 2026-11-16).
+   `GOAL.md` names the choice (owner decision of 2026-11-16). A plan
+   for a new system starts from its features (owner recommendations of
+   2026-11-16, item 8): it lists the system's features, the library
+   file that holds each, and the assembly files it will write
+   (`../standards/systems-and-layers.md`, "A system is features plus
+   an assembly"), and reports the lines it imports against the lines it
+   writes, as a ratio that gates nothing.
 3. **Write the header first.** Create `theories/<System>/<File>.v` with
    the header docstring that `docs/standards/file-layout.md` describes,
    and add its row to the system's file under `docs/sources/ledger/`

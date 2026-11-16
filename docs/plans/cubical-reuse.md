@@ -423,7 +423,13 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   copies, C2 to C5, are converted to it, not only C6's built on it,
   through (p6). If it is not, those copies are recorded as a boundary,
   with their exception reason rewritten to say so (owner decision of
-  2026-11-13).
+  2026-11-13). Two rules wait for the owner's decision here, recorded
+  and not yet adopted (owner recommendations of 2026-11-16, R2 and R7):
+  an interface states each type former's fields once, in that former's
+  own class or module type; and new library code follows the
+  convention the owner adopts at (p5), existing `LibCubical` module
+  types being converted only when a batch touches them for another
+  reason.
 - (p6) The refactoring of existing developments, interleaved with
   other work: once (p3) is done, one (p6) batch between every two other
   batches, by `selecting-work.md`'s "Interleaved refactoring", until its

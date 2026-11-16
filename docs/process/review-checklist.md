@@ -20,6 +20,11 @@ Before a commit to `main`:
   changes (a near-copy also in its line in `scripts/near-copies.txt`);
   importing its own rung's modules is no reason (owner decision of
   2026-11-13, `../standards/systems-and-layers.md`).
+- A feature that a second system now needs with the same statements
+  has moved into a library, and a feature with one user names no other
+  feature's constructors outside an interaction module (owner
+  recommendations of 2026-11-16, item 7,
+  `../standards/systems-and-layers.md`).
 - A new near-copy pair, of any system or name, in
   `scripts/near-copy-pairs.txt`: the batch's plan names the library
   file it waits on, or records a boundary after a library attempt of at

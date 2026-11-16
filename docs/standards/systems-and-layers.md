@@ -137,6 +137,28 @@ latter exemption ends for anything begun after C5's Norm, so a later
 system's normalization takes no exemption. The near-copy warning of
 the cubical chain above stays as it is.
 
+**A system is features plus an assembly** (owner recommendations of
+2026-11-16, item 6, [`../process/decisions.md`](../process/decisions.md)).
+A system's directory holds its assembly: its closed syntax, judgments
+and relations; the instances, or rows, of each feature's interface;
+and the proofs that dispatch to shared cases. A statement that holds
+for another system belongs in a library. A batch that adds a system
+reports the size of its assembly, in lines.
+
+**Extract at the second user, written as a feature from the first**
+(same recommendations, item 7). A feature moves into a library when a
+second system needs it with the same statements. Until then its files
+stay in their system, written so that they name no other feature's
+constructors; a file that needs two features' constructors is an
+interaction module, named for both ([`../vision.md`](../vision.md),
+"Extension and variation").
+
+**The simple systems and the two families stay apart** (same
+recommendations). No batch unifies the binding code of the simple
+systems (sections 1 to 5 of the map), or a dependent feature with its
+cubical namesake (Π of section 6 with Π of section 7, say), unless the
+shared statement has a second user.
+
 **Layers are descriptive.** The stages in [`../vision.md`](../vision.md)
 (specification, syntactic metatheory, semantic metatheory, algorithms)
 help a reader find where a proof sits; a system may organize its files

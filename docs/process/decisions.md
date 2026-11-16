@@ -17,6 +17,18 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-16: how `selecting-work.md` reads R6 of the owner's
+  recommendations of the same day ("work selection takes one such gap
+  in the refactoring slot, after (p6)'s open item"). Options: (a) a
+  restated-feature gap is taken only when (p6) has no item that can be
+  started, keeping "Interleaved refactoring"'s cadence of one
+  refactoring batch after every two others, and that cadence outlives
+  (p6); (b) a restated-feature gap alternates with (p6) items in the
+  slot now. Chosen: (a), since (p6) has a checkpoint at 20 batches that
+  (b) would delay, and "after (p6)'s open item" reads most simply as
+  "behind it". Reversing it costs a paragraph of `selecting-work.md`
+  and nothing landed, until a "Reuse (restated):" batch lands. Decided
+  under the reversible-decision rule; the owner may overturn it.
 - 2026-11-16: owner recommendations on libraries and extensibility,
   relayed by another session, approved by the owner after two reviews of
   Loquat kept in the owner's notes. Three groups: additions to part (p4)

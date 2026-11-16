@@ -159,20 +159,6 @@ the work it names lands or its question is answered. Not here:
   and deleted with (n5d4b). Open: whether the check should fail on a
   plan bullet whose label a commit subject names as landed
   ("part (x) of").
-- 2026-11-16: waits on the owner (follow-up of 2026-11-16, item D,
-  decisions.md): a proposed item for `selecting-work.md`, after the
-  coherence defects, that reads the map's "Features and their
-  libraries": "a feature restated in several systems with no library
-  home: move its shared part into a library, or record why it stays".
-  Read today, it would select the cubical rows' normalization by
-  evaluation and gluing (C1b to C5 and their variants), which part
-  (p4) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md)
-  already plans; after it, booleans (sections 1, 6 and 7) and unit and
-  sums (D5, C5), whose systems differ in syntax, so their shared part
-  is small. A narrower reading, "a feature that a library holds but a
-  system restates", would select D1's validity and fundamental lemma
-  and its logical relation's definition, which D2 to D5 take from
-  `LibLogRel`. `selecting-work.md` is unchanged until the owner decides.
 - 2026-11-16: `docs/design.md`'s section "Normalization per type former
   is an experiment" still describes (p4) as decided on 2026-11-13 (six
   batches, the circle last, a closed baseline under flags), not as
