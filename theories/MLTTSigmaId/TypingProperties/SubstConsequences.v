@@ -8,6 +8,10 @@
     theories/TypingProperties/SubstConsequences.v at commit 9ca549d, its
     section MoreSubst.
 
+    subst_wk, well_subst_up, id_subst and subst_refl are instances of
+    LibLogRel's SubstBasics, where their proofs are, generic over the
+    terms.
+
     System: MLTTSigmaId. Layer: syntactic metatheory.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -17,6 +21,7 @@ From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeProperties
   DeclarativeBoundaries WeakDeclarativeInstance PropertiesDefinition.
+From Loquat.LibLogRel Require SubstBasics.
 
 (** Many lemmas in this file, prefixed by an underscore, have extraneous premises, which we cannot remove immediately because of circular dependencies. The stronger version which one wants to use is the one without underscore. *)
 
@@ -37,61 +42,32 @@ Section MoreSubst.
     now econstructor.
   Qed.
 
+  (** The library's hypotheses at the declarative rules. *)
+  Local Notation h_var := (fun _ _ _ wfΓ hin => wfVar wfΓ hin).
+  Local Lemma h_cons Γ A : [|- Γ ,, A] -> [|- Γ] × [Γ |- A].
+  Proof. intros h; inversion h; split; assumption. Qed.
+
   Lemma subst_wk (Γ Δ Δ' : context) (ρ : Δ' ≤ Δ) σ :
     [|- Δ'] ->
     [Δ |-s σ : Γ] ->
     [Δ' |-s σ⟨ρ⟩ : Γ].
-  Proof.
-    intros ?.
-    induction 1 as [|σ Γ A].
-    1: now econstructor.
-    econstructor.
-    - asimpl ; cbn in * ; asimpl.
-      eassumption.
-    - asimpl ; cbn in * ; asimpl.
-      unfold funcomp.
-      eapply typing_meta_conv.
-      1: eapply typing_wk ; eassumption.
-      asimpl.
-      reflexivity.
-  Qed.
+  Proof. exact (SubstBasics.subst_wk ρ σ). Qed.
 
   Corollary well_subst_up (Γ Δ : context) A σ :
     [Δ |- A] ->
     [Δ |-s σ : Γ] ->
     [Δ ,, A |-s σ⟨↑⟩ : Γ].
-  Proof.
-    intros HA Hσ.
-    eapply subst_wk with (ρ := wk_step A wk_id) in Hσ.
-    - eapply well_subst_ext ; [|eassumption].
-      bsimpl.
-      now reflexivity.
-    - econstructor.
-      all: gen_typing.
-  Qed.
+  Proof. exact (SubstBasics.well_subst_up A σ). Qed.
 
   Lemma id_subst (Γ : context) :
     [|- Γ] ->
     [Γ |-s tRel : Γ].
-  Proof.
-    induction 1.
-    all: econstructor.
-    - eapply well_subst_ext.
-      2: now eapply well_subst_up.
-      now asimpl.
-    - eapply typing_meta_conv.
-      1: now do 2 econstructor.
-      cbn ; now renamify.
-  Qed.
+  Proof. exact (SubstBasics.id_subst h_var h_cons). Qed.
 
   Lemma subst_refl (Γ Δ : context) σ :
     [Γ |-s σ : Δ] ->
     [Γ |-s σ ≅ σ : Δ].
-  Proof.
-    induction 1.
-    all: econstructor ; tea.
-    now eapply TermRefl.
-  Qed.
+  Proof. exact (SubstBasics.subst_refl (fun _ _ _ h => TermRefl h)). Qed.
 
   Theorem typing_subst1 Γ T :
   (forall (t : term), [Γ |- t : T] ->

@@ -120,7 +120,7 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/TypingProperties/DeepNormProperties.v` | adapted | The same file, its lemmas `dnf_whnf`, `dnf_ren` and `dnf_det` |
 | `MLTTSigmaId/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d` [46] |
 | `MLTTSigmaId/TypingProperties/Substitution.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d` [47] |
-| `MLTTSigmaId/TypingProperties/SubstConsequences.v` | ported | LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d`, its section `MoreSubst` |
+| `MLTTSigmaId/TypingProperties/SubstConsequences.v` | ported | LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d`, its section `MoreSubst`; `subst_wk`, `well_subst_up`, `id_subst` and `subst_refl` instances of `LibLogRel/SubstBasics.v`'s since 2026-11-16 |
 | `MLTTSigmaId/TypingProperties/Stability.v` | ported | The same file, its sections `Stability` and `ElimSuccHyp` |
 | `MLTTSigmaId/TypingProperties/Boundary.v` | adapted | The same file, from `idElimMotiveCtx` to `conv_ctx_refl_l`; over 250 lines, kept whole as one subject; `conv_ctx_refl_l`, which nothing used, deleted on 2026-11-04 |
 | `MLTTSigmaId/TypingProperties/ConvCtx.v` | adapted | The same file, its sections `ConvCtx` and `TypingStronger`; `conv_well_subst`, which nothing used, deleted on 2026-11-04 |

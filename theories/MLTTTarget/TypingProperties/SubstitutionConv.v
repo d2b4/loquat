@@ -14,31 +14,30 @@
     The file is D3's MLTTUniverses.TypingProperties.SubstitutionConv, unchanged
     but for its imports, which give D5's terms and judgments.
 
+    subst_refl is an instance of LibLogRel's SubstBasics.
+
     System: MLTTTarget. Layer: semantic metatheory.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping
   DeclarativeInstances.
-From Loquat.MLTTTarget.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries WeakDeclarativeInstance SubstitutionBasics.
+From Loquat.MLTTTarget.TypingProperties Require Import DeclarativeBoundaries
+  WeakDeclarativeInstance SubstitutionBasics.
 From Loquat.MLTTTarget.LogicalRelation Require Import Escape Irrelevance
   Conversion.
 From Loquat.MLTTTarget.Validity Require Import Validity Escape.
-From Loquat.MLTTTarget.Fundamental Require Import Definitions Fundamental.
+From Loquat.MLTTTarget.Fundamental Require Import Fundamental.
+From Loquat.LibLogRel Require SubstBasics.
 
 Import DeclarativeTypingData WeakDeclarativeTypingProperties
   WeakDeclarativeTypingData.
 
 (** A well-typed substitution is convertible to itself. *)
 Lemma subst_refl {Γ Δ σ} : [Γ |-s σ : Δ] -> [Γ |-s σ ≅ σ : Δ].
-Proof.
-  induction 1; econstructor; tea.
-  now eapply TermRefl.
-Qed.
+Proof. exact (SubstBasics.subst_refl (fun _ _ _ h => TermRefl h)). Qed.
 
 (** Convertible substitutions into a well-formed context are related by
     every validity relation of their codomain. *)

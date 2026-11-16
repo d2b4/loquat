@@ -12,96 +12,53 @@
     The file is D3's MLTTUniverses.TypingProperties.SubstitutionBasics,
     unchanged but for its imports, which give D5's terms and judgments.
 
+    The five lemmas are instances of LibLogRel's SubstBasics, where
+    their proofs are, generic over the terms.
+
     System: MLTTTarget. Layer: syntactic metatheory.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTTarget.Syntax Require Import All.
-From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping
-  DeclarativeInstances.
-From Loquat.MLTTTarget.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries WeakDeclarativeInstance.
+From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping.
+From Loquat.MLTTTarget.TypingProperties Require Import WeakDeclarativeInstance.
+From Loquat.LibLogRel Require SubstBasics.
 
-Import DeclarativeTypingData WeakDeclarativeTypingProperties.
+Import WeakDeclarativeTypingProperties.
+
+(** The library's hypotheses at the declarative rules. *)
+Local Notation h_var := (fun _ _ _ wfΓ hin => wfVar wfΓ hin).
+Local Lemma h_cons Γ A : [|- Γ ,, A] -> [|- Γ] × [Γ |- A].
+Proof. intros h; inversion h; split; assumption. Qed.
 
 Lemma subst_wk (Γ Δ Δ' : context) (ρ : Δ' ≤ Δ) σ :
   [|- Δ'] ->
   [Δ |-s σ : Γ] ->
   [Δ' |-s σ⟨ρ⟩ : Γ].
-Proof.
-  intros ?.
-  induction 1 as [|σ Γ A].
-  1: now econstructor.
-  econstructor.
-  - asimpl ; cbn in * ; asimpl.
-    eassumption.
-  - asimpl ; cbn in * ; asimpl.
-    unfold funcomp.
-    eapply typing_meta_conv.
-    1: eapply typing_wk ; eassumption.
-    asimpl.
-    reflexivity.
-Qed.
+Proof. exact (SubstBasics.subst_wk ρ σ). Qed.
 
 Corollary well_subst_up (Γ Δ : context) A σ :
   [Δ |- A] ->
   [Δ |-s σ : Γ] ->
   [Δ ,, A |-s σ⟨↑⟩ : Γ].
-Proof.
-  intros HA Hσ.
-  eapply subst_wk with (ρ := wk_step A wk_id) in Hσ.
-  - eapply well_subst_ext ; [|eassumption].
-    bsimpl.
-    now reflexivity.
-  - econstructor.
-    all: gen_typing.
-Qed.
+Proof. exact (SubstBasics.well_subst_up A σ). Qed.
 
 (** A well-typed substitution lifted under a binder. *)
 Lemma well_subst_lift (Γ Δ : context) A σ :
   [Δ |- A[σ]] ->
   [Δ |-s σ : Γ] ->
   [Δ ,, A[σ] |-s up_term_term σ : Γ ,, A].
-Proof.
-  intros HA Hσ.
-  econstructor.
-  - eapply well_subst_ext.
-    2: now eapply well_subst_up.
-    now bsimpl.
-  - eapply typing_meta_conv.
-    1: econstructor.
-    2: econstructor.
-    1: econstructor ; [gen_typing|tea].
-    cbn ; now asimpl.
-Qed.
+Proof. exact (SubstBasics.well_subst_lift h_var A σ). Qed.
 
 Lemma id_subst (Γ : context) :
   [|- Γ] ->
   [Γ |-s tRel : Γ].
-Proof.
-  induction 1.
-  all: econstructor.
-  - eapply well_subst_ext.
-    2: now eapply well_subst_up.
-    now asimpl.
-  - eapply typing_meta_conv.
-    1: now do 2 econstructor.
-    cbn ; now renamify.
-Qed.
+Proof. exact (SubstBasics.id_subst h_var h_cons). Qed.
 
 (** The substitution of one term for the last variable. *)
 Lemma well_subst_single (Γ : context) A a :
   [|- Γ] ->
   [Γ |- a : A] ->
   [Γ |-s a.. : Γ ,, A].
-Proof.
-  intros HΓ Ha.
-  econstructor.
-  - eapply well_subst_ext.
-    2: now eapply id_subst.
-    now asimpl.
-  - cbn; eapply typing_meta_conv; tea.
-    now asimpl.
-Qed.
+Proof. exact (SubstBasics.well_subst_single h_var h_cons A a). Qed.
