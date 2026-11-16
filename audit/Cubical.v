@@ -2049,3 +2049,10 @@ Print Assumptions Loquat.CartesianTarget.GluingBaseRules.gsem_T_cnat.
 Print Assumptions Loquat.CartesianTarget.GluingBaseRules.gsem_T_cempty.
 Print Assumptions Loquat.CartesianTarget.GluingBaseRules.gsem_T_cunit.
 Print Assumptions Loquat.CartesianTarget.GluingEmptyrec.gsem_T_emptyrec.
+
+From Loquat.CartesianTarget Require GluingSumRules.
+
+Print Assumptions Loquat.CartesianTarget.GluingSumRules.gsem_W_sum.
+Print Assumptions Loquat.CartesianTarget.GluingSumRules.gsem_T_inl.
+Print Assumptions Loquat.CartesianTarget.GluingSumRules.gsem_T_inr.
+Print Assumptions Loquat.CartesianTarget.GluingSumRules.gsem_T_csum.

@@ -32,8 +32,11 @@ in its commit message.
       - (n5d5e) The rules of the natural numbers, the empty type, unit,
         sums and identity types, new, then the fundamental lemma
         (`GluingFundamental.v`), in parts, in order:
-        - (n5d5e3) Sums: formation, the injections, the eliminator and
-          the code.
+        - (n5d5e3) Sums, in parts, in order:
+          - (n5d5e3b) The eliminator: `sumrec` glued at a scrutinee
+            reading an injection (its branch at the payload) and at a
+            neutral (the reflection of the `sumrec` of its readbacks),
+            and its rule.
         - (n5d5e4) Identity types: formation, pairs, J and the code.
         - (n5d5e5) The fundamental lemma (`GluingFundamental.v`).
   - (n5e) Soundness and normalization, C4's `Soundness.v` and the
