@@ -93,6 +93,10 @@ the batch that lands the experiment's last variant. It has five parts:
   properties and the fundamental lemma outside the schema done, the
   eliminator's case shown from the motive's and branches' meanings,
   the schema's four lemmas not discharged, (B) not probed.
+- [Level variables for D5, by instantiation](level-variables.md):
+  judgments under level constraints as D5's at every instance, on
+  scratch files over D5, from 2026-11-17, in progress: batch 1 gives
+  Stab, Norm and Safe of a fragment from D5's at an instance.
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).

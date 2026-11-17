@@ -956,6 +956,24 @@ runs before the work that depends on it
   done; (B) not probed. The owner chose (A) for D5's variant on
   2026-11-17, the two parts to be proved in it
   (`docs/plans/d5-families.md`).
+- **Level variables for D5, by instantiation.** Whether judgments under
+  constraints between level variables, defined as D5's (D5-Sig's for a
+  signature) at every assignment meeting the constraints, give D5's
+  variant with universe-polymorphic declarations, and at what cost:
+  Stab, Safe and Norm at an instance, a sound checker, and what a
+  decider needs beyond it; the owner's decision of 2026-11-17. Informs
+  whether that variant is planned as a feature over D5-Sig by this
+  route. Leaves out D5's formers but Π, ℕ, the universes and their
+  codes, polymorphic inductive families and level inference. Scratch
+  files, no directory. Budget: six batches. Batch 1, 2026-11-17
+  (`docs/experiments/level-variables.md`): levels with successor and
+  maximum, constraints `<`, `≤` and `=`, a fragment of D5's terms with
+  level expressions and a lift across a gap; level substitution,
+  weakening, substitution, normalization and canonicity follow from
+  D5's at an instance in one or two lines each, through an instance's
+  commutation with substitution; Rocq's `up` and its instance at a
+  maximum typed; the lift's instance depends on the assignment, so
+  conversions hold by the levels' arithmetic.
 
 ## Coherence defects
 

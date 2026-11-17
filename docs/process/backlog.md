@@ -81,11 +81,12 @@ the work it names lands or its question is answered. Not here:
     logical-relation route scales to UniMath-size terms. Item 6 of
     the owner's decision of 2026-11-16 times D5's deciders by
     `vm_compute` instead, extraction being the owner's to approve.
-  - Universe polymorphism and level inference, later: a variant with
-    level variables and constraints, and a checked constraint solver.
-    References: Felicissimo and Blanqui, Predicativize (LMCS 20(3),
-    2024), and the loop-checking proofs of MetaRocq pull request #704,
-    to read, not to build.
+  - Level inference, later. Level variables and constraints are now
+    an experiment (owner decision of 2026-11-17, decisions.md;
+    `docs/experiments/level-variables.md`). References for a checked
+    constraint solver: Felicissimo and Blanqui, Predicativize (LMCS
+    20(3), 2024), and the loop-checking proofs of MetaRocq pull
+    request #704, to read, not to build.
   - Resizing as rules, open research only: Voevodsky's resizing rules
     have no known model or normalization proof, so this is a
     long-horizon line naming an open problem, not ordinary work. D4
@@ -194,3 +195,10 @@ the work it names lands or its question is answered. Not here:
   per library, the constants two or more systems reference, those only
   one references, and the system lemmas whose statement repeats a
   library lemma's.
+- 2026-11-17: the owner's references in the decision on level
+  variables, read by the relaying side as abstracts only: Kovács,
+  "Generalized Universe Hierarchies and First-Class Universe Levels"
+  (arXiv 2103.00223), in the library and unread, for the other route;
+  Danielsson, Favier and Kubánek (POPL 2026). To check against the
+  works before a header or the map cites them. Bezem, Coquand, Dybjer
+  and Escardó was read at arXiv 2212.03284v5, §5, p. 8.

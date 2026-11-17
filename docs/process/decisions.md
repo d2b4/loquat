@@ -17,6 +17,80 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-17: how the experiment on level variables (the owner's
+  decision below) is set up. Options for its small system: (a) a
+  fragment of D5's terms, Π, ℕ, the universes, decoding and the codes
+  of the universe, ℕ and Π, with level expressions in place of D5's
+  numbers and a lift across a gap, whose instances are D5's own terms,
+  on scratch files over the built D5; (b) a small dependent language of
+  its own with numbered universes, and its own judgments; (c) all of
+  D5's terms with level expressions from the start. Chosen: (a), with
+  D5-Sig's signatures in its second part: its instances are D5's
+  terms, so "Stab, Safe and Norm at an instance" is tested on D5's own
+  theorems, as the question asks, which (b) would only imitate, and
+  (c) adds forty constructors' cases that raise no question the
+  fragment does not. Reversing it costs the experiment's scratch
+  files, nothing in `theories/`; it stops being cheap once a feature
+  is planned on the experiment's verdict. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-17: owner decision, relayed by another session: Quince's
+  universe-polymorphic theorems are to be checked once each, by a
+  variant of D5 whose declarations bind level variables ("C: level
+  variables in Loquat", the owner's words). The first step is one
+  experiment, under the rule for experiments; no feature is asked yet.
+  It moves the backlog's line on universe polymorphism and level
+  inference from reading to an experiment.
+  1. Why: Coq-HoTT makes every definition universe polymorphic, and
+     Quince builds on it. D5-Sig's declarations carry no level
+     variables, so a checker over D5-Sig can check a theorem only as
+     copies at chosen numbers. The owner chose the variant over
+     checking one copy or several.
+  2. What Rocq asks for (checked by the relaying side on Rocq 9.1.0 on
+     2026-11-16): a constraint leaves the gap between two levels open
+     (`Definition up@{u v | u <= v} (A : Type@{u}) : Type@{v} := A` is
+     accepted); a product of types at `u` and `v` has sort
+     `Type@{max(u,v)}`; a use of a constant names plain levels
+     (`idT@{a}` is accepted, `idT@{max(a,b)}` is a syntax error). D5's
+     `cLift` moves a code one level and `cProd` takes both parts at one
+     level, so the variant needs level expressions with variables,
+     successor and maximum, the constraints `<`, `<=` and `=`, and a
+     lift across a gap.
+  3. The route to test, by instantiation, as D5-Sig's judgments are
+     D5's of the elaboration: a declaration binds level variables under
+     constraints, and its judgment holds when, for every assignment of
+     natural numbers that meets the constraints, its instance holds in
+     D5-Sig. At an assignment, a lift across a gap is that many
+     `cLift`s and a maximum is a number. D5, D5-Sig and `LibLogRel`
+     stay unchanged.
+  4. The question: does this route give the variant, and at what
+     cost; whether Stab, Safe and Norm follow from D5-Sig's at an
+     instance; what a sound checker takes, one that accepts only when
+     every instance holds, which is all the bridge that would check
+     Quince's terms needs; what a decider would need beyond it,
+     complete reasoning on level constraints and conversion that does
+     not depend on the value of a level.
+  5. Outcomes: if the route works on a small system, the variant is
+     planned as a feature over D5-Sig by this route; if it fails, record
+     where. The other route draws `LibLogRel`'s levels from any
+     well-founded order in place of `nat` (`HasSort`); it would reopen
+     cells of D3, D4 and D5, so it is the owner's to decide, and is not
+     to be started.
+  6. Left out: polymorphic inductive families, since item 8 is still
+     being built, and level inference.
+  7. Order: it does not interrupt item 8
+     (`../plans/d5-families.md`), and item 9 still follows item 8. The
+     experiment takes the experiments slot of `selecting-work.md`
+     (item 2 of its list), on the thread that is not building item 8.
+  8. References, read by the relaying side as abstracts only, to check
+     against the works before a header or the map cites them: Bezem,
+     Coquand, Dybjer and Escardó, "Type Theory with Explicit Universe
+     Polymorphism" (TYPES 2022, doi 10.4230/LIPIcs.TYPES.2022.13);
+     Kovács, "Generalized Universe Hierarchies and First-Class Universe
+     Levels" (arXiv 2103.00223), for the other route; MetaRocq pull
+     request #704, which the backlog names, and Danielsson, Favier and
+     Kubánek (POPL 2026), which `../product-line-review.md` names.
+  The experiment is `../experiments/level-variables.md`, set up by the
+  entry above.
 - 2026-11-17: how D5's variant with inductive families (item 8 of the
   owner's decision of 2026-11-16, its schema (A) by the owner's
   decision of 2026-11-17 below) reuses D5, whose syntax and judgments
