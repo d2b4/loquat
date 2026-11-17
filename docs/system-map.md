@@ -983,3 +983,24 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- Hypotheses that a class now present covers (review of `LibLogRel`,
+  2026-11-17): since 124eb8d9, `LibLogRel/LogRelPropLaws.v`'s class
+  `RedRelWkVar` holds the weakening of related types and terms and the
+  last variable, and the `Validity*Prop.v` files take it, but
+  `LogRelIntroPiProp.v`, `LogRelIntroFunextProp.v` and
+  `LogRelIntroSigExtProp.v` still take `ty_wk`,
+  `LogRelIntroSigmaPairProp.v`, `LogRelIntroSigExtProp.v` and
+  `LogRelIntroEtaProp.v` (twice) `tm_wk`, and
+  `LogRelIntroCodeParamProp.v` `RedTmEq_var0`, each with
+  `RedRelWkVar`'s statement, beside a `RedRelLaws` instance. D3's and
+  D5's `LogicalRelation/Introductions/` (`Pi.v`, `Lambda.v`, `Eta.v`,
+  `SigmaPair.v`, `SigmaEta.v`, `Codes.v`) pass these closures by hand
+  at some ten sites each, though `Neutral.v`'s instance
+  `RedRelWkVar_LR` is in scope there or one import away (`SigmaPair.v`
+  and `SigmaEta.v`; `Neutral.v` imports no `Introductions/` file).
+  Fixing it finishes the class's adoption and removes the closures.
+  Each later former's introduction lemma in the library copies the
+  pattern it finds. The fix, one batch, has the six files take
+  `RedRelWkVar` in place of the hypotheses and the twelve system files
+  drop the closures, importing `Neutral` where needed.
