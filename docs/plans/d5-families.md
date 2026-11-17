@@ -30,14 +30,18 @@ and each induction hypothesis's are decoded by `El`, D5's universes
 being Tarski's; and λ carries its domain, as D5's does.
 
 - (i5b) The rest of that case's laws, in the pattern of `LibLogRel`'s
-  `*CasesProp` files, after those of `Families/LogRelIndBase.v`:
-  reflexivity; irrelevance between two records of one left type,
-  which reduce it to one family by the reduction's determinism and the
-  former's injectivity, the relations' part being
-  `Families/LogRelIndIrr.v`; symmetry, transitivity and weakening,
-  each taking the case's premises (`IndRedAdequate`) and the
-  properties of its relations as hypotheses, as the `*CasesProp`
-  lemmas do. A relation `L` whose case asks `IndRedAdequate ... L`
+  `*CasesProp` files, after those of `Families/LogRelIndBase.v` and
+  the irrelevance of `Families/LogRelIndIrr.v` (the relations need
+  agree only where the case's premises give them a type, at related
+  prefixes shorter than their telescopes; so the constructor case
+  relates its arguments in every weaker context too, as `SigRedTmEq`
+  its first projections, and the declaration's constructors return as
+  many indices as it has, `RetLen`, which (i7) gets from the
+  declaration's check): symmetry, transitivity and weakening, then
+  reflexivity from symmetry and transitivity, each taking the case's
+  premises (`IndRedAdequate`) and the properties of its relations, at
+  related prefixes, as hypotheses, as the `*CasesProp` lemmas do.
+  A relation `L` whose case asks `IndRedAdequate ... L`
   is accepted by Rocq's positivity check, but its generated principle
   gives no hypothesis for the premises nested in the record (checked
   on a scratch relation in the batch of (i4c)); (i7) states them

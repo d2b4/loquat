@@ -6,7 +6,10 @@
     when both reduce to normal forms that are convertible and are
     either the same constructor, its parameters convertible to the
     family's, its non-recursive arguments related along their
-    telescope, the index list related to its return indices, its
+    telescope, there and in every weaker context (as LibLogRel's
+    SigRedTmEq relates first projections, so that an infinitary
+    argument's domain relation is met only at related prefixes), the
+    index list related to its return indices, its
     finitary recursive arguments related again at their indices, and
     its infinitary ones, applied, at every weaker context and every two
     points related at the domain's relation; or two convertible
@@ -16,8 +19,9 @@
     family's case.
 
     Source: Written here, following LibLogRel's IdPropEq and IdRedTmEq
-    (LibLogRel/LogRelIdProp.v) and PiRedTmEq (LibLogRel/LogRelPiProp.v),
-    both adapted from LogRel-Coq at commit 9ca549d, for the form of a
+    (LibLogRel/LogRelIdProp.v), PiRedTmEq (LibLogRel/LogRelPiProp.v)
+    and SigRedTmEq (LibLogRel/LogRelSigProp.v),
+    all adapted from LogRel-Coq at commit 9ca549d, for the form of a
     term relation over relations given as arguments, and the relations
     IndRel and RecRel of the scratch Model.v of the experiment
     "Inductive families on a small system"
@@ -76,6 +80,8 @@ with IndPropEq : forall Δ, Δ ≤ Γ -> list term -> term -> term -> Prop :=
     (parConvR : tele_conv Δ nil ps' (map (ren1 ρ) psL)
       (d_pars D))
     (argRel : PreRel (RA k) ρ xs xs')
+    (argRelWk : forall Δ' (ρ' : Δ' ≤ Δ), [ |- Δ' ] ->
+      PreRel (RA k) (ρ' ∘w ρ) (map (ren1 ρ') xs) (map (ren1 ρ') xs'))
     (argLen : length xs = length (c_args c))
     (retRelL : PreRel RI ρ is
       (map (subst1 (inst_at ρ psL xs)) (c_ret c)))

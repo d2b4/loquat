@@ -19,7 +19,7 @@
 
     License: MIT. *)
 
-From Stdlib Require Import List.
+From Stdlib Require Import List Lia.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import WellWeakening.
 
@@ -61,6 +61,34 @@ Lemma PreRel_equiv {Γ} (R R' : TeleRel Γ) {Δ} (ρ : Δ ≤ Γ) :
   forall ts us, PreRel R ρ ts us -> PreRel R' ρ ts us.
 Proof.
   intros h ts us H; induction H; constructor; auto.
+Qed.
+
+(** Lists related along a telescope of at most [n] entries are related
+    at a relation that agrees with [R] on related prefixes shorter than
+    [n]. *)
+Lemma PreRel_impl_lt {Γ} (R R' : TeleRel Γ) {Δ} (ρ : Δ ≤ Γ) n :
+  (forall ts us t u, length ts < n -> PreRel R ρ ts us ->
+     R Δ ρ ts us t u -> R' Δ ρ ts us t u) ->
+  forall ts us, PreRel R ρ ts us -> length ts <= n -> PreRel R' ρ ts us.
+Proof.
+  intros h ts us H; induction H as [|ts us t u H IH r]; intros hn; [constructor|].
+  rewrite length_app in hn; cbn in hn.
+  constructor; [apply IH; lia|apply h; [lia|exact H|exact r]].
+Qed.
+
+(** Two relations equivalent at the prefixes related at both, below
+    [n], relate the same lists of at most [n] entries: the form in which
+    the irrelevance of a reducibility relation gives the agreement of
+    two telescopes' relations. *)
+Lemma PreRel_both {Γ} (R R' : TeleRel Γ) {Δ} (ρ : Δ ≤ Γ) n :
+  (forall ts us, length ts < n -> PreRel R ρ ts us -> PreRel R' ρ ts us ->
+     forall t u, R Δ ρ ts us t u -> R' Δ ρ ts us t u) ->
+  forall ts us, PreRel R ρ ts us -> length ts <= n -> PreRel R' ρ ts us.
+Proof.
+  intros h ts us H; induction H as [|ts us t u H IH r]; intros hn; [constructor|].
+  rewrite length_app in hn; cbn in hn.
+  assert (H' : PreRel R' ρ ts us) by (apply IH; lia).
+  constructor; [exact H'|apply h; [lia|exact H|exact H'|exact r]].
 Qed.
 
 End Tele.

@@ -33,6 +33,22 @@ or "below", it means the backlog of its date, which
   that plan; it stops being cheap once its first part is built.
   Decided under the reversible-decision rule; the owner may overturn
   it.
+- 2026-11-17: how the family's case of D5-Ind meets its infinitary
+  arguments' domain relations, found writing the irrelevance of part
+  (i5b) of `../plans/d5-families.md`. The constructor case asked the
+  domain relation at the constructor's arguments renamed into a weaker
+  context, where nothing said they were related, so the assembly's
+  irrelevance could not show two such relations agree there. Options:
+  (a) take the relations' weakening as a hypothesis of every law,
+  which D5's order of proofs gives only after irrelevance; (b) relate
+  the arguments in every weaker context as well, as `LibLogRel`'s
+  `SigRedTmEq` relates first projections. Chosen: (b), one field of
+  `IndPropEq` in `Families/LogRelIndTm.v`; the laws then take their
+  relations' agreement only at related prefixes shorter than the
+  telescopes. Reversing it costs that field and its uses in
+  `Families/LogRelIndIrr.v`, dearer once symmetry, transitivity and
+  weakening build on it. Decided under the reversible-decision rule;
+  the owner may overturn it.
 - 2026-11-17: the form of the family's case of the logical relation
   in D5-Ind (parts (i4a) to (i4c) of `../plans/d5-families.md`), found
   writing (i4c). The decision on its reuse (entry of 2026-11-17 below)
