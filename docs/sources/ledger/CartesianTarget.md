@@ -800,3 +800,6 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingSumrecInj.v` | written | new: C5's `GluingNatrecSucc.v` (`natrec_succ_model`, `natrec_ih_succ`), at `sumrec` over a head reading an injection |
 | `CartesianTarget/GluingSumrecMotive.v` | written | new: C5's `GluingNatrecStep.v` (`genv_step`) and `GluingNatrecNe.v` (the motive's normal type in `gnatrec_ne`), at a glued substitution under a reflected variable and `sumrec`'s motive at a neutral scrutinee |
 | `CartesianTarget/GluingSumrecBranch.v` | written | new: C5's `GluingNatrecStep.v` (`gl_natrec_step`), `GluingSumrecInj.v` (`sumrec_inj_model`) and `NbeSemSumrecNe.v` (`sumrec_branch_rb`), at `sumrec`'s branches at a neutral scrutinee |
+| `CartesianTarget/GluingSumrecNe.v` | written | new: C5's `GluingNatrecNe.v` (`gnatrec_ne`), at `sumrec` whose scrutinee reads a neutral |
+| `CartesianTarget/GluingWeakenUp.v` | written | new: C5's `GluingNatrecWk.v` (`genv_drop1_nat`, `gsem_ty_up_wk_nat`, `genv_step_drop`, `gsem_step_wk`), at any type under one binder |
+| `CartesianTarget/GluingSumrecNeVar.v` | written | new: C5's `GluingNatrecIh.v` (`natrec_ih_ne`, `natrec_ih_inst`, `cnf_var0`), at `sumrec` of the variable over a head reading a neutral |

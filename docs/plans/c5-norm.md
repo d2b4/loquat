@@ -34,14 +34,6 @@ in its commit message.
         (`GluingFundamental.v`), in parts, in order:
         - (n5d5e3) Sums, in parts, in order:
           - (n5d5e3b) The eliminator, in parts, in order:
-            - (n5d5e3b3) At a head reading a neutral (which the sum's
-              gluing clause holds as a neutral form, `ne_of`), in parts,
-              in order:
-              - (n5d5e3b3c) The reflection of the `sumrec` of those
-                readbacks (`no_sumrec`, `rcof_sumrec_ne`, `glu_reflect`,
-                `glu_along`), for a scrutinee of `Γ` as `gnatrec_ne`,
-                then at the variable under a glued substitution, the
-                parts weakened under their binders.
             - (n5d5e3b4) The rule `gsem_T_sumrec`, by the cases of
               `gsum_head`, moved along the model to the instance's
               closure, as `gsem_T_natrec` is.
