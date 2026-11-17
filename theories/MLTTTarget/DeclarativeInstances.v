@@ -16,6 +16,7 @@
 From Stdlib Require Import ssreflect.
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import DeclarativeTyping.
+From Loquat.LibLogRel Require Import GenericJudgments.
 
 Set Primitive Projections.
 
@@ -31,16 +32,6 @@ Section Definitions.
   Notation "[ Γ |- A ≅ B ]" := (ConvTypeDecl Γ A B).
   Notation "[ Γ |- t ≅ t' : T ]" := (ConvTermDecl Γ T t t').
 
-  (** (Typed) reduction is defined afterwards,
-  rather than mutually with the other relations. *)
-
-  Record RedClosureDecl (Γ : context) (A : class) (t u : term) := {
-    reddecl_typ : match A with istype => [Γ |- t] | isterm A => [Γ |- t : A] end;
-    reddecl_red : RedClosureAlg t u;
-    reddecl_conv : match A with istype => [ Γ |- t ≅ u ] | isterm A => [Γ |- t ≅ u : A] end;
-  }.
-
-  Notation "[ Γ |- t ⤳* t' ∈ A ]" := (RedClosureDecl Γ A t t').
 
 (** ** Declarative neutral conversion *)
 
@@ -127,11 +118,6 @@ Section Definitions.
 
 End Definitions.
 
-Definition TermRedClosure Γ A t u := RedClosureDecl Γ (isterm A) t u.
-Definition TypeRedClosure Γ A B := RedClosureDecl Γ istype A B.
-
-Notation "[ Γ |- t ⤳* u ∈ A ]" := (RedClosureDecl Γ A t u).
-
 (** ** Instances *)
 (** Used for printing (see Notations) and as a support for the generic typing
 properties used for the logical relation (see GenericTyping). *)
@@ -147,6 +133,13 @@ Module DeclarativeTypingData.
   #[export] Instance Typing_Decl : Typing de := TypingDecl.
   #[export] Instance ConvType_Decl : ConvType de := ConvTypeDecl.
   #[export] Instance ConvTerm_Decl : ConvTerm de := ConvTermDecl.
+
+  (** Typed reduction: LibLogRel's record at the declarative judgments
+      and untyped reduction, defined after them rather than mutually. *)
+  Definition RedClosureDecl := RedClosureClass (ta := de) RedClosureAlg.
+  Definition TermRedClosure Γ A t u := RedClosureDecl Γ (isterm A) t u.
+  Definition TypeRedClosure Γ A B := RedClosureDecl Γ istype A B.
+
   #[export] Instance RedType_Decl : RedType de := TypeRedClosure.
   #[export] Instance RedTerm_Decl : RedTerm de := TermRedClosure.
   #[export] Instance ConvNeuConv_Decl : ConvNeuConv de := DeclNeutralConversion.
@@ -167,6 +160,9 @@ Module DeclarativeTypingData.
     | progress fold_decl ].
 
 End DeclarativeTypingData.
+
+Notation RedClosureDecl := DeclarativeTypingData.RedClosureDecl.
+Notation "[ Γ |- t ⤳* u ∈ A ]" := (RedClosureDecl Γ A t u).
 
 (** This weaker instance is necessary to break circularity: indeed, we can only derive
   that the above instance is an instance of generic typing once we have injectivity

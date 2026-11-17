@@ -179,7 +179,7 @@ Section WhnfDefinitions.
     `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
     `{!ConvType term ta} `{!ConvTerm term ta} `{!ConvNeuConv term ta}
     `{!RedType term ta} `{!RedTerm term ta}
-    {isType whnf : term -> Type} {red : term -> term -> Type}.
+    {isType whnf : term -> Type} {red : term -> term -> Set}.
 
   Record TypeRedWhnf {Γ : list term} {A : term} : Type :=
     {
@@ -195,7 +195,7 @@ Section WhnfDefinitions.
       tmred_whnf_whnf :> whnf tmred_whnf
     }.
 
-  Record RedClosureClass (Γ : list term) (A : class term) (t u : term) := {
+  #[projections(primitive)] Record RedClosureClass (Γ : list term) (A : class term) (t u : term) : Set := {
     reddecl_typ : match A with istype => [Γ |- t] | isterm A => [Γ |- t : A] end;
     reddecl_red : red t u;
     reddecl_conv : ConvClass Γ A t u ;

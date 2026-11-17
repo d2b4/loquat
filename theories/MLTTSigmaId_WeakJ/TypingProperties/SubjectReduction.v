@@ -108,7 +108,7 @@ Section SubjectReduction.
     [t ⤳* t'] ->
     [Γ |- t ⤳* t' : A].
   Proof.
-    intros Hty Hr; split ; refold.
+    intros Hty Hr; split ; cbn [ConvClass] ; refold.
     - assumption.
     - assumption.
     - induction Hr.
@@ -124,7 +124,7 @@ Section SubjectReduction.
   [A ⤳* A'] ->
   [Γ |- A ⤳* A'].
   Proof.
-    intros Hty Hr; split; refold.
+    intros Hty Hr; split; cbn [ConvClass]; refold.
     - assumption.
     - assumption.
     - induction Hr.

@@ -36,7 +36,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Syntax/UntypedReductionLemmas.v` | adapted | `MLTTUniverses/Syntax/UntypedReductionLemmas.v`, from the same file; `redalg_boolElim` and `redalg_sumElim` written here; `eta_expand_beta`, `eta_expand_beta_inv`, `eta_expand_fst_inv` and `eta_expand_snd_inv`, which nothing used, deleted on 2026-11-05 |
 | `MLTTTarget/Syntax/All.v` | adapted | `MLTTUniverses/Syntax/All.v`, from LogRel-Coq `theories/Syntax/All.v` at `9ca549d` |
 | `MLTTTarget/DeclarativeTyping.v` | adapted | `MLTTUniverses/DeclarativeTyping.v`, from LogRel-Coq `theories/DeclarativeTyping.v` at `9ca549d` [7] |
-| `MLTTTarget/DeclarativeInstances.v` | adapted | `MLTTUniverses/DeclarativeInstances.v`, from the same file [8] |
+| `MLTTTarget/DeclarativeInstances.v` | adapted | `MLTTUniverses/DeclarativeInstances.v`, from the same file; its record of typed reduction is LibLogRel's `RedClosureClass` since 2026-11-16 [8] |
 | `MLTTTarget/DeclarativeInduction.v` | adapted | `MLTTUniverses/DeclarativeInduction.v`, from the same file [9] |
 | `MLTTTarget/Examples.v` | written | `MLTTUniverses/Examples.v`, unchanged but for its imports [10] |
 | `MLTTTarget/ExamplesUniverses.v` | written | `MLTTUniverses/ExamplesUniverses.v`, unchanged but for its imports |
@@ -52,7 +52,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/TypingProperties/WeakeningCasesUniv.v` | written | `MLTTUniverses/TypingProperties/WeakeningCasesUniv.v`, unchanged but for its imports |
 | `MLTTTarget/TypingProperties/WeakeningCasesSum.v` | written | The cases of `typing_wk` for booleans and sums [16] |
 | `MLTTTarget/TypingProperties/DeclarativeProperties.v` | adapted | `MLTTUniverses/TypingProperties/DeclarativeProperties.v`, from the same LogRel-Coq file [17] |
-| `MLTTTarget/TypingProperties/DeclarativeBoundaries.v` | adapted | `MLTTUniverses/TypingProperties/DeclarativeBoundaries.v`, from the same file |
+| `MLTTTarget/TypingProperties/DeclarativeBoundaries.v` | adapted | `MLTTUniverses/TypingProperties/DeclarativeBoundaries.v`, from the same file; the consequences of typed reduction that name no former moved to `LibLogRel/RedClosureProps.v` on 2026-11-16, its weakening staying |
 | `MLTTTarget/TypingProperties/WeakDeclarativeInstance.v` | adapted | `MLTTUniverses/TypingProperties/WeakDeclarativeInstance.v`, from the same file; with D3's file, the instance of `LibLogRel/SubstProperties.v`'s `SubstBaseProperties` after the module, merged here on 2026-11-16 from `TypingProperties/SubstitutionBasics.v`, deleted then, whose lemmas were instances of `LibLogRel/SubstBasics.v`'s since 2026-11-16 and whose callers use the library's [18] |
 | `MLTTTarget/TypingProperties/SubstitutionPremises.v` | written | The lemmas and tactics before the induction of `MLTTUniverses/TypingProperties/Substitution.v` [20] |
 | `MLTTTarget/TypingProperties/Substitution.v` | written | `MLTTUniverses/TypingProperties/Substitution.v`, with the cases of unit, booleans, sums and their codes |

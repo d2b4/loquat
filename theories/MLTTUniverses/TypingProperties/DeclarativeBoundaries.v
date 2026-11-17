@@ -1,7 +1,10 @@
 (** Boundary lemmas for the declarative judgments of D3, the
     well-formedness of the context of each judgment, and the properties
-    of typed reduction: it implies untyped reduction and conversion, and
-    is stable under weakening.
+    of typed reduction: it is stable under weakening, and its
+    consequences that name no type former, that it implies untyped
+    reduction and conversion, holds at a convertible type and composes,
+    are LibLogRel's RedClosureProps since 2026-11-16, which this file
+    re-exports at the system's instance of RedClosureLaws.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -18,6 +21,7 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import DeclarativeTyping DeclarativeInstances
   DeclarativeInduction.
 From Loquat.MLTTUniverses.TypingProperties Require Import DeclarativeProperties.
+From Loquat.LibLogRel Require Export RedClosureProps.
 
 Import DeclarativeTypingData.
 
@@ -103,49 +107,18 @@ End Boundaries.
   boundary_red_ty_l : boundary.
 
 
-(** ** Typed reduction implies untyped reduction *)
+(** ** Typed reduction *)
 
-Section TypeErasure.
-  Import DeclarativeTypingData.
+(** Its consequences that name no type former, from untyped reduction
+    to transitivity, are LibLogRel's RedClosureProps, which this file
+    re-exports, at the rules of this instance. *)
 
-Lemma redtmdecl_red Γ t u A :
-  [Γ |- t ⤳* u : A] ->
-  [t ⤳* u].
-Proof.
-apply reddecl_red.
-Qed.
-
-Lemma redtydecl_red Γ A B :
-  [Γ |- A ⤳* B] ->
-  [A ⤳* B].
-Proof.
-apply reddecl_red.
-Qed.
-
-End TypeErasure.
-
-(** ** Inclusion of the various reductions in conversion *)
-
-Definition RedConvC {Γ} {t u : term} {K} :
-    [Γ |- t ⤳* u ∈ K] ->
-    match K with istype => [Γ |- t ≅ u] | isterm A => [Γ |- t ≅ u : A] end.
-Proof.
-apply reddecl_conv.
-Qed.
-
-Definition RedConvTeC {Γ} {t u A : term} :
-    [Γ |- t ⤳* u : A] ->
-    [Γ |- t ≅ u : A].
-Proof.
-apply @RedConvC with (K := isterm A).
-Qed.
-
-Definition RedConvTyC {Γ} {A B : term} :
-    [Γ |- A ⤳* B] ->
-    [Γ |- A ≅ B].
-Proof.
-apply @RedConvC with (K := istype).
-Qed.
+#[export] Instance RedClosureLaws_de : RedClosureLaws (ta := de) (red := RedClosureAlg) := {|
+  rcl_ty_conv _ _ _ _ := wfTermConv ;
+  rcl_convtm_conv _ _ _ _ _ := TermConv ;
+  rcl_convty_trans _ _ _ _ := TypeTrans ;
+  rcl_convtm_trans _ _ _ _ _ := TermTrans ;
+  rcl_red_trans _ _ _ := PreOrder_Transitive (R := RedClosureAlg) _ _ _ |}.
 
 (** ** Weakenings of reduction *)
 
@@ -180,17 +153,6 @@ Proof.
   + econstructor; [tea|now apply TermRefl].
 Qed.
 
-Lemma redtmdecl_conv Γ t u A A' :
-  [Γ |- t ⤳* u : A] ->
-  [Γ |- A ≅ A'] ->
-  [Γ |- t ⤳* u : A'].
-Proof.
-  intros [] ?; split.
-  + now econstructor.
-  + assumption.
-  + now econstructor.
-Qed.
-
 Lemma redtydecl_el Γ l a a' :
   [ Γ |- a ⤳* a' : U l] -> [Γ |- tEl a ⤳* tEl a' ].
 Proof.
@@ -200,18 +162,8 @@ Proof.
   + now econstructor.
 Qed.
 
-#[export] Instance RedTermTrans (Γ : context) A : Transitive (red_tm Γ A).
-Proof.
-  intros t u r [] []; split.
-  + assumption.
-  + now etransitivity.
-  + now eapply TermTrans.
-Qed.
+#[export] Instance RedTermTrans (Γ : context) A : Transitive (red_tm Γ A) :=
+  redtmdecl_trans Γ A.
 
-#[export] Instance RedTypeTrans (Γ : context) : Transitive (red_ty Γ).
-Proof.
-  intros t u r [] []; split.
-  + assumption.
-  + now etransitivity.
-  + now eapply TypeTrans.
-Qed.
+#[export] Instance RedTypeTrans (Γ : context) : Transitive (red_ty Γ) :=
+  redtydecl_trans Γ.

@@ -34,7 +34,7 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/Syntax/UntypedReductionLemmas.v` | adapted | `MLTTSigmaId/Syntax/UntypedReductionLemmas.v`, from the same file; `redalg_idElim` removed; `eta_expand_beta`, `eta_expand_beta_inv`, `eta_expand_fst_inv` and `eta_expand_snd_inv`, which nothing used, deleted on 2026-11-04 |
 | `MLTTSigmaId_WeakJ/Syntax/All.v` | adapted | `MLTTSigmaId/Syntax/All.v`, from LogRel-Coq `theories/Syntax/All.v` at `9ca549d` |
 | `MLTTSigmaId_WeakJ/DeclarativeTyping.v` | adapted | `MLTTSigmaId/DeclarativeTyping.v`, from LogRel-Coq `theories/DeclarativeTyping.v` at `9ca549d` [6] |
-| `MLTTSigmaId_WeakJ/DeclarativeInstances.v` | adapted | `MLTTSigmaId/DeclarativeInstances.v`, from the same file [7] |
+| `MLTTSigmaId_WeakJ/DeclarativeInstances.v` | adapted | `MLTTSigmaId/DeclarativeInstances.v`, from the same file; its record of typed reduction is LibLogRel's `RedClosureClass` since 2026-11-16 [7] |
 | `MLTTSigmaId_WeakJ/DeclarativeInduction.v` | adapted | `MLTTSigmaId/DeclarativeInduction.v`, from the same file; the generation data of `tIdElimComp` written here |
 | `MLTTSigmaId_WeakJ/Examples.v` | written | `MLTTSigmaId/Examples.v`, with the examples of identity types replaced by those of weak J |
 | `MLTTSigmaId_WeakJ/GenericTyping.v` | adapted | `MLTTSigmaId/GenericTyping.v`, from LogRel-Coq `theories/GenericTyping.v` at `9ca549d` [8] |
@@ -46,7 +46,7 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/TypingProperties/WeakeningCases.v` | adapted | `MLTTSigmaId/TypingProperties/WeakeningCases.v` [14] |
 | `MLTTSigmaId_WeakJ/TypingProperties/WeakeningCasesIdComp.v` | written | The cases of `typing_wk` for `tIdElimComp` [15] |
 | `MLTTSigmaId_WeakJ/TypingProperties/DeclarativeProperties.v` | adapted | `MLTTSigmaId/TypingProperties/DeclarativeProperties.v`, from the same LogRel-Coq file [16] |
-| `MLTTSigmaId_WeakJ/TypingProperties/DeclarativeBoundaries.v` | adapted | `MLTTSigmaId/TypingProperties/DeclarativeBoundaries.v`, from the same file |
+| `MLTTSigmaId_WeakJ/TypingProperties/DeclarativeBoundaries.v` | adapted | `MLTTSigmaId/TypingProperties/DeclarativeBoundaries.v`, from the same file; the consequences of typed reduction that name no former moved to `LibLogRel/RedClosureProps.v` on 2026-11-16, its weakening staying |
 | `MLTTSigmaId_WeakJ/TypingProperties/WeakDeclarativeInstance.v` | adapted | `MLTTSigmaId/TypingProperties/WeakDeclarativeInstance.v`, from the same file [17]; and `MLTTSigmaId/TypingProperties/SubstConsequences.v` [49] |
 | `MLTTSigmaId_WeakJ/TypingProperties/Examples.v` | written | `MLTTSigmaId/TypingProperties/Examples.v`, with weakening of `tIdElimComp` and of its congruence |
 | `MLTTSigmaId_WeakJ/LogicalRelation/Definition/Prelude.v` | adapted | `MLTTSigmaId/LogicalRelation/Definition/Prelude.v` [18] |

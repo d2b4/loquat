@@ -37,7 +37,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Syntax/UntypedReductionLemmas.v` | adapted | The same file, stability under renaming and congruence lemmas; the cases of decoding and lifts written here; `eta_expand_beta`, `eta_expand_beta_inv`, `eta_expand_fst_inv` and `eta_expand_snd_inv`, which nothing used, deleted on 2026-11-05 |
 | `MLTTUniverses/Syntax/All.v` | adapted | LogRel-Coq `theories/Syntax/All.v` at `9ca549d`, listing the split files |
 | `MLTTUniverses/DeclarativeTyping.v` | adapted | LogRel-Coq `theories/DeclarativeTyping.v` at `9ca549d` [10] |
-| `MLTTUniverses/DeclarativeInstances.v` | adapted | The same file, typed reduction, neutral conversion and the instances; the neutral conversion of lifts written here |
+| `MLTTUniverses/DeclarativeInstances.v` | adapted | The same file, typed reduction, neutral conversion and the instances; the neutral conversion of lifts written here; its record of typed reduction is LibLogRel's `RedClosureClass` since 2026-11-16 |
 | `MLTTUniverses/DeclarativeInduction.v` | adapted | The same file, the induction principle and generation; the generation data of the codes and `el_ty_inv` written here |
 | `MLTTUniverses/Examples.v` | written | The declarative rules of LogRel-Coq, as adapted here [11] |
 | `MLTTUniverses/ExamplesUniverses.v` | written | The rules of the universes, codes, decoding and lifts in `MLTTUniverses/DeclarativeTyping.v` |
@@ -51,7 +51,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/TypingProperties/WeakeningCases.v` | adapted | LogRel-Coq `theories/TypingProperties/DeclarativeProperties.v` at `9ca549d` [17] |
 | `MLTTUniverses/TypingProperties/WeakeningCasesUniv.v` | written | The cases of `typing_wk` for decoding [18] |
 | `MLTTUniverses/TypingProperties/DeclarativeProperties.v` | adapted | LogRel-Coq `theories/TypingProperties/DeclarativeProperties.v` at `9ca549d` [19] |
-| `MLTTUniverses/TypingProperties/DeclarativeBoundaries.v` | adapted | The same file, boundaries and typed reduction; `redtydecl_el` written here |
+| `MLTTUniverses/TypingProperties/DeclarativeBoundaries.v` | adapted | The same file, boundaries and typed reduction; `redtydecl_el` written here; the consequences of typed reduction that name no former moved to `LibLogRel/RedClosureProps.v` on 2026-11-16, its weakening staying |
 | `MLTTUniverses/TypingProperties/WeakDeclarativeInstance.v` | adapted | The same file, the weak declarative instance of the generic interface; and LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d`, after the module [20] [21] |
 | `MLTTUniverses/TypingProperties/Examples.v` | written | The generic interface of LogRel-Coq, as adapted here, and weakening of codes and decodings |
 | `MLTTUniverses/TypingProperties/Substitution.v` | written | Stability under well-typed substitution by induction on derivations [22] |

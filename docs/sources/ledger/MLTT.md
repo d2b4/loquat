@@ -37,7 +37,7 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/Syntax/UntypedReductionLemmas.v` | adapted | The same file, stability under renaming and congruence lemmas |
 | `MLTT/Syntax/All.v` | ported | LogRel-Coq `theories/Syntax/All.v` at `9ca549d`, listing the split files |
 | `MLTT/DeclarativeTyping.v` | adapted | LogRel-Coq `theories/DeclarativeTyping.v` at `9ca549d`, the five mutual judgments, without the Σ and identity rules |
-| `MLTT/DeclarativeInstances.v` | adapted | The same file, typed reduction, neutral conversion and the instances |
+| `MLTT/DeclarativeInstances.v` | adapted | The same file, typed reduction, neutral conversion and the instances; its record of typed reduction is LibLogRel's `RedClosureClass` since 2026-11-16 |
 | `MLTT/DeclarativeInduction.v` | adapted | The same file, the induction principle and generation |
 | `MLTT/Examples.v` | written | The declarative rules of LogRel-Coq, as adapted here |
 | `MLTT/GenericTyping.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d` [6] |
@@ -49,7 +49,7 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/GenericDerivedComp.v` | adapted | The same file, conversion of compositions, η and congruence of abstraction; `convtm_comp_app` and `convtm_comp`, which nothing used, deleted |
 | `MLTT/GenericDeterminism.v` | adapted | The same file, determinism of typed reduction; `isWfFun_isFun`, which nothing used, deleted [12] |
 | `MLTT/TypingProperties/DeclarativeProperties.v` | adapted | LogRel-Coq `theories/TypingProperties/DeclarativeProperties.v` at `9ca549d` [13] |
-| `MLTT/TypingProperties/DeclarativeBoundaries.v` | ported | The same file, boundaries and typed reduction |
+| `MLTT/TypingProperties/DeclarativeBoundaries.v` | ported | The same file, boundaries and typed reduction; the consequences of typed reduction that name no former moved to `LibLogRel/RedClosureProps.v` on 2026-11-16, its weakening staying |
 | `MLTT/TypingProperties/WeakDeclarativeInstance.v` | adapted | The same file, the weak declarative instance of the generic interface, without the Σ and identity cases; and LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d`, its section `ElimSuccHyp` [32] |
 | `MLTT/TypingProperties/Examples.v` | written | The generic interface of LogRel-Coq, as adapted here |
 | `MLTT/GenericAll.v` | adapted | LogRel-Coq `theories/GenericTyping.v` at `9ca549d`: re-exports the files that one is split into |
