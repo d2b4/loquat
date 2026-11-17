@@ -803,3 +803,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingSumrecNe.v` | written | new: C5's `GluingNatrecNe.v` (`gnatrec_ne`), at `sumrec` whose scrutinee reads a neutral |
 | `CartesianTarget/GluingWeakenUp.v` | written | new: C5's `GluingNatrecWk.v` (`genv_drop1_nat`, `gsem_ty_up_wk_nat`, `genv_step_drop`, `gsem_step_wk`), at any type under one binder |
 | `CartesianTarget/GluingSumrecNeVar.v` | written | new: C5's `GluingNatrecIh.v` (`natrec_ih_ne`, `natrec_ih_inst`, `cnf_var0`), at `sumrec` of the variable over a head reading a neutral |
+| `CartesianTarget/GluingSumrecRule.v` | written | new: C5's `GluingNatrecRule.v` (`gsem_T_natrec`, `cper_natrec_var0`), at `sumrec`, by the cases of the head (`gsum_head`) |

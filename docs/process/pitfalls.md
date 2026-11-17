@@ -246,6 +246,7 @@ also goes into its standards.
 - `rocq_start` with a proof in its preamble: a failing proof there still returns `success: true`, and the lemma is accepted unproved, which only `Print Assumptions` shows (a probe of `False` by `exact I`). Keep proofs out of a preamble, or run them with `rocq_check`, which reports the failure. (2026-11-06)
 - `rocq_query`, reason `crashed`, with several commands in one `command`: it fails whole at the first name not in scope, or at `Print Instances.sat` (`Print Instances` is a command). Add the imports to its preamble, and `Check` under the qualifier `Instances`. (2026-11-05)
 - `rocq_check` on C5 (or another cubical rung) after `cbn [eval]` or `simpl` on an evaluated term, or failing with that goal: the evaluator unfolds whole into the goal, and the result is megabytes (1.7 million characters at `ceval (sumrec ...)`), saved to a file. State the step as an `eval_X` lemma proved by `reflexivity` and rewrite with it, and unfold the eliminator alone with `cbn [vsumrec]` (or its own name). (2026-11-14)
+- `SearchRewrite` or `Search` by pattern in a C5 file (or another route (b) rung): each law of the rung's terms is printed once per `Row*` functor instance that includes it (`RowTyping.R.ty_subst_ren`, `RowLaws.R.ty_subst_ren`, ... about 18 copies), thousands of characters for two queries. Ask for the shape with `inside` naming the rung's own module, or `About` a guessed name. (2026-11-17)
 
 ## C1c's evaluation model
 
