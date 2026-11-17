@@ -614,6 +614,7 @@ restates one; `scripts/check_map.py` does not read it.
 | Empty type | D1 to D5, D2-W; C5 | `LibLogRel/LogRelEmpty*.v`, `LibLogRel/ValidityIntroEmpty*.v` | D1's validity and fundamental cases; C5 |
 | Identity types | D2 to D5 (judgmental J), D2-W (weak J); C5 (Swan's) | `LibLogRel/LogRelId*.v`, `LibLogRel/ValidityIntroId*.v`, `LibLogRel/FundamentalCasesId*.v` | C5 |
 | Universes and their codes | D1 (one), D3 to D5 (a hierarchy); C4, C5 | `LibLogRel/LogRelUniverse*.v`, `LibLogRel/LogRelIntroCodeParamProp.v`, `LibLogRel/ValidityIntroUniverse*.v`; `LibCubical/ComU.v`, `LibCubical/ComUTyping.v` | C4 and C5's normalization |
+| Stability of the declarative judgments under substitution and context conversion | D1 to D5, D2-W (D4 by D3's) | `LibLogRel/SubstProperties.v`, `LibLogRel/SubstBasics.v`, `LibLogRel/SubstStability.v`; `LibLogRel/SubstSingle.v` (D1, D2, D2-W); `LibLogRel/FundamentalSubst.v`, `LibLogRel/FundamentalSubstTyping.v` (D2, D2-W); `LibLogRel/FundamentalSubstProp.v` (D3, D5) | D1 (stability under substitution, by its own fundamental lemma); D3 and D5 (stability under substitution, by induction on the judgments, and the substitution of one term); the symmetry of context conversion in D1, D2 and D2-W |
 | Booleans | STLC and its variants; D5; C1b to C5 | — | each of them |
 | Unit and binary sums | D5; C5 | — | each of them |
 | Univalence and resizing as context variables | D4, D5 | `LibLogRel/UnivalenceAxioms*.v` | — |
@@ -887,17 +888,3 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- The "Features and their libraries" table has no row for the
-  declarative judgments' stability under substitution and context
-  conversion (well-typed substitutions under binders, the identity and
-  single substitutions, context conversion and changing a context's
-  last type), which the window's (p6) batches (ae4fa4f2, 16db9e00,
-  d39b0718, 9cdf3e87) moved into `LibLogRel/SubstBasics.v` and
-  `SubstStability.v` for D1 to D5 and D2-W, with
-  `FundamentalSubstTyping.v` (D2, D2-W) and `FundamentalSubstProp.v`
-  (D3, D5); the table's text asks the batch that moves a feature into
-  a library to update it. Fixing it lets the table answer where this
-  metatheory is held. Nothing builds on it. Fix in one batch: add the
-  row, naming in "Restated in" what stays per system (D1's stability
-  under substitution, by its own fundamental lemma, and D1's
-  `ConvCtxSym`).
