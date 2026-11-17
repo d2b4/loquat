@@ -25,7 +25,7 @@ From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import
   DeclarativeInstance.
 From Loquat.MLTTSigmaId_WeakJ.Algorithmic Require Import BundledInstances BundledConv
   ConvSoundness ConvProperties ConvConvAlgo.
-From Loquat.LibLogRel Require SubstStability SubstSingle.
+From Loquat.LibLogRel Require SubstStability SubstSingle SubstElimSucc.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -169,7 +169,7 @@ Section Symmetry.
         * eapply stability.
           2: now symmetry.
           destruct IHP.
-          eapply elimSuccHypTy_conv ; tea.
+          eapply SubstElimSucc.elimSuccHypTy_conv ; tea.
           all: now boundary.
         * eapply stability.
           2: now symmetry.

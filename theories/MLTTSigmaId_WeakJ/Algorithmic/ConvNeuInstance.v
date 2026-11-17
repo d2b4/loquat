@@ -23,7 +23,7 @@ From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import
 From Loquat.MLTTSigmaId_WeakJ.Algorithmic Require Import BundledInstances
   ConvSoundness ConvWeakening ConvProperties ConvConvAlgo ConvSymmetry
   ConvTransitivity ConvInstances.
-From Loquat.LibLogRel Require SubstStability SubstSingle.
+From Loquat.LibLogRel Require SubstStability SubstSingle SubstElimSucc.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -124,7 +124,7 @@ Module AlgorithmicConvProperties.
           2: now eapply algo_conv_sound in bun_conv_ty.
           now do 2 econstructor.
         * econstructor ; tea.
-          eapply elimSuccHypTy_conv ; tea.
+          eapply SubstElimSucc.elimSuccHypTy_conv ; tea.
           now eapply algo_conv_sound in bun_conv_ty.
         * eapply algo_conv_sound, conv_neu_sound in bun_conv_ne_conv as Hconv ; tea.
           eapply boundary in Hconv as [].

@@ -21,6 +21,7 @@ From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import
   PropertiesDefinition WeakDeclarativeInstance ConvCtx SubjectReduction
   NeutralConv DeclarativeInstance.
 From Loquat.LibLogRel Require SubstSingle.
+From Loquat.LibLogRel Require Import SubstElimSucc.
 
 Set Printing Primitive Projection Parameters.
 

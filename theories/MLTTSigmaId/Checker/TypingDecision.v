@@ -27,7 +27,7 @@ From Loquat.MLTTSigmaId.TypingProperties Require Import PropertiesDefinition
   WeakDeclarativeInstance Boundary.
 From Loquat.MLTTSigmaId.Algorithmic Require Import TypingSoundness TypingWeakening.
 From Loquat.MLTTSigmaId.Checker Require Import DecisionBasics ConvDecisionClosed.
-From Loquat.LibLogRel Require SubstSingle.
+From Loquat.LibLogRel Require SubstSingle SubstElimSucc.
 
 Import DeclarativeTypingProperties AlgorithmicTypingData AlgorithmicTypedConvData.
 
@@ -219,7 +219,8 @@ Proof.
     1: exact (fst (IHz Γ HΓ)).
     2: right ; intros T H ; inversion H ; subst ; eauto.
     destruct (check_dec Γ hs (elimSuccHypTy P) HΓ) as [Hs|Hs].
-    1: now eapply elimSuccHypTy_ty.
+    1: now eapply (SubstElimSucc.elimSuccHypTy_ty (ta := de) (Rel := tRel)
+      (Prod := tProd) (Nat := tNat) (Succ := tSucc) (Sig := tSig) (Id := tId)).
     1: exact (fst (IHs Γ HΓ)).
     + left ; exists P[n..] ; now constructor.
     + right ; intros T H ; inversion H ; subst ; eauto.

@@ -28,7 +28,7 @@ From Loquat.MLTTUniverses.Algorithmic Require Import ConvSoundness
   TypingSoundness DeepNormalisation.
 From Loquat.MLTTUniverses.Checker Require Import DeepNormType
   DecisionBasics ConvDecision.
-From Loquat.LibLogRel Require SubstStability.
+From Loquat.LibLogRel Require SubstStability SubstElimSucc.
 
 Import DeclarativeTypingData AlgorithmicTypingData AlgorithmicTypedConvData.
 Import WeakDeclarativeInstance.WeakDeclarativeTypingProperties.
@@ -104,7 +104,7 @@ Proof.
   intros w h; destruct w as [w'].
   assert (hN : [Γ |-[de] tNat]) by now econstructor.
   destruct (wf_sound (inhabits (concons w' hN)) h) as [hP].
-  constructor; exact (elimSuccHypTy_ty _ _ w' hP).
+  constructor; exact (SubstElimSucc.elimSuccHypTy_ty _ _ w' hP).
 Qed.
 
 Lemma pair_snd {Γ A B a} :

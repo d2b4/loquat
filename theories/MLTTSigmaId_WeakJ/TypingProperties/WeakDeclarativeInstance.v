@@ -9,12 +9,14 @@
 
     After the module, the instances of the classes of LibLogRel's
     SubstProperties at the declarative rules and the substitution
-    theorem, and the well-formedness of the type of the successor case
-    of the recursor and of its conversions: LogRel-Coq's file
-    theories/TypingProperties/SubstConsequences.v at the same commit,
-    its section ElimSuccHyp. Its section MoreSubst, the substitution of
-    one and of two terms, is LibLogRel's SubstSingle, generic over the
-    terms, whose lemmas the callers use directly. This part was
+    theorem, and of LibLogRel's SubstElimSucc, the natural numbers'
+    type and the successor of the last variable. The sections of
+    LogRel-Coq's file theories/TypingProperties/SubstConsequences.v at
+    the same commit are LibLogRel's, generic over the terms, whose
+    lemmas the callers use directly: MoreSubst, the substitution of one
+    and of two terms, is SubstSingle, and ElimSuccHyp, the
+    well-formedness of the type of the successor case of the recursor
+    and its conversion, is SubstElimSucc. This part was
     TypingProperties/SubstConsequences.v here until 2026-11-16.
 
     System: MLTTSigmaId_WeakJ. Layer: syntactic metatheory.
@@ -27,8 +29,8 @@ From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping
   DeclarativeInstances.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import DeclarativeProperties
   DeclarativeBoundaries PropertiesDefinition.
-From Loquat.LibLogRel Require Import SubstProperties.
-From Loquat.LibLogRel Require SubstBasics SubstSingle.
+From Loquat.LibLogRel Require Import SubstProperties SubstElimSucc.
+From Loquat.LibLogRel Require SubstBasics.
 
 Module WeakDeclarativeTypingProperties.
   Export DeclarativeTypingData.
@@ -294,52 +296,13 @@ Proof.
   - exact (tm_conv_subst wfΔ hσ h).
 Qed.
 
-Section ElimSuccHyp.
-
-  Context `{!TypingSubst de}.
-
-  Lemma elimSuccHypTy_ty Γ P :
-    [|- Γ] ->
-    [Γ,, tNat |- P] ->
-    [Γ |-[ de ] elimSuccHypTy P].
-  Proof.
-    intros HΓ HP.
-    unfold elimSuccHypTy.
-    econstructor.
-    1: now econstructor.
-    eapply wft_simple_arr.
-    1: now eapply HP.
-    eapply ty_subst ; eauto.
-    1: boundary.
-    econstructor.
-    - bsimpl.
-      eapply well_subst_ext.
-      2: eapply SubstBasics.well_subst_up.
-      3: eapply SubstBasics.id_subst ; tea.
-      2: now econstructor.
-      now bsimpl.
-    - cbn.
-      econstructor.
-      eapply typing_meta_conv.
-      1: now do 2 econstructor ; tea ; econstructor.
-      reflexivity.
-  Qed.
-
-  Lemma elimSuccHypTy_conv Γ P P' :
-    [|- Γ] ->
-    [Γ,, tNat |- P] ->
-    [Γ,, tNat |- P ≅ P' ] ->
-    [Γ |- elimSuccHypTy P ≅ elimSuccHypTy P'].
-  Proof.
-    intros.
-    unfold elimSuccHypTy.
-    constructor.
-    2: constructor.
-    1-2: now constructor.
-    eapply convty_simple_arr; tea.
-    eapply SubstSingle.typing_substmap1; tea.
-    do 2 constructor; refine (wfVar _ (in_here _ _)).
-    constructor; boundary.
-  Qed.
-
-End ElimSuccHyp.
+(** The natural numbers' type and the successor of the last variable,
+    hypotheses of the library's lemmas on the successor case of the
+    recursor (LibLogRel's SubstElimSucc). *)
+#[export] Instance ElimSuccTypingProperties_de :
+  ElimSuccTypingProperties (term := term) (ta := de).
+Proof.
+  constructor.
+  - intros * wfΓ; now do 2 econstructor.
+  - intros * wfΓ; do 2 econstructor; [exact wfΓ|exact (in_here _ _)].
+Qed.

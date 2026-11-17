@@ -28,7 +28,7 @@ From Loquat.MLTTUniverses.TypingProperties Require Import WeakDeclarativeInstanc
   DeclarativeBoundaries Substitution SubstitutionConv Boundary
   SubjectReduction Stability ConvCtx TypeUniqueness.
 From Loquat.MLTTUniverses.Algorithmic Require Import ConvSoundness.
-From Loquat.LibLogRel Require SubstStability.
+From Loquat.LibLogRel Require SubstStability SubstElimSucc.
 
 Import DeclarativeTypingData AlgorithmicTypedConvData AlgorithmicTypingData
   WeakDeclarativeInstance.WeakDeclarativeTypingProperties.
@@ -81,7 +81,7 @@ Section TypingSoundness.
       assert (hN : [Γ |-[de] tNat]) by now econstructor.
       destruct (IHn wΓ) as [hn], (IHP (concons wΓ hN)) as [hP].
       destruct (IHz (fst (typing_subst1 _ _ _ (wfTermZero wΓ)) _ hP)) as [hz'].
-      destruct (IHs (elimSuccHypTy_ty _ _ wΓ hP)) as [hs'].
+      destruct (IHs (SubstElimSucc.elimSuccHypTy_ty _ _ wΓ hP)) as [hs'].
       constructor; now econstructor.
     - intros * _ IHe _ IHP wΓ.
       assert (hE : [Γ |-[de] tEmpty]) by now econstructor.

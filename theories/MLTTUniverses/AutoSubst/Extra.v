@@ -30,7 +30,7 @@ From Loquat.MLTTUniverses.AutoSubst Require Export AstNotations.
 From Loquat.LibLogRel.AutoSubst Require Export SubstNotations.
 From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws PiLaws
-  SigIdLaws FormerLaws.
+  SigIdLaws FormerLaws ElimSuccLaws.
 From Loquat.LibLogRel.Syntax Require Export SubstLemmas.
 
 (* Export UnscopedNotations.
@@ -146,5 +146,12 @@ Notation liftSubst_scons_eq :=
 
 Definition elimSuccHypTy P :=
   tProd tNat (arr P P[tSucc (tRel 0)]⇑).
+
+(** These terms satisfy the law of the type of the successor case, and
+    substitute through the successor, by computation. *)
+
+#[global] Instance ElimSuccHypLaws_term : ElimSuccHypLaws (term := term)
+  (Rel := tRel) (Prod := tProd) (Nat := tNat) (Succ := tSucc) elimSuccHypTy.
+Proof. split; reflexivity. Qed.
 
 Equations Derive NoConfusion Subterm EqDec for term.

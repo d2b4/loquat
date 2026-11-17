@@ -21,7 +21,11 @@
     transitivity of context conversion, the variables of convertible
     contexts) directly. The file gives the instance of
     LibLogRel's SubstProperties.SubstTheoremProperties at the
-    substitution theorem.
+    substitution theorem, and of LibLogRel's
+    SubstElimSucc.ElimSuccTypingProperties, where the lemmas of the
+    section ElimSuccHyp are, generic over the terms; elimSuccHypTy_conv,
+    which the audit lists, is restated here, and callers use the
+    library's elimSuccHypTy_ty directly.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
 
@@ -36,8 +40,8 @@ From Loquat.MLTTUniverses.TypingProperties Require Import
 
 Import DeclarativeTypingData WeakDeclarativeTypingProperties.
 
-From Loquat.LibLogRel Require Import SubstProperties.
-From Loquat.LibLogRel Require SubstBasics SubstStability.
+From Loquat.LibLogRel Require Import SubstProperties SubstElimSucc.
+From Loquat.LibLogRel Require SubstStability.
 
 (** The substitution theorem, a hypothesis of the library
     (LibLogRel's SubstProperties). *)
@@ -90,56 +94,22 @@ Proof. exact SubstStability.stability1. Qed.
 
 (** ** The successor case of the recursor *)
 
-Lemma elimSuccHyp_well_subst Γ :
-  [|- Γ] ->
-  [Γ,, tNat |-s ((tSucc (tRel 0)) .: (↑ >> tRel)) : Γ,, tNat].
+(** The natural numbers' type and the successor of the last variable,
+    hypotheses of the library's lemmas on the successor case of the
+    recursor (LibLogRel's SubstElimSucc). *)
+#[export] Instance ElimSuccTypingProperties_de :
+  ElimSuccTypingProperties (term := term) (ta := de).
 Proof.
-  intros HΓ.
-  econstructor.
-  - bsimpl.
-    eapply well_subst_ext.
-    2: eapply (SubstBasics.well_subst_up (term := term) (ta := de)).
-    3: eapply (SubstBasics.id_subst (term := term) (ta := de)) ; tea.
-    2: now econstructor.
-    now bsimpl.
-  - cbn.
-    econstructor.
-    eapply typing_meta_conv.
-    1: now do 2 econstructor ; tea ; econstructor.
-    reflexivity.
+  constructor.
+  - intros * wfΓ; now constructor.
+  - intros * wfΓ; do 2 econstructor; [exact wfΓ|exact (in_here _ _)].
 Qed.
 
-Lemma elimSuccHypTy_ty Γ P :
-  [|- Γ] ->
-  [Γ,, tNat |- P] ->
-  [Γ |-[ de ] elimSuccHypTy P].
-Proof.
-  intros HΓ HP.
-  destruct typing_subst as (_ & hty & _).
-  unfold elimSuccHypTy.
-  econstructor.
-  1: now econstructor.
-  eapply wft_simple_arr.
-  1: now eapply HP.
-  eapply hty ; eauto.
-  1: gen_typing.
-  now eapply elimSuccHyp_well_subst.
-Qed.
-
+(** The conversion of the type of the successor case, which the audit
+    lists; its proof is the library's. *)
 Lemma elimSuccHypTy_conv Γ P P' :
   [|- Γ] ->
   [Γ,, tNat |- P] ->
   [Γ,, tNat |- P ≅ P' ] ->
   [Γ |- elimSuccHypTy P ≅ elimSuccHypTy P'].
-Proof.
-  intros HΓ HP HPP'.
-  destruct typing_subst as (_ & _ & _ & htyeq & _).
-  unfold elimSuccHypTy.
-  constructor.
-  2: constructor.
-  1-2: now constructor.
-  eapply convty_simple_arr; tea.
-  eapply htyeq ; tea.
-  1: gen_typing.
-  now eapply elimSuccHyp_well_subst.
-Qed.
+Proof. exact (SubstElimSucc.elimSuccHypTy_conv Γ P P'). Qed.

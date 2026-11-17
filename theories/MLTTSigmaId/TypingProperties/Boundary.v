@@ -19,7 +19,7 @@ From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping DeclarativeInduction.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeProperties
   DeclarativeBoundaries WeakDeclarativeInstance PropertiesDefinition.
-From Loquat.LibLogRel Require SubstStability SubstSingle.
+From Loquat.LibLogRel Require SubstStability SubstSingle SubstElimSucc.
 
 Set Printing Primitive Projection Parameters.
 
@@ -185,7 +185,7 @@ Section Boundary.
         assert [Γ |-[de] tNat ≅ tNat] by now constructor.
         1: eapply ty_natElim; tea; eapply ty_conv; tea.
         * SubstSingle.eapply_typing_subst1 de; tea; do 2 constructor; boundary.
-        * eapply elimSuccHypTy_conv ; tea.
+        * eapply SubstElimSucc.elimSuccHypTy_conv ; tea.
           now boundary.
         * symmetry; now SubstSingle.eapply_typing_subst1 de.
     - intros **; split; tea.

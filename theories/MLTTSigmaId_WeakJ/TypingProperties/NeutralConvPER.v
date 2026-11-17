@@ -22,7 +22,7 @@ From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping Declar
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import DeclarativeProperties
   DeclarativeBoundaries PropertiesDefinition WeakDeclarativeInstance
   Boundary ConvCtx TypeInjectivity NeutralConv.
-From Loquat.LibLogRel Require SubstStability SubstSingle.
+From Loquat.LibLogRel Require SubstStability SubstSingle SubstElimSucc.
 
 Set Printing Primitive Projection Parameters.
 
@@ -82,7 +82,7 @@ Section NeuConvPER.
         boundary.
       + eapply TermConv ; refold.
         1: now eapply TermSym.
-        eapply elimSuccHypTy_conv ; boundary.
+        eapply SubstElimSucc.elimSuccHypTy_conv ; boundary.
       + eapply TypeSym; SubstSingle.eapply_typing_subst1 de ; eauto using conv_neu_sound.
 
     - econstructor.
@@ -267,7 +267,7 @@ Section NeuConvPER.
         do 2 econstructor ; boundary.
       + eapply TermTrans ; tea.
         econstructor ; tea.
-        eapply TypeSym, elimSuccHypTy_conv ; tea.
+        eapply TypeSym, SubstElimSucc.elimSuccHypTy_conv ; tea.
         all: boundary.
     - econstructor ; eauto.
       now eapply TypeTrans.

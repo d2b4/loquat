@@ -501,7 +501,6 @@ pair theories/MLTT/TypingProperties/PropertiesDefinition.v theories/MLTTSigmaId/
 pair theories/MLTT/TypingProperties/SubjectReduction.v theories/MLTTSigmaId/TypingProperties/SubjectReduction.v
 pair theories/MLTT/TypingProperties/TypeConstructors.v theories/MLTTSigmaId/TypingProperties/TypeConstructors.v
 pair theories/MLTT/TypingProperties/TypeInjectivity.v theories/MLTTSigmaId/TypingProperties/TypeInjectivity.v
-pair theories/MLTT/TypingProperties/WeakDeclarativeInstance.v theories/MLTTSigmaId/TypingProperties/WeakDeclarativeInstance.v
 pair theories/LibLogRel/ValidityEscape.v theories/MLTT/Validity/Escape.v
 pair theories/LibLogRel/ValidityInduction.v theories/MLTT/Validity/Induction.v
 pair theories/LibLogRel/ValidityIntroPi.v theories/MLTT/Validity/Introductions/Pi.v

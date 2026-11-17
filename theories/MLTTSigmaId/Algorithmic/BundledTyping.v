@@ -20,7 +20,7 @@ From Loquat.MLTTSigmaId.TypingProperties Require Import PropertiesDefinition
   WeakDeclarativeInstance Boundary ConvCtx TypeInjectivity SubjectReduction
   DeclarativeInstance.
 From Loquat.MLTTSigmaId.Algorithmic Require Import BundledInstances.
-From Loquat.LibLogRel Require SubstSingle.
+From Loquat.LibLogRel Require SubstSingle SubstElimSucc.
 
 Import DeclarativeTypingProperties AlgorithmicTypingData BundledTypingData.
 
@@ -172,7 +172,7 @@ Section BundledTyping.
         now eapply IHP.
       }
       assert [Γ |-[de] elimSuccHypTy P]
-        by now eapply elimSuccHypTy_ty.
+        by now eapply SubstElimSucc.elimSuccHypTy_ty.
       split ; [eauto 10 |..].
       split ; [econstructor|].
       + now eapply IHP.
