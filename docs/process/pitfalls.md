@@ -246,7 +246,7 @@ also goes into its standards.
 
 ## C1c's evaluation model
 
-- `apply` or `exact` of a reading at `vshift τ v σ` where one at `v (dcomp σ τ)` is wanted, or the reverse: the two agree only pointwise (`vshift τ v σ` is `v (dcomp σ τ)`, and `vshift σ v` at the identity stage is `v (dcomp dvar σ)`, equal to `v σ` only by `dsubst_id`), and with no functional extensionality one does not unify with the other. Compare by `rrel_req` on a regular computation; take a hypothesis stated at `v θ` at `θ := dcomp dvar σ`, and move the term with `tm_dsubst_ext` and the context with C3's `dctx_ext` (`GluingComAtLine.v`), or `map_ext` and `ty_dsubst_ext` in a row that declares no `dctx_ext`. (2026-10-31)
+- `apply` or `exact` of a reading at `vshift τ v σ` where one at `v (dcomp σ τ)` is wanted, or the reverse, does not unify: the two agree only pointwise (`vshift τ v σ` is `v (dcomp σ τ)`; at the identity stage `vshift σ v` is `v (dcomp dvar σ)`, equal to `v σ` only by `dsubst_id`), and there is no functional extensionality. Compare by `rrel_req` on a regular computation; or take a hypothesis stated at `v θ` at `θ := dcomp dvar σ`, and move the term with `tm_dsubst_ext` and the context with C3's `dctx_ext` (`GluingComAtLine.v`), or with `map_ext` and `ty_dsubst_ext` in a row that declares no `dctx_ext`. (2026-10-31)
 - `apply Stability.entails_cshift_bot` to go from an entailment of `cbot` under `cshift_ctx phi` back to one under `phi`: it goes from `phi` to its shift, not back; the converse is `Stability.entails_unshift`. (2026-10-22)
 
 ## C2's completeness model and open computability

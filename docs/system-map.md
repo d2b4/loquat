@@ -1009,3 +1009,14 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- An import a file does not need (review of D5, 2026-11-17):
+  `MLTTTarget/Families/LogRelTele.v` imports
+  `LibLogRel.Syntax.WellWeakening`, which no other import of the file
+  loads, and a copy without it compiles against the built tree. Its
+  three importers, `Families/LogRelInd.v`, `LogRelIndBase.v` and
+  `LogRelIndTm.v`, import `WellWeakening` themselves. Fixing it spares
+  the file a module it does not use. Nothing builds on the import. The
+  fix, one batch, removes it and rebuilds the files above; the file
+  belongs to the families feature that the second thread builds until
+  2026-11-18, so the fix rebases on that thread's latest commit.
