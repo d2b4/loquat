@@ -18,12 +18,13 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction AlgorithmicJudgments AlgorithmicInstances.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences
+  DeclarativeBoundaries PropertiesDefinition WeakDeclarativeInstance
   Boundary
   ConvCtx TypeInjectivity SubjectReduction WhClassification NeutralConv
   DeclarativeInstance.
 From Loquat.MLTT.Algorithmic Require Import BundledInstances BundledConv
   ConvProperties ConvConvAlgo.
+From Loquat.LibLogRel Require SubstSingle.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -99,7 +100,7 @@ Section Symmetry.
         * eapply stability.
           2: now symmetry.
           boundary.
-      + eapply typing_subst1 ; tea.
+      + SubstSingle.eapply_typing_subst1 de ; tea.
         econstructor.
         2: now symmetry.
         eapply stability ; tea.
@@ -122,7 +123,7 @@ Section Symmetry.
         * now eapply conv_ctx_refl_r.
         * eapply stability.
           2: now symmetry.
-          eapply typing_subst1.
+          SubstSingle.eapply_typing_subst1 de.
           2: eapply IHP.
           do 2 econstructor.
           boundary.
@@ -150,7 +151,7 @@ Section Symmetry.
           2: now symmetry.
           destruct IHs.
           boundary.
-      + eapply (typing_subst1 _).
+      + SubstSingle.eapply_typing_subst1 de.
         * eapply stability.
           1: now apply conv_neu_sound.
           now symmetry.
@@ -173,7 +174,7 @@ Section Symmetry.
         econstructor ; tea.
         do 2 econstructor.
         boundary.
-      + eapply (typing_subst1 _).
+      + SubstSingle.eapply_typing_subst1 de.
         * eapply stability.
           1: now apply conv_neu_sound.
           now symmetry.

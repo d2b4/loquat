@@ -15,7 +15,7 @@
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll AlgorithmicInstances.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeProperties
-  PropertiesDefinition SubstConsequences Boundary ConvCtx NeutralConv
+  PropertiesDefinition WeakDeclarativeInstance Boundary ConvCtx NeutralConv
   DeclarativeInstance.
 From Loquat.MLTTSigmaId.Algorithmic Require Import BundledInstances ConvSoundness
   TypingSoundness ConvWeakening ConvProperties ConvConvAlgo ConvSymmetry

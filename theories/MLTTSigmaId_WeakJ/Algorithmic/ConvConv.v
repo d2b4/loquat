@@ -19,11 +19,12 @@
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping AlgorithmicInstances.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences Boundary ConvCtx
+  DeclarativeBoundaries PropertiesDefinition WeakDeclarativeInstance Boundary ConvCtx
   TypeInjectivity SubjectReduction WhClassification NeutralConv
   DeclarativeInstance.
 From Loquat.MLTTSigmaId_WeakJ.Algorithmic Require Import BundledInstances
   BundledConv ConvProperties.
+From Loquat.LibLogRel Require SubstSingle.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -97,7 +98,7 @@ Section AlgoConvConv.
       eexists ; split.
       + econstructor ; tea.
         now eapply IHt.
-      + eapply typing_subst1 ; tea.
+      + SubstSingle.eapply_typing_subst1 de ; tea.
         econstructor.
         now eapply stability.
     - intros * ? IHn ? IHP ? IHz ? IHs **.
@@ -120,7 +121,7 @@ Section AlgoConvConv.
       + econstructor.
         destruct IHP.
         eapply stability ; tea.
-        eapply typing_subst1.
+        SubstSingle.eapply_typing_subst1 de.
         2: now boundary.
         eapply boundary_tm_conv_l, conv_neu_sound.
         now destruct IHn.
@@ -134,7 +135,7 @@ Section AlgoConvConv.
       + econstructor.
         destruct IHP.
         eapply stability ; tea.
-        eapply typing_subst1.
+        SubstSingle.eapply_typing_subst1 de.
         2: now boundary.
         eapply boundary_tm_conv_l, conv_neu_sound.
         now destruct IHe.
@@ -145,7 +146,7 @@ Section AlgoConvConv.
       edestruct ih as [?[?? [?[? [->] ]]%conv_sig_r]]; tea.
       eexists; split.
       1: now econstructor.
-      eapply typing_subst1 ; tea.
+      SubstSingle.eapply_typing_subst1 de ; tea.
       do 3 econstructor.
       1: eapply stability ; boundary.
       symmetry.
@@ -171,7 +172,8 @@ Section AlgoConvConv.
         econstructor; now boundary.
       + eapply stability; tea.
         econstructor.
-        edestruct (typing_subst2 (Γ := Γ) (A := A) (B := tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0))) as [hsub _]; [boundary|].
+        edestruct (SubstSingle.typing_subst2 (ta := de)
+          (Γ := Γ) (A := A) (B := tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0))) as [hsub _]; [boundary|].
         eapply hsub; [boundary| |boundary].
         eapply typing_meta_conv; [boundary| now bsimpl].
     - intros * ? [ihA] ? [ihx] ? [ihP] ? [ihhr] [hm hn] Γ' HΓ.
@@ -265,7 +267,7 @@ Section AlgoConvConv.
       econstructor; tea.
       1: eapply ihA; tea; now symmetry.
       eapply ihB; tea.
-      eapply typing_subst1; tea.
+      SubstSingle.eapply_typing_subst1 de; tea.
       do 2 econstructor.
       now eapply stability.
     - intros * ? [ihA] ? [ihx] ? [ihy] ? * ? ? ->%conv_univ_l ; tea.

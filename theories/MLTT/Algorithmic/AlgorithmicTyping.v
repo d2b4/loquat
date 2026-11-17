@@ -19,10 +19,11 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
   AlgorithmicJudgments AlgorithmicInstances.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences Boundary
+  DeclarativeBoundaries PropertiesDefinition WeakDeclarativeInstance Boundary
   TypeInjectivity SubjectReduction DeclarativeInstance.
 From Loquat.MLTT.Algorithmic Require Import BundledInstances ConvSoundness
   TypingSoundness ConvWeakening ConvNeuInstance TypingWeakening TypingShapes.
+From Loquat.LibLogRel Require SubstSingle.
 
 (** ** The algorithmic instance *)
 
@@ -115,7 +116,7 @@ Module AlgorithmicTypingTyProperties.
         1: constructor.
         eapply ty_conv_compl.
         now etransitivity.
-      + eapply typing_subst1 ; tea.
+      + SubstSingle.eapply_typing_subst1 de ; tea.
         econstructor.
         now eapply inf_conv_decl.
     - intros_bn.
@@ -139,7 +140,7 @@ Module AlgorithmicTypingTyProperties.
       + econstructor ; tea.
         now eapply ty_conv_compl.
       + econstructor.
-        eapply typing_subst1.
+        SubstSingle.eapply_typing_subst1 de.
         1: eauto using inf_conv_decl.
         now eapply algo_typing_sound.
     - intros_bn.
@@ -151,7 +152,7 @@ Module AlgorithmicTypingTyProperties.
         2: now constructor.
         now eapply (redty_red (ta := de)), red_compl_empty_r.
       + econstructor.
-        eapply typing_subst1.
+        SubstSingle.eapply_typing_subst1 de.
         1: eauto using inf_conv_decl.
         now eapply algo_typing_sound.
   Qed.

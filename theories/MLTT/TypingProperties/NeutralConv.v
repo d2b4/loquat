@@ -21,11 +21,13 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences
+  DeclarativeBoundaries PropertiesDefinition WeakDeclarativeInstance
   Boundary.
+From Loquat.LibLogRel Require SubstSingle.
 
 Set Printing Primitive Projection Parameters.
 
+Import WeakDeclarativeTypingProperties.
 Import DeclarativeTypingData.
 
 (** ** Properties of neutral conversion *)
@@ -135,15 +137,15 @@ Section NeuConvProperties.
     - econstructor.
       now eapply in_ctx_wf.
     - econstructor.
-      eapply typing_subst1.
+      SubstSingle.eapply_typing_subst1 de.
       1: boundary.
       eapply prod_ty_inv.
       eauto using conv_neu_sound with boundary.
     - econstructor.
-      eapply typing_subst1.
+      SubstSingle.eapply_typing_subst1 de.
       all: eauto using conv_neu_sound with boundary.
     - econstructor.
-      eapply typing_subst1.
+      SubstSingle.eapply_typing_subst1 de.
       all: eauto using conv_neu_sound with boundary.
     - destruct n ; cbn in * ; eauto.
       all: prod_hyp_splitter ; subst.

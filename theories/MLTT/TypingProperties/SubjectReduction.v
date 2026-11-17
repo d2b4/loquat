@@ -20,9 +20,9 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries WeakDeclarativeInstance PropertiesDefinition
-  SubstConsequences Boundary ConvCtx TypeInjectivity.
+  DeclarativeBoundaries WeakDeclarativeInstance PropertiesDefinition Boundary ConvCtx TypeInjectivity.
 From Loquat.MLTT.TypingProperties Require Substitution TypeConstructors.
+From Loquat.LibLogRel Require SubstSingle.
 
 Set Printing Primitive Projection Parameters.
 
@@ -47,7 +47,7 @@ Section SubjectReduction.
       econstructor.
       1: econstructor ; gen_typing.
       etransitivity ; tea.
-      eapply typing_subst1 ; tea.
+      SubstSingle.eapply_typing_subst1 de ; tea.
       now econstructor.
     - apply termGen' in Hty as (?&((?&?&[->])&Heq)).
       econstructor ; tea.

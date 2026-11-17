@@ -13,8 +13,9 @@ From Loquat.MLTTSigmaId_WeakJ Require DeclarativeTyping DeclarativeInduction.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping DeclarativeInstances.
 From Loquat.MLTTSigmaId.TypingProperties Require Import WeakDeclarativeInstance
-  Boundary SubstConsequences Substitution.
+  Boundary Substitution.
 From Loquat.MLTTSigmaId_WeakJ_to_MLTTSigmaId Require Import Syntax.
+From Loquat.LibLogRel Require SubstSingle.
 
 Import DeclarativeTypingData WeakDeclarativeTypingProperties.
 
@@ -63,7 +64,7 @@ Proof.
   - cbn in *.
     eapply TermConv.
     + eapply TermReflCong; [|eassumption].
-      eapply (typing_subst2 (Γ := tr_ctx Γ) (A := tr A)
+      eapply (SubstSingle.typing_subst2 (ta := de) (Γ := tr_ctx Γ) (A := tr A)
         (B := tId (tr A)⟨@wk1 (tr_ctx Γ) (tr A)⟩ (tr x)⟨@wk1 (tr_ctx Γ) (tr A)⟩ (tRel 0))).
       * gen_typing.
       * eassumption.

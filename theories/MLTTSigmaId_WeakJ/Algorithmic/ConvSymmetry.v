@@ -20,12 +20,12 @@ From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping
   DeclarativeInduction AlgorithmicInstances.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences
+  DeclarativeBoundaries PropertiesDefinition WeakDeclarativeInstance
   Boundary ConvCtx TypeInjectivity SubjectReduction WhClassification NeutralConv
   DeclarativeInstance.
 From Loquat.MLTTSigmaId_WeakJ.Algorithmic Require Import BundledInstances BundledConv
   ConvSoundness ConvProperties ConvConvAlgo.
-From Loquat.LibLogRel Require SubstStability.
+From Loquat.LibLogRel Require SubstStability SubstSingle.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -128,7 +128,7 @@ Section Symmetry.
         * eapply stability.
           2: now symmetry.
           boundary.
-      + eapply typing_subst1 ; tea.
+      + SubstSingle.eapply_typing_subst1 de ; tea.
         econstructor.
         2: now symmetry.
         eapply stability ; tea.
@@ -151,7 +151,7 @@ Section Symmetry.
         * now eapply conv_ctx_refl_r.
         * eapply stability.
           2: now symmetry.
-          eapply typing_subst1.
+          SubstSingle.eapply_typing_subst1 de.
           2: eapply IHP.
           do 2 econstructor.
           boundary.
@@ -179,7 +179,7 @@ Section Symmetry.
           2: now symmetry.
           destruct IHs.
           boundary.
-      + eapply (typing_subst1 _).
+      + SubstSingle.eapply_typing_subst1 de.
         * eapply stability.
           1: now apply conv_neu_sound.
           now symmetry.
@@ -202,7 +202,7 @@ Section Symmetry.
         econstructor ; tea.
         do 2 econstructor.
         boundary.
-      + eapply (typing_subst1 _).
+      + SubstSingle.eapply_typing_subst1 de.
         * eapply stability.
           1: now apply conv_neu_sound.
           now symmetry.
@@ -231,7 +231,7 @@ Section Symmetry.
       }
       eexists; split.
       1: now econstructor.
-      eapply typing_subst1; tea.
+      SubstSingle.eapply_typing_subst1 de; tea.
       econstructor.
       eapply stability.
       1: now apply conv_neu_sound.
@@ -239,14 +239,16 @@ Section Symmetry.
     - intros * ? [ihA cA] ? [ihx cx] ? [ihP cP] ? [ihhr chr] ? [ihy cy] ? [ihe ce] [hm hn] Δ HΔ.
       assert [Γ |-[de] P[e .: y..] ≅ P'[e' .: y'..]] as hPe.
       {
-        edestruct (typing_subst2 (Γ := Γ) (A := A) (B := tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)))
+        edestruct (SubstSingle.typing_subst2 (ta := de)
+          (Γ := Γ) (A := A) (B := tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)))
           as [_ hsub]; [boundary|].
         eapply hsub; tea.
         eapply convtm_meta_conv; [tea| now bsimpl | reflexivity].
       }
       assert [Γ |-[de] P[tRefl A x .: x..] ≅ P'[tRefl A' x' .: x'..]] as hPr.
       {
-        edestruct (typing_subst2 (Γ := Γ) (A := A) (B := tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)))
+        edestruct (SubstSingle.typing_subst2 (ta := de)
+          (Γ := Γ) (A := A) (B := tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)))
           as [_ hsub]; [boundary|].
         eapply hsub; tea.
         eapply (convtm_meta_conv _ _ _ _ (tId A x x)); [| now bsimpl | reflexivity].
@@ -286,7 +288,8 @@ Section Symmetry.
     - intros * ? [ihA cA] ? [ihx cx] ? [ihP cP] ? [ihhr chr] [hm hn] Δ HΔ.
       assert [Γ |-[de] P[tRefl A x .: x..] ≅ P'[tRefl A' x' .: x'..]] as hPr.
       {
-        edestruct (typing_subst2 (Γ := Γ) (A := A) (B := tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)))
+        edestruct (SubstSingle.typing_subst2 (ta := de)
+          (Γ := Γ) (A := A) (B := tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)))
           as [_ hsub]; [boundary|].
         eapply hsub; tea.
         eapply (convtm_meta_conv _ _ _ _ (tId A x x)); [| now bsimpl | reflexivity].
@@ -364,7 +367,7 @@ Section Symmetry.
       1: now eapply ihFst.
       assert [Δ |-[ de ] B[(tFst p)..] ≅ B[(tFst q)..]]. 1:{
         eapply stability; [|now symmetry].
-        eapply typing_subst1; tea.
+        SubstSingle.eapply_typing_subst1 de; tea.
         eapply boundary, sig_ty_inv in ihp as [].
         now econstructor.
       }

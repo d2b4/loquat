@@ -18,9 +18,10 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction AlgorithmicJudgments AlgorithmicInstances.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences
+  DeclarativeBoundaries PropertiesDefinition WeakDeclarativeInstance
   Boundary ConvCtx TypeInjectivity SubjectReduction DeclarativeInstance.
 From Loquat.MLTT.Algorithmic Require Import BundledInstances.
+From Loquat.LibLogRel Require SubstSingle.
 
 Import DeclarativeTypingProperties AlgorithmicTypingData BundledTypingData.
 
@@ -147,7 +148,7 @@ Section BundledTyping.
       split ; [|split ; [econstructor|]] ; eauto.
       intros ? (?&(?&?&[->])&?)%termGen'.
       etransitivity ; tea.
-      eapply typing_subst1 ; tea.
+      SubstSingle.eapply_typing_subst1 de ; tea.
       1: now eapply TermRefl.
       now eapply prod_ty_inj.
     - intros.
@@ -167,7 +168,7 @@ Section BundledTyping.
         by (econstructor ; tea ; now econstructor).
       assert [Γ |-[ de ] P[tZero..]].
       {
-        eapply typing_subst1.
+        SubstSingle.eapply_typing_subst1 de.
         1: now econstructor.
         now eapply IHP.
       }

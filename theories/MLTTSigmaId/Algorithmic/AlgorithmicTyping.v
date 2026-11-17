@@ -17,11 +17,12 @@
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping AlgorithmicInstances.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeBoundaries
-  PropertiesDefinition SubstConsequences Boundary TypeInjectivity
+  PropertiesDefinition WeakDeclarativeInstance Boundary TypeInjectivity
   SubjectReduction DeclarativeInstance.
 From Loquat.MLTTSigmaId.Algorithmic Require Import BundledInstances
   ConvSoundness TypingSoundness ConvWeakening ConvNeuInstance TypingWeakening
   TypingShapes.
+From Loquat.LibLogRel Require SubstSingle.
 
 (** ** The algorithmic instance *)
 
@@ -110,7 +111,7 @@ Module AlgorithmicTypingTyProperties.
         1: constructor.
         eapply ty_conv_compl.
         now etransitivity.
-      + eapply typing_subst1 ; tea.
+      + SubstSingle.eapply_typing_subst1 de ; tea.
         econstructor.
         now eapply inf_conv_decl.
     - intros_bn.
@@ -131,7 +132,7 @@ Module AlgorithmicTypingTyProperties.
       + econstructor ; tea.
         now eapply ty_conv_compl.
       + econstructor.
-        eapply typing_subst1.
+        SubstSingle.eapply_typing_subst1 de.
         1: eauto using inf_conv_decl.
         now eapply algo_typing_sound.
     - intros_bn.
@@ -140,7 +141,7 @@ Module AlgorithmicTypingTyProperties.
         2: now constructor.
         now eapply (redty_red (ta := de)), red_compl_empty_r.
       + econstructor.
-        eapply typing_subst1.
+        SubstSingle.eapply_typing_subst1 de.
         1: eauto using inf_conv_decl.
         now eapply algo_typing_sound.
     - intros_bn.
@@ -159,7 +160,7 @@ Module AlgorithmicTypingTyProperties.
       pose proof bun_inf_conv_conv as [?[?[]]]%red_compl_sig_r .
       econstructor; tea.
       1: do 2 econstructor; tea; [now eapply (redty_red (ta:=de))|constructor].
-      eapply typing_subst1; tea.
+      SubstSingle.eapply_typing_subst1 de; tea.
       eapply TermConv; refold ; [|now symmetry].
       econstructor. eapply TermRefl.
       now eapply inf_conv_decl.
@@ -179,7 +180,7 @@ Module AlgorithmicTypingTyProperties.
       econstructor; tea.
       + econstructor; tea; econstructor; tea.
         all: now eapply ty_conv_compl.
-      + econstructor; eapply typing_subst2; tea.
+      + econstructor; SubstSingle.eapply_typing_subst2 de; tea.
         cbn; now rewrite 2!wk1_ren_on, 2!shift_one_eq.
   Qed.
 

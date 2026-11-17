@@ -18,9 +18,9 @@
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import
-  DeclarativeBoundaries WeakDeclarativeInstance PropertiesDefinition
-  SubstConsequences Boundary ConvCtx TypeInjectivity.
+  DeclarativeBoundaries WeakDeclarativeInstance PropertiesDefinition Boundary ConvCtx TypeInjectivity.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Substitution TypeConstructors.
+From Loquat.LibLogRel Require SubstSingle.
 
 Set Printing Primitive Projection Parameters.
 
@@ -45,7 +45,7 @@ Section SubjectReduction.
       econstructor.
       1: econstructor ; gen_typing.
       etransitivity ; tea.
-      eapply typing_subst1 ; tea.
+      SubstSingle.eapply_typing_subst1 de ; tea.
       now econstructor.
     - apply termGen' in Hty as (?&((?&?&[->])&Heq)).
       econstructor ; tea.
@@ -82,7 +82,7 @@ Section SubjectReduction.
       apply termGen' in h as [?[[->] u]].
       destruct (sig_ty_inj _ _ _ _ _ u).
       assert [Γ |- B[(tFst (tPair A0 B a b))..] ≅ A].
-      1:{ etransitivity; tea. eapply typing_subst1; tea.
+      1:{ etransitivity; tea. SubstSingle.eapply_typing_subst1 de; tea.
         eapply TermConv; refold. 2: now symmetry.
         eapply TermRefl; refold; gen_typing.
       }

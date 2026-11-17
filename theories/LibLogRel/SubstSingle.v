@@ -21,6 +21,8 @@
     substitutions' typing proved once (well_subst_shift,
     conv_subst_single, well_subst_map1, conv_subst_map1), and the
     substitution's laws rewritten in place of AutoSubst's tactics.
+    The tactics eapply_typing_subst1 and eapply_typing_subst2, written
+    here, apply typing_subst1 and typing_subst2 at a system's tag.
 
     System: LibLogRel. Layer: syntactic metatheory.
 
@@ -177,3 +179,22 @@ Section SubstSingle.
   Qed.
 
 End SubstSingle.
+
+(** [eapply typing_subst1] and [eapply typing_subst2] at a system's
+    tag [ta], their instances found first, at the type of the goal's
+    last argument, a term: applied directly, the evars of the lemmas'
+    classes would unify with any of the four judgments, and [eapply]
+    would take the wrong component of the product. *)
+Ltac eapply_typing_subst1 ta :=
+  let hs := fresh "hs" in
+  lazymatch goal with |- _ ?x =>
+    let T := type of x in
+    epose proof (typing_subst1 (term := T) (ta := ta)) as hs
+  end; eapply hs; clear hs.
+
+Ltac eapply_typing_subst2 ta :=
+  let hs := fresh "hs" in
+  lazymatch goal with |- _ ?x =>
+    let T := type of x in
+    epose proof (typing_subst2 (term := T) (ta := ta)) as hs
+  end; eapply hs; clear hs.

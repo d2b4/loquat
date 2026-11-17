@@ -20,9 +20,9 @@ From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences
+  DeclarativeBoundaries PropertiesDefinition WeakDeclarativeInstance
   Boundary ConvCtx TypeInjectivity NeutralConv.
-From Loquat.LibLogRel Require SubstStability.
+From Loquat.LibLogRel Require SubstStability SubstSingle.
 
 Set Printing Primitive Projection Parameters.
 
@@ -45,7 +45,7 @@ Section NeuConvPER.
     assert [|- Γ] by boundary.
     assert [Γ |- P[tRefl A x .: x..] ≅ P'[tRefl A' x' .: x'..]].
     1:{
-      eapply typing_subst2; tea.
+      SubstSingle.eapply_typing_subst2 de; tea.
       cbn; rewrite 2!wk1_ren_on, 2!shift_one_eq.
       now econstructor.
     }
@@ -67,7 +67,7 @@ Section NeuConvPER.
     - assert [Γ |- a' ≅ a : A] by now eapply TermSym.
       econstructor.
       1: econstructor ; eauto.
-      eapply typing_subst1 ; eauto.
+      SubstSingle.eapply_typing_subst1 de ; eauto.
       constructor.
       eapply prod_ty_inv.
       eauto using conv_neu_sound with boundary.
@@ -77,24 +77,24 @@ Section NeuConvPER.
       + now eapply TypeSym.
       + econstructor.
         1: now eapply TermSym.
-        eapply typing_subst1 ; tea.
+        SubstSingle.eapply_typing_subst1 de ; tea.
         do 2 constructor.
         boundary.
       + eapply TermConv ; refold.
         1: now eapply TermSym.
         eapply elimSuccHypTy_conv ; boundary.
-      + eapply TypeSym, typing_subst1 ; eauto using conv_neu_sound.
+      + eapply TypeSym; SubstSingle.eapply_typing_subst1 de ; eauto using conv_neu_sound.
 
     - econstructor.
       1: econstructor ; eauto.
       + now eapply TypeSym.
-      + eapply TypeSym, typing_subst1 ; eauto using conv_neu_sound.
+      + eapply TypeSym; SubstSingle.eapply_typing_subst1 de ; eauto using conv_neu_sound.
 
     - now econstructor.
 
     - econstructor.
       1: econstructor ; eauto.
-      eapply typing_subst1.
+      SubstSingle.eapply_typing_subst1 de.
       + econstructor.
         eapply TermSym.
         now eapply conv_neu_sound.
@@ -122,7 +122,7 @@ Section NeuConvPER.
           now econstructor.
       + econstructor.
         1: now eapply TermSym.
-        eapply typing_subst2 ; eauto with boundary.
+        SubstSingle.eapply_typing_subst2 de ; eauto with boundary.
         econstructor ; cbn in *.
         1: now econstructor.
         replace (tId _[_] _[_] _) with (tId A x x) by now bsimpl.
@@ -133,7 +133,7 @@ Section NeuConvPER.
         1: now eapply TermSym.
         now econstructor.
       + eapply TypeSym ; refold.
-        eapply typing_subst2 ; eauto with boundary.
+        SubstSingle.eapply_typing_subst2 de ; eauto with boundary.
         cbn.
         eapply convtm_meta_conv ; eauto using conv_neu_sound.
         now bsimpl.
@@ -182,19 +182,19 @@ Section NeuConvPER.
 
     - eapply termGen' in Hty as [? [(?&?&[-> []%IHHconv%prod_ty_inj])]].
       eapply TypeTrans ; tea.
-      eapply typing_subst1.
+      SubstSingle.eapply_typing_subst1 de.
       2: eassumption.
       econstructor ; eauto.
       now eapply TypeSym.
 
     - eapply termGen' in Hty as [? [[->]]].
       eapply TypeTrans ; tea.
-      eapply typing_subst1 ; tea.
+      SubstSingle.eapply_typing_subst1 de ; tea.
       now eapply conv_neu_sound.
 
     - eapply termGen' in Hty as [? [[->]]].
       eapply TypeTrans ; tea.
-      eapply typing_subst1 ; tea.
+      SubstSingle.eapply_typing_subst1 de ; tea.
       now eapply conv_neu_sound.
 
     - eapply termGen' in Hty as [? [(?&?&[-> []%IHHconv%sig_ty_inj])]].
@@ -202,14 +202,14 @@ Section NeuConvPER.
 
     - eapply termGen' in Hty as [? [(?&?&[-> []%IHHconv%sig_ty_inj])]].
       eapply TypeTrans ; tea.
-      eapply typing_subst1.
+      SubstSingle.eapply_typing_subst1 de.
       2: eassumption.
       econstructor ; eauto.
       now eapply conv_neu_sound.
 
     - eapply termGen' in Hty as [? [[->]]] ; refold.
       eapply TypeTrans ; tea.
-      eapply typing_subst2 ; tea.
+      SubstSingle.eapply_typing_subst2 de ; tea.
       1: boundary.
       cbn.
       eapply convtm_meta_conv.
@@ -263,7 +263,7 @@ Section NeuConvPER.
       + now eapply TypeTrans.
       + eapply TermTrans ; tea.
         econstructor ; tea.
-        eapply TypeSym, typing_subst1 ; tea.
+        eapply TypeSym; SubstSingle.eapply_typing_subst1 de ; tea.
         do 2 econstructor ; boundary.
       + eapply TermTrans ; tea.
         econstructor ; tea.
@@ -302,7 +302,7 @@ Section NeuConvPER.
           now econstructor.
       + eapply TermTrans ; tea ; refold.
         econstructor ; tea.
-        eapply typing_subst2 ; eauto ; cycle -1.
+        SubstSingle.eapply_typing_subst2 de ; eauto ; cycle -1.
         * now apply TypeSym.
         * boundary.
         * now apply TermSym.

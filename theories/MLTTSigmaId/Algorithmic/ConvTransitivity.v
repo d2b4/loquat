@@ -15,11 +15,12 @@
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping AlgorithmicInstances.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeBoundaries
-  PropertiesDefinition SubstConsequences Boundary ConvCtx
+  PropertiesDefinition WeakDeclarativeInstance Boundary ConvCtx
   TypeInjectivity SubjectReduction WhClassification NeutralConv NeutralConvPER
   DeclarativeInstance.
 From Loquat.MLTTSigmaId.Algorithmic Require Import BundledInstances BundledConv
   ConvSoundness ConvProperties.
+From Loquat.LibLogRel Require SubstSingle.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -130,7 +131,7 @@ Section Transitivity.
       split.
       + econstructor ; tea.
         now eapply IHt.
-      + eapply typing_subst1 ; tea.
+      + SubstSingle.eapply_typing_subst1 de ; tea.
         econstructor.
         1: now eapply IHt.
         now symmetry.
@@ -145,7 +146,7 @@ Section Transitivity.
           boundary.
         * eapply IHz ; tea.
           symmetry.
-          eapply typing_subst1.
+          SubstSingle.eapply_typing_subst1 de.
           2: eapply IHP.
           do 2 econstructor.
           boundary.
@@ -154,7 +155,7 @@ Section Transitivity.
           destruct IHP.
           eapply elimSuccHypTy_conv ; tea.
           all: now boundary.
-      + eapply typing_subst1 ; tea.
+      + SubstSingle.eapply_typing_subst1 de ; tea.
         1: now eapply conv_neu_sound.
         eapply IHP.
     - intros * ? IHe ? IHP ? ? ? ? * ? Hconv.
@@ -166,7 +167,7 @@ Section Transitivity.
         econstructor ; tea.
         do 2 econstructor.
         boundary.
-      + eapply typing_subst1 ; tea.
+      + SubstSingle.eapply_typing_subst1 de ; tea.
         1: now eapply conv_neu_sound.
         eapply IHP.
     - intros * ? [ih ?] [] * ? hconv.
@@ -177,7 +178,7 @@ Section Transitivity.
       inversion hconv; subst; clear hconv; refold.
       edestruct ih as [? []%sig_ty_inj]; tea.
       split; [now econstructor|].
-      eapply typing_subst1; tea.
+      SubstSingle.eapply_typing_subst1 de; tea.
       econstructor.
       now eapply conv_neu_sound.
     - intros * hconve [ihe ?] ? [ihP] ? [ihhr] [hm hn] * ? hconv.
@@ -194,11 +195,11 @@ Section Transitivity.
         * eapply ihP; tea; symmetry.
           eapply idElimMotiveCtxConv ; tea ; eapply idElimMotiveCtx.
         * eapply ihhr; tea; symmetry.
-          eapply typing_subst2; tea.
+          SubstSingle.eapply_typing_subst2 de; tea.
           1: boundary.
           cbn; rewrite 2!wk1_ren_on, 2!shift_one_eq.
           now econstructor.
-      + eapply typing_subst2; tea.
+      + SubstSingle.eapply_typing_subst2 de; tea.
         1: boundary.
         cbn; rewrite 2!wk1_ren_on, 2!shift_one_eq.
         econstructor; tea.
@@ -286,7 +287,7 @@ Section Transitivity.
       econstructor ; tea.
       1: eapply ihFst ; tea; now econstructor.
       eapply ihSnd; tea.
-      eapply typing_subst1; tea.
+      SubstSingle.eapply_typing_subst1 de; tea.
       symmetry.
       now econstructor.
     - intros * ? [ihA] ? [ihx] ? [ihy] ??? * ? r%red_compl_univ_r hconv.

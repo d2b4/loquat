@@ -18,9 +18,8 @@
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping DeclarativeInduction.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries WeakDeclarativeInstance PropertiesDefinition
-  SubstConsequences.
-From Loquat.LibLogRel Require SubstStability.
+  DeclarativeBoundaries WeakDeclarativeInstance PropertiesDefinition.
+From Loquat.LibLogRel Require SubstStability SubstSingle.
 
 Set Printing Primitive Projection Parameters.
 
@@ -97,22 +96,22 @@ Section Boundary.
     - intros.
       now econstructor.
     - intros.
-      now eapply typing_subst1, prod_ty_inv.
+      now (SubstSingle.eapply_typing_subst1 de; [..|eapply prod_ty_inv]).
     - intros; gen_typing.
     - intros; gen_typing.
     - intros.
-      now eapply typing_subst1.
+      now SubstSingle.eapply_typing_subst1 de.
     - intros; gen_typing.
     - intros.
-      now eapply typing_subst1.
+      now SubstSingle.eapply_typing_subst1 de.
     - intros; gen_typing.
     - intros. now eapply sig_ty_inv.
     - intros.
-      eapply typing_subst1.
+      SubstSingle.eapply_typing_subst1 de.
       + now econstructor.
       + now eapply sig_ty_inv.
     - intros; now econstructor.
-    - intros; eapply typing_subst2; tea.
+    - intros; SubstSingle.eapply_typing_subst2 de; tea.
       1: gen_typing.
       cbn; now rewrite 2!wk1_ren_on, 2!shift_one_eq.
     - intros * ? _ ? [] ? [].
@@ -133,10 +132,10 @@ Section Boundary.
       all: now econstructor.
     - intros.
       split.
-      + now eapply typing_subst1.
+      + now SubstSingle.eapply_typing_subst1 de.
       + econstructor ; tea.
         now econstructor.
-      + now eapply typing_subst1.
+      + now SubstSingle.eapply_typing_subst1 de.
     - intros * ? _ ? [] ? [].
       split.
       + easy.
@@ -148,13 +147,13 @@ Section Boundary.
         now symmetry.
     - intros * ? [] ? [].
       split.
-      + eapply typing_subst1.
+      + SubstSingle.eapply_typing_subst1 de.
         1: eassumption.
         now eapply prod_ty_inv.
       + now econstructor.
       + econstructor.
         1: now econstructor.
-        eapply typing_subst1.
+        SubstSingle.eapply_typing_subst1 de.
         1: now symmetry.
         econstructor.
         now eapply prod_ty_inv.
@@ -180,34 +179,34 @@ Section Boundary.
       all: now eapply prod_ty_inv.
     - intros * ? [] ; split ; gen_typing.
     - intros * ? [] ? [] ? [] ? []; split.
-      + now eapply typing_subst1.
+      + now SubstSingle.eapply_typing_subst1 de.
       + gen_typing.
       + eapply ty_conv.
         assert [Γ |-[de] tNat ≅ tNat] by now constructor.
         1: eapply ty_natElim; tea; eapply ty_conv; tea.
-        * eapply typing_subst1; tea; do 2 constructor; boundary.
+        * SubstSingle.eapply_typing_subst1 de; tea; do 2 constructor; boundary.
         * eapply elimSuccHypTy_conv ; tea.
           now boundary.
-        * symmetry; now eapply typing_subst1.
+        * symmetry; now SubstSingle.eapply_typing_subst1 de.
     - intros **; split; tea.
       eapply ty_natElim; tea; constructor; boundary.
     - intros **.
       assert [Γ |- tSucc n : tNat] by now constructor.
-      assert [Γ |- P[(tSucc n)..]] by now eapply typing_subst1.
+      assert [Γ |- P[(tSucc n)..]] by now SubstSingle.eapply_typing_subst1 de.
       split; tea.
       2: eapply ty_simple_app.
       1,5: now eapply ty_natElim.
       2: tea.
-      1: now eapply typing_subst1.
+      1: now SubstSingle.eapply_typing_subst1 de.
       replace (arr _ _) with (arr P P[tSucc (tRel 0)]⇑)[n..] by now bsimpl.
       eapply ty_app; tea.
     - intros * ? [] ? []; split.
-      + now eapply typing_subst1.
+      + now SubstSingle.eapply_typing_subst1 de.
       + gen_typing.
       + eapply ty_conv.
         assert [Γ |-[de] tEmpty ≅ tEmpty] by now constructor.
         1: eapply ty_emptyElim; tea; eapply ty_conv; tea.
-        * symmetry; now eapply typing_subst1.
+        * symmetry; now SubstSingle.eapply_typing_subst1 de.
     - intros * ??? [] ? []; split; tea.
       1: gen_typing.
       constructor; tea.
@@ -222,7 +221,7 @@ Section Boundary.
           now symmetry.
         * now econstructor.
         * econstructor ; tea.
-          eapply typing_subst1 ; tea.
+          SubstSingle.eapply_typing_subst1 de ; tea.
           now econstructor.
       + symmetry.
         econstructor ; eauto.
@@ -231,7 +230,7 @@ Section Boundary.
           now symmetry.
         * now econstructor.
         * econstructor ; tea.
-          eapply typing_subst1 ; tea.
+          SubstSingle.eapply_typing_subst1 de ; tea.
       + symmetry.
         econstructor ; eauto.
     - intros.
@@ -245,20 +244,20 @@ Section Boundary.
     - intros * ? _ ? _ ????; split; tea.
       now do 2 econstructor.
     - intros * ? []; split; tea.
-      1: eapply typing_subst1; [gen_typing| now eapply sig_ty_inv].
+      1: SubstSingle.eapply_typing_subst1 de; [gen_typing| now eapply sig_ty_inv].
       1: gen_typing.
       econstructor. 1: now econstructor.
-      symmetry; eapply typing_subst1.
+      symmetry; SubstSingle.eapply_typing_subst1 de.
       1: now eapply TermFstCong.
       econstructor; now eapply sig_ty_inv.
     - intros * ? _ ? _ ????.
       assert [Γ |- tFst (tPair A B a b) : A] by now do 2 econstructor.
       assert [Γ |- tFst (tPair A B a b) ≅ a : A] by now econstructor.
       split.
-      + eapply typing_subst1; tea.
+      + SubstSingle.eapply_typing_subst1 de; tea.
       + now do 2 econstructor.
       + econstructor; tea.
-        symmetry; eapply typing_subst1; tea.
+        symmetry; SubstSingle.eapply_typing_subst1 de; tea.
         now econstructor.
     - intros; prod_hyp_splitter; split; tea; econstructor; tea.
       all: eapply wfTermConv; tea; now econstructor.
@@ -270,18 +269,18 @@ Section Boundary.
       assert [|- Γ] by gen_typing.
       assert [|- Γ,, A'] by now econstructor.
       split.
-      1: eapply typing_subst2; tea; cbn; now rewrite 2!wk1_ren_on, 2!shift_one_eq.
+      1: SubstSingle.eapply_typing_subst2 de; tea; cbn; now rewrite 2!wk1_ren_on, 2!shift_one_eq.
       1: now econstructor.
       econstructor.
       1: econstructor; tea; try eapply wfTermConv; refold; tea.
       + eapply SubstStability.stability_ty ; tea.
         2: eapply _idElimMotiveCtxConv; tea; try now boundary + eapply SubstStability.ctx_refl.
         1,2: eapply idElimMotiveCtx; tea; now eapply wfTermConv.
-      + eapply typing_subst2; tea.
+      + SubstSingle.eapply_typing_subst2 de; tea.
         cbn; rewrite 2!wk1_ren_on, 2!shift_one_eq.
         now econstructor.
       + now econstructor.
-      + symmetry; eapply typing_subst2; tea.
+      + symmetry; SubstSingle.eapply_typing_subst2 de; tea.
         cbn; rewrite 2!wk1_ren_on, 2!shift_one_eq; tea.
     - intros; prod_hyp_splitter.
       assert [|- Γ] by gen_typing.
@@ -292,11 +291,11 @@ Section Boundary.
         symmetry; econstructor; tea; etransitivity; tea; now symmetry.
       }
       split; tea.
-      + eapply typing_subst2; tea.
+      + SubstSingle.eapply_typing_subst2 de; tea.
         cbn; now rewrite 2!wk1_ren_on, 2!shift_one_eq.
       + econstructor; tea.
       + econstructor; tea.
-        eapply typing_subst2; tea.
+        SubstSingle.eapply_typing_subst2 de; tea.
         2: now econstructor.
         cbn; rewrite 2!wk1_ren_on, 2!shift_one_eq.
         now econstructor.

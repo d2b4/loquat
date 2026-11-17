@@ -25,9 +25,10 @@ From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstance
   AlgorithmicJudgments AlgorithmicInstances.
 From Loquat.MLTT.TypingProperties Require Import PropertiesDefinition
   DeclarativeInstance Substitution TypeConstructors Normalisation NormalisationDefinition
-  SubstConsequences Boundary.
+  WeakDeclarativeInstance Boundary.
 From Loquat.MLTT.Algorithmic Require Import TypingSoundness TypingWeakening.
 From Loquat.MLTT.Checker Require Import DecisionBasics ConvDecisionClosed.
+From Loquat.LibLogRel Require SubstSingle.
 
 Import DeclarativeTypingProperties AlgorithmicTypingData AlgorithmicTypedConvData.
 
@@ -213,7 +214,7 @@ Proof.
     2: right ; intros T H ; inversion H ; subst ; eauto.
     eapply algo_typing_sound in HP as HP' ; tea.
     destruct (check_dec Γ hz P[tZero..] HΓ) as [Hz|Hz].
-    1: eapply typing_subst1 ; tea ; now econstructor.
+    1: SubstSingle.eapply_typing_subst1 de ; tea ; now econstructor.
     1: exact (fst (IHz Γ HΓ)).
     2: right ; intros T H ; inversion H ; subst ; eauto.
     destruct (check_dec Γ hs (elimSuccHypTy P) HΓ) as [Hs|Hs].

@@ -16,11 +16,12 @@
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping AlgorithmicInstances.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeProperties
-  PropertiesDefinition SubstConsequences Boundary TypeInjectivity
+  PropertiesDefinition WeakDeclarativeInstance Boundary TypeInjectivity
   DeclarativeInstance.
 From Loquat.MLTTSigmaId.Algorithmic Require Import BundledInstances
   ConvSoundness TypingSoundness ConvWeakening TypingWeakening TypingShapes
   AlgorithmicTyping.
+From Loquat.LibLogRel Require SubstSingle.
 
 (** ** The algorithmic instance *)
 
@@ -66,7 +67,7 @@ Module AlgorithmicTypingProperties.
         1: now do 2 econstructor.
         econstructor ; tea.
         now eapply ty_conv_compl.
-      + eapply typing_subst1 ; tea.
+      + SubstSingle.eapply_typing_subst1 de ; tea.
         econstructor.
         now eapply inf_conv_decl.
     - intros * HP Hz Hs.
@@ -97,7 +98,7 @@ Module AlgorithmicTypingProperties.
           now eapply (redty_red (ta := de)).
         * econstructor ; tea.
           eapply ty_conv_compl ; now etransitivity.
-        * eapply typing_subst1 ; tea.
+        * SubstSingle.eapply_typing_subst1 de ; tea.
           econstructor.
           now eapply inf_conv_decl.
       + now apply redalg_app.
@@ -116,7 +117,7 @@ Module AlgorithmicTypingProperties.
       + econstructor ; tea.
         now eapply ty_conv_compl.
       + econstructor.
-        eapply typing_subst1.
+        SubstSingle.eapply_typing_subst1 de.
         all: eapply algo_typing_sound ; tea.
         2: now econstructor.
         econstructor ; tea.
@@ -133,7 +134,7 @@ Module AlgorithmicTypingProperties.
       1: econstructor ; tea.
       1: econstructor ; tea.
       + econstructor.
-        eapply typing_subst1.
+        SubstSingle.eapply_typing_subst1 de.
         all: eapply algo_typing_sound ; tea.
         2: now econstructor.
         econstructor ; tea.
@@ -162,7 +163,7 @@ Module AlgorithmicTypingProperties.
         2: reflexivity.
         2: now constructor.
         do 2 (econstructor; tea); now eapply ty_conv_compl.
-      + eapply TypeRefl; eapply typing_subst1.
+      + eapply TypeRefl; SubstSingle.eapply_typing_subst1 de.
         2: now eapply algo_typing_sound.
         do 2 econstructor.
         * boundary.
@@ -175,7 +176,7 @@ Module AlgorithmicTypingProperties.
       2: now apply redalg_snd.
       econstructor; tea.
       1: do 2 econstructor; tea; [now eapply (redty_red (ta:=de))|now constructor].
-      eapply typing_subst1 ; tea.
+      SubstSingle.eapply_typing_subst1 de ; tea.
       eapply TermRefl; eapply wfTermConv; refold; [|now symmetry].
       econstructor; now eapply inf_conv_decl.
   Qed.
@@ -207,7 +208,7 @@ Module AlgorithmicTypingProperties.
         4: econstructor; tea; econstructor; tea.
         all: eapply ty_conv_compl; tea.
         now etransitivity.
-      + econstructor; eapply typing_subst2; tea.
+      + econstructor; SubstSingle.eapply_typing_subst2 de; tea.
         cbn; rewrite 2!wk1_ren_on, 2!shift_one_eq.
         econstructor; [econstructor; tea|tea].
         now econstructor.
@@ -220,7 +221,7 @@ Module AlgorithmicTypingProperties.
       econstructor; tea.
       + econstructor; tea; econstructor; tea.
         all: now eapply ty_conv_compl.
-      + econstructor; eapply typing_subst2; tea.
+      + econstructor; SubstSingle.eapply_typing_subst2 de; tea.
         cbn; now rewrite 2!wk1_ren_on, 2!shift_one_eq.
   Qed.
 

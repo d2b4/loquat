@@ -18,8 +18,9 @@
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeInstances.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import
-  PropertiesDefinition SubstConsequences ConvCtx SubjectReduction
+  PropertiesDefinition WeakDeclarativeInstance ConvCtx SubjectReduction
   NeutralConv DeclarativeInstance.
+From Loquat.LibLogRel Require SubstSingle.
 
 Set Printing Primitive Projection Parameters.
 
@@ -63,7 +64,7 @@ Section ElimInvariants.
     1: eassumption.
     econstructor ; tea.
     symmetry.
-    eapply typing_subst1 ; tea.
+    SubstSingle.eapply_typing_subst1 de ; tea.
     gen_typing.
   Qed.
 

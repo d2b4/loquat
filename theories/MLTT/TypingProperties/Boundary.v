@@ -19,9 +19,8 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries WeakDeclarativeInstance PropertiesDefinition
-  SubstConsequences.
-From Loquat.LibLogRel Require SubstStability.
+  DeclarativeBoundaries WeakDeclarativeInstance PropertiesDefinition.
+From Loquat.LibLogRel Require SubstStability SubstSingle.
 
 Set Printing Primitive Projection Parameters.
 
@@ -61,14 +60,14 @@ Section Boundary.
     - intros.
       now econstructor.
     - intros.
-      now eapply typing_subst1, prod_ty_inv.
+      now (SubstSingle.eapply_typing_subst1 de; [..|eapply prod_ty_inv]).
     - intros; gen_typing.
     - intros; gen_typing.
     - intros.
-      now eapply typing_subst1.
+      now SubstSingle.eapply_typing_subst1 de.
     - intros; gen_typing.
     - intros.
-      now eapply typing_subst1.
+      now SubstSingle.eapply_typing_subst1 de.
     - intros * ? _ ? [] ? [].
       split.
       all: constructor ; tea.
@@ -80,10 +79,10 @@ Section Boundary.
       all: now econstructor.
     - intros.
       split.
-      + now eapply typing_subst1.
+      + now SubstSingle.eapply_typing_subst1 de.
       + econstructor ; tea.
         now econstructor.
-      + now eapply typing_subst1.
+      + now SubstSingle.eapply_typing_subst1 de.
     - intros * ? _ ? [] ? [].
       split.
       + easy.
@@ -95,13 +94,13 @@ Section Boundary.
         now symmetry.
     - intros * ? [] ? [].
       split.
-      + eapply typing_subst1.
+      + SubstSingle.eapply_typing_subst1 de.
         1: eassumption.
         now eapply prod_ty_inv.
       + now econstructor.
       + econstructor.
         1: now econstructor.
-        eapply typing_subst1.
+        SubstSingle.eapply_typing_subst1 de.
         1: now symmetry.
         econstructor.
         now eapply prod_ty_inv.
@@ -127,34 +126,34 @@ Section Boundary.
       all: now eapply prod_ty_inv.
     - intros * ? [] ; split ; gen_typing.
     - intros * ? [] ? [] ? [] ? []; split.
-      + now eapply typing_subst1.
+      + now SubstSingle.eapply_typing_subst1 de.
       + gen_typing.
       + eapply ty_conv.
         assert [Γ |-[de] tNat ≅ tNat] by now constructor.
         1: eapply ty_natElim; tea; eapply ty_conv; tea.
-        * eapply typing_subst1; tea; do 2 constructor; boundary.
+        * SubstSingle.eapply_typing_subst1 de; tea; do 2 constructor; boundary.
         * eapply elimSuccHypTy_conv ; tea.
           now boundary.
-        * symmetry; now eapply typing_subst1.
+        * symmetry; now SubstSingle.eapply_typing_subst1 de.
     - intros **; split; tea.
       eapply ty_natElim; tea; constructor; boundary.
     - intros **.
       assert [Γ |- tSucc n : tNat] by now constructor.
-      assert [Γ |- P[(tSucc n)..]] by now eapply typing_subst1.
+      assert [Γ |- P[(tSucc n)..]] by now SubstSingle.eapply_typing_subst1 de.
       split; tea.
       2: eapply ty_simple_app.
       1,5: now eapply ty_natElim.
       2: tea.
-      1: now eapply typing_subst1.
+      1: now SubstSingle.eapply_typing_subst1 de.
       replace (arr _ _) with (arr P P[tSucc (tRel 0)]⇑)[n..] by now bsimpl.
       eapply ty_app; tea.
     - intros * ? [] ? []; split.
-      + now eapply typing_subst1.
+      + now SubstSingle.eapply_typing_subst1 de.
       + gen_typing.
       + eapply ty_conv.
         assert [Γ |-[de] tEmpty ≅ tEmpty] by now constructor.
         1: eapply ty_emptyElim; tea; eapply ty_conv; tea.
-        * symmetry; now eapply typing_subst1.
+        * symmetry; now SubstSingle.eapply_typing_subst1 de.
     - intros * ? [] ? [].
       split ; gen_typing.
     - intros * ? [].

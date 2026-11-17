@@ -502,8 +502,6 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
      and `SubstSingle.v`, whose hypotheses are the classes of
      `SubstProperties.v` since 2026-11-16, are retired in parts, each
      having the callers use the library's lemma:
-     - `typing_subst1` and `typing_subst2` in D1, D2 and D2-W (about
-       260 caller lines);
      - `SubstitutionBasics.v` and `subst_refl` of
        `SubstitutionConv.v` in D3 and D5.
   2. Normalization and gluing copies, C2 to C5, once (p5) adopts a

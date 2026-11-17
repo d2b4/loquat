@@ -24,10 +24,12 @@ From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping Declar
   DeclarativeInduction.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import
   DeclarativeProperties DeclarativeBoundaries PropertiesDefinition
-  SubstConsequences Boundary.
+  WeakDeclarativeInstance Boundary.
+From Loquat.LibLogRel Require SubstSingle.
 
 Set Printing Primitive Projection Parameters.
 
+Import WeakDeclarativeTypingProperties.
 Import DeclarativeTypingData.
 
 (** ** Properties of neutral conversion *)
@@ -196,26 +198,26 @@ Section NeuConvProperties.
     - econstructor.
       now eapply in_ctx_wf.
     - econstructor.
-      eapply typing_subst1.
+      SubstSingle.eapply_typing_subst1 de.
       1: boundary.
       eapply prod_ty_inv.
       eauto using conv_neu_sound with boundary.
     - econstructor.
-      eapply typing_subst1.
+      SubstSingle.eapply_typing_subst1 de.
       all: eauto using conv_neu_sound with boundary.
     - econstructor.
-      eapply typing_subst1.
+      SubstSingle.eapply_typing_subst1 de.
       all: eauto using conv_neu_sound with boundary.
     - econstructor.
       eapply sig_ty_inv.
       eauto using conv_neu_sound with boundary.
     - econstructor.
-      eapply typing_subst1.
+      SubstSingle.eapply_typing_subst1 de.
       1: econstructor.
       2: eapply sig_ty_inv.
       all: eauto using conv_neu_sound with boundary.
     - econstructor.
-      eapply typing_subst2 ; last first.
+      SubstSingle.eapply_typing_subst2 de ; last first.
       + boundary.
       + cbn.
         eapply typing_meta_conv.

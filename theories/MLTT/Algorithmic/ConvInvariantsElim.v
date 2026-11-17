@@ -21,8 +21,9 @@ From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstance
   DeclarativeInduction.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
   DeclarativeBoundaries PropertiesDefinition
-  SubstConsequences Boundary ConvCtx TypeInjectivity
+  WeakDeclarativeInstance Boundary ConvCtx TypeInjectivity
   SubjectReduction NeutralConv NeutralConvPER DeclarativeInstance.
+From Loquat.LibLogRel Require SubstSingle.
 
 Set Printing Primitive Projection Parameters.
 
@@ -66,7 +67,7 @@ Section ElimInvariants.
     1: eassumption.
     econstructor ; tea.
     symmetry.
-    eapply typing_subst1 ; tea.
+    SubstSingle.eapply_typing_subst1 de ; tea.
     gen_typing.
   Qed.
 

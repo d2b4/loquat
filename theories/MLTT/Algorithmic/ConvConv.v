@@ -18,11 +18,12 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
   AlgorithmicJudgments AlgorithmicInstances.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences Boundary
+  DeclarativeBoundaries PropertiesDefinition WeakDeclarativeInstance Boundary
   ConvCtx TypeInjectivity SubjectReduction WhClassification NeutralConv
   DeclarativeInstance.
 From Loquat.MLTT.Algorithmic Require Import BundledInstances BundledConv
   ConvProperties.
+From Loquat.LibLogRel Require SubstSingle.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -84,7 +85,7 @@ Section AlgoConvConv.
       eexists ; split.
       + econstructor ; tea.
         now eapply IHt.
-      + eapply typing_subst1 ; tea.
+      + SubstSingle.eapply_typing_subst1 de ; tea.
         econstructor.
         now eapply stability.
     - intros * ? IHn ? IHP ? IHz ? IHs **.
@@ -107,7 +108,7 @@ Section AlgoConvConv.
       + econstructor.
         destruct IHP.
         eapply stability ; tea.
-        eapply typing_subst1.
+        SubstSingle.eapply_typing_subst1 de.
         2: now boundary.
         eapply boundary_tm_conv_l, conv_neu_sound.
         now destruct IHn.
@@ -121,7 +122,7 @@ Section AlgoConvConv.
       + econstructor.
         destruct IHP.
         eapply stability ; tea.
-        eapply typing_subst1.
+        SubstSingle.eapply_typing_subst1 de.
         2: now boundary.
         eapply boundary_tm_conv_l, conv_neu_sound.
         now destruct IHe.

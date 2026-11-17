@@ -192,10 +192,9 @@ identical theories/MLTTSigmaId/LogicalRelation/Introductions/SigmaPair.v theorie
 # D2 and D2-W, Syntax/ (1): D2-W's terms add tIdElimComp to D2's; these reach them through D2's Syntax/NormalForms and Syntax/Context, D2-W's canonical forms being in its Syntax/NormalForms.
 identical theories/MLTTSigmaId/Syntax/NormalFormsRen.v theories/MLTTSigmaId_WeakJ/Syntax/NormalFormsRen.v  imports D2's Syntax/Context, Syntax/NormalForms, Syntax/NormalFormsCanonical (D2-W's Syntax/Context, Syntax/NormalForms)
 
-# D2 and D2-W, TypingProperties/ (5): D2-W's terms add tIdElimComp to D2's; these reach them through D2's DeclarativeInstances and DeclarativeTyping.
+# D2 and D2-W, TypingProperties/ (4): D2-W's terms add tIdElimComp to D2's; these reach them through D2's DeclarativeInstances and DeclarativeTyping.
 identical theories/MLTTSigmaId/TypingProperties/ConvCtx.v theories/MLTTSigmaId_WeakJ/TypingProperties/ConvCtx.v  imports D2's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
 identical theories/MLTTSigmaId/TypingProperties/DeclarativeInstance.v theories/MLTTSigmaId_WeakJ/TypingProperties/DeclarativeInstance.v  imports D2's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
-identical theories/MLTTSigmaId/TypingProperties/SubstConsequences.v theories/MLTTSigmaId_WeakJ/TypingProperties/SubstConsequences.v  imports D2's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
 identical theories/MLTTSigmaId/TypingProperties/Substitution.v theories/MLTTSigmaId_WeakJ/TypingProperties/Substitution.v  imports D2's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
 identical theories/MLTTSigmaId/TypingProperties/TypeConstructors.v theories/MLTTSigmaId_WeakJ/TypingProperties/TypeConstructors.v  imports D2's DeclarativeInstances, DeclarativeTyping, GenericAll and more
 

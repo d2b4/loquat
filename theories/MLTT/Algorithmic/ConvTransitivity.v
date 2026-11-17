@@ -16,9 +16,10 @@ From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction AlgorithmicJudgments AlgorithmicInstances.
-From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties DeclarativeBoundaries PropertiesDefinition SubstConsequences Boundary ConvCtx TypeInjectivity SubjectReduction NeutralConv DeclarativeInstance.
+From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties DeclarativeBoundaries PropertiesDefinition WeakDeclarativeInstance Boundary ConvCtx TypeInjectivity SubjectReduction NeutralConv DeclarativeInstance.
 From Loquat.MLTT.Algorithmic Require Import BundledInstances BundledConv
   ConvProperties.
+From Loquat.LibLogRel Require SubstSingle.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -115,7 +116,7 @@ Section Transitivity.
       split.
       + econstructor ; tea.
         now eapply IHt.
-      + eapply typing_subst1 ; tea.
+      + SubstSingle.eapply_typing_subst1 de ; tea.
         econstructor.
         1: now eapply IHt.
         now symmetry.
@@ -130,7 +131,7 @@ Section Transitivity.
           boundary.
         * eapply IHz ; tea.
           symmetry.
-          eapply typing_subst1.
+          SubstSingle.eapply_typing_subst1 de.
           2: eapply IHP.
           do 2 econstructor.
           boundary.
@@ -139,7 +140,7 @@ Section Transitivity.
           destruct IHP.
           eapply elimSuccHypTy_conv ; tea.
           all: now boundary.
-      + eapply typing_subst1 ; tea.
+      + SubstSingle.eapply_typing_subst1 de ; tea.
         1: now eapply conv_neu_sound.
         eapply IHP.
     - intros * ? IHe ? IHP ? ? ? ? * ? Hconv.
@@ -151,7 +152,7 @@ Section Transitivity.
         econstructor ; tea.
         do 2 econstructor.
         boundary.
-      + eapply typing_subst1 ; tea.
+      + SubstSingle.eapply_typing_subst1 de ; tea.
         1: now eapply conv_neu_sound.
         eapply IHP.
     - intros * ? IH ? ? ? ? ? * ? Hconv.

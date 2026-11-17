@@ -15,12 +15,12 @@
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping AlgorithmicInstances.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences
+  DeclarativeBoundaries PropertiesDefinition WeakDeclarativeInstance
   Boundary ConvCtx TypeInjectivity NeutralConv DeclarativeInstance.
 From Loquat.MLTTSigmaId.Algorithmic Require Import BundledInstances
   ConvSoundness ConvWeakening ConvProperties ConvConvAlgo ConvSymmetry
   ConvTransitivity ConvInstances.
-From Loquat.LibLogRel Require SubstStability.
+From Loquat.LibLogRel Require SubstStability SubstSingle.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -105,7 +105,7 @@ Module AlgorithmicConvProperties.
           now eapply redty_red.
         * eapply algo_conv_conv ; tea.
           now eapply SubstStability.ctx_refl.
-      + eapply typing_subst1 ; tea.
+      + SubstSingle.eapply_typing_subst1 de ; tea.
         econstructor.
         eassumption.
     - intros_bn.
@@ -117,7 +117,7 @@ Module AlgorithmicConvProperties.
       + eexists.
         econstructor ; tea.
         * econstructor ; tea.
-          eapply typing_subst1 ; tea.
+          SubstSingle.eapply_typing_subst1 de ; tea.
           2: now eapply algo_conv_sound in bun_conv_ty.
           now do 2 econstructor.
         * econstructor ; tea.
@@ -131,7 +131,7 @@ Module AlgorithmicConvProperties.
         2: now econstructor.
         now eapply redty_red, red_compl_nat_r.
       + econstructor.
-        eapply typing_subst1 ; tea.
+        SubstSingle.eapply_typing_subst1 de ; tea.
         eapply algo_conv_sound, conv_neu_sound in bun_conv_ne_conv as Hconv ; tea.
         eapply boundary in Hconv as [].
         now econstructor.
@@ -151,7 +151,7 @@ Module AlgorithmicConvProperties.
         2: now econstructor.
         now eapply redty_red, red_compl_empty_r.
       + econstructor.
-        eapply typing_subst1 ; tea.
+        SubstSingle.eapply_typing_subst1 de ; tea.
         eapply algo_conv_sound, conv_neu_sound in bun_conv_ne_conv as Hconv ; tea.
         eapply boundary in Hconv as [].
         now econstructor.
@@ -187,7 +187,7 @@ Module AlgorithmicConvProperties.
     + do 2 econstructor; tea.
       2: constructor.
       now eapply redty_red.
-    + eapply typing_subst1 ; tea.
+    + SubstSingle.eapply_typing_subst1 de ; tea.
       eapply algo_conv_sound, conv_neu_sound in bun_conv_ne_conv as Hconv ; tea.
       econstructor; eapply lrefl.
       eapply TermConv; tea; refold.
@@ -216,7 +216,7 @@ Module AlgorithmicConvProperties.
         eapply idElimMotiveCtxConv; tea.
         1: now eapply SubstStability.ctx_refl.
       * econstructor; [now boundary|].
-        eapply typing_subst2; tea.
+        SubstSingle.eapply_typing_subst2 de; tea.
         cbn ; rewrite 2!wk1_ren_on, 2! shift_one_eq.
         now econstructor.
       * econstructor; tea; boundary.
@@ -228,7 +228,7 @@ Module AlgorithmicConvProperties.
       pose proof conv as [?[?[?[[]]]]]%red_compl_id_r.
       econstructor; tea.
       econstructor; constructor + tea.
-    + eapply TypeRefl; refold; eapply typing_subst2; tea.
+    + eapply TypeRefl; refold; SubstSingle.eapply_typing_subst2 de; tea.
       all: try boundary.
       cbn; rewrite 2!wk1_ren_on, 2!shift_one_eq.
       apply algo_conv_sound, conv_neu_sound in conve ; tea.

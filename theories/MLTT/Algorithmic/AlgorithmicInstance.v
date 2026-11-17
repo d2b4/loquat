@@ -18,11 +18,12 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
   AlgorithmicJudgments AlgorithmicInstances.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences Boundary
+  DeclarativeBoundaries PropertiesDefinition WeakDeclarativeInstance Boundary
   TypeInjectivity SubjectReduction DeclarativeInstance.
 From Loquat.MLTT.Algorithmic Require Import BundledInstances ConvSoundness
   TypingSoundness ConvWeakening ConvNeuInstance TypingWeakening TypingShapes
   AlgorithmicTyping.
+From Loquat.LibLogRel Require SubstSingle.
 
 (** ** The algorithmic instance *)
 
@@ -68,7 +69,7 @@ Module AlgorithmicTypingProperties.
         1: now do 2 econstructor.
         econstructor ; tea.
         now eapply ty_conv_compl.
-      + eapply typing_subst1 ; tea.
+      + SubstSingle.eapply_typing_subst1 de ; tea.
         econstructor.
         now eapply inf_conv_decl.
     - intros * HP Hz Hs.
@@ -99,7 +100,7 @@ Module AlgorithmicTypingProperties.
           now eapply (redty_red (ta := de)).
         * econstructor ; tea.
           eapply ty_conv_compl ; now etransitivity.
-        * eapply typing_subst1 ; tea.
+        * SubstSingle.eapply_typing_subst1 de ; tea.
           econstructor.
           now eapply inf_conv_decl.
       + now apply redalg_app.
@@ -118,7 +119,7 @@ Module AlgorithmicTypingProperties.
       + econstructor ; tea.
         now eapply ty_conv_compl.
       + econstructor.
-        eapply typing_subst1.
+        SubstSingle.eapply_typing_subst1 de.
         all: eapply algo_typing_sound ; tea.
         2: now econstructor.
         econstructor ; tea.
@@ -135,7 +136,7 @@ Module AlgorithmicTypingProperties.
       1: econstructor ; tea.
       1: econstructor ; tea.
       + econstructor.
-        eapply typing_subst1.
+        SubstSingle.eapply_typing_subst1 de.
         all: eapply algo_typing_sound ; tea.
         2: now econstructor.
         econstructor ; tea.

@@ -18,11 +18,12 @@
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping AlgorithmicInstances.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences
+  DeclarativeBoundaries PropertiesDefinition WeakDeclarativeInstance
   Boundary ConvCtx TypeInjectivity SubjectReduction NeutralConv
   DeclarativeInstance.
 From Loquat.MLTTSigmaId_WeakJ.Algorithmic Require Import BundledInstances
   BundledConv ConvProperties.
+From Loquat.LibLogRel Require SubstSingle.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -133,7 +134,7 @@ Section Transitivity.
       split.
       + econstructor ; tea.
         now eapply IHt.
-      + eapply typing_subst1 ; tea.
+      + SubstSingle.eapply_typing_subst1 de ; tea.
         econstructor.
         1: now eapply IHt.
         now symmetry.
@@ -148,7 +149,7 @@ Section Transitivity.
           boundary.
         * eapply IHz ; tea.
           symmetry.
-          eapply typing_subst1.
+          SubstSingle.eapply_typing_subst1 de.
           2: eapply IHP.
           do 2 econstructor.
           boundary.
@@ -157,7 +158,7 @@ Section Transitivity.
           destruct IHP.
           eapply elimSuccHypTy_conv ; tea.
           all: now boundary.
-      + eapply typing_subst1 ; tea.
+      + SubstSingle.eapply_typing_subst1 de ; tea.
         1: now eapply conv_neu_sound.
         eapply IHP.
     - intros * ? IHe ? IHP ? ? ? ? * ? Hconv.
@@ -169,7 +170,7 @@ Section Transitivity.
         econstructor ; tea.
         do 2 econstructor.
         boundary.
-      + eapply typing_subst1 ; tea.
+      + SubstSingle.eapply_typing_subst1 de ; tea.
         1: now eapply conv_neu_sound.
         eapply IHP.
     - intros * ? [ih ?] [] * ? hconv.
@@ -180,21 +181,23 @@ Section Transitivity.
       inversion hconv; subst; clear hconv; refold.
       edestruct ih as [? []%sig_ty_inj]; tea.
       split; [now econstructor|].
-      eapply typing_subst1; tea.
+      SubstSingle.eapply_typing_subst1 de; tea.
       econstructor.
       now eapply conv_neu_sound.
     - intros * ? [ihA cA] ? [ihx cx] ? [ihP cP] ? [ihhr chr] ? [ihy cy] ? [ihe ce] [hm hn] * HΔ hconv.
       inversion hconv; subst; clear hconv; refold.
       assert [Γ |-[de] P[e .: y..] ≅ P'[e' .: y'..]] as hPe.
       {
-        edestruct (typing_subst2 (Γ := Γ) (A := A) (B := tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)))
+        edestruct (SubstSingle.typing_subst2 (ta := de)
+          (Γ := Γ) (A := A) (B := tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)))
           as [_ hsub]; [boundary|].
         eapply hsub; tea.
         eapply convtm_meta_conv; [tea| now bsimpl | reflexivity].
       }
       assert [Γ |-[de] P[tRefl A x .: x..] ≅ P'[tRefl A' x' .: x'..]] as hPr.
       {
-        edestruct (typing_subst2 (Γ := Γ) (A := A) (B := tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)))
+        edestruct (SubstSingle.typing_subst2 (ta := de)
+          (Γ := Γ) (A := A) (B := tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)))
           as [_ hsub]; [boundary|].
         eapply hsub; tea.
         eapply (convtm_meta_conv _ _ _ _ (tId A x x)); [| now bsimpl | reflexivity].
@@ -215,7 +218,8 @@ Section Transitivity.
       inversion hconv; subst; clear hconv; refold.
       assert [Γ |-[de] P[tRefl A x .: x..] ≅ P'[tRefl A' x' .: x'..]] as hPr.
       {
-        edestruct (typing_subst2 (Γ := Γ) (A := A) (B := tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)))
+        edestruct (SubstSingle.typing_subst2 (ta := de)
+          (Γ := Γ) (A := A) (B := tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)))
           as [_ hsub]; [boundary|].
         eapply hsub; tea.
         eapply (convtm_meta_conv _ _ _ _ (tId A x x)); [| now bsimpl | reflexivity].
@@ -312,7 +316,7 @@ Section Transitivity.
       econstructor ; tea.
       1: eapply ihFst ; tea; now econstructor.
       eapply ihSnd; tea.
-      eapply typing_subst1; tea.
+      SubstSingle.eapply_typing_subst1 de; tea.
       symmetry.
       now econstructor.
     - intros * ? [ihA] ? [ihx] ? [ihy] ??? * ? r%red_compl_univ_r hconv.

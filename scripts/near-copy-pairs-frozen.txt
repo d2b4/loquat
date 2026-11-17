@@ -499,12 +499,9 @@ pair theories/MLTT/TypingProperties/NeutralConvPER.v theories/MLTTSigmaId/Typing
 pair theories/MLTT/TypingProperties/NormalisationInstance.v theories/MLTTSigmaId/TypingProperties/NormalisationInstance.v
 pair theories/MLTT/TypingProperties/PropertiesDefinition.v theories/MLTTSigmaId/TypingProperties/PropertiesDefinition.v
 pair theories/MLTT/TypingProperties/SubjectReduction.v theories/MLTTSigmaId/TypingProperties/SubjectReduction.v
-pair theories/MLTT/TypingProperties/SubstConsequences.v theories/MLTTSigmaId/TypingProperties/SubstConsequences.v
 pair theories/MLTT/TypingProperties/TypeConstructors.v theories/MLTTSigmaId/TypingProperties/TypeConstructors.v
 pair theories/MLTT/TypingProperties/TypeInjectivity.v theories/MLTTSigmaId/TypingProperties/TypeInjectivity.v
 pair theories/MLTT/TypingProperties/WeakDeclarativeInstance.v theories/MLTTSigmaId/TypingProperties/WeakDeclarativeInstance.v
-pair theories/MLTT/TypingProperties/WeakDeclarativeInstance.v theories/MLTTTarget/TypingProperties/WeakDeclarativeInstance.v
-pair theories/MLTT/TypingProperties/WeakDeclarativeInstance.v theories/MLTTUniverses/TypingProperties/WeakDeclarativeInstance.v
 pair theories/LibLogRel/ValidityEscape.v theories/MLTT/Validity/Escape.v
 pair theories/LibLogRel/ValidityInduction.v theories/MLTT/Validity/Induction.v
 pair theories/LibLogRel/ValidityIntroPi.v theories/MLTT/Validity/Introductions/Pi.v
@@ -567,8 +564,6 @@ pair theories/MLTTSigmaId/TypingProperties/DeepNormDefinition.v theories/MLTTTar
 pair theories/MLTTSigmaId/TypingProperties/DeepNormDefinition.v theories/MLTTUniverses/TypingProperties/DeepNormDefinition.v
 pair theories/MLTTSigmaId/TypingProperties/Examples.v theories/MLTTTarget/TypingProperties/Examples.v
 pair theories/MLTTSigmaId/TypingProperties/Examples.v theories/MLTTUniverses/TypingProperties/Examples.v
-pair theories/MLTTSigmaId/TypingProperties/WeakDeclarativeInstance.v theories/MLTTTarget/TypingProperties/WeakDeclarativeInstance.v
-pair theories/MLTTSigmaId/TypingProperties/WeakDeclarativeInstance.v theories/MLTTUniverses/TypingProperties/WeakDeclarativeInstance.v
 pair theories/MLTTSigmaId/TypingProperties/WeakeningCases.v theories/MLTTTarget/TypingProperties/WeakeningCases.v
 pair theories/MLTTSigmaId/TypingProperties/WeakeningCases.v theories/MLTTUniverses/TypingProperties/WeakeningCases.v
 pair theories/LibLogRel/ValidityEscape.v theories/MLTTSigmaId/Validity/Escape.v

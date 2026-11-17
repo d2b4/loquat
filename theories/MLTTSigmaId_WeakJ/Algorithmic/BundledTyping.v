@@ -18,9 +18,10 @@ From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction AlgorithmicInstances.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import
-  PropertiesDefinition SubstConsequences Boundary ConvCtx
+  PropertiesDefinition WeakDeclarativeInstance Boundary ConvCtx
   TypeInjectivity SubjectReduction DeclarativeInstance.
 From Loquat.MLTTSigmaId_WeakJ.Algorithmic Require Import BundledInstances.
+From Loquat.LibLogRel Require SubstSingle.
 
 Import DeclarativeTypingProperties AlgorithmicTypingData BundledTypingData.
 
@@ -147,7 +148,7 @@ Section BundledTyping.
       split ; [|split ; [econstructor|]] ; eauto.
       intros ? (?&(?&?&[->])&?)%termGen'.
       etransitivity ; tea.
-      eapply typing_subst1 ; tea.
+      SubstSingle.eapply_typing_subst1 de ; tea.
       1: now eapply TermRefl.
       now eapply prod_ty_inj.
     - intros.
@@ -167,7 +168,7 @@ Section BundledTyping.
         by (econstructor ; tea ; now econstructor).
       assert [Γ |-[ de ] P[tZero..]].
       {
-        eapply typing_subst1.
+        SubstSingle.eapply_typing_subst1 de.
         1: now econstructor.
         now eapply IHP.
       }
@@ -205,7 +206,7 @@ Section BundledTyping.
       1: gen_typing.
       edestruct iha as []; tea.
       edestruct ihb as []; tea.
-      1: now eapply typing_subst1.
+      1: now SubstSingle.eapply_typing_subst1 de.
       split;[eauto 10|..].
       split ; [econstructor|..] ; eauto.
       now intros ? (?&[->]&?)%termGen'.
@@ -222,7 +223,7 @@ Section BundledTyping.
       split ; [econstructor|..] ; eauto.
       intros ? (?&(?&?&[->])&?)%termGen'.
       etransitivity ; tea.
-      eapply typing_subst1.
+      SubstSingle.eapply_typing_subst1 de.
       1: now eapply TermRefl ; econstructor.
       now eapply sig_ty_inj.
     - intros * ? ihA ? ihx ? ihy ?.
@@ -243,7 +244,7 @@ Section BundledTyping.
       assert [ |-[ de ] (Γ,, A),, tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)] by now eapply idElimMotiveCtx.
       assert [Γ |-[de] P[tRefl A x .: x..]].
       1:{
-          eapply typing_subst2; tea;[| now eapply ihP].
+          SubstSingle.eapply_typing_subst2 de; tea;[| now eapply ihP].
           cbn;rewrite 2!wk1_ren_on, 2!shift_one_eq; now econstructor.
       }
       assert [Γ |-[de] tId A x y] by now econstructor.
@@ -256,7 +257,7 @@ Section BundledTyping.
       assert [ |-[ de ] (Γ,, A),, tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)] by now eapply idElimMotiveCtx.
       assert [Γ |-[de] P[tRefl A x .: x..]].
       1:{
-          eapply typing_subst2; tea;[| now eapply ihP].
+          SubstSingle.eapply_typing_subst2 de; tea;[| now eapply ihP].
           cbn;rewrite 2!wk1_ren_on, 2!shift_one_eq; now econstructor.
       }
       split. 1:eauto 10.

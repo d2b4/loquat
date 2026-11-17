@@ -22,9 +22,9 @@ From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping
   DeclarativeInduction.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import DeclarativeBoundaries
-  PropertiesDefinition SubstConsequences Boundary ConvCtx TypeInjectivity
+  PropertiesDefinition WeakDeclarativeInstance Boundary ConvCtx TypeInjectivity
   DeclarativeInstance.
-From Loquat.LibLogRel Require SubstStability.
+From Loquat.LibLogRel Require SubstStability SubstSingle.
 
 Set Printing Primitive Projection Parameters.
 
@@ -120,7 +120,7 @@ Section SigIdNeutralInvariants.
     split ; [eassumption|].
     econstructor ; tea.
     symmetry.
-    eapply typing_subst2 ; tea.
+    SubstSingle.eapply_typing_subst2 de ; tea.
     1: boundary.
     cbn; rewrite 2!wk1_ren_on, 2!shift_one_eq; now econstructor.
   Qed.
@@ -216,7 +216,7 @@ Section SigIdNeutralInvariants.
     split ; [eassumption|].
     econstructor ; tea.
     symmetry.
-    eapply typing_subst2 ; tea.
+    SubstSingle.eapply_typing_subst2 de ; tea.
     1: boundary.
     cbn; rewrite 2!wk1_ren_on, 2!shift_one_eq; now econstructor.
   Qed.
@@ -296,7 +296,7 @@ Section SigIdTermInvariants.
     1: now econstructor.
     econstructor.
     1: now econstructor.
-    eapply typing_subst1.
+    SubstSingle.eapply_typing_subst1 de.
     1: now symmetry.
     constructor.
     now eapply boundary, sig_ty_inv in Hp as [].

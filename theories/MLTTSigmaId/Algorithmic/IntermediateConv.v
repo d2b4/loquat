@@ -15,11 +15,11 @@
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping AlgorithmicInstances.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeBoundaries
-  PropertiesDefinition SubstConsequences Boundary ConvCtx TypeInjectivity
+  PropertiesDefinition WeakDeclarativeInstance Boundary ConvCtx TypeInjectivity
   SubjectReduction NeutralConv DeclarativeInstance.
 From Loquat.MLTTSigmaId.Algorithmic Require Import BundledInstances
   ConvSoundness ConvProperties ConvNeuInstance.
-From Loquat.LibLogRel Require SubstStability.
+From Loquat.LibLogRel Require SubstStability SubstSingle.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -276,7 +276,7 @@ Module IntermediateConvProperties.
           eapply idElimMotiveCtxConv; tea.
           1: now eapply SubstStability.ctx_refl.
         * econstructor; [now boundary|].
-          eapply typing_subst2; tea.
+          SubstSingle.eapply_typing_subst2 de; tea.
           cbn ; rewrite 2!wk1_ren_on, 2! shift_one_eq.
           now econstructor.
         * econstructor; tea; boundary.
@@ -288,7 +288,7 @@ Module IntermediateConvProperties.
         pose proof conv as [?[?[?[[]]]]]%red_compl_id_r.
         econstructor; tea.
         econstructor; constructor + tea.
-      + eapply TypeRefl; refold; eapply typing_subst2; tea.
+      + eapply TypeRefl; refold; SubstSingle.eapply_typing_subst2 de; tea.
         all: try boundary.
         cbn; rewrite 2!wk1_ren_on, 2!shift_one_eq.
         apply algo_conv_sound,conv_neu_sound in conve ; tea.

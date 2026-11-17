@@ -21,8 +21,7 @@ From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeInduction.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries WeakDeclarativeInstance PropertiesDefinition
-  SubstConsequences Boundary.
+  DeclarativeBoundaries WeakDeclarativeInstance PropertiesDefinition Boundary.
 From Loquat.LibLogRel Require SubstStability.
 
 Set Printing Primitive Projection Parameters.

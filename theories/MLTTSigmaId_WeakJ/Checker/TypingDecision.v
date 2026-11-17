@@ -25,9 +25,10 @@ From Loquat.MLTTSigmaId_WeakJ Require Import DeclarativeInduction
   AlgorithmicJudgments AlgorithmicInstances.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import
   PropertiesDefinition DeclarativeInstance Substitution TypeConstructors
-  Normalisation SubstConsequences Boundary.
+  Normalisation WeakDeclarativeInstance Boundary.
 From Loquat.MLTTSigmaId_WeakJ.Algorithmic Require Import TypingSoundness TypingWeakening.
 From Loquat.MLTTSigmaId_WeakJ.Checker Require Import DecisionBasics ConvDecisionClosed.
+From Loquat.LibLogRel Require SubstSingle.
 
 Import DeclarativeTypingProperties AlgorithmicTypingData AlgorithmicTypedConvData.
 
@@ -216,7 +217,7 @@ Proof.
     2: right ; intros T H ; inversion H ; subst ; eauto.
     eapply algo_typing_sound in HP as HP' ; tea.
     destruct (check_dec Γ hz P[tZero..] HΓ) as [Hz|Hz].
-    1: eapply typing_subst1 ; tea ; now econstructor.
+    1: SubstSingle.eapply_typing_subst1 de ; tea ; now econstructor.
     1: exact (fst (IHz Γ HΓ)).
     2: right ; intros T H ; inversion H ; subst ; eauto.
     destruct (check_dec Γ hs (elimSuccHypTy P) HΓ) as [Hs|Hs].
@@ -266,7 +267,7 @@ Proof.
     2: right ; intros T H ; inversion H ; subst ; eauto.
     eapply algo_typing_sound in Ha as Ha' ; tea.
     destruct (check_dec Γ b B[a..] HΓ) as [Hb|Hb].
-    1: now eapply typing_subst1.
+    1: now SubstSingle.eapply_typing_subst1 de.
     1: exact (fst (IHb Γ HΓ)).
     + left ; exists (tSig A B) ; now constructor.
     + right ; intros T H ; inversion H ; subst ; eauto.
@@ -332,7 +333,7 @@ Proof.
     2: right ; intros T H ; inversion H ; subst ; eauto.
     eapply algo_typing_sound in HP as HP' ; tea.
     destruct (check_dec Γ hr P[tRefl A x .: x..] HΓ) as [Hr|Hr].
-    1:{ eapply typing_subst2 ; tea.
+    1:{ SubstSingle.eapply_typing_subst2 de ; tea.
         cbn ; rewrite 2!wk1_ren_on, 2!shift_one_eq ; now econstructor. }
     1: exact (fst (IHhr Γ HΓ)).
     2: right ; intros T H ; inversion H ; subst ; eauto.
@@ -358,7 +359,7 @@ Proof.
     2: right ; intros T H ; inversion H ; subst ; eauto.
     eapply algo_typing_sound in HP as HP' ; tea.
     destruct (check_dec Γ hr P[tRefl A x .: x..] HΓ) as [Hr|Hr].
-    1:{ eapply typing_subst2 ; tea.
+    1:{ SubstSingle.eapply_typing_subst2 de ; tea.
         cbn ; rewrite 2!wk1_ren_on, 2!shift_one_eq ; now econstructor. }
     1: exact (fst (IHhr Γ HΓ)).
     + left ; eexists ; now constructor.
