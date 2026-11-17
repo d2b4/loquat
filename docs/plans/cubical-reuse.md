@@ -509,18 +509,50 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   Identical files that route (b) could not take in (p3), and files that
   differ between rungs, stay restated with their reasons: route (g) is
   not adopted (owner decision of 2026-11-13).
-  Checkpoint (owner decision of 2026-11-16, decisions.md, item 3):
-  after 20 (p6) batches counted after `75e91ecc`, one dated report,
-  here, gives the identical pairs removed, the lines removed from the
-  rungs per batch, and whether a fix to a moved lemma now lands in one
-  file, and three reference counts, counted by hand while the tooling
-  of the owner's recommendations' item 11 does not exist: constants
-  referenced by two or more systems, constants referenced by one system
-  only, and system lemmas whose statement repeats a library lemma's
-  (follow-up of 2026-11-16, item 4). If the rung lines removed per
-  batch fall below about 80 (half
-  the rate of about 160 until `75e91ecc`), what is left of the first
-  item is recorded as a boundary, and the item ends.
+  Checkpoint report of 2026-11-17 (owner decision of 2026-11-16,
+  decisions.md, item 3), over the 20 (p6) batches after `75e91ecc`,
+  `38a61e65` to `d4e57931`. The first item continues: its rate is above
+  the threshold of about 80.
+  - Identical pairs retired: 3, D2's and D2-W's `SubstConsequences.v`
+    and `Stability.v` and D3's and D5's `SubstitutionBasics.v`
+    (`5be204eb`, `05a8570b`, `f63aa33f`); the D-ladder's `identical`
+    lines went from 191 to 188.
+  - Rung lines (the directories of D1 to D5 and D2-W, by
+    `git show --numstat`): 5,315 removed and 3,004 added, 266 removed
+    per batch (116 net), against about 160 (109 net) for the 65 batches
+    until `75e91ecc`; `LibLogRel` lost 814 and gained 2,514. Removed per
+    batch, in order: 302, 422, 254, 87, 352, 175, 106, 369, 701, 746,
+    220, 250, 92, 421, 143, 26, 301, 198, 34, 116. The rate falls: the
+    last ten removed 180 per batch (82 net), the last five 135 (48
+    net), the batches that turn the Prop-valued relation's laws into
+    classes adding nearly as many lines as they remove.
+  - A fix to a moved lemma: a change inside the library lands there
+    alone (`4e2331e5` restated a substitution law once, in four library
+    files, and touched no rung); a change to its hypotheses does not
+    (`69f39ca2`, splitting `SubstStability.v`'s hypothesis groups, also
+    changed 8 rung files, since each rung instantiates the library's
+    sections in its own `Stability.v` and `SubstConsequences.v`). The
+    property classes of the pattern below are what makes such a change
+    one file.
+  - References by name, from dune's `.glob` files (uses through a
+    notation or a tactic are not counted; systems are the directories
+    of `theories/` other than the libraries, `Certificates/` and the
+    translation `MLTTSigmaId_WeakJ_to_MLTTSigmaId/`). Constants
+    referenced by two or more systems, by one, by none: `LibLogRel`
+    1,086, 101 and 1,018 of 2,205, most of the last its fields,
+    constructors and schemes (its lemmas 525, 42 and 358 of 925, the
+    last used only inside the library or by no name); `LibGrades` 35,
+    10 and 0 of 45; `LibRen` 6 of 6 and `LibSteps` 4 of 4 by two or
+    more; `LibCubical` 69, 24 and 476 of 569, its functors being reached
+    through each row's `Include`, which the count does not follow;
+    `LibCert` only from `Certificates/`.
+  - Rung lemmas named as a `LibLogRel` lemma is, the bound on those
+    whose statement repeats a library lemma's: 418 (D1 277, D2 50,
+    D2-W 50, D3 10, D4 9, D5 22). 136 of them refer to the library
+    lemma in their own file, the restatements and instantiations of the
+    pattern below; the others refer to no library lemma of their name,
+    most of them D1's own logical relation and validity, which the
+    map's feature table records as restated.
   Pattern (owner's note of 2026-11-16, `docs/process/decisions.md`):
   a library lemma takes only the hypothesis groups its proof uses;
   a recurring group is a `LibLogRel` property class with one instance
