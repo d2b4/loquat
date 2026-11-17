@@ -88,8 +88,11 @@ the batch that lands the experiment's last variant. It has five parts:
   polynomial time once the step decider recurses on the head alone,
   and the design stays, done 2026-11-16.
 - [Inductive families on a small system](inductive-families.md):
-  global declarations against indexed W-types, on scratch files, in
-  progress, 2026-11-16.
+  global declarations against indexed W-types, on scratch files,
+  stopped inconclusive at its budget, 2026-11-16: (A)'s model, its
+  properties and the fundamental lemma outside the schema done, the
+  eliminator's case shown from the motive's and branches' meanings,
+  the schema's four lemmas not discharged, (B) not probed.
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).

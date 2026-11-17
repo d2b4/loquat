@@ -940,6 +940,12 @@ runs before the work that depends on it
   and codomain's well-formedness as premises), the schema's four cases
   as hypotheses, and from it canonicity by reduction and consistency;
   46 lines for the induction's 35 cases.
+  Batch 6, 2026-11-16: the eliminator's case and its ι-rule by
+  induction on the family's relation, given the motive's and branches'
+  meanings. Stopped inconclusive at its budget: the four schema lemmas
+  also need those meanings from the computed types and the family's
+  meaning at related parameters (by induction on the signature), not
+  done; (B) not probed; D5's variant waits on the owner.
 
 ## Coherence defects
 

@@ -1,6 +1,7 @@
 # Inductive families on a small system
 
-In progress, batch 5 of at most six, 2026-11-16. Item 8 of the owner's
+Stopped inconclusive at its budget of six batches, 2026-11-16 (see
+"Verdict"). Item 8 of the owner's
 decision of 2026-11-16 ([decisions](../process/decisions.md)):
 inductive types, experiment first, on a small system, then a variant
 of D5 with them, its schema and technique chosen under the
@@ -56,31 +57,15 @@ batch that plans the variant settles that.
 
 ## Plan
 
-The open batch; batches 1 to 5 are recorded below.
-
-6. (A)'s schema in the model: the four compatibility lemmas that
-   batch 5's fundamental lemma takes as hypotheses (`H_Ind`, `H_Con`,
-   `H_Elim`, `H_iota` in `Fund.v`), for a well-formed signature. The
-   family's case of the model is built from the declaration's
-   telescopes, which are typed over the signature before it, so the
-   lemmas go by induction on the signature, the fundamental lemma of
-   each prefix giving the meaning of the next declaration's
-   telescopes; the computed types (`motive_ty`, `branch_ty`, iterated
-   Π-types) must be shown to carry the relations the family's case
-   carries; the eliminator goes by induction on `IndRel`, its ι-rule by
-   weak-head expansion. Canonicity and consistency then hold with no
-   hypothesis. Then the measures, the verdict, and the decision entry
-   for D5's variant. If the budget runs out first, the experiment
-   records how far it reached. (B)'s probe, planned here before batch
-   5, is run only if (A) fails: the outcomes above take (A) when its
-   eliminator's case goes through, and the generativity point against
-   (B) stands as argued.
+No batch is open; the six batches are recorded below, and the verdict
+after them.
 
 ## Method
 
 Scratch files `Syntax.v`, `Typing.v`, `Examples.v`, `Laws.v`,
 `Inst.v`, `SchemaSubst.v`, `Subst.v`, `Model.v`, `ModelProps.v`,
-`ModelExamples.v`, `Sem.v` and `Fund.v` import only `Stdlib`, under the
+`ModelExamples.v`, `Sem.v`, `Fund.v` and `ElimCore.v` import only
+`Stdlib`, under the
 logical prefix `IF`, compiled in that order with
 `rocq compile -Q . IF` from the repository's switch, Rocq 9.1.1. Lines
 are counted without blank lines and comments.
@@ -381,9 +366,94 @@ What surprised:
   fixpoint, after which no lemma about `subst` rewrites; a `change` to
   the λ's form first keeps it folded.
 
+## Batch 6: the eliminator's case
+
+The plan of batch 5 was to discharge the schema's four hypotheses of
+the fundamental lemma. The batch found that each of them needs the
+family's meaning at related parameters: the one-sided model compares
+a judgment's right-hand instance with its left only through relations,
+so the eliminator's indices at the second substitution can be compared
+with those at the first only if the declaration's telescopes, at
+related parameters, have one relation. That meaning comes from each
+declaration's typing over the signature before it, by induction on the
+signature with the fundamental lemma of each prefix, and it asks for
+index telescopes of small types (a family at level 0 indexed by the
+universe has no relation at level 0, so the schema would require it).
+The batch took the experiment's main question first: the eliminator's
+case by induction on the family's relation.
+
+`ElimCore.v` proves it from the motive's and branches' meanings in the
+form the induction uses: the motive's meaning is a type's relation for
+each index list and element (`MR`), unchanged by related indices and
+related elements; a branch applied to related arguments and related
+induction hypotheses gives results related at the motive's relation at
+its constructor. Then `elim_core`: the eliminators of two related
+elements are related at the motive's relation at the first, whatever
+the second's indices; `rec_core`: the induction hypotheses of related
+recursive arguments are related, an infinitary one at every related
+pair of points; and `iota_core`: the eliminator at a constructor is
+related to the other side's ι-reduct. All three are closed under the
+global context.
+
+Measures, lines without blank lines and comments: `ElimCore.v` 194, of
+which the induction hypotheses' lists and their β-step 62, the
+hypotheses 32, `elim_core` 50, and `rec_core` with `iota_core` 38.
+
+What surprised:
+
+- The eliminator's induction is short once its hypotheses have the
+  form it uses; the infinitary hypotheses cost most, their β-step
+  (`ih_inf_beta`) and the arithmetic of `ih_vals` at split arguments.
+- The one-sided model's cost came back larger than in batch 5: there it
+  was one premise of application, here it is the family's meaning at
+  related parameters, which all four schema lemmas need. A two-sided
+  relation, as D5's has with its type equality, carries that
+  comparison itself.
+
+## Verdict
+
+Inconclusive at the budget. Shown, on the small system and closed
+under the global context: a schema of global declarations (variant
+(A)) is specified, its judgments are stable under weakening and
+substitution, and its family's case of a model of closed terms is
+definable once no argument type depends on a recursive argument
+(batch 3); the model's relations are partial equivalences, unique up
+to equivalence and closed under expansion, the family taking 188 lines
+of that proof against Π's 16 (batch 4); the fundamental lemma holds
+for every rule outside the schema, and canonicity, by reduction to a
+constructor, and consistency follow from it given the schema's four
+compatibility lemmas (batch 5); and the eliminator's case and its
+ι-rule hold by induction on the family's relation, given the motive's
+and branches' meanings (batch 6).
+
+Not shown, so the outcome that selects (A) is not reached:
+
+1. The motive's and branches' meanings from their computed types
+   (`motive_ty`, `branch_ty`): a lemma applying a function related at
+   an iterated Π-type to related arguments, and the equalities of the
+   branch type's instances, of the kind batch 2 proved for
+   substitution in 200 lines.
+2. The family's meaning at related parameters, which the former's,
+   the constructors' and the eliminator's lemmas all need: from each
+   declaration's typing over the signature before it, by induction on
+   the signature, with index telescopes restricted to small types.
+3. (B), which was not probed.
+
+What was learned, for D5's variant: every obstacle the experiment met
+was in the model's design, its cases chosen by judgmental equality
+(batch 4) and its one-sided comparison of types (batches 5 and 6),
+not in the family's case or the eliminator's; D5's relation, typed,
+chosen by reduction and with a two-sided type equality, has neither
+obstacle. The two missing parts are bookkeeping of kinds the
+experiment already did. Nothing found counts against (A), but by the
+outcomes above D5's variant waits: the owner may revive the experiment
+for the two parts, as the owner revived the experiment on injectivity
+under a cubical universe, or choose the variant's schema on this
+evidence (backlog line of 2026-11-16).
+
 ## Scratch code
 
-As of batch 5.
+As of batch 6.
 
 ### Syntax.v
 
@@ -3053,4 +3123,242 @@ Section Fund.
     rewrite hD in hD'; injection hD' as <-. rewrite hc in hk; destruct k; discriminate.
   Qed.
 End Fund.
+```
+
+### ElimCore.v
+
+```coq
+(** Scratch, experiment "Inductive families on a small system", variant
+    (A): the eliminator's case in the model, by induction on a
+    family's relation. The motive's meaning is a relation [MR is t] for
+    each index list and element, a type's relation, which related
+    indices and related elements leave unchanged; the branches' meaning
+    is that a branch applied to related arguments and related induction
+    hypotheses gives results related at the motive's relation at the
+    constructor. Then the eliminators of two related elements are
+    related at the motive's relation at the first. *)
+From Stdlib Require Import List Arith Lia.
+Import ListNotations.
+From IF Require Import Syntax Typing Laws Inst Model ModelProps Sem.
+
+(** The induction hypothesis of one recursive argument [x], for
+    parameters [ps], motive [P] and branches [bs], at the parameters and
+    non-recursive arguments [pre], as [ih_val] computes it. *)
+Definition ih1 (d : nat) (ps : list tm) (P : tm) (bs : list tm) (pre : list tm)
+    (ra : recarg) (x : tm) : tm :=
+  match ra with
+  | (None, ix) => Elim d ps P bs (map (subst (inst pre)) ix) x
+  | (Some _, ix) =>
+      lam (Elim d (map (lift 1) ps) (lift 1 P) (map (lift 1) bs)
+             (map (subst (up (inst pre))) ix) (app (lift 1 x) (var 0)))
+  end.
+
+Fixpoint ihs (d : nat) (ps : list tm) (P : tm) (bs : list tm) (pre : list tm)
+    (rs : list recarg) (ys : list tm) : list tm :=
+  match rs, ys with
+  | ra :: rs, y :: ys => ih1 d ps P bs pre ra y :: ihs d ps P bs pre rs ys
+  | _, _ => []
+  end.
+
+Lemma mapi_ihs d ps P bs pre rs : forall j Y, length Y = j + length rs ->
+  mapi (fun r ra => ih1 d ps P bs pre ra (nth r Y U)) j rs = ihs d ps P bs pre rs (skipn j Y).
+Proof.
+  induction rs as [|ra rs IH]; intros j Y hl; [reflexivity|]; cbn in hl |- *.
+  rewrite (IH (S j) Y ltac:(lia)).
+  assert (e : skipn j Y = nth j Y U :: skipn (S j) Y).
+  { clear IH; revert Y hl; induction j as [|j IHj]; intros [|y Y] hl; cbn in *; try lia; auto. }
+  rewrite e; reflexivity.
+Qed.
+
+(** [ih_vals] at arguments split into the non-recursive and the
+    recursive ones. *)
+Lemma ih_vals_ihs d ps P bs c xs ys : length xs = length (c_args c) -> length ys = length (c_recs c) ->
+  ih_vals d ps P bs c (xs ++ ys) = ihs d ps P bs (ps ++ xs) (c_recs c) ys.
+Proof.
+  intros hx hy; unfold ih_vals.
+  transitivity (mapi (fun r ra => ih1 d ps P bs (ps ++ xs) ra (nth r ys U)) 0 (c_recs c)).
+  - clear hy; generalize 0 at 1 2 as j. induction (c_recs c) as [|ra rs IH]; intros j; [reflexivity|]; cbn.
+    f_equal; [|apply IH].
+    unfold ih_val, ih1. rewrite firstn_app, <- hx, Nat.sub_diag, firstn_all, app_nth2_plus.
+    change (firstn 0 ys) with (@nil tm). rewrite app_nil_r. reflexivity.
+  - rewrite mapi_ihs with (Y := ys); [reflexivity|lia].
+Qed.
+
+Lemma subst1_up_inst a pre X : subst1 a (subst (up (inst pre)) X) = subst (inst (pre ++ [a])) X.
+Proof.
+  rewrite subst1_up; apply subst_ext; intros [|n]; cbn [scons]; unfold inst; rewrite length_app; cbn [length].
+  - rewrite (proj2 (Nat.ltb_lt 0 (length pre + 1)) ltac:(lia)).
+    replace (length pre + 1 - 1 - 0) with (length pre) by lia.
+    rewrite app_nth2, Nat.sub_diag by lia. reflexivity.
+  - destruct (Nat.ltb_spec n (length pre)) as [h|h];
+      destruct (Nat.ltb_spec (S n) (length pre + 1)) as [h'|h']; try lia.
+    + rewrite app_nth1 by lia. f_equal; lia.
+    + f_equal; lia.
+Qed.
+
+Lemma map_subst1_lift a l : map (subst1 a) (map (lift 1) l) = l.
+Proof. rewrite map_map; erewrite map_ext; [apply map_id|]. intros t; apply (subst_inst_lift [a]). Qed.
+
+Lemma ih_inf_beta d ps P bs pre ix y a :
+  subst1 a (Elim d (map (lift 1) ps) (lift 1 P) (map (lift 1) bs)
+              (map (subst (up (inst pre))) ix) (app (lift 1 y) (var 0)))
+  = Elim d ps P bs (map (subst (inst (pre ++ [a]))) ix) (app y a).
+Proof.
+  unfold subst1 at 1; cbn [subst]. f_equal.
+  - rewrite map_map; erewrite map_ext; [apply map_id|]. intros t; apply (subst_inst_lift [a]).
+  - apply (subst_inst_lift [a]).
+  - rewrite map_map; erewrite map_ext; [apply map_id|]. intros t; apply (subst_inst_lift [a]).
+  - rewrite map_map; apply map_ext; intros X; apply subst1_up_inst.
+  - f_equal; try reflexivity; apply (subst_inst_lift [a]).
+Qed.
+
+Section Core.
+  Variables (Σ : list decl) (d : nat) (D : decl).
+  Variables (ps ps' : list tm) (P P' : tm) (bs bs' : list tm).
+  Variable RI : nat -> list tm -> Rel.
+  Variables RA RD : nat -> nat -> list tm -> Rel.
+  Hypothesis HH : IndHyps D ps RI RA RD.
+  Notation ni := (length (d_idx D)).
+  Notation IR := (IndRel Σ d D ps RI RA RD).
+  Notation RR := (RecRel Σ d D ps RI RA RD).
+
+  (** The motive's meaning. *)
+  Variable MR : list tm -> tm -> Rel.
+  Hypothesis HP1 : forall is t t', IR is t t' -> exists T, LR1 Σ T (MR is t).
+  Hypothesis HP2 : forall is is2 t t2, PreRel RI ni is is2 -> IR is t t2 ->
+    RelEquiv (MR is t) (MR is2 t2).
+
+  (** The induction hypotheses' meaning, along the recursive arguments
+      [ys] of a left element. *)
+  Inductive IHRel (k : nat) (xs : list tm) : nat -> list recarg -> list tm -> list tm -> list tm -> Prop :=
+  | ihr_nil r : IHRel k xs r [] [] [] []
+  | ihr_fin r ix rs y ys h h' hs hs' :
+      MR (map (subst (inst (ps ++ xs))) ix) y h h' -> IHRel k xs (S r) rs ys hs hs' ->
+      IHRel k xs r ((None, ix) :: rs) (y :: ys) (h :: hs) (h' :: hs')
+  | ihr_inf r A ix rs y ys h h' hs hs' :
+      (forall a a', RD k r xs a a' ->
+         MR (map (subst (inst (ps ++ xs ++ [a]))) ix) (app y a) (app h a) (app h' a')) ->
+      IHRel k xs (S r) rs ys hs hs' ->
+      IHRel k xs r ((Some A, ix) :: rs) (y :: ys) (h :: hs) (h' :: hs').
+
+  (** The branches' meaning. *)
+  Hypothesis HB : forall k c b b' xs xs' ys ys' hs hs', nth_error (d_ctors D) k = Some c ->
+    nth_error bs k = Some b -> nth_error bs' k = Some b' ->
+    PreRel (RA k) (length (c_args c)) xs xs' -> RR k xs xs' 0 (c_recs c) ys ys' ->
+    IHRel k xs 0 (c_recs c) ys hs hs' ->
+    MR (map (subst (inst (ps ++ xs))) (c_ret c)) (Con d k ps (xs ++ ys))
+      (apps b ((xs ++ ys) ++ hs)) (apps b' ((xs' ++ ys') ++ hs')).
+  Hypothesis Hbs : forall k c, nth_error (d_ctors D) k = Some c ->
+    exists b b', nth_error bs k = Some b /\ nth_error bs' k = Some b'.
+  Hypothesis Hd : nth_error Σ d = Some D.
+
+  Lemma reds_elim e qs Q cs is t t1 : reds Σ t t1 -> reds Σ (Elim e qs Q cs is t) (Elim e qs Q cs is t1).
+  Proof. induction 1; [constructor|econstructor; [apply red_elim; eassumption|assumption]]. Qed.
+
+  Lemma MR_expand is t t0 u u' v : IR is t t0 -> reds Σ u u' -> MR is t u' v -> MR is t u v.
+  Proof.
+    intros h hr; destruct (HP1 _ _ _ h) as (T & hT).
+    induction hr as [|x1 x2 x3 hx hr IHr]; [auto|]. intros hm; eapply (proj1 (LR1_expand Σ _ _ hT)); [exact hx|auto].
+  Qed.
+  Lemma MR_expand_r is t t0 u v v' : IR is t t0 -> reds Σ v v' -> MR is t u v' -> MR is t u v.
+  Proof.
+    intros h hr; destruct (HP1 _ _ _ h) as (T & hT).
+    induction hr as [|x1 x2 x3 hx hr IHr]; [auto|]. intros hm; eapply (proj2 (LR1_expand Σ _ _ hT)); [exact hx|auto].
+  Qed.
+
+  Theorem elim_core is t t' : IR is t t' ->
+    forall is', MR is t (Elim d ps P bs is t) (Elim d ps' P' bs' is' t').
+  Proof.
+    revert is t t'.
+    apply (IndRel_mut Σ d D ps RI RA RD
+      (fun is t t' _ => forall is', MR is t (Elim d ps P bs is t) (Elim d ps' P' bs' is' t'))
+      (fun k xs xs' r rs ys ys' _ => forall c, nth_error (d_ctors D) k = Some c ->
+         PreRel (RA k) (length (c_args c)) xs xs' -> skipn r (c_recs c) = rs ->
+         IHRel k xs r rs ys (ihs d ps P bs (ps ++ xs) rs ys) (ihs d ps' P' bs' (ps' ++ xs') rs ys'))).
+    - intros is t t' k c qs qs' xs xs' ys ys' e h1 h2 p rr IH pi is'.
+      assert (hIR : IR is t t') by (eapply ir_con; eassumption).
+      destruct (Hbs k c e) as (b & b' & hb & hb').
+      (** The element against its constructor at the parameters. *)
+      assert (hCon : IR is t (Con d k ps (xs ++ ys))).
+      { pose proof (IndRel_trans _ _ _ _ _ _ _ HH _ _ _ hIR _ _ (IndRel_sym _ _ _ _ _ _ _ HH _ _ _ hIR)) as hrefl.
+        inversion hrefl as [is0 t0 t1 k2 c2 qs2 qs2' xs2 xs2' ys2 ys2' e2 h1' h2' p2 rr2 pi2]; subst.
+        pose proof (reds_det _ _ _ _ h1' h2' ltac:(whnf_tac) ltac:(whnf_tac)) as E1.
+        injection E1 as Eq Ex.
+        destruct (app_inj_len xs2 xs2' ys2 ys2') as [<- <-];
+          [now rewrite (proj1 (PreRel_length _ _ _ _ p2)), (proj2 (PreRel_length _ _ _ _ p2))|exact Ex|].
+        pose proof (reds_det _ _ _ _ h1 h1' ltac:(whnf_tac) ltac:(whnf_tac)) as E2.
+        injection E2 as Ek Eqs Exy. subst k2. rewrite e in e2; injection e2 as <-.
+        rewrite Exy.
+        eapply ir_con; [exact e|exact h1'|constructor|exact p2|exact rr2|exact pi2]. }
+      pose proof (PreRel_length _ _ _ _ p) as [lx lx'].
+      assert (ly : forall k xs xs' r rs ys ys', RR k xs xs' r rs ys ys' -> length ys = length rs /\ length ys' = length rs).
+      { clear. intros k xs xs' r rs ys ys' h; induction h; cbn; lia. }
+      destruct (ly _ _ _ _ _ _ _ rr) as [ly1 ly2].
+      apply (MR_expand _ _ _ _ (apps b ((xs ++ ys) ++ ih_vals d ps P bs c (xs ++ ys))) _ hIR).
+      { eapply reds_trans; [apply reds_elim, h1|]. econstructor; [eapply red_iota; eassumption|constructor]. }
+      apply (MR_expand_r _ _ _ _ _ (apps b' ((xs' ++ ys') ++ ih_vals d ps' P' bs' c (xs' ++ ys'))) hIR).
+      { eapply reds_trans; [apply reds_elim, h2|]. econstructor; [eapply red_iota; eassumption|constructor]. }
+      rewrite !ih_vals_ihs by lia.
+      apply (HP2 _ _ _ _ pi hCon).
+      eapply HB; [exact e|exact hb|exact hb'|exact p|exact rr|apply (IH c); auto].
+    - intros; constructor.
+    - intros k xs xs' r ix rs y y' ys ys' h IH hr IHr c e p hs.
+      apply skipn_cons_nth in hs as [hn hs]. cbn.
+      constructor; [|eapply IHr; eauto].
+      apply IH.
+    - intros k xs xs' r A ix rs y y' ys ys' h IH hr IHr c e p hs.
+      apply skipn_cons_nth in hs as [hn hs]. cbn.
+      constructor; [|eapply IHr; eauto].
+      intros a a' ha.
+      pose proof (h a a' ha) as hya.
+      apply (MR_expand _ _ _ _ (Elim d ps P bs (map (subst (inst (ps ++ xs ++ [a]))) ix) (app y a)) _ hya).
+      { econstructor; [apply red_beta|]. rewrite ih_inf_beta, <- app_assoc. constructor. }
+      apply (MR_expand_r _ _ _ _ _ (Elim d ps' P' bs' (map (subst (inst (ps' ++ xs' ++ [a']))) ix) (app y' a')) hya).
+      { econstructor; [apply red_beta|]. rewrite ih_inf_beta, <- app_assoc. constructor. }
+      apply IH, ha.
+  Qed.
+
+  (** The induction hypotheses of related recursive arguments are
+      related, by [elim_core]. *)
+  Lemma rec_core k xs xs' r rs ys ys' : RR k xs xs' r rs ys ys' ->
+    forall c, nth_error (d_ctors D) k = Some c ->
+    PreRel (RA k) (length (c_args c)) xs xs' -> skipn r (c_recs c) = rs ->
+    IHRel k xs r rs ys (ihs d ps P bs (ps ++ xs) rs ys) (ihs d ps' P' bs' (ps' ++ xs') rs ys').
+  Proof.
+    induction 1 as [k xs xs' r|k xs xs' r ix rs y y' ys ys' h hr IHr|k xs xs' r A ix rs y y' ys ys' h hr IHr];
+      intros c e p hs; [constructor|apply skipn_cons_nth in hs as [hn hs]; cbn..].
+    - constructor; [apply elim_core, h|eapply IHr; eauto].
+    - constructor; [|eapply IHr; eauto].
+      intros a a' ha. pose proof (h a a' ha) as hya.
+      apply (MR_expand _ _ _ _ (Elim d ps P bs (map (subst (inst (ps ++ xs ++ [a]))) ix) (app y a)) _ hya).
+      { econstructor; [apply red_beta|]. rewrite ih_inf_beta, <- app_assoc. constructor. }
+      apply (MR_expand_r _ _ _ _ _ (Elim d ps' P' bs' (map (subst (inst (ps' ++ xs' ++ [a']))) ix) (app y' a')) hya).
+      { econstructor; [apply red_beta|]. rewrite ih_inf_beta, <- app_assoc. constructor. }
+      apply elim_core, hya.
+  Qed.
+
+  (** ι: the eliminator at a constructor is related to the other side's
+      reduct. *)
+  Theorem iota_core k c b b' qs xs xs' ys ys' is : nth_error (d_ctors D) k = Some c ->
+    nth_error bs k = Some b -> nth_error bs' k = Some b' ->
+    PreRel (RA k) (length (c_args c)) xs xs' -> RR k xs xs' 0 (c_recs c) ys ys' ->
+    MR (map (subst (inst (ps ++ xs))) (c_ret c)) (Con d k ps (xs ++ ys))
+      (Elim d ps P bs is (Con d k qs (xs ++ ys)))
+      (apps b' ((xs' ++ ys') ++ ih_vals d ps' P' bs' c (xs' ++ ys'))).
+  Proof.
+    intros e hb hb' p rr.
+    assert (hIR : IR (map (subst (inst (ps ++ xs))) (c_ret c)) (Con d k ps (xs ++ ys)) (Con d k ps' (xs' ++ ys'))).
+    { eapply ir_con; [exact e|constructor|constructor|exact p|exact rr|].
+      pose proof (Hret _ _ _ _ _ HH k c xs xs' e p) as hr.
+      eapply (RI_trans D ps RI RA RD HH); [exact hr|apply (RI_sym D ps RI RA RD HH), hr]. }
+    pose proof (PreRel_length _ _ _ _ p) as [lx lx'].
+    assert (ly : length ys = length (c_recs c) /\ length ys' = length (c_recs c)).
+    { clear -rr. remember 0 as r eqn:er; clear er; induction rr; cbn; lia. }
+    apply (MR_expand _ _ _ _ (apps b ((xs ++ ys) ++ ih_vals d ps P bs c (xs ++ ys))) _ hIR).
+    { econstructor; [eapply red_iota; eassumption|constructor]. }
+    rewrite !ih_vals_ihs by lia.
+    eapply HB; [exact e|exact hb|exact hb'|exact p|exact rr|].
+    apply (rec_core _ _ _ _ _ _ _ rr c e p); reflexivity.
+  Qed.
+End Core.
 ```

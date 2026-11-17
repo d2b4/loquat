@@ -28,10 +28,15 @@ the work it names lands or its question is answered. Not here:
   and two higher inductive types) follow in the features slot of
   `selecting-work.md`.
 - 2026-11-16: inductive families (item 8 of the owner's decision of
-  2026-11-16): the experiment "Inductive families on a small system"
-  is in progress, its open batches in
-  [`../experiments/inductive-families.md`](../experiments/inductive-families.md),
-  "Plan"; D5's variant with families follows its verdict.
+  2026-11-16), waiting on the owner: the experiment "Inductive
+  families on a small system" stopped inconclusive at its budget of
+  six batches
+  ([`../experiments/inductive-families.md`](../experiments/inductive-families.md),
+  "Verdict"), so D5's variant with families, and item 9 over it, wait.
+  The owner may revive the experiment for the two parts its verdict
+  names (the computed types' meanings, and the family's meaning at
+  related parameters by induction on the signature), or choose the
+  variant's schema, (A) on the evidence, without them.
 - 2026-11-16: D4's and D5's Cons under the axioms go by the route of
   the owner's decision of 2026-11-16 ([decisions.md](decisions.md)):
   univalence by translating D4 and D5 into C5, once C5's Norm, Dec and
