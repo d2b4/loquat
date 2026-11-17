@@ -22,7 +22,6 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericTyping GenericTypingProperties
   GenericTypingBundle.
-From Loquat.MLTTTarget Require Import Axioms.
 From Loquat.LibLogRel Require FunextAxiom FunextAxiomTyping.
 
 (** ** The type and the context *)

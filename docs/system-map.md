@@ -964,16 +964,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Two imports of D5 that their files do not need, each the sole route
-  by which the file loads a module (review of D5, 2026-11-17):
-  `MLTTTarget/Funext.v` imports `MLTTTarget.Axioms`, which only its
-  header names, and `MLTTTarget/Signature/Judgments.v` imports
-  `MLTTTarget.GenericTyping`, sparing it `LibLogRel.WellTypedForms` too.
-  Each file compiles without its import. Fixing it spares the two files
-  those loads. Nothing builds on it. The fix, one batch, removes both
-  imports, rebuilds, and gives the import to any file above that loaded
-  the module through them (the files of `Signature/` and
-  `Certificates/DecDependent.v` import `Judgments.v`).
 - Wrappers of `LibLogRel/SubstStability.v`'s lemmas, restated in
   `TypingProperties/ConvCtx.v` though no audit file lists them (review
   of D1, 2026-11-17): `in_ctx_conv_r`, `in_ctx_conv_l` and

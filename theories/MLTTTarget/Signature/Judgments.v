@@ -19,7 +19,7 @@
     License: MIT. *)
 
 From Loquat.MLTTTarget.Syntax Require Import All.
-From Loquat.MLTTTarget Require Import GenericTyping DeclarativeTyping
+From Loquat.MLTTTarget Require Import DeclarativeTyping
   DeclarativeInstances.
 Import DeclarativeTypingData.
 
