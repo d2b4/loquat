@@ -31,6 +31,7 @@ also goes into its standards.
 
 ## Rocq: `apply`, `refine` and unification
 
+- `apply (proj1 (E _ _)) in H` with `E : RelEquiv R R'`, a `Definition` over `forall a b, R a b <-> R' a b` whose right side is itself a `forall`, "Unable to find an instance for the variables a, b": `apply ... in` also tries to instantiate the result's quantifiers. Name the arguments and use `pose proof (proj1 (E x y) H)`. (2026-11-16, scratch files of `docs/experiments/inductive-families.md`)
 - `eauto` over a rule whose first premises are `wf_ty phi Gamma ?A` and `wf_ty phi Gamma ?B` with `A`, `B` determined only by a later premise: it instantiates both at the first matching hypothesis and the premises that fix them then fail. Put the premise that fixes `A` and `B` first. (2026-11-07)
 - `eauto 8` under a double binder (`C :: TNat :: Gamma`, the step of `natrec`) fails where `eauto 12` or a hint for the two binders together succeeds: it needs more depth than one binder's. (2026-11-07)
 - `exact` or `refine` of `cper_r_ccof` or `cper_l_ccof`, "expected to have type ccof ?d (ceval ...)": the `ccof` runs from the computation in the hypothesis to the one wanted, `cper X c d -> ccof d d' -> cper X c d'`, so a `ccof_sym` copied from a neighbouring use is often the wrong way round. `cteq_eenv`'s four regularity arguments are old left, old right, new left, new right. (2026-11-06)
@@ -79,6 +80,7 @@ also goes into its standards.
 
 ## Rocq: induction names, statements and records
 
+- `IndHyps Σ d D ps RI RA RD`, "The term Σ has type list decl while it is expected to have type decl": a `Record` or `Definition` in a section takes only the section variables its body uses, so its arguments after the section are not the section's list. Check with `About` before applying it. (2026-11-16, scratch files of `docs/experiments/inductive-families.md`)
 - `let '(A1, r1, d1) := ...` in a cubical system's statement, "The term has type stage while it is expected to have type dim": `d0` and `d1` are the dimension constants, so a pattern variable of that name is the constant. Name stages `q1`, `q2`. (2026-11-07)
 - `induction` on `teq_`, wrong hypothesis names: a premise under no binder is `IHteq_` (`IHteq_1`, ... when several) after `induction 1`, placed after the `H`s; after `induction D` it is `D` with `IHD`; `unfold teq at 1; induction 1` keeps the first. So names copied from Π to Σ are off by one, and two premises appended last, one a derivation, add three names to an induction case, shifting an `inversion`'s names inside it by three. List them with `all: (idtac "--"; try (match reverse goal with H : _ |- _ => idtac H; fail end))` in a scratch copy, or read them with the MCP. (2026-11-05)
 - `[> eapply ... ]` in a copied proof listing the typing rules, goals out of step: insert new constructors in `Typing.v`'s order, and keep a slot such as `idtac` for `T_var` in `Substitution.v`. (2026-10-22)

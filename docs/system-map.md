@@ -928,7 +928,13 @@ runs before the work that depends on it
   argument, which makes the model definable family by family; the
   model of closed terms defined, in `Prop`, the family's case an
   inductive relation with its argument types' relations as premises,
-  58 lines against Π's 7, checked on ℕ.
+  58 lines against Π's 7, checked on ℕ. Batch 4, 2026-11-16: the model
+  revised to choose a type's case by closed weak-head reduction, one
+  type with an untyped partial equivalence, since judgmental equality
+  gives no injectivity before a model; every relation a partial
+  equivalence and unique up to equivalence, by one induction, and
+  closed under expansion; the family's part takes 188 of the proof's
+  378 lines, Π's 16.
 
 ## Coherence defects
 

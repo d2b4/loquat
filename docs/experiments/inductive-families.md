@@ -1,6 +1,6 @@
 # Inductive families on a small system
 
-In progress, batch 3 of at most six, 2026-11-16. Item 8 of the owner's
+In progress, batch 4 of at most six, 2026-11-16. Item 8 of the owner's
 decision of 2026-11-16 ([decisions](../process/decisions.md)):
 inductive types, experiment first, on a small system, then a variant
 of D5 with them, its schema and technique chosen under the
@@ -56,17 +56,22 @@ batch that plans the variant settles that.
 
 ## Plan
 
-The open batches; batches 1 to 3 are recorded below.
+The open batches; batches 1 to 4 are recorded below.
 
-4. (A)'s model, its properties: an induction principle that reaches
-   the relation's occurrences nested in `TeleRel`, which Rocq's
-   generated one does not; then symmetry, transitivity and invariance
-   under judgmental equality of the types and terms.
-5. (A)'s fundamental lemma, family by family as the revision allows,
-   with the schema's cases (former, constructors, and the eliminator by
-   induction on `IndRel`), then canonicity and consistency of closed
-   terms. If the budget runs out here, the experiment records how far
-   it reached and stops.
+5. (A)'s fundamental lemma over the model of batch 4: a context's
+   relation on closing substitutions, a partial equivalence like the
+   types'; the judgments' meanings (`Γ ⊨ A ≡ B` when, at related
+   substitutions, both instances are reducible with equivalent
+   relations, and `Γ ⊨ t ≡ u : A` when, besides, the instances of the
+   terms are related); the rules of Π and the universe; then the
+   schema's, family by family as the revision allows: the former, the
+   constructors, and the eliminator by induction on `IndRel`, its
+   ι-rule by weak-head expansion. Its likely cost is showing that the
+   computed types (`motive_ty`, `branch_ty`, iterated Π-types) carry
+   the relations the family's case carries (`RI`, `RA`). Then
+   canonicity, a closed term of a family reducing to a constructor,
+   and consistency, no closed term of the empty type. If the budget
+   runs out here, the experiment records how far it reached and stops.
 6. (B), as a probe: indexed W-types in the same language, their model's case, the
    natural numbers, vectors and the identity family elaborated with
    their ι-rules checked, and the generativity point above.
@@ -76,8 +81,8 @@ The open batches; batches 1 to 3 are recorded below.
 ## Method
 
 Scratch files `Syntax.v`, `Typing.v`, `Examples.v`, `Laws.v`,
-`Inst.v`, `SchemaSubst.v`, `Subst.v`, `Model.v` and `ModelExamples.v`
-import only `Stdlib`, under the
+`Inst.v`, `SchemaSubst.v`, `Subst.v`, `Model.v`, `ModelProps.v` and
+`ModelExamples.v` import only `Stdlib`, under the
 logical prefix `IF`, compiled in that order with
 `rocq compile -Q . IF` from the repository's switch, Rocq 9.1.1. Lines
 are counted without blank lines and comments.
@@ -245,9 +250,88 @@ What surprised:
   carry the meaning of every type its constructors mention, at every
   prefix that can instantiate it.
 
+## Batch 4: the model revised, and its properties
+
+The model of batch 3 chose a type's case by judgmental equality (`conv
+A (Pi A0 B0)`). Its properties could not be proved that way: the
+conversion rule needs a type's relation to be unique (irrelevance), and
+that needs a type equal to a Π-type to be neither the universe nor a
+family, and `Pi A0 B0 ≡ Pi A1 B1` to give `A0 ≡ A1`, which are
+injectivity and no-confusion of judgmental equality, facts that only a
+model proves. Its two-sided family case also related the two sides'
+constructors at their own parameters, so that its symmetry needed the
+parameter lists' equality `eqs` to be symmetric, which is conversion
+under equal substitutions, not proved in batch 2. The model was
+revised (decision entry of 2026-11-16 in
+[decisions](../process/decisions.md)):
+
+- A closed weak-head reduction `red` (β, ι, and the head positions of
+  an application and an eliminator) chooses a type's case, as D5's
+  relation does; it is deterministic (`red_det`), so a type reduces to
+  at most one head form (`reds_det`), and the cases cannot overlap.
+- The relation is one-sided, `LR rec A R`, and `R` is a relation on
+  untyped terms, as in PER models of type theory: a judgmental
+  equality is read as relatedness, and the model checks no typing. A
+  Π-type's case gains the premise that related arguments give
+  equivalent codomain relations.
+- The family's case carries relations for its index telescope (`RI`),
+  as it does for the constructors' arguments (`RA`), in place of
+  `TeleRel`; its relation `IndRel` asks both terms to reduce to the
+  same constructor, the arguments related, and the family's indices
+  related to the constructor's return indices at the left arguments
+  (the identity family's indices to `refl`'s point). No occurrence of
+  the relation is nested any more, so Rocq's generated induction
+  principle reaches every premise, and the principle planned for this
+  batch is not needed.
+
+Proved, closed under the global context (`ModelProps.v`): every
+relation is a partial equivalence and a type's relation is unique up to
+equivalence (`LR_per_irr`, one induction, at a level whose small types
+satisfy the same, so at both, `LR0_per_irr` and `LR1_per_irr`); the
+relations can be replaced by equivalent ones (`LR_equiv`), types are
+closed under reduction backwards (`LR_reds`) and terms under weak-head
+expansion on either side (`LR_expand`); small types are types
+(`LR_cumul`), with the same relation (`LR01_irr`). The family's part
+is `IndRel_sym`, `IndRel_trans`, `IndRel_idx` (related indices give the
+same relation) and `IndRel_transport` (equivalent carried relations
+give the same relation), each by the mutual scheme of `IndRel` and
+`RecRel`. The plan's "invariance under judgmental equality" became the
+closure under expansion: the relations are untyped, and the
+fundamental lemma meets β and ι as expansions. `ModelExamples.v` now
+also shows `0` and `1` unrelated, and a β-redex related to `0`.
+
+What the revision costs: the model says nothing about judgmental
+equality, so canonicity becomes "a closed term of a family reduces to
+a constructor"; consistency follows as before. Canonicity up to
+judgmental equality would need subject reduction, which needs
+injectivity of Π, which this model gives only after the fundamental
+lemma.
+
+Measures, lines without blank lines and comments: `Model.v` 96, of
+which the family's relation is 26 and its case 33, against 6 for Π;
+`ModelProps.v` 378: reduction 37, prefixes 40, the family's relation
+151, and in the main induction the universe 9, Π 16 and the family 37;
+`ModelExamples.v` 54.
+
+What surprised:
+
+- The batch-3 model's typed, two-sided relation hid the need for
+  injectivity: its definition went through, and only its first
+  property showed that nothing could compare two of its cases.
+- The family takes most of the proof, as it took most of the
+  definition: 188 of the main results' lines against Π's 16. The cost
+  is in the bookkeeping of prefixes and of which recursive argument a
+  `RecRel` step is at (`skipn r (c_recs c)`), not in any one step.
+- The carried relations' premises quantify over every related pair of
+  prefixes, not over the diagonal; then comparing two derivations of
+  one family needs no partial equivalence of the second's relations,
+  for which no induction hypothesis exists (`PreRel_transport`).
+- `IndRel`'s transitivity changes no index; its symmetry does, through
+  the case's premises on the return and recursive indices.
+
 ## Scratch code
 
-As of batch 3.
+As of batch 4.
 
 ### Syntax.v
 
@@ -1763,130 +1847,599 @@ Qed.
 
 ```coq
 (** Scratch, experiment "Inductive families on a small system", variant
-    (A): a model of closed terms. A reducible pair of closed types comes
-    with the relation it relates their terms by, as D5's relation does;
-    a relation holds of terms judgmentally equal at the type, with the
-    behaviour of its case. A family's case relates two terms when both
-    are judgmentally equal to the same constructor, with related
-    arguments: the non-recursive ones by relations the case carries,
-    one for each argument type at each related prefix, and the
-    recursive ones by the family's relation again, an inductive
-    predicate. *)
+    (A): a model of closed terms, as of batch 4. A type's case is chosen
+    by closed weak-head reduction, which is deterministic, so that the
+    model's irrelevance needs no injectivity of judgmental equality. A
+    reducible type comes with the relation it relates its terms by, a
+    partial equivalence relation on untyped terms, as in PER models of
+    type theory. A family's case relates two terms when both reduce to
+    the same constructor with related arguments: the non-recursive ones
+    by relations the case carries, one for each argument type at each
+    related prefix, and the recursive ones by the family's relation
+    again, an inductive predicate; the family's indices are related by
+    relations it carries for the index telescope, and the constructor's
+    return indices must be related to them. *)
 From Stdlib Require Import List.
 Import ListNotations.
 From IF Require Import Syntax Typing.
 
 Definition Rel := tm -> tm -> Prop.
 Definition RelEquiv (R R' : Rel) : Prop := forall a b, R a b <-> R' a b.
+Definition PER (R : Rel) : Prop :=
+  (forall a b, R a b -> R b a) /\ (forall a b c, R a b -> R b c -> R a c).
 
-(** [PreRel RA j pre pre']: the prefixes [pre] and [pre'] of [j]
-    non-recursive arguments are related, each argument by the relation
-    [RA j pre pre'] of its type at the prefix before it. *)
-Inductive PreRel (RA : nat -> list tm -> list tm -> Rel) : nat -> list tm -> list tm -> Prop :=
-| pre_nil : PreRel RA 0 [] []
+(** [PreRel F j pre pre']: the prefixes [pre] and [pre'] of length [j]
+    of a telescope are related, each entry by the relation [F j pre] of
+    its type at the left prefix before it. *)
+Inductive PreRel (F : nat -> list tm -> Rel) : nat -> list tm -> list tm -> Prop :=
+| pre_nil : PreRel F 0 [] []
 | pre_snoc j pre pre' x x' :
-    PreRel RA j pre pre' -> RA j pre pre' x x' -> PreRel RA (S j) (pre ++ [x]) (pre' ++ [x']).
-
-(** [TeleRel L Δ pre pre' ts ts']: the lists [ts] and [ts'] are related
-    at the telescope [Δ], instantiated by [pre] and [pre'], each entry
-    by a relation that [L] gives its two instances. *)
-Inductive TeleRel (L : tm -> tm -> Rel -> Prop) :
-    list tm -> list tm -> list tm -> list tm -> list tm -> Prop :=
-| tr_nil pre pre' : TeleRel L [] pre pre' [] []
-| tr_cons A Δ pre pre' t t' ts ts' R :
-    L (subst (inst pre) A) (subst (inst pre') A) R -> R t t' ->
-    TeleRel L Δ (pre ++ [t]) (pre' ++ [t']) ts ts' ->
-    TeleRel L (A :: Δ) pre pre' (t :: ts) (t' :: ts').
+    PreRel F j pre pre' -> F j pre x x' -> PreRel F (S j) (pre ++ [x]) (pre' ++ [x']).
 
 Section Model.
   Variable Σ : list decl.
-  Notation conv A B := (eq_ty Σ [] A B).
-  Notation teq t u A := (eq Σ [] t u A).
+
+  (** ** Closed weak-head reduction *)
+
+  Inductive red : tm -> tm -> Prop :=
+  | red_beta t u : red (app (lam t) u) (subst1 u t)
+  | red_app t t' u : red t t' -> red (app t u) (app t' u)
+  | red_iota d k D c ps qs P bs b is xs :
+      nth_error Σ d = Some D -> nth_error (d_ctors D) k = Some c -> nth_error bs k = Some b ->
+      red (Elim d ps P bs is (Con d k qs xs)) (apps b (xs ++ ih_vals d ps P bs c xs))
+  | red_elim d ps P bs is t t' : red t t' -> red (Elim d ps P bs is t) (Elim d ps P bs is t').
+
+  Inductive reds : tm -> tm -> Prop :=
+  | reds_refl t : reds t t
+  | reds_step t t' t'' : red t t' -> reds t' t'' -> reds t t''.
 
   (** ** A family's relation *)
 
   Section Family.
-    Variables (d : nat) (D : decl) (ps ps' : list tm).
-    (** [RA k j pre pre']: the relation of the [j]-th non-recursive
-        argument's type of constructor [k] at the prefixes; [RD k r xs
-        xs']: that of the domain of its [r]-th recursive argument, at
-        its non-recursive arguments. *)
-    Variables (RA RD : nat -> nat -> list tm -> list tm -> Rel).
+    Variables (d : nat) (D : decl) (ps : list tm).
+    (** [RI j pre]: the relation of the [j]-th index type at the
+        prefix [pre]; [RA k j pre]: that of the [j]-th non-recursive
+        argument's type of constructor [k]; [RD k r xs]: that of the
+        domain of its [r]-th recursive argument, at its non-recursive
+        arguments [xs]. *)
+    Variable RI : nat -> list tm -> Rel.
+    Variables (RA RD : nat -> nat -> list tm -> Rel).
 
-    Inductive IndRel : list tm -> list tm -> tm -> tm -> Prop :=
-    | ir_con is is' t t' k c xs xs' ys ys' :
+    Inductive IndRel : list tm -> tm -> tm -> Prop :=
+    | ir_con is t t' k c qs qs' xs xs' ys ys' :
         nth_error (d_ctors D) k = Some c ->
-        teq t (Con d k ps (xs ++ ys)) (Ind d ps is) ->
-        teq t' (Con d k ps' (xs' ++ ys')) (Ind d ps' is') ->
+        reds t (Con d k qs (xs ++ ys)) -> reds t' (Con d k qs' (xs' ++ ys')) ->
         PreRel (RA k) (length (c_args c)) xs xs' ->
         RecRel k xs xs' 0 (c_recs c) ys ys' ->
-        IndRel is is' t t'
+        PreRel RI (length (d_idx D)) is (map (subst (inst (ps ++ xs))) (c_ret c)) ->
+        IndRel is t t'
     with RecRel : nat -> list tm -> list tm -> nat -> list recarg -> list tm -> list tm -> Prop :=
     | rr_nil k xs xs' r : RecRel k xs xs' r [] [] []
     | rr_fin k xs xs' r ix rs y y' ys ys' :
-        IndRel (map (subst (inst (ps ++ xs))) ix) (map (subst (inst (ps' ++ xs'))) ix) y y' ->
+        IndRel (map (subst (inst (ps ++ xs))) ix) y y' ->
         RecRel k xs xs' (S r) rs ys ys' ->
         RecRel k xs xs' r ((None, ix) :: rs) (y :: ys) (y' :: ys')
     | rr_inf k xs xs' r A ix rs y y' ys ys' :
-        (forall a a', RD k r xs xs' a a' ->
-           IndRel (map (subst (inst (ps ++ xs ++ [a]))) ix)
-             (map (subst (inst (ps' ++ xs' ++ [a']))) ix) (app y a) (app y' a')) ->
+        (forall a a', RD k r xs a a' ->
+           IndRel (map (subst (inst (ps ++ xs ++ [a]))) ix) (app y a) (app y' a')) ->
         RecRel k xs xs' (S r) rs ys ys' ->
         RecRel k xs xs' r ((Some A, ix) :: rs) (y :: ys) (y' :: ys').
   End Family.
 
+  Scheme IndRel_mut := Induction for IndRel Sort Prop
+  with RecRel_mut := Induction for RecRel Sort Prop.
+
   (** ** The relation *)
 
-  (** [LR rec A B R]: the closed types [A] and [B] are equal reducible
-      types, whose terms [R] relates; [rec], when given, is the relation
-      of the small types, which the universe's case decodes. *)
-  Inductive LR (rec : option (tm -> tm -> Rel -> Prop)) : tm -> tm -> Rel -> Prop :=
-  | LRU A B R L0 :
-      rec = Some L0 -> conv A U -> conv B U ->
-      RelEquiv R (fun a b => teq a b U /\ exists Ra, L0 a b Ra) ->
-      LR rec A B R
-  | LRPi A B R A0 B0 A1 B1 RA RB :
-      conv A (Pi A0 B0) -> conv B (Pi A1 B1) ->
-      LR rec A0 A1 RA ->
-      (forall a b, RA a b -> LR rec (subst1 a B0) (subst1 b B1) (RB a b)) ->
-      RelEquiv R (fun f g => teq f g (Pi A0 B0) /\
-                             forall a b, RA a b -> RB a b (app f a) (app g b)) ->
-      LR rec A B R
-  | LRInd A B R d D ps ps' is is' RA RD :
-      conv A (Ind d ps is) -> conv B (Ind d ps' is') ->
-      nth_error Σ d = Some D ->
-      eqs Σ [] [] ps ps' (d_pars D) ->
-      TeleRel (LR rec) (d_idx D) ps ps' is is' ->
+  (** [LR rec A R]: the closed type [A] is reducible, its terms related
+      by [R]; [rec], when given, is the relation of the small types,
+      which the universe's case decodes. *)
+  Inductive LR (rec : option (tm -> Rel -> Prop)) : tm -> Rel -> Prop :=
+  | LRU A R L0 :
+      rec = Some L0 -> reds A U ->
+      RelEquiv R (fun a b => exists R0, L0 a R0 /\ L0 b R0) ->
+      LR rec A R
+  | LRPi A R A0 B0 RA RB :
+      reds A (Pi A0 B0) -> LR rec A0 RA ->
+      (forall a b, RA a b -> LR rec (subst1 a B0) (RB a)) ->
+      (forall a b, RA a b -> RelEquiv (RB a) (RB b)) ->
+      RelEquiv R (fun f g => forall a b, RA a b -> RB a (app f a) (app g b)) ->
+      LR rec A R
+  | LRInd A R d D ps is RI RA RD :
+      reds A (Ind d ps is) -> nth_error Σ d = Some D ->
+      (** The index telescope, and the family's indices in it. *)
+      (forall j pre pre', j < length (d_idx D) -> PreRel RI j pre pre' ->
+         LR rec (subst (inst (ps ++ pre)) (nth j (d_idx D) U)) (RI j pre)) ->
+      (forall j pre pre', j < length (d_idx D) -> PreRel RI j pre pre' ->
+         RelEquiv (RI j pre) (RI j pre')) ->
+      PreRel RI (length (d_idx D)) is is ->
       (** The non-recursive arguments' types at related prefixes. *)
       (forall k c j pre pre', nth_error (d_ctors D) k = Some c -> j < length (c_args c) ->
          PreRel (RA k) j pre pre' ->
-         LR rec (subst (inst (ps ++ pre)) (nth j (c_args c) U))
-           (subst (inst (ps' ++ pre')) (nth j (c_args c) U)) (RA k j pre pre')) ->
+         LR rec (subst (inst (ps ++ pre)) (nth j (c_args c) U)) (RA k j pre)) ->
+      (forall k c j pre pre', nth_error (d_ctors D) k = Some c -> j < length (c_args c) ->
+         PreRel (RA k) j pre pre' -> RelEquiv (RA k j pre) (RA k j pre')) ->
       (** The return indices, the recursive arguments' indices and
           their domains, at related non-recursive arguments. *)
       (forall k c xs xs', nth_error (d_ctors D) k = Some c ->
          PreRel (RA k) (length (c_args c)) xs xs' ->
-         TeleRel (LR rec) (d_idx D) ps ps'
-           (map (subst (inst (ps ++ xs))) (c_ret c)) (map (subst (inst (ps' ++ xs'))) (c_ret c))) ->
+         PreRel RI (length (d_idx D))
+           (map (subst (inst (ps ++ xs))) (c_ret c)) (map (subst (inst (ps ++ xs'))) (c_ret c))) ->
       (forall k c xs xs' r ix, nth_error (d_ctors D) k = Some c ->
          PreRel (RA k) (length (c_args c)) xs xs' -> nth_error (c_recs c) r = Some (None, ix) ->
-         TeleRel (LR rec) (d_idx D) ps ps'
-           (map (subst (inst (ps ++ xs))) ix) (map (subst (inst (ps' ++ xs'))) ix)) ->
+         PreRel RI (length (d_idx D))
+           (map (subst (inst (ps ++ xs))) ix) (map (subst (inst (ps ++ xs'))) ix)) ->
       (forall k c xs xs' r A0 ix, nth_error (d_ctors D) k = Some c ->
          PreRel (RA k) (length (c_args c)) xs xs' -> nth_error (c_recs c) r = Some (Some A0, ix) ->
-         LR rec (subst (inst (ps ++ xs)) A0) (subst (inst (ps' ++ xs')) A0) (RD k r xs xs')) ->
+         LR rec (subst (inst (ps ++ xs)) A0) (RD k r xs)) ->
+      (forall k c xs xs' r A0 ix, nth_error (d_ctors D) k = Some c ->
+         PreRel (RA k) (length (c_args c)) xs xs' -> nth_error (c_recs c) r = Some (Some A0, ix) ->
+         RelEquiv (RD k r xs) (RD k r xs')) ->
       (forall k c xs xs' r A0 ix a a', nth_error (d_ctors D) k = Some c ->
          PreRel (RA k) (length (c_args c)) xs xs' -> nth_error (c_recs c) r = Some (Some A0, ix) ->
-         RD k r xs xs' a a' ->
-         TeleRel (LR rec) (d_idx D) ps ps'
-           (map (subst (inst (ps ++ xs ++ [a]))) ix) (map (subst (inst (ps' ++ xs' ++ [a']))) ix)) ->
-      RelEquiv R (IndRel d D ps ps' RA RD is is') ->
-      LR rec A B R.
+         RD k r xs a a' ->
+         PreRel RI (length (d_idx D))
+           (map (subst (inst (ps ++ xs ++ [a]))) ix) (map (subst (inst (ps ++ xs' ++ [a']))) ix)) ->
+      RelEquiv R (IndRel d D ps RI RA RD is) ->
+      LR rec A R.
 
   (** The small types, and all types. *)
-  Definition LR0 : tm -> tm -> Rel -> Prop := LR None.
-  Definition LR1 : tm -> tm -> Rel -> Prop := LR (Some LR0).
+  Definition LR0 : tm -> Rel -> Prop := LR None.
+  Definition LR1 : tm -> Rel -> Prop := LR (Some LR0).
 End Model.
+```
+
+### ModelProps.v
+
+```coq
+(** Scratch, experiment "Inductive families on a small system", variant
+    (A): properties of the model of closed terms. Reduction is
+    deterministic; every relation of a reducible type is a partial
+    equivalence relation, and a type's relation is unique up to
+    equivalence (irrelevance); the relations are closed under weak-head
+    expansion; and the small types are types. *)
+From Stdlib Require Import List Arith Lia.
+Import ListNotations.
+From IF Require Import Syntax Typing Model.
+
+(** ** Reduction *)
+
+Section Red.
+  Variable Σ : list decl.
+  Notation red := (red Σ).
+  Notation reds := (reds Σ).
+
+  Definition whnf (t : tm) : Prop := forall t', ~ red t t'.
+
+  Lemma red_det t t1 t2 : red t t1 -> red t t2 -> t1 = t2.
+  Proof.
+    intros h; revert t2; induction h; intros t2 h2; inversion h2; subst;
+      try reflexivity;
+      try match goal with H : Model.red _ (lam _) _ |- _ => inversion H end;
+      try match goal with H : Model.red _ (Con _ _ _ _) _ |- _ => inversion H end;
+      try congruence.
+    - f_equal; auto.
+    - f_equal; auto.
+  Qed.
+
+  Lemma whnf_U : whnf U.
+  Proof. intros t h; inversion h. Qed.
+  Lemma whnf_Pi A B : whnf (Pi A B).
+  Proof. intros t h; inversion h. Qed.
+  Lemma whnf_Ind d ps is : whnf (Ind d ps is).
+  Proof. intros t h; inversion h. Qed.
+  Lemma whnf_Con d k ps xs : whnf (Con d k ps xs).
+  Proof. intros t h; inversion h. Qed.
+
+  Lemma reds_trans t u v : reds t u -> reds u v -> reds t v.
+  Proof. induction 1; eauto using Model.reds. Qed.
+
+  Lemma reds_whnf_eq w t : whnf w -> reds w t -> t = w.
+  Proof. intros hw h; destruct h; [reflexivity | exfalso; eapply hw; eassumption]. Qed.
+
+  (** Reducing to a weak-head normal form passes through every reduct. *)
+  Lemma reds_confl t w t' : reds t w -> whnf w -> reds t t' -> reds t' w.
+  Proof.
+    intros hw nw h; revert w hw nw; induction h as [t|t t1 t2 h1 h2 IH]; intros w hw nw; [exact hw|].
+    apply IH; [|exact nw]. destruct hw as [|t t3 w h3 h4].
+    - exfalso; eapply nw; eassumption.
+    - rewrite (red_det _ _ _ h1 h3); exact h4.
+  Qed.
+
+  Lemma reds_det t w w' : reds t w -> reds t w' -> whnf w -> whnf w' -> w = w'.
+  Proof. intros h h' nw nw'. symmetry; apply (reds_whnf_eq w w' nw), (reds_confl t); assumption. Qed.
+End Red.
+
+(** ** Prefixes *)
+
+Lemma PreRel_length F j pre pre' : PreRel F j pre pre' -> length pre = j /\ length pre' = j.
+Proof. induction 1; [auto|rewrite !length_app; cbn; lia]. Qed.
+
+Lemma PreRel_snoc_inv F j pre pre' x x' :
+  PreRel F (S j) (pre ++ [x]) (pre' ++ [x']) -> PreRel F j pre pre' /\ F j pre x x'.
+Proof.
+  intros h; inversion h as [|j0 p p' y y' h1 h2 e1 e2 e3]; subst.
+  apply app_inj_tail in e2 as [-> ->]; apply app_inj_tail in e3 as [-> ->]; auto.
+Qed.
+
+Lemma PreRel_inv F j l l' : PreRel F (S j) l l' ->
+  exists pre pre' x x', l = pre ++ [x] /\ l' = pre' ++ [x'] /\ PreRel F j pre pre' /\ F j pre x x'.
+Proof. intros h; inversion h; subst; eauto 8. Qed.
+
+(** Relations carried from one family of entries to another. *)
+Lemma PreRel_transport (F G : nat -> list tm -> Rel) n :
+  (forall j p p' q, j < n -> PreRel F j p p' -> PreRel G j p q -> forall a b, F j p a b -> G j p a b) ->
+  forall m pre pre', PreRel F m pre pre' -> m <= n -> PreRel G m pre pre'.
+Proof.
+  intros H m pre pre' h; induction h as [|j pre pre' x x' h IH hx]; intros hm; constructor.
+  - apply IH; lia.
+  - eapply H; [lia|exact h|apply IH; lia|exact hx].
+Qed.
+
+Section PreRelPER.
+  Variables (F : nat -> list tm -> Rel) (n : nat).
+  Hypothesis Fp : forall j pre pre', j < n -> PreRel F j pre pre' -> PER (F j pre).
+  Hypothesis Ff : forall j pre pre', j < n -> PreRel F j pre pre' -> RelEquiv (F j pre) (F j pre').
+
+  Lemma PreRel_sym m pre pre' : PreRel F m pre pre' -> m <= n -> PreRel F m pre' pre.
+  Proof.
+    induction 1 as [|j pre pre' x x' h IH hx]; intros hm; constructor.
+    - apply IH; lia.
+    - apply (Ff j pre pre'); [lia|exact h|]. apply (proj1 (Fp j pre pre' ltac:(lia) h)), hx.
+  Qed.
+
+  Lemma PreRel_trans m pre pre' pre'' :
+    PreRel F m pre pre' -> PreRel F m pre' pre'' -> m <= n -> PreRel F m pre pre''.
+  Proof.
+    intros h; revert pre''; induction h as [|j pre pre' x x' h IH hx]; intros pre'' h' hm; [exact h'|].
+    apply PreRel_inv in h' as (p1 & p2 & y1 & y2 & e & -> & h1 & h2).
+    apply app_inj_tail in e as [<- <-].
+    constructor; [apply IH; [exact h1|lia]|].
+    apply (proj2 (Fp j pre pre' ltac:(lia) h) _ x'); [exact hx|].
+    apply (Ff j pre pre'); [lia|exact h|exact h2].
+  Qed.
+End PreRelPER.
+
+Lemma skipn_cons_nth {A} r (l l' : list A) a :
+  skipn r l = a :: l' -> nth_error l r = Some a /\ skipn (S r) l = l'.
+Proof.
+  revert l; induction r as [|r IH]; intros [|b l] h; cbn in *; try discriminate.
+  - injection h as -> ->; auto.
+  - apply IH, h.
+Qed.
+
+Lemma app_inj_len {A} (a a' b b' : list A) :
+  length a = length a' -> a ++ b = a' ++ b' -> a = a' /\ b = b'.
+Proof.
+  revert a'; induction a as [|x a IH]; intros [|x' a'] hl he; cbn in *; try discriminate; auto.
+  injection he as -> he. destruct (IH a' ltac:(lia) he) as [-> ->]; auto.
+Qed.
+
+Ltac whnf_tac := first [apply whnf_U | apply whnf_Pi | apply whnf_Ind | apply whnf_Con].
+Ltac same_head h1 h2 :=
+  let e := fresh "e" in
+  pose proof (reds_det _ _ _ _ h1 h2 ltac:(whnf_tac) ltac:(whnf_tac)) as e;
+  try discriminate e.
+
+(** ** A family's relation *)
+
+Section IndProps.
+  Variables (Σ : list decl) (d : nat) (D : decl) (ps : list tm).
+  Variable RI : nat -> list tm -> Rel.
+  Variables RA RD : nat -> nat -> list tm -> Rel.
+  Notation ni := (length (d_idx D)).
+  Notation IR := (IndRel Σ d D ps RI RA RD).
+  Notation RR := (RecRel Σ d D ps RI RA RD).
+
+  (** What the family's case gives its relation, the relations it
+      carries being partial equivalences. *)
+  Record IndHyps : Prop := {
+    HIp : forall j pre pre', j < ni -> PreRel RI j pre pre' -> PER (RI j pre);
+    HIf : forall j pre pre', j < ni -> PreRel RI j pre pre' -> RelEquiv (RI j pre) (RI j pre');
+    HAp : forall k c j pre pre', nth_error (d_ctors D) k = Some c -> j < length (c_args c) ->
+            PreRel (RA k) j pre pre' -> PER (RA k j pre);
+    HAf : forall k c j pre pre', nth_error (d_ctors D) k = Some c -> j < length (c_args c) ->
+            PreRel (RA k) j pre pre' -> RelEquiv (RA k j pre) (RA k j pre');
+    Hret : forall k c xs xs', nth_error (d_ctors D) k = Some c ->
+             PreRel (RA k) (length (c_args c)) xs xs' ->
+             PreRel RI ni (map (subst (inst (ps ++ xs))) (c_ret c))
+               (map (subst (inst (ps ++ xs'))) (c_ret c));
+    Hfin : forall k c xs xs' r ix, nth_error (d_ctors D) k = Some c ->
+             PreRel (RA k) (length (c_args c)) xs xs' -> nth_error (c_recs c) r = Some (None, ix) ->
+             PreRel RI ni (map (subst (inst (ps ++ xs))) ix) (map (subst (inst (ps ++ xs'))) ix);
+    HDp : forall k c xs xs' r A0 ix, nth_error (d_ctors D) k = Some c ->
+            PreRel (RA k) (length (c_args c)) xs xs' -> nth_error (c_recs c) r = Some (Some A0, ix) ->
+            PER (RD k r xs);
+    HDf : forall k c xs xs' r A0 ix, nth_error (d_ctors D) k = Some c ->
+            PreRel (RA k) (length (c_args c)) xs xs' -> nth_error (c_recs c) r = Some (Some A0, ix) ->
+            RelEquiv (RD k r xs) (RD k r xs');
+    Hinf : forall k c xs xs' r A0 ix a a', nth_error (d_ctors D) k = Some c ->
+             PreRel (RA k) (length (c_args c)) xs xs' -> nth_error (c_recs c) r = Some (Some A0, ix) ->
+             RD k r xs a a' ->
+             PreRel RI ni (map (subst (inst (ps ++ xs ++ [a]))) ix)
+               (map (subst (inst (ps ++ xs' ++ [a']))) ix) }.
+
+  Hypothesis HH : IndHyps.
+
+  Lemma RI_sym l l' : PreRel RI ni l l' -> PreRel RI ni l' l.
+  Proof. intros h; eapply PreRel_sym; [apply (HIp HH)|apply (HIf HH)|exact h|lia]. Qed.
+  Lemma RI_trans l l' l'' : PreRel RI ni l l' -> PreRel RI ni l' l'' -> PreRel RI ni l l''.
+  Proof. intros h h'; eapply PreRel_trans; [apply (HIp HH)|apply (HIf HH)|exact h|exact h'|lia]. Qed.
+  Lemma RA_sym k c l l' : nth_error (d_ctors D) k = Some c ->
+    PreRel (RA k) (length (c_args c)) l l' -> PreRel (RA k) (length (c_args c)) l' l.
+  Proof. intros e h; eapply PreRel_sym; [intros; eapply (HAp HH); eauto|intros; eapply (HAf HH); eauto|exact h|lia]. Qed.
+  Lemma RA_trans k c l l' l'' : nth_error (d_ctors D) k = Some c ->
+    PreRel (RA k) (length (c_args c)) l l' -> PreRel (RA k) (length (c_args c)) l' l'' ->
+    PreRel (RA k) (length (c_args c)) l l''.
+  Proof. intros e h h'; eapply PreRel_trans; [intros; eapply (HAp HH); eauto|intros; eapply (HAf HH); eauto|exact h|exact h'|lia]. Qed.
+
+  (** The index is the family's relation up to related indices. *)
+  Lemma IndRel_idx is is' t t' : IR is t t' -> PreRel RI ni is is' -> IR is' t t'.
+  Proof.
+    intros h hi; destruct h as [is t t' k c qs qs' xs xs' ys ys' e h1 h2 p rr pi].
+    eapply ir_con; try eassumption. eapply RI_trans; [apply RI_sym, hi|exact pi].
+  Qed.
+
+  Lemma IndRel_sym is t t' : IR is t t' -> IR is t' t.
+  Proof.
+    revert is t t'.
+    apply (IndRel_mut Σ d D ps RI RA RD (fun is t t' _ => IR is t' t)
+      (fun k xs xs' r rs ys ys' _ => forall c, nth_error (d_ctors D) k = Some c ->
+         PreRel (RA k) (length (c_args c)) xs xs' -> skipn r (c_recs c) = rs ->
+         RR k xs' xs r rs ys' ys)).
+    - intros is t t' k c qs qs' xs xs' ys ys' e h1 h2 p rr IH pi.
+      eapply ir_con; [exact e|exact h2|exact h1|eapply RA_sym; eassumption|apply (IH c); auto|].
+      eapply RI_trans; [exact pi|eapply (Hret HH); eassumption].
+    - intros; constructor.
+    - intros k xs xs' r ix rs y y' ys ys' h IH hr IHr c e p hs.
+      apply skipn_cons_nth in hs as [hn hs].
+      constructor; [|apply IHr with c; auto].
+      eapply IndRel_idx; [exact IH|eapply (Hfin HH); eassumption].
+    - intros k xs xs' r A ix rs y y' ys ys' h IH hr IHr c e p hs.
+      apply skipn_cons_nth in hs as [hn hs].
+      constructor; [|apply IHr with c; auto].
+      intros a a' ha.
+      assert (ha' : RD k r xs a' a).
+      { apply (proj1 (HDp HH k c xs xs' r A ix e p hn)).
+        apply (HDf HH k c xs xs' r A ix e p hn), ha. }
+      eapply IndRel_idx; [apply (IH a' a ha')|eapply (Hinf HH); eassumption].
+  Qed.
+
+  Lemma IndRel_trans is t t' : IR is t t' -> forall is2 t'', IR is2 t' t'' -> IR is t t''.
+  Proof.
+    revert is t t'.
+    apply (IndRel_mut Σ d D ps RI RA RD
+      (fun is t t' _ => forall is2 t'', IR is2 t' t'' -> IR is t t'')
+      (fun k xs xs' r rs ys ys' _ => forall c, nth_error (d_ctors D) k = Some c ->
+         PreRel (RA k) (length (c_args c)) xs xs' -> skipn r (c_recs c) = rs ->
+         forall xs'' ys'', PreRel (RA k) (length (c_args c)) xs' xs'' ->
+         RR k xs' xs'' r rs ys' ys'' -> RR k xs xs'' r rs ys ys'')).
+    - intros is t t' k c qs qs' xs xs' ys ys' e h1 h2 p rr IH pi is2 t'' h'.
+      destruct h' as [is2 t' t'' k2 c2 qs2 qs2' xs2 xs2' ys2 ys2' e2 h1' h2' p2 rr2 pi2].
+      same_head h2 h1'. injection e0 as <- <- ex.
+      rewrite e in e2; injection e2 as <-.
+      destruct (app_inj_len xs' xs2 ys' ys2) as [<- <-];
+        [now rewrite (proj2 (PreRel_length _ _ _ _ p)), (proj1 (PreRel_length _ _ _ _ p2))|exact ex|].
+      eapply ir_con; [exact e|exact h1|exact h2'|eapply RA_trans; eassumption|eapply (IH c e p); [reflexivity|eassumption..]|exact pi].
+    - intros k xs xs' r c e p hs xs'' ys'' p2 h2; inversion h2; constructor.
+    - intros k xs xs' r ix rs y y' ys ys' h IH hr IHr c e p hs xs'' ys'' p2 h2.
+      apply skipn_cons_nth in hs as [hn hs].
+      inversion h2; subst. constructor; [eapply IH; eassumption|eapply IHr; eauto].
+    - intros k xs xs' r A ix rs y y' ys ys' h IH hr IHr c e p hs xs'' ys'' p2 h2.
+      apply skipn_cons_nth in hs as [hn hs].
+      inversion h2; subst. constructor; [|eapply IHr; eauto].
+      intros a a'' ha. apply (IH a a'' ha) with (is2 := map (subst (inst (ps ++ xs' ++ [a'']))) ix).
+      match goal with H : forall a a', RD k r xs' a a' -> _ |- _ => apply H end.
+      destruct (HDp HH k c xs xs' r A ix e p hn) as [hs1 ht1].
+      apply (HDf HH k c xs xs' r A ix e p hn). eapply ht1; [apply hs1, ha|exact ha].
+  Qed.
+
+  Lemma IndRel_per is : PER (IR is).
+  Proof.
+    split; [apply IndRel_sym|]. intros a b c h h'. eapply IndRel_trans; eassumption.
+  Qed.
+End IndProps.
+
+Section IndTransport.
+  Variables (Σ : list decl) (d : nat) (D : decl) (ps : list tm).
+  Variables (RI RI2 : nat -> list tm -> Rel) (RA RA2 RD RD2 : nat -> nat -> list tm -> Rel).
+  Hypothesis TI : forall l l', PreRel RI (length (d_idx D)) l l' -> PreRel RI2 (length (d_idx D)) l l'.
+  Hypothesis TA : forall k c l l', nth_error (d_ctors D) k = Some c ->
+    PreRel (RA k) (length (c_args c)) l l' -> PreRel (RA2 k) (length (c_args c)) l l'.
+  Hypothesis TD : forall k c xs xs' r A0 ix, nth_error (d_ctors D) k = Some c ->
+    PreRel (RA k) (length (c_args c)) xs xs' -> nth_error (c_recs c) r = Some (Some A0, ix) ->
+    forall a b, RD2 k r xs a b -> RD k r xs a b.
+
+  Lemma IndRel_transport is t t' :
+    IndRel Σ d D ps RI RA RD is t t' -> IndRel Σ d D ps RI2 RA2 RD2 is t t'.
+  Proof.
+    revert is t t'.
+    apply (IndRel_mut Σ d D ps RI RA RD (fun is t t' _ => IndRel Σ d D ps RI2 RA2 RD2 is t t')
+      (fun k xs xs' r rs ys ys' _ => forall c, nth_error (d_ctors D) k = Some c ->
+         PreRel (RA k) (length (c_args c)) xs xs' -> skipn r (c_recs c) = rs ->
+         RecRel Σ d D ps RI2 RA2 RD2 k xs xs' r rs ys ys')).
+    - intros is t t' k c qs qs' xs xs' ys ys' e h1 h2 p rr IH pi.
+      eapply ir_con; [exact e|exact h1|exact h2|eapply TA; eassumption|apply (IH c); auto|apply TI, pi].
+    - intros; constructor.
+    - intros k xs xs' r ix rs y y' ys ys' h IH hr IHr c e p hs.
+      apply skipn_cons_nth in hs as [hn hs]. constructor; [exact IH|eapply IHr; eauto].
+    - intros k xs xs' r A ix rs y y' ys ys' h IH hr IHr c e p hs.
+      apply skipn_cons_nth in hs as [hn hs]. constructor; [|eapply IHr; eauto].
+      intros a a' ha. apply IH. eapply TD; eassumption.
+  Qed.
+End IndTransport.
+
+Ltac unR eR h := match type of h with ?R ?x ?y =>
+  let h' := fresh in pose proof (proj1 (eR x y) h) as h'; clear h; rename h' into h end.
+Ltac toR eR := match goal with |- ?R ?x ?y => apply (proj2 (eR x y)) end.
+
+(** ** The relation *)
+
+Lemma RelEquiv_sym R R' : RelEquiv R R' -> RelEquiv R' R.
+Proof. intros h a b; symmetry; apply h. Qed.
+Lemma RelEquiv_trans R R' R'' : RelEquiv R R' -> RelEquiv R' R'' -> RelEquiv R R''.
+Proof. intros h h' a b; rewrite (h a b); apply h'. Qed.
+
+Section Main.
+  Variable Σ : list decl.
+  Notation LR := (LR Σ).
+
+  (** A type's relation can be replaced by an equivalent one. *)
+  Lemma LR_equiv rec A R R' : LR rec A R -> RelEquiv R R' -> LR rec A R'.
+  Proof.
+    intros h e; destruct h.
+    - eapply LRU; eauto using RelEquiv_trans, RelEquiv_sym.
+    - eapply LRPi; eauto using RelEquiv_trans, RelEquiv_sym.
+    - eapply LRInd; eauto using RelEquiv_trans, RelEquiv_sym.
+  Qed.
+
+  (** A type reducing to a reducible one is reducible. *)
+  Lemma LR_reds rec A A' R : reds Σ A A' -> LR rec A' R -> LR rec A R.
+  Proof.
+    intros hr h; destruct h.
+    - eapply LRU; eauto using reds_trans.
+    - eapply LRPi; eauto using reds_trans.
+    - eapply LRInd; eauto using reds_trans.
+  Qed.
+
+  Section Rec.
+    Variable rec : option (tm -> Rel -> Prop).
+    Hypothesis Hrec : forall L0, rec = Some L0 ->
+      (forall A R R', L0 A R -> L0 A R' -> RelEquiv R R') /\
+      (forall A R R', L0 A R -> RelEquiv R R' -> L0 A R').
+
+    (** Every relation is a partial equivalence, and a type's relation
+        is unique up to equivalence. *)
+    Theorem LR_per_irr A R : LR rec A R ->
+      PER R /\ forall R', LR rec A R' -> RelEquiv R R'.
+    Proof.
+      induction 1 as
+        [A R L0 hrec h eR
+        |A R A0 B0 RA RB h hA IHA hB IHB hf eR
+        |A R d D ps is RI RA RD h hD hI IHI hIf his hA IHA hAf hret hfin hDd IHD hDf hinf eR].
+      - (* the universe *)
+        destruct (Hrec L0 hrec) as [Hirr Heq]. split; [split|].
+        + intros a b hab; unR eR hab; destruct hab as (R0 & h1 & h2); toR eR; eauto.
+        + intros a b c hab hbc; unR eR hab; destruct hab as (R0 & h1 & h2); unR eR hbc; destruct hbc as (R1 & h3 & h4).
+          toR eR; exists R0; split; [exact h1|]. eapply Heq; [exact h4|]. apply RelEquiv_sym, (Hirr b); assumption.
+        + intros R' h'; destruct h' as [? ? L1 hrec' h' eR'|? ? ? ? ? ? h'|? ? ? ? ? ? ? ? ? h'].
+          * rewrite hrec in hrec'; injection hrec' as <-. eapply RelEquiv_trans; [exact eR|apply RelEquiv_sym, eR'].
+          * same_head h h'.
+          * same_head h h'.
+      - (* Π *)
+        assert (HB : forall a b, RA a b -> PER (RB a)) by (intros a b hab; apply (IHB a b hab)).
+        destruct (proj1 IHA) as [sA tA]. split; [split|].
+        + intros f g hfg; toR eR; intros a b hab; unR eR hfg.
+          apply (proj1 (HB a b hab) (app f b) (app g a)). apply (hf b a (sA _ _ hab)), hfg, sA, hab.
+        + intros f g k hfg hgk; toR eR; intros a b hab; unR eR hfg; unR eR hgk.
+          apply (proj2 (HB a b hab) _ (app g b)); [apply hfg, hab|].
+          apply (hf a b hab), hgk. eapply tA; [apply sA, hab|exact hab].
+        + intros R' h'; destruct h' as [? ? ? ? h' ?|? ? A0' B0' RA' RB' h' hA' hB' hf' eR'|? ? ? ? ? ? ? ? ? h'].
+          * same_head h h'.
+          * same_head h h'. injection e as <- <-.
+            pose proof (proj2 IHA RA' hA') as eA.
+            intros f g; rewrite (eR f g), (eR' f g); split; intros H a b hab.
+            -- apply (proj2 (IHB a b (proj2 (eA a b) hab)) (RB' a) (hB' a b hab)), H, eA, hab.
+            -- apply (proj2 (IHB a b hab) (RB' a) (hB' a b (proj1 (eA a b) hab))), H, eA, hab.
+          * same_head h h'.
+      - (* a family *)
+        assert (HH : IndHyps D ps RI RA RD).
+        { constructor; try assumption.
+          - intros j pre pre' hj p; apply (IHI j pre pre' hj p).
+          - intros k c j pre pre' e hj p; apply (IHA k c j pre pre' e hj p).
+          - intros k c xs xs' r A0 ix e p hr; apply (IHD k c xs xs' r A0 ix e p hr). }
+        split; [split|].
+        + intros a b hab; toR eR; apply IndRel_sym; [exact HH|]; unR eR hab; exact hab.
+        + intros a b c hab hbc; toR eR; eapply IndRel_trans; [exact HH|unR eR hab; exact hab|unR eR hbc; exact hbc].
+        + intros R' h'; destruct h' as [? ? ? ? h' ?|? ? ? ? ? ? h'
+            |? ? d' D' ps' is' RI' RA' RD' h' hD' hI' hIf' his' hA' hAf' hret' hfin' hDd' hDf' hinf' eR'].
+          * same_head h h'.
+          * same_head h h'.
+          * same_head h h'. injection e as <- <- <-.
+            rewrite hD in hD'; injection hD' as <-.
+            assert (TI : forall l l', PreRel RI (length (d_idx D)) l l' -> PreRel RI' (length (d_idx D)) l l').
+            { intros l l' p; eapply (PreRel_transport _ _ (length (d_idx D))); [|exact p|lia].
+              intros j q q' q'' hj hq hq' a b hab. apply (proj2 (IHI j q q' hj hq) _ (hI' j q q'' hj hq')), hab. }
+            assert (TI' : forall l l', PreRel RI' (length (d_idx D)) l l' -> PreRel RI (length (d_idx D)) l l').
+            { intros l l' p; eapply (PreRel_transport _ _ (length (d_idx D))); [|exact p|lia].
+              intros j q q' q'' hj hq hq' a b hab. apply (proj2 (IHI j q q'' hj hq') _ (hI' j q q' hj hq)), hab. }
+            assert (TA : forall k c l l', nth_error (d_ctors D) k = Some c ->
+              PreRel (RA k) (length (c_args c)) l l' -> PreRel (RA' k) (length (c_args c)) l l').
+            { intros k c l l' e p; eapply (PreRel_transport _ _ (length (c_args c))); [|exact p|lia].
+              intros j q q' q'' hj hq hq' a b hab. apply (proj2 (IHA k c j q q' e hj hq) _ (hA' k c j q q'' e hj hq')), hab. }
+            assert (TA' : forall k c l l', nth_error (d_ctors D) k = Some c ->
+              PreRel (RA' k) (length (c_args c)) l l' -> PreRel (RA k) (length (c_args c)) l l').
+            { intros k c l l' e p; eapply (PreRel_transport _ _ (length (c_args c))); [|exact p|lia].
+              intros j q q' q'' hj hq hq' a b hab. apply (proj2 (IHA k c j q q'' e hj hq') _ (hA' k c j q q' e hj hq)), hab. }
+            intros a b; rewrite (eR a b), (eR' a b); split.
+            -- apply IndRel_transport; [exact TI|exact TA|].
+               intros k c xs xs' r A0 ix e p hr a' b' hab.
+               apply (proj2 (IHD k c xs xs' r A0 ix e p hr) _ (hDd' k c xs xs' r A0 ix e (TA k c _ _ e p) hr)), hab.
+            -- apply IndRel_transport; [exact TI'|exact TA'|].
+               intros k c xs xs' r A0 ix e p hr a' b' hab.
+               apply (proj2 (IHD k c xs xs' r A0 ix e (TA' k c _ _ e p) hr) _ (hDd' k c xs xs' r A0 ix e p hr)), hab.
+    Qed.
+
+    (** The relations are closed under weak-head expansion. *)
+    Hypothesis Hrec_exp : forall L0, rec = Some L0 -> forall A A' R, Model.red Σ A A' -> L0 A' R -> L0 A R.
+
+    Lemma LR_expand A R : LR rec A R ->
+      (forall t t' u, Model.red Σ t t' -> R t' u -> R t u) /\
+      (forall t u u', Model.red Σ u u' -> R t u' -> R t u).
+    Proof.
+      induction 1 as
+        [A R L0 hrec h eR
+        |A R A0 B0 RA RB h hA IHA hB IHB hf eR
+        |A R d D ps is RI RA RD h hD hI IHI hIf his hA IHA hAf hret hfin hDd IHD hDf hinf eR].
+      - split; intros t t' u hr H; toR eR; unR eR H; destruct H as (R0 & h1 & h2); exists R0;
+          split; eauto; eapply Hrec_exp; eassumption.
+      - split; intros t t' u hr H; toR eR; unR eR H; intros a b hab.
+        + apply (proj1 (IHB a b hab) _ (app t' a)); [constructor; exact hr|apply H, hab].
+        + apply (proj2 (IHB a b hab) _ _ (app u b)); [constructor; exact hr|apply H, hab].
+      - split; intros t t' u hr H; toR eR; unR eR H; destruct H; eapply ir_con; eauto using reds_step.
+    Qed.
+  End Rec.
+
+  (** The small types are types. *)
+  Lemma LR_cumul L A R : LR None A R -> LR (Some L) A R.
+  Proof.
+    induction 1 as
+      [A R L0 hrec h eR
+      |A R A0 B0 RA RB h hA IHA hB IHB hf eR
+      |A R d D ps is RI RA RD h hD hI IHI hIf his hA IHA hAf hret hfin hDd IHD hDf hinf eR].
+    - discriminate.
+    - eapply LRPi; eauto.
+    - eapply LRInd; eauto.
+  Qed.
+
+  (** The two levels. *)
+  Lemma LR0_per_irr A R : LR0 Σ A R -> PER R /\ forall R', LR0 Σ A R' -> RelEquiv R R'.
+  Proof. apply LR_per_irr; discriminate. Qed.
+
+  Lemma LR0_expand A R : LR0 Σ A R ->
+    (forall t t' u, Model.red Σ t t' -> R t' u -> R t u) /\
+    (forall t u u', Model.red Σ u u' -> R t u' -> R t u).
+  Proof. apply LR_expand; discriminate. Qed.
+
+  Lemma LR1_per_irr A R : LR1 Σ A R -> PER R /\ forall R', LR1 Σ A R' -> RelEquiv R R'.
+  Proof.
+    apply LR_per_irr; intros L0 e; injection e as <-; split.
+    - intros A' R1 R2 h1 h2; apply (proj2 (LR0_per_irr A' R1 h1)), h2.
+    - intros A' R1 R2 h1 e; eapply LR_equiv; eassumption.
+  Qed.
+
+  Lemma LR1_expand A R : LR1 Σ A R ->
+    (forall t t' u, Model.red Σ t t' -> R t' u -> R t u) /\
+    (forall t u u', Model.red Σ u u' -> R t u' -> R t u).
+  Proof.
+    apply LR_expand; intros L0 e; injection e as <-.
+    intros A0 A' R0 hr h; eapply LR_reds; [econstructor; [exact hr|constructor]|exact h].
+  Qed.
+
+  (** A small type's relation is its relation as a type. *)
+  Lemma LR01_irr A R R' : LR0 Σ A R -> LR1 Σ A R' -> RelEquiv R R'.
+  Proof. intros h h'; apply (proj2 (LR1_per_irr A R (LR_cumul _ _ _ h))), h'. Qed.
+End Main.
 ```
 
 ### ModelExamples.v
@@ -1896,45 +2449,67 @@ End Model.
     (A): the natural numbers in the model of closed terms. *)
 From Stdlib Require Import List Lia.
 Import ListNotations.
-From IF Require Import Syntax Typing Examples Model.
+From IF Require Import Syntax Typing Examples Model ModelProps.
 
-Definition noRel : nat -> nat -> list tm -> list tm -> Rel := fun _ _ _ _ _ _ => False.
-Definition NatRel : Rel := IndRel Σ0 0 natD [] [] noRel noRel [] [].
+Definition noI : nat -> list tm -> Rel := fun _ _ _ _ => False.
+Definition noRel : nat -> nat -> list tm -> Rel := fun _ _ _ _ _ => False.
+Definition NatRel : Rel := IndRel Σ0 0 natD [] noI noRel noRel [].
 
-Lemma N_red : LR0 Σ0 N N NatRel.
+(** The constructors of [ℕ], by position. *)
+Lemma natD_ctor k c : nth_error (d_ctors natD) k = Some c ->
+  (k = 0 /\ c = {| c_args := []; c_recs := []; c_ret := [] |}) \/
+  (k = 1 /\ c = {| c_args := []; c_recs := [(None, [])]; c_ret := [] |}).
+Proof. destruct k as [|[|k]]; cbn; intros h; [left|right|destruct k; discriminate]; injection h as <-; auto. Qed.
+
+Lemma N_red : LR0 Σ0 N NatRel.
 Proof.
-  assert (h0 : wf_ctx Σ0 []) by constructor.
-  eapply (LRInd Σ0 None N N NatRel 0 natD [] [] [] [] noRel noRel).
-  - apply eq_ty_small, eq_refl, ty_N, h0.
-  - apply eq_ty_small, eq_refl, ty_N, h0.
-  - reflexivity.
-  - constructor. exact h0.
+  apply (LRInd Σ0 None N NatRel 0 natD [] [] noI noRel noRel); cbn.
   - constructor.
-  - intros k c j pre pre' hk hj. destruct k as [|[|k]]; cbn in hk; [| | destruct k; discriminate]; inversion hk; subst; cbn in hj; lia.
-  - intros k c xs xs' hk _. destruct k as [|[|k]]; cbn in hk; [| | destruct k; discriminate]; inversion hk; subst; constructor.
-  - intros k c xs xs' r ix hk _ hr. destruct k as [|[|k]]; cbn in hk; [| | destruct k; discriminate]; inversion hk; subst;
-      destruct r as [|r]; cbn in hr; try (destruct r; discriminate); inversion hr; subst; constructor.
-  - intros k c xs xs' r A0 ix hk _ hr. destruct k as [|[|k]]; cbn in hk; [| | destruct k; discriminate]; inversion hk; subst;
-      destruct r as [|r]; cbn in hr; try (destruct r; discriminate); inversion hr.
-  - intros k c xs xs' r A0 ix a a' hk _ hr. destruct k as [|[|k]]; cbn in hk; [| | destruct k; discriminate]; inversion hk; subst;
-      destruct r as [|r]; cbn in hr; try (destruct r; discriminate); inversion hr.
-  - intros a b. reflexivity.
+  - reflexivity.
+  - intros; lia.
+  - intros; lia.
+  - constructor.
+  - intros k c j pre pre' hk hj; apply natD_ctor in hk as [[-> ->]|[-> ->]]; cbn in hj; lia.
+  - intros k c j pre pre' hk hj; apply natD_ctor in hk as [[-> ->]|[-> ->]]; cbn in hj; lia.
+  - intros k c xs xs' hk _; apply natD_ctor in hk as [[-> ->]|[-> ->]]; constructor.
+  - intros k c xs xs' r ix hk _ hr; apply natD_ctor in hk as [[-> ->]|[-> ->]];
+      destruct r as [|[|r]]; cbn in hr; try discriminate; injection hr as <-; constructor.
+  - intros k c xs xs' r A0 ix hk _ hr; apply natD_ctor in hk as [[-> ->]|[-> ->]];
+      destruct r as [|[|r]]; cbn in hr; discriminate.
+  - intros k c xs xs' r A0 ix hk _ hr; apply natD_ctor in hk as [[-> ->]|[-> ->]];
+      destruct r as [|[|r]]; cbn in hr; discriminate.
+  - intros k c xs xs' r A0 ix a a' hk _ hr; apply natD_ctor in hk as [[-> ->]|[-> ->]];
+      destruct r as [|[|r]]; cbn in hr; discriminate.
+  - intros a b; reflexivity.
 Qed.
 
 Lemma zero_red : NatRel zero zero.
 Proof.
-  assert (h0 : wf_ctx Σ0 []) by constructor.
-  apply (ir_con _ _ _ _ _ _ _ _ _ _ _ 0 {| c_args := []; c_recs := []; c_ret := [] |} [] [] [] []);
-    [reflexivity | | | constructor | constructor]; apply eq_refl, ty_zero, h0.
+  apply (ir_con _ _ _ _ _ _ _ _ _ _ 0 {| c_args := []; c_recs := []; c_ret := [] |} [] [] [] [] [] []);
+    try reflexivity; constructor.
 Qed.
 
 Lemma one_red : NatRel (succ zero) (succ zero).
 Proof.
-  assert (h0 : wf_ctx Σ0 []) by constructor.
-  apply (ir_con _ _ _ _ _ _ _ _ _ _ _ 1 {| c_args := []; c_recs := [(None, [])]; c_ret := [] |}
-           [] [] [zero] [zero]);
-    [reflexivity | | | constructor | ].
-  1, 2: apply eq_refl, ty_succ; [apply ty_zero|]; exact h0.
-  constructor; [exact zero_red | constructor].
+  apply (ir_con _ _ _ _ _ _ _ _ _ _ 1 {| c_args := []; c_recs := [(None, [])]; c_ret := [] |}
+           [] [] [] [] [zero] [zero]); try reflexivity; try constructor.
+  - exact zero_red.
+  - constructor.
+Qed.
+
+(** By the model's partial equivalence: [1] is related to itself
+    through any chain, and the relation separates [0] from [1]. *)
+Lemma zero_one : ~ NatRel zero (succ zero).
+Proof.
+  intros h; inversion h as [is t t' k c qs qs' xs xs' ys ys' e h1 h2 p rr pi]; subst.
+  apply natD_ctor in e as [[-> ->]|[-> ->]].
+  - apply reds_whnf_eq in h2; [|apply whnf_Con]. discriminate.
+  - apply reds_whnf_eq in h1; [|apply whnf_Con]. discriminate.
+Qed.
+
+(** A β-redex expands into the relation. *)
+Lemma beta_zero : NatRel (app (lam (var 0)) zero) zero.
+Proof.
+  apply (proj1 (LR0_expand Σ0 N NatRel N_red) _ zero); [constructor|exact zero_red].
 Qed.
 ```

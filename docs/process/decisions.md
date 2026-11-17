@@ -17,6 +17,28 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-16: how variant (A)'s model of closed terms, in the
+  experiment "Inductive families on a small system"
+  (`docs/experiments/inductive-families.md`, batch 4), chooses a
+  type's case and relates terms. Options: (a) as batch 3 defined it,
+  two-sided, a case chosen by judgmental equality to a head form, the
+  relations typed; (b) one-sided, a case chosen by closed weak-head
+  reduction to a head form, the relations partial equivalences on
+  untyped terms, as in PER models. Chosen: (b). Under (a) the
+  model's irrelevance, which the conversion rule needs, asks that no
+  type be judgmentally equal to two head forms and that equal Π-types
+  have equal domains, injectivity and no-confusion of judgmental
+  equality, which only a model proves; reduction is deterministic and
+  gives both. Its cost is that canonicity says a closed term of a
+  family reduces to a constructor, not that it is judgmentally equal
+  to one, which would need subject reduction; consistency is
+  unaffected. This revises the item-8 entry's "model of closed terms
+  (canonicity and consistency by gluing)" below, which stands
+  otherwise. Reversing it costs the experiment's `Model.v`,
+  `ModelProps.v` and `ModelExamples.v`; it stops being cheap when the
+  fundamental lemma of batch 5 is built on it. Decided under the
+  reversible-decision rule; the owner may overturn it.
+
 - 2026-11-16: owner request, relayed by another session, on the lemma
   of item 2 of the owner's decision of 2026-11-16 below (excluded
   middle at a level implies `Resize` there). It changes nothing in the
