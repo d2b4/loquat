@@ -33,8 +33,6 @@ Section IdElim.
 
   (** The syntax's equations, and the relation's rules for identity
       types and J. *)
-  Local Notation e_id := (fun _ _ _ _ => eq_refl).
-  Local Notation e_refl := (fun _ _ _ => eq_refl).
   Local Notation e_elim := (fun _ _ _ _ _ _ _ => eq_refl).
   Local Notation h_id := (fun _ _ _ _ _ _ _ _ hA hx hy => RedTyEq_Id hA hx hy).
   Local Notation h_elim := (fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ hA hx tyP tyP' cPP' hPQ hhr hy he =>
@@ -47,7 +45,7 @@ Section IdElim.
     [Γ ||-v<l> P[e .: y..] ≅ P'[e' .: y'..]].
   Proof.
     refine (ValidityIntroIdElimProp.VTyEq_idElimMotive_subst_prop (Rel := tRel) (Id := tId)
-      e_id _ RedTyEq RedTmEq); intros; now bsimpl.
+      _ RedTyEq RedTmEq); intros; now bsimpl.
   Qed.
 
   Theorem VTmEq_IdElim {l Γ A A' x x' P P' hr hr' y y' e e'} :
@@ -58,7 +56,7 @@ Section IdElim.
     [Γ ||-v<l> tIdElim A x P hr y e ≅ tIdElim A' x' P' hr' y' e' : P[e .: y..]].
   Proof.
     refine (ValidityIntroIdElimProp.VTmEq_IdElim_prop (Rel := tRel) (Id := tId) (Refl := tRefl)
-      (IdElim := tIdElim) e_id e_refl e_elim _ _ _
+      (IdElim := tIdElim) e_elim _ _ _
       RedTyEq RedTmEq h_id h_elim); intros; now bsimpl.
   Qed.
 
@@ -70,7 +68,7 @@ Section IdElim.
     [Γ ||-v<l> tIdElim A x P hr y (tRefl A' z) ≅ hr : P[tRefl A' z .: y..]].
   Proof.
     refine (ValidityIntroIdElimProp.VTmEq_IdElim_refl_prop (Rel := tRel) (Id := tId)
-      (Refl := tRefl) (IdElim := tIdElim) e_id e_refl e_elim _ _
+      (Refl := tRefl) (IdElim := tIdElim) e_elim _ _
       RedTyEq RedTmEq red
       (fun _ _ _ _ _ _ _ _ tyA tyx tyP tyhr tyy tyA' tyz cA cxy cxz =>
         redtm_idElimRefl tyA tyx tyP tyhr tyy tyA' tyz cA cxy cxz)

@@ -47,7 +47,7 @@ Section Decoding.
     [||-v Γ] -> k < j -> [Γ ||-v<j> tEl (cU j k) ≅ U k].
   Proof.
     exact (ValidityIntroDecodingProp.VTyEq_El_code_U_prop (Sort := tSort)
-      (FLaws := FormerLaws_term) (El := tEl) cU (fun _ _ => eq_refl) (fun _ _ _ => eq_refl)
+      (FLaws := FormerLaws_term) (El := tEl) cU (fun _ _ _ => eq_refl)
       (fun _ _ _ w hk => redty_elU w hk) RedTyEq RedTmEq
       (fun _ _ _ h hj => VTyEq_U h hj) v_red).
   Qed.
@@ -56,7 +56,7 @@ Section Decoding.
     [||-v Γ] -> [Γ ||-v<l> tEl (cNat j) ≅ tNat].
   Proof.
     exact (ValidityIntroDecodingProp.VTyEq_El_code_Nat_prop (El := tEl) (Nat := tNat) cNat
-      (fun _ _ => eq_refl) (fun _ => eq_refl) (fun _ _ => eq_refl)
+      (fun _ => eq_refl) (fun _ _ => eq_refl)
       (fun _ _ w => redty_elNat w) RedTyEq RedTmEq (fun _ _ h => VTyEq_nat h) v_red).
   Qed.
 
@@ -64,7 +64,7 @@ Section Decoding.
     [||-v Γ] -> [Γ ||-v<l> tEl (cEmpty j) ≅ tEmpty].
   Proof.
     exact (ValidityIntroDecodingProp.VTyEq_El_code_Empty_prop (El := tEl) (Empty := tEmpty)
-      cEmpty (fun _ _ => eq_refl) (fun _ => eq_refl) (fun _ _ => eq_refl)
+      cEmpty (fun _ => eq_refl) (fun _ _ => eq_refl)
       (fun _ _ w => redty_elEmpty w) RedTyEq RedTmEq (fun _ _ h => VTyEq_empty h) v_red).
   Qed.
 
@@ -77,7 +77,7 @@ Section Decoding.
     inhabited ([Δ |- a[σ] : U j] × [Δ ,, tEl a[σ] |- b[up_term_term σ] : U j]).
   Proof.
     exact (ValidityIntroDecodingProp.VTmEq_code_fam_ty_prop (Sort := tSort)
-      (FLaws := FormerLaws_term) (El := tEl) (fun _ _ => eq_refl) RedTyEq RedTmEq).
+      (FLaws := FormerLaws_term) (El := tEl) RedTyEq RedTmEq).
   Qed.
 
   Theorem VTyEq_El_cProd {l Γ j a b} :
@@ -85,8 +85,8 @@ Section Decoding.
     [Γ ||-v<j> tEl (cProd a b) ≅ tProd (tEl a) (tEl b)].
   Proof.
     exact (ValidityIntroDecodingProp.VTyEq_El_code_Prod_prop (Sort := tSort)
-      (FLaws := FormerLaws_term) (El := tEl) (Prod := tProd) cProd (fun _ _ => eq_refl)
-      (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl)
+      (FLaws := FormerLaws_term) (El := tEl) (Prod := tProd) cProd
+      (fun _ _ _ => eq_refl)
       (fun _ _ _ _ tya tyb => redty_elProd tya tyb) RedTyEq RedTmEq
       (fun _ _ _ _ _ _ h h' => VTyEq_prod h h') v_El v_red).
   Qed.
@@ -96,8 +96,8 @@ Section Decoding.
     [Γ ||-v<j> tEl (cSig a b) ≅ tSig (tEl a) (tEl b)].
   Proof.
     exact (ValidityIntroDecodingProp.VTyEq_El_code_Sig_prop (Sort := tSort)
-      (FLaws := FormerLaws_term) (El := tEl) (Sig := tSig) cSig (fun _ _ => eq_refl)
-      (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl)
+      (FLaws := FormerLaws_term) (El := tEl) (Sig := tSig) cSig
+      (fun _ _ _ => eq_refl)
       (fun _ _ _ _ tya tyb => redty_elSig tya tyb) RedTyEq RedTmEq
       (fun _ _ _ _ _ _ h h' => VTyEq_sig h h') v_El v_red).
   Qed.
@@ -107,8 +107,8 @@ Section Decoding.
     [Γ ||-v<j> tEl (cId a x y) ≅ tId (tEl a) x y].
   Proof.
     exact (ValidityIntroDecodingProp.VTyEq_El_code_Id_prop (Sort := tSort)
-      (FLaws := FormerLaws_term) (El := tEl) (Id := tId) cId (fun _ _ => eq_refl)
-      (fun _ _ _ _ => eq_refl) (fun _ _ _ _ => eq_refl)
+      (FLaws := FormerLaws_term) (El := tEl) (Id := tId) cId
+      (fun _ _ _ _ => eq_refl)
       (fun _ _ _ _ _ tya tyx tyy => redty_elId tya tyx tyy) RedTyEq RedTmEq
       (fun _ _ _ _ _ _ _ _ hA hx hy => VTyEq_Id hA hx hy) v_El v_red).
   Qed.

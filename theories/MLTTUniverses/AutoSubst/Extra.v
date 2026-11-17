@@ -30,7 +30,7 @@ From Loquat.MLTTUniverses.AutoSubst Require Export AstNotations.
 From Loquat.LibLogRel.AutoSubst Require Export SubstNotations.
 From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws PiLaws
-  SigIdLaws FormerLaws ElimSuccLaws.
+  SigIdLaws FormerLaws ElimLaws ElimSuccLaws.
 From Loquat.LibLogRel.Syntax Require Export SubstLemmas.
 
 (* Export UnscopedNotations.
@@ -89,6 +89,14 @@ Proof. split; reflexivity. Qed.
 Proof. split; reflexivity. Qed.
 
 #[global] Instance FormerLaws_term : FormerLaws (term := term) (Sort := tSort).
+Proof. split; reflexivity. Qed.
+
+(** These terms satisfy the laws of substitution through the
+    eliminators of the natural numbers and of the empty type, by
+    computation. *)
+
+#[global] Instance ElimLaws_term : ElimLaws (term := term) (Rel := tRel)
+  (NatElim := tNatElim) (EmptyElim := tEmptyElim).
 Proof. split; reflexivity. Qed.
 
 (** Arrows and Π types substituted, by LibLogRel.Syntax.PiLaws. *)

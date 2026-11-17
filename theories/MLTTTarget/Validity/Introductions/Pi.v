@@ -72,7 +72,7 @@ Section Pi.
   Proof.
     exact (ValidityIntroPiProp.VTmEq_code_prod_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
       (App := tApp) (PLaws := PiLaws_term) (Sort := tSort) (FLaws := FormerLaws_term) (El := tEl)
-      cProd (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) RedTyEq RedTmEq
+      cProd (fun _ _ _ => eq_refl) RedTyEq RedTmEq
       (fun _ _ _ wfΓ hj => RedTyEq_U wfΓ hj)
       (fun _ _ _ _ _ _ _ wfΓ hj ha hb => RedTmEq_cProd wfΓ hj ha hb)).
   Qed.

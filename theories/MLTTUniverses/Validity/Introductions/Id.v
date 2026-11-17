@@ -35,7 +35,7 @@ Section Id.
     [Γ ||-v<l> A ≅ A'] -> [Γ ||-v<l> x ≅ x' : A] -> [Γ ||-v<l> y ≅ y' : A] ->
     [Γ ||-v<l> tId A x y ≅ tId A' x' y'].
   Proof.
-    exact (ValidityIntroIdProp.VTyEq_Id_prop (Id := tId) (fun _ _ _ _ => eq_refl)
+    exact (ValidityIntroIdProp.VTyEq_Id_prop (Id := tId)
       RedTyEq RedTmEq h_Id).
   Qed.
 
@@ -43,9 +43,8 @@ Section Id.
     [Γ ||-v<l> A ≅ A'] -> [Γ ||-v<l> x ≅ x' : A] ->
     [Γ ||-v<l> tRefl A x ≅ tRefl A' x' : tId A x x].
   Proof.
-    exact (ValidityIntroIdProp.VTmEq_refl_prop (Id := tId) (Refl := tRefl) (fun _ _ _ _ => eq_refl)
-      (fun _ _ _ => eq_refl) RedTyEq RedTmEq
-      h_Id h_refl).
+    exact (ValidityIntroIdProp.VTmEq_refl_prop (Id := tId) (Refl := tRefl)
+      RedTyEq RedTmEq h_Id h_refl).
   Qed.
 
   (** The code of identity types. *)
@@ -55,7 +54,7 @@ Section Id.
     [Γ ||-v<l> cId a x y ≅ cId a' x' y' : U j].
   Proof.
     exact (ValidityIntroIdProp.VTmEq_code_Id_prop (Sort := tSort) (FLaws := FormerLaws_term) (El := tEl)
-      cId (fun _ _ => eq_refl) (fun _ _ _ _ => eq_refl) RedTyEq RedTmEq
+      cId (fun _ _ _ _ => eq_refl) RedTyEq RedTmEq
       (fun _ _ _ wfΓ hj => RedTyEq_U wfΓ hj) h_code).
   Qed.
 

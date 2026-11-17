@@ -7,8 +7,10 @@
     for identity types and J, the validity of reflexivity and of a
     reduction on the left, and the reduction of J at reflexivity are hypotheses, which
     each system proves of its own relation and typing; so are the
-    substitution equations of identity types, reflexivity, J and the
-    last type of the context of J's motive.
+    substitution equations of J and of the last type of the context of
+    J's motive. Those of identity types and reflexivity are read from
+    the class SigIdLaws (Syntax/SigIdLaws.v), of which each system has
+    an instance.
     Of the relation's laws, its escape and those of the class RedRelPER
     are taken as the class RedRelLaws, and its weakening and last
     variable as the class RedRelWkVar (both in LogRelPropLaws.v).
@@ -33,7 +35,8 @@
 From Loquat.LibLogRel Require Import TermFormers JudgmentNotations GenericJudgments GenericProperties
   ValidityProp ValidityStructuralProp ValiditySubstitutionProp LogRelPropLaws.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
-From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws SubstLemmas WellWeakening.
+From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws SubstLemmas WellWeakening
+  SigIdLaws.
 Import UnscopedNotations.
 
 (** Contexts as the systems write them. *)
@@ -47,6 +50,9 @@ Section ValidityIntroIdElimProp.
     {up_subst_fun : (nat -> term) -> nat -> term}
     {SFLaws : SubstFunctionLaws term subst_fun up_ren_fun up_subst_fun}
     `{Rel : HasRel term} `{Id : HasId term} `{Refl : HasRefl term} `{IdElim : HasIdElim term}
+    `{Sig : HasSig term} `{Pair : HasPair term} `{Fst : HasFst term} `{Snd : HasSnd term}
+    {SILaws : SigIdLaws (Rel := Rel) (Sig := Sig) (Pair := Pair) (Fst := Fst) (Snd := Snd)
+      (Id := Id) (Refl := Refl) (IdElim := IdElim)}
     `{ta : tag}
     `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
     `{!ConvType term ta} `{!ConvTerm term ta} `{!RedType term ta} `{!RedTerm term ta}
@@ -59,8 +65,8 @@ Section ValidityIntroIdElimProp.
   (** The last type of the context of J's motive. *)
   Local Notation idCtx Γ A x := (tId A⟨@wk1 _ _ _ Γ A⟩ x⟨@wk1 _ _ _ Γ A⟩ (Rel 0)).
 
-  Hypothesis Id_subst : forall A x y (σ : nat -> term), (tId A x y)[σ] = tId A[σ] x[σ] y[σ].
-  Hypothesis Refl_subst : forall A x (σ : nat -> term), (tRefl A x)[σ] = tRefl A[σ] x[σ].
+  Local Notation Id_subst := (SigIdLaws.Id_subst (SigIdLaws := SILaws)).
+  Local Notation Refl_subst := (SigIdLaws.Refl_subst (SigIdLaws := SILaws)).
   Hypothesis IdElim_subst : forall A x P hr y e (σ : nat -> term),
     (tIdElim A x P hr y e)[σ] =
       tIdElim A[σ] x[σ] P[up_subst_fun (up_subst_fun σ)] hr[σ] y[σ] e[σ].

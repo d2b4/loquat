@@ -7,7 +7,8 @@
     relation's rules for the empty type, its code and its eliminator
     are hypotheses, which each system
     proves of its own relation; so are the substitution laws of the
-    empty type, its code and its eliminator.
+    empty type and its code. The eliminator's is read from the class
+    ElimLaws (Syntax/ElimLaws.v), of which each system has an instance.
     Of the relation's laws, its escape and those of the class RedRelPER
     are taken as the class RedRelLaws, and its weakening and last
     variable as the class RedRelWkVar (both in LogRelPropLaws.v).
@@ -27,7 +28,7 @@ From Loquat.LibLogRel Require Import TermFormers JudgmentNotations GenericJudgme
   ValidityProp ValidityStructuralProp ValiditySubstitutionProp LogRelPropLaws.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws FormerLaws
-  SubstLemmas WellWeakening.
+  SubstLemmas WellWeakening PiLaws ElimLaws.
 Import UnscopedNotations.
 
 Section ValidityIntroEmptyProp.
@@ -39,6 +40,10 @@ Section ValidityIntroEmptyProp.
     {SFLaws : SubstFunctionLaws term subst_fun up_ren_fun up_subst_fun}
     `{Sort : HasSort term} {FLaws : FormerLaws (Sort := Sort)}
     `{Empty : HasEmpty term} `{EmptyElim : HasEmptyElim term}
+    `{Rel : HasRel term} `{NatElim : HasNatElim term}
+    {ELaws : ElimLaws (Rel := Rel) (NatElim := NatElim) (EmptyElim := EmptyElim)}
+    `{Prod : HasProd term} `{Lam : HasLam term} `{App : HasApp term}
+    {PLaws : PiLaws (Rel := Rel) (Prod := Prod) (Lam := Lam) (App := App)}
     `{ta : tag}
     `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
     `{!ConvType term ta} `{!ConvTerm term ta} `{!RedType term ta} `{!RedTerm term ta}
@@ -51,8 +56,6 @@ Section ValidityIntroEmptyProp.
 
   Hypothesis Empty_subst : forall σ : nat -> term, tEmpty[σ] = tEmpty.
   Hypothesis code_subst : forall j (σ : nat -> term), (code j)[σ] = code j.
-  Hypothesis EmptyElim_subst : forall P e (σ : nat -> term),
-    (EmptyElim P e)[σ] = EmptyElim P[up_subst_fun σ] e[σ].
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
@@ -81,6 +84,8 @@ Section ValidityIntroEmptyProp.
   Local Notation VLaws X := (X RedTyEq RedTmEq _).
   Local Notation singleSubstComm' :=
     (@singleSubstComm' term RenT SubstT VarT SLaws subst_fun up_ren_fun up_subst_fun SFLaws).
+  Local Notation EmptyElim_subst :=
+    (ElimLaws.subst_emptyElim subst_fun up_ren_fun up_subst_fun).
   Local Notation up_single_subst :=
     (@up_single_subst term RenT SubstT VarT SLaws subst_fun up_ren_fun up_subst_fun SFLaws).
 

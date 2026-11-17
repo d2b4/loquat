@@ -38,9 +38,6 @@ Section Nat.
   (** The syntax's equations and the relation's rules for ℕ. *)
   Local Notation e_nat := (fun _ => eq_refl).
   Local Notation e_zero := (fun _ => eq_refl).
-  Local Notation e_succ := (fun _ _ => eq_refl).
-  Local Notation e_elim := (fun _ _ _ _ _ => eq_refl).
-  Local Notation e_hyp := (fun _ => eq_refl).
   Local Notation e_hyp_subst := (fun P σ => eq_sym (@elimSuccHypTy_subst P σ)).
   Local Notation h_nat := (fun _ _ w => RedTyEq_nat w).
   Local Notation h_succ := (fun _ _ _ _ h => RedTmEq_succ h).
@@ -62,7 +59,7 @@ Section Nat.
   Theorem VTmEq_succ {l Γ n n'} :
     [Γ ||-v<l> n ≅ n' : tNat] -> [Γ ||-v<l> tSucc n ≅ tSucc n' : tNat].
   Proof.
-    exact (ValidityIntroNatProp.VTmEq_succ_prop (Nat := tNat) (Succ := tSucc) e_nat e_succ
+    exact (ValidityIntroNatProp.VTmEq_succ_prop (Nat := tNat) (Succ := tSucc) elimSuccHypTy e_nat
       RedTyEq RedTmEq h_succ).
   Qed.
 
@@ -78,7 +75,7 @@ Section Nat.
     [Γ ,, tNat ||-v<l> P ≅ Q] -> [Γ ||-v<l> elimSuccHypTy P ≅ elimSuccHypTy Q].
   Proof.
     exact (ValidityIntroNatProp.VTyEq_elimSuccHypTy_prop (Rel := tRel) (Prod := tProd)
-      (Nat := tNat) (Succ := tSucc) elimSuccHypTy e_nat e_hyp
+      (Nat := tNat) (Succ := tSucc) elimSuccHypTy (ESLaws := ElimSuccHypLaws_term) e_nat
       (fun P σ => ltac:(now bsimpl)) RedTyEq RedTmEq
       h_nat h_succ (fun _ _ _ _ _ _ h h' => VTyEq_prod h h')
       (fun _ _ _ _ _ _ h h' => VTyEq_arr h h')).
@@ -94,7 +91,8 @@ Section Nat.
   Proof.
     exact (ValidityIntroNatProp.VTmEq_natElim_prop (Rel := tRel) (Prod := tProd)
       (Nat := tNat) (Zero := tZero) (Succ := tSucc) (NatElim := tNatElim) elimSuccHypTy
-      e_nat e_zero e_elim e_hyp e_hyp_subst (fun P σ => ltac:(now bsimpl)) RedTyEq RedTmEq h_nat
+      (ESLaws := ElimSuccHypLaws_term)
+      e_nat e_zero e_hyp_subst (fun P σ => ltac:(now bsimpl)) RedTyEq RedTmEq h_nat
       h_succ h_elim
       (fun _ _ _ _ _ _ h h' => VTyEq_prod h h')
       (fun _ _ _ _ _ _ h h' => VTyEq_arr h h')).
@@ -108,7 +106,7 @@ Section Nat.
     [Γ ||-v<l> tNatElim P hz hs tZero ≅ hz : P[tZero..]].
   Proof.
     exact (ValidityIntroNatProp.VTmEq_natElim_zero_prop (Nat := tNat) (Zero := tZero)
-      (NatElim := tNatElim) elimSuccHypTy e_nat e_zero e_elim e_hyp_subst RedTyEq RedTmEq red
+      (NatElim := tNatElim) elimSuccHypTy e_nat e_zero e_hyp_subst RedTyEq RedTmEq red
       (fun _ _ _ _ tyP tyz tys => redtm_natElimZero tyP tyz tys)
       (fun _ _ _ _ _ _ _ h h' r => VTmEq_red_l h h' r)).
   Qed.
@@ -121,7 +119,7 @@ Section Nat.
   Proof.
     exact (ValidityIntroNatProp.VTmEq_natElim_succ_prop (Rel := tRel) (Prod := tProd)
       (Lam := tLambda) (App := tApp) (Nat := tNat) (Zero := tZero) (Succ := tSucc)
-      (NatElim := tNatElim) elimSuccHypTy e_nat e_zero e_succ e_elim e_hyp e_hyp_subst
+      (NatElim := tNatElim) elimSuccHypTy (ESLaws := ElimSuccHypLaws_term) e_nat e_zero e_hyp_subst
       (fun P σ => ltac:(now bsimpl))
       RedTyEq RedTmEq h_nat h_succ h_elim red
       (fun _ _ _ _ _ tyP tyz tys tyn => redtm_natElimSucc tyP tyz tys tyn)

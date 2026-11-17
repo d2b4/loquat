@@ -43,7 +43,7 @@ Section LiftCodes.
     [Γ ||-v<l> cLift (cU j k) ≅ cU (S j) k : U (S j)].
   Proof.
     exact (ValidityIntroLiftCodesProp.VTmEq_Lift_code_U_prop (Sort := tSort)
-      (FLaws := FormerLaws_term) (Lift := cLift) cU (fun _ _ => eq_refl) (fun _ _ _ => eq_refl)
+      (FLaws := FormerLaws_term) (Lift := cLift) cU (fun _ _ _ => eq_refl)
       (fun _ _ _ w hk => redtm_liftU w hk) RedTyEq RedTmEq
       (fun _ _ _ _ h hk hj => VTmEq_cU h hk hj) v_red).
   Qed.
@@ -52,7 +52,7 @@ Section LiftCodes.
     [||-v Γ] -> S j < l -> [Γ ||-v<l> cLift (cNat j) ≅ cNat (S j) : U (S j)].
   Proof.
     exact (ValidityIntroLiftCodesProp.VTmEq_Lift_code_Nat_prop (Sort := tSort)
-      (FLaws := FormerLaws_term) (Lift := cLift) cNat (fun _ _ => eq_refl) (fun _ _ => eq_refl)
+      (FLaws := FormerLaws_term) (Lift := cLift) cNat (fun _ _ => eq_refl)
       (fun _ _ w => redtm_liftNat w) RedTyEq RedTmEq (fun _ _ _ h hj => VTmEq_cNat h hj) v_red).
   Qed.
 
@@ -61,7 +61,7 @@ Section LiftCodes.
     [Γ ||-v<l> cLift (cEmpty j) ≅ cEmpty (S j) : U (S j)].
   Proof.
     exact (ValidityIntroLiftCodesProp.VTmEq_Lift_code_Empty_prop (Sort := tSort)
-      (FLaws := FormerLaws_term) (Lift := cLift) cEmpty (fun _ _ => eq_refl)
+      (FLaws := FormerLaws_term) (Lift := cLift) cEmpty
       (fun _ _ => eq_refl) (fun _ _ w => redtm_liftEmpty w) RedTyEq RedTmEq
       (fun _ _ _ h hj => VTmEq_cEmpty h hj) v_red).
   Qed.
@@ -74,7 +74,7 @@ Section LiftCodes.
   Proof.
     exact (ValidityIntroLiftCodesProp.VTmEq_Lift_code_Prod_prop (up_subst_fun := up_term_term)
       (Sort := tSort) (FLaws := FormerLaws_term) (El := tEl) (Lift := cLift) cProd
-      (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ _ tya tyb => redtm_liftProd tya tyb)
+      (fun _ _ _ => eq_refl) (fun _ _ _ _ tya tyb => redtm_liftProd tya tyb)
       RedTyEq RedTmEq
       (fun _ _ _ _ _ _ _ ha hb hj => VTmEq_cProd ha hb hj) v_lift v_El_lift v_fam v_red).
   Qed.
@@ -85,7 +85,7 @@ Section LiftCodes.
   Proof.
     exact (ValidityIntroLiftCodesProp.VTmEq_Lift_code_Sig_prop (up_subst_fun := up_term_term)
       (Sort := tSort) (FLaws := FormerLaws_term) (El := tEl) (Lift := cLift) cSig
-      (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ _ tya tyb => redtm_liftSig tya tyb)
+      (fun _ _ _ => eq_refl) (fun _ _ _ _ tya tyb => redtm_liftSig tya tyb)
       RedTyEq RedTmEq
       (fun _ _ _ _ _ _ _ ha hb hj => VTmEq_cSig ha hb hj) v_lift v_El_lift v_fam v_red).
   Qed.
@@ -95,8 +95,8 @@ Section LiftCodes.
     S j < l -> [Γ ||-v<l> cLift (cId a x y) ≅ cId (cLift a) x y : U (S j)].
   Proof.
     exact (ValidityIntroLiftCodesProp.VTmEq_Lift_code_Id_prop (Sort := tSort)
-      (FLaws := FormerLaws_term) (El := tEl) (Lift := cLift) cId (fun _ _ => eq_refl)
-      (fun _ _ => eq_refl) (fun _ _ _ _ => eq_refl)
+      (FLaws := FormerLaws_term) (El := tEl) (Lift := cLift) cId
+      (fun _ _ _ _ => eq_refl)
       (fun _ _ _ _ _ tya tyx tyy => redtm_liftId tya tyx tyy) RedTyEq RedTmEq
       (fun _ _ _ _ _ _ _ _ _ ha hx hy hj => VTmEq_cId ha hx hy hj) v_lift v_El_lift v_red).
   Qed.

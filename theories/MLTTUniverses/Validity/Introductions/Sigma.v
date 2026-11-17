@@ -72,7 +72,7 @@ Section Sigma.
   Proof.
     exact (ValidityIntroPiProp.VTmEq_code_prod_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
       (App := tApp) (PLaws := PiLaws_term) (Sort := tSort) (FLaws := FormerLaws_term) (El := tEl)
-      cSig (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) RedTyEq RedTmEq
+      cSig (fun _ _ _ => eq_refl) RedTyEq RedTmEq
       (fun _ _ _ wfΓ hj => RedTyEq_U wfΓ hj)
       (fun _ _ _ _ _ _ _ wfΓ hj ha hb => RedTmEq_cSig wfΓ hj ha hb)).
   Qed.

@@ -50,7 +50,7 @@ Section Empty.
     [Γ ||-v<l> tEmptyElim P e ≅ tEmptyElim Q e' : P[e..]].
   Proof.
     exact (ValidityIntroEmptyProp.VTmEq_emptyElim_prop (Empty := tEmpty) (EmptyElim := tEmptyElim)
-      (fun _ => eq_refl) (fun _ _ _ => eq_refl) RedTyEq RedTmEq
+      (fun _ => eq_refl) RedTyEq RedTmEq
       (fun _ _ _ _ _ _ tyP tyQ cPQ h he => RedTmEq_emptyElim tyP tyQ cPQ h he)).
   Qed.
 

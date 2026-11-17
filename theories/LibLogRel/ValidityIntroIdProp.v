@@ -6,9 +6,11 @@
     and endpoints is a valid term of the universe ([VTmEq_code_Id_prop]).
     The relation's rules for the universe, identity types, reflexivity
     and the code, and the laws that ValidityStructuralProp takes, are
-    hypotheses, which each system proves of its own relation; so are
-    the substitution laws of identity types, reflexivity, decodings and
-    the code.
+    hypotheses, which each system proves of its own relation; so is
+    the substitution law of the code. Those of identity types,
+    reflexivity and decodings are read from the classes SigIdLaws and
+    LiftLaws (Syntax/SigIdLaws.v, Syntax/Lifts.v), of which each system
+    has an instance.
     Of the relation's laws, those of the class RedRelPER
     (LogRelPropLaws.v) are taken as that class.
 
@@ -27,7 +29,8 @@
 From Loquat.LibLogRel Require Import TermFormers JudgmentNotations ValidityProp
   ValidityStructuralProp LogRelPropLaws.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
-From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws FormerLaws.
+From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws FormerLaws Lifts
+  SigIdLaws.
 Import UnscopedNotations.
 
 Section ValidityIntroIdProp.
@@ -35,15 +38,19 @@ Section ValidityIntroIdProp.
     {SubstT : Subst1 (nat -> term) term term} {VarT : Var nat term}
     {SLaws : SubstitutionLaws term}
     `{Sort : HasSort term} {FLaws : FormerLaws (Sort := Sort)} `{El : HasEl term}
-    `{Id : HasId term} `{Refl : HasRefl term}
+    `{Lift : HasLift term} {LLaws : LiftLaws (Lift := Lift) (El := El)}
+    `{Rel : HasRel term} `{Sig : HasSig term} `{Pair : HasPair term} `{Fst : HasFst term}
+    `{Snd : HasSnd term} `{Id : HasId term} `{Refl : HasRefl term} `{IdElim : HasIdElim term}
+    {SILaws : SigIdLaws (Rel := Rel) (Sig := Sig) (Pair := Pair) (Fst := Fst) (Snd := Snd)
+      (Id := Id) (Refl := Refl) (IdElim := IdElim)}
     `{ta : tag} `{!WfContext term ta}.
 
   (** The code of identity types, at a code and two endpoints. *)
   Variable code : term -> term -> term -> term.
 
-  Hypothesis Id_subst : forall A x y (σ : nat -> term), (Id A x y)[σ] = Id A[σ] x[σ] y[σ].
-  Hypothesis Refl_subst : forall A x (σ : nat -> term), (Refl A x)[σ] = Refl A[σ] x[σ].
-  Hypothesis El_subst : forall a (σ : nat -> term), (El a)[σ] = El a[σ].
+  Local Notation Id_subst := (SigIdLaws.Id_subst (SigIdLaws := SILaws)).
+  Local Notation Refl_subst := (SigIdLaws.Refl_subst (SigIdLaws := SILaws)).
+  Local Notation El_subst := (Lifts.El_subst (LiftLaws := LLaws)).
   Hypothesis code_subst : forall a x y (σ : nat -> term),
     (code a x y)[σ] = code a[σ] x[σ] y[σ].
 

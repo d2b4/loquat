@@ -3,11 +3,13 @@
     relation: the lift of each code is valid-equal to the code of the
     next universe whose parts are the lifts of its parts
     ([VTmEq_Lift_code_U_prop] to [VTmEq_Lift_code_Id_prop]). The codes
-    and the lift are variables; their substitution laws, the reductions
+    are variables; their substitution laws, the reductions
     of the lifts, and the validity of the codes, of
     lifts, of the decoding of a lift, of a code family's typing under a
     substitution and of a reduction on the left, which each system
-    proves of its own relation, are hypotheses.
+    proves of its own relation, are hypotheses. The substitution laws of
+    the lift and of decodings are read from the class LiftLaws
+    (Syntax/Lifts.v), of which each system has an instance.
     The relation's laws, its escape and those of the class RedRelPER,
     are taken as the class RedRelLaws (LogRelPropLaws.v).
 
@@ -27,7 +29,7 @@ From Stdlib Require Import PeanoNat.
 From Loquat.LibLogRel Require Import Utils TermFormers JudgmentNotations GenericJudgments
   GenericProperties ValidityProp ValidityStructuralProp LogRelPropLaws.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
-From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws FormerLaws.
+From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws FormerLaws Lifts.
 Import UnscopedNotations.
 
 Section ValidityIntroLiftCodesProp.
@@ -38,7 +40,7 @@ Section ValidityIntroLiftCodesProp.
     {up_subst_fun : (nat -> term) -> nat -> term}
     {SFLaws : SubstFunctionLaws term subst_fun up_ren_fun up_subst_fun}
     `{Sort : HasSort term} {FLaws : FormerLaws (Sort := Sort)} `{El : HasEl term}
-    `{Lift : HasLift term}
+    `{Lift : HasLift term} {LLaws : LiftLaws (Lift := Lift) (El := El)}
     `{ta : tag}
     `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
     `{!ConvType term ta} `{!ConvTerm term ta} `{!RedType term ta} `{!RedTerm term ta}
@@ -50,8 +52,8 @@ Section ValidityIntroLiftCodesProp.
   Variables code_Prod code_Sig : term -> term -> term.
   Variable code_Id : term -> term -> term -> term.
 
-  Hypothesis El_subst : forall a (σ : nat -> term), (El a)[σ] = El a[σ].
-  Hypothesis Lift_subst : forall a (σ : nat -> term), (Lift a)[σ] = Lift a[σ].
+  Local Notation El_subst := (Lifts.El_subst (LiftLaws := LLaws)).
+  Local Notation Lift_subst := (Lifts.Lift_subst (LiftLaws := LLaws)).
   Hypothesis code_U_subst : forall j k (σ : nat -> term), (code_U j k)[σ] = code_U j k.
   Hypothesis code_Nat_subst : forall j (σ : nat -> term), (code_Nat j)[σ] = code_Nat j.
   Hypothesis code_Empty_subst : forall j (σ : nat -> term), (code_Empty j)[σ] = code_Empty j.

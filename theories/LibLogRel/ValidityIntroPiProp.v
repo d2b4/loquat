@@ -5,8 +5,10 @@
     ([VTyEq_arr_prop]), applications of valid functions to valid
     arguments ([VTmEq_app_prop]) and the code of Π types at valid codes
     ([VTmEq_code_prod_prop]). The relation's rules for the universe, Π
-    types, arrows, applications and the code are hypotheses, which each system proves of its own relation; so are
-    the substitution laws of decodings and the code.
+    types, arrows, applications and the code are hypotheses, which each
+    system proves of its own relation; so is the substitution law of the
+    code. That of decodings is read from the class LiftLaws
+    (Syntax/Lifts.v), of which each system has an instance.
     Of the relation's laws, those of the class RedRelPER are taken as
     that class, and its weakening as the class RedRelWkVar (both in
     LogRelPropLaws.v).
@@ -27,7 +29,7 @@ From Loquat.LibLogRel Require Import TermFormers JudgmentNotations ValidityProp
   ValidityStructuralProp ValiditySubstitutionProp LogRelPropLaws.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws FormerLaws PiLaws RawWeakening
-  WellWeakening WeakeningSubstLemmas.
+  WellWeakening WeakeningSubstLemmas Lifts.
 Import UnscopedNotations.
 
 Section ValidityIntroPiProp.
@@ -37,12 +39,13 @@ Section ValidityIntroPiProp.
     `{Rel : HasRel term} `{Prod : HasProd term} `{Lam : HasLam term} `{App : HasApp term}
     {PLaws : PiLaws (Rel := Rel) (Prod := Prod) (Lam := Lam) (App := App)}
     `{Sort : HasSort term} {FLaws : FormerLaws (Sort := Sort)} `{El : HasEl term}
+    `{Lift : HasLift term} {LLaws : LiftLaws (Lift := Lift) (El := El)}
     `{ta : tag} `{!WfContext term ta} `{!WfType term ta} `{!ConvType term ta}.
 
   (** The code of Π types, at a code and a code over its decoding. *)
   Variable code : term -> term -> term.
 
-  Hypothesis El_subst : forall a (σ : nat -> term), (El a)[σ] = El a[σ].
+  Local Notation El_subst := (Lifts.El_subst (LiftLaws := LLaws)).
   Hypothesis code_subst : forall a b (σ : nat -> term),
     (code a b)[σ] = code a[σ] b[Rel 0 .: σ >> ren1 ↑].
 

@@ -15,7 +15,10 @@
     validity of Π types, arrows and applications and the closure of
     validity under a reduction on the left (its
     Validity/Introductions/Pi.v and Validity/Expansion.v), and the
-    substitution equations of the formers.
+    substitution equations of ℕ, zero and the code. Those of the
+    recursor, the successor and the type of the successor case are read
+    from the classes ElimLaws and ElimSuccHypLaws (Syntax/ElimLaws.v and
+    Syntax/ElimSuccLaws.v), of which each system has an instance.
     Of the relation's laws, its escape and those of the class RedRelPER
     are taken as the class RedRelLaws, and its weakening and last
     variable as the class RedRelWkVar (both in LogRelPropLaws.v).
@@ -36,7 +39,7 @@ From Loquat.LibLogRel Require Import TermFormers JudgmentNotations GenericJudgme
   ValidityProp ValidityStructuralProp ValiditySubstitutionProp LogRelPropLaws.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws FormerLaws
-  SubstLemmas PiLaws WellWeakening.
+  SubstLemmas PiLaws ElimLaws ElimSuccLaws WellWeakening.
 Import UnscopedNotations.
 
 Section ValidityIntroNatProp.
@@ -50,7 +53,8 @@ Section ValidityIntroNatProp.
     {PLaws : PiLaws (Rel := Rel) (Prod := Prod) (Lam := Lam) (App := App)}
     `{Sort : HasSort term} {FLaws : FormerLaws (Sort := Sort)}
     `{Nat : HasNat term} `{Zero : HasZero term} `{Succ : HasSucc term}
-    `{NatElim : HasNatElim term}
+    `{NatElim : HasNatElim term} `{EmptyElim : HasEmptyElim term}
+    {ELaws : ElimLaws (Rel := Rel) (NatElim := NatElim) (EmptyElim := EmptyElim)}
     `{ta : tag}
     `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
     `{!ConvType term ta} `{!ConvTerm term ta} `{!RedType term ta} `{!RedTerm term ta}
@@ -63,15 +67,12 @@ Section ValidityIntroNatProp.
       successor case. *)
   Variable code : nat -> term.
   Variable elimSuccHypTy : term -> term.
+  Context {ESLaws : ElimSuccHypLaws (Rel := Rel) (Prod := Prod) (Nat := Nat) (Succ := Succ)
+    elimSuccHypTy}.
 
   Hypothesis Nat_subst : forall σ : nat -> term, tNat[σ] = tNat.
   Hypothesis Zero_subst : forall σ : nat -> term, tZero[σ] = tZero.
-  Hypothesis Succ_subst : forall n (σ : nat -> term), (Succ n)[σ] = Succ n[σ].
   Hypothesis code_subst : forall j (σ : nat -> term), (code j)[σ] = code j.
-  Hypothesis NatElim_subst : forall P hz hs n (σ : nat -> term),
-    (NatElim P hz hs n)[σ] = NatElim P[up_subst_fun σ] hz[σ] hs[σ] n[σ].
-  Hypothesis elimSuccHypTy_eq : forall P,
-    elimSuccHypTy P = Prod tNat (Prod P (P[Succ (Rel 0) .: ↑ >> ids])⟨↑⟩).
   Hypothesis elimSuccHypTy_subst : forall P (σ : nat -> term),
     (elimSuccHypTy P)[σ] = elimSuccHypTy P[up_subst_fun σ].
   Hypothesis succ_scons_subst : forall P (σ : nat -> term),
@@ -138,6 +139,11 @@ Section ValidityIntroNatProp.
   Local Notation VCtx_wf := (VCtx_wf_prop RedTyEq RedTmEq).
   Local Notation VCtx_scons := (VCtx_scons_prop RedTyEq RedTmEq).
   Local Notation VCtx_up := (VLaws VCtx_up_prop).
+  Local Notation NatElim_subst :=
+    (ElimLaws.subst_natElim subst_fun up_ren_fun up_subst_fun).
+  Local Notation Succ_subst := (ElimSuccLaws.Succ_subst (ElimSuccHypLaws := ESLaws)).
+  Local Notation elimSuccHypTy_eq :=
+    (ElimSuccLaws.elimSuccHypTy_eq (ElimSuccHypLaws := ESLaws)).
   Local Notation singleSubstComm' :=
     (@singleSubstComm' term RenT SubstT VarT SLaws subst_fun up_ren_fun up_subst_fun SFLaws).
   Local Notation up_single_subst :=

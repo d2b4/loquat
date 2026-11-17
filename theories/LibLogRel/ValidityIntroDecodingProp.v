@@ -8,7 +8,11 @@
     of their decodings and the relation's rules for the universe and
     its code are hypotheses, and so is the validity of the types the
     codes name, of decodings and of a reduction on the left, which each
-    system proves of its own relation.
+    system proves of its own relation. The substitution laws of the
+    codes, of ℕ and of the empty type are hypotheses too; those of El,
+    Π, Σ and identity types are read from the classes LiftLaws, PiLaws
+    and SigIdLaws (Syntax/Lifts.v, Syntax/PiLaws.v, Syntax/SigIdLaws.v),
+    of which each system has an instance.
     Of the relation's laws, its escape and those of the class RedRelPER
     are taken as the class RedRelLaws, and its weakening and last
     variable as the class RedRelWkVar (both in LogRelPropLaws.v).
@@ -29,7 +33,7 @@ From Loquat.LibLogRel Require Import Utils TermFormers JudgmentNotations Generic
   GenericProperties ValidityProp ValidityStructuralProp ValiditySubstitutionProp LogRelPropLaws.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws FormerLaws
-  WellWeakening.
+  WellWeakening Lifts PiLaws SigIdLaws.
 Import UnscopedNotations.
 
 Section ValidityIntroDecodingProp.
@@ -40,8 +44,14 @@ Section ValidityIntroDecodingProp.
     {up_subst_fun : (nat -> term) -> nat -> term}
     {SFLaws : SubstFunctionLaws term subst_fun up_ren_fun up_subst_fun}
     `{Sort : HasSort term} {FLaws : FormerLaws (Sort := Sort)} `{El : HasEl term}
-    `{Nat : HasNat term} `{Empty : HasEmpty term} `{Prod : HasProd term}
-    `{Sig : HasSig term} `{Id : HasId term}
+    `{Lift : HasLift term} {LLaws : LiftLaws (Lift := Lift) (El := El)}
+    `{Nat : HasNat term} `{Empty : HasEmpty term}
+    `{Rel : HasRel term} `{Prod : HasProd term} `{Lam : HasLam term} `{App : HasApp term}
+    {PLaws : PiLaws (Rel := Rel) (Prod := Prod) (Lam := Lam) (App := App)}
+    `{Sig : HasSig term} `{Pair : HasPair term} `{Fst : HasFst term} `{Snd : HasSnd term}
+    `{Id : HasId term} `{Refl : HasRefl term} `{IdElim : HasIdElim term}
+    {SILaws : SigIdLaws (Rel := Rel) (Sig := Sig) (Pair := Pair) (Fst := Fst) (Snd := Snd)
+      (Id := Id) (Refl := Refl) (IdElim := IdElim)}
     `{ta : tag}
     `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
     `{!ConvType term ta} `{!ConvTerm term ta} `{!RedType term ta} `{!RedTerm term ta}
@@ -58,14 +68,12 @@ Section ValidityIntroDecodingProp.
   Variables code_Prod code_Sig : term -> term -> term.
   Variable code_Id : term -> term -> term -> term.
 
-  Hypothesis El_subst : forall a (σ : nat -> term), (El a)[σ] = El a[σ].
   Hypothesis Nat_subst : forall σ : nat -> term, tNat[σ] = tNat.
   Hypothesis Empty_subst : forall σ : nat -> term, tEmpty[σ] = tEmpty.
-  Hypothesis Prod_subst : forall A B (σ : nat -> term),
-    (Prod A B)[σ] = Prod A[σ] B[up_subst_fun σ].
-  Hypothesis Sig_subst : forall A B (σ : nat -> term),
-    (Sig A B)[σ] = Sig A[σ] B[up_subst_fun σ].
-  Hypothesis Id_subst : forall A x y (σ : nat -> term), (Id A x y)[σ] = Id A[σ] x[σ] y[σ].
+  Local Notation El_subst := (Lifts.El_subst (LiftLaws := LLaws)).
+  Local Notation Prod_subst := (PiLaws.subst_prod subst_fun up_ren_fun up_subst_fun).
+  Local Notation Sig_subst := (SigIdLaws.subst_sig subst_fun up_ren_fun up_subst_fun).
+  Local Notation Id_subst := (SigIdLaws.Id_subst (SigIdLaws := SILaws)).
   Hypothesis code_U_subst : forall j k (σ : nat -> term), (code_U j k)[σ] = code_U j k.
   Hypothesis code_Nat_subst : forall j (σ : nat -> term), (code_Nat j)[σ] = code_Nat j.
   Hypothesis code_Empty_subst : forall j (σ : nat -> term), (code_Empty j)[σ] = code_Empty j.
