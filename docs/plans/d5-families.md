@@ -27,11 +27,13 @@ element of the family into a universe `U l`, so the eliminator's type
 and each induction hypothesis's are decoded by `El`, D5's universes
 being Tarski's; and λ carries its domain, as D5's does.
 
-- (i4) The family's case of the logical relation, generic over the
-  terms as `LogRelNat.v` and `LogRelPi.v` are: reducible family types,
-  carrying the argument types' reducibility at every related prefix (as
-  the experiment's `LRInd` did), and the term relation inductive, a
-  constructor with related arguments or a neutral.
+- (i4b) The family's case of the logical relation, generic over the
+  terms as `LogRelNat.v`, `LogRelPi.v` and `LogRelId.v` are: reducible
+  family types, carrying the index and argument telescopes'
+  reducibility at every related prefix as `Families/LogRelTele.v`'s
+  packs (as the experiment's `LRInd` did), and the term relation
+  inductive, a constructor with related arguments or a neutral, its
+  infinitary recursive arguments related at every weaker context.
 - (i5) That case's laws, in the pattern of `LibLogRel`'s `*CasesProp`
   files: escape, reflexivity, irrelevance, symmetry, transitivity,
   weakening, closure under reduction, and the reflection of neutrals.
