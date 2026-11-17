@@ -2,8 +2,10 @@
     constant [c := 0 : ℕ] and a definition [d := S n : ℕ], declared in
     that order. The signature is well formed, it elaborates to the
     context of [n] and [c], the definition elaborates to its body, its
-    constant has its type, as the axiom [n] has, and it unfolds: [d] is convertible to [S n];
-    the opaque constant does not: [c] is not convertible to [0].
+    constant has its type, as the axiom [n] has, and it unfolds: [d] is
+    convertible to [S n], and the recursor on [d] reduces by δ; the
+    opaque constant does not: [c] is not convertible to [0], and it is
+    a neutral that does not reduce.
 
     Source: Written here, for the signatures of
     MLTTTarget.Signature.Judgments.
@@ -17,7 +19,8 @@ From Loquat.MLTTTarget Require Import GenericTyping DeclarativeTyping
   DeclarativeInstances.
 From Loquat.MLTTTarget Require AlgorithmicJudgments AlgorithmicInstances.
 From Loquat.MLTTTarget.Algorithmic Require Import ConvCompleteness.
-From Loquat.MLTTTarget.Signature Require Import Judgments Properties Stability.
+From Loquat.MLTTTarget.Signature Require Import Judgments Properties Stability
+  Reduction.
 Import DeclarativeTypingData.
 
 (** [n : ℕ], then [c := 0 : ℕ], then [d := S n : ℕ]; in [d]'s body,
@@ -81,3 +84,22 @@ Proof.
   inversion hh; subst.
   all: match goal with H : _ |- _ => solve [inversion H] end.
 Qed.
+
+(** ** Reduction *)
+
+(** The recursor on [d] reduces: δ unfolds [d] to [S n], and the
+    recursor takes its successor step. *)
+Example red_sig_delta P hz hs :
+  SigRedStar sig_nat (tNatElim P hz hs (tRel 0))
+    (tApp (tApp hs (tRel 2)) (tNatElim P hz hs (tRel 2))).
+Proof.
+  eapply sigRedStep; [apply sigNatElimSubst, sigDelta; reflexivity|].
+  eapply sigRedStep; [apply sigNatElimSucc|apply sigRedRefl].
+Qed.
+
+(** The opaque constant [c] does not reduce: it is a neutral. *)
+Example no_red_sig_opaque u : SigRed sig_nat (tRel 1) u -> False.
+Proof. inversion 1; discriminate. Qed.
+
+Example whne_sig_opaque : sig_whne sig_nat (tRel 1).
+Proof. now constructor. Qed.
