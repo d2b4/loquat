@@ -22,9 +22,10 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction.
 From Loquat.MLTTTarget.TypingProperties Require Import DeclarativeBoundaries
-  SubstitutionPremises.
+  WeakDeclarativeInstance SubstitutionPremises.
+From Loquat.LibLogRel Require SubstBasics.
 
-Import DeclarativeTypingData.
+Import DeclarativeTypingData WeakDeclarativeTypingProperties.
 
 Theorem typing_subst : WfDeclInductionConcl (fun _ => True) SbTy SbTm SbTyEq SbTmEq.
 Proof.
@@ -147,7 +148,7 @@ Corollary typing_subst1 Γ T t : [Γ |- t : T] ->
 Proof.
   intros Ht.
   assert [|- Γ] by now eapply boundary_tm_ctx.
-  assert [Γ |-s t.. : Γ,, T] by now eapply well_subst_single.
+  assert [Γ |-s t.. : Γ,, T] by now eapply (SubstBasics.well_subst_single (term := term) (ta := de)).
   destruct typing_subst as (_ & hty & htm & htyeq & htmeq).
   repeat split; intros.
   - now eapply hty.

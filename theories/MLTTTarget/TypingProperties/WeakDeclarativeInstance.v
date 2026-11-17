@@ -7,6 +7,14 @@
     The fields of the universes, codes, decoding and lifts, and those
     of unit, booleans and sums, are written here.
 
+    After the module, the instance of LibLogRel's
+    SubstProperties.SubstBaseProperties at the declarative rules, on
+    which LibLogRel's SubstBasics rests: the well-typed substitutions
+    under weakening and binders, LogRel-Coq's well_subst_up, id_subst
+    and subst_refl of theories/TypingProperties/SubstConsequences.v at
+    the same commit, whose lemmas the callers use directly. This part
+    was TypingProperties/SubstitutionBasics.v here until 2026-11-16.
+
     System: MLTTTarget. Layer: syntactic metatheory.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -19,6 +27,7 @@ From Loquat.MLTTTarget Require Import GenericTyping GenericTypingProperties
   DeclarativeInduction.
 From Loquat.MLTTTarget.TypingProperties Require Import DeclarativeProperties
   DeclarativeBoundaries.
+From Loquat.LibLogRel Require Import SubstProperties.
 
 Module WeakDeclarativeTypingProperties.
   Export DeclarativeTypingData.
@@ -396,3 +405,17 @@ Module WeakDeclarativeTypingProperties.
   #[export] Instance DeclarativeTypingProperties : GenericTypingProperties de _ _ _ _ _ _ _ _ := {}.
 
 End WeakDeclarativeTypingProperties.
+
+Import WeakDeclarativeTypingProperties.
+
+(** The library's basic hypotheses (LibLogRel's SubstProperties) at
+    the declarative rules. *)
+#[export] Instance SubstBaseProperties_de :
+  SubstBaseProperties (term := term) (ta := de).
+Proof.
+  constructor.
+  - intros * wfΓ hin; exact (wfVar wfΓ hin).
+  - intros * h; inversion h; split; assumption.
+  - intros * h; exact (TypeRefl h).
+  - intros * h; exact (TermRefl h).
+Qed.

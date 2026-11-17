@@ -30,11 +30,11 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction AlgorithmicJudgments
   AlgorithmicInstances.
-From Loquat.MLTTTarget.TypingProperties Require Import
-  DeclarativeProperties DeclarativeBoundaries SubstitutionBasics Substitution
+From Loquat.MLTTTarget.TypingProperties Require Import WeakDeclarativeInstance
+  DeclarativeProperties DeclarativeBoundaries Substitution
   SubstitutionConv Boundary
   TypeConstructors SubjectReductionSteps Stability ConvCtx TypeUniqueness.
-From Loquat.LibLogRel Require SubstStability.
+From Loquat.LibLogRel Require SubstBasics SubstStability.
 
 Import DeclarativeTypingData AlgorithmicTypedConvData
   WeakDeclarativeInstance.WeakDeclarativeTypingProperties.
@@ -47,7 +47,7 @@ Lemma idElim_conv_subst {Γ A x y y' e e'} :
 Proof.
   intros wΓ cy ce.
   econstructor; [econstructor|].
-  - asimpl; now eapply subst_refl, id_subst.
+  - asimpl; now eapply (SubstBasics.subst_refl (term := term) (ta := de)), (SubstBasics.id_subst (term := term) (ta := de)).
   - cbn; now asimpl.
   - rewrite !wk1_ren_on; cbn; asimpl; exact ce.
 Qed.
@@ -62,10 +62,10 @@ Proof.
   intros hA hB cA cB.
   assert (w : [|-[de] Γ,, A]) by (econstructor; [now eapply boundary_ty_ctx|tea]).
   econstructor.
-  - eapply subst_refl; bsimpl.
+  - eapply (SubstBasics.subst_refl (term := term) (ta := de)); bsimpl.
     eapply well_subst_ext.
-    2: eapply well_subst_up.
-    3: eapply id_subst; now eapply boundary_ty_ctx.
+    2: eapply (SubstBasics.well_subst_up (term := term) (ta := de)).
+    3: eapply (SubstBasics.id_subst (term := term) (ta := de)); now eapply boundary_ty_ctx.
     2: exact hA.
     now bsimpl.
   - cbn.
@@ -85,10 +85,10 @@ Proof.
   intros hA hB cA cB.
   assert (w : [|-[de] Γ,, B]) by (econstructor; [now eapply boundary_ty_ctx|tea]).
   econstructor.
-  - eapply subst_refl; bsimpl.
+  - eapply (SubstBasics.subst_refl (term := term) (ta := de)); bsimpl.
     eapply well_subst_ext.
-    2: eapply well_subst_up.
-    3: eapply id_subst; now eapply boundary_ty_ctx.
+    2: eapply (SubstBasics.well_subst_up (term := term) (ta := de)).
+    3: eapply (SubstBasics.id_subst (term := term) (ta := de)); now eapply boundary_ty_ctx.
     2: exact hB.
     now bsimpl.
   - cbn.
@@ -105,7 +105,7 @@ Section ConvSoundness.
   Let PTyEq (Γ : context) (A B : term) :=
     [Γ |-[de] A] -> [Γ |-[de] B] -> inhabited ([Γ |-[de] A ≅ B]).
   Let PNeEq (Γ : context) (A m n : term) :=
-    well_typed (ta := de) Γ m -> well_typed (ta := de) Γ n ->
+    well_typed (term := term) (ta := de) Γ m -> well_typed (term := term) (ta := de) Γ n ->
     inhabited ([Γ |-[de] m ≅ n : A]).
   Let PTmEq (Γ : context) (A t u : term) :=
     [Γ |-[de] t : A] -> [Γ |-[de] u : A] -> inhabited ([Γ |-[de] t ≅ u : A]).

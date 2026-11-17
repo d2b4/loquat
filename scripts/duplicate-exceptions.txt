@@ -276,7 +276,6 @@ identical theories/MLTTTarget/TypingProperties/Boundary.v theories/MLTTUniverses
 identical theories/MLTTTarget/TypingProperties/DeclarativeBoundaries.v theories/MLTTUniverses/TypingProperties/DeclarativeBoundaries.v  imports D5's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
 identical theories/MLTTTarget/TypingProperties/Normalisation.v theories/MLTTUniverses/TypingProperties/Normalisation.v  imports D5's DeclarativeInstances, DeclarativeTyping, Fundamental/Definitions and more
 identical theories/MLTTTarget/TypingProperties/NormalisationType.v theories/MLTTUniverses/TypingProperties/NormalisationType.v  imports D5's DeclarativeInstances, DeclarativeTyping, Syntax/All and more
-identical theories/MLTTTarget/TypingProperties/SubstitutionBasics.v theories/MLTTUniverses/TypingProperties/SubstitutionBasics.v  imports D5's DeclarativeInstances, DeclarativeTyping, GenericAll and more
 identical theories/MLTTTarget/TypingProperties/SubstitutionConv.v theories/MLTTUniverses/TypingProperties/SubstitutionConv.v  imports D5's DeclarativeInstances, DeclarativeTyping, Fundamental/Definitions and more
 identical theories/MLTTTarget/TypingProperties/WeakeningCases.v theories/MLTTUniverses/TypingProperties/WeakeningCases.v  imports D5's DeclarativeInstances, DeclarativeTyping, Syntax/All
 identical theories/MLTTTarget/TypingProperties/WeakeningCasesUniv.v theories/MLTTUniverses/TypingProperties/WeakeningCasesUniv.v  imports D5's DeclarativeInstances, DeclarativeTyping, Syntax/All

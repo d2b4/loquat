@@ -24,7 +24,7 @@ From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping
   DeclarativeInstances.
 From Loquat.MLTTTarget.TypingProperties Require Import DeclarativeProperties
   DeclarativeBoundaries WeakDeclarativeInstance.
-From Loquat.MLTTTarget.TypingProperties Require Export SubstitutionBasics.
+From Loquat.LibLogRel Require SubstBasics.
 
 Import DeclarativeTypingData WeakDeclarativeTypingProperties.
 
@@ -63,7 +63,7 @@ Qed.
 
 Lemma sb_lift {Γ Δ A A' σ} : [Δ |- A'] -> [Δ |-s σ : Γ] -> A[σ] = A' ->
   [Δ,, A' |-s up_term_term σ : Γ,, A].
-Proof. intros ?? <-; now eapply well_subst_lift. Qed.
+Proof. intros ?? <-; now eapply (SubstBasics.well_subst_lift (term := term) (ta := de)). Qed.
 
 (** The context of the motive of J, and the substitution lifted over it. *)
 

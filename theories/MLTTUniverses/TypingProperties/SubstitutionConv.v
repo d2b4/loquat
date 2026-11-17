@@ -5,16 +5,17 @@
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), at commit 9ca549d:
-    VCtx_ConvSubst from Fundamental_subst_conv in theories/Fundamental.v,
-    rewritten for D3's validity after McTT; typing_subst_conv from
-    _typing_subst in theories/TypingProperties/Substitution.v; and
-    subst_refl and typing_subst1_conv from subst_refl and typing_subst1
-    in theories/TypingProperties/SubstConsequences.v.
+    VCtx_ConvSubst_prop from Fundamental_subst_conv in
+    theories/Fundamental.v, rewritten for D3's validity after McTT;
+    typing_subst_conv from _typing_subst in
+    theories/TypingProperties/Substitution.v; and typing_subst1_conv
+    from typing_subst1 in theories/TypingProperties/SubstConsequences.v.
 
-    subst_refl is an instance of LibLogRel's SubstBasics, and
-    typing_subst_conv and typing_subst1_conv of LibLogRel's
-    FundamentalSubstProp, where their proofs and VCtx_ConvSubst are,
-    generic over the terms and the relation.
+    typing_subst_conv and typing_subst1_conv are instances of LibLogRel's
+    FundamentalSubstProp, where their proofs and VCtx_ConvSubst_prop
+    are, generic over the terms and the relation; the reflexivity of a
+    well-typed substitution they use is LibLogRel's SubstBasics.subst_refl,
+    which was restated here until 2026-11-16.
 
     System: MLTTUniverses. Layer: semantic metatheory.
 
@@ -25,7 +26,7 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
   DeclarativeInstances.
 From Loquat.MLTTUniverses.TypingProperties Require Import
-  WeakDeclarativeInstance SubstitutionBasics.
+  WeakDeclarativeInstance.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Irrelevance
   Conversion.
@@ -35,10 +36,6 @@ From Loquat.LibLogRel Require SubstBasics FundamentalSubstProp.
 
 Import DeclarativeTypingData WeakDeclarativeTypingProperties
   WeakDeclarativeTypingData.
-
-(** A well-typed substitution is convertible to itself. *)
-Lemma subst_refl {Γ Δ σ} : [Γ |-s σ : Δ] -> [Γ |-s σ ≅ σ : Δ].
-Proof. exact SubstBasics.subst_refl. Qed.
 
 (** The library's hypotheses at the system's relation over the declarative
     rules. *)
@@ -73,5 +70,5 @@ Corollary typing_subst1_conv Γ T t t' : [Γ |- t ≅ t' : T] ->
     inhabited ([Γ |- u[t..] ≅ v[t'..] : A[t..]])).
 Proof.
   exact (Subst FundamentalSubstProp.typing_subst1_conv_prop
-    (fun _ h => subst_refl (id_subst _ h)) Γ T t t').
+    (fun _ h => SubstBasics.subst_refl (SubstBasics.id_subst h)) Γ T t t').
 Qed.

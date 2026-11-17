@@ -21,7 +21,7 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction AlgorithmicJudgments
   AlgorithmicInstances.
-From Loquat.MLTTUniverses.TypingProperties Require Import SubstitutionBasics
+From Loquat.MLTTUniverses.TypingProperties Require Import WeakDeclarativeInstance
   NormalisationDefinition Substitution SubstitutionConv Boundary Stability
   ConvCtx.
 From Loquat.MLTTUniverses.Algorithmic Require Import ConvSoundness

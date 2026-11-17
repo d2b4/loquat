@@ -25,10 +25,10 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction AlgorithmicJudgments
   AlgorithmicInstances.
-From Loquat.MLTTUniverses.TypingProperties Require Import
-  DeclarativeBoundaries SubstitutionBasics Substitution SubstitutionConv Boundary
+From Loquat.MLTTUniverses.TypingProperties Require Import WeakDeclarativeInstance
+  DeclarativeBoundaries Substitution SubstitutionConv Boundary
   TypeConstructors SubjectReduction Stability ConvCtx TypeUniqueness.
-From Loquat.LibLogRel Require SubstStability.
+From Loquat.LibLogRel Require SubstBasics SubstStability.
 
 Import DeclarativeTypingData AlgorithmicTypedConvData
   WeakDeclarativeInstance.WeakDeclarativeTypingProperties.
@@ -41,7 +41,7 @@ Lemma idElim_conv_subst {Γ A x y y' e e'} :
 Proof.
   intros wΓ cy ce.
   econstructor; [econstructor|].
-  - asimpl; now eapply subst_refl, id_subst.
+  - asimpl; now eapply (SubstBasics.subst_refl (term := term) (ta := de)), (SubstBasics.id_subst (term := term) (ta := de)).
   - cbn; now asimpl.
   - rewrite !wk1_ren_on; cbn; asimpl; exact ce.
 Qed.
@@ -51,7 +51,7 @@ Section ConvSoundness.
   Let PTyEq (Γ : context) (A B : term) :=
     [Γ |-[de] A] -> [Γ |-[de] B] -> inhabited ([Γ |-[de] A ≅ B]).
   Let PNeEq (Γ : context) (A m n : term) :=
-    well_typed (ta := de) Γ m -> well_typed (ta := de) Γ n ->
+    well_typed (term := term) (ta := de) Γ m -> well_typed (term := term) (ta := de) Γ n ->
     inhabited ([Γ |-[de] m ≅ n : A]).
   Let PTmEq (Γ : context) (A t u : term) :=
     [Γ |-[de] t : A] -> [Γ |-[de] u : A] -> inhabited ([Γ |-[de] t ≅ u : A]).

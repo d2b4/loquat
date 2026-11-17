@@ -32,12 +32,12 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction.
 From Loquat.MLTTUniverses.TypingProperties Require Import
-  WeakDeclarativeInstance SubstitutionBasics Substitution.
+  WeakDeclarativeInstance Substitution.
 
 Import DeclarativeTypingData WeakDeclarativeTypingProperties.
 
 From Loquat.LibLogRel Require Import SubstProperties.
-From Loquat.LibLogRel Require SubstStability.
+From Loquat.LibLogRel Require SubstBasics SubstStability.
 
 (** The substitution theorem, a hypothesis of the library
     (LibLogRel's SubstProperties). *)
@@ -98,8 +98,8 @@ Proof.
   econstructor.
   - bsimpl.
     eapply well_subst_ext.
-    2: eapply well_subst_up.
-    3: eapply id_subst ; tea.
+    2: eapply (SubstBasics.well_subst_up (term := term) (ta := de)).
+    3: eapply (SubstBasics.id_subst (term := term) (ta := de)) ; tea.
     2: now econstructor.
     now bsimpl.
   - cbn.

@@ -28,7 +28,7 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction.
 From Loquat.MLTTTarget.TypingProperties Require Import DeclarativeProperties
-  WeakDeclarativeInstance SubstitutionBasics Boundary Stability.
+  WeakDeclarativeInstance Boundary Stability.
 From Loquat.LibLogRel Require SubstStability.
 
 Import DeclarativeTypingData WeakDeclarativeTypingProperties.

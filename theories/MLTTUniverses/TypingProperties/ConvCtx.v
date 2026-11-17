@@ -25,7 +25,7 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction.
 From Loquat.MLTTUniverses.TypingProperties Require Import DeclarativeProperties
-  WeakDeclarativeInstance SubstitutionBasics Boundary Stability.
+  WeakDeclarativeInstance Boundary Stability.
 From Loquat.LibLogRel Require SubstStability.
 
 Import DeclarativeTypingData WeakDeclarativeTypingProperties.

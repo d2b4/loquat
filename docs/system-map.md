@@ -903,12 +903,3 @@ techniques.
   `in_ctx_conv_r` are proved by `LibLogRel/SubstStability.v`'s since
   2026-11-16, as D3's row says; D2's and D2-W's `ConvCtx.v` rows say it
   already.
-- The headers of D3's and D5's `TypingProperties/SubstitutionConv.v`
-  say that `VCtx_ConvSubst` is in `LibLogRel`'s
-  `FundamentalSubstProp`, where it is named `VCtx_ConvSubst_prop`
-  since 1aab3e11; no file declares `VCtx_ConvSubst`. Fixing it lets the
-  headers name what a reader can find. Nothing builds on it. Fix in
-  one batch: name `VCtx_ConvSubst_prop` in both headers' sentence on
-  `FundamentalSubstProp`, and in their source line, which says what
-  was rewritten from LogRel-Coq's `Fundamental_subst_conv`.
-

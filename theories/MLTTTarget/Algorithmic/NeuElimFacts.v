@@ -22,8 +22,8 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction AlgorithmicJudgments
   AlgorithmicInstances.
-From Loquat.MLTTTarget.TypingProperties Require Import
-  DeclarativeBoundaries SubstitutionBasics SubstitutionConv Boundary TypeConstructors Stability ConvCtx
+From Loquat.MLTTTarget.TypingProperties Require Import WeakDeclarativeInstance
+  DeclarativeBoundaries SubstitutionConv Boundary TypeConstructors Stability ConvCtx
   TypeUniqueness.
 From Loquat.MLTTTarget.Algorithmic Require Import ConvSoundness ConvConvBasics.
 From Loquat.LibLogRel Require SubstStability.

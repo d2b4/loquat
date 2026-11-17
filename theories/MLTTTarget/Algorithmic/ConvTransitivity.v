@@ -30,7 +30,7 @@ From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction AlgorithmicJudgments
   AlgorithmicInstances.
 From Loquat.MLTTTarget.TypingProperties Require Import
-  DeclarativeBoundaries SubstitutionBasics Substitution SubstitutionConv Boundary
+  DeclarativeBoundaries Substitution SubstitutionConv Boundary
   TypeConstructors SubjectReductionSteps Stability ConvCtx TypeUniqueness.
 From Loquat.MLTTTarget.Algorithmic Require Import ConvProperties ConvSoundness
   ConvConvBasics ConvConv ConvSymmetry NeuElimFacts ConvTransitivityBasics.

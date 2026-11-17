@@ -11,6 +11,9 @@
     relations, as LogRel-Coq does; D3's is proved by induction on the
     derivations, which needs no logical relation. Functionality in
     convertible substitutions, which D2 also states, is not proved here.
+    well_subst_lift and well_subst_single, written here, are instances
+    of LibLogRel's SubstBasics, restated for the audit; they were in
+    TypingProperties/SubstitutionBasics.v until 2026-11-16.
     elimSuccHypTy_subst is adapted from LogRel-Coq (Adjedj,
     Lennon-Bertrand, Maillard, Pédrot and Pujet, Martin-Löf à la Coq,
     CPP 2024), file theories/LogicalRelation/Introductions/Nat.v at
@@ -26,9 +29,25 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction.
 From Loquat.MLTTUniverses.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries WeakDeclarativeInstance SubstitutionBasics.
+  DeclarativeBoundaries WeakDeclarativeInstance.
+From Loquat.LibLogRel Require SubstBasics.
 
 Import DeclarativeTypingData WeakDeclarativeTypingProperties.
+
+(** A well-typed substitution lifted under a binder, and the
+    substitution of one term for the last variable: LibLogRel's
+    SubstBasics at the declarative rules, restated for the audit. *)
+Lemma well_subst_lift (Γ Δ : context) A σ :
+  [Δ |- A[σ]] ->
+  [Δ |-s σ : Γ] ->
+  [Δ ,, A[σ] |-s up_term_term σ : Γ ,, A].
+Proof. exact (SubstBasics.well_subst_lift A σ). Qed.
+
+Lemma well_subst_single (Γ : context) A a :
+  [|- Γ] ->
+  [Γ |- a : A] ->
+  [Γ |-s a.. : Γ ,, A].
+Proof. exact (SubstBasics.well_subst_single A a). Qed.
 
 (** The predicates proved by substitution, one for each judgment. *)
 
