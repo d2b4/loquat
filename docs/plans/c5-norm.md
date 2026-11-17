@@ -37,13 +37,6 @@ in its commit message.
             - (n5d5e3b3) At a head reading a neutral (which the sum's
               gluing clause holds as a neutral form, `ne_of`), in parts,
               in order:
-              - (n5d5e3b3b) The motive read back under the variable
-                reflected at the sum, and the branches under the
-                variables reflected at the parts, each with the normal
-                form it is related to (as `gnatrec_base` and
-                `gl_natrec_step` are), the variables reflected at the
-                neutral's closure related to those at the sum's
-                (NbeSumVar.v).
               - (n5d5e3b3c) The reflection of the `sumrec` of those
                 readbacks (`no_sumrec`, `rcof_sumrec_ne`, `glu_reflect`,
                 `glu_along`), for a scrutinee of `Γ` as `gnatrec_ne`,
