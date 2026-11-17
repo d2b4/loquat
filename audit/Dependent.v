@@ -927,6 +927,13 @@ Print Assumptions Loquat.MLTTTarget.Algorithmic.DeepNormalisation.algo_conv_dnor
 Print Assumptions Loquat.MLTTTarget.Algorithmic.DeepNormalisation.dnorm_tm_complete.
 Print Assumptions Loquat.MLTTTarget.Algorithmic.DeepNormalisation.dnorm_ty_complete.
 
+From Loquat.MLTTTarget.TypingProperties Require Consistency.
+
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Consistency.no_neutral_empty_ctx.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Consistency.consistency.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Consistency.nat_canonicity.
+Print Assumptions Loquat.MLTTTarget.TypingProperties.Consistency.bool_canonicity.
+
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 
 From Loquat.MLTTSigmaId_WeakJ Require Syntax.All DeclarativeInduction

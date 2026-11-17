@@ -8,7 +8,8 @@
     and types its normal form by subject reduction; here the
     fundamental lemma at the declarative instance relates the term at
     the empty type, and the relation there gives a typed neutral
-    directly.
+    directly. That last step is LibLogRel's ConsistencyProp since
+    2026-11-16, generic over the terms.
 
     System: MLTTUniverses. Layer: semantic metatheory.
 
@@ -23,6 +24,7 @@ From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Inversion.
 From Loquat.MLTTUniverses.Validity Require Import Validity Escape.
 From Loquat.MLTTUniverses.Fundamental Require Import Definitions Fundamental.
+From Loquat.LibLogRel Require ConsistencyProp.
 
 Import DeclarativeTypingData WeakDeclarativeTypingProperties
   WeakDeclarativeTypingData.
@@ -39,15 +41,17 @@ Proof.
   all: prod_hyp_splitter; eauto.
 Qed.
 
-(** No closed term inhabits the empty type. *)
+(** No closed term inhabits the empty type: by the fundamental lemma
+    it is reducible there, which LibLogRel's ConsistencyProp turns into
+    a typed neutral. *)
 Theorem consistency {t} : [ε |-[ de ] t : tEmpty] -> False.
 Proof.
-  intros h.
+  apply (ConsistencyProp.consistency_prop
+    (fun _ _ _ hty hne => no_neutral_empty_ctx (convneu_whne hne) hty)).
+  intros u h.
   destruct (Fundamental (H := DeclarativeTypingProperties))
     as (_ & _ & hfund & _ & _).
   destruct (hfund _ _ _ h) as [l hv].
-  destruct (VTmEq_RedTmEq hv) as [R [hR ht]].
-  apply LogRel_empty_inv in hR; apply hR in ht.
-  destruct ht as [nfL nfR _ _ tyL _ eq].
-  exact (no_neutral_empty_ctx (convneu_whne eq) tyL).
+  destruct (VTmEq_RedTmEq hv) as [R [hR hu]].
+  apply LogRel_empty_inv in hR; exact (proj1 (hR _ _) hu).
 Qed.

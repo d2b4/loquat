@@ -253,7 +253,7 @@ first rung on (`vision.md`).
 | D2. D1 with Σ (with η) and identity types with judgmental J (`MLTTSigmaId/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | present (weakening; substitution, by induction on derivations) | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | present (D3's, applied in D4's contexts) | present (subject reduction, D3's) | present (weak-head, D3's) | absent | n/a | present (decision procedures, D3's) |
-| D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | present (weakening; substitution, by induction on derivations) | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | absent | n/a | present (decision procedures) |
+| D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | present (weakening; substitution, by induction on derivations) | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | partial (consistency, canonicity, in the empty context) | n/a | present (decision procedures) |
 | D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, by translation into D2) | n/a | present (decision procedures) |
 
 Notes.
@@ -346,7 +346,7 @@ Notes.
 - D5's Stab under substitution is D3's induction on derivations, with
   cases for unit, booleans and sums; functionality in convertible
   substitutions, Safe, Norm and Dec (also after the axioms, as D4's)
-  are D3's proofs. Cons: empty context first, then D4's route (owner, 2026-11-16).
+  are D3's proofs. Cons is `partial`: under the axioms it takes D4's route.
 - D5's logical relation is D3's with cases for unit, booleans and
   sums, whose summands are related in the sum's context only; its
   properties, from escape to inversion, and its introductions are
@@ -615,6 +615,7 @@ restates one; `scripts/check_map.py` does not read it.
 | Identity types | D2 to D5 (judgmental J), D2-W (weak J); C5 (Swan's) | `LibLogRel/LogRelId*.v`, `LibLogRel/ValidityIntroId*.v`, `LibLogRel/FundamentalCasesId*.v` | C5 |
 | Universes and their codes | D1 (one), D3 to D5 (a hierarchy); C4, C5 | `LibLogRel/LogRelUniverse*.v`, `LibLogRel/LogRelIntroCodeParamProp.v`, `LibLogRel/ValidityIntroUniverse*.v`; `LibCubical/ComU.v`, `LibCubical/ComUTyping.v` | C4 and C5's normalization |
 | Stability of the declarative judgments under substitution and context conversion | D1 to D5, D2-W (D4 by D3's) | `LibLogRel/SubstProperties.v`, `LibLogRel/SubstBasics.v`, `LibLogRel/SubstStability.v`; `LibLogRel/SubstSingle.v` (D1, D2, D2-W); `LibLogRel/FundamentalSubst.v`, `LibLogRel/FundamentalSubstTyping.v` (D2, D2-W); `LibLogRel/FundamentalSubstProp.v` (D3, D5) | D1 (stability under substitution, by its own fundamental lemma); D3 and D5 (stability under substitution, by induction on the judgments, and the substitution of one term); the symmetry of context conversion in D1, D2 and D2-W |
+| Consistency and canonicity in the empty context, by the logical relation | D1 to D3, D5 (D2-W by translation into D2) | `LibLogRel/ConsistencyProp.v` (D3, D5) | D1, D2 |
 | Booleans | STLC and its variants; D5; C1b to C5 | — | each of them |
 | Unit and binary sums | D5; C5 | — | each of them |
 | Univalence and resizing as context variables | D4, D5 | `LibLogRel/UnivalenceAxioms*.v` | — |
