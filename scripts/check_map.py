@@ -21,11 +21,29 @@ MAX_NOTE_LINES = 15
 # A warning names a cell of the base row that is ahead of the row's.
 INHERITS = [("D4", "D3"), ("D5", "D3")]
 PROPERTIES = ["Spec", "Stab", "Safe", "Norm", "Cons", "Bound", "Dec"]
-# The certificates of the Dec column (owner request of 2026-10-22): the
-# records of LibCert a certificate's type may have, the input records
-# of LibCert its index type may be, and the rows whose judgment is
+# The certificates of the Dec and Cons columns (owner requests of
+# 2026-10-22 and 2026-11-16): for each column, the records of LibCert a
+# certificate's type may have, and whether a present cell names exactly
+# one certificate or at least one. Then the input records of LibCert a
+# Dec certificate's index type may be, and the rows whose judgment is
 # another directory's.
-CERT_RECORDS = ["Decider", "TypeDeciders", "PropDeciders", "PropDecidersOn"]
+CERT_COLUMNS = {
+    "Dec": (["Decider", "TypeDeciders", "PropDeciders", "PropDecidersOn"], "one"),
+    "Cons": (["Consistent", "NonDegenerate", "Canonical"], "some"),
+}
+CERT_RECORDS = CERT_COLUMNS["Dec"][0]
+# Present cells that fit no record of their column, each with the
+# reason, which the cell's notes also give (owner request of
+# 2026-11-16, item 7).
+CERT_EXCEPTIONS = {}
+# Present Cons cells whose certificates part (c3) of
+# docs/plans/certificates.md has yet to write; each part of (c3)
+# removes the cells it certifies, and the last empties the table.
+CERT_PENDING = {
+    "Cost Cons", "Session Cons", "D1 Cons", "D2 Cons", "D3 Cons",
+    "D2-W Cons", "C1b Cons", "C1b-SNe Cons", "C1c Cons", "C2 Cons",
+    "C2-Plain Cons", "C3 Cons", "C4 Cons", "C4-SNe Cons",
+}
 CERT_INPUTS = ["ConvTyIn", "ConvTmIn", "ConvTmWfIn"]
 CERT_DIRS = "theories/Certificates"
 JUDGMENT_OF = {"STLC_NbE": "STLC"}  # STLC_NbE's typing is STLC's
@@ -193,7 +211,11 @@ def note_lines(lines):
     return [(k, notes.get(k, 0)) for k in order]
 
 
-def run(root):
+def run(root, pending=None, exceptions=None):
+    """Check the map under [root]; [pending] and [exceptions] replace
+    CERT_PENDING and CERT_EXCEPTIONS, as a fixture's certs.txt does."""
+    pending = CERT_PENDING if pending is None else pending
+    exceptions = CERT_EXCEPTIONS if exceptions is None else exceptions
     ok = True
 
     def report(msg):
@@ -246,40 +268,55 @@ def run(root):
         if s == "present" and not cell.endswith(" Spec") and cell not in named:
             report(f"{cell} is present, but {CELLS} names no audit entry for it")
 
-    # A present Dec cell names one certificate, whose stated type is a
-    # record of LibCert, indexed only by an input record of LibCert,
-    # over its own system's judgment (owner request of 2026-10-22).
+    # A present Dec cell names one certificate, and a present Cons cell
+    # at least one, whose stated type is a record of LibCert for its
+    # column, over its own system's judgment; a Dec certificate is
+    # indexed only by an input record of LibCert (owner requests of
+    # 2026-10-22 and 2026-11-16).
     dirs = row_dirs(lines)
-    for cell, entries in sorted(cell_entries.items()):
-        if not cell.endswith(" Dec") or state.get(cell) != "present":
+    for cell in sorted(c for c, s in state.items() if s == "present"):
+        key, _, col = cell.rpartition(" ")
+        if col not in CERT_COLUMNS or cell in exceptions:
             continue
-        certs = [e for e in entries if e.startswith("Loquat.Certificates.")]
-        if len(certs) != 1:
+        records, count = CERT_COLUMNS[col]
+        certs = [e for e in cell_entries.get(cell, []) if e.startswith("Loquat.Certificates.")]
+        if cell in pending:
+            if certs:
+                report(f"{cell} names a certificate, but is still pending")
+            continue
+        if count == "one" and len(certs) != 1:
             report(f"{cell} names {len(certs)} certificates in {CELLS}, not one")
             continue
-        found = certificate(root, certs[0])
-        if found is None:
-            report(f"{cell}'s certificate {certs[0]} states no type in {CERT_DIRS}")
-            continue
-        ty, imports = found
-        head = ty.split()[0] if ty else ""
-        if head not in CERT_RECORDS:
-            report(f"{cell}'s certificate has type {head}, not a record of LibCert")
-        # Given domains may restrict well-formedness and typing to a
-        # fragment, as PropDeciders' do, but not conversion.
-        if head == "PropDecidersOn" and not (
-            "(fun _ _ _ => True)" in ty and "(fun _ _ _ _ => True)" in ty
-        ):
-            report(f"{cell}'s certificate restricts the inputs of conversion")
-        for idx in re.findall(r"\bI := *\(?([A-Za-z_.@]+)", ty):
-            if idx not in CERT_INPUTS:
-                report(f"{cell}'s certificate is indexed by {idx}, not an input record of LibCert")
-        if re.search(r"@ *(?:\w+\.)*(?:" + "|".join(CERT_RECORDS) + r")\b", ty) or "{|" in ty:
-            report(f"{cell}'s certificate gives its index type with @ or a record pattern")
-        key = cell[:-len(" Dec")]
-        d = JUDGMENT_OF.get(key, dirs.get(key, key))
-        if not re.search(rf"\bLoquat\.{re.escape(d)}\.", ty + " " + imports):
-            report(f"{cell}'s certificate does not name a judgment of {d}")
+        if not certs:
+            report(f"{cell} names no certificate in {CELLS}")
+        for cert in certs:
+            found = certificate(root, cert)
+            if found is None:
+                report(f"{cell}'s certificate {cert} states no type in {CERT_DIRS}")
+                continue
+            ty, imports = found
+            head = ty.split()[0] if ty else ""
+            if head not in records:
+                report(f"{cell}'s certificate has type {head}, not a {col} record of LibCert")
+            d = JUDGMENT_OF.get(key, dirs.get(key, key))
+            if not re.search(rf"\bLoquat\.{re.escape(d)}\.", ty + " " + imports):
+                report(f"{cell}'s certificate does not name a judgment of {d}")
+            if col != "Dec":
+                continue
+            # Given domains may restrict well-formedness and typing to a
+            # fragment, as PropDeciders' do, but not conversion.
+            if head == "PropDecidersOn" and not (
+                "(fun _ _ _ => True)" in ty and "(fun _ _ _ _ => True)" in ty
+            ):
+                report(f"{cell}'s certificate restricts the inputs of conversion")
+            for idx in re.findall(r"\bI := *\(?([A-Za-z_.@]+)", ty):
+                if idx not in CERT_INPUTS:
+                    report(f"{cell}'s certificate is indexed by {idx}, not an input record of LibCert")
+            if re.search(r"@ *(?:\w+\.)*(?:" + "|".join(CERT_RECORDS) + r")\b", ty) or "{|" in ty:
+                report(f"{cell}'s certificate gives its index type with @ or a record pattern")
+    for cell in sorted(set(pending) | set(exceptions)):
+        if state.get(cell) != "present":
+            report(f"{cell} is in a certificate table, but the map says it is {state.get(cell, 'absent')}")
 
     # Inheriting rows (warnings only).
     rank = {"present": 2, "partial": 1}

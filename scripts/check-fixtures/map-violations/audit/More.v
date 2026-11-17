@@ -13,3 +13,6 @@ Print Assumptions Loquat.Certificates.Bad.c2.
 Print Assumptions Loquat.Certificates.Bad.c3a.
 Print Assumptions Loquat.Certificates.Bad.c3b.
 Print Assumptions Loquat.Certificates.Bad.c4.
+Print Assumptions Loquat.Certificates.Bad.c1b_cons.
+Print Assumptions Loquat.Certificates.Bad.c1c_cons.
+Print Assumptions Loquat.Certificates.Bad.c2_cons.

@@ -6,8 +6,8 @@ A fixture map.
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| STLC with booleans (`STLC/`) | present | present | partial (weak) | absent | n/a | n/a | present |
-| D1. A dependent row (`MLTT/`) | present | present | absent | absent | absent | n/a | present |
+| STLC with booleans (`STLC/`) | present | present | partial (weak) | absent | present | n/a | present |
+| D1. A dependent row (`MLTT/`) | present | present | absent | absent | present | n/a | present |
 
 Notes.
 - STLC follows a textbook.

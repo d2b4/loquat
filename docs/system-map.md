@@ -24,7 +24,11 @@ prints, and on a line for a cell that is neither (owner request of
 2026-10-20). A `present` Dec cell names one certificate of
 `Certificates`, a record of `LibCert` over its system's own judgment,
 whose domain holds any restriction of what it decides; the check
-fails otherwise (owner request of 2026-10-22). It also warns when a row built from another's files, D4
+fails otherwise (owner request of 2026-10-22). A `present` Cons cell
+names at least one, typed by a Cons record of `LibCert` over its
+system's own judgment, but for the cells whose certificate is still to
+be written, which the check's table `CERT_PENDING` lists (owner
+request of 2026-11-16). It also warns when a row built from another's files, D4
 or D5 from D3, has a cell behind the base row's.
 
 **Notes.** A row's notes, under its section's table, say only what the
@@ -615,6 +619,7 @@ restates one; `scripts/check_map.py` does not read it.
 | Reduction sequences | STLC and its scoped and intrinsic variants, System T, System F, Graded, Fuzz, NumFuzz, Cost, Session | `LibSteps/Steps.v` | AARA (steps counted, its own) |
 | Grades and grade vectors | Graded, Fuzz, NumFuzz | `LibGrades/Grades.v`, `LibGrades/VectorsAt.v` | — |
 | Decider certificates | every `present` Dec cell | `LibCert/Decider.v`, `LibCert/PropDeciders.v`, `LibCert/TypeDeciders.v` | — |
+| Consistency certificates | the `present` Cons cells of sections 1 and 2 | `LibCert/Consistency.v` | — |
 | Generic typing judgments and their per-former classes | D1 to D5, D2-W | `LibLogRel/GenericJudgments.v`, `LibLogRel/TermFormers.v`, `LibLogRel/GenericProperties.v` | — |
 | The logical relation and its laws | D1 to D5, D2-W (D4 by D3's) | `LibLogRel/LogRel*.v` (D2, D2-W, and D1's former parts), `LibLogRel/LogRel*Prop.v` (D3, D5) | D1 (its definition and laws) |
 | Validity and the fundamental lemma | D1 to D5, D2-W | `LibLogRel/Validity*.v`, `LibLogRel/Fundamental*.v` (D2, D2-W; their `*Prop.v` forms for D3, D5) | D1 |
@@ -963,10 +968,11 @@ techniques.
   system. Fixing it gives agents one record per column to learn, and
   lets `scripts/check_map.py` check those cells as it checks Dec's
   (owner request of 2026-11-16, decisions.md). Nothing builds on it
-  yet. The records are in `LibCert/Consistency.v`; the parts left, in
-  order, are in `docs/plans/certificates.md`, the next (c2) the
-  `check_map.py` rule that each present Cons cell names a
-  certificate typed by one of them.
+  yet. The records are in `LibCert/Consistency.v`, and `check_map.py`
+  checks each present Cons cell's certificates but those its table
+  `CERT_PENDING` lists; the parts left, in order, are in
+  `docs/plans/certificates.md`, the next (c3) the certificates of the
+  cells in that table.
 - Five upstream files that D3, D5 and `LibLogRel` cite from LogRel-Coq
   at commit `9ca549d` do not exist there, nor anywhere in its history
   (review of D3, 2026-11-16): `theories/TypingProperties/Boundary.v` and

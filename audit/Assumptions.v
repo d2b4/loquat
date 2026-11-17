@@ -317,3 +317,14 @@ Print Assumptions Loquat.Certificates.DecNonDependent.numfuzz_dec.
 Print Assumptions Loquat.Certificates.DecNonDependent.cost_dec.
 Print Assumptions Loquat.Certificates.DecNonDependent.aara_dec.
 Print Assumptions Loquat.Certificates.DecNonDependent.session_dec.
+
+(** * Certificates of the Cons cells *)
+
+From Loquat.Certificates Require ConsNonDependent.
+
+Print Assumptions Loquat.Certificates.ConsNonDependent.stlc_canonical.
+Print Assumptions Loquat.Certificates.ConsNonDependent.systemt_canonical.
+Print Assumptions Loquat.Certificates.ConsNonDependent.stlc_intrinsic_canonical.
+Print Assumptions Loquat.Certificates.ConsNonDependent.stlc_scoped_canonical.
+Print Assumptions Loquat.Certificates.ConsNonDependent.stlc_nbe_canonical.
+Print Assumptions Loquat.Certificates.ConsNonDependent.systemf_consistent.

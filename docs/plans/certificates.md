@@ -8,13 +8,17 @@ green and may split further. Delete this file in the batch that lands
 its last part. Not in scope: Safe, Stab and Bound certificates,
 renames, any all-column bundle.
 
-- (c2) `check_map.py`: each `present` Cons cell names at least one
-  certificate in `Certificates/`, typed by one of the three records and
-  naming its own system's judgment; the Dec rule generalised to a table
-  of records per column, with a fixture; a cell fitting no record says
-  so in its notes and in the check's exception table.
-- (c3) Certificates for the 20 present Cons cells, sections 1 to 6
-  first, in parts; `check_assumptions.sh` checks them.
+- (c3) Certificates for the present Cons cells that `check_map.py`'s
+  table `CERT_PENDING` lists, sections 1 to 6 first, in parts, each
+  removing its cells from the table; `check_assumptions.sh` checks
+  them. A cell fitting no record moves to the table
+  `CERT_EXCEPTIONS` instead, and its notes say so. Sections 1 and 2
+  are done.
+  - (c3a) Cost and Session (sections 4 and 5), in
+    `Certificates/ConsNonDependent.v`.
+  - (c3b) D1, D2, D2-W, D3 and D5's present cells (section 6).
+  - (c3c) C1b, C1b-SNe, C1c, C2, C2-Plain, C3, C4 and C4-SNe
+    (section 7).
 - (c4) The map's Cons cell text uses the record's word; C1b to C4
   become "non-degeneracy"; `check_map.py` checks it.
 - (c5) Norm, after Cons: one record, "each typed term is related to a

@@ -2,7 +2,9 @@
     cell states one of three properties of its closed terms, each a
     record over the system's own judgments of closed terms: [Ty t A],
     that [t] has type [A], and [Eq t u A], that [t] and [u] are equal at
-    [A]. [Consistent] says no closed term has the empty type;
+    [A]. Types and terms may be of one sort, as in a dependent system, or
+    of two, as in a simply typed one. A system with no equality judgment
+    gives its reduction as [Eq]. [Consistent] says no closed term has the empty type;
     [NonDegenerate] gives two closed terms of one type that are not
     equal; [Canonical] says each closed term of a base type equals a
     canonical one. A system whose judgments live in [Type] gives them
@@ -20,16 +22,16 @@
 (** * The records *)
 
 (** No closed term has the type [empty]. *)
-Record Consistent {term : Type} (Ty : term -> term -> Prop) (empty : term) :
+Record Consistent {term type : Type} (Ty : term -> type -> Prop) (empty : type) :
   Prop := {
   consistent : forall t, ~ Ty t empty
 }.
 
 (** Two closed terms of one type that are not equal: the system does
     not identify all its terms. *)
-Record NonDegenerate {term : Type} (Ty : term -> term -> Prop)
-  (Eq : term -> term -> term -> Prop) : Type := {
-  nd_ty : term;
+Record NonDegenerate {term type : Type} (Ty : term -> type -> Prop)
+  (Eq : term -> term -> type -> Prop) : Type := {
+  nd_ty : type;
   nd_l : term;
   nd_r : term;
   nd_ty_l : Ty nd_l nd_ty;
@@ -39,20 +41,20 @@ Record NonDegenerate {term : Type} (Ty : term -> term -> Prop)
 
 (** Each closed term of the type [base] equals a term that [canonical]
     holds of. *)
-Record Canonical {term : Type} (Ty : term -> term -> Prop)
-  (Eq : term -> term -> term -> Prop) (base : term) (canonical : term -> Prop) :
+Record Canonical {term type : Type} (Ty : term -> type -> Prop)
+  (Eq : term -> term -> type -> Prop) (base : type) (canonical : term -> Prop) :
   Prop := {
   canonicity : forall t, Ty t base -> exists c, canonical c /\ Eq t c base
 }.
 
-Arguments consistent {term Ty empty} _ _ _.
-Arguments nd_ty {term Ty Eq} _.
-Arguments nd_l {term Ty Eq} _.
-Arguments nd_r {term Ty Eq} _.
-Arguments nd_ty_l {term Ty Eq} _.
-Arguments nd_ty_r {term Ty Eq} _.
-Arguments nd_neq {term Ty Eq} _ _.
-Arguments canonicity {term Ty Eq base canonical} _ _ _.
+Arguments consistent {term type Ty empty} _ _ _.
+Arguments nd_ty {term type Ty Eq} _.
+Arguments nd_l {term type Ty Eq} _.
+Arguments nd_r {term type Ty Eq} _.
+Arguments nd_ty_l {term type Ty Eq} _.
+Arguments nd_ty_r {term type Ty Eq} _.
+Arguments nd_neq {term type Ty Eq} _ _.
+Arguments canonicity {term type Ty Eq base canonical} _ _ _.
 
 (** * A toy instance of each *)
 

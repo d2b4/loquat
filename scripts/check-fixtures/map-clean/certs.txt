@@ -1,0 +1,2 @@
+# Fixture certificate tables: D1's Cons certificate is still to come.
+pending D1 Cons

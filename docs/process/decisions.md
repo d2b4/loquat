@@ -17,6 +17,21 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-16: the sorts of the Cons records of `LibCert/Consistency.v`
+  (owner request of 2026-11-16 below, item 1), found writing the first
+  certificates of part (c3) of `docs/plans/certificates.md`. Options:
+  (a) as part (c1) wrote them, one sort for types and terms, so that a
+  simply typed system's certificate packs its types and terms into one
+  sum type; (b) two sorts, `term` and `type`, which a dependent system
+  sets to one. Chosen: (b). Sections 1 to 5 have separate sorts of
+  types and terms, and under (a) each of their certificates would state
+  its judgment over a sum that no theorem of the system mentions; under
+  (b) each states the system's own judgment unchanged, and a dependent
+  system loses nothing, its two sorts being one. Cost of reversing:
+  the three records' parameters and every Cons certificate's statement,
+  cheap while the certificates restate their cells' theorems and no
+  other file uses them. Decided under the reversible-decision rule; the
+  owner may overturn it.
 - 2026-11-16: how variant (A)'s model of closed terms, in the
   experiment "Inductive families on a small system"
   (`docs/experiments/inductive-families.md`, batch 4), chooses a

@@ -7,37 +7,38 @@
 # compiling, not audited. scripts/check_map.py fails on a present cell
 # other than Spec without a line, on an entry that no audit file prints,
 # and on a line whose cell is neither present nor partial. A present Dec
-# cell names exactly one certificate of theories/Certificates, whose
-# stated type is a record of LibCert over its system's own judgment.
+# cell names exactly one certificate of theories/Certificates, and a
+# present Cons cell at least one, whose stated type is a record of
+# LibCert for its column over its system's own judgment.
 STLC Stab Loquat.STLC.Substitution.typing_ren Loquat.STLC.Substitution.typing_subst
 STLC Safe Loquat.STLC.Safety.preservation Loquat.STLC.Safety.progress Loquat.STLC.Safety.type_safety Loquat.STLC.Determinism.step_deterministic
 STLC Norm Loquat.STLC.Normalization.normalization
-STLC Cons Loquat.STLC.Canonicity.canonicity Loquat.STLC.Canonicity.canonicity_arr
+STLC Cons Loquat.Certificates.ConsNonDependent.stlc_canonical Loquat.STLC.Canonicity.canonicity Loquat.STLC.Canonicity.canonicity_arr
 STLC Dec Loquat.STLC.Checker.infer_sound Loquat.STLC.Checker.infer_complete Loquat.STLC.Checker.check_correct Loquat.STLC.Checker.has_type_dec Loquat.Certificates.DecNonDependent.stlc_dec
 SystemT Stab Loquat.SystemT.Substitution.typing_ren Loquat.SystemT.Substitution.typing_subst
 SystemT Safe Loquat.SystemT.Safety.preservation Loquat.SystemT.Safety.progress Loquat.SystemT.Safety.type_safety Loquat.SystemT.Determinism.step_deterministic
 SystemT Norm Loquat.SystemT.Normalization.normalization
-SystemT Cons Loquat.SystemT.Canonicity.canonicity Loquat.SystemT.Canonicity.canonicity_unique
+SystemT Cons Loquat.Certificates.ConsNonDependent.systemt_canonical Loquat.SystemT.Canonicity.canonicity Loquat.SystemT.Canonicity.canonicity_unique
 SystemT Dec Loquat.SystemT.Checker.infer_sound Loquat.SystemT.Checker.infer_complete Loquat.SystemT.Checker.check_correct Loquat.SystemT.Checker.has_type_dec Loquat.Certificates.DecNonDependent.systemt_dec
 STLC_Intrinsic Stab Loquat.STLC_Intrinsic.Syntax.ren Loquat.STLC_Intrinsic.Syntax.subst
 STLC_Intrinsic Safe Loquat.STLC_Intrinsic.Safety.progress Loquat.STLC_Intrinsic.Safety.type_safety Loquat.STLC_Intrinsic.Determinism.step_deterministic
 STLC_Intrinsic Norm Loquat.STLC_Intrinsic.Normalization.normalization
-STLC_Intrinsic Cons Loquat.STLC_Intrinsic.Canonicity.canonicity Loquat.STLC_Intrinsic.Canonicity.canonicity_arr
+STLC_Intrinsic Cons Loquat.Certificates.ConsNonDependent.stlc_intrinsic_canonical Loquat.STLC_Intrinsic.Canonicity.canonicity Loquat.STLC_Intrinsic.Canonicity.canonicity_arr
 STLC_Intrinsic Dec Loquat.STLC_Intrinsic.Checker.elab_sound Loquat.STLC_Intrinsic.Checker.elab_complete Loquat.STLC_Intrinsic.Checker.check_correct Loquat.STLC_Intrinsic.Checker.typable_dec Loquat.Certificates.DecNonDependent.stlc_intrinsic_dec
 STLC_Scoped Stab Loquat.STLC_Scoped.Substitution.typing_ren Loquat.STLC_Scoped.Substitution.typing_subst Loquat.STLC_Scoped.Substitution.typing_subst1
 STLC_Scoped Safe Loquat.STLC_Scoped.Safety.preservation Loquat.STLC_Scoped.Safety.progress Loquat.STLC_Scoped.Safety.type_safety Loquat.STLC_Scoped.Determinism.step_deterministic
 STLC_Scoped Norm Loquat.STLC_Scoped.Normalization.normalization
-STLC_Scoped Cons Loquat.STLC_Scoped.Canonicity.canonicity Loquat.STLC_Scoped.Canonicity.canonicity_arr
+STLC_Scoped Cons Loquat.Certificates.ConsNonDependent.stlc_scoped_canonical Loquat.STLC_Scoped.Canonicity.canonicity Loquat.STLC_Scoped.Canonicity.canonicity_arr
 STLC_Scoped Dec Loquat.STLC_Scoped.Checker.infer_sound Loquat.STLC_Scoped.Checker.infer_complete Loquat.STLC_Scoped.Checker.check_correct Loquat.STLC_Scoped.Checker.has_type_dec Loquat.Certificates.DecNonDependent.stlc_scoped_dec
 STLC_NbE Stab Loquat.STLC.Substitution.typing_ren Loquat.STLC.Substitution.typing_subst Loquat.STLC_NbE.ConvStability.conv_ren Loquat.STLC_NbE.ConvStability.conv_subst
 STLC_NbE Safe Loquat.STLC.Safety.preservation Loquat.STLC.Safety.progress Loquat.STLC.Safety.type_safety Loquat.STLC_NbE.ConvStability.step_conv
 STLC_NbE Norm Loquat.STLC_NbE.LogicalRelation.reflect_reify Loquat.STLC_NbE.Normalization.fundamental Loquat.STLC_NbE.Normalization.nbe_sound Loquat.STLC_NbE.Normalization.normalization Loquat.STLC_NbE.Checker.norm_correct
-STLC_NbE Cons Loquat.STLC_NbE.Canonicity.canonicity Loquat.STLC_NbE.Canonicity.canonicity_arr
+STLC_NbE Cons Loquat.Certificates.ConsNonDependent.stlc_nbe_canonical Loquat.STLC_NbE.Canonicity.canonicity Loquat.STLC_NbE.Canonicity.canonicity_arr
 STLC_NbE Dec Loquat.STLC_NbE.Checker.infer_sound Loquat.STLC_NbE.Checker.infer_complete Loquat.STLC_NbE.Checker.check_correct Loquat.STLC_NbE.Checker.has_type_dec Loquat.Certificates.DecNonDependent.stlc_nbe_dec
 SystemF Stab Loquat.SystemF.Substitution.typing_subst_ty Loquat.SystemF.Substitution.typing_ren Loquat.SystemF.Substitution.typing_subst
 SystemF Safe Loquat.SystemF.Safety.preservation Loquat.SystemF.Safety.progress Loquat.SystemF.Safety.type_safety
 SystemF Norm Loquat.SystemF.Normalization.normalization
-SystemF Cons Loquat.SystemF.Consistency.consistency Loquat.SystemF.Consistency.canonicity_bool
+SystemF Cons Loquat.Certificates.ConsNonDependent.systemf_consistent Loquat.SystemF.Consistency.consistency Loquat.SystemF.Consistency.canonicity_bool
 SystemF Dec Loquat.SystemF.Checker.infer_sound Loquat.SystemF.Checker.infer_complete Loquat.SystemF.Checker.check_correct Loquat.SystemF.Checker.has_type_dec Loquat.Certificates.DecNonDependent.systemf_dec
 Linear Stab Loquat.Linear.Substitution.typing_weaken_at Loquat.Linear.Substitution.typing_strengthen Loquat.Linear.Substitution.typing_subst
 Linear Safe Loquat.Linear.Safety.preservation Loquat.Linear.Safety.progress Loquat.Linear.Safety.type_safety

@@ -16,7 +16,7 @@ No code is adapted.
 | `LibCert/Decider.v` | written | The Stdlib's `reflect` (`Bool`), for a boolean decision procedure |
 | `LibCert/TypeDeciders.v` | written | The decision procedures of D1's `Checker/Decidability.v` and `Checker/ConvDecisionClosed.v`, in the shape of the one procedure, `check` for typing, of LogRel-Coq's `theories/Decidability.v` at `9ca549d` |
 | `LibCert/PropDeciders.v` | written | `LibCert/TypeDeciders.v`, for judgments in Prop over separate sorts of types and terms, as in the cubical rows, and on given domains, as C2's |
-| `LibCert/Consistency.v` | written | `LibCert/Decider.v`, for the Cons column: the records `Consistent`, `NonDegenerate` and `Canonical` over a system's judgments of closed terms, and a toy instance of each |
+| `LibCert/Consistency.v` | written | `LibCert/Decider.v`, for the Cons column: the records `Consistent`, `NonDegenerate` and `Canonical` over a system's judgments of closed terms, its types and terms of one sort or two, and a toy instance of each |
 
 ## Certificates
 
@@ -27,6 +27,7 @@ theorems. Written here. No code is adapted.
 | File | Kind | Follows |
 | --- | --- | --- |
 | `Certificates/DecNonDependent.v` | written | The `check_correct` theorem of each system of map sections 1 to 5 |
+| `Certificates/ConsNonDependent.v` | written | The theorem of the Cons cell of each system of map sections 1 to 5 |
 | `Certificates/DecDependent.v` | written | The `Decidability.v` and `ConvDecisionClosed.v` of D1, D2, D2-W, D3 and D5, D4's contexts, and D5-Sig's `Signature/Decidability.v` |
 | `Certificates/DecCubical.v` | written | The `Decision.v`, `CheckerDecision.v` and `FaceDecision.v` of C1a, C1a-Conj, C1b, C1b-SNe and C1c |
 | `Certificates/DecGlue.v` | written | C2's `Decision.v` and `CheckerDecision.v`, for its Dec cell, after `DecCubical.v`'s certificate of C1c |

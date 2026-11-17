@@ -5,7 +5,10 @@ scripts/check-fixtures/. Each tree is one case: a name beginning
 Its expected.txt holds the check's combined output and, on its last
 line, the exit status. A case's imports.txt, if any, holds rows
 "<directory> <imports>..." that replace or add to the import table of
-check_standards.py for that case. Exits non-zero if any case differs.
+check_standards.py for that case, and its certs.txt, if any, rows
+"pending <row> <column>" and "exception <row> <column> <reason>" that
+replace the certificate tables of check_map.py, which are otherwise
+empty for a case. Exits non-zero if any case differs.
 
 Usage: test_checks.py [--print CASE]. With --print, prints the output
 of one case in the form of expected.txt instead of comparing it.
@@ -42,7 +45,17 @@ def output(case):
                         table[sys_name] = imports
             status = check_standards.run(root, table)
         elif case.startswith("map-"):
-            status = check_map.run(root)
+            pending, exceptions = set(), {}
+            rows = os.path.join(root, "certs.txt")
+            if os.path.exists(rows):
+                for line in check_map.read_lines(rows):
+                    if line and not line.startswith("#"):
+                        kind, row, col, *why = line.split()
+                        if kind == "pending":
+                            pending.add(f"{row} {col}")
+                        else:
+                            exceptions[f"{row} {col}"] = " ".join(why)
+            status = check_map.run(root, pending, exceptions)
         else:
             raise SystemExit(f"checks: fixture {case} names no check")
     return out.getvalue() + f"status {status}\n"

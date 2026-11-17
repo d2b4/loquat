@@ -17,3 +17,12 @@ Definition c3b :
 
 Definition c4 :
   @Decider nat (fun _ => True) (fun n => Loquat.Universes.Typing.wf n) := tt.
+
+Definition c1b_cons :
+  Decider (fun _ => True) (fun '(G, t, A) => Loquat.CartesianPaths.Typing.has_ty G t A) := tt.
+
+Definition c1c_cons :
+  Consistent (Loquat.CartesianPaths.Typing.has_ty nil) Loquat.CartesianPaths.Syntax.empty := tt.
+
+Definition c2_cons :
+  Canonical (Loquat.CartesianGlue.Typing.has_ty nil) (fun _ _ _ => True) tt (fun _ => True) := tt.
