@@ -14,6 +14,8 @@ map: C1a Dec's certificate does not name a judgment of CartesianInterval
 map: C1b Cons's certificate has type Decider, not a Cons record of LibCert
 map: C1b Dec's certificate is indexed by MyIn, not an input record of LibCert
 map: C1c Cons's certificate does not name a judgment of CartesianPiSigma
+map: C1c Cons has a Consistent certificate, but its text does not say consistency
+map: C1c Cons says canonicity, but names no Canonical certificate
 map: C1c Dec's certificate does not name a judgment of CartesianPiSigma
 map: C2 Cons names a certificate, but is still pending
 map: C2 Dec's certificate Loquat.Certificates.Bad.c2 states no type in theories/Certificates

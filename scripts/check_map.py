@@ -32,6 +32,10 @@ CERT_COLUMNS = {
     "Cons": (["Consistent", "NonDegenerate", "Canonical"], "some"),
 }
 CERT_RECORDS = CERT_COLUMNS["Dec"][0]
+# The word a Cons cell's text uses for each record of its certificates,
+# and no other record's (owner request of 2026-11-16, item 4).
+CERT_WORDS = {"Consistent": "consistency", "NonDegenerate": "non-degeneracy",
+              "Canonical": "canonicity"}
 # Present cells that fit no record of their column, each with the
 # reason, which the cell's notes also give (owner request of
 # 2026-11-16, item 7).
@@ -149,6 +153,20 @@ def map_cells(lines):
     return state
 
 
+def cell_texts(lines):
+    """Each cell's whole text, keyed as in map_cells."""
+    texts = {}
+    for line in lines:
+        if not line.startswith("| "):
+            continue
+        key, cells = row_key(line)
+        if key is None:
+            continue
+        for i, prop in enumerate(PROPERTIES):
+            texts[f"{key} {prop}"] = cells[i + 2].strip() if i + 2 < len(cells) else ""
+    return texts
+
+
 def note_lines(lines):
     """Each row's key with its lines of notes, in map order. A note
     bullet belongs to the row it starts by naming (the longest key that
@@ -233,6 +251,7 @@ def run(root, pending=None, exceptions=None):
     # (system-map.md, "States"), and every line of the cells file names a
     # present or partial cell.
     state = map_cells(lines)
+    texts = cell_texts(lines)
     audited = set()
     for f in glob.glob(os.path.join(root, "audit", "*.v")):
         for line in read_lines(f):
@@ -285,6 +304,7 @@ def run(root, pending=None, exceptions=None):
             continue
         if not certs:
             report(f"{cell} names no certificate in {CELLS}")
+        heads = set()
         for cert in certs:
             found = certificate(root, cert)
             if found is None:
@@ -292,6 +312,7 @@ def run(root, pending=None, exceptions=None):
                 continue
             ty, imports = found
             head = ty.split()[0] if ty else ""
+            heads.add(head)
             if head not in records:
                 report(f"{cell}'s certificate has type {head}, not a {col} record of LibCert")
             d = JUDGMENT_OF.get(key, dirs.get(key, key))
@@ -310,6 +331,13 @@ def run(root, pending=None, exceptions=None):
                     report(f"{cell}'s certificate is indexed by {idx}, not an input record of LibCert")
             if re.search(r"@ *(?:\w+\.)*(?:" + "|".join(CERT_RECORDS) + r")\b", ty) or "{|" in ty:
                 report(f"{cell}'s certificate gives its index type with @ or a record pattern")
+        if col == "Cons":
+            for record, word in CERT_WORDS.items():
+                said = re.search(rf"\b{word}\b", texts.get(cell, ""))
+                if record in heads and not said:
+                    report(f"{cell} has a {record} certificate, but its text does not say {word}")
+                elif said and certs and record not in heads:
+                    report(f"{cell} says {word}, but names no {record} certificate")
     for cell in sorted(set(pending) | set(exceptions)):
         if state.get(cell) != "present":
             report(f"{cell} is in a certificate table, but the map says it is {state.get(cell, 'absent')}")
