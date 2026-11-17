@@ -964,19 +964,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- The Cons and Norm columns have no typed certificates, though the Dec
-  column has had them since the owner's request of 2026-10-22
-  (`theories/LibCert/`, `theories/Certificates/`): a present Cons or
-  Norm cell names a headline theorem whose shape differs from system to
-  system. Fixing it gives agents one record per column to learn, and
-  lets `scripts/check_map.py` check those cells as it checks Dec's
-  (owner request of 2026-11-16, decisions.md). Nothing builds on it
-  yet. The records are in `LibCert/Consistency.v` and
-  `LibCert/Normalizing.v`, every present Cons and Norm cell has its
-  certificates, and `check_map.py` checks them and the order of
-  `audit/cells.txt`'s entries; the part left is in
-  `docs/plans/certificates.md`, (c7) the report after Norm on a Safe
-  certificate.
 - Five upstream files that D3, D5 and `LibLogRel` cite from LogRel-Coq
   at commit `9ca549d` do not exist there, nor anywhere in its history
   (review of D3, 2026-11-16): `theories/TypingProperties/Boundary.v` and

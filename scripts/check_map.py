@@ -42,8 +42,8 @@ CERT_WORDS = {"Consistent": "consistency", "NonDegenerate": "non-degeneracy",
 # 2026-11-16, item 7).
 CERT_EXCEPTIONS = {}
 # Present cells whose certificates a plan has yet to write; each part
-# removes the cells it certifies. Parts (c3) and (c5) of
-# docs/plans/certificates.md emptied it, of the Cons and the Norm cells.
+# removes the cells it certifies. The plan of the owner request of
+# 2026-11-16 emptied it, of the Cons and the Norm cells.
 CERT_PENDING = set()
 CERT_INPUTS = ["ConvTyIn", "ConvTmIn", "ConvTmWfIn"]
 CERT_DIRS = "theories/Certificates"

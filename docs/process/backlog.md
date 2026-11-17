@@ -145,12 +145,6 @@ the work it names lands or its question is answered. Not here:
   system of normal forms of the term's instances at the faces of its
   cofibration (`NfOf.v`, since part (d6b4)), unique up to judgmental
   equality (`NfOfUnique.v`).
-- 2026-10-22: the Cons and Norm certificates of the owner request of
-  2026-10-22 on typed certificates for the map's columns are left; the
-  owner's request of 2026-11-16 ([decisions.md](decisions.md)) settles
-  their form, and its parts are in
-  [`../plans/certificates.md`](../plans/certificates.md), taken in the
-  coherence slot by the map's "Coherence defects" entry.
 - 2026-10-23: check the published version of the C6 candidate's
   reference. arXiv 1801.01568v3 has now been read at the locators the
   map and `docs/literature.md` give. Cavallo's thesis (CMU-CS-21-100)
