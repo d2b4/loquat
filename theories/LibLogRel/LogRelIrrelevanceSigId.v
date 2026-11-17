@@ -2,9 +2,9 @@
     LogRel-Coq that have Σ and identity types, at those types, generic
     over the terms: two witnesses that such a type is reducible relate
     the same terms, given irrelevance at their components. Each system's
-    LogicalRelation/IrrelevanceSigId.v re-exports this file and keeps
-    irrΣ and irrId, headline theorems, proved by the lemmas of the same
-    names here.
+    LogicalRelation/Irrelevance.v re-exports this file and keeps irrΣ
+    and irrId, headline theorems, proved by the lemmas of the same names
+    here.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

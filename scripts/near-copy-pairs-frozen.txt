@@ -539,7 +539,6 @@ pair theories/MLTTSigmaId/Examples.v theories/MLTTUniverses/Examples.v
 pair theories/MLTTSigmaId/GenericTyping.v theories/MLTTTarget/GenericTyping.v
 pair theories/MLTTSigmaId/GenericTyping.v theories/MLTTUniverses/GenericTyping.v
 pair theories/MLTT/LogicalRelation/Definition/Nat.v theories/MLTTSigmaId/LogicalRelation/Definition/Nat.v
-pair theories/LibLogRel/LogRelTransitivityLemmasSigId.v theories/MLTTSigmaId/LogicalRelation/TransitivityLemmasSigId.v
 pair theories/MLTTSigmaId/Syntax/NormalForms.v theories/MLTTTarget/Syntax/NormalForms.v
 pair theories/MLTTSigmaId/Syntax/NormalForms.v theories/MLTTUniverses/Syntax/NormalForms.v
 pair theories/MLTT/Syntax/NormalForms.v theories/MLTTSigmaId/Syntax/NormalFormsCanonical.v
