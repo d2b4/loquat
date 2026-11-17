@@ -9,8 +9,14 @@
     and wkLRTm, by induction on the derivation with the lower levels by
     well-founded induction on the level, and with the term relation of
     the weakened derivation given by an existential, the relation being
-    in Prop. The relation is D3's MLTTTarget.LogicalRelation.Weakening,
+    in Prop. The relation is D3's MLTTUniverses.LogicalRelation.Weakening,
     with the cases of unit, booleans and sums.
+
+    The cases but for Π and Σ come from
+    LibLogRel.LogRelWeakeningCasesProp, which follows the same file's
+    wkU, wkURedTerm, the weakening of neutral types and of natural
+    numbers, and wkIdRedTy with the weakening of its terms; the
+    renaming laws of D5's formers that it takes are instances here.
 
     System: MLTTTarget. Layer: semantic metatheory.
 
@@ -21,8 +27,24 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.LogicalRelation Require Import Symmetry
-  Transitivity WeakeningCases WeakeningCasesUnitBoolSum.
-From Loquat.LibLogRel Require Import LogRelWeakeningParamProp.
+  Transitivity WeakeningCasesUnitBoolSum.
+From Loquat.LibLogRel Require Import LogRelWeakeningCasesProp
+  LogRelWeakeningParamProp.
+
+(** The renaming laws of the formers, of the test for a code and of the
+    test for a lift, which LogRelWeakeningCasesProp's cases take as
+    classes, by computation on the terms. *)
+#[local] Instance ClosedRen_tNat : ClosedRen tNat := fun _ => eq_refl.
+#[local] Instance ClosedRen_tZero : ClosedRen tZero := fun _ => eq_refl.
+#[local] Instance ClosedRen_tEmpty : ClosedRen tEmpty := fun _ => eq_refl.
+#[local] Instance UnaryRen_tSucc : UnaryRen tSucc := fun _ _ => eq_refl.
+#[local] Instance UnaryRen_tEl : UnaryRen tEl := fun _ _ => eq_refl.
+#[local] Instance BinaryRen_tRefl : BinaryRen tRefl := fun _ _ _ => eq_refl.
+#[local] Instance TernaryRen_tId : TernaryRen tId := fun _ _ _ _ => eq_refl.
+#[local] Instance CodeRen_isCode : CodeRen isCode.
+Proof. intros a ρ code; apply isCode_ren; exact code. Defined. (* data: a code in Set *)
+#[local] Instance LiftTestRen_isLift : LiftTestRen isLift :=
+  fun t ρ => isLift_ren ρ t.
 
 Section Weakening.
   Context `{GenericTypingProperties}.

@@ -64,13 +64,11 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/Symmetry.v` | written | LogRel-Coq `theories/LogicalRelation/Symmetry.v` at `9ca549d` [36] |
 | `MLTTUniverses/LogicalRelation/TransitivityCases.v` | written | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d` [37] |
 | `MLTTUniverses/LogicalRelation/Transitivity.v` | written | LogRel-Coq `theories/LogicalRelation/Transitivity.v` at `9ca549d` [39] |
-| `MLTTUniverses/LogicalRelation/WeakeningCases.v` | written | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d` [40]; the lemmas moved to `LibLogRel/LogRelWeakeningCasesProp.v` on 2026-11-14, this file giving the renaming laws of this system's formers |
-| `MLTTUniverses/LogicalRelation/Weakening.v` | written | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d` [42] |
+| `MLTTUniverses/LogicalRelation/Weakening.v` | written | LogRel-Coq `theories/LogicalRelation/Weakening.v` at `9ca549d` [42]; the other cases from `LibLogRel/LogRelWeakeningCasesProp.v` [40], with the renaming laws of this system's formers it takes, in `WeakeningCases.v` until 2026-11-17 |
 | `MLTTUniverses/LogicalRelation/Reduction.v` | written | LogRel-Coq `theories/LogicalRelation/Reduction.v` at `9ca549d` [43] |
 | `MLTTUniverses/LogicalRelation/NeutralCases.v` | written | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d` [44] |
 | `MLTTUniverses/LogicalRelation/Neutral.v` | written | LogRel-Coq `theories/LogicalRelation/Neutral.v` at `9ca549d`, `reflectLR`, `neNfTermEq`, `var0conv` and `neu`; since 2026-11-17 the instance `RedRelWkVar_LR` of `LibLogRel/LogRelPropLaws.v` |
 | `MLTTUniverses/LogicalRelation/Inversion.v` | written | LogRel-Coq `theories/LogicalRelation/Induction.v` [46] |
-| `MLTTUniverses/LogicalRelation/InstKripke.v` | written | LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d`, `instKripke` and `instKripkeFam`; since 2026-11-14 abbreviations of `LibLogRel/LogRelInstKripkeProp.v`'s lemmas at this system's relation |
 | `MLTTUniverses/LogicalRelation/Introductions/Pi.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/{Poly,Pi,Application,SimpleArr}.v` at `9ca549d` [47] |
 | `MLTTUniverses/LogicalRelation/Introductions/Lambda.v` | written | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d` [48] |
 | `MLTTUniverses/LogicalRelation/Introductions/Eta.v` | written | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d` [49] |
@@ -108,7 +106,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Fundamental/Definitions.v` | written | LogRel-Coq `theories/Fundamental.v` at `9ca549d` [71] |
 | `MLTTUniverses/Fundamental/Fundamental.v` | written | LogRel-Coq `theories/Fundamental.v` at `9ca549d`, `Fundamental`, by D3's mutual induction on derivations [123] |
 | `MLTTUniverses/TypingProperties/SubstitutionConv.v` | adapted | LogRel-Coq at `9ca549d` [74] |
-| `MLTTUniverses/TypingProperties/TypeConstructors.v` | adapted | LogRel-Coq at `9ca549d` [75] |
+| `MLTTUniverses/TypingProperties/TypeConstructors.v` | adapted | LogRel-Coq at `9ca549d` [75]; with it, abbreviations of `LibLogRel/LogRelInstKripkeProp.v`'s lemmas at this system's relation, after LogRel-Coq `theories/LogicalRelation/InstKripke.v` at `9ca549d`, `instKripke` and `instKripkeFam`, in `LogicalRelation/InstKripke.v` until 2026-11-17 |
 | `MLTTUniverses/TypingProperties/Boundary.v` | written | following the corollaries `boundary_tm` [76] |
 | `MLTTUniverses/TypingProperties/SubjectReduction.v` | adapted | LogRel-Coq `theories/TypingProperties/TypeInjectivityConsequences.v` at `9ca549d` [77] |
 | `MLTTUniverses/TypingProperties/NormalisationDefinition.v` | adapted | `MLTTSigmaId/TypingProperties/NormalisationDefinition.v` [78] |
@@ -198,7 +196,7 @@ Notes, continuing the Follows cell of the row marked with their number:
 37. `MLTTUniverses/LogicalRelation/TransitivityCases.v`: `transLRU`; the cases of neutral types, natural numbers, the empty type and identity types moved to `LibLogRel/LogRelTransitivityCasesProp.v` on 2026-11-14
 38. Removed on 2026-11-14: `LogicalRelation/TransitivityParam.v` moved to `LibLogRel/LogRelTransitivityParamProp.v` (note 116 of LibLogRel's ledger), and `LogicalRelation/TransitivityParts.v` to `LibLogRel/LogRelTransitivityPartsProp.v` (note 117).
 39. `MLTTUniverses/LogicalRelation/Transitivity.v`: `transLR_rec` and `transLR`, by induction on the first derivation and inversion of the second; McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3`, `per_univ_elem_trans` and `per_elem_trans`, with the lower levels by well-founded induction
-40. `MLTTUniverses/LogicalRelation/WeakeningCases.v`: `wkU`, `wkURedTerm`, `wkIdRedTy` and the weakening of neutral types, natural numbers and identity proofs, over term relations in place of reducibility packs
+40. `MLTTUniverses/LogicalRelation/Weakening.v`, from `LibLogRel/LogRelWeakeningCasesProp.v`: `wkU`, `wkURedTerm`, `wkIdRedTy` and the weakening of neutral types, natural numbers and identity proofs, over term relations in place of reducibility packs
 41. Removed on 2026-11-14: `LogicalRelation/WeakeningParam.v` moved to `LibLogRel/LogRelWeakeningParamProp.v` (note 114 of LibLogRel's ledger).
 42. `MLTTUniverses/LogicalRelation/Weakening.v`: `wkLR` and `wkLRTm`, by induction on the derivation with the lower levels by well-founded induction, the weakened term relation given by an existential
 43. `MLTTUniverses/LogicalRelation/Reduction.v`: `redSubst`, `redURedTm`, `redPiRedTm`, `redSigRedTm`, `redSubstLeftTmEq` and `redSubstTmEq`, by cases on the derivation, keeping its term relation; since 2026-10-22 `red_redtywf_trans` and `red_redtmwf_trans` are `LibLogRel/RedTypeProperties.v`'s and `LibLogRel/RedTermBaseProperties.v`'s; since 2026-11-14 `red_whnf_conv` is `LibLogRel/LogRelNeutralCasesProp.v`'s; since 2026-11-14 the cases but the universe's term case are `LibLogRel/LogRelReductionCasesProp.v`'s; since 2026-11-16, after the section, the instance `RedRelLaws_LR` of `LibLogRel/LogRelPropLaws.v`, written here from the lemmas of `Escape.v`, `Symmetry.v`, `Transitivity.v`, `Conversion.v` and this file

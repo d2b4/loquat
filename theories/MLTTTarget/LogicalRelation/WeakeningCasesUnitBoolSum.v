@@ -2,9 +2,9 @@
     binary sums under a well-formed weakening: the reducibility data of
     each case, and its term relation, weakened.
 
-    Source: Written here, in the form of D5's
-    MLTTTarget.LogicalRelation.WeakeningCases (after LogRel-Coq at
-    commit 9ca549d): unit as the empty type, booleans as the natural
+    Source: Written here, in the form of
+    LibLogRel.LogRelWeakeningCasesProp (after LogRel-Coq at commit
+    9ca549d): unit as the empty type, booleans as the natural
     numbers, and sums as identity types, whose summands' relations are
     given weakened as the carrier's is.
 

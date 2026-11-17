@@ -15,6 +15,14 @@
     the corollaries from theories/TypingProperties/
     TypeInjectivityConsequences.v.
 
+    The Kripke families of the relation at the identity weakening and
+    at the last variable, instKripke, instKripkeFam_at and
+    instKripkeFam, are LibLogRel.LogRelInstKripkeProp's, abbreviated
+    here at this system's relation, its symmetry, transitivity and
+    escape, and the reflection of the last variable; they follow
+    LogRel-Coq's theories/LogicalRelation/InstKripke.v at the same
+    commit.
+
     System: MLTTUniverses. Layer: semantic metatheory.
 
     License: MIT; adapted from LogRel-Coq, notice in
@@ -27,9 +35,19 @@ From Loquat.MLTTUniverses.TypingProperties Require Import
   WeakDeclarativeInstance.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Irrelevance
-  InstKripke.
+  Symmetry Transitivity Neutral.
 From Loquat.MLTTUniverses.Validity Require Import Validity Escape.
 From Loquat.MLTTUniverses.Fundamental Require Import Definitions Fundamental.
+From Loquat.LibLogRel Require LogRelInstKripkeProp.
+
+(** LibLogRel's Kripke families at this system's relation. *)
+Local Notation instKripke := (LogRelInstKripkeProp.instKripke_prop LogRel).
+Local Notation instKripkeFam_at := (LogRelInstKripkeProp.instKripkeFam_at_prop LogRel
+  (fun _ _ _ _ _ h => LogRel_sym h) (fun _ _ _ _ _ _ _ _ h h' => LogRel_trans h h')
+  (fun _ _ _ _ h c t => RedTmEq_var0 h c t)).
+Local Notation instKripkeFam := (LogRelInstKripkeProp.instKripkeFam_prop LogRel
+  (fun _ _ _ _ _ h => LogRel_sym h) (fun _ _ _ _ _ _ _ _ h h' => LogRel_trans h h')
+  (fun _ _ _ _ _ h => escape h) (fun _ _ _ _ h c t => RedTmEq_var0 h c t)).
 
 (** ** The head view *)
 
