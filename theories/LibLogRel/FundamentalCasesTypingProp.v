@@ -1,11 +1,13 @@
-(** The cases of the fundamental lemma for well-formed contexts, types
-    and typed terms, for the Prop-valued logical relations of D3 and
-    D5, generic over the terms and over the relation: contexts, the
-    universes, Π types, ℕ, the empty type and decoding, the terms of
-    functions, ℕ and the empty type, and conversion. Each rule's
-    conclusion is valid when its premises are, at a level above theirs.
-    The validity of each rule and the cumulativity of validity are
-    hypotheses, which each system proves of its own relation.
+(** The cases of the fundamental lemma for well-formed contexts, types and
+    typed terms, for the Prop-valued logical relations of D3 and D5, generic
+    over the terms and over the relation: contexts, the universes, Π types,
+    ℕ, the empty type and decoding, the terms of functions, ℕ and the empty
+    type, and conversion. Each rule's conclusion is valid when its premises
+    are, at a level above theirs. The validity of each rule is a hypothesis,
+    which each system proves of its own relation; the cumulativity of
+    validity, the symmetry of valid types, the conversion of valid terms and
+    the extension of a valid context are ValidityStructuralProp.v's, from
+    the relation's class RedRelPER.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -21,8 +23,8 @@
     License: MIT. *)
 
 From Stdlib Require Import Lia.
-From Loquat.LibLogRel Require Import TermFormers JudgmentNotations ValidityProp
-  FundamentalDefProp.
+From Loquat.LibLogRel Require Import TermFormers JudgmentNotations
+  ValidityProp FundamentalDefProp LogRelPropLaws ValidityStructuralProp.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws
   ContextAccess.
@@ -44,6 +46,8 @@ Section FundamentalCasesTypingProp.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
+
+  Context {RP : RedRelPER RedTyEq RedTmEq}.
 
   (** The type of the successor case of ℕ's eliminator, as each system
       defines it. *)
@@ -68,18 +72,18 @@ Section FundamentalCasesTypingProp.
   Local Notation tEmpty := (Empty : term).
   Local Notation tEmptyElim := (EmptyElim : term -> term -> term).
 
-  (** Validity holds at every higher level. *)
-  Hypothesis ty_cumu : forall {l l' Γ A B}, l <= l' -> VTyEq l Γ A B -> VTyEq l' Γ A B.
-  Hypothesis tm_cumu : forall {l l' Γ t u A},
-    l <= l' -> VTmEq l Γ t u A -> VTmEq l' Γ t u A.
+  (** Validity holds at every higher level (ValidityStructuralProp.v). *)
+  Local Notation ty_cumu := (VTyEq_cumu_prop RedTyEq RedTmEq).
+  Local Notation tm_cumu := (VTmEq_cumu_prop RedTyEq RedTmEq).
 
-  (** Symmetry of valid types and conversion of valid terms. *)
-  Hypothesis ty_sym : forall {l Γ A B}, VTyEq l Γ A B -> VTyEq l Γ B A.
-  Hypothesis tm_conv : forall {l l' Γ t u A B},
-    VTyEq l Γ A B -> VTmEq l' Γ t u B -> VTmEq l Γ t u A.
+  (** Symmetry of valid types and conversion of valid terms
+      (ValidityStructuralProp.v). *)
+  Local Notation ty_sym := (VTyEq_sym_prop RedTyEq RedTmEq).
+  Local Notation tm_conv := (VTmEq_conv_prop RedTyEq RedTmEq).
 
-  (** The validity of context extension and of the variables. *)
-  Hypothesis ctx_snoc : forall {l Γ A}, VTyEq l Γ A A -> VCtxOk (Γ ,, A).
+  (** Context extension (ValidityStructuralProp.v), and the validity of
+      the variables. *)
+  Local Notation ctx_snoc := (VCtx_snoc_prop RedTyEq RedTmEq).
   Hypothesis var_valid : forall {Γ n A},
     VCtxOk Γ -> in_ctx Γ n A -> exists l, VTmEq l Γ (Rel n) (Rel n) A.
 

@@ -1,12 +1,13 @@
-(** The cases of the fundamental lemma for conversion of types and of
-    terms but those of Σ, identity types and codes, for the Prop-valued
-    logical relations of D3 and D5, generic over the terms and over the
-    relation: the congruences of Π, Σ and identity types, β and η for
-    functions, the eliminators of the natural numbers and of the empty
-    type, and the equivalence rules. Each closes its premises, valid at
-    levels of their own, at the sum of those levels. The validity of
-    each rule and the cumulativity of validity are hypotheses, which
-    each system proves of its own relation.
+(** The cases of the fundamental lemma for conversion of types and of terms
+    but those of Σ, identity types and codes, for the Prop-valued logical
+    relations of D3 and D5, generic over the terms and over the relation:
+    the congruences of Π, Σ and identity types, β and η for functions, the
+    eliminators of the natural numbers and of the empty type, and the
+    equivalence rules. Each closes its premises, valid at levels of their
+    own, at the sum of those levels. The validity of each rule is a
+    hypothesis, which each system proves of its own relation; the
+    cumulativity of validity and its equivalence rules are
+    ValidityStructuralProp.v's, from the relation's class RedRelPER.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -21,8 +22,8 @@
     License: MIT. *)
 
 From Stdlib Require Import Lia.
-From Loquat.LibLogRel Require Import TermFormers JudgmentNotations ValidityProp
-  FundamentalDefProp.
+From Loquat.LibLogRel Require Import TermFormers JudgmentNotations
+  ValidityProp FundamentalDefProp LogRelPropLaws ValidityStructuralProp.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws.
 Import UnscopedNotations.
@@ -42,6 +43,8 @@ Section FundamentalCasesConvProp.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
+
+  Context {RP : RedRelPER RedTyEq RedTmEq}.
 
   (** The type of the successor case of ℕ's eliminator, and the
       η-expansion of a function, as each system defines them. *)
@@ -66,20 +69,15 @@ Section FundamentalCasesConvProp.
   Local Notation tSig := (Sig : term -> term -> term).
   Local Notation tId := (Id : term -> term -> term -> term).
 
-  (** Validity holds at every higher level. *)
-  Hypothesis ty_cumu : forall {l l' Γ A B}, l <= l' -> VTyEq l Γ A B -> VTyEq l' Γ A B.
-  Hypothesis tm_cumu : forall {l l' Γ t u A},
-    l <= l' -> VTmEq l Γ t u A -> VTmEq l' Γ t u A.
+  (** Validity holds at every higher level (ValidityStructuralProp.v). *)
+  Local Notation ty_cumu := (VTyEq_cumu_prop RedTyEq RedTmEq).
+  Local Notation tm_cumu := (VTmEq_cumu_prop RedTyEq RedTmEq).
 
-  (** The equivalence rules of validity. *)
-  Hypothesis ty_sym : forall {l Γ A B}, VTyEq l Γ A B -> VTyEq l Γ B A.
-  Hypothesis ty_trans : forall {l l' Γ A B C},
-    VTyEq l Γ A B -> VTyEq l' Γ B C -> VTyEq l Γ A C.
-  Hypothesis tm_sym : forall {l Γ t u A}, VTmEq l Γ t u A -> VTmEq l Γ u t A.
-  Hypothesis tm_trans : forall {l Γ t u v A},
-    VTmEq l Γ t u A -> VTmEq l Γ u v A -> VTmEq l Γ t v A.
-  Hypothesis tm_conv : forall {l l' Γ t u A B},
-    VTyEq l Γ A B -> VTmEq l' Γ t u B -> VTmEq l Γ t u A.
+  (** The equivalence rules of validity (ValidityStructuralProp.v). *)
+  Local Notation ty_sym := (VTyEq_sym_prop RedTyEq RedTmEq).
+  Local Notation ty_trans := (VTyEq_trans_prop RedTyEq RedTmEq).
+  Local Notation tm_sym := (VTmEq_sym_prop RedTyEq RedTmEq).
+  Local Notation tm_conv := (VTmEq_conv_prop RedTyEq RedTmEq).
 
   (** The validity of the type formers. *)
   Hypothesis prod_valid : forall {l Γ F F' G G'},
@@ -248,6 +246,6 @@ Section FundamentalCasesConvProp.
     FundTmEq Γ A t t' -> FundTmEq Γ A t' t'' -> FundTmEq Γ A t t''.
   Proof.
     intros [l1 h1] [l2 h2]; exists (l1 + l2).
-    apply (tm_trans (u := t')); fund_up.
+    apply (VTmEq_trans_prop RedTyEq RedTmEq (u := t')); fund_up.
   Qed.
 End FundamentalCasesConvProp.

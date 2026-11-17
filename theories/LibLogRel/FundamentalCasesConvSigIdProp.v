@@ -1,11 +1,12 @@
 (** The cases of the fundamental lemma for conversion of terms of Σ and
     identity types, for the Prop-valued logical relations of D3 and D5,
-    generic over the terms and over the relation: the congruences of
-    pairs, projections, reflexivity and J, the β rules of the
-    projections and of J, and η for Σ types. Each closes its premises,
-    valid at levels of their own, at the sum of those levels. The
-    validity of each rule and the cumulativity of validity are
-    hypotheses, which each system proves of its own relation.
+    generic over the terms and over the relation: the congruences of pairs,
+    projections, reflexivity and J, the β rules of the projections and of J,
+    and η for Σ types. Each closes its premises, valid at levels of their
+    own, at the sum of those levels. The validity of each rule is a
+    hypothesis, which each system proves of its own relation; the
+    cumulativity of validity is ValidityStructuralProp.v's, from the
+    relation's class RedRelPER.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -19,8 +20,8 @@
     License: MIT. *)
 
 From Stdlib Require Import Lia.
-From Loquat.LibLogRel Require Import TermFormers JudgmentNotations ValidityProp
-  FundamentalDefProp.
+From Loquat.LibLogRel Require Import TermFormers JudgmentNotations
+  ValidityProp FundamentalDefProp LogRelPropLaws ValidityStructuralProp.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws WellWeakening.
 Import UnscopedNotations.
@@ -40,6 +41,8 @@ Section FundamentalCasesConvSigIdProp.
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
 
+  Context {RP : RedRelPER RedTyEq RedTmEq}.
+
   Local Notation VTyEq := (VTyEq RedTyEq RedTmEq).
   Local Notation VTmEq := (VTmEq RedTyEq RedTmEq).
   Local Notation FundTy := (FundTyProp RedTyEq RedTmEq).
@@ -57,10 +60,9 @@ Section FundamentalCasesConvSigIdProp.
   (** The last type of the context of J's motive. *)
   Local Notation idCtx Γ A x := (tId A⟨@wk1 _ _ _ Γ A⟩ x⟨@wk1 _ _ _ Γ A⟩ (Rel 0)).
 
-  (** Validity holds at every higher level. *)
-  Hypothesis ty_cumu : forall {l l' Γ A B}, l <= l' -> VTyEq l Γ A B -> VTyEq l' Γ A B.
-  Hypothesis tm_cumu : forall {l l' Γ t u A},
-    l <= l' -> VTmEq l Γ t u A -> VTmEq l' Γ t u A.
+  (** Validity holds at every higher level (ValidityStructuralProp.v). *)
+  Local Notation ty_cumu := (VTyEq_cumu_prop RedTyEq RedTmEq).
+  Local Notation tm_cumu := (VTmEq_cumu_prop RedTyEq RedTmEq).
 
   (** The validity of the rules for Σ and identity types. *)
   Hypothesis pair_valid : forall {l Γ A A' A'' B B' B'' a a' b b'},

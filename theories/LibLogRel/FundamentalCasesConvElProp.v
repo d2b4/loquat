@@ -1,11 +1,11 @@
-(** The cases of the fundamental lemma for decoding, for the
-    Prop-valued logical relations of D3 and D5, generic over the terms
-    and over the relation: decoding's congruence and its computation
-    rules at each code. Each concludes at the level of the universe
-    its code lives in, or at level 0 for the codes of ℕ and of the
-    empty type. The validity of decoding and of its rules, and the
-    cumulativity of validity, are hypotheses, which each system proves
-    of its own relation.
+(** The cases of the fundamental lemma for decoding, for the Prop-valued
+    logical relations of D3 and D5, generic over the terms and over the
+    relation: decoding's congruence and its computation rules at each code.
+    Each concludes at the level of the universe its code lives in, or at
+    level 0 for the codes of ℕ and of the empty type. The validity of
+    decoding and of its rules are hypotheses, which each system proves of
+    its own relation; the cumulativity of validity is
+    ValidityStructuralProp.v's, from the relation's class RedRelPER.
 
     Source: Written here, following the shape of LogRel-Coq's cases
     (Adjedj, Lennon-Bertrand, Maillard, Pédrot and Pujet, Martin-Löf à la
@@ -19,8 +19,8 @@
     License: MIT. *)
 
 From Stdlib Require Import Lia.
-From Loquat.LibLogRel Require Import TermFormers JudgmentNotations ValidityProp
-  FundamentalDefProp.
+From Loquat.LibLogRel Require Import TermFormers JudgmentNotations
+  ValidityProp FundamentalDefProp LogRelPropLaws ValidityStructuralProp.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws.
 Import UnscopedNotations.
@@ -39,6 +39,8 @@ Section FundamentalCasesConvElProp.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
+
+  Context {RP : RedRelPER RedTyEq RedTmEq}.
 
   (** The codes: of the universe [k] in the universe [j], of ℕ and of
       the empty type in the universe [j], and of Π, Σ and identity
@@ -64,10 +66,9 @@ Section FundamentalCasesConvElProp.
   Local Notation tSig := (Sig : term -> term -> term).
   Local Notation tId := (Id : term -> term -> term -> term).
 
-  (** Validity holds at every higher level. *)
-  Hypothesis ty_cumu : forall {l l' Γ A B}, l <= l' -> VTyEq l Γ A B -> VTyEq l' Γ A B.
-  Hypothesis tm_cumu : forall {l l' Γ t u A},
-    l <= l' -> VTmEq l Γ t u A -> VTmEq l' Γ t u A.
+  (** Validity holds at every higher level (ValidityStructuralProp.v). *)
+  Local Notation ty_cumu := (VTyEq_cumu_prop RedTyEq RedTmEq).
+  Local Notation tm_cumu := (VTmEq_cumu_prop RedTyEq RedTmEq).
 
   (** The validity of decoding, and terms of the decoding of a code of
       [U j] valid at level [j]. *)

@@ -1,11 +1,11 @@
 (** The cases of the fundamental lemma for conversion of codes, for the
-    Prop-valued logical relations of D3 and D5, generic over the terms
-    and over the relation: the congruences of the codes of Π, Σ and
-    identity types and of lifts, and the computation of the lift of
-    each code of D3's universes. The validity of each rule, the
-    cumulativity of validity at terms, and the lowering of the terms of
-    a decoding to the level of its code, are hypotheses, which each
-    system proves of its own relation.
+    Prop-valued logical relations of D3 and D5, generic over the terms and
+    over the relation: the congruences of the codes of Π, Σ and identity
+    types and of lifts, and the computation of the lift of each code of D3's
+    universes. The validity of each rule and the lowering of the terms of a
+    decoding to the level of its code are hypotheses, which each system
+    proves of its own relation; the cumulativity of validity is
+    ValidityStructuralProp.v's, from the relation's class RedRelPER.
 
     Source: Written here, following the shape of LogRel-Coq's cases
     (Adjedj, Lennon-Bertrand, Maillard, Pédrot and Pujet, Martin-Löf à la
@@ -20,8 +20,8 @@
     License: MIT. *)
 
 From Stdlib Require Import Lia.
-From Loquat.LibLogRel Require Import TermFormers JudgmentNotations ValidityProp
-  FundamentalDefProp.
+From Loquat.LibLogRel Require Import TermFormers JudgmentNotations
+  ValidityProp FundamentalDefProp LogRelPropLaws ValidityStructuralProp.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws.
 
@@ -37,6 +37,8 @@ Section FundamentalCasesConvCodesProp.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
+
+  Context {RP : RedRelPER RedTyEq RedTmEq}.
 
   (** The codes: of the universe [k] in the universe [j], of ℕ and of
       the empty type in the universe [j], and of Π, Σ and identity
@@ -57,8 +59,7 @@ Section FundamentalCasesConvCodesProp.
 
   (** Validity of terms holds at every higher level, and terms of the
       decoding of a code of [U j] are valid at level [j]. *)
-  Hypothesis tm_cumu : forall {l l' Γ t u A},
-    l <= l' -> VTmEq l Γ t u A -> VTmEq l' Γ t u A.
+  Local Notation tm_cumu := (VTmEq_cumu_prop RedTyEq RedTmEq).
   Hypothesis el_level : forall {l l' Γ j a a' x x'},
     VTmEq l Γ a a' (U j) -> VTmEq l' Γ x x' (tEl a) -> VTmEq j Γ x x' (tEl a).
 
