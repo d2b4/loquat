@@ -42,11 +42,9 @@ CERT_WORDS = {"Consistent": "consistency", "NonDegenerate": "non-degeneracy",
 # 2026-11-16, item 7).
 CERT_EXCEPTIONS = {}
 # Present cells whose certificates a plan has yet to write; each part
-# removes the cells it certifies. Part (c3) of docs/plans/certificates.md
-# emptied it of Cons cells, and parts (c5b) and (c5c) of sections 1 to
-# 6's Norm cells; part (c5d) writes the others'.
-CERT_PENDING = {f"{key} Norm" for key in (
-    "C1b C1b-SNe C1c C2 C2-Plain C3 C4 C4-SNe").split()}
+# removes the cells it certifies. Parts (c3) and (c5) of
+# docs/plans/certificates.md emptied it, of the Cons and the Norm cells.
+CERT_PENDING = set()
 CERT_INPUTS = ["ConvTyIn", "ConvTmIn", "ConvTmWfIn"]
 CERT_DIRS = "theories/Certificates"
 JUDGMENT_OF = {"STLC_NbE": "STLC"}  # STLC_NbE's typing is STLC's

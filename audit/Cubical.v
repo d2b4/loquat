@@ -2074,3 +2074,16 @@ Print Assumptions Loquat.CartesianTarget.GluingSumRules.gsem_W_sum.
 Print Assumptions Loquat.CartesianTarget.GluingSumRules.gsem_T_inl.
 Print Assumptions Loquat.CartesianTarget.GluingSumRules.gsem_T_inr.
 Print Assumptions Loquat.CartesianTarget.GluingSumRules.gsem_T_csum.
+
+(** * Certificates of the Norm cells of section 7 *)
+
+From Loquat.Certificates Require NormCubical.
+
+Print Assumptions Loquat.Certificates.NormCubical.C1b.normalizing.
+Print Assumptions Loquat.Certificates.NormCubical.C1bSNe.normalizing.
+Print Assumptions Loquat.Certificates.NormCubical.C1c.normalizing.
+Print Assumptions Loquat.Certificates.NormCubical.C2.normalizing.
+Print Assumptions Loquat.Certificates.NormCubical.C2Plain.normalizing.
+Print Assumptions Loquat.Certificates.NormCubical.C3.normalizing.
+Print Assumptions Loquat.Certificates.NormCubical.C4.normalizing.
+Print Assumptions Loquat.Certificates.NormCubical.C4SNe.normalizing.
