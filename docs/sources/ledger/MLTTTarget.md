@@ -196,6 +196,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/DecidabilityFunext.v` | written | `DecidabilityAxioms.v` for the context `funext_axioms n` of `Funext.v` |
 | `MLTTTarget/Signature/Judgments.v` | written | Signatures of axioms, opaque constants and definitions, as in a global environment of Rocq's kernel, their elaboration into D5, and the judgments over them by elaboration (row D5-Sig) |
 | `MLTTTarget/Signature/Properties.v` | written | A well-formed signature's elaborated context, the last constant's type, and δ |
+| `MLTTTarget/Signature/Stability.v` | written | Weakening of a signature, every constant's type, and an axiom instantiated or replaced by a definition, by D5's weakening and substitution through the elaboration |
 | `MLTTTarget/Signature/Examples.v` | written | A signature of an axiom, an opaque constant and a definition; δ, and the opaque constant not unfolding, by D5's algorithmic conversion |
 
 Notes, continuing the Follows cell of the row marked with their number:

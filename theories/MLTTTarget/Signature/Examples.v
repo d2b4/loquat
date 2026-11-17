@@ -2,7 +2,7 @@
     constant [c := 0 : ℕ] and a definition [d := S n : ℕ], declared in
     that order. The signature is well formed, it elaborates to the
     context of [n] and [c], the definition elaborates to its body, its
-    constant has its type, and it unfolds: [d] is convertible to [S n];
+    constant has its type, as the axiom [n] has, and it unfolds: [d] is convertible to [S n];
     the opaque constant does not: [c] is not convertible to [0].
 
     Source: Written here, for the signatures of
@@ -17,7 +17,7 @@ From Loquat.MLTTTarget Require Import GenericTyping DeclarativeTyping
   DeclarativeInstances.
 From Loquat.MLTTTarget Require AlgorithmicJudgments AlgorithmicInstances.
 From Loquat.MLTTTarget.Algorithmic Require Import ConvCompleteness.
-From Loquat.MLTTTarget.Signature Require Import Judgments Properties.
+From Loquat.MLTTTarget.Signature Require Import Judgments Properties Stability.
 Import DeclarativeTypingData.
 
 (** [n : ℕ], then [c := 0 : ℕ], then [d := S n : ℕ]; in [d]'s body,
@@ -54,6 +54,13 @@ Proof. exact (sig_def_typed wf_sig_nat). Qed.
 
 Example ty_sig_def_succ : SigTyping sig_nat (tSucc (tRel 0)) tNat.
 Proof. exact (wfTermSucc ty_sig_def). Qed.
+
+(** The axiom [n], two declarations back, is a natural number. *)
+Example ty_sig_axiom_n : SigTyping sig_nat (tRel 2) tNat.
+Proof.
+  exact (sig_const_typed wf_sig_nat
+    (in_sig_there _ _ _ _ (in_sig_there _ _ _ _ (in_sig_here (SigAxiom tNat) nil)))).
+Qed.
 
 (** δ: [d] unfolds to [S n], where [n] is now the variable 2. *)
 Example conv_sig_delta : SigConvTerm sig_nat (tRel 0) (tSucc (tRel 2)) tNat.
