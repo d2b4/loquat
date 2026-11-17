@@ -47,7 +47,8 @@ A shared import respects these rules.
 **Translations.** A translation directory is named
 `<Source>_to_<Target>` after the two systems it relates, and imports
 both, with the libraries and systems they import. Nothing else imports
-a translation. Its results fill cells of the source system in the map,
+a translation, but `Certificates`, which imports one whose theorem
+fills a cell it certifies, as D2-W's Cons (decisions.md, 2026-11-17). Its results fill cells of the source system in the map,
 and its headline theorems are listed in the audit file of the source
 system's section. Its file headers name the directory in `System:`.
 
@@ -218,7 +219,7 @@ two together.
 | `CartesianUniverses_SNe` | `CartesianUniverses` (its syntax and syntax laws), `CartesianInterval` and `LibRen` |
 | `CartesianTarget` | `CartesianInterval_Conj`, as an extension, `CartesianInterval` (its dimension terms and their laws), `LibCubical` and `LibRen` |
 | `LibCert` | nothing |
-| `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session, D1 to D5 with D2-W, C1a to C1c with C1a-Conj and C1b-SNe, C2, C2-Plain, C3, C4 and C4-SNe |
+| `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session, D1 to D5 with D2-W and its translation into D2 (`MLTTSigmaId_WeakJ_to_MLTTSigmaId`), C1a to C1c with C1a-Conj and C1b-SNe, C2, C2-Plain, C3, C4 and C4-SNe |
 
 `LibCert` holds the certificates of the map's columns, a `Decider`
 for Dec (owner request of 2026-10-22) and the records `Consistent`,

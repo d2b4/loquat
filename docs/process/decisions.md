@@ -17,6 +17,22 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-17: how `Certificates` gives D2-W's Cons certificate, found
+  writing part (c3b) of `docs/plans/certificates.md`. D2-W proves its
+  consistency through its translation into D2
+  (`MLTTSigmaId_WeakJ_to_MLTTSigmaId`), and the rule "Nothing else
+  imports a translation" (`systems-and-layers.md`, "Translations")
+  kept `Certificates` from restating it. Options: (a) `Certificates`
+  may import a translation whose theorem fills the cell it certifies;
+  (b) D2-W's Cons cell goes to `check_map.py`'s `CERT_EXCEPTIONS`,
+  though it fits the record `Consistent`. Chosen: (a). The rule keeps
+  translations leaves of the import graph, and `Certificates` is one
+  too, imported only by the audit, so (a) adds no path through a
+  translation; (b) would mark as fitting no record a cell that fits
+  one. Cost of reversing: one sentence of the standard, one exception
+  in `check_standards.py`, and the certificate `ConsDependent.D2W`,
+  cheap while no other file imports a translation. Decided under the
+  reversible-decision rule; the owner may overturn it.
 - 2026-11-16: the sorts of the Cons records of `LibCert/Consistency.v`
   (owner request of 2026-11-16 below, item 1), found writing the first
   certificates of part (c3) of `docs/plans/certificates.md`. Options:

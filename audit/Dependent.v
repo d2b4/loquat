@@ -1124,3 +1124,15 @@ From Loquat.MLTTSigmaId_WeakJ_to_MLTTSigmaId Require Typing Consistency.
 
 Print Assumptions Loquat.MLTTSigmaId_WeakJ_to_MLTTSigmaId.Typing.tr_typing.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ_to_MLTTSigmaId.Consistency.consistency_closed.
+
+(** * Certificates of the Cons cells of section 6 *)
+
+From Loquat.Certificates Require ConsDependent.
+
+Print Assumptions Loquat.Certificates.ConsDependent.D1.consistent.
+Print Assumptions Loquat.Certificates.ConsDependent.D1.canonical.
+Print Assumptions Loquat.Certificates.ConsDependent.D2.consistent.
+Print Assumptions Loquat.Certificates.ConsDependent.D2.canonical.
+Print Assumptions Loquat.Certificates.ConsDependent.D2W.consistent.
+Print Assumptions Loquat.Certificates.ConsDependent.D3.consistent.
+Print Assumptions Loquat.Certificates.ConsDependent.D3.canonical.

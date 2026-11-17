@@ -58,7 +58,7 @@ SYSTEM_IMPORTS = {
     "CartesianUniverses_SNe": "CartesianUniverses CartesianInterval LibRen",
     "CartesianTarget": "CartesianInterval_Conj CartesianInterval LibCubical LibRen",
     "LibCert": "",
-    "Certificates": "LibCert STLC SystemT STLC_Intrinsic STLC_Scoped STLC_NbE SystemF Linear Graded Fuzz NumFuzz Cost AARA Session LibGrades MLTT MLTTSigmaId MLTTSigmaId_WeakJ MLTTUniverses MLTTUnivalence MLTTTarget CartesianInterval CartesianInterval_Conj CartesianPaths CartesianPaths_SNe CartesianPiSigma CartesianGlue CartesianGlue_Plain CartesianCircle CartesianUniverses CartesianUniverses_SNe",
+    "Certificates": "LibCert STLC SystemT STLC_Intrinsic STLC_Scoped STLC_NbE SystemF Linear Graded Fuzz NumFuzz Cost AARA Session LibGrades MLTT MLTTSigmaId MLTTSigmaId_WeakJ MLTTSigmaId_WeakJ_to_MLTTSigmaId MLTTUniverses MLTTUnivalence MLTTTarget CartesianInterval CartesianInterval_Conj CartesianPaths CartesianPaths_SNe CartesianPiSigma CartesianGlue CartesianGlue_Plain CartesianCircle CartesianUniverses CartesianUniverses_SNe",
 }
 
 EXCEPTIONS = "scripts/duplicate-exceptions.txt"
@@ -240,11 +240,12 @@ class Checker:
 
     # Import table (systems-and-layers.md): a directory imports only
     # itself and the directories its row lists. A library (prefix Lib)
-    # lists only libraries, and no row lists a translation (infix _to_).
+    # lists only libraries, and no row lists a translation (infix _to_)
+    # but Certificates (decisions.md, 2026-11-17).
     def check_imports(self, systems):
         for sys_name in sorted(self.imports):
             for other in self.imports[sys_name]:
-                if "_to_" in other:
+                if "_to_" in other and sys_name != "Certificates":
                     self.report(f"row {sys_name} lists the translation {other}")
                 if sys_name.startswith("Lib") and not other.startswith("Lib"):
                     self.report(f"library {sys_name} lists {other}, which is not a library")

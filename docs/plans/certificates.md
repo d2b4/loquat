@@ -12,9 +12,8 @@ renames, any all-column bundle.
   table `CERT_PENDING` lists, sections 1 to 6 first, in parts, each
   removing its cells from the table; `check_assumptions.sh` checks
   them. A cell fitting no record moves to the table
-  `CERT_EXCEPTIONS` instead, and its notes say so. Sections 1 to 5
+  `CERT_EXCEPTIONS` instead, and its notes say so. Sections 1 to 6
   are done.
-  - (c3b) D1, D2, D2-W, D3 and D5's present cells (section 6).
   - (c3c) C1b, C1b-SNe, C1c, C2, C2-Plain, C3, C4 and C4-SNe
     (section 7).
 - (c4) The map's Cons cell text uses the record's word; C1b to C4
