@@ -17,7 +17,7 @@
 
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll LogicalRelation.
-From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Escape TransitivityConsequences.
+From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Escape Transitivity.
 From Loquat.LibLogRel Require Export LogRelReductionLemmas LogRelReduction.
 
 Set Universe Polymorphism.

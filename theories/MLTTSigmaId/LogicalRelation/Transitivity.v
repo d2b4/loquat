@@ -1,28 +1,35 @@
 (** Transitivity of the logical relation of D2: reducible
     equality of types composes, and the composite witness relates the
     composite of related terms; first one type former at a time, for
-    neutral, Π, Σ and identity types, through the record [trans].
+    neutral, Π, Σ and identity types, through the record [trans]; then
+    its consequences: reducibility of types and of terms are partial
+    equivalence relations.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/LogicalRelation/Transitivity.v at commit 9ca549d, up to
-    transLR. The lemmas are generic over the terms and come from
+    theories/LogicalRelation/Transitivity.v at commit 9ca549d. The
+    lemmas are generic over the terms and come from
     LibLogRel.LogRelTransitivityLemmas,
-    LibLogRel.LogRelTransitivityLemmasSigId and
-    LibLogRel.LogRelTransitivity, which this file re-exports; transLRΣ,
-    transLRId and transLR, headline theorems, are restated here and
-    proved by the library's.
+    LibLogRel.LogRelTransitivityLemmasSigId,
+    LibLogRel.LogRelTransitivity and
+    LibLogRel.LogRelTransitivityConsequences, which this file
+    re-exports; transLRΣ, transLRId, transLR and perLRTm, headline
+    theorems, are restated here and proved by the library's, and the
+    instances are stated here for this system's logical relation.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
+From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTSigmaId.Syntax Require Import All.
+From Loquat.LibLogRel Require Import PackedPER.
 From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Inversion.
 From Loquat.LibLogRel Require Export LogRelTransitivityLemmas
-  LogRelTransitivityLemmasSigId LogRelTransitivity.
+  LogRelTransitivityLemmasSigId LogRelTransitivity
+  LogRelTransitivityConsequences.
 
 Set Universe Polymorphism.
 
@@ -66,3 +73,20 @@ Theorem transLR@{h i j k l h' i' j' k' l' v} `{GenericTypingProperties} {Γ l1 l
   (RAB : [Γ ||-<l1> A ≅ B]) (RBC : [Γ ||-<l2> B ≅ C]) :
   trans@{i j k l i' j' k' l' v} RAB RBC.
 Proof. exact (LogRelTransitivity.transLR RAB RBC). Qed.
+
+(** ** Consequences: partial equivalence relations *)
+
+(** The library's lemmas need the laws of the heads of types, so the
+    files that use them get the instance from here. *)
+#[export] Existing Instance TypeHeadLaws_term.
+
+Instance perLRTy `{GenericTypingProperties} {Γ l} : PER (LRAdequate Γ (LogRel l)).
+Proof. exact LogRelTransitivityConsequences.perLRTy. Defined. (* data: a witness in Type; matches and projections on it reduce *)
+
+Instance perLRTm `{GenericTypingProperties} {Γ l A B} (RAB : [Γ ||-<l> A ≅ B]) :
+  PER (RAB.(LRPack.eqTm)).
+Proof. exact (LogRelTransitivityConsequences.perLRTm RAB). Qed.
+
+Instance iperLRTm `{GenericTypingProperties} {Γ l} :
+  IPER (LRAdequate Γ (LogRel l)) (fun _ => term) (fun _ _ RA => RA.(LRPack.eqTm)).
+Proof. exact LogRelTransitivityConsequences.iperLRTm. Qed.

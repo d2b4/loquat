@@ -19,7 +19,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll LogicalRelation.
-From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import TransitivityConsequences.
+From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Transitivity.
 From Loquat.LibLogRel Require Export LogRelWeakeningLemmas
   LogRelWeakeningLemmasSigId LogRelWeakening.
 
