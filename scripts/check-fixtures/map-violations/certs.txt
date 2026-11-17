@@ -1,6 +1,8 @@
 # Fixture certificate tables: D3's Cons certificate is still to come,
 # C2's names one though it is still to come, and C1a's Cons cell is not
-# present.
+# present. D3's Norm certificate is still to come, and D5's Norm names
+# none.
 pending D3 Cons
 pending C2 Cons
+pending D3 Norm
 exception C1a Cons fits no record

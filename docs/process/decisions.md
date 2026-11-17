@@ -17,6 +17,20 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-17: the shape of the Norm column's record, part (c5) of
+  `docs/plans/certificates.md` (item 5 of the owner request of
+  2026-11-16 below). Options: (a) a record over closed terms, as the
+  Cons records are, each open system restricting its theorem to the
+  empty context; (b) a record over a judgment in a context, `Ty G t A`,
+  a relation `Rel G t n A` and a predicate `normal G A n`, a closed
+  system giving `unit` as its contexts; (c) two records, for closed and
+  open terms. Chosen: (b). The request asks for one record, and most
+  Norm cells of sections 6 and 7 and STLC_NbE's state normalisation in
+  any context, which (a) would weaken; normality at a type covers the
+  cubical rows, whose normal forms are read at a type's shape. Reversing
+  it costs `LibCert/Normalizing.v` and the certificates written on it;
+  it stops being cheap once parts (c5b) to (c5d) land. Decided under the
+  reversible-decision rule; the owner may overturn it.
 - 2026-11-17: how `Certificates` gives D2-W's Cons certificate, found
   writing part (c3b) of `docs/plans/certificates.md`. D2-W proves its
   consistency through its translation into D2

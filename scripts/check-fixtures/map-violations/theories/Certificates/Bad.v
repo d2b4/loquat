@@ -21,6 +21,9 @@ Definition c4 :
 Definition c1b_cons :
   Decider (fun _ => True) (fun '(G, t, A) => Loquat.CartesianPaths.Typing.has_ty G t A) := tt.
 
+Definition c1b_norm :
+  Consistent (Loquat.CartesianPaths.Typing.has_ty nil) Loquat.CartesianPaths.Syntax.empty := tt.
+
 Definition c1c_cons :
   Consistent (Loquat.CartesianPaths.Typing.has_ty nil) Loquat.CartesianPaths.Syntax.empty := tt.
 

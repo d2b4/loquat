@@ -7,3 +7,5 @@ STLC Dec Loquat.STLC.Checker.check_correct Loquat.Certificates.Dec.stlc_dec
 D1 Dec Loquat.Certificates.Dec.D1.deciders
 STLC Cons Loquat.Certificates.Cons.stlc_canonical Loquat.STLC.Canonicity.canonicity
 D1 Cons Loquat.MLTT.Cons.consistency
+STLC Norm Loquat.Certificates.Norm.stlc_normalizing Loquat.STLC.Normalization.normalization
+D1 Norm Loquat.MLTT.Norm.norm

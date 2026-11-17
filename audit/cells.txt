@@ -8,7 +8,7 @@
 # other than Spec without a line, on an entry that no audit file prints,
 # and on a line whose cell is neither present nor partial. A present Dec
 # cell names exactly one certificate of theories/Certificates, and a
-# present Cons cell at least one, whose stated type is a record of
+# present Cons or Norm cell at least one, whose stated type is a record of
 # LibCert for its column over its system's own judgment.
 STLC Stab Loquat.STLC.Substitution.typing_ren Loquat.STLC.Substitution.typing_subst
 STLC Safe Loquat.STLC.Safety.preservation Loquat.STLC.Safety.progress Loquat.STLC.Safety.type_safety Loquat.STLC.Determinism.step_deterministic

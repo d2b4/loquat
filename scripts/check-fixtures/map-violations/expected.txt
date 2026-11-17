@@ -13,6 +13,7 @@ map: C1a Dec's certificate has type nat, not a Dec record of LibCert
 map: C1a Dec's certificate does not name a judgment of CartesianInterval
 map: C1b Cons's certificate has type Decider, not a Cons record of LibCert
 map: C1b Dec's certificate is indexed by MyIn, not an input record of LibCert
+map: C1b Norm's certificate has type Consistent, not a Norm record of LibCert
 map: C1c Cons's certificate does not name a judgment of CartesianPiSigma
 map: C1c Cons has a Consistent certificate, but its text does not say consistency
 map: C1c Cons says canonicity, but names no Canonical certificate
@@ -24,6 +25,7 @@ map: C4 Dec's certificate has type @Decider, not a Dec record of LibCert
 map: C4 Dec's certificate gives its index type with @ or a record pattern
 map: D3 Dec names 0 certificates in audit/cells.txt, not one
 map: D5 Cons names no certificate in audit/cells.txt
+map: D5 Norm names no certificate in audit/cells.txt
 map: C1a Cons is in a certificate table, but the map says it is absent
 map: warning: D4's Stab is partial, behind D3's (present), which D4 is built from
 map: warning: D4's Norm is absent, behind D3's (present), which D4 is built from

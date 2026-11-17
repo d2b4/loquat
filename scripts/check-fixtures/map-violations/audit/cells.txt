@@ -24,5 +24,6 @@ C2 Dec Loquat.Certificates.Bad.c2
 C3 Dec Loquat.Certificates.Bad.c3a Loquat.Certificates.Bad.c3b
 C4 Dec Loquat.Certificates.Bad.c4
 C1b Cons Loquat.Certificates.Bad.c1b_cons
+C1b Norm Loquat.Certificates.Bad.c1b_norm
 C1c Cons Loquat.Certificates.Bad.c1c_cons
 C2 Cons Loquat.Certificates.Bad.c2_cons

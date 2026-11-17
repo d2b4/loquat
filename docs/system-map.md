@@ -969,10 +969,11 @@ techniques.
   system. Fixing it gives agents one record per column to learn, and
   lets `scripts/check_map.py` check those cells as it checks Dec's
   (owner request of 2026-11-16, decisions.md). Nothing builds on it
-  yet. The records are in `LibCert/Consistency.v`, every present Cons
-  cell has its certificates, and `check_map.py` checks them; the parts
-  left, in order, are in `docs/plans/certificates.md`, the next (c5)
-  the Norm certificates.
+  yet. The records are in `LibCert/Consistency.v` and
+  `LibCert/Normalizing.v`, every present Cons cell has its
+  certificates, and `check_map.py` checks them; the parts left, in
+  order, are in `docs/plans/certificates.md`, the next (c5b) the Norm
+  certificates of sections 1 to 5.
 - Five upstream files that D3, D5 and `LibLogRel` cite from LogRel-Coq
   at commit `9ca549d` do not exist there, nor anywhere in its history
   (review of D3, 2026-11-16): `theories/TypingProperties/Boundary.v` and

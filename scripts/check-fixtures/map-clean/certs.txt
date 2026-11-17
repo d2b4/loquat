@@ -1,2 +1,4 @@
-# Fixture certificate tables: D1's Cons certificate is still to come.
+# Fixture certificate tables: D1's Cons and Norm certificates are still
+# to come.
 pending D1 Cons
+pending D1 Norm

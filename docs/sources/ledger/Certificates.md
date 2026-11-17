@@ -7,8 +7,9 @@ column.
 
 The certificates of the system map's columns: a `Decider` for Dec,
 written here for the owner's request of 2026-10-22, and the records
-`Consistent`, `NonDegenerate` and `Canonical` for Cons, written here
-for the owner's request of 2026-11-16 (`docs/process/decisions.md`).
+`Consistent`, `NonDegenerate` and `Canonical` for Cons and
+`Normalizing` for Norm, written here for the owner's request of
+2026-11-16 (`docs/process/decisions.md`).
 No code is adapted.
 
 | File | Kind | Follows |
@@ -17,6 +18,7 @@ No code is adapted.
 | `LibCert/TypeDeciders.v` | written | The decision procedures of D1's `Checker/Decidability.v` and `Checker/ConvDecisionClosed.v`, in the shape of the one procedure, `check` for typing, of LogRel-Coq's `theories/Decidability.v` at `9ca549d` |
 | `LibCert/PropDeciders.v` | written | `LibCert/TypeDeciders.v`, for judgments in Prop over separate sorts of types and terms, as in the cubical rows, and on given domains, as C2's |
 | `LibCert/Consistency.v` | written | `LibCert/Decider.v`, for the Cons column: the records `Consistent`, `NonDegenerate` and `Canonical` over a system's judgments of closed terms, its types and terms of one sort or two, and a toy instance of each |
+| `LibCert/Normalizing.v` | written | `LibCert/Consistency.v`, for the Norm column: the record `Normalizing` over a system's typing judgment in a context, a relation and a predicate of normal forms, and a toy instance |
 
 ## Certificates
 

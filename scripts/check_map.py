@@ -21,7 +21,7 @@ MAX_NOTE_LINES = 15
 # A warning names a cell of the base row that is ahead of the row's.
 INHERITS = [("D4", "D3"), ("D5", "D3")]
 PROPERTIES = ["Spec", "Stab", "Safe", "Norm", "Cons", "Bound", "Dec"]
-# The certificates of the Dec and Cons columns (owner requests of
+# The certificates of the Dec, Cons and Norm columns (owner requests of
 # 2026-10-22 and 2026-11-16): for each column, the records of LibCert a
 # certificate's type may have, and whether a present cell names exactly
 # one certificate or at least one. Then the input records of LibCert a
@@ -30,6 +30,7 @@ PROPERTIES = ["Spec", "Stab", "Safe", "Norm", "Cons", "Bound", "Dec"]
 CERT_COLUMNS = {
     "Dec": (["Decider", "TypeDeciders", "PropDeciders", "PropDecidersOn"], "one"),
     "Cons": (["Consistent", "NonDegenerate", "Canonical"], "some"),
+    "Norm": (["Normalizing"], "some"),
 }
 CERT_RECORDS = CERT_COLUMNS["Dec"][0]
 # The word a Cons cell's text uses for each record of its certificates,
@@ -42,8 +43,12 @@ CERT_WORDS = {"Consistent": "consistency", "NonDegenerate": "non-degeneracy",
 CERT_EXCEPTIONS = {}
 # Present cells whose certificates a plan has yet to write; each part
 # removes the cells it certifies. Part (c3) of docs/plans/certificates.md
-# emptied it of Cons cells.
-CERT_PENDING = set()
+# emptied it of Cons cells; parts (c5b) to (c5d) write the Norm cells'.
+CERT_PENDING = {f"{key} Norm" for key in (
+    "STLC SystemT STLC_Intrinsic STLC_Scoped STLC_NbE SystemF Linear Graded "
+    "Fuzz NumFuzz Cost Session "
+    "D1 D2 D2-W D3 D4 D5 D5-Sig "
+    "C1b C1b-SNe C1c C2 C2-Plain C3 C4 C4-SNe").split()}
 CERT_INPUTS = ["ConvTyIn", "ConvTmIn", "ConvTmWfIn"]
 CERT_DIRS = "theories/Certificates"
 JUDGMENT_OF = {"STLC_NbE": "STLC"}  # STLC_NbE's typing is STLC's
@@ -283,7 +288,7 @@ def run(root, pending=None, exceptions=None):
         if s == "present" and not cell.endswith(" Spec") and cell not in named:
             report(f"{cell} is present, but {CELLS} names no audit entry for it")
 
-    # A present Dec cell names one certificate, and a present Cons cell
+    # A present Dec cell names one certificate, and a present Cons or Norm cell
     # at least one, whose stated type is a record of LibCert for its
     # column, over its own system's judgment; a Dec certificate is
     # indexed only by an input record of LibCert (owner requests of
