@@ -24,9 +24,8 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTTarget.LogicalRelation Require Import Escape
-  Irrelevance Symmetry Transitivity Weakening Reduction Neutral
-  Inversion Conversion.
+From Loquat.MLTTTarget.LogicalRelation Require Import Irrelevance
+  Weakening Reduction Neutral Inversion.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Pi Lambda.
 From Loquat.LibLogRel Require LogRelIntroEtaProp LogRelIntroFunextProp.
@@ -57,10 +56,6 @@ Section Eta.
   Proof.
     exact (LogRelIntroFunextProp.RedTmEq_funext_prop LogRel
       (fun _ _ _ _ _ _ _ _ h h' => LogRel_irrel h h')
-      (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ _ h => escape_RedTmEq h)
-      (fun _ _ _ _ _ h => RedTmEq_refl_l h) (fun _ _ _ _ _ h => RedTmEq_sym h)
-      (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h') (fun _ _ _ _ _ _ h h' => RedTmEq_conv h h')
-      (fun _ _ _ _ _ _ _ h r r' => RedTmEq_redSubst h r r')
       (fun _ _ _ _ _ ρ w h => RedTyEq_wk ρ w h)
       (fun _ _ _ _ h c t => RedTmEq_var0 h c t) (fun _ _ _ h => redtm_refl h)
       (fun _ _ _ _ _ _ h => LogRel_prod_inv h) (fun _ _ _ _ _ r => prod_red_inj r)

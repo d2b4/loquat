@@ -7,6 +7,10 @@
     reduction and reflection of the last variable, its rules at the
     parts of Π types, and the conversion by η, are hypotheses, which
     each system proves of its own relation and typing.
+    Of these, the laws the relation's class RedRelLaws states
+    (LogRelPropLaws.v: escape, symmetry, transitivity, left
+    reflexivity, conversion and closure under typed reduction) are
+    taken as one instance of that class since 2026-11-17.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -20,8 +24,8 @@
 
     License: MIT. *)
 
-From Loquat.LibLogRel Require Import TermFormers JudgmentNotations GenericJudgments
-  GenericProperties WellTypedForms LogRelPreludeProp LogRelPiProp
+From Loquat.LibLogRel Require Import LogRelPropLaws TermFormers JudgmentNotations
+  GenericJudgments GenericProperties WellTypedForms LogRelPreludeProp LogRelPiProp
   LogRelIntroParamPartsProp.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws RawWeakening
@@ -57,18 +61,9 @@ Section IntroFunextProp.
 
   Hypothesis irrel : forall {l l' Γ A B B' R R'},
     LogRel l Γ A B R -> LogRel l' Γ A B' R' -> RelEquiv R R'.
-  Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
-  Hypothesis escape_tm : forall {l Γ t u A},
-    RedTmEq l Γ t u A A -> inhabited (TermConvWf Γ A t u).
-  Hypothesis tm_refl_l : forall {l Γ t u A}, RedTmEq l Γ t u A A -> RedTmEq l Γ t t A A.
-  Hypothesis tm_sym : forall {l Γ t u A}, RedTmEq l Γ t u A A -> RedTmEq l Γ u t A A.
-  Hypothesis tm_trans : forall {l Γ t u v A},
-    RedTmEq l Γ t u A A -> RedTmEq l Γ u v A A -> RedTmEq l Γ t v A A.
-  Hypothesis tm_conv : forall {l Γ t u A B},
-    RedTyEq l Γ A B -> RedTmEq l Γ t u B B -> RedTmEq l Γ t u A A.
-  Hypothesis tm_redSubst : forall {l Γ A tl tr ul ur},
-    RedTmEq l Γ ul ur A A -> [Γ |- tl ⤳* ul : A] -> [Γ |- tr ⤳* ur : A] ->
-    RedTmEq l Γ tl tr A A.
+  (** The relation's laws, as one instance of LogRelPropLaws'
+      RedRelLaws. *)
+  Context {RL : RedRelLaws RedTyEq RedTmEq}.
   Hypothesis ty_wk : forall {l Γ Δ A B} (ρ : Δ ≤ Γ), [|- Δ] ->
     RedTyEq l Γ A B -> RedTyEq l Δ A⟨ρ⟩ B⟨ρ⟩.
   Hypothesis tm_var0 : forall {l Γ A A'}, RedTyEq l (Γ ,, A) A' A' ->
@@ -120,7 +115,7 @@ Section IntroFunextProp.
       pose proof (param_dom_tm LogRel hdom) as hRA.
       pose proof (param_tm_dom LogRel hdom (@irrel)) as hRA'.
       pose proof (param_tm_cod LogRel hcod (@irrel)) as hRB.
-      pose proof (param_cod_tm LogRel hdom hcod (@irrel) (@tm_refl_l)) as hRB'.
+      pose proof (param_cod_tm LogRel hdom hcod (@irrel) (fun _ _ _ _ _ h => rr_tm_refl_l h)) as hRB'.
       apply hE in hRf, hRg.
       destruct hRf as [nf nf' redf redf' funf funf' _ eqAppf].
       destruct hRg as [ng' ng redg' redg fung' fung _ eqAppg].
@@ -129,32 +124,32 @@ Section IntroFunextProp.
       assert (happ : forall Δ a b (ρ : Δ ≤ Γ), [|- Δ] -> RedTmEq l Δ a b F⟨ρ⟩ F⟨ρ⟩ ->
         RedTmEq l Δ (App nf⟨ρ⟩ a) (App ng⟨ρ⟩ b) G[a .: (ρ >> ids)] G[a .: (ρ >> ids)]).
       { intros Δ a b ρ wfΔ hab.
-        pose proof (tm_refl_l hab) as haa.
-        pose proof (tm_refl_l (tm_sym hab)) as hbb.
+        pose proof (rr_tm_refl_l hab) as haa.
+        pose proof (rr_tm_refl_l (rr_tm_sym hab)) as hbb.
         pose proof (hRA' _ _ _ _ wfΔ haa) as raa; pose proof (hRA' _ _ _ _ wfΔ hbb) as rbb.
         pose proof (hRB' _ _ _ _ _ _ wfΔ raa (eqAppf Δ a a ρ wfΔ raa)) as A1.
         pose proof (hRB' _ _ _ _ _ _ wfΔ rbb (eqAppg Δ b b ρ wfΔ rbb)) as B1.
-        destruct (escape_tm haa) as [[tya _ _]].
-        destruct (escape_tm hbb) as [[tyb _ _]].
-        destruct (escape_tm A1) as [[_ tyA1 _]].
-        destruct (escape_tm B1) as [[_ tyB1 _]].
-        pose proof (tm_redSubst A1 (red_app_wk ρ wfΔ (tmr_wf_red redf) tya)
+        destruct (rr_escape_tm haa) as [[tya _ _]].
+        destruct (rr_escape_tm hbb) as [[tyb _ _]].
+        destruct (rr_escape_tm A1) as [[_ tyA1 _]].
+        destruct (rr_escape_tm B1) as [[_ tyB1 _]].
+        pose proof (rr_tm_redSubst A1 (red_app_wk ρ wfΔ (tmr_wf_red redf) tya)
           (red_refl tyA1)) as A2.
-        pose proof (tm_redSubst B1 (red_app_wk ρ wfΔ (tmr_wf_red redg') tyb)
+        pose proof (rr_tm_redSubst B1 (red_app_wk ρ wfΔ (tmr_wf_red redg') tyb)
           (red_refl tyB1)) as B2.
-        refine (tm_trans (tm_trans A1 (tm_sym A2)) (tm_trans (hfg _ _ _ ρ wfΔ hab) _)).
-        exact (tm_conv (cod_wk ρ wfΔ hΠ hab) B2). }
+        refine (rr_tm_trans (rr_tm_trans A1 (rr_tm_sym A2)) (rr_tm_trans (hfg _ _ _ ρ wfΔ hab) _)).
+        exact (rr_tm_conv (cod_wk ρ wfΔ hΠ hab) B2). }
       (* At the last variable, for the conversion by η. *)
       pose proof (prod_dom hΠ) as hF.
-      destruct (escape_ty hF) as [[tyF _ _]].
+      destruct (rr_escape_ty hF) as [[tyF _ _]].
       assert (wfΓF : [|- Γ ,, F]) by (apply wfc_cons; [eapply wfc_wft|]; exact tyF).
       pose proof (ty_wk (@wk1 _ _ _ Γ F) wfΓF hF) as hF1.
-      destruct (escape_ty hF1) as [[_ _ c1]].
+      destruct (rr_escape_ty hF1) as [[_ _ c1]].
       assert (c : [Γ ,, F |- F⟨↑⟩ ≅ F⟨@wk1 _ _ _ Γ F⟩]) by (rewrite wk1_ren_on in *; exact c1).
       pose proof (tm_var0 hF1 c tyF) as hv.
       pose proof (happ _ _ _ (@wk1 _ _ _ Γ F) wfΓF hv) as hη.
-      destruct (escape_tm hη) as [[_ _ cη]].
-      destruct (escape_ty (cod_wk (@wk1 _ _ _ Γ F) wfΓF hΠ hv)) as [[tyG _ _]].
+      destruct (rr_escape_tm hη) as [[_ _ cη]].
+      destruct (rr_escape_ty (cod_wk (@wk1 _ _ _ Γ F) wfΓF hΠ hv)) as [[tyG _ _]].
       rewrite Rel_ids, var0_wk1_id in tyG.
       rewrite Rel_ids, var0_wk1_id, <- Rel_ids in cη.
       rewrite 2!wk1_ren_on in cη.
@@ -164,7 +159,7 @@ Section IntroFunextProp.
         - pose proof (hRA' _ _ _ _ wfΓF hv) as rv.
           pose proof (hRB' _ _ _ _ _ _ wfΓF rv (hbody _ _ _ (@wk1 _ _ _ Γ F) wfΓF rv)) as hb.
           rewrite Rel_ids, 2!var0_wk1_id in hb.
-          destruct (escape_tm hb) as [[tyt _ _]].
+          destruct (rr_escape_tm hb) as [[tyt _ _]].
           rewrite eD in cA'; constructor; exact (LamWfFun _ _ _ _ _ tyA' cA' tyt).
         - unfold outTy in hk; rewrite eD, eC in hk.
           constructor; exact (NeWfFun _ _ _ _ hk). }

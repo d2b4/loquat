@@ -12,6 +12,10 @@
     typing, conversion, lift and decoding, and the relation at [T], are
     hypotheses, which each system proves of its own judgments and
     relation.
+    Of these, the laws the relation's class RedRelLaws states
+    (LogRelPropLaws.v: escape, symmetry, transitivity, left
+    reflexivity, conversion and closure under typed reduction) are
+    taken as one instance of that class since 2026-11-17.
 
     Source: Written here. Moved from the proofs of [RedTmEq_cProd] and
     [RedTmEq_cSig] and their section [Family] in D3's and D5's
@@ -22,7 +26,8 @@
 
     License: MIT. *)
 
-From Loquat.LibLogRel Require Import Utils TermFormers JudgmentNotations GenericJudgments.
+From Loquat.LibLogRel Require Import Utils LogRelPropLaws TermFormers JudgmentNotations
+  GenericJudgments.
 From Loquat.LibLogRel Require Import GenericProperties ConvTypeBaseProperties
   ConvTermBaseProperties RedTypeProperties RedTermBaseProperties LogRelIntroUniverseProp.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
@@ -70,20 +75,12 @@ Section IntroCodeParamProp.
   Hypothesis U_conv_lifts : forall {l Γ j a b} n, RedTmEq l Γ a b (U j) (U j) ->
     inhabited ([Γ |- lifts n a ≅ lifts n b : U (n + j)]).
 
-  (** The relation's laws: reflexivity on the left, symmetry,
-      transitivity, the last variable, conversion and escape. *)
-  Hypothesis RedTyEq_refl_l : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ A A.
-  Hypothesis RedTyEq_sym : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ B A.
-  Hypothesis RedTyEq_trans : forall {l Γ A B C},
-    RedTyEq l Γ A B -> RedTyEq l Γ B C -> RedTyEq l Γ A C.
+  (** The relation's laws, as one instance of LogRelPropLaws'
+      RedRelLaws, and its last variable. *)
+  Context {RL : RedRelLaws RedTyEq RedTmEq}.
   Hypothesis RedTmEq_var0 : forall {l Γ A A'},
     RedTyEq l (Γ ,, A) A' A' -> [Γ ,, A |- A⟨↑⟩ ≅ A'] -> [Γ |- A] ->
     RedTmEq l (Γ ,, A) (ids 0) (ids 0) A' A'.
-  Hypothesis RedTmEq_conv : forall {l l' Γ t u A B},
-    RedTyEq l Γ A B -> RedTmEq l' Γ t u B B -> RedTmEq l Γ t u A A.
-  Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
-  Hypothesis escape_tm : forall {l Γ t u A},
-    RedTmEq l Γ t u A A -> inhabited (TermConvWf Γ A t u).
 
   (** The lifts' typing, and their reduction along a family of codes. *)
   Hypothesis ty_lifts : forall {Γ j a} n, [Γ |- a : U j] -> [Γ |- lifts n a : U (n + j)].
@@ -122,7 +119,7 @@ Section IntroCodeParamProp.
     Proof.
       intros tyF cF.
       assert (wfΓF : [|- Γ ,, F]) by (apply wfc_cons; assumption).
-      pose proof (RedTyEq_refl_l (codeKripkeEl_prop _ (@wk1 _ _ _ Γ F) wfΓF)) as hF1.
+      pose proof (rr_ty_refl_l (codeKripkeEl_prop _ (@wk1 _ _ _ Γ F) wfΓF)) as hF1.
       assert (c : [Γ ,, F |- F⟨↑⟩ ≅ (El a)⟨@wk1 _ _ _ Γ F⟩]).
       { pose proof (convty_wk (@wk1 _ _ _ Γ F) wfΓF cF) as c.
         rewrite !wk1_ren_on in c; rewrite !wk1_ren_on; exact c. }
@@ -143,8 +140,8 @@ Section IntroCodeParamProp.
     Lemma codeKripkeElLifts_l_prop n :
       forall Δ (ρ : Δ ≤ Γ), [|- Δ] -> RedTyEq j Δ (El a)⟨ρ⟩ (El (lifts n a))⟨ρ⟩.
     Proof.
-      intros Δ ρ wfΔ; exact (RedTyEq_trans (codeKripkeElLifts_prop 0 0 Δ ρ wfΔ)
-        (RedTyEq_sym (codeKripkeElLifts_prop n 0 Δ ρ wfΔ))).
+      intros Δ ρ wfΔ; exact (rr_ty_trans (codeKripkeElLifts_prop 0 0 Δ ρ wfΔ)
+        (rr_ty_sym (codeKripkeElLifts_prop n 0 Δ ρ wfΔ))).
     Qed.
 
     (** The decodings of the lifts of the codomains, at reducibly equal
@@ -156,7 +153,7 @@ Section IntroCodeParamProp.
     Proof.
       intros Δ t u ρ wfΔ htu; rewrite 2!el_lifts_subst.
       apply (U_El_lifts (l := l) n m), (hb Δ t u ρ wfΔ).
-      exact (RedTmEq_conv (l' := j) (codeKripkeElLifts_l_prop n Δ ρ wfΔ) htu).
+      exact (rr_tm_conv (l' := j) (codeKripkeElLifts_l_prop n Δ ρ wfΔ) htu).
     Qed.
 
     (** The typings and conversions that the lifts of the codes' rules
@@ -168,16 +165,16 @@ Section IntroCodeParamProp.
       [Γ ,, El (lifts n a') |- lifts n b' : U (n + j)] ×
       [Γ ,, El (lifts n a) |- lifts n b ≅ lifts n b' : U (n + j)]).
     Proof.
-      destruct (escape_tm codeKripke_prop) as [[tya tya' _]].
+      destruct (rr_escape_tm codeKripke_prop) as [[tya tya' _]].
       destruct (U_conv_lifts n codeKripke_prop) as [caa'].
       pose proof (U_El_lifts 0 0 codeKripke_prop) as hEl.
-      destruct (escape_ty (RedTyEq_trans hEl
-        (RedTyEq_sym (U_El_lifts n 0 codeKripke_prop)))) as [[_ wfL cL]].
-      destruct (escape_ty (U_El_lifts 0 n codeKripke_prop)) as [[_ wfR cR]].
+      destruct (rr_escape_ty (rr_ty_trans hEl
+        (rr_ty_sym (U_El_lifts n 0 codeKripke_prop)))) as [[_ wfL cL]].
+      destruct (rr_escape_ty (U_El_lifts 0 n codeKripke_prop)) as [[_ wfR cR]].
       pose proof (codeKripkeFam_at_prop wfL ltac:(symmetry; exact cL)) as hL.
-      destruct (escape_tm hL) as [[tyb _ _]].
+      destruct (rr_escape_tm hL) as [[tyb _ _]].
       destruct (U_conv_lifts n hL) as [cbb'].
-      destruct (escape_tm (codeKripkeFam_at_prop wfR ltac:(symmetry; exact cR)))
+      destruct (rr_escape_tm (codeKripkeFam_at_prop wfR ltac:(symmetry; exact cR)))
         as [[_ tyb' _]].
       repeat constructor;
         [exact (ty_lifts n tya)|exact (ty_lifts n tya')|exact caa'
