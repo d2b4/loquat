@@ -36,13 +36,10 @@ CERT_RECORDS = CERT_COLUMNS["Dec"][0]
 # reason, which the cell's notes also give (owner request of
 # 2026-11-16, item 7).
 CERT_EXCEPTIONS = {}
-# Present Cons cells whose certificates part (c3) of
-# docs/plans/certificates.md has yet to write; each part of (c3)
-# removes the cells it certifies, and the last empties the table.
-CERT_PENDING = {
-    "C1b Cons", "C1b-SNe Cons", "C1c Cons", "C2 Cons",
-    "C2-Plain Cons", "C3 Cons", "C4 Cons", "C4-SNe Cons",
-}
+# Present cells whose certificates a plan has yet to write; each part
+# removes the cells it certifies. Part (c3) of docs/plans/certificates.md
+# emptied it of Cons cells.
+CERT_PENDING = set()
 CERT_INPUTS = ["ConvTyIn", "ConvTmIn", "ConvTmWfIn"]
 CERT_DIRS = "theories/Certificates"
 JUDGMENT_OF = {"STLC_NbE": "STLC"}  # STLC_NbE's typing is STLC's

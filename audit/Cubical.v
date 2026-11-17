@@ -1945,6 +1945,24 @@ Print Assumptions Loquat.Certificates.DecCircle.c3_deciders.
 Print Assumptions Loquat.Certificates.DecUniversesSNe.c4_sne_deciders.
 Print Assumptions Loquat.Certificates.DecUniverses.c4_deciders.
 
+(** * Certificates of the Cons cells *)
+
+From Loquat.Certificates Require ConsCubical.
+
+Print Assumptions Loquat.Certificates.ConsCubical.C1b.non_degenerate.
+Print Assumptions Loquat.Certificates.ConsCubical.C1b.canonical.
+Print Assumptions Loquat.Certificates.ConsCubical.C1bSNe.non_degenerate.
+Print Assumptions Loquat.Certificates.ConsCubical.C1bSNe.canonical.
+Print Assumptions Loquat.Certificates.ConsCubical.C1c.non_degenerate.
+Print Assumptions Loquat.Certificates.ConsCubical.C1c.canonical.
+Print Assumptions Loquat.Certificates.ConsCubical.C2.non_degenerate.
+Print Assumptions Loquat.Certificates.ConsCubical.C2Plain.non_degenerate.
+Print Assumptions Loquat.Certificates.ConsCubical.C2Plain.canonical.
+Print Assumptions Loquat.Certificates.ConsCubical.C3.non_degenerate.
+Print Assumptions Loquat.Certificates.ConsCubical.C4.non_degenerate.
+Print Assumptions Loquat.Certificates.ConsCubical.C4SNe.non_degenerate.
+Print Assumptions Loquat.Certificates.ConsCubical.C4SNe.canonical.
+
 (** * CartesianTarget (C5) *)
 
 From Loquat.CartesianTarget Require Computations NbePerLevels NbePerIrrel NbePerExt NbePerSym
