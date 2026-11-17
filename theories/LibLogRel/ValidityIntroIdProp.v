@@ -9,6 +9,8 @@
     hypotheses, which each system proves of its own relation; so are
     the substitution laws of identity types, reflexivity, decodings and
     the code.
+    Of the relation's laws, those of the class RedRelPER
+    (LogRelPropLaws.v) are taken as that class.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -23,7 +25,7 @@
     License: MIT. *)
 
 From Loquat.LibLogRel Require Import TermFormers JudgmentNotations ValidityProp
-  ValidityStructuralProp.
+  ValidityStructuralProp LogRelPropLaws.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws FormerLaws.
 Import UnscopedNotations.
@@ -49,15 +51,9 @@ Section ValidityIntroIdProp.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
 
   (** The laws ValidityStructuralProp takes. *)
+  Context {RP : RedRelPER RedTyEq RedTmEq}.
   Hypothesis tm_level : forall {l l' Γ t u A},
     RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
-  Hypothesis ty_refl_l : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ A A.
-  Hypothesis ty_sym : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ B A.
-  Hypothesis tm_sym : forall {l Γ t u A}, RedTmEq l Γ t u A A -> RedTmEq l Γ u t A A.
-  Hypothesis tm_trans : forall {l Γ t u v A},
-    RedTmEq l Γ t u A A -> RedTmEq l Γ u v A A -> RedTmEq l Γ t v A A.
-  Hypothesis tm_conv : forall {l l' Γ t u A B},
-    RedTyEq l Γ A B -> RedTmEq l' Γ t u B B -> RedTmEq l Γ t u A A.
   Hypothesis ty_trans : forall {l l' Γ A B C},
     RedTyEq l Γ A B -> RedTyEq l' Γ B C -> RedTyEq l Γ A C.
 
@@ -78,10 +74,9 @@ Section ValidityIntroIdProp.
 
   Local Notation VTyEq := (VTyEq RedTyEq RedTmEq).
   Local Notation VTmEq := (VTmEq RedTyEq RedTmEq).
-  Local Notation VAt X := (X RedTyEq RedTmEq (@tm_level) (@ty_refl_l)).
-  Local Notation VSym X := (X RedTyEq RedTmEq (@ty_sym) (@tm_sym) (@tm_conv)).
-  Local Notation VLaws X := (X RedTyEq RedTmEq (@tm_level) (@ty_refl_l) (@ty_sym) (@tm_sym)
-    (@tm_trans) (@tm_conv)).
+  Local Notation VAt X := (X RedTyEq RedTmEq _ (@tm_level)).
+  Local Notation VSym X := (X RedTyEq RedTmEq _).
+  Local Notation VLaws X := (X RedTyEq RedTmEq _ (@tm_level)).
 
   Theorem VTyEq_Id_prop {l Γ A A' x x' y y'} :
     VTyEq l Γ A A' -> VTmEq l Γ x x' A -> VTmEq l Γ y y' A ->

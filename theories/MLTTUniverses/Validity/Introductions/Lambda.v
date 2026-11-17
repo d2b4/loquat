@@ -17,8 +17,8 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Reduction
-  Irrelevance Conversion Neutral Symmetry Transitivity Weakening.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Reduction Irrelevance Neutral
+  Transitivity Weakening.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Lambda.
 From Loquat.MLTTUniverses.Validity Require Import Validity.
@@ -30,11 +30,6 @@ Section Lambda.
 
   (** The relation's laws that the library's lemmas take. *)
   Local Notation h_level := (fun _ _ _ _ _ _ h h' => RedTmEq_level h h').
-  Local Notation h_refl_l := (fun _ _ _ _ h => RedTyEq_refl_l h).
-  Local Notation h_tysym := (fun _ _ _ _ h => RedTyEq_sym h).
-  Local Notation h_tmsym := (fun _ _ _ _ _ h => RedTmEq_sym h).
-  Local Notation h_tmtrans := (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h').
-  Local Notation h_conv := (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h').
   Local Notation h_tytrans := (fun _ _ _ _ _ _ h h' => RedTyEq_trans h h').
   Local Notation h_wk := (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h).
   Local Notation h_escty := (fun _ _ _ _ h => escape_RedTyEq h).
@@ -44,8 +39,7 @@ Section Lambda.
     [Γ ||-v<l> tLambda F' t ≅ tLambda F'' u : tProd F G].
   Proof.
     exact (ValidityIntroLambdaProp.VTmEq_lam_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
-      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq h_level h_refl_l h_tysym h_tmsym
-      h_tmtrans h_conv h_tytrans h_wk h_escty
+      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq h_level h_tytrans h_wk h_escty
       (fun _ _ _ _ hF hG => VTyEq_prod hF hG)
       (fun _ _ _ _ _ _ _ _ hΠ tyA tyA' cA cA' hb => RedTmEq_lam hΠ tyA tyA' cA cA' hb)).
   Qed.
@@ -56,8 +50,7 @@ Section Lambda.
     [Γ ||-v<l> tApp (tLambda F t) a ≅ t[a..] : G[a..]].
   Proof.
     exact (ValidityIntroLambdaProp.VTmEq_beta_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
-      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq h_level h_refl_l h_tysym h_tmsym
-      h_tmtrans h_conv h_wk h_escty (fun _ _ _ _ _ h => escape_RedTmEq h)
+      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq h_level h_wk h_escty (fun _ _ _ _ _ h => escape_RedTmEq h)
       (fun _ _ _ _ h c t => RedTmEq_var0 h c t)
       (fun _ _ _ _ _ _ _ tyF tyt tya tyu h =>
         RedTmEq_redSubst h (redtm_beta tyF tyt tya) (redtm_refl tyu))).

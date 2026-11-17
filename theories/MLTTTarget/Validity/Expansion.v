@@ -19,8 +19,7 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTTarget.LogicalRelation Require Import Escape Reduction Irrelevance
-  Conversion.
+From Loquat.MLTTTarget.LogicalRelation Require Import Escape Reduction Irrelevance.
 From Loquat.MLTTTarget.Validity Require Import Validity.
 
 From Loquat.LibLogRel Require ValidityExpansionProp.
@@ -30,7 +29,6 @@ Section Expansion.
 
   (** The relation's laws that the library's lemmas take. *)
   Local Notation h_level := (fun _ _ _ _ _ _ h h' => RedTmEq_level h h').
-  Local Notation h_refl_l := (fun _ _ _ _ h => RedTyEq_refl_l h).
 
   (** The relation is closed under a reduction on the left. *)
   Let h_tyred {l Γ A A' B} : [Γ ||-<l> A ≅ B] -> [Γ |- A' ⤳* A] -> [Γ ||-<l> A' ≅ B].
@@ -49,12 +47,12 @@ Section Expansion.
     VCtx Γ S -> [Γ ||-v<l> A ≅ B] ->
     (forall Δ σ σ', S Δ σ σ' -> inhabited ([Δ |- A'[σ] ⤳* A[σ]])) ->
     [Γ ||-v<l> A' ≅ B].
-  Proof. exact (ValidityExpansionProp.VTyEq_red_l_prop RedTyEq RedTmEq h_level h_refl_l _ (@h_tyred)). Qed.
+  Proof. exact (ValidityExpansionProp.VTyEq_red_l_prop RedTyEq RedTmEq h_level _ (@h_tyred)). Qed.
 
   Theorem VTmEq_red_l {l Γ t t' u A S} :
     VCtx Γ S -> [Γ ||-v<l> t ≅ u : A] ->
     (forall Δ σ σ', S Δ σ σ' -> inhabited ([Δ |- t'[σ] ⤳* t[σ] : A[σ]])) ->
     [Γ ||-v<l> t' ≅ u : A].
-  Proof. exact (ValidityExpansionProp.VTmEq_red_l_prop RedTyEq RedTmEq h_level h_refl_l _ (@h_tmred)). Qed.
+  Proof. exact (ValidityExpansionProp.VTmEq_red_l_prop RedTyEq RedTmEq h_level _ (@h_tmred)). Qed.
 
 End Expansion.

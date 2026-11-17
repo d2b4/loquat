@@ -20,8 +20,8 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Symmetry
-  Transitivity Cumulativity Irrelevance Conversion.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Transitivity Cumulativity Irrelevance.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Reduction.
 From Loquat.MLTTUniverses.Validity Require Import Validity.
 From Loquat.LibLogRel Require ValidityStructuralProp.
 
@@ -30,15 +30,10 @@ Section Structural.
 
   (** The relation's laws that the library's lemmas take. *)
   Local Notation h_level := (fun _ _ _ _ _ _ h h' => RedTmEq_level h h').
-  Local Notation h_refl_l := (fun _ _ _ _ h => RedTyEq_refl_l h).
-  Local Notation h_tysym := (fun _ _ _ _ h => RedTyEq_sym h).
-  Local Notation h_tmsym := (fun _ _ _ _ _ h => RedTmEq_sym h).
-  Local Notation h_tmtrans := (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h').
-  Local Notation h_conv := (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h').
   Local Notation h_tytrans := (fun _ _ _ _ _ _ h h' => RedTyEq_trans h h').
-  Local Notation Sym X := (X RedTyEq RedTmEq h_tysym h_tmsym h_conv).
+  Local Notation Sym X := (X RedTyEq RedTmEq _).
   Local Notation Laws X :=
-    (X RedTyEq RedTmEq h_level h_refl_l h_tysym h_tmsym h_tmtrans h_conv h_tytrans).
+    (X RedTyEq RedTmEq _ h_level h_tytrans).
 
   (** ** The type of a valid term *)
 
@@ -65,8 +60,7 @@ Section Structural.
   Lemma VTmEq_trans {l Γ t u v A} :
     [Γ ||-v<l> t ≅ u : A] -> [Γ ||-v<l> u ≅ v : A] -> [Γ ||-v<l> t ≅ v : A].
   Proof.
-    exact (ValidityStructuralProp.VTmEq_trans_prop RedTyEq RedTmEq h_level h_refl_l h_tysym h_tmsym
-      h_tmtrans h_conv).
+    exact (ValidityStructuralProp.VTmEq_trans_prop RedTyEq RedTmEq h_level).
   Qed.
 
   (** ** Levels and conversion *)

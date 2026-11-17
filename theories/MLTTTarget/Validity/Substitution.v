@@ -20,8 +20,8 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTTarget.LogicalRelation Require Import Escape
-  Irrelevance Conversion Neutral Symmetry Transitivity Weakening.
+From Loquat.MLTTTarget.LogicalRelation Require Import Escape Irrelevance Neutral Weakening.
+From Loquat.MLTTTarget.LogicalRelation Require Import Reduction.
 From Loquat.MLTTTarget.Validity Require Import Validity.
 From Loquat.LibLogRel Require ValiditySubstitutionProp.
 
@@ -30,11 +30,6 @@ Section Substitution.
 
   (** The relation's laws that the library's lemmas take. *)
   Local Notation h_level := (fun _ _ _ _ _ _ h h' => RedTmEq_level h h').
-  Local Notation h_refl_l := (fun _ _ _ _ h => RedTyEq_refl_l h).
-  Local Notation h_tysym := (fun _ _ _ _ h => RedTyEq_sym h).
-  Local Notation h_tmsym := (fun _ _ _ _ _ h => RedTmEq_sym h).
-  Local Notation h_tmtrans := (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h').
-  Local Notation h_conv := (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h').
 
   (** ** Extending and lifting related substitutions *)
 
@@ -43,7 +38,7 @@ Section Substitution.
   Lemma VCtx_scons {Γ A S S' Δ σ σ' l t t'} :
     VCtx (Γ ,, A) S' -> VCtx Γ S -> S Δ σ σ' ->
     [Δ ||-<l> t ≅ t' : A[σ]] -> S' Δ (t .: σ) (t' .: σ').
-  Proof. exact (ValiditySubstitutionProp.VCtx_scons_prop RedTyEq RedTmEq h_level h_refl_l). Qed.
+  Proof. exact (ValiditySubstitutionProp.VCtx_scons_prop RedTyEq RedTmEq h_level). Qed.
 
   (** Related substitutions lift under a binder of the context. *)
   Lemma VCtx_up {Γ A S S' Δ σ σ'} :
@@ -51,8 +46,7 @@ Section Substitution.
     inhabited ([|- Δ ,, A[σ]]) /\
     S' (Δ ,, A[σ]) (up_term_term σ) (up_term_term σ').
   Proof.
-    exact (ValiditySubstitutionProp.VCtx_up_prop RedTyEq RedTmEq h_level h_refl_l h_tysym h_tmsym h_tmtrans
-      h_conv (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h) (fun _ _ _ _ h => escape_RedTyEq h)
+    exact (ValiditySubstitutionProp.VCtx_up_prop RedTyEq RedTmEq h_level (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h) (fun _ _ _ _ h => escape_RedTyEq h)
       (fun _ _ _ _ h c t => RedTmEq_var0 h c t)).
   Qed.
 
@@ -61,14 +55,13 @@ Section Substitution.
   Theorem VTyEq_subst1 {l l' Γ A P Q n n'} :
     [Γ ,, A ||-v<l> P ≅ Q] -> [Γ ||-v<l'> n ≅ n' : A] ->
     [Γ ||-v<l> P[n..] ≅ Q[n'..]].
-  Proof. exact (ValiditySubstitutionProp.VTyEq_subst1_prop RedTyEq RedTmEq h_level h_refl_l). Qed.
+  Proof. exact (ValiditySubstitutionProp.VTyEq_subst1_prop RedTyEq RedTmEq h_level). Qed.
 
   Theorem VTmEq_subst1 {l l' Γ A P t u n n'} :
     [Γ ,, A ||-v<l> t ≅ u : P] -> [Γ ||-v<l'> n ≅ n' : A] ->
     [Γ ||-v<l> t[n..] ≅ u[n'..] : P[n..]].
   Proof.
-    exact (ValiditySubstitutionProp.VTmEq_subst1_prop RedTyEq RedTmEq h_level h_refl_l h_tysym h_tmsym
-      h_tmtrans h_conv).
+    exact (ValiditySubstitutionProp.VTmEq_subst1_prop RedTyEq RedTmEq h_level).
   Qed.
 
 End Substitution.

@@ -20,10 +20,10 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTTarget.LogicalRelation Require Import Irrelevance
-  Conversion Symmetry Transitivity.
+From Loquat.MLTTTarget.LogicalRelation Require Import Irrelevance Transitivity.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Universe Id.
+From Loquat.MLTTTarget.LogicalRelation Require Import Reduction.
 From Loquat.MLTTTarget.Validity Require Import Validity.
 From Loquat.LibLogRel Require ValidityIntroIdProp.
 
@@ -32,11 +32,6 @@ Section Id.
 
   (** The relation's laws that the library's lemmas take. *)
   Local Notation h_level := (fun _ _ _ _ _ _ h h' => RedTmEq_level h h').
-  Local Notation h_refl_l := (fun _ _ _ _ h => RedTyEq_refl_l h).
-  Local Notation h_tysym := (fun _ _ _ _ h => RedTyEq_sym h).
-  Local Notation h_tmsym := (fun _ _ _ _ _ h => RedTmEq_sym h).
-  Local Notation h_tmtrans := (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h').
-  Local Notation h_conv := (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h').
   Local Notation h_tytrans := (fun _ _ _ _ _ _ h h' => RedTyEq_trans h h').
   Local Notation h_Id := (fun _ _ _ _ _ _ _ _ hA hx hy => RedTyEq_Id hA hx hy).
   Local Notation h_refl := (fun _ _ _ _ _ _ hA hx => RedTmEq_refl hA hx).
@@ -47,7 +42,7 @@ Section Id.
     [Γ ||-v<l> tId A x y ≅ tId A' x' y'].
   Proof.
     exact (ValidityIntroIdProp.VTyEq_Id_prop (Id := tId) (fun _ _ _ _ => eq_refl)
-      RedTyEq RedTmEq h_level h_refl_l h_Id).
+      RedTyEq RedTmEq h_level h_Id).
   Qed.
 
   Theorem VTmEq_refl {l Γ A A' x x'} :
@@ -55,7 +50,7 @@ Section Id.
     [Γ ||-v<l> tRefl A x ≅ tRefl A' x' : tId A x x].
   Proof.
     exact (ValidityIntroIdProp.VTmEq_refl_prop (Id := tId) (Refl := tRefl) (fun _ _ _ _ => eq_refl)
-      (fun _ _ _ => eq_refl) RedTyEq RedTmEq h_level h_refl_l h_tysym h_tmsym h_tmtrans h_conv
+      (fun _ _ _ => eq_refl) RedTyEq RedTmEq h_level
       h_tytrans h_Id h_refl).
   Qed.
 
@@ -66,7 +61,7 @@ Section Id.
     [Γ ||-v<l> cId a x y ≅ cId a' x' y' : U j].
   Proof.
     exact (ValidityIntroIdProp.VTmEq_code_Id_prop (Sort := tSort) (FLaws := FormerLaws_term) (El := tEl)
-      cId (fun _ _ => eq_refl) (fun _ _ _ _ => eq_refl) RedTyEq RedTmEq h_level h_refl_l
+      cId (fun _ _ => eq_refl) (fun _ _ _ _ => eq_refl) RedTyEq RedTmEq h_level
       (fun _ _ _ wfΓ hj => RedTyEq_U wfΓ hj) h_code).
   Qed.
 

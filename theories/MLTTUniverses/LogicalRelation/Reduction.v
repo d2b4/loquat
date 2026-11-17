@@ -7,7 +7,8 @@
     (LogRelPropLaws.v): the escape, symmetry, transitivity, left
     reflexivity, conversion and closure under typed reduction of the
     relation, which the library's LogRelIntro*Prop.v files take as one
-    class.
+    class, and its instance of RedRelPER, the laws among them that name
+    no judgment, which the library's Validity*Prop.v files take.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -174,17 +175,23 @@ Section Reduction.
 End Reduction.
 
 (** The laws of the relation that LibLogRel's LogRelIntro*Prop.v files
-    take as one class, LogRelPropLaws.RedRelLaws. *)
+    take as one class, LogRelPropLaws.RedRelLaws, and those of them that
+    name no judgment, which its Validity*Prop.v files take as
+    LogRelPropLaws.RedRelPER. *)
 
-#[export] Instance RedRelLaws_LR `{GenericTypingProperties} :
-  RedRelLaws RedTyEq RedTmEq := {|
-  rr_escape_ty _ _ _ _ := escape_RedTyEq ;
-  rr_escape_tm _ _ _ _ _ := escape_RedTmEq ;
+#[export] Instance RedRelPER_LR `{GenericTypingProperties} :
+  RedRelPER RedTyEq RedTmEq := {|
   rr_ty_sym _ _ _ _ := RedTyEq_sym ;
-  rr_ty_trans _ _ _ _ _ _ := RedTyEq_trans ;
   rr_ty_refl_l _ _ _ _ := RedTyEq_refl_l ;
   rr_tm_sym _ _ _ _ _ := RedTmEq_sym ;
   rr_tm_trans _ _ _ _ _ _ := RedTmEq_trans ;
+  rr_tm_conv _ _ _ _ _ _ _ := RedTmEq_conv |}.
+
+#[export] Instance RedRelLaws_LR `{GenericTypingProperties} :
+  RedRelLaws RedTyEq RedTmEq := {|
+  rr_per := RedRelPER_LR ;
+  rr_escape_ty _ _ _ _ := escape_RedTyEq ;
+  rr_escape_tm _ _ _ _ _ := escape_RedTmEq ;
+  rr_ty_trans _ _ _ _ _ _ := RedTyEq_trans ;
   rr_tm_refl_l _ _ _ _ _ := RedTmEq_refl_l ;
-  rr_tm_conv _ _ _ _ _ _ _ := RedTmEq_conv ;
   rr_tm_redSubst _ _ _ _ _ _ _ := RedTmEq_redSubst |}.

@@ -6,7 +6,10 @@
     along related types, and the closure of related terms under typed
     reduction. Each system gives one instance, from the lemmas it
     proves of its own relation, and the library's LogRelIntro*Prop.v
-    files take the class in place of these laws one by one.
+    files take the class in place of these laws one by one. The laws
+    that name no judgment, those by which the relation of a valid
+    context is a partial equivalence, are a class of their own,
+    RedRelPER, which RedRelLaws extends and ValidityProp.v takes.
 
     Source: Written here, collecting the hypotheses shared by the
     library's LogRelIntro*Prop.v files, themselves moved from D3's
@@ -18,6 +21,20 @@
 
 From Loquat.LibLogRel Require Import JudgmentNotations GenericJudgments.
 
+(** The laws that name no judgment: symmetry and left reflexivity of
+    related types, and symmetry, transitivity and conversion of related
+    terms. *)
+Class RedRelPER {term : Set} (RedTyEq : nat -> list term -> term -> term -> Prop)
+  (RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop) := {
+  rr_ty_sym {l Γ A B} : RedTyEq l Γ A B -> RedTyEq l Γ B A ;
+  rr_ty_refl_l {l Γ A B} : RedTyEq l Γ A B -> RedTyEq l Γ A A ;
+  rr_tm_sym {l Γ t u A} : RedTmEq l Γ t u A A -> RedTmEq l Γ u t A A ;
+  rr_tm_trans {l Γ t u v A} :
+    RedTmEq l Γ t u A A -> RedTmEq l Γ u v A A -> RedTmEq l Γ t v A A ;
+  rr_tm_conv {l l' Γ t u A B} :
+    RedTyEq l Γ A B -> RedTmEq l' Γ t u B B -> RedTmEq l Γ t u A A
+}.
+
 Section LogRelPropLaws.
   Context {term : Set} `{ta : tag}
     `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
@@ -26,19 +43,13 @@ Section LogRelPropLaws.
 
   Class RedRelLaws (RedTyEq : nat -> list term -> term -> term -> Prop)
     (RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop) := {
+    rr_per :: RedRelPER RedTyEq RedTmEq ;
     rr_escape_ty {l Γ A B} : RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B) ;
     rr_escape_tm {l Γ t u A} :
       RedTmEq l Γ t u A A -> inhabited (TermConvWf Γ A t u) ;
-    rr_ty_sym {l Γ A B} : RedTyEq l Γ A B -> RedTyEq l Γ B A ;
     rr_ty_trans {l l' Γ A B C} :
       RedTyEq l Γ A B -> RedTyEq l' Γ B C -> RedTyEq l Γ A C ;
-    rr_ty_refl_l {l Γ A B} : RedTyEq l Γ A B -> RedTyEq l Γ A A ;
-    rr_tm_sym {l Γ t u A} : RedTmEq l Γ t u A A -> RedTmEq l Γ u t A A ;
-    rr_tm_trans {l Γ t u v A} :
-      RedTmEq l Γ t u A A -> RedTmEq l Γ u v A A -> RedTmEq l Γ t v A A ;
     rr_tm_refl_l {l Γ t u A} : RedTmEq l Γ t u A A -> RedTmEq l Γ t t A A ;
-    rr_tm_conv {l l' Γ t u A B} :
-      RedTyEq l Γ A B -> RedTmEq l' Γ t u B B -> RedTmEq l Γ t u A A ;
     rr_tm_redSubst {l Γ A tl tr ul ur} : RedTmEq l Γ ul ur A A ->
       [Γ |- tl ⤳* ul : A] -> [Γ |- tr ⤳* ur : A] -> RedTmEq l Γ tl tr A A
   }.

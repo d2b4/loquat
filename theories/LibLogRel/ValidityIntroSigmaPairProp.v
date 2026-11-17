@@ -8,6 +8,8 @@
     ValidityProp, ValidityStructuralProp and ValiditySubstitutionProp
     that the proofs read, are hypotheses, which each system proves of
     its own relation.
+    Of the relation's laws, those of the class RedRelPER
+    (LogRelPropLaws.v) are taken as that class.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -21,7 +23,7 @@
     License: MIT. *)
 
 From Loquat.LibLogRel Require Import TermFormers JudgmentNotations GenericJudgments GenericProperties
-  ValidityProp ValidityStructuralProp ValiditySubstitutionProp ValidityIntroPiProp.
+  ValidityProp ValidityStructuralProp ValiditySubstitutionProp ValidityIntroPiProp LogRelPropLaws.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws SubstLemmas PiLaws
   SigIdLaws RawWeakening WellWeakening.
@@ -50,15 +52,9 @@ Section ValidityIntroSigmaPairProp.
 
   (** The laws of ValidityProp, ValidityStructuralProp and
       ValiditySubstitutionProp that the proofs read. *)
+  Context {RP : RedRelPER RedTyEq RedTmEq}.
   Hypothesis tm_level : forall {l l' Γ t u A},
     RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
-  Hypothesis ty_refl_l : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ A A.
-  Hypothesis ty_sym : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ B A.
-  Hypothesis tm_sym : forall {l Γ t u A}, RedTmEq l Γ t u A A -> RedTmEq l Γ u t A A.
-  Hypothesis tm_trans : forall {l Γ t u v A},
-    RedTmEq l Γ t u A A -> RedTmEq l Γ u v A A -> RedTmEq l Γ t v A A.
-  Hypothesis tm_conv : forall {l l' Γ t u A B},
-    RedTyEq l Γ A B -> RedTmEq l' Γ t u B B -> RedTmEq l Γ t u A A.
   Hypothesis ty_trans : forall {l l' Γ A B C},
     RedTyEq l Γ A B -> RedTyEq l' Γ B C -> RedTyEq l Γ A C.
   Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
@@ -94,14 +90,13 @@ Section ValidityIntroSigmaPairProp.
 
   Local Notation VTyEq := (VTyEq RedTyEq RedTmEq).
   Local Notation VTmEq := (VTmEq RedTyEq RedTmEq).
-  Local Notation VAt X := (X RedTyEq RedTmEq (@tm_level) (@ty_refl_l)).
-  Local Notation VSym X := (X RedTyEq RedTmEq (@ty_sym) (@tm_sym) (@tm_conv)).
-  Local Notation VLaws X := (X RedTyEq RedTmEq (@tm_level) (@ty_refl_l) (@ty_sym) (@tm_sym)
-    (@tm_trans) (@tm_conv)).
-  Local Notation crefl := (VCtx_refl_l_prop RedTyEq RedTmEq (@ty_sym) (@tm_sym) (@tm_trans) (@tm_conv)).
+  Local Notation VAt X := (X RedTyEq RedTmEq _ (@tm_level)).
+  Local Notation VSym X := (X RedTyEq RedTmEq _).
+  Local Notation VLaws X := (X RedTyEq RedTmEq _ (@tm_level)).
+  Local Notation crefl := (VCtx_refl_l_prop RedTyEq RedTmEq).
   Local Notation VCtx_wf := (VCtx_wf_prop RedTyEq RedTmEq).
   Local Notation VCtx_wk := (VCtx_wk_prop RedTyEq RedTmEq (@tm_wk)).
-  Local Notation VCtx_scons := (VCtx_scons_prop RedTyEq RedTmEq (@tm_level) (@ty_refl_l)).
+  Local Notation VCtx_scons := (VCtx_scons_prop RedTyEq RedTmEq (@tm_level)).
   Local Notation VCtx_up := (VLaws VCtx_up_prop (@tm_wk) (@escape_ty) (@var0)).
   Local Notation Sig_subst' := (Sig_subst (SigIdLaws := SILaws)).
   Local Notation Pair_subst' := (Pair_subst (SigIdLaws := SILaws)).
@@ -148,19 +143,19 @@ Section ValidityIntroSigmaPairProp.
         pose proof (VAt VTyEq_at_prop hA' h _ _ _ hσρ) as hAA'ρ.
         rewrite (subst_wk ρ) in hxy; rewrite 2!(up_subst_scons_wk ρ).
         exact (VAt VTyEq_at_prop hB'B'' h' _ _ _
-          (VCtx_scons h' h (VCtx_wk ρ h wfΔ' hσ) (tm_conv hAA'ρ hxy))). }
+          (VCtx_scons h' h (VCtx_wk ρ h wfΔ' hσ) (rr_tm_conv hAA'ρ hxy))). }
     destruct (VAt VTmEq_at_prop ha h _ _ _ hσ) as [_ haσ].
     destruct (VAt VTmEq_at_prop ha h _ _ _ hσσ) as [_ haσσ].
     destruct (VAt VTmEq_at_prop hb h _ _ _ hσ) as [_ hbσ].
     pose proof (VAt VTyEq_at_prop (VSym VTyEq_sym_prop hA') h _ _ _ hσσ) as hA'A.
     pose proof (VAt VTyEq_at_prop (VSym VTyEq_sym_prop hB') h' _ _ _
-      (VCtx_scons h' h hσσ (tm_trans haσσ (tm_sym haσσ)))) as hB'B.
+      (VCtx_scons h' h hσσ (rr_tm_trans haσσ (rr_tm_sym haσσ)))) as hB'B.
     rewrite singleSubstComm in hbσ.
-    pose proof (tm_conv hB'B hbσ) as hbσ'.
+    pose proof (rr_tm_conv hB'B hbσ) as hbσ'.
     rewrite 2!Pair_subst'.
-    apply (tm_conv (l' := l) (VAt VTyEq_at_prop hΣ' h _ _ _ hσσ)).
+    apply (rr_tm_conv (l' := l) (VAt VTyEq_at_prop hΣ' h _ _ _ hσσ)).
     rewrite Sig_subst'.
-    apply (tm_pair hΣ (tm_conv hA'A haσ)).
+    apply (tm_pair hΣ (rr_tm_conv hA'A haσ)).
     rewrite up_subst_fun_subst, up_single_subst.
     exact hbσ'.
   Qed.

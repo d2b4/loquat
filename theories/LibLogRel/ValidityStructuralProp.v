@@ -8,6 +8,8 @@
     type of a context may be replaced by a valid-convertible one
     ([VCtx_conv_snoc_prop]). The relation's laws are hypotheses, which
     each system proves of its own relation.
+    Of the relation's laws, those of the class RedRelPER
+    (LogRelPropLaws.v) are taken as that class.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
@@ -22,7 +24,7 @@
 
     License: MIT. *)
 
-From Loquat.LibLogRel Require Import JudgmentNotations ValidityProp.
+From Loquat.LibLogRel Require Import JudgmentNotations ValidityProp LogRelPropLaws.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws.
 Import UnscopedNotations.
@@ -36,15 +38,9 @@ Section ValidityStructuralProp.
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
 
+  Context {RP : RedRelPER RedTyEq RedTmEq}.
   Hypothesis tm_level : forall {l l' Γ t u A},
     RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
-  Hypothesis ty_refl_l : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ A A.
-  Hypothesis ty_sym : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ B A.
-  Hypothesis tm_sym : forall {l Γ t u A}, RedTmEq l Γ t u A A -> RedTmEq l Γ u t A A.
-  Hypothesis tm_trans : forall {l Γ t u v A},
-    RedTmEq l Γ t u A A -> RedTmEq l Γ u v A A -> RedTmEq l Γ t v A A.
-  Hypothesis tm_conv : forall {l l' Γ t u A B},
-    RedTyEq l Γ A B -> RedTmEq l' Γ t u B B -> RedTmEq l Γ t u A A.
   Hypothesis ty_trans : forall {l l' Γ A B C},
     RedTyEq l Γ A B -> RedTyEq l' Γ B C -> RedTyEq l Γ A C.
   Hypothesis ty_cumu : forall {l l' Γ A B}, l <= l' -> RedTyEq l Γ A B -> RedTyEq l' Γ A B.
@@ -55,9 +51,9 @@ Section ValidityStructuralProp.
   Local Notation VCtxOk := (VCtxOk RedTyEq RedTmEq).
   Local Notation VTyEq := (VTyEq RedTyEq RedTmEq).
   Local Notation VTmEq := (VTmEq RedTyEq RedTmEq).
-  Local Notation irrel := (VCtx_irrel_prop RedTyEq RedTmEq (@tm_level) (@ty_refl_l)).
-  Local Notation csym := (VCtx_sym_prop RedTyEq RedTmEq (@ty_sym) (@tm_sym) (@tm_conv)).
-  Local Notation crefl := (VCtx_refl_l_prop RedTyEq RedTmEq (@ty_sym) (@tm_sym) (@tm_trans) (@tm_conv)).
+  Local Notation irrel := (VCtx_irrel_prop RedTyEq RedTmEq (@tm_level)).
+  Local Notation csym := (VCtx_sym_prop RedTyEq RedTmEq).
+  Local Notation crefl := (VCtx_refl_l_prop RedTyEq RedTmEq).
 
   (** ** Any relation of the context serves *)
 
@@ -96,7 +92,7 @@ Section ValidityStructuralProp.
   Lemma VTyEq_sym_prop {l Γ A B} : VTyEq l Γ A B -> VTyEq l Γ B A.
   Proof.
     intros [S [h hAB]]; exists S; split; [exact h|]; intros Δ σ σ' hσ.
-    exact (ty_sym (hAB _ _ _ (csym h hσ))).
+    exact (rr_ty_sym (hAB _ _ _ (csym h hσ))).
   Qed.
 
   Lemma VTyEq_trans_prop {l l' Γ A B C} :
@@ -113,7 +109,7 @@ Section ValidityStructuralProp.
   Proof.
     intros [S [h htu]]; exists S; split; [exact h|]; intros Δ σ σ' hσ.
     destruct (htu _ _ _ hσ) as [hA _], (htu _ _ _ (csym h hσ)) as [_ ht].
-    split; [exact hA|exact (tm_conv hA (tm_sym ht))].
+    split; [exact hA|exact (rr_tm_conv hA (rr_tm_sym ht))].
   Qed.
 
   Lemma VTmEq_trans_prop {l Γ t u v A} :
@@ -121,7 +117,7 @@ Section ValidityStructuralProp.
   Proof.
     intros [S [h htu]] huv; exists S; split; [exact h|]; intros Δ σ σ' hσ.
     destruct (htu _ _ _ hσ) as [hA ht], (VTmEq_at_prop huv h _ _ _ (crefl h (csym h hσ))) as [_ hu].
-    split; [exact hA|exact (tm_trans ht (tm_conv hA hu))].
+    split; [exact hA|exact (rr_tm_trans ht (rr_tm_conv hA hu))].
   Qed.
 
   (** ** Levels and conversion *)
@@ -145,7 +141,7 @@ Section ValidityStructuralProp.
   Proof.
     intros hAB htu; destruct (VTyEq_refl_l_prop hAB) as [S [h hA]].
     exists S; split; [exact h|]; intros Δ σ σ' hσ; split; [exact (hA _ _ _ hσ)|].
-    exact (tm_conv (VTyEq_at_prop hAB h _ _ _ (crefl h hσ)) (proj2 (VTmEq_at_prop htu h _ _ _ hσ))).
+    exact (rr_tm_conv (VTyEq_at_prop hAB h _ _ _ (crefl h hσ)) (proj2 (VTmEq_at_prop htu h _ _ _ hσ))).
   Qed.
 
   (** ** Context extension *)
@@ -170,15 +166,15 @@ Section ValidityStructuralProp.
     intros h h' hS' hAA'.
     inversion hS' as [|Γ0 A0 l0 S0 S1 h0 hA0 hS0]; subst.
     assert (hA'A : forall Δ σ σ', S Δ σ σ' -> RedTyEq l Δ A'[σ] A[σ])
-      by (intros Δ σ σ' hσ; exact (ty_sym (hAA' _ _ _ (crefl h hσ)))).
+      by (intros Δ σ σ' hσ; exact (rr_ty_sym (hAA' _ _ _ (crefl h hσ)))).
     apply (VCtxCons (l := l) RedTyEq RedTmEq h').
     - intros Δ σ σ' hσ; exact (ty_trans (hA'A _ _ _ hσ) (hAA' _ _ _ hσ)).
     - intros Δ σ σ'; rewrite hS0, (irrel h0 h); split.
       + intros [htl hhd]; split; [exact htl|].
-        exact (tm_conv (hA'A _ _ _ htl) hhd).
+        exact (rr_tm_conv (hA'A _ _ _ htl) hhd).
       + intros [htl hhd]; split; [exact htl|].
         pose proof (crefl h htl) as htl'.
-        apply (tm_level (tm_conv (hAA' _ _ _ htl') hhd)).
+        apply (tm_level (rr_tm_conv (hAA' _ _ _ htl') hhd)).
         apply (hA0 _ _ _); exact (proj2 (irrel h0 h _ _ _) htl').
   Qed.
 

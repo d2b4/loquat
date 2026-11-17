@@ -7,6 +7,8 @@
     relation's laws, its escape, its weakening of terms and its relation
     of the last variable to itself are hypotheses, which each system
     proves of its own relation.
+    Of the relation's laws, those of the class RedRelPER
+    (LogRelPropLaws.v) are taken as that class.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -20,7 +22,7 @@
     License: MIT. *)
 
 From Loquat.LibLogRel Require Import JudgmentNotations GenericJudgments GenericProperties ValidityProp
-  ValidityStructuralProp.
+  ValidityStructuralProp LogRelPropLaws.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws SubstLemmas WellWeakening
   WellWeakeningLemmas.
@@ -42,15 +44,9 @@ Section ValiditySubstitutionProp.
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
 
+  Context {RP : RedRelPER RedTyEq RedTmEq}.
   Hypothesis tm_level : forall {l l' Γ t u A},
     RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
-  Hypothesis ty_refl_l : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ A A.
-  Hypothesis ty_sym : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ B A.
-  Hypothesis tm_sym : forall {l Γ t u A}, RedTmEq l Γ t u A A -> RedTmEq l Γ u t A A.
-  Hypothesis tm_trans : forall {l Γ t u v A},
-    RedTmEq l Γ t u A A -> RedTmEq l Γ u v A A -> RedTmEq l Γ t v A A.
-  Hypothesis tm_conv : forall {l l' Γ t u A B},
-    RedTyEq l Γ A B -> RedTmEq l' Γ t u B B -> RedTmEq l Γ t u A A.
   Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
     [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
   Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
@@ -63,7 +59,7 @@ Section ValiditySubstitutionProp.
   Local Notation VTmEq := (VTmEq RedTyEq RedTmEq).
   Local Notation singleSubstComm :=
     (@SubstLemmas.singleSubstComm term RenT SubstT VarT SLaws subst_fun up_ren_fun up_subst_fun SFLaws).
-  Local Notation irrel := (VCtx_irrel_prop RedTyEq RedTmEq (@tm_level) (@ty_refl_l)).
+  Local Notation irrel := (VCtx_irrel_prop RedTyEq RedTmEq (@tm_level)).
 
   (** ** Extending and lifting related substitutions *)
 
@@ -77,7 +73,7 @@ Section ValiditySubstitutionProp.
     inversion h' as [|Γ0 A0 l0 S0 S1 h0 hA0 hS0]; subst.
     pose proof (proj1 (irrel h h0 _ _ _) hσ) as hσ0.
     apply hS0; split; [exact hσ0|]; cbn.
-    exact (tm_level ht (ty_refl_l (hA0 _ _ _ hσ0))).
+    exact (tm_level ht (rr_ty_refl_l (hA0 _ _ _ hσ0))).
   Qed.
 
   (** Related substitutions lift under a binder of the context. *)
@@ -97,8 +93,7 @@ Section ValiditySubstitutionProp.
     { intros τ n; rewrite wk1_ren_on; unfold funcomp; rewrite up_subst_fun_eq; reflexivity. }
     pose proof (VCtx_ext_prop RedTyEq RedTmEq h0 hσ1 (hup σ) (hup σ')) as hσ2.
     apply hS0; split; [exact hσ2|].
-    pose proof (ty_refl_l (hA0 _ _ _ (VCtx_refl_l_prop RedTyEq RedTmEq (@ty_sym) (@tm_sym) (@tm_trans)
-      (@tm_conv) h0 hσ2))) as hA1.
+    pose proof (rr_ty_refl_l (hA0 _ _ _ (VCtx_refl_l_prop RedTyEq RedTmEq h0 hσ2))) as hA1.
     assert (EA : A[↑ >> up_subst_fun σ] = A[σ]⟨↑⟩).
     { rewrite ren_as_subst, subst_comp; apply subst_ext; intros n; unfold funcomp.
       rewrite up_subst_fun_eq; cbn; rewrite ren_as_subst; reflexivity. }
@@ -122,11 +117,10 @@ Section ValiditySubstitutionProp.
     VTmEq l (A :: Γ) t u P -> VTmEq l' Γ n n' A -> VTmEq l Γ t[n..] u[n'..] P[n..].
   Proof.
     intros [S' [h' htu]] hn.
-    pose proof (VTmEq_trans_prop RedTyEq RedTmEq (@tm_level) (@ty_refl_l) (@ty_sym) (@tm_sym) (@tm_trans)
-      (@tm_conv) hn (VTmEq_sym_prop RedTyEq RedTmEq (@ty_sym) (@tm_sym) (@tm_conv) hn)) as hnn.
+    pose proof (VTmEq_trans_prop RedTyEq RedTmEq (@tm_level) hn (VTmEq_sym_prop RedTyEq RedTmEq hn)) as hnn.
     destruct hn as [S [h hn]]; exists S; split; [exact h|].
     intros Δ σ σ' hσ; destruct (hn _ _ _ hσ) as [_ hnσ].
-    destruct (VTmEq_at_prop RedTyEq RedTmEq (@tm_level) (@ty_refl_l) hnn h _ _ _ hσ) as [_ hnnσ].
+    destruct (VTmEq_at_prop RedTyEq RedTmEq (@tm_level) hnn h _ _ _ hσ) as [_ hnnσ].
     rewrite !singleSubstComm; split.
     - exact (proj1 (htu _ _ _ (VCtx_scons_prop h' h hσ hnnσ))).
     - exact (proj2 (htu _ _ _ (VCtx_scons_prop h' h hσ hnσ))).

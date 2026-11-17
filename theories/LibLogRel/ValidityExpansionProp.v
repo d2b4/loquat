@@ -5,6 +5,8 @@
     [VTmEq_red_l_prop]). The relation's closure under a reduction on the
     left is a hypothesis, which each system proves of its own relation,
     with the laws that [VTyEq_at_prop] and [VTmEq_at_prop] take.
+    Of the relation's laws, those of the class RedRelPER
+    (LogRelPropLaws.v) are taken as that class.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -16,7 +18,8 @@
 
     License: MIT. *)
 
-From Loquat.LibLogRel Require Import JudgmentNotations ValidityProp ValidityStructuralProp.
+From Loquat.LibLogRel Require Import JudgmentNotations ValidityProp ValidityStructuralProp
+  LogRelPropLaws.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws.
 Import UnscopedNotations.
@@ -30,9 +33,9 @@ Section ValidityExpansionProp.
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
 
+  Context {RP : RedRelPER RedTyEq RedTmEq}.
   Hypothesis tm_level : forall {l l' Γ t u A},
     RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
-  Hypothesis ty_refl_l : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ A A.
 
   (** The reductions of types and of terms at a type, and the relation's
       closure under one on the left. *)
@@ -45,8 +48,8 @@ Section ValidityExpansionProp.
   Local Notation VCtx := (VCtx RedTyEq RedTmEq).
   Local Notation VTyEq := (VTyEq RedTyEq RedTmEq).
   Local Notation VTmEq := (VTmEq RedTyEq RedTmEq).
-  Local Notation at_ty := (VTyEq_at_prop RedTyEq RedTmEq (@tm_level) (@ty_refl_l)).
-  Local Notation at_tm := (VTmEq_at_prop RedTyEq RedTmEq (@tm_level) (@ty_refl_l)).
+  Local Notation at_ty := (VTyEq_at_prop RedTyEq RedTmEq (@tm_level)).
+  Local Notation at_tm := (VTmEq_at_prop RedTyEq RedTmEq (@tm_level)).
 
   Theorem VTyEq_red_l_prop {l Γ A A' B S} :
     VCtx Γ S -> VTyEq l Γ A B ->

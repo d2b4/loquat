@@ -8,6 +8,8 @@
     lifts, of the decoding of a lift, of a code family's typing under a
     substitution and of a reduction on the left, which each system
     proves of its own relation, are hypotheses.
+    Of the relation's laws, those of the class RedRelPER
+    (LogRelPropLaws.v) are taken as that class.
 
     Source: Written here, following the use of weak-head expansion for
     computation rules in LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
@@ -23,7 +25,7 @@
 
 From Stdlib Require Import PeanoNat.
 From Loquat.LibLogRel Require Import Utils TermFormers JudgmentNotations GenericJudgments
-  GenericProperties ValidityProp ValidityStructuralProp.
+  GenericProperties ValidityProp ValidityStructuralProp LogRelPropLaws.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws FormerLaws.
 Import UnscopedNotations.
@@ -78,15 +80,9 @@ Section ValidityIntroLiftCodesProp.
   (** The relation and the laws of it that the structural lemmas take. *)
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
+  Context {RP : RedRelPER RedTyEq RedTmEq}.
   Hypothesis tm_level : forall {l l' Γ t u A},
     RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
-  Hypothesis ty_refl_l : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ A A.
-  Hypothesis ty_sym : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ B A.
-  Hypothesis tm_sym : forall {l Γ t u A}, RedTmEq l Γ t u A A -> RedTmEq l Γ u t A A.
-  Hypothesis tm_trans : forall {l Γ t u v A},
-    RedTmEq l Γ t u A A -> RedTmEq l Γ u v A A -> RedTmEq l Γ t v A A.
-  Hypothesis tm_conv : forall {l l' Γ t u A B},
-    RedTyEq l Γ A B -> RedTmEq l' Γ t u B B -> RedTmEq l Γ t u A A.
   Hypothesis ty_trans : forall {l l' Γ A B C},
     RedTyEq l Γ A B -> RedTyEq l' Γ B C -> RedTyEq l Γ A C.
   Hypothesis ty_cumu : forall {l l' Γ A B}, l <= l' -> RedTyEq l Γ A B -> RedTyEq l' Γ A B.
@@ -131,9 +127,8 @@ Section ValidityIntroLiftCodesProp.
     (forall Δ σ σ', S Δ σ σ' -> inhabited ([Δ |- t'[σ] ⤳* t[σ] : A[σ]])) ->
     VTmEq l Γ t' u A.
 
-  Local Notation VAt X := (X RedTyEq RedTmEq (@tm_level) (@ty_refl_l)).
-  Local Notation VLaws X := (X RedTyEq RedTmEq (@tm_level) (@ty_refl_l) (@ty_sym) (@tm_sym)
-    (@tm_trans) (@tm_conv)).
+  Local Notation VAt X := (X RedTyEq RedTmEq _ (@tm_level)).
+  Local Notation VLaws X := (X RedTyEq RedTmEq _ (@tm_level)).
 
   (** ** Codes without parts *)
 
@@ -177,7 +172,7 @@ Section ValidityIntroLiftCodesProp.
     intros ha hb hl.
     destruct (VTmEq_ctx_prop RedTyEq RedTmEq ha) as [S h].
     destruct (VTmEq_ctx_prop RedTyEq RedTmEq hb) as [S' h'].
-    pose proof (VAt VTyEq_at_prop (VTyEq_sym_prop RedTyEq RedTmEq (@ty_sym) (@tm_sym) (@tm_conv) (El_Lift_valid ha)) h) as hEl.
+    pose proof (VAt VTyEq_at_prop (VTyEq_sym_prop RedTyEq RedTmEq (El_Lift_valid ha)) h) as hEl.
     exact (VAt VTmEq_ctx_conv_prop h'
       (VLaws VCtx_conv_snoc_prop (@ty_trans) h h h' hEl) (Lift_valid hl hb)).
   Qed.

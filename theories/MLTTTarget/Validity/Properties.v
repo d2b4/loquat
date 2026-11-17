@@ -23,8 +23,8 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTTarget.LogicalRelation Require Import Irrelevance
-  Symmetry Transitivity Weakening Conversion.
+From Loquat.MLTTTarget.LogicalRelation Require Import Irrelevance Weakening.
+From Loquat.MLTTTarget.LogicalRelation Require Import Reduction.
 From Loquat.MLTTTarget.Validity Require Import Validity.
 From Loquat.LibLogRel Require ValidityProp.
 
@@ -48,21 +48,19 @@ Section Properties.
     VCtx Γ S -> VCtx Γ S' -> forall Δ σ σ', S Δ σ σ' <-> S' Δ σ σ'.
   Proof.
     exact (ValidityProp.VCtx_irrel_prop RedTyEq RedTmEq
-      (fun _ _ _ _ _ _ h h' => RedTmEq_level h h') (fun _ _ _ _ h => RedTyEq_refl_l h)).
+      (fun _ _ _ _ _ _ h h' => RedTmEq_level h h')).
   Qed.
 
   (** The relation is a partial equivalence. *)
   Lemma VCtx_sym {Γ S Δ σ σ'} : VCtx Γ S -> S Δ σ σ' -> S Δ σ' σ.
   Proof.
-    exact (ValidityProp.VCtx_sym_prop RedTyEq RedTmEq (fun _ _ _ _ h => RedTyEq_sym h)
-      (fun _ _ _ _ _ h => RedTmEq_sym h) (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h')).
+    exact (ValidityProp.VCtx_sym_prop RedTyEq RedTmEq).
   Qed.
 
   Lemma VCtx_trans {Γ S Δ σ σ' σ''} :
     VCtx Γ S -> S Δ σ σ' -> S Δ σ' σ'' -> S Δ σ σ''.
   Proof.
-    exact (ValidityProp.VCtx_trans_prop RedTyEq RedTmEq
-      (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h') (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h')).
+    exact (ValidityProp.VCtx_trans_prop RedTyEq RedTmEq).
   Qed.
 
   Lemma VCtx_refl_l {Γ S Δ σ σ'} : VCtx Γ S -> S Δ σ σ' -> S Δ σ σ.
