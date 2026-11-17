@@ -52,7 +52,7 @@ Budget: six batches, from 2026-11-17. Parts, in order:
    and Norm from D5-Sig's. Done, batch 2.
 3. A sound decision of the rules' side conditions, entailment of
    `e1 ≤ e2` and `e1 < e2` by the constraints, proved sound against
-   assignments.
+   assignments. Done, batch 3.
 4. A sound checker for the fragment: inference and checking with level
    expressions, conversion with the lifts' laws, accepting only
    judgments that hold at every instance.
@@ -159,6 +159,48 @@ no admitted step, and every theorem closed under the global context.
   signature with a local context, which a checker would follow, need
   the instance to commute with substitution in the presence of
   constants; not done here.
+
+## Batch 3, 2026-11-17
+
+Scratch file `LevelEntail.v` (below, 268 lines, 96 of them in proofs),
+compiled against the built tree and batch 1's `LevelVars.v`, which it
+imports; no admitted step, and every theorem closed under the global
+context.
+
+- A level expression is the maximum of its atoms, each a variable or
+  zero plus an offset (`lnf`): every atom is below the expression and
+  one attains it (`lnf_le`, `lnf_attained`).
+- A constraint `e1 + k ≤ e2` whose right side is one atom gives a
+  weighted edge `u ≤ v + w`, `w` an integer, from each atom of `e1`;
+  `<` is `k = 1` and `=` both directions. A maximum on the right is a
+  disjunction, which an edge cannot say, and gives none. Each variable
+  also gets an edge `0 ≤ u`. Every edge holds at every assignment
+  meeting the constraints (`gedges_valid`).
+- The decision (`entails_k`) runs Bellman–Ford from each atom of `e1`
+  for one round more than there are edges: it accepts when a path
+  bounds every atom of `e1` by an atom of `e2`, or when a cycle has
+  negative weight, so that no assignment meets the constraints. Its
+  soundness (`entails_k_sound`, 18 lines; `relax_sound`, 15) needs no
+  property of shortest paths: every bound a round computes is a valid
+  inequality, whatever the number of rounds.
+- From it, a decision of each constraint (`centails_sound`) and of
+  level substitution's side condition (`lentails_dec_sound`), and the
+  rules with decided side conditions (`pty_lift_dec`, `pty_cU_dec`,
+  `ptyping_lsub_dec`, one line each). Batch 1's `up_typed` and
+  `up_at_max` follow with their conditions closed by `reflexivity`
+  (`up_typed_dec`, `up_at_max_dec`).
+- Decided by computation: a path (`u ≤ v`, `v < w` give `u < w`), a
+  maximum on the left, a constant against a variable, a successor, and
+  inconsistent constraints (`u < u` gives `5 ≤ 0`). Refused: `u ≤
+  max(v, w)` under itself (`entails_max_right_refused`), the
+  disjunction part 5 asks about.
+- What it costs. The decision is sound, not complete: a maximum on the
+  right of a constraint is dropped, and a constant atom on the right is
+  kept even where a variable atom dominates it (`max(u, 0)`), which a
+  normalisation of the atoms would remove. A constraint whose right
+  side is one atom says exactly what its edges say; whether the
+  decision is complete for such constraints, and what a maximum on the
+  right of the entailed inequality needs, are part 5's questions.
 
 ## Scratch code
 
@@ -1165,4 +1207,278 @@ Proof.
       (fun s _ c H => match H with end)).
   - intros s Hs; specialize (Hs _ (or_introl eq_refl)); cbn in *; f_equal; lia.
 Qed.
+```
+
+`LevelEntail.v`, batch 3, compiled the same way with `-R <its directory> LV`
+beside `LevelVars.v`:
+
+```coq
+From Stdlib Require Import List Lia PeanoNat ZArith Bool.
+From LV Require Import LevelVars.
+
+(** * Level expressions as maxima of atoms *)
+
+(** A node is a level variable or the constant zero; an atom is a node
+    plus an offset, and a level expression is the maximum of its atoms. *)
+Definition node : Type := option nat.
+Definition atom : Type := (node * nat)%type.
+
+Definition nval (s : nat -> nat) (u : node) : nat := match u with None => 0 | Some x => s x end.
+Definition aval (s : nat -> nat) (a : atom) : nat := nval s (fst a) + snd a.
+
+Fixpoint lnf (e : lvl) : list atom :=
+  match e with
+  | LVar n => cons (Some n, 0) nil
+  | LNum k => cons (None, k) nil
+  | LSucc e => map (fun a => (fst a, S (snd a))) (lnf e)
+  | LMax e1 e2 => lnf e1 ++ lnf e2
+  end.
+
+Lemma lnf_le s e a : In a (lnf e) -> aval s a <= leval s e.
+Proof.
+  revert a; induction e as [n | k | e IH | e1 IH1 e2 IH2]; cbn; intros a Ha.
+  - destruct Ha as [<- | []]; unfold aval; cbn; lia.
+  - destruct Ha as [<- | []]; unfold aval; cbn; lia.
+  - apply in_map_iff in Ha as (b & <- & Hb); specialize (IH _ Hb); unfold aval in *; cbn; lia.
+  - apply in_app_or in Ha as [Ha | Ha]; [specialize (IH1 _ Ha) | specialize (IH2 _ Ha)]; lia.
+Qed.
+
+Lemma lnf_attained s e : exists a, In a (lnf e) /\ aval s a = leval s e.
+Proof.
+  induction e as [n | k | e IH | e1 IH1 e2 IH2]; cbn.
+  - exists (Some n, 0); split; [left; reflexivity | unfold aval; cbn; lia].
+  - exists (None, k); split; [left; reflexivity | reflexivity].
+  - destruct IH as (a & Ha & E); exists (fst a, S (snd a)); split; [apply (in_map (fun a => (fst a, S (snd a))) _ _ Ha) |].
+    unfold aval in *; cbn; lia.
+  - destruct IH1 as (a1 & H1 & E1), IH2 as (a2 & H2 & E2).
+    destruct (Nat.le_ge_cases (leval s e1) (leval s e2)).
+    + exists a2; split; [apply in_or_app; right; exact H2 | lia].
+    + exists a1; split; [apply in_or_app; left; exact H1 | lia].
+Qed.
+
+(** * Constraints as weighted edges *)
+
+(** An edge [(u, v, w)] says [u ≤ v + w], with [w] an integer. *)
+Definition edge : Type := (node * node * Z)%type.
+
+Definition evalid (s : nat -> nat) (ed : edge) : Prop :=
+  let '(u, v, w) := ed in (Z.of_nat (nval s u) <= Z.of_nat (nval s v) + w)%Z.
+
+(** [a + k ≤ b] for atoms. *)
+Definition aedge (k : nat) (a b : atom) : edge :=
+  (fst a, fst b, (Z.of_nat (snd b) - Z.of_nat (snd a) - Z.of_nat k)%Z).
+
+(** [e1 + k ≤ e2] gives an edge from each atom of [e1] when [e2] is one
+    atom. A maximum on the right is a disjunction, which edges cannot
+    say, and such a constraint gives none. *)
+Definition le_edges (k : nat) (e1 e2 : lvl) : list edge :=
+  match lnf e2 with
+  | cons b nil => map (fun a => aedge k a b) (lnf e1)
+  | _ => nil
+  end.
+
+Lemma le_edges_valid s k e1 e2 : leval s e1 + k <= leval s e2 ->
+  forall ed, In ed (le_edges k e1 e2) -> evalid s ed.
+Proof.
+  intros H ed; unfold le_edges.
+  destruct (lnf_attained s e2) as (b' & Hb' & Eb).
+  destruct (lnf e2) as [| b [| b2 l]]; [intros [] | | intros []].
+  destruct Hb' as [<- | []]; intros Hin; apply in_map_iff in Hin as (a & <- & Ha).
+  pose proof (lnf_le s _ _ Ha); unfold evalid, aedge, aval in *; lia.
+Qed.
+
+Definition cedges (c : cstr) : list edge :=
+  match c with
+  | CLt e1 e2 => le_edges 1 e1 e2
+  | CLe e1 e2 => le_edges 0 e1 e2
+  | CEq e1 e2 => le_edges 0 e1 e2 ++ le_edges 0 e2 e1
+  end.
+
+Lemma cedges_valid s c : csat1 s c -> forall ed, In ed (cedges c) -> evalid s ed.
+Proof.
+  destruct c; cbn; intros H ed Hin.
+  - apply (le_edges_valid _ 1 e1 e2); [lia | exact Hin].
+  - apply (le_edges_valid _ 0 e1 e2); [lia | exact Hin].
+  - apply in_app_or in Hin as [Hin | Hin]; [apply (le_edges_valid _ 0 e1 e2) | apply (le_edges_valid _ 0 e2 e1)];
+      (lia || exact Hin).
+Qed.
+
+Definition enodes (E : list edge) : list node :=
+  flat_map (fun ed => let '(u, v, _) := ed in cons u (cons v nil)) E.
+
+(** The constraints' edges, and [0 ≤ u] for each node of them and of
+    [us]. *)
+Definition gedges (C : list cstr) (us : list node) : list edge :=
+  let E := flat_map cedges C in E ++ map (fun u => (None, u, 0%Z)) (us ++ enodes E).
+
+Lemma gedges_valid s C us : csat s C -> forall ed, In ed (gedges C us) -> evalid s ed.
+Proof.
+  intros Hs ed Hin; apply in_app_or in Hin as [Hin | Hin].
+  - apply in_flat_map in Hin as (c & Hc & Hin); exact (cedges_valid _ _ (Hs _ Hc) _ Hin).
+  - apply in_map_iff in Hin as (u & <- & _); cbn; lia.
+Qed.
+
+(** * Shortest paths *)
+
+Definition node_eqb (u v : node) : bool :=
+  match u, v with
+  | None, None => true
+  | Some x, Some y => Nat.eqb x y
+  | _, _ => false
+  end.
+
+Lemma node_eqb_eq u v : node_eqb u v = true -> u = v.
+Proof. destruct u, v; cbn; try discriminate; [intros E; apply Nat.eqb_eq in E; subst |]; reflexivity. Qed.
+
+Definition omin (o : option Z) (z : Z) : option Z :=
+  match o with Some y => Some (Z.min y z) | None => Some z end.
+
+(** One round of Bellman–Ford: [d v] bounds [u ≤ v + d v] for a fixed
+    source [u]. *)
+Definition relax (E : list edge) (d : node -> option Z) (v : node) : option Z :=
+  fold_left (fun acc ed => let '(a, b, w) := ed in
+    if node_eqb b v then match d a with Some z => omin acc (z + w) | None => acc end else acc)
+    E (d v).
+
+Definition dist (E : list edge) (n : nat) (u : node) : node -> option Z :=
+  Nat.iter n (relax E) (fun v => if node_eqb v u then Some 0%Z else None).
+
+Definition fuel (E : list edge) : nat := S (length E).
+
+Definition sound_from (s : nat -> nat) (u : node) (d : node -> option Z) : Prop :=
+  forall v z, d v = Some z -> (Z.of_nat (nval s u) <= Z.of_nat (nval s v) + z)%Z.
+
+Lemma relax_sound s E d u : (forall ed, In ed E -> evalid s ed) -> sound_from s u d ->
+  sound_from s u (relax E d).
+Proof.
+  intros HE Hd v; unfold relax.
+  enough (G : forall L acc, (forall ed, In ed L -> evalid s ed) ->
+    (forall z, acc = Some z -> (Z.of_nat (nval s u) <= Z.of_nat (nval s v) + z)%Z) ->
+    forall z, fold_left (fun acc ed => let '(a, b, w) := ed in
+      if node_eqb b v then match d a with Some z => omin acc (z + w) | None => acc end else acc) L acc = Some z ->
+    (Z.of_nat (nval s u) <= Z.of_nat (nval s v) + z)%Z) by exact (G E (d v) HE (Hd v)).
+  induction L as [| [[a b] w] L IH]; cbn; intros acc HL Hacc; [exact Hacc |].
+  apply IH; [intros ed Hed; apply HL; right; exact Hed |].
+  destruct (node_eqb b v) eqn:Eb; [apply node_eqb_eq in Eb; subst b | exact Hacc].
+  destruct (d a) as [z0 |] eqn:Ea; [| exact Hacc].
+  pose proof (Hd _ _ Ea) as H1; pose proof (HL _ (or_introl eq_refl)) as H2; cbn in H2.
+  intros z Hz; destruct acc as [y |]; cbn in Hz; injection Hz as <-; [specialize (Hacc y eq_refl) |]; lia.
+Qed.
+
+Lemma dist_sound s E n u : (forall ed, In ed E -> evalid s ed) -> sound_from s u (dist E n u).
+Proof.
+  intros HE; induction n as [| n IH]; [| exact (relax_sound _ _ _ _ HE IH)].
+  intros v z; cbn; destruct (node_eqb v u) eqn:Ev; [| discriminate].
+  apply node_eqb_eq in Ev; subst v; intros [= <-]; lia.
+Qed.
+
+(** * The decision *)
+
+(** [a + k ≤ b] along a path. *)
+Definition aentails (E : list edge) (k : nat) (a b : atom) : bool :=
+  match dist E (fuel E) (fst a) (fst b) with
+  | Some z => Z.leb (z + Z.of_nat (snd a) + Z.of_nat k) (Z.of_nat (snd b))
+  | None => false
+  end.
+
+(** A cycle of negative weight: no assignment meets the constraints. *)
+Definition incons (E : list edge) : bool :=
+  existsb (fun u => match dist E (fuel E) u u with Some z => Z.ltb z 0 | None => false end) (enodes E).
+
+(** [e1 + k ≤ e2] under [C]: the constraints are inconsistent, or each
+    atom of [e1] plus [k] is below some atom of [e2] along a path. *)
+Definition entails_k (C : list cstr) (k : nat) (e1 e2 : lvl) : bool :=
+  let E := gedges C (map fst (lnf e1 ++ lnf e2)) in
+  incons E || forallb (fun a => existsb (fun b => aentails E k a b) (lnf e2)) (lnf e1).
+
+Theorem entails_k_sound C k e1 e2 : entails_k C k e1 e2 = true ->
+  forall s, csat s C -> leval s e1 + k <= leval s e2.
+Proof.
+  unfold entails_k; set (E := gedges _ _); intros H s Hs.
+  pose proof (gedges_valid s C (map fst (lnf e1 ++ lnf e2)) Hs) as HE; fold E in HE.
+  apply orb_true_iff in H as [H | H].
+  - exfalso; apply existsb_exists in H as (u & _ & Hu).
+    destruct (dist E (fuel E) u u) as [z |] eqn:Ez; [| discriminate].
+    apply Z.ltb_lt in Hu; pose proof (dist_sound _ _ (fuel E) u HE u z Ez); lia.
+  - destruct (lnf_attained s e1) as (a & Ha & Ea).
+    rewrite forallb_forall in H; specialize (H a Ha).
+    apply existsb_exists in H as (b & Hb & Hab); pose proof (lnf_le s _ _ Hb).
+    unfold aentails in Hab; destruct (dist E (fuel E) (fst a) (fst b)) as [z |] eqn:Ez; [| discriminate].
+    apply Z.leb_le in Hab; pose proof (dist_sound _ _ (fuel E) _ HE _ z Ez).
+    unfold aval in *; lia.
+Qed.
+
+Definition centails (C : list cstr) (c : cstr) : bool :=
+  match c with
+  | CLt e1 e2 => entails_k C 1 e1 e2
+  | CLe e1 e2 => entails_k C 0 e1 e2
+  | CEq e1 e2 => entails_k C 0 e1 e2 && entails_k C 0 e2 e1
+  end.
+
+Theorem centails_sound C c : centails C c = true -> forall s, csat s C -> csat1 s c.
+Proof.
+  destruct c; cbn; intros H s Hs.
+  - pose proof (entails_k_sound _ _ _ _ H s Hs); lia.
+  - pose proof (entails_k_sound _ _ _ _ H s Hs); lia.
+  - apply andb_true_iff in H as [H1 H2].
+    pose proof (entails_k_sound _ _ _ _ H1 s Hs); pose proof (entails_k_sound _ _ _ _ H2 s Hs); lia.
+Qed.
+
+(** The side condition of level substitution. *)
+Definition lentails_dec (C' : list cstr) (th : nat -> lvl) (C : list cstr) : bool :=
+  forallb (fun c => centails C' (csub th c)) C.
+
+Theorem lentails_dec_sound C' th C : lentails_dec C' th C = true -> lentails C' th C.
+Proof.
+  intros H s Hs c Hc; apply csat1_csub.
+  unfold lentails_dec in H; rewrite forallb_forall in H; exact (centails_sound _ _ (H c Hc) s Hs).
+Qed.
+
+(** * The rules with decided side conditions *)
+
+Lemma pty_lift_dec C G e1 e2 a : entails_k C 0 e1 e2 = true ->
+  PTyping C G a (pSort e1) -> PTyping C G (pLift e1 e2 a) (pSort e2).
+Proof. intros H; apply pty_lift; intros s Hs; pose proof (entails_k_sound _ _ _ _ H s Hs); lia. Qed.
+
+Lemma pty_cU_dec C G e j : PWfCtx C G -> entails_k C 1 j e = true -> PTyping C G (pcU e j) (pSort e).
+Proof. intros HG H; apply pty_cU; [exact HG |]; intros s Hs; pose proof (entails_k_sound _ _ _ _ H s Hs); lia. Qed.
+
+Theorem ptyping_lsub_dec C C' th G t A : lentails_dec C' th C = true -> PTyping C G t A ->
+  PTyping C' (map (plsub th) G) (plsub th t) (plsub th A).
+Proof. intros H; apply ptyping_lsub, lentails_dec_sound, H. Qed.
+
+(** * Examples *)
+
+(** [up], its side condition decided. *)
+Example up_typed_dec : PTyping up_cstr nil up_body up_type.
+Proof.
+  apply pty_lam; [apply pwf_sort, pwf_nil |].
+  apply pty_lift_dec; [reflexivity |].
+  apply (pty_var _ _ _ (pSort (LVar 0))); [apply pwf_cons; [apply pwf_nil | apply pwf_sort, pwf_nil] | exact (pin_here nil (pSort (LVar 0)))].
+Qed.
+
+(** Its instance at [a] and [max(a, b)], the condition decided. *)
+Example up_at_max_dec : PTyping nil nil (plsub up_at up_body) (plsub up_at up_type).
+Proof. exact (ptyping_lsub_dec up_cstr nil up_at _ _ _ eq_refl up_typed_dec). Qed.
+
+(** Along a path, through a maximum on the left, from a constant, under a
+    successor, and from inconsistent constraints. *)
+Example entails_path : entails_k (cons (CLe (LVar 0) (LVar 1)) (cons (CLt (LVar 1) (LVar 2)) nil)) 1 (LVar 0) (LVar 2) = true.
+Proof. reflexivity. Qed.
+
+Example entails_max_left : entails_k (cons (CLe (LVar 0) (LVar 2)) (cons (CLe (LVar 1) (LVar 2)) nil)) 0 (LMax (LVar 0) (LVar 1)) (LVar 2) = true.
+Proof. reflexivity. Qed.
+
+Example entails_const : entails_k nil 1 (LNum 0) (LSucc (LVar 0)) = true.
+Proof. reflexivity. Qed.
+
+Example entails_incons : entails_k (cons (CLt (LVar 0) (LVar 0)) nil) 0 (LNum 5) (LNum 0) = true.
+Proof. reflexivity. Qed.
+
+(** Refused: a maximum on the right of a constraint gives no edge, so
+    [u ≤ max(v, w)] does not follow from itself. Complete reasoning
+    needs its disjunction (part 5). *)
+Example entails_max_right_refused :
+  entails_k (cons (CLe (LVar 0) (LMax (LVar 1) (LVar 2))) nil) 0 (LVar 0) (LMax (LVar 1) (LVar 2)) = false.
+Proof. reflexivity. Qed.
 ```

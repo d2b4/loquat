@@ -981,7 +981,13 @@ runs before the work that depends on it
   uses, one such list always existing; the instance a well-formed
   D5-Sig signature, a constant's rule, and Stab, Norm and Safe from
   D5-Sig's at an instance; judgments over a signature have no local
-  context, as D5-Sig's have none.
+  context, as D5-Sig's have none. Batch 3, 2026-11-17: entailment of
+  `≤`, `<` and `=` by the constraints decided soundly, by shortest
+  paths over the constraints whose right side is one atom, accepting
+  also when a cycle has negative weight; the rules' side conditions
+  and level substitution's then close by computation; a maximum on
+  the right of a constraint is dropped, so the decision is not
+  complete.
 
 ## Coherence defects
 
