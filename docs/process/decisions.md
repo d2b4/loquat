@@ -17,6 +17,27 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-16: how the global signature over D5 (item 7 of the owner's
+  decision below) is built. Options: (a) a variant row with its own
+  terms, a constant former and δ-reduction, restating D5's syntax and
+  metatheory, which the rule against starting from a copy
+  (`systems-and-layers.md`) forbids unless each part comes from a
+  library, and most of D5's are not yet generic over its terms; (b)
+  contexts with definitions (let-bound variables), which changes D5's
+  judgments, against the owner's "D5 itself unchanged"; (c) judgments
+  over a signature defined as D5's judgments of its elaboration: axioms
+  and opaque constants are variables of a context, definitions are
+  substituted by their bodies. Chosen: (c), the row D5-Sig, its files
+  in `MLTTTarget/Signature/`: D5 is unchanged, δ holds as conversion
+  and an opaque constant does not unfold, and each of Stab, Safe, Norm
+  and Dec is D5's carried through the elaboration, as D4's are D3's in
+  its contexts. Its cost is that definitions are inlined, so a term's
+  elaboration can be larger than the term; a checker would unfold
+  lazily, which (a) would show, and which stays open. Reversing it
+  costs the files of `docs/plans/d5-signature.md`'s landed parts.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+
 - 2026-11-16: which statement of function extensionality D5 gets as a
   type (item 5 of the owner's decision below), and where it is held.
   Options for the statement: (a) the HoTT book's Axiom 2.9.3, `happly`

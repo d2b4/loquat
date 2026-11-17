@@ -159,6 +159,9 @@ also goes into its standards.
 - `The reference eqn was not found` in a `CartesianTarget` file that imports C1a-Conj's `Normal` or `Clauses`: `eqn` is C1a's (`CartesianInterval.Normal`), which C1a-Conj's `Normal` imports without exporting. Import `CartesianInterval`'s `Unify`, which exports it, before C1a-Conj's modules, so that theirs shadow C1a's. (2026-11-12)
 - `The variable cread_cle was not found` in a C5 copy of a C4 file, or `cbool`, `cs1`, `cglue`, `ccanon` and other C3 or C1a names clashing when restated in C4: the next rung names its own declarations alike. C4's `Syntax.v` names its codes `cU`, `cbool`, `cs1`, `cpi`, `csigma`, `cpath`, `cglue`, `clift`, so C3's predicates are `cboolean` and `s1per` there, and `ccanon` is `FacesCanon.v`'s, which `Evaluation.v` uses; C5's `Domain.v` names a function `cread`, so C5's predicate of a computation reading a code is `creadc`, with lemmas `creadc_cle`, `creadc_ext`, `creadc_seq`. First `grep -rnw <name>` over the rung's directory and the one below. (2026-11-12)
 
+- `Unable to unify "WfTypeAlg ?Γ tNat" with "WfTypeDecl ε tNat"` at `apply wfTypeNat` in a D-ladder file that also uses algorithmic conversion: `Require Import AlgorithmicJudgments` brings the algorithmic judgments' constructors, named as the declarative ones, into scope after them. `Require` the algorithmic modules without `Import`, and `Import` their instance module (`AlgorithmicInstances.AlgorithmicTypedConvData`) just before the proof that needs it. (2026-11-16)
+- `Syntax error: [filtered_import] expected after [export_token]` at `Require Import Definition`: `Definition` is a keyword, so a file `Definition.v` cannot be imported by its short name; name the file otherwise (2026-11-16)
+
 ## Grep and tooling
 
 ### Grep and search

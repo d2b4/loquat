@@ -1,0 +1,76 @@
+(** Examples of a signature over D5: an axiom [n : ℕ], an opaque
+    constant [c := 0 : ℕ] and a definition [d := S n : ℕ], declared in
+    that order. The signature is well formed, it elaborates to the
+    context of [n] and [c], the definition elaborates to its body, its
+    constant has its type, and it unfolds: [d] is convertible to [S n];
+    the opaque constant does not: [c] is not convertible to [0].
+
+    Source: Written here, for the signatures of
+    MLTTTarget.Signature.Judgments.
+
+    System: MLTTTarget. Layer: specification.
+
+    License: MIT. *)
+
+From Loquat.MLTTTarget.Syntax Require Import All.
+From Loquat.MLTTTarget Require Import GenericTyping DeclarativeTyping
+  DeclarativeInstances.
+From Loquat.MLTTTarget Require AlgorithmicJudgments AlgorithmicInstances.
+From Loquat.MLTTTarget.Algorithmic Require Import ConvCompleteness.
+From Loquat.MLTTTarget.Signature Require Import Judgments Properties.
+Import DeclarativeTypingData.
+
+(** [n : ℕ], then [c := 0 : ℕ], then [d := S n : ℕ]; in [d]'s body,
+    [n] is the variable 1, past [c]. *)
+Definition sig_nat : signature :=
+  cons (SigDef tNat (tSucc (tRel 1)))
+    (cons (SigOpaque tNat tZero) (cons (SigAxiom tNat) nil)).
+
+Example wf_sig_nat : WfSig sig_nat.
+Proof.
+  assert (H0 : [ |-[ de ] ε ,, tNat ])
+    by (apply concons; [exact connil | apply wfTypeNat; exact connil]).
+  assert (H1 : [ |-[ de ] ε ,, tNat ,, tNat ])
+    by (apply concons; [exact H0 | now apply wfTypeNat]).
+  unfold sig_nat; apply wfSigDef;
+    [apply wfSigOpaque; [apply wfSigAxiom; [constructor|] | |] | |];
+    unfold SigWfType, SigTyping; cbn.
+  all: try (apply wfTypeNat; first [exact connil | assumption]).
+  - now apply wfTermZero.
+  - apply wfTermSucc. exact (wfVar H1 (in_there _ _ _ _ (in_here _ _))).
+Qed.
+
+(** The elaboration: the context of [n] and [c], and [d] replaced by
+    its body, in which [n] is the variable 1. *)
+Example sig_ctx_nat : sig_ctx sig_nat = ε ,, tNat ,, tNat.
+Proof. reflexivity. Qed.
+
+Example sig_subst_nat_def : (tRel 0)[sig_subst sig_nat] = tSucc (tRel 1).
+Proof. reflexivity. Qed.
+
+(** [d] is a natural number, and so is its successor. *)
+Example ty_sig_def : SigTyping sig_nat (tRel 0) tNat.
+Proof. exact (sig_def_typed wf_sig_nat). Qed.
+
+Example ty_sig_def_succ : SigTyping sig_nat (tSucc (tRel 0)) tNat.
+Proof. exact (wfTermSucc ty_sig_def). Qed.
+
+(** δ: [d] unfolds to [S n], where [n] is now the variable 2. *)
+Example conv_sig_delta : SigConvTerm sig_nat (tRel 0) (tSucc (tRel 2)) tNat.
+Proof. exact (sig_delta wf_sig_nat). Qed.
+
+(** An opaque constant does not unfold: [c] is not convertible to its
+    body [0], since its elaboration is a variable, and a variable and
+    zero are not convertible at ℕ (by completeness of D5's algorithmic
+    conversion). *)
+Import AlgorithmicInstances.AlgorithmicTypedConvData.
+
+Example not_conv_sig_opaque : ~ inhabited (SigConvTerm sig_nat (tRel 1) tZero tNat).
+Proof.
+  unfold SigConvTerm; cbn; intros [h]; destruct (algo_conv_tm_complete h) as [h'].
+  inversion h' as [? ? t' ? u' ? A' rA rt ru hh]; subst.
+  apply red_whnf in rA; [|constructor]; apply red_whnf in rt; [|do 2 constructor];
+    apply red_whnf in ru; [|constructor]; subst.
+  inversion hh; subst.
+  all: match goal with H : _ |- _ => solve [inversion H] end.
+Qed.
