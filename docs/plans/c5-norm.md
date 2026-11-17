@@ -33,10 +33,17 @@ in its commit message.
         sums and identity types, new, then the fundamental lemma
         (`GluingFundamental.v`), in parts, in order:
         - (n5d5e3) Sums, in parts, in order:
-          - (n5d5e3b) The eliminator: `sumrec` glued at a scrutinee
-            reading an injection (its branch at the payload) and at a
-            neutral (the reflection of the `sumrec` of its readbacks),
-            and its rule.
+          - (n5d5e3b) The eliminator, in parts, in order:
+            - (n5d5e3b2) `sumrec` glued at a head of the glued
+              substitution reading an injection: its branch at the
+              payload, under `genv_payload`, moved along `E_sumrec_inl`
+              and `E_sumrec_inr`.
+            - (n5d5e3b3) At a head reading a neutral: the reflection of
+              the `sumrec` of its readbacks, the branches read back under
+              the part's variable.
+            - (n5d5e3b4) The rule `gsem_T_sumrec`, by the cases of
+              `gsum_head`, moved along the model to the instance's
+              closure, as `gsem_T_natrec` is.
         - (n5d5e4) Identity types: formation, pairs, J and the code.
         - (n5d5e5) The fundamental lemma (`GluingFundamental.v`).
   - (n5e) Soundness and normalization, C4's `Soundness.v` and the
