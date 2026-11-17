@@ -156,14 +156,6 @@ identical theories/MLTTTarget/LogicalRelation/Introductions/Sigma.v theories/MLT
 identical theories/MLTTTarget/LogicalRelation/Introductions/SigmaEta.v theories/MLTTUniverses/LogicalRelation/Introductions/SigmaEta.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/SigmaPair.v theories/MLTTUniverses/LogicalRelation/Introductions/SigmaPair.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Universe.v theories/MLTTUniverses/LogicalRelation/Introductions/Universe.v
-identical theories/MLTTTarget/LogicalRelation/Definition/Empty.v theories/MLTTUniverses/LogicalRelation/Definition/Empty.v
-identical theories/MLTTTarget/LogicalRelation/Definition/Id.v theories/MLTTUniverses/LogicalRelation/Definition/Id.v
-identical theories/MLTTTarget/LogicalRelation/Definition/Nat.v theories/MLTTUniverses/LogicalRelation/Definition/Nat.v
-identical theories/MLTTTarget/LogicalRelation/Definition/Neutral.v theories/MLTTUniverses/LogicalRelation/Definition/Neutral.v
-identical theories/MLTTTarget/LogicalRelation/Definition/Pi.v theories/MLTTUniverses/LogicalRelation/Definition/Pi.v
-identical theories/MLTTTarget/LogicalRelation/Definition/Prelude.v theories/MLTTUniverses/LogicalRelation/Definition/Prelude.v
-identical theories/MLTTTarget/LogicalRelation/Definition/Sig.v theories/MLTTUniverses/LogicalRelation/Definition/Sig.v
-identical theories/MLTTTarget/LogicalRelation/Definition/Universe.v theories/MLTTUniverses/LogicalRelation/Definition/Universe.v
 identical theories/MLTTTarget/TypingProperties/ConvCtx.v theories/MLTTUniverses/TypingProperties/ConvCtx.v
 identical theories/MLTTTarget/TypingProperties/Boundary.v theories/MLTTUniverses/TypingProperties/Boundary.v
 identical theories/MLTTTarget/TypingProperties/DeclarativeBoundaries.v theories/MLTTUniverses/TypingProperties/DeclarativeBoundaries.v

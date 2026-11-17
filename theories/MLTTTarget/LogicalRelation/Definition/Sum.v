@@ -4,7 +4,7 @@
     neutrals, given the term relations of the two summands.
 
     Source: Written here, in the form of the identity types' case
-    (MLTTTarget.LogicalRelation.Definition.Id, after LogRel-Coq at
+    (LibLogRel.LogRelIdProp, after LogRel-Coq at
     commit 9ca549d, its IdRedTyPack, IdPropEq and IdRedTmEq): a
     positive type whose summands' relations are parameters, as the
     carrier's relation is for identity types, holding in the context

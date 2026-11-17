@@ -3,7 +3,7 @@
     both to [tFalse], or to convertible neutrals.
 
     Source: Written here, in the form of the natural numbers' case
-    (MLTTTarget.LogicalRelation.Definition.Nat, after LogRel-Coq at
+    (LibLogRel.LogRelNatProp, after LogRel-Coq at
     commit 9ca549d, its NatRedTy, NatRedTmEq and NatPropEq), with no
     recursive case, so that the two relations need not be mutual.
 

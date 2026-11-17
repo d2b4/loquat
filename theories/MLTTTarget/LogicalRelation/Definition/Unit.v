@@ -4,7 +4,7 @@
     terms of the unit type are convertible.
 
     Source: Written here, in the form of the empty type's case
-    (MLTTTarget.LogicalRelation.Definition.Empty, after LogRel-Coq at
+    (LibLogRel.LogRelEmptyProp, after LogRel-Coq at
     commit 9ca549d), with each side reducible on its own, as the
     functions of the Π case are, since η makes their conversion
     follow from their typing.

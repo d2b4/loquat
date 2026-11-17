@@ -63,18 +63,10 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/ExamplesAxioms.v` | written | `MLTTUnivalence/Examples.v`, with univalence at the code of a sum |
 | `MLTTTarget/Funext.v` | written | `LibLogRel/FunextAxiom.v` and `LibLogRel/FunextAxiomTyping.v` at D5's terms and generic typing interface (HoTT book, section 4.9, Definition 4.9.1) |
 | `MLTTTarget/ExamplesFunext.v` | written | Examples of `Funext.v`, with the axiom applied to the constant family of the code of unit over the code of ℕ |
-| `MLTTTarget/LogicalRelation/Definition/Prelude.v` | written | `MLTTUniverses/LogicalRelation/Definition/Prelude.v`, unchanged but for its imports; the definitions moved to `LibLogRel/LogRelPreludeProp.v` on 2026-11-14, named here for this system's terms |
-| `MLTTTarget/LogicalRelation/Definition/Universe.v` | written | `MLTTUniverses/LogicalRelation/Definition/Universe.v`, unchanged but for its imports; the definitions moved to `LibLogRel/LogRelUniverseProp.v` on 2026-11-14, named here for this system's terms |
-| `MLTTTarget/LogicalRelation/Definition/Neutral.v` | written | `MLTTUniverses/LogicalRelation/Definition/Neutral.v`, unchanged but for its imports; the definitions moved to `LibLogRel/LogRelNeutralProp.v` on 2026-11-14, named here for this system's terms |
-| `MLTTTarget/LogicalRelation/Definition/Pi.v` | written | `MLTTUniverses/LogicalRelation/Definition/Pi.v`, unchanged but for its imports; the definitions moved to `LibLogRel/LogRelPiProp.v` on 2026-11-14, named here for this system's terms |
-| `MLTTTarget/LogicalRelation/Definition/Sig.v` | written | `MLTTUniverses/LogicalRelation/Definition/Sig.v`, unchanged but for its imports; the definitions moved to `LibLogRel/LogRelSigProp.v` on 2026-11-14, named here for this system's terms |
-| `MLTTTarget/LogicalRelation/Definition/Nat.v` | written | `MLTTUniverses/LogicalRelation/Definition/Nat.v`, unchanged but for its imports; the definitions moved to `LibLogRel/LogRelNatProp.v` on 2026-11-14, named here for this system's terms |
-| `MLTTTarget/LogicalRelation/Definition/Empty.v` | written | `MLTTUniverses/LogicalRelation/Definition/Empty.v`, unchanged but for its imports; the definitions moved to `LibLogRel/LogRelEmptyProp.v` on 2026-11-14, named here for this system's terms |
-| `MLTTTarget/LogicalRelation/Definition/Id.v` | written | `MLTTUniverses/LogicalRelation/Definition/Id.v`, unchanged but for its imports; the definitions moved to `LibLogRel/LogRelIdProp.v` on 2026-11-14, named here for this system's terms |
-| `MLTTTarget/LogicalRelation/Definition/Unit.v` | written | The unit type's case, in the form of `MLTTTarget/LogicalRelation/Definition/Empty.v`, each side reducible on its own since unit has η |
-| `MLTTTarget/LogicalRelation/Definition/Bool.v` | written | The booleans' case, in the form of `MLTTTarget/LogicalRelation/Definition/Nat.v` with no recursive case |
-| `MLTTTarget/LogicalRelation/Definition/Sum.v` | written | The sums' case, in the form of `MLTTTarget/LogicalRelation/Definition/Id.v`, with the summands' relations as parameters |
-| `MLTTTarget/LogicalRelation/Definition/Def.v` | written | `MLTTUniverses/LogicalRelation/Definition/Def.v`, with the cases of unit, booleans and sums |
+| `MLTTTarget/LogicalRelation/Definition/Unit.v` | written | The unit type's case, in the form of `LibLogRel/LogRelEmptyProp.v`, each side reducible on its own since unit has η |
+| `MLTTTarget/LogicalRelation/Definition/Bool.v` | written | The booleans' case, in the form of `LibLogRel/LogRelNatProp.v` with no recursive case |
+| `MLTTTarget/LogicalRelation/Definition/Sum.v` | written | The sums' case, in the form of `LibLogRel/LogRelIdProp.v`, with the summands' relations as parameters |
+| `MLTTTarget/LogicalRelation/Definition/Def.v` | written | `MLTTUniverses/LogicalRelation/Definition/Def.v`, with the cases of unit, booleans and sums; with it, the names of the cases' data from `LibLogRel`, in a file of their own each until 2026-11-17 |
 | `MLTTTarget/LogicalRelation/Examples.v` | written | Two of the examples of `MLTTUniverses/LogicalRelation/Examples.v`, and a sum of the booleans and unit with a left injection into it |
 | `MLTTTarget/LogicalRelation/Escape.v` | written | `MLTTUniverses/LogicalRelation/Escape.v`, with the cases of unit, booleans and sums; since 2026-11-14 the shared cases are `LibLogRel/LogRelEscapeCasesProp.v`'s |
 | `MLTTTarget/LogicalRelation/Cumulativity.v` | written | `MLTTUniverses/LogicalRelation/Cumulativity.v`, with the cases of unit, booleans and sums |
