@@ -20,10 +20,21 @@ the work it names lands or its question is answered. Not here:
 - pitfalls met in proofs or tools, which go in
   [pitfalls.md](pitfalls.md) (owner decision of 2026-10-21).
 
-- 2026-10-20: D4's Cons, and D5's once D5's other cells are done, are
-  blocked on the owner's choice of a model in which univalence and
-  resizing hold (owner decision of 2026-10-20, in
-  [decisions.md](decisions.md)).
+- 2026-11-16: the owner's priorities and features for D5
+  ([decisions.md](decisions.md), owner decision of 2026-11-16): D5's
+  Cons in the empty context and an experiment timing D5's deciders
+  first, then function extensionality as a D5 type, a global
+  signature, inductive families and two higher inductive types, in
+  the features slot of `selecting-work.md`.
+- 2026-11-16: D4's and D5's Cons under the axioms go by the route of
+  the owner's decision of 2026-11-16 ([decisions.md](decisions.md)):
+  univalence by translating D4 and D5 into C5, once C5's Norm, Dec and
+  Cons are done; resizing by a D5 lemma that excluded middle for
+  propositions at a level implies `Resize` there (startable now), and
+  a model on paper. The citations of that entry (de Jong and Escardó,
+  arXiv 2111.00482, p. 8:2, 8:3 and Proposition 2.7 (i); Kapulkin and
+  Lumsdaine, arXiv 1211.2851) are the owner's, to check against the
+  works before a header or the map cites them.
 - 2026-10-19: deduplication of the ladder into `LibLogRel` (owner
   decision of 2026-10-19, in [decisions.md](decisions.md)). The groups
   already moved are in `git log -- theories/LibLogRel`, whose commits
@@ -46,7 +57,9 @@ the work it names lands or its question is answered. Not here:
   - Global definitions that unfold: a variant of D2 with a signature of
     global constants and δ-unfolding, with its Stab, Norm and Dec. A
     checker for UniMath-style developments needs them; McTT's upstream
-    has Σ and identity types but no unfolding definitions.
+    has Σ and identity types but no unfolding definitions. Built over
+    D5 instead, with opaque constants and typed axioms, as item 7 of
+    the owner's decision of 2026-11-16 (line of that date above).
   - Russell surface over a Tarski core: a variant of D3 with cumulative
     Russell universes, and a translation into D3 that inserts `El` and
     lifts, with a conservativity statement, as a `<Source>_to_<Target>`
@@ -63,7 +76,9 @@ the work it names lands or its question is answered. Not here:
   - An extracted checker: extract D2's decision procedures, and later
     D5's, with Rocq extraction, run them on example terms, large ones
     included, and record running times, to tell whether the
-    logical-relation route scales to UniMath-size terms.
+    logical-relation route scales to UniMath-size terms. Item 6 of
+    the owner's decision of 2026-11-16 times D5's deciders by
+    `vm_compute` instead, extraction being the owner's to approve.
   - Universe polymorphism and level inference, later: a variant with
     level variables and constraints, and a checked constraint solver.
     References: Felicissimo and Blanqui, Predicativize (LMCS 20(3),

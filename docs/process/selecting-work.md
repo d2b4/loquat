@@ -24,6 +24,20 @@ The second-user condition of
 ("Extract at the second user") applies: only statements that hold
 unchanged in two systems move.
 
+**Owner priorities and features for D5** (owner decision of
+2026-11-16, in [decisions.md](decisions.md), with how it is read).
+Items 4 and 6 of that decision, D5's consistency and canonicity in
+the empty context and the experiment timing D5's deciders, come after
+a review that is due, the refactoring slot and a coherence defect
+(items 0 and 1 below), and ahead of the list's other items. Its items
+5, 7, 8 and 9 (function extensionality as a D5 type, a global
+signature, inductive families, two higher inductive types) take a
+features slot, open once items 4 and 6 are done: when neither of the last two batches on `main` is a
+features batch (commit messages beginning "Feature (D5):"), the next
+batch, after a review that is due and the refactoring slot, is the
+first of those items, in that order, that can be started. Remove this
+paragraph when item 9 lands.
+
 Take the first item in this list that can be started:
 
 0. **A review, when one is due** ([reviewing.md](reviewing.md)).

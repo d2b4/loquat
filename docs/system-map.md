@@ -333,10 +333,10 @@ Notes.
 - D4's Stab, Safe, Norm and Dec are D3's theorems applied in D4's
   contexts, where the axioms stay variables of their types; a term can
   be stuck on an axiom, as the centre of univalence is. Cons is
-  `absent`: D3's is about the empty context, and
-  consistency with univalence needs a model, which nobody has
-  formalized here; it is blocked on the owner's choice of route
-  (backlog, 2026-10-20).
+  `absent`: consistency under the axioms needs a model. Route (owner,
+  decisions.md, 2026-11-16): univalence by a translation into C5, after
+  C5's Norm, Dec and Cons; resizing by a D5 lemma from excluded middle
+  and a model on paper.
 - D5 is D3 restated in `MLTTTarget/` (ledger file `MLTTTarget.md`) with
   unit (with η, no eliminator), booleans and binary sums, each with a
   code in every universe, over D4's context of axioms, LibLogRel's, at
@@ -346,7 +346,7 @@ Notes.
 - D5's Stab under substitution is D3's induction on derivations, with
   cases for unit, booleans and sums; functionality in convertible
   substitutions, Safe, Norm and Dec (also after the axioms, as D4's)
-  are D3's proofs. Cons waits with D4's (owner, decisions.md, 2026-10-20).
+  are D3's proofs. Cons: empty context first, then D4's route (owner, 2026-11-16).
 - D5's logical relation is D3's with cases for unit, booleans and
   sums, whose summands are related in the sum's context only; its
   properties, from escape to inversion, and its introductions are
@@ -887,19 +887,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- D5's ledger row of `Syntax/UntypedReductionLemmas.v`, D2's of
-  `Syntax/NormalForms.v` and D2-W's of `Syntax/NormalFormsRen.v` each
-  end with a clause on `conv_ctx_trans`, `in_ctx_conv_r` (D5) or
-  `ConvCtxTrans`, `in_ctx_conv_r` and `in_ctx_conv_l` (D2, D2-W) being
-  instances of `LibLogRel/SubstStability.v`'s, which 9cdf3e87 appended
-  to the wrong rows: those lemmas are in each system's
-  `TypingProperties/ConvCtx.v`, and D5's clause also names
-  `_convCtxTrans` and `_in_ctx_conv_r`, deleted from `Stability.v` by
-  5be204eb. D5's `ConvCtx.v` row lacks the clause that D3's has.
-  Fixing it lets each row say where its file's proofs come from.
-  Nothing builds on it. Fix in one batch: delete the three clauses,
-  and add to D5's `ConvCtx.v` row that `conv_ctx_trans` and
-  `in_ctx_conv_r` are proved by `LibLogRel/SubstStability.v`'s since
-  2026-11-16, as D3's row says; D2's and D2-W's `ConvCtx.v` rows say it
-  already.

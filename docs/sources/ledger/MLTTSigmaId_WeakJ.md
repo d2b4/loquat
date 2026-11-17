@@ -26,7 +26,7 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
 | `MLTTSigmaId_WeakJ/Notations.v` | adapted | `MLTTSigmaId/Notations.v`, from LogRel-Coq `theories/Notations.v` at `9ca549d` [3] |
 | `MLTTSigmaId_WeakJ/Syntax/NormalForms.v` | adapted | `MLTTSigmaId/Syntax/NormalForms.v` and `MLTTSigmaId/Syntax/NormalFormsCanonical.v`, from LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d` [4] |
-| `MLTTSigmaId_WeakJ/Syntax/NormalFormsRen.v` | adapted | `MLTTSigmaId/Syntax/NormalFormsRen.v`, from the same file; `isPair_ren`, which nothing used, deleted on 2026-11-04; `ConvCtxTrans`, `in_ctx_conv_r` and `in_ctx_conv_l` by instances of `LibLogRel/SubstStability.v`'s since 2026-11-16 |
+| `MLTTSigmaId_WeakJ/Syntax/NormalFormsRen.v` | adapted | `MLTTSigmaId/Syntax/NormalFormsRen.v`, from the same file; `isPair_ren`, which nothing used, deleted on 2026-11-04 |
 | `MLTTSigmaId_WeakJ/Syntax/Weakening.v` | adapted | `MLTTSigmaId/Syntax/Weakening.v`, from LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d`; `wk_up_ren`, which nothing used, deleted on 2026-11-04 |
 | `MLTTSigmaId_WeakJ/Syntax/WeakeningSimpl.v` | adapted | `MLTTSigmaId/Syntax/WeakeningSimpl.v`, from the same file; `isPair_ren_wl`, which nothing used, deleted on 2026-11-04 |
 | `MLTTSigmaId_WeakJ/Syntax/WeakeningLemmas.v` | adapted | `MLTTSigmaId/Syntax/WeakeningLemmas.v`, from the same file; `wk_idElimComp` written here; since 2026-11-04 `wk_prod`, `wk_lam`, `wk_sig`, `wk_pair`, `wk_fst`, `wk_snd`, `wk_Id`, `wk_refl` and `wk_idElim` are `LibLogRel/Syntax/PiLaws.v`'s and `Syntax/SigIdLaws.v`'s, named here, and the unused `wk_arr` and `wk_comp` are deleted |

@@ -28,7 +28,7 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/AutoSubst/Extra.v` | adapted | LogRel-Coq `theories/AutoSubst/Extra.v` at `9ca549d` [1] |
 | `MLTTSigmaId/Syntax/Context.v` | ported | LogRel-Coq `theories/Syntax/Context.v` at `9ca549d` |
 | `MLTTSigmaId/Notations.v` | adapted | LogRel-Coq `theories/Notations.v` at `9ca549d` [2] |
-| `MLTTSigmaId/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, normal and neutral forms and their restricted classes; `isNat_zero`, `isNat_succ`, `isNat_ne`, `isId_refl`, `isId_ne` and `isNat_uniq`, which nothing used, deleted on 2026-11-04; `ConvCtxTrans`, `in_ctx_conv_r` and `in_ctx_conv_l` by instances of `LibLogRel/SubstStability.v`'s since 2026-11-16 |
+| `MLTTSigmaId/Syntax/NormalForms.v` | adapted | LogRel-Coq `theories/Syntax/NormalForms.v` at `9ca549d`, normal and neutral forms and their restricted classes; `isNat_zero`, `isNat_succ`, `isNat_ne`, `isId_refl`, `isId_ne` and `isNat_uniq`, which nothing used, deleted on 2026-11-04 |
 | `MLTTSigmaId/Syntax/NormalFormsCanonical.v` | adapted | The same file, canonical forms; `not_can_whne` and `not_whne_can`, which nothing used, deleted on 2026-11-04; the stacks (`dest_entry`, `ty_entry`, `nat_entry`, `zip1`, `stack`, `zip`), which nothing used, deleted on 2026-11-15 |
 | `MLTTSigmaId/Syntax/NormalFormsRen.v` | adapted | The same file, its renaming lemmas; `isPair_ren`, which nothing used, deleted on 2026-11-04 |
 | `MLTTSigmaId/Syntax/Weakening.v` | adapted | LogRel-Coq `theories/Syntax/Weakening.v` at `9ca549d` [3] |

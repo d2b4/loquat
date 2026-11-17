@@ -17,6 +17,91 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-16: how `selecting-work.md` reads the priority of the
+  owner's decision below ("Items 4 and 6 come first"; items 5, 7, 8
+  and 9 "one batch in three, beside the refactoring slot"). Options
+  for items 4 and 6: (a) ahead of everything, reviews and coherence
+  defects included; (b) after a due review, the refactoring slot and
+  a coherence defect, ahead of the list's items 2 to 5; (c) as
+  ordinary work under items 2 to 4. Chosen: (b): reviews and
+  coherence defects are short and their rules say they come before
+  other work, while (c) would put the D-ladder's and the cubical
+  rows' properties ahead of what the owner asked for first. The
+  features slot opens once items 4 and 6 are done, since they "come
+  first", and is counted like the refactoring slot: when neither
+  of the last two batches on `main` is a features batch (commit
+  message beginning "Feature (D5):"), the next batch, after a due
+  review and the refactoring slot, is the features slot's first open
+  item, in the order 5, 7, 8, 9; when both slots are due the
+  refactoring slot goes first. Reversing it costs a paragraph of
+  `selecting-work.md` and nothing landed, until a "Feature (D5):"
+  batch lands. Decided under the reversible-decision rule; the owner
+  may overturn it.
+
+- 2026-11-16: owner decision, relayed by another session, on D4's and
+  D5's Cons, which the entry of 2026-10-20 below left blocked on the
+  owner's choice of a model route, and an owner request for features
+  over D5. The route is chosen, and the block lifts.
+  1. Univalence through C5: D4's and D5's Cons go by the route the
+     map's C5 notes describe, translating D4 and D5 into C5 and using
+     C5's consistency. This covers univalence, not propositional
+     resizing; these cells wait on C5's Norm, Dec and Cons, and then
+     on the translation.
+  2. Resizing reduced to excluded middle: no constructive model of
+     univalence with propositional resizing is known (de Jong and
+     Escardó, "On Small Types in Univalent Foundations", LMCS 19(2),
+     2023, arXiv 2111.00482, p. 8:2, as the owner quotes it; Uemura's
+     cubical assemblies, arXiv 1803.06649, fail it). So D5 gets a
+     lemma: excluded middle for propositions at a level implies D5's
+     `Resize` at that level, as de Jong and Escardó's Proposition 2.7
+     (i) does in their setting; and the consistency of univalence with
+     excluded middle, and so with resizing, rests on a model on paper,
+     Voevodsky's simplicial-set model with a classical metatheory
+     (Kapulkin and Lumsdaine, JEMS 23(6), 2021, arXiv 1211.2851). When
+     D4's and D5's Cons land, the map's note says which part is
+     mechanized (univalence, through C5), which rests on the lemma and
+     which on that paper model.
+  3. No other model is chosen, and no classical model in Loquat is
+     asked for.
+  4. D5's consistency and canonicity in the empty context, with no
+     axioms assumed, now, from its logical relation as D3's; the cell
+     is then split, the empty-context part present and the part under
+     the axioms waiting on item 1.
+  Items 5 to 9 are features for a later use, checking terms of a
+  library of book homotopy type theory against D5's theory; that
+  checking, and any exporter or translator, is outside Loquat's scope.
+  Each is built as a variant row over D5 or a feature module, D5
+  itself unchanged:
+  5. Function extensionality as a D5 type, beside `UA` and `Resize`
+     (`LibLogRel/UnivalenceAxioms*.v`), so that a context can assume
+     it without univalence; item 1's work says how a context assuming
+     it is covered (derived from univalence in D5, or validated by C5).
+  6. An experiment timing D5's typing and conversion deciders by
+     `vm_compute` inside Rocq on terms of growing size, with no
+     extraction (which would add the OCaml toolchain, the owner's to
+     approve). It informs whether the decider's design scales before
+     more is built on it; usual experiment rules, at most six batches.
+  7. A global signature over D5: constants that unfold (δ), opaque
+     constants and typed axioms, with the row's Stab, Safe, Norm and
+     Dec; the backlog's line of 2026-10-19 names it as a variant of D2,
+     and it is built over D5 instead, or as a feature both can use.
+  8. Inductive types, experiment first: can a schema for
+     parameterized and indexed inductive families, with eliminators, be
+     specified and proved on a small system first; then a variant of D5
+     with it, schema and technique chosen under the reversible-decision
+     rule.
+  9. Two higher inductive types as stated rules, over items 7 and 8:
+     `GraphQuotient` and `Trunc n`, encoded as Coq-HoTT does at commit
+     fd312335 (`Colimits/GraphQuotient.v`, `Truncations/Core.v`), point
+     constructors and the eliminator's computation on them judgmental,
+     path constructors and their computation rules signature axioms;
+     their Cons stays out of scope for this row.
+  Priority: items 4 and 6 first; items 5, 7, 8 and 9 interleave with
+  other work, one batch in three, beside the refactoring slot, in a
+  slot written into `selecting-work.md` and removed when item 9 lands
+  (the entry above says how the two are read). The citations in items
+  2 and 9 are the owner's, not checked against the works here.
+
 - 2026-11-16: owner's note, relayed by another session, on the (p6)
   deduplication pattern, after a second-opinion review of `d39b0718`
   (which, with `9cdf3e87`, stays). (1) Hypotheses by group: a library
