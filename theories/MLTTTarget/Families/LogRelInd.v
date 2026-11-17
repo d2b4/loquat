@@ -1,44 +1,38 @@
 (** The reducible types of an inductive family, for the case of
-    families in the logical relation of D5-Ind, generic over the terms:
-    both types reduce to a family's former, at the same declaration of
-    the signature, with parameters related at the parameter telescope
-    and indices at the index telescope; and the record carries, in
-    every weaker context, the reducibility of every type the family's
-    constructors mention, at every related prefix: the index telescope,
-    each constructor's non-recursive arguments, and each infinitary
-    recursive argument's domain after them; with the return indices and
-    the recursive arguments' indices related at related arguments. The
-    term relation, which (i4c) defines over this record, needs no other
-    type's meaning, since no argument type depends on a recursive
-    argument.
+    families in the logical relation of D5-Ind, generic over the terms,
+    in the form of D5's cases: the data [IndRedTy], both types reducing
+    to a family's former at the same declaration of the signature; and
+    the premises [IndRedAdequate] that the family's case asks of the
+    relations it takes as arguments, one for each entry of the index
+    telescope, of each constructor's non-recursive arguments and of
+    each infinitary recursive argument's domain, Kripke and at every
+    two related prefixes: that each is the relation of its entry's two
+    instances, at a reducibility relation [L], and that the family's
+    indices, the constructors' return indices and the recursive
+    arguments' indices are related at the index telescope's. The term
+    relation needs no other type's meaning, since no argument type
+    depends on a recursive argument.
 
-    Source: Written here, following LibLogRel's IdRedTyPack and
-    IdRedTyAdequate (LibLogRel/LogRelId.v, adapted from LogRel-Coq at
-    commit 9ca549d) for the form of a record of reducible types with
-    its adequacy, and the case LRInd of the scratch Model.v of the
-    experiment "Inductive families on a small system"
-    (docs/experiments/inductive-families.md, its batch 4) for what the
-    family's case carries, made Kripke with the telescopes of
-    Families/LogRelTele.v (docs/plans/d5-families.md, part (i4b)).
+    Source: Written here, following LibLogRel's IdRedTy
+    (LibLogRel/LogRelIdProp.v) and the premises of the cases LRPi and
+    LRId of D5's LogicalRelation/Definition/Def.v, both adapted from
+    LogRel-Coq at commit 9ca549d, and the case LRInd of the scratch
+    Model.v of the experiment "Inductive families on a small system"
+    (docs/experiments/inductive-families.md, its batch 3) for what the
+    family's case carries, made Kripke (docs/plans/d5-families.md, part
+    (i4b)).
 
     System: MLTTTarget (row D5-Ind). Layer: semantic metatheory.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.LibLogRel Require Import JudgmentNotations GenericJudgments LogRelPrelude.
-From Loquat.LibLogRel.AutoSubst Require Import core unscoped SubstNotations.
-From Loquat.LibLogRel.Syntax Require Import RenamingLaws RawWeakening WellWeakening.
+From Loquat.LibLogRel Require Import JudgmentNotations GenericJudgments LogRelPreludeProp.
+From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
+From Loquat.LibLogRel.Syntax Require Import RenamingLaws WellWeakening.
 From Loquat.MLTTTarget.Families Require Import Schema LogRelTele.
-Import UnscopedNotations.
 
-Set Primitive Projections.
-Set Universe Polymorphism.
-Set Polymorphic Inductive Cumulativity.
-
-Module IndRedTyPack.
-
-Section Pack.
+Section Ind.
 
 Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
   {SubstT : Subst1 (nat -> term) term term} {VarT : Var nat term}
@@ -46,88 +40,93 @@ Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
   `{ta : tag} `{!WfContext term ta} `{!WfType term ta} `{!RedType term ta}
   `{!ConvType term ta} (Σ : fsig term).
 
-(** The outer substitution of a declaration's telescopes at the
-    parameters [ps] of [Γ], weakened by [ρ]. *)
-Definition at_pars {Γ Δ : list term} (ρ : Δ ≤ Γ) (ps : list term) : nat -> term :=
-  inst ps >> ren1 ρ.
+(** [A] and [B] reduce in [Γ] to convertible formers of the same
+    family of the signature [Σ]. *)
+Record IndRedTy (Γ : list term) (A B : term) : Set := {
+  IndRedTy_dec : nat ;
+  IndRedTy_decl : decl term ;
+  IndRedTy_lookup : nth_error Σ IndRedTy_dec = Some IndRedTy_decl ;
+  IndRedTy_parsL : list term ;
+  IndRedTy_parsR : list term ;
+  IndRedTy_idxL : list term ;
+  IndRedTy_idxR : list term ;
+  IndRedTy_redL : [Γ |- A :⤳*: Ind IndRedTy_dec IndRedTy_parsL IndRedTy_idxL] ;
+  IndRedTy_redR : [Γ |- B :⤳*: Ind IndRedTy_dec IndRedTy_parsR IndRedTy_idxR] ;
+  IndRedTy_eq : [Γ |- Ind IndRedTy_dec IndRedTy_parsL IndRedTy_idxL ≅
+    Ind IndRedTy_dec IndRedTy_parsR IndRedTy_idxR] ;
+}.
 
-(** The instantiation of a constructor's later types by the parameters
-    [ps] of [Γ], weakened by [ρ], and the arguments [xs] of [Δ]. *)
+Arguments IndRedTy_dec {_ _ _} _.
+Arguments IndRedTy_decl {_ _ _} _.
+Arguments IndRedTy_parsL {_ _ _} _.
+Arguments IndRedTy_parsR {_ _ _} _.
+Arguments IndRedTy_idxL {_ _ _} _.
+Arguments IndRedTy_idxR {_ _ _} _.
+
+(** The family's former on the left. *)
+Definition IndRedTy_outTy {Γ A B} (IA : IndRedTy Γ A B) : term :=
+  Ind (IndRedTy_dec IA) (IndRedTy_parsL IA) (IndRedTy_idxL IA).
+
+(** The instantiation of a declaration's telescopes, in [Δ], by the
+    parameters [ps] of [Γ] weakened by [ρ], then the terms [xs] of
+    [Δ]. *)
 Definition inst_at {Γ Δ : list term} (ρ : Δ ≤ Γ) (ps xs : list term) : nat -> term :=
   inst (map (ren1 ρ) ps ++ xs).
 
-(** [IndRedTyPack Σ Γ A B]: [A] and [B] are reducible in [Γ] as the same
-    family of the signature [Σ]. *)
-Record IndRedTyPack@{i j} {Γ : list term} {A B : term} : Type@{j} := {
-  wfc : [ |- Γ ] ;
-  dec : nat ;
-  decl : Schema.decl term ;
-  lookup : nth_error Σ dec = Some decl ;
-  parsL : list term ;
-  parsR : list term ;
-  idxL : list term ;
-  idxR : list term ;
-  redL : [ Γ |- A :⤳*: Ind dec parsL idxL ] ;
-  redR : [ Γ |- B :⤳*: Ind dec parsR idxR ] ;
-  eq : [ Γ |- Ind dec parsL idxL ≅ Ind dec parsR idxR ] ;
-  parRed : TeleRedPack@{i j} Γ ids ids (d_pars decl) (d_pars decl) ;
-  parRel : TeleRedEq Γ wfc _ _ _ _ parRed parsL parsR ;
-  idxRed {Δ} (ρ : Δ ≤ Γ) : [ |- Δ ] ->
-    TeleRedPack@{i j} Δ (at_pars ρ parsL) (at_pars ρ parsR) (d_idx decl) (d_idx decl) ;
-  idxRel : TeleRedEq Γ wfc _ _ _ _ (idxRed wk_id wfc) idxL idxR ;
-  argRed {k c} : nth_error (d_ctors decl) k = Some c ->
-    forall {Δ} (ρ : Δ ≤ Γ), [ |- Δ ] ->
-    TeleRedPack@{i j} Δ (at_pars ρ parsL) (at_pars ρ parsR) (c_args c) (c_args c) ;
-  domRed {k c r A0 ix} (hc : nth_error (d_ctors decl) k = Some c) :
-    nth_error (c_recs c) r = Some (Some A0, ix) ->
-    forall {Δ} (ρ : Δ ≤ Γ), [ |- Δ ] ->
-    TeleRedPack@{i j} Δ (at_pars ρ parsL) (at_pars ρ parsR)
-      (c_args c ++ A0 :: nil) (c_args c ++ A0 :: nil) ;
-  retRel {k c} (hc : nth_error (d_ctors decl) k = Some c) {Δ} (ρ : Δ ≤ Γ) (h : [ |- Δ ]) xs xs' :
-    TeleRedEq Δ h _ _ _ _ (argRed hc ρ h) xs xs' ->
-    TeleRedEq Δ h _ _ _ _ (idxRed ρ h)
-      (map (subst1 (inst_at ρ parsL xs)) (c_ret c))
-      (map (subst1 (inst_at ρ parsR xs')) (c_ret c)) ;
-  finIdxRel {k c r ix} (hc : nth_error (d_ctors decl) k = Some c) :
+Section Adequate.
+
+Variables (Γ : list term) (A B : term) (IA : IndRedTy Γ A B).
+
+Let D := (IndRedTy_decl IA).
+Let psL := (IndRedTy_parsL IA).
+Let psR := (IndRedTy_parsR IA).
+
+(** The relations the family's case takes: [RI] for the index
+    telescope, [RA k] for the non-recursive arguments of the
+    constructor [k], and [RD k r] for the domain of its [r]-th
+    recursive argument, at its non-recursive arguments. *)
+Variables (RI : TeleRel Γ) (RA : nat -> TeleRel Γ) (RD : nat -> nat -> TeleRel Γ).
+
+(** [IndRedAdequate L]: the premises of the family's case at the
+    reducibility relation [L]. *)
+Record IndRedAdequate (L : RedRel term) : Prop := {
+  idxRed Δ (ρ : Δ ≤ Γ) is is' T : [ |- Δ ] -> PreRel RI ρ is is' ->
+    nth_error (d_idx D) (length is) = Some T ->
+    L Δ (subst1 (inst_at ρ psL is) T) (subst1 (inst_at ρ psR is') T) (RI Δ ρ is is') ;
+  argRed k c Δ (ρ : Δ ≤ Γ) xs xs' T : nth_error (d_ctors D) k = Some c ->
+    [ |- Δ ] -> PreRel (RA k) ρ xs xs' ->
+    nth_error (c_args c) (length xs) = Some T ->
+    L Δ (subst1 (inst_at ρ psL xs) T) (subst1 (inst_at ρ psR xs') T) (RA k Δ ρ xs xs') ;
+  domRed k c r T ix Δ (ρ : Δ ≤ Γ) xs xs' : nth_error (d_ctors D) k = Some c ->
+    nth_error (c_recs c) r = Some (Some T, ix) ->
+    [ |- Δ ] -> PreRel (RA k) ρ xs xs' -> length xs = length (c_args c) ->
+    L Δ (subst1 (inst_at ρ psL xs) T) (subst1 (inst_at ρ psR xs') T) (RD k r Δ ρ xs xs') ;
+  idxRel : PreRel RI wk_id (IndRedTy_idxL IA) (IndRedTy_idxR IA) ;
+  retRel k c Δ (ρ : Δ ≤ Γ) xs xs' : nth_error (d_ctors D) k = Some c ->
+    [ |- Δ ] -> PreRel (RA k) ρ xs xs' -> length xs = length (c_args c) ->
+    PreRel RI ρ (map (subst1 (inst_at ρ psL xs)) (c_ret c))
+      (map (subst1 (inst_at ρ psR xs')) (c_ret c)) ;
+  finIdxRel k c r ix Δ (ρ : Δ ≤ Γ) xs xs' : nth_error (d_ctors D) k = Some c ->
     nth_error (c_recs c) r = Some (None, ix) ->
-    forall {Δ} (ρ : Δ ≤ Γ) (h : [ |- Δ ]) xs xs',
-    TeleRedEq Δ h _ _ _ _ (argRed hc ρ h) xs xs' ->
-    TeleRedEq Δ h _ _ _ _ (idxRed ρ h)
-      (map (subst1 (inst_at ρ parsL xs)) ix) (map (subst1 (inst_at ρ parsR xs')) ix) ;
-  infIdxRel {k c r A0 ix} (hc : nth_error (d_ctors decl) k = Some c)
-    (hr : nth_error (c_recs c) r = Some (Some A0, ix)) :
-    forall {Δ} (ρ : Δ ≤ Γ) (h : [ |- Δ ]) xs xs',
-    TeleRedEq Δ h _ _ _ _ (domRed hc hr ρ h) xs xs' ->
-    TeleRedEq Δ h _ _ _ _ (idxRed ρ h)
-      (map (subst1 (inst_at ρ parsL xs)) ix) (map (subst1 (inst_at ρ parsR xs')) ix) ;
+    [ |- Δ ] -> PreRel (RA k) ρ xs xs' -> length xs = length (c_args c) ->
+    PreRel RI ρ (map (subst1 (inst_at ρ psL xs)) ix) (map (subst1 (inst_at ρ psR xs')) ix) ;
+  infIdxRel k c r T ix Δ (ρ : Δ ≤ Γ) xs xs' a a' : nth_error (d_ctors D) k = Some c ->
+    nth_error (c_recs c) r = Some (Some T, ix) ->
+    [ |- Δ ] -> PreRel (RA k) ρ xs xs' -> length xs = length (c_args c) ->
+    RD k r Δ ρ xs xs' a a' ->
+    PreRel RI ρ (map (subst1 (inst_at ρ psL (xs ++ a :: nil))) ix)
+      (map (subst1 (inst_at ρ psR (xs' ++ a' :: nil))) ix) ;
 }.
 
-(** Every pack the record carries is adequate to the relation [R]. *)
-Record IndRedTyAdequate@{i j k}
-  (R : list term -> term -> term -> (term -> term -> Type@{i}) -> Type@{k})
-  {Γ A B} (IA : IndRedTyPack@{i j} (Γ := Γ) (A := A) (B := B)) : Type@{k} := {
-  parAd : TeleRedAdequate R Γ _ _ _ _ IA.(parRed) ;
-  idxAd {Δ} (ρ : Δ ≤ Γ) (h : [ |- Δ ]) : TeleRedAdequate R Δ _ _ _ _ (IA.(idxRed) ρ h) ;
-  argAd {k c} (hc : nth_error (d_ctors IA.(decl)) k = Some c) {Δ} (ρ : Δ ≤ Γ) (h : [ |- Δ ]) :
-    TeleRedAdequate R Δ _ _ _ _ (IA.(argRed) hc ρ h) ;
-  domAd {k c r A0 ix} (hc : nth_error (d_ctors IA.(decl)) k = Some c)
-    (hr : nth_error (c_recs c) r = Some (Some A0, ix)) {Δ} (ρ : Δ ≤ Γ) (h : [ |- Δ ]) :
-    TeleRedAdequate R Δ _ _ _ _ (IA.(domRed) hc hr ρ h) ;
-}.
+End Adequate.
 
-(** The family's former that the left type reduces to. *)
-Definition outTy {Γ A B} (IA : IndRedTyPack (Γ := Γ) (A := A) (B := B)) : term :=
-  Ind IA.(dec) IA.(parsL) IA.(idxL).
+End Ind.
 
-(** The parameters and indices have their telescopes' lengths. *)
-Lemma parsL_length {Γ A B} (IA : IndRedTyPack (Γ := Γ) (A := A) (B := B)) :
-  length IA.(parsL) = length (d_pars IA.(decl)).
-Proof. exact (proj1 (TeleRedEq_length _ _ _ _ _ _ _ _ _ IA.(parRel))). Qed.
-
-Lemma idxL_length {Γ A B} (IA : IndRedTyPack (Γ := Γ) (A := A) (B := B)) :
-  length IA.(idxL) = length (d_idx IA.(decl)).
-Proof. exact (proj1 (TeleRedEq_length _ _ _ _ _ _ _ _ _ IA.(idxRel))). Qed.
-
-End Pack.
-
-End IndRedTyPack.
+Arguments IndRedTy_dec {_ _ _ _ _ _ _ _ _ _} _.
+Arguments IndRedTy_decl {_ _ _ _ _ _ _ _ _ _} _.
+Arguments IndRedTy_parsL {_ _ _ _ _ _ _ _ _ _} _.
+Arguments IndRedTy_parsR {_ _ _ _ _ _ _ _ _ _} _.
+Arguments IndRedTy_idxL {_ _ _ _ _ _ _ _ _ _} _.
+Arguments IndRedTy_idxR {_ _ _ _ _ _ _ _ _ _} _.
+Arguments IndRedTy_outTy {_ _ _ _ _ _ _ _ _ _} _.
+Arguments IndRedAdequate {_ _ _ _ _ _ _ _ _ _ _ _ _ _ _} IA RI RA RD L.

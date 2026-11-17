@@ -11,7 +11,9 @@ eliminator computing on constructors judgmentally (ι). The route is
 feature first, written generic over the terms and the judgments as
 `LibLogRel`'s files are, in `theories/MLTTTarget/Families/`, and the
 variant's assembly comes after it. Its technique is D5's: the family a
-new case of `LibLogRel`'s Kripke logical relation with neutral terms.
+new case of `LibLogRel`'s Kripke logical relation with neutral terms,
+in D5's form, in `Prop` with the components' relations as arguments
+(decision of 2026-11-17 on the form of the family's case).
 Delete this file in the batch that lands its last part. Each part
 leaves `make verify` green and may split further.
 Landed parts: `git log -- theories/MLTTTarget/Families`.
@@ -27,16 +29,16 @@ element of the family into a universe `U l`, so the eliminator's type
 and each induction hypothesis's are decoded by `El`, D5's universes
 being Tarski's; and λ carries its domain, as D5's does.
 
-- (i4c) The family's term relation over `Families/LogRelInd.v`'s
-  reducible types, generic over the terms as `LogRelNat.v` and
-  `LogRelId.v`'s are: inductive, at every index list, a constructor
-  with arguments related at the record's packs and return indices
-  related to the index list, or a neutral; its finitary recursive
-  arguments related by the relation again, its infinitary ones at every
-  weaker context and related point of the domain.
 - (i5) That case's laws, in the pattern of `LibLogRel`'s `*CasesProp`
   files: escape, reflexivity, irrelevance, symmetry, transitivity,
-  weakening, closure under reduction, and the reflection of neutrals.
+  weakening, closure under reduction, and the reflection of neutrals,
+  each taking the case's premises (`IndRedAdequate`) and the
+  properties of its relations as hypotheses, as the `*CasesProp`
+  lemmas do. A relation `L` whose case asks `IndRedAdequate ... L`
+  is accepted by Rocq's positivity check, but its generated principle
+  gives no hypothesis for the premises nested in the record (checked
+  on a scratch relation in the batch of (i4c)); (i7) states them
+  inline, as D5's `LRPi` does, or writes the principle.
 - (i6) Validity of the four rules, which proves the two parts the
   experiment's verdict lists as not shown, here as the owner's
   decision of 2026-11-17 asks: the family's meaning at related

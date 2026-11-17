@@ -17,6 +17,28 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-17: the form of the family's case of the logical relation
+  in D5-Ind (parts (i4a) to (i4c) of `../plans/d5-families.md`), found
+  writing (i4c). The decision on its reuse (entry of 2026-11-17 below)
+  chose D5's technique, but (i4a) and (i4b) had written the case over
+  `LibLogRel`'s Type-valued packs (`LogRelPrelude`, `PolyRedPack`, the
+  form D2's relations use), while D5's relation is in `Prop`, each case
+  a record of data and the term relations of its components taken as
+  arguments up to equivalence (`LogRelPreludeProp`, `LogRelPiProp`,
+  `LogRelIdProp`, D5's `Definition/Def.v`), and the laws the plan's
+  (i5) follows (`LibLogRel`'s `*CasesProp` files) are about that form.
+  Options: (a) keep the packs, and give D5-Ind a Type-valued relation
+  of its own at (i7), which reuses none of D5's laws; (b) rewrite the
+  case in D5's form: the data `IndRedTy`, one Kripke relation per entry
+  of the index telescope, of each constructor's arguments and of each
+  infinitary domain, given as arguments (`TeleRel`, as `DomRel`), the
+  premises the case asks of them as a record `IndRedAdequate` over a
+  reducibility relation, and the term relation in `Prop`. Chosen: (b),
+  in the batch that lands (i4c): it is what the decision below asked,
+  and the experiment's model already had this form. Reversing it costs
+  the three files `Families/LogRelTele.v`, `LogRelInd.v` and
+  `LogRelIndTm.v`, 330 lines. Decided under the reversible-decision
+  rule; the owner may overturn it.
 - 2026-11-17: how the experiment on level variables (the owner's
   decision below) is set up. Options for its small system: (a) a
   fragment of D5's terms, Π, ℕ, the universes, decoding and the codes
