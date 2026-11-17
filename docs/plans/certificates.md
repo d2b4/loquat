@@ -8,7 +8,5 @@ green and may split further. Delete this file in the batch that lands
 its last part. Not in scope: Safe, Stab and Bound certificates,
 renames, any all-column bundle.
 
-- (c6) In `audit/cells.txt` the certificate comes first, and no entry's
-  last name starts with `_`; `check_map.py` checks it.
 - (c7) Report after Norm whether a Safe certificate would have been
   used.

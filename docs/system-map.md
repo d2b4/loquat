@@ -29,7 +29,9 @@ names at least one, typed by a Cons record of `LibCert` over its
 system's own judgment, and its text says the word of each record its
 certificates have ("consistency" for `Consistent`, "non-degeneracy"
 for `NonDegenerate`, "canonicity" for `Canonical`) and no other
-record's (owner request of 2026-11-16). It also warns when a row built from another's files, D4
+record's (owner request of 2026-11-16). A line of `audit/cells.txt`
+names its certificates before its other entries, and no entry whose
+last name starts with `_` (the same request). It also warns when a row built from another's files, D4
 or D5 from D3, has a cell behind the base row's.
 
 **Notes.** A row's notes, under its section's table, say only what the
@@ -971,9 +973,10 @@ techniques.
   (owner request of 2026-11-16, decisions.md). Nothing builds on it
   yet. The records are in `LibCert/Consistency.v` and
   `LibCert/Normalizing.v`, every present Cons and Norm cell has its
-  certificates, and `check_map.py` checks them; the parts left, in
-  order, are in `docs/plans/certificates.md`, the next (c6) the order
-  of `audit/cells.txt`'s entries.
+  certificates, and `check_map.py` checks them and the order of
+  `audit/cells.txt`'s entries; the part left is in
+  `docs/plans/certificates.md`, (c7) the report after Norm on a Safe
+  certificate.
 - Five upstream files that D3, D5 and `LibLogRel` cite from LogRel-Coq
   at commit `9ca549d` do not exist there, nor anywhere in its history
   (review of D3, 2026-11-16): `theories/TypingProperties/Boundary.v` and

@@ -3,7 +3,7 @@
 STLC Stab Loquat.STLC.Subst.typing_subst
 STLC Safe Loquat.STLC.Safety.progress
 D1 Stab Loquat.MLTT.Stab.wk
-STLC Dec Loquat.STLC.Checker.check_correct Loquat.Certificates.Dec.stlc_dec
+STLC Dec Loquat.Certificates.Dec.stlc_dec Loquat.STLC.Checker.check_correct
 D1 Dec Loquat.Certificates.Dec.D1.deciders
 STLC Cons Loquat.Certificates.Cons.stlc_canonical Loquat.STLC.Canonicity.canonicity
 D1 Cons Loquat.MLTT.Cons.consistency

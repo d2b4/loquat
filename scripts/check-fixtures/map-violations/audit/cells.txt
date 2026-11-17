@@ -6,7 +6,7 @@ STLC Norm Loquat.STLC.Norm.normalization
 STLC_Scoped Stab Loquat.STLC_Scoped.Subst.typing_subst Loquat.STLC_Scoped.Subst.unaudited
 STLC_Short Safe Loquat.STLC.Subst.typing_subst
 Nowhere Stab Loquat.STLC.Subst.typing_subst
-D3 Stab Loquat.MLTTUniverses.Stab.wk
+D3 Stab Loquat.MLTTUniverses.Stab.wk Loquat.MLTTUniverses.Stab._wk
 D3 Norm Loquat.MLTTUniverses.Norm.norm
 D3 Cons Loquat.MLTTUniverses.Cons.cons
 D3 Dec Loquat.MLTTUniverses.Dec.dec
@@ -24,6 +24,6 @@ C2 Dec Loquat.Certificates.Bad.c2
 C3 Dec Loquat.Certificates.Bad.c3a Loquat.Certificates.Bad.c3b
 C4 Dec Loquat.Certificates.Bad.c4
 C1b Cons Loquat.Certificates.Bad.c1b_cons
-C1b Norm Loquat.Certificates.Bad.c1b_norm
+C1b Norm Loquat.MLTTUniverses.Norm.norm Loquat.Certificates.Bad.c1b_norm
 C1c Cons Loquat.Certificates.Bad.c1c_cons
 C2 Cons Loquat.Certificates.Bad.c2_cons

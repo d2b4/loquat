@@ -7,6 +7,8 @@ map: audit/cells.txt names STLC Norm, which the map says is absent
 map: audit/cells.txt names Loquat.STLC_Scoped.Subst.unaudited for STLC_Scoped Stab, which no audit file prints
 map: audit/cells.txt names STLC_Short Safe, which the map does not have
 map: audit/cells.txt names Nowhere Stab, which the map does not have
+map: audit/cells.txt names Loquat.MLTTUniverses.Stab._wk for D3 Stab, whose last name starts with _
+map: audit/cells.txt names C1b Norm's certificates after another entry
 map: STLC_Short Stab is present, but audit/cells.txt names no audit entry for it
 map: D3 Safe is present, but audit/cells.txt names no audit entry for it
 map: C1a Dec's certificate has type nat, not a Dec record of LibCert

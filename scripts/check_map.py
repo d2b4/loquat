@@ -280,6 +280,13 @@ def run(root, pending=None, exceptions=None):
         for e in entries.split():
             if e not in audited:
                 report(f"{CELLS} names {e} for {cell}, which no audit file prints")
+            if e.rpartition(".")[2].startswith("_"):
+                report(f"{CELLS} names {e} for {cell}, whose last name starts with _")
+        # A line's certificates come first (owner request of 2026-11-16,
+        # item 6).
+        kinds = [e.startswith("Loquat.Certificates.") for e in entries.split()]
+        if kinds != sorted(kinds, reverse=True):
+            report(f"{CELLS} names {cell}'s certificates after another entry")
     for cell, s in state.items():
         if s == "present" and not cell.endswith(" Spec") and cell not in named:
             report(f"{cell} is present, but {CELLS} names no audit entry for it")
