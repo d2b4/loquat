@@ -22,10 +22,11 @@ the work it names lands or its question is answered. Not here:
 
 - 2026-11-16: the owner's priorities and features for D5
   ([decisions.md](decisions.md), owner decision of 2026-11-16): D5's
-  Cons in the empty context and an experiment timing D5's deciders
-  first, then function extensionality as a D5 type, a global
-  signature, inductive families and two higher inductive types, in
-  the features slot of `selecting-work.md`.
+  Cons in the empty context and the experiment timing D5's deciders
+  are done; its features over D5 (items 5, 7, 8 and 9: function
+  extensionality as a D5 type, a global signature, inductive families
+  and two higher inductive types) follow in the features slot of
+  `selecting-work.md`.
 - 2026-11-16: inductive families (item 8 of the owner's decision of
   2026-11-16): the experiment "Inductive families on a small system"
   is in progress, its open batches in
@@ -181,7 +182,9 @@ the work it names lands or its question is answered. Not here:
   fix (transparent normalisation and deep normalisation, equations
   decided again, recursion guarded by `Acc_intro_generator`) shows the
   route; D3's `TypingProperties/NormalisationType.v`, identical to
-  D5's, already has its part.
+  D5's, already has its part, its step deciders recursing on the head
+  argument alone (batch 2 of the experiment). D1, D2 and D2-W have no
+  such step decider.
 - 2026-11-16: tooling from the owner's recommendations of 2026-11-16
   (decisions.md), one batch each, taken when interleaving allows and
   not ahead of cells. (9) A script in `scripts/`, run by hand, that

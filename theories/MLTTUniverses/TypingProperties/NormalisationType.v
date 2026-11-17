@@ -32,14 +32,32 @@ Import DeclarativeTypingData.
 
 (** ** Decidability of normal forms and of one step of reduction *)
 
+(** The argument in head position of an eliminator, the only subterm
+    whose neutrality or step the deciders below look at: an
+    application's function, and every other eliminator's last argument.
+    The deciders recurse on it alone, by [fix], and not by [induction]
+    on the term: under the call-by-value strategy of [vm_compute], an
+    induction principle evaluates the hypotheses for every subterm
+    first, which made each step cost the size of the term, and weak-head
+    normalisation quadratic in it (docs/experiments/decider-timing.md,
+    batch 2). *)
+Ltac head_arg t :=
+  lazymatch t with
+  | tApp ?x _ => x
+  | _ ?x => x
+  end.
+
 Lemma whne_dec t : whne t + (whne t -> False).
 Proof.
-  induction t.
-  all: repeat match goal with IH : whne ?t + _ |- _ => destruct IH end.
-  all: try solve [left; constructor; assumption].
+  revert t; fix IH 1; intros t; destruct t.
+  all: try solve [left; constructor].
+  all: try solve [right; intros h; inversion h].
+  all: lazymatch goal with |- whne ?t + _ =>
+    let x := head_arg t in destruct (IH x) as [w|w]; clear IH end.
   all: try solve [right; intros h; inversion h; subst; eauto].
-  all: try solve [destruct (isLift t) eqn:e;
-    [right; intros h; inversion h; congruence | left; now constructor]].
+  all: try solve [left; now constructor].
+  destruct (isLift t) eqn:e;
+    [right; intros h; inversion h; congruence | left; now constructor].
 Defined. (* computes: a decider, run by reduction *)
 
 Lemma whnf_dec t : whnf t + (whnf t -> False).
@@ -51,11 +69,12 @@ Defined. (* computes: a decider, run by reduction *)
 
 Lemma ored_dec t : (∑ u, [t ⤳ u]) + (forall u, [t ⤳ u] -> False).
 Proof.
-  induction t.
+  revert t; fix IH 1; intros t; destruct t.
   all: try solve [right; intros ? h; inversion h].
   (** A step of the argument in head position is a step of the term. *)
-  all: try match goal with IH : (∑ _, [?x ⤳ _]) + _ |- _ =>
-    destruct IH as [[x' hx]|hx]; [left; eexists; now constructor|] end.
+  all: lazymatch goal with |- (∑ _, [?t ⤳ _]) + _ =>
+    let x := head_arg t in destruct (IH x) as [[x' hx]|hx]; clear IH;
+    [left; eexists; now constructor|] end.
   (** Otherwise the term steps only if it is a redex. *)
   all: match goal with hx : forall u, [?x ⤳ u] -> False |- _ => destruct x end.
   all: try solve [left; eexists; now constructor].

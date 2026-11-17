@@ -16,9 +16,13 @@ all: build
 
 # -j8: eight workers of 300-440 MB fit the 6G memory cap; the
 # out-of-memory kills of 2026-10-19 and 20 were 20-job builds and hung
-# proofs (owner decision of 2026-10-21).
+# proofs (owner decision of 2026-10-21). Workers have since grown to
+# about 1.5 GB, and several together can fill a session's cap, so a
+# failed eight-job build runs again with three jobs; dune keeps what the
+# first attempt built, so a real error fails the second time quickly
+# (owner request of 2026-11-16).
 build:
-	$(OPAM_EXEC) dune build -j8
+	$(OPAM_EXEC) dune build -j8 || $(OPAM_EXEC) dune build -j3
 
 setup:
 	./scripts/setup.sh

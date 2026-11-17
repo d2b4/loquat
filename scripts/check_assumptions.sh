@@ -21,7 +21,10 @@ for f in audit/*.v; do
     expected=$((expected + $(grep -c '^Print Assumptions ' "$f")))
     targets+=("${f%.v}.out")
 done
-run dune build -j8 "${targets[@]}"
+# A failed eight-job build runs again with three jobs, as the Makefile's
+# build target does: several workers of about 1.5 GB can fill a memory
+# cap (owner request of 2026-11-16).
+run dune build -j8 "${targets[@]}" || run dune build -j3 "${targets[@]}"
 output=$(cd _build/default && cat "${targets[@]}")
 closed=$(grep -c '^Closed under the global context$' <<<"$output" || true)
 

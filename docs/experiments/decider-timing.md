@@ -1,6 +1,6 @@
 # Timing D5's deciders
 
-In progress, batch 1 of at most six, 2026-11-16. Item 6 of the owner's
+Done 2026-11-16, in two batches of at most six. Item 6 of the owner's
 decision of 2026-11-16 (decisions.md): time D5's typing and conversion
 deciders by `vm_compute` inside Rocq on terms of growing size, with no
 extraction.
@@ -95,8 +95,89 @@ about `n^3.6`. The quadratic factor is not yet located: a step's
 substitution copies the term built so far, and each step also rebuilds
 a weak-head normal form, whose reduction is replayed from its start.
 
-## Next
+## Batch 2: the other formers, open terms, and the quadratic factor
 
-Batch 2: families over the other formers (Σ, identity types and `J`,
-booleans and sums, universes, codes and lifts), open terms in a long
-context, the source of the quadratic factor, and the verdict.
+Families over the other formers, and open terms in a context of `n`
+variables of type `ℕ`, decided as in batch 1 (scratch file against the
+built tree, one run each, in seconds; `run_typing_ctx` and
+`run_conv_ctx` of `Checker/DecisionExamples.v` check the context
+first). Before the fix below:
+
+| Family | Sizes | Times |
+|---|---|---|
+| `fst (pair … (fst (pair x 0)) … 0) ≅ 1`, `n` projections | n = 200, 400, 800, 1600, 3200 | 0.004, 0.011, 0.048, 0.141, 0.409 |
+| the same with `snd` | n = 200, 400, 800, 1600, 3200 | 0.004, 0.011, 0.032, 0.114, 0.419 |
+| `n` eliminations `J` at `refl ≅ 1` | n = 200, 400, 800, 1600, 3200 | 0.009, 0.023, 0.061, 0.204, 0.694 |
+| `n` nested sum eliminations at `inl tt`, the rest of the term in the left branch, `≅ 1` | n = 200, 400, 800, 1600 | 0.305, 2.38, 19.0, 151 |
+| typing alone of the same | n = 100, 200, 400, 800 | 0.002, 0.004, 0.008, 0.026 |
+| `n` negations of `true` `≅ true` | n = 200, 400, 800, 1600, 3200 | 0.027, 0.074, 0.226, 1.04, 4.31 |
+| `λ x₁ … xₙ. 0` at `El` of the code of `ℕ → … → ℕ` | n = 40, 80, 160, 320, 640 | 0.001, 0.001, 0.004, 0.026, 0.042 |
+| `n` lifts of the code of `ℕ` `≅` the code of `ℕ` at level `n`, in `U n` | n = 10, 20, 40, 80, 160 | at most 0.001 |
+| the same for the code of `ℕ → ℕ` | n = 10, 20, 40, 80 | at most 0.001 |
+| the first of `n` variables at `ℕ` | n = 40, 80, 160, 320, 640 | at most 0.002 |
+| `add x 10 ≅ x + 10`, `x` the first of `n` variables | n = 40, 80, 160, 320, 640 | 0, 0.001, 0.001, 0.002, 0.005 |
+| `add x n ≅ x + n`, one variable | n = 100, 200, 400, 800, 1600 | 0.003, 0.009, 0.031, 0.104, 0.386 |
+
+Typing is linear in every family, codes and lifts included, and the
+length of the context costs nothing visible. Conversion is quadratic
+wherever a term takes `n` steps to its weak-head normal form, though
+in the projections and `J` each step is a fixed redex at the head, and
+cubic for the sum eliminations.
+
+**The quadratic factor.** D5's deciders of one step of reduction and
+of neutrality (`ored_dec` and `whne_dec`,
+`TypingProperties/NormalisationType.v`) were proved by `induction t`.
+The induction principle passes the hypotheses for every subterm to
+each case, and `vm_compute`, which evaluates by value, computes them
+all before the case looks at the one in head position: each step cost
+the size of the whole term. Weak-head normalisation of the projections
+alone, by LibLogRel's `normalising_type` at the inductive decider and
+at one recursing on the head argument alone, by `fix` (n = 800, 1600,
+3200, 6400): 0.030, 0.110, 0.400, 1.514 against 0.008, 0.016, 0.032,
+0.052, the second the time of typing the term.
+
+The fix, landed by this batch in D5 and in D3, whose file D5's is
+apart from imports: `ored_dec` and `whne_dec` recurse on the argument
+in head position alone, by `fix`, with the same case analysis. After
+it, in D5:
+
+| Family | Sizes | Times |
+|---|---|---|
+| projections `fst` | n = 400, 800, 1600, 3200, 6400 | 0.003, 0.006, 0.013, 0.050, 0.060 |
+| projections `snd` | n = 400, 800, 1600, 3200, 6400 | 0.003, 0.006, 0.013, 0.025, 0.040 |
+| `J` at `refl` | n = 400, 800, 1600, 3200, 6400 | 0.009, 0.018, 0.040, 0.086, 0.156 |
+| sum eliminations | n = 100, 200, 400, 800, 1600, 3200 | 0.003, 0.007, 0.034, 0.125, 0.506, 2.13 |
+| negations | n = 400, 800, 1600, 3200, 6400 | 0.011, 0.036, 0.313, 1.51, out of memory (2 GB) |
+| `add n n ≅ 2n` | n = 200, 400, 800, 1600, 3200 | 0.004, 0.008, 0.018, 0.033, 0.071 (batch 1: 5.04 at 3200) |
+| `mul n n ≅ n²` | n = 10, 20, 40, 80 | 0.001, 0.003, 0.013, 0.047 (batch 1: 3.72 at 80) |
+| `add x n ≅ x + n`, one variable | n = 200, 400, 800, 1600, 3200 | 0.002, 0.004, 0.010, 0.020, 0.048 |
+
+Conversion by computation is now linear in the number of steps where
+each redex sits at the head: `add` and the projections, and `mul`
+linear in its `n²` successors. Two families stay quadratic, and both
+are properties of the reduction the deciders follow, D5's small-step
+reduction from the root of the term with substitution, not of the
+deciders' design:
+
+- a redex whose scrutinee is itself a redex (the negations, where `neg`
+  unfolds to a boolean elimination of its argument) puts `n` steps at
+  depth up to `n`: each is found by a path of that length and rebuilds
+  the nodes above it, and the reduction keeps every intermediate term,
+  hence the memory;
+- a step that substitutes into a large body (the sum eliminations,
+  whose left branch is the rest of the term) copies the body.
+
+An environment machine would avoid both, at the price of a reduction
+other than the one D5's metatheory is stated for.
+
+## Verdict
+
+The deciders run inside Rocq by `vm_compute`, in time polynomial in
+the terms: linear for typing, linear in the number of steps for
+conversion at head redexes, quadratic for nested redexes and for
+substitution into large bodies. By the outcomes above, the design,
+recursion on a deep normalisation rebuilt in `Type`, stays, and the
+features over D5 build on it. The batch-1 quadratic factor was the
+step decider's induction principle, now replaced. The result does not
+show extraction, terms of a real library, or D4's axioms, nor D1's,
+D2's and D2-W's deciders, which did not run (`docs/process/backlog.md`).

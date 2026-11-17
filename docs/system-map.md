@@ -898,11 +898,14 @@ runs before the work that depends on it
   normalisation rebuilt in `Type`, stays before the features over D5
   build on it, or is restated with fuel-bounded functions. Leaves out
   extraction, terms of a real library and D4's axioms. Budget: six
-  batches. Batch 1, 2026-11-16 (`docs/experiments/decider-timing.md`):
-  as landed, no conversion ran, since the derivations came from opaque
-  proofs; made transparent, with the recursions guarded by
-  `Acc_intro_generator`, typing is linear and conversion by the
-  recursor quadratic in the numerals.
+  batches. Done 2026-11-16 in two batches
+  (`docs/experiments/decider-timing.md`): as landed, no conversion
+  ran, since the derivations came from opaque proofs; made
+  transparent, with the recursions guarded by `Acc_intro_generator`,
+  and with the step decider recursing on the head argument alone,
+  typing is linear in the term and conversion linear in the steps at
+  head redexes, quadratic for nested redexes and for substitution into
+  large bodies, a cost of the small-step reduction. The design stays.
 - **Inductive families on a small system.** Whether a schema of
   parameterized and indexed inductive families, with eliminators that
   compute on constructors, can be specified and proved on a small
