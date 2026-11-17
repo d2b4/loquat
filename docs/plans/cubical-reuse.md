@@ -516,6 +516,14 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   batch fall below about 80 (half
   the rate of about 160 until `75e91ecc`), what is left of the first
   item is recorded as a boundary, and the item ends.
+  Pattern (owner's note of 2026-11-16, `docs/process/decisions.md`):
+  a library lemma takes only the hypothesis groups its proof uses;
+  a recurring group is a `LibLogRel` property class with one instance
+  per system; only audit-listed statements are restated, other callers
+  using the library's lemma, and a wrapper file of one-line proofs is
+  deleted with its `identical` line; each batch's commit message
+  reports the identical pairs it retired and the statements it
+  restated.
   A (p6) batch's commit message begins "Reuse (p6):", by which sessions
   count the batches since the last one. Delete (p6), and with it
   `selecting-work.md`'s "Interleaved refactoring", when its last item is

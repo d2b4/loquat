@@ -55,25 +55,26 @@ Local Notation h_tmeq :=
     snd (snd (snd (snd typing_subst))) _ _ _ _ h _ _ wfΔ hσ).
 Local Notation Stab X :=
   (X h_var h_cons h_refl h_ty h_tm h_tyeq h_tmeq).
+Local Notation Basic X := (X h_var h_cons h_refl).
 
 (** ** The identity substitution between convertible contexts *)
 
 Lemma ctx_refl Γ :
   [|- Γ] ->
   [|- Γ ≅ Γ].
-Proof. exact (Stab SubstStability.ctx_refl). Qed.
+Proof. exact (Basic SubstStability.ctx_refl). Qed.
 
 Lemma _conv_well_subst (Γ Δ : context) :
   [|- Γ] ->
   [ |- Γ ≅ Δ] ->
   [Γ |-s tRel : Δ].
-Proof. exact (Stab SubstStability.conv_well_subst). Qed.
+Proof. exact (Basic SubstStability.conv_well_subst). Qed.
 
 Lemma conv_well_subst1 (Γ : context) A A' :
   [Γ |- A] ->
   [Γ |- A ≅ A'] ->
   [Γ,, A |-s tRel : Γ,, A'].
-Proof. exact (Stab SubstStability.conv_well_subst1). Qed.
+Proof. exact (Basic SubstStability.conv_well_subst1). Qed.
 
 (** ** Stability *)
 
@@ -111,7 +112,7 @@ Proof. exact (Stab SubstStability.conv_ctx_trans). Qed.
 
 Lemma _in_ctx_conv_r {Γ' Γ n decl} : [|- Γ'] -> [|- Γ' ≅ Γ] -> in_ctx Γ n decl ->
   ∑ decl', (in_ctx Γ' n decl') × [Γ' |- decl' ≅ decl].
-Proof. exact (Stab SubstStability.in_ctx_conv_r). Qed.
+Proof. exact (Basic SubstStability.in_ctx_conv_r). Qed.
 
 (** Changing the last type of a context to a convertible one. *)
 Theorem _stability1 (Γ : context) A A' :

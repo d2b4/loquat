@@ -46,6 +46,7 @@ Section Stability.
     (fun _ _ _ _ _ _ wfΔ hσ h => tm_conv_subst wfΔ (subst_refl _ _ _ hσ) h).
   Local Notation Stab X := (X h_var SubstConsequences.h_cons h_refl h_ty h_tm
     h_tyeq h_tmeq).
+  Local Notation Basic X := (X h_var SubstConsequences.h_cons h_refl).
 
   Let PCon (Γ : context) := True.
   Let PTy (Γ : context) (A : term) := forall Δ,
@@ -77,7 +78,7 @@ Section Stability.
 
   Lemma _in_ctx_conv_r {Γ' Γ n decl} : [|- Γ'] -> [|- Γ' ≅ Γ] -> in_ctx Γ n decl ->
     ∑ decl', (in_ctx Γ' n decl') × [Γ' |- decl' ≅ decl].
-  Proof. exact (Stab SubstStability.in_ctx_conv_r). Qed.
+  Proof. exact (Basic SubstStability.in_ctx_conv_r). Qed.
 
   Lemma _in_ctx_conv_l {Γ' Γ n decl'} : [|- Γ'] -> [|- Γ] -> [|- Γ' ≅ Γ] -> in_ctx Γ' n decl' ->
     ∑ decl, (in_ctx Γ n decl) × [Γ' |- decl' ≅ decl].

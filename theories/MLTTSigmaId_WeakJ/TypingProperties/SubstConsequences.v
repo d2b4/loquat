@@ -67,6 +67,7 @@ Section MoreSubst.
   Local Notation h_tmeq :=
     (fun _ _ _ _ _ _ wfΔ hσ h => tm_conv_subst wfΔ (subst_refl _ _ _ hσ) h).
   Local Notation Stab X := (X h_var h_cons h_refl h_ty h_tm h_tyeq h_tmeq).
+  Local Notation Basic X := (X h_var h_cons h_refl).
 
   (** And for SubstSingle, term reflexivity and the substitution
       theorem at convertible substitutions. *)
@@ -79,7 +80,7 @@ Section MoreSubst.
   Lemma ctx_refl Γ :
     [|- Γ] ->
     [|- Γ ≅ Γ].
-  Proof. exact (Stab SubstStability.ctx_refl). Qed.
+  Proof. exact (Basic SubstStability.ctx_refl). Qed.
 
   Theorem typing_subst1 Γ T :
   (forall (t : term), [Γ |- t : T] ->
@@ -125,7 +126,7 @@ Section MoreSubst.
     [Γ |- A'] ->
     [Γ |- A ≅ A'] ->
     [Γ,, A |-s tRel : Γ,, A'].
-  Proof. intros hA _; exact (Stab SubstStability.conv_well_subst1 hA). Qed.
+  Proof. intros hA _; exact (Basic SubstStability.conv_well_subst1 hA). Qed.
 
   Theorem _stability1 (Γ : context) A A' :
     [Γ |- A] ->
@@ -142,6 +143,6 @@ Section MoreSubst.
     [|- Γ] ->
     [ |- Γ ≅ Δ] ->
     [Γ |-s tRel : Δ].
-  Proof. exact (Stab SubstStability.conv_well_subst). Qed.
+  Proof. exact (Basic SubstStability.conv_well_subst). Qed.
 
 End MoreSubst.

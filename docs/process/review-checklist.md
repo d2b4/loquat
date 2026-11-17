@@ -66,4 +66,7 @@ Before a commit to `main`:
   ([reviewing.md](reviewing.md)).
 - A commit that fixes a finding removes its entry, and names the
   statements it changed besides the headline ones, which stay
-  unchanged.
+  unchanged. A statement is unchanged when the closed statement that
+  `About` prints is: a section variable or instance it gains or loses
+  changes it, even when its text in the file is the same (owner's note
+  of 2026-11-16).

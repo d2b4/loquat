@@ -17,6 +17,31 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-16: owner's note, relayed by another session, on the (p6)
+  deduplication pattern, after a second-opinion review of `d39b0718`
+  (which, with `9cdf3e87`, stays). (1) Hypotheses by group: a library
+  lemma takes only the hypotheses its proof uses, in groups (the basic
+  ones; the substitution theorem); `Default Proof Using "All"` had
+  made D1's, D2's and D2-W's `ctx_refl`, `_conv_well_subst` and
+  `conv_well_subst1` require `TypingSubst`, a coherence defect fixed
+  by splitting `SubstStability.v`'s section. (2) Hypotheses once per
+  system: where a group recurs (`h_level` appears in 14 of D5's
+  files), declare it in `LibLogRel` as a property class, like
+  `TypingBaseProperties`, with one instance per system; new library
+  files use it, and old ones are converted when touched. (3) Restate
+  only audit-listed statements: other callers use the library lemma,
+  and a wrapper file that holds only one-line proofs is deleted with
+  its `identical` line in `scripts/duplicate-exceptions.txt`. (4) Each
+  (p6) batch reports the identical pairs it retired and the statements
+  it restated. (5) Standards: `pitfalls.md`'s advice on `Default Proof
+  Using "All"` gets item 1's caveat, and the review checklist reads
+  "statement unchanged" as the closed statement that `About` prints.
+  This follows `LibLogRel`'s convention and does not pre-empt (p5): if
+  module types are adopted, each class becomes a module type and each
+  instance a row. Items 1 and 5 landed as one batch; items 2 to 4 apply
+  to every (p6) batch after `9fd88492`, the batch in progress when the
+  note came (`docs/plans/cubical-reuse.md`, part (p6)).
+
 - 2026-11-16: how `selecting-work.md` reads R6 of the owner's
   recommendations of the same day ("work selection takes one such gap
   in the refactoring slot, after (p6)'s open item"). Options: (a) a

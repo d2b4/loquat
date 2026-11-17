@@ -9,7 +9,9 @@
     at its last type. The four parts of the substitution theorem, the
     typing of a variable, the reflexivity of type conversion and the
     inversion of a context extension are hypotheses, which each system
-    gives from its declarative rules.
+    gives from its declarative rules, in two groups: ctx_refl,
+    conv_well_subst, conv_well_subst1 and in_ctx_conv_r take only the
+    last three.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -42,8 +44,10 @@ Import UnscopedNotations.
 (** Contexts as the systems write them. *)
 Local Notation " Γ ,, d " := (@cons _ d Γ) (at level 20, d at next level).
 
-(** Each lemma takes every hypothesis below, so that a system passes
-    the same arguments to all of them. *)
+(** The hypotheses come in two groups, each a section: the basic ones,
+    and the substitution theorem. Each lemma takes every hypothesis of
+    the groups its proof uses, so that a system passes the same
+    arguments to every lemma of a group. *)
 #[local] Set Default Proof Using "All".
 
 Section SubstStability.
@@ -59,21 +63,11 @@ Section SubstStability.
     `{!TypingBaseProperties (term := term) (ta := ta)}
     `{!ConvTypeBaseProperties (term := term) (ta := ta)}.
 
-  (** The typing of a variable, the inversion of a context extension,
-      the reflexivity of type conversion, and the substitution theorem
-      at each judgment. *)
+  (** The basic group: the typing of a variable, the inversion of a
+      context extension and the reflexivity of type conversion. *)
   Variable ty_var : forall Γ n A, [|- Γ] -> in_ctx Γ n A -> [Γ |- ids n : A].
   Variable consInv : forall Γ A, [|- Γ,, A] -> [|- Γ] × [Γ |- A].
   Variable ty_refl : forall Γ A, [Γ |- A] -> [Γ |- A ≅ A].
-
-  Variable sb_ty : forall Γ Δ σ A,
-    [|- Δ] -> [Δ |-s σ : Γ] -> [Γ |- A] -> [Δ |- A[σ]].
-  Variable sb_tm : forall Γ Δ σ A t,
-    [|- Δ] -> [Δ |-s σ : Γ] -> [Γ |- t : A] -> [Δ |- t[σ] : A[σ]].
-  Variable sb_tyeq : forall Γ Δ σ A B,
-    [|- Δ] -> [Δ |-s σ : Γ] -> [Γ |- A ≅ B] -> [Δ |- A[σ] ≅ B[σ]].
-  Variable sb_tmeq : forall Γ Δ σ A t u,
-    [|- Δ] -> [Δ |-s σ : Γ] -> [Γ |- t ≅ u : A] -> [Δ |- t[σ] ≅ u[σ] : A[σ]].
 
   (** Context conversion is reflexive on well-formed contexts. *)
   Lemma ctx_refl {Γ} : [|- Γ] -> [|- Γ ≅ Γ].
@@ -110,6 +104,33 @@ Section SubstStability.
     apply conv_well_subst; [exact (wfc_cons wfΓ hA)|].
     constructor; [exact (ctx_refl wfΓ)|exact hAA'].
   Qed.
+
+  (** The variables of convertible contexts have convertible types. *)
+  Lemma in_ctx_conv_r {Γ' Γ n decl} : [|- Γ'] -> [|- Γ' ≅ Γ] -> in_ctx Γ n decl ->
+    ∑ decl', in_ctx Γ' n decl' × [Γ' |- decl' ≅ decl].
+  Proof.
+    intros wfΓ' hconv hin; induction hin as [Γ d|Γ d d' n hin ih] in Γ', wfΓ', hconv |- *.
+    all: inversion hconv as [|Γ'' A'' ? ? hΓ hA]; subst; clear hconv.
+    all: assert (e : forall t, t⟨wk1 (Γ := Γ'') A''⟩ = t⟨↑⟩) by (intros t; apply ren_ext; exact wk1_ren).
+    - exists A''⟨↑⟩; split; [constructor|].
+      pose proof (convty_wk (wk1 (Γ := Γ'') A'') wfΓ' hA) as h; rewrite 2!e in h; exact h.
+    - destruct (ih _ (fst (consInv _ _ wfΓ')) hΓ) as [d'' [hin' hd]].
+      exists d''⟨↑⟩; split; [now constructor|].
+      pose proof (convty_wk (wk1 (Γ := Γ'') A'') wfΓ' hd) as h; rewrite 2!e in h; exact h.
+  Qed.
+
+  Section Subst.
+
+  (** The substitution group: the substitution theorem at each
+      judgment. *)
+  Variable sb_ty : forall Γ Δ σ A,
+    [|- Δ] -> [Δ |-s σ : Γ] -> [Γ |- A] -> [Δ |- A[σ]].
+  Variable sb_tm : forall Γ Δ σ A t,
+    [|- Δ] -> [Δ |-s σ : Γ] -> [Γ |- t : A] -> [Δ |- t[σ] : A[σ]].
+  Variable sb_tyeq : forall Γ Δ σ A B,
+    [|- Δ] -> [Δ |-s σ : Γ] -> [Γ |- A ≅ B] -> [Δ |- A[σ] ≅ B[σ]].
+  Variable sb_tmeq : forall Γ Δ σ A t u,
+    [|- Δ] -> [Δ |-s σ : Γ] -> [Γ |- t ≅ u : A] -> [Δ |- t[σ] ≅ u[σ] : A[σ]].
 
   (** Stability of the four judgments under context conversion, the
       target context well-formed. *)
@@ -164,20 +185,6 @@ Section SubstStability.
     exact (stability_tyeq hA' _ wfΓ1' h1).
   Qed.
 
-  (** The variables of convertible contexts have convertible types. *)
-  Lemma in_ctx_conv_r {Γ' Γ n decl} : [|- Γ'] -> [|- Γ' ≅ Γ] -> in_ctx Γ n decl ->
-    ∑ decl', in_ctx Γ' n decl' × [Γ' |- decl' ≅ decl].
-  Proof.
-    intros wfΓ' hconv hin; induction hin as [Γ d|Γ d d' n hin ih] in Γ', wfΓ', hconv |- *.
-    all: inversion hconv as [|Γ'' A'' ? ? hΓ hA]; subst; clear hconv.
-    all: assert (e : forall t, t⟨wk1 (Γ := Γ'') A''⟩ = t⟨↑⟩) by (intros t; apply ren_ext; exact wk1_ren).
-    - exists A''⟨↑⟩; split; [constructor|].
-      pose proof (convty_wk (wk1 (Γ := Γ'') A'') wfΓ' hA) as h; rewrite 2!e in h; exact h.
-    - destruct (ih _ (fst (consInv _ _ wfΓ')) hΓ) as [d'' [hin' hd]].
-      exists d''⟨↑⟩; split; [now constructor|].
-      pose proof (convty_wk (wk1 (Γ := Γ'') A'') wfΓ' hd) as h; rewrite 2!e in h; exact h.
-  Qed.
-
   Lemma in_ctx_conv_l {Γ' Γ n decl'} : [|- Γ'] -> [|- Γ] -> [|- Γ' ≅ Γ] -> in_ctx Γ' n decl' ->
     ∑ decl, in_ctx Γ n decl × [Γ' |- decl' ≅ decl].
   Proof.
@@ -203,4 +210,6 @@ Section SubstStability.
     - exact (stability_tyeq h _ wfΓA hc).
     - exact (stability_tmeq h _ wfΓA hc).
   Qed.
+
+  End Subst.
 End SubstStability.
