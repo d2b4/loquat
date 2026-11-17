@@ -983,12 +983,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- A group count that its lines contradict (review of D5, 2026-11-17):
-  in `scripts/duplicate-exceptions.txt`, the comment of the group "D3
-  and D5, TypingProperties/" says 11 pairs, but holds 10 lines since
-  f63aa33f removed `SubstitutionBasics.v`'s; every other group's count
-  matches. Fixing it keeps the counts a reader can trust, and a check
-  would stop them drifting again. Nothing builds on it. The fix, one
-  batch, corrects the count and has `scripts/check_standards.py`
-  compare each group comment's count with its lines.

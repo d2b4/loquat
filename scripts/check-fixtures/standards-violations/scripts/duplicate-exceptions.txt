@@ -1,5 +1,6 @@
 # Exceptions of a fixture.
 
+# A fixture group (4): a count its lines contradict
 name STLC listed_dup  a fixture exception in use
 identical theories/Cost/Copy4.v theories/STLC/Copy3.v  a fixture exception in use
 name STLC no_reason

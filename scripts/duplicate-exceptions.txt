@@ -33,7 +33,9 @@ name CartesianInterval sat_shift  the laws under a binder of a dimension of the 
 # rung's terms, which its line names. One shared copy needs those modules
 # generic over the terms, as LibLogRel's files are; the backlog's
 # deduplication line names the groups left to merge. One comment per
-# group, by pair of systems and subdirectory, says how the terms differ.
+# group, by pair of systems and subdirectory, says how the terms differ,
+# and gives in parentheses, before its colon, the number of the group's
+# lines, which run to the next blank line; the check compares the two.
 
 # D1 and D2, top level (3): D1's terms lack D2's Σ and identity types; these reach them through D1's Syntax/All and DeclarativeInstances.
 identical theories/MLTT/AlgorithmicInstances.v theories/MLTTSigmaId/AlgorithmicInstances.v  imports D1's AlgorithmicJudgments, DeclarativeInstances, Syntax/All
@@ -256,7 +258,7 @@ identical theories/MLTTTarget/LogicalRelation/Introductions/SigmaPair.v theories
 identical theories/MLTTTarget/LogicalRelation/Introductions/Universe.v theories/MLTTUniverses/LogicalRelation/Introductions/Universe.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Escape and more
 
 
-# D3 and D5, TypingProperties/ (11): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, DeclarativeInstances and Fundamental/Fundamental.
+# D3 and D5, TypingProperties/ (10): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, DeclarativeInstances and Fundamental/Fundamental.
 identical theories/MLTTTarget/TypingProperties/ConvCtx.v theories/MLTTUniverses/TypingProperties/ConvCtx.v  imports D5's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
 identical theories/MLTTTarget/TypingProperties/Boundary.v theories/MLTTUniverses/TypingProperties/Boundary.v  imports D5's DeclarativeInstances, DeclarativeTyping, Fundamental/Definitions and more
 identical theories/MLTTTarget/TypingProperties/DeclarativeBoundaries.v theories/MLTTUniverses/TypingProperties/DeclarativeBoundaries.v  imports D5's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more

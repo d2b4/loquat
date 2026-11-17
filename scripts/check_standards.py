@@ -320,9 +320,23 @@ class Checker:
     # its imports only re-exports, and is no copy.
     def check_duplicates(self, systems, bodies):
         listed = {}
-        for line in read_lines(self.path(EXCEPTIONS))[0]:
+        # A group's comment gives in parentheses, before its colon, the
+        # number of its lines, which run to the next blank line.
+        group = None
+        for number, line in enumerate(read_lines(self.path(EXCEPTIONS))[0] + [""], 1):
+            if line == "" and group is not None:
+                label, start, said, count = group
+                if said != count:
+                    self.report(f"{EXCEPTIONS}:{start} says the group '{label}' "
+                                f"has {said} lines, but it has {count}")
+                group = None
+            m = re.match(r"# (.*) \((\d+)\):", line)
+            if m:
+                group = [m.group(1), number, int(m.group(2)), 0]
             if line == "" or line.startswith("#"):
                 continue
+            if group is not None:
+                group[3] += 1
             words = line.split(maxsplit=3)
             kind, a, b = (words + ["", "", ""])[:3]
             key = f"{kind} {a} {b}"
