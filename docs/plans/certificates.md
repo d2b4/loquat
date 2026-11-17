@@ -8,11 +8,6 @@ green and may split further. Delete this file in the batch that lands
 its last part. Not in scope: Safe, Stab and Bound certificates,
 renames, any all-column bundle.
 
-- (c1) `LibCert/Consistency.v`: records `Consistent` (no closed term of
-  the empty type), `NonDegenerate` (two closed terms are not equal) and
-  `Canonical` (each closed term of a base type equals a canonical one),
-  over a system's own judgments, `Type` judgments through `inhabited`;
-  one toy instance each.
 - (c2) `check_map.py`: each `present` Cons cell names at least one
   certificate in `Certificates/`, typed by one of the three records and
   naming its own system's judgment; the Dec rule generalised to a table
