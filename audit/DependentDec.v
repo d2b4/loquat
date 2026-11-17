@@ -586,6 +586,18 @@ Print Assumptions Loquat.MLTTTarget.DecidabilityAxioms.not_ty_ua_var_nat.
 Print Assumptions Loquat.MLTTTarget.DecidabilityAxioms.typing_dec_ua_var.
 Print Assumptions Loquat.MLTTTarget.DecidabilityAxioms.typing_dec_ua_var_nat.
 
+From Loquat.MLTTTarget Require DecidabilityFunext.
+
+Print Assumptions Loquat.MLTTTarget.DecidabilityFunext.d5_funext_wf_ctx_dec.
+Print Assumptions Loquat.MLTTTarget.DecidabilityFunext.d5_funext_wf_ty_dec.
+Print Assumptions Loquat.MLTTTarget.DecidabilityFunext.d5_funext_typing_dec.
+Print Assumptions Loquat.MLTTTarget.DecidabilityFunext.d5_funext_well_typed_dec.
+Print Assumptions Loquat.MLTTTarget.DecidabilityFunext.d5_funext_conv_ty_dec.
+Print Assumptions Loquat.MLTTTarget.DecidabilityFunext.d5_funext_conv_tm_dec.
+Print Assumptions Loquat.MLTTTarget.DecidabilityFunext.not_ty_funext_var_nat.
+Print Assumptions Loquat.MLTTTarget.DecidabilityFunext.typing_dec_funext_var.
+Print Assumptions Loquat.MLTTTarget.DecidabilityFunext.typing_dec_funext_var_nat.
+
 (** * Certificates of the Dec cells *)
 
 From Loquat.Certificates Require DecDependent.

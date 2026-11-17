@@ -639,6 +639,15 @@ Print Assumptions Loquat.MLTTTarget.ExamplesAxioms.ty_ua_center.
 Print Assumptions Loquat.MLTTTarget.ExamplesAxioms.ty_ua_center_sum.
 Print Assumptions Loquat.MLTTTarget.ExamplesAxioms.ty_ua_center_wk.
 
+From Loquat.MLTTTarget Require Funext ExamplesFunext.
+
+Print Assumptions Loquat.MLTTTarget.Funext.Funext_ren.
+Print Assumptions Loquat.MLTTTarget.Funext.wft_Funext.
+Print Assumptions Loquat.MLTTTarget.Funext.wfc_funext_axioms.
+Print Assumptions Loquat.MLTTTarget.Funext.ty_funext_axiom.
+Print Assumptions Loquat.MLTTTarget.ExamplesFunext.ty_funext_axiom_nat.
+Print Assumptions Loquat.MLTTTarget.ExamplesFunext.ty_funext_unit_family.
+
 From Loquat.MLTTTarget.LogicalRelation Require Examples Escape Cumulativity
   Irrelevance Symmetry Transitivity Weakening Conversion Reduction Neutral.
 

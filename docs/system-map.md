@@ -619,6 +619,7 @@ restates one; `scripts/check_map.py` does not read it.
 | Booleans | STLC and its variants; D5; C1b to C5 | — | each of them |
 | Unit and binary sums | D5; C5 | — | each of them |
 | Univalence and resizing as context variables | D4, D5 | `LibLogRel/UnivalenceAxioms*.v` | — |
+| Function extensionality as a context variable, without univalence (weak form, HoTT book Definition 4.9.1; its Cons waits on the route of item 1 of the owner's decision of 2026-11-16) | D5 | `LibLogRel/FunextAxiom*.v` | — |
 | The interval and its cofibrations | C1a to C5 | C1a's `CartesianInterval/`, read by every cubical row; C1a-Conj's `CartesianInterval_Conj/` for C5 | — |
 | Dimension and term substitution | C1b to C5 | `LibCubical/DimSubst.v`, `LibCubical/TermSubst.v` (C1c to C5) | C1b (its term substitution's laws) |
 | Kan composition: coercion, composition, filling | C1b to C5 | `LibCubical/KanTyping.v`, `LibCubical/KanSystems.v` (C1b); `LibCubical/KanTypingRow.v`, `LibCubical/KanSystemsRow.v`, `LibCubical/FillTypingRow.v` (C1c to C5) | — |

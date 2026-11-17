@@ -17,6 +17,27 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-16: which statement of function extensionality D5 gets as a
+  type (item 5 of the owner's decision below), and where it is held.
+  Options for the statement: (a) the HoTT book's Axiom 2.9.3, `happly`
+  an equivalence, as Coq-HoTT's `Funext` states it; (b) weak function
+  extensionality, the book's Definition 4.9.1 (first edition, the
+  online build in the library, p. 146): a family of contractible types
+  over a code has a contractible type of sections; (c) the naive form,
+  pointwise-equal functions equal. Chosen: (b): it is stated with the
+  contractibility that univalence's statement already uses, needs no
+  term for `happly` (whose J would sit in the type), and §4.9 of the
+  book derives (a) from it without univalence (Theorem 4.9.5) and it
+  from univalence (Theorem 4.9.4), so a library of book HoTT can work
+  from it and a context with univalence covers it; (c) has the same
+  strength, but the book does not state it. The type is held in
+  `LibLogRel/FunextAxiom*.v`, beside the axioms the owner's item names,
+  though only D5 uses it, against the second-user rule of
+  `systems-and-layers.md`: the owner's item places it there, and D4
+  can take it unchanged. Reversing either costs the batch's five files
+  and nothing built on them. Decided under the reversible-decision
+  rule; the owner may overturn it.
+
 - 2026-11-16: how `selecting-work.md` reads the priority of the
   owner's decision below ("Items 4 and 6 come first"; items 5, 7, 8
   and 9 "one batch in three, beside the refactoring slot"). Options

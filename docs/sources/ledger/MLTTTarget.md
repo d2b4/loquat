@@ -61,6 +61,8 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/AxiomsTyping.v` | written | `MLTTUnivalence/AxiomsTyping.v`, at every instance of D5's generic typing interface; since 2026-11-02 `ty_wk1` and `ty_var1` are `LibLogRel/SigIdGenericDerived.v`'s; since 2026-11-04 the proofs are `LibLogRel/UnivalenceAxiomsTyping.v`'s |
 | `MLTTTarget/AxiomsWeakening.v` | written | `MLTTUnivalence/Weakening.v` [19] |
 | `MLTTTarget/ExamplesAxioms.v` | written | `MLTTUnivalence/Examples.v`, with univalence at the code of a sum |
+| `MLTTTarget/Funext.v` | written | `LibLogRel/FunextAxiom.v` and `LibLogRel/FunextAxiomTyping.v` at D5's terms and generic typing interface (HoTT book, section 4.9, Definition 4.9.1) |
+| `MLTTTarget/ExamplesFunext.v` | written | Examples of `Funext.v`, with the axiom applied to the constant family of the code of unit over the code of ℕ |
 | `MLTTTarget/LogicalRelation/Definition/Prelude.v` | written | `MLTTUniverses/LogicalRelation/Definition/Prelude.v`, unchanged but for its imports; the definitions moved to `LibLogRel/LogRelPreludeProp.v` on 2026-11-14, named here for this system's terms |
 | `MLTTTarget/LogicalRelation/Definition/Universe.v` | written | `MLTTUniverses/LogicalRelation/Definition/Universe.v`, unchanged but for its imports; the definitions moved to `LibLogRel/LogRelUniverseProp.v` on 2026-11-14, named here for this system's terms |
 | `MLTTTarget/LogicalRelation/Definition/Neutral.v` | written | `MLTTUniverses/LogicalRelation/Definition/Neutral.v`, unchanged but for its imports; the definitions moved to `LibLogRel/LogRelNeutralProp.v` on 2026-11-14, named here for this system's terms |
@@ -191,6 +193,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Checker/TypingDecision.v` | adapted | `MLTTUniverses/Checker/TypingDecision.v`, with the cases of unit, booleans, sums and their codes |
 | `MLTTTarget/Checker/Decidability.v` | adapted | `MLTTUniverses/Checker/Decidability.v`, unchanged but for its imports |
 | `MLTTTarget/DecidabilityAxioms.v` | written | `MLTTUnivalence/Decidability.v`, over D5's terms and checker |
+| `MLTTTarget/DecidabilityFunext.v` | written | `DecidabilityAxioms.v` for the context `funext_axioms n` of `Funext.v` |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
