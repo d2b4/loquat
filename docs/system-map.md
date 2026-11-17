@@ -888,3 +888,27 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
+- D5's ledger row of `Syntax/UntypedReductionLemmas.v`, D2's of
+  `Syntax/NormalForms.v` and D2-W's of `Syntax/NormalFormsRen.v` each
+  end with a clause on `conv_ctx_trans`, `in_ctx_conv_r` (D5) or
+  `ConvCtxTrans`, `in_ctx_conv_r` and `in_ctx_conv_l` (D2, D2-W) being
+  instances of `LibLogRel/SubstStability.v`'s, which 9cdf3e87 appended
+  to the wrong rows: those lemmas are in each system's
+  `TypingProperties/ConvCtx.v`, and D5's clause also names
+  `_convCtxTrans` and `_in_ctx_conv_r`, deleted from `Stability.v` by
+  5be204eb. D5's `ConvCtx.v` row lacks the clause that D3's has.
+  Fixing it lets each row say where its file's proofs come from.
+  Nothing builds on it. Fix in one batch: delete the three clauses,
+  and add to D5's `ConvCtx.v` row that `conv_ctx_trans` and
+  `in_ctx_conv_r` are proved by `LibLogRel/SubstStability.v`'s since
+  2026-11-16, as D3's row says; D2's and D2-W's `ConvCtx.v` rows say it
+  already.
+- The headers of D3's and D5's `TypingProperties/SubstitutionConv.v`
+  say that `VCtx_ConvSubst` is in `LibLogRel`'s
+  `FundamentalSubstProp`, where it is named `VCtx_ConvSubst_prop`
+  since 1aab3e11; no file declares `VCtx_ConvSubst`. Fixing it lets the
+  headers name what a reader can find. Nothing builds on it. Fix in
+  one batch: name `VCtx_ConvSubst_prop` in both headers' sentence on
+  `FundamentalSubstProp`, and in their source line, which says what
+  was rewritten from LogRel-Coq's `Fundamental_subst_conv`.
+
