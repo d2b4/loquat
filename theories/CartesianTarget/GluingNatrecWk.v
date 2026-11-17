@@ -2,7 +2,8 @@
     read at the context extended by the scrutinee, as GluingS1indIh.v
     reads [s1ind]: a glued substitution at two natural numbers drops its
     second entry ([genv_drop1_nat]), so the motive weakened under its
-    binder is a semantic type ([gsem_ty_up_wk_nat]); and one at the
+    binder is a semantic type ([gsem_ty_up_wk_nat]), both GluingWeakenUp.v's
+    lemmas at the natural numbers; and one at the
     step's context extended by the scrutinee drops its third entry
     ([genv_step_drop]), so the step weakened under its two binders is a
     semantic term ([gsem_step_wk]). A part of C5's Norm
@@ -10,46 +11,35 @@
 
     Source: Written here, following C5's GluingS1indIh.v ([genv_drop1],
     [gsem_ty_up_wk]) and GluingWeaken.v ([gsem_tm_wk]), whose headers
-    give the sources. C4 has no natural numbers.
+    give the sources; [genv_drop1_nat] and [gsem_ty_up_wk_nat] are
+    derived from GluingWeakenUp.v. C4 has no natural numbers.
 
     System: CartesianTarget. Layer: algorithms.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianTarget Require Import GluingWeaken GluingBaseRules Presupposition.
+From Loquat.CartesianTarget Require Import GluingWeaken GluingWeakenUp GluingBaseRules Presupposition.
 Import ListNotations.
 
-(** A glued substitution at two natural numbers drops its second entry. *)
+(** A glued substitution at two natural numbers drops its second entry,
+    [genv_drop1_at] at [T] and [U] both the natural numbers. *)
 Lemma genv_drop1_nat phi Gamma Delta tau rho delta : genv phi (TNat :: TNat :: Gamma) Delta tau rho delta ->
   genv phi (TNat :: Gamma) Delta (scons (tau 0) (fun k => tau (S (S k)))) (ccons (rho 0) (fun k => rho (S (S k)))) delta.
 Proof.
-  intros Hg; pose proof Hg as (_ & HG & _ & Gr & _ & H).
-  pose proof (genv_tail _ _ _ _ _ _ _ (genv_tail _ _ _ _ _ _ _ Hg)) as Ht; pose proof Ht as (_ & _ & _ & Gt & _).
+  intros Hg; pose proof Hg as (_ & HG & _).
   inversion HG as [| ? ? ? HG1 _]; subst; inversion HG1 as [| ? ? ? HG2 _]; subst.
-  destruct (H 0 TNat (in_here _ _)) as (Y & k & Gk); cbn in Y, Gk.
-  assert (Q : cteq 0 TNat rho delta TNat (fun k => rho (S (S k))) delta)
-    by (exists nat_rel; exact (teq_nat _ _ _ _ _ _ _ (releq_refl _))).
-  pose proof (proj1 (cper_teq _ _ _ _ _ _ _ _ _ Gr Gt Q) (genv_cper _ _ _ _ _ _ _ _ (in_here _ _) Hg)) as P.
-  exact (genv_cons _ _ _ _ _ _ _ _ _ _ Ht (W_nat _ _ HG2) P Y (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gt Q P Gk)).
+  exact (genv_drop1_at _ _ _ _ TNat _ _ _ (W_nat _ _ HG2) Hg).
 Qed.
 
-(** The motive weakened under its binder. *)
+(** The motive weakened under its binder, [gsem_ty_up_wk1] at the
+    natural numbers. *)
 Theorem gsem_ty_up_wk_nat phi Gamma C : wf_ty phi (TNat :: Gamma) C -> gsem_ty phi (TNat :: Gamma) C ->
   gsem_ty phi (TNat :: TNat :: Gamma) (ty_ren (up_ren S) C).
 Proof.
-  intros WC (la & IC).
-  destruct (genv_cteq_lvl _ _ _ _ (TE_refl _ _ _ WC)) as (k & Hk).
-  exists (max la k); intros Delta tau rho delta Hg.
-  pose proof Hg as (_ & _ & _ & Gr & _).
-  pose proof (genv_drop1_nat _ _ _ _ _ _ Hg) as Ht; pose proof Ht as (_ & _ & _ & Gt & _).
-  assert (Gu : cereg (fun k => rho (up_ren S k))) by (intros n; apply Gr).
-  assert (Eu : ceenv (ccons (rho 0) (fun k => rho (S (S k)))) (fun k => rho (up_ren S k)))
-    by (intros [| n]; apply comp_eq_refl).
-  rewrite ty_dsubst_ren, ty_subst_ren.
-  rewrite (ty_subst_ext _ _ (scons (tau 0) (fun k => tau (S (S k))))) by (intros [| n]; reflexivity).
-  refine (gty_model _ _ _ _ _ _ _ _ _ _ Gt Gr (proj2 (cteq_ty_ren_r _ _ _ _ _ _ _ _ Gt Gr) _) (IC _ _ _ _ Ht)).
-  exact (cteq_eenv _ _ _ _ _ _ _ _ _ _ _ Gt Gt Gt Gu (ceenv_refl _) (seq_refl _) Eu (seq_refl _) (Hk _ _ _ _ Ht)).
+  intros WC IC; pose proof (wf_ty_wf_ctx _ _ _ WC) as HG.
+  inversion HG as [| ? ? ? HG1 _]; subst.
+  exact (gsem_ty_up_wk1 _ _ _ TNat _ (W_nat _ _ HG1) WC IC).
 Qed.
 
 (** The step's substitution and closure at the context extended by the

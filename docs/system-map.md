@@ -991,19 +991,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- Special cases that a general lemma now covers (review of section 7,
-  2026-11-17): C5's `GluingNatrecWk.v` proves `genv_drop1_nat` (12
-  lines) and `gsem_ty_up_wk_nat` (16 lines), dropping or weakening
-  under a second ℕ entry, and `GluingWeakenUp.v`, added since, proves
-  them for any entry (`genv_drop1_at`, `gsem_ty_up_wk1`); at `T` and
-  `U` both `TNat` each follows in three lines, as a scratch copy
-  checked. Readers: `genv_step_drop` and the example of
-  `GluingNatrecWk.v`, and `GluingNatrecIh.v`. Fixing it removes the
-  restated proofs before the fundamental lemma (part (n5d5e5) of
-  `docs/plans/c5-norm.md`) adds readers. The fix, one batch: the two
-  lemmas derived from the general ones, or their readers moved to them,
-  `GluingNatrecWk.v` importing `GluingWeakenUp`. The circle's
-  `genv_drop1` and `gsem_ty_up_wk` in `GluingS1indIh.v` stay, that file
-  being identical in C4 (`scripts/duplicate-exceptions.txt`), which has
-  no `GluingWeakenUp.v`.

@@ -3,14 +3,15 @@
     inserted under its first drops that entry ([genv_drop1_at]), so a
     semantic type or term over [T :: Γ], weakened past an entry inserted
     under [T], is one over [T :: U :: Γ] ([gsem_ty_up_wk1],
-    [gsem_tm_up_wk1]). GluingNatrecWk.v and GluingS1indIh.v do this at
-    the natural numbers and the circle, whose types no renaming moves.
+    [gsem_tm_up_wk1]). GluingNatrecWk.v derives its case at the natural
+    numbers from these; GluingS1indIh.v, identical in C4, restates it at
+    the circle.
     A part of C5's Norm (docs/plans/c5-norm.md).
 
     Source: Written here, following C5's GluingNatrecWk.v
-    ([genv_drop1_nat], [gsem_ty_up_wk_nat], [genv_step_drop],
-    [gsem_step_wk]), whose header gives the sources. C4 has no such
-    weakening.
+    ([genv_step_drop], [gsem_step_wk], and the proofs it then had of
+    [genv_drop1_nat] and [gsem_ty_up_wk_nat]), whose header gives the
+    sources. C4 has no such weakening.
 
     System: CartesianTarget. Layer: algorithms.
 
