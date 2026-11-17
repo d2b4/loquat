@@ -19,7 +19,7 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
-  PropertiesDefinition Stability Boundary ConvCtx TypeInjectivity
+  PropertiesDefinition SubstConsequences Boundary ConvCtx TypeInjectivity
   NeutralConv NeutralConvPER DeclarativeInstance.
 
 Import DeclarativeTypingProperties.

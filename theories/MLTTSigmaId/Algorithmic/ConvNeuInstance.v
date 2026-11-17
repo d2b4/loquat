@@ -15,11 +15,12 @@
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping AlgorithmicInstances.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences Stability
+  DeclarativeBoundaries PropertiesDefinition SubstConsequences
   Boundary ConvCtx TypeInjectivity NeutralConv DeclarativeInstance.
 From Loquat.MLTTSigmaId.Algorithmic Require Import BundledInstances
   ConvSoundness ConvWeakening ConvProperties ConvConvAlgo ConvSymmetry
   ConvTransitivity ConvInstances.
+From Loquat.LibLogRel Require SubstStability.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -45,14 +46,14 @@ Module AlgorithmicConvProperties.
         now econstructor.
       }
       eapply algo_conv_sym in Hconv as [? []].
-      2: now eapply ctx_refl.
+      2: now eapply SubstStability.ctx_refl.
       econstructor ; tea.
       etransitivity ; tea.
       now symmetry.
     - red. intros_bn.
       + eapply algo_conv_trans ; tea.
         * now constructor.
-        * now apply ctx_refl.
+        * now apply SubstStability.ctx_refl.
       + eassumption.
     - intros_bn.
       1: eassumption.
@@ -103,7 +104,7 @@ Module AlgorithmicConvProperties.
           2: econstructor.
           now eapply redty_red.
         * eapply algo_conv_conv ; tea.
-          now eapply ctx_refl.
+          now eapply SubstStability.ctx_refl.
       + eapply typing_subst1 ; tea.
         econstructor.
         eassumption.
@@ -213,7 +214,7 @@ Module AlgorithmicConvProperties.
       * econstructor; tea; boundary.
       * eapply stability; [boundary|].
         eapply idElimMotiveCtxConv; tea.
-        1: now eapply ctx_refl.
+        1: now eapply SubstStability.ctx_refl.
       * econstructor; [now boundary|].
         eapply typing_subst2; tea.
         cbn ; rewrite 2!wk1_ren_on, 2! shift_one_eq.

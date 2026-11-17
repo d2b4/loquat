@@ -18,7 +18,7 @@
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeInstances.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import
-  PropertiesDefinition SubstConsequences Stability ConvCtx SubjectReduction
+  PropertiesDefinition SubstConsequences ConvCtx SubjectReduction
   NeutralConv DeclarativeInstance.
 
 Set Printing Primitive Projection Parameters.

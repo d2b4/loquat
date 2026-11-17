@@ -110,7 +110,6 @@ identical theories/MLTTSigmaId/TypingProperties/ConvCtx.v theories/MLTTSigmaId_W
 identical theories/MLTTSigmaId/TypingProperties/DeclarativeInstance.v theories/MLTTSigmaId_WeakJ/TypingProperties/DeclarativeInstance.v
 identical theories/MLTTSigmaId/TypingProperties/SubstConsequences.v theories/MLTTSigmaId_WeakJ/TypingProperties/SubstConsequences.v
 identical theories/MLTTSigmaId/TypingProperties/Substitution.v theories/MLTTSigmaId_WeakJ/TypingProperties/Substitution.v
-identical theories/MLTTSigmaId/TypingProperties/Stability.v theories/MLTTSigmaId_WeakJ/TypingProperties/Stability.v
 identical theories/MLTTSigmaId/TypingProperties/TypeConstructors.v theories/MLTTSigmaId_WeakJ/TypingProperties/TypeConstructors.v
 identical theories/MLTTSigmaId/Validity/Escape.v theories/MLTTSigmaId_WeakJ/Validity/Escape.v
 identical theories/MLTTSigmaId/Validity/Irrelevance.v theories/MLTTSigmaId_WeakJ/Validity/Irrelevance.v

@@ -18,7 +18,7 @@
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping AlgorithmicInstances.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences Stability
+  DeclarativeBoundaries PropertiesDefinition SubstConsequences
   Boundary ConvCtx TypeInjectivity SubjectReduction NeutralConv
   DeclarativeInstance.
 From Loquat.MLTTSigmaId_WeakJ.Algorithmic Require Import BundledInstances

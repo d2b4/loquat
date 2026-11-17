@@ -17,12 +17,13 @@ From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences Stability
+  DeclarativeBoundaries PropertiesDefinition SubstConsequences
   Boundary ConvCtx TypeInjectivity NeutralConv.
+From Loquat.LibLogRel Require SubstStability.
 
 Set Printing Primitive Projection Parameters.
 
-Import DeclarativeTypingData.
+Import DeclarativeTypingData WeakDeclarativeInstance.WeakDeclarativeTypingProperties.
 
 (** ** Neutral conversion is a partial equivalence *)
 
@@ -84,7 +85,7 @@ Section NeuConvPER.
       + eapply TypeSym.
         eapply stability ; eauto.
         econstructor.
-        1: econstructor ; eauto using ctx_refl with boundary.
+        1: econstructor ; [eapply SubstStability.ctx_refl; boundary|eauto with boundary].
         econstructor.
         * erewrite (wk1_irr (A := A)).
           now eapply typing_wk.
@@ -225,7 +226,7 @@ Section NeuConvPER.
       eapply TypeSym, conv_neu_typing ; tea.
       eauto using conv_neu_sound with boundary.
     - assert [|- Γ,, A ≅ Γ ,, A'] by
-        (constructor ; eauto using ctx_refl with boundary).
+        (constructor ; [eapply SubstStability.ctx_refl; boundary|eauto with boundary]).
       econstructor ; eauto.
       + now eapply TypeTrans.
       + eapply TermTrans ; tea.

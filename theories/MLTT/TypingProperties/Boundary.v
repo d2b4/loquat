@@ -20,7 +20,8 @@ From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstance
   DeclarativeInduction.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
   DeclarativeBoundaries WeakDeclarativeInstance PropertiesDefinition
-  SubstConsequences Stability.
+  SubstConsequences.
+From Loquat.LibLogRel Require SubstStability.
 
 Set Printing Primitive Projection Parameters.
 
@@ -71,7 +72,7 @@ Section Boundary.
     - intros * ? _ ? [] ? [].
       split.
       all: constructor ; tea.
-      eapply _stability1.
+      SubstStability.eapply_stability1 de.
       2: now symmetry.
       all: eassumption.
     - intros * ? [].
@@ -88,7 +89,7 @@ Section Boundary.
       + easy.
       + now econstructor.
       + econstructor ; tea.
-        eapply _stability1.
+        SubstStability.eapply_stability1 de.
         3: eassumption.
         all: econstructor ; tea.
         now symmetry.
@@ -108,13 +109,13 @@ Section Boundary.
       split.
       all: econstructor ; tea.
       + econstructor ; tea.
-        eapply _stability1 ; [..|eassumption] ; eauto.
+        SubstStability.eapply_stability1 de ; [..|eassumption] ; eauto.
         now symmetry.
       + symmetry.
         econstructor ; eauto.
         now econstructor.
       + econstructor ; tea.
-        eapply _stability1 ; [..|eassumption] ; eauto.
+        SubstStability.eapply_stability1 de ; [..|eassumption] ; eauto.
         now symmetry.
       + symmetry.
         econstructor ; eauto.

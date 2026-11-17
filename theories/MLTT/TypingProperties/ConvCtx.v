@@ -8,8 +8,8 @@
     sections ConvCtx and TypingStronger, without idElimMotiveCtxConv.
 
     The proofs of ConvCtxTrans, in_ctx_conv_r and in_ctx_conv_l are
-    instances of LibLogRel's SubstStability, generic over the terms,
-    through TypingProperties.Stability.
+    LibLogRel's SubstStability's, generic over the terms, used
+    directly.
 
     System: MLTT. Layer: syntactic metatheory.
 
@@ -20,7 +20,8 @@ From Stdlib Require Import CRelationClasses.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeInduction.
 From Loquat.MLTT.TypingProperties Require Import WeakDeclarativeInstance
-  PropertiesDefinition SubstConsequences Stability Boundary.
+  PropertiesDefinition SubstConsequences Boundary.
+From Loquat.LibLogRel Require SubstStability.
 
 Set Printing Primitive Projection Parameters.
 
@@ -42,7 +43,9 @@ Section ConvCtx.
 
   Theorem stability : WfDeclInductionConcl PCon PTy PTm PTyEq PTmEq.
   Proof.
-    red; prod_splitter; intros; red;intros; eapply _stability; tea; boundary.
+    red; prod_splitter; intros; red; intros;
+      [exact I|eapply SubstStability.stability_ty|eapply SubstStability.stability_tm
+      |eapply SubstStability.stability_tyeq|eapply SubstStability.stability_tmeq]; tea; boundary.
   Qed.
 
 
@@ -61,12 +64,12 @@ Section ConvCtx.
   Proof.
     intros H.
     symmetry in H.
-    now eapply ctx_refl ; boundary.
+    now eapply SubstStability.ctx_refl ; boundary.
   Qed.
 
   #[global] Instance ConvCtxTrans : Transitive ConvCtx.
   Proof.
-    intros Γ1 Γ2 Γ3 H1 H2; apply (_convCtxTrans (Γ2 := Γ2)); [boundary|exact H1|exact H2].
+    intros Γ1 Γ2 Γ3 H1 H2; apply (SubstStability.conv_ctx_trans (Γ2 := Γ2)); [boundary|exact H1|exact H2].
   Qed.
 
 
@@ -75,7 +78,7 @@ Lemma in_ctx_conv_r Γ' Γ n decl :
   in_ctx Γ n decl ->
   ∑ decl', (in_ctx Γ' n decl') × ([Γ' |-[de] decl' ≅ decl]).
 Proof.
-  intros Hconv Hin; apply (_in_ctx_conv_r (Γ := Γ)); [boundary|exact Hconv|exact Hin].
+  intros Hconv Hin; apply (SubstStability.in_ctx_conv_r (Γ := Γ)); [boundary|exact Hconv|exact Hin].
 Qed.
 
 Lemma in_ctx_conv_l Γ' Γ n decl' :
@@ -83,7 +86,7 @@ Lemma in_ctx_conv_l Γ' Γ n decl' :
   in_ctx Γ' n decl' ->
   ∑ decl, (in_ctx Γ n decl) × ([Γ' |-[de] decl' ≅ decl]).
 Proof.
-  intros Hconv Hin; apply (_in_ctx_conv_l (Γ := Γ)); [boundary|now eapply boundary_ctx_conv_l; symmetry|exact Hconv|exact Hin].
+  intros Hconv Hin; apply (SubstStability.in_ctx_conv_l (Γ := Γ)); [boundary|now eapply boundary_ctx_conv_l; symmetry|exact Hconv|exact Hin].
 Qed.
 
 End ConvCtx.
@@ -100,7 +103,7 @@ Section TypingStronger.
           [Γ,, A' |-[ de ] t ≅ u : T] -> [Γ,, A |-[de] t ≅ u : T]).
   Proof.
     intros.
-    apply _stability1 ; tea.
+    apply SubstStability.stability1 ; tea.
     all: boundary.
   Qed.
 

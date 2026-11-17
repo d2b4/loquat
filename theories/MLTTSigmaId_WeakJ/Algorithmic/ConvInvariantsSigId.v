@@ -24,6 +24,7 @@ From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import DeclarativeBoundaries
   PropertiesDefinition SubstConsequences Boundary ConvCtx TypeInjectivity
   DeclarativeInstance.
+From Loquat.LibLogRel Require SubstStability.
 
 Set Printing Primitive Projection Parameters.
 
@@ -104,7 +105,7 @@ Section SigIdNeutralInvariants.
     eapply stability ; tea.
     symmetry.
     eapply idElimMotiveCtxConv ; tea.
-    eapply ctx_refl ; boundary.
+    eapply SubstStability.ctx_refl ; boundary.
   Qed.
 
   Lemma neuIdElimCong_prem3 (Γ : context) (A A' x x' P P' hr hr' y y' e e' : term) :
@@ -200,7 +201,7 @@ Section SigIdNeutralInvariants.
     eapply stability ; tea.
     symmetry.
     eapply idElimMotiveCtxConv ; tea.
-    eapply ctx_refl ; boundary.
+    eapply SubstStability.ctx_refl ; boundary.
   Qed.
 
   Lemma neuIdElimCompCong_prem3 (Γ : context) (A A' x x' P P' hr hr' : term) :

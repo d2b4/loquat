@@ -25,15 +25,17 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction AlgorithmicJudgments
   AlgorithmicInstances.
-From Loquat.MLTTTarget.TypingProperties Require Import
+From Loquat.MLTTTarget.TypingProperties Require Import SubstitutionBasics
   NormalisationDefinition Substitution SubstitutionConv Boundary Stability
   ConvCtx.
 From Loquat.MLTTTarget.Algorithmic Require Import ConvSoundness
   TypingSoundness DeepNormalisation.
 From Loquat.MLTTTarget.Checker Require Import DeepNormType
   DecisionBasics ConvDecision.
+From Loquat.LibLogRel Require SubstStability.
 
 Import DeclarativeTypingData AlgorithmicTypingData AlgorithmicTypedConvData.
+Import WeakDeclarativeInstance.WeakDeclarativeTypingProperties.
 
 (** ** Soundness, from an [inhabited] well-formed context *)
 
@@ -135,7 +137,7 @@ Lemma idElim_ctx {Γ A x} :
 Proof.
   intros w hA hx; destruct w as [w'], (wf_sound (inhabits w') hA) as [hA'].
   destruct (check_sound (inhabits hA') hx) as [hx'].
-  destruct (idElimMotiveCtxConv (ctx_refl Γ w') (TypeRefl hA') (TermRefl hx'))
+  destruct (idElimMotiveCtxConv (SubstStability.ctx_refl w') (TypeRefl hA') (TermRefl hx'))
     as [cΓ].
   destruct (conv_ctx_wf cΓ) as [[wΓ' _]]; now constructor.
 Qed.

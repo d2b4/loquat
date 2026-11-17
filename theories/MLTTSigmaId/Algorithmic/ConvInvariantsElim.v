@@ -18,7 +18,7 @@
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeInstances.
 From Loquat.MLTTSigmaId.TypingProperties Require Import PropertiesDefinition
-  SubstConsequences Stability ConvCtx SubjectReduction NeutralConv
+  SubstConsequences ConvCtx SubjectReduction NeutralConv
   DeclarativeInstance.
 
 Set Printing Primitive Projection Parameters.

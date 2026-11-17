@@ -23,13 +23,15 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction AlgorithmicJudgments
   AlgorithmicInstances.
-From Loquat.MLTTTarget.TypingProperties Require Import
+From Loquat.MLTTTarget.TypingProperties Require Import SubstitutionBasics
   DeclarativeBoundaries SubstitutionConv Boundary TypeConstructors Stability ConvCtx
   TypeUniqueness.
 From Loquat.MLTTTarget.Algorithmic Require Import ConvSoundness ConvConvBasics
   ConvConv ConvSymmetry.
+From Loquat.LibLogRel Require SubstStability.
 
 Import DeclarativeTypingData AlgorithmicTypedConvData.
+Import WeakDeclarativeInstance.WeakDeclarativeTypingProperties.
 
 (** ** Moving a derivation to a convertible context *)
 
@@ -65,7 +67,7 @@ Lemma ctx_cons_conv {Γ A A'} :
 Proof.
   intros [c]; apply conv_ctx_cons_conv; [|now constructor].
   destruct (boundary_ty_conv_l c) as [wA].
-  constructor; exact (ctx_refl _ (boundary_ty_ctx wA)).
+  constructor; exact (SubstStability.ctx_refl (boundary_ty_ctx wA)).
 Qed.
 
 (** ** Facts about neutrals *)

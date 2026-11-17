@@ -20,12 +20,13 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction AlgorithmicJudgments AlgorithmicInstances.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences Stability
+  DeclarativeBoundaries PropertiesDefinition SubstConsequences
   Boundary ConvCtx
   TypeInjectivity
   NeutralConv DeclarativeInstance.
 From Loquat.MLTT.Algorithmic Require Import BundledInstances ConvSoundness
   ConvProperties ConvConvAlgo.
+From Loquat.LibLogRel Require SubstStability.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData.
 
@@ -106,7 +107,7 @@ Section NeutralConversion.
     intros * ???? [[]%algo_conv_wh Hconv]%dup ? ; tea.
     eapply algo_conv_sound in Hconv as [Hconv%conv_neu_sound]%dup ; tea.
     eapply tm_conv_compl, algo_conv_conv in Hconv ; cycle 1.
-    - eapply ctx_refl ; boundary.
+    - eapply SubstStability.ctx_refl ; boundary.
     - eassumption.
     - boundary.
     - boundary.

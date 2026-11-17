@@ -21,7 +21,7 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences Stability
+  DeclarativeBoundaries PropertiesDefinition SubstConsequences
   Boundary.
 
 Set Printing Primitive Projection Parameters.

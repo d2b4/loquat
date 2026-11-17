@@ -18,7 +18,7 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction AlgorithmicJudgments AlgorithmicInstances.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences Stability
+  DeclarativeBoundaries PropertiesDefinition SubstConsequences
   Boundary ConvCtx TypeInjectivity SubjectReduction DeclarativeInstance.
 From Loquat.MLTT.Algorithmic Require Import BundledInstances.
 

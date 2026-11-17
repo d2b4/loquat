@@ -20,6 +20,7 @@ From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeProperties
 From Loquat.MLTTSigmaId.Algorithmic Require Import BundledInstances ConvSoundness
   TypingSoundness ConvWeakening ConvProperties ConvConvAlgo ConvSymmetry
   ConvTransitivity.
+From Loquat.LibLogRel Require SubstStability.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -42,12 +43,12 @@ Module AlgorithmicConvTmProperties.
     - red ; intros_bn.
       eapply algo_conv_sym.
       + now econstructor.
-      + now eapply ctx_refl.
+      + now eapply SubstStability.ctx_refl.
     - red ; intros * Hconv [? ? ? Hconv'].
       econstructor ; tea.
       1: now apply Hconv.
       eapply algo_conv_trans ; tea.
-      now eapply ctx_refl.
+      now eapply SubstStability.ctx_refl.
     - intros_bn.
       1-2: now apply typing_wk.
       now apply algo_conv_wk.
@@ -77,7 +78,7 @@ Module AlgorithmicConvTmProperties.
       + econstructor ; tea.
         eapply stability ; tea.
         econstructor.
-        * now eapply ctx_refl.
+        * now eapply SubstStability.ctx_refl.
         * symmetry.
           now eapply algo_conv_sound in bun_conv_ty0.
       + now do 2 econstructor.
@@ -86,7 +87,7 @@ Module AlgorithmicConvTmProperties.
       + econstructor ; tea.
         eapply stability ; tea.
         econstructor.
-        * now eapply ctx_refl.
+        * now eapply SubstStability.ctx_refl.
         * symmetry.
           now eapply algo_conv_sound in bun_conv_ty0.
       + now do 2 econstructor.
@@ -108,18 +109,18 @@ Module AlgorithmicConvTmProperties.
     - red ; intros_bn.
       eapply algo_conv_sym.
       + now econstructor.
-      + now eapply ctx_refl.
+      + now eapply SubstStability.ctx_refl.
     - red. intros * Hconv [? ? ? Hconv'].
       split ; tea.
       1: apply Hconv.
       eapply algo_conv_trans ; tea.
-      + now apply ctx_refl.
+      + now apply SubstStability.ctx_refl.
       + now constructor.
     - intros_bn.
       all: eapply algo_conv_sound in bun_conv_ty ; tea.
       1-2: now econstructor.
       eapply algo_conv_conv ; tea.
-      now apply ctx_refl.
+      now apply SubstStability.ctx_refl.
     - intros_bn.
       1-3: now apply typing_wk.
       now apply algo_conv_wk.
@@ -195,7 +196,7 @@ Module AlgorithmicConvTmProperties.
       + constructor ; tea.
         eapply stability ; tea.
         econstructor.
-        1: now apply ctx_refl.
+        1: now apply SubstStability.ctx_refl.
         eapply algo_conv_sound in bun_conv_tm0 ; tea.
         symmetry.
         now constructor.
@@ -205,7 +206,7 @@ Module AlgorithmicConvTmProperties.
       + constructor ; tea.
         eapply stability ; tea.
         econstructor.
-        1: now apply ctx_refl.
+        1: now apply SubstStability.ctx_refl.
         eapply algo_conv_sound in bun_conv_tm0 ; tea.
         symmetry.
         now constructor.

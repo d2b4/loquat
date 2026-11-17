@@ -21,12 +21,14 @@ From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
   DeclarativeInstances AlgorithmicJudgments AlgorithmicInstances.
-From Loquat.MLTTUniverses.TypingProperties Require Import DeclarativeProperties
+From Loquat.MLTTUniverses.TypingProperties Require Import SubstitutionBasics DeclarativeProperties
   DeclarativeBoundaries Stability ConvCtx.
 From Loquat.MLTTUniverses.Algorithmic Require Import ConvProperties ConvWeakening
   ConvSoundness ConvConvBasics ConvSymmetry ConvTransitivity IntermediateData.
+From Loquat.LibLogRel Require SubstStability.
 
 Import DeclarativeTypingData AlgorithmicTypedConvData IntermediateTypingData.
+Import WeakDeclarativeInstance.WeakDeclarativeTypingProperties.
 
 (** ** Weak-head normal forms of well-typed functions and pairs *)
 
@@ -89,7 +91,7 @@ Module IntermediateConvProperties.
       + intros A B [w d]; split.
         * destruct w as [[hA hB]]; now constructor.
         * apply (fst algo_conv_sym _ _ _ d); destruct w as [[hA hB]]; constructor; tea.
-          exact (ctx_refl _ (boundary_ty_ctx hA)).
+          exact (SubstStability.ctx_refl (boundary_ty_ctx hA)).
       + intros A B C [w d] [w' d']; split.
         * destruct w as [[hA _]], w' as [[_ hC]]; now constructor.
         * apply (fst algo_conv_trans _ _ _ d); [..|exact d'].
@@ -112,7 +114,7 @@ Module IntermediateConvProperties.
         * destruct w as [[ht hu]]; now constructor.
         * apply (fst (snd (snd (snd (snd algo_conv_sym)))) _ _ _ _ d).
           all: destruct w as [[ht hu]]; constructor; tea.
-          exact (ctx_refl _ (boundary_tm_ctx ht)).
+          exact (SubstStability.ctx_refl (boundary_tm_ctx ht)).
       + intros t u v [w d] [w' d']; split.
         * destruct w as [[ht _]], w' as [[_ hv]]; now constructor.
         * apply (fst (snd (snd (snd (snd algo_conv_trans)))) _ _ _ _ d); [..|exact d'].

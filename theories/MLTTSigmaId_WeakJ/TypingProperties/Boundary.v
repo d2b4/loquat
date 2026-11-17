@@ -22,7 +22,8 @@ From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping DeclarativeInduction.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import DeclarativeProperties
   DeclarativeBoundaries WeakDeclarativeInstance PropertiesDefinition
-  SubstConsequences Stability.
+  SubstConsequences.
+From Loquat.LibLogRel Require SubstStability.
 
 Set Printing Primitive Projection Parameters.
 
@@ -57,9 +58,9 @@ Proof.
   assert [|- Γ] by boundary.
   assert [Γ |- A] by boundary.
   assert [Γ' |- A'] by boundary.
-  eapply _convCtxSym ; tea.
+  eapply SubstStability.conv_ctx_sym ; tea.
   econstructor.
-  1: econstructor; tea; now eapply ctx_refl.
+  1: econstructor; tea; now eapply SubstStability.ctx_refl.
   erewrite (wk1_irr (t:=A')), (wk1_irr (t:=x')) ; econstructor.
   1,2: eapply typing_wk; tea; gen_typing.
   rewrite wk1_ren_on; eapply TermRefl; now eapply ty_var0.
@@ -124,13 +125,13 @@ Section Boundary.
     - intros * ? _ ? [] ? [].
       split.
       all: constructor ; tea.
-      eapply _stability1.
+      SubstStability.eapply_stability1 de.
       2: now symmetry.
       all: eassumption.
     - intros * ? _ ? [] ? []; split.
       1: gen_typing.
       constructor; tea.
-      eapply _stability1.
+      SubstStability.eapply_stability1 de.
       2: now symmetry.
       all: tea.
     - intros; prod_hyp_splitter; split; econstructor; tea; now eapply wfTermConv.
@@ -148,7 +149,7 @@ Section Boundary.
       + easy.
       + now econstructor.
       + econstructor ; tea.
-        eapply _stability1.
+        SubstStability.eapply_stability1 de.
         3: eassumption.
         all: econstructor ; tea.
         now symmetry.
@@ -168,13 +169,13 @@ Section Boundary.
       split.
       all: econstructor ; tea.
       + econstructor ; tea.
-        eapply _stability1 ; [..|eassumption] ; eauto.
+        SubstStability.eapply_stability1 de ; [..|eassumption] ; eauto.
         now symmetry.
       + symmetry.
         econstructor ; eauto.
         now econstructor.
       + econstructor ; tea.
-        eapply _stability1 ; [..|eassumption] ; eauto.
+        SubstStability.eapply_stability1 de ; [..|eassumption] ; eauto.
         now symmetry.
       + symmetry.
         econstructor ; eauto.
@@ -217,14 +218,14 @@ Section Boundary.
     - intros * ??? [] ? []; split; tea.
       1: gen_typing.
       constructor; tea.
-      eapply _stability1.
+      SubstStability.eapply_stability1 de.
       2: symmetry; gen_typing.
       all: gen_typing.
     - intros ** ; prod_hyp_splitter.
       split.
       all: econstructor ; eauto.
       + econstructor ; tea.
-        * eapply _stability1 ; [..|eassumption] ; eauto.
+        * SubstStability.eapply_stability1 de ; [..|eassumption] ; eauto.
           now symmetry.
         * now econstructor.
         * econstructor ; tea.
@@ -233,7 +234,7 @@ Section Boundary.
       + symmetry.
         econstructor ; eauto.
       + econstructor ; tea.
-        * eapply _stability1 ; [..|eassumption] ; eauto.
+        * SubstStability.eapply_stability1 de ; [..|eassumption] ; eauto.
           now symmetry.
         * now econstructor.
         * econstructor ; tea.
@@ -280,8 +281,8 @@ Section Boundary.
       1: now econstructor.
       econstructor.
       1: econstructor; tea; try eapply wfTermConv; refold; tea.
-      + eapply _stability ; tea.
-        2: eapply _idElimMotiveCtxConv; tea; try now boundary + eapply ctx_refl.
+      + eapply SubstStability.stability_ty ; tea.
+        2: eapply _idElimMotiveCtxConv; tea; try now boundary + eapply SubstStability.ctx_refl.
         1,2: eapply idElimMotiveCtx; tea; now eapply wfTermConv.
       + eapply typing_subst2; tea.
         cbn; rewrite 2!wk1_ren_on, 2!shift_one_eq.
@@ -309,8 +310,8 @@ Section Boundary.
       }
       assert [Γ,, A',, tId A'⟨@wk1 Γ A'⟩ x'⟨@wk1 Γ A'⟩ (tRel 0) |- P'].
       1:{
-        eapply _stability ; tea.
-        2: eapply _idElimMotiveCtxConv; tea; try now boundary + eapply ctx_refl.
+        eapply SubstStability.stability_ty ; tea.
+        2: eapply _idElimMotiveCtxConv; tea; try now boundary + eapply SubstStability.ctx_refl.
         1,2: eapply idElimMotiveCtx; tea; now eapply wfTermConv.
       }
       econstructor.

@@ -498,7 +498,6 @@ pair theories/MLTT/TypingProperties/NeutralConv.v theories/MLTTSigmaId/TypingPro
 pair theories/MLTT/TypingProperties/NeutralConvPER.v theories/MLTTSigmaId/TypingProperties/NeutralConvPER.v
 pair theories/MLTT/TypingProperties/NormalisationInstance.v theories/MLTTSigmaId/TypingProperties/NormalisationInstance.v
 pair theories/MLTT/TypingProperties/PropertiesDefinition.v theories/MLTTSigmaId/TypingProperties/PropertiesDefinition.v
-pair theories/MLTT/TypingProperties/Stability.v theories/MLTTSigmaId/TypingProperties/Stability.v
 pair theories/MLTT/TypingProperties/SubjectReduction.v theories/MLTTSigmaId/TypingProperties/SubjectReduction.v
 pair theories/MLTT/TypingProperties/SubstConsequences.v theories/MLTTSigmaId/TypingProperties/SubstConsequences.v
 pair theories/MLTT/TypingProperties/TypeConstructors.v theories/MLTTSigmaId/TypingProperties/TypeConstructors.v

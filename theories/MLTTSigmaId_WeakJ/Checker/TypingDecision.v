@@ -25,7 +25,7 @@ From Loquat.MLTTSigmaId_WeakJ Require Import DeclarativeInduction
   AlgorithmicJudgments AlgorithmicInstances.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import
   PropertiesDefinition DeclarativeInstance Substitution TypeConstructors
-  Normalisation SubstConsequences Stability Boundary.
+  Normalisation SubstConsequences Boundary.
 From Loquat.MLTTSigmaId_WeakJ.Algorithmic Require Import TypingSoundness TypingWeakening.
 From Loquat.MLTTSigmaId_WeakJ.Checker Require Import DecisionBasics ConvDecisionClosed.
 

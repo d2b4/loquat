@@ -1,18 +1,18 @@
 (** Consequences of the stability of the declarative judgments of D2
-    under substitution: reflexivity of context conversion, substitution
-    of one and of two terms, and context conversion of one type.
+    under substitution: substitution of one and of two terms,
+    and the well-formedness of the type of the successor case of the
+    recursor and of its conversions.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/SubstConsequences.v at commit 9ca549d, its
-    section MoreSubst.
+    sections MoreSubst and ElimSuccHyp.
 
     The file gives the instances of the classes of LibLogRel's
     SubstProperties at the declarative rules and the substitution
-    theorem. ctx_refl and _stability1 are instances of LibLogRel's
-    SubstStability, and typing_subst1 and typing_subst2 of LibLogRel's
-    SubstSingle, where their proofs are, generic over the terms; the
-    library's other lemmas are used directly.
+    theorem. typing_subst1 and typing_subst2 are instances of
+    LibLogRel's SubstSingle, where their proofs are, generic over the
+    terms; the library's other lemmas are used directly.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
 
@@ -20,13 +20,12 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.MLTTSigmaId.Syntax Require Import All.
-From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping.
-From Loquat.MLTTSigmaId.TypingProperties Require Import
+From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping
+  DeclarativeInduction.
+From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeBoundaries
   WeakDeclarativeInstance PropertiesDefinition.
 From Loquat.LibLogRel Require Import SubstProperties.
-From Loquat.LibLogRel Require SubstBasics SubstStability SubstSingle.
-
-(** Many lemmas in this file, prefixed by an underscore, have extraneous premises, which we cannot remove immediately because of circular dependencies. The stronger version which one wants to use is the one without underscore. *)
+From Loquat.LibLogRel Require SubstBasics SubstSingle.
 
 Set Printing Primitive Projection Parameters.
 
@@ -66,11 +65,6 @@ Section MoreSubst.
 
   Context `{!TypingSubst de}.
 
-  Lemma ctx_refl Γ :
-    [|- Γ] ->
-    [|- Γ ≅ Γ].
-  Proof. exact SubstStability.ctx_refl. Qed.
-
   Theorem typing_subst1 Γ T :
   (forall (t : term), [Γ |- t : T] ->
     forall (A : term), [Γ,, T |- A] -> [Γ |- A[t..]]) ×
@@ -88,14 +82,55 @@ Section MoreSubst.
     × (forall P P' a a' b b', [Γ |- a ≅ a' : A] -> [Γ |- b ≅ b' : B[a..]] -> [Γ,, A ,, B |- P ≅ P'] -> [Γ |- P[b .: a..] ≅ P'[b' .: a'..]]).
   Proof. exact SubstSingle.typing_subst2. Qed.
 
-  Theorem _stability1 (Γ : context) A A' :
-    [Γ |- A] ->
-    [Γ |- A ≅ A'] ->
-    (forall (T : term), [Γ,, A' |-[de] T] -> [Γ,, A |-[de] T])
-    × (forall (T t : term), [Γ,, A' |-[ de ] t : T] -> [Γ,, A |-[de] t : T])
-    × (forall (T T' : term), [Γ,, A' |-[ de ] T ≅ T'] -> [Γ,, A |-[de] T ≅ T'])
-    × (forall (T t u : term),
-          [Γ,, A' |-[ de ] t ≅ u : T] -> [Γ,, A |-[de] t ≅ u : T]).
-  Proof. exact SubstStability.stability1. Qed.
 
 End MoreSubst.
+
+Section ElimSuccHyp.
+
+  Context `{!TypingSubst de}.
+
+  Lemma elimSuccHypTy_ty Γ P :
+    [|- Γ] ->
+    [Γ,, tNat |- P] ->
+    [Γ |-[ de ] elimSuccHypTy P].
+  Proof.
+    intros HΓ HP.
+    unfold elimSuccHypTy.
+    econstructor.
+    1: now econstructor.
+    eapply wft_simple_arr.
+    1: now eapply HP.
+    eapply ty_subst ; eauto.
+    1: boundary.
+    econstructor.
+    - bsimpl.
+      eapply well_subst_ext.
+      2: eapply SubstBasics.well_subst_up.
+      3: eapply SubstBasics.id_subst ; tea.
+      2: now econstructor.
+      now bsimpl.
+    - cbn.
+      econstructor.
+      eapply typing_meta_conv.
+      1: now do 2 econstructor ; tea ; econstructor.
+      reflexivity.
+  Qed.
+
+  Lemma elimSuccHypTy_conv Γ P P' :
+    [|- Γ] ->
+    [Γ,, tNat |- P] ->
+    [Γ,, tNat |- P ≅ P' ] ->
+    [Γ |- elimSuccHypTy P ≅ elimSuccHypTy P'].
+  Proof.
+    intros.
+    unfold elimSuccHypTy.
+    constructor.
+    2: constructor.
+    1-2: now constructor.
+    eapply convty_simple_arr; tea.
+    eapply SubstSingle.typing_substmap1; tea.
+    do 2 constructor; refine (wfVar _ (in_here _ _)).
+    constructor; boundary.
+  Qed.
+
+End ElimSuccHyp.

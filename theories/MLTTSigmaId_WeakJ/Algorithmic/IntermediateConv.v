@@ -21,6 +21,7 @@ From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import
   SubjectReduction DeclarativeInstance.
 From Loquat.MLTTSigmaId_WeakJ.Algorithmic Require Import BundledInstances
   ConvSoundness ConvProperties ConvNeuInstance.
+From Loquat.LibLogRel Require SubstStability.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -129,7 +130,7 @@ Module IntermediateConvProperties.
       + econstructor ; tea.
         eapply stability ; tea.
         econstructor.
-        1: now eapply ctx_refl.
+        1: now eapply SubstStability.ctx_refl.
         symmetry.
         now eapply algo_conv_sound in bun_conv_ty.
       + now do 2 econstructor.
@@ -139,7 +140,7 @@ Module IntermediateConvProperties.
       + econstructor ; tea.
         eapply stability ; tea.
         econstructor.
-        1: now eapply ctx_refl.
+        1: now eapply SubstStability.ctx_refl.
         symmetry.
         now eapply algo_conv_sound in bun_conv_ty.
       + now do 2 econstructor.
@@ -206,7 +207,7 @@ Module IntermediateConvProperties.
       + econstructor ; tea.
         eapply stability ; tea.
         econstructor.
-        1: now eapply ctx_refl.
+        1: now eapply SubstStability.ctx_refl.
         symmetry.
         econstructor.
         now eapply algo_conv_sound in bun_conv_tm.
@@ -217,7 +218,7 @@ Module IntermediateConvProperties.
       + econstructor ; tea.
         eapply stability ; tea.
         econstructor.
-        1: now eapply ctx_refl.
+        1: now eapply SubstStability.ctx_refl.
         symmetry.
         econstructor.
         now eapply algo_conv_sound in bun_conv_tm.

@@ -25,7 +25,7 @@ From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstance
   AlgorithmicJudgments AlgorithmicInstances.
 From Loquat.MLTT.TypingProperties Require Import PropertiesDefinition
   DeclarativeInstance Substitution TypeConstructors Normalisation NormalisationDefinition
-  SubstConsequences Stability Boundary.
+  SubstConsequences Boundary.
 From Loquat.MLTT.Algorithmic Require Import TypingSoundness TypingWeakening.
 From Loquat.MLTT.Checker Require Import DecisionBasics ConvDecisionClosed.
 

@@ -25,11 +25,13 @@ From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction AlgorithmicJudgments
   AlgorithmicInstances.
 From Loquat.MLTTUniverses.TypingProperties Require Import
-  DeclarativeBoundaries Substitution SubstitutionConv Boundary
+  DeclarativeBoundaries SubstitutionBasics Substitution SubstitutionConv Boundary
   SubjectReduction Stability ConvCtx TypeUniqueness.
 From Loquat.MLTTUniverses.Algorithmic Require Import ConvSoundness.
+From Loquat.LibLogRel Require SubstStability.
 
-Import DeclarativeTypingData AlgorithmicTypedConvData AlgorithmicTypingData.
+Import DeclarativeTypingData AlgorithmicTypedConvData AlgorithmicTypingData
+  WeakDeclarativeInstance.WeakDeclarativeTypingProperties.
 
 (** ** Soundness of algorithmic typing *)
 
@@ -99,7 +101,7 @@ Section TypingSoundness.
          are well-formed. *)
       intros * _ IHA _ IHx _ IHP _ IHr _ IHy _ IHe wΓ.
       destruct (IHA wΓ) as [hA]; destruct (IHx hA) as [hx], (IHy hA) as [hy].
-      destruct (idElimMotiveCtxConv (ctx_refl Γ wΓ) (TypeRefl hA) (TermRefl hx))
+      destruct (idElimMotiveCtxConv (SubstStability.ctx_refl wΓ) (TypeRefl hA) (TermRefl hx))
         as [cΓ].
       destruct (conv_ctx_wf cΓ) as [[wΓ' _]].
       destruct (IHP wΓ') as [hP].

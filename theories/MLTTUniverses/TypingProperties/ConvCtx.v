@@ -13,9 +13,8 @@
     theories/TypingProperties/Boundary.v, as adapted for D2 in
     MLTTSigmaId.TypingProperties.ConvCtx. conv_ctx_wf is written here:
     LogRel-Coq reads it off its boundary lemmas. The proofs of
-    conv_ctx_trans and in_ctx_conv_r are instances of LibLogRel's
-    SubstStability, generic over the terms, through
-    TypingProperties.Stability.
+    conv_ctx_trans and in_ctx_conv_r are LibLogRel's SubstStability's,
+    generic over the terms, used directly.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
 
@@ -26,7 +25,8 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction.
 From Loquat.MLTTUniverses.TypingProperties Require Import DeclarativeProperties
-  WeakDeclarativeInstance Boundary Stability.
+  WeakDeclarativeInstance SubstitutionBasics Boundary Stability.
+From Loquat.LibLogRel Require SubstStability.
 
 Import DeclarativeTypingData WeakDeclarativeTypingProperties.
 
@@ -40,7 +40,7 @@ Proof.
   destruct (boundary_ty_conv HAB) as [[hA hB]].
   constructor; split; constructor; tea.
   eapply _stability; tea.
-  now eapply _convCtxSym.
+  now eapply SubstStability.conv_ctx_sym.
 Qed.
 
 Section ConvCtx.
@@ -69,14 +69,14 @@ Lemma conv_ctx_sym {Γ Δ} :
   [|- Γ ≅ Δ] -> inhabited ([|- Δ ≅ Γ]).
 Proof.
   intros H; destruct (conv_ctx_wf H) as [[]].
-  constructor; now eapply _convCtxSym.
+  constructor; now eapply SubstStability.conv_ctx_sym.
 Qed.
 
 Lemma conv_ctx_trans {Γ1 Γ2 Γ3} :
   [|- Γ1 ≅ Γ2] -> [|- Γ2 ≅ Γ3] -> inhabited ([|- Γ1 ≅ Γ3]).
 Proof.
   intros H1 H2; destruct (conv_ctx_wf H1) as [[wf1 _]].
-  constructor; exact (_convCtxTrans wf1 H1 H2).
+  constructor; exact (SubstStability.conv_ctx_trans wf1 H1 H2).
 Qed.
 
 (** ** Variables of convertible contexts *)
@@ -87,7 +87,7 @@ Lemma in_ctx_conv_r Γ' Γ n decl :
   inhabited (∑ decl', (in_ctx Γ' n decl') × ([Γ' |-[de] decl' ≅ decl])).
 Proof.
   intros Hconv Hin; destruct (conv_ctx_wf Hconv) as [[wf _]].
-  constructor; exact (_in_ctx_conv_r wf Hconv Hin).
+  constructor; exact (SubstStability.in_ctx_conv_r wf Hconv Hin).
 Qed.
 
 (** ** Changing the last type of a context *)

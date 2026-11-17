@@ -908,12 +908,3 @@ techniques.
   row, naming in "Restated in" what stays per system (D1's stability
   under substitution, by its own fundamental lemma, and D1's
   `ConvCtxSym`).
-- The ledger rows of D2's and D2-W's `TypingProperties/ConvCtx.v`
-  (`docs/sources/ledger/MLTTSigmaId.md`,
-  `docs/sources/ledger/MLTTSigmaId_WeakJ.md`) do not say that since
-  9cdf3e87 (2026-11-16) the files prove `ConvCtxTrans`,
-  `in_ctx_conv_r` and `in_ctx_conv_l` by instances of
-  `LibLogRel/SubstStability.v`'s, as D1's and D3's rows for the same
-  change do; D2-W's row still calls the file "unchanged but for its
-  imports". Fixing it lets the ledger say where the proofs come from.
-  Nothing builds on it. Fix in one batch: extend both rows as D1's.

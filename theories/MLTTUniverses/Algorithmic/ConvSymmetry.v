@@ -28,8 +28,10 @@ From Loquat.MLTTUniverses.TypingProperties Require Import
   TypeConstructors SubjectReduction Stability ConvCtx TypeUniqueness.
 From Loquat.MLTTUniverses.Algorithmic Require Import ConvSoundness ConvConvBasics
   NeuElimFacts ConvConv.
+From Loquat.LibLogRel Require SubstStability.
 
 Import DeclarativeTypingData AlgorithmicTypedConvData.
+Import WeakDeclarativeInstance.WeakDeclarativeTypingProperties.
 
 (** ** Changing the type of a term conversion *)
 
@@ -40,7 +42,7 @@ Lemma algo_conv_retype {Γ A A' t u} :
 Proof.
   intros d cA ht hu.
   apply (fst (snd (snd (snd (snd algo_conv_conv)))) _ _ _ _ d); tea.
-  destruct ht as [ht]; constructor; exact (ctx_refl _ (boundary_tm_ctx ht)).
+  destruct ht as [ht]; constructor; exact (SubstStability.ctx_refl (boundary_tm_ctx ht)).
 Qed.
 
 Lemma conv_ctx_cons_conv {Δ Γ A A'} :

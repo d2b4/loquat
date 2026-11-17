@@ -28,7 +28,8 @@
     TypingProperties/Stability.v of MLTTUniverses and MLTTTarget, with
     the terms made a parameter, the substitution's laws rewritten in
     place of AutoSubst's tactics, and ctx_refl by induction on the
-    context, the judgments being classes.
+    context, the judgments being classes. The tactic eapply_stability1
+    applies stability1 at a system's tag, its instances found first.
 
     System: LibLogRel. Layer: syntactic metatheory.
 
@@ -196,3 +197,11 @@ Section SubstStability.
 
   End Subst.
 End SubstStability.
+
+(** [eapply stability1] at a system's tag [ta], its instances found
+    first: applied directly, the evars of its classes would unify with
+    the inductive judgments that [econstructor] leaves in a goal, and
+    no instance would then be found for them. *)
+Ltac eapply_stability1 ta :=
+  let hs := fresh "hs" in
+  epose proof (stability1 (ta := ta)) as hs; eapply hs; clear hs.

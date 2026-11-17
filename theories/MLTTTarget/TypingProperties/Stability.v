@@ -2,23 +2,24 @@
     conversion, with the well-formedness of the contexts as premises:
     D5's boundary lemmas for conversions are [inhabited] statements, so
     the premises stand in for them and the results stay derivations.
-    Also reflexivity, symmetry and transitivity of context conversion,
-    the variables of convertible contexts, the conversion
-    of the last type of a context, and the type of the successor case
-    of the recursor. The versions without the premises, as [inhabited]
+    Also the conversion of the last type of a context, and the type of
+    the successor case of the recursor. The versions without the premises, as [inhabited]
     statements, are in MLTTTarget.TypingProperties.ConvCtx.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/SubstConsequences.v at commit 9ca549d,
-    ctx_refl and _stability1 and its sections Stability and
+    _stability1 and its sections Stability (_stability) and
     ElimSuccHyp, as adapted for D2 in
     MLTTSigmaId.TypingProperties.SubstConsequences and
     MLTTSigmaId.TypingProperties.Stability; here they follow from D5's
     substitution theorem, by induction on derivations, so they take no
-    class of properties as a parameter. All but the section ElimSuccHyp
-    are instances of LibLogRel's SubstStability, where their proofs
-    are, generic over the terms; the file gives the instance of
+    class of properties as a parameter. _stability and _stability1,
+    which the audit lists, are instances of LibLogRel's
+    SubstStability, where their proofs are, generic over the terms;
+    callers use its other lemmas (reflexivity, symmetry and
+    transitivity of context conversion, the variables of convertible
+    contexts) directly. The file gives the instance of
     LibLogRel's SubstProperties.SubstTheoremProperties at the
     substitution theorem.
 
@@ -53,13 +54,6 @@ Proof.
   - exact (snd (snd (snd (snd typing_subst))) _ _ _ _ h _ _ wfΔ hσ).
 Qed.
 
-(** ** Reflexivity of context conversion *)
-
-Lemma ctx_refl Γ :
-  [|- Γ] ->
-  [|- Γ ≅ Γ].
-Proof. exact SubstStability.ctx_refl. Qed.
-
 (** ** Stability *)
 
 Section Stability.
@@ -84,19 +78,7 @@ Section Stability.
     - intros * h; exact (SubstStability.stability_tmeq h).
   Qed.
 
-  Definition _convCtxSym {Γ Δ} : [|- Δ] -> [|- Γ] -> [|- Δ ≅ Γ] -> [|- Γ ≅ Δ].
-  Proof. exact SubstStability.conv_ctx_sym. Qed.
-
 End Stability.
-
-(** Transitivity of context conversion and the variables of convertible
-    contexts, with redundant hypotheses on the well-formed contexts. *)
-Lemma _convCtxTrans {Γ1 Γ2 Γ3} : [|- Γ1] -> [|- Γ1 ≅ Γ2] -> [|- Γ2 ≅ Γ3] -> [|- Γ1 ≅ Γ3].
-Proof. exact SubstStability.conv_ctx_trans. Qed.
-
-Lemma _in_ctx_conv_r {Γ' Γ n decl} : [|- Γ'] -> [|- Γ' ≅ Γ] -> in_ctx Γ n decl ->
-  ∑ decl', (in_ctx Γ' n decl') × [Γ' |- decl' ≅ decl].
-Proof. exact SubstStability.in_ctx_conv_r. Qed.
 
 (** Changing the last type of a context to a convertible one. *)
 Theorem _stability1 (Γ : context) A A' :

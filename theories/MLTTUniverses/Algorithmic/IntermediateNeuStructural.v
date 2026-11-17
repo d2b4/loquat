@@ -24,13 +24,15 @@ From Loquat.LibLogRel Require Import Utils.
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
   DeclarativeInstances AlgorithmicJudgments AlgorithmicInstances.
-From Loquat.MLTTUniverses.TypingProperties Require Import DeclarativeProperties
+From Loquat.MLTTUniverses.TypingProperties Require Import SubstitutionBasics DeclarativeProperties
   DeclarativeBoundaries Substitution Stability Boundary TypeUniqueness
   SubjectReduction ConvCtx.
 From Loquat.MLTTUniverses.Algorithmic Require Import ConvProperties ConvWeakening
   ConvSoundness ConvConvBasics ConvSymmetry ConvTransitivity IntermediateData.
+From Loquat.LibLogRel Require SubstStability.
 
 Import DeclarativeTypingData AlgorithmicTypedConvData IntermediateTypingData.
+Import WeakDeclarativeInstance.WeakDeclarativeTypingProperties.
 
 (** ** From and to the declarative judgments *)
 
@@ -76,7 +78,7 @@ Qed.
 
 Lemma int_neu_ctx {Γ A m n} : ConvNeuConvInt Γ A m n -> inhabited ([|-[de] Γ ≅ Γ]).
 Proof.
-  intros [[[hm _]] _ _ _]; constructor; exact (ctx_refl _ (boundary_tm_ctx hm)).
+  intros [[[hm _]] _ _ _]; constructor; exact (SubstStability.ctx_refl (boundary_tm_ctx hm)).
 Qed.
 
 (** The inferred type of a neutral conversion at ai, reduced to a

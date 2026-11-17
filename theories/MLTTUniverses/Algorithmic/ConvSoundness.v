@@ -28,8 +28,10 @@ From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
 From Loquat.MLTTUniverses.TypingProperties Require Import
   DeclarativeBoundaries SubstitutionBasics Substitution SubstitutionConv Boundary
   TypeConstructors SubjectReduction Stability ConvCtx TypeUniqueness.
+From Loquat.LibLogRel Require SubstStability.
 
-Import DeclarativeTypingData AlgorithmicTypedConvData.
+Import DeclarativeTypingData AlgorithmicTypedConvData
+  WeakDeclarativeInstance.WeakDeclarativeTypingProperties.
 
 (** The substitution of J's motive at convertible arguments. *)
 Lemma idElim_conv_subst {Γ A x y y' e e'} :
@@ -141,7 +143,7 @@ Section ConvSoundness.
       pose proof (cx := TermConv (TermTrans (TermSym x1) x2) a1).
       pose proof (cy := TermConv (TermTrans (TermSym y1) y2) a1).
       pose proof (wΓ := boundary_tm_ctx wx).
-      destruct (idElimMotiveCtxConv (ctx_refl Γ wΓ) (TypeSym cA)
+      destruct (idElimMotiveCtxConv (SubstStability.ctx_refl wΓ) (TypeSym cA)
         (TermConv (TermSym cx) cA)) as [cΓ].
       destruct stability as (_ & sTy & _).
       destruct (sTy _ _ wP' _ cΓ) as [wP''].

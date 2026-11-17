@@ -20,12 +20,13 @@ From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences Stability
+  DeclarativeBoundaries PropertiesDefinition SubstConsequences
   Boundary ConvCtx TypeInjectivity NeutralConv.
+From Loquat.LibLogRel Require SubstStability.
 
 Set Printing Primitive Projection Parameters.
 
-Import DeclarativeTypingData.
+Import DeclarativeTypingData WeakDeclarativeInstance.WeakDeclarativeTypingProperties.
 
 (** ** Neutral conversion is a partial equivalence *)
 
@@ -110,7 +111,7 @@ Section NeuConvPER.
       + eapply TypeSym.
         eapply stability ; eauto.
         econstructor.
-        1: econstructor ; eauto using ctx_refl with boundary.
+        1: econstructor ; [eapply SubstStability.ctx_refl; boundary|eauto with boundary].
         econstructor.
         * erewrite (wk1_irr (A := A)).
           now eapply typing_wk.
@@ -146,7 +147,7 @@ Section NeuConvPER.
         eapply TypeSym.
         eapply stability ; eauto.
         econstructor.
-        1: econstructor ; eauto using ctx_refl with boundary.
+        1: econstructor ; [eapply SubstStability.ctx_refl; boundary|eauto with boundary].
         econstructor.
         * erewrite (wk1_irr (A := A)).
           now eapply typing_wk.
@@ -281,7 +282,7 @@ Section NeuConvPER.
       eapply TypeSym, conv_neu_typing ; tea.
       eauto using conv_neu_sound with boundary.
     - assert [|- Γ,, A ≅ Γ ,, A'] by
-        (constructor ; eauto using ctx_refl with boundary).
+        (constructor ; [eapply SubstStability.ctx_refl; boundary|eauto with boundary]).
       econstructor ; eauto.
       + now eapply TypeTrans.
       + eapply TermTrans ; tea.
@@ -320,7 +321,7 @@ Section NeuConvPER.
         eapply TypeSym.
         now econstructor.
     - assert [|- Γ,, A ≅ Γ ,, A'] by
-        (constructor ; eauto using ctx_refl with boundary).
+        (constructor ; [eapply SubstStability.ctx_refl; boundary|eauto with boundary]).
       edestruct (idElimComp_ty_conv Γ A A' x x' P P' hr hr') as [HP _]; tea.
       eapply neuConvIdComp.
       + now eapply TypeTrans.

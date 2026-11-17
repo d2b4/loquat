@@ -23,11 +23,13 @@ From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction AlgorithmicJudgments
   AlgorithmicInstances.
 From Loquat.MLTTTarget.TypingProperties Require Import
-  DeclarativeBoundaries SubstitutionConv Boundary TypeConstructors Stability ConvCtx
+  DeclarativeBoundaries SubstitutionBasics SubstitutionConv Boundary TypeConstructors Stability ConvCtx
   TypeUniqueness.
 From Loquat.MLTTTarget.Algorithmic Require Import ConvSoundness ConvConvBasics.
+From Loquat.LibLogRel Require SubstStability.
 
-Import DeclarativeTypingData AlgorithmicTypedConvData.
+Import DeclarativeTypingData AlgorithmicTypedConvData
+  WeakDeclarativeInstance.WeakDeclarativeTypingProperties.
 
 (** J: the annotations and the scrutinees are convertible, and so are
     the contexts of the motives. *)
@@ -53,7 +55,7 @@ Proof.
   pose proof (cx := TermConv (TermTrans (TermSym x1) x2) a1).
   pose proof (cy := TermConv (TermTrans (TermSym y1) y2) a1).
   pose proof (wΓ := boundary_tm_ctx wx).
-  destruct (idElimMotiveCtxConv (ctx_refl Γ wΓ) (TypeSym cA)
+  destruct (idElimMotiveCtxConv (SubstStability.ctx_refl wΓ) (TypeSym cA)
     (TermConv (TermSym cx) cA)) as [cΓ].
   destruct stability as (_ & sTy & _).
   destruct (sTy _ _ wP' _ cΓ) as [wP''].

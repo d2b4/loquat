@@ -18,10 +18,11 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
   AlgorithmicJudgments AlgorithmicInstances.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries PropertiesDefinition SubstConsequences Stability
+  DeclarativeBoundaries PropertiesDefinition SubstConsequences
   Boundary ConvCtx SubjectReduction DeclarativeInstance.
 From Loquat.MLTT.Algorithmic Require Import BundledInstances ConvSoundness
   ConvWeakening ConvProperties ConvNeuInstance.
+From Loquat.LibLogRel Require SubstStability.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -116,7 +117,7 @@ Module IntermediateConvProperties.
       + econstructor ; tea.
         eapply stability ; tea.
         econstructor.
-        1: now eapply ctx_refl.
+        1: now eapply SubstStability.ctx_refl.
         symmetry.
         now eapply algo_conv_sound in bun_conv_ty.
       + now do 2 econstructor.
@@ -150,7 +151,7 @@ Module IntermediateConvProperties.
       + econstructor ; tea.
         eapply stability ; tea.
         econstructor.
-        1: now eapply ctx_refl.
+        1: now eapply SubstStability.ctx_refl.
         symmetry.
         econstructor.
         now eapply algo_conv_sound in bun_conv_tm.

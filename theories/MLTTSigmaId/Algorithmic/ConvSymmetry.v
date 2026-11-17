@@ -17,11 +17,12 @@ From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping
   DeclarativeInduction AlgorithmicInstances.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeBoundaries
-  PropertiesDefinition SubstConsequences Stability Boundary ConvCtx
+  PropertiesDefinition SubstConsequences Boundary ConvCtx
   TypeInjectivity SubjectReduction WhClassification NeutralConv NeutralConvPER
   DeclarativeInstance.
 From Loquat.MLTTSigmaId.Algorithmic Require Import BundledInstances BundledConv
   ConvSoundness ConvProperties ConvConvAlgo.
+From Loquat.LibLogRel Require SubstStability.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -338,7 +339,7 @@ Section Symmetry.
       }
       eapply algo_conv_conv.
       * eapply ihSnd; tea.
-      * eapply ctx_refl; now boundary.
+      * eapply SubstStability.ctx_refl; now boundary.
       * tea.
       * eapply wfTermConv; refold.
         1: eapply stability.
