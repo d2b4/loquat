@@ -18,7 +18,6 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
 From Loquat.LibLogRel Require Export LogRelNat.
 

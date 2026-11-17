@@ -56,32 +56,24 @@ From Loquat.MLTTTarget.LogicalRelation.Definition Require Export Unit Bool Sum.
 
 Notation RedRel := (LogRelPreludeProp.RedRel term).
 Notation URedTy := (LogRelUniverseProp.URedTy (term := term) (U := tSort)).
-Notation URedTm := (LogRelUniverseProp.URedTm (term := term) (U := tSort) (isCode := isCode)).
 Notation UCodeEq := (LogRelUniverseProp.UCodeEq (term := term) (U := tSort) (isCode := isCode)).
 Notation URedTmEq :=
   (LogRelUniverseProp.URedTmEq (term := term) (U := tSort) (isCode := isCode) (El := tEl)).
-Notation URedTmEq_code :=
-  (LogRelUniverseProp.URedTmEq_code (term := term) (U := tSort) (isCode := isCode) (El := tEl)).
 Notation neRedTy :=
   (LogRelNeutralProp.neRedTy (term := term) (El := tEl) (isLift := isLift) (U := tSort)).
 Notation neRedTmEq := (LogRelNeutralProp.neRedTmEq (term := term)).
 Notation neRedTy_ty :=
   (LogRelNeutralProp.neRedTy_ty (term := term) (El := tEl) (isLift := isLift) (U := tSort)).
-Notation isLRFun := (LogRelPiProp.isLRFunProp (term := term) (Lam := tLambda)).
 Notation PiRedTmEq := (LogRelPiProp.PiRedTmEq (term := term) (Lam := tLambda) (App := tApp)).
-Notation isLRPair := (LogRelSigProp.isLRPairProp (term := term) (Pair := tPair)).
 Notation SigRedTmEq :=
   (LogRelSigProp.SigRedTmEq (term := term) (Pair := tPair) (Fst := tFst) (Snd := tSnd)).
 Notation NatRedTy := (LogRelNatProp.NatRedTy (term := term) (Nat := tNat)).
 Notation NatRedTmEq :=
   (LogRelNatProp.NatRedTmEq (term := term) (Nat := tNat) (Zero := tZero) (Succ := tSucc)).
-Notation NatPropEq :=
-  (LogRelNatProp.NatPropEq (term := term) (Nat := tNat) (Zero := tZero) (Succ := tSucc)).
 Notation EmptyRedTy := (LogRelEmptyProp.EmptyRedTy (term := term) (Empty := tEmpty)).
 Notation EmptyRedTmEq := (LogRelEmptyProp.EmptyRedTmEq (term := term) (Empty := tEmpty)).
 Notation IdRedTy := (LogRelIdProp.IdRedTy (term := term) (Id := tId)).
 Notation Build_IdRedTy := (LogRelIdProp.Build_IdRedTy (term := term) (Id := tId)).
-Notation IdPropEq := (LogRelIdProp.IdPropEq (term := term) (Id := tId) (Refl := tRefl)).
 Notation IdRedTmEq := (LogRelIdProp.IdRedTmEq (term := term) (Id := tId) (Refl := tRefl)).
 
 Section LR.

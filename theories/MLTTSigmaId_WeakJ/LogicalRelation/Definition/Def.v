@@ -37,14 +37,6 @@ Set Polymorphic Inductive Cumulativity.
 
 (** ** Uniform interface to access the wh normal form of type/term reducibility relations *)
 
-(** The classes are generic over the terms and come from
-    LibLogRel.LogRelPrelude; they are named here for this system's
-    terms and normal forms. *)
-
-Notation WhRedTyRel := (LogRelPrelude.WhRedTyRel (term := term) (isType := isType)).
-Notation WhRedTm := (LogRelPrelude.WhRedTm (term := term) (whnf := whnf)).
-Notation WhRedTmRel := (LogRelPrelude.WhRedTmRel (term := term) (whnf := whnf)).
-
 (** The access to the weak-head normal forms of the reducibility of the
     universe, neutral types, natural numbers and the empty type, and of
     terms at them but the natural numbers, is generic over the terms
@@ -120,11 +112,6 @@ Notation "[ Γ ||-NeNf k ≅ l : A ]" := (NeNf.RedTmEq Γ A k l) (at level 0, Γ
 (** The definitions are generic over the terms and come from
     LibLogRel.LogRelPi; they are named here for this system's Π, λ and
     application. *)
-Notation PiRedTyPack := (LogRelPi.PiRedTyPack (term := term) (Prod := tProd)).
-Notation PiRedTyAdequate := (LogRelPi.PiRedTyAdequate (term := term) (Prod := tProd)).
-Notation isLRFun := (LogRelPi.isLRFun (term := term) (Prod := tProd) (Lam := tLambda)).
-Notation PiRedTm :=
-  (LogRelPi.PiRedTmEq.PiRedTm (term := term) (Prod := tProd) (Lam := tLambda)).
 Notation PiRedTmEq :=
   (LogRelPi.PiRedTmEq.PiRedTmEq (term := term) (Prod := tProd) (Lam := tLambda)
     (App := tApp)).
@@ -134,11 +121,6 @@ Notation PiRedTmEq :=
 (** The definitions are generic over the terms and come from
     LibLogRel.LogRelSig; they are named here for this system's Σ, pairs
     and projections. *)
-Notation SigRedTyPack := (LogRelSig.SigRedTyPack (term := term) (Sig := tSig)).
-Notation SigRedTyAdequate := (LogRelSig.SigRedTyAdequate (term := term) (Sig := tSig)).
-Notation isLRPair := (LogRelSig.isLRPair (term := term) (Sig := tSig) (Pair := tPair)).
-Notation SigRedTm :=
-  (LogRelSig.SigRedTmEq.SigRedTm (term := term) (Sig := tSig) (Pair := tPair)).
 Notation SigRedTmEq :=
   (LogRelSig.SigRedTmEq.SigRedTmEq (term := term) (Sig := tSig) (Pair := tPair)
     (Fst := tFst) (Snd := tSnd)).

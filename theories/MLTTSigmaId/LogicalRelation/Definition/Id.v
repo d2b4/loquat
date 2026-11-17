@@ -31,8 +31,6 @@ Set Polymorphic Inductive Cumulativity.
     LibLogRel.LogRelId; they are named here for this system's identity
     type and reflexivity. *)
 Notation IdRedTyPack := (LogRelId.IdRedTyPack.IdRedTyPack (term := term) (Id := tId)).
-Notation IdRedTyAdequate :=
-  (LogRelId.IdRedTyPack.IdRedTyAdequate (term := term) (Id := tId)).
 Notation IdPropEq :=
   (LogRelId.IdRedTmEq.IdPropEq (term := term) (Id := tId) (Refl := tRefl)).
 Notation IdRedTmEq :=
