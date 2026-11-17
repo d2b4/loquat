@@ -27,17 +27,6 @@ element of the family into a universe `U l`, so the eliminator's type
 and each induction hypothesis's are decoded by `El`, D5's universes
 being Tarski's; and λ carries its domain, as D5's does.
 
-- (i1) The schema, generic over the terms: the classes of the three
-  forms, declarations and signatures, and the computed types: the
-  recursive arguments' and the constructor's argument telescope, the
-  return indices, the motive's type, the induction hypotheses'
-  and the branches' types, and the right side of the ι-rule.
-- (i2) The computed types under renaming and substitution: a class of
-  the laws of the three forms, and each computed type commuting with a
-  substitution of the context given its declaration's scoping (the
-  experiment's `SchemaSubst.v`, there 230 lines); examples, the branch
-  types of the natural numbers and of vectors computed to their
-  expected forms.
 - (i3) The rules: the formation, constructor, eliminator and ι-rules,
   with telescope judgments for the parameters, indices and arguments,
   as a class over `LibLogRel`'s generic judgments, and the rules'

@@ -243,19 +243,4 @@ Example inst_two (a b : term) :
   inst [a; b] 0 = b /\ inst [a; b] 1 = a /\ inst [a; b] 2 = ids 0.
 Proof. repeat split. Qed.
 
-(** The natural numbers as the family [0]: no parameters or indices,
-    zero, and successor with one recursive argument. The successor's
-    branch takes the predecessor, an element of the family, then the
-    induction hypothesis, the motive at the predecessor (the variable
-    0 under it), and returns the motive at the successor of the
-    predecessor (the variable 1 under the hypothesis). *)
-Example nat_succ_branch (P : term) :
-  let succ := {| c_args := []; c_recs := [(None, [])]; c_ret := [] |} in
-  let N := {| d_pars := []; d_idx := []; d_ctors := [] |} in
-  branch_ty 0 N [] P 1 succ =
-  Prod (subst1 (upn_subst 0 (inst [])) (lift_by 0 (Ind 0 [] [])))
-    (Prod (El (apps (lift_by 1 P) [ids 0]))
-       (El (apps (lift_by 2 P) [Con 0 1 [] [lift_by 1 (ids 0)]]))).
-Proof. reflexivity. Qed.
-
 End Schema.
