@@ -28,7 +28,7 @@ Proof.
   destruct (whne_dec A) as [w|w]; [left; now constructor|].
   destruct A; try solve [left; constructor].
   all: right; intros h; inversion h; eauto.
-Qed.
+Defined. (* computes: a decider, run by reduction *)
 
 (** ** The height of a derivation *)
 

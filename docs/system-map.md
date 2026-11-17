@@ -888,6 +888,18 @@ runs before the work that depends on it
   moved down, against 8 on today's rows: the build order, not the cut,
   fixes where a row can go. Not adopted; (p3) goes on with the per-file
   rows.
+- **Timing D5's deciders.** Whether D5's typing and conversion
+  deciders run by `vm_compute` inside Rocq, and how their time grows
+  with the size of closed terms; item 6 of the owner's decision of
+  2026-11-16. Informs whether the deciders' design, recursion on a deep
+  normalisation rebuilt in `Type`, stays before the features over D5
+  build on it, or is restated with fuel-bounded functions. Leaves out
+  extraction, terms of a real library and D4's axioms. Budget: six
+  batches. Batch 1, 2026-11-16 (`docs/experiments/decider-timing.md`):
+  as landed, no conversion ran, since the derivations came from opaque
+  proofs; made transparent, with the recursions guarded by
+  `Acc_intro_generator`, typing is linear and conversion by the
+  recursor quadratic in the numerals.
 
 ## Coherence defects
 

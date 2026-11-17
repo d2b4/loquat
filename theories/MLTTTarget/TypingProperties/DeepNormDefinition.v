@@ -263,7 +263,7 @@ Section InductionScheme.
     destruct H as (?&?&?&?&?&?).
     all: try (assumption ; fail).
     repeat (split;[assumption|]); assumption.
-  Qed.
+  Defined. (* computes: an eliminator, which reduces on constructors *)
 
   Definition DeepNormInductionConcl :=
     ltac:(

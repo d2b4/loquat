@@ -174,6 +174,15 @@ the work it names lands or its question is answered. Not here:
   and deleted with (n5d4b). Open: whether the check should fail on a
   plan bullet whose label a commit subject names as landed
   ("part (x) of").
+- 2026-11-16: the deciders of D1, D2, D2-W and D3 claim to compute
+  (`Defined. (* computes: ... *)`) but recurse on data from opaque
+  proofs: D2's ran out of memory by `vm_compute` on `0 : ℕ`, D1's,
+  D2-W's and D3's were not run. D5's were made to run by the first
+  batch of the experiment `docs/experiments/decider-timing.md`, whose
+  fix (transparent normalisation and deep normalisation, equations
+  decided again, recursion guarded by `Acc_intro_generator`) shows the
+  route; D3's `TypingProperties/NormalisationType.v`, identical to
+  D5's, already has its part.
 - 2026-11-16: tooling from the owner's recommendations of 2026-11-16
   (decisions.md), one batch each, taken when interleaving allows and
   not ahead of cells. (9) A script in `scripts/`, run by hand, that

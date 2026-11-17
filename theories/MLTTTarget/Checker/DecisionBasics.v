@@ -77,7 +77,11 @@ Qed.
 (** ** Weak-head normal forms from [inhabited] typing *)
 
 Lemma ty_norm_inh {Γ A} : inhabited ([Γ |-[de] A]) -> normalising A.
-Proof. intros h; apply normalising_type; destruct h as [h]; exact (ty_norm h). Qed.
+Proof.
+  intros h; apply normalising_type; destruct h as [h]; exact (ty_norm h).
+Defined. (* data: a normal form in Type, computed by reduction *)
 
 Lemma tm_norm_inh {Γ A t} : inhabited ([Γ |-[de] t : A]) -> normalising t.
-Proof. intros h; apply normalising_type; destruct h as [h]; exact (tm_norm h). Qed.
+Proof.
+  intros h; apply normalising_type; destruct h as [h]; exact (tm_norm h).
+Defined. (* data: a normal form in Type, computed by reduction *)

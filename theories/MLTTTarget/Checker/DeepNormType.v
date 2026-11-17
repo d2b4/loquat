@@ -9,6 +9,14 @@
     between problems, [below], read off the heights of the derivations
     that exist in [Prop].
 
+    The derivations compute, so that the deciders built on them run by
+    [vm_compute] (docs/experiments/decider-timing.md): the proofs are
+    transparent, the recursion is guarded by [Acc_intro_generator] on
+    [below_n], which is well-founded because it carries the bound, and
+    the equations of terms that a derivation is cast along are decided
+    again by [teq], since a cast along an opaque equation stops
+    reduction.
+
     Source: Written here, following the recursion on accessibility of
     MLTTTarget.TypingProperties.NormalisationType for weak-head
     normal forms, over the deep normalisation that LogRel-Coq
@@ -19,7 +27,8 @@
 
     The file is D3's MLTTUniverses.Checker.DeepNormType, with the
     cases of unit, booleans, sums and their codes; a weak-head normal
-    form of the unit type is a deep normal form by η.
+    form of the unit type is a deep normal form by η. Unlike D3's file,
+    its derivations compute.
 
     System: MLTTTarget. Layer: algorithms.
 
@@ -43,6 +52,13 @@ Import DeclarativeTypingData.
 (** Each lemma takes a bound on its problem, [ev], and the solutions of
     the problems below it, [rec]. *)
 
+(** An equation of terms, re-proved by deciding it, so that it computes. *)
+Definition teq {t u : term} (e : t = u) : t = u :=
+  match Equations.Prop.Classes.eq_dec t u with
+  | left e' => e'
+  | right n => False_ind _ (n e)
+  end.
+
 Lemma solve_tm Γ A t
   (ev : Ev (Ptm Γ A t))
   (rec : forall q, below q (Ptm Γ A t) -> Out q) :
@@ -62,7 +78,7 @@ Proof.
   rewrite (whred_det _ _ _ wA (isType_whnf _ iA) rA r).
   rewrite (whred_det _ _ _ wt wt' rt r0).
   exists d; lia.
-Qed.
+Defined. (* data: a derivation in Type, computed by reduction *)
 
 Lemma solve_ty Γ A
   (ev : Ev (Pty Γ A))
@@ -77,7 +93,7 @@ Proof.
   apply (rec (Pnfty Γ A')); intros k h; open_ev h.
   rewrite (whred_det _ _ _ wA (isType_whnf _ (dnf_ty_isType d)) rA r).
   exists d; lia.
-Qed.
+Defined. (* data: a derivation in Type, computed by reduction *)
 
 Lemma solve_nr Γ m
   (ev : Ev (Pnr Γ m))
@@ -92,7 +108,7 @@ Proof.
     constructor; econstructor; eassumption. }
   destruct (normalising_type _ nA) as [A' rA wA].
   exists A'; econstructor; eassumption.
-Qed.
+Defined. (* data: a derivation in Type, computed by reduction *)
 
 Lemma solve_nfty Γ A
   (ev : Ev (Pnfty Γ A))
@@ -116,7 +132,7 @@ Proof.
     destruct (rec (Pneu Γ A)) as [T dT].
     { intros k h; open_ev h; exists T, d; lia. }
     econstructor; eassumption.
-Qed.
+Defined. (* data: a derivation in Type, computed by reduction *)
 
 Lemma solve_neu Γ m
   (ev : Ev (Pneu Γ m))
@@ -145,7 +161,7 @@ Proof.
   all: try match goal with d : dneu_red _ _ _ |- _ =>
     pose proof (dneu_red_uniq dX d) as e; injection e; intros; subst end.
   all: close_bd.
-Qed.
+Defined. (* data: a derivation in Type, computed by reduction *)
 
 (** A neutral at a positive type. *)
 Lemma solve_nf_neu Γ A t
@@ -163,7 +179,7 @@ Proof.
   destruct (rec (Pneu Γ t)) as [T dT].
   { intros k h; open_ev h; first [close_bd|absurd_case]. }
   eapply termDeepNeu; eassumption.
-Qed.
+Defined. (* data: a derivation in Type, computed by reduction *)
 
 (** A weak-head normal form at a type that is neither a function type
     nor a Σ-type: a neutral, a canonical form of [ℕ] or of an identity
@@ -189,14 +205,15 @@ Proof.
       lazymatch T with
       | tRel 0 => destruct A; try solve [refute ev]
       | _ => assert (e : A = T)
-          by (destruct ev as [k h]; open_ev h; first [reflexivity|absurd_case]);
+          by (apply teq; destruct ev as [k h]; open_ev h;
+              first [reflexivity|absurd_case]);
         subst A
       end
     end.
   all: econstructor.
   all: match goal with |- dnorm_tm ?G ?A ?t => apply (rec (Ptm G A t)) end.
   all: intros k h; open_ev h; first [close_bd|absurd_case].
-Qed.
+Defined. (* data: a derivation in Type, computed by reduction *)
 
 Lemma solve_nf Γ A t
   (ev : Ev (Pnf Γ A t))
@@ -211,16 +228,27 @@ Proof.
   all: econstructor; [exact wt|..].
   all: match goal with |- dnorm_tm ?G ?A ?t => apply (rec (Ptm G A t)) end.
   all: intros k h; open_ev h; first [close_bd|absurd_case].
-Qed.
+Defined. (* data: a derivation in Type, computed by reduction *)
 
 (** ** Derivations from bounds, by recursion on accessibility *)
+
+Definition below_n (q p : prob) : Prop := below q p /\ Ev p.
+
+Lemma below_n_wf : well_founded below_n.
+Proof.
+  intros p; constructor; intros q [hb [k h]].
+  pose proof (Bd_acc k p h) as a.
+  destruct a as [a]; specialize (a q hb); clear hb h.
+  induction a as [q _ IH]; constructor; intros r hr; exact (IH r (proj1 hr)).
+Qed.
 
 Lemma solve (p : prob) : Ev p -> Out p.
 Proof.
   intros ev.
-  assert (a : Acc below p) by (destruct ev as [k h]; exact (Bd_acc k p h)).
+  pose proof (Acc_intro_generator 40 below_n_wf p) as a.
   induction a as [p _ IH] in ev |- *.
-  pose proof (fun q hq => IH q hq (Ev_below q p hq ev)) as rec; clear IH.
+  pose proof (fun q hq => IH q (conj hq ev) (Ev_below q p hq ev)) as rec.
+  clear IH.
   destruct p; cbn.
   - exact (solve_tm _ _ _ ev rec).
   - exact (solve_nf _ _ _ ev rec).
@@ -228,34 +256,38 @@ Proof.
   - exact (solve_nr _ _ ev rec).
   - exact (solve_ty _ _ ev rec).
   - exact (solve_nfty _ _ ev rec).
-Qed.
+Defined. (* data: a derivation in Type, computed by reduction *)
 
 Theorem dnorm_tm_type {Γ A t} : inhabited (dnorm_tm Γ A t) -> dnorm_tm Γ A t.
 Proof.
   intros h; apply (solve (Ptm Γ A t)).
   destruct h as [d]; exists (ht_tm d), d; constructor.
-Qed.
+Defined. (* data: a derivation in Type, computed by reduction *)
 
 Theorem dnorm_ty_type {Γ A} : inhabited (dnorm_ty Γ A) -> dnorm_ty Γ A.
 Proof.
   intros h; apply (solve (Pty Γ A)).
   destruct h as [d]; exists (ht_ty d), d; constructor.
-Qed.
+Defined. (* data: a derivation in Type, computed by reduction *)
 
 Theorem dneu_type {Γ T m} : inhabited (dneu Γ T m) -> dneu Γ T m.
 Proof.
   intros h; destruct (solve (Pneu Γ m)) as [T' d'].
   - destruct h as [d]; exists (ht_neu d), T, d; constructor.
   - enough (e : T = T') by (rewrite e; exact d').
-    destruct h as [d]; exact (dneu_uniq d' d).
-Qed.
+    apply teq; destruct h as [d]; exact (dneu_uniq d' d).
+Defined. (* data: a derivation in Type, computed by reduction *)
 
 (** Well-typed terms and well-formed types deeply normalise, in [Type]. *)
 
 Corollary dnorm_tm_complete_type {Γ A t} :
   [Γ |-[de] t : A] -> dnorm_tm Γ A t.
-Proof. intros h; exact (dnorm_tm_type (dnorm_tm_complete h)). Qed.
+Proof.
+  intros h; exact (dnorm_tm_type (dnorm_tm_complete h)).
+Defined. (* data: a derivation in Type, computed by reduction *)
 
 Corollary dnorm_ty_complete_type {Γ A} :
   [Γ |-[de] A] -> dnorm_ty Γ A.
-Proof. intros h; exact (dnorm_ty_type (dnorm_ty_complete h)). Qed.
+Proof.
+  intros h; exact (dnorm_ty_type (dnorm_ty_complete h)).
+Defined. (* data: a derivation in Type, computed by reduction *)

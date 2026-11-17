@@ -36,7 +36,9 @@ Import DeclarativeTypingData AlgorithmicTypedConvData.
 
 (** A decidable type is inhabited only if it has an element. *)
 Lemma inhabited_dec {P : Type} : P + (P -> False) -> inhabited P -> P.
-Proof. intros [p|np] h; [exact p|exfalso; destruct h; auto]. Qed.
+Proof.
+  intros [p|np] h; [exact p|exfalso; destruct h; auto].
+Defined. (* computes: an element from a decision, run by reduction *)
 
 Lemma in_ctx_dec (Γ : context) n :
   (∑ d, in_ctx Γ n d) + (forall d, in_ctx Γ n d -> False).
@@ -48,7 +50,7 @@ Proof.
     + destruct (IH n) as [[d h]|h].
       * left; eexists; now constructor.
       * right; intros d h'; inversion h'; subst; eauto.
-Qed.
+Defined. (* computes: a decider, run by reduction *)
 
 Lemma algo_conv_neu_red_whnf {Γ T m n} : [Γ |-[al] m ~h n ▹ T] -> whnf T.
 Proof. now destruct 1. Qed.

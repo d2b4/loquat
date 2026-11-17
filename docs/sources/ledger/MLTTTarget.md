@@ -180,7 +180,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Algorithmic/DeepNormalisation.v` | adapted | `MLTTUniverses/Algorithmic/DeepNormalisation.v`, unchanged but for its imports |
 | `MLTTTarget/TypingProperties/DeepNormProperties.v` | adapted | `MLTTUniverses/TypingProperties/DeepNormProperties.v`, unchanged but for its imports |
 | `MLTTTarget/Checker/DeepNormBounds.v` | written | `MLTTUniverses/Checker/DeepNormBounds.v`, with the heights of the derivations of unit, booleans, sums and their codes |
-| `MLTTTarget/Checker/DeepNormType.v` | written | `MLTTUniverses/Checker/DeepNormType.v`, with the cases of unit, booleans, sums and their codes |
+| `MLTTTarget/Checker/DeepNormType.v` | written | `MLTTUniverses/Checker/DeepNormType.v`, with the cases of unit, booleans, sums and their codes, and transparent, its recursion guarded by `Acc_intro_generator`, so that the deciders compute |
 | `MLTTTarget/Checker/DecisionBasics.v` | adapted | `MLTTUniverses/Checker/DecisionBasics.v`, with the unit type in the refutation tactic |
 | `MLTTTarget/Checker/ConvInvariants.v` | adapted | `MLTTUniverses/Checker/ConvInvariants.v`, with the case of sums |
 | `MLTTTarget/Checker/ConvInvariantsNeu.v` | adapted | `MLTTUniverses/Checker/ConvInvariantsNeu.v`, unchanged but for its imports |
@@ -192,6 +192,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Checker/CheckDecision.v` | adapted | `MLTTUniverses/Checker/CheckDecision.v`, unchanged but for its imports |
 | `MLTTTarget/Checker/TypingDecision.v` | adapted | `MLTTUniverses/Checker/TypingDecision.v`, with the cases of unit, booleans, sums and their codes |
 | `MLTTTarget/Checker/Decidability.v` | adapted | `MLTTUniverses/Checker/Decidability.v`, unchanged but for its imports |
+| `MLTTTarget/Checker/DecisionExamples.v` | written | the deciders run by `vm_compute` on closed terms, for the experiment of `docs/experiments/decider-timing.md` |
 | `MLTTTarget/DecidabilityAxioms.v` | written | `MLTTUnivalence/Decidability.v`, over D5's terms and checker |
 | `MLTTTarget/DecidabilityFunext.v` | written | `DecidabilityAxioms.v` for the context `funext_axioms n` of `Funext.v` |
 | `MLTTTarget/Signature/Judgments.v` | written | Signatures of axioms, opaque constants and definitions, as in a global environment of Rocq's kernel, their elaboration into D5, and the judgments over them by elaboration (row D5-Sig) |
