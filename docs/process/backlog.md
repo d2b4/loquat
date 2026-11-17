@@ -54,12 +54,6 @@ the work it names lands or its question is answered. Not here:
   optionally verify that checker. D1 to D5 are stage 1 and the
   metatheory behind stage 4. The lines below cover what the map does
   not yet hold; D3's cells and the deduplication come first.
-  - Global definitions that unfold: a variant of D2 with a signature of
-    global constants and δ-unfolding, with its Stab, Norm and Dec. A
-    checker for UniMath-style developments needs them; McTT's upstream
-    has Σ and identity types but no unfolding definitions. Built over
-    D5 instead, with opaque constants and typed axioms, as item 7 of
-    the owner's decision of 2026-11-16 (line of that date above).
   - Russell surface over a Tarski core: a variant of D3 with cumulative
     Russell universes, and a translation into D3 that inserts `El` and
     lifts, with a conservativity statement, as a `<Source>_to_<Target>`

@@ -608,3 +608,4 @@ Print Assumptions Loquat.Certificates.DecDependent.D2W.deciders.
 Print Assumptions Loquat.Certificates.DecDependent.D3.deciders.
 Print Assumptions Loquat.Certificates.DecDependent.D4.deciders.
 Print Assumptions Loquat.Certificates.DecDependent.D5.deciders.
+Print Assumptions Loquat.Certificates.DecDependent.D5Sig.deciders.

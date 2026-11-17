@@ -24,7 +24,7 @@ theorems. Written here. No code is adapted.
 | File | Kind | Follows |
 | --- | --- | --- |
 | `Certificates/DecNonDependent.v` | written | The `check_correct` theorem of each system of map sections 1 to 5 |
-| `Certificates/DecDependent.v` | written | The `Decidability.v` and `ConvDecisionClosed.v` of D1, D2, D2-W, D3 and D5, and D4's contexts |
+| `Certificates/DecDependent.v` | written | The `Decidability.v` and `ConvDecisionClosed.v` of D1, D2, D2-W, D3 and D5, D4's contexts, and D5-Sig's `Signature/Decidability.v` |
 | `Certificates/DecCubical.v` | written | The `Decision.v`, `CheckerDecision.v` and `FaceDecision.v` of C1a, C1a-Conj, C1b, C1b-SNe and C1c |
 | `Certificates/DecGlue.v` | written | C2's `Decision.v` and `CheckerDecision.v`, for its Dec cell, after `DecCubical.v`'s certificate of C1c |
 | `Certificates/DecGluePlain.v` | written | C2-Plain's `FaceDecision.v` and `CheckerDecision.v`, for its Dec cell, after `DecGlue.v`'s certificate of C2 |

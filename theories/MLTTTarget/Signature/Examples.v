@@ -6,7 +6,8 @@
     convertible to [S n], and the recursor on [d] reduces by δ; the
     opaque constant does not: [c] is not convertible to [0], and it is
     a neutral that does not reduce, and a normal form over the
-    signature, which [d] is not.
+    signature, which [d] is not. The deciders, run by [vm_compute],
+    find the same.
 
     Source: Written here, for the signatures of
     MLTTTarget.Signature.Judgments.
@@ -21,7 +22,7 @@ From Loquat.MLTTTarget Require Import GenericTyping DeclarativeTyping
 From Loquat.MLTTTarget Require AlgorithmicJudgments AlgorithmicInstances.
 From Loquat.MLTTTarget.Algorithmic Require Import ConvCompleteness.
 From Loquat.MLTTTarget.Signature Require Import Judgments Properties Stability
-  Reduction Normalisation.
+  Reduction Normalisation Decidability.
 Import DeclarativeTypingData.
 
 (** [n : ℕ], then [c := 0 : ℕ], then [d := S n : ℕ]; in [d]'s body,
@@ -118,3 +119,41 @@ Proof. intros h; inversion h as [? _ hr]; cbn in hr; discriminate hr. Qed.
 Example norm_sig_def_succ :
   inhabited { u & SigRedStar sig_nat (tSucc (tRel 0)) u × sig_whnf sig_nat u }.
 Proof. exact (sig_tm_norm ty_sig_def_succ). Qed.
+
+(** ** Deciding *)
+
+(** Whether [Σ] is well formed. *)
+Definition run_sig_wf (Σ : signature) : bool :=
+  match sig_wf_dec Σ with inl _ => true | inr _ => false end.
+
+(** Whether [t] has type [A] over [Σ], the signature and then [A]
+    being checked first. *)
+Definition run_sig_typing (Σ : signature) (A t : term) : bool :=
+  match sig_wf_dec Σ with
+  | inl w => match sig_wf_ty_dec Σ A w with
+    | inl h => match sig_typing_dec Σ t A w h with inl _ => true | inr _ => false end
+    | inr _ => false
+    end
+  | inr _ => false
+  end.
+
+(** The signature is well formed, and a definition whose body has the
+    wrong type is not. *)
+Example dec_wf_sig_nat : run_sig_wf sig_nat = true.
+Proof. vm_compute. reflexivity. Qed.
+
+Example dec_not_wf_sig_bad : run_sig_wf (cons (SigDef tNat tTrue) nil) = false.
+Proof. vm_compute. reflexivity. Qed.
+
+(** [S d] is a natural number; [d] and [S n] are equal, by δ, and [c]
+    and [0] are not, [c] being opaque. *)
+Example dec_ty_sig_def_succ : run_sig_typing sig_nat tNat (tSucc (tRel 0)) = true.
+Proof. vm_compute. reflexivity. Qed.
+
+Example dec_conv_sig_delta :
+  run_sig_typing sig_nat (tId tNat (tRel 0) (tSucc (tRel 2))) (tRefl tNat (tRel 0)) = true.
+Proof. vm_compute. reflexivity. Qed.
+
+Example dec_not_conv_sig_opaque :
+  run_sig_typing sig_nat (tId tNat (tRel 1) tZero) (tRefl tNat (tRel 1)) = false.
+Proof. vm_compute. reflexivity. Qed.

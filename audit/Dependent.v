@@ -651,7 +651,7 @@ Print Assumptions Loquat.MLTTTarget.ExamplesFunext.ty_funext_unit_family.
 (** * D5-Sig, a global signature over D5 *)
 
 From Loquat.MLTTTarget.Signature Require Properties Stability Reduction
-  SubjectReduction Normalisation Examples.
+  SubjectReduction Normalisation Decidability Examples.
 
 Print Assumptions Loquat.MLTTTarget.Signature.Properties.wf_sig_ctx.
 Print Assumptions Loquat.MLTTTarget.Signature.Properties.sig_axiom_typed.
@@ -681,6 +681,13 @@ Print Assumptions Loquat.MLTTTarget.Signature.Normalisation.sig_tm_norm.
 Print Assumptions Loquat.MLTTTarget.Signature.Normalisation.sig_ty_norm.
 Print Assumptions Loquat.MLTTTarget.Signature.Examples.not_whnf_sig_def.
 Print Assumptions Loquat.MLTTTarget.Signature.Examples.norm_sig_def_succ.
+Print Assumptions Loquat.MLTTTarget.Signature.Decidability.sig_wf_dec.
+Print Assumptions Loquat.MLTTTarget.Signature.Decidability.sig_wf_ty_dec.
+Print Assumptions Loquat.MLTTTarget.Signature.Decidability.sig_typing_dec.
+Print Assumptions Loquat.MLTTTarget.Signature.Decidability.sig_conv_ty_dec.
+Print Assumptions Loquat.MLTTTarget.Signature.Decidability.sig_conv_tm_dec.
+Print Assumptions Loquat.MLTTTarget.Signature.Examples.dec_conv_sig_delta.
+Print Assumptions Loquat.MLTTTarget.Signature.Examples.dec_not_conv_sig_opaque.
 
 From Loquat.MLTTTarget.LogicalRelation Require Examples Escape Cumulativity
   Irrelevance Symmetry Transitivity Weakening Conversion Reduction Neutral.

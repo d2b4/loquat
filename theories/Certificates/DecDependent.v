@@ -1,12 +1,14 @@
 (** Certificates of the Dec cells of map section 6: for each of D1 to
-    D5 and D2-W, a bundle of one [Decider] for each declarative
+    D5, D2-W and D5-Sig, a bundle of one [Decider] for each declarative
     judgment, built from its decision procedures. D1, D2 and D2-W
-    decide their judgments, D3, D4 and D5 their [inhabited]; each
+    decide their judgments, D3, D4, D5 and D5-Sig their [inhabited]; each
     procedure for typing presupposes a well-formed context and type,
     and each for conversion takes the derivations of its two sides
     (LibCert's [TypeDeciders.v]). D4's judgments are D3's in D4's
     contexts, those after the axioms of univalence and resizing, and
-    its deciders are D3's procedures there.
+    its deciders are D3's procedures there. D5-Sig's judgments are D5's
+    of a signature's elaboration, the signature in the place of a
+    context, and its deciders D5's procedures there.
 
     Source: Written here (owner request of 2026-10-22, recorded in
     docs/process/backlog.md); each bundle restates its system's
@@ -33,6 +35,7 @@ From Loquat.MLTTUnivalence Require Axioms.
 From Loquat.MLTTTarget.Syntax Require All.
 From Loquat.MLTTTarget Require DeclarativeTyping DeclarativeInstances.
 From Loquat.MLTTTarget.Checker Require Decidability ConvDecisionClosed.
+From Loquat.MLTTTarget.Signature Require Judgments Decidability.
 
 (** * D1 *)
 
@@ -168,3 +171,25 @@ Definition deciders :
     Loquat.MLTTTarget.Checker.ConvDecisionClosed.conv_tm_dec.
 
 End D5.
+
+(** * D5-Sig *)
+
+(** The judgments over a signature of D5, the signature in the place of
+    a context. *)
+Module D5Sig.
+Import Loquat.MLTTTarget.Syntax.All Loquat.MLTTTarget.Signature.Judgments.
+
+Definition deciders :
+  TypeDeciders WfSig SigWfType SigTyping SigConvType (fun Σ A t u => SigConvTerm Σ t u A) :=
+  build_deciders (fun Σ => inhabited (WfSig Σ)) (fun Σ A => inhabited (SigWfType Σ A))
+    (fun Σ t A => inhabited (SigTyping Σ t A)) (fun Σ A B => inhabited (SigConvType Σ A B))
+    (fun Σ A t u => inhabited (SigConvTerm Σ t u A))
+    (fun _ => inh_inh _) (fun _ _ => inh_inh _)
+    (fun _ _ _ => inh_inh _) (fun _ _ _ => inh_inh _) (fun _ _ _ _ => inh_inh _)
+    Loquat.MLTTTarget.Signature.Decidability.sig_wf_dec
+    Loquat.MLTTTarget.Signature.Decidability.sig_wf_ty_dec
+    Loquat.MLTTTarget.Signature.Decidability.sig_typing_dec
+    Loquat.MLTTTarget.Signature.Decidability.sig_conv_ty_dec
+    Loquat.MLTTTarget.Signature.Decidability.sig_conv_tm_dec.
+
+End D5Sig.
