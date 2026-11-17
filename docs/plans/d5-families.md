@@ -37,7 +37,15 @@ being Tarski's; and λ carries its domain, as D5's does.
   relates its arguments in every weaker context too, as `SigRedTmEq`
   its first projections, and the declaration's constructors return as
   many indices as it has, `RetLen`, which (i7) gets from the
-  declaration's check): symmetry, transitivity and weakening, then
+  declaration's check), and the symmetry of `Families/LogRelIndSym.v`
+  (its hypotheses: the related lists of the index and argument
+  telescopes are partial equivalences below their lengths, and the
+  former and the parameters convert from left to right at related
+  indices; (i7) gets the first from the relations' own symmetry and
+  transitivity, the second from `fam_ind_cong`, the escape of the
+  index relations and a conversion of the parameters in `IndRedTy`,
+  to add there, with the telescopes' conversion under convertible
+  instances): transitivity and weakening, then
   reflexivity from symmetry and transitivity, each taking the case's
   premises (`IndRedAdequate`) and the properties of its relations, at
   related prefixes, as hypotheses, as the `*CasesProp` lemmas do.

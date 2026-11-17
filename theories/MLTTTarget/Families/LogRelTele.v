@@ -91,4 +91,17 @@ Proof.
   constructor; [exact H'|apply h; [lia|exact H|exact H'|exact r]].
 Qed.
 
+(** [TeleFlip R]: the relations [R] with their two sides swapped, the
+    prefixes as the terms. *)
+Definition TeleFlip {Γ} (R : TeleRel Γ) : TeleRel Γ :=
+  fun Δ ρ us ts u t => R Δ ρ ts us t u.
+
+(** Lists related along a telescope are related, swapped, along the
+    flipped one. *)
+Lemma PreRel_flip {Γ} (R : TeleRel Γ) {Δ} (ρ : Δ ≤ Γ) ts us :
+  PreRel R ρ ts us -> PreRel (TeleFlip R) ρ us ts.
+Proof.
+  induction 1 as [|ts us t u _ IH r]; constructor; [exact IH|exact r].
+Qed.
+
 End Tele.
