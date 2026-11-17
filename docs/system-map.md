@@ -997,3 +997,22 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- Unread abbreviations and an unneeded import (review of D2-W,
+  2026-11-17): D2's and D2-W's `LogicalRelation/Definition/Def.v`, an
+  identical pair, name eleven of `LibLogRel`'s definitions at the
+  system's terms that no file of either system, their importers or
+  `audit/` reads (`WhRedTyRel`, `WhRedTm`, `WhRedTmRel`,
+  `PiRedTyPack`, `PiRedTyAdequate`, `isLRFun`, `PiRedTm`,
+  `SigRedTyPack`, `SigRedTyAdequate`, `isLRPair`, `SigRedTm`); they
+  came with the six files 9ea63cbf folded into `Def.v`, and D3 and D5
+  have none of them. A scratch copy of `Def.v` without them compiles.
+  The same pair's `Definition/Nat.v` imports
+  `LibLogRel.NotationsLogRel`, which no other import of the file
+  loads and which it does not use (a copy without it compiles; it
+  reserves none of the notations `Nat.v` declares). Nothing builds on
+  either; fixing it drops dead names before (p6) folds more of the two
+  systems. The fix, one batch: the eleven abbreviations and their
+  comments' mentions removed from both `Def.v`, the import from both
+  `Nat.v`, a rebuild to find any file above that relied on the module
+  being loaded, and the same check of D1's `Def.v` and `Nat.v`.
