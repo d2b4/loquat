@@ -49,7 +49,7 @@ Budget: six batches, from 2026-11-17. Parts, in order:
 2. Declarations binding level variables in a signature over D5-Sig, a
    use of a constant naming level expressions; what an instance of a
    signature is when one axiom is used at several levels; Stab, Safe
-   and Norm from D5-Sig's.
+   and Norm from D5-Sig's. Done, batch 2.
 3. A sound decision of the rules' side conditions, entailment of
    `e1 ≤ e2` and `e1 < e2` by the constraints, proved sound against
    assignments.
@@ -102,6 +102,63 @@ built tree; no admitted step.
 - Normalization is per instance: each instance has a normal form, not
   the polymorphic term. Whether one normal form serves every instance
   bears on a decider (part 5).
+
+## Batch 2, 2026-11-17
+
+Scratch file `LevelSig.v` (below, 669 lines, 173 of them in proofs),
+compiled against the built tree, beside batch 1's and not importing it;
+no admitted step, and every theorem closed under the global context.
+
+- A use of a constant, `sConst c es`, names a declaration by its index
+  into the signature, in a namespace of its own that binders do not
+  shift, and the levels it is used at, as level expressions. A
+  declaration binds the level variables of its type and body under
+  constraints (`PAx C A`, `PDef C A t`). Opaque constants are left out:
+  at an instance they are axioms whose body is checked.
+- An instance of a signature is taken at a list of uses: for each
+  declaration, the finite list of levels it is used at. Each use is a
+  declaration of D5-Sig, so an axiom used at two levels is two axioms
+  (`isig_two_levels`), and a constant at levels `ls` is the position of
+  `ls` among its declaration's uses. D5-Sig is unchanged.
+- A judgment over a signature holds when, at every assignment meeting
+  its constraints, each use in it names a declaration at levels meeting
+  that declaration's constraints, and D5-Sig's judgment of its instance
+  holds at every list of uses that fits the signature and covers the
+  judgment. A list fits when its uses meet their declarations'
+  constraints and it holds the uses each declaration makes at those
+  levels. Every fitting list, not one: a constant's rule must hold
+  whatever else the list holds, and weakening adds declarations.
+- The condition on uses keeps the judgments from being vacuous: a use
+  at levels its declaration refuses has no fitting list. With it, a
+  fitting list exists (`fits_exist`): the uses closed through the
+  signature, finite because a declaration uses only those before it
+  (`ufrom`, 20 lines of proof).
+- The instance at a fitting list is a well-formed signature of D5-Sig
+  (`isig_wf`), by D5-Sig's weakening past the uses placed after each.
+- A constant's rule (`psig_const`): used at levels at which the
+  constraints entail its declaration's, a constant has its declared
+  type at those levels, by D5-Sig's typing of constants and its
+  weakening. The side condition is semantic, as batch 1's are (part 3).
+- Level substitution (`psig_lsub`, 3 lines) and weakening of the
+  signature by a declaration (`psig_wk`, 14 lines) follow from D5-Sig's;
+  Norm (`psig_tm_norm`) and Safe (`psig_subject_reduction`) are D5-Sig's
+  at the instance, two lines each. So Stab, Safe and Norm follow from
+  D5-Sig's, with no lemma of D5-Sig restated.
+- Two uses of a constant whose levels agree at every assignment meeting
+  the constraints are one constant at each instance, so convertible by
+  the levels' arithmetic (`psig_const_conv`; `T@{max(u, v)}` and
+  `T@{v}` under `u ≤ v`, `T_max`), as batch 1's lifts are: a checker
+  decides such conversions from the constraints (parts 4 and 5).
+- What it costs. Constants are variables of D5-Sig, so the instance
+  shifts them past later declarations, and the shift commutes with the
+  instance only on closed terms (`inst_kren`): declarations' types and
+  bodies, and the terms that `psig_wk` weakens, are closed. The
+  judgments over a signature have no local context, as D5-Sig's have
+  none, so a binder is D5's at the instance: the type `T@{0} → T@{1}`
+  is checked at D5's level (`T_two_levels`, 24 lines). Rules over a
+  signature with a local context, which a checker would follow, need
+  the instance to commute with substitution in the presence of
+  constants; not done here.
 
 ## Scratch code
 
@@ -433,5 +490,679 @@ Example up_at_max : PTyping nil nil (plsub up_at up_body) (plsub up_at up_type).
 Proof.
   refine (ptyping_lsub _ _ _ nil _ _ _ up_typed).
   intros s _ c [<- | []]; cbn; unfold lcomp; cbn; lia.
+Qed.
+```
+
+`LevelSig.v`, batch 2, compiled the same way:
+
+```coq
+From Stdlib Require Import List Lia PeanoNat.
+From Loquat.MLTTTarget.Syntax Require Import All.
+From Loquat.MLTTTarget Require Import DeclarativeTyping DeclarativeInstances.
+From Loquat.MLTTTarget.TypingProperties Require Import DeclarativeProperties.
+From Loquat.MLTTTarget.Signature Require Import Judgments Properties Stability
+  Reduction SubjectReduction Normalisation.
+Import DeclarativeTypingData.
+
+(** * Levels and constraints, as in batch 1 *)
+
+Inductive lvl : Type :=
+  | LVar (n : nat) | LNum (k : nat) | LSucc (e : lvl) | LMax (e1 e2 : lvl).
+
+Fixpoint leval (s : nat -> nat) (e : lvl) : nat :=
+  match e with
+  | LVar n => s n
+  | LNum k => k
+  | LSucc e => S (leval s e)
+  | LMax e1 e2 => Nat.max (leval s e1) (leval s e2)
+  end.
+
+Inductive cstr : Type := CLt (e1 e2 : lvl) | CLe (e1 e2 : lvl) | CEq (e1 e2 : lvl).
+
+Definition csat1 (s : nat -> nat) (c : cstr) : Prop :=
+  match c with
+  | CLt e1 e2 => leval s e1 < leval s e2
+  | CLe e1 e2 => leval s e1 <= leval s e2
+  | CEq e1 e2 => leval s e1 = leval s e2
+  end.
+
+Definition csat (s : nat -> nat) (C : list cstr) : Prop := forall c, In c C -> csat1 s c.
+
+Fixpoint lsub (th : nat -> lvl) (e : lvl) : lvl :=
+  match e with
+  | LVar n => th n
+  | LNum k => LNum k
+  | LSucc e => LSucc (lsub th e)
+  | LMax e1 e2 => LMax (lsub th e1) (lsub th e2)
+  end.
+
+Definition lcomp (s : nat -> nat) (th : nat -> lvl) : nat -> nat := fun n => leval s (th n).
+
+Arguments lcomp : simpl never.
+
+Lemma leval_lsub s th e : leval s (lsub th e) = leval (lcomp s th) e.
+Proof. induction e; cbn; try reflexivity; congruence. Qed.
+
+Lemma leval_ext s s' e : (forall n, s n = s' n) -> leval s e = leval s' e.
+Proof. intros H; induction e; cbn; auto. Qed.
+
+Lemma csat_ext s s' C : (forall n, s n = s' n) -> csat s C -> csat s' C.
+Proof.
+  intros H HC c Hc; specialize (HC c Hc); destruct c; cbn in *; rewrite <- !(leval_ext s s');
+    auto.
+Qed.
+
+Definition lentails (C' : list cstr) (th : nat -> lvl) (C : list cstr) : Prop :=
+  forall s, csat s C' -> csat (lcomp s th) C.
+
+(** * Terms with constants used at level expressions *)
+
+(** A constant is named by its index into the signature, as in D5-Sig,
+    but in a namespace of its own: binders do not shift it. A use names
+    one level expression for each of the declaration's level
+    variables. *)
+Inductive sterm : Type :=
+  | sRel (n : nat)
+  | sConst (c : nat) (es : list lvl)
+  | sSort (e : lvl)
+  | sProd (A B : sterm)
+  | sLambda (A t : sterm)
+  | sApp (t u : sterm)
+  | sNat | sZero | sSucc (t : sterm)
+  | sEl (a : sterm)
+  | scU (e j : lvl)
+  | scNat (e : lvl)
+  | scProd (a b : sterm)
+  | sLift (e1 e2 : lvl) (a : sterm).
+
+(** The level assignment that a use's levels give a declaration. *)
+Definition tup (ls : list nat) : nat -> nat := fun n => nth n ls 0.
+
+(** An instance: [κ c ls] is the term of D5 standing for the constant
+    [c] at the levels [ls]; under a binder it is shifted. *)
+Definition kup (κ : nat -> list nat -> term) : nat -> list nat -> term :=
+  fun c ls => (κ c ls)⟨↑⟩.
+
+Definition kren (ρ : nat -> nat) (κ : nat -> list nat -> term) : nat -> list nat -> term :=
+  fun c ls => ren_term ρ (κ c ls).
+
+Fixpoint inst (s : nat -> nat) (κ : nat -> list nat -> term) (t : sterm) : term :=
+  match t with
+  | sRel n => tRel n
+  | sConst c es => κ c (map (leval s) es)
+  | sSort e => tSort (leval s e)
+  | sProd A B => tProd (inst s κ A) (inst s (kup κ) B)
+  | sLambda A t => tLambda (inst s κ A) (inst s (kup κ) t)
+  | sApp t u => tApp (inst s κ t) (inst s κ u)
+  | sNat => tNat
+  | sZero => tZero
+  | sSucc t => tSucc (inst s κ t)
+  | sEl a => tEl (inst s κ a)
+  | scU e j => cU (leval s e) (leval s j)
+  | scNat e => cNat (leval s e)
+  | scProd a b => cProd (inst s κ a) (inst s (kup κ) b)
+  | sLift e1 e2 a => Nat.iter (leval s e2 - leval s e1) cLift (inst s κ a)
+  end.
+
+Lemma inst_ext s s' κ κ' t : (forall n, s n = s' n) -> (forall c ls, κ c ls = κ' c ls) ->
+  inst s κ t = inst s' κ' t.
+Proof.
+  intros Hs; induction t in κ, κ' |- *; intros Hk; cbn;
+    rewrite ?(leval_ext s s'), ?(leval_ext s s' e1), ?(leval_ext s s' e2) by exact Hs;
+    try (f_equal; auto; fail).
+  all: try (rewrite Hk; f_equal; apply map_ext; intros; apply leval_ext, Hs).
+  all: f_equal; auto; apply IHt2; intros; unfold kup; rewrite Hk; reflexivity.
+Qed.
+
+(** ** Level substitution *)
+
+Fixpoint plsub (th : nat -> lvl) (t : sterm) : sterm :=
+  match t with
+  | sRel n => sRel n
+  | sConst c es => sConst c (map (lsub th) es)
+  | sSort e => sSort (lsub th e)
+  | sProd A B => sProd (plsub th A) (plsub th B)
+  | sLambda A t => sLambda (plsub th A) (plsub th t)
+  | sApp t u => sApp (plsub th t) (plsub th u)
+  | sNat => sNat
+  | sZero => sZero
+  | sSucc t => sSucc (plsub th t)
+  | sEl a => sEl (plsub th a)
+  | scU e j => scU (lsub th e) (lsub th j)
+  | scNat e => scNat (lsub th e)
+  | scProd a b => scProd (plsub th a) (plsub th b)
+  | sLift e1 e2 a => sLift (lsub th e1) (lsub th e2) (plsub th a)
+  end.
+
+Lemma inst_plsub s κ th t : inst s κ (plsub th t) = inst (lcomp s th) κ t.
+Proof.
+  induction t in κ |- *; cbn; rewrite ?leval_lsub; try congruence.
+  rewrite map_map; f_equal; apply map_ext; intros; apply leval_lsub.
+Qed.
+
+(** ** Renaming the constants *)
+
+Fixpoint pcren (f : nat -> nat) (t : sterm) : sterm :=
+  match t with
+  | sRel n => sRel n
+  | sConst c es => sConst (f c) es
+  | sSort e => sSort e
+  | sProd A B => sProd (pcren f A) (pcren f B)
+  | sLambda A t => sLambda (pcren f A) (pcren f t)
+  | sApp t u => sApp (pcren f t) (pcren f u)
+  | sNat => sNat
+  | sZero => sZero
+  | sSucc t => sSucc (pcren f t)
+  | sEl a => sEl (pcren f a)
+  | scU e j => scU e j
+  | scNat e => scNat e
+  | scProd a b => scProd (pcren f a) (pcren f b)
+  | sLift e1 e2 a => sLift e1 e2 (pcren f a)
+  end.
+
+Lemma inst_pcren s κ f t : inst s κ (pcren f t) = inst s (fun c => κ (f c)) t.
+Proof. induction t in κ |- *; cbn; rewrite ?IHt, ?IHt1, ?IHt2; reflexivity. Qed.
+
+(** ** Closed terms *)
+
+Fixpoint sclosed (d : nat) (t : sterm) : Prop :=
+  match t with
+  | sRel n => n < d
+  | sConst _ _ | sSort _ | sNat | sZero | scU _ _ | scNat _ => True
+  | sProd A B | sLambda A B | scProd A B => sclosed d A /\ sclosed (S d) B
+  | sApp t u => sclosed d t /\ sclosed d u
+  | sSucc t | sEl t | sLift _ _ t => sclosed d t
+  end.
+
+Lemma iter_cLift_ren k xi a : ren_term xi (Nat.iter k cLift a) = Nat.iter k cLift (ren_term xi a).
+Proof. induction k as [|k IH]; [reflexivity|]; rewrite !Nat.iter_succ; cbn [ren_term]; rewrite IH; reflexivity. Qed.
+
+(** A renaming that fixes the bound variables moves only the constants. *)
+Lemma inst_kren s κ ρ d t : sclosed d t -> (forall n, n < d -> ρ n = n) ->
+  ren_term ρ (inst s κ t) = inst s (kren ρ κ) t.
+Proof.
+  induction t in κ, ρ, d |- *; cbn; intros Hc Hr; rewrite ?iter_cLift_ren;
+    try reflexivity.
+  1: now rewrite Hr.
+  all: repeat match goal with H : _ /\ _ |- _ => destruct H end.
+  all: f_equal; eauto.
+  all: erewrite IHt2; [| eassumption | intros [|n] Hn; [reflexivity | cbn; unfold funcomp; rewrite Hr by lia; reflexivity]].
+  all: apply inst_ext; [reflexivity | intros; unfold kup, kren; now asimpl].
+Qed.
+
+(** * Signatures whose declarations bind level variables *)
+
+(** A declaration binds the level variables of its type and body, under
+    constraints between them. *)
+Inductive pentry : Type :=
+  | PAx (C : list cstr) (A : sterm)
+  | PDef (C : list cstr) (A t : sterm).
+
+Definition psig := list pentry.
+
+Definition ecstr (e : pentry) : list cstr := match e with PAx C _ | PDef C _ _ => C end.
+Definition etype (e : pentry) : sterm := match e with PAx _ A | PDef _ A _ => A end.
+
+(** ** Uses *)
+
+(** The uses a term makes of constants, at an assignment: a constant and
+    its levels. *)
+Fixpoint uses (s : nat -> nat) (t : sterm) : list (nat × list nat) :=
+  match t with
+  | sConst c es => cons (c, map (leval s) es) nil
+  | sRel _ | sSort _ | sNat | sZero | scU _ _ | scNat _ => nil
+  | sProd A B | sLambda A B | scProd A B | sApp A B => uses s A ++ uses s B
+  | sSucc t | sEl t | sLift _ _ t => uses s t
+  end.
+
+Definition euses (s : nat -> nat) (e : pentry) : list (nat × list nat) :=
+  match e with PAx _ A => uses s A | PDef _ A t => uses s A ++ uses s t end.
+
+(** A list of uses of a signature: for each declaration, the levels it
+    is used at. *)
+Definition puses := list (list (list nat)).
+
+Definition covers (s : nat -> nat) (V : puses) (t : sterm) : Prop :=
+  forall c ls, In (c, ls) (uses s t) -> In ls (nth c V nil).
+
+(** Each use names a declaration, at levels meeting its constraints. *)
+Definition uses_ok (Σ : psig) (s : nat -> nat) (t : sterm) : Prop :=
+  forall c ls, In (c, ls) (uses s t) ->
+    exists e, nth_error Σ c = Some e /\ csat (tup ls) (ecstr e).
+
+(** [V] fits [Σ]: its uses of a declaration meet the declaration's
+    constraints, and the uses that the declaration makes at those levels
+    are in [V]. *)
+Fixpoint uok (Σ : psig) (V : puses) : Prop :=
+  match Σ, V with
+  | nil, nil => True
+  | cons e Σ', cons us V' => uok Σ' V' /\
+      forall ls, In ls us -> csat (tup ls) (ecstr e) /\
+        forall c ls', In (c, ls') (euses (tup ls) e) -> In ls' (nth c V' nil)
+  | _, _ => False
+  end.
+
+(** ** The instance of a signature at a list of uses *)
+
+(** Each use of a declaration is a declaration of D5-Sig: one axiom
+    used at several levels is several axioms. A constant at levels
+    [ls] is the position of the first [ls] among its uses. *)
+Fixpoint index (ls : list nat) (us : list (list nat)) : nat :=
+  match us with
+  | nil => 0
+  | cons ls' us' => if list_eq_dec Nat.eq_dec ls ls' then 0 else S (index ls us')
+  end.
+
+Fixpoint upos (V : puses) (c : nat) (ls : list nat) : nat :=
+  match V, c with
+  | nil, _ => 0
+  | cons us _, 0 => index ls us
+  | cons us V', S c' => length us + upos V' c' ls
+  end.
+
+Definition kappa (V : puses) : nat -> list nat -> term := fun c ls => tRel (upos V c ls).
+
+Definition ientry (e : pentry) (κ : nat -> list nat -> term) (ls : list nat) : sig_entry :=
+  match e with
+  | PAx _ A => SigAxiom (inst (tup ls) κ A)
+  | PDef _ A t => SigDef (inst (tup ls) κ A) (inst (tup ls) κ t)
+  end.
+
+(** The uses of one declaration, the first last, each past those after it. *)
+Fixpoint ientries (e : pentry) (κ : nat -> list nat -> term) (us : list (list nat)) : signature :=
+  match us with
+  | nil => nil
+  | cons ls us' => cons (ientry e (kren (Nat.add (length us')) κ) ls) (ientries e κ us')
+  end.
+
+Fixpoint isig (Σ : psig) (V : puses) : signature :=
+  match Σ, V with
+  | cons e Σ', cons us V' => ientries e (kappa V') us ++ isig Σ' V'
+  | _, _ => nil
+  end.
+
+Lemma ientries_length e κ us : length (ientries e κ us) = length us.
+Proof. induction us; cbn; congruence. Qed.
+
+(** An axiom used at two levels is two axioms. *)
+Example isig_two_levels :
+  isig (cons (PAx nil (sSort (LVar 0))) nil) (cons (cons (cons 1 nil) (cons (cons 0 nil) nil)) nil)
+  = cons (SigAxiom (tSort 1)) (cons (SigAxiom (tSort 0)) nil).
+Proof. reflexivity. Qed.
+
+(** ** Judgments over a signature, by instantiation *)
+
+(** A judgment holds at every assignment meeting the constraints, its
+    uses meeting their declarations' constraints, and at every list of
+    uses that fits the signature and covers them, in D5-Sig. *)
+Definition PSigWfType (Σ : psig) (C : list cstr) (A : sterm) : Type :=
+  forall s, csat s C -> uses_ok Σ s A /\
+    forall V, uok Σ V -> covers s V A -> inhabited (SigWfType (isig Σ V) (inst s (kappa V) A)).
+
+Definition PSigTyping (Σ : psig) (C : list cstr) (t A : sterm) : Type :=
+  forall s, csat s C -> uses_ok Σ s t /\ uses_ok Σ s A /\
+    forall V, uok Σ V -> covers s V t -> covers s V A ->
+      inhabited (SigTyping (isig Σ V) (inst s (kappa V) t) (inst s (kappa V) A)).
+
+Definition PSigConvTerm (Σ : psig) (C : list cstr) (t u A : sterm) : Type :=
+  forall s, csat s C -> uses_ok Σ s t /\ uses_ok Σ s u /\ uses_ok Σ s A /\
+    forall V, uok Σ V -> covers s V t -> covers s V u -> covers s V A ->
+      inhabited (SigConvTerm (isig Σ V) (inst s (kappa V) t) (inst s (kappa V) u) (inst s (kappa V) A)).
+
+Inductive PWfSig : psig -> Type :=
+  | pwfNil : PWfSig nil
+  | pwfAx {Σ C A} : PWfSig Σ -> sclosed 0 A -> PSigWfType Σ C A -> PWfSig (cons (PAx C A) Σ)
+  | pwfDef {Σ C A t} : PWfSig Σ -> sclosed 0 A -> sclosed 0 t -> PSigWfType Σ C A ->
+      PSigTyping Σ C t A ->
+      PWfSig (cons (PDef C A t) Σ).
+
+(** ** Weakening of D5-Sig past several declarations *)
+
+Lemma sig_wk_app P T : WfSig (P ++ T) ->
+  (forall A, SigWfType T A -> SigWfType (P ++ T) (ren_term (Nat.add (length P)) A)) ×
+  (forall t A, SigTyping T t A ->
+    SigTyping (P ++ T) (ren_term (Nat.add (length P)) t) (ren_term (Nat.add (length P)) A)).
+Proof.
+  induction P as [|e P IH]; cbn; intros H.
+  - split; intros; asimpl; assumption.
+  - destruct (IH (WfSig_tail H)) as (IH1 & IH2).
+    destruct (sig_wk H) as (W1 & W2 & _).
+    split; intros.
+    + pose proof (W1 _ (IH1 _ X)) as K; asimpl in K; asimpl; exact K.
+    + pose proof (W2 _ _ (IH2 _ _ X)) as K; asimpl in K; asimpl; exact K.
+Qed.
+
+(** ** The instance is a well-formed signature of D5-Sig *)
+
+Lemma kren_add_S n κ c ls : ren_term ↑ (kren (Nat.add n) κ c ls) = kren (Nat.add (S n)) κ c ls.
+Proof. unfold kren; now asimpl. Qed.
+
+Lemma entry_type_ientry e κ ls : entry_type (ientry e κ ls) = inst (tup ls) κ (etype e).
+Proof. now destruct e. Qed.
+
+Definition eclosed (e : pentry) : Prop :=
+  match e with PAx _ A => sclosed 0 A | PDef _ A t => sclosed 0 A /\ sclosed 0 t end.
+
+Definition echeck (T : signature) (κ : nat -> list nat -> term) (e : pentry) (ls : list nat) : Prop :=
+  match e with
+  | PAx _ A => inhabited (SigWfType T (inst (tup ls) κ A))
+  | PDef _ A t => inhabited (SigWfType T (inst (tup ls) κ A)) /\
+      inhabited (SigTyping T (inst (tup ls) κ t) (inst (tup ls) κ A))
+  end.
+
+Lemma ientries_wf e κ us T : eclosed e -> WfSig T -> (forall ls, In ls us -> echeck T κ e ls) ->
+  inhabited (WfSig (ientries e κ us ++ T)).
+Proof.
+  intros Hc HT; induction us as [|ls us IH]; intros Hus; [now constructor |].
+  destruct IH as [H]; [intros; apply Hus; now right |].
+  destruct (sig_wk_app _ _ H) as (W1 & W2); rewrite ientries_length in W1, W2.
+  specialize (Hus ls (or_introl eq_refl)).
+  destruct e as [C A|C A t]; cbn in Hc, Hus |- *.
+  - destruct Hus as [HA]; constructor; apply wfSigAxiom; [exact H |].
+    rewrite <- inst_kren with (d := 0) by (auto || lia); exact (W1 _ HA).
+  - destruct Hc as (HcA & Hct); destruct Hus as ([HA] & [Ht]); constructor;
+      apply wfSigDef; [exact H | |].
+    + rewrite <- inst_kren with (d := 0) by (auto || lia); exact (W1 _ HA).
+    + rewrite <- !inst_kren with (d := 0) by (auto || lia); exact (W2 _ _ Ht).
+Qed.
+
+Lemma covers_app s V A t : (forall c ls, In (c, ls) (uses s A ++ uses s t) -> In ls (nth c V nil)) ->
+  covers s V A /\ covers s V t.
+Proof. intros H; split; intros c ls Hin; apply H, in_or_app; auto. Qed.
+
+Theorem isig_wf Σ V : PWfSig Σ -> uok Σ V -> inhabited (WfSig (isig Σ V)).
+Proof.
+  intros HΣ; induction HΣ as [|Σ C A HΣ IH Hc HA|Σ C A t HΣ IH HcA Hct HA Ht] in V |- *.
+  1: destruct V; cbn; [constructor; constructor | easy].
+  all: destruct V as [|us V]; cbn; [easy |]; intros (HU & Hus).
+  all: destruct (IH V HU) as [H]; apply ientries_wf; cbn; auto.
+  - intros ls Hls; destruct (Hus ls Hls) as (Hs & Hcov).
+    exact (proj2 (HA _ Hs) V HU Hcov).
+  - intros ls Hls; destruct (Hus ls Hls) as (Hs & Hcov).
+    destruct (covers_app _ _ _ _ Hcov) as (HcovA & Hcovt); split.
+    + exact (proj2 (HA _ Hs) V HU HcovA).
+    + exact (proj2 (proj2 (Ht _ Hs)) V HU Hcovt HcovA).
+Qed.
+
+(** ** A constant used at levels has its declared type at them *)
+
+Lemma pwf_tail e Σ : PWfSig (cons e Σ) -> PWfSig Σ.
+Proof. now inversion 1. Qed.
+
+Lemma WfSig_app_r P T : WfSig (P ++ T) -> WfSig T.
+Proof. induction P; cbn; auto; intros H; exact (IHP (WfSig_tail H)). Qed.
+
+Lemma pwf_nth Σ c e : PWfSig Σ -> nth_error Σ c = Some e -> eclosed e /\
+  forall s, csat s (ecstr e) -> forall c' ls, In (c', ls) (uses s (etype e)) ->
+    exists e', nth_error Σ (S c + c') = Some e' /\ csat (tup ls) (ecstr e').
+Proof.
+  intros HΣ; induction HΣ as [|Σ C A HΣ IH Hc HA|Σ C A t HΣ IH HcA Hct HA Ht] in c |- *;
+    destruct c; cbn; intros Hn; try discriminate; try (exact (IH _ Hn)).
+  all: injection Hn as <-; split; cbn; auto.
+  all: intros s Hs; exact (proj1 (HA s Hs)).
+Qed.
+
+Lemma ientries_const e κ us T ls : sclosed 0 (etype e) -> WfSig (ientries e κ us ++ T) -> In ls us ->
+  inhabited (SigTyping (ientries e κ us ++ T) (tRel (index ls us))
+    (inst (tup ls) (kren (Nat.add (length us)) κ) (etype e))).
+Proof.
+  intros Hc; induction us as [|ls0 us IH]; cbn; intros H Hin; [easy |].
+  rewrite (inst_ext (tup ls) (tup ls) (kren (Nat.add (S (length us))) κ)
+    (kren ↑ (kren (Nat.add (length us)) κ))) by (reflexivity || (intros; symmetry; apply kren_add_S)).
+  rewrite <- inst_kren with (d := 0) by (auto || lia).
+  destruct (list_eq_dec Nat.eq_dec ls ls0) as [<-|Hne].
+  - constructor; pose proof (sig_const_typed H (in_sig_here _ _)) as K.
+    rewrite entry_type_ientry, inst_kren with (d := 0) in K by (auto || lia).
+    rewrite <- inst_kren with (d := 0) in K by (auto || lia); exact K.
+  - destruct Hin as [->|Hin]; [contradiction |].
+    destruct (IH (WfSig_tail H) Hin) as [K]; constructor.
+    exact (fst (snd (sig_wk H)) _ _ K).
+Qed.
+
+Lemma iconst Σ V c e ls : PWfSig Σ -> uok Σ V -> WfSig (isig Σ V) -> nth_error Σ c = Some e ->
+  In ls (nth c V nil) ->
+  inhabited (SigTyping (isig Σ V) (tRel (upos V c ls))
+    (inst (tup ls) (fun c' => kappa V (S c + c')) (etype e))).
+Proof.
+  induction Σ as [|e0 Σ IH] in V, c |- *; intros HΣ HV HW Hn Hin; [destruct c; discriminate |].
+  destruct V as [|us V]; [cbn in HV; contradiction |]; destruct HV as (HV & _); cbn in HW.
+  destruct c as [|c]; cbn in Hn, Hin |- *.
+  - injection Hn as <-.
+    assert (Hc : sclosed 0 (etype e0))
+      by (destruct (pwf_nth _ 0 _ HΣ eq_refl) as (Hc & _); destruct e0; cbn in *; tauto).
+    exact (ientries_const _ _ _ _ _ Hc HW Hin).
+  - assert (Hc : sclosed 0 (etype e))
+      by (destruct (pwf_nth _ (S c) _ HΣ Hn) as (Hc & _); destruct e; cbn in *; tauto).
+    destruct (IH V c (pwf_tail _ _ HΣ) HV (WfSig_app_r _ _ HW) Hn Hin) as [K].
+    pose proof (snd (sig_wk_app _ _ HW) _ _ K) as K'.
+    rewrite inst_kren with (d := 0), ientries_length in K' by (auto || lia).
+    constructor; exact K'.
+Qed.
+
+Lemma uses_plsub s th t : uses s (plsub th t) = uses (lcomp s th) t.
+Proof.
+  induction t; cbn; try congruence.
+  rewrite map_map; erewrite map_ext; [reflexivity | intros; apply leval_lsub].
+Qed.
+
+Lemma uses_pcren s f t : uses s (pcren f t) = map (fun p => (f (fst p), snd p)) (uses s t).
+Proof. induction t; cbn; rewrite ?map_app; congruence. Qed.
+
+(** The levels of a use, as a level substitution. *)
+Definition tupl (es : list lvl) : nat -> lvl := fun n => nth n es (LNum 0).
+
+Lemma lcomp_tupl s es n : lcomp s (tupl es) n = tup (map (leval s) es) n.
+Proof.
+  unfold lcomp, tupl, tup; change 0 with (leval s (LNum 0)) at 2; now rewrite map_nth.
+Qed.
+
+(** The rule of a constant: used at levels meeting its constraints, it
+    has its declared type at them, its constants past it. *)
+Theorem psig_const Σ C c e es : PWfSig Σ -> nth_error Σ c = Some e ->
+  (forall s, csat s C -> csat (lcomp s (tupl es)) (ecstr e)) ->
+  PSigTyping Σ C (sConst c es) (pcren (Nat.add (S c)) (plsub (tupl es) (etype e))).
+Proof.
+  intros HΣ Hn Hes s Hs.
+  pose proof (csat_ext _ _ _ (lcomp_tupl s es) (Hes s Hs)) as Hes'.
+  destruct (pwf_nth _ _ _ HΣ Hn) as (_ & Hty).
+  split; [| split].
+  - intros c' ls [[= <- <-] | []]; eauto.
+  - intros c' ls Hin; rewrite uses_pcren, uses_plsub, in_map_iff in Hin.
+    destruct Hin as ([c'' ls'] & [= <- <-] & Hin); cbn.
+    exact (Hty _ (Hes s Hs) _ _ Hin).
+  - intros V HV Hct _; destruct (isig_wf _ _ HΣ HV) as [HW].
+    destruct (iconst _ _ _ _ (map (leval s) es) HΣ HV HW Hn (Hct _ _ (or_introl eq_refl))) as [K].
+    constructor; cbn; rewrite inst_pcren, inst_plsub.
+    erewrite inst_ext; [exact K | apply lcomp_tupl | reflexivity].
+Qed.
+
+(** ** Stab: level substitution and weakening of the signature *)
+
+Theorem psig_lsub Σ C C' th t A : lentails C' th C -> PSigTyping Σ C t A ->
+  PSigTyping Σ C' (plsub th t) (plsub th A).
+Proof.
+  intros H D s Hs; destruct (D _ (H _ Hs)) as (H1 & H2 & H3).
+  unfold uses_ok, covers in *; rewrite !uses_plsub; split; [| split]; auto.
+  intros V HV Ht HA; rewrite !inst_plsub; apply H3; auto.
+Qed.
+
+Theorem psig_wk Σ e C t A : PWfSig (cons e Σ) -> sclosed 0 t -> sclosed 0 A ->
+  PSigTyping Σ C t A -> PSigTyping (cons e Σ) C (pcren S t) (pcren S A).
+Proof.
+  intros HΣ Hct HcA D s Hs; destruct (D s Hs) as (H1 & H2 & H3).
+  assert (Hok : forall u, uses_ok Σ s u -> uses_ok (cons e Σ) s (pcren S u)).
+  { intros u Hu c ls Hin; rewrite uses_pcren, in_map_iff in Hin.
+    destruct Hin as ([c' ls'] & [= <- <-] & Hin); exact (Hu _ _ Hin). }
+  assert (Hcov : forall us V u, covers s (cons us V) (pcren S u) -> covers s V u).
+  { intros us V u H c ls Hin; apply (H (S c)); rewrite uses_pcren, in_map_iff.
+    exists (c, ls); auto. }
+  split; [| split]; auto.
+  intros [|us V] HV Ht HA; [cbn in HV; contradiction |].
+  destruct (isig_wf _ _ HΣ HV) as [HW]; cbn in HW; destruct HV as (HV & _).
+  destruct (H3 V HV (Hcov _ _ _ Ht) (Hcov _ _ _ HA)) as [K].
+  pose proof (snd (sig_wk_app _ _ HW) _ _ K) as K'.
+  rewrite !inst_kren with (d := 0), ientries_length in K' by (auto || lia).
+  constructor; cbn; rewrite !inst_pcren; exact K'.
+Qed.
+
+(** ** Norm and Safe, from D5-Sig's at an instance *)
+
+Theorem psig_tm_norm Σ C t A s V : PSigTyping Σ C t A -> csat s C -> uok Σ V ->
+  covers s V t -> covers s V A ->
+  inhabited {u : term & SigRedStar (isig Σ V) (inst s (kappa V) t) u × sig_whnf (isig Σ V) u}.
+Proof.
+  intros D Hs HV Ht HA; destruct (proj2 (proj2 (D s Hs)) V HV Ht HA) as [K].
+  exact (sig_tm_norm K).
+Qed.
+
+Theorem psig_subject_reduction Σ C t A s V u : PSigTyping Σ C t A -> csat s C -> uok Σ V ->
+  covers s V t -> covers s V A -> SigRedStar (isig Σ V) (inst s (kappa V) t) u ->
+  inhabited (SigConvTerm (isig Σ V) (inst s (kappa V) t) u (inst s (kappa V) A)).
+Proof.
+  intros D Hs HV Ht HA Hr; destruct (proj2 (proj2 (D s Hs)) V HV Ht HA) as [K].
+  exact (sig_subject_reduction K Hr).
+Qed.
+
+(** ** A list of uses that fits exists *)
+
+(** The uses of a signature that a list of uses needs: the uses of the
+    last declaration are those of the list, and the declarations before
+    it are used by the list and by the last declaration at its uses. So
+    the judgments above are not vacuous. *)
+Definition pick0 (p : nat × list nat) : list (list nat) :=
+  let '(c, ls) := p in match c with 0 => cons ls nil | S _ => nil end.
+
+Definition pickS (p : nat × list nat) : list (nat × list nat) :=
+  let '(c, ls) := p in match c with 0 => nil | S c => cons (c, ls) nil end.
+
+Fixpoint ufrom (Σ : psig) (L : list (nat × list nat)) : puses :=
+  match Σ with
+  | nil => nil
+  | cons e Σ' => let us := flat_map pick0 L in
+      cons us (ufrom Σ' (flat_map pickS L ++ flat_map (fun ls => euses (tup ls) e) us))
+  end.
+
+Lemma in_pick0 L ls : In ls (flat_map pick0 L) <-> In (0, ls) L.
+Proof.
+  rewrite in_flat_map; split.
+  - intros ([[|c] ls'] & Hin & H); cbn in H; [destruct H as [<- | []]; exact Hin | easy].
+  - intros Hin; exists (0, ls); split; [exact Hin | now left].
+Qed.
+
+Lemma in_pickS L c ls : In (c, ls) (flat_map pickS L) <-> In (S c, ls) L.
+Proof.
+  rewrite in_flat_map; split.
+  - intros ([[|c'] ls'] & Hin & H); cbn in H; [easy | destruct H as [[= <- <-] | []]; exact Hin].
+  - intros Hin; exists (S c, ls); split; [exact Hin | now left].
+Qed.
+
+Lemma ufrom_fits Σ L : PWfSig Σ ->
+  (forall c ls, In (c, ls) L -> exists e, nth_error Σ c = Some e /\ csat (tup ls) (ecstr e)) ->
+  uok Σ (ufrom Σ L) /\ forall c ls, In (c, ls) L -> In ls (nth c (ufrom Σ L) nil).
+Proof.
+  intros HΣ; induction HΣ as [|Σ C A HΣ IH Hc HA|Σ C A t HΣ IH HcA Hct HA Ht] in L |- *; intros HL.
+  1: split; [exact I |]; intros c ls Hin; destruct (HL c ls Hin) as (e & He & _);
+       destruct c; discriminate.
+  all: cbn [ufrom]; match goal with |- context [ufrom ?S ?L2] => set (Σ' := S) in *; set (L' := L2) end.
+  all: assert (HL' : forall c ls, In (c, ls) L' -> exists e, nth_error Σ' c = Some e /\ csat (tup ls) (ecstr e)).
+  all: try (intros c ls Hin; apply in_app_or in Hin; destruct Hin as [Hin | Hin];
+    [apply in_pickS in Hin; exact (HL _ _ Hin) |];
+    apply in_flat_map in Hin as (ls0 & Hls0 & Hin); apply in_pick0 in Hls0;
+    destruct (HL _ _ Hls0) as (e & He & Hs); cbn in He; injection He as <-; cbn in Hs, Hin).
+  1: exact (proj1 (HA _ Hs) _ _ Hin).
+  2: apply in_app_or in Hin as [Hin | Hin];
+       [exact (proj1 (HA _ Hs) _ _ Hin) | exact (proj1 (Ht _ Hs) _ _ Hin)].
+  all: destruct (IH L' HL') as (IH1 & IH2); split; [split; [exact IH1 |] |].
+  all: try (intros ls Hls; pose proof Hls as Hls'; apply in_pick0 in Hls;
+    destruct (HL _ _ Hls) as (e & He & Hs); cbn in He; injection He as <-; split; [exact Hs |];
+    intros c ls' Hin; apply IH2, in_or_app; right; apply in_flat_map; exists ls; split; assumption).
+  all: intros [|c] ls Hin; cbn; [apply in_pick0; exact Hin | apply IH2, in_or_app; left; apply in_pickS; exact Hin].
+Qed.
+
+(** Every term whose uses meet their declarations' constraints has a
+    list of uses that fits the signature and covers it. *)
+Corollary fits_exist Σ s t A : PWfSig Σ -> uses_ok Σ s t -> uses_ok Σ s A ->
+  exists V, uok Σ V /\ covers s V t /\ covers s V A.
+Proof.
+  intros HΣ Ht HA; destruct (ufrom_fits Σ (uses s t ++ uses s A) HΣ) as (H1 & H2).
+  - intros c ls Hin; apply in_app_or in Hin as [Hin | Hin]; auto.
+  - exists (ufrom Σ (uses s t ++ uses s A)); split; [exact H1 | split];
+      intros c ls Hin; apply H2, in_or_app; auto.
+Qed.
+
+(** * Example: an axiom used at two levels *)
+
+(** [T@{u} : U u]. *)
+Definition sigT : psig := cons (PAx nil (sSort (LVar 0))) nil.
+
+Lemma sigT_wf : PWfSig sigT.
+Proof.
+  constructor; [constructor | exact I |].
+  intros s _; split; [intros c ls [] |].
+  intros V _ _; constructor; unfold SigWfType; cbn; apply wfTypeU, connil.
+Qed.
+
+Lemma T_at k : PSigTyping sigT nil (sConst 0 (cons (LNum k) nil))
+  (pcren (Nat.add 1) (plsub (tupl (cons (LNum k) nil)) (sSort (LVar 0)))).
+Proof.
+  exact (psig_const sigT nil 0 (PAx nil (sSort (LVar 0))) _ sigT_wf eq_refl
+    (fun s _ c H => match H with end)).
+Qed.
+
+(** [T@{0} -> T@{1}], whose instance holds two axioms. *)
+Example T_two_levels : PSigWfType sigT nil
+  (sProd (sEl (sConst 0 (cons (LNum 0) nil))) (sEl (sConst 0 (cons (LNum 1) nil)))).
+Proof.
+  intros s _; split.
+  - intros c ls Hin; cbn in Hin.
+    destruct Hin as [[= <- <-] | [[= <- <-] | []]]; eexists; split; [reflexivity | intros ? [] | reflexivity | intros ? []].
+  - intros V HV Hcov.
+    assert (Hc0 : covers s V (sConst 0 (cons (LNum 0) nil)))
+      by (intros c ls [[= <- <-] | []]; apply Hcov; cbn; auto).
+    assert (Hc1 : covers s V (sConst 0 (cons (LNum 1) nil)))
+      by (intros c ls [[= <- <-] | []]; apply Hcov; cbn; auto).
+    assert (Hn : forall k, covers s V (pcren (Nat.add 1) (plsub (tupl (cons (LNum k) nil)) (sSort (LVar 0)))))
+      by (intros k c ls []).
+    destruct (proj2 (proj2 (T_at 0 s ltac:(intros ? []))) V HV Hc0 (Hn 0)) as [K0].
+    destruct (proj2 (proj2 (T_at 1 s ltac:(intros ? []))) V HV Hc1 (Hn 1)) as [K1].
+    destruct (isig_wf _ _ sigT_wf HV) as [HW]; pose proof (wf_sig_ctx HW) as HΓ.
+    unfold SigWfType, SigTyping in *.
+    set (σ := sig_subst (isig sigT V)) in *; set (Γ := sig_ctx (isig sigT V)) in *.
+    set (p0 := upos V 0 (cons 0 nil)) in *; set (p1 := upos V 0 (cons 1 nil)) in *.
+    change [Γ |-[de] σ p0 : U 0] in K0; change [Γ |-[de] σ p1 : U 1] in K1.
+    assert (E : (inst s (kappa V) (sProd (sEl (sConst 0 (cons (LNum 0) nil)))
+      (sEl (sConst 0 (cons (LNum 1) nil)))))[σ] = tProd (tEl (σ p0)) (tEl (σ p1)⟨↑⟩))
+      by (cbn; unfold kup, kappa; now asimpl).
+    rewrite E; constructor; apply wfTypeProd; [exact (wfTypeEl K0) |].
+    assert (Hw : [Γ ,, tEl (σ p0) |-[de] (σ p1)⟨@wk1 Γ (tEl (σ p0))⟩ : (U 1)⟨@wk1 Γ (tEl (σ p0))⟩])
+      by (apply typing_wk; [exact K1 | exact (concons HΓ (wfTypeEl K0))]).
+    rewrite !wk1_ren_on in Hw; exact (wfTypeEl Hw).
+Qed.
+
+(** * Conversion of uses at levels that agree *)
+
+(** Two uses of a constant whose levels agree at every assignment meeting
+    the constraints are one constant at each instance: convertible by
+    the levels' arithmetic, as lifts are in batch 1. *)
+Theorem psig_const_conv Σ C c es es' A : PSigTyping Σ C (sConst c es) A ->
+  (forall s, csat s C -> map (leval s) es = map (leval s) es') ->
+  PSigConvTerm Σ C (sConst c es) (sConst c es') A.
+Proof.
+  intros D Hes s Hs; destruct (D s Hs) as (H1 & H2 & H3).
+  assert (Hu : uses s (sConst c es') = uses s (sConst c es)) by (cbn; now rewrite (Hes s Hs)).
+  unfold uses_ok, covers in *; rewrite Hu; split; [| split; [| split]]; auto.
+  intros V HV Ht _ HA; destruct (H3 V HV Ht HA) as [K]; constructor.
+  unfold SigConvTerm, SigTyping in *; cbn in *; rewrite <- (Hes s Hs); exact (TermRefl K).
+Qed.
+
+(** [T@{max(u, v)}] is [T@{v}] when [u <= v]. *)
+Example T_max : PSigConvTerm sigT (cons (CLe (LVar 0) (LVar 1)) nil)
+  (sConst 0 (cons (LMax (LVar 0) (LVar 1)) nil)) (sConst 0 (cons (LVar 1) nil))
+  (pcren (Nat.add 1) (plsub (tupl (cons (LMax (LVar 0) (LVar 1)) nil)) (sSort (LVar 0)))).
+Proof.
+  apply psig_const_conv.
+  - exact (psig_const sigT _ 0 (PAx nil (sSort (LVar 0))) _ sigT_wf eq_refl
+      (fun s _ c H => match H with end)).
+  - intros s Hs; specialize (Hs _ (or_introl eq_refl)); cbn in *; f_equal; lia.
 Qed.
 ```

@@ -973,7 +973,15 @@ runs before the work that depends on it
   D5's at an instance in one or two lines each, through an instance's
   commutation with substitution; Rocq's `up` and its instance at a
   maximum typed; the lift's instance depends on the assignment, so
-  conversions hold by the levels' arithmetic.
+  conversions hold by the levels' arithmetic. Batch 2, 2026-11-17: a
+  signature whose declarations bind level variables, its instance
+  taken at a finite list of uses per declaration, each use a D5-Sig
+  declaration (an axiom used at two levels is two axioms); judgments
+  at every list that fits the declarations' constraints and their own
+  uses, one such list always existing; the instance a well-formed
+  D5-Sig signature, a constant's rule, and Stab, Norm and Safe from
+  D5-Sig's at an instance; judgments over a signature have no local
+  context, as D5-Sig's have none.
 
 ## Coherence defects
 
