@@ -20,18 +20,11 @@ the work it names lands or its question is answered. Not here:
 - pitfalls met in proofs or tools, which go in
   [pitfalls.md](pitfalls.md) (owner decision of 2026-10-21).
 
-- 2026-11-16: the owner's priorities and features for D5
-  ([decisions.md](decisions.md), owner decision of 2026-11-16): D5's
-  Cons in the empty context and the experiment timing D5's deciders
-  are done; its features over D5 (items 5, 7, 8 and 9: function
-  extensionality as a D5 type, a global signature, inductive families
-  and two higher inductive types) follow in the features slot of
-  `selecting-work.md`.
 - 2026-11-16: inductive families (item 8 of the owner's decision of
   2026-11-16): D5's variant with schema (A) (owner decision of
   2026-11-17, decisions.md) is split in
   [`../plans/d5-families.md`](../plans/d5-families.md); its parts are
-  open, and item 9 waits on it.
+  open, and item 9 (two higher inductive types) waits on it.
 - 2026-11-16: D4's and D5's Cons under the axioms go by the route of
   the owner's decision of 2026-11-16 ([decisions.md](decisions.md)):
   univalence by translating D4 and D5 into C5, once C5's Norm, Dec and

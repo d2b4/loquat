@@ -984,15 +984,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- A stale backlog line (review of D5, 2026-11-17): the first line of
-  2026-11-16 in `docs/process/backlog.md`, on the owner's priorities
-  and features for D5, says that items 5 and 7 of that decision,
-  function extensionality as a D5 type and a global signature, follow
-  in the features slot; both landed (b596d472, and ab91c603 to
-  9de60271), and its open items, 8 and 9, are the next line's.
-  Fixing it keeps the backlog naming only open work. Nothing builds on
-  it. The fix, one batch, deletes the line, or leaves it naming only
-  what is open.
 - A group count that its lines contradict (review of D5, 2026-11-17):
   in `scripts/duplicate-exceptions.txt`, the comment of the group "D3
   and D5, TypingProperties/" says 11 pairs, but holds 10 lines since
