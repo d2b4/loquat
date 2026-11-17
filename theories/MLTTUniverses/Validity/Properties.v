@@ -52,9 +52,6 @@ Section Properties.
     exact (ValidityProp.VCtx_trans_prop RedTyEq RedTmEq).
   Qed.
 
-  Lemma VCtx_refl_l {Γ S Δ σ σ'} : VCtx Γ S -> S Δ σ σ' -> S Δ σ σ.
-  Proof. intros h hσ; exact (VCtx_trans h hσ (VCtx_sym h hσ)). Qed.
-
   (** The relation is stable under weakening of the target context. *)
   Lemma VCtx_wk {Γ S Δ Δ' σ σ'} (ρ : Δ' ≤ Δ) :
     VCtx Γ S -> [|- Δ'] -> S Δ σ σ' ->

@@ -963,15 +963,6 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-- A lemma of D3 that nothing reads (review of D3, 2026-11-17):
-  `MLTTUniverses/Validity/Properties.v`'s `VCtx_refl_l`, not
-  audit-listed, is named by no file of D3, of D4 or C4 (its
-  importers), of `Certificates/` or of `audit/`; `LibLogRel`'s
-  `Validity*Prop` files use `ValidityProp.VCtx_refl_l_prop`. D5's copy
-  in `MLTTTarget/Validity/Properties.v` is read by its `Bool.v`,
-  `Sum.v` and `SumElim.v`, and no other system has one. Fixing it
-  removes a restated library lemma. Nothing builds on it. The fix, one
-  batch, deletes D3's lemma.
 - A stale backlog line (review of D3, 2026-11-17): the line of
   2026-10-20 in `docs/process/backlog.md` listing the groups of
   `scripts/duplicate-exceptions.txt` left to merge names, for D3 with
