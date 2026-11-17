@@ -903,6 +903,19 @@ runs before the work that depends on it
   proofs; made transparent, with the recursions guarded by
   `Acc_intro_generator`, typing is linear and conversion by the
   recursor quadratic in the numerals.
+- **Inductive families on a small system.** Whether a schema of
+  parameterized and indexed inductive families, with eliminators that
+  compute on constructors, can be specified and proved on a small
+  dependent language (Π, one universe), as (A) global declarations or
+  (B) indexed W-types with families elaborated into them; item 8 of
+  the owner's decision of 2026-11-16. Informs the schema and technique
+  of D5's variant with inductive families. Leaves out universes beyond
+  one, D5's other formers, neutral terms (its model is of closed
+  terms), and mutual and nested families. Scratch files, no directory.
+  Budget: six batches. Batch 1, 2026-11-16
+  (`docs/experiments/inductive-families.md`): (A)'s specification,
+  with the natural numbers, vectors, the identity family and W-types
+  declared, typed, and one ι-step derived.
 
 ## Coherence defects
 

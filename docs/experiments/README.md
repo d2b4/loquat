@@ -85,6 +85,9 @@ the batch that lands the experiment's last variant. It has five parts:
   a rung no one wrote, with no feature edited, 2026-11-13.
 - [Timing D5's deciders](decider-timing.md): D5's deciders made to run
   by `vm_compute`, and timed on closed terms, in progress, 2026-11-16.
+- [Inductive families on a small system](inductive-families.md):
+  global declarations against indexed W-types, on scratch files, in
+  progress, 2026-11-16.
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).

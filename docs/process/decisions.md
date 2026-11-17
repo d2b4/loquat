@@ -17,6 +17,32 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-16: how item 8 of the owner's decision below (inductive
+  families, experiment first) is run. Options for where: (a) a small
+  system as a directory under `theories/`, which needs a row in
+  `docs/standards/systems-and-layers.md` and in
+  `scripts/check_standards.py` and its name in `EXPERIMENT_VARIANTS`,
+  changes that, while two sessions share the repository, belong to the
+  other one; (b) scratch files outside the repository, reproduced in
+  the experiment's note, as route (g) and the predicative hierarchy
+  were. Options for what is compared: (A) a schema of global
+  declarations, each family its own former, constructors and
+  eliminator; (B) one former of indexed W-types with families
+  elaborated into it, indices by identity types; (C) a universe of
+  descriptions inside the theory, which needs the type of
+  descriptions and a large eliminator before any family. Options for
+  the proof: a Kripke relation with neutral terms, as D5's, or a model
+  of closed terms (canonicity and consistency by gluing). Chosen: (b),
+  (A) against (B), and the model of closed terms
+  (`docs/experiments/inductive-families.md`): (b) needs no change
+  outside the experiment's lane, (C) costs most before its first
+  family, and closed terms test the family's case and the eliminator's
+  at the least cost, leaving neutral terms out, which the note says.
+  Reversing it costs the experiment's batches and nothing under
+  `theories/`; it stops being cheap when D5's variant builds on the
+  verdict. Decided under the reversible-decision rule; the owner may
+  overturn it.
+
 - 2026-11-16: how the global signature over D5 (item 7 of the owner's
   decision below) is built. Options: (a) a variant row with its own
   terms, a constant former and δ-reduction, restating D5's syntax and
