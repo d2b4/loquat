@@ -887,13 +887,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- D2's and D2-W's `Fundamental/CasesId.v` require
-  `LibLogRel.HoistLetIn`, whose tactic `hoist_let_in` they stopped using
-  when 605cf52d moved J's validity and its fundamental cases into
-  `LibLogRel`; no other import of theirs loads it, and a copy of D2's
-  file compiles without it. Fixing it spares both files a module.
-  Nothing builds on the import. Fix in one batch, with any batch
-  touching the two files: drop the line from both.
 - The "Features and their libraries" table has no row for the
   declarative judgments' stability under substitution and context
   conversion (well-typed substitutions under binders, the identity and
