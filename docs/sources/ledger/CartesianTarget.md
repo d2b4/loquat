@@ -796,6 +796,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingNatrecInd.v` | written | new: C5's `NbeSemNatrec.v` (`natrec_nwf`) and `GluingS1indInd.v` (`s1ind_ih_gs1`), at `natrec` |
 | `CartesianTarget/GluingNatrecRule.v` | written | new: C5's `GluingS1indRule.v` (`gsem_T_s1ind`), at `natrec` |
 | `CartesianTarget/GluingSumRules.v` | written | new: C5's `GluingBindAt.v` (`gbind_at_intro`), `GluingSigmaRules.v` (`gsem_T_pair`) and `GluingCodePath.v` (`gsem_T_cpath`), at sums' formation, injections and code |
+| `CartesianTarget/GluingIdRules.v` | written | new: C5's `GluingSumRules.v` (`gsum_at_intro`, `gsem_W_sum`, `gsem_T_csum`) and `GluingPathParts.v` (`gpath_at_intro`, an endpoint's readback), at identity types: formation and the code |
 | `CartesianTarget/GluingSumrecHead.v` | written | new: C5's `GluingNatrecInd.v` (`natrec_ih_head`), `GluingNatPred.v` (`genv_pred`) and `GluingWeaken.v` (`genv_tail`), at a glued substitution's head at a sum |
 | `CartesianTarget/GluingSumrecInj.v` | written | new: C5's `GluingNatrecSucc.v` (`natrec_succ_model`, `natrec_ih_succ`), at `sumrec` over a head reading an injection |
 | `CartesianTarget/GluingSumrecMotive.v` | written | new: C5's `GluingNatrecStep.v` (`genv_step`) and `GluingNatrecNe.v` (the motive's normal type in `gnatrec_ne`), at a glued substitution under a reflected variable and `sumrec`'s motive at a neutral scrutinee |

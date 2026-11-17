@@ -32,7 +32,11 @@ in its commit message.
       - (n5d5e) The rules of the natural numbers, the empty type, unit,
         sums and identity types, new, then the fundamental lemma
         (`GluingFundamental.v`), in parts, in order:
-        - (n5d5e4) Identity types: formation, pairs, J and the code.
+        - (n5d5e4) Identity types, in parts, in order:
+          - (n5d5e4b) Pairs: the rule `gsem_T_idpair`, the path glued at
+            the path type and constant under the cofibration.
+          - (n5d5e4c) J: the rule `gsem_T_idJ`, by the cases of the
+            scrutinee's head, a pair or a neutral, as `gsem_T_sumrec` is.
         - (n5d5e5) The fundamental lemma (`GluingFundamental.v`).
   - (n5e) Soundness and normalization, C4's `Soundness.v` and the
     files that read it.
