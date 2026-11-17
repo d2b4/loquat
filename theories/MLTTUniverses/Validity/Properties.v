@@ -18,7 +18,7 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Irrelevance Weakening.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Weakening.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Reduction.
 From Loquat.MLTTUniverses.Validity Require Import Validity.
 From Loquat.LibLogRel Require ValidityProp.
@@ -37,8 +37,7 @@ Section Properties.
   Lemma VCtx_irrel {Γ S S'} :
     VCtx Γ S -> VCtx Γ S' -> forall Δ σ σ', S Δ σ σ' <-> S' Δ σ σ'.
   Proof.
-    exact (ValidityProp.VCtx_irrel_prop RedTyEq RedTmEq
-      (fun _ _ _ _ _ _ h h' => RedTmEq_level h h')).
+    exact (ValidityProp.VCtx_irrel_prop RedTyEq RedTmEq).
   Qed.
 
   (** The relation is a partial equivalence. *)

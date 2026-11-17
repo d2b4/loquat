@@ -35,8 +35,6 @@ Section Nat.
   Context `{GenericTypingProperties}.
 
   (** The relation's laws that the library's lemmas take. *)
-  Local Notation h_level := (fun _ _ _ _ _ _ h h' => RedTmEq_level h h').
-  Local Notation h_tytrans := (fun _ _ _ _ _ _ h h' => RedTyEq_trans h h').
   Local Notation h_wk := (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h).
   Local Notation h_escty := (fun _ _ _ _ h => escape_RedTyEq h).
   Local Notation h_esctm := (fun _ _ _ _ _ h => escape_RedTmEq h).
@@ -87,7 +85,7 @@ Section Nat.
     exact (ValidityIntroNatProp.VTyEq_elimSuccHypTy_prop (Rel := tRel) (Prod := tProd)
       (Nat := tNat) (Succ := tSucc) elimSuccHypTy e_nat e_hyp
       (fun P σ => ltac:(now bsimpl)) RedTyEq RedTmEq
-      h_level h_nat h_succ (fun _ _ _ _ _ _ h h' => VTyEq_prod h h')
+      h_nat h_succ (fun _ _ _ _ _ _ h h' => VTyEq_prod h h')
       (fun _ _ _ _ _ _ h h' => VTyEq_arr h h')).
   Qed.
 
@@ -102,7 +100,7 @@ Section Nat.
     exact (ValidityIntroNatProp.VTmEq_natElim_prop (Rel := tRel) (Prod := tProd)
       (Nat := tNat) (Zero := tZero) (Succ := tSucc) (NatElim := tNatElim) elimSuccHypTy
       e_nat e_zero e_elim e_hyp e_hyp_subst (fun P σ => ltac:(now bsimpl)) RedTyEq RedTmEq
-      h_level h_tytrans h_wk h_escty h_var0 h_nat
+      h_wk h_escty h_var0 h_nat
       h_succ h_elim
       (fun _ _ _ _ _ _ h h' => VTyEq_prod h h')
       (fun _ _ _ _ _ _ h h' => VTyEq_arr h h')).
@@ -117,7 +115,7 @@ Section Nat.
   Proof.
     exact (ValidityIntroNatProp.VTmEq_natElim_zero_prop (Nat := tNat) (Zero := tZero)
       (NatElim := tNatElim) elimSuccHypTy e_nat e_zero e_elim e_hyp_subst RedTyEq RedTmEq
-      h_level h_wk h_escty h_esctm h_var0 red
+      h_wk h_escty h_esctm h_var0 red
       (fun _ _ _ _ tyP tyz tys => redtm_natElimZero tyP tyz tys)
       (fun _ _ _ _ _ _ _ h h' r => VTmEq_red_l h h' r)).
   Qed.
@@ -132,7 +130,7 @@ Section Nat.
       (Lam := tLambda) (App := tApp) (Nat := tNat) (Zero := tZero) (Succ := tSucc)
       (NatElim := tNatElim) elimSuccHypTy e_nat e_zero e_succ e_elim e_hyp e_hyp_subst
       (fun P σ => ltac:(now bsimpl))
-      RedTyEq RedTmEq h_level h_tytrans h_wk
+      RedTyEq RedTmEq h_wk
       h_escty h_esctm h_var0 h_nat h_succ h_elim red
       (fun _ _ _ _ _ tyP tyz tys tyn => redtm_natElimSucc tyP tyz tys tyn)
       (fun _ _ _ _ _ _ h h' => VTyEq_prod h h')

@@ -31,8 +31,6 @@ Section IdElim.
   Context `{GenericTypingProperties}.
 
   (** The relation's laws that the library's lemmas take. *)
-  Local Notation h_level := (fun _ _ _ _ _ _ h h' => RedTmEq_level h h').
-  Local Notation h_tytrans := (fun _ _ _ _ _ _ h h' => RedTyEq_trans h h').
   Local Notation h_wk := (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h).
   Local Notation h_escty := (fun _ _ _ _ h => escape_RedTyEq h).
   Local Notation h_esctm := (fun _ _ _ _ _ h => escape_RedTmEq h).
@@ -54,7 +52,7 @@ Section IdElim.
     [Γ ||-v<l> P[e .: y..] ≅ P'[e' .: y'..]].
   Proof.
     refine (ValidityIntroIdElimProp.VTyEq_idElimMotive_subst_prop (Rel := tRel) (Id := tId)
-      e_id _ RedTyEq RedTmEq h_level); intros; now bsimpl.
+      e_id _ RedTyEq RedTmEq); intros; now bsimpl.
   Qed.
 
   Theorem VTmEq_IdElim {l Γ A A' x x' P P' hr hr' y y' e e'} :
@@ -66,7 +64,7 @@ Section IdElim.
   Proof.
     refine (ValidityIntroIdElimProp.VTmEq_IdElim_prop (Rel := tRel) (Id := tId) (Refl := tRefl)
       (IdElim := tIdElim) e_id e_refl e_elim _ _ _
-      RedTyEq RedTmEq h_level h_tytrans h_wk h_escty
+      RedTyEq RedTmEq h_wk h_escty
       h_var0 h_id h_elim); intros; now bsimpl.
   Qed.
 
@@ -79,7 +77,7 @@ Section IdElim.
   Proof.
     refine (ValidityIntroIdElimProp.VTmEq_IdElim_refl_prop (Rel := tRel) (Id := tId)
       (Refl := tRefl) (IdElim := tIdElim) e_id e_refl e_elim _ _
-      RedTyEq RedTmEq h_level h_tytrans
+      RedTyEq RedTmEq
       h_wk h_escty h_esctm h_var0 red
       (fun _ _ _ _ _ _ _ _ tyA tyx tyP tyhr tyy tyA' tyz cA cxy cxz =>
         redtm_idElimRefl tyA tyx tyP tyhr tyy tyA' tyz cA cxy cxz)

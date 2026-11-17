@@ -39,19 +39,12 @@ Section ValidityStructuralProp.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
 
   Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_level : forall {l l' Γ t u A},
-    RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
-  Hypothesis ty_trans : forall {l l' Γ A B C},
-    RedTyEq l Γ A B -> RedTyEq l' Γ B C -> RedTyEq l Γ A C.
-  Hypothesis ty_cumu : forall {l l' Γ A B}, l <= l' -> RedTyEq l Γ A B -> RedTyEq l' Γ A B.
-  Hypothesis tm_cumu : forall {l l' Γ t u A},
-    l <= l' -> RedTmEq l Γ t u A A -> RedTmEq l' Γ t u A A.
 
   Local Notation VCtx := (VCtx RedTyEq RedTmEq).
   Local Notation VCtxOk := (VCtxOk RedTyEq RedTmEq).
   Local Notation VTyEq := (VTyEq RedTyEq RedTmEq).
   Local Notation VTmEq := (VTmEq RedTyEq RedTmEq).
-  Local Notation irrel := (VCtx_irrel_prop RedTyEq RedTmEq (@tm_level)).
+  Local Notation irrel := (VCtx_irrel_prop RedTyEq RedTmEq).
   Local Notation csym := (VCtx_sym_prop RedTyEq RedTmEq).
   Local Notation crefl := (VCtx_refl_l_prop RedTyEq RedTmEq).
 
@@ -99,7 +92,7 @@ Section ValidityStructuralProp.
     VTyEq l Γ A B -> VTyEq l' Γ B C -> VTyEq l Γ A C.
   Proof.
     intros [S [h hAB]] hBC; exists S; split; [exact h|]; intros Δ σ σ' hσ.
-    exact (ty_trans (hAB _ _ _ hσ) (VTyEq_at_prop hBC h _ _ _ (crefl h (csym h hσ)))).
+    exact (rr_ty_trans (hAB _ _ _ hσ) (VTyEq_at_prop hBC h _ _ _ (crefl h (csym h hσ)))).
   Qed.
 
   Lemma VTyEq_refl_l_prop {l Γ A B} : VTyEq l Γ A B -> VTyEq l Γ A A.
@@ -125,14 +118,14 @@ Section ValidityStructuralProp.
   Lemma VTyEq_cumu_prop {l l' Γ A B} : l <= l' -> VTyEq l Γ A B -> VTyEq l' Γ A B.
   Proof.
     intros hl [S [h hAB]]; exists S; split; [exact h|]; intros Δ σ σ' hσ.
-    exact (ty_cumu hl (hAB _ _ _ hσ)).
+    exact (rr_ty_cumu hl (hAB _ _ _ hσ)).
   Qed.
 
   Lemma VTmEq_cumu_prop {l l' Γ t u A} : l <= l' -> VTmEq l Γ t u A -> VTmEq l' Γ t u A.
   Proof.
     intros hl [S [h htu]]; exists S; split; [exact h|]; intros Δ σ σ' hσ.
     destruct (htu _ _ _ hσ) as [hA ht].
-    exact (conj (ty_cumu hl hA) (tm_cumu hl ht)).
+    exact (conj (rr_ty_cumu hl hA) (rr_tm_cumu hl ht)).
   Qed.
 
   (** Terms valid at a type are valid at a type valid-convertible to
@@ -168,13 +161,13 @@ Section ValidityStructuralProp.
     assert (hA'A : forall Δ σ σ', S Δ σ σ' -> RedTyEq l Δ A'[σ] A[σ])
       by (intros Δ σ σ' hσ; exact (rr_ty_sym (hAA' _ _ _ (crefl h hσ)))).
     apply (VCtxCons (l := l) RedTyEq RedTmEq h').
-    - intros Δ σ σ' hσ; exact (ty_trans (hA'A _ _ _ hσ) (hAA' _ _ _ hσ)).
+    - intros Δ σ σ' hσ; exact (rr_ty_trans (hA'A _ _ _ hσ) (hAA' _ _ _ hσ)).
     - intros Δ σ σ'; rewrite hS0, (irrel h0 h); split.
       + intros [htl hhd]; split; [exact htl|].
         exact (rr_tm_conv (hA'A _ _ _ htl) hhd).
       + intros [htl hhd]; split; [exact htl|].
         pose proof (crefl h htl) as htl'.
-        apply (tm_level (rr_tm_conv (hAA' _ _ _ htl') hhd)).
+        apply (rr_tm_level (rr_tm_conv (hAA' _ _ _ htl') hhd)).
         apply (hA0 _ _ _); exact (proj2 (irrel h0 h _ _ _) htl').
   Qed.
 

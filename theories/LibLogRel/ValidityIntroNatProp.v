@@ -82,10 +82,6 @@ Section ValidityIntroNatProp.
   (** The laws of ValidityProp, ValidityStructuralProp and
       ValiditySubstitutionProp that the proofs read. *)
   Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_level : forall {l l' Γ t u A},
-    RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
-  Hypothesis ty_trans : forall {l l' Γ A B C},
-    RedTyEq l Γ A B -> RedTyEq l' Γ B C -> RedTyEq l Γ A C.
   Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
     [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
   Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
@@ -141,12 +137,12 @@ Section ValidityIntroNatProp.
     (forall Δ σ σ', S Δ σ σ' -> inhabited (RedTm Δ t'[σ] t[σ] A[σ])) ->
     VTmEq l Γ t' u A.
 
-  Local Notation VAt X := (X RedTyEq RedTmEq _ (@tm_level)).
+  Local Notation VAt X := (X RedTyEq RedTmEq _).
   Local Notation VSym X := (X RedTyEq RedTmEq _).
-  Local Notation VLaws X := (X RedTyEq RedTmEq _ (@tm_level)).
+  Local Notation VLaws X := (X RedTyEq RedTmEq _).
   Local Notation crefl := (VCtx_refl_l_prop RedTyEq RedTmEq).
   Local Notation VCtx_wf := (VCtx_wf_prop RedTyEq RedTmEq).
-  Local Notation VCtx_scons := (VCtx_scons_prop RedTyEq RedTmEq (@tm_level)).
+  Local Notation VCtx_scons := (VCtx_scons_prop RedTyEq RedTmEq).
   Local Notation VCtx_up := (VLaws VCtx_up_prop (@tm_wk) (@escape_ty) (@var0)).
   Local Notation singleSubstComm' :=
     (@singleSubstComm' term RenT SubstT VarT SLaws subst_fun up_ren_fun up_subst_fun SFLaws).
@@ -213,7 +209,7 @@ Section ValidityIntroNatProp.
   Proof.
     intros hPQ hhz hhs hn.
     pose proof (VTyEq_elimSuccHypTy_prop hPQ) as hSuc.
-    pose proof (VAt VTyEq_subst1_prop (VLaws (VTyEq_refl_l_prop) (@ty_trans) hPQ)
+    pose proof (VAt VTyEq_subst1_prop (VLaws (VTyEq_refl_l_prop) hPQ)
       (VLaws VTmEq_trans_prop hn (VSym VTmEq_sym_prop hn))) as hPn.
     destruct (VTyEq_ctx_prop RedTyEq RedTmEq hPQ) as [S' h'].
     destruct hn as [S [h hn]]; exists S; split; [exact h|].

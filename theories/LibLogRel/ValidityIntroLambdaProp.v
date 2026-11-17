@@ -51,10 +51,6 @@ Section ValidityIntroLambdaProp.
   (** The laws of ValidityProp, ValidityStructuralProp and
       ValiditySubstitutionProp that the proofs read. *)
   Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_level : forall {l l' Γ t u A},
-    RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
-  Hypothesis ty_trans : forall {l l' Γ A B C},
-    RedTyEq l Γ A B -> RedTyEq l' Γ B C -> RedTyEq l Γ A C.
   Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
     [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
   Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
@@ -79,9 +75,9 @@ Section ValidityIntroLambdaProp.
 
   Local Notation VTyEq := (VTyEq RedTyEq RedTmEq).
   Local Notation VTmEq := (VTmEq RedTyEq RedTmEq).
-  Local Notation VAt X := (X RedTyEq RedTmEq _ (@tm_level)).
+  Local Notation VAt X := (X RedTyEq RedTmEq _).
   Local Notation VSym X := (X RedTyEq RedTmEq _).
-  Local Notation VLaws X := (X RedTyEq RedTmEq _ (@tm_level)).
+  Local Notation VLaws X := (X RedTyEq RedTmEq _).
   Local Notation crefl := (VCtx_refl_l_prop RedTyEq RedTmEq).
   Local Notation VCtx_wk := (VCtx_wk_prop RedTyEq RedTmEq (@tm_wk)).
   Local Notation singleSubstComm' :=
@@ -93,7 +89,7 @@ Section ValidityIntroLambdaProp.
     VTmEq l Γ (Lam F' t) (Lam F'' u) (Prod F G).
   Proof.
     intros hF' hF'' htu.
-    pose proof (prod_valid (VLaws VTyEq_refl_l_prop (@ty_trans) hF')
+    pose proof (prod_valid (VLaws VTyEq_refl_l_prop hF')
       (VTmEq_ty_prop RedTyEq RedTmEq htu)) as hΠ.
     destruct (VTmEq_ctx_prop RedTyEq RedTmEq htu) as [S' h'].
     destruct (VTyEq_ctx_prop RedTyEq RedTmEq hF') as [S h]; exists S; split; [exact h|].

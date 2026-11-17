@@ -59,10 +59,6 @@ Section ValidityIntroEmptyProp.
 
   (** The laws ValidityStructuralProp and ValiditySubstitutionProp take. *)
   Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_level : forall {l l' Γ t u A},
-    RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
-  Hypothesis ty_trans : forall {l l' Γ A B C},
-    RedTyEq l Γ A B -> RedTyEq l' Γ B C -> RedTyEq l Γ A C.
   Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
     [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
   Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
@@ -85,9 +81,9 @@ Section ValidityIntroEmptyProp.
   Local Notation VCtxOk := (VCtxOk RedTyEq RedTmEq).
   Local Notation VTyEq := (VTyEq RedTyEq RedTmEq).
   Local Notation VTmEq := (VTmEq RedTyEq RedTmEq).
-  Local Notation VAt X := (X RedTyEq RedTmEq _ (@tm_level)).
+  Local Notation VAt X := (X RedTyEq RedTmEq _).
   Local Notation VSym X := (X RedTyEq RedTmEq _).
-  Local Notation VLaws X := (X RedTyEq RedTmEq _ (@tm_level)).
+  Local Notation VLaws X := (X RedTyEq RedTmEq _).
   Local Notation singleSubstComm' :=
     (@singleSubstComm' term RenT SubstT VarT SLaws subst_fun up_ren_fun up_subst_fun SFLaws).
   Local Notation up_single_subst :=
@@ -115,7 +111,7 @@ Section ValidityIntroEmptyProp.
     VTmEq l Γ (EmptyElim P e) (EmptyElim Q e') P[e..].
   Proof.
     intros hPQ he.
-    pose proof (VAt VTyEq_subst1_prop (VLaws (VTyEq_refl_l_prop) (@ty_trans) hPQ)
+    pose proof (VAt VTyEq_subst1_prop (VLaws (VTyEq_refl_l_prop) hPQ)
       (VLaws VTmEq_trans_prop he (VSym VTmEq_sym_prop he))) as hPe.
     destruct (VTyEq_ctx_prop RedTyEq RedTmEq hPQ) as [S' h'].
     destruct he as [S [h he]]; exists S; split; [exact h|].

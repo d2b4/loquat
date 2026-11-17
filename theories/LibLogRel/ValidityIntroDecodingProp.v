@@ -92,8 +92,6 @@ Section ValidityIntroDecodingProp.
 
   (** The laws ValidityStructuralProp and ValiditySubstitutionProp take. *)
   Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_level : forall {l l' Γ t u A},
-    RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
   Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
     [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
   Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
@@ -129,8 +127,8 @@ Section ValidityIntroDecodingProp.
     (forall Δ σ σ', S Δ σ σ' -> inhabited ([Δ |- A'[σ] ⤳* A[σ]])) ->
     VTyEq l Γ A' B.
 
-  Local Notation VAt X := (X RedTyEq RedTmEq _ (@tm_level)).
-  Local Notation VLaws X := (X RedTyEq RedTmEq _ (@tm_level)).
+  Local Notation VAt X := (X RedTyEq RedTmEq _).
+  Local Notation VLaws X := (X RedTyEq RedTmEq _).
 
   Theorem VTmEq_code_U_prop {l Γ j k} :
     VCtxOk Γ -> k < j -> j < l -> VTmEq l Γ (code_U j k) (code_U j k) (Sort j).

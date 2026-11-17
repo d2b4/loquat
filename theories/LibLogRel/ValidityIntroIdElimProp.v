@@ -77,10 +77,6 @@ Section ValidityIntroIdElimProp.
   (** The laws of ValidityProp, ValidityStructuralProp and
       ValiditySubstitutionProp that the proofs read. *)
   Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_level : forall {l l' Γ t u A},
-    RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
-  Hypothesis ty_trans : forall {l l' Γ A B C},
-    RedTyEq l Γ A B -> RedTyEq l' Γ B C -> RedTyEq l Γ A C.
   Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
     [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
   Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
@@ -128,9 +124,9 @@ Section ValidityIntroIdElimProp.
     (forall Δ σ σ', S Δ σ σ' -> inhabited (RedTm Δ t'[σ] t[σ] A[σ])) ->
     VTmEq l Γ t' u A.
 
-  Local Notation VAt X := (X RedTyEq RedTmEq _ (@tm_level)).
+  Local Notation VAt X := (X RedTyEq RedTmEq _).
   Local Notation VSym X := (X RedTyEq RedTmEq _).
-  Local Notation VLaws X := (X RedTyEq RedTmEq _ (@tm_level)).
+  Local Notation VLaws X := (X RedTyEq RedTmEq _).
   Local Notation crefl := (VCtx_refl_l_prop RedTyEq RedTmEq).
   Local Notation csym := (VSym VCtx_sym_prop).
   Local Notation irrel := (VAt VCtx_irrel_prop).
@@ -138,11 +134,11 @@ Section ValidityIntroIdElimProp.
   Local Notation VCtx_up := (VLaws VCtx_up_prop (@tm_wk) (@escape_ty) (@var0)).
   Local Notation VTyEq_at := (VAt VTyEq_at_prop).
   Local Notation VTmEq_at := (VAt VTmEq_at_prop).
-  Local Notation VTyEq_refl_l := (VLaws VTyEq_refl_l_prop (@ty_trans)).
+  Local Notation VTyEq_refl_l := (VLaws VTyEq_refl_l_prop).
   Local Notation VTyEq_sym := (VSym VTyEq_sym_prop).
   Local Notation VTmEq_sym := (VSym VTmEq_sym_prop).
   Local Notation VTmEq_trans := (VLaws VTmEq_trans_prop).
-  Local Notation VTmEq_conv := (VLaws VTmEq_conv_prop (@ty_trans)).
+  Local Notation VTmEq_conv := (VLaws VTmEq_conv_prop).
 
   (** Related substitutions extended by reducibly equal heads are
       related by the context of J's motive. *)
@@ -189,16 +185,16 @@ Section ValidityIntroIdElimProp.
     destruct (VTyEq_ctx_prop RedTyEq RedTmEq hP) as [S2 h2].
     destruct (VCtx_idElimMotive_inv_prop h2) as [S1 [S [h1 h]]].
     (** The right motive over the right context. *)
-    pose proof (VLaws VCtx_conv_snoc_prop (@ty_trans) h h h1 (VTyEq_at hA h)) as h1'.
+    pose proof (VLaws VCtx_conv_snoc_prop h h h1 (VTyEq_at hA h)) as h1'.
     assert (h2' : VCtx (Γ ,, A' ,, idCtx Γ A' x') S2).
-    { apply (VLaws VCtx_conv_snoc_prop (@ty_trans) (l := l) h1 h1' h2).
+    { apply (VLaws VCtx_conv_snoc_prop (l := l) h1 h1' h2).
       intros Δ σ σ' hσ.
       inversion h1 as [|Γ0 A0 l0 S0 S1' h0 hA0 hS1]; subst.
       destruct (proj1 (hS1 _ _ _) hσ) as [htl hhd].
       rewrite (irrel h0 h) in htl.
       rewrite !idCtx_shift.
       apply (ty_Id (VTyEq_at hA h _ _ _ htl) (proj2 (VTmEq_at hx h _ _ _ htl))).
-      exact (tm_level hhd (VTyEq_at (VTyEq_refl_l hA) h _ _ _ (crefl h htl))). }
+      exact (rr_tm_level hhd (VTyEq_at (VTyEq_refl_l hA) h _ _ _ (crefl h htl))). }
     pose proof (VAt VTyEq_ctx_conv_prop h2 h2' (VTyEq_refl_l (VTyEq_sym hP))) as hP'.
     exists S; split; [exact h|]; intros Δ σ σ' hσ.
     split; [exact (VTyEq_at hPe h _ _ _ hσ)|].

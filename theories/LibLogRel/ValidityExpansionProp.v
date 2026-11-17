@@ -34,8 +34,6 @@ Section ValidityExpansionProp.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
 
   Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_level : forall {l l' Γ t u A},
-    RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
 
   (** The reductions of types and of terms at a type, and the relation's
       closure under one on the left. *)
@@ -48,8 +46,8 @@ Section ValidityExpansionProp.
   Local Notation VCtx := (VCtx RedTyEq RedTmEq).
   Local Notation VTyEq := (VTyEq RedTyEq RedTmEq).
   Local Notation VTmEq := (VTmEq RedTyEq RedTmEq).
-  Local Notation at_ty := (VTyEq_at_prop RedTyEq RedTmEq (@tm_level)).
-  Local Notation at_tm := (VTmEq_at_prop RedTyEq RedTmEq (@tm_level)).
+  Local Notation at_ty := (VTyEq_at_prop RedTyEq RedTmEq).
+  Local Notation at_tm := (VTmEq_at_prop RedTyEq RedTmEq).
 
   Theorem VTyEq_red_l_prop {l Γ A A' B S} :
     VCtx Γ S -> VTyEq l Γ A B ->

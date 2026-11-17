@@ -20,7 +20,7 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Transitivity Cumulativity Irrelevance.
+
 From Loquat.MLTTUniverses.LogicalRelation Require Import Reduction.
 From Loquat.MLTTUniverses.Validity Require Import Validity.
 From Loquat.LibLogRel Require ValidityStructuralProp.
@@ -28,12 +28,9 @@ From Loquat.LibLogRel Require ValidityStructuralProp.
 Section Structural.
   Context `{GenericTypingProperties}.
 
-  (** The relation's laws that the library's lemmas take. *)
-  Local Notation h_level := (fun _ _ _ _ _ _ h h' => RedTmEq_level h h').
-  Local Notation h_tytrans := (fun _ _ _ _ _ _ h h' => RedTyEq_trans h h').
-  Local Notation Sym X := (X RedTyEq RedTmEq _).
-  Local Notation Laws X :=
-    (X RedTyEq RedTmEq _ h_level h_tytrans).
+  (** The library's lemmas at the relation, whose laws they take as
+      a class. *)
+  Local Notation Lib X := (X RedTyEq RedTmEq _).
 
   (** ** The type of a valid term *)
 
@@ -44,23 +41,23 @@ Section Structural.
   (** ** Symmetry and transitivity *)
 
   Lemma VTyEq_sym {l Γ A B} : [Γ ||-v<l> A ≅ B] -> [Γ ||-v<l> B ≅ A].
-  Proof. exact (Sym ValidityStructuralProp.VTyEq_sym_prop). Qed.
+  Proof. exact (Lib ValidityStructuralProp.VTyEq_sym_prop). Qed.
 
   Lemma VTyEq_trans {l l' Γ A B C} :
     [Γ ||-v<l> A ≅ B] -> [Γ ||-v<l'> B ≅ C] -> [Γ ||-v<l> A ≅ C].
-  Proof. exact (Laws ValidityStructuralProp.VTyEq_trans_prop). Qed.
+  Proof. exact (Lib ValidityStructuralProp.VTyEq_trans_prop). Qed.
 
   Lemma VTyEq_refl_l {l Γ A B} : [Γ ||-v<l> A ≅ B] -> [Γ ||-v<l> A].
-  Proof. exact (Laws ValidityStructuralProp.VTyEq_refl_l_prop). Qed.
+  Proof. exact (Lib ValidityStructuralProp.VTyEq_refl_l_prop). Qed.
 
   Lemma VTmEq_sym {l Γ t u A} :
     [Γ ||-v<l> t ≅ u : A] -> [Γ ||-v<l> u ≅ t : A].
-  Proof. exact (Sym ValidityStructuralProp.VTmEq_sym_prop). Qed.
+  Proof. exact (Lib ValidityStructuralProp.VTmEq_sym_prop). Qed.
 
   Lemma VTmEq_trans {l Γ t u v A} :
     [Γ ||-v<l> t ≅ u : A] -> [Γ ||-v<l> u ≅ v : A] -> [Γ ||-v<l> t ≅ v : A].
   Proof.
-    exact (ValidityStructuralProp.VTmEq_trans_prop RedTyEq RedTmEq h_level).
+    exact (ValidityStructuralProp.VTmEq_trans_prop RedTyEq RedTmEq).
   Qed.
 
   (** ** Levels and conversion *)
@@ -68,21 +65,20 @@ Section Structural.
   Lemma VTyEq_cumu {l l' Γ A B} :
     l <= l' -> [Γ ||-v<l> A ≅ B] -> [Γ ||-v<l'> A ≅ B].
   Proof.
-    exact (ValidityStructuralProp.VTyEq_cumu_prop RedTyEq RedTmEq (fun _ _ _ _ _ hl h => RedTyEq_cumu hl h)).
+    exact (ValidityStructuralProp.VTyEq_cumu_prop RedTyEq RedTmEq).
   Qed.
 
   Lemma VTmEq_cumu {l l' Γ t u A} :
     l <= l' -> [Γ ||-v<l> t ≅ u : A] -> [Γ ||-v<l'> t ≅ u : A].
   Proof.
-    exact (ValidityStructuralProp.VTmEq_cumu_prop RedTyEq RedTmEq (fun _ _ _ _ _ hl h => RedTyEq_cumu hl h)
-      (fun _ _ _ _ _ _ hl h => RedTmEq_cumu hl h)).
+    exact (ValidityStructuralProp.VTmEq_cumu_prop RedTyEq RedTmEq).
   Qed.
 
   (** Terms valid at a type are valid at a type valid-convertible to
       it, at the level of the latter. *)
   Theorem VTmEq_conv {l l' Γ t u A B} :
     [Γ ||-v<l> A ≅ B] -> [Γ ||-v<l'> t ≅ u : B] -> [Γ ||-v<l> t ≅ u : A].
-  Proof. exact (Laws ValidityStructuralProp.VTmEq_conv_prop). Qed.
+  Proof. exact (Lib ValidityStructuralProp.VTmEq_conv_prop). Qed.
 
   (** ** Context extension *)
 
@@ -98,6 +94,6 @@ Section Structural.
     VCtx Γ S -> VCtx Γ' S -> VCtx (Γ ,, A) S' ->
     (forall Δ σ σ', S Δ σ σ' -> [Δ ||-<l> A[σ] ≅ A'[σ']]) ->
     VCtx (Γ' ,, A') S'.
-  Proof. exact (Laws ValidityStructuralProp.VCtx_conv_snoc_prop). Qed.
+  Proof. exact (Lib ValidityStructuralProp.VCtx_conv_snoc_prop). Qed.
 
 End Structural.

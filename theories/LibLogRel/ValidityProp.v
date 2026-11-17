@@ -6,8 +6,8 @@
     goes into well-formed contexts, holds of substitutions pointwise
     equal to related ones, is a partial equivalence, is stable under
     weakening of the target context, and two relations of one context
-    are equivalent. The relation's level change and weakening are
-    hypotheses, and its symmetry, transitivity and conversion the class
+    are equivalent. The relation's weakening is a hypothesis, and its
+    level change, symmetry, transitivity and conversion the class
     RedRelPER (LogRelPropLaws.v), which each system proves of its own
     relation.
 
@@ -109,8 +109,6 @@ Section ValidityProp.
 
   (** Below, the relation's laws. *)
   Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_level : forall {l l' Γ t u A},
-    RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
   Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
     [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
 
@@ -125,10 +123,10 @@ Section ValidityProp.
     - rewrite hS', hT'.
       split; intros [htl hhd]; split.
       + exact (proj1 (ih _ hT _ _ _) htl).
-      + apply (tm_level hhd), (rr_ty_refl_l (hA0 _ _ _
+      + apply (rr_tm_level hhd), (rr_ty_refl_l (hA0 _ _ _
           (proj1 (ih _ hT _ _ _) htl))).
       + exact (proj2 (ih _ hT _ _ _) htl).
-      + apply (tm_level hhd), (rr_ty_refl_l (hA _ _ _
+      + apply (rr_tm_level hhd), (rr_ty_refl_l (hA _ _ _
           (proj2 (ih _ hT _ _ _) htl))).
   Qed.
 

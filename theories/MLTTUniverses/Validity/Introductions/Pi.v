@@ -21,7 +21,7 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Irrelevance Weakening.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Weakening.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Universe Pi Codes.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Reduction.
@@ -32,7 +32,6 @@ Section Pi.
   Context `{GenericTypingProperties}.
 
   (** The relation's laws that the library's lemmas take. *)
-  Local Notation h_level := (fun _ _ _ _ _ _ h h' => RedTmEq_level h h').
   Local Notation h_wk := (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h).
 
   Theorem VTyEq_prod {l Γ F F' G G'} :
@@ -40,7 +39,7 @@ Section Pi.
     [Γ ||-v<l> tProd F G ≅ tProd F' G'].
   Proof.
     exact (ValidityIntroPiProp.VTyEq_prod_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
-      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq h_level h_wk
+      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq h_wk
       (fun _ _ _ _ _ _ wfΓ hF hG => RedTyEq_prod wfΓ hF hG)).
   Qed.
 
@@ -49,7 +48,7 @@ Section Pi.
     [Γ ||-v<l> A ≅ A'] -> [Γ ||-v<l> B ≅ B'] -> [Γ ||-v<l> arr A B ≅ arr A' B'].
   Proof.
     exact (ValidityIntroPiProp.VTyEq_arr_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
-      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq h_level
+      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq
       (fun _ _ _ _ _ _ hA hB => RedTyEq_arr hA hB)).
   Qed.
 
@@ -59,7 +58,7 @@ Section Pi.
     [Γ ||-v<l> tApp t u ≅ tApp t' u' : G[u..]].
   Proof.
     exact (ValidityIntroPiProp.VTmEq_app_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
-      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq h_level (fun _ _ _ _ _ _ _ _ hΠ hu => RedTyEq_cod_subst hΠ hu)
+      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq (fun _ _ _ _ _ _ _ _ hΠ hu => RedTyEq_cod_subst hΠ hu)
       (fun _ _ _ _ _ _ _ _ ht hu => RedTmEq_app ht hu)).
   Qed.
 
@@ -70,7 +69,7 @@ Section Pi.
   Proof.
     exact (ValidityIntroPiProp.VTmEq_code_prod_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
       (App := tApp) (PLaws := PiLaws_term) (Sort := tSort) (FLaws := FormerLaws_term) (El := tEl)
-      cProd (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) RedTyEq RedTmEq h_level h_wk
+      cProd (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) RedTyEq RedTmEq h_wk
       (fun _ _ _ wfΓ hj => RedTyEq_U wfΓ hj)
       (fun _ _ _ _ _ _ _ wfΓ hj ha hb => RedTmEq_cProd wfΓ hj ha hb)).
   Qed.

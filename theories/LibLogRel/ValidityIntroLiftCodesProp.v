@@ -81,13 +81,6 @@ Section ValidityIntroLiftCodesProp.
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
   Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_level : forall {l l' Γ t u A},
-    RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
-  Hypothesis ty_trans : forall {l l' Γ A B C},
-    RedTyEq l Γ A B -> RedTyEq l' Γ B C -> RedTyEq l Γ A C.
-  Hypothesis ty_cumu : forall {l l' Γ A B}, l <= l' -> RedTyEq l Γ A B -> RedTyEq l' Γ A B.
-  Hypothesis tm_cumu : forall {l l' Γ t u A},
-    l <= l' -> RedTmEq l Γ t u A A -> RedTmEq l' Γ t u A A.
   Hypothesis escape_tm : forall {l Γ t u A},
     RedTmEq l Γ t u A A -> inhabited (TermConvWf Γ A t u).
 
@@ -127,8 +120,8 @@ Section ValidityIntroLiftCodesProp.
     (forall Δ σ σ', S Δ σ σ' -> inhabited ([Δ |- t'[σ] ⤳* t[σ] : A[σ]])) ->
     VTmEq l Γ t' u A.
 
-  Local Notation VAt X := (X RedTyEq RedTmEq _ (@tm_level)).
-  Local Notation VLaws X := (X RedTyEq RedTmEq _ (@tm_level)).
+  Local Notation VAt X := (X RedTyEq RedTmEq _).
+  Local Notation VLaws X := (X RedTyEq RedTmEq _).
 
   (** ** Codes without parts *)
 
@@ -174,7 +167,7 @@ Section ValidityIntroLiftCodesProp.
     destruct (VTmEq_ctx_prop RedTyEq RedTmEq hb) as [S' h'].
     pose proof (VAt VTyEq_at_prop (VTyEq_sym_prop RedTyEq RedTmEq (El_Lift_valid ha)) h) as hEl.
     exact (VAt VTmEq_ctx_conv_prop h'
-      (VLaws VCtx_conv_snoc_prop (@ty_trans) h h h' hEl) (Lift_valid hl hb)).
+      (VLaws VCtx_conv_snoc_prop h h h' hEl) (Lift_valid hl hb)).
   Qed.
 
   Theorem VTmEq_Lift_code_Prod_prop {l Γ j a b} :
@@ -213,10 +206,10 @@ Section ValidityIntroLiftCodesProp.
   Proof.
     intros ha hx hy hl; destruct (VTmEq_ctx_prop RedTyEq RedTmEq ha) as [S h].
     pose proof (El_Lift_valid ha) as hEl.
-    pose proof (VTmEq_cumu_prop RedTyEq RedTmEq (@ty_cumu) (@tm_cumu) (Nat.le_succ_diag_r j)
-      (VLaws VTmEq_conv_prop (@ty_trans) hEl hx)) as hx'.
-    pose proof (VTmEq_cumu_prop RedTyEq RedTmEq (@ty_cumu) (@tm_cumu) (Nat.le_succ_diag_r j)
-      (VLaws VTmEq_conv_prop (@ty_trans) hEl hy)) as hy'.
+    pose proof (VTmEq_cumu_prop RedTyEq RedTmEq (Nat.le_succ_diag_r j)
+      (VLaws VTmEq_conv_prop hEl hx)) as hx'.
+    pose proof (VTmEq_cumu_prop RedTyEq RedTmEq (Nat.le_succ_diag_r j)
+      (VLaws VTmEq_conv_prop hEl hy)) as hy'.
     apply (red_valid h (code_Id_valid (Lift_valid hl ha) hx' hy' hl)).
     intros Δ σ σ' hσ.
     destruct (escape_tm (proj2 (VAt VTmEq_at_prop ha h _ _ _ hσ))) as [[tya _ _]].

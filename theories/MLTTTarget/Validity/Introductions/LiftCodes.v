@@ -19,7 +19,7 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTTarget.LogicalRelation Require Import Escape Irrelevance Transitivity Cumulativity.
+From Loquat.MLTTTarget.LogicalRelation Require Import Escape.
 From Loquat.MLTTTarget.LogicalRelation Require Import Reduction.
 From Loquat.MLTTTarget.Validity Require Import Validity Expansion.
 From Loquat.MLTTTarget.Validity.Introductions Require Import
@@ -31,10 +31,6 @@ Section LiftCodes.
 
   (** The relation's laws, the validity lemmas and the reductions that
       the library's lemmas take. *)
-  Local Notation h_level := (fun _ _ _ _ _ _ h h' => RedTmEq_level h h').
-  Local Notation h_tytrans := (fun _ _ _ _ _ _ h h' => RedTyEq_trans h h').
-  Local Notation h_tycumu := (fun _ _ _ _ _ hl h => RedTyEq_cumu hl h).
-  Local Notation h_tmcumu := (fun _ _ _ _ _ _ hl h => RedTmEq_cumu hl h).
   Local Notation h_esctm := (fun _ _ _ _ _ h => escape_RedTmEq h).
   Local Notation v_red := (fun _ _ _ _ _ _ _ h htu hr => VTmEq_red_l h htu hr).
   Local Notation v_lift := (fun _ _ _ _ _ _ hl h => VTmEq_cLift hl h).
@@ -81,7 +77,7 @@ Section LiftCodes.
     exact (ValidityIntroLiftCodesProp.VTmEq_Lift_code_Prod_prop (up_subst_fun := up_term_term)
       (Sort := tSort) (FLaws := FormerLaws_term) (El := tEl) (Lift := cLift) cProd
       (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ _ tya tyb => redtm_liftProd tya tyb)
-      RedTyEq RedTmEq h_level h_tytrans
+      RedTyEq RedTmEq
       (fun _ _ _ _ _ _ _ ha hb hj => VTmEq_cProd ha hb hj) v_lift v_El_lift v_fam v_red).
   Qed.
 
@@ -92,7 +88,7 @@ Section LiftCodes.
     exact (ValidityIntroLiftCodesProp.VTmEq_Lift_code_Sig_prop (up_subst_fun := up_term_term)
       (Sort := tSort) (FLaws := FormerLaws_term) (El := tEl) (Lift := cLift) cSig
       (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) (fun _ _ _ _ tya tyb => redtm_liftSig tya tyb)
-      RedTyEq RedTmEq h_level h_tytrans
+      RedTyEq RedTmEq
       (fun _ _ _ _ _ _ _ ha hb hj => VTmEq_cSig ha hb hj) v_lift v_El_lift v_fam v_red).
   Qed.
 
@@ -104,7 +100,7 @@ Section LiftCodes.
       (FLaws := FormerLaws_term) (El := tEl) (Lift := cLift) cId (fun _ _ => eq_refl)
       (fun _ _ => eq_refl) (fun _ _ _ _ => eq_refl)
       (fun _ _ _ _ _ tya tyx tyy => redtm_liftId tya tyx tyy) RedTyEq RedTmEq
-      h_level h_tytrans h_tycumu h_tmcumu h_esctm
+      h_esctm
       (fun _ _ _ _ _ _ _ _ _ ha hx hy hj => VTmEq_cId ha hx hy hj) v_lift v_El_lift v_red).
   Qed.
 

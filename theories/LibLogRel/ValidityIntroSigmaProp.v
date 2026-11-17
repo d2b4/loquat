@@ -49,8 +49,6 @@ Section ValidityIntroSigmaProp.
   (** The laws of ValidityProp and ValidityStructuralProp that the
       proofs read. *)
   Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_level : forall {l l' Γ t u A},
-    RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
   Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
     [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
 
@@ -73,12 +71,12 @@ Section ValidityIntroSigmaProp.
 
   Local Notation VTyEq := (VTyEq RedTyEq RedTmEq).
   Local Notation VTmEq := (VTmEq RedTyEq RedTmEq).
-  Local Notation VAt X := (X RedTyEq RedTmEq _ (@tm_level)).
+  Local Notation VAt X := (X RedTyEq RedTmEq _).
   Local Notation VSym X := (X RedTyEq RedTmEq _).
-  Local Notation VLaws X := (X RedTyEq RedTmEq _ (@tm_level)).
+  Local Notation VLaws X := (X RedTyEq RedTmEq _).
   Local Notation VCtx_wf := (VCtx_wf_prop RedTyEq RedTmEq).
   Local Notation VCtx_wk := (VCtx_wk_prop RedTyEq RedTmEq (@tm_wk)).
-  Local Notation VCtx_scons := (VCtx_scons_prop RedTyEq RedTmEq (@tm_level)).
+  Local Notation VCtx_scons := (VCtx_scons_prop RedTyEq RedTmEq).
   Local Notation Sig_subst' := (Sig_subst (SigIdLaws := SILaws)).
   Local Notation Fst_subst' := (Fst_subst (SigIdLaws := SILaws)).
   Local Notation Snd_subst' := (Snd_subst (SigIdLaws := SILaws)).

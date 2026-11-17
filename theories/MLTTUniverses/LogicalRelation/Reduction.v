@@ -5,8 +5,8 @@
     universe case needs, are here too.
     After the section, D3's instance of LibLogRel's RedRelLaws
     (LogRelPropLaws.v): the escape, symmetry, transitivity, left
-    reflexivity, conversion and closure under typed reduction of the
-    relation, which the library's LogRelIntro*Prop.v files take as one
+    reflexivity, conversion, level irrelevance, cumulativity and closure
+    under typed reduction of the relation, which the library's LogRelIntro*Prop.v files take as one
     class, and its instance of RedRelPER, the laws among them that name
     no judgment, which the library's Validity*Prop.v files take.
 
@@ -26,7 +26,7 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Symmetry Escape Transitivity Conversion.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Irrelevance Cumulativity Symmetry Escape Transitivity Conversion.
 
 From Loquat.LibLogRel Require LogRelNeutralCasesProp.
 From Loquat.LibLogRel Require Import LogRelReductionCasesProp LogRelPropLaws.
@@ -185,13 +185,16 @@ End Reduction.
   rr_ty_refl_l _ _ _ _ := RedTyEq_refl_l ;
   rr_tm_sym _ _ _ _ _ := RedTmEq_sym ;
   rr_tm_trans _ _ _ _ _ _ := RedTmEq_trans ;
-  rr_tm_conv _ _ _ _ _ _ _ := RedTmEq_conv |}.
+  rr_tm_conv _ _ _ _ _ _ _ := RedTmEq_conv ;
+  rr_ty_trans _ _ _ _ _ _ := RedTyEq_trans ;
+  rr_tm_refl_l _ _ _ _ _ := RedTmEq_refl_l ;
+  rr_tm_level _ _ _ _ _ _ := RedTmEq_level ;
+  rr_ty_cumu _ _ _ _ _ := RedTyEq_cumu ;
+  rr_tm_cumu _ _ _ _ _ _ := RedTmEq_cumu |}.
 
 #[export] Instance RedRelLaws_LR `{GenericTypingProperties} :
   RedRelLaws RedTyEq RedTmEq := {|
   rr_per := RedRelPER_LR ;
   rr_escape_ty _ _ _ _ := escape_RedTyEq ;
   rr_escape_tm _ _ _ _ _ := escape_RedTmEq ;
-  rr_ty_trans _ _ _ _ _ _ := RedTyEq_trans ;
-  rr_tm_refl_l _ _ _ _ _ := RedTmEq_refl_l ;
   rr_tm_redSubst _ _ _ _ _ _ _ := RedTmEq_redSubst |}.

@@ -22,7 +22,7 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTTarget.LogicalRelation Require Import Irrelevance Weakening.
+From Loquat.MLTTTarget.LogicalRelation Require Import Weakening.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Universe Sigma Codes.
 From Loquat.MLTTTarget.LogicalRelation Require Import Reduction.
@@ -33,7 +33,6 @@ Section Sigma.
   Context `{GenericTypingProperties}.
 
   (** The relation's laws that the library's lemmas take. *)
-  Local Notation h_level := (fun _ _ _ _ _ _ h h' => RedTmEq_level h h').
   Local Notation h_wk := (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h).
 
   Theorem VTyEq_sig {l Γ F F' G G'} :
@@ -43,7 +42,7 @@ Section Sigma.
     exact (ValidityIntroSigmaProp.VTyEq_sig_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
       (App := tApp) (PLaws := PiLaws_term) (Sig := tSig) (Pair := tPair) (Fst := tFst)
       (Snd := tSnd) (Id := tId) (Refl := tRefl) (IdElim := tIdElim) (SILaws := SigIdLaws_term)
-      RedTyEq RedTmEq h_level h_wk
+      RedTyEq RedTmEq h_wk
       (fun _ _ _ _ _ _ wfΓ hF hG => RedTyEq_sig wfΓ hF hG)).
   Qed.
 
@@ -65,7 +64,7 @@ Section Sigma.
     exact (ValidityIntroSigmaProp.VTmEq_snd_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
       (App := tApp) (PLaws := PiLaws_term) (Sig := tSig) (Pair := tPair) (Fst := tFst)
       (Snd := tSnd) (Id := tId) (Refl := tRefl) (IdElim := tIdElim) (SILaws := SigIdLaws_term)
-      RedTyEq RedTmEq h_level
+      RedTyEq RedTmEq
       (fun _ _ _ _ _ _ _ _ hΣ hu => RedTyEq_sig_cod hΣ hu)
       (fun _ _ _ _ _ _ h => RedTmEq_fst h) (fun _ _ _ _ _ _ h => RedTmEq_snd h)).
   Qed.
@@ -78,7 +77,7 @@ Section Sigma.
   Proof.
     exact (ValidityIntroPiProp.VTmEq_code_prod_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
       (App := tApp) (PLaws := PiLaws_term) (Sort := tSort) (FLaws := FormerLaws_term) (El := tEl)
-      cSig (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) RedTyEq RedTmEq h_level h_wk
+      cSig (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) RedTyEq RedTmEq h_wk
       (fun _ _ _ wfΓ hj => RedTyEq_U wfΓ hj)
       (fun _ _ _ _ _ _ _ wfΓ hj ha hb => RedTmEq_cSig wfΓ hj ha hb)).
   Qed.

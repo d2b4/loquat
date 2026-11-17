@@ -52,10 +52,6 @@ Section ValidityIntroIdProp.
 
   (** The laws ValidityStructuralProp takes. *)
   Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_level : forall {l l' Γ t u A},
-    RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
-  Hypothesis ty_trans : forall {l l' Γ A B C},
-    RedTyEq l Γ A B -> RedTyEq l' Γ B C -> RedTyEq l Γ A C.
 
   (** The relation's rules for the universe, identity types,
       reflexivity and the code. *)
@@ -74,9 +70,9 @@ Section ValidityIntroIdProp.
 
   Local Notation VTyEq := (VTyEq RedTyEq RedTmEq).
   Local Notation VTmEq := (VTmEq RedTyEq RedTmEq).
-  Local Notation VAt X := (X RedTyEq RedTmEq _ (@tm_level)).
+  Local Notation VAt X := (X RedTyEq RedTmEq _).
   Local Notation VSym X := (X RedTyEq RedTmEq _).
-  Local Notation VLaws X := (X RedTyEq RedTmEq _ (@tm_level)).
+  Local Notation VLaws X := (X RedTyEq RedTmEq _).
 
   Theorem VTyEq_Id_prop {l Γ A A' x x' y y'} :
     VTyEq l Γ A A' -> VTmEq l Γ x x' A -> VTmEq l Γ y y' A ->
@@ -94,7 +90,7 @@ Section ValidityIntroIdProp.
   Proof.
     intros hA hx.
     pose proof (VLaws VTmEq_trans_prop hx (VSym VTmEq_sym_prop hx)) as hxx.
-    pose proof (VTyEq_Id_prop (VLaws VTyEq_refl_l_prop (@ty_trans) hA) hxx hxx) as hId.
+    pose proof (VTyEq_Id_prop (VLaws VTyEq_refl_l_prop hA) hxx hxx) as hId.
     destruct hA as [S [h hA]]; exists S; split; [exact h|].
     intros Δ σ σ' hσ; split; [exact (VAt VTyEq_at_prop hId h _ _ _ hσ)|].
     rewrite !Refl_subst, Id_subst.

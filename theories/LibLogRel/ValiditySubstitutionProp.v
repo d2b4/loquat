@@ -45,8 +45,6 @@ Section ValiditySubstitutionProp.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
 
   Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_level : forall {l l' Γ t u A},
-    RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
   Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
     [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
   Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
@@ -59,7 +57,7 @@ Section ValiditySubstitutionProp.
   Local Notation VTmEq := (VTmEq RedTyEq RedTmEq).
   Local Notation singleSubstComm :=
     (@SubstLemmas.singleSubstComm term RenT SubstT VarT SLaws subst_fun up_ren_fun up_subst_fun SFLaws).
-  Local Notation irrel := (VCtx_irrel_prop RedTyEq RedTmEq (@tm_level)).
+  Local Notation irrel := (VCtx_irrel_prop RedTyEq RedTmEq).
 
   (** ** Extending and lifting related substitutions *)
 
@@ -73,7 +71,7 @@ Section ValiditySubstitutionProp.
     inversion h' as [|Γ0 A0 l0 S0 S1 h0 hA0 hS0]; subst.
     pose proof (proj1 (irrel h h0 _ _ _) hσ) as hσ0.
     apply hS0; split; [exact hσ0|]; cbn.
-    exact (tm_level ht (rr_ty_refl_l (hA0 _ _ _ hσ0))).
+    exact (rr_tm_level ht (rr_ty_refl_l (hA0 _ _ _ hσ0))).
   Qed.
 
   (** Related substitutions lift under a binder of the context. *)
@@ -117,10 +115,10 @@ Section ValiditySubstitutionProp.
     VTmEq l (A :: Γ) t u P -> VTmEq l' Γ n n' A -> VTmEq l Γ t[n..] u[n'..] P[n..].
   Proof.
     intros [S' [h' htu]] hn.
-    pose proof (VTmEq_trans_prop RedTyEq RedTmEq (@tm_level) hn (VTmEq_sym_prop RedTyEq RedTmEq hn)) as hnn.
+    pose proof (VTmEq_trans_prop RedTyEq RedTmEq hn (VTmEq_sym_prop RedTyEq RedTmEq hn)) as hnn.
     destruct hn as [S [h hn]]; exists S; split; [exact h|].
     intros Δ σ σ' hσ; destruct (hn _ _ _ hσ) as [_ hnσ].
-    destruct (VTmEq_at_prop RedTyEq RedTmEq (@tm_level) hnn h _ _ _ hσ) as [_ hnnσ].
+    destruct (VTmEq_at_prop RedTyEq RedTmEq hnn h _ _ _ hσ) as [_ hnnσ].
     rewrite !singleSubstComm; split.
     - exact (proj1 (htu _ _ _ (VCtx_scons_prop h' h hσ hnnσ))).
     - exact (proj2 (htu _ _ _ (VCtx_scons_prop h' h hσ hnσ))).
