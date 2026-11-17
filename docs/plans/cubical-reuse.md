@@ -403,7 +403,12 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     fields, 839 of them distinct; `ty` alone is declared 36 times).
     Route (b) stays decided for the files it covers; which mechanism
     new library code uses is what this deliverable decides. For each
-    version the note gives: the fields per former and how often each
+    version the note gives: its place in the build order, first or
+    second, since the first serves the second as an example, and where
+    the second-built version wins on hand-written lines, compile
+    attempts or errors by a small margin, the note says so and does not
+    count that as separating the two (owner request of 2026-11-16); the
+    fields per former and how often each
     is declared; the hand-written lines and words, instances or functor
     applications included; the equations needed where `cbn` stopped,
     and the proofs that changed because of them; compile attempts and
