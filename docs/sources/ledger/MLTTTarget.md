@@ -199,6 +199,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Families/Congruence.v` | written | The conversion of two lists of terms against a telescope and the class of the congruences of a family's former, constructors and eliminator, generic over the terms and the judgments, following D5's congruence rules in `DeclarativeTyping.v` |
 | `MLTTTarget/Families/CongruenceSubst.v` | written | The three congruences' instances under a substitution, their cases of the variant's substitution theorem, following `Families/RulesSubst.v` |
 | `MLTTTarget/Families/LogRelTele.v` | written | Reducible telescopes, generic over the terms: a Kripke pack per entry at each related prefix, the relation of two lists at a pack, and a pack's adequacy, following `LibLogRel`'s `PolyRedPack` (adapted from LogRel-Coq at 9ca549d) iterated along a telescope and the experiment's `PreRel` |
+| `MLTTTarget/Families/LogRelInd.v` | written | The reducible types of an inductive family, generic over the terms: the record `IndRedTyPack`, its adequacy and the lengths of its parameters and indices, following `LibLogRel`'s `IdRedTyPack` (adapted from LogRel-Coq at 9ca549d) and the experiment's `LRInd` |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
