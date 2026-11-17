@@ -200,7 +200,8 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Signature/Stability.v` | written | Weakening of a signature, every constant's type, and an axiom instantiated or replaced by a definition, by D5's weakening and substitution through the elaboration |
 | `MLTTTarget/Signature/Reduction.v` | written | Weak-head reduction over a signature: D5's rules with δ for a definition at the head, each step elaborated to at most one step of D5 |
 | `MLTTTarget/Signature/SubjectReduction.v` | written | Subject reduction over a signature, terms and types, by D5's through the elaborated reduction |
-| `MLTTTarget/Signature/Examples.v` | written | A signature of an axiom, an opaque constant and a definition; δ as conversion and as a reduction step, and the opaque constant not unfolding, by D5's algorithmic conversion |
+| `MLTTTarget/Signature/Normalisation.v` | written | Weak-head normalisation over a signature: δ-steps at the head terminate, a term with no definition at its head takes the step of its elaboration, and D5's normalisation lifted back |
+| `MLTTTarget/Signature/Examples.v` | written | A signature of an axiom, an opaque constant and a definition; δ as conversion and as a reduction step, the opaque constant not unfolding, by D5's algorithmic conversion, and normal forms over the signature |
 
 Notes, continuing the Follows cell of the row marked with their number:
 

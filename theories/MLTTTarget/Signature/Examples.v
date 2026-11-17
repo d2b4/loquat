@@ -5,7 +5,8 @@
     constant has its type, as the axiom [n] has, and it unfolds: [d] is
     convertible to [S n], and the recursor on [d] reduces by δ; the
     opaque constant does not: [c] is not convertible to [0], and it is
-    a neutral that does not reduce.
+    a neutral that does not reduce, and a normal form over the
+    signature, which [d] is not.
 
     Source: Written here, for the signatures of
     MLTTTarget.Signature.Judgments.
@@ -20,7 +21,7 @@ From Loquat.MLTTTarget Require Import GenericTyping DeclarativeTyping
 From Loquat.MLTTTarget Require AlgorithmicJudgments AlgorithmicInstances.
 From Loquat.MLTTTarget.Algorithmic Require Import ConvCompleteness.
 From Loquat.MLTTTarget.Signature Require Import Judgments Properties Stability
-  Reduction.
+  Reduction Normalisation.
 Import DeclarativeTypingData.
 
 (** [n : ℕ], then [c := 0 : ℕ], then [d := S n : ℕ]; in [d]'s body,
@@ -103,3 +104,17 @@ Proof. inversion 1; discriminate. Qed.
 
 Example whne_sig_opaque : sig_whne sig_nat (tRel 1).
 Proof. now constructor. Qed.
+
+(** [c] is a normal form over the signature; [d] is not, since it
+    unfolds. *)
+Example whnf_sig_opaque : sig_whnf sig_nat (tRel 1).
+Proof. constructor; [now do 2 constructor|reflexivity]. Qed.
+
+Example not_whnf_sig_def : sig_whnf sig_nat (tRel 0) -> False.
+Proof. intros h; inversion h as [? _ hr]; cbn in hr; discriminate hr. Qed.
+
+(** The successor of [d] is a natural number over the signature, so it
+    normalises there. *)
+Example norm_sig_def_succ :
+  inhabited { u & SigRedStar sig_nat (tSucc (tRel 0)) u × sig_whnf sig_nat u }.
+Proof. exact (sig_tm_norm ty_sig_def_succ). Qed.
