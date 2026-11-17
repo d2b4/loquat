@@ -59,6 +59,7 @@ Budget: six batches, from 2026-11-17. Parts, in order:
 5. What a decider needs beyond it: completeness of the entailment
    (a maximum on the right is a disjunction), and whether conversion at
    every instance is decided by one check on the polymorphic terms.
+   Done, batch 5, with completeness itself unproved.
 6. Verdict.
 
 ## Batch 1, 2026-11-17
@@ -249,6 +250,62 @@ global context.
   inserted. So the checker is sound, not complete; part 5 asks what a
   decider needs beyond it: reduction of polymorphic terms whose result
   does not depend on the assignment, and complete entailment.
+
+## Batch 5, 2026-11-17
+
+Scratch files `LevelReduce.v` (below, 299 lines, about 150 of them in
+proofs) and `LevelSplit.v` (148 lines, about 50 in proofs), compiled
+against the built tree beside the earlier batches' files, which they
+import; no admitted step, and every theorem closed under the global
+context.
+
+- Weak-head β-reduction of the fragment's terms, by fuel (`pwh`): at
+  every assignment, its result's instance is reached from the term's by
+  D5's untyped reduction (`pwh_red`, 7 lines), since an instance
+  commutes with substitution (batch 1). No level enters a β-step, so
+  this reduction needs no side condition.
+- The checker with codes reduced: as batch 4's, but `El a`, for a code
+  `a` that is no code former, is decoded from `a`'s reduct, and again
+  if that is a former. Sound through D5's subject reduction
+  (`subject_reduction`, `subject_reduction_raw`), whose conclusions are
+  `inhabited`, so the checker's judgments are D5's inhabited at each
+  instance (`qcheck_sound`; `qchecker_sound`, 97 lines against batch
+  4's 82, the extra lines unpacking `inhabited`). Batch 4's refusal is
+  accepted (`beta_checked`), as is a code chosen by a function of a
+  type, `(λ a. cProd a a) (cNat u)` decoded to `ℕ → ℕ`; batch 4's
+  examples still pass.
+- A maximum on the right of a constraint, by cases (`entails_split`):
+  each inequality `e1 ≤ max(a1, …, an)` is replaced, in one branch per
+  `ai`, by `e1 ≤ ai` and `aj ≤ ai` for every `j`, so every branch has
+  one atom on each right side; the entailment is accepted when every
+  branch entails it. Sound (`entails_split_sound`) because at each
+  assignment some atom attains the maximum (`branches_cover`, 14
+  lines). Each branch is equivalent to the original under its choice,
+  so the split loses nothing; the branches multiply, one per atom of
+  each maximum. Batch 3's refusal `u ≤ max(v, w) ⊢ u ≤ max(v, w)` is
+  accepted, and so is `u ≤ max(v, w), v ≤ x, w ≤ x ⊢ u ≤ x`, which
+  batch 3's decision refuses.
+- Batch 3's decision takes time exponential in its rounds as written:
+  each round of Bellman–Ford is a function calling the round before at
+  each edge into the node asked for. On the second example's two
+  branches, seven constraints each, it did not finish within 90 seconds
+  under `vm_compute`. Tabulating each round on the nodes before the next
+  starts (`dist_tab`, `entails_t`, sound by the same proof) decides the
+  example in 0.6 seconds.
+- What stays open, for the verdict. Completeness of the entailment for
+  constraints with one atom on each right side, the classical property
+  of shortest paths over difference constraints, is not proved here, so
+  neither is completeness of the split. The reduction leaves out D5's
+  laws pushing a lift into a code former (`cLift (cNat l) ⤳ cNat (S
+  l)` and the others) and `El` of a lifted neutral (`El (cLift n) ⤳ El
+  n`). These are uniform in the gap: at every instance a lift of
+  `cNat e1` across the gap to `e2` reduces to `cNat e2`, so a
+  polymorphic step can take them under the decided condition `e1 ≤
+  e2`. A lift of a neutral is the one form whose instance's shape
+  depends on the assignment, since D5 counts a lift of a neutral as
+  neutral (`whne_cLift`): it is `n` across no gap and `cLift n` across
+  one. A decider would compare two such lifts by their gaps, which is
+  where the entailment's completeness enters conversion.
 
 ## Scratch code
 
@@ -1868,4 +1925,463 @@ Proof.
   refine (wfTermConv (wfVar HG (in_here _ _)) _).
   exact (TypeTrans (TypeElCong Db) (TypeElNat HG)).
 Qed.
+```
+
+`LevelReduce.v`, batch 5, compiled the same way with `-R <its directory> LV`
+beside the files above:
+
+```coq
+From Stdlib Require Import List Lia PeanoNat ZArith Bool.
+From Loquat.MLTTTarget.Syntax Require Import All UntypedReductionLemmas.
+From Loquat.MLTTTarget Require Import DeclarativeTyping DeclarativeInstances.
+From Loquat.MLTTTarget.TypingProperties Require Import SubjectReductionSteps.
+From Loquat.LibLogRel Require GenericJudgments.
+From LV Require Import LevelVars LevelEntail LevelCheck.
+Import DeclarativeTypingData.
+
+(** * Weak-head β-reduction of the fragment's terms *)
+
+Fixpoint pwh (n : nat) (t : pterm) : pterm :=
+  match n with 0 => t | S n =>
+  match t with
+  | pApp f a => match pwh n f with pLambda _ b => pwh n (psubst1 a b) | f' => pApp f' a end
+  | _ => t
+  end end.
+
+Lemma redalg_trans t u w : RedClosureAlg t u -> RedClosureAlg u w -> RedClosureAlg t w.
+Proof. intros R1 R2; induction R1 as [|? ? ? o _ IH]; [exact R2 | exact (redSuccAlg o (IH R2))]. Qed.
+
+(** One polymorphic step is D5's reduction at every instance. *)
+Lemma pwh_red n t s : RedClosureAlg (inst s t) (inst s (pwh n t)).
+Proof.
+  induction n as [|n IH] in t |- *; [constructor |].
+  destruct t; cbn [pwh]; try constructor.
+  pose proof (IH t1) as R; destruct (pwh n t1); cbn [inst] in R |- *; try exact (redalg_app R).
+  refine (redalg_trans _ _ _ (redalg_app R) (redSuccAlg BRed _)).
+  rewrite <- inst_psubst1; exact (IH _).
+Qed.
+
+(** * Judgments as D5's subject reduction gives them: inhabited at each instance *)
+
+Definition QWfCtx C G := forall s, csat s C -> inhabited (WfContextDecl (pctx s G)).
+Definition QWfType C G A := forall s, csat s C -> inhabited (WfTypeDecl (pctx s G) (inst s A)).
+Definition QTyping C G t A := forall s, csat s C -> inhabited (TypingDecl (pctx s G) (inst s A) (inst s t)).
+Definition QConvType C G A B := forall s, csat s C -> inhabited (ConvTypeDecl (pctx s G) (inst s A) (inst s B)).
+
+Lemma qwf_cons C G A : QWfCtx C G -> QWfType C G A -> QWfCtx C (cons A G).
+Proof. intros HG HA s Hs; destruct (HG s Hs) as [g], (HA s Hs) as [w]; constructor; exact (concons g w). Qed.
+
+Lemma qwf_el C G a e : QTyping C G a (pSort e) -> QWfType C G (pEl a).
+Proof. intros D s Hs; destruct (D s Hs) as [d]; constructor; exact (wfTypeEl d). Qed.
+
+Lemma qty_conv C G t A B : QTyping C G t A -> QConvType C G A B -> QTyping C G t B.
+Proof. intros D H s Hs; destruct (D s Hs) as [d], (H s Hs) as [h]; constructor; exact (wfTermConv d h). Qed.
+
+Lemma qty_sort_eq C G a e e' : leqv C e e' = true -> QTyping C G a (pSort e) -> QTyping C G a (pSort e').
+Proof. intros H D s Hs; cbn; rewrite <- (leqv_sound _ _ _ H s Hs); exact (D s Hs). Qed.
+
+Lemma leqv_sym C e e' : leqv C e e' = true -> leqv C e' e = true.
+Proof. unfold leqv; rewrite andb_comm; exact id. Qed.
+
+(** A code reduced by [pwh] is convertible with it, and typed at its level. *)
+Lemma qcode_red n C G a e : QTyping C G a (pSort e) ->
+  QTyping C G (pwh n a) (pSort e) × (forall s, csat s C ->
+    inhabited (ConvTermDecl (pctx s G) (inst s (pSort e)) (inst s a) (inst s (pwh n a)))).
+Proof.
+  intros D; split; intros s Hs; destruct (D s Hs) as [d].
+  - exact (subject_reduction_raw d (pwh_red n a s)).
+  - destruct (subject_reduction d (pwh_red n a s)) as [r]; constructor; exact (GenericJudgments.reddecl_conv _ _ _ _ r).
+Qed.
+
+(** * The checker, with codes reduced before they are decoded
+
+    As batch 4's, but for the decoded form of [El a] when [a] is no code
+    former: [a] is reduced by [pwh], and decoded again if that gives one. *)
+
+Definition qdecode_ne (n : nat) (rec : pterm -> option pterm) (a : pterm) : option pterm :=
+  match pwh n a with
+  | (pcU _ _ | pcNat _ | pcProd _ _ | pLift _ _ _) as a' => rec a'
+  | a' => Some (pEl a')
+  end.
+
+Fixpoint qinfer (n : nat) (C : list cstr) (G : list pterm) (t : pterm) {struct n} : option pterm :=
+  match n with 0 => None | S n =>
+  match t with
+  | pRel x => plookup G x
+  | pLambda A b =>
+      match qwty n C G A, qinfer n C (cons A G) b with
+      | Some _, Some B => Some (pProd A B) | _, _ => None end
+  | pApp f a =>
+      match qinfer n C G f with
+      | Some T => match qwty n C G T with
+                  | Some (pProd A B) => if qcheck n C G a A then Some (psubst1 a B) else None
+                  | _ => None end
+      | None => None end
+  | pZero => Some pNat
+  | pSucc t => if qcheck n C G t pNat then Some pNat else None
+  | pcU e j => if entails_k C 1 j e then Some (pSort e) else None
+  | pcNat e => Some (pSort e)
+  | pcProd a b =>
+      match qcode n C G a, qcode n C (cons (pEl a) G) b with
+      | Some e1, Some e2 => if leqv C e1 e2 then Some (pSort e1) else None
+      | _, _ => None end
+  | pLift e1 e2 a =>
+      match qcode n C G a with
+      | Some e => if leqv C e e1 && entails_k C 0 e1 e2 then Some (pSort e2) else None
+      | None => None end
+  | _ => None
+  end end
+with qwty (n : nat) (C : list cstr) (G : list pterm) (T : pterm) {struct n} : option pterm :=
+  match n with 0 => None | S n =>
+  match T with
+  | pSort e => Some (pSort e)
+  | pNat => Some pNat
+  | pProd A B =>
+      match qwty n C G A, qwty n C (cons A G) B with
+      | Some A', Some B' => Some (pProd A' B') | _, _ => None end
+  | pEl a => match qcode n C G a with Some _ => qdecode n C G a | None => None end
+  | _ => None
+  end end
+with qdecode (n : nat) (C : list cstr) (G : list pterm) (a : pterm) {struct n} : option pterm :=
+  match n with 0 => None | S n =>
+  match a with
+  | pcU e j => if entails_k C 1 j e then Some (pSort j) else None
+  | pcNat _ => Some pNat
+  | pcProd a1 b1 =>
+      match qcode n C G a1, qcode n C (cons (pEl a1) G) b1 with
+      | Some e1, Some e2 =>
+          if leqv C e1 e2 then
+            match qwty n C G (pEl a1), qwty n C (cons (pEl a1) G) (pEl b1) with
+            | Some A', Some B' => Some (pProd A' B') | _, _ => None end
+          else None
+      | _, _ => None end
+  | pLift _ _ a1 => match qcode n C G a1 with Some _ => qwty n C G (pEl a1) | None => None end
+  | _ => qdecode_ne n (qdecode n C G) a
+  end end
+with qcheck (n : nat) (C : list cstr) (G : list pterm) (t A : pterm) {struct n} : bool :=
+  match n with 0 => false | S n =>
+  match qinfer n C G t, qwty n C G A with
+  | Some B, Some A' => match qwty n C G B with Some B' => peqb C B' A' | None => false end
+  | _, _ => false
+  end end
+with qcode (n : nat) (C : list cstr) (G : list pterm) (a : pterm) {struct n} : option lvl :=
+  match n with 0 => None | S n =>
+  match qinfer n C G a with
+  | Some T => match qwty n C G T with Some (pSort e) => Some e | _ => None end
+  | None => None
+  end end.
+
+(** * Soundness *)
+
+Lemma qdecode_ne_sound n rec C G a e T' : QTyping C G a (pSort e) ->
+  (forall a' T', QTyping C G a' (pSort e) -> rec a' = Some T' -> QConvType C G (pEl a') T') ->
+  qdecode_ne n rec a = Some T' -> QConvType C G (pEl a) T'.
+Proof.
+  intros Da Hrec E; unfold qdecode_ne in E.
+  destruct (qcode_red n _ _ _ _ Da) as (Da' & Cv).
+  assert (Hel : QConvType C G (pEl a) (pEl (pwh n a)))
+    by (intros s Hs; destruct (Cv s Hs) as [c]; constructor; exact (TypeElCong c)).
+  destruct (pwh n a) eqn:Ew;
+    try (injection E as <-; exact Hel);
+    (intros s Hs; destruct (Hel s Hs) as [h], (Hrec _ _ Da' E s Hs) as [h']; constructor; exact (TypeTrans h h')).
+Qed.
+
+Definition QSInfer n := forall C G t A, QWfCtx C G -> qinfer n C G t = Some A -> QTyping C G t A.
+Definition QSWty n := forall C G T T', QWfCtx C G -> qwty n C G T = Some T' ->
+  QWfType C G T × QConvType C G T T'.
+Definition QSDecode n := forall C G a e T', QWfCtx C G -> QTyping C G a (pSort e) ->
+  qdecode n C G a = Some T' -> QConvType C G (pEl a) T'.
+Definition QSCheck n := forall C G t A, QWfCtx C G -> qcheck n C G t A = true -> QTyping C G t A.
+Definition QSCode n := forall C G a e, QWfCtx C G -> qcode n C G a = Some e -> QTyping C G a (pSort e).
+
+Theorem qchecker_sound n : QSInfer n × QSWty n × QSDecode n × QSCheck n × QSCode n.
+Proof.
+  induction n as [|n IH].
+  { refine (_, (_, (_, (_, _)))); unfold QSInfer, QSWty, QSDecode, QSCheck, QSCode; intros;
+    match goal with E : _ = _ |- _ => cbn in E; discriminate end. }
+  destruct IH as (Hi & Hw & Hd & Hc & Hk).
+  assert (Hpi : QSInfer (S n)).
+  { intros C G t A HG E; destruct t as [x|e'|A0 B0|A0 b|f a| | |t|a|e j|e|a b|e1 e2 a]; cbn in E; try discriminate.
+    - intros s Hs; destruct (HG s Hs) as [g]; constructor.
+      exact (wfVar g (pin_ctx_inst s _ _ _ (plookup_in _ _ _ E))).
+    - destruct (qwty n C G A0) as [A'|] eqn:E1; [|discriminate].
+      destruct (qinfer n C (cons A0 G) b) as [B|] eqn:E2; [|discriminate].
+      injection E as <-; destruct (Hw _ _ _ _ HG E1) as (W & _).
+      pose proof (Hi _ _ _ _ (qwf_cons _ _ _ HG W) E2) as D.
+      intros s Hs; destruct (W s Hs) as [w], (D s Hs) as [d]; constructor; exact (wfTermLam w d).
+    - destruct (qinfer n C G f) as [T|] eqn:E1; [|discriminate].
+      destruct (qwty n C G T) as [[]|] eqn:E2; try discriminate.
+      destruct (qcheck n C G a _) eqn:E3; [|discriminate].
+      injection E as <-; destruct (Hw _ _ _ _ HG E2) as (_ & Cv).
+      pose proof (qty_conv _ _ _ _ _ (Hi _ _ _ _ HG E1) Cv) as Df; pose proof (Hc _ _ _ _ HG E3) as Da.
+      intros s Hs; destruct (Df s Hs) as [df], (Da s Hs) as [da]; constructor.
+      rewrite inst_psubst1; exact (wfTermApp df da).
+    - injection E as <-; intros s Hs; destruct (HG s Hs) as [g]; constructor; exact (wfTermZero g).
+    - destruct (qcheck n C G t pNat) eqn:E1; [|discriminate].
+      injection E as <-; intros s Hs; destruct (Hc _ _ _ _ HG E1 s Hs) as [d]; constructor; exact (wfTermSucc d).
+    - destruct (entails_k C 1 j e) eqn:E1; [|discriminate].
+      injection E as <-; intros s Hs; destruct (HG s Hs) as [g]; constructor.
+      pose proof (entails_k_sound _ _ _ _ E1 s Hs); refine (wfTermcU g _); lia.
+    - injection E as <-; intros s Hs; destruct (HG s Hs) as [g]; constructor; exact (wfTermcNat g).
+    - destruct (qcode n C G a) as [e1|] eqn:E1; [|discriminate].
+      destruct (qcode n C (cons (pEl a) G) b) as [e2|] eqn:E2; [|discriminate].
+      destruct (leqv C e1 e2) eqn:E3; [|discriminate].
+      injection E as <-; pose proof (Hk _ _ _ _ HG E1) as Da.
+      pose proof (qty_sort_eq _ _ _ _ _ (leqv_sym _ _ _ E3) (Hk _ _ _ _ (qwf_cons _ _ _ HG (qwf_el _ _ _ _ Da)) E2)) as Db.
+      intros s Hs; destruct (Da s Hs) as [da], (Db s Hs) as [db]; constructor; exact (wfTermcProd da db).
+    - destruct (qcode n C G a) as [e|] eqn:E1; [|discriminate].
+      destruct (leqv C e e1 && entails_k C 0 e1 e2) eqn:E2; [|discriminate].
+      apply andb_prop in E2 as (E2 & E3); injection E as <-.
+      pose proof (qty_sort_eq _ _ _ _ _ E2 (Hk _ _ _ _ HG E1)) as Da.
+      intros s Hs; destruct (Da s Hs) as [da]; constructor; cbn.
+      pose proof (iter_lift_typed _ _ _ (leval s e2 - leval s e1) da) as D'.
+      pose proof (entails_k_sound _ _ _ _ E3 s Hs).
+      replace (leval s e2 - leval s e1 + leval s e1) with (leval s e2) in D' by lia.
+      exact D'. }
+  assert (Hpk : QSCode (S n)).
+  { intros C G a e HG E; cbn in E.
+    destruct (qinfer n C G a) as [T|] eqn:E1; [|discriminate].
+    destruct (qwty n C G T) as [[]|] eqn:E2; try discriminate.
+    injection E as <-; destruct (Hw _ _ _ _ HG E2) as (_ & Cv).
+    exact (qty_conv _ _ _ _ _ (Hi _ _ _ _ HG E1) Cv). }
+  assert (Hpd : QSDecode (S n)).
+  { intros C G a e T' HG Da E; destruct a as [x|e'|A B|A t|t u| | |t|a0|e0 j|e0|a1 b|e1 e2 a1]; cbn in E.
+    all: try exact (qdecode_ne_sound n _ _ _ _ _ _ Da (fun a' T'' Da' => Hd _ _ _ _ _ HG Da') E).
+    - destruct (entails_k C 1 j e0) eqn:E1; [|discriminate].
+      injection E as <-; intros s Hs; destruct (HG s Hs) as [g]; constructor.
+      pose proof (entails_k_sound _ _ _ _ E1 s Hs); refine (TypeElU g _); lia.
+    - injection E as <-; intros s Hs; destruct (HG s Hs) as [g]; constructor; exact (TypeElNat g).
+    - destruct (qcode n C G a1) as [e1|] eqn:E1; [|discriminate].
+      destruct (qcode n C (cons (pEl a1) G) b) as [e2|] eqn:E2; [|discriminate].
+      destruct (leqv C e1 e2) eqn:E3; [|discriminate].
+      destruct (qwty n C G (pEl a1)) as [A'|] eqn:E4; [|discriminate].
+      destruct (qwty n C (cons (pEl a1) G) (pEl b)) as [B'|] eqn:E5; [|discriminate].
+      injection E as <-; pose proof (Hk _ _ _ _ HG E1) as Da1.
+      pose proof (qwf_cons _ _ _ HG (qwf_el _ _ _ _ Da1)) as HG'.
+      pose proof (qty_sort_eq _ _ _ _ _ (leqv_sym _ _ _ E3) (Hk _ _ _ _ HG' E2)) as Db.
+      destruct (Hw _ _ _ _ HG E4) as (WA & CA); destruct (Hw _ _ _ _ HG' E5) as (_ & CB).
+      intros s Hs; destruct (Da1 s Hs) as [da], (Db s Hs) as [db], (WA s Hs) as [wa], (CA s Hs) as [ca], (CB s Hs) as [cb].
+      constructor; exact (TypeTrans (TypeElProd da db) (TypePiCong wa ca cb)).
+    - destruct (qcode n C G a1) as [e3|] eqn:E1; [|discriminate].
+      destruct (Hw _ _ _ _ HG E) as (_ & CA); pose proof (Hk _ _ _ _ HG E1) as Da1.
+      intros s Hs; destruct (Da1 s Hs) as [da], (CA s Hs) as [ca]; constructor; cbn.
+      exact (TypeTrans (el_iter_lift _ _ _ _ da) ca). }
+  assert (Hpw : QSWty (S n)).
+  { intros C G T T' HG E; destruct T as [x|e'|T1 T2|A t|t u| | |t|a|e0 j|e0|a1 b|e1 e2 a1]; cbn in E; try discriminate.
+    - injection E as <-; split; intros s Hs; destruct (HG s Hs) as [g]; constructor;
+        [exact (wfTypeU g) | exact (TypeRefl (wfTypeU g))].
+    - destruct (qwty n C G T1) as [A'|] eqn:E1; [|discriminate].
+      destruct (qwty n C (cons T1 G) T2) as [B'|] eqn:E2; [|discriminate].
+      injection E as <-; destruct (Hw _ _ _ _ HG E1) as (WA & CA).
+      destruct (Hw _ _ _ _ (qwf_cons _ _ _ HG WA) E2) as (WB & CB).
+      split; intros s Hs; destruct (WA s Hs) as [wa], (WB s Hs) as [wb], (CA s Hs) as [ca], (CB s Hs) as [cb];
+        constructor; [exact (wfTypeProd wa wb) | exact (TypePiCong wa ca cb)].
+    - injection E as <-; split; intros s Hs; destruct (HG s Hs) as [g]; constructor;
+        [exact (wfTypeNat g) | exact (TypeRefl (wfTypeNat g))].
+    - destruct (qcode n C G a) as [e|] eqn:E1; [|discriminate].
+      pose proof (Hk _ _ _ _ HG E1) as Da.
+      split; [exact (qwf_el _ _ _ _ Da) | exact (Hd _ _ _ _ _ HG Da E)]. }
+  assert (Hpc : QSCheck (S n)).
+  { intros C G t A HG E; cbn in E.
+    destruct (qinfer n C G t) as [B|] eqn:E1; [|discriminate].
+    destruct (qwty n C G A) as [A'|] eqn:E2; [|discriminate].
+    destruct (qwty n C G B) as [B'|] eqn:E3; [|discriminate].
+    destruct (Hw _ _ _ _ HG E2) as (_ & CA); destruct (Hw _ _ _ _ HG E3) as (_ & CB).
+    refine (qty_conv _ _ _ _ _ (Hi _ _ _ _ HG E1) _); intros s Hs.
+    destruct (CA s Hs) as [ca], (CB s Hs) as [cb]; constructor.
+    rewrite (peqb_inst _ _ _ E s Hs) in cb; exact (TypeTrans cb (TypeSym ca)). }
+  exact (Hpi, (Hpw, (Hpd, (Hpc, Hpk)))).
+Qed.
+
+Fixpoint qwctx (n : nat) (C : list cstr) (G : list pterm) : bool :=
+  match G with
+  | nil => true
+  | cons A G => qwctx n C G && match qwty n C G A with Some _ => true | None => false end
+  end.
+
+Lemma qwctx_sound n C G : qwctx n C G = true -> QWfCtx C G.
+Proof.
+  induction G as [|A G IH]; cbn; intros H; [intros s _; constructor; exact connil |].
+  apply andb_prop in H as (H1 & H2).
+  destruct (qwty n C G A) as [A'|] eqn:E; [|discriminate].
+  pose proof (IH H1) as HG; exact (qwf_cons _ _ _ HG (fst (fst (snd (qchecker_sound n)) _ _ _ _ HG E))).
+Qed.
+
+Theorem qcheck_sound n C G t A : qwctx n C G = true -> qcheck n C G t A = true -> QTyping C G t A.
+Proof.
+  intros H1 H2; exact (fst (snd (snd (snd (qchecker_sound n)))) _ _ _ _ (qwctx_sound _ _ _ H1) H2).
+Qed.
+
+(** Batch 4's refusal is now accepted, and its examples still are. *)
+Example beta_checked : qcheck 10 nil nil (pLambda (pEl beta_code) (pRel 0)) (pProd (pEl beta_code) pNat) = true.
+Proof. vm_compute. reflexivity. Qed.
+
+Example examples_still_checked :
+  qcheck 10 up_cstr nil up_body up_type = true /\
+  qcheck 10 up_cstr nil (pLambda (pSort u) (pLambda (pEl (pLift u v (pRel 0))) (pRel 0)))
+    (pProd (pSort u) (pProd (pEl (pLift u v (pRel 0))) (pEl (pRel 1)))) = true /\
+  qcheck 10 nil nil (pLambda (pEl (pcProd (pcNat u) (pcNat u))) (pRel 0))
+    (pProd (pEl (pcProd (pcNat u) (pcNat u))) (pProd pNat pNat)) = true.
+Proof. repeat split. Qed.
+
+(** A code chosen by a function of a type: [(fun a => cProd a a) (cNat u)]
+    decodes to [ℕ → ℕ]. *)
+Example beta_prod_checked : qcheck 10 nil nil
+  (pLambda (pEl (pApp (pLambda (pSort u) (pcProd (pRel 0) (pRel 1))) (pcNat u))) (pRel 0))
+  (pProd (pEl (pApp (pLambda (pSort u) (pcProd (pRel 0) (pRel 1))) (pcNat u))) (pProd pNat pNat)) = true.
+Proof. vm_compute. reflexivity. Qed.
+```
+
+`LevelSplit.v`, batch 5, compiled the same way beside `LevelVars.v` and
+`LevelEntail.v`:
+
+```coq
+From Stdlib Require Import List Lia PeanoNat ZArith Bool.
+From LV Require Import LevelVars LevelEntail.
+
+(** * Bellman–Ford with each round tabulated
+
+    Batch 3's [dist] leaves each round a function that calls the round before
+    at every edge, so evaluating it takes time exponential in the rounds.
+    Here each round is tabulated on the nodes before the next one starts. *)
+
+Definition tab (V : list node) (f : node -> option Z) : node -> option Z :=
+  let l := map (fun v => (v, f v)) V in
+  fun v => match find (fun p => node_eqb (fst p) v) l with Some p => snd p | None => None end.
+
+Lemma tab_sound s u V f : sound_from s u f -> sound_from s u (tab V f).
+Proof.
+  intros H v z; unfold tab.
+  destruct (find _ _) as [[v' o]|] eqn:E; [| discriminate].
+  apply find_some in E as (Hin & Heq); apply in_map_iff in Hin as (v'' & Hv & _).
+  injection Hv as H1 H2; subst; cbn in Heq; apply node_eqb_eq in Heq as ->; exact (H v z).
+Qed.
+
+Definition dist_tab (E : list edge) (n : nat) (u : node) : node -> option Z :=
+  Nat.iter n (fun d => tab (cons u (enodes E)) (relax E d)) (fun v => if node_eqb v u then Some 0%Z else None).
+
+Lemma dist_tab_sound s E n u : (forall ed, In ed E -> evalid s ed) -> sound_from s u (dist_tab E n u).
+Proof.
+  intros HE; induction n as [| n IH]; [| exact (tab_sound _ _ _ _ (relax_sound _ _ _ _ HE IH))].
+  intros v z; cbn; destruct (node_eqb v u) eqn:Ev; [| discriminate].
+  apply node_eqb_eq in Ev; subst v; intros [= <-]; lia.
+Qed.
+
+Definition aentails_tab (E : list edge) (k : nat) (a b : atom) : bool :=
+  match dist_tab E (fuel E) (fst a) (fst b) with
+  | Some z => Z.leb (z + Z.of_nat (snd a) + Z.of_nat k) (Z.of_nat (snd b))
+  | None => false
+  end.
+
+Definition incons_tab (E : list edge) : bool :=
+  existsb (fun u => match dist_tab E (fuel E) u u with Some z => Z.ltb z 0 | None => false end) (enodes E).
+
+(** Batch 3's [entails_k], with the tabulated rounds. *)
+Definition entails_t (C : list cstr) (k : nat) (e1 e2 : lvl) : bool :=
+  let E := gedges C (map fst (lnf e1 ++ lnf e2)) in
+  incons_tab E || forallb (fun a => existsb (fun b => aentails_tab E k a b) (lnf e2)) (lnf e1).
+
+Theorem entails_t_sound C k e1 e2 : entails_t C k e1 e2 = true ->
+  forall s, csat s C -> leval s e1 + k <= leval s e2.
+Proof.
+  unfold entails_t; set (E := gedges _ _); intros H s Hs.
+  pose proof (gedges_valid s C (map fst (lnf e1 ++ lnf e2)) Hs) as HE; fold E in HE.
+  apply orb_true_iff in H as [H | H].
+  - exfalso; apply existsb_exists in H as (u & _ & Hu).
+    destruct (dist_tab E (fuel E) u u) as [z |] eqn:Ez; [| discriminate].
+    apply Z.ltb_lt in Hu; pose proof (dist_tab_sound _ _ (fuel E) u HE u z Ez); lia.
+  - destruct (lnf_attained s e1) as (a & Ha & Ea).
+    rewrite forallb_forall in H; specialize (H a Ha).
+    apply existsb_exists in H as (b & Hb & Hab); pose proof (lnf_le s _ _ Hb).
+    unfold aentails_tab in Hab; destruct (dist_tab E (fuel E) (fst a) (fst b)) as [z |] eqn:Ez; [| discriminate].
+    apply Z.leb_le in Hab; pose proof (dist_tab_sound _ _ (fuel E) _ HE _ z Ez).
+    unfold aval in *; lia.
+Qed.
+
+(** * A maximum on the right of a constraint, by cases on the atom attaining it *)
+
+Definition alvl (a : atom) : lvl :=
+  match fst a with None => LNum (snd a) | Some x => Nat.iter (snd a) LSucc (LVar x) end.
+
+Lemma leval_alvl s a : leval s (alvl a) = aval s a.
+Proof.
+  destruct a as [[x|] k]; unfold alvl, aval; cbn [fst snd nval]; [|cbn; lia].
+  induction k as [|k IH]; [cbn; lia | rewrite Nat.iter_succ; cbn [leval]; rewrite IH; lia].
+Qed.
+
+(** Constraints as inequalities [e1 ≤ e2]. *)
+Definition cles (c : cstr) : list (lvl * lvl) :=
+  match c with
+  | CLt e1 e2 => cons (LSucc e1, e2) nil
+  | CLe e1 e2 => cons (e1, e2) nil
+  | CEq e1 e2 => cons (e1, e2) (cons (e2, e1) nil)
+  end.
+
+Definition psat (s : nat -> nat) (P : list (lvl * lvl)) : Prop :=
+  forall q, In q P -> leval s (fst q) <= leval s (snd q).
+
+Lemma cles_sat s C : csat s C -> psat s (flat_map cles C).
+Proof.
+  intros H q Hq; apply in_flat_map in Hq as (c & Hc & Hq); specialize (H c Hc).
+  destruct c; cbn in H, Hq; repeat destruct Hq as [<- | Hq]; cbn; try lia; contradiction.
+Qed.
+
+(** One branch per choice, for each inequality, of the atom of its right side
+    that attains the maximum: the left side is below that atom, and so is every
+    other atom of the right side. *)
+Definition branch1 (p : lvl * lvl) (a : atom) : list (lvl * lvl) :=
+  cons (fst p, alvl a) (map (fun b => (alvl b, alvl a)) (lnf (snd p))).
+
+Definition branches (P : list (lvl * lvl)) : list (list (lvl * lvl)) :=
+  fold_right (fun p Bs => flat_map (fun a => map (fun B => branch1 p a ++ B) Bs) (lnf (snd p))) (cons nil nil) P.
+
+Lemma branches_cover s P : psat s P -> exists B, In B (branches P) /\ psat s B.
+Proof.
+  induction P as [|p P IH]; intros H.
+  { exists nil; split; [left; reflexivity | intros q []]. }
+  destruct IH as (B & HB & HsB); [intros q Hq; apply H; right; exact Hq |].
+  destruct (lnf_attained s (snd p)) as (a & Ha & Hav).
+  exists (branch1 p a ++ B); split.
+  - apply in_flat_map; exists a; split; [exact Ha | apply in_map; exact HB].
+  - intros q Hq; apply in_app_or in Hq as [Hq | Hq]; [| exact (HsB q Hq)].
+    pose proof (H p (or_introl eq_refl)) as Hp.
+    destruct Hq as [<- | Hq]; cbn [fst snd]; rewrite ?leval_alvl; [lia |].
+    apply in_map_iff in Hq as (b & <- & Hb); cbn [fst snd]; rewrite !leval_alvl.
+    pose proof (lnf_le s _ _ Hb); lia.
+Qed.
+
+Definition pcstr (B : list (lvl * lvl)) : list cstr := map (fun q => CLe (fst q) (snd q)) B.
+
+Definition entails_split (C : list cstr) (k : nat) (e1 e2 : lvl) : bool :=
+  forallb (fun B => entails_t (pcstr B) k e1 e2) (branches (flat_map cles C)).
+
+Theorem entails_split_sound C k e1 e2 : entails_split C k e1 e2 = true ->
+  forall s, csat s C -> leval s e1 + k <= leval s e2.
+Proof.
+  intros H s Hs; destruct (branches_cover s _ (cles_sat s C Hs)) as (B & HB & HsB).
+  unfold entails_split in H; rewrite forallb_forall in H.
+  refine (entails_t_sound _ _ _ _ (H B HB) s _).
+  intros c Hc; apply in_map_iff in Hc as (q & <- & Hq); exact (HsB q Hq).
+Qed.
+
+(** * Examples, by [vm_compute] *)
+
+Definition u := LVar 0.
+Definition v := LVar 1.
+Definition w := LVar 2.
+Definition x := LVar 3.
+
+(** Batch 3's refusal, accepted. *)
+Example entails_max_right_split : entails_split (cons (CLe u (LMax v w)) nil) 0 u (LMax v w) = true.
+Proof. vm_compute; reflexivity. Qed.
+
+(** An entailment that needs the cases: [u ≤ max(v, w)], [v ≤ x] and [w ≤ x]
+    give [u ≤ x], which batch 3's decision refuses. *)
+Definition Cmax : list cstr := cons (CLe u (LMax v w)) (cons (CLe v x) (cons (CLe w x) nil)).
+
+Example entails_cases_split : entails_split Cmax 0 u x = true.
+Proof. vm_compute; reflexivity. Qed.
+
+Example entails_cases_refused : entails_t Cmax 0 u x = false.
+Proof. vm_compute; reflexivity. Qed.
 ```

@@ -992,7 +992,14 @@ runs before the work that depends on it
   lift's decoding laws applied and levels compared by batch 3's
   entailment; sound at every instance by D5's rules, with no inversion
   of D5's typing; it reduces no term, so a type that decodes only after
-  a β-step is refused although its judgment holds.
+  a β-step is refused although its judgment holds. Batch 5, 2026-11-17:
+  weak-head β-reduction of the fragment's terms is D5's reduction at
+  every instance, and the checker reducing codes by it is sound through
+  D5's subject reduction and accepts batch 4's refusal; a maximum on
+  the right of a constraint is decided by cases on the atom attaining
+  it, which loses nothing; batch 3's decision ran in exponential time
+  until its rounds were tabulated; completeness of the entailment and
+  the lift's reductions stay open.
 
 ## Coherence defects
 
