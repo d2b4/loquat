@@ -27,10 +27,6 @@ element of the family into a universe `U l`, so the eliminator's type
 and each induction hypothesis's are decoded by `El`, D5's universes
 being Tarski's; and λ carries its domain, as D5's does.
 
-- (i3b) The congruence rules of the three forms in conversion, as a
-  second class over the judgments with conversion of telescopes, and
-  their instances under substitution, as `Families/Rules.v` and
-  `RulesSubst.v` give the four rules'.
 - (i4) The family's case of the logical relation, generic over the
   terms as `LogRelNat.v` and `LogRelPi.v` are: reducible family types,
   carrying the argument types' reducibility at every related prefix (as
