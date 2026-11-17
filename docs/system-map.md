@@ -928,3 +928,15 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- The Cons and Norm columns have no typed certificates, though the Dec
+  column has had them since the owner's request of 2026-10-22
+  (`theories/LibCert/`, `theories/Certificates/`): a present Cons or
+  Norm cell names a headline theorem whose shape differs from system to
+  system. Fixing it gives agents one record per column to learn, and
+  lets `scripts/check_map.py` check those cells as it checks Dec's
+  (owner request of 2026-11-16, decisions.md). Nothing builds on it
+  yet. The parts, in order, are in `docs/plans/certificates.md`; the
+  first, sized to one batch, adds `LibCert/Consistency.v` with the
+  records `Consistent`, `NonDegenerate` and `Canonical` and one toy
+  instance each.

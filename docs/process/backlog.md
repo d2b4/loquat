@@ -37,7 +37,9 @@ the work it names lands or its question is answered. Not here:
   univalence by translating D4 and D5 into C5, once C5's Norm, Dec and
   Cons are done; resizing by a D5 lemma that excluded middle for
   propositions at a level implies `Resize` there (startable now), and
-  a model on paper. The citations of that entry (de Jong and Escardó,
+  a model on paper. Excluded middle is stated as a named D5 type
+  `LEM l`, with a context assuming it, as `funext_axioms n` does
+  (owner request of 2026-11-16, decisions.md). The citations of that entry (de Jong and Escardó,
   arXiv 2111.00482, p. 8:2, 8:3 and Proposition 2.7 (i); Kapulkin and
   Lumsdaine, arXiv 1211.2851) are the owner's, to check against the
   works before a header or the map cites them.
@@ -139,11 +141,11 @@ the work it names lands or its question is answered. Not here:
   cofibration (`NfOf.v`, since part (d6b4)), unique up to judgmental
   equality (`NfOfUnique.v`).
 - 2026-10-22: the Cons and Norm certificates of the owner request of
-  2026-10-22 on typed certificates for the map's columns (in
-  [decisions.md](decisions.md), with the scope proposed) are left: Cons
-  as two parameterized definitions (consistency, canonicity), and Norm
-  as "closed terms halt" and "equal to a normal form", with named
-  variants.
+  2026-10-22 on typed certificates for the map's columns are left; the
+  owner's request of 2026-11-16 ([decisions.md](decisions.md)) settles
+  their form, and its parts are in
+  [`../plans/certificates.md`](../plans/certificates.md), taken in the
+  coherence slot by the map's "Coherence defects" entry.
 - 2026-10-23: check the published version of the C6 candidate's
   reference. arXiv 1801.01568v3 has now been read at the locators the
   map and `docs/literature.md` give. Cavallo's thesis (CMU-CS-21-100)

@@ -17,6 +17,62 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-16: owner request, relayed by another session, on the lemma
+  of item 2 of the owner's decision of 2026-11-16 below (excluded
+  middle at a level implies `Resize` there). It changes nothing in the
+  order of work. The text, unchanged:
+  1. **The type.** `LEM l`: for each code `A` of `U l`, if `El A` is a
+     proposition, then `El A + (El A → Empty)`. This is Coq-HoTT's
+     `LEM` (`ExcludedMiddle.v`, line 11) at one level. If another form
+     suits D5 better, use it and say so in the commit message.
+  2. **A context that assumes it,** as `funext_axioms n` does for
+     function extensionality, so that a context can assume univalence
+     and excluded middle without resizing.
+  3. **Why.** Quince's reals are to become the Dedekind cuts, with
+     excluded middle a hypothesis of each theorem that needs it. Those
+     theorems would be checked in a context that assumes this type.
+  4. **No new consistency work** is asked beyond item 2's.
+
+  The Coq-HoTT locator is the owner's, to check against the work
+  before a header cites it. The backlog line of 2026-11-16 on D4's
+  and D5's Cons carries the request with the lemma.
+- 2026-11-16: owner request, relayed by another session (resent after
+  a session that received it at 16:31 ended without recording it),
+  finishing the request of 2026-10-22 on typed certificates and the
+  backlog line of that date on the Cons and Norm certificates. The
+  owner approved the text after a review that another session checked
+  against the repository. Coherence work; no headline theorem changes.
+  The aim is fewer distinct shapes and names for agents to learn. The
+  text, unchanged:
+  1. **Cons certificates.** Add `LibCert/Consistency.v` with records
+     `Consistent` (no closed term of the empty type), `NonDegenerate`
+     (two closed terms are not equal) and `Canonical` (each closed
+     term of a base type equals a canonical one), over a system's own
+     judgments, with `Type` judgments through `inhabited`. *Check:*
+     compiles; one toy instance each.
+  2. **Rule.** Each `present` Cons cell names at least one certificate
+     in `Certificates/`, typed by one of the three and naming its own
+     system's judgment. *Check:* `check_map.py`, generalising the Dec
+     rule to a table of records per column, with a fixture.
+  3. **Task.** Write certificates for the 20 present Cons cells,
+     sections 1–6 first. *Check:* `check_assumptions.sh`.
+  4. **Rule.** The map's Cons cell text uses the record's word; C1b–C4
+     become "non-degeneracy". *Check:* `check_map.py`.
+  5. **Norm**, after Cons: one record, "each typed term is related to
+     a normal one". Report which cells do not fit before writing any.
+     *Check:* as 2.
+  6. **Rule.** In `cells.txt` the certificate comes first, and no
+     entry's last name starts with `_`. *Check:* `check_map.py`.
+  7. **Escape.** A cell fitting no record says so in its notes and in
+     the check's exception table. *Check:* the table.
+  8. **Not now:** Safe, Stab and Bound certificates; renames; any
+     all-column bundle. Report after Norm whether a Safe certificate
+     would have been used.
+
+  The (p6) notes of the same day keep their order; the work takes the
+  coherence slot as `selecting-work.md` ranks it (item 1, a coherence
+  defect of the map). Recorded as a defect in the map's "Coherence
+  defects" section, its parts in `docs/plans/certificates.md`.
 - 2026-11-16: how item 8 of the owner's decision below (inductive
   families, experiment first) is run. Options for where: (a) a small
   system as a directory under `theories/`, which needs a row in
