@@ -244,6 +244,7 @@ also goes into its standards.
 - `rocq_query`, reason `crashed`, with several commands in one `command`: it fails whole at the first name not in scope, or at `Print Instances.sat` (`Print Instances` is a command). Add the imports to its preamble, and `Check` under the qualifier `Instances`. (2026-11-05)
 - `rocq_check` on C5 (or another cubical rung) after `cbn [eval]` or `simpl` on an evaluated term, or failing with that goal: the evaluator unfolds whole into the goal, and the result is megabytes (1.7 million characters at `ceval (sumrec ...)`), saved to a file. State the step as an `eval_X` lemma proved by `reflexivity` and rewrite with it, and unfold the eliminator alone with `cbn [vsumrec]` (or its own name). (2026-11-14)
 - `SearchRewrite` or `Search` by pattern in a C5 file (or another route (b) rung): each law of the rung's terms is printed once per `Row*` functor instance that includes it (`RowTyping.R.ty_subst_ren`, `RowLaws.R.ty_subst_ren`, ... about 18 copies), thousands of characters for two queries. Ask for the shape with `inside` naming the rung's own module, or `About` a guessed name. (2026-11-17)
+- Finding a module's importers from dune's `.glob` files (the lines ending `<> <> lib`) misses `audit/`: `make` compiles the audit files outside the theories' dune build, so their `Require`s leave no glob there, and `make verify` then fails at a deleted module the audit still loads. Grep `audit/*.v` for the module's name as well before deleting it. (2026-11-17)
 
 ## C1c's evaluation model
 

@@ -19,7 +19,7 @@ From Loquat.LibLogRel Require Import PackedPER.
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
-From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity.
+From Loquat.LibLogRel Require Import ValidityDef.
 
 From Loquat.LibLogRel Require Export ValidityTactics.
 

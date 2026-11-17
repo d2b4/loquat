@@ -9,5 +9,6 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTTSigmaId.LogicalRelation.Definition Require Export Poly
-  Nat Id Def Helper HelperSigId.
+From Loquat.LibLogRel Require Export LogRelPoly.
+From Loquat.MLTTSigmaId.LogicalRelation.Definition Require Export Nat Id Def
+  Helper HelperSigId.

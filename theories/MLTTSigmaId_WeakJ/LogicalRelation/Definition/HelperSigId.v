@@ -20,7 +20,8 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
-From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Definition Require Import Poly Id.
+From Loquat.LibLogRel Require Import LogRelPoly.
+From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Definition Require Import Id.
 From Loquat.LibLogRel Require Export LogRelHelperId.
 
 Set Primitive Projections.

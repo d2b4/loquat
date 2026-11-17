@@ -56,7 +56,6 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/LogicalRelation/Definition/Prelude.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Prelude.v` at `9ca549d` [14] |
 | `MLTT/LogicalRelation/Definition/Universe.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Universe.v` at `9ca549d`; `level_unique'`, which nothing used, deleted [15] |
 | `MLTT/LogicalRelation/Definition/Ne.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Ne.v` at `9ca549d` [16] |
-| `MLTT/LogicalRelation/Definition/Poly.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Poly.v` at `9ca549d` [17] |
 | `MLTT/LogicalRelation/Definition/Pi.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Pi.v` at `9ca549d` [18] |
 | `MLTT/LogicalRelation/Definition/Nat.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Nat.v` at `9ca549d` [19] |
 | `MLTT/LogicalRelation/Definition/Empty.v` | adapted | LogRel-Coq `theories/LogicalRelation/Definition/Empty.v` at `9ca549d` [20] |
@@ -190,7 +189,6 @@ Notes, continuing the Follows cell of the row marked with their number:
 14. `MLTT/LogicalRelation/Definition/Prelude.v`: without the hint database `logrel`, `LRPack`, `LRPackAdequate`, `LRAdequate`, `WhRedTyRel`, `WhRedTm` and `WhRedTmRel`, which are in `LibLogRel/LogRelPrelude.v` since 2026-10-19; the classes are named here by abbreviations
 15. `MLTT/LogicalRelation/Definition/Universe.v`: since 2026-10-19 the levels, the records `URedTy`, `URedTm` and `URedTmEq`, and `URedTy.wfCtx` are in `LibLogRel/LogRelUniverse.v`, and the records are named here by abbreviations
 16. `MLTT/LogicalRelation/Definition/Ne.v`: since 2026-10-19 the records `neRedTy`, `neRedTmEq` and `NeNf.RedTmEq` and the lemma `NeNf.conv_` are in `LibLogRel/LogRelNe.v`, and `neRedTy` is named here by an abbreviation
-17. `MLTT/LogicalRelation/Definition/Poly.v`: since 2026-10-19 its packs are in `LibLogRel/LogRelPoly.v`, which this file re-exports
 18. `MLTT/LogicalRelation/Definition/Pi.v`: since 2026-10-19 its definitions are in `LibLogRel/LogRelPi.v`, which this file re-exports, and they are named here by abbreviations
 19. `MLTT/LogicalRelation/Definition/Nat.v`: since 2026-10-19 its record `NatRedTy`, the inductive `NatRedTmEq` and `NatPropEq` and their schemes are in `LibLogRel/LogRelNat.v`, which this file re-exports, and they are named here by abbreviations
 20. `MLTT/LogicalRelation/Definition/Empty.v`: since 2026-10-19 its records are in `LibLogRel/LogRelEmpty.v`, which this file re-exports, and they are named here by abbreviations

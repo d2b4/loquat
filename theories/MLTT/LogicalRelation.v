@@ -9,4 +9,6 @@
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Loquat.MLTT.LogicalRelation.Definition Require Export Prelude Ne Universe Poly Pi Nat Empty Def Helper.
+From Loquat.MLTT.LogicalRelation.Definition Require Export Prelude Ne Universe
+  Pi Nat Empty Def Helper.
+From Loquat.LibLogRel Require Export LogRelPoly.

@@ -19,7 +19,8 @@
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
-From Loquat.MLTTSigmaId.Validity Require Import Validity Escape.
+From Loquat.LibLogRel Require Import ValidityDef.
+From Loquat.MLTTSigmaId.Validity Require Import Escape.
 From Loquat.MLTTSigmaId.Validity.Introductions Require Import Sigma.
 From Loquat.LibLogRel Require Export ValidityIntroSigmaPair.
 

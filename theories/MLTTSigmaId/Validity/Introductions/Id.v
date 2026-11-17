@@ -20,8 +20,7 @@
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
-From Loquat.MLTTSigmaId.Validity Require Import Validity.
-From Loquat.MLTTSigmaId.Validity.Introductions Require Import Universe.
+From Loquat.LibLogRel Require Import ValidityDef ValidityIntroUniverse.
 From Loquat.LibLogRel Require Export ValidityIntroId.
 
 Set Universe Polymorphism.

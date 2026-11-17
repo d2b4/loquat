@@ -16,7 +16,9 @@ From Stdlib Require Import CRelationClasses.
 From Loquat.MLTT.Syntax Require Import All.
 From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTT Require Import GenericAll.
-From Loquat.MLTT.LogicalRelation.Definition Require Import Prelude Ne Universe Poly Pi Nat Empty Def.
+From Loquat.MLTT.LogicalRelation.Definition Require Import Prelude Ne Universe
+  Pi Nat Empty Def.
+From Loquat.LibLogRel Require Import LogRelPoly.
 
 Set Primitive Projections.
 Set Universe Polymorphism.

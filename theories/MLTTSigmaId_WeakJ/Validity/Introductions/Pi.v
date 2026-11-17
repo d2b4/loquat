@@ -16,8 +16,7 @@
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
-From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity.
-From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Import Universe.
+From Loquat.LibLogRel Require Import ValidityDef ValidityIntroUniverse.
 
 From Loquat.LibLogRel Require Export ValidityIntroPi.
 

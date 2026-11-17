@@ -21,7 +21,8 @@
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
-From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity Escape.
+From Loquat.LibLogRel Require Import ValidityDef.
+From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Escape.
 From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Import Pi.
 
 From Loquat.LibLogRel Require Export ValidityIntroLambda.
