@@ -1136,3 +1136,15 @@ Print Assumptions Loquat.Certificates.ConsDependent.D2.canonical.
 Print Assumptions Loquat.Certificates.ConsDependent.D2W.consistent.
 Print Assumptions Loquat.Certificates.ConsDependent.D3.consistent.
 Print Assumptions Loquat.Certificates.ConsDependent.D3.canonical.
+
+(** * Certificates of the Norm cells of section 6 *)
+
+From Loquat.Certificates Require NormDependent.
+
+Print Assumptions Loquat.Certificates.NormDependent.D1.normalizing.
+Print Assumptions Loquat.Certificates.NormDependent.D2.normalizing.
+Print Assumptions Loquat.Certificates.NormDependent.D2W.normalizing.
+Print Assumptions Loquat.Certificates.NormDependent.D3.normalizing.
+Print Assumptions Loquat.Certificates.NormDependent.D4.normalizing.
+Print Assumptions Loquat.Certificates.NormDependent.D5.normalizing.
+Print Assumptions Loquat.Certificates.NormDependent.D5Sig.normalizing.
