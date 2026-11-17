@@ -998,3 +998,13 @@ techniques.
   headers and ledger files of D1 to D5, D2-W and `LibLogRel` for each
   LogRel-Coq path, checks each against the checkout at `9ca549d`, and
   names the file that holds the cited declarations.
+- Two imports of D5 that their files do not need, each the sole route
+  by which the file loads a module (review of D5, 2026-11-17):
+  `MLTTTarget/Funext.v` imports `MLTTTarget.Axioms`, which only its
+  header names, and `MLTTTarget/Signature/Judgments.v` imports
+  `MLTTTarget.GenericTyping`, sparing it `LibLogRel.WellTypedForms` too.
+  Each file compiles without its import. Fixing it spares the two files
+  those loads. Nothing builds on it. The fix, one batch, removes both
+  imports, rebuilds, and gives the import to any file above that loaded
+  the module through them (the files of `Signature/` and
+  `Certificates/DecDependent.v` import `Judgments.v`).
