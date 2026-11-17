@@ -194,6 +194,8 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Families/Scoping.v` | written | Lifts and substitutions under binders, the instantiation of telescopes, and scoping stated by substitutions, for the schema of D5-Ind, generic over the terms |
 | `MLTTTarget/Families/SchemaLaws.v` | written | The laws of the three forms under substitution, a declaration's scoping, and the induction hypotheses' and branch types commuting with substitution, following the experiment's scratch `SchemaSubst.v` |
 | `MLTTTarget/Families/SchemaSubst.v` | written | The motive's type, the return indices and the right side of the ι-rule commuting with substitution, and the successor's branch type of the natural numbers computed by the laws |
+| `MLTTTarget/Families/Rules.v` | written | The typing of a list of terms against a telescope and the class of the schema's four rules over a signature, generic over the terms and the judgments, following the experiment's scratch `Typing.v` |
+| `MLTTTarget/Families/RulesSubst.v` | written | The four rules' instances under a substitution, the family's cases of the variant's substitution theorem, following the experiment's scratch `Subst.v` |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
