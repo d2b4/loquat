@@ -983,3 +983,30 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- A lemma of D5 that nothing reads (review of D5, 2026-11-17):
+  `MLTTTarget/Funext.v`'s `Funext_subst`, not audit-listed, is named
+  by no file of D5, of `Certificates/` or of `audit/`; it wraps
+  `LibLogRel`'s `FunextAxiom.Funext_subst`, which no other file names
+  either. Its partner `Funext_ren` is a headline theorem, read by
+  `ExamplesFunext.v`. Fixing it removes a wrapper with no reader.
+  Nothing builds on it. The fix, one batch, deletes D5's lemma, and
+  checks whether any of D1 to D5 or `LibLogRel` still reads the
+  library's (the sibling sweep of `docs/process/reviewing.md`).
+- A stale backlog line (review of D5, 2026-11-17): the first line of
+  2026-11-16 in `docs/process/backlog.md`, on the owner's priorities
+  and features for D5, says that items 5 and 7 of that decision,
+  function extensionality as a D5 type and a global signature, follow
+  in the features slot; both landed (b596d472, and ab91c603 to
+  9de60271), and its open items, 8 and 9, are the next line's.
+  Fixing it keeps the backlog naming only open work. Nothing builds on
+  it. The fix, one batch, deletes the line, or leaves it naming only
+  what is open.
+- A group count that its lines contradict (review of D5, 2026-11-17):
+  in `scripts/duplicate-exceptions.txt`, the comment of the group "D3
+  and D5, TypingProperties/" says 11 pairs, but holds 10 lines since
+  f63aa33f removed `SubstitutionBasics.v`'s; every other group's count
+  matches. Fixing it keeps the counts a reader can trust, and a check
+  would stop them drifting again. Nothing builds on it. The fix, one
+  batch, corrects the count and has `scripts/check_standards.py`
+  compare each group comment's count with its lines.
