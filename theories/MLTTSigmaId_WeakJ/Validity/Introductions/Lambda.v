@@ -1,14 +1,17 @@
-(** Validity of abstraction in D2-W, of its congruence and of
-    β-reduction.
+(** Validity of the rules of Π's terms in D2-W: abstraction and its
+    congruence, β-reduction, application and its congruence, and η
+    (η-expansion, and equality of functions that agree on a fresh
+    variable).
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
-    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/Validity/Introductions/Lambda.v at commit 9ca549d, up to
-    betaValid; the rest is in MLTTSigmaId_WeakJ.Validity.Introductions.Eta.
-    The lemmas are generic over the terms and come from
-    LibLogRel.ValidityIntroLambda, which this file re-exports; lamValid
-    and betaValid, headline theorems, are restated here and proved by
-    the library's.
+    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), at commit 9ca549d:
+    file theories/Validity/Introductions/Lambda.v for abstraction, β and
+    η, and file theories/Validity/Introductions/Application.v for
+    application. The lemmas are generic over the terms and come from
+    LibLogRel.ValidityIntroLambda, which this file re-exports, and from
+    LibLogRel.ValidityIntroApplication and LibLogRel.ValidityIntroEta;
+    lamValid, betaValid, appValid and etaValid, headline theorems, are
+    restated here and proved by the library's.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
 
@@ -22,6 +25,7 @@ From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Validity Escape.
 From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Import Pi.
 
 From Loquat.LibLogRel Require Export ValidityIntroLambda.
+From Loquat.LibLogRel Require ValidityIntroApplication ValidityIntroEta.
 
 Set Universe Polymorphism.
 
@@ -43,3 +47,29 @@ Lemma betaValid {t t' a a'} (Vt : [Γ ,, F ||-v<l> t ≅ t' : G | VΓF | VG])
 Proof. exact (ValidityIntroLambda.betaValid VF VG Vt Va). Qed.
 
 End LambdaValid.
+
+Lemma appValid `{GenericTypingProperties} {Γ F G t u l}
+  {VΓ : [||-v Γ]}
+  {VΠFG : [Γ ||-v<l> tProd F G | VΓ]}
+  (Vt : [Γ ||-v<l> t : tProd F G | VΓ | VΠFG])
+  (Vu : [Γ ||-v<l> u : F | VΓ | _])
+  (VGu := substSΠ VΠFG Vu) :
+  [Γ ||-v<l> tApp t u : G[u..] | VΓ | VGu].
+Proof. exact (ValidityIntroApplication.appValid Vt Vu). Qed.
+
+Section EtaValid.
+Context `{GenericTypingProperties}.
+
+Context {Γ F G l}
+  {VΓ : [||-v Γ]}
+  (VF : [Γ ||-v<l> F | VΓ])
+  (VΓF := validSnoc VΓ VF)
+  (VG : [Γ ,, F ||-v<l> G | VΓF])
+  (VΠFG := PiValid VΓ VF VG).
+
+Lemma etaValid {f} (ρ := @wk1 Γ F)
+  (Vf : [Γ ||-v<l> f : tProd F G | VΓ | VΠFG ]) :
+  [Γ ||-v<l> (tLambda F (eta_expand f)) ≅ f : tProd F G | VΓ | VΠFG].
+Proof. exact (ValidityIntroEta.etaValid VF VG Vf). Qed.
+
+End EtaValid.

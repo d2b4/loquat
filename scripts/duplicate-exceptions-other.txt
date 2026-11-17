@@ -114,16 +114,13 @@ identical theories/MLTTSigmaId/Validity/Escape.v theories/MLTTSigmaId_WeakJ/Vali
 identical theories/MLTTSigmaId/Validity/Irrelevance.v theories/MLTTSigmaId_WeakJ/Validity/Irrelevance.v
 identical theories/MLTTSigmaId/Validity/IrrelevancePER.v theories/MLTTSigmaId_WeakJ/Validity/IrrelevancePER.v
 identical theories/MLTTSigmaId/Validity/ValidityTactics.v theories/MLTTSigmaId_WeakJ/Validity/ValidityTactics.v
-identical theories/MLTTSigmaId/Validity/Introductions/Application.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Application.v
 identical theories/MLTTSigmaId/Validity/Introductions/Empty.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Empty.v
-identical theories/MLTTSigmaId/Validity/Introductions/Eta.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Eta.v
 identical theories/MLTTSigmaId/Validity/Introductions/Id.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Id.v
 identical theories/MLTTSigmaId/Validity/Introductions/Lambda.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Lambda.v
 identical theories/MLTTSigmaId/Validity/Introductions/Nat.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Nat.v
 identical theories/MLTTSigmaId/Validity/Introductions/Pi.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Pi.v
 identical theories/MLTTSigmaId/Validity/Introductions/Sigma.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Sigma.v
 identical theories/MLTTSigmaId/Validity/Introductions/SigmaPair.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/SigmaPair.v
-identical theories/MLTTSigmaId/Validity/Introductions/Var.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Var.v
 identical theories/MLTTTarget/AlgorithmicExamples.v theories/MLTTUniverses/AlgorithmicExamples.v
 identical theories/MLTTTarget/Examples.v theories/MLTTUniverses/Examples.v
 identical theories/MLTTTarget/ExamplesUniverses.v theories/MLTTUniverses/ExamplesUniverses.v
