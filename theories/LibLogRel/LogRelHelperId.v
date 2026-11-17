@@ -1,9 +1,7 @@
 (** Rebundled form of the reducibility of identity types, for the
     logical relation of LibLogRel.LogRelDef, that hides the separation
-    of data and adequacy, generic over the terms. Each system's
-    LogicalRelation/Definition/HelperSigId.v re-exports it and gives
-    the access to weak-head normal forms, whose proofs use its
-    normal-form constructors.
+    of data and adequacy, generic over the terms. D2's and D2-W's
+    LogicalRelation/Definition/Helper.v re-export it.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

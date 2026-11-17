@@ -11,4 +11,4 @@
 
 From Loquat.LibLogRel Require Export LogRelPoly.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Definition Require Export Nat Id
-  Def Helper HelperSigId.
+  Def Helper.

@@ -84,7 +84,6 @@ identical theories/MLTTSigmaId/LogicalRelation/Transitivity.v theories/MLTTSigma
 identical theories/MLTTSigmaId/LogicalRelation/Weakening.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Weakening.v
 identical theories/MLTTSigmaId/LogicalRelation/Definition/Def.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Def.v
 identical theories/MLTTSigmaId/LogicalRelation/Definition/Helper.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Helper.v
-identical theories/MLTTSigmaId/LogicalRelation/Definition/HelperSigId.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/HelperSigId.v
 identical theories/MLTTSigmaId/LogicalRelation/Definition/Id.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Id.v
 identical theories/MLTTSigmaId/LogicalRelation/Definition/Nat.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Nat.v
 identical theories/MLTTSigmaId/LogicalRelation/Introductions/Application.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Application.v

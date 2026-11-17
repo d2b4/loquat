@@ -1,13 +1,15 @@
 (** Rebundled forms of the logical relation of D2 that hide the
-    separation of data and adequacy, and access to weak-head normal
-    forms.
+    separation of data and adequacy, for Π, Σ and identity types, and
+    access to weak-head normal forms.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Definition/Helper.v at commit 9ca549d. The
     rebundled records PolyRed and ParamRedTy, PiRedTy, SigRedTy, LRPi'
     and LRSig' are generic over the terms and come from
-    LibLogRel.LogRelHelper, which this file re-exports. The access to
+    LibLogRel.LogRelHelper, which this file re-exports, and so do the
+    record IdRedTy, with IdRedTmEq, IdPropEq and LRId', from
+    LibLogRel.LogRelHelperId, which this file also re-exports. The access to
     weak-head normal forms of the reducibility of Π, Σ and identity
     types is generic too and comes from LibLogRel.LogRelWhRedTyHelper,
     which this file re-exports, and that of terms at them and at the
@@ -27,8 +29,9 @@ From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll.
 From Loquat.LibLogRel Require Import LogRelPoly.
+From Loquat.MLTTSigmaId.LogicalRelation.Definition Require Import Id.
 From Loquat.LibLogRel Require Export LogRelHelper LogRelWhRedTyHelper
-  LogRelWhRedTmHelper TermFormerLaws.
+  LogRelWhRedTmHelper TermFormerLaws LogRelHelperId.
 
 Set Primitive Projections.
 Set Universe Polymorphism.
@@ -65,3 +68,15 @@ Notation "[ Γ ||-Σ t ≅ u : A | ΣA ]" := (LogRelSig.SigRedTmEq.SigRedTmEq (t
 Module PiRedTy.
   Include ParamRedTyPack.
 End PiRedTy.
+
+Module SigRedTy.
+  Include ParamRedTyPack.
+End SigRedTy.
+
+Module IdRedTy.
+
+  Definition outTy `{GenericTypingProperties} {l Γ A B} (IA : IdRedTy Γ l A B) := IdRedTyPack.outTy (IdRedTy.toPack IA).
+
+End IdRedTy.
+
+Arguments IdRedTy.outTy _ /.
