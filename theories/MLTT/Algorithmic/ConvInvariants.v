@@ -21,9 +21,10 @@ From Loquat.MLTT.Syntax Require Import All.
 From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstances
   DeclarativeInduction.
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries PropertiesDefinition
+  DeclarativeBoundaries PropertiesDefinition WeakDeclarativeInstance
   Boundary ConvCtx TypeInjectivity
   SubjectReduction NeutralConv NeutralConvPER DeclarativeInstance.
+From Loquat.LibLogRel Require SubstStability.
 
 Set Printing Primitive Projection Parameters.
 
@@ -74,7 +75,7 @@ Section TypeInvariants.
   Proof.
     intros * ? [[]%prod_ty_inv []%prod_ty_inv].
     split ; [gen_typing|..].
-    now eapply stability1.
+    now SubstStability.eapply_stability1 de.
   Qed.
 
   Lemma typePiCongAlg_concl (Γ : context) (A B A' B' : term) :

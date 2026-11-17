@@ -155,7 +155,8 @@ Section Symmetry.
     (** Conversion of neutrals *)
     - intros * hin Δ hΓ _ _.
       assert (h : inhabited (∑ d', in_ctx Δ n d' × [Δ |-[de] d' ≅ decl]))
-        by (destruct hΓ as [hΓ]; now eapply in_ctx_conv_r).
+        by (destruct hΓ as [hΓ], (conv_ctx_wf hΓ) as [[wf _]];
+            constructor; exact (SubstStability.in_ctx_conv_r wf hΓ hin)).
       destruct (in_ctx_dec Δ n) as [[d' hd']|nd].
       2: exfalso; destruct h as [[? [? _]]]; eauto.
       exists d'; split; [now constructor|].

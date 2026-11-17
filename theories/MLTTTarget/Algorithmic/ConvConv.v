@@ -30,11 +30,14 @@ From Loquat.MLTTTarget Require Import GenericAll DeclarativeTyping
   AlgorithmicInstances.
 From Loquat.MLTTTarget.TypingProperties Require Import
   DeclarativeBoundaries Substitution SubstitutionConv Boundary
-  TypeConstructors SubjectReductionSteps Stability ConvCtx TypeUniqueness.
+  TypeConstructors SubjectReductionSteps Stability ConvCtx TypeUniqueness
+  WeakDeclarativeInstance.
 From Loquat.MLTTTarget.Algorithmic Require Import ConvSoundness ConvConvBasics
   NeuElimFacts.
+From Loquat.LibLogRel Require SubstStability.
 
 Import DeclarativeTypingData AlgorithmicTypedConvData.
+Import WeakDeclarativeInstance.WeakDeclarativeTypingProperties.
 
 (** ** Stability of algorithmic conversion by context and type change *)
 
@@ -130,7 +133,8 @@ Section AlgoConvConv.
     (** Conversion of neutrals *)
     - intros * hin Γ' hΓ _ _.
       assert (h : inhabited (∑ d', in_ctx Γ' n d' × [Γ' |-[de] d' ≅ decl]))
-        by (destruct hΓ as [hΓ]; now eapply in_ctx_conv_r).
+        by (destruct hΓ as [hΓ], (conv_ctx_wf hΓ) as [[wf _]];
+            constructor; exact (SubstStability.in_ctx_conv_r wf hΓ hin)).
       destruct (in_ctx_dec Γ' n) as [[d' hd']|nd].
       2: exfalso; destruct h as [[? [? _]]]; eauto.
       exists d'; split; [now constructor|].

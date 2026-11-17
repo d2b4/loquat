@@ -101,7 +101,8 @@ Section Symmetry.
       edestruct IHM as [[U' [IHM' HconvM]] ?] ; tea.
       now econstructor.
     - intros * HΓ **.
-      eapply in_ctx_conv_l in HΓ as [? []] ; tea.
+      eapply (SubstStability.in_ctx_conv_l (Γ := Δ)) in HΓ as [? []] ;
+        [|boundary|now eapply boundary_ctx_conv_l; symmetry|tea].
       eexists ; split.
       1: now econstructor.
       now eapply stability.

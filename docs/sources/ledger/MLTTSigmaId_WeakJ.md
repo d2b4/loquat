@@ -118,7 +118,7 @@ are imported from `LibLogRel`, as for D2.
 | `MLTTSigmaId_WeakJ/TypingProperties/PropertiesDefinition.v` | adapted | `MLTTSigmaId/TypingProperties/PropertiesDefinition.v` [47] |
 | `MLTTSigmaId_WeakJ/TypingProperties/Substitution.v` | adapted | `MLTTSigmaId/TypingProperties/Substitution.v` [48] |
 | `MLTTSigmaId_WeakJ/TypingProperties/Boundary.v` | adapted | `MLTTSigmaId/TypingProperties/Boundary.v`, from the same file [50] |
-| `MLTTSigmaId_WeakJ/TypingProperties/ConvCtx.v` | adapted | `MLTTSigmaId/TypingProperties/ConvCtx.v`, from the same file; `conv_well_subst`, which nothing used, deleted on 2026-11-04; `ConvCtxTrans`, `in_ctx_conv_r` and `in_ctx_conv_l` by `LibLogRel/SubstStability.v`'s since 2026-11-16 |
+| `MLTTSigmaId_WeakJ/TypingProperties/ConvCtx.v` | adapted | `MLTTSigmaId/TypingProperties/ConvCtx.v`, from the same file; `conv_well_subst`, which nothing used, deleted on 2026-11-04; `ConvCtxTrans` by `LibLogRel/SubstStability.v`'s since 2026-11-16; `in_ctx_conv_r`, `in_ctx_conv_l` and `stability1` deleted on 2026-11-17, their callers using that file's |
 | `MLTTSigmaId_WeakJ/TypingProperties/TypeConstructors.v` | adapted | `MLTTSigmaId/TypingProperties/TypeConstructors.v` [51] |
 | `MLTTSigmaId_WeakJ/TypingProperties/TypeInjectivity.v` | adapted | `MLTTSigmaId/TypingProperties/TypeInjectivity.v` [52] |
 | `MLTTSigmaId_WeakJ/TypingProperties/SubjectReduction.v` | adapted | `MLTTSigmaId/TypingProperties/SubjectReduction.v`, from the same file; the cases of J removed; `subject_reduction_raw` and `subject_reduction_raw_ty`, which nothing used, deleted on 2026-11-04 |

@@ -16,8 +16,9 @@
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll DeclarativeTyping DeclarativeInstances.
 From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import
-  DeclarativeBoundaries PropertiesDefinition Boundary ConvCtx SubjectReduction
-  NeutralConv NeutralConvPER DeclarativeInstance.
+  DeclarativeBoundaries PropertiesDefinition WeakDeclarativeInstance Boundary
+  ConvCtx SubjectReduction NeutralConv NeutralConvPER DeclarativeInstance.
+From Loquat.LibLogRel Require SubstStability.
 
 Set Printing Primitive Projection Parameters.
 
@@ -79,8 +80,8 @@ Section TermInvariants.
     intros * ? [[? [[->] _]]%termGen' [? [[->] _]]%termGen'].
     split.
     1: eassumption.
-    eapply stability1 ; tea.
-    now constructor.
+    SubstStability.eapply_stability1 de ; tea.
+    all: now constructor.
   Qed.
 
   Lemma termPiCongAlg_concl (Γ : context) (A B A' B' : term) :

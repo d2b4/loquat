@@ -24,7 +24,7 @@ From Loquat.MLTTSigmaId_WeakJ.TypingProperties Require Import
   DeclarativeInstance.
 From Loquat.MLTTSigmaId_WeakJ.Algorithmic Require Import BundledInstances
   BundledConv ConvProperties.
-From Loquat.LibLogRel Require SubstSingle.
+From Loquat.LibLogRel Require SubstSingle SubstStability.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -89,7 +89,7 @@ Section AlgoConvConv.
       edestruct IHM as [[? []]] ; tea.
       now econstructor.
     - intros * HΓ **.
-      eapply in_ctx_conv_r in HΓ as [? []] ; tea.
+      eapply (SubstStability.in_ctx_conv_r (Γ' := Γ')) in HΓ as [? []] ; [|boundary|tea].
       eexists ; split.
       1: now econstructor.
       eassumption.

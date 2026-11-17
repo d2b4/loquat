@@ -1,16 +1,16 @@
 (** Stability of the declarative judgments of D2 under
     context conversion, which is an equivalence, conversion of the
-    variables of convertible contexts, conversion of the context of
-    J's motive, and generation up to conversion.
+    context of J's motive, and generation up to conversion.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/SubstConsequences.v at commit 9ca549d, its
     sections ConvCtx and TypingStronger.
 
-    The proofs of ConvCtxTrans, in_ctx_conv_r and in_ctx_conv_l are
-    LibLogRel's SubstStability's, generic over the terms, used
-    directly.
+    The proof of ConvCtxTrans is LibLogRel's SubstStability's, generic
+    over the terms, used directly. That module's in_ctx_conv_r,
+    in_ctx_conv_l and stability1 are not restated here: their callers
+    use them with boundary for their premises.
 
     System: MLTTSigmaId. Layer: syntactic metatheory.
 
@@ -74,39 +74,10 @@ Section ConvCtx.
   Qed.
 
 
-Lemma in_ctx_conv_r Γ' Γ n decl :
-  [|-[de] Γ' ≅ Γ] ->
-  in_ctx Γ n decl ->
-  ∑ decl', (in_ctx Γ' n decl') × ([Γ' |-[de] decl' ≅ decl]).
-Proof.
-  intros Hconv Hin; apply (SubstStability.in_ctx_conv_r (Γ := Γ)); [boundary|exact Hconv|exact Hin].
-Qed.
-
-Lemma in_ctx_conv_l Γ' Γ n decl' :
-  [|-[de] Γ' ≅ Γ] ->
-  in_ctx Γ' n decl' ->
-  ∑ decl, (in_ctx Γ n decl) × ([Γ' |-[de] decl' ≅ decl]).
-Proof.
-  intros Hconv Hin; apply (SubstStability.in_ctx_conv_l (Γ := Γ)); [boundary|now eapply boundary_ctx_conv_l; symmetry|exact Hconv|exact Hin].
-Qed.
-
 End ConvCtx.
 
 Section TypingStronger.
   Context `{!TypingSubst de}.
-
-  Theorem stability1 (Γ : context) A A' :
-    [Γ |- A ≅ A'] ->
-    (forall (T : term), [Γ,, A' |-[de] T] -> [Γ,, A |-[de] T])
-    × (forall (T t : term), [Γ,, A' |-[ de ] t : T] -> [Γ,, A |-[de] t : T])
-    × (forall (T T' : term), [Γ,, A' |-[ de ] T ≅ T'] -> [Γ,, A |-[de] T ≅ T'])
-    × (forall (T t u : term),
-          [Γ,, A' |-[ de ] t ≅ u : T] -> [Γ,, A |-[de] t ≅ u : T]).
-  Proof.
-    intros.
-    apply SubstStability.stability1 ; tea.
-    all: boundary.
-  Qed.
 
   Lemma idElimMotiveCtxConv {Γ Γ' A A' x x'} :
     [|- Γ ≅ Γ'] ->

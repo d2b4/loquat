@@ -113,7 +113,7 @@ files (`core.v`, `unscoped.v`) come from Autosubst-OCaml, also MIT.
 | `MLTT/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d` [30] |
 | `MLTT/TypingProperties/Substitution.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d` [31] |
 | `MLTT/TypingProperties/Boundary.v` | adapted | The same file, its section `Boundary` to `boundary_ctx_conv_l`, without the Σ and identity cases |
-| `MLTT/TypingProperties/ConvCtx.v` | adapted | The same file, its sections `ConvCtx` and `TypingStronger`, without `idElimMotiveCtxConv`; `conv_well_subst`, which nothing used, deleted; `ConvCtxTrans`, `in_ctx_conv_r` and `in_ctx_conv_l` by `LibLogRel/SubstStability.v`'s since 2026-11-16 |
+| `MLTT/TypingProperties/ConvCtx.v` | adapted | The same file, its sections `ConvCtx` and `TypingStronger`, without `idElimMotiveCtxConv`; `conv_well_subst`, which nothing used, deleted; `ConvCtxTrans` by `LibLogRel/SubstStability.v`'s since 2026-11-16; `in_ctx_conv_r`, `in_ctx_conv_l` and `stability1` deleted on 2026-11-17, their callers using that file's |
 | `MLTT/TypingProperties/TypeConstructors.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d` [33] |
 | `MLTT/TypingProperties/TypeInjectivity.v` | adapted | LogRel-Coq `theories/TypingProperties/TypeInjectivityConsequences.v` at `9ca549d`; `conv_univ_r`, which nothing used, deleted [34] |
 | `MLTT/TypingProperties/SubjectReduction.v` | adapted | The same file, its section `SubjectReduction`, without the cases of projections and J [35] |

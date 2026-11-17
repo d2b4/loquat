@@ -258,8 +258,8 @@ Section SigIdTermInvariants.
     intros * ? [[? [[->] _]]%termGen' [? [[->] _]]%termGen'].
     split.
     1: eassumption.
-    eapply stability1 ; tea.
-    now constructor.
+    SubstStability.eapply_stability1 de ; tea.
+    all: now constructor.
   Qed.
 
   Lemma termSigCongAlg_concl (Γ : context) (A B A' B' : term) :

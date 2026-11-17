@@ -20,7 +20,7 @@ From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeBoundaries
   DeclarativeInstance.
 From Loquat.MLTTSigmaId.Algorithmic Require Import BundledInstances BundledConv
   ConvSoundness ConvProperties.
-From Loquat.LibLogRel Require SubstSingle SubstElimSucc.
+From Loquat.LibLogRel Require SubstSingle SubstElimSucc SubstStability.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -121,7 +121,8 @@ Section Transitivity.
       inversion Hconv ; subst ; clear Hconv ; refold.
       split.
       + now econstructor.
-      + eapply in_ctx_conv_l in Hin as [? [Hin ]]; tea.
+      + eapply (SubstStability.in_ctx_conv_l (Γ := Δ)) in Hin as [? [Hin ]] ;
+          [|boundary|now eapply boundary_ctx_conv_l; symmetry|tea].
         eapply in_ctx_inj in Hin.
         2: clear Hin ; tea.
         now subst.

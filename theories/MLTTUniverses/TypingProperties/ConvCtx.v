@@ -1,8 +1,7 @@
 (** Stability of the declarative judgments of D3 under context
     conversion, without premises on the contexts: convertible contexts
     are well-formed, context conversion is symmetric and transitive,
-    the variables of convertible contexts have convertible types, the
-    contexts of J's motive at convertible arguments are convertible,
+    the contexts of J's motive at convertible arguments are convertible,
     and generation up to conversion. D3's boundary lemmas are
     [inhabited] statements, so these are too.
 
@@ -12,9 +11,10 @@
     ConvCtx and TypingStronger and its lemma _idElimMotiveCtxConv, as
     adapted for D2 in
     MLTTSigmaId.TypingProperties.ConvCtx. conv_ctx_wf is written here:
-    LogRel-Coq reads it off its boundary lemmas. The proofs of
-    conv_ctx_trans and in_ctx_conv_r are LibLogRel's SubstStability's,
-    generic over the terms, used directly.
+    LogRel-Coq reads it off its boundary lemmas. The proof of
+    conv_ctx_trans is LibLogRel's SubstStability's, generic over the
+    terms, used directly. That module's in_ctx_conv_r is not restated
+    here: its callers use it with conv_ctx_wf for its premise.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
 
@@ -77,17 +77,6 @@ Lemma conv_ctx_trans {Γ1 Γ2 Γ3} :
 Proof.
   intros H1 H2; destruct (conv_ctx_wf H1) as [[wf1 _]].
   constructor; exact (SubstStability.conv_ctx_trans wf1 H1 H2).
-Qed.
-
-(** ** Variables of convertible contexts *)
-
-Lemma in_ctx_conv_r Γ' Γ n decl :
-  [|-[de] Γ' ≅ Γ] ->
-  in_ctx Γ n decl ->
-  inhabited (∑ decl', (in_ctx Γ' n decl') × ([Γ' |-[de] decl' ≅ decl])).
-Proof.
-  intros Hconv Hin; destruct (conv_ctx_wf Hconv) as [[wf _]].
-  constructor; exact (SubstStability.in_ctx_conv_r wf Hconv Hin).
 Qed.
 
 (** ** Changing the last type of a context *)

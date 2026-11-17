@@ -121,7 +121,7 @@ from the library `LibLogRel` rather than copied.
 | `MLTTSigmaId/TypingProperties/PropertiesDefinition.v` | adapted | LogRel-Coq `theories/TypingProperties/PropertiesDefinition.v` at `9ca549d` [46] |
 | `MLTTSigmaId/TypingProperties/Substitution.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d` [47] |
 | `MLTTSigmaId/TypingProperties/Boundary.v` | adapted | The same file, from `idElimMotiveCtx` to `conv_ctx_refl_l`; over 250 lines, kept whole as one subject; `conv_ctx_refl_l`, which nothing used, deleted on 2026-11-04 |
-| `MLTTSigmaId/TypingProperties/ConvCtx.v` | adapted | The same file, its sections `ConvCtx` and `TypingStronger`; `conv_well_subst`, which nothing used, deleted on 2026-11-04; `ConvCtxTrans`, `in_ctx_conv_r` and `in_ctx_conv_l` by `LibLogRel/SubstStability.v`'s since 2026-11-16 |
+| `MLTTSigmaId/TypingProperties/ConvCtx.v` | adapted | The same file, its sections `ConvCtx` and `TypingStronger`; `conv_well_subst`, which nothing used, deleted on 2026-11-04; `ConvCtxTrans` by `LibLogRel/SubstStability.v`'s since 2026-11-16; `in_ctx_conv_r`, `in_ctx_conv_l` and `stability1` deleted on 2026-11-17, their callers using that file's |
 | `MLTTSigmaId/TypingProperties/TypeConstructors.v` | adapted | LogRel-Coq `theories/TypingProperties/LogRelConsequences.v` at `9ca549d` [48] |
 | `MLTTSigmaId/TypingProperties/TypeInjectivity.v` | adapted | LogRel-Coq `theories/TypingProperties/TypeInjectivityConsequences.v` at `9ca549d` [49] |
 | `MLTTSigmaId/TypingProperties/SubjectReduction.v` | adapted | The same file, its section `SubjectReduction` [50] |

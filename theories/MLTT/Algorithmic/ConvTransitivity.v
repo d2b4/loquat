@@ -19,7 +19,7 @@ From Loquat.MLTT Require Import GenericAll DeclarativeTyping DeclarativeInstance
 From Loquat.MLTT.TypingProperties Require Import DeclarativeProperties DeclarativeBoundaries PropertiesDefinition WeakDeclarativeInstance Boundary ConvCtx TypeInjectivity SubjectReduction NeutralConv DeclarativeInstance.
 From Loquat.MLTT.Algorithmic Require Import BundledInstances BundledConv
   ConvProperties.
-From Loquat.LibLogRel Require SubstSingle.
+From Loquat.LibLogRel Require SubstSingle SubstStability.
 
 Import DeclarativeTypingProperties AlgorithmicTypedConvData
   BundledTypingData.
@@ -106,7 +106,8 @@ Section Transitivity.
       inversion Hconv ; subst ; clear Hconv ; refold.
       split.
       + now econstructor.
-      + eapply in_ctx_conv_l in Hin as [? [Hin ]]; tea.
+      + eapply (SubstStability.in_ctx_conv_l (Γ := Δ)) in Hin as [? [Hin ]] ;
+          [|boundary|now eapply boundary_ctx_conv_l; symmetry|tea].
         eapply in_ctx_inj in Hin.
         2: clear Hin ; tea.
         now subst.

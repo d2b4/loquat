@@ -51,8 +51,8 @@ Section PremisePreserveRed.
     }
     do 2 eexists ; split.
     - now eapply redty_sound.
-    - now econstructor ; [eapply stability1|..] ; cycle 1.
-    - now econstructor ; [eapply stability1|..].
+    - now econstructor ; [SubstStability.eapply_stability1 de ; [boundary|..]|..] ; cycle 1.
+    - now econstructor ; [SubstStability.eapply_stability1 de ; [boundary|..]|..].
   Qed.
 
   Lemma LamNeUAlg_prem0_red Γ T A t n' :
@@ -63,7 +63,7 @@ Section PremisePreserveRed.
     eapply red_compl_prod_l in Hconv as (A''&B''&[Hred]).
     do 2 eexists ; split.
     - now eapply redty_sound.
-    - now econstructor ; [eapply stability1 |..].
+    - now econstructor ; [SubstStability.eapply_stability1 de ; [boundary|..] |..].
     - eapply typing_eta' ; econstructor ; tea.
       now eapply RedConvTyC.
   Qed.
@@ -78,7 +78,7 @@ Section PremisePreserveRed.
     - now eapply redty_sound.
     - eapply typing_eta' ; econstructor ; tea.
       now eapply RedConvTyC.
-    - now econstructor ; [eapply stability1 | ..].
+    - now econstructor ; [SubstStability.eapply_stability1 de ; [boundary|..] | ..].
   Qed.
 
 End PremisePreserveRed.
