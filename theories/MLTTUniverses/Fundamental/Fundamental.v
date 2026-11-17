@@ -20,8 +20,8 @@ From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Reduction.
 From Loquat.MLTTUniverses.Validity Require Import Structural.
-From Loquat.MLTTUniverses.Validity.Introductions Require Import Universe Var Pi
-  Lambda Eta Nat Empty Sigma SigmaPair SigmaEta Id IdElim Decoding LiftCodes.
+From Loquat.MLTTUniverses.Validity.Introductions Require Import Universe Pi
+  Lambda Nat Empty Sigma SigmaPair Id IdElim Decoding LiftCodes.
 From Loquat.LibLogRel Require Import FundamentalCasesTypingProp
   FundamentalCasesTypingSigIdProp FundamentalCasesTypingCodesProp
   FundamentalCasesConvProp

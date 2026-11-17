@@ -3,15 +3,18 @@
     transitive and hold at every higher level, terms valid at a type
     are valid at any type valid-convertible to it, a valid type
     extends a valid context, and the last type of a context may be
-    replaced by a valid-convertible one. All are instances of
-    LibLogRel's ValidityStructuralProp.v.
+    replaced by a valid-convertible one, and a variable of a valid
+    context is valid at its type. All are instances of LibLogRel's
+    ValidityStructuralProp.v, the last of ValidityIntroVarProp.v.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
     theories/Validity/Irrelevance.v (irrelevanceSubst, symValidTy and
     the symmetry, transitivity and conversion of valid judgments),
     theories/Validity/Properties.v and theories/Validity/Validity.v
-    (validSnoc) at commit 9ca549d, for D5's validity.
+    (validSnoc) and theories/Validity/Introductions/Var.v (varnValid,
+    by induction on the context's validity and on the variable's
+    position) at commit 9ca549d, for D5's validity.
 
     The file is D3's MLTTUniverses.Validity.Structural, with its
     imports giving D5's terms and judgments, and with VTyEq_at,
@@ -29,7 +32,7 @@ From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 
 From Loquat.MLTTTarget.LogicalRelation Require Import Reduction.
 From Loquat.MLTTTarget.Validity Require Import Validity.
-From Loquat.LibLogRel Require ValidityStructuralProp.
+From Loquat.LibLogRel Require ValidityStructuralProp ValidityIntroVarProp.
 
 Section Structural.
   Context `{GenericTypingProperties}.
@@ -126,5 +129,13 @@ Section Structural.
   Lemma VTmEq_ctx_conv {l Γ Γ' t u A S} :
     VCtx Γ S -> VCtx Γ' S -> [Γ ||-v<l> t ≅ u : A] -> [Γ' ||-v<l> t ≅ u : A].
   Proof. exact (Lib ValidityStructuralProp.VTmEq_ctx_conv_prop). Qed.
+
+  (** ** Variables *)
+
+  (** A variable of a valid context is valid at its type, at the level
+      at which the context's validity makes that type reducible. *)
+  Theorem VTmEq_var {Γ n A} :
+    [||-v Γ] -> in_ctx Γ n A -> exists l, [Γ ||-v<l> tRel n : A].
+  Proof. exact (ValidityIntroVarProp.VTmEq_var_prop RedTyEq RedTmEq). Qed.
 
 End Structural.

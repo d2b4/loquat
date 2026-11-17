@@ -170,7 +170,6 @@ identical theories/MLTTTarget/Validity/Substitution.v theories/MLTTUniverses/Val
 identical theories/MLTTTarget/Validity/Validity.v theories/MLTTUniverses/Validity/Validity.v
 identical theories/MLTTTarget/Validity/Introductions/Decoding.v theories/MLTTUniverses/Validity/Introductions/Decoding.v
 identical theories/MLTTTarget/Validity/Introductions/Empty.v theories/MLTTUniverses/Validity/Introductions/Empty.v
-identical theories/MLTTTarget/Validity/Introductions/Eta.v theories/MLTTUniverses/Validity/Introductions/Eta.v
 identical theories/MLTTTarget/Validity/Introductions/Id.v theories/MLTTUniverses/Validity/Introductions/Id.v
 identical theories/MLTTTarget/Validity/Introductions/IdElim.v theories/MLTTUniverses/Validity/Introductions/IdElim.v
 identical theories/MLTTTarget/Validity/Introductions/Lambda.v theories/MLTTUniverses/Validity/Introductions/Lambda.v
@@ -178,8 +177,6 @@ identical theories/MLTTTarget/Validity/Introductions/LiftCodes.v theories/MLTTUn
 identical theories/MLTTTarget/Validity/Introductions/Nat.v theories/MLTTUniverses/Validity/Introductions/Nat.v
 identical theories/MLTTTarget/Validity/Introductions/Pi.v theories/MLTTUniverses/Validity/Introductions/Pi.v
 identical theories/MLTTTarget/Validity/Introductions/Sigma.v theories/MLTTUniverses/Validity/Introductions/Sigma.v
-identical theories/MLTTTarget/Validity/Introductions/SigmaEta.v theories/MLTTUniverses/Validity/Introductions/SigmaEta.v
 identical theories/MLTTTarget/Validity/Introductions/SigmaPair.v theories/MLTTUniverses/Validity/Introductions/SigmaPair.v
 identical theories/MLTTTarget/Validity/Introductions/Universe.v theories/MLTTUniverses/Validity/Introductions/Universe.v
-identical theories/MLTTTarget/Validity/Introductions/Var.v theories/MLTTUniverses/Validity/Introductions/Var.v
 identical theories/MLTTTarget/AxiomsTyping.v theories/MLTTUnivalence/AxiomsTyping.v

@@ -406,7 +406,7 @@ Print Assumptions Loquat.MLTTUniverses.Validity.Escape.VTyEq_escape.
 Print Assumptions Loquat.MLTTUniverses.Validity.Escape.VTmEq_escape.
 
 From Loquat.MLTTUniverses.Validity Require Structural.
-From Loquat.MLTTUniverses.Validity.Introductions Require Var Universe.
+From Loquat.MLTTUniverses.Validity.Introductions Require Universe.
 
 Print Assumptions Loquat.MLTTUniverses.Validity.Structural.VTyEq_sym.
 Print Assumptions Loquat.MLTTUniverses.Validity.Structural.VTyEq_trans.
@@ -417,14 +417,14 @@ Print Assumptions Loquat.MLTTUniverses.Validity.Structural.VTmEq_cumu.
 Print Assumptions Loquat.MLTTUniverses.Validity.Structural.VTmEq_conv.
 Print Assumptions Loquat.MLTTUniverses.Validity.Structural.VTmEq_ty.
 Print Assumptions Loquat.MLTTUniverses.Validity.Structural.VCtx_snoc.
-Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Var.VTmEq_var.
+Print Assumptions Loquat.MLTTUniverses.Validity.Structural.VTmEq_var.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Universe.VTyEq_U.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Universe.VTyEq_El.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Universe.VTmEq_cLift.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Universe.VTyEq_El_lift.
 
 From Loquat.MLTTUniverses.Validity Require Substitution.
-From Loquat.MLTTUniverses.Validity.Introductions Require Nat Empty Pi Lambda Eta.
+From Loquat.MLTTUniverses.Validity.Introductions Require Nat Empty Pi Lambda.
 
 Print Assumptions Loquat.MLTTUniverses.Validity.Substitution.VCtx_scons.
 Print Assumptions Loquat.MLTTUniverses.Validity.Substitution.VCtx_up.
@@ -445,7 +445,7 @@ Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Pi.VTmEq_app.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Pi.VTmEq_cProd.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Lambda.VTmEq_lam.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Lambda.VTmEq_beta.
-Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Eta.VTmEq_eta.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Lambda.VTmEq_eta.
 
 From Loquat.MLTTUniverses.Validity.Introductions Require Sigma SigmaPair.
 
@@ -486,11 +486,9 @@ Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.LiftCodes.VTmEq_cL
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.LiftCodes.VTmEq_cLift_cSig.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.LiftCodes.VTmEq_cLift_cId.
 
-From Loquat.MLTTUniverses.Validity.Introductions Require SigmaEta.
-
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Nat.VTmEq_natElim_zero.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Nat.VTmEq_natElim_succ.
-Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.SigmaEta.VTmEq_pair_eta.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Sigma.VTmEq_pair_eta.
 Print Assumptions Loquat.MLTTUniverses.TypingProperties.Substitution.typing_subst1.
 
 From Loquat.MLTTUniverses.Fundamental Require Fundamental.
@@ -808,7 +806,7 @@ Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.SumElim.RedTmE
 
 From Loquat.MLTTTarget.Validity Require Validity Properties Escape Structural
   Substitution Expansion.
-From Loquat.MLTTTarget.Validity.Introductions Require Var Universe.
+From Loquat.MLTTTarget.Validity.Introductions Require Universe.
 
 Print Assumptions Loquat.MLTTTarget.Validity.Validity.valid_empty.
 Print Assumptions Loquat.MLTTTarget.Validity.Properties.VCtx_irrel.
@@ -830,14 +828,14 @@ Print Assumptions Loquat.MLTTTarget.Validity.Structural.VTmEq_cumu.
 Print Assumptions Loquat.MLTTTarget.Validity.Structural.VTmEq_conv.
 Print Assumptions Loquat.MLTTTarget.Validity.Structural.VTmEq_ty.
 Print Assumptions Loquat.MLTTTarget.Validity.Structural.VCtx_snoc.
-Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Var.VTmEq_var.
+Print Assumptions Loquat.MLTTTarget.Validity.Structural.VTmEq_var.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Universe.VTyEq_U.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Universe.VTyEq_El.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Universe.VTmEq_cLift.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Universe.VTyEq_El_lift.
 
-From Loquat.MLTTTarget.Validity.Introductions Require Empty Nat Pi Lambda Eta
-  Sigma SigmaPair SigmaEta Id IdElim Unit Bool Sum SumElim Decoding LiftCodes
+From Loquat.MLTTTarget.Validity.Introductions Require Empty Nat Pi Lambda
+  Sigma SigmaPair Id IdElim Unit Bool Sum SumElim Decoding LiftCodes
   CodesUnitBoolSum.
 
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Nat.VTyEq_nat.
@@ -855,7 +853,7 @@ Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Pi.VTmEq_app.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Pi.VTmEq_cProd.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Lambda.VTmEq_lam.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Lambda.VTmEq_beta.
-Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Eta.VTmEq_eta.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Lambda.VTmEq_eta.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Sigma.VTyEq_sig.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Sigma.VTmEq_fst.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Sigma.VTmEq_snd.
@@ -912,7 +910,7 @@ Print Assumptions Loquat.MLTTTarget.Validity.Introductions.CodesUnitBoolSum.VTmE
 From Loquat.MLTTTarget.Fundamental Require Fundamental.
 
 Print Assumptions Loquat.MLTTTarget.Fundamental.Fundamental.Fundamental.
-Print Assumptions Loquat.MLTTTarget.Validity.Introductions.SigmaEta.VTmEq_pair_eta.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Sigma.VTmEq_pair_eta.
 Print Assumptions Loquat.MLTTTarget.Validity.Substitution.VCtx_scons.
 Print Assumptions Loquat.MLTTTarget.Validity.Substitution.VCtx_up.
 Print Assumptions Loquat.MLTTTarget.Validity.Substitution.VTyEq_subst1.

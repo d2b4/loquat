@@ -1,13 +1,15 @@
 (** Validity of D5's Σ types: the Σ type of a valid domain and a
     codomain valid over it is valid, and so are the projections of
-    valid terms of a Σ type and the code [cSig] of valid codes. The
-    theorems are instances of LibLogRel's ValidityIntroSigmaProp.v, and
-    that for the code of ValidityIntroPiProp.v's lemma for codes.
+    valid terms of a Σ type, the code [cSig] of valid codes, and the
+    η-expansion of a valid term of a Σ type. The theorems are instances
+    of LibLogRel's ValidityIntroSigmaProp.v, that for the code of
+    ValidityIntroPiProp.v's lemma for codes, and that for η of
+    ValidityIntroSigmaEtaProp.v's.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Validity/Introductions/Sigma.v at commit 9ca549d
-    (SigValid, SigValidU, fstValid, sndValid). As for Π, D5's validity
+    (SigValid, SigValidU, fstValid, sndValid, sigEtaValid). As for Π, D5's validity
     is not indexed by derivations, so the inversions validΣdom and
     validΣcod are not needed.
 
@@ -24,10 +26,11 @@ From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.LogicalRelation Require Import Neutral.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
-  Universe Sigma Codes.
+  Universe Sigma SigmaEta Codes.
 From Loquat.MLTTTarget.LogicalRelation Require Import Reduction.
 From Loquat.MLTTTarget.Validity Require Import Validity.
-From Loquat.LibLogRel Require ValidityIntroPiProp ValidityIntroSigmaProp.
+From Loquat.LibLogRel Require ValidityIntroPiProp ValidityIntroSigmaProp
+  ValidityIntroSigmaEtaProp.
 
 Section Sigma.
   Context `{GenericTypingProperties}.
@@ -79,6 +82,18 @@ Section Sigma.
       cSig (fun _ _ _ => eq_refl) RedTyEq RedTmEq
       (fun _ _ _ wfΓ hj => RedTyEq_U wfΓ hj)
       (fun _ _ _ _ _ _ _ wfΓ hj ha hb => RedTmEq_cSig wfΓ hj ha hb)).
+  Qed.
+
+  (** η for pairs: the η-expansion of a valid term of a Σ type is
+      valid-equal to it. The relation's η for pairs needs only the Σ
+      type's reducibility, so no validity of its parts is assumed. *)
+  Theorem VTmEq_pair_eta {l Γ F G p} :
+    [Γ ||-v<l> p : tSig F G] ->
+    [Γ ||-v<l> tPair F G (tFst p) (tSnd p) ≅ p : tSig F G].
+  Proof.
+    exact (ValidityIntroSigmaEtaProp.VTmEq_pair_eta_prop (Rel := tRel) (Sig := tSig) (Pair := tPair) (Fst := tFst)
+      (Snd := tSnd) (Id := tId) (Refl := tRefl) (IdElim := tIdElim) (SILaws := SigIdLaws_term) RedTyEq RedTmEq
+      (fun _ _ _ _ _ h => RedTmEq_pair_eta h)).
   Qed.
 
 End Sigma.
