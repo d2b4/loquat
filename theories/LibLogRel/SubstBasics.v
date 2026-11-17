@@ -5,8 +5,9 @@
     binder, the identity and single substitutions are well-typed, and a
     well-typed substitution is convertible to itself. The typing of a
     variable, the reflexivity of term conversion and the inversion of a
-    context extension are hypotheses, which each system gives from its
-    declarative rules.
+    context extension are hypotheses, the class SubstBaseProperties of
+    LibLogRel's SubstProperties, of which each system gives an instance
+    from its declarative rules.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -26,7 +27,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.LibLogRel Require Import Utils JudgmentNotations GenericJudgments
-  GenericProperties TypingBaseProperties.
+  GenericProperties TypingBaseProperties SubstProperties.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws
   RawWeakening WellWeakening ContextAccess.
@@ -47,11 +48,10 @@ Section SubstBasics.
     `{!WfContextProperties (term := term) (ta := ta)}
     `{!TypingBaseProperties (term := term) (ta := ta)}.
 
-  (** The typing of a variable, the reflexivity of term conversion, and
-      the inversion of a context extension. *)
-  Variable ty_var : forall Γ n A, [|- Γ] -> in_ctx Γ n A -> [Γ |- ids n : A].
-  Variable tm_refl : forall Γ t A, [Γ |- t : A] -> [Γ |- t ≅ t : A].
-  Variable consInv : forall Γ A, [|- Γ,, A] -> [|- Γ] × [Γ |- A].
+  (** The basic group of hypotheses: the typing of a variable, the
+      inversion of a context extension, and the reflexivity of term
+      conversion, among others. *)
+  Context `{!SubstBaseProperties (term := term) (ta := ta)}.
 
   Lemma subst_wk {Γ Δ Δ'} (ρ : Δ' ≤ Δ) σ :
     [|- Δ'] -> [Δ |-s σ : Γ] -> [Δ' |-s σ⟨ρ⟩ : Γ].
@@ -84,7 +84,7 @@ Section SubstBasics.
     intros hA hσ; constructor.
     1: exact (well_subst_up _ _ hA hσ).
     eapply typing_meta_conv.
-    1: apply ty_var; [exact (wfc_cons (wfc_wft hA) hA)|constructor].
+    1: apply sbp_var; [exact (wfc_cons (wfc_wft hA) hA)|constructor].
     cbn; rewrite (ren_as_subst _ A[σ]), subst_comp; apply subst_ext.
     intros n; cbn; apply ren_as_subst.
   Qed.
@@ -92,12 +92,12 @@ Section SubstBasics.
   Lemma id_subst {Γ} : [|- Γ] -> [Γ |-s ids : Γ].
   Proof.
     induction Γ as [|A Γ ih]; intros wfΓ; constructor.
-    - destruct (consInv _ _ wfΓ) as [wfΓ' hA].
+    - destruct (sbp_cons _ _ wfΓ) as [wfΓ' hA].
       eapply well_subst_ext; [|exact (well_subst_up A _ hA (ih wfΓ'))].
       intros n; cbn.
       change ((ids n)⟨↑⟩ = ids (↑ n)).
       now rewrite (ren_as_subst _ (ids n)), subst_var.
-    - eapply typing_meta_conv; [apply ty_var; [exact wfΓ|constructor]|].
+    - eapply typing_meta_conv; [apply sbp_var; [exact wfΓ|constructor]|].
       cbn; now rewrite ren_as_subst.
   Qed.
 
@@ -114,6 +114,6 @@ Section SubstBasics.
   (** A well-typed substitution is convertible to itself. *)
   Lemma subst_refl {Γ Δ σ} : [Γ |-s σ : Δ] -> [Γ |-s σ ≅ σ : Δ].
   Proof.
-    induction 1; constructor; [assumption|now apply tm_refl].
+    induction 1; constructor; [assumption|now apply sbp_tmrefl].
   Qed.
 End SubstBasics.

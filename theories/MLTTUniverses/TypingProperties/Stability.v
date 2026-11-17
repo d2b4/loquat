@@ -18,7 +18,9 @@
     substitution theorem, by induction on derivations, so they take no
     class of properties as a parameter. All but the section ElimSuccHyp
     are instances of LibLogRel's SubstStability, where their proofs
-    are, generic over the terms.
+    are, generic over the terms; the file gives the instance of
+    LibLogRel's SubstProperties.SubstTheoremProperties at the
+    substitution theorem.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
 
@@ -33,33 +35,27 @@ From Loquat.MLTTUniverses.TypingProperties Require Import
 
 Import DeclarativeTypingData WeakDeclarativeTypingProperties.
 
+From Loquat.LibLogRel Require Import SubstProperties.
 From Loquat.LibLogRel Require SubstStability.
 
-(** The library's hypotheses at the declarative rules and D3's
-    substitution theorem. *)
-Local Notation h_var := (fun _ _ _ wfΓ hin => wfVar wfΓ hin).
-Local Notation h_cons := SubstitutionBasics.h_cons.
-Local Notation h_refl := (fun _ _ h => TypeRefl h).
-Local Notation h_ty :=
-  (fun _ _ _ _ wfΔ hσ h => fst (snd typing_subst) _ _ h _ _ wfΔ hσ).
-Local Notation h_tm :=
-  (fun _ _ _ _ _ wfΔ hσ h => fst (snd (snd typing_subst)) _ _ _ h _ _ wfΔ hσ).
-Local Notation h_tyeq :=
-  (fun _ _ _ _ _ wfΔ hσ h =>
-    fst (snd (snd (snd typing_subst))) _ _ _ h _ _ wfΔ hσ).
-Local Notation h_tmeq :=
-  (fun _ _ _ _ _ _ wfΔ hσ h =>
-    snd (snd (snd (snd typing_subst))) _ _ _ _ h _ _ wfΔ hσ).
-Local Notation Stab X :=
-  (X h_var h_cons h_refl h_ty h_tm h_tyeq h_tmeq).
-Local Notation Basic X := (X h_var h_cons h_refl).
+(** The substitution theorem, a hypothesis of the library
+    (LibLogRel's SubstProperties). *)
+#[export] Instance SubstTheoremProperties_de :
+  SubstTheoremProperties (term := term) (ta := de).
+Proof.
+  constructor; intros * wfΔ hσ h.
+  - exact (fst (snd typing_subst) _ _ h _ _ wfΔ hσ).
+  - exact (fst (snd (snd typing_subst)) _ _ _ h _ _ wfΔ hσ).
+  - exact (fst (snd (snd (snd typing_subst))) _ _ _ h _ _ wfΔ hσ).
+  - exact (snd (snd (snd (snd typing_subst))) _ _ _ _ h _ _ wfΔ hσ).
+Qed.
 
 (** ** Reflexivity of context conversion *)
 
 Lemma ctx_refl Γ :
   [|- Γ] ->
   [|- Γ ≅ Γ].
-Proof. exact (Basic SubstStability.ctx_refl). Qed.
+Proof. exact SubstStability.ctx_refl. Qed.
 
 (** ** Stability *)
 
@@ -79,25 +75,25 @@ Section Stability.
   Proof.
     red; prod_splitter.
     - intros; exact I.
-    - intros * h; exact (Stab SubstStability.stability_ty h).
-    - intros * h; exact (Stab SubstStability.stability_tm h).
-    - intros * h; exact (Stab SubstStability.stability_tyeq h).
-    - intros * h; exact (Stab SubstStability.stability_tmeq h).
+    - intros * h; exact (SubstStability.stability_ty h).
+    - intros * h; exact (SubstStability.stability_tm h).
+    - intros * h; exact (SubstStability.stability_tyeq h).
+    - intros * h; exact (SubstStability.stability_tmeq h).
   Qed.
 
   Definition _convCtxSym {Γ Δ} : [|- Δ] -> [|- Γ] -> [|- Δ ≅ Γ] -> [|- Γ ≅ Δ].
-  Proof. exact (Stab SubstStability.conv_ctx_sym). Qed.
+  Proof. exact SubstStability.conv_ctx_sym. Qed.
 
 End Stability.
 
 (** Transitivity of context conversion and the variables of convertible
     contexts, with redundant hypotheses on the well-formed contexts. *)
 Lemma _convCtxTrans {Γ1 Γ2 Γ3} : [|- Γ1] -> [|- Γ1 ≅ Γ2] -> [|- Γ2 ≅ Γ3] -> [|- Γ1 ≅ Γ3].
-Proof. exact (Stab SubstStability.conv_ctx_trans). Qed.
+Proof. exact SubstStability.conv_ctx_trans. Qed.
 
 Lemma _in_ctx_conv_r {Γ' Γ n decl} : [|- Γ'] -> [|- Γ' ≅ Γ] -> in_ctx Γ n decl ->
   ∑ decl', (in_ctx Γ' n decl') × [Γ' |- decl' ≅ decl].
-Proof. exact (Basic SubstStability.in_ctx_conv_r). Qed.
+Proof. exact SubstStability.in_ctx_conv_r. Qed.
 
 (** Changing the last type of a context to a convertible one. *)
 Theorem _stability1 (Γ : context) A A' :
@@ -108,7 +104,7 @@ Theorem _stability1 (Γ : context) A A' :
   × (forall (T T' : term), [Γ,, A' |-[ de ] T ≅ T'] -> [Γ,, A |-[de] T ≅ T'])
   × (forall (T t u : term),
         [Γ,, A' |-[ de ] t ≅ u : T] -> [Γ,, A |-[de] t ≅ u : T]).
-Proof. exact (Stab SubstStability.stability1). Qed.
+Proof. exact SubstStability.stability1. Qed.
 
 (** ** The successor case of the recursor *)
 

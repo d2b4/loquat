@@ -11,7 +11,9 @@
     that file. well_subst_lift and well_subst_single are written here.
 
     The four lemmas are instances of LibLogRel's SubstBasics, where
-    their proofs are, generic over the terms.
+    their proofs are, generic over the terms; the file gives the
+    instance of LibLogRel's SubstProperties.SubstBaseProperties at the
+    declarative rules.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
 
@@ -21,14 +23,22 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping.
 From Loquat.MLTTUniverses.TypingProperties Require Import WeakDeclarativeInstance.
+From Loquat.LibLogRel Require Import SubstProperties.
 From Loquat.LibLogRel Require SubstBasics.
 
 Import WeakDeclarativeTypingProperties.
 
-(** The library's hypotheses at the declarative rules. *)
-Local Notation h_var := (fun _ _ _ wfΓ hin => wfVar wfΓ hin).
-Local Lemma h_cons Γ A : [|- Γ ,, A] -> [|- Γ] × [Γ |- A].
-Proof. intros h; inversion h; split; assumption. Qed.
+(** The library's basic hypotheses (LibLogRel's SubstProperties) at
+    the declarative rules. *)
+#[export] Instance SubstBaseProperties_de :
+  SubstBaseProperties (term := term) (ta := de).
+Proof.
+  constructor.
+  - intros * wfΓ hin; exact (wfVar wfΓ hin).
+  - intros * h; inversion h; split; assumption.
+  - intros * h; exact (TypeRefl h).
+  - intros * h; exact (TermRefl h).
+Qed.
 
 Corollary well_subst_up (Γ Δ : context) A σ :
   [Δ |- A] ->
@@ -41,16 +51,16 @@ Lemma well_subst_lift (Γ Δ : context) A σ :
   [Δ |- A[σ]] ->
   [Δ |-s σ : Γ] ->
   [Δ ,, A[σ] |-s up_term_term σ : Γ ,, A].
-Proof. exact (SubstBasics.well_subst_lift h_var A σ). Qed.
+Proof. exact (SubstBasics.well_subst_lift A σ). Qed.
 
 Lemma id_subst (Γ : context) :
   [|- Γ] ->
   [Γ |-s tRel : Γ].
-Proof. exact (SubstBasics.id_subst h_var h_cons). Qed.
+Proof. exact SubstBasics.id_subst. Qed.
 
 (** The substitution of one term for the last variable. *)
 Lemma well_subst_single (Γ : context) A a :
   [|- Γ] ->
   [Γ |- a : A] ->
   [Γ |-s a.. : Γ ,, A].
-Proof. exact (SubstBasics.well_subst_single h_var h_cons A a). Qed.
+Proof. exact (SubstBasics.well_subst_single A a). Qed.

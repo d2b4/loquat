@@ -22,7 +22,7 @@ From Loquat.MLTTSigmaId Require Import GenericAll DeclarativeTyping
   DeclarativeInduction.
 From Loquat.MLTTSigmaId.TypingProperties Require Import DeclarativeBoundaries
   WeakDeclarativeInstance PropertiesDefinition SubstConsequences.
-From Loquat.LibLogRel Require SubstStability.
+From Loquat.LibLogRel Require SubstBasics SubstStability SubstSingle.
 
 Set Printing Primitive Projection Parameters.
 
@@ -33,20 +33,6 @@ Import WeakDeclarativeTypingProperties.
 Section Stability.
 
   Context `{!TypingSubst de}.
-
-  (** The library's hypotheses at the declarative rules and the
-      substitution theorem. *)
-  Local Notation h_var := (fun _ _ _ wfΓ hin => wfVar wfΓ hin).
-  Local Notation h_refl := (fun _ _ h => TypeRefl h).
-  Local Notation h_ty := (fun _ _ _ _ wfΔ hσ h => ty_subst wfΔ hσ h).
-  Local Notation h_tm := (fun _ _ _ _ _ wfΔ hσ h => tm_subst wfΔ hσ h).
-  Local Notation h_tyeq :=
-    (fun _ _ _ _ _ wfΔ hσ h => ty_conv_subst wfΔ (subst_refl _ _ _ hσ) h).
-  Local Notation h_tmeq :=
-    (fun _ _ _ _ _ _ wfΔ hσ h => tm_conv_subst wfΔ (subst_refl _ _ _ hσ) h).
-  Local Notation Stab X := (X h_var SubstConsequences.h_cons h_refl h_ty h_tm
-    h_tyeq h_tmeq).
-  Local Notation Basic X := (X h_var SubstConsequences.h_cons h_refl).
 
   Let PCon (Γ : context) := True.
   Let PTy (Γ : context) (A : term) := forall Δ,
@@ -62,27 +48,27 @@ Section Stability.
   Proof.
     red; prod_splitter.
     - intros; exact I.
-    - intros * h; exact (Stab SubstStability.stability_ty h).
-    - intros * h; exact (Stab SubstStability.stability_tm h).
-    - intros * h; exact (Stab SubstStability.stability_tyeq h).
-    - intros * h; exact (Stab SubstStability.stability_tmeq h).
+    - intros * h; exact (SubstStability.stability_ty h).
+    - intros * h; exact (SubstStability.stability_tm h).
+    - intros * h; exact (SubstStability.stability_tyeq h).
+    - intros * h; exact (SubstStability.stability_tmeq h).
   Qed.
 
   Definition _convCtxSym {Γ Δ} : [|- Δ] -> [|- Γ] -> [|- Δ ≅ Γ] -> [|- Γ ≅ Δ].
-  Proof. exact (Stab SubstStability.conv_ctx_sym). Qed.
+  Proof. exact SubstStability.conv_ctx_sym. Qed.
 
   (** Transitivity of context conversion and the variables of convertible
       contexts, with redundant hypotheses on the well-formed contexts. *)
   Lemma _convCtxTrans {Γ1 Γ2 Γ3} : [|- Γ1] -> [|- Γ1 ≅ Γ2] -> [|- Γ2 ≅ Γ3] -> [|- Γ1 ≅ Γ3].
-  Proof. exact (Stab SubstStability.conv_ctx_trans). Qed.
+  Proof. exact SubstStability.conv_ctx_trans. Qed.
 
   Lemma _in_ctx_conv_r {Γ' Γ n decl} : [|- Γ'] -> [|- Γ' ≅ Γ] -> in_ctx Γ n decl ->
     ∑ decl', (in_ctx Γ' n decl') × [Γ' |- decl' ≅ decl].
-  Proof. exact (Basic SubstStability.in_ctx_conv_r). Qed.
+  Proof. exact SubstStability.in_ctx_conv_r. Qed.
 
   Lemma _in_ctx_conv_l {Γ' Γ n decl'} : [|- Γ'] -> [|- Γ] -> [|- Γ' ≅ Γ] -> in_ctx Γ' n decl' ->
     ∑ decl, (in_ctx Γ n decl) × [Γ' |- decl' ≅ decl].
-  Proof. exact (Stab SubstStability.in_ctx_conv_l). Qed.
+  Proof. exact SubstStability.in_ctx_conv_l. Qed.
 
 End Stability.
 
@@ -106,8 +92,8 @@ Section ElimSuccHyp.
     econstructor.
     - bsimpl.
       eapply well_subst_ext.
-      2: eapply well_subst_up.
-      3: eapply id_subst ; tea.
+      2: eapply SubstBasics.well_subst_up.
+      3: eapply SubstBasics.id_subst ; tea.
       2: now econstructor.
       now bsimpl.
     - cbn.
@@ -129,7 +115,7 @@ Section ElimSuccHyp.
     2: constructor.
     1-2: now constructor.
     eapply convty_simple_arr; tea.
-    eapply typing_substmap1; tea.
+    eapply SubstSingle.typing_substmap1; tea.
     do 2 constructor; refine (wfVar _ (in_here _ _)).
     constructor; boundary.
   Qed.

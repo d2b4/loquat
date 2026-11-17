@@ -54,7 +54,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/TypingProperties/DeclarativeProperties.v` | adapted | `MLTTUniverses/TypingProperties/DeclarativeProperties.v`, from the same LogRel-Coq file [17] |
 | `MLTTTarget/TypingProperties/DeclarativeBoundaries.v` | adapted | `MLTTUniverses/TypingProperties/DeclarativeBoundaries.v`, from the same file |
 | `MLTTTarget/TypingProperties/WeakDeclarativeInstance.v` | adapted | `MLTTUniverses/TypingProperties/WeakDeclarativeInstance.v`, from the same file [18] |
-| `MLTTTarget/TypingProperties/SubstitutionBasics.v` | adapted | `MLTTUniverses/TypingProperties/SubstitutionBasics.v`, unchanged but for its imports, from LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d`; its lemmas instances of `LibLogRel/SubstBasics.v`'s since 2026-11-16 |
+| `MLTTTarget/TypingProperties/SubstitutionBasics.v` | adapted | `MLTTUniverses/TypingProperties/SubstitutionBasics.v`, unchanged but for its imports, from LogRel-Coq `theories/TypingProperties/SubstConsequences.v` at `9ca549d`; its lemmas instances of `LibLogRel/SubstBasics.v`'s since 2026-11-16; with D3's file, the instance of `LibLogRel/SubstProperties.v`'s `SubstBaseProperties` since 2026-11-16 |
 | `MLTTTarget/TypingProperties/SubstitutionPremises.v` | written | The lemmas and tactics before the induction of `MLTTUniverses/TypingProperties/Substitution.v` [20] |
 | `MLTTTarget/TypingProperties/Substitution.v` | written | `MLTTUniverses/TypingProperties/Substitution.v`, with the cases of unit, booleans, sums and their codes |
 | `MLTTTarget/TypingProperties/Examples.v` | written | `MLTTUniverses/TypingProperties/Examples.v`, with weakening of the eliminator of sums and of η for unit, and substitution into the eliminator of sums |
@@ -155,7 +155,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Algorithmic/ConvProperties.v` | adapted | `MLTTUniverses/Algorithmic/ConvProperties.v`, with the cases of unit, booleans, sums and their codes |
 | `MLTTTarget/Algorithmic/ConvWeakening.v` | adapted | `MLTTUniverses/Algorithmic/ConvWeakening.v`, with the cases of unit, booleans, sums and their codes |
 | `MLTTTarget/Algorithmic/TypingWeakening.v` | adapted | `MLTTUniverses/Algorithmic/TypingWeakening.v`, with the cases of unit, booleans, sums and their codes |
-| `MLTTTarget/TypingProperties/Stability.v` | adapted | `MLTTUniverses/TypingProperties/Stability.v`, unchanged but for its imports; all but its section `ElimSuccHyp` instances of `LibLogRel/SubstStability.v`'s since 2026-11-16 |
+| `MLTTTarget/TypingProperties/Stability.v` | adapted | `MLTTUniverses/TypingProperties/Stability.v`, unchanged but for its imports; all but its section `ElimSuccHyp` instances of `LibLogRel/SubstStability.v`'s since 2026-11-16; with D3's file, the instance of `LibLogRel/SubstProperties.v`'s `SubstTheoremProperties` since 2026-11-16 |
 | `MLTTTarget/TypingProperties/ConvCtx.v` | adapted | `MLTTUniverses/TypingProperties/ConvCtx.v`, unchanged but for its imports; `in_ctx_conv_l`, which nothing used, deleted on 2026-11-05 |
 | `MLTTTarget/TypingProperties/TypeUniqueness.v` | written | `MLTTUniverses/TypingProperties/TypeUniqueness.v`, with the case of the code of sums |
 | `MLTTTarget/Algorithmic/ConvSoundness.v` | adapted | `MLTTUniverses/Algorithmic/ConvSoundness.v`, with the cases of unit, booleans, sums and their codes, and the substitution of the branches of the eliminator of sums |

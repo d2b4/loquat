@@ -38,7 +38,7 @@ Import DeclarativeTypingData WeakDeclarativeTypingProperties
 
 (** A well-typed substitution is convertible to itself. *)
 Lemma subst_refl {Γ Δ σ} : [Γ |-s σ : Δ] -> [Γ |-s σ ≅ σ : Δ].
-Proof. exact (SubstBasics.subst_refl (fun _ _ _ h => TermRefl h)). Qed.
+Proof. exact SubstBasics.subst_refl. Qed.
 
 (** The library's hypotheses at the system's relation over the declarative
     rules. *)

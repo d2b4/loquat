@@ -7,8 +7,9 @@
     two variables (scons2_well_subst, typing_subst2). The four parts of
     the substitution theorem, the typing of a variable, the reflexivity
     of term conversion and the inversion of a context extension are
-    hypotheses, which each system gives from its declarative rules;
-    each lemma takes only those its proof uses.
+    hypotheses, the three classes of LibLogRel's SubstProperties, of
+    which each system gives instances from its declarative rules; each
+    lemma takes only the classes its proof uses.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -27,7 +28,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.LibLogRel Require Import Utils JudgmentNotations GenericJudgments
-  GenericProperties TypingBaseProperties SubstBasics.
+  GenericProperties TypingBaseProperties SubstProperties SubstBasics.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws
   ContextAccess.
@@ -48,22 +49,15 @@ Section SubstSingle.
     `{!WfContextProperties (term := term) (ta := ta)}
     `{!TypingBaseProperties (term := term) (ta := ta)}.
 
-  (** The typing of a variable, the reflexivity of term conversion, and
-      the inversion of a context extension. *)
-  Variable ty_var : forall Γ n A, [|- Γ] -> in_ctx Γ n A -> [Γ |- ids n : A].
-  Variable tm_refl : forall Γ t A, [Γ |- t : A] -> [Γ |- t ≅ t : A].
-  Variable consInv : forall Γ A, [|- Γ,, A] -> [|- Γ] × [Γ |- A].
+  (** The basic group of hypotheses: the typing of a variable, the
+      reflexivity of term conversion, and the inversion of a context
+      extension, among others. *)
+  Context `{!SubstBaseProperties (term := term) (ta := ta)}.
 
-  (** The substitution theorem, its four parts. *)
-  Variable sb_ty : forall Γ Δ σ A,
-    [|- Δ] -> [Δ |-s σ : Γ] -> [Γ |- A] -> [Δ |- A[σ]].
-  Variable sb_tm : forall Γ Δ σ A t,
-    [|- Δ] -> [Δ |-s σ : Γ] -> [Γ |- t : A] -> [Δ |- t[σ] : A[σ]].
-  Variable sb_tyeq : forall Γ Δ σ σ' A B,
-    [|- Δ] -> [Δ |-s σ ≅ σ' : Γ] -> [Γ |- A ≅ B] -> [Δ |- A[σ] ≅ B[σ']].
-  Variable sb_tmeq : forall Γ Δ σ σ' A t u,
-    [|- Δ] -> [Δ |-s σ ≅ σ' : Γ] -> [Γ |- t ≅ u : A] ->
-    [Δ |- t[σ] ≅ u[σ'] : A[σ]].
+  (** The substitution theorem at a well-typed substitution, and its
+      conversions at convertible ones. *)
+  Context `{!SubstTheoremProperties (term := term) (ta := ta)}
+    `{!SubstConvProperties (term := term) (ta := ta)}.
 
   (** ** The substitutions *)
 
@@ -72,7 +66,7 @@ Section SubstSingle.
     [|- Γ] -> [Γ |- a ≅ a' : A] -> [Γ |-s (a .: ids) ≅ (a' .: ids) : Γ ,, A].
   Proof.
     intros wfΓ ha; constructor.
-    - exact (subst_refl tm_refl (id_subst ty_var consInv wfΓ)).
+    - exact (subst_refl (id_subst wfΓ)).
     - cbn; eapply convtm_meta_conv; [exact ha| |reflexivity].
       rewrite (subst_ext _ ids); [apply subst_ids|now intros n].
   Qed.
@@ -83,7 +77,7 @@ Section SubstSingle.
   Proof.
     intros hA.
     eapply well_subst_ext;
-      [|exact (well_subst_up A _ hA (id_subst ty_var consInv (wfc_wft hA)))].
+      [|exact (well_subst_up A _ hA (id_subst (wfc_wft hA)))].
     intros n; cbn.
     change ((ids n)⟨↑⟩ = ids (↑ n)).
     now rewrite (ren_as_subst _ (ids n)), subst_var.
@@ -94,7 +88,7 @@ Section SubstSingle.
     [Γ ,, T |- t : T⟨↑⟩] -> [Γ ,, T |-s (t .: ↑ >> ids) : Γ ,, T].
   Proof.
     intros ht.
-    destruct (consInv _ _ (wfc_ty ht)) as [_ hT].
+    destruct (sbp_cons _ _ (wfc_ty ht)) as [_ hT].
     constructor; [exact (well_subst_shift T hT)|].
     cbn; eapply typing_meta_conv; [exact ht|].
     rewrite ren_as_subst; apply subst_ext; now intros n.
@@ -105,8 +99,8 @@ Section SubstSingle.
     [Γ ,, T |-s (t .: ↑ >> ids) ≅ (t' .: ↑ >> ids) : Γ ,, T].
   Proof.
     intros ht.
-    destruct (consInv _ _ (wfc_convtm ht)) as [_ hT].
-    constructor; [exact (subst_refl tm_refl (well_subst_shift T hT))|].
+    destruct (sbp_cons _ _ (wfc_convtm ht)) as [_ hT].
+    constructor; [exact (subst_refl (well_subst_shift T hT))|].
     cbn; eapply convtm_meta_conv; [exact ht| |reflexivity].
     rewrite ren_as_subst; apply subst_ext; now intros n.
   Qed.
@@ -124,13 +118,13 @@ Section SubstSingle.
     forall (A u v : term), [Γ,, T |- u ≅ v : A] -> [Γ |- u[t..] ≅ v[t'..] : A[t..]]).
   Proof.
     repeat split; intros * Ht * Hty.
-    - exact (sb_ty _ _ _ _ (wfc_ty Ht)
-        (well_subst_single ty_var consInv T t (wfc_ty Ht) Ht) Hty).
-    - exact (sb_tm _ _ _ _ _ (wfc_ty Ht)
-        (well_subst_single ty_var consInv T t (wfc_ty Ht) Ht) Hty).
-    - exact (sb_tyeq _ _ _ _ _ _ (wfc_convtm Ht)
+    - exact (sbp_ty _ _ _ _ (wfc_ty Ht)
+        (well_subst_single T t (wfc_ty Ht) Ht) Hty).
+    - exact (sbp_tm _ _ _ _ _ (wfc_ty Ht)
+        (well_subst_single T t (wfc_ty Ht) Ht) Hty).
+    - exact (sbp_tyconv _ _ _ _ _ _ (wfc_convtm Ht)
         (conv_subst_single T t t' (wfc_convtm Ht) Ht) Hty).
-    - exact (sb_tmeq _ _ _ _ _ _ _ (wfc_convtm Ht)
+    - exact (sbp_tmconv _ _ _ _ _ _ _ (wfc_convtm Ht)
         (conv_subst_single T t t' (wfc_convtm Ht) Ht) Hty).
   Qed.
 
@@ -149,10 +143,10 @@ Section SubstSingle.
       [Γ,, T |- u[t .: ↑ >> ids] ≅ v[t' .: ↑ >> ids] : A[t .: ↑ >> ids]]).
   Proof.
     repeat split; intros * Ht * Hty.
-    - exact (sb_ty _ _ _ _ (wfc_ty Ht) (well_subst_map1 T t Ht) Hty).
-    - exact (sb_tm _ _ _ _ _ (wfc_ty Ht) (well_subst_map1 T t Ht) Hty).
-    - exact (sb_tyeq _ _ _ _ _ _ (wfc_convtm Ht) (conv_subst_map1 T t t' Ht) Hty).
-    - exact (sb_tmeq _ _ _ _ _ _ _ (wfc_convtm Ht) (conv_subst_map1 T t t' Ht) Hty).
+    - exact (sbp_ty _ _ _ _ (wfc_ty Ht) (well_subst_map1 T t Ht) Hty).
+    - exact (sbp_tm _ _ _ _ _ (wfc_ty Ht) (well_subst_map1 T t Ht) Hty).
+    - exact (sbp_tyconv _ _ _ _ _ _ (wfc_convtm Ht) (conv_subst_map1 T t t' Ht) Hty).
+    - exact (sbp_tmconv _ _ _ _ _ _ _ (wfc_convtm Ht) (conv_subst_map1 T t t' Ht) Hty).
   Qed.
 
   (** ** Substitution of two terms *)
@@ -164,7 +158,7 @@ Section SubstSingle.
       [Γ |-s (b .: a..) ≅ (b' .: a'..) : (Γ ,, A),, B]).
   Proof.
     split; intros * ha hb; constructor.
-    - exact (well_subst_single ty_var consInv A a (wfc_ty ha) ha).
+    - exact (well_subst_single A a (wfc_ty ha) ha).
     - exact hb.
     - exact (conv_subst_single A a a' (wfc_convtm ha) ha).
     - exact hb.
@@ -178,8 +172,8 @@ Section SubstSingle.
       [Γ,, A ,, B |- P ≅ P'] -> [Γ |- P[b .: a..] ≅ P'[b' .: a'..]]).
   Proof.
     intros wfΓ; split; intros * ha hb hP.
-    - exact (sb_ty _ _ _ _ wfΓ (fst scons2_well_subst _ _ ha hb) hP).
-    - exact (sb_tyeq _ _ _ _ _ _ wfΓ (snd scons2_well_subst _ _ _ _ ha hb) hP).
+    - exact (sbp_ty _ _ _ _ wfΓ (fst scons2_well_subst _ _ ha hb) hP).
+    - exact (sbp_tyconv _ _ _ _ _ _ wfΓ (snd scons2_well_subst _ _ _ _ ha hb) hP).
   Qed.
 
 End SubstSingle.

@@ -493,6 +493,18 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   what it waits on is decided:
   1. The D-ladder's deduplication into `LibLogRel` (the backlog's line
      of 2026-10-19).
+     Its wrappers of `LibLogRel/SubstBasics.v`, `SubstStability.v`
+     and `SubstSingle.v`, whose hypotheses are the classes of
+     `SubstProperties.v` since 2026-11-16, are retired in parts, each
+     having the callers use the library's lemma:
+     - `ctx_refl`, `_stability1` and the wrappers of `Stability.v` in
+       D1, D2 and D2-W (with the map's coherence entry on
+       `_stability1`'s premise), and those of `Stability.v` in D3 and
+       D5;
+     - `typing_subst1` and `typing_subst2` in D1, D2 and D2-W (about
+       260 caller lines);
+     - `SubstitutionBasics.v` and `subst_refl` of
+       `SubstitutionConv.v` in D3 and D5.
   2. Normalization and gluing copies, C2 to C5, once (p5) adopts a
      route for them. With them, `KanTyping.v` and `KanSystems.v` are
      folded into their functors once C1b no longer uses them, as its
