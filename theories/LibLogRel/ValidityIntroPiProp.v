@@ -5,12 +5,11 @@
     ([VTyEq_arr_prop]), applications of valid functions to valid
     arguments ([VTmEq_app_prop]) and the code of Π types at valid codes
     ([VTmEq_code_prod_prop]). The relation's rules for the universe, Π
-    types, arrows, applications and the code, and the laws of
-    ValidityProp and ValidityStructuralProp that the proofs read, are
-    hypotheses, which each system proves of its own relation; so are
+    types, arrows, applications and the code are hypotheses, which each system proves of its own relation; so are
     the substitution laws of decodings and the code.
-    Of the relation's laws, those of the class RedRelPER
-    (LogRelPropLaws.v) are taken as that class.
+    Of the relation's laws, those of the class RedRelPER are taken as
+    that class, and its weakening as the class RedRelWkVar (both in
+    LogRelPropLaws.v).
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
@@ -38,7 +37,7 @@ Section ValidityIntroPiProp.
     `{Rel : HasRel term} `{Prod : HasProd term} `{Lam : HasLam term} `{App : HasApp term}
     {PLaws : PiLaws (Rel := Rel) (Prod := Prod) (Lam := Lam) (App := App)}
     `{Sort : HasSort term} {FLaws : FormerLaws (Sort := Sort)} `{El : HasEl term}
-    `{ta : tag} `{!WfContext term ta}.
+    `{ta : tag} `{!WfContext term ta} `{!WfType term ta} `{!ConvType term ta}.
 
   (** The code of Π types, at a code and a code over its decoding. *)
   Variable code : term -> term -> term.
@@ -52,9 +51,7 @@ Section ValidityIntroPiProp.
 
   (** The laws of ValidityProp and ValidityStructuralProp that the
       proofs read. *)
-  Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
-    [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
+  Context {RP : RedRelPER RedTyEq RedTmEq} {RW : RedRelWkVar RedTyEq RedTmEq}.
 
   (** The relation's rules for the universe, Π types, arrows,
       applications and the code. *)
@@ -84,7 +81,7 @@ Section ValidityIntroPiProp.
   Local Notation VSym X := (X RedTyEq RedTmEq _).
   Local Notation VLaws X := (X RedTyEq RedTmEq _).
   Local Notation VCtx_wf := (VCtx_wf_prop RedTyEq RedTmEq).
-  Local Notation VCtx_wk := (VCtx_wk_prop RedTyEq RedTmEq (@tm_wk)).
+  Local Notation VCtx_wk := (VCtx_wk_prop RedTyEq RedTmEq).
   Local Notation VCtx_scons := (VCtx_scons_prop RedTyEq RedTmEq).
 
   (** ** Substitutions and weakenings *)

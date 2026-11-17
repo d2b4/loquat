@@ -4,12 +4,12 @@
     next universe whose parts are the lifts of its parts
     ([VTmEq_Lift_code_U_prop] to [VTmEq_Lift_code_Id_prop]). The codes
     and the lift are variables; their substitution laws, the reductions
-    of the lifts, the relation's laws and the validity of the codes, of
+    of the lifts, and the validity of the codes, of
     lifts, of the decoding of a lift, of a code family's typing under a
     substitution and of a reduction on the left, which each system
     proves of its own relation, are hypotheses.
-    Of the relation's laws, those of the class RedRelPER
-    (LogRelPropLaws.v) are taken as that class.
+    The relation's laws, its escape and those of the class RedRelPER,
+    are taken as the class RedRelLaws (LogRelPropLaws.v).
 
     Source: Written here, following the use of weak-head expansion for
     computation rules in LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
@@ -80,9 +80,7 @@ Section ValidityIntroLiftCodesProp.
   (** The relation and the laws of it that the structural lemmas take. *)
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
-  Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis escape_tm : forall {l Γ t u A},
-    RedTmEq l Γ t u A A -> inhabited (TermConvWf Γ A t u).
+  Context {RL : RedRelLaws RedTyEq RedTmEq}.
 
   Local Notation VCtx := (VCtx RedTyEq RedTmEq).
   Local Notation VCtxOk := (VCtxOk RedTyEq RedTmEq).
@@ -212,9 +210,9 @@ Section ValidityIntroLiftCodesProp.
       (VLaws VTmEq_conv_prop hEl hy)) as hy'.
     apply (red_valid h (code_Id_valid (Lift_valid hl ha) hx' hy' hl)).
     intros Δ σ σ' hσ.
-    destruct (escape_tm (proj2 (VAt VTmEq_at_prop ha h _ _ _ hσ))) as [[tya _ _]].
-    destruct (escape_tm (proj2 (VAt VTmEq_at_prop hx h _ _ _ hσ))) as [[tyx _ _]].
-    destruct (escape_tm (proj2 (VAt VTmEq_at_prop hy h _ _ _ hσ))) as [[tyy _ _]].
+    destruct (rr_escape_tm (proj2 (VAt VTmEq_at_prop ha h _ _ _ hσ))) as [[tya _ _]].
+    destruct (rr_escape_tm (proj2 (VAt VTmEq_at_prop hx h _ _ _ hσ))) as [[tyx _ _]].
+    destruct (rr_escape_tm (proj2 (VAt VTmEq_at_prop hy h _ _ _ hσ))) as [[tyy _ _]].
     rewrite (Sort_subst (FormerLaws := FLaws)) in tya; rewrite El_subst in tyx, tyy.
     rewrite Lift_subst, !code_Id_subst, Lift_subst, (Sort_subst (FormerLaws := FLaws)).
     exact (inhabits (red_lift_Id tya tyx tyy)).

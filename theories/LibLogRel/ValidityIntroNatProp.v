@@ -16,8 +16,9 @@
     validity under a reduction on the left (its
     Validity/Introductions/Pi.v and Validity/Expansion.v), and the
     substitution equations of the formers.
-    Of the relation's laws, those of the class RedRelPER
-    (LogRelPropLaws.v) are taken as that class.
+    Of the relation's laws, its escape and those of the class RedRelPER
+    are taken as the class RedRelLaws, and its weakening and last
+    variable as the class RedRelWkVar (both in LogRelPropLaws.v).
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -81,14 +82,7 @@ Section ValidityIntroNatProp.
 
   (** The laws of ValidityProp, ValidityStructuralProp and
       ValiditySubstitutionProp that the proofs read. *)
-  Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
-    [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
-  Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
-  Hypothesis escape_tm : forall {l Γ t u A},
-    RedTmEq l Γ t u A A -> inhabited (TermConvWf Γ A t u).
-  Hypothesis var0 : forall {l Γ A A'}, RedTyEq l (A :: Γ) A' A' -> [A :: Γ |- A⟨↑⟩ ≅ A'] ->
-    [Γ |- A] -> RedTmEq l (A :: Γ) (ids 0) (ids 0) A' A'.
+  Context {RL : RedRelLaws RedTyEq RedTmEq} {RW : RedRelWkVar RedTyEq RedTmEq}.
 
   (** The relation's rules for the universe, ℕ, zero, the successor,
       the code and the recursor. *)
@@ -143,7 +137,7 @@ Section ValidityIntroNatProp.
   Local Notation crefl := (VCtx_refl_l_prop RedTyEq RedTmEq).
   Local Notation VCtx_wf := (VCtx_wf_prop RedTyEq RedTmEq).
   Local Notation VCtx_scons := (VCtx_scons_prop RedTyEq RedTmEq).
-  Local Notation VCtx_up := (VLaws VCtx_up_prop (@tm_wk) (@escape_ty) (@var0)).
+  Local Notation VCtx_up := (VLaws VCtx_up_prop).
   Local Notation singleSubstComm' :=
     (@singleSubstComm' term RenT SubstT VarT SLaws subst_fun up_ren_fun up_subst_fun SFLaws).
   Local Notation up_single_subst :=
@@ -215,7 +209,7 @@ Section ValidityIntroNatProp.
     destruct hn as [S [h hn]]; exists S; split; [exact h|].
     intros Δ σ σ' hσ; split; [exact (VAt VTyEq_at_prop hPn h _ _ _ hσ)|].
     destruct (VCtx_up h' h hσ) as [_ hup].
-    destruct (escape_ty (VAt VTyEq_at_prop hPQ h' _ _ _ hup)) as [[tyP tyQ cPQ]].
+    destruct (rr_escape_ty (VAt VTyEq_at_prop hPQ h' _ _ _ hup)) as [[tyP tyQ cPQ]].
     destruct (VAt VTmEq_at_prop hhz h _ _ _ hσ) as [_ hzσ].
     pose proof (VAt VTyEq_at_prop hSuc h _ _ _ hσ) as hSucσ.
     destruct (VAt VTmEq_at_prop hhs h _ _ _ hσ) as [_ hsσ].
@@ -243,9 +237,9 @@ Section ValidityIntroNatProp.
   Proof.
     intros hP hhz hhs h hσ; destruct (VTyEq_ctx_prop RedTyEq RedTmEq hP) as [S' h'].
     destruct (VCtx_up h' h hσ) as [_ hup].
-    destruct (escape_ty (VAt VTyEq_at_prop hP h' _ _ _ (crefl h' hup))) as [[tyP _ _]].
-    destruct (escape_tm (proj2 (VAt VTmEq_at_prop hhz h _ _ _ hσ))) as [[tyz _ _]].
-    destruct (escape_tm (proj2 (VAt VTmEq_at_prop hhs h _ _ _ hσ))) as [[tys _ _]].
+    destruct (rr_escape_ty (VAt VTyEq_at_prop hP h' _ _ _ (crefl h' hup))) as [[tyP _ _]].
+    destruct (rr_escape_tm (proj2 (VAt VTmEq_at_prop hhz h _ _ _ hσ))) as [[tyz _ _]].
+    destruct (rr_escape_tm (proj2 (VAt VTmEq_at_prop hhs h _ _ _ hσ))) as [[tys _ _]].
     rewrite Nat_subst in tyP.
     rewrite singleSubstComm', Zero_subst in tyz; rewrite elimSuccHypTy_subst in tys.
     exact (inhabits (tyP, tyz, tys)).
@@ -278,7 +272,7 @@ Section ValidityIntroNatProp.
     rewrite shift_one_eq in happ.
     apply (red_valid h happ); intros Δ σ σ' hσ.
     destruct (VTmEq_natElim_ty_prop hP hhz hhs h hσ) as [[[tyP tyz] tys]].
-    destruct (escape_tm (proj2 (VAt VTmEq_at_prop hn h _ _ _ hσ))) as [[tyn _ _]].
+    destruct (rr_escape_tm (proj2 (VAt VTmEq_at_prop hn h _ _ _ hσ))) as [[tyn _ _]].
     rewrite Nat_subst in tyn.
     rewrite singleSubstComm', Succ_subst, !NatElim_subst, Succ_subst,
       !(App_subst (PiLaws := PLaws)), NatElim_subst.

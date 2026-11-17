@@ -20,8 +20,7 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTTarget.LogicalRelation Require Import Escape Irrelevance Neutral Transitivity
-  Weakening.
+From Loquat.MLTTTarget.LogicalRelation Require Import Irrelevance Neutral Transitivity.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Universe Empty.
 From Loquat.MLTTTarget.LogicalRelation Require Import Reduction.
@@ -51,8 +50,7 @@ Section Empty.
     [Γ ||-v<l> tEmptyElim P e ≅ tEmptyElim Q e' : P[e..]].
   Proof.
     exact (ValidityIntroEmptyProp.VTmEq_emptyElim_prop (Empty := tEmpty) (EmptyElim := tEmptyElim)
-      (fun _ => eq_refl) (fun _ _ _ => eq_refl) RedTyEq RedTmEq (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h)
-      (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ h c t => RedTmEq_var0 h c t)
+      (fun _ => eq_refl) (fun _ _ _ => eq_refl) RedTyEq RedTmEq
       (fun _ _ _ _ _ _ tyP tyQ cPQ h he => RedTmEq_emptyElim tyP tyQ cPQ h he)).
   Qed.
 

@@ -4,12 +4,11 @@
     parts, are valid ([VTmEq_pair_prop]), and so are the β rules of the
     projections ([VTmEq_fst_beta_prop], [VTmEq_snd_beta_prop]). The
     relation's rules for Σ types and pairs, the expansion of a
-    projection of a pair, the validity of Σ types, and the laws of
-    ValidityProp, ValidityStructuralProp and ValiditySubstitutionProp
-    that the proofs read, are hypotheses, which each system proves of
-    its own relation.
-    Of the relation's laws, those of the class RedRelPER
-    (LogRelPropLaws.v) are taken as that class.
+    projection of a pair and the validity of Σ types are hypotheses,
+    which each system proves of its own relation.
+    Of the relation's laws, its escape and those of the class RedRelPER
+    are taken as the class RedRelLaws, and its weakening and last
+    variable as the class RedRelWkVar (both in LogRelPropLaws.v).
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -52,14 +51,7 @@ Section ValidityIntroSigmaPairProp.
 
   (** The laws of ValidityProp, ValidityStructuralProp and
       ValiditySubstitutionProp that the proofs read. *)
-  Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
-    [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
-  Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
-  Hypothesis escape_tm : forall {l Γ t u A},
-    RedTmEq l Γ t u A A -> inhabited (TermConvWf Γ A t u).
-  Hypothesis var0 : forall {l Γ A A'}, RedTyEq l (A :: Γ) A' A' -> [A :: Γ |- A⟨↑⟩ ≅ A'] ->
-    [Γ |- A] -> RedTmEq l (A :: Γ) (ids 0) (ids 0) A' A'.
+  Context {RL : RedRelLaws RedTyEq RedTmEq} {RW : RedRelWkVar RedTyEq RedTmEq}.
 
   (** Σ types are valid, and the relation's rules for Σ types, pairs
       and the expansion of a projection of a pair. *)
@@ -91,9 +83,9 @@ Section ValidityIntroSigmaPairProp.
   Local Notation VLaws X := (X RedTyEq RedTmEq _).
   Local Notation crefl := (VCtx_refl_l_prop RedTyEq RedTmEq).
   Local Notation VCtx_wf := (VCtx_wf_prop RedTyEq RedTmEq).
-  Local Notation VCtx_wk := (VCtx_wk_prop RedTyEq RedTmEq (@tm_wk)).
+  Local Notation VCtx_wk := (VCtx_wk_prop RedTyEq RedTmEq).
   Local Notation VCtx_scons := (VCtx_scons_prop RedTyEq RedTmEq).
-  Local Notation VCtx_up := (VLaws VCtx_up_prop (@tm_wk) (@escape_ty) (@var0)).
+  Local Notation VCtx_up := (VLaws VCtx_up_prop).
   Local Notation Sig_subst' := (Sig_subst (SigIdLaws := SILaws)).
   Local Notation Pair_subst' := (Pair_subst (SigIdLaws := SILaws)).
   Local Notation Fst_subst' := (Fst_subst (SigIdLaws := SILaws)).
@@ -169,11 +161,11 @@ Section ValidityIntroSigmaPairProp.
     split; [exact hAσ|].
     pose proof (crefl h hσ) as hσσ.
     destruct (VCtx_up h' h hσσ) as [_ hup].
-    destruct (escape_ty (VAt VTyEq_at_prop hB h' _ _ _ hup)) as [[tyB _ _]].
-    destruct (escape_ty (proj1 (VAt VTmEq_at_prop ha h _ _ _ hσσ))) as [[tyA _ _]].
-    destruct (escape_tm haσ) as [[tya tya' _]].
+    destruct (rr_escape_ty (VAt VTyEq_at_prop hB h' _ _ _ hup)) as [[tyB _ _]].
+    destruct (rr_escape_ty (proj1 (VAt VTmEq_at_prop ha h _ _ _ hσσ))) as [[tyA _ _]].
+    destruct (rr_escape_tm haσ) as [[tya tya' _]].
     destruct (VAt VTmEq_at_prop hb h _ _ _ hσσ) as [_ hbσ].
-    destruct (escape_tm hbσ) as [[tyb _ _]].
+    destruct (rr_escape_tm hbσ) as [[tyb _ _]].
     rewrite singleSubstComm' in tyb.
     rewrite Fst_subst', subst_pair'.
     exact (tm_fst_beta tyA tyB tya tyb tya' haσ).
@@ -192,13 +184,13 @@ Section ValidityIntroSigmaPairProp.
     split; [exact hTσ|].
     pose proof (crefl h hσ) as hσσ.
     destruct (VCtx_up h' h hσσ) as [_ hup].
-    destruct (escape_ty (VAt VTyEq_at_prop hB h' _ _ _ hup)) as [[tyB _ _]].
+    destruct (rr_escape_ty (VAt VTyEq_at_prop hB h' _ _ _ hup)) as [[tyB _ _]].
     destruct (VAt VTmEq_at_prop ha h _ _ _ hσσ) as [hAσ haσ].
-    destruct (escape_ty hAσ) as [[tyA _ _]].
-    destruct (escape_tm haσ) as [[tya _ _]].
+    destruct (rr_escape_ty hAσ) as [[tyA _ _]].
+    destruct (rr_escape_tm haσ) as [[tya _ _]].
     destruct (VAt VTmEq_at_prop hb h _ _ _ hσσ) as [_ hbσσ].
-    destruct (escape_tm hbσσ) as [[tyb _ _]].
-    destruct (escape_tm hbσ) as [[_ tyb' _]].
+    destruct (rr_escape_tm hbσσ) as [[tyb _ _]].
+    destruct (rr_escape_tm hbσ) as [[_ tyb' _]].
     rewrite singleSubstComm' in tyb, tyb', hbσ; rewrite singleSubstComm'.
     rewrite Fst_subst', subst_pair' in tyb', hbσ; rewrite Snd_subst', Fst_subst', subst_pair'.
     exact (tm_snd_beta tyA tyB tya tyb tyb' hbσ).

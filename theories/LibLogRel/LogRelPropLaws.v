@@ -11,7 +11,9 @@
     the escapes and the closure under reduction, are a class of their
     own, RedRelPER, which RedRelLaws extends and the Validity*Prop.v
     files and LogRelIntroLiftProp.v take; FundamentalSubstProp.v takes
-    RedRelLaws.
+    RedRelLaws. The weakening of related types and terms and the last
+    variable, related to itself, are the class RedRelWkVar, which the
+    Validity*Prop.v files take with RedRelLaws or RedRelPER.
 
     Source: Written here, collecting the hypotheses shared by the
     library's LogRelIntro*Prop.v files, themselves moved from D3's
@@ -22,6 +24,10 @@
     License: MIT. *)
 
 From Loquat.LibLogRel Require Import JudgmentNotations GenericJudgments.
+From Loquat.LibLogRel.AutoSubst Require Import unscoped.
+From Loquat.LibLogRel.Syntax Require Import WellWeakening.
+Import UnscopedNotations.
+Local Open Scope list_scope.
 
 (** The laws that name no judgment: symmetry, left reflexivity and
     transitivity of related types; symmetry, transitivity, conversion
@@ -64,3 +70,22 @@ Section LogRelPropLaws.
   }.
 
 End LogRelPropLaws.
+
+(** The weakening of related types and terms, and the last variable of
+    a context related to itself at a reducible type convertible to its
+    own. *)
+Section LogRelPropWkVar.
+  Context {term : Set} {RenT : Ren1 (nat -> nat) term term} {VarT : Var nat term}
+    `{ta : tag} `{!WfContext term ta} `{!WfType term ta} `{!ConvType term ta}.
+
+  Class RedRelWkVar (RedTyEq : nat -> list term -> term -> term -> Prop)
+    (RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop) := {
+    rr_ty_wk {l Γ Δ A B} (ρ : Δ ≤ Γ) :
+      [|- Δ] -> RedTyEq l Γ A B -> RedTyEq l Δ A⟨ρ⟩ B⟨ρ⟩ ;
+    rr_tm_wk {l Γ Δ t u A} (ρ : Δ ≤ Γ) :
+      [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩ ;
+    rr_var0 {l Γ A A'} : RedTyEq l (A :: Γ) A' A' -> [A :: Γ |- A⟨↑⟩ ≅ A'] ->
+      [Γ |- A] -> RedTmEq l (A :: Γ) (ids 0) (ids 0) A' A'
+  }.
+
+End LogRelPropWkVar.

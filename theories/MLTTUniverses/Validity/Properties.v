@@ -18,7 +18,7 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Weakening.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Neutral.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Reduction.
 From Loquat.MLTTUniverses.Validity Require Import Validity.
 From Loquat.LibLogRel Require ValidityProp.
@@ -60,8 +60,7 @@ Section Properties.
     VCtx Γ S -> [|- Δ'] -> S Δ σ σ' ->
     S Δ' (fun n => (σ n)⟨ρ⟩) (fun n => (σ' n)⟨ρ⟩).
   Proof.
-    exact (ValidityProp.VCtx_wk_prop RedTyEq RedTmEq
-      (fun _ _ _ _ _ _ ρ' w h => RedTmEq_wk ρ' w h) ρ).
+    exact (ValidityProp.VCtx_wk_prop RedTyEq RedTmEq ρ).
   Qed.
 
 End Properties.

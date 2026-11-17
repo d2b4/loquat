@@ -1,7 +1,10 @@
 (** Reflection of neutrals into D5's logical relation: convertible
     neutrals that are not lifts are related by the term relation of
     every reducible type, the decodings of such neutral codes are
-    reducible types, and the last variable is reducible.
+    reducible types, and the last variable is reducible. With the
+    relation's weakening (Weakening.v), the last variable gives the
+    instance of LibLogRel's class LogRelPropLaws.RedRelWkVar, which its
+    Validity*Prop.v files take.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -20,8 +23,9 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.LogicalRelation Require Import Escape Symmetry
-  Transitivity NeutralCases NeutralCasesUnitBoolSum.
+  Transitivity NeutralCases Weakening NeutralCasesUnitBoolSum.
 From Loquat.LibLogRel Require LogRelNeutralParamProp.
+From Loquat.LibLogRel Require Import LogRelPropLaws.
 
 Section Neutral.
   Context `{GenericTypingProperties}.
@@ -96,3 +100,12 @@ Section Neutral.
   Qed.
 
 End Neutral.
+
+(** The weakening of the relation and its last variable, as LibLogRel's
+    class LogRelPropLaws.RedRelWkVar. *)
+
+#[export] Instance RedRelWkVar_LR `{GenericTypingProperties} :
+  RedRelWkVar RedTyEq RedTmEq := {|
+  rr_ty_wk _ _ _ _ _ ρ := RedTyEq_wk ρ ;
+  rr_tm_wk _ _ _ _ _ _ ρ := RedTmEq_wk ρ ;
+  rr_var0 _ _ _ _ := RedTmEq_var0 |}.

@@ -15,7 +15,7 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Neutral Weakening.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Neutral.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Universe Codes.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Reduction.
@@ -28,10 +28,6 @@ Section Decoding.
   Context `{GenericTypingProperties}.
 
   (** The relation's laws that the library's lemmas take. *)
-  Local Notation h_wk := (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h).
-  Local Notation h_escty := (fun _ _ _ _ h => escape_RedTyEq h).
-  Local Notation h_esctm := (fun _ _ _ _ _ h => escape_RedTmEq h).
-  Local Notation h_var0 := (fun _ _ _ _ h c t => RedTmEq_var0 h c t).
 
   (** The validity of the decodings and of a reduction on the left. *)
   Local Notation v_El := (fun _ _ _ _ _ h => VTyEq_El h).
@@ -81,8 +77,7 @@ Section Decoding.
     inhabited ([Δ |- a[σ] : U j] × [Δ ,, tEl a[σ] |- b[up_term_term σ] : U j]).
   Proof.
     exact (ValidityIntroDecodingProp.VTmEq_code_fam_ty_prop (Sort := tSort)
-      (FLaws := FormerLaws_term) (El := tEl) (fun _ _ => eq_refl) RedTyEq RedTmEq
-      h_wk h_escty h_esctm h_var0).
+      (FLaws := FormerLaws_term) (El := tEl) (fun _ _ => eq_refl) RedTyEq RedTmEq).
   Qed.
 
   Theorem VTyEq_El_cProd {l Γ j a b} :
@@ -93,7 +88,6 @@ Section Decoding.
       (FLaws := FormerLaws_term) (El := tEl) (Prod := tProd) cProd (fun _ _ => eq_refl)
       (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl)
       (fun _ _ _ _ tya tyb => redty_elProd tya tyb) RedTyEq RedTmEq
-      h_wk h_escty h_esctm h_var0
       (fun _ _ _ _ _ _ h h' => VTyEq_prod h h') v_El v_red).
   Qed.
 
@@ -105,7 +99,6 @@ Section Decoding.
       (FLaws := FormerLaws_term) (El := tEl) (Sig := tSig) cSig (fun _ _ => eq_refl)
       (fun _ _ _ => eq_refl) (fun _ _ _ => eq_refl)
       (fun _ _ _ _ tya tyb => redty_elSig tya tyb) RedTyEq RedTmEq
-      h_wk h_escty h_esctm h_var0
       (fun _ _ _ _ _ _ h h' => VTyEq_sig h h') v_El v_red).
   Qed.
 
@@ -117,7 +110,6 @@ Section Decoding.
       (FLaws := FormerLaws_term) (El := tEl) (Id := tId) cId (fun _ _ => eq_refl)
       (fun _ _ _ _ => eq_refl) (fun _ _ _ _ => eq_refl)
       (fun _ _ _ _ _ tya tyx tyy => redty_elId tya tyx tyy) RedTyEq RedTmEq
-      h_esctm
       (fun _ _ _ _ _ _ _ _ hA hx hy => VTyEq_Id hA hx hy) v_El v_red).
   Qed.
 

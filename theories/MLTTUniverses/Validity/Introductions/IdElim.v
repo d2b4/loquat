@@ -18,8 +18,7 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Irrelevance Neutral Transitivity
-  Weakening.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Irrelevance Neutral Transitivity.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Id IdElim.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Reduction.
@@ -31,10 +30,6 @@ Section IdElim.
   Context `{GenericTypingProperties}.
 
   (** The relation's laws that the library's lemmas take. *)
-  Local Notation h_wk := (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h).
-  Local Notation h_escty := (fun _ _ _ _ h => escape_RedTyEq h).
-  Local Notation h_esctm := (fun _ _ _ _ _ h => escape_RedTmEq h).
-  Local Notation h_var0 := (fun _ _ _ _ h c t => RedTmEq_var0 h c t).
 
   (** The syntax's equations, and the relation's rules for identity
       types and J. *)
@@ -64,8 +59,7 @@ Section IdElim.
   Proof.
     refine (ValidityIntroIdElimProp.VTmEq_IdElim_prop (Rel := tRel) (Id := tId) (Refl := tRefl)
       (IdElim := tIdElim) e_id e_refl e_elim _ _ _
-      RedTyEq RedTmEq h_wk h_escty
-      h_var0 h_id h_elim); intros; now bsimpl.
+      RedTyEq RedTmEq h_id h_elim); intros; now bsimpl.
   Qed.
 
   (** The β rule of J. *)
@@ -77,8 +71,7 @@ Section IdElim.
   Proof.
     refine (ValidityIntroIdElimProp.VTmEq_IdElim_refl_prop (Rel := tRel) (Id := tId)
       (Refl := tRefl) (IdElim := tIdElim) e_id e_refl e_elim _ _
-      RedTyEq RedTmEq
-      h_wk h_escty h_esctm h_var0 red
+      RedTyEq RedTmEq red
       (fun _ _ _ _ _ _ _ _ tyA tyx tyP tyhr tyy tyA' tyz cA cxy cxz =>
         redtm_idElimRefl tyA tyx tyP tyhr tyy tyA' tyz cA cxy cxz)
       (fun _ _ _ _ _ _ hA hx => VTmEq_refl hA hx)

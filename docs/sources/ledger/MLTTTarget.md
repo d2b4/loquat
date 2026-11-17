@@ -91,7 +91,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/LogicalRelation/Reduction.v` | written | `MLTTUniverses/LogicalRelation/Reduction.v`, with the cases of unit, booleans and sums; the shared cases are `LibLogRel/LogRelReductionCasesProp.v`'s; since 2026-11-16 the instance `RedRelLaws_LR` of `LibLogRel/LogRelPropLaws.v`, as in D3 |
 | `MLTTTarget/LogicalRelation/NeutralCases.v` | written | `MLTTUniverses/LogicalRelation/NeutralCases.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/NeutralCasesUnitBoolSum.v` | written | In the form of `MLTTTarget/LogicalRelation/NeutralCases.v`: unit as the empty type, booleans as the natural numbers, sums as identity types |
-| `MLTTTarget/LogicalRelation/Neutral.v` | written | `MLTTUniverses/LogicalRelation/Neutral.v`, with the cases of unit, booleans and sums |
+| `MLTTTarget/LogicalRelation/Neutral.v` | written | `MLTTUniverses/LogicalRelation/Neutral.v`, with the cases of unit, booleans and sums; since 2026-11-17 the instance `RedRelWkVar_LR` of `LibLogRel/LogRelPropLaws.v`, as in D3 |
 | `MLTTTarget/LogicalRelation/InstKripke.v` | written | `MLTTUniverses/LogicalRelation/InstKripke.v`, unchanged but for its imports |
 | `MLTTTarget/LogicalRelation/Inversion.v` | written | `MLTTUniverses/LogicalRelation/Inversion.v`, with the cases of unit, booleans and sums and their inversions, the case split and clashes as tactics |
 | `MLTTTarget/LogicalRelation/Introductions/Pi.v` | written | `MLTTUniverses/LogicalRelation/Introductions/Pi.v`, unchanged but for its imports; its proofs of what `LibLogRel/LogRelIntroPiProp.v` proves are that library's instances since 2026-11-15, and its other proofs those of `LogRelIntroParamProp.v` and `LogRelIntroParamElimProp.v` since 2026-11-16 |

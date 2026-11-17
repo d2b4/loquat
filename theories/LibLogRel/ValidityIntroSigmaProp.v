@@ -3,14 +3,14 @@
     a valid domain and a codomain valid over it is valid
     ([VTyEq_sig_prop]), and so are the projections of valid terms of a
     Σ type ([VTmEq_fst_prop], [VTmEq_snd_prop]). The relation's rules
-    for Σ types, their domain and codomain and the projections, and the
-    laws of ValidityProp and ValidityStructuralProp that the proofs
-    read, are hypotheses, which each system proves of its own relation.
+    for Σ types, their domain and codomain and the projections are
+    hypotheses, which each system proves of its own relation.
     The substitution lemmas are ValidityIntroPiProp's, and so is the
     validity of the code of Σ types, its [VTmEq_code_prod_prop] holding
     of any code of that shape.
-    Of the relation's laws, those of the class RedRelPER
-    (LogRelPropLaws.v) are taken as that class.
+    Of the relation's laws, those of the class RedRelPER are taken as
+    that class, and its weakening as the class RedRelWkVar (both in
+    LogRelPropLaws.v).
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -41,16 +41,14 @@ Section ValidityIntroSigmaProp.
     `{Snd : HasSnd term} `{Id : HasId term} `{Refl : HasRefl term} `{IdElim : HasIdElim term}
     {SILaws : SigIdLaws (Rel := Rel) (Sig := Sig) (Pair := Pair) (Fst := Fst) (Snd := Snd)
       (Id := Id) (Refl := Refl) (IdElim := IdElim)}
-    `{ta : tag} `{!WfContext term ta}.
+    `{ta : tag} `{!WfContext term ta} `{!WfType term ta} `{!ConvType term ta}.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
 
   (** The laws of ValidityProp and ValidityStructuralProp that the
       proofs read. *)
-  Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
-    [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
+  Context {RP : RedRelPER RedTyEq RedTmEq} {RW : RedRelWkVar RedTyEq RedTmEq}.
 
   (** The relation's rules for Σ types, their domain and codomain and
       the projections. *)
@@ -75,7 +73,7 @@ Section ValidityIntroSigmaProp.
   Local Notation VSym X := (X RedTyEq RedTmEq _).
   Local Notation VLaws X := (X RedTyEq RedTmEq _).
   Local Notation VCtx_wf := (VCtx_wf_prop RedTyEq RedTmEq).
-  Local Notation VCtx_wk := (VCtx_wk_prop RedTyEq RedTmEq (@tm_wk)).
+  Local Notation VCtx_wk := (VCtx_wk_prop RedTyEq RedTmEq).
   Local Notation VCtx_scons := (VCtx_scons_prop RedTyEq RedTmEq).
   Local Notation Sig_subst' := (Sig_subst (SigIdLaws := SILaws)).
   Local Notation Fst_subst' := (Fst_subst (SigIdLaws := SILaws)).

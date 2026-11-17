@@ -21,8 +21,7 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Irrelevance Neutral Transitivity
-  Weakening.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Irrelevance Neutral Transitivity.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Universe Nat.
 From Loquat.MLTTUniverses.TypingProperties Require Import Substitution.
@@ -35,10 +34,6 @@ Section Nat.
   Context `{GenericTypingProperties}.
 
   (** The relation's laws that the library's lemmas take. *)
-  Local Notation h_wk := (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h).
-  Local Notation h_escty := (fun _ _ _ _ h => escape_RedTyEq h).
-  Local Notation h_esctm := (fun _ _ _ _ _ h => escape_RedTmEq h).
-  Local Notation h_var0 := (fun _ _ _ _ h c t => RedTmEq_var0 h c t).
 
   (** The syntax's equations and the relation's rules for ℕ. *)
   Local Notation e_nat := (fun _ => eq_refl).
@@ -99,8 +94,7 @@ Section Nat.
   Proof.
     exact (ValidityIntroNatProp.VTmEq_natElim_prop (Rel := tRel) (Prod := tProd)
       (Nat := tNat) (Zero := tZero) (Succ := tSucc) (NatElim := tNatElim) elimSuccHypTy
-      e_nat e_zero e_elim e_hyp e_hyp_subst (fun P σ => ltac:(now bsimpl)) RedTyEq RedTmEq
-      h_wk h_escty h_var0 h_nat
+      e_nat e_zero e_elim e_hyp e_hyp_subst (fun P σ => ltac:(now bsimpl)) RedTyEq RedTmEq h_nat
       h_succ h_elim
       (fun _ _ _ _ _ _ h h' => VTyEq_prod h h')
       (fun _ _ _ _ _ _ h h' => VTyEq_arr h h')).
@@ -114,8 +108,7 @@ Section Nat.
     [Γ ||-v<l> tNatElim P hz hs tZero ≅ hz : P[tZero..]].
   Proof.
     exact (ValidityIntroNatProp.VTmEq_natElim_zero_prop (Nat := tNat) (Zero := tZero)
-      (NatElim := tNatElim) elimSuccHypTy e_nat e_zero e_elim e_hyp_subst RedTyEq RedTmEq
-      h_wk h_escty h_esctm h_var0 red
+      (NatElim := tNatElim) elimSuccHypTy e_nat e_zero e_elim e_hyp_subst RedTyEq RedTmEq red
       (fun _ _ _ _ tyP tyz tys => redtm_natElimZero tyP tyz tys)
       (fun _ _ _ _ _ _ _ h h' r => VTmEq_red_l h h' r)).
   Qed.
@@ -130,8 +123,7 @@ Section Nat.
       (Lam := tLambda) (App := tApp) (Nat := tNat) (Zero := tZero) (Succ := tSucc)
       (NatElim := tNatElim) elimSuccHypTy e_nat e_zero e_succ e_elim e_hyp e_hyp_subst
       (fun P σ => ltac:(now bsimpl))
-      RedTyEq RedTmEq h_wk
-      h_escty h_esctm h_var0 h_nat h_succ h_elim red
+      RedTyEq RedTmEq h_nat h_succ h_elim red
       (fun _ _ _ _ _ tyP tyz tys tyn => redtm_natElimSucc tyP tyz tys tyn)
       (fun _ _ _ _ _ _ h h' => VTyEq_prod h h')
       (fun _ _ _ _ _ _ h h' => VTyEq_arr h h')

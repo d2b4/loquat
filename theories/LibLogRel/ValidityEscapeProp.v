@@ -4,8 +4,9 @@
     well-formed context ([VCtx_id_prop]), so valid types and terms are
     reducible at the identity ([VTyEq_RedTyEq_prop],
     [VTmEq_RedTmEq_prop]). The relation's escape, its weakening of
-    terms, and its relation of the last variable to itself are
-    hypotheses, which each system proves of its own relation.
+    terms, and its relation of the last variable to itself are taken
+    as the classes RedRelLaws and RedRelWkVar of LogRelPropLaws.v,
+    which each system proves of its own relation.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -19,7 +20,8 @@
 
     License: MIT. *)
 
-From Loquat.LibLogRel Require Import JudgmentNotations GenericJudgments GenericProperties ValidityProp.
+From Loquat.LibLogRel Require Import JudgmentNotations GenericJudgments GenericProperties ValidityProp
+  LogRelPropLaws.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws WellWeakening.
 Import UnscopedNotations.
@@ -35,13 +37,7 @@ Section ValidityEscapeProp.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
-
-  Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
-  Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
-    [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
-  (** The last variable is related to itself at a reducible type convertible to its own. *)
-  Hypothesis var0 : forall {l Γ A A'}, RedTyEq l (A :: Γ) A' A' -> [A :: Γ |- A⟨↑⟩ ≅ A'] ->
-    [Γ |- A] -> RedTmEq l (A :: Γ) (ids 0) (ids 0) A' A'.
+  Context {RL : RedRelLaws RedTyEq RedTmEq} {RW : RedRelWkVar RedTyEq RedTmEq}.
 
   Local Notation VCtx := (VCtx RedTyEq RedTmEq).
 
@@ -52,19 +48,19 @@ Section ValidityEscapeProp.
     intros h; induction h as [S hS|Γ A l S S' h [[wfΓ] hid] hA hS'].
     - split; [constructor; apply wfc_nil|apply hS; constructor; apply wfc_nil].
     - pose proof (hA _ _ _ hid) as hAid; rewrite subst_ids in hAid.
-      destruct (escape_ty hAid) as [[tyA _ _]].
+      destruct (rr_escape_ty hAid) as [[tyA _ _]].
       assert (wfΓA : [|- A :: Γ]) by (apply wfc_cons; assumption).
       split; [constructor; exact wfΓA|].
       assert (htl : S (A :: Γ)%list (↑ >> ids) (↑ >> ids)).
       { refine (VCtx_ext_prop RedTyEq RedTmEq h
-          (VCtx_wk_prop RedTyEq RedTmEq (@tm_wk) (wk1 (Γ := Γ) A) h wfΓA hid) _ _);
+          (VCtx_wk_prop RedTyEq RedTmEq (wk1 (Γ := Γ) A) h wfΓA hid) _ _);
           intros n; refine (eq_trans (ren_as_subst _ _) _); rewrite subst_var;
           exact (f_equal ids (wk1_ren n)). }
       apply hS'; split; [exact htl|].
       pose proof (hA _ _ _ htl) as hA1.
       rewrite <- (ren_as_subst ↑ A) in hA1 |- *.
-      destruct (escape_ty hA1) as [[_ _ cA1]].
-      exact (var0 hA1 cA1 tyA).
+      destruct (rr_escape_ty hA1) as [[_ _ cA1]].
+      exact (rr_var0 hA1 cA1 tyA).
   Qed.
 
   (** Valid types and terms are reducible, at the identity substitution. *)

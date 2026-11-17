@@ -6,10 +6,10 @@
     goes into well-formed contexts, holds of substitutions pointwise
     equal to related ones, is a partial equivalence, is stable under
     weakening of the target context, and two relations of one context
-    are equivalent. The relation's weakening is a hypothesis, and its
-    level change, symmetry, transitivity and conversion the class
-    RedRelPER (LogRelPropLaws.v), which each system proves of its own
-    relation.
+    are equivalent. The relation's weakening is taken from the class
+    RedRelWkVar, and its level change, symmetry, transitivity and
+    conversion from the class RedRelPER (both in LogRelPropLaws.v),
+    which each system proves of its own relation.
 
     Source: Written here, following McTT (Jang, Gaulin, Hu and Pientka,
     McTT: A Verified Kernel for a Proof Assistant, ICFP 2025) at commit
@@ -35,7 +35,7 @@ Section ValidityProp.
   Context {term : Set} {RenT : Ren1 (nat -> nat) term term} {Laws : RenamingLaws term}
     {SubstT : Subst1 (nat -> term) term term} {VarT : Var nat term}
     {SLaws : SubstitutionLaws term}
-    `{ta : tag} `{!WfContext term ta}.
+    `{ta : tag} `{!WfContext term ta} `{!WfType term ta} `{!ConvType term ta}.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
@@ -108,9 +108,7 @@ Section ValidityProp.
   Qed.
 
   (** Below, the relation's laws. *)
-  Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
-    [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
+  Context {RP : RedRelPER RedTyEq RedTmEq} {RW : RedRelWkVar RedTyEq RedTmEq}.
 
   (** Two relations of one context are equivalent. *)
   Lemma VCtx_irrel_prop {Γ S S'} :
@@ -167,7 +165,7 @@ Section ValidityProp.
     - apply hS; constructor; exact wfΔ'.
     - apply hS'; destruct (proj1 (hS' Δ σ σ') hσ) as [htl hhd]; split.
       + exact (ih _ _ htl).
-      + pose proof (tm_wk ρ wfΔ' hhd) as hw.
+      + pose proof (rr_tm_wk ρ wfΔ' hhd) as hw.
         replace A[↑ >> fun n => (σ n)⟨ρ⟩] with A[↑ >> σ]⟨ρ⟩; [exact hw|].
         change (A[↑ >> σ]⟨wk_to_ren ρ.(wk)⟩ = A[↑ >> fun n => (σ n)⟨wk_to_ren ρ.(wk)⟩]).
         rewrite ren_as_subst, subst_comp; apply subst_ext; intros n.

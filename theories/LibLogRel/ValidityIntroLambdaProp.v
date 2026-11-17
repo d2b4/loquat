@@ -3,15 +3,13 @@
     relation: abstractions of valid-equal bodies, annotated by types
     valid-convertible to the domain, are valid-equal at the Π type
     ([VTmEq_lam_prop]), and a β-redex of valid terms is valid-equal to
-    its contraction ([VTmEq_beta_prop]). The validity of Π types, the
-    relation's rules for abstractions and for expanding a β-redex, its
-    escape into the typing judgments, and the laws of ValidityProp,
-    ValidityStructuralProp and ValiditySubstitutionProp that the proofs
-    read are hypotheses, which each system proves of its own relation
-    (its Validity/Introductions/Pi.v, LogicalRelation/Introductions/Lambda.v,
-    LogicalRelation/Reduction.v and LogicalRelation/Escape.v).
-    Of the relation's laws, those of the class RedRelPER
-    (LogRelPropLaws.v) are taken as that class.
+    its contraction ([VTmEq_beta_prop]). The validity of Π types and the
+    relation's rules for abstractions and for expanding a β-redex are
+    hypotheses, which each system proves of its own relation (its
+    Validity/Introductions/Pi.v and LogicalRelation/Introductions/Lambda.v).
+    Of the relation's laws, its escape and those of the class RedRelPER
+    are taken as the class RedRelLaws, and its weakening and last
+    variable as the class RedRelWkVar (both in LogRelPropLaws.v).
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -50,14 +48,7 @@ Section ValidityIntroLambdaProp.
 
   (** The laws of ValidityProp, ValidityStructuralProp and
       ValiditySubstitutionProp that the proofs read. *)
-  Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
-    [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
-  Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
-  Hypothesis escape_tm : forall {l Γ t u A},
-    RedTmEq l Γ t u A A -> inhabited (TermConvWf Γ A t u).
-  Hypothesis var0 : forall {l Γ A A'}, RedTyEq l (A :: Γ) A' A' -> [A :: Γ |- A⟨↑⟩ ≅ A'] ->
-    [Γ |- A] -> RedTmEq l (A :: Γ) (ids 0) (ids 0) A' A'.
+  Context {RL : RedRelLaws RedTyEq RedTmEq} {RW : RedRelWkVar RedTyEq RedTmEq}.
 
   (** Π types are valid, and the relation's rules for abstractions and
       the expansion of a β-redex. *)
@@ -79,7 +70,7 @@ Section ValidityIntroLambdaProp.
   Local Notation VSym X := (X RedTyEq RedTmEq _).
   Local Notation VLaws X := (X RedTyEq RedTmEq _).
   Local Notation crefl := (VCtx_refl_l_prop RedTyEq RedTmEq).
-  Local Notation VCtx_wk := (VCtx_wk_prop RedTyEq RedTmEq (@tm_wk)).
+  Local Notation VCtx_wk := (VCtx_wk_prop RedTyEq RedTmEq).
   Local Notation singleSubstComm' :=
     (@singleSubstComm' term RenT SubstT VarT SLaws subst_fun up_ren_fun up_subst_fun SFLaws).
 
@@ -95,8 +86,8 @@ Section ValidityIntroLambdaProp.
     destruct (VTyEq_ctx_prop RedTyEq RedTmEq hF') as [S h]; exists S; split; [exact h|].
     intros Δ σ σ' hσ; split; [exact (VAt VTyEq_at_prop hΠ h _ _ _ hσ)|].
     pose proof (VAt VTyEq_at_prop hΠ h _ _ _ (crefl h hσ)) as hΠσ.
-    destruct (escape_ty (VAt VTyEq_at_prop hF' h _ _ _ (crefl h hσ))) as [[_ tyF' cF']].
-    destruct (escape_ty (VAt VTyEq_at_prop hF'' h _ _ _ hσ)) as [[_ tyF'' cF'']].
+    destruct (rr_escape_ty (VAt VTyEq_at_prop hF' h _ _ _ (crefl h hσ))) as [[_ tyF' cF']].
+    destruct (rr_escape_ty (VAt VTyEq_at_prop hF'' h _ _ _ hσ)) as [[_ tyF'' cF'']].
     rewrite (Prod_subst (PiLaws := PLaws)) in hΠσ |- *; rewrite 2!(Lam_subst (PiLaws := PLaws)).
     apply (tm_lam hΠσ tyF' tyF'' cF' cF'').
     intros Δ' a b ρ wfΔ' hab.
@@ -114,12 +105,12 @@ Section ValidityIntroLambdaProp.
     destruct (VTmEq_ctx_prop RedTyEq RedTmEq ht) as [S' h'].
     destruct (VLaws VTmEq_subst1_prop ht ha) as [S [h hta]]; exists S; split; [exact h|].
     intros Δ σ σ' hσ; destruct (hta _ _ _ hσ) as [hG htaσ]; split; [exact hG|].
-    destruct (VLaws VCtx_up_prop (@tm_wk) (@escape_ty) (@var0) h' h hσ) as [_ hup].
-    destruct (escape_tm (proj2 (VAt VTmEq_at_prop ht h' _ _ _ (crefl h' hup)))) as [[tyt _ _]].
+    destruct (VLaws VCtx_up_prop h' h hσ) as [_ hup].
+    destruct (rr_escape_tm (proj2 (VAt VTmEq_at_prop ht h' _ _ _ (crefl h' hup)))) as [[tyt _ _]].
     destruct (VAt VTmEq_at_prop ha h _ _ _ (crefl h hσ)) as [hFσ haσ].
-    destruct (escape_ty hFσ) as [[tyF _ _]].
-    destruct (escape_tm haσ) as [[tya _ _]].
-    destruct (escape_tm htaσ) as [[_ tyr _]].
+    destruct (rr_escape_ty hFσ) as [[tyF _ _]].
+    destruct (rr_escape_tm haσ) as [[tya _ _]].
+    destruct (rr_escape_tm htaσ) as [[_ tyr _]].
     rewrite (singleSubstComm' G a σ) in htaσ, tyr |- *.
     rewrite (singleSubstComm' t a σ) in htaσ.
     rewrite (App_subst (PiLaws := PLaws)), (subst_lam subst_fun up_ren_fun up_subst_fun).

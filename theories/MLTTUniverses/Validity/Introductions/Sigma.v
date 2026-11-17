@@ -18,7 +18,7 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Weakening.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Neutral.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Universe Sigma Codes.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Reduction.
@@ -29,7 +29,6 @@ Section Sigma.
   Context `{GenericTypingProperties}.
 
   (** The relation's laws that the library's lemmas take. *)
-  Local Notation h_wk := (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h).
 
   Theorem VTyEq_sig {l Γ F F' G G'} :
     [Γ ||-v<l> F ≅ F'] -> [Γ ,, F ||-v<l> G ≅ G'] ->
@@ -38,7 +37,7 @@ Section Sigma.
     exact (ValidityIntroSigmaProp.VTyEq_sig_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
       (App := tApp) (PLaws := PiLaws_term) (Sig := tSig) (Pair := tPair) (Fst := tFst)
       (Snd := tSnd) (Id := tId) (Refl := tRefl) (IdElim := tIdElim) (SILaws := SigIdLaws_term)
-      RedTyEq RedTmEq h_wk
+      RedTyEq RedTmEq
       (fun _ _ _ _ _ _ wfΓ hF hG => RedTyEq_sig wfΓ hF hG)).
   Qed.
 
@@ -73,7 +72,7 @@ Section Sigma.
   Proof.
     exact (ValidityIntroPiProp.VTmEq_code_prod_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
       (App := tApp) (PLaws := PiLaws_term) (Sort := tSort) (FLaws := FormerLaws_term) (El := tEl)
-      cSig (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) RedTyEq RedTmEq h_wk
+      cSig (fun _ _ => eq_refl) (fun _ _ _ => eq_refl) RedTyEq RedTmEq
       (fun _ _ _ wfΓ hj => RedTyEq_U wfΓ hj)
       (fun _ _ _ _ _ _ _ wfΓ hj ha hb => RedTmEq_cSig wfΓ hj ha hb)).
   Qed.

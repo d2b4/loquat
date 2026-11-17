@@ -4,13 +4,13 @@
     ([VTyEq_empty_prop]), its code at a level is a valid term of the
     universe at that level ([VTmEq_code_prop]), and the eliminator maps
     valid arguments to valid results ([VTmEq_emptyElim_prop]). The
-    relation's rules for the empty type, its code and its eliminator,
-    and the laws that ValidityStructuralProp and
-    ValiditySubstitutionProp take, are hypotheses, which each system
+    relation's rules for the empty type, its code and its eliminator
+    are hypotheses, which each system
     proves of its own relation; so are the substitution laws of the
     empty type, its code and its eliminator.
-    Of the relation's laws, those of the class RedRelPER
-    (LogRelPropLaws.v) are taken as that class.
+    Of the relation's laws, its escape and those of the class RedRelPER
+    are taken as the class RedRelLaws, and its weakening and last
+    variable as the class RedRelWkVar (both in LogRelPropLaws.v).
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -58,12 +58,7 @@ Section ValidityIntroEmptyProp.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
 
   (** The laws ValidityStructuralProp and ValiditySubstitutionProp take. *)
-  Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
-    [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
-  Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
-  Hypothesis var0 : forall {l Γ A A'}, RedTyEq l (A :: Γ) A' A' -> [A :: Γ |- A⟨↑⟩ ≅ A'] ->
-    [Γ |- A] -> RedTmEq l (A :: Γ) (ids 0) (ids 0) A' A'.
+  Context {RL : RedRelLaws RedTyEq RedTmEq} {RW : RedRelWkVar RedTyEq RedTmEq}.
 
   (** The relation's rules for the universe, the empty type, its code
       and its eliminator. *)
@@ -116,8 +111,8 @@ Section ValidityIntroEmptyProp.
     destruct (VTyEq_ctx_prop RedTyEq RedTmEq hPQ) as [S' h'].
     destruct he as [S [h he]]; exists S; split; [exact h|].
     intros Δ σ σ' hσ; split; [exact (VAt VTyEq_at_prop hPe h _ _ _ hσ)|].
-    destruct (VLaws VCtx_up_prop (@tm_wk) (@escape_ty) (@var0) h' h hσ) as [_ hup].
-    destruct (escape_ty (VAt VTyEq_at_prop hPQ h' _ _ _ hup)) as [[tyP tyQ cPQ]].
+    destruct (VLaws VCtx_up_prop h' h hσ) as [_ hup].
+    destruct (rr_escape_ty (VAt VTyEq_at_prop hPQ h' _ _ _ hup)) as [[tyP tyQ cPQ]].
     destruct (he _ _ _ hσ) as [_ heσ].
     rewrite Empty_subst in tyP, tyQ, cPQ, heσ.
     rewrite singleSubstComm', !EmptyElim_subst.

@@ -20,7 +20,7 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTTarget.LogicalRelation Require Import Escape Neutral Weakening.
+From Loquat.MLTTTarget.LogicalRelation Require Import Neutral.
 From Loquat.MLTTTarget.LogicalRelation Require Import Reduction.
 From Loquat.MLTTTarget.Validity Require Import Validity.
 From Loquat.LibLogRel Require ValiditySubstitutionProp.
@@ -43,8 +43,7 @@ Section Substitution.
     inhabited ([|- Δ ,, A[σ]]) /\
     S' (Δ ,, A[σ]) (up_term_term σ) (up_term_term σ').
   Proof.
-    exact (ValiditySubstitutionProp.VCtx_up_prop RedTyEq RedTmEq (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h) (fun _ _ _ _ h => escape_RedTyEq h)
-      (fun _ _ _ _ h c t => RedTmEq_var0 h c t)).
+    exact (ValiditySubstitutionProp.VCtx_up_prop RedTyEq RedTmEq).
   Qed.
 
   (** ** Substituting valid terms *)

@@ -17,8 +17,7 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Reduction Irrelevance Neutral
-  Transitivity Weakening.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Reduction Irrelevance Neutral Transitivity.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Sigma SigmaPair.
 From Loquat.MLTTUniverses.Validity Require Import Validity.
@@ -29,10 +28,6 @@ Section SigmaPair.
   Context `{GenericTypingProperties}.
 
   (** The relation's laws that the library's lemmas take. *)
-  Local Notation h_wk := (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h).
-  Local Notation h_escty := (fun _ _ _ _ h => escape_RedTyEq h).
-  Local Notation h_esctm := (fun _ _ _ _ _ h => escape_RedTmEq h).
-  Local Notation h_var0 := (fun _ _ _ _ h c t => RedTmEq_var0 h c t).
   Local Notation h_fst_beta := (fun _ _ _ _ _ _ _ tyA tyB tya tyb tya' h =>
     RedTmEq_redSubst h (redtm_fst_beta tyA tyB tya tyb) (redtm_refl tya')).
 
@@ -47,7 +42,7 @@ Section SigmaPair.
     exact (ValidityIntroSigmaPairProp.VTmEq_pair_prop (Rel := tRel) (Prod := tProd)
       (Lam := tLambda) (App := tApp) (PLaws := PiLaws_term) (Sig := tSig) (Pair := tPair)
       (Fst := tFst) (Snd := tSnd) (Id := tId) (Refl := tRefl) (IdElim := tIdElim)
-      (SILaws := SigIdLaws_term) RedTyEq RedTmEq h_wk (fun _ _ _ _ _ _ hF hG => VTyEq_sig hF hG)
+      (SILaws := SigIdLaws_term) RedTyEq RedTmEq (fun _ _ _ _ _ _ hF hG => VTyEq_sig hF hG)
       (fun _ _ _ _ _ _ wfΓ hF hG => RedTyEq_sig wfΓ hF hG)
       (fun _ _ _ _ _ _ _ _ _ _ hΣ ha hb => RedTmEq_pair hΣ ha hb)).
   Qed.
@@ -61,7 +56,7 @@ Section SigmaPair.
     exact (ValidityIntroSigmaPairProp.VTmEq_fst_beta_prop (Rel := tRel) (Prod := tProd)
       (Lam := tLambda) (App := tApp) (PLaws := PiLaws_term) (Sig := tSig) (Pair := tPair)
       (Fst := tFst) (Snd := tSnd) (Id := tId) (Refl := tRefl) (IdElim := tIdElim)
-      (SILaws := SigIdLaws_term) RedTyEq RedTmEq h_wk h_escty h_esctm h_var0 h_fst_beta).
+      (SILaws := SigIdLaws_term) RedTyEq RedTmEq h_fst_beta).
   Qed.
 
   Theorem VTmEq_snd_beta {l Γ A B a b} :
@@ -71,7 +66,7 @@ Section SigmaPair.
     exact (ValidityIntroSigmaPairProp.VTmEq_snd_beta_prop (Rel := tRel) (Prod := tProd)
       (Lam := tLambda) (App := tApp) (PLaws := PiLaws_term) (Sig := tSig) (Pair := tPair)
       (Fst := tFst) (Snd := tSnd) (Id := tId) (Refl := tRefl) (IdElim := tIdElim)
-      (SILaws := SigIdLaws_term) RedTyEq RedTmEq h_wk h_escty h_esctm h_var0 h_fst_beta
+      (SILaws := SigIdLaws_term) RedTyEq RedTmEq h_fst_beta
       (fun _ _ _ _ _ _ _ tyA tyB tya tyb tyb' h =>
         RedTmEq_redSubst h (redtm_snd_beta tyA tyB tya tyb) (redtm_refl tyb'))).
   Qed.

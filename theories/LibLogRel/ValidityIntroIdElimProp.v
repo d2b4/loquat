@@ -4,14 +4,14 @@
     context of J gives a valid type ([VTyEq_idElimMotive_subst_prop]),
     J maps valid arguments to valid results ([VTmEq_IdElim_prop]), and
     its β rule is valid ([VTmEq_IdElim_refl_prop]). The relation's rules
-    for identity types and J, the laws of the validity modules the
-    proofs read, the validity of reflexivity and of a reduction on the
-    left, and the reduction of J at reflexivity are hypotheses, which
+    for identity types and J, the validity of reflexivity and of a
+    reduction on the left, and the reduction of J at reflexivity are hypotheses, which
     each system proves of its own relation and typing; so are the
     substitution equations of identity types, reflexivity, J and the
     last type of the context of J's motive.
-    Of the relation's laws, those of the class RedRelPER
-    (LogRelPropLaws.v) are taken as that class.
+    Of the relation's laws, its escape and those of the class RedRelPER
+    are taken as the class RedRelLaws, and its weakening and last
+    variable as the class RedRelWkVar (both in LogRelPropLaws.v).
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -76,14 +76,7 @@ Section ValidityIntroIdElimProp.
 
   (** The laws of ValidityProp, ValidityStructuralProp and
       ValiditySubstitutionProp that the proofs read. *)
-  Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
-    [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
-  Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
-  Hypothesis escape_tm : forall {l Γ t u A},
-    RedTmEq l Γ t u A A -> inhabited (TermConvWf Γ A t u).
-  Hypothesis var0 : forall {l Γ A A'}, RedTyEq l (A :: Γ) A' A' -> [A :: Γ |- A⟨↑⟩ ≅ A'] ->
-    [Γ |- A] -> RedTmEq l (A :: Γ) (ids 0) (ids 0) A' A'.
+  Context {RL : RedRelLaws RedTyEq RedTmEq} {RW : RedRelWkVar RedTyEq RedTmEq}.
 
   (** The relation's rules for identity types and J. *)
   Hypothesis ty_Id : forall {l Γ A A' x x' y y'},
@@ -131,7 +124,7 @@ Section ValidityIntroIdElimProp.
   Local Notation csym := (VSym VCtx_sym_prop).
   Local Notation irrel := (VAt VCtx_irrel_prop).
   Local Notation VCtx_scons := (VAt VCtx_scons_prop).
-  Local Notation VCtx_up := (VLaws VCtx_up_prop (@tm_wk) (@escape_ty) (@var0)).
+  Local Notation VCtx_up := (VLaws VCtx_up_prop).
   Local Notation VTyEq_at := (VAt VTyEq_at_prop).
   Local Notation VTmEq_at := (VAt VTmEq_at_prop).
   Local Notation VTyEq_refl_l := (VLaws VTyEq_refl_l_prop).
@@ -200,10 +193,10 @@ Section ValidityIntroIdElimProp.
     split; [exact (VTyEq_at hPe h _ _ _ hσ)|].
     (** The motives under the substitutions. *)
     destruct (VCtx_up h2 h1 (proj2 (VCtx_up h1 h hσ))) as [_ hup].
-    destruct (escape_ty (VTyEq_at hP h2 _ _ _ hup)) as [[tyP _ cPP']].
+    destruct (rr_escape_ty (VTyEq_at hP h2 _ _ _ hup)) as [[tyP _ cPP']].
     pose proof (crefl h (csym h hσ)) as hσ'.
     destruct (VCtx_up h2' h1' (proj2 (VCtx_up h1' h hσ'))) as [_ hup'].
-    destruct (escape_ty (VTyEq_at hP' h2' _ _ _ hup')) as [[tyP' _ _]].
+    destruct (rr_escape_ty (VTyEq_at hP' h2' _ _ _ hup')) as [[tyP' _ _]].
     rewrite (idCtx_up _ Δ) in tyP, cPP', tyP'.
     destruct (VTmEq_at hhr h _ _ _ hσ) as [_ hhrσ].
     destruct (VTmEq_at he h _ _ _ hσ) as [_ heσ].
@@ -231,12 +224,12 @@ Section ValidityIntroIdElimProp.
     apply (red_valid h hhr'); intros Δ σ σ' hσ.
     pose proof (crefl h hσ) as hσσ.
     destruct (VCtx_up h2 h1 (proj2 (VCtx_up h1 h hσσ))) as [_ hup].
-    destruct (escape_ty (VTyEq_at hP h2 _ _ _ hup)) as [[tyP _ _]].
+    destruct (rr_escape_ty (VTyEq_at hP h2 _ _ _ hup)) as [[tyP _ _]].
     rewrite (idCtx_up _ Δ) in tyP.
-    destruct (escape_ty (VTyEq_at hA h _ _ _ hσσ)) as [[tyA tyA' cA]].
-    destruct (escape_tm (proj2 (VTmEq_at hxy h _ _ _ hσσ))) as [[tyx tyy cxy]].
-    destruct (escape_tm (proj2 (VTmEq_at hxz h _ _ _ hσσ))) as [[_ tyz cxz]].
-    destruct (escape_tm (proj2 (VTmEq_at hhr h _ _ _ hσσ))) as [[tyhr _ _]].
+    destruct (rr_escape_ty (VTyEq_at hA h _ _ _ hσσ)) as [[tyA tyA' cA]].
+    destruct (rr_escape_tm (proj2 (VTmEq_at hxy h _ _ _ hσσ))) as [[tyx tyy cxy]].
+    destruct (rr_escape_tm (proj2 (VTmEq_at hxz h _ _ _ hσσ))) as [[_ tyz cxz]].
+    destruct (rr_escape_tm (proj2 (VTmEq_at hhr h _ _ _ hσσ))) as [[tyhr _ _]].
     rewrite scons2_subst, <- upup_scons2, Refl_subst in tyhr.
     rewrite scons2_subst, <- upup_scons2, IdElim_subst, !Refl_subst.
     exact (inhabits (red_idElimRefl tyA tyx tyP tyhr tyy tyA' tyz cA cxy cxz)).

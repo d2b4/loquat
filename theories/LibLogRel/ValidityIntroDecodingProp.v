@@ -9,8 +9,9 @@
     its code are hypotheses, and so is the validity of the types the
     codes name, of decodings and of a reduction on the left, which each
     system proves of its own relation.
-    Of the relation's laws, those of the class RedRelPER
-    (LogRelPropLaws.v) are taken as that class.
+    Of the relation's laws, its escape and those of the class RedRelPER
+    are taken as the class RedRelLaws, and its weakening and last
+    variable as the class RedRelWkVar (both in LogRelPropLaws.v).
 
     Source: Written here, following the use of weak-head expansion for
     computation rules in LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
@@ -91,14 +92,7 @@ Section ValidityIntroDecodingProp.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
 
   (** The laws ValidityStructuralProp and ValiditySubstitutionProp take. *)
-  Context {RP : RedRelPER RedTyEq RedTmEq}.
-  Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ),
-    [|- Δ] -> RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
-  Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
-  Hypothesis escape_tm : forall {l Γ t u A},
-    RedTmEq l Γ t u A A -> inhabited (TermConvWf Γ A t u).
-  Hypothesis var0 : forall {l Γ A A'}, RedTyEq l (A :: Γ) A' A' -> [A :: Γ |- A⟨↑⟩ ≅ A'] ->
-    [Γ |- A] -> RedTmEq l (A :: Γ) (ids 0) (ids 0) A' A'.
+  Context {RL : RedRelLaws RedTyEq RedTmEq} {RW : RedRelWkVar RedTyEq RedTmEq}.
 
   (** The relation's rules for the universe and its code. *)
   Hypothesis ty_U : forall {l Γ j}, [|- Γ] -> j < l -> RedTyEq l Γ (Sort j) (Sort j).
@@ -177,11 +171,11 @@ Section ValidityIntroDecodingProp.
     inhabited ([Δ |- a[σ] : Sort j] × [El a[σ] :: Δ |- b[up_subst_fun σ] : Sort j]).
   Proof.
     intros ha hb h h' hσ.
-    destruct (VLaws VCtx_up_prop (@tm_wk) (@escape_ty) (@var0) h' h hσ) as [_ hup].
-    destruct (escape_tm (proj2 (VAt VTmEq_at_prop ha h _ _ _ hσ))) as [[tya _ _]].
+    destruct (VLaws VCtx_up_prop h' h hσ) as [_ hup].
+    destruct (rr_escape_tm (proj2 (VAt VTmEq_at_prop ha h _ _ _ hσ))) as [[tya _ _]].
     pose proof (VCtx_refl_l_prop RedTyEq RedTmEq
       h' hup) as hup'.
-    destruct (escape_tm (proj2 (VAt VTmEq_at_prop hb h' _ _ _ hup'))) as [[tyb _ _]].
+    destruct (rr_escape_tm (proj2 (VAt VTmEq_at_prop hb h' _ _ _ hup'))) as [[tyb _ _]].
     rewrite (Sort_subst (FormerLaws := FLaws)) in tya, tyb; rewrite El_subst in tyb.
     exact (inhabits (tya, tyb)).
   Qed.
@@ -221,9 +215,9 @@ Section ValidityIntroDecodingProp.
     intros ha hx hy; destruct (VTmEq_ctx_prop RedTyEq RedTmEq ha) as [S h].
     apply (red_valid h (Id_valid (El_valid ha) hx hy)).
     intros Δ σ σ' hσ.
-    destruct (escape_tm (proj2 (VAt VTmEq_at_prop ha h _ _ _ hσ))) as [[tya _ _]].
-    destruct (escape_tm (proj2 (VAt VTmEq_at_prop hx h _ _ _ hσ))) as [[tyx _ _]].
-    destruct (escape_tm (proj2 (VAt VTmEq_at_prop hy h _ _ _ hσ))) as [[tyy _ _]].
+    destruct (rr_escape_tm (proj2 (VAt VTmEq_at_prop ha h _ _ _ hσ))) as [[tya _ _]].
+    destruct (rr_escape_tm (proj2 (VAt VTmEq_at_prop hx h _ _ _ hσ))) as [[tyx _ _]].
+    destruct (rr_escape_tm (proj2 (VAt VTmEq_at_prop hy h _ _ _ hσ))) as [[tyy _ _]].
     rewrite (Sort_subst (FormerLaws := FLaws)) in tya; rewrite El_subst in tyx, tyy.
     rewrite El_subst, code_Id_subst, Id_subst, El_subst.
     exact (inhabits (red_El_Id tya tyx tyy)).

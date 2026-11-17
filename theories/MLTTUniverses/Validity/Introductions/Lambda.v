@@ -17,8 +17,7 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Reduction Irrelevance Neutral
-  Transitivity Weakening.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Reduction Irrelevance Neutral Transitivity.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Lambda.
 From Loquat.MLTTUniverses.Validity Require Import Validity.
@@ -29,15 +28,13 @@ Section Lambda.
   Context `{GenericTypingProperties}.
 
   (** The relation's laws that the library's lemmas take. *)
-  Local Notation h_wk := (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h).
-  Local Notation h_escty := (fun _ _ _ _ h => escape_RedTyEq h).
 
   Theorem VTmEq_lam {l Γ F F' F'' G t u} :
     [Γ ||-v<l> F ≅ F'] -> [Γ ||-v<l> F ≅ F''] -> [Γ ,, F ||-v<l> t ≅ u : G] ->
     [Γ ||-v<l> tLambda F' t ≅ tLambda F'' u : tProd F G].
   Proof.
     exact (ValidityIntroLambdaProp.VTmEq_lam_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
-      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq h_wk h_escty
+      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq
       (fun _ _ _ _ hF hG => VTyEq_prod hF hG)
       (fun _ _ _ _ _ _ _ _ hΠ tyA tyA' cA cA' hb => RedTmEq_lam hΠ tyA tyA' cA cA' hb)).
   Qed.
@@ -48,8 +45,7 @@ Section Lambda.
     [Γ ||-v<l> tApp (tLambda F t) a ≅ t[a..] : G[a..]].
   Proof.
     exact (ValidityIntroLambdaProp.VTmEq_beta_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda)
-      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq h_wk h_escty (fun _ _ _ _ _ h => escape_RedTmEq h)
-      (fun _ _ _ _ h c t => RedTmEq_var0 h c t)
+      (App := tApp) (PLaws := PiLaws_term) RedTyEq RedTmEq
       (fun _ _ _ _ _ _ _ tyF tyt tya tyu h =>
         RedTmEq_redSubst h (redtm_beta tyF tyt tya) (redtm_refl tyu))).
   Qed.
