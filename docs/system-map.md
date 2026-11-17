@@ -887,21 +887,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- The window's (p6) moves into `LibLogRel` (16db9e00, d39b0718)
-  left restatements that nothing in `theories/` or `audit/` reads:
-  `conv_well_subst1` and `_conv_well_subst` in
-  `TypingProperties/SubstConsequences.v` of D1, D2 and D2-W and in
-  `TypingProperties/Stability.v` of D3 and D5 (read, at 8b9ddcf9, by
-  the proofs that `SubstStability.v` replaced), and `Fundamental_subst`
-  in `Fundamental/Fundamental.v` of D2 and D2-W, which their
-  `Substitution.v` read until `FundamentalSubstTyping.v` took its place
-  (D1's is still read; `Fundamental_subst_conv`, beside it, is audited
-  and stays). None is a headline theorem. Fixing it removes twelve
-  declarations no proof needs, and the header sentences naming them.
-  Nothing builds on them. Fix in one batch: delete the twelve, from
-  both copies of any pair in `scripts/duplicate-exceptions.txt`, drop
-  them from the headers and ledger rows that name them, and rerun the
-  reader scan after deleting, since a deletion can orphan a helper.
 - `_stability1` in `TypingProperties/SubstConsequences.v` of D1, D2
   and D2-W keeps LogRel-Coq's premise `[Γ |- A']`, which its proof
   discards (`intros hA _`) since d39b0718 proved it by `LibLogRel`'s

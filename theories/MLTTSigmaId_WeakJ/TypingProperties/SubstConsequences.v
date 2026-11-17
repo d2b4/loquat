@@ -9,8 +9,8 @@
     section MoreSubst.
 
     well_subst_up, id_subst and subst_refl are instances of
-    LibLogRel's SubstBasics, ctx_refl, conv_well_subst1, _stability1
-    and _conv_well_subst of LibLogRel's SubstStability, and
+    LibLogRel's SubstBasics, ctx_refl and _stability1 of LibLogRel's
+    SubstStability, and
     typing_subst1, typing_substmap1, scons2_well_subst and
     typing_subst2 of LibLogRel's SubstSingle, where their proofs are,
     generic over the terms.
@@ -121,13 +121,6 @@ Section MoreSubst.
     exact (SubstSingle.typing_subst2 h_var h_tmrefl h_cons h_ty h_tyc).
   Qed.
 
-  Lemma conv_well_subst1 (Γ : context) A A' :
-    [Γ |- A] ->
-    [Γ |- A'] ->
-    [Γ |- A ≅ A'] ->
-    [Γ,, A |-s tRel : Γ,, A'].
-  Proof. intros hA _; exact (Basic SubstStability.conv_well_subst1 hA). Qed.
-
   Theorem _stability1 (Γ : context) A A' :
     [Γ |- A] ->
     [Γ |- A'] ->
@@ -138,11 +131,5 @@ Section MoreSubst.
     × (forall (T t u : term),
           [Γ,, A' |-[ de ] t ≅ u : T] -> [Γ,, A |-[de] t ≅ u : T]).
   Proof. intros hA _; exact (Stab SubstStability.stability1 hA). Qed.
-
-  Lemma _conv_well_subst (Γ Δ : context) :
-    [|- Γ] ->
-    [ |- Γ ≅ Δ] ->
-    [Γ |-s tRel : Δ].
-  Proof. exact (Basic SubstStability.conv_well_subst). Qed.
 
 End MoreSubst.

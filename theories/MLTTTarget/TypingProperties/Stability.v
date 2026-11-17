@@ -11,8 +11,8 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/SubstConsequences.v at commit 9ca549d,
-    ctx_refl, conv_well_subst1, _stability1 and _conv_well_subst and
-    its sections Stability and ElimSuccHyp, as adapted for D2 in
+    ctx_refl and _stability1 and its sections Stability and
+    ElimSuccHyp, as adapted for D2 in
     MLTTSigmaId.TypingProperties.SubstConsequences and
     MLTTSigmaId.TypingProperties.Stability; here they follow from D5's
     substitution theorem, by induction on derivations, so they take no
@@ -57,24 +57,12 @@ Local Notation Stab X :=
   (X h_var h_cons h_refl h_ty h_tm h_tyeq h_tmeq).
 Local Notation Basic X := (X h_var h_cons h_refl).
 
-(** ** The identity substitution between convertible contexts *)
+(** ** Reflexivity of context conversion *)
 
 Lemma ctx_refl Γ :
   [|- Γ] ->
   [|- Γ ≅ Γ].
 Proof. exact (Basic SubstStability.ctx_refl). Qed.
-
-Lemma _conv_well_subst (Γ Δ : context) :
-  [|- Γ] ->
-  [ |- Γ ≅ Δ] ->
-  [Γ |-s tRel : Δ].
-Proof. exact (Basic SubstStability.conv_well_subst). Qed.
-
-Lemma conv_well_subst1 (Γ : context) A A' :
-  [Γ |- A] ->
-  [Γ |- A ≅ A'] ->
-  [Γ,, A |-s tRel : Γ,, A'].
-Proof. exact (Basic SubstStability.conv_well_subst1). Qed.
 
 (** ** Stability *)
 

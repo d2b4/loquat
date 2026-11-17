@@ -1,8 +1,7 @@
 (** The fundamental lemma of the logical relation for D2-W:
     every declarative judgment is valid, for any instance of the generic
-    typing interface (Fundamental), and so are well-typed and
-    convertible substitutions (Fundamental_subst,
-    Fundamental_subst_conv), these as instances of LibLogRel's
+    typing interface (Fundamental), and so are convertible
+    substitutions (Fundamental_subst_conv), an instance of LibLogRel's
     FundamentalSubst.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
@@ -110,21 +109,12 @@ Lemma Fundamental : (forall Γ : context, [ |-[ de ] Γ ] -> FundCon (ta := ta) 
   + intros; now eapply FundTmEqTrans.
   Qed.
 
-(** ** Well-typed substitutions are also valid *)
+(** ** Convertible substitutions are also valid *)
 
   (** The inversion of a context extension, a hypothesis of LibLogRel's
       FundamentalSubst. *)
   Lemma wf_cons_inv Γ A : [|-[de] Γ,, A] -> [|-[de] Γ] × [Γ |-[de] A].
   Proof. now inversion 1. Qed.
-
-  Corollary Fundamental_subst Γ Δ σ (wfΓ : [|-[ta] Γ ]) :
-    [|-[de] Δ] ->
-    [Γ |-[de]s σ : Δ] ->
-    FundSubst Γ Δ wfΓ σ.
-  Proof.
-    apply FundamentalSubst.Fundamental_subst.
-    all: first [exact wf_cons_inv|intros; now apply Fundamental].
-  Qed.
 
   Corollary Fundamental_subst_conv Γ Δ σ σ' (wfΓ : [|-[ta] Γ ]) :
     [|-[de] Δ] ->

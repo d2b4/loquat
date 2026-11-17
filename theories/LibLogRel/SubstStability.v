@@ -10,15 +10,14 @@
     typing of a variable, the reflexivity of type conversion and the
     inversion of a context extension are hypotheses, which each system
     gives from its declarative rules, in two groups: ctx_refl,
-    conv_well_subst, conv_well_subst1 and in_ctx_conv_r take only the
-    last three.
+    conv_well_subst and in_ctx_conv_r take only the last three.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/SubstConsequences.v at commit 9ca549d,
-    its lemmas ctx_refl, conv_well_subst1, _stability1 and
-    _conv_well_subst and its section Stability (_stability, whose four
-    parts are stability_ty to stability_tmeq here, and _convCtxSym),
+    its lemmas ctx_refl, _stability1 and _conv_well_subst and its
+    section Stability (_stability, whose four parts are stability_ty
+    to stability_tmeq here, and _convCtxSym),
     and from its section ConvCtx the proofs of ConvCtxTrans,
     in_ctx_conv_r and in_ctx_conv_l, as conv_ctx_trans, in_ctx_conv_r
     and in_ctx_conv_l here, with premises on the contexts. Moved here
@@ -93,16 +92,6 @@ Section SubstStability.
         by (intros t; apply ren_ext; exact wk1_ren).
       rewrite 2!e in h'; cbn.
       rewrite <- (ren_as_subst ↑ B); exact h'.
-  Qed.
-
-  (** The identity substitution from a context to one convertible to it
-      at its last type. *)
-  Lemma conv_well_subst1 {Γ A A'} :
-    [Γ |- A] -> [Γ |- A ≅ A'] -> [Γ,, A |-s ids : Γ,, A'].
-  Proof.
-    intros hA hAA'; pose proof (wfc_wft hA) as wfΓ.
-    apply conv_well_subst; [exact (wfc_cons wfΓ hA)|].
-    constructor; [exact (ctx_refl wfΓ)|exact hAA'].
   Qed.
 
   (** The variables of convertible contexts have convertible types. *)
