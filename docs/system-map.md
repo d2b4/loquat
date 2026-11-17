@@ -918,7 +918,11 @@ runs before the work that depends on it
   Budget: six batches. Batch 1, 2026-11-16
   (`docs/experiments/inductive-families.md`): (A)'s specification,
   with the natural numbers, vectors, the identity family and W-types
-  declared, typed, and one ι-step derived.
+  declared, typed, and one ι-step derived. Batch 2, 2026-11-16: (A)'s
+  weakening and substitution of every judgment, by one induction for
+  any class of substitutions; the schema's computed types commute with
+  substitution given each declaration's scoping, at 200 lines, and its
+  six cases of the induction take 62 of 248.
 
 ## Coherence defects
 

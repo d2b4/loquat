@@ -75,6 +75,7 @@ also goes into its standards.
 - `match F with end`, "Non exhaustive pattern-matching", at a premise `Semantics.sat _ cbot`: that is an equation of two distinct dimensions, not `False`. Discharge with `ltac:(intros ? ? F; discriminate F)`. (2026-11-04)
 - `rewrite E` with `E : cof_iff a b`, a `Definition` over `forall sigma, _ <-> _`, fails with "setoid rewrite failed: UNDEFINED EVARS": `rewrite` does not unfold the name to find the iff. Apply it to the stage first, `rewrite (E s)`. (2026-11-12)
 - `repeat match type of H with context [match ?x with _ => _ end] => destruct x; try discriminate end`, to invert a value function (`vcom_id … = RIdPair cf p`), loses the equation of an `if` it destructs inside, and does nothing on a branch already reduced to `RBot = RIdPair …`, which has no `match` left: close the other branches with `try solve [discriminate H | repeat …]`, then `revert H; destruct (cond) eqn:E; intros H` on the branch that keeps the `if`. (2026-11-13)
+- "Not convertible" from `change (inst [u] (S n)) with (var n)`, where the instantiation computes `var (S n - 1)`: `S n - 1` reduces to `n - 0`, and `Nat.sub` matches on its first argument, so `n - 0` is stuck for a variable `n`. Use `replace ... by (cbn; rewrite Nat.sub_0_r; reflexivity)`. (2026-11-16)
 
 ## Rocq: induction names, statements and records
 
