@@ -9,6 +9,11 @@
     hypotheses, which each system proves of its own relation; that an
     eliminator is no lift is a hypothesis at each system's lifts.
 
+    Of these, the laws the relation's class RedRelLaws states
+    (LogRelPropLaws.v: escape, symmetry, transitivity, left
+    reflexivity, conversion and closure under typed reduction) are
+    taken as one instance of that class since 2026-11-16.
+
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Introductions/Nat.v at commit 9ca549d, its
@@ -20,7 +25,7 @@
 
     License: MIT. *)
 
-From Loquat.LibLogRel Require Import TermFormers JudgmentNotations GenericJudgments
+From Loquat.LibLogRel Require Import LogRelPropLaws TermFormers JudgmentNotations GenericJudgments
   GenericProperties TypingBaseProperties ConvTypeBaseProperties RedTermBaseProperties
   SigIdTypingProperties SigIdConvNeuProperties SigIdRedTermProperties LogRelNatProp.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
@@ -67,19 +72,20 @@ Section IntroNatProp.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
+  Context {RL : RedRelLaws RedTyEq RedTmEq}.
+  (** The laws at this section's terms: the former's instance in an
+      argument's type would otherwise fix the class's terms. *)
+  Local Notation rr_escape_ty := (LogRelPropLaws.rr_escape_ty (term := term)).
+  Local Notation rr_escape_tm := (LogRelPropLaws.rr_escape_tm (term := term)).
+  Local Notation rr_ty_sym := (LogRelPropLaws.rr_ty_sym (term := term)).
+  Local Notation rr_ty_trans := (LogRelPropLaws.rr_ty_trans (term := term)).
+  Local Notation rr_ty_refl_l := (LogRelPropLaws.rr_ty_refl_l (term := term)).
+  Local Notation rr_tm_sym := (LogRelPropLaws.rr_tm_sym (term := term)).
+  Local Notation rr_tm_trans := (LogRelPropLaws.rr_tm_trans (term := term)).
+  Local Notation rr_tm_refl_l := (LogRelPropLaws.rr_tm_refl_l (term := term)).
+  Local Notation rr_tm_conv := (LogRelPropLaws.rr_tm_conv (term := term)).
+  Local Notation rr_tm_redSubst := (LogRelPropLaws.rr_tm_redSubst (term := term)).
 
-  Hypothesis escape_tm : forall {l Γ t u A}, RedTmEq l Γ t u A A -> inhabited (TermConvWf Γ A t u).
-  Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
-  Hypothesis ty_sym : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ B A.
-  Hypothesis ty_trans : forall {l Γ A B C}, RedTyEq l Γ A B -> RedTyEq l Γ B C -> RedTyEq l Γ A C.
-  Hypothesis ty_refl_l : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ A A.
-  Hypothesis tm_sym : forall {l Γ t u A}, RedTmEq l Γ t u A A -> RedTmEq l Γ u t A A.
-  Hypothesis tm_trans : forall {l Γ t u v A},
-    RedTmEq l Γ t u A A -> RedTmEq l Γ u v A A -> RedTmEq l Γ t v A A.
-  Hypothesis tm_refl_l : forall {l Γ t u A}, RedTmEq l Γ t u A A -> RedTmEq l Γ t t A A.
-  Hypothesis tm_conv : forall {l Γ t u A B}, RedTyEq l Γ A B -> RedTmEq l Γ t u B B -> RedTmEq l Γ t u A A.
-  Hypothesis tm_redSubst : forall {l Γ A tl tr ul ur}, RedTmEq l Γ ul ur A A ->
-    [Γ |- tl ⤳* ul : A] -> [Γ |- tr ⤳* ur : A] -> RedTmEq l Γ tl tr A A.
   Hypothesis tm_neu : forall {l Γ A n n'}, RedTyEq l Γ A A -> isLift n = false -> isLift n' = false ->
     [Γ |- n : A] -> [Γ |- n' : A] -> [Γ |- n ~ n' : A] -> RedTmEq l Γ n n' A A.
   Hypothesis nat_inv : forall {l Γ n n'}, RedTmEq l Γ n n' tNat tNat -> NatRedTmEq Γ n n'.
@@ -106,16 +112,16 @@ Section IntroNatProp.
       (hhs : RedTmEq l Γ hs hs' (elimSuccHypTy P) (elimSuccHypTy P)).
 
     Lemma natElim_hPP {m m'} : RedTmEq l Γ m m' tNat tNat -> RedTyEq l Γ P[m..] P[m'..].
-    Proof. intros hm; exact (ty_trans (hPQ _ _ hm) (ty_sym (hPQ _ _ (tm_refl_l (tm_sym hm))))). Qed.
+    Proof. intros hm; exact (rr_ty_trans (hPQ _ _ hm) (rr_ty_sym (hPQ _ _ (rr_tm_refl_l (rr_tm_sym hm))))). Qed.
 
     Lemma NatElim_aux_prop n n' : NatRedTmEq Γ n n' ->
       RedTmEq l Γ (NatElim P hz hs n) (NatElim Q hz' hs' n') P[n..] P[n..].
     Proof.
-      destruct (escape_tm hhz) as [[tyhz tyhz' chz]].
-      destruct (escape_tm hhs) as [[tyhs tyhs' chs]].
+      destruct (rr_escape_tm hhz) as [[tyhz tyhz' chz]].
+      destruct (rr_escape_tm hhs) as [[tyhs tyhs' chs]].
       assert (wfΓ : [|- Γ]) by exact (wfc_ty tyhz).
-      destruct (escape_ty (hPQ _ _ (zero_intro wfΓ))) as [[_ _ cz]].
-      destruct (escape_ty hSuc) as [[_ _ cs]].
+      destruct (rr_escape_ty (hPQ _ _ (zero_intro wfΓ))) as [[_ _ cz]].
+      destruct (rr_escape_ty hSuc) as [[_ _ cs]].
       pose proof (ty_conv tyhz' cz) as tyhzQ.
       pose proof (ty_conv tyhs' cs) as tyhsQ.
       (* The reductions of the right-hand side, at the left-hand type. *)
@@ -136,34 +142,34 @@ Section IntroNatProp.
           (Build_NatRedTmEq _ nfL nfR (redtmwf_refl (tmr_wf_r redL))
             (redtmwf_refl (tmr_wf_r redR)) eq prop)) as hnf.
         assert (htnf : RedTmEq l Γ t nfL tNat tNat).
-        { eapply tm_trans; [|exact (tm_sym hnf)].
-          eapply tm_redSubst; [exact hnf|exact (tmr_wf_red redL)|].
+        { eapply rr_tm_trans; [|exact (rr_tm_sym hnf)].
+          eapply rr_tm_redSubst; [exact hnf|exact (tmr_wf_red redL)|].
           apply redtm_refl, (tmr_wf_r redR). }
-        destruct (escape_ty (hPQ _ _ htu)) as [[_ _ ctu]].
-        eapply tm_redSubst.
-        + eapply tm_conv; [exact (natElim_hPP htnf)|exact (ih hnf)].
+        destruct (rr_escape_ty (hPQ _ _ htu)) as [[_ _ ctu]].
+        eapply rr_tm_redSubst.
+        + eapply rr_tm_conv; [exact (natElim_hPP htnf)|exact (ih hnf)].
         + eapply redtm_natelim; [exact tyP|exact tyhz|exact tyhs|].
           exact (tmr_wf_red redL).
         + eapply redQ; [exact ctu|exact (tmr_wf_red redR)].
       (* Zero. *)
-      - intros _; eapply tm_redSubst; [exact hhz|eapply redtm_natElimZero; eassumption|].
+      - intros _; eapply rr_tm_redSubst; [exact hhz|eapply redtm_natElimZero; eassumption|].
         eapply redtm_conv; [eapply redtm_natElimZero; eassumption|].
         symmetry; exact cz.
       (* Successor: the step function applied to the predecessor and to
          the recursive call. *)
       - intros n n' hn ih _.
         pose proof (nat_intro (l := l) wfΓ hn) as hrn.
-        destruct (escape_tm hrn) as [[tyn tyn' _]].
-        destruct (escape_ty (hPQ _ _ (succ_intro hrn))) as [[_ _ csucc]].
+        destruct (rr_escape_tm hrn) as [[tyn tyn' _]].
+        destruct (rr_escape_ty (hPQ _ _ (succ_intro hrn))) as [[_ _ csucc]].
         pose proof (app_step hhs hrn ih) as h2.
-        eapply tm_redSubst; [exact h2|eapply redtm_natElimSucc; eassumption|].
+        eapply rr_tm_redSubst; [exact h2|eapply redtm_natElimSucc; eassumption|].
         eapply redtm_conv; [eapply redtm_natElimSucc; eassumption|].
         symmetry; exact csucc.
       (* A neutral: the recursor applied to it is neutral. *)
       - intros n n' tyn tyn' c hrn.
-        destruct (escape_ty (hPQ _ _ hrn)) as [[_ _ cn]].
+        destruct (rr_escape_ty (hPQ _ _ hrn)) as [[_ _ cn]].
         apply (tm_neu (n := NatElim P hz hs n) (n' := NatElim Q hz' hs' n')
-          (ty_refl_l (natElim_hPP hrn)) (isLift_natElim _ _ _ _) (isLift_natElim _ _ _ _)).
+          (rr_ty_refl_l (natElim_hPP hrn)) (isLift_natElim _ _ _ _) (isLift_natElim _ _ _ _)).
         + eapply ty_natElim; eassumption.
         + eapply ty_conv; [eapply ty_natElim; eassumption|].
           symmetry; exact cn.

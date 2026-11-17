@@ -3,6 +3,11 @@
     relation, and terms that reduce to related terms are related. The
     reductions of lifted codes and of their decodings, which the
     universe case needs, are here too.
+    After the section, D5's instance of LibLogRel's RedRelLaws
+    (LogRelPropLaws.v): the escape, symmetry, transitivity, left
+    reflexivity, conversion and closure under typed reduction of the
+    relation, which the library's LogRelIntro*Prop.v files take as one
+    class.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -22,11 +27,10 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTTarget.LogicalRelation Require Import Irrelevance
-  Symmetry.
+From Loquat.MLTTTarget.LogicalRelation Require Import Irrelevance Symmetry Escape Transitivity Conversion.
 
 From Loquat.LibLogRel Require LogRelNeutralCasesProp.
-From Loquat.LibLogRel Require Import LogRelReductionCasesProp.
+From Loquat.LibLogRel Require Import LogRelReductionCasesProp LogRelPropLaws.
 
 (** A type is convertible to the weak-head normal form it reduces to,
     when that form is convertible to some type: LibLogRel's. *)
@@ -196,3 +200,19 @@ Section Reduction.
   Qed.
 
 End Reduction.
+
+(** The laws of the relation that LibLogRel's LogRelIntro*Prop.v files
+    take as one class, LogRelPropLaws.RedRelLaws. *)
+
+#[export] Instance RedRelLaws_LR `{GenericTypingProperties} :
+  RedRelLaws RedTyEq RedTmEq := {|
+  rr_escape_ty _ _ _ _ := escape_RedTyEq ;
+  rr_escape_tm _ _ _ _ _ := escape_RedTmEq ;
+  rr_ty_sym _ _ _ _ := RedTyEq_sym ;
+  rr_ty_trans _ _ _ _ _ _ := RedTyEq_trans ;
+  rr_ty_refl_l _ _ _ _ := RedTyEq_refl_l ;
+  rr_tm_sym _ _ _ _ _ := RedTmEq_sym ;
+  rr_tm_trans _ _ _ _ _ _ := RedTmEq_trans ;
+  rr_tm_refl_l _ _ _ _ _ := RedTmEq_refl_l ;
+  rr_tm_conv _ _ _ _ _ _ _ := RedTmEq_conv ;
+  rr_tm_redSubst _ _ _ _ _ _ _ := RedTmEq_redSubst |}.

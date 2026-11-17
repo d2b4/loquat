@@ -11,6 +11,11 @@
     own relation, as are the typing, conversion and reduction rules of
     the code.
 
+    Of these, the laws the relation's class RedRelLaws states
+    (LogRelPropLaws.v: escape, symmetry, transitivity, left
+    reflexivity, conversion and closure under typed reduction) are
+    taken as one instance of that class since 2026-11-16.
+
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Introductions/Id.v at commit 9ca549d
@@ -22,7 +27,7 @@
 
     License: MIT. *)
 
-From Loquat.LibLogRel Require Import TermFormers JudgmentNotations GenericJudgments
+From Loquat.LibLogRel Require Import LogRelPropLaws TermFormers JudgmentNotations GenericJudgments
   TypingBaseProperties ConvTypeBaseProperties ConvTermBaseProperties
   RedTermBaseProperties.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
@@ -49,18 +54,8 @@ Section IntroIdProp.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
-
   (** The relation's laws. *)
-  Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
-  Hypothesis escape_tm : forall {l Γ t u A},
-    RedTmEq l Γ t u A A -> inhabited (TermConvWf Γ A t u).
-  Hypothesis ty_sym : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ B A.
-  Hypothesis ty_trans : forall {l l' Γ A B C},
-    RedTyEq l Γ A B -> RedTyEq l' Γ B C -> RedTyEq l Γ A C.
-  Hypothesis ty_refl_l : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ A A.
-  Hypothesis tm_refl_l : forall {l Γ t u A}, RedTmEq l Γ t u A A -> RedTmEq l Γ t t A A.
-  Hypothesis tm_conv : forall {l l' Γ t u A B},
-    RedTyEq l Γ A B -> RedTmEq l' Γ t u B B -> RedTmEq l Γ t u A A.
+  Context {RL : RedRelLaws RedTyEq RedTmEq}.
 
   (** Its universes: the decodings of related codes' lifts, their
       conversion, and the introduction from reductions to codes
@@ -114,18 +109,18 @@ Section IntroIdProp.
   Proof.
     intros hj haa' hxx' hyy'.
     pose proof (U_El_lifts 0 0 haa') as hEl; cbn in hEl.
-    destruct (escape_tm haa') as [[tya tya' _]].
-    destruct (escape_tm hxx') as [[tyx tyx' cxx']].
-    destruct (escape_tm hyy') as [[tyy tyy' cyy']].
+    destruct (rr_escape_tm haa') as [[tya tya' _]].
+    destruct (rr_escape_tm hxx') as [[tyx tyx' cxx']].
+    destruct (rr_escape_tm hyy') as [[tyy tyy' cyy']].
     (* The decodings of the lifts are reducibly convertible to that of
        [a], so the endpoints are typed at them. *)
     assert (hL : forall n, RedTyEq j Γ (El (lifts n a)) (El a)) by (intros n;
-      exact (ty_trans (U_El_lifts n 0 haa') (ty_sym hEl))).
+      exact (rr_ty_trans (U_El_lifts n 0 haa') (rr_ty_sym hEl))).
     assert (hR : forall n, RedTyEq j Γ (El (lifts n a')) (El a))
-      by (intros n; exact (ty_sym (U_El_lifts 0 n haa'))).
+      by (intros n; exact (rr_ty_sym (U_El_lifts 0 n haa'))).
     assert (hty : forall b n z, RedTyEq j Γ (El (lifts n b)) (El a) ->
       [Γ |- z : El a] -> inhabited ([Γ |- z : El (lifts n b)])).
-    { intros b n z h hz; destruct (escape_ty h) as [[_ _ c]].
+    { intros b n z h hz; destruct (rr_escape_ty h) as [[_ _ c]].
       constructor; eapply ty_conv; [exact hz|symmetry; exact c]. }
     assert (hred : forall b z w, [Γ |- b : U j] -> [Γ |- z : El a] ->
       [Γ |- w : El a] -> (forall n, RedTyEq j Γ (El (lifts n b)) (El a)) ->
@@ -147,7 +142,7 @@ Section IntroIdProp.
       (hred a x y tya tyx tyy hL) (hred a' x' y' tya' tyx' tyy' hR)
       (fun _ => isCode_cId _ _ _) (fun _ => isCode_cId _ _ _) _ _ _ _).
     - intros n; destruct (U_conv_lifts n haa') as [c],
-        (escape_ty (hL n)) as [[_ _ cL]].
+        (rr_escape_ty (hL n)) as [[_ _ cL]].
       constructor; apply convtm_cId; [exact c| |];
         (eapply convtm_conv; [eassumption|symmetry; exact cL]).
     - intros n; destruct (hty a n x (hL n) tyx) as [hx],
@@ -157,7 +152,7 @@ Section IntroIdProp.
         (hty a' n y' (hR n) tyy') as [hy].
       exact (inhabits (redty_elId (ty_lifts n tya') hx hy)).
     - intros n m; apply (Id_intro (U_El_lifts n m haa'));
-        apply (tm_conv (l' := j) (hL n)); assumption.
+        apply (rr_tm_conv (l' := j) (hL n)); assumption.
   Qed.
 
   (** ** Reflexivity *)
@@ -176,10 +171,10 @@ Section IntroIdProp.
       RedTmEq l Γ (tRefl A x) (tRefl A' x') (tId A x x) (tId A x x).
     Proof.
       intros hA hxx'.
-      pose proof (tm_refl_l hxx') as hx.
-      destruct (escape_ty hA) as [[wfA wfA' cA]].
+      pose proof (rr_tm_refl_l hxx') as hx.
+      destruct (rr_escape_ty hA) as [[wfA wfA' cA]].
       apply refl_gen; try assumption.
-      - exact (Id_intro (ty_refl_l hA) hx hx).
+      - exact (Id_intro (rr_ty_refl_l hA) hx hx).
       - etransitivity; [exact cA|symmetry; exact cA].
     Qed.
   End Refl.

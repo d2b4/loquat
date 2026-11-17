@@ -11,6 +11,11 @@
     LibLogRel's classes do not state, and that an eliminator is no
     lift.
 
+    Of these, the laws the relation's class RedRelLaws states
+    (LogRelPropLaws.v: escape, symmetry, transitivity, left
+    reflexivity, conversion and closure under typed reduction) are
+    taken as one instance of that class since 2026-11-16.
+
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Introductions/Id.v at commit 9ca549d, its
@@ -23,7 +28,7 @@
 
     License: MIT. *)
 
-From Loquat.LibLogRel Require Import TermFormers JudgmentNotations GenericJudgments
+From Loquat.LibLogRel Require Import LogRelPropLaws TermFormers JudgmentNotations GenericJudgments
   GenericProperties TypingBaseProperties ConvTypeBaseProperties ConvTermBaseProperties
   RedTermBaseProperties SigIdTypingProperties SigIdConvNeuProperties SigIdRedTermProperties
   LogRelIdProp.
@@ -69,24 +74,13 @@ Section IntroIdElimProp.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
+  Context {RL : RedRelLaws RedTyEq RedTmEq}.
 
   (** The systems' notations for the relation, in proofs. *)
   Local Notation "[ Γ ||-< l > A ≅ B ]" := (RedTyEq l Γ A B) (at level 0, Γ, l, A, B at level 50).
   Local Notation "[ Γ ||-< l > t ≅ u : A ]" := (RedTmEq l Γ t u A A)
     (at level 0, Γ, l, t, u, A at level 50).
 
-  Hypothesis escape_tm : forall {l Γ t u A}, RedTmEq l Γ t u A A -> inhabited (TermConvWf Γ A t u).
-  Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
-  Hypothesis ty_sym : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ B A.
-  Hypothesis ty_trans : forall {l Γ A B C}, RedTyEq l Γ A B -> RedTyEq l Γ B C -> RedTyEq l Γ A C.
-  Hypothesis ty_refl_l : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ A A.
-  Hypothesis tm_sym : forall {l Γ t u A}, RedTmEq l Γ t u A A -> RedTmEq l Γ u t A A.
-  Hypothesis tm_trans : forall {l Γ t u v A},
-    RedTmEq l Γ t u A A -> RedTmEq l Γ u v A A -> RedTmEq l Γ t v A A.
-  Hypothesis tm_refl_l : forall {l Γ t u A}, RedTmEq l Γ t u A A -> RedTmEq l Γ t t A A.
-  Hypothesis tm_conv : forall {l Γ t u A B}, RedTyEq l Γ A B -> RedTmEq l Γ t u B B -> RedTmEq l Γ t u A A.
-  Hypothesis tm_redSubst : forall {l Γ A tl tr ul ur}, RedTmEq l Γ ul ur A A ->
-    [Γ |- tl ⤳* ul : A] -> [Γ |- tr ⤳* ur : A] -> RedTmEq l Γ tl tr A A.
   Hypothesis tm_neu : forall {l Γ A n n'}, RedTyEq l Γ A A -> isLift n = false -> isLift n' = false ->
     [Γ |- n : A] -> [Γ |- n' : A] -> [Γ |- n ~ n' : A] -> RedTmEq l Γ n n' A A.
   (** The relation at an identity type, as [IdRedTmEq] at the
@@ -136,23 +130,23 @@ Section IntroIdElimProp.
     RedTmEq l Γ (tIdElim A x P hr y e) (tIdElim A' x' P' hr' y' e') P[e .: y..] P[e .: y..].
   Proof.
     intros hA hxx' tyP tyP' cPP' hPQ hhr hyy' hee'.
-    pose proof (tm_refl_l hxx') as hx.
-    pose proof (tm_refl_l hyy') as hy.
-    pose proof (ty_refl_l hA) as hAA.
-    destruct (escape_ty hA) as [[wfA wfA' cA]].
-    destruct (escape_tm hxx') as [[tyx tyx0 cxx']].
-    destruct (escape_tm hyy') as [[tyy tyy0 cyy']].
-    destruct (escape_tm hhr) as [[tyhr tyhr0 chr]].
+    pose proof (rr_tm_refl_l hxx') as hx.
+    pose proof (rr_tm_refl_l hyy') as hy.
+    pose proof (rr_ty_refl_l hA) as hAA.
+    destruct (rr_escape_ty hA) as [[wfA wfA' cA]].
+    destruct (rr_escape_tm hxx') as [[tyx tyx0 cxx']].
+    destruct (rr_escape_tm hyy') as [[tyy tyy0 cyy']].
+    destruct (rr_escape_tm hhr) as [[tyhr tyhr0 chr]].
     (** The motive on the left at reducibly equal arguments. *)
     assert (hPP : forall z z' f f', [Γ ||-<l> z ≅ z' : A] ->
       [Γ ||-<l> f ≅ f' : tId A x z] ->
       [Γ ||-<l> P[f .: z..] ≅ P[f' .: z'..]]).
     { intros z z' f f' hz hf.
-      eapply ty_trans; [exact (hPQ _ _ _ _ hz hf)|apply ty_sym].
-      apply hPQ; [exact (tm_refl_l (tm_sym hz))|].
-      exact (tm_refl_l (tm_sym
-        (tm_conv (ty_id hAA hx (tm_sym hz)) hf))). }
-    destruct (escape_ty (hPQ _ _ _ _ hxx' (tm_refl hA hxx')))
+      eapply rr_ty_trans; [exact (hPQ _ _ _ _ hz hf)|apply rr_ty_sym].
+      apply hPQ; [exact (rr_tm_refl_l (rr_tm_sym hz))|].
+      exact (rr_tm_refl_l (rr_tm_sym
+        (rr_tm_conv (ty_id hAA hx (rr_tm_sym hz)) hf))). }
+    destruct (rr_escape_ty (hPQ _ _ _ _ hxx' (tm_refl hA hxx')))
       as [[_ _ cPr]].
     assert (tyx' : [Γ |- x' : A']) by (eapply ty_conv; eassumption).
     assert (tyy' : [Γ |- y' : A']) by (eapply ty_conv; eassumption).
@@ -171,18 +165,18 @@ Section IntroIdElimProp.
       - apply redtmwf_refl, (tmr_wf_r redR).
       - exact cnf. }
     assert (htnf : [Γ ||-<l> e ≅ nfL : tId A x y]).
-    { eapply tm_trans; [|exact (tm_sym hnf)].
-      eapply tm_redSubst; [exact hnf|exact (tmr_wf_red redL)|].
+    { eapply rr_tm_trans; [|exact (rr_tm_sym hnf)].
+      eapply rr_tm_redSubst; [exact hnf|exact (tmr_wf_red redL)|].
       apply redtm_refl, (tmr_wf_r redR). }
     clear cnf.
-    destruct (escape_ty (hPQ _ _ _ _ hyy' hee')) as [[_ _ cPe]].
-    destruct (escape_ty (hPQ _ _ _ _ hyy' hnf)) as [[_ _ cPnf]].
-    destruct (escape_ty (ty_id hA hxx' hyy')) as [[_ _ cId]].
+    destruct (rr_escape_ty (hPQ _ _ _ _ hyy' hee')) as [[_ _ cPe]].
+    destruct (rr_escape_ty (hPQ _ _ _ _ hyy' hnf)) as [[_ _ cPnf]].
+    destruct (rr_escape_ty (ty_id hA hxx' hyy')) as [[_ _ cId]].
     (** It suffices to relate the eliminations of the normal forms. *)
     enough (hcore : [Γ ||-<l> tIdElim A x P hr y nfL ≅
       tIdElim A' x' P' hr' y' nfR : P[nfL .: y..]]).
-    { eapply tm_redSubst.
-      - eapply tm_conv; [exact (hPP _ _ _ _ hy htnf)|exact hcore].
+    { eapply rr_tm_redSubst.
+      - eapply rr_tm_conv; [exact (hPP _ _ _ _ hy htnf)|exact hcore].
       - eapply redtm_idElim; try eassumption; exact (tmr_wf_red redL).
       - eapply redtm_conv;
           [eapply redtm_idElim; try eassumption|symmetry; exact cPe].
@@ -192,7 +186,7 @@ Section IntroIdElimProp.
       |n n' tyn tyn' cnn'].
     (** Neutral normal forms: the eliminations are neutral. *)
     2:{ rewrite eO in tyn, tyn', cnn'.
-      apply tm_neu; [exact (ty_refl_l (hPQ _ _ _ _ hyy' hnf))
+      apply tm_neu; [exact (rr_ty_refl_l (hPQ _ _ _ _ hyy' hnf))
         |apply isLift_idElim|apply isLift_idElim| | | ].
       - eapply ty_IdElim; eassumption.
       - eapply ty_conv;
@@ -201,15 +195,15 @@ Section IntroIdElimProp.
       - eapply convneu_idElim; eassumption. }
     (** Reflexivities: both eliminations reduce to the branches. *)
     cbv beta in hxz, hxz', hyz, hyz'; rewrite ?eT, ?ex, ?ey in *.
-    pose proof (tm_trans hyz (tm_sym hxz)) as hyx.
+    pose proof (rr_tm_trans hyz (rr_tm_sym hxz)) as hyx.
     assert (hrefl : [Γ ||-<l> tRefl A0 z ≅ tRefl A x : tId A x y]).
     { apply tm_refl_gen; try assumption.
       - exact (ty_id hAA hx hy).
       - etransitivity; [exact cA|symmetry; exact cA]. }
-    pose proof (tm_conv (hPP _ _ _ _ hyx hrefl) hhr) as hhr'.
-    destruct (escape_tm hxz) as [[_ tyz cxz]].
-    destruct (escape_tm hxz') as [[_ tyz' cxz']].
-    destruct (escape_tm hyx) as [[_ _ cyx]].
+    pose proof (rr_tm_conv (hPP _ _ _ _ hyx hrefl) hhr) as hhr'.
+    destruct (rr_escape_tm hxz) as [[_ tyz cxz]].
+    destruct (rr_escape_tm hxz') as [[_ tyz' cxz']].
+    destruct (rr_escape_tm hyx) as [[_ _ cyx]].
     assert (tyzA' : [Γ |- z' : A']) by (eapply ty_conv; eassumption).
     assert (cA1 : [Γ |- A' ≅ A1])
       by (etransitivity; [symmetry|]; eassumption).
@@ -220,7 +214,7 @@ Section IntroIdElimProp.
     assert (cxz'' : [Γ |- x' ≅ z' : A']).
     { eapply convtm_conv; [|exact cA].
       etransitivity; [symmetry; exact cxx'|exact cxz']. }
-    eapply tm_redSubst; [exact hhr'| |].
+    eapply rr_tm_redSubst; [exact hhr'| |].
     - eapply redtm_idElimRefl; try eassumption.
       symmetry; exact cyx.
     - eapply redtm_conv; [eapply redtm_idElimRefl; eassumption|].

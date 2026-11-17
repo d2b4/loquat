@@ -24,9 +24,8 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Escape
-  Irrelevance Symmetry Transitivity Weakening Reduction Neutral
-  Inversion Conversion.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Irrelevance
+  Weakening Reduction Neutral Inversion.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import Pi.
 From Loquat.LibLogRel Require LogRelIntroPiProp LogRelIntroLambdaProp
   LogRelIntroParamPartsProp.
@@ -56,9 +55,7 @@ Section Lambda.
       [Δ ||-<l> t[a .: (ρ >> tRel)] ≅ t[b .: (ρ >> tRel)] : G[a .: (ρ >> tRel)]].
     Proof.
       exact (LogRelIntroPiProp.lam_body_l_prop RedTyEq RedTmEq
-        (fun _ _ _ _ _ ρ w h => RedTyEq_wk ρ w h) (fun _ _ _ _ _ h => RedTmEq_sym h)
-        (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h') (fun _ _ _ _ _ h => RedTmEq_refl_l h)
-        (fun _ _ _ _ _ _ h h' => RedTmEq_conv h h')
+        (fun _ _ _ _ _ ρ w h => RedTyEq_wk ρ w h)
         (fun _ _ _ _ _ _ _ _ h hu => RedTyEq_cod_subst h hu) hΠ htu ρ).
     Qed.
 
@@ -66,8 +63,7 @@ Section Lambda.
       [|- Δ] -> [Δ ||-<l> a ≅ b : F⟨ρ⟩] ->
       [Δ ||-<l> u[a .: (ρ >> tRel)] ≅ u[b .: (ρ >> tRel)] : G[a .: (ρ >> tRel)]].
     Proof.
-      exact (LogRelIntroPiProp.lam_body_r_prop RedTmEq (fun _ _ _ _ _ h => RedTmEq_sym h)
-        (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h') (fun _ _ _ _ _ h => RedTmEq_refl_l h)
+      exact (LogRelIntroPiProp.lam_body_r_prop RedTyEq RedTmEq
         htu ρ).
     Qed.
 
@@ -79,8 +75,7 @@ Section Lambda.
     Proof.
       exact (LogRelIntroLambdaProp.lam_body_wf_prop
         (fun _ _ _ _ ρ w c => convty_wk ρ w c) (fun _ _ _ c => CRelationClasses.symmetry c)
-        RedTyEq RedTmEq (fun _ _ _ _ h => escape_RedTyEq h)
-        (fun _ _ _ _ _ h => escape_RedTmEq h) (fun _ _ _ _ _ ρ w h => RedTyEq_wk ρ w h)
+        RedTyEq RedTmEq (fun _ _ _ _ _ ρ w h => RedTyEq_wk ρ w h)
         (fun _ _ _ _ _ h => let 'ex_intro _ R (conj h' _) := h in ex_intro _ R h')
         (fun _ _ _ _ h => RedTyEq_prod_dom h) (fun _ _ _ _ h c tA => RedTmEq_var0 h c tA)
         hΠ htu).
@@ -127,13 +122,11 @@ Section Lambda.
       (fun _ _ _ _ h c => ty_conv h c) (fun _ _ _ _ ρ w c => convty_wk ρ w c)
       (fun _ _ _ c => CRelationClasses.symmetry c)
       (fun _ _ _ _ _ tA tt tu => redtm_beta tA tt tu) (fun _ _ _ _ _ r c => redtm_conv r c)
-      RedTyEq RedTmEq (fun _ _ _ _ h => escape_RedTyEq h)
-      (fun _ _ _ _ _ h => escape_RedTmEq h) (fun _ _ _ _ _ ρ w h => RedTyEq_wk ρ w h)
+      RedTyEq RedTmEq (fun _ _ _ _ _ ρ w h => RedTyEq_wk ρ w h)
       (fun _ _ _ _ _ h => let 'ex_intro _ R (conj h' _) := h in ex_intro _ R h')
       (fun _ _ _ _ h => RedTyEq_prod_dom h)
       (fun _ _ _ _ _ _ _ _ h hu => RedTyEq_cod_subst h hu)
       (fun _ _ _ _ h c tA => RedTmEq_var0 h c tA)
-      (fun _ _ _ _ _ _ _ h r r' => RedTmEq_redSubst h r r')
       hΠ htu tyA tyA' cFA cFA') as [happ [ceta]].
     pose proof hΠ as [R h]; exists R; split; [exact h|].
     destruct (LogRel_prod_inv h) as [ΠA [RA [RB [eD [eC [hdom [hcod hE]]]]]]].

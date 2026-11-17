@@ -23,9 +23,8 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTTarget.LogicalRelation Require Import Escape
-  Irrelevance Symmetry Transitivity Weakening Reduction
-  Inversion Conversion.
+From Loquat.MLTTTarget.LogicalRelation Require Import Irrelevance Weakening
+  Reduction Inversion.
 From Loquat.LibLogRel Require Import LogRelTransitivityParamProp.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Sigma SigmaPair.
@@ -44,9 +43,6 @@ Section SigmaEta.
   Proof.
     exact (LogRelIntroSigExtProp.RedTmEq_sig_ext_prop LogRel
       (fun _ _ _ _ _ _ _ _ h h' => LogRel_irrel h h')
-      (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ _ h => escape_RedTmEq h)
-      (fun _ _ _ _ _ h => RedTmEq_refl_l h) (fun _ _ _ _ _ h => RedTmEq_sym h)
-      (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h') (fun _ _ _ _ _ _ h h' => RedTmEq_conv h h')
       (fun _ _ _ _ _ ρ w h => RedTyEq_wk ρ w h) (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h)
       (fun _ _ _ _ _ _ h => LogRel_sig_inv h) (fun _ _ _ _ _ r => sig_red_inj r)
       (fun _ _ _ _ _ _ h => RedTyEq_sig_dom h)
@@ -68,14 +64,10 @@ Section SigmaEta.
     exact (LogRelIntroSigmaEtaProp.pair_eta_prop
       (Sig := tSig) (Pair := tPair) (Fst := tFst) (Snd := tSnd)
       RedTyEq RedTmEq
-      (fun _ _ _ _ _ h => RedTmEq_sym h) (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h')
-      (fun _ _ _ _ _ _ h h' => RedTmEq_conv h h')
       (fun _ _ _ _ _ _ _ _ h h' => RedTyEq_sig_cod h h')
       (fun _ _ _ _ _ _ h => RedTmEq_fst h) (fun _ _ _ _ _ _ h => RedTmEq_snd h)
-      (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ _ h => escape_RedTmEq h)
       (fun _ _ _ _ _ h => let 'ex_intro _ R (conj h' _) := h in ex_intro _ R h')
       (fun _ _ _ _ _ _ h => RedTyEq_sig_wf h) (fun _ _ _ _ _ _ h => RedTyEq_sig_dom h)
-      (fun _ _ _ _ _ _ _ h r r' => RedTmEq_redSubst h r r')
       (fun _ _ _ _ _ tA tB ta tb => redtm_fst_beta tA tB ta tb)
       (fun _ _ _ _ _ tA tB ta tb => redtm_snd_beta tA tB ta tb)
       (fun _ _ _ h => redtm_refl h)

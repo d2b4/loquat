@@ -16,8 +16,8 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Symmetry
-  Transitivity Reduction Neutral Conversion Inversion.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Reduction Neutral
+  Inversion.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Universe.
 From Loquat.LibLogRel Require LogRelIntroEmptyProp LogRelIntroConstCodeProp.
@@ -69,12 +69,6 @@ Section Empty.
     [Γ ||-<l> tEmptyElim P e ≅ tEmptyElim Q e' : P[e..]].
   Proof.
     exact (LogRelIntroEmptyProp.RedTmEq_emptyElim_prop RedTyEq RedTmEq
-      (fun _ _ _ _ _ h => escape_RedTmEq h) (fun _ _ _ _ h => escape_RedTyEq h)
-      (fun _ _ _ _ h => RedTyEq_sym h) (fun _ _ _ _ _ h h' => RedTyEq_trans h h')
-      (fun _ _ _ _ h => RedTyEq_refl_l h) (fun _ _ _ _ _ h => RedTmEq_sym h)
-      (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h') (fun _ _ _ _ _ h => RedTmEq_refl_l h)
-      (fun _ _ _ _ _ _ h h' => RedTmEq_conv h h')
-      (fun _ _ _ _ _ _ _ h r r' => RedTmEq_redSubst h r r')
       (fun _ _ _ _ _ h e e' t t' c => RedTmEq_neu h e e' t t' c)
       (fun _ _ _ _ h => RedTmEq_empty_inv h) (fun _ _ _ _ w h => RedTmEq_empty_intro w h)
       (fun _ _ => eq_refl)).

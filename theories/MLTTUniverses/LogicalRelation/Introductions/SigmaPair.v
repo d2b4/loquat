@@ -51,16 +51,12 @@ Section SigmaPair.
     Proof.
       exact (LogRelIntroSigmaPairProp.pair_fst_prop (Sig := tSig) (Pair := tPair) (Fst := tFst) (Snd := tSnd)
         RedTyEq RedTmEq
-        (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ _ h => escape_RedTmEq h)
-        (fun _ _ _ _ h => RedTyEq_refl_l h) (fun _ _ _ _ _ h => RedTmEq_refl_l h)
-        (fun _ _ _ _ _ _ h h' => RedTmEq_conv h h')
         (fun _ _ _ _ _ _ h => RedTyEq_sig_wf h) (fun _ _ _ _ _ _ h => RedTyEq_sig_dom h)
         (fun _ _ _ _ _ _ _ _ h h' => RedTyEq_sig_cod h h')
-        (fun _ _ _ _ _ _ _ h r r' => RedTmEq_redSubst h r r')
         (fun _ _ _ _ _ tA tB ta tb => redtm_fst_beta tA tB ta tb)
         (fun _ _ _ _ _ tA tB ta tb => redtm_snd_beta tA tB ta tb)
         (fun _ _ _ _ _ r c => redtm_conv r c) (fun _ _ _ h => redtm_refl h)
-        (fun _ _ _ _ h c => ty_conv h c) (fun _ _ _ c => ltac:(symmetry; exact c)) hΣ ha hb).
+        (fun _ _ _ _ h c => ty_conv h c) (fun _ _ _ c => CRelationClasses.symmetry c) hΣ ha hb).
     Qed.
 
     Lemma pair_snd :
@@ -69,16 +65,12 @@ Section SigmaPair.
     Proof.
       exact (LogRelIntroSigmaPairProp.pair_snd_prop (Sig := tSig) (Pair := tPair) (Fst := tFst) (Snd := tSnd)
         RedTyEq RedTmEq
-        (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ _ h => escape_RedTmEq h)
-        (fun _ _ _ _ h => RedTyEq_refl_l h) (fun _ _ _ _ _ h => RedTmEq_refl_l h)
-        (fun _ _ _ _ _ _ h h' => RedTmEq_conv h h')
         (fun _ _ _ _ _ _ h => RedTyEq_sig_wf h) (fun _ _ _ _ _ _ h => RedTyEq_sig_dom h)
         (fun _ _ _ _ _ _ _ _ h h' => RedTyEq_sig_cod h h')
-        (fun _ _ _ _ _ _ _ h r r' => RedTmEq_redSubst h r r')
         (fun _ _ _ _ _ tA tB ta tb => redtm_fst_beta tA tB ta tb)
         (fun _ _ _ _ _ tA tB ta tb => redtm_snd_beta tA tB ta tb)
         (fun _ _ _ _ _ r c => redtm_conv r c) (fun _ _ _ h => redtm_refl h)
-        (fun _ _ _ _ h c => ty_conv h c) (fun _ _ _ c => ltac:(symmetry; exact c)) hΣ ha hb).
+        (fun _ _ _ _ h c => ty_conv h c) (fun _ _ _ c => CRelationClasses.symmetry c) hΣ ha hb).
     Qed.
 
   End Pair.

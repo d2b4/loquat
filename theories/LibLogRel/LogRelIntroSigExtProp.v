@@ -7,6 +7,11 @@
     the conversion by η, are hypotheses, which each system proves of its
     own relation and typing.
 
+    Of these, the laws the relation's class RedRelLaws states
+    (LogRelPropLaws.v: escape, symmetry, transitivity, left
+    reflexivity, conversion and closure under typed reduction) are
+    taken as one instance of that class since 2026-11-16.
+
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Introductions/Sigma.v at commit 9ca549d
@@ -20,7 +25,7 @@
 
     License: MIT. *)
 
-From Loquat.LibLogRel Require Import TermFormers JudgmentNotations GenericJudgments
+From Loquat.LibLogRel Require Import LogRelPropLaws TermFormers JudgmentNotations GenericJudgments
   GenericProperties WellTypedForms LogRelPreludeProp LogRelPiProp LogRelSigProp
   LogRelIntroSigmaEtaProp LogRelIntroParamPartsProp.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
@@ -55,18 +60,10 @@ Section IntroSigExtProp.
       systems define them. *)
   Local Definition RedTyEq l Γ A B : Prop := exists R, LogRel l Γ A B R.
   Local Definition RedTmEq l Γ t u A B : Prop := exists R, LogRel l Γ A B R /\ R t u.
+  Context {RL : RedRelLaws RedTyEq RedTmEq}.
 
   Hypothesis irrel : forall {l l' Γ A B B' R R'},
     LogRel l Γ A B R -> LogRel l' Γ A B' R' -> RelEquiv R R'.
-  Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
-  Hypothesis escape_tm : forall {l Γ t u A},
-    RedTmEq l Γ t u A A -> inhabited (TermConvWf Γ A t u).
-  Hypothesis tm_refl_l : forall {l Γ t u A}, RedTmEq l Γ t u A A -> RedTmEq l Γ t t A A.
-  Hypothesis tm_sym : forall {l Γ t u A}, RedTmEq l Γ t u A A -> RedTmEq l Γ u t A A.
-  Hypothesis tm_trans : forall {l Γ t u v A},
-    RedTmEq l Γ t u A A -> RedTmEq l Γ u v A A -> RedTmEq l Γ t v A A.
-  Hypothesis tm_conv : forall {l Γ t u A B},
-    RedTyEq l Γ A B -> RedTmEq l Γ t u B B -> RedTmEq l Γ t u A A.
   Hypothesis ty_wk : forall {l Γ Δ A B} (ρ : Δ ≤ Γ), [|- Δ] ->
     RedTyEq l Γ A B -> RedTyEq l Δ A⟨ρ⟩ B⟨ρ⟩.
   Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ), [|- Δ] ->
@@ -121,7 +118,7 @@ Section IntroSigExtProp.
       RedTmEq l Γ (Fst np) (Fst nq) F F /\
       RedTmEq l Γ (Snd np) (Snd nq) G[(Fst np)..] G[(Fst np)..].
     Proof.
-      exact (sig_ext_parts_prop RedTyEq RedTmEq (@tm_sym) (@tm_trans) (@tm_conv)
+      exact (sig_ext_parts_prop RedTyEq RedTmEq
         (@sig_cod) (@tm_fst) (@tm_snd)).
     Qed.
 
@@ -142,7 +139,7 @@ Section IntroSigExtProp.
       pose proof (param_dom_tm LogRel hdom) as hRA.
       pose proof (param_tm_dom LogRel hdom (@irrel)) as hRA'.
       pose proof (param_tm_cod LogRel hcod (@irrel)) as hRB.
-      pose proof (param_cod_tm LogRel hdom hcod (@irrel) (@tm_refl_l)) as hRB'.
+      pose proof (param_cod_tm LogRel hdom hcod (@irrel) (fun _ _ _ _ _ h => rr_tm_refl_l h)) as hRB'.
       (* A reducible term of the Σ type is reducibly equal to its normal
          form. *)
       assert (hnf : forall t, R t t -> exists nt,
@@ -182,7 +179,7 @@ Section IntroSigExtProp.
         rewrite (subst1_ren_wk_up (A := F)).
         exact (sig_ext_parts hΣ1 hp1 hq1 hf1 hs1). }
       (* Reducible pairs are well-typed ones. *)
-      destruct (escape_ty (sig_dom hΣ)) as [[tyF _ _]].
+      destruct (rr_escape_ty (sig_dom hΣ)) as [[tyF _ _]].
       destruct (sig_wf hΣ) as [tyG].
       pose proof (wfc_wft tyF) as wfΓ.
       assert (hwf : forall k, isLRPairProp (Pair := Pair) ΣA RA RB k ->
@@ -193,17 +190,17 @@ Section IntroSigExtProp.
           pose proof (hRB' _ _ _ _ _ _ wfΓ ra (hb Γ wk_id wfΓ)) as hb0.
           rewrite !wk_id_ren_on in ha0, hb0.
           rewrite subst_scons_wk_id in hb0.
-          destruct (escape_tm ha0) as [[tya _ _]].
-          destruct (escape_tm hb0) as [[tyb _ _]].
-          destruct (escape_ty (sig_cod hΣ ha0)) as [[tyGa _ _]].
+          destruct (rr_escape_tm ha0) as [[tya _ _]].
+          destruct (rr_escape_tm hb0) as [[tyb _ _]].
+          destruct (rr_escape_ty (sig_cod hΣ ha0)) as [[tyGa _ _]].
           rewrite eD in cA'; rewrite eC in cB'.
           constructor; apply PairWfPair; assumption.
         - unfold outTy in hk; rewrite eD, eC in hk.
           constructor; apply NeWfPair; exact hk. }
       destruct (hwf _ pairp) as [wfp]; destruct (hwf _ pairq) as [wfq].
       destruct (sig_ext_parts hΣ hpnp hqnq hfst hsnd) as [hf0 hs0].
-      destruct (escape_tm hf0) as [[_ _ cf]].
-      destruct (escape_tm hs0) as [[_ _ cs]].
+      destruct (rr_escape_tm hf0) as [[_ _ cf]].
+      destruct (rr_escape_tm hs0) as [[_ _ cs]].
       exists R; split; [exact h|]; apply hE; exists np nq.
       all: try (unfold outTy; rewrite eD, eC).
       - exact redp.

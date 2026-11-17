@@ -8,6 +8,11 @@
     and β-reduction under a weakening are hypotheses, which each system
     proves of its own relation and typing.
 
+    Of these, the laws the relation's class RedRelLaws states
+    (LogRelPropLaws.v: escape, symmetry, transitivity, left
+    reflexivity, conversion and closure under typed reduction) are
+    taken as one instance of that class since 2026-11-16.
+
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Validity/Introductions/Lambda.v at commit 9ca549d
@@ -20,7 +25,7 @@
 
     License: MIT. *)
 
-From Loquat.LibLogRel Require Import TermFormers JudgmentNotations GenericJudgments
+From Loquat.LibLogRel Require Import LogRelPropLaws TermFormers JudgmentNotations GenericJudgments
   GenericProperties.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws PiLaws
@@ -41,6 +46,7 @@ Section IntroEtaProp.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
+  Context {RL : RedRelLaws RedTyEq RedTmEq}.
 
   (** ** Application under a weakening *)
 
@@ -85,8 +91,6 @@ Section IntroEtaProp.
   Proof. rewrite App_subst, Rel_subst, shift_subst_scons; reflexivity. Qed.
 
   Section Eta.
-    Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
-    Hypothesis escape_tm : forall {l Γ t u A}, RedTmEq l Γ t u A A -> inhabited (TermConvWf Γ A t u).
     Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ), [|- Δ] ->
       RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
     Hypothesis tm_app : forall {l Γ F G f f' a b},
@@ -116,9 +120,6 @@ Section IntroEtaProp.
     Hypothesis beta_wk : forall {Γ Δ A t G a} (ρ : Δ ≤ Γ),
       [|- Δ] -> [Γ |- A] -> [A :: Γ |- t : G] -> [Δ |- a : A⟨ρ⟩] ->
       [Δ |- App (Lam A t)⟨ρ⟩ a ⤳* t[a .: (ρ >> ids)] : G[a .: (ρ >> ids)]].
-    Hypothesis red_subst : forall {l Γ A tl tr ul ur},
-      RedTmEq l Γ ul ur A A -> [Γ |- tl ⤳* ul : A] -> [Γ |- tr ⤳* ur : A] ->
-      RedTmEq l Γ tl tr A A.
     Hypothesis red_refl : forall {Γ A t}, [Γ |- t : A] -> [Γ |- t ⤳* t : A].
 
     (** The η-expansion of a reducible function is reducibly equal to
@@ -129,7 +130,7 @@ Section IntroEtaProp.
     Proof.
       intros hf.
       pose proof (tm_ty hf) as hΠ.
-      destruct (escape_ty (prod_dom hΠ)) as [[tyF _ cF]].
+      destruct (rr_escape_ty (prod_dom hΠ)) as [[tyF _ cF]].
       assert (hbody : forall Δ a b (ρ : Δ ≤ Γ), [|- Δ] -> RedTmEq l Δ a b F⟨ρ⟩ F⟨ρ⟩ ->
         RedTmEq l Δ (App f⟨↑⟩ (Rel 0))[a .: (ρ >> ids)] (App f⟨↑⟩ (Rel 0))[b .: (ρ >> ids)]
           G[a .: (ρ >> ids)] G[a .: (ρ >> ids)]).
@@ -139,12 +140,12 @@ Section IntroEtaProp.
       pose proof (lam_intro hΠ tyF tyF cF cF hbody) as hlam.
       apply (funext hlam hf).
       intros Δ a b ρ wfΔ hab.
-      destruct (escape_tm hab) as [[tya _ _]].
+      destruct (rr_escape_tm hab) as [[tya _ _]].
       pose proof (RedTmEq_app_wk_prop (@tm_wk) (@tm_app) ρ wfΔ hf hab) as happ.
-      destruct (escape_tm happ) as [[_ tyr _]].
+      destruct (rr_escape_tm happ) as [[_ tyr _]].
       pose proof (beta_wk ρ wfΔ tyF tyt tya) as hβ.
       rewrite eta_expand_subst_wk_prop in hβ.
-      exact (red_subst happ hβ (red_refl tyr)).
+      exact (rr_tm_redSubst happ hβ (red_refl tyr)).
     Qed.
   End Eta.
 

@@ -74,7 +74,6 @@ Section Eta.
     [Γ ||-<l> f : tProd F G] -> [Γ ||-<l> tLambda F (eta_expand f) ≅ f : tProd F G].
   Proof.
     exact (LogRelIntroEtaProp.RedTmEq_eta_prop RedTyEq RedTmEq
-      (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ _ h => escape_RedTmEq h)
       (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h)
       (fun _ _ _ _ _ _ _ _ h h' => RedTmEq_app h h')
       (fun _ _ _ _ _ h => let 'ex_intro _ R (conj h' _) := h in ex_intro _ R h')
@@ -85,7 +84,6 @@ Section Eta.
       (fun _ _ _ _ _ _ _ _ hΠ tA tA' c c' htu => RedTmEq_lam hΠ tA tA' c c' htu)
       (fun _ _ _ _ _ _ hf hg h => RedTmEq_funext hf hg h)
       (fun _ _ _ _ _ _ ρ w tA tt ta => redtm_beta_wk ρ w tA tt ta)
-      (fun _ _ _ _ _ _ _ h r r' => RedTmEq_redSubst h r r')
       (fun _ _ _ h => redtm_refl h)).
   Qed.
 

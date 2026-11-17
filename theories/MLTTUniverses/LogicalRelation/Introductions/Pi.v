@@ -95,8 +95,7 @@ Section Pi.
   Theorem RedTyEq_arr {l Γ A A' B B'} :
     [Γ ||-<l> A ≅ A'] -> [Γ ||-<l> B ≅ B'] -> [Γ ||-<l> arr A B ≅ arr A' B'].
   Proof.
-    exact (LogRelIntroPiProp.RedTyEq_arr_prop RedTyEq RedTmEq
-      (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ _ ρ w h => RedTyEq_wk ρ w h)
+    exact (LogRelIntroPiProp.RedTyEq_arr_prop RedTyEq RedTmEq (fun _ _ _ _ _ ρ w h => RedTyEq_wk ρ w h)
       (fun _ _ _ _ _ _ w hF hG => RedTyEq_prod w hF hG)).
   Qed.
 

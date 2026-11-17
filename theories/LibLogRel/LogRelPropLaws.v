@@ -1,0 +1,46 @@
+(** The laws of a Prop-valued logical relation that the introduction
+    lemmas of D3 and D5 use, generic over the terms and over the
+    relation: the escape of related types and terms into the
+    declarative judgments, the symmetry, transitivity and left
+    reflexivity of both relations, the conversion of related terms
+    along related types, and the closure of related terms under typed
+    reduction. Each system gives one instance, from the lemmas it
+    proves of its own relation, and the library's LogRelIntro*Prop.v
+    files take the class in place of these laws one by one.
+
+    Source: Written here, collecting the hypotheses shared by the
+    library's LogRelIntro*Prop.v files, themselves moved from D3's
+    LogicalRelation/Introductions/ and its copy in MLTTTarget.
+
+    System: LibLogRel. Layer: semantic metatheory.
+
+    License: MIT. *)
+
+From Loquat.LibLogRel Require Import JudgmentNotations GenericJudgments.
+
+Section LogRelPropLaws.
+  Context {term : Set} `{ta : tag}
+    `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
+    `{!ConvType term ta} `{!ConvTerm term ta} `{!ConvNeuConv term ta}
+    `{!RedType term ta} `{!RedTerm term ta}.
+
+  Class RedRelLaws (RedTyEq : nat -> list term -> term -> term -> Prop)
+    (RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop) := {
+    rr_escape_ty {l Γ A B} : RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B) ;
+    rr_escape_tm {l Γ t u A} :
+      RedTmEq l Γ t u A A -> inhabited (TermConvWf Γ A t u) ;
+    rr_ty_sym {l Γ A B} : RedTyEq l Γ A B -> RedTyEq l Γ B A ;
+    rr_ty_trans {l l' Γ A B C} :
+      RedTyEq l Γ A B -> RedTyEq l' Γ B C -> RedTyEq l Γ A C ;
+    rr_ty_refl_l {l Γ A B} : RedTyEq l Γ A B -> RedTyEq l Γ A A ;
+    rr_tm_sym {l Γ t u A} : RedTmEq l Γ t u A A -> RedTmEq l Γ u t A A ;
+    rr_tm_trans {l Γ t u v A} :
+      RedTmEq l Γ t u A A -> RedTmEq l Γ u v A A -> RedTmEq l Γ t v A A ;
+    rr_tm_refl_l {l Γ t u A} : RedTmEq l Γ t u A A -> RedTmEq l Γ t t A A ;
+    rr_tm_conv {l l' Γ t u A B} :
+      RedTyEq l Γ A B -> RedTmEq l' Γ t u B B -> RedTmEq l Γ t u A A ;
+    rr_tm_redSubst {l Γ A tl tr ul ur} : RedTmEq l Γ ul ur A A ->
+      [Γ |- tl ⤳* ul : A] -> [Γ |- tr ⤳* ur : A] -> RedTmEq l Γ tl tr A A
+  }.
+
+End LogRelPropLaws.

@@ -8,6 +8,11 @@
     β-reductions of the projections are hypotheses, which each system
     proves of its own relation and typing.
 
+    Of these, the laws the relation's class RedRelLaws states
+    (LogRelPropLaws.v: escape, symmetry, transitivity, left
+    reflexivity, conversion and closure under typed reduction) are
+    taken as one instance of that class since 2026-11-16.
+
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Introductions/SigmaPair.v at commit
@@ -20,7 +25,7 @@
 
     License: MIT. *)
 
-From Loquat.LibLogRel Require Import Utils TermFormers JudgmentNotations GenericJudgments.
+From Loquat.LibLogRel Require Import LogRelPropLaws Utils TermFormers JudgmentNotations GenericJudgments.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws
   WellWeakening WeakeningSubstLemmas.
@@ -42,6 +47,7 @@ Section IntroSigmaPairProp.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
+  Context {RL : RedRelLaws RedTyEq RedTmEq}.
 
   (** ** Second components under a weakening *)
 
@@ -61,12 +67,6 @@ Section IntroSigmaPairProp.
   (** ** Projections *)
 
   Section Proj.
-    Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
-    Hypothesis escape_tm : forall {l Γ t u A}, RedTmEq l Γ t u A A -> inhabited (TermConvWf Γ A t u).
-    Hypothesis ty_refl_l : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ A A.
-    Hypothesis tm_refl_l : forall {l Γ t u A}, RedTmEq l Γ t u A A -> RedTmEq l Γ t t A A.
-    Hypothesis tm_conv : forall {l Γ t u A B},
-      RedTyEq l Γ A B -> RedTmEq l Γ t u B B -> RedTmEq l Γ t u A A.
     (** The codomains of a related Σ type are well-formed. *)
     Hypothesis sig_wf : forall {l Γ A A' B B'}, RedTyEq l Γ (Sig A B) (Sig A' B') ->
       inhabited ([A :: Γ |- B] × [A' :: Γ |- B']).
@@ -75,9 +75,6 @@ Section IntroSigmaPairProp.
     Hypothesis sig_cod : forall {l Γ A A' B B' u u'},
       RedTyEq l Γ (Sig A B) (Sig A' B') -> RedTmEq l Γ u u' A A ->
       RedTyEq l Γ B[u..] B'[u'..].
-    Hypothesis red_subst : forall {l Γ A tl tr ul ur},
-      RedTmEq l Γ ul ur A A -> [Γ |- tl ⤳* ul : A] -> [Γ |- tr ⤳* ur : A] ->
-      RedTmEq l Γ tl tr A A.
     Hypothesis fst_beta : forall {Γ A B a b},
       [Γ |- A] -> [A :: Γ |- B] -> [Γ |- a : A] -> [Γ |- b : B[a..]] ->
       [Γ |- Fst (Pair A B a b) ⤳* a : A].
@@ -101,11 +98,11 @@ Section IntroSigmaPairProp.
         RedTmEq l Γ (Fst (Pair A B a b)) (Fst (Pair A' B' a' b')) A A.
       Proof.
         destruct (sig_wf hΣ) as [[tyB tyB']].
-        destruct (escape_ty (sig_dom hΣ)) as [[tyA tyA' cA]].
-        destruct (escape_ty (sig_cod hΣ ha)) as [[_ _ cB]].
-        destruct (escape_tm ha) as [[tya tya' _]].
-        destruct (escape_tm hb) as [[tyb tyb' _]].
-        refine (red_subst ha (fst_beta tyA tyB tya tyb) _).
+        destruct (rr_escape_ty (sig_dom hΣ)) as [[tyA tyA' cA]].
+        destruct (rr_escape_ty (sig_cod hΣ ha)) as [[_ _ cB]].
+        destruct (rr_escape_tm ha) as [[tya tya' _]].
+        destruct (rr_escape_tm hb) as [[tyb tyb' _]].
+        refine (rr_tm_redSubst ha (fst_beta tyA tyB tya tyb) _).
         refine (red_conv _ (ty_conv_sym cA)).
         exact (fst_beta tyA' tyB' (tm_ty_conv tya' cA) (tm_ty_conv tyb' cB)).
       Qed.
@@ -116,14 +113,14 @@ Section IntroSigmaPairProp.
           B[(Fst (Pair A B a b))..] B[(Fst (Pair A B a b))..].
       Proof.
         destruct (sig_wf hΣ) as [[tyB tyB']].
-        destruct (escape_ty (sig_dom hΣ)) as [[tyA tyA' cA]].
-        destruct (escape_ty (sig_cod hΣ ha)) as [[_ _ cB]].
-        destruct (escape_ty (sig_cod hΣ pair_fst_prop)) as [[_ _ cBf]].
-        destruct (escape_tm ha) as [[tya tya' _]].
-        destruct (escape_tm hb) as [[tyb tyb' _]].
+        destruct (rr_escape_ty (sig_dom hΣ)) as [[tyA tyA' cA]].
+        destruct (rr_escape_ty (sig_cod hΣ ha)) as [[_ _ cB]].
+        destruct (rr_escape_ty (sig_cod hΣ pair_fst_prop)) as [[_ _ cBf]].
+        destruct (rr_escape_tm ha) as [[tya tya' _]].
+        destruct (rr_escape_tm hb) as [[tyb tyb' _]].
         assert (hfa : RedTmEq l Γ (Fst (Pair A B a b)) a A A)
-          by exact (red_subst (tm_refl_l ha) (fst_beta tyA tyB tya tyb) (red_refl tya)).
-        refine (red_subst (tm_conv (sig_cod (ty_refl_l hΣ) hfa) hb) (snd_beta tyA tyB tya tyb) _).
+          by exact (rr_tm_redSubst (rr_tm_refl_l ha) (fst_beta tyA tyB tya tyb) (red_refl tya)).
+        refine (rr_tm_redSubst (rr_tm_conv (sig_cod (rr_ty_refl_l hΣ) hfa) hb) (snd_beta tyA tyB tya tyb) _).
         refine (red_conv _ (ty_conv_sym cBf)).
         exact (snd_beta tyA' tyB' (tm_ty_conv tya' cA) (tm_ty_conv tyb' cB)).
       Qed.

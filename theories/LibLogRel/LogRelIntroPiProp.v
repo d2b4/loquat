@@ -8,6 +8,11 @@
     family and their codomains at related arguments, are hypotheses,
     which each system proves of its own relation.
 
+    Of these, the laws the relation's class RedRelLaws states
+    (LogRelPropLaws.v: escape, symmetry, transitivity, left
+    reflexivity, conversion and closure under typed reduction) are
+    taken as one instance of that class since 2026-11-16.
+
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
     theories/LogicalRelation/Introductions/SimpleArr.v (ArrRedTy) and
@@ -20,7 +25,7 @@
 
     License: MIT. *)
 
-From Loquat.LibLogRel Require Import TermFormers JudgmentNotations GenericJudgments
+From Loquat.LibLogRel Require Import LogRelPropLaws TermFormers JudgmentNotations GenericJudgments
   GenericProperties.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws PiLaws
@@ -41,15 +46,10 @@ Section IntroPiProp.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
+  Context {RL : RedRelLaws RedTyEq RedTmEq}.
 
-  Hypothesis escape_ty : forall {l Γ A B}, RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
   Hypothesis ty_wk : forall {l Γ Δ A B} (ρ : Δ ≤ Γ), [|- Δ] ->
     RedTyEq l Γ A B -> RedTyEq l Δ A⟨ρ⟩ B⟨ρ⟩.
-  Hypothesis tm_sym : forall {l Γ t u A}, RedTmEq l Γ t u A A -> RedTmEq l Γ u t A A.
-  Hypothesis tm_trans : forall {l Γ t u v A},
-    RedTmEq l Γ t u A A -> RedTmEq l Γ u v A A -> RedTmEq l Γ t v A A.
-  Hypothesis tm_refl_l : forall {l Γ t u A}, RedTmEq l Γ t u A A -> RedTmEq l Γ t t A A.
-  Hypothesis tm_conv : forall {l Γ t u A B}, RedTyEq l Γ A B -> RedTmEq l Γ t u B B -> RedTmEq l Γ t u A A.
   (** The Π type of a domain related in every weakening and a codomain
       related at every pair of related arguments. *)
   Hypothesis prod_intro : forall {l Γ F F' G G'}, [|- Γ] ->
@@ -67,7 +67,7 @@ Section IntroPiProp.
     RedTyEq l Γ A A' -> RedTyEq l Γ B B' -> RedTyEq l Γ (Prod A B⟨↑⟩) (Prod A' B'⟨↑⟩).
   Proof.
     intros hA hB.
-    destruct (escape_ty hA) as [[tyA _ _]].
+    destruct (rr_escape_ty hA) as [[tyA _ _]].
     apply prod_intro; [eapply wfc_wft; exact tyA| |].
     - intros Δ ρ wfΔ; exact (ty_wk ρ wfΔ hA).
     - intros Δ a b ρ wfΔ _.
@@ -100,9 +100,9 @@ Section IntroPiProp.
       RedTmEq l Δ t[a .: (ρ >> ids)] t[b .: (ρ >> ids)] G[a .: (ρ >> ids)] G[a .: (ρ >> ids)].
     Proof.
       intros wfΔ hab.
-      pose proof (htu _ _ _ ρ wfΔ (tm_refl_l (tm_sym hab))) as hbb.
-      exact (tm_trans (htu _ _ _ ρ wfΔ hab)
-        (tm_conv (RedTyEq_cod_wk_prop ρ wfΔ hΠ hab) (tm_sym hbb))).
+      pose proof (htu _ _ _ ρ wfΔ (rr_tm_refl_l (rr_tm_sym hab))) as hbb.
+      exact (rr_tm_trans (htu _ _ _ ρ wfΔ hab)
+        (rr_tm_conv (RedTyEq_cod_wk_prop ρ wfΔ hΠ hab) (rr_tm_sym hbb))).
     Qed.
 
     Lemma lam_body_r_prop {Δ a b} (ρ : Δ ≤ Γ) :
@@ -110,8 +110,8 @@ Section IntroPiProp.
       RedTmEq l Δ u[a .: (ρ >> ids)] u[b .: (ρ >> ids)] G[a .: (ρ >> ids)] G[a .: (ρ >> ids)].
     Proof.
       intros wfΔ hab.
-      pose proof (htu _ _ _ ρ wfΔ (tm_refl_l hab)) as haa.
-      exact (tm_trans (tm_sym haa) (htu _ _ _ ρ wfΔ hab)).
+      pose proof (htu _ _ _ ρ wfΔ (rr_tm_refl_l hab)) as haa.
+      exact (rr_tm_trans (rr_tm_sym haa) (htu _ _ _ ρ wfΔ hab)).
     Qed.
 
   End Body.

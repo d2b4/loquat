@@ -91,10 +91,6 @@ Section Id.
   Proof.
     exact (LogRelIntroIdProp.RedTmEq_cId_prop
       (U := fun k => U k) (isCode := isCode) (El := tEl) (cId := cId) RedTyEq RedTmEq
-      (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ _ h => escape_RedTmEq h)
-      (fun _ _ _ _ h => RedTyEq_sym h) (fun _ _ _ _ _ _ h h' => RedTyEq_trans h h')
-      (fun _ _ _ _ h => RedTyEq_refl_l h) (fun _ _ _ _ _ h => RedTmEq_refl_l h)
-      (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h')
       (fun _ _ _ _ _ n m h => RedTmEq_U_El_lifts n m h)
       (fun _ _ _ _ _ n h => RedTmEq_U_conv_lifts n h)
       (fun _ _ _ _ _ cL cR TL TR => RedTmEq_U_intro_red cL cR TL TR)
@@ -147,10 +143,6 @@ Section Id.
   Proof.
     exact (LogRelIntroIdProp.RedTmEq_refl_prop
       (U := fun k => U k) (isCode := isCode) (El := tEl) (cId := cId) RedTyEq RedTmEq
-      (fun _ _ _ _ h => escape_RedTyEq h) (fun _ _ _ _ _ h => escape_RedTmEq h)
-      (fun _ _ _ _ h => RedTyEq_sym h) (fun _ _ _ _ _ _ h h' => RedTyEq_trans h h')
-      (fun _ _ _ _ h => RedTyEq_refl_l h) (fun _ _ _ _ _ h => RedTmEq_refl_l h)
-      (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h')
       (fun _ _ _ _ _ n m h => RedTmEq_U_El_lifts n m h)
       (fun _ _ _ _ _ n h => RedTmEq_U_conv_lifts n h)
       (fun _ _ _ _ _ cL cR TL TR => RedTmEq_U_intro_red cL cR TL TR)
