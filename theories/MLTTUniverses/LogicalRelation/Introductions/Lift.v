@@ -15,7 +15,7 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Cumulativity.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Reduction.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Universe.
 From Loquat.LibLogRel Require LogRelIntroLiftProp.
@@ -32,8 +32,7 @@ Section Lift.
     exact (LogRelIntroLiftProp.RedTmEq_cLift_prop RedTyEq RedTmEq
       (fun _ _ _ _ _ hj c r => RedTmEq_U_intro hj c r)
       (fun _ _ _ _ _ n h => RedTmEq_U_code n h)
-      (fun _ _ _ _ _ n m h => RedTmEq_U_El_lifts n m h)
-      (fun _ _ _ _ _ hl h => RedTyEq_cumu hl h)).
+      (fun _ _ _ _ _ n m h => RedTmEq_U_El_lifts n m h)).
   Qed.
 
   (** The decoding of a lift is reducibly convertible to the decoding of

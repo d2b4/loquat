@@ -10,7 +10,8 @@
     of these laws one by one. The laws that name no judgment, all but
     the escapes and the closure under reduction, are a class of their
     own, RedRelPER, which RedRelLaws extends and the Validity*Prop.v
-    files take.
+    files and LogRelIntroLiftProp.v take; FundamentalSubstProp.v takes
+    RedRelLaws.
 
     Source: Written here, collecting the hypotheses shared by the
     library's LogRelIntro*Prop.v files, themselves moved from D3's

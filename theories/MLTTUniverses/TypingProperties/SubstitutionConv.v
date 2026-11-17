@@ -28,8 +28,7 @@ From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
 From Loquat.MLTTUniverses.TypingProperties Require Import
   WeakDeclarativeInstance.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Irrelevance
-  Conversion.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Reduction.
 From Loquat.MLTTUniverses.Validity Require Import Escape.
 From Loquat.MLTTUniverses.Fundamental Require Import Fundamental.
 From Loquat.LibLogRel Require SubstBasics FundamentalSubstProp.
@@ -41,14 +40,10 @@ Import DeclarativeTypingData WeakDeclarativeTypingProperties
     rules. *)
 Local Notation RTy := (RedTyEq (ta := de)).
 Local Notation RTm := (RedTmEq (ta := de)).
-Local Notation h_level := (fun _ _ _ _ _ _ h h' => RedTmEq_level h h').
-Local Notation h_refl_l := (fun _ _ _ _ h => RedTyEq_refl_l h).
-Local Notation h_escty := (fun _ _ _ _ h => escape_RedTyEq h).
-Local Notation h_esctm := (fun _ _ _ _ _ h => escape_RedTmEq h).
 Local Notation h_vtm := (fun _ _ _ _ _ h => VTmEq_RedTmEq h).
 Local Notation FD := (Fundamental (H := DeclarativeTypingProperties)).
 Local Notation Subst X :=
-  (X RTy RTm h_level h_refl_l h_escty h_esctm h_vtm (fst (snd FD))
+  (X RTy RTm _ h_vtm (fst (snd FD))
     (fst (snd (snd FD))) (fst (snd (snd (snd FD)))) (snd (snd (snd (snd FD))))).
 
 (** Types, terms and conversions under convertible substitutions. *)

@@ -7,8 +7,10 @@
     or under the substitution of two convertible terms for the last
     variable, gives a conversion (typing_subst_conv_prop,
     typing_subst1_conv_prop). The fundamental lemma, at the judgments
-    whose substitutions it concerns, and the escape of the relation are
-    hypotheses, so the conversions come out as [inhabited] statements.
+    whose substitutions it concerns, is a hypothesis, and the relation's
+    laws, its escape among them, are read from the class RedRelLaws
+    (LogRelPropLaws.v), so the conversions come out as [inhabited]
+    statements.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), at commit 9ca549d:
@@ -27,7 +29,7 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.LibLogRel Require Import Utils JudgmentNotations GenericJudgments
-  GenericProperties ValidityProp FundamentalDefProp.
+  GenericProperties ValidityProp FundamentalDefProp LogRelPropLaws.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws.
 Import UnscopedNotations.
@@ -42,22 +44,16 @@ Section FundamentalSubstProp.
     {SLaws : SubstitutionLaws term}
     `{ta : tag}
     `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
-    `{!ConvType term ta} `{!ConvTerm term ta}
+    `{!ConvType term ta} `{!ConvTerm term ta} `{!ConvNeuConv term ta}
     `{!RedType term ta} `{!RedTerm term ta}
     `{!WfContextProperties (term := term) (ta := ta)}.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
 
-  (** The relation's laws, its escape and the validity of a term at the
-      identity substitution. *)
-  Hypothesis tm_level : forall {l l' Γ t u A},
-    RedTmEq l Γ t u A A -> RedTyEq l' Γ A A -> RedTmEq l' Γ t u A A.
-  Hypothesis ty_refl_l : forall {l Γ A B}, RedTyEq l Γ A B -> RedTyEq l Γ A A.
-  Hypothesis esc_ty : forall {l Γ A B},
-    RedTyEq l Γ A B -> inhabited (TypeConvWf Γ A B).
-  Hypothesis esc_tm : forall {l Γ t u A},
-    RedTmEq l Γ t u A A -> inhabited (TermConvWf Γ A t u).
+  (** The relation's laws, and the validity of a term at the identity
+      substitution. *)
+  Context {RL : RedRelLaws RedTyEq RedTmEq}.
   Hypothesis vtm_red : forall {l Γ t u A},
     VTmEq RedTyEq RedTmEq l Γ t u A -> RedTmEq l Γ t u A A.
 
@@ -83,8 +79,8 @@ Section FundamentalSubstProp.
     - inversion hΓ as [|Γ' A' l S0 S1 hS0 hA hS1]; subst.
       apply hS1; split; [now apply ih|].
       destruct (fund_tmeq _ _ _ _ hσ0) as [l' hv].
-      eapply tm_level; [exact (vtm_red hv)|].
-      eapply ty_refl_l, (hA _ _ (↑ >> σ')), ih; exact hS0.
+      eapply rr_tm_level; [exact (vtm_red hv)|].
+      eapply rr_ty_refl_l, (hA _ _ (↑ >> σ')), ih; exact hS0.
   Qed.
 
   (** Types, terms and conversions under convertible substitutions. *)
@@ -98,16 +94,16 @@ Section FundamentalSubstProp.
   Proof.
     intros hΔ hσ; refine (_, _, _, _); intros * h.
     - destruct (fund_ty _ _ h) as [l [S [hS hA]]].
-      destruct (esc_ty (hA _ _ _ (VCtx_ConvSubst_prop hS hΔ hσ))) as [[]].
+      destruct (rr_escape_ty (hA _ _ _ (VCtx_ConvSubst_prop hS hΔ hσ))) as [[]].
       now constructor.
     - destruct (fund_tm _ _ _ h) as [l [S [hS ht]]].
-      destruct (esc_tm (proj2 (ht _ _ _ (VCtx_ConvSubst_prop hS hΔ hσ)))) as [[]].
+      destruct (rr_escape_tm (proj2 (ht _ _ _ (VCtx_ConvSubst_prop hS hΔ hσ)))) as [[]].
       now constructor.
     - destruct (fund_tyeq _ _ _ h) as [l [S [hS hA]]].
-      destruct (esc_ty (hA _ _ _ (VCtx_ConvSubst_prop hS hΔ hσ))) as [[]].
+      destruct (rr_escape_ty (hA _ _ _ (VCtx_ConvSubst_prop hS hΔ hσ))) as [[]].
       now constructor.
     - destruct (fund_tmeq _ _ _ _ h) as [l [S [hS ht]]].
-      destruct (esc_tm (proj2 (ht _ _ _ (VCtx_ConvSubst_prop hS hΔ hσ)))) as [[]].
+      destruct (rr_escape_tm (proj2 (ht _ _ _ (VCtx_ConvSubst_prop hS hΔ hσ)))) as [[]].
       now constructor.
   Qed.
 

@@ -16,7 +16,7 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Transitivity Conversion.
+From Loquat.MLTTUniverses.LogicalRelation Require Import Reduction.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   SigmaEta.
 From Loquat.MLTTUniverses.Validity Require Import Validity.
@@ -31,8 +31,7 @@ Section SigmaEta.
   Proof.
     exact (ValidityIntroSigmaEtaProp.VTmEq_pair_eta_prop (Rel := tRel) (Sig := tSig) (Pair := tPair) (Fst := tFst)
       (Snd := tSnd) (Id := tId) (Refl := tRefl) (IdElim := tIdElim) (SILaws := SigIdLaws_term) RedTyEq RedTmEq
-      (fun _ _ _ _ _ h => RedTmEq_pair_eta h) (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h')
-      (fun _ _ _ _ _ h => RedTmEq_refl_l h)).
+      (fun _ _ _ _ _ h => RedTmEq_pair_eta h)).
   Qed.
 
 End SigmaEta.

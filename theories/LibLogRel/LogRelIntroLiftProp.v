@@ -3,8 +3,9 @@
     of reducibly equal codes of [U j] is reducibly equal at [U (S j)],
     at any level above that universe. The relation's introduction at a
     universe from its codes' lifts and their decodings, the lifts and
-    decodings it gives back, and its cumulativity are hypotheses, which
-    each system proves of its own relation.
+    decodings it gives back are hypotheses, which each system proves of
+    its own relation, and its cumulativity is read from the class
+    RedRelPER (LogRelPropLaws.v).
 
     Source: Written here. The universe's term relation records the
     lifts of its codes (LogRelUniverseProp.v), so the lift of related
@@ -17,7 +18,8 @@
     License: MIT. *)
 
 From Stdlib Require Import PeanoNat.
-From Loquat.LibLogRel Require Import TermFormers JudgmentNotations GenericJudgments LogRelUniverseProp.
+From Loquat.LibLogRel Require Import TermFormers JudgmentNotations GenericJudgments LogRelUniverseProp
+  LogRelPropLaws.
 From Loquat.LibLogRel.Syntax Require Import Lifts.
 
 Section IntroLiftProp.
@@ -42,7 +44,7 @@ Section IntroLiftProp.
     UCodeEq (n + j) Γ (lifts n a) (lifts n b).
   Hypothesis U_El_lifts : forall {l Γ j a b} n m, RedTmEq l Γ a b (U j) (U j) ->
     RedTyEq j Γ (El (lifts n a)) (El (lifts m b)).
-  Hypothesis ty_cumu : forall {l l' Γ A B}, l <= l' -> RedTyEq l Γ A B -> RedTyEq l' Γ A B.
+  Context {RP : RedRelPER RedTyEq RedTmEq}.
 
   Theorem RedTmEq_cLift_prop {l l' Γ j a a'} :
     S j < l' -> RedTmEq l Γ a a' (U j) (U j) ->
@@ -52,7 +54,7 @@ Section IntroLiftProp.
     - intros n; rewrite !lifts_Lift, Nat.add_succ_r.
       exact (U_code (S n) h).
     - intros n m; rewrite !lifts_Lift.
-      exact (ty_cumu (Nat.le_succ_diag_r j) (U_El_lifts (S n) (S m) h)).
+      exact (rr_ty_cumu (Nat.le_succ_diag_r j) (U_El_lifts (S n) (S m) h)).
   Qed.
 
 End IntroLiftProp.

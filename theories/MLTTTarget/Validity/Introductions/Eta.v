@@ -19,9 +19,9 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTTarget.LogicalRelation Require Import Transitivity.
+From Loquat.MLTTTarget.LogicalRelation Require Import Reduction.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import Eta.
-From Loquat.MLTTTarget.Validity Require Import Validity Properties.
+From Loquat.MLTTTarget.Validity Require Import Validity.
 From Loquat.LibLogRel Require ValidityIntroEtaProp.
 
 Section Eta.
@@ -32,8 +32,7 @@ Section Eta.
     [Γ ||-v<l> tLambda F (eta_expand f) ≅ f : tProd F G].
   Proof.
     exact (ValidityIntroEtaProp.VTmEq_eta_prop (Rel := tRel) (Prod := tProd) (Lam := tLambda) (App := tApp)
-      (PLaws := PiLaws_term) RedTyEq RedTmEq (fun _ _ _ _ _ h => RedTmEq_eta h)
-      (fun _ _ _ _ _ _ h h' => RedTmEq_trans h h') (fun _ _ _ _ _ h h' => VCtx_refl_l h h')).
+      (PLaws := PiLaws_term) RedTyEq RedTmEq (fun _ _ _ _ _ h => RedTmEq_eta h)).
   Qed.
 
 End Eta.
