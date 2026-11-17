@@ -29,9 +29,9 @@ element of the family into a universe `U l`, so the eliminator's type
 and each induction hypothesis's are decoded by `El`, D5's universes
 being Tarski's; and λ carries its domain, as D5's does.
 
-- (i5) That case's laws, in the pattern of `LibLogRel`'s `*CasesProp`
-  files: escape, reflexivity, irrelevance, symmetry, transitivity,
-  weakening, closure under reduction, and the reflection of neutrals,
+- (i5b) The rest of that case's laws, in the pattern of `LibLogRel`'s
+  `*CasesProp` files, after those of `Families/LogRelIndBase.v`:
+  reflexivity, irrelevance, symmetry, transitivity and weakening,
   each taking the case's premises (`IndRedAdequate`) and the
   properties of its relations as hypotheses, as the `*CasesProp`
   lemmas do. A relation `L` whose case asks `IndRedAdequate ... L`

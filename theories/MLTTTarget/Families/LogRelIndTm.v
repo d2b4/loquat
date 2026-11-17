@@ -44,13 +44,19 @@ Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
   `{ta : tag} `{!WfContext term ta} `{!WfType term ta} `{!RedType term ta}
   `{!ConvType term ta} `{!Typing term ta} `{!ConvNeuConv term ta}
   `{!ConvTerm term ta} `{!RedTerm term ta}
-  {Σ : fsig term} {Γ : list term} {A B : term} (IA : IndRedTy Σ Γ A B)
+  {Γ : list term}.
+
+Section Rel.
+
+(** The family [d], declared by [D], at the parameters [psL] of [Γ],
+    and the relations of its case. *)
+Variables (d : nat) (D : decl term) (psL : list term)
   (RI : TeleRel Γ) (RA : nat -> TeleRel Γ) (RD : nat -> nat -> TeleRel Γ).
 
 (** The family in [Δ], at the parameters weakened by [ρ] and the
     indices [is]. *)
 Definition tyAt {Δ} (ρ : Δ ≤ Γ) (is : list term) : term :=
-  Ind (IndRedTy_dec IA) (map (ren1 ρ) (IndRedTy_parsL IA)) is.
+  Ind (d) (map (ren1 ρ) psL) is.
 
 (** [IndRedTmEq Δ ρ is t u]: [t] and [u] are related in [Δ] at the
     family weakened by [ρ], at the indices [is]; [IndPropEq], their
@@ -64,30 +70,30 @@ Inductive IndRedTmEq : forall Δ, Δ ≤ Γ -> list term -> term -> term -> Prop
 
 with IndPropEq : forall Δ, Δ ≤ Γ -> list term -> term -> term -> Prop :=
 | conReq Δ (ρ : Δ ≤ Γ) is k c ps ps' xs xs' ys ys'
-    (hc : nth_error (d_ctors (IndRedTy_decl IA)) k = Some c)
-    (parConvL : tele_conv Δ nil ps (map (ren1 ρ) (IndRedTy_parsL IA))
-      (d_pars (IndRedTy_decl IA)))
-    (parConvR : tele_conv Δ nil ps' (map (ren1 ρ) (IndRedTy_parsL IA))
-      (d_pars (IndRedTy_decl IA)))
+    (hc : nth_error (d_ctors D) k = Some c)
+    (parConvL : tele_conv Δ nil ps (map (ren1 ρ) psL)
+      (d_pars D))
+    (parConvR : tele_conv Δ nil ps' (map (ren1 ρ) psL)
+      (d_pars D))
     (argRel : PreRel (RA k) ρ xs xs')
     (argLen : length xs = length (c_args c))
     (retRelL : PreRel RI ρ is
-      (map (subst1 (inst_at ρ (IndRedTy_parsL IA) xs)) (c_ret c)))
+      (map (subst1 (inst_at ρ psL xs)) (c_ret c)))
     (retRelR : PreRel RI ρ is
-      (map (subst1 (inst_at ρ (IndRedTy_parsL IA) xs')) (c_ret c)))
+      (map (subst1 (inst_at ρ psL xs')) (c_ret c)))
     (recLenL : length ys = length (c_recs c))
     (recLenR : length ys' = length (c_recs c))
     (finRel : forall r ix, nth_error (c_recs c) r = Some (None, ix) ->
-      IndRedTmEq Δ ρ (map (subst1 (inst_at ρ (IndRedTy_parsL IA) xs)) ix)
+      IndRedTmEq Δ ρ (map (subst1 (inst_at ρ psL xs)) ix)
         (nth r ys fam_dflt) (nth r ys' fam_dflt))
     (infRel : forall r T ix, nth_error (c_recs c) r = Some (Some T, ix) ->
       forall Δ' (ρ' : Δ' ≤ Δ) a a', [ |- Δ' ] ->
       RD k r Δ' (ρ' ∘w ρ) (map (ren1 ρ') xs) (map (ren1 ρ') xs') a a' ->
       IndRedTmEq Δ' (ρ' ∘w ρ)
-        (map (subst1 (inst_at (ρ' ∘w ρ) (IndRedTy_parsL IA) (map (ren1 ρ') xs ++ a :: nil))) ix)
+        (map (subst1 (inst_at (ρ' ∘w ρ) psL (map (ren1 ρ') xs ++ a :: nil))) ix)
         (App (ren1 ρ' (nth r ys fam_dflt)) a) (App (ren1 ρ' (nth r ys' fam_dflt)) a')) :
-    IndPropEq Δ ρ is (Con (IndRedTy_dec IA) k ps (xs ++ ys))
-      (Con (IndRedTy_dec IA) k ps' (xs' ++ ys'))
+    IndPropEq Δ ρ is (Con (d) k ps (xs ++ ys))
+      (Con (d) k ps' (xs' ++ ys'))
 | neReq Δ (ρ : Δ ≤ Γ) is n n' :
     [Δ |- n : tyAt ρ is] ->
     [Δ |- n' : tyAt ρ is] ->
@@ -99,13 +105,22 @@ Scheme IndRedTmEq_mut_ind := Induction for IndRedTmEq Sort Prop with
 
 Combined Scheme IndRedTmEq_IndPropEq_ind from IndRedTmEq_mut_ind, IndPropEq_mut_ind.
 
+End Rel.
+
+Section Top.
+
+Context {Σ : fsig term} {A B : term} (IA : IndRedTy Σ Γ A B)
+  (RI : TeleRel Γ) (RA : nat -> TeleRel Γ) (RD : nat -> nat -> TeleRel Γ).
+
 (** The relation of the family's case: at the identity weakening and
     the family's own indices. *)
 Definition IndRedTmEqTop (t u : term) : Prop :=
-  IndRedTmEq Γ wk_id (IndRedTy_idxL IA) t u.
+  IndRedTmEq (IndRedTy_dec IA) (IndRedTy_decl IA) (IndRedTy_parsL IA) RI RA RD
+    Γ wk_id (IndRedTy_idxL IA) t u.
 
 (** There, the type is the family's former the left type reduces to. *)
-Lemma tyAt_id : tyAt wk_id (IndRedTy_idxL IA) = IndRedTy_outTy IA.
+Lemma tyAt_id :
+  tyAt (IndRedTy_dec IA) (IndRedTy_parsL IA) wk_id (IndRedTy_idxL IA) = IndRedTy_outTy IA.
 Proof.
   unfold tyAt, IndRedTy_outTy; f_equal.
   induction (IndRedTy_parsL IA) as [|p ps IH]; cbn; [reflexivity|].
@@ -115,16 +130,17 @@ Qed.
 (** Two convertible neutrals of the family's former are related at the
     family's case. *)
 Example IndRedTmEqTop_ne t u n n' :
-  [Γ |- t :⤳*: n : tyAt wk_id (IndRedTy_idxL IA)] ->
-  [Γ |- u :⤳*: n' : tyAt wk_id (IndRedTy_idxL IA)] ->
-  [Γ |- n ≅ n' : tyAt wk_id (IndRedTy_idxL IA)] ->
-  [Γ |- n : tyAt wk_id (IndRedTy_idxL IA)] ->
-  [Γ |- n' : tyAt wk_id (IndRedTy_idxL IA)] ->
-  [Γ |- n ~ n' : tyAt wk_id (IndRedTy_idxL IA)] ->
+  [Γ |- t :⤳*: n : IndRedTy_outTy IA] -> [Γ |- u :⤳*: n' : IndRedTy_outTy IA] ->
+  [Γ |- n ≅ n' : IndRedTy_outTy IA] ->
+  [Γ |- n : IndRedTy_outTy IA] -> [Γ |- n' : IndRedTy_outTy IA] ->
+  [Γ |- n ~ n' : IndRedTy_outTy IA] ->
   IndRedTmEqTop t u.
 Proof.
-  intros rt ru e tn tn' c.
-  exact (Build_IndRedTmEq _ _ _ _ _ _ _ rt ru e (neReq _ _ _ _ _ tn tn' c)).
+  rewrite <- tyAt_id; intros rt ru e tn tn' c.
+  econstructor; [exact rt|exact ru|exact e|].
+  apply neReq; assumption.
 Qed.
+
+End Top.
 
 End IndTm.
