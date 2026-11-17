@@ -965,41 +965,15 @@ runs before the work that depends on it
   whether that variant is planned as a feature over D5-Sig by this
   route. Leaves out D5's formers but Π, ℕ, the universes and their
   codes, polymorphic inductive families and level inference. Scratch
-  files, no directory. Budget: six batches. Batch 1, 2026-11-17
-  (`docs/experiments/level-variables.md`): levels with successor and
-  maximum, constraints `<`, `≤` and `=`, a fragment of D5's terms with
-  level expressions and a lift across a gap; level substitution,
-  weakening, substitution, normalization and canonicity follow from
-  D5's at an instance in one or two lines each, through an instance's
-  commutation with substitution; Rocq's `up` and its instance at a
-  maximum typed; the lift's instance depends on the assignment, so
-  conversions hold by the levels' arithmetic. Batch 2, 2026-11-17: a
-  signature whose declarations bind level variables, its instance
-  taken at a finite list of uses per declaration, each use a D5-Sig
-  declaration (an axiom used at two levels is two axioms); judgments
-  at every list that fits the declarations' constraints and their own
-  uses, one such list always existing; the instance a well-formed
-  D5-Sig signature, a constant's rule, and Stab, Norm and Safe from
-  D5-Sig's at an instance; judgments over a signature have no local
-  context, as D5-Sig's have none. Batch 3, 2026-11-17: entailment of
-  `≤`, `<` and `=` by the constraints decided soundly, by shortest
-  paths over the constraints whose right side is one atom, accepting
-  also when a cycle has negative weight; the rules' side conditions
-  and level substitution's then close by computation; a maximum on
-  the right of a constraint is dropped, so the decision is not
-  complete. Batch 4, 2026-11-17: a sound checker on fuel, inference
-  and checking with types compared in decoded form, the codes' and the
-  lift's decoding laws applied and levels compared by batch 3's
-  entailment; sound at every instance by D5's rules, with no inversion
-  of D5's typing; it reduces no term, so a type that decodes only after
-  a β-step is refused although its judgment holds. Batch 5, 2026-11-17:
-  weak-head β-reduction of the fragment's terms is D5's reduction at
-  every instance, and the checker reducing codes by it is sound through
-  D5's subject reduction and accepts batch 4's refusal; a maximum on
-  the right of a constraint is decided by cases on the atom attaining
-  it, which loses nothing; batch 3's decision ran in exponential time
-  until its rounds were tabulated; completeness of the entailment and
-  the lift's reductions stay open.
+  files, no directory. Ended 2026-11-17 in its six batches
+  (`docs/experiments/level-variables.md`, "Verdict"): the route works.
+  Stab, Safe and Norm follow from D5's and D5-Sig's at an instance with
+  no lemma restated; a sound checker takes a sound entailment of
+  constraints, by shortest paths with a maximum on the right decided
+  by cases, types compared up to levels, and weak-head β-reduction of
+  codes; a decider needs the entailment's completeness, open, which
+  enters conversion at lifts of neutral codes. The variant D5-Lvl is
+  planned over D5-Sig by this route (`docs/plans/d5-levels.md`).
 
 ## Coherence defects
 

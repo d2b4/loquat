@@ -17,6 +17,22 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-17: when and where D5's variant with universe-polymorphic
+  declarations (D5-Lvl), planned by the verdict of the experiment on
+  level variables (`../experiments/level-variables.md`), is built.
+  Options for when: (a) at once, in the experiments slot the
+  experiment held; (b) in the features slot, beside items 5, 7, 8 and
+  9 of the owner's decision of 2026-11-16; (c) once item 9 is done, as
+  the list's other work is. Chosen: (c). The owner's decision of
+  2026-11-17 asked for the experiment and said no feature is asked
+  yet, and the features slot is the owner's list; (c) adds nothing to
+  it and leaves the order to the owner, who may move the variant
+  earlier. Where: `theories/MLTTTarget/Levels/`, beside D5-Sig's
+  `Signature/` and the families' `Families/`, over which it is built.
+  The parts are in `../plans/d5-levels.md`. Reversing it costs editing
+  that plan; it stops being cheap once its first part is built.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
 - 2026-11-17: the form of the family's case of the logical relation
   in D5-Ind (parts (i4a) to (i4c) of `../plans/d5-families.md`), found
   writing (i4c). The decision on its reuse (entry of 2026-11-17 below)

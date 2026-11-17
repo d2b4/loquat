@@ -95,8 +95,12 @@ the batch that lands the experiment's last variant. It has five parts:
   the schema's four lemmas not discharged, (B) not probed.
 - [Level variables for D5, by instantiation](level-variables.md):
   judgments under level constraints as D5's at every instance, on
-  scratch files over D5, from 2026-11-17, in progress: batch 1 gives
-  Stab, Norm and Safe of a fragment from D5's at an instance.
+  scratch files over D5, ended 2026-11-17 in six batches: the route
+  works, Stab, Safe and Norm following from D5's and D5-Sig's at an
+  instance and a sound checker taking a sound entailment of
+  constraints and β-reduction of codes; a decider needs the
+  entailment's completeness, open. The variant is planned in
+  `../plans/d5-levels.md`.
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).

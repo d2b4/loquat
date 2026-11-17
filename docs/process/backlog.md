@@ -20,6 +20,12 @@ the work it names lands or its question is answered. Not here:
 - pitfalls met in proofs or tools, which go in
   [pitfalls.md](pitfalls.md) (owner decision of 2026-10-21).
 
+- 2026-11-17: universe-polymorphic declarations over D5-Sig (D5-Lvl),
+  planned by the verdict of the experiment on level variables
+  (`../experiments/level-variables.md`), are split in
+  [`../plans/d5-levels.md`](../plans/d5-levels.md); its parts are
+  open and start once item 9 of the owner's decision of 2026-11-16 is
+  done ([decisions.md](decisions.md), 2026-11-17).
 - 2026-11-16: inductive families (item 8 of the owner's decision of
   2026-11-16): D5's variant with schema (A) (owner decision of
   2026-11-17, decisions.md) is split in
@@ -75,7 +81,7 @@ the work it names lands or its question is answered. Not here:
     the owner's decision of 2026-11-16 times D5's deciders by
     `vm_compute` instead, extraction being the owner's to approve.
   - Level inference, later. Level variables and constraints are now
-    an experiment (owner decision of 2026-11-17, decisions.md;
+    planned without it (`../plans/d5-levels.md`, after the experiment
     `docs/experiments/level-variables.md`). References for a checked
     constraint solver: Felicissimo and Blanqui, Predicativize (LMCS
     20(3), 2024), and the loop-checking proofs of MetaRocq pull

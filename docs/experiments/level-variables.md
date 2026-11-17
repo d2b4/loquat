@@ -60,7 +60,8 @@ Budget: six batches, from 2026-11-17. Parts, in order:
    (a maximum on the right is a disjunction), and whether conversion at
    every instance is decided by one check on the polymorphic terms.
    Done, batch 5, with completeness itself unproved.
-6. Verdict.
+6. Verdict. Done, 2026-11-17: the route works, and the variant is
+   planned (below).
 
 ## Batch 1, 2026-11-17
 
@@ -306,6 +307,50 @@ context.
   neutral (`whne_cLift`): it is `n` across no gap and `cLift n` across
   one. A decider would compare two such lifts by their gaps, which is
   where the entailment's completeness enters conversion.
+
+## Verdict, 2026-11-17
+
+The route works on the small system, at the costs below; by the
+question's outcomes, D5's variant with universe-polymorphic
+declarations is planned as a feature over D5-Sig by this route, in
+[`../plans/d5-levels.md`](../plans/d5-levels.md). The verdict is the
+sixth batch of six, and no file under `theories/` changed.
+
+- Stab, Safe and Norm follow from D5's and D5-Sig's at an instance,
+  each in one to fourteen lines, with no lemma of D5 or D5-Sig restated
+  (batches 1 and 2). The instance commutes with renaming, substitution
+  and level substitution by one induction on the terms each, and the
+  instance of a signature at a fitting list of uses is a well-formed
+  D5-Sig signature, a fitting list always existing.
+- A sound checker takes: a decision of entailment between level
+  constraints, sound by valid inequalities alone (batch 3), with a
+  maximum on the right decided by cases on the atom attaining it
+  (batch 5), and each round of the shortest-path search tabulated,
+  without which it is exponential; a checker on fuel comparing decoded
+  types up to levels, by that entailment (batch 4); and weak-head
+  β-reduction of codes, which is D5's reduction at every instance and
+  needs no side condition (batch 5). Its soundness is one induction on
+  the fuel, by D5's rules and subject reduction at the instance, with
+  no inversion of D5's typing. That is all the bridge to Quince's terms
+  asks for.
+- What a decider needs beyond it, open: completeness of the entailment
+  for constraints with one atom on each right side (the classical
+  property of shortest paths over difference constraints), and with it
+  the split's; D5's laws pushing a lift into a code former, which are
+  uniform in the gap and so a polymorphic step under the decided
+  condition `e1 ≤ e2`; and the lift of a neutral code, the one form
+  whose instance's shape depends on the assignment (no `cLift` across
+  no gap, one across a gap), which a decider compares by the gaps, so
+  that the entailment's completeness enters conversion.
+- Costs the variant carries: constants are variables of D5-Sig, so the
+  instance shifts them past later declarations and commutes with that
+  shift only on closed terms; judgments over a signature have no local
+  context, as D5-Sig's have none, and rules with a local context need
+  the instance to commute with substitution in the presence of
+  constants, not done here; an axiom used at two levels is two axioms
+  of the instance. Left out, as the setup says: D5's formers but Π, ℕ,
+  the universes and their codes, which add cases and no question;
+  polymorphic inductive families; level inference.
 
 ## Scratch code
 
