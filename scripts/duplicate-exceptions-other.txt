@@ -90,16 +90,10 @@ identical theories/MLTTSigmaId/LogicalRelation/TransitivityLemmasSigId.v theorie
 identical theories/MLTTSigmaId/LogicalRelation/Weakening.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Weakening.v
 identical theories/MLTTSigmaId/LogicalRelation/WeakeningLemmas.v theories/MLTTSigmaId_WeakJ/LogicalRelation/WeakeningLemmas.v
 identical theories/MLTTSigmaId/LogicalRelation/Definition/Def.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Def.v
-identical theories/MLTTSigmaId/LogicalRelation/Definition/Empty.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Empty.v
 identical theories/MLTTSigmaId/LogicalRelation/Definition/Helper.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Helper.v
 identical theories/MLTTSigmaId/LogicalRelation/Definition/HelperSigId.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/HelperSigId.v
 identical theories/MLTTSigmaId/LogicalRelation/Definition/Id.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Id.v
 identical theories/MLTTSigmaId/LogicalRelation/Definition/Nat.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Nat.v
-identical theories/MLTTSigmaId/LogicalRelation/Definition/Ne.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Ne.v
-identical theories/MLTTSigmaId/LogicalRelation/Definition/Pi.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Pi.v
-identical theories/MLTTSigmaId/LogicalRelation/Definition/Prelude.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Prelude.v
-identical theories/MLTTSigmaId/LogicalRelation/Definition/Sig.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Sig.v
-identical theories/MLTTSigmaId/LogicalRelation/Definition/Universe.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Definition/Universe.v
 identical theories/MLTTSigmaId/LogicalRelation/Introductions/Application.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Application.v
 identical theories/MLTTSigmaId/LogicalRelation/Introductions/Empty.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Empty.v
 identical theories/MLTTSigmaId/LogicalRelation/Introductions/Nat.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Introductions/Nat.v

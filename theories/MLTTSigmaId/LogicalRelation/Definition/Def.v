@@ -1,9 +1,16 @@
-(** The logical relation of D2, an inductive relation bundling
-    the reducibility of each type former, and its closure by levels.
+(** The logical relation of D2: the data of each case, named for this
+    system's terms, an inductive relation bundling the reducibility of
+    each type former, and its closure by levels.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
-    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/LogicalRelation/Definition/Def.v at commit 9ca549d.
+    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
+    theories/LogicalRelation/Definition/Prelude.v, Universe.v, Ne.v,
+    Pi.v, Sig.v, Empty.v and Def.v at commit 9ca549d.
+    The data of the cases are generic over the terms and come from
+    LibLogRel's modules LogRelPrelude, LogRelWhRedTy, LogRelWhRedTm,
+    WhRenLaws, LogRelUniverse, LogRelNe, LogRelPi, LogRelSig and
+    LogRelEmpty, which this file re-exports and names for this
+    system's terms; level_unique, a headline theorem, is stated here.
     The relation and its closure by levels are generic over the terms
     and come from LibLogRel.LogRelDef, which this file re-exports; the
     term formers they take are the instances of LibLogRel.TermFormers
@@ -19,12 +26,135 @@
 
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll.
-From Loquat.MLTTSigmaId.LogicalRelation.Definition Require Import Prelude Universe.
-From Loquat.LibLogRel Require Export LogRelDef LogRelFold.
+From Loquat.LibLogRel Require Import NotationsLogRel.
+From Loquat.LibLogRel Require Export LogRelPrelude LogRelWhRedTy
+  LogRelWhRedTm WhRenLaws LogRelUniverse LogRelNe LogRelPi LogRelSig
+  LogRelEmpty LogRelDef LogRelFold.
 
 Set Primitive Projections.
 Set Universe Polymorphism.
 Set Polymorphic Inductive Cumulativity.
+
+(** ** Uniform interface to access the wh normal form of type/term reducibility relations *)
+
+(** The classes are generic over the terms and come from
+    LibLogRel.LogRelPrelude; they are named here for this system's
+    terms and normal forms. *)
+
+Notation WhRedTyRel := (LogRelPrelude.WhRedTyRel (term := term) (isType := isType)).
+Notation WhRedTm := (LogRelPrelude.WhRedTm (term := term) (whnf := whnf)).
+Notation WhRedTmRel := (LogRelPrelude.WhRedTmRel (term := term) (whnf := whnf)).
+
+(** The access to the weak-head normal forms of the reducibility of the
+    universe, neutral types, natural numbers and the empty type, and of
+    terms at them but the natural numbers, is generic over the terms
+    and comes from LibLogRel.LogRelWhRedTy and LibLogRel.LogRelWhRedTm,
+    which this file re-exports; it uses these facts of this system's
+    weak-head normal types, and the instance WhRedLaws_term of
+    GenericDeterminism.v. *)
+
+#[export] Instance WhTypeLaws_term : WhTypeLaws isType isPosType whne :=
+  {| isType_U := UnivType ; isType_Prod _ _ := ProdType ;
+     isType_Nat := NatType ; isType_Empty := EmptyType ;
+     isType_Sig _ _ := SigType ; isType_Id _ _ _ := IdType ;
+     isType_whne _ := NeType ;
+     isPosType_U := UnivPos ; isPosType_Nat := NatPos ;
+     isPosType_Empty := EmptyPos ; isPosType_Id _ _ _ := IdPos ;
+     isPosType_whne _ := NePos |}.
+
+(** Weak-head normal forms are stable under renaming
+    (LibLogRel.WhRenLaws), by Syntax/NormalFormsRen.v. *)
+
+#[export] Instance WhRenLaws_term : WhRenLaws isType isPosType whnf whne :=
+  {| whne_ren_iff := whne_ren ; whnf_ren_iff := whnf_ren ;
+     isType_ren_iff := isType_ren ; isPosType_ren_iff := isPosType_ren |}.
+
+(** The records are generic over the terms and come from
+    LibLogRel.LogRelUniverse; they are named here for this system's
+    universe and weak-head normal types. *)
+Notation URedTy := (LogRelUniverse.URedTy.URedTy (term := term) (U := U)).
+Notation URedTm :=
+  (LogRelUniverse.URedTm.URedTm (term := term) (U := U) (isType := isType)).
+Notation URedTmEq :=
+  (LogRelUniverse.URedTm.URedTmEq (term := term) (U := U) (isType := isType)).
+
+(** ** Reducibility of the universe *)
+
+Notation "[ Γ ||-U< l > A ≅ B ]" := (URedTy l Γ A B) (at level 0, Γ, l, A, B at level 50).
+
+Import EqNotations.
+
+Lemma level_unique `{ta : tag} `{!WfType ta} `{!RedType ta} `{WfContext ta}
+  {Γ lA lB l A A' B B'}
+  (RA : [Γ ||-U<lA> A ≅ A'])
+  (RB : [Γ ||-U<lB> B ≅ B'])
+  (RAB : [Γ ||-U<l> A ≅ B]) : RA.(URedTy.level) = RB.(URedTy.level).
+Proof.
+  (* If we introduce more universes this lemma should still hold because
+    RAB entails that A ⤳* U RAB.(level), B ⤳* U RAB.(level)
+    also A ⤳* RA.(level) and B ⤳* RB.(level) and by determinism of reduction
+    RA.(level) = RAB.(level) = RB.(level)
+  *)
+  destruct RA as [? []], RB as [? []]; reflexivity.
+Qed.
+
+Notation "[ R | Γ ||-U t ≅ u : A | l ]" := (URedTmEq R Γ A _ l t u) (at level 0, R, Γ, t, u, A, l at level 50).
+Notation "[ R | Γ ||-U t ≅ u : A ≅ B | l ]" := (URedTmEq R Γ A B l t u) (at level 0, R, Γ, t, u, A, B, l at level 50).
+
+(** ** Reducibility of neutral types *)
+
+(** The record is generic over the terms and comes from
+    LibLogRel.LogRelNe; it is named here for this system's universe. *)
+Notation neRedTy := (LogRelNe.neRedTy.neRedTy (term := term) (U := U)).
+
+Notation "[ Γ ||-ne A ≅ B ]" := (neRedTy Γ A B).
+
+Notation "[ Γ ||-ne t ≅ u : A | R ] " := (neRedTmEq (Γ:=Γ) (A:=A) R t u).
+
+(** ** Reducibility of neutrals at an arbitrary type *)
+
+Notation "[ Γ ||-NeNf k ≅ l : A ]" := (NeNf.RedTmEq Γ A k l) (at level 0, Γ, k, l, A at level 50).
+
+(** ** Reducibility of product types *)
+
+(** The definitions are generic over the terms and come from
+    LibLogRel.LogRelPi; they are named here for this system's Π, λ and
+    application. *)
+Notation PiRedTyPack := (LogRelPi.PiRedTyPack (term := term) (Prod := tProd)).
+Notation PiRedTyAdequate := (LogRelPi.PiRedTyAdequate (term := term) (Prod := tProd)).
+Notation isLRFun := (LogRelPi.isLRFun (term := term) (Prod := tProd) (Lam := tLambda)).
+Notation PiRedTm :=
+  (LogRelPi.PiRedTmEq.PiRedTm (term := term) (Prod := tProd) (Lam := tLambda)).
+Notation PiRedTmEq :=
+  (LogRelPi.PiRedTmEq.PiRedTmEq (term := term) (Prod := tProd) (Lam := tLambda)
+    (App := tApp)).
+
+(** ** Reducibility of dependent sum types *)
+
+(** The definitions are generic over the terms and come from
+    LibLogRel.LogRelSig; they are named here for this system's Σ, pairs
+    and projections. *)
+Notation SigRedTyPack := (LogRelSig.SigRedTyPack (term := term) (Sig := tSig)).
+Notation SigRedTyAdequate := (LogRelSig.SigRedTyAdequate (term := term) (Sig := tSig)).
+Notation isLRPair := (LogRelSig.isLRPair (term := term) (Sig := tSig) (Pair := tPair)).
+Notation SigRedTm :=
+  (LogRelSig.SigRedTmEq.SigRedTm (term := term) (Sig := tSig) (Pair := tPair)).
+Notation SigRedTmEq :=
+  (LogRelSig.SigRedTmEq.SigRedTmEq (term := term) (Sig := tSig) (Pair := tPair)
+    (Fst := tFst) (Snd := tSnd)).
+
+(** ** Reducibility of empty type *)
+
+(** The records are generic over the terms and come from
+    LibLogRel.LogRelEmpty; they are named here for this system's empty
+    type. *)
+Notation EmptyRedTy := (LogRelEmpty.EmptyRedTy.EmptyRedTy (term := term) (Empty := tEmpty)).
+Notation EmptyRedTmEq :=
+  (LogRelEmpty.EmptyRedTmEq.EmptyRedTmEq (term := term) (Empty := tEmpty)).
+
+Notation "[ Γ ||-Empty A ≅ B ]" := (EmptyRedTy Γ A B) (at level 0, Γ, A at level 50).
+
+Notation "[ Γ ||-Empty t ≅ u :Empty]" := (EmptyRedTmEq Γ t u).  (* (at level 0, Γ, t, u at level 50). *)
 
 (** ** Folding and unfolding lemmas of the logical relation wrt levels *)
 

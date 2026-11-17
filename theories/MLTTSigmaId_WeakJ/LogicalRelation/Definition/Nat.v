@@ -8,7 +8,7 @@
     LibLogRel.LogRelNat, which this file re-exports; they are named
     here for this system's natural numbers. The access to weak-head
     normal forms of the reducibility of types is generic too and comes
-    from LibLogRel.LogRelWhRedTy, which Prelude.v re-exports, and that
+    from LibLogRel.LogRelWhRedTy, which Def.v re-exports, and that
     of terms from LibLogRel.LogRelWhRedTmHelper, which Helper.v
     re-exports.
 
