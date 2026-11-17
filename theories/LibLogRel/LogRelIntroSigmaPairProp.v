@@ -11,7 +11,8 @@
     Of these, the laws the relation's class RedRelLaws states
     (LogRelPropLaws.v: escape, symmetry, transitivity, left
     reflexivity, conversion and closure under typed reduction) are
-    taken as one instance of that class since 2026-11-16.
+    taken as one instance of that class since 2026-11-16,
+    and its weakening as one instance of RedRelWkVar since 2026-11-17.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -47,20 +48,17 @@ Section IntroSigmaPairProp.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
-  Context {RL : RedRelLaws RedTyEq RedTmEq}.
+  Context {RL : RedRelLaws RedTyEq RedTmEq} {RW : RedRelWkVar RedTyEq RedTmEq}.
 
   (** ** Second components under a weakening *)
 
   Section Wk.
-    Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ), [|- Δ] ->
-      RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
-
     (** The second components, in every weakening. *)
     Lemma pair_wk_prop {l Γ Δ A B a b b'} (ρ : Δ ≤ Γ) :
       [|- Δ] -> RedTmEq l Γ b b' B[a..] B[a..] ->
       RedTmEq l Δ b⟨ρ⟩ b'⟨ρ⟩ B⟨wk_up A ρ⟩[a⟨ρ⟩..] B⟨wk_up A ρ⟩[a⟨ρ⟩..].
     Proof.
-      intros wfΔ hb; rewrite <- (subst_ren_wk_up ρ); exact (tm_wk ρ wfΔ hb).
+      intros wfΔ hb; rewrite <- (subst_ren_wk_up ρ); exact (rr_tm_wk ρ wfΔ hb).
     Qed.
   End Wk.
 

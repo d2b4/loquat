@@ -11,7 +11,8 @@
     Of these, the laws the relation's class RedRelLaws states
     (LogRelPropLaws.v: escape, symmetry, transitivity, left
     reflexivity, conversion and closure under typed reduction) are
-    taken as one instance of that class since 2026-11-16.
+    taken as one instance of that class since 2026-11-16,
+    and its weakening as one instance of RedRelWkVar since 2026-11-17.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -46,13 +47,11 @@ Section IntroEtaProp.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
-  Context {RL : RedRelLaws RedTyEq RedTmEq}.
+  Context {RL : RedRelLaws RedTyEq RedTmEq} {RW : RedRelWkVar RedTyEq RedTmEq}.
 
   (** ** Application under a weakening *)
 
   Section App.
-    Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ), [|- Δ] ->
-      RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
     Hypothesis tm_app : forall {l Γ F G f f' a b},
       RedTmEq l Γ f f' (Prod F G) (Prod F G) -> RedTmEq l Γ a b F F ->
       RedTmEq l Γ (App f a) (App f' b) G[a..] G[a..].
@@ -61,7 +60,7 @@ Section IntroEtaProp.
       [|- Δ] -> RedTmEq l Γ f f' (Prod F G) (Prod F G) -> RedTmEq l Δ a b F⟨ρ⟩ F⟨ρ⟩ ->
       RedTmEq l Δ (App f⟨ρ⟩ a) (App f'⟨ρ⟩ b) G[a .: (ρ >> ids)] G[a .: (ρ >> ids)].
     Proof.
-      intros wfΔ hf hab; pose proof (tm_wk ρ wfΔ hf) as hfρ.
+      intros wfΔ hf hab; pose proof (rr_tm_wk ρ wfΔ hf) as hfρ.
       rewrite <- (wk_prod ρ) in hfρ.
       rewrite (subst1_ren_wk_up (A := F) ρ); exact (tm_app hfρ hab).
     Qed.
@@ -91,8 +90,6 @@ Section IntroEtaProp.
   Proof. rewrite App_subst, Rel_subst, shift_subst_scons; reflexivity. Qed.
 
   Section Eta.
-    Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ), [|- Δ] ->
-      RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
     Hypothesis tm_app : forall {l Γ F G f f' a b},
       RedTmEq l Γ f f' (Prod F G) (Prod F G) -> RedTmEq l Γ a b F F ->
       RedTmEq l Γ (App f a) (App f' b) G[a..] G[a..].
@@ -135,13 +132,13 @@ Section IntroEtaProp.
         RedTmEq l Δ (App f⟨↑⟩ (Rel 0))[a .: (ρ >> ids)] (App f⟨↑⟩ (Rel 0))[b .: (ρ >> ids)]
           G[a .: (ρ >> ids)] G[a .: (ρ >> ids)]).
       { intros Δ a b ρ wfΔ hab; rewrite 2!eta_expand_subst_wk_prop.
-        exact (RedTmEq_app_wk_prop (@tm_wk) (@tm_app) ρ wfΔ hf hab). }
+        exact (RedTmEq_app_wk_prop (@tm_app) ρ wfΔ hf hab). }
       destruct (body_wf hΠ hbody tyF cF) as [tyt].
       pose proof (lam_intro hΠ tyF tyF cF cF hbody) as hlam.
       apply (funext hlam hf).
       intros Δ a b ρ wfΔ hab.
       destruct (rr_escape_tm hab) as [[tya _ _]].
-      pose proof (RedTmEq_app_wk_prop (@tm_wk) (@tm_app) ρ wfΔ hf hab) as happ.
+      pose proof (RedTmEq_app_wk_prop (@tm_app) ρ wfΔ hf hab) as happ.
       destruct (rr_escape_tm happ) as [[_ tyr _]].
       pose proof (beta_wk ρ wfΔ tyF tyt tya) as hβ.
       rewrite eta_expand_subst_wk_prop in hβ.

@@ -15,7 +15,8 @@
     Of these, the laws the relation's class RedRelLaws states
     (LogRelPropLaws.v: escape, symmetry, transitivity, left
     reflexivity, conversion and closure under typed reduction) are
-    taken as one instance of that class since 2026-11-17.
+    taken as one instance of that class since 2026-11-17,
+    and its last variable as one instance of RedRelWkVar since 2026-11-17.
 
     Source: Written here. Moved from the proofs of [RedTmEq_cProd] and
     [RedTmEq_cSig] and their section [Family] in D3's and D5's
@@ -76,11 +77,8 @@ Section IntroCodeParamProp.
     inhabited ([Γ |- lifts n a ≅ lifts n b : U (n + j)]).
 
   (** The relation's laws, as one instance of LogRelPropLaws'
-      RedRelLaws, and its last variable. *)
-  Context {RL : RedRelLaws RedTyEq RedTmEq}.
-  Hypothesis RedTmEq_var0 : forall {l Γ A A'},
-    RedTyEq l (Γ ,, A) A' A' -> [Γ ,, A |- A⟨↑⟩ ≅ A'] -> [Γ |- A] ->
-    RedTmEq l (Γ ,, A) (ids 0) (ids 0) A' A'.
+      RedRelLaws, and its last variable, as one of RedRelWkVar. *)
+  Context {RL : RedRelLaws RedTyEq RedTmEq} {RW : RedRelWkVar RedTyEq RedTmEq}.
 
   (** The lifts' typing, and their reduction along a family of codes. *)
   Hypothesis ty_lifts : forall {Γ j a} n, [Γ |- a : U j] -> [Γ |- lifts n a : U (n + j)].
@@ -123,7 +121,7 @@ Section IntroCodeParamProp.
       assert (c : [Γ ,, F |- F⟨↑⟩ ≅ (El a)⟨@wk1 _ _ _ Γ F⟩]).
       { pose proof (convty_wk (@wk1 _ _ _ Γ F) wfΓF cF) as c.
         rewrite !wk1_ren_on in c; rewrite !wk1_ren_on; exact c. }
-      pose proof (hb _ _ _ (@wk1 _ _ _ Γ F) wfΓF (RedTmEq_var0 hF1 c tyF))
+      pose proof (hb _ _ _ (@wk1 _ _ _ Γ F) wfΓF (rr_var0 (RedRelWkVar := RW) hF1 c tyF))
         as hinst.
       rewrite 2!var0_wk1_id in hinst; exact hinst.
     Qed.

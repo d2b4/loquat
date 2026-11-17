@@ -18,7 +18,7 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Irrelevance
-  Symmetry Weakening Reduction Inversion Conversion.
+  Symmetry Weakening Neutral Reduction Inversion Conversion.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Sigma.
 From Loquat.LibLogRel Require LogRelIntroSigmaPairProp LogRelIntroParamPartsProp.
@@ -81,7 +81,7 @@ Section SigmaPair.
     [Δ ||-<l> b⟨ρ⟩ ≅ b'⟨ρ⟩ : B⟨wk_up A ρ⟩[a⟨ρ⟩..]].
   Proof.
     exact (LogRelIntroSigmaPairProp.pair_wk_prop RedTyEq RedTmEq
-      (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h) ρ).
+ ρ).
   Qed.
 
   (** ** Pairs *)

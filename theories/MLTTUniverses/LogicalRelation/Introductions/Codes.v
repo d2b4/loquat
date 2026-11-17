@@ -55,7 +55,6 @@ Section Codes.
     (fun _ _ _ _ h => redty_el h)
     (fun _ _ _ _ _ n m h => RedTmEq_U_El_lifts n m h)
     (fun _ _ _ _ _ n h => RedTmEq_U_conv_lifts n h)
-    (fun _ _ _ _ h c t => RedTmEq_var0 h c t)
     (fun _ _ _ n h => ty_lifts n h) (fun _ _ _ c h0 h1 h2 => redtmwf_lifts c h0 h1 h2)).
 
   Theorem RedTmEq_cProd {l j Γ a a' b b'} :

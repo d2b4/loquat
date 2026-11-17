@@ -11,7 +11,8 @@
     Of these, the laws the relation's class RedRelLaws states
     (LogRelPropLaws.v: escape, symmetry, transitivity, left
     reflexivity, conversion and closure under typed reduction) are
-    taken as one instance of that class since 2026-11-16.
+    taken as one instance of that class since 2026-11-16,
+    and its weakening as one instance of RedRelWkVar since 2026-11-17.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
@@ -46,10 +47,8 @@ Section IntroPiProp.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
-  Context {RL : RedRelLaws RedTyEq RedTmEq}.
+  Context {RL : RedRelLaws RedTyEq RedTmEq} {RW : RedRelWkVar RedTyEq RedTmEq}.
 
-  Hypothesis ty_wk : forall {l Γ Δ A B} (ρ : Δ ≤ Γ), [|- Δ] ->
-    RedTyEq l Γ A B -> RedTyEq l Δ A⟨ρ⟩ B⟨ρ⟩.
   (** The Π type of a domain related in every weakening and a codomain
       related at every pair of related arguments. *)
   Hypothesis prod_intro : forall {l Γ F F' G G'}, [|- Γ] ->
@@ -69,9 +68,9 @@ Section IntroPiProp.
     intros hA hB.
     destruct (rr_escape_ty hA) as [[tyA _ _]].
     apply prod_intro; [eapply wfc_wft; exact tyA| |].
-    - intros Δ ρ wfΔ; exact (ty_wk ρ wfΔ hA).
+    - intros Δ ρ wfΔ; exact (rr_ty_wk ρ wfΔ hA).
     - intros Δ a b ρ wfΔ _.
-      rewrite 2!(shift_subst_scons ρ); exact (ty_wk ρ wfΔ hB).
+      rewrite 2!(shift_subst_scons ρ); exact (rr_ty_wk ρ wfΔ hB).
   Qed.
 
   (** ** Codomains under a weakening *)
@@ -81,7 +80,7 @@ Section IntroPiProp.
     RedTyEq l Δ G[a .: (ρ >> ids)] G[b .: (ρ >> ids)].
   Proof.
     intros wfΔ hΠ hab.
-    pose proof (ty_wk ρ wfΔ hΠ) as hΠρ.
+    pose proof (rr_ty_wk ρ wfΔ hΠ) as hΠρ.
     rewrite <- (wk_prod ρ) in hΠρ.
     rewrite 2!(subst1_ren_wk_up (A := F) ρ); exact (cod_subst hΠρ hab).
   Qed.

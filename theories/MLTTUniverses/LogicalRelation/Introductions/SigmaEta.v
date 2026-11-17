@@ -19,7 +19,7 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTUniverses.LogicalRelation Require Import Irrelevance Weakening
+From Loquat.MLTTUniverses.LogicalRelation Require Import Irrelevance Neutral
   Reduction Inversion.
 From Loquat.LibLogRel Require Import LogRelTransitivityParamProp.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
@@ -39,7 +39,6 @@ Section SigmaEta.
   Proof.
     exact (LogRelIntroSigExtProp.RedTmEq_sig_ext_prop LogRel
       (fun _ _ _ _ _ _ _ _ h h' => LogRel_irrel h h')
-      (fun _ _ _ _ _ ρ w h => RedTyEq_wk ρ w h) (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h)
       (fun _ _ _ _ _ _ h => LogRel_sig_inv h) (fun _ _ _ _ _ r => sig_red_inj r)
       (fun _ _ _ _ _ _ h => RedTyEq_sig_dom h)
       (fun _ _ _ _ _ _ _ _ h h' => RedTyEq_sig_cod h h')

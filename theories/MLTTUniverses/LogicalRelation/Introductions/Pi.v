@@ -18,7 +18,7 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Escape Irrelevance
-  Symmetry Transitivity Weakening Reduction Inversion Conversion Neutral.
+  Symmetry Transitivity Reduction Inversion Conversion Neutral.
 From Loquat.LibLogRel Require LogRelIntroPiProp LogRelIntroParamProp
   LogRelIntroParamElimProp.
 
@@ -95,7 +95,7 @@ Section Pi.
   Theorem RedTyEq_arr {l Γ A A' B B'} :
     [Γ ||-<l> A ≅ A'] -> [Γ ||-<l> B ≅ B'] -> [Γ ||-<l> arr A B ≅ arr A' B'].
   Proof.
-    exact (LogRelIntroPiProp.RedTyEq_arr_prop RedTyEq RedTmEq (fun _ _ _ _ _ ρ w h => RedTyEq_wk ρ w h)
+    exact (LogRelIntroPiProp.RedTyEq_arr_prop RedTyEq RedTmEq
       (fun _ _ _ _ _ _ w hF hG => RedTyEq_prod w hF hG)).
   Qed.
 

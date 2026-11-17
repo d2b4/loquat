@@ -10,7 +10,8 @@
     Of these, the laws the relation's class RedRelLaws states
     (LogRelPropLaws.v: escape, symmetry, transitivity, left
     reflexivity, conversion and closure under typed reduction) are
-    taken as one instance of that class since 2026-11-17.
+    taken as one instance of that class since 2026-11-17,
+    and its weakening and last variable as one instance of RedRelWkVar since 2026-11-17.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -62,12 +63,9 @@ Section IntroFunextProp.
   Hypothesis irrel : forall {l l' Γ A B B' R R'},
     LogRel l Γ A B R -> LogRel l' Γ A B' R' -> RelEquiv R R'.
   (** The relation's laws, as one instance of LogRelPropLaws'
-      RedRelLaws. *)
-  Context {RL : RedRelLaws RedTyEq RedTmEq}.
-  Hypothesis ty_wk : forall {l Γ Δ A B} (ρ : Δ ≤ Γ), [|- Δ] ->
-    RedTyEq l Γ A B -> RedTyEq l Δ A⟨ρ⟩ B⟨ρ⟩.
-  Hypothesis tm_var0 : forall {l Γ A A'}, RedTyEq l (Γ ,, A) A' A' ->
-    [Γ ,, A |- A⟨↑⟩ ≅ A'] -> [Γ |- A] -> RedTmEq l (Γ ,, A) (Rel 0) (Rel 0) A' A'.
+      RedRelLaws, and its weakening and last variable, as one of
+      RedRelWkVar. *)
+  Context {RL : RedRelLaws RedTyEq RedTmEq} {RW : RedRelWkVar RedTyEq RedTmEq}.
   Hypothesis red_refl : forall {Γ t A}, [Γ |- t : A] -> [Γ |- t ⤳* t : A].
 
   (** ** Function extensionality *)
@@ -143,10 +141,11 @@ Section IntroFunextProp.
       pose proof (prod_dom hΠ) as hF.
       destruct (rr_escape_ty hF) as [[tyF _ _]].
       assert (wfΓF : [|- Γ ,, F]) by (apply wfc_cons; [eapply wfc_wft|]; exact tyF).
-      pose proof (ty_wk (@wk1 _ _ _ Γ F) wfΓF hF) as hF1.
+      pose proof (rr_ty_wk (@wk1 _ _ _ Γ F) wfΓF hF) as hF1.
       destruct (rr_escape_ty hF1) as [[_ _ c1]].
       assert (c : [Γ ,, F |- F⟨↑⟩ ≅ F⟨@wk1 _ _ _ Γ F⟩]) by (rewrite wk1_ren_on in *; exact c1).
-      pose proof (tm_var0 hF1 c tyF) as hv.
+      pose proof (rr_var0 (RedRelWkVar := RW) hF1 c tyF) as hv.
+      rewrite <- (Rel_ids 0) in hv.
       pose proof (happ _ _ _ (@wk1 _ _ _ Γ F) wfΓF hv) as hη.
       destruct (rr_escape_tm hη) as [[_ _ cη]].
       destruct (rr_escape_ty (cod_wk (@wk1 _ _ _ Γ F) wfΓF hΠ hv)) as [[tyG _ _]].

@@ -21,7 +21,7 @@ From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll.
 From Loquat.MLTTUniverses.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTUniverses.LogicalRelation Require Import Irrelevance
-  Weakening Reduction Neutral Inversion.
+  Reduction Neutral Inversion.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Import
   Pi Lambda.
 From Loquat.LibLogRel Require LogRelIntroEtaProp LogRelIntroFunextProp.
@@ -52,8 +52,7 @@ Section Eta.
   Proof.
     exact (LogRelIntroFunextProp.RedTmEq_funext_prop LogRel
       (fun _ _ _ _ _ _ _ _ h h' => LogRel_irrel h h')
-      (fun _ _ _ _ _ ρ w h => RedTyEq_wk ρ w h)
-      (fun _ _ _ _ h c t => RedTmEq_var0 h c t) (fun _ _ _ h => redtm_refl h)
+ (fun _ _ _ h => redtm_refl h)
       (fun _ _ _ _ _ _ h => LogRel_prod_inv h) (fun _ _ _ _ _ r => prod_red_inj r)
       (fun _ _ _ _ _ _ h => RedTyEq_prod_dom h)
       (fun _ _ _ _ _ _ _ ρ w h h' => RedTyEq_cod_wk ρ w h h')
@@ -69,7 +68,6 @@ Section Eta.
     [Γ ||-<l> f : tProd F G] -> [Γ ||-<l> tLambda F (eta_expand f) ≅ f : tProd F G].
   Proof.
     exact (LogRelIntroEtaProp.RedTmEq_eta_prop RedTyEq RedTmEq
-      (fun _ _ _ _ _ _ ρ w h => RedTmEq_wk ρ w h)
       (fun _ _ _ _ _ _ _ _ h h' => RedTmEq_app h h')
       (fun _ _ _ _ _ h => let 'ex_intro _ R (conj h' _) := h in ex_intro _ R h')
       (fun _ _ _ _ h => RedTyEq_prod_dom h)

@@ -13,7 +13,8 @@
     files and LogRelIntroLiftProp.v take; FundamentalSubstProp.v takes
     RedRelLaws. The weakening of related types and terms and the last
     variable, related to itself, are the class RedRelWkVar, which the
-    Validity*Prop.v files take with RedRelLaws or RedRelPER.
+    Validity*Prop.v files take with RedRelLaws or RedRelPER, and the
+    LogRelIntro*Prop.v files that read them with RedRelLaws.
 
     Source: Written here, collecting the hypotheses shared by the
     library's LogRelIntro*Prop.v files, themselves moved from D3's

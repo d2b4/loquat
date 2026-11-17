@@ -10,7 +10,8 @@
     Of these, the laws the relation's class RedRelLaws states
     (LogRelPropLaws.v: escape, symmetry, transitivity, left
     reflexivity, conversion and closure under typed reduction) are
-    taken as one instance of that class since 2026-11-16.
+    taken as one instance of that class since 2026-11-16,
+    and its weakening as one instance of RedRelWkVar since 2026-11-17.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -60,14 +61,10 @@ Section IntroSigExtProp.
       systems define them. *)
   Local Definition RedTyEq l Γ A B : Prop := exists R, LogRel l Γ A B R.
   Local Definition RedTmEq l Γ t u A B : Prop := exists R, LogRel l Γ A B R /\ R t u.
-  Context {RL : RedRelLaws RedTyEq RedTmEq}.
+  Context {RL : RedRelLaws RedTyEq RedTmEq} {RW : RedRelWkVar RedTyEq RedTmEq}.
 
   Hypothesis irrel : forall {l l' Γ A B B' R R'},
     LogRel l Γ A B R -> LogRel l' Γ A B' R' -> RelEquiv R R'.
-  Hypothesis ty_wk : forall {l Γ Δ A B} (ρ : Δ ≤ Γ), [|- Δ] ->
-    RedTyEq l Γ A B -> RedTyEq l Δ A⟨ρ⟩ B⟨ρ⟩.
-  Hypothesis tm_wk : forall {l Γ Δ t u A} (ρ : Δ ≤ Γ), [|- Δ] ->
-    RedTmEq l Γ t u A A -> RedTmEq l Δ t⟨ρ⟩ u⟨ρ⟩ A⟨ρ⟩ A⟨ρ⟩.
 
   (** ** Extensionality of pairs *)
 
@@ -168,11 +165,11 @@ Section IntroSigExtProp.
         RedTmEq l Δ (Snd np⟨ρ⟩) (Snd nq⟨ρ⟩) G[Fst np⟨ρ⟩ .: (ρ >> ids)]
           G[Fst np⟨ρ⟩ .: (ρ >> ids)]).
       { intros Δ ρ wfΔ.
-        pose proof (tm_wk ρ wfΔ hpnp) as hp1.
-        pose proof (tm_wk ρ wfΔ hqnq) as hq1.
-        pose proof (tm_wk ρ wfΔ hfst) as hf1.
-        pose proof (tm_wk ρ wfΔ hsnd) as hs1.
-        pose proof (ty_wk ρ wfΔ hΣ) as hΣ1.
+        pose proof (rr_tm_wk ρ wfΔ hpnp) as hp1.
+        pose proof (rr_tm_wk ρ wfΔ hqnq) as hq1.
+        pose proof (rr_tm_wk ρ wfΔ hfst) as hf1.
+        pose proof (rr_tm_wk ρ wfΔ hsnd) as hs1.
+        pose proof (rr_ty_wk ρ wfΔ hΣ) as hΣ1.
         rewrite <- wk_sig in hp1, hq1, hΣ1.
         rewrite <- !wk_fst in hf1.
         rewrite <- !wk_snd, (subst_ren_wk_up (A := F)), <- wk_fst in hs1.
