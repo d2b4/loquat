@@ -44,12 +44,9 @@ Notation FunextContext_cons := FunextAxiom.FunextContext_cons.
     index [n - l]. *)
 Notation funext_index := FunextAxiom.funext_index.
 
-(** Function extensionality is closed. *)
+(** Function extensionality is closed: renaming leaves it unchanged. *)
 Lemma Funext_ren l ρ : (Funext l)⟨ρ⟩ = Funext l.
 Proof. apply FunextAxiom.Funext_ren. Qed.
-
-Lemma Funext_subst l σ : (Funext l)[σ] = Funext l.
-Proof. apply FunextAxiom.Funext_subst. Qed.
 
 (** ** Typing *)
 

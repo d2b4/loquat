@@ -984,15 +984,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- A lemma of D5 that nothing reads (review of D5, 2026-11-17):
-  `MLTTTarget/Funext.v`'s `Funext_subst`, not audit-listed, is named
-  by no file of D5, of `Certificates/` or of `audit/`; it wraps
-  `LibLogRel`'s `FunextAxiom.Funext_subst`, which no other file names
-  either. Its partner `Funext_ren` is a headline theorem, read by
-  `ExamplesFunext.v`. Fixing it removes a wrapper with no reader.
-  Nothing builds on it. The fix, one batch, deletes D5's lemma, and
-  checks whether any of D1 to D5 or `LibLogRel` still reads the
-  library's (the sibling sweep of `docs/process/reviewing.md`).
 - A stale backlog line (review of D5, 2026-11-17): the first line of
   2026-11-16 in `docs/process/backlog.md`, on the owner's priorities
   and features for D5, says that items 5 and 7 of that decision,

@@ -97,25 +97,17 @@ Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
     (Snd := Snd) (Id := Id) (Refl := Refl) (IdElim := IdElim)}
   {LLaws : LiftLaws (Lift := Lift) (El := El)}.
 
-(** Pushes a renaming or a substitution through the formers. *)
+(** Pushes a renaming through the formers. *)
 Local Ltac push := repeat progress (
   rewrite ?(@Prod_ren _ _ _ _ _ _ _ PLaws),
     ?(@App_ren _ _ _ _ _ _ _ PLaws),
     ?(@Rel_ren _ _ _ _ _ _ _ PLaws),
     ?(@Sort_ren _ _ _ _ FLaws),
     ?(@El_ren _ _ _ _ _ LLaws),
-    ?(@Prod_subst _ _ _ _ _ _ _ PLaws),
-    ?(@App_subst _ _ _ _ _ _ _ PLaws),
-    ?(@Rel_subst _ _ _ _ _ _ _ PLaws),
-    ?(@Sort_subst _ _ _ _ FLaws),
-    ?(@El_subst _ _ _ _ _ LLaws),
-    ?isContr_ren, ?isContr_subst; cbn).
+    ?isContr_ren; cbn).
 
-(** Function extensionality is closed. *)
+(** Function extensionality is closed: renaming leaves it unchanged. *)
 Lemma Funext_ren l ρ : (Funext l)⟨ρ⟩ = Funext l.
-Proof. unfold Funext; now push. Qed.
-
-Lemma Funext_subst l σ : (Funext l)[σ] = Funext l.
 Proof. unfold Funext; now push. Qed.
 
 (** Where function extensionality sits in [funext_axioms n]. *)
