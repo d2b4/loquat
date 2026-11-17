@@ -31,6 +31,7 @@ also goes into its standards.
 
 ## Rocq: `apply`, `refine` and unification
 
+- `eapply (expansion lemma); [apply red_beta|]` at `app (subst s (lam X)) a`, then `rewrite subst1_up` finds no subterm: unifying `red_beta`'s `app (lam ?t) ?u` unfolds `subst s` into its `fix`, and the goal keeps the unfolded body. `change (subst s (lam X)) with (lam (subst (up s) X))` first. (2026-11-16, scratch files of `docs/experiments/inductive-families.md`)
 - `apply (proj1 (E _ _)) in H` with `E : RelEquiv R R'`, a `Definition` over `forall a b, R a b <-> R' a b` whose right side is itself a `forall`, "Unable to find an instance for the variables a, b": `apply ... in` also tries to instantiate the result's quantifiers. Name the arguments and use `pose proof (proj1 (E x y) H)`. (2026-11-16, scratch files of `docs/experiments/inductive-families.md`)
 - `eauto` over a rule whose first premises are `wf_ty phi Gamma ?A` and `wf_ty phi Gamma ?B` with `A`, `B` determined only by a later premise: it instantiates both at the first matching hypothesis and the premises that fix them then fail. Put the premise that fixes `A` and `B` first. (2026-11-07)
 - `eauto 8` under a double binder (`C :: TNat :: Gamma`, the step of `natrec`) fails where `eauto 12` or a hint for the two binders together succeeds: it needs more depth than one binder's. (2026-11-07)

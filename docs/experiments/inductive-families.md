@@ -1,6 +1,6 @@
 # Inductive families on a small system
 
-In progress, batch 4 of at most six, 2026-11-16. Item 8 of the owner's
+In progress, batch 5 of at most six, 2026-11-16. Item 8 of the owner's
 decision of 2026-11-16 ([decisions](../process/decisions.md)):
 inductive types, experiment first, on a small system, then a variant
 of D5 with them, its schema and technique chosen under the
@@ -56,33 +56,31 @@ batch that plans the variant settles that.
 
 ## Plan
 
-The open batches; batches 1 to 4 are recorded below.
+The open batch; batches 1 to 5 are recorded below.
 
-5. (A)'s fundamental lemma over the model of batch 4: a context's
-   relation on closing substitutions, a partial equivalence like the
-   types'; the judgments' meanings (`Γ ⊨ A ≡ B` when, at related
-   substitutions, both instances are reducible with equivalent
-   relations, and `Γ ⊨ t ≡ u : A` when, besides, the instances of the
-   terms are related); the rules of Π and the universe; then the
-   schema's, family by family as the revision allows: the former, the
-   constructors, and the eliminator by induction on `IndRel`, its
-   ι-rule by weak-head expansion. Its likely cost is showing that the
-   computed types (`motive_ty`, `branch_ty`, iterated Π-types) carry
-   the relations the family's case carries (`RI`, `RA`). Then
-   canonicity, a closed term of a family reducing to a constructor,
-   and consistency, no closed term of the empty type. If the budget
-   runs out here, the experiment records how far it reached and stops.
-6. (B), as a probe: indexed W-types in the same language, their model's case, the
-   natural numbers, vectors and the identity family elaborated with
-   their ι-rules checked, and the generativity point above.
-   Then the measures, the verdict, and the decision entry for D5's
-   variant.
+6. (A)'s schema in the model: the four compatibility lemmas that
+   batch 5's fundamental lemma takes as hypotheses (`H_Ind`, `H_Con`,
+   `H_Elim`, `H_iota` in `Fund.v`), for a well-formed signature. The
+   family's case of the model is built from the declaration's
+   telescopes, which are typed over the signature before it, so the
+   lemmas go by induction on the signature, the fundamental lemma of
+   each prefix giving the meaning of the next declaration's
+   telescopes; the computed types (`motive_ty`, `branch_ty`, iterated
+   Π-types) must be shown to carry the relations the family's case
+   carries; the eliminator goes by induction on `IndRel`, its ι-rule by
+   weak-head expansion. Canonicity and consistency then hold with no
+   hypothesis. Then the measures, the verdict, and the decision entry
+   for D5's variant. If the budget runs out first, the experiment
+   records how far it reached. (B)'s probe, planned here before batch
+   5, is run only if (A) fails: the outcomes above take (A) when its
+   eliminator's case goes through, and the generativity point against
+   (B) stands as argued.
 
 ## Method
 
 Scratch files `Syntax.v`, `Typing.v`, `Examples.v`, `Laws.v`,
-`Inst.v`, `SchemaSubst.v`, `Subst.v`, `Model.v`, `ModelProps.v` and
-`ModelExamples.v` import only `Stdlib`, under the
+`Inst.v`, `SchemaSubst.v`, `Subst.v`, `Model.v`, `ModelProps.v`,
+`ModelExamples.v`, `Sem.v` and `Fund.v` import only `Stdlib`, under the
 logical prefix `IF`, compiled in that order with
 `rocq compile -Q . IF` from the repository's switch, Rocq 9.1.1. Lines
 are counted without blank lines and comments.
@@ -329,9 +327,63 @@ What surprised:
 - `IndRel`'s transitivity changes no index; its symmetry does, through
   the case's premises on the return and recursive indices.
 
+## Batch 5: the fundamental lemma outside the schema
+
+The judgments' meanings (`Sem.v`): two closing substitutions are
+related at a context when each entry's two instances are related at
+the entry's type, reducible at both substitutions with one relation
+(`SubstRel`, a partial equivalence by `SubstRel_sym` and
+`SubstRel_trans`); a type is valid, `VTy Γ A B`, when at related
+substitutions `A`'s and `B`'s instances are reducible with one
+relation; and `VTm Γ t u A` when, besides, the terms' instances are
+related by it. One compatibility lemma for each rule outside the
+schema: the universe, Π-types as types and as small types, variables,
+λ, application, β, η, conversion, and symmetry and transitivity of
+both equalities. `Pi_sem` builds a Π-type's relation at either level
+from its domain's and its codomain's.
+
+The one-sided model compares two types by their relations only, and
+two Π-types with one relation need not have codomains with one
+relation, so application's case cannot get its codomain's meaning
+from its function's type. `ty_app` and `eq_app` gained the domain's
+and the codomain's well-formedness as premises: the codomain's for
+the model, the domain's for substitution, which goes under the
+codomain's binder. Batch 2's stability and the examples were updated;
+nothing else changed.
+
+The fundamental lemma (`Fund.v`) is proved by one induction over the
+seven judgments, with the schema's four compatibility lemmas, for the
+former, the constructors, the eliminator and ι, as section hypotheses.
+Lists against telescopes mean their entries' meanings (`VEqs`). From
+it, closed under the global context but for those hypotheses:
+`canonicity`, a closed term of a family reduces to a constructor, and
+`consistency`, a family with no constructor, such as the empty type,
+has no closed term. The eliminator's hypothesis takes no premise on
+its indices: `ty_Elim` has none, its reduct ignores them, and the
+scrutinee's type relates them.
+
+Measures, lines without blank lines and comments: `Sem.v` 283, of
+which substitution laws 20, Π-types at either level 63, contexts and
+meanings 62, the compatibility lemmas 138; `Fund.v` 101, of which the
+induction 46 and canonicity and consistency 27. The typing change took
+`Typing.v` to 117 lines and `Examples.v` to 153.
+
+What surprised:
+
+- Outside the schema the fundamental lemma is short: 46 lines for 35
+  cases, each one call to a compatibility lemma, since the model's
+  properties (batch 4) carry the work.
+- The only cost of the one-sided model is application's extra premise;
+  a two-sided relation, as batch 3's, would compare codomains directly
+  but has to prove symmetry and transitivity of types, which batch 4
+  avoided.
+- Unifying `red_beta` against a substituted λ unfolds `subst` into its
+  fixpoint, after which no lemma about `subst` rewrites; a `change` to
+  the λ's form first keeps it folded.
+
 ## Scratch code
 
-As of batch 4.
+As of batch 5.
 
 ### Syntax.v
 
@@ -613,7 +665,11 @@ Section Judgments.
   | ty_var Γ n A : wf_ctx Γ -> nth_error Γ n = Some A -> ty Γ (var n) (lift (S n) A)
   | ty_Pi Γ A B : ty Γ A U -> ty (A :: Γ) B U -> ty Γ (Pi A B) U
   | ty_lam Γ A B t : wf_ty Γ A -> ty (A :: Γ) t B -> ty Γ (lam t) (Pi A B)
-  | ty_app Γ A B t u : ty Γ t (Pi A B) -> ty Γ u A -> ty Γ (app t u) (subst1 u B)
+  (** [ty_app] and [eq_app] ask for the domain's and the codomain's
+      well-formedness, which the model and substitution need and no
+      other premise gives. *)
+  | ty_app Γ A B t u :
+      ty Γ t (Pi A B) -> ty Γ u A -> wf_ty Γ A -> wf_ty (A :: Γ) B -> ty Γ (app t u) (subst1 u B)
   | ty_Ind Γ d D ps is :
       nth_error Σ d = Some D ->
       tys Γ [] ps (d_pars D) -> tys Γ ps is (d_idx D) ->
@@ -648,7 +704,8 @@ Section Judgments.
       ty Γ A U -> eq Γ A A' U -> eq (A :: Γ) B B' U -> eq Γ (Pi A B) (Pi A' B') U
   | eq_lam Γ A B t t' : wf_ty Γ A -> eq (A :: Γ) t t' B -> eq Γ (lam t) (lam t') (Pi A B)
   | eq_app Γ A B t t' u u' :
-      eq Γ t t' (Pi A B) -> eq Γ u u' A -> eq Γ (app t u) (app t' u') (subst1 u B)
+      eq Γ t t' (Pi A B) -> eq Γ u u' A -> wf_ty Γ A -> wf_ty (A :: Γ) B ->
+      eq Γ (app t u) (app t' u') (subst1 u B)
   | eq_beta Γ A B t u :
       wf_ty Γ A -> ty (A :: Γ) t B -> ty Γ u A -> eq Γ (app (lam t) u) (subst1 u t) (subst1 u B)
   | eq_eta Γ A B t : ty Γ t (Pi A B) -> eq Γ (lam (app (lift 1 t) (var 0))) t (Pi A B)
@@ -862,8 +919,8 @@ Lemma ty_var' Σ Γ n A T :
 Proof. intros h1 h2 ->. apply ty_var; auto. Qed.
 
 Lemma ty_app' Σ Γ A B t u T :
-  ty Σ Γ t (Pi A B) -> ty Σ Γ u A -> T = subst1 u B -> ty Σ Γ (app t u) T.
-Proof. intros h1 h2 ->. eapply ty_app; eauto. Qed.
+  ty Σ Γ t (Pi A B) -> ty Σ Γ u A -> T = subst1 u B -> wf_ty Σ Γ A -> wf_ty Σ (A :: Γ) B -> ty Σ Γ (app t u) T.
+Proof. intros h1 h2 -> h3 h4. eapply ty_app; eauto. Qed.
 
 (** One ι-step, for a motive [P] and branches [b0] and [b1] given as
     variables: [elim (succ 0) ≡ b1 0 (elim 0)]. *)
@@ -882,17 +939,21 @@ Section Iota.
     { constructor. apply wf_Pi; [apply wf_N; constructor | apply wf_U; constructor; apply wf_N; constructor]. }
     assert (h1 : wf_ctx Σ0 [app (var 0) zero; Pty]).
     { constructor. apply wf_small.
-      eapply ty_app'; [eapply ty_var'; [exact h0 | reflexivity | reflexivity] | apply ty_zero, h0 | reflexivity]. }
+      eapply ty_app'; [eapply ty_var'; [exact h0 | reflexivity | reflexivity] | apply ty_zero, h0 | reflexivity
+                      | apply wf_N, h0 | apply wf_U; constructor; apply wf_N, h0]. }
     assert (h2 : wf_ctx Σ0 [N; app (var 0) zero; Pty]) by (constructor; apply wf_N, h1).
     assert (h3 : wf_ctx Σ0 [app (var 2) (var 0); N; app (var 0) zero; Pty]).
     { constructor. apply wf_small.
       eapply ty_app'; [eapply ty_var'; [exact h2 | reflexivity | reflexivity]
-                      | eapply ty_var'; [exact h2 | reflexivity | reflexivity] | reflexivity]. }
+                      | eapply ty_var'; [exact h2 | reflexivity | reflexivity] | reflexivity
+                      | apply wf_N, h2 | apply wf_U; constructor; apply wf_N, h2]. }
     assert (hΓ : wf_ctx Σ0 Γ).
     { constructor. apply wf_Pi; [apply wf_N, h1|]. apply wf_Pi; [apply wf_small|].
       - eapply ty_app'; [eapply ty_var'; [exact h2 | reflexivity | reflexivity]
-                        | eapply ty_var'; [exact h2 | reflexivity | reflexivity] | reflexivity].
-      - apply wf_small. eapply ty_app'; [eapply ty_var'; [exact h3 | reflexivity | reflexivity] | |reflexivity].
+                        | eapply ty_var'; [exact h2 | reflexivity | reflexivity] | reflexivity
+                        | apply wf_N, h2 | apply wf_U; constructor; apply wf_N, h2].
+      - apply wf_small. eapply ty_app'; [eapply ty_var'; [exact h3 | reflexivity | reflexivity] | |reflexivity
+                                         | apply wf_N, h3 | apply wf_U; constructor; apply wf_N, h3].
         apply ty_succ; [|exact h3]. eapply ty_var'; [exact h3 | reflexivity | reflexivity]. }
     refine (eq_iota Σ0 Γ 0 1 natD {| c_args := []; c_recs := [(None, [])]; c_ret := [] |}
               [] (var 2) [var 1; var 0] (var 0) [zero] _ _ _ _ _ _);
@@ -928,7 +989,7 @@ Proof.
   all: repeat tstep.
   all: try (eapply (ty_Con' _ _ 0 1 natD); [reflexivity | reflexivity | reflexivity | |]; repeat tstep).
   all: try (eapply (ty_Con' _ _ 0 0 natD); [reflexivity | reflexivity | reflexivity | |]; repeat tstep).
-  all: try (eapply ty_app'; [eapply ty_var'; [ | reflexivity | reflexivity] | | reflexivity]; repeat tstep).
+  all: try (eapply ty_app'; [eapply ty_var'; [ | reflexivity | reflexivity] | | reflexivity | | ]; repeat tstep).
 Qed.
 ```
 
@@ -1604,7 +1665,7 @@ Section Stability.
     - eapply ok_var; eauto.
     - apply ty_Pi; [eauto|]. under H0. apply wf_small. apply (H _ _ H1).
     - apply ty_lam; [eauto | under H0].
-    - rewrite subst1_subst. eapply ty_app; [apply (H _ _ H1) | eauto].
+    - rewrite subst1_subst. eapply ty_app; [apply (H _ _ H3) | eauto | eauto | under H2].
     - destruct (closed_parts _ _ e) as [hp hi].
       pose proof (tys_length _ _ _ _ _ t) as hl.
       eapply ty_Ind; [exact e | |].
@@ -1641,7 +1702,7 @@ Section Stability.
     - eapply eq_conv; eauto.
     - apply eq_Pi; [apply (H _ _ H2) | apply (H0 _ _ H2) |]. under H1. apply wf_small. apply (H _ _ H2).
     - apply eq_lam; [eauto | under H0].
-    - rewrite subst1_subst. eapply eq_app; [apply (H _ _ H1) | eauto].
+    - rewrite subst1_subst. eapply eq_app; [apply (H _ _ H3) | eauto | eauto | under H2].
     - rewrite !subst1_subst. eapply eq_beta; [eauto | under H0 | eauto].
     - rewrite (subst_lift 1). change (up s 0) with (var 0). apply eq_eta. apply (H _ _ H0).
     - destruct (closed_parts _ _ e) as [hp hi].
@@ -2512,4 +2573,484 @@ Lemma beta_zero : NatRel (app (lam (var 0)) zero) zero.
 Proof.
   apply (proj1 (LR0_expand Σ0 N NatRel N_red) _ zero); [constructor|exact zero_red].
 Qed.
+```
+
+### Sem.v
+
+```coq
+(** Scratch, experiment "Inductive families on a small system", variant
+    (A): the judgments' meanings in the model of closed terms, and one
+    compatibility lemma for each rule outside the schema. Two closing
+    substitutions are related at a context when their entries are
+    related at the entries' types; a type is valid when its instances
+    at related substitutions are reducible with equivalent relations,
+    and two terms are equal when, besides, their instances are
+    related. *)
+From Stdlib Require Import List Arith Lia.
+Import ListNotations.
+From IF Require Import Syntax Typing Laws Inst Model ModelProps.
+
+(** ** Substitutions *)
+
+Definition scons (a : tm) (s : nat -> tm) : nat -> tm :=
+  fun n => match n with 0 => a | S n => s n end.
+Definition shift (s : nat -> tm) : nat -> tm := fun n => s (S n).
+
+Lemma subst1_up a s B : subst1 a (subst (up s) B) = subst (scons a s) B.
+Proof.
+  unfold subst1; rewrite subst_subst; apply subst_ext; intros [|n]; [reflexivity|].
+  cbn; apply (subst_inst_lift [a]).
+Qed.
+
+Lemma subst1_scons s u t : subst s (subst1 u t) = subst (scons (subst s u) s) t.
+Proof.
+  unfold subst1; rewrite subst_subst; apply subst_ext; intros [|n]; [reflexivity|].
+  unfold inst; cbn; rewrite Nat.sub_0_r; reflexivity.
+Qed.
+
+Lemma subst_lift_shift s n A : subst s (lift n A) = subst (fun i => s (n + i)) A.
+Proof. unfold lift; apply subst_ren. Qed.
+
+Lemma subst1_up_lift a s t : subst1 a (subst (up s) (lift 1 t)) = subst s t.
+Proof. rewrite subst1_up, subst_lift_shift; reflexivity. Qed.
+
+(** ** Π-types in the model, at any level *)
+
+Definition PiRel (RA : Rel) (RB : tm -> Rel) : Rel :=
+  fun f g => forall a b, RA a b -> RB a (app f a) (app g b).
+
+Section Levels.
+  Variable Σ : list decl.
+  Variable rec : option (tm -> Rel -> Prop).
+  Hypothesis Hrec : forall L0, rec = Some L0 ->
+    (forall A R R', L0 A R -> L0 A R' -> RelEquiv R R') /\
+    (forall A R R', L0 A R -> RelEquiv R R' -> L0 A R').
+  Notation LR := (LR Σ rec).
+
+  Lemma irr X R R' : LR X R -> LR X R' -> RelEquiv R R'.
+  Proof. intros h h'; apply (proj2 (LR_per_irr Σ rec Hrec X R h)), h'. Qed.
+  Lemma per X R : LR X R -> PER R.
+  Proof. intros h; apply (proj1 (LR_per_irr Σ rec Hrec X R h)). Qed.
+  Lemma per_refl_l X R a b : LR X R -> R a b -> R a a.
+  Proof. intros h hab; destruct (per X R h) as [s t]; eapply t; [exact hab|apply s, hab]. Qed.
+  Lemma per_refl_r X R a b : LR X R -> R a b -> R b b.
+  Proof. intros h hab; destruct (per X R h) as [s t]; eapply t; [apply s, hab|exact hab]. Qed.
+
+  Definition RBof (B : tm) : tm -> Rel := fun a x y => exists R, LR (subst1 a B) R /\ R x y.
+
+  Lemma RBof_spec B a R : LR (subst1 a B) R -> RelEquiv (RBof B a) R.
+  Proof.
+    intros h x y; split; [intros (R' & h' & hxy); apply (irr _ R' R h' h), hxy|intros hxy; exists R; auto].
+  Qed.
+
+  Lemma LR_Pi_inv A B R : LR (Pi A B) R ->
+    exists RA RB, LR A RA /\ (forall a b, RA a b -> LR (subst1 a B) (RB a)) /\
+      (forall a b, RA a b -> RelEquiv (RB a) (RB b)) /\ RelEquiv R (PiRel RA RB).
+  Proof.
+    intros h; remember (Pi A B) as P eqn:eP; destruct h as [P R L0 hrec h eR|P R A0 B0 RA RB h hA hB hf eR|P R d D ps is RI RA RD h].
+    - subst; apply reds_whnf_eq in h; [discriminate|apply whnf_Pi].
+    - subst; apply reds_whnf_eq in h; [|apply whnf_Pi]. injection h as -> ->. exists RA, RB; auto.
+    - subst; apply reds_whnf_eq in h; [discriminate|apply whnf_Pi].
+  Qed.
+
+  (** Two Π-types whose domains share a relation and whose codomains
+      share one at related arguments share a relation. *)
+  Lemma Pi_sem A A' B B' RA : LR A RA -> LR A' RA ->
+    (forall a b, RA a b -> exists R, LR (subst1 a B) R /\ LR (subst1 b B') R) ->
+    LR (Pi A B) (PiRel RA (RBof B)) /\ LR (Pi A' B') (PiRel RA (RBof B)).
+  Proof.
+    intros hA hA' H.
+    assert (HB : forall a b, RA a b -> LR (subst1 a B) (RBof B a)).
+    { intros a b hab; destruct (H a b hab) as (R & h1 & _).
+      eapply LR_equiv; [exact h1|apply RelEquiv_sym, RBof_spec, h1]. }
+    assert (HB' : forall a b, RA a b -> LR (subst1 a B') (RBof B' a)).
+    { intros a b hab; destruct (H a a (per_refl_l _ _ _ _ hA hab)) as (R & _ & h1).
+      eapply LR_equiv; [exact h1|apply RelEquiv_sym, RBof_spec, h1]. }
+    (** At related arguments, every codomain has one relation. *)
+    assert (HE : forall a b, RA a b ->
+      RelEquiv (RBof B a) (RBof B b) /\ RelEquiv (RBof B a) (RBof B' a) /\
+      RelEquiv (RBof B' a) (RBof B' b)).
+    { intros a b hab.
+      destruct (H a b hab) as (R1 & h1 & h1').
+      destruct (H b b (per_refl_r _ _ _ _ hA hab)) as (R2 & h2 & h2').
+      destruct (H a a (per_refl_l _ _ _ _ hA hab)) as (R3 & h3 & h3').
+      pose proof (irr _ _ _ h1' h2') as e12. pose proof (irr _ _ _ h1 h3) as e13.
+      split; [|split].
+      - eapply RelEquiv_trans; [apply RBof_spec, h1|]. eapply RelEquiv_trans; [exact e12|apply RelEquiv_sym, RBof_spec, h2].
+      - eapply RelEquiv_trans; [apply RBof_spec, h3|]. apply RelEquiv_sym, RBof_spec, h3'.
+      - eapply RelEquiv_trans; [apply RBof_spec, h3'|]. eapply RelEquiv_trans; [apply RelEquiv_sym, e13|].
+        eapply RelEquiv_trans; [exact e12|apply RelEquiv_sym, RBof_spec, h2']. }
+    split.
+    - eapply LRPi; [constructor|exact hA|exact HB|intros a b hab; apply (HE a b hab)|intros f g; reflexivity].
+    - eapply LRPi; [constructor|exact hA'|exact HB'|intros a b hab; apply (HE a b hab)|].
+      intros f g; split; intros hfg a b hab.
+      + apply (proj1 (proj1 (proj2 (HE a b hab)) _ _)), hfg, hab.
+      + apply (proj2 (proj1 (proj2 (HE a b hab)) _ _)), hfg, hab.
+  Qed.
+End Levels.
+
+(** ** The judgments' meanings *)
+
+Section Sem.
+  Variable Σ : list decl.
+  Notation LR1 := (LR1 Σ).
+  Notation LR0 := (LR0 Σ).
+
+  Lemma Hrec1 : forall L0, Some (LR0) = Some L0 ->
+    (forall A R R', L0 A R -> L0 A R' -> RelEquiv R R') /\
+    (forall A R R', L0 A R -> RelEquiv R R' -> L0 A R').
+  Proof.
+    intros L0 e; injection e as <-; split.
+    - intros A R R' h h'; apply (proj2 (LR0_per_irr Σ A R h)), h'.
+    - intros A R R' h e; eapply LR_equiv; eassumption.
+  Qed.
+  Lemma Hrec0 : forall L0, (None : option (tm -> Rel -> Prop)) = Some L0 ->
+    (forall A R R', L0 A R -> L0 A R' -> RelEquiv R R') /\
+    (forall A R R', L0 A R -> RelEquiv R R' -> L0 A R').
+  Proof. discriminate. Qed.
+
+  Definition irr1 := irr Σ _ Hrec1.
+  Definition per1 := per Σ _ Hrec1.
+  Definition irr0 := irr Σ _ Hrec0.
+  Definition per0 := per Σ _ Hrec0.
+
+  Fixpoint SubstRel (Γ : list tm) (s s' : nat -> tm) : Prop :=
+    match Γ with
+    | [] => True
+    | A :: Γ => SubstRel Γ (shift s) (shift s') /\
+        exists R, LR1 (subst (shift s) A) R /\ LR1 (subst (shift s') A) R /\ R (s 0) (s' 0)
+    end.
+
+  Definition VTy (Γ : list tm) (A B : tm) : Prop :=
+    forall s s', SubstRel Γ s s' -> exists R, LR1 (subst s A) R /\ LR1 (subst s' B) R.
+  Definition VTm (Γ : list tm) (t u A : tm) : Prop :=
+    forall s s', SubstRel Γ s s' ->
+      exists R, LR1 (subst s A) R /\ LR1 (subst s' A) R /\ R (subst s t) (subst s' u).
+
+  Lemma SubstRel_sym Γ : forall s s', SubstRel Γ s s' -> SubstRel Γ s' s.
+  Proof.
+    induction Γ as [|A Γ IH]; intros s s' h; [exact I|].
+    destruct h as [h (R & h1 & h2 & hr)]; split; [apply IH, h|].
+    exists R; split; [exact h2|split; [exact h1|apply (per1 _ _ h1), hr]].
+  Qed.
+
+  Lemma SubstRel_trans Γ : forall s s' s'', SubstRel Γ s s' -> SubstRel Γ s' s'' -> SubstRel Γ s s''.
+  Proof.
+    induction Γ as [|A Γ IH]; intros s s' s'' h h'; [exact I|].
+    destruct h as [h (R & h1 & h2 & hr)]; destruct h' as [h' (R' & h1' & h2' & hr')].
+    split; [eapply IH; eassumption|].
+    pose proof (irr1 _ _ _ h2 h1') as e.
+    exists R; split; [exact h1|split; [eapply LR_equiv; [exact h2'|apply RelEquiv_sym, e]|]].
+    eapply (per1 _ _ h1); [exact hr|apply e, hr'].
+  Qed.
+
+  Lemma SubstRel_refl_l Γ s s' : SubstRel Γ s s' -> SubstRel Γ s s.
+  Proof. intros h; eapply SubstRel_trans; [exact h|apply SubstRel_sym, h]. Qed.
+  Lemma SubstRel_refl_r Γ s s' : SubstRel Γ s s' -> SubstRel Γ s' s'.
+  Proof. intros h; eapply SubstRel_trans; [apply SubstRel_sym, h|exact h]. Qed.
+
+  Lemma SubstRel_cons Γ A s s' R a b : SubstRel Γ s s' ->
+    LR1 (subst s A) R -> LR1 (subst s' A) R -> R a b ->
+    SubstRel (A :: Γ) (scons a s) (scons b s').
+  Proof. intros h h1 h2 hr; split; [exact h|exists R; auto]. Qed.
+
+  Lemma SubstRel_var Γ : forall n A s s', SubstRel Γ s s' -> nth_error Γ n = Some A ->
+    exists R, LR1 (subst (fun i => s (S n + i)) A) R /\ LR1 (subst (fun i => s' (S n + i)) A) R /\
+      R (s n) (s' n).
+  Proof.
+    induction Γ as [|B Γ IH]; intros [|n] A s s' h hn; cbn in hn; try discriminate.
+    - injection hn as <-. apply h.
+    - apply (IH n A (shift s) (shift s') (proj1 h) hn).
+  Qed.
+
+  (** ** The universe *)
+
+  Definition URel : Rel := fun a b => exists R0, LR0 a R0 /\ LR0 b R0.
+
+  Lemma LR1_U : LR1 U URel.
+  Proof. eapply LRU; [reflexivity|constructor|intros a b; reflexivity]. Qed.
+
+  Lemma URel_of R a b : LR1 U R -> R a b -> exists R0, LR0 a R0 /\ LR0 b R0.
+  Proof. intros h hab; apply (irr1 _ _ _ h LR1_U), hab. Qed.
+
+  (** ** Compatibility lemmas *)
+
+  Lemma sem_U Γ : VTy Γ U U.
+  Proof. intros s s' _; exists URel; split; apply LR1_U. Qed.
+
+  Lemma sem_small Γ A B : VTm Γ A B U -> VTy Γ A B.
+  Proof.
+    intros h s s' hs; destruct (h s s' hs) as (R & h1 & _ & hab).
+    destruct (URel_of _ _ _ h1 hab) as (R0 & h2 & h3).
+    exists R0; split; apply LR_cumul; assumption.
+  Qed.
+
+  Lemma sem_var Γ n A : nth_error Γ n = Some A -> VTm Γ (var n) (var n) (lift (S n) A).
+  Proof.
+    intros hn s s' hs; rewrite !subst_lift_shift; apply (SubstRel_var Γ n A s s' hs hn).
+  Qed.
+
+  Lemma sem_Pi_ty Γ A A' B B' : VTy Γ A A -> VTy Γ A A' -> VTy (A :: Γ) B B' ->
+    VTy Γ (Pi A B) (Pi A' B').
+  Proof.
+    intros hA hAA' hB s s' hs; cbn.
+    destruct (hA s s' hs) as (RA & h1 & h2).
+    destruct (hAA' s s' hs) as (RA' & h1' & h2').
+    pose proof (irr1 _ _ _ h1 h1') as e.
+    destruct (Pi_sem Σ _ Hrec1 (subst s A) (subst s' A') (subst (up s) B) (subst (up s') B') RA h1
+                (LR_equiv _ _ _ _ _ h2' (RelEquiv_sym _ _ e))) as [hl hr].
+    - intros a b hab; rewrite !subst1_up.
+      apply (hB (scons a s) (scons b s')). eapply (SubstRel_cons _ _ _ _ RA); eassumption.
+    - exists (PiRel RA (RBof Σ (Some LR0) (subst (up s) B))); auto.
+  Qed.
+
+  Lemma sem_Pi_tm Γ A A' B B' : VTm Γ A A' U -> VTm (A :: Γ) B B' U ->
+    VTm Γ (Pi A B) (Pi A' B') U.
+  Proof.
+    intros hA hB s s' hs; cbn; exists URel; split; [apply LR1_U|split; [apply LR1_U|]].
+    destruct (hA s s' hs) as (R & hU & _ & hAA'). destruct (URel_of _ _ _ hU hAA') as (R0 & h1 & h2).
+    destruct (hA s' s' (SubstRel_refl_r _ _ _ hs)) as (R' & hU' & _ & hAA'').
+    destruct (URel_of _ _ _ hU' hAA'') as (R3 & h3 & h4).
+    pose proof (irr0 _ _ _ h4 h2) as e.
+    assert (h3' : LR0 (subst s' A) R0) by (eapply LR_equiv; eassumption).
+    destruct (Pi_sem Σ _ Hrec0 (subst s A) (subst s' A') (subst (up s) B) (subst (up s') B') R0 h1 h2)
+      as [hl hr].
+    - intros a b hab; rewrite !subst1_up.
+      destruct (hB (scons a s) (scons b s')) as (RU & hU2 & _ & hBB').
+      + eapply SubstRel_cons; [exact hs|apply LR_cumul, h1|apply LR_cumul, h3'|exact hab].
+      + apply (URel_of _ _ _ hU2 hBB').
+    - exists (PiRel R0 (RBof Σ None (subst (up s) B))); auto.
+  Qed.
+
+  Lemma sem_lam Γ A B t t' : VTy Γ A A -> VTm (A :: Γ) t t' B ->
+    VTm Γ (lam t) (lam t') (Pi A B).
+  Proof.
+    intros hA ht s s' hs; cbn.
+    destruct (hA s s' hs) as (RA & h1 & h2).
+    destruct (Pi_sem Σ _ Hrec1 (subst s A) (subst s' A) (subst (up s) B) (subst (up s') B) RA h1 h2)
+      as [hl hr].
+    - intros a b hab; rewrite !subst1_up.
+      destruct (ht (scons a s) (scons b s')) as (R & hB1 & hB2 & _); [eapply SubstRel_cons; eassumption|].
+      exists R; auto.
+    - exists (PiRel RA (RBof Σ (Some LR0) (subst (up s) B))); split; [exact hl|split; [exact hr|]].
+      intros a b hab.
+      destruct (ht (scons a s) (scons b s')) as (R & hB1 & hB2 & htt); [eapply SubstRel_cons; eassumption|].
+      exists R; rewrite subst1_up; split; [exact hB1|].
+      destruct (LR1_expand Σ _ _ hB1) as [el er].
+      eapply el; [apply red_beta|]. rewrite subst1_up.
+      eapply er; [apply red_beta|]. rewrite subst1_up. exact htt.
+  Qed.
+
+  Lemma sem_app Γ A B t t' u u' : VTm Γ t t' (Pi A B) -> VTm Γ u u' A -> VTy (A :: Γ) B B ->
+    VTm Γ (app t u) (app t' u') (subst1 u B).
+  Proof.
+    intros ht hu hB s s' hs; cbn; rewrite !subst1_scons.
+    destruct (ht s s' hs) as (R & hP & _ & htt); cbn in hP.
+    destruct (LR_Pi_inv Σ _ Hrec1 _ _ _ hP) as (RA & RB & hA & hRB & hf & eR).
+    destruct (hu s s' hs) as (Ru & hu1 & hu2 & huu).
+    destruct (hu s' s' (SubstRel_refl_r _ _ _ hs)) as (Ru' & hu1' & hu2' & huu').
+    pose proof (irr1 _ _ _ hA hu1) as eA. pose proof (irr1 _ _ _ hu2 hu1') as eu.
+    assert (hss : Ru (subst s u) (subst s' u)).
+    { eapply (per1 _ _ hu1); [exact huu|]. apply (per1 _ _ hu1), eu, huu'. }
+    destruct (hB (scons (subst s u) s) (scons (subst s' u) s')) as (R2 & hB1 & hB2);
+      [eapply (SubstRel_cons _ _ _ _ Ru); eassumption|].
+    pose proof (hRB _ _ (proj2 (eA _ _) hss)) as hRBu. rewrite subst1_up in hRBu.
+    pose proof (irr1 _ _ _ hB1 hRBu) as e2.
+    exists (RB (subst s u)); split; [exact hRBu|split; [eapply LR_equiv; eassumption|]].
+    exact (proj1 (eR _ _) htt _ _ (proj2 (eA _ _) huu)).
+  Qed.
+
+  Lemma sem_conv Γ t u A B : VTm Γ t u A -> VTy Γ A B -> VTm Γ t u B.
+  Proof.
+    intros ht hAB s s' hs.
+    destruct (ht s s' hs) as (R1 & h1 & h1' & htu).
+    destruct (hAB s s' hs) as (R2 & h2 & h2').
+    destruct (hAB s' s (SubstRel_sym _ _ _ hs)) as (R3 & h3 & h3').
+    pose proof (irr1 _ _ _ h1 h2) as e12. pose proof (irr1 _ _ _ h1' h3) as e13.
+    exists R1; split; [|split; [|exact htu]]; eapply LR_equiv; try eassumption; apply RelEquiv_sym; assumption.
+  Qed.
+
+  Lemma sem_ty_sym Γ A B : VTy Γ A B -> VTy Γ B A.
+  Proof.
+    intros h s s' hs; destruct (h s' s (SubstRel_sym _ _ _ hs)) as (R & h1 & h2); exists R; auto.
+  Qed.
+
+  Lemma sem_ty_trans Γ A B C : VTy Γ A B -> VTy Γ B C -> VTy Γ A C.
+  Proof.
+    intros h h' s s' hs; destruct (h s s' hs) as (R & h1 & h2).
+    destruct (h' s' s' (SubstRel_refl_r _ _ _ hs)) as (R' & h1' & h2').
+    exists R; split; [exact h1|eapply LR_equiv; [exact h2'|apply (irr1 _ _ _ h1' h2)]].
+  Qed.
+
+  Lemma sem_sym Γ t u A : VTm Γ t u A -> VTm Γ u t A.
+  Proof.
+    intros h s s' hs; destruct (h s' s (SubstRel_sym _ _ _ hs)) as (R & h1 & h2 & htu).
+    exists R; split; [exact h2|split; [exact h1|apply (per1 _ _ h1), htu]].
+  Qed.
+
+  Lemma sem_trans Γ t u v A : VTm Γ t u A -> VTm Γ u v A -> VTm Γ t v A.
+  Proof.
+    intros h h' s s' hs; destruct (h s s' hs) as (R & h1 & h2 & htu).
+    destruct (h' s' s' (SubstRel_refl_r _ _ _ hs)) as (R' & h1' & h2' & huv).
+    pose proof (irr1 _ _ _ h2 h1') as e.
+    exists R; split; [exact h1|split; [exact h2|]]. eapply (per1 _ _ h1); [exact htu|apply e, huv].
+  Qed.
+
+  Lemma sem_beta Γ A B t u : VTm (A :: Γ) t t B -> VTm Γ u u A ->
+    VTm Γ (app (lam t) u) (subst1 u t) (subst1 u B).
+  Proof.
+    intros ht hu s s' hs; cbn; rewrite !subst1_scons.
+    destruct (hu s s' hs) as (Ru & hu1 & hu2 & huu).
+    destruct (ht (scons (subst s u) s) (scons (subst s' u) s')) as (R & hB1 & hB2 & htt);
+      [eapply SubstRel_cons; eassumption|].
+    exists R; split; [exact hB1|split; [exact hB2|]].
+    eapply (proj1 (LR1_expand Σ _ _ hB1)); [apply red_beta|]. rewrite subst1_up; exact htt.
+  Qed.
+
+  Lemma sem_eta Γ A B t : VTm Γ t t (Pi A B) -> VTm Γ (lam (app (lift 1 t) (var 0))) t (Pi A B).
+  Proof.
+    intros ht s s' hs; destruct (ht s s' hs) as (R & h1 & h2 & htt).
+    exists R; split; [exact h1|split; [exact h2|]].
+    destruct (LR_Pi_inv Σ _ Hrec1 (subst s A) (subst (up s) B) R h1) as (RA & RB & hA & hRB & hf & eR).
+    apply eR; intros a b hab.
+    change (subst s (lam (app (lift 1 t) (var 0))))
+      with (lam (subst (up s) (app (lift 1 t) (var 0)))).
+    eapply (proj1 (LR1_expand Σ _ _ (hRB a b hab))); [apply red_beta|].
+    change (subst1 a (subst (up s) (app (lift 1 t) (var 0))))
+      with (app (subst1 a (subst (up s) (lift 1 t))) a).
+    rewrite subst1_up_lift. apply (proj1 (eR _ _) htt), hab.
+  Qed.
+End Sem.
+```
+
+### Fund.v
+
+```coq
+(** Scratch, experiment "Inductive families on a small system", variant
+    (A): the fundamental lemma, every judgment true in the model, given
+    the schema's four compatibility lemmas (the former, the
+    constructors, the eliminator and its ι-rule) as hypotheses; and
+    from it canonicity, a closed term of a family reducing to a
+    constructor, and consistency, no closed term of a family with no
+    constructor. *)
+From Stdlib Require Import List Arith Lia.
+Import ListNotations.
+From IF Require Import Syntax Typing Laws Inst Subst Model ModelProps Sem.
+
+Section Fund.
+  Variable Σ : list decl.
+
+  (** A list against a telescope, entry by entry. *)
+  Fixpoint VEqs (Γ pre ts ts' Δ : list tm) {struct Δ} : Prop :=
+    match Δ, ts, ts' with
+    | [], [], [] => True
+    | A :: Δ, t :: ts, t' :: ts' =>
+        VTm Σ Γ t t' (subst (inst pre) A) /\ VEqs Γ (pre ++ [t]) ts ts' Δ
+    | _, _, _ => False
+    end.
+
+  Hypothesis H_Ind : forall Γ d D ps ps' is is', nth_error Σ d = Some D ->
+    VEqs Γ [] ps ps' (d_pars D) -> VEqs Γ ps is is' (d_idx D) ->
+    VTm Σ Γ (Ind d ps is) (Ind d ps' is') U.
+  Hypothesis H_Con : forall Γ d k D c ps ps' xs xs', ctor_of Σ d k D c ->
+    VEqs Γ [] ps ps' (d_pars D) -> VEqs Γ ps xs xs' (arg_tele d D c) ->
+    VTm Σ Γ (Con d k ps xs) (Con d k ps' xs') (Ind d ps (con_ret c ps xs)).
+  (** The eliminator's indices need no premise: its reduct ignores
+      them, and the scrutinee's type relates them. *)
+  Hypothesis H_Elim : forall Γ d D ps ps' P P' bs bs' is is' t t', nth_error Σ d = Some D ->
+    VEqs Γ [] ps ps' (d_pars D) -> VTm Σ Γ P P' (motive_ty d D ps) ->
+    VEqs Γ [] bs bs' (branch_tys d D ps P) -> VTm Σ Γ t t' (Ind d ps is) ->
+    VTm Σ Γ (Elim d ps P bs is t) (Elim d ps' P' bs' is' t') (apps P (is ++ [t])).
+  Hypothesis H_iota : forall Γ d k D c ps P bs b xs, ctor_of Σ d k D c ->
+    VEqs Γ [] ps ps (d_pars D) -> VTm Σ Γ P P (motive_ty d D ps) ->
+    VEqs Γ [] bs bs (branch_tys d D ps P) -> nth_error bs k = Some b ->
+    VEqs Γ ps xs xs (arg_tele d D c) ->
+    VTm Σ Γ (Elim d ps P bs (con_ret c ps xs) (Con d k ps xs))
+      (apps b (xs ++ ih_vals d ps P bs c xs)) (apps P (con_ret c ps xs ++ [Con d k ps xs])).
+
+  Theorem fundamental :
+    (forall Γ, wf_ctx Σ Γ -> True) /\
+    (forall Γ A, wf_ty Σ Γ A -> VTy Σ Γ A A) /\
+    (forall Γ t A, ty Σ Γ t A -> VTm Σ Γ t t A) /\
+    (forall Γ A B, eq_ty Σ Γ A B -> VTy Σ Γ A B) /\
+    (forall Γ t u A, eq Σ Γ t u A -> VTm Σ Γ t u A) /\
+    (forall Γ pre ts Δ, tys Σ Γ pre ts Δ -> VEqs Γ pre ts ts Δ) /\
+    (forall Γ pre ts ts' Δ, eqs Σ Γ pre ts ts' Δ -> VEqs Γ pre ts ts' Δ).
+  Proof.
+    apply judg_mut; intros.
+    (* wf_ctx *)
+    - exact I.
+    - exact I.
+    (* wf_ty *)
+    - apply sem_U.
+    - apply sem_Pi_ty; assumption.
+    - apply sem_small; assumption.
+    (* ty *)
+    - apply sem_var; assumption.
+    - apply sem_Pi_tm; assumption.
+    - apply sem_lam; assumption.
+    - eapply sem_app; eassumption.
+    - apply H_Ind with D; assumption.
+    - eapply H_Con; eassumption.
+    - eapply H_Elim; eassumption.
+    - eapply sem_conv; eassumption.
+    (* eq_ty *)
+    - apply sem_U.
+    - apply sem_Pi_ty; assumption.
+    - apply sem_small; assumption.
+    - apply sem_ty_sym; assumption.
+    - eapply sem_ty_trans; eassumption.
+    (* eq *)
+    - assumption.
+    - apply sem_sym; assumption.
+    - eapply sem_trans; eassumption.
+    - eapply sem_conv; eassumption.
+    - apply sem_Pi_tm; assumption.
+    - apply sem_lam; assumption.
+    - eapply sem_app; eassumption.
+    - eapply sem_beta; eassumption.
+    - apply sem_eta; assumption.
+    - apply H_Ind with D; assumption.
+    - eapply H_Con; eassumption.
+    - eapply H_Elim; eassumption.
+    - eapply H_iota; eassumption.
+    (* tys and eqs *)
+    - exact I.
+    - split; assumption.
+    - exact I.
+    - split; assumption.
+  Qed.
+
+  (** A reducible family's relation, read off. *)
+  Lemma LR_Ind_inv rec d ps is R : LR Σ rec (Ind d ps is) R ->
+    exists D RI RA RD, nth_error Σ d = Some D /\ RelEquiv R (IndRel Σ d D ps RI RA RD is).
+  Proof.
+    intros h; remember (Ind d ps is) as X eqn:eX;
+      destruct h as [X R L0 hrec h|X R A0 B0 RA RB h|X R d' D ps' is' RI RA RD h hD hI hIf his hA hAf hret hfin hDd hDf hinf eR].
+    - subst; apply reds_whnf_eq in h; [discriminate|apply whnf_Ind].
+    - subst; apply reds_whnf_eq in h; [discriminate|apply whnf_Ind].
+    - subst; apply reds_whnf_eq in h; [|apply whnf_Ind]. injection h as -> -> ->.
+      exists D, RI, RA, RD; auto.
+  Qed.
+
+  (** Canonicity: a closed term of a family reduces to a constructor. *)
+  Theorem canonicity t d ps is : ty Σ [] t (Ind d ps is) ->
+    exists D k c qs xs, nth_error Σ d = Some D /\ nth_error (d_ctors D) k = Some c /\
+      reds Σ t (Con d k qs xs).
+  Proof.
+    intros h; destruct ((proj1 (proj2 (proj2 fundamental))) _ _ _ h var var I) as (R & h1 & _ & htt).
+    rewrite !subst_var in *.
+    destruct (LR_Ind_inv _ _ _ _ _ h1) as (D & RI & RA & RD & hD & eR).
+    apply eR in htt; destruct htt as [? ? ? k c qs ? xs ? ys ? e h2].
+    eexists D, k, c, _, _; split; [exact hD|split; [exact e|eassumption]].
+  Qed.
+
+  (** Consistency: a family with no constructor has no closed term. *)
+  Theorem consistency t d D ps is : nth_error Σ d = Some D -> d_ctors D = [] ->
+    ~ ty Σ [] t (Ind d ps is).
+  Proof.
+    intros hD hc h; destruct (canonicity t d ps is h) as (D' & k & c & qs & xs & hD' & hk & _).
+    rewrite hD in hD'; injection hD' as <-. rewrite hc in hk; destruct k; discriminate.
+  Qed.
+End Fund.
 ```
