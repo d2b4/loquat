@@ -43,10 +43,9 @@ CERT_WORDS = {"Consistent": "consistency", "NonDegenerate": "non-degeneracy",
 CERT_EXCEPTIONS = {}
 # Present cells whose certificates a plan has yet to write; each part
 # removes the cells it certifies. Part (c3) of docs/plans/certificates.md
-# emptied it of Cons cells; parts (c5b) to (c5d) write the Norm cells'.
+# emptied it of Cons cells, and part (c5b) of sections 1 to 5's Norm
+# cells; parts (c5c) and (c5d) write the others'.
 CERT_PENDING = {f"{key} Norm" for key in (
-    "STLC SystemT STLC_Intrinsic STLC_Scoped STLC_NbE SystemF Linear Graded "
-    "Fuzz NumFuzz Cost Session "
     "D1 D2 D2-W D3 D4 D5 D5-Sig "
     "C1b C1b-SNe C1c C2 C2-Plain C3 C4 C4-SNe").split()}
 CERT_INPUTS = ["ConvTyIn", "ConvTmIn", "ConvTmWfIn"]

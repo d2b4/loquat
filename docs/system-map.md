@@ -972,8 +972,8 @@ techniques.
   yet. The records are in `LibCert/Consistency.v` and
   `LibCert/Normalizing.v`, every present Cons cell has its
   certificates, and `check_map.py` checks them; the parts left, in
-  order, are in `docs/plans/certificates.md`, the next (c5b) the Norm
-  certificates of sections 1 to 5.
+  order, are in `docs/plans/certificates.md`, the next (c5c) the Norm
+  certificates of section 6.
 - Five upstream files that D3, D5 and `LibLogRel` cite from LogRel-Coq
   at commit `9ca549d` do not exist there, nor anywhere in its history
   (review of D3, 2026-11-16): `theories/TypingProperties/Boundary.v` and

@@ -26,8 +26,6 @@ renames, any all-column bundle.
   their normal Glue types are not well typed, so their normal forms are
   readback's outputs. No cell needs an exception. Left, each removing its
   cells from `CERT_PENDING`:
-  - (c5b) the certificates of sections 1 to 5, in the new
-    `Certificates/NormNonDependent.v`.
   - (c5c) those of section 6, in `Certificates/NormDependent.v`.
   - (c5d) those of section 7, in `Certificates/NormCubical.v`.
 - (c6) In `audit/cells.txt` the certificate comes first, and no entry's

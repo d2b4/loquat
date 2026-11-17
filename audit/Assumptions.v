@@ -330,3 +330,20 @@ Print Assumptions Loquat.Certificates.ConsNonDependent.stlc_nbe_canonical.
 Print Assumptions Loquat.Certificates.ConsNonDependent.systemf_consistent.
 Print Assumptions Loquat.Certificates.ConsNonDependent.cost_canonical.
 Print Assumptions Loquat.Certificates.ConsNonDependent.session_consistent.
+
+(** * Certificates of the Norm cells *)
+
+From Loquat.Certificates Require NormNonDependent.
+
+Print Assumptions Loquat.Certificates.NormNonDependent.stlc_normalizing.
+Print Assumptions Loquat.Certificates.NormNonDependent.systemt_normalizing.
+Print Assumptions Loquat.Certificates.NormNonDependent.stlc_intrinsic_normalizing.
+Print Assumptions Loquat.Certificates.NormNonDependent.stlc_scoped_normalizing.
+Print Assumptions Loquat.Certificates.NormNonDependent.stlc_nbe_normalizing.
+Print Assumptions Loquat.Certificates.NormNonDependent.systemf_normalizing.
+Print Assumptions Loquat.Certificates.NormNonDependent.linear_normalizing.
+Print Assumptions Loquat.Certificates.NormNonDependent.graded_normalizing.
+Print Assumptions Loquat.Certificates.NormNonDependent.fuzz_normalizing.
+Print Assumptions Loquat.Certificates.NormNonDependent.numfuzz_normalizing.
+Print Assumptions Loquat.Certificates.NormNonDependent.cost_normalizing.
+Print Assumptions Loquat.Certificates.NormNonDependent.session_normalizing.

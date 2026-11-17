@@ -12,57 +12,57 @@
 # LibCert for its column over its system's own judgment.
 STLC Stab Loquat.STLC.Substitution.typing_ren Loquat.STLC.Substitution.typing_subst
 STLC Safe Loquat.STLC.Safety.preservation Loquat.STLC.Safety.progress Loquat.STLC.Safety.type_safety Loquat.STLC.Determinism.step_deterministic
-STLC Norm Loquat.STLC.Normalization.normalization
+STLC Norm Loquat.Certificates.NormNonDependent.stlc_normalizing Loquat.STLC.Normalization.normalization
 STLC Cons Loquat.Certificates.ConsNonDependent.stlc_canonical Loquat.STLC.Canonicity.canonicity Loquat.STLC.Canonicity.canonicity_arr
 STLC Dec Loquat.STLC.Checker.infer_sound Loquat.STLC.Checker.infer_complete Loquat.STLC.Checker.check_correct Loquat.STLC.Checker.has_type_dec Loquat.Certificates.DecNonDependent.stlc_dec
 SystemT Stab Loquat.SystemT.Substitution.typing_ren Loquat.SystemT.Substitution.typing_subst
 SystemT Safe Loquat.SystemT.Safety.preservation Loquat.SystemT.Safety.progress Loquat.SystemT.Safety.type_safety Loquat.SystemT.Determinism.step_deterministic
-SystemT Norm Loquat.SystemT.Normalization.normalization
+SystemT Norm Loquat.Certificates.NormNonDependent.systemt_normalizing Loquat.SystemT.Normalization.normalization
 SystemT Cons Loquat.Certificates.ConsNonDependent.systemt_canonical Loquat.SystemT.Canonicity.canonicity Loquat.SystemT.Canonicity.canonicity_unique
 SystemT Dec Loquat.SystemT.Checker.infer_sound Loquat.SystemT.Checker.infer_complete Loquat.SystemT.Checker.check_correct Loquat.SystemT.Checker.has_type_dec Loquat.Certificates.DecNonDependent.systemt_dec
 STLC_Intrinsic Stab Loquat.STLC_Intrinsic.Syntax.ren Loquat.STLC_Intrinsic.Syntax.subst
 STLC_Intrinsic Safe Loquat.STLC_Intrinsic.Safety.progress Loquat.STLC_Intrinsic.Safety.type_safety Loquat.STLC_Intrinsic.Determinism.step_deterministic
-STLC_Intrinsic Norm Loquat.STLC_Intrinsic.Normalization.normalization
+STLC_Intrinsic Norm Loquat.Certificates.NormNonDependent.stlc_intrinsic_normalizing Loquat.STLC_Intrinsic.Normalization.normalization
 STLC_Intrinsic Cons Loquat.Certificates.ConsNonDependent.stlc_intrinsic_canonical Loquat.STLC_Intrinsic.Canonicity.canonicity Loquat.STLC_Intrinsic.Canonicity.canonicity_arr
 STLC_Intrinsic Dec Loquat.STLC_Intrinsic.Checker.elab_sound Loquat.STLC_Intrinsic.Checker.elab_complete Loquat.STLC_Intrinsic.Checker.check_correct Loquat.STLC_Intrinsic.Checker.typable_dec Loquat.Certificates.DecNonDependent.stlc_intrinsic_dec
 STLC_Scoped Stab Loquat.STLC_Scoped.Substitution.typing_ren Loquat.STLC_Scoped.Substitution.typing_subst Loquat.STLC_Scoped.Substitution.typing_subst1
 STLC_Scoped Safe Loquat.STLC_Scoped.Safety.preservation Loquat.STLC_Scoped.Safety.progress Loquat.STLC_Scoped.Safety.type_safety Loquat.STLC_Scoped.Determinism.step_deterministic
-STLC_Scoped Norm Loquat.STLC_Scoped.Normalization.normalization
+STLC_Scoped Norm Loquat.Certificates.NormNonDependent.stlc_scoped_normalizing Loquat.STLC_Scoped.Normalization.normalization
 STLC_Scoped Cons Loquat.Certificates.ConsNonDependent.stlc_scoped_canonical Loquat.STLC_Scoped.Canonicity.canonicity Loquat.STLC_Scoped.Canonicity.canonicity_arr
 STLC_Scoped Dec Loquat.STLC_Scoped.Checker.infer_sound Loquat.STLC_Scoped.Checker.infer_complete Loquat.STLC_Scoped.Checker.check_correct Loquat.STLC_Scoped.Checker.has_type_dec Loquat.Certificates.DecNonDependent.stlc_scoped_dec
 STLC_NbE Stab Loquat.STLC.Substitution.typing_ren Loquat.STLC.Substitution.typing_subst Loquat.STLC_NbE.ConvStability.conv_ren Loquat.STLC_NbE.ConvStability.conv_subst
 STLC_NbE Safe Loquat.STLC.Safety.preservation Loquat.STLC.Safety.progress Loquat.STLC.Safety.type_safety Loquat.STLC_NbE.ConvStability.step_conv
-STLC_NbE Norm Loquat.STLC_NbE.LogicalRelation.reflect_reify Loquat.STLC_NbE.Normalization.fundamental Loquat.STLC_NbE.Normalization.nbe_sound Loquat.STLC_NbE.Normalization.normalization Loquat.STLC_NbE.Checker.norm_correct
+STLC_NbE Norm Loquat.Certificates.NormNonDependent.stlc_nbe_normalizing Loquat.STLC_NbE.LogicalRelation.reflect_reify Loquat.STLC_NbE.Normalization.fundamental Loquat.STLC_NbE.Normalization.nbe_sound Loquat.STLC_NbE.Normalization.normalization Loquat.STLC_NbE.Checker.norm_correct
 STLC_NbE Cons Loquat.Certificates.ConsNonDependent.stlc_nbe_canonical Loquat.STLC_NbE.Canonicity.canonicity Loquat.STLC_NbE.Canonicity.canonicity_arr
 STLC_NbE Dec Loquat.STLC_NbE.Checker.infer_sound Loquat.STLC_NbE.Checker.infer_complete Loquat.STLC_NbE.Checker.check_correct Loquat.STLC_NbE.Checker.has_type_dec Loquat.Certificates.DecNonDependent.stlc_nbe_dec
 SystemF Stab Loquat.SystemF.Substitution.typing_subst_ty Loquat.SystemF.Substitution.typing_ren Loquat.SystemF.Substitution.typing_subst
 SystemF Safe Loquat.SystemF.Safety.preservation Loquat.SystemF.Safety.progress Loquat.SystemF.Safety.type_safety
-SystemF Norm Loquat.SystemF.Normalization.normalization
+SystemF Norm Loquat.Certificates.NormNonDependent.systemf_normalizing Loquat.SystemF.Normalization.normalization
 SystemF Cons Loquat.Certificates.ConsNonDependent.systemf_consistent Loquat.SystemF.Consistency.consistency Loquat.SystemF.Consistency.canonicity_bool
 SystemF Dec Loquat.SystemF.Checker.infer_sound Loquat.SystemF.Checker.infer_complete Loquat.SystemF.Checker.check_correct Loquat.SystemF.Checker.has_type_dec Loquat.Certificates.DecNonDependent.systemf_dec
 Linear Stab Loquat.Linear.Substitution.typing_weaken_at Loquat.Linear.Substitution.typing_strengthen Loquat.Linear.Substitution.typing_subst
 Linear Safe Loquat.Linear.Safety.preservation Loquat.Linear.Safety.progress Loquat.Linear.Safety.type_safety
-Linear Norm Loquat.Linear.Normalization.normalization
+Linear Norm Loquat.Certificates.NormNonDependent.linear_normalizing Loquat.Linear.Normalization.normalization
 Linear Bound Loquat.Linear.Bound.usage Loquat.Linear.Bound.step_size Loquat.Linear.Bound.steps_bound
 Linear Dec Loquat.Linear.Checker.infer_sound Loquat.Linear.Checker.infer_complete Loquat.Linear.Checker.check_correct Loquat.Linear.Checker.has_type_dec Loquat.Certificates.DecNonDependent.linear_dec
 Graded Stab Loquat.Graded.Substitution.typing_ren Loquat.Graded.Substitution.typing_subst Loquat.Graded.UsageSubst.usage_weaken_at Loquat.Graded.UsageSubst.usage_subst_at
 Graded Safe Loquat.Graded.Safety.preservation Loquat.Graded.Safety.progress Loquat.Graded.Safety.type_safety Loquat.Graded.Determinism.step_deterministic
-Graded Norm Loquat.Graded.Normalization.normalization
+Graded Norm Loquat.Certificates.NormNonDependent.graded_normalizing Loquat.Graded.Normalization.normalization
 Graded Bound Loquat.Graded.Bound.usage_preservation Loquat.Graded.Bound.usage_steps
 Graded Dec Loquat.Graded.Checker.infer_sound Loquat.Graded.Checker.infer_complete Loquat.Graded.UsageInference.usage_inference Loquat.Graded.Checker.check_correct Loquat.Graded.Checker.check_dec Loquat.Certificates.DecNonDependent.graded_dec
 Fuzz Stab Loquat.Fuzz.Substitution.typing_ren Loquat.Fuzz.Substitution.typing_subst
 Fuzz Safe Loquat.Fuzz.Safety.preservation Loquat.Fuzz.Safety.progress Loquat.Fuzz.Safety.type_safety Loquat.Fuzz.Determinism.step_deterministic
-Fuzz Norm Loquat.Fuzz.Normalization.normalization
+Fuzz Norm Loquat.Certificates.NormNonDependent.fuzz_normalizing Loquat.Fuzz.Normalization.normalization
 Fuzz Bound Loquat.Fuzz.Bound.metric_preservation Loquat.Fuzz.Bound.sensitivity_num
 Fuzz Dec Loquat.Fuzz.SensInference.sens_inference Loquat.Fuzz.Checker.infer_sound Loquat.Fuzz.Checker.infer_complete Loquat.Fuzz.Checker.check_correct Loquat.Fuzz.Checker.check_dec Loquat.Certificates.DecNonDependent.fuzz_dec
 NumFuzz Stab Loquat.NumFuzz.Weakening.typing_weaken_at Loquat.NumFuzz.Weakening.typing_weaken Loquat.NumFuzz.Substitution.typing_subst_at Loquat.NumFuzz.Substitution.typing_subst1 Loquat.NumFuzz.Substitution.typing_subst2
 NumFuzz Safe Loquat.NumFuzz.Safety.preservation Loquat.NumFuzz.Safety.progress Loquat.NumFuzz.Safety.step_deterministic
-NumFuzz Norm Loquat.NumFuzz.Normalization.fundamental Loquat.NumFuzz.Normalization.normalization Loquat.NumFuzz.Normalization.normalization_mon
+NumFuzz Norm Loquat.Certificates.NormNonDependent.numfuzz_normalizing Loquat.NumFuzz.Normalization.fundamental Loquat.NumFuzz.Normalization.normalization Loquat.NumFuzz.Normalization.normalization_mon
 NumFuzz Bound Loquat.NumFuzz.Fundamental.metric_preservation Loquat.NumFuzz.Bound.error_soundness Loquat.NumFuzz.Bound.error_sensitivity
 NumFuzz Dec Loquat.NumFuzz.CheckerSound.synth_sound Loquat.NumFuzz.CheckerSound.check_sound Loquat.NumFuzz.CheckerComplete.synth_complete Loquat.NumFuzz.CheckerComplete.check_correct Loquat.NumFuzz.CheckerComplete.check_dec Loquat.Certificates.DecNonDependent.numfuzz_dec
 Cost Stab Loquat.Cost.Substitution.typing_ren Loquat.Cost.Substitution.typing_subst
 Cost Safe Loquat.Cost.Safety.preservation Loquat.Cost.Safety.progress Loquat.Cost.Safety.exec_preservation Loquat.Cost.Safety.exec_progress Loquat.Cost.Safety.type_safety Loquat.Cost.Determinism.step_deterministic
-Cost Norm Loquat.Cost.Normalization.normalization Loquat.Cost.Normalization.exec_normalization
+Cost Norm Loquat.Certificates.NormNonDependent.cost_normalizing Loquat.Cost.Normalization.normalization Loquat.Cost.Normalization.exec_normalization
 Cost Cons Loquat.Certificates.ConsNonDependent.cost_canonical Loquat.Cost.Canonicity.canonicity Loquat.Cost.Canonicity.exec_canonicity
 Cost Bound Loquat.Cost.Bound.cost_bound
 Cost Dec Loquat.Cost.Checker.infer_sound Loquat.Cost.Checker.infer_complete Loquat.Cost.Checker.check_correct Loquat.Cost.Checker.has_type_dec Loquat.Certificates.DecNonDependent.cost_dec
@@ -72,7 +72,7 @@ AARA Bound Loquat.AARA.Bound.cost_bound Loquat.AARA.Bound.call_bound
 AARA Dec Loquat.AARA.Checker.check_correct Loquat.AARA.Checker.has_type_dec Loquat.Certificates.DecNonDependent.aara_dec
 Session Stab Loquat.Session.Renaming.typing_ren
 Session Safe Loquat.Session.Safety.preservation Loquat.Session.Safety.comm_safe
-Session Norm Loquat.Session.RenamingSteps.step_ren Loquat.Session.Hereditary.hn_ren Loquat.Session.Normalization.cut_HN Loquat.Session.Normalization.typed_HN Loquat.Session.Normalization.top_cut_elim Loquat.Session.Normalization.pass_cut_elim
+Session Norm Loquat.Certificates.NormNonDependent.session_normalizing Loquat.Session.RenamingSteps.step_ren Loquat.Session.Hereditary.hn_ren Loquat.Session.Normalization.cut_HN Loquat.Session.Normalization.typed_HN Loquat.Session.Normalization.top_cut_elim Loquat.Session.Normalization.pass_cut_elim
 Session Cons Loquat.Certificates.ConsNonDependent.session_consistent Loquat.Session.Progress.no_closed
 Session Bound Loquat.Session.Progress.progress Loquat.Session.Progress.deadlock_freedom
 Session Dec Loquat.Session.Renaming.occurs_iff Loquat.Session.Checker.check_sound Loquat.Session.Checker.check_complete Loquat.Session.Checker.check_correct Loquat.Session.Checker.has_type_dec Loquat.Certificates.DecNonDependent.session_dec
