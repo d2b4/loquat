@@ -34,9 +34,21 @@ in its commit message.
         (`GluingFundamental.v`), in parts, in order:
         - (n5d5e3) Sums, in parts, in order:
           - (n5d5e3b) The eliminator, in parts, in order:
-            - (n5d5e3b3) At a head reading a neutral: the reflection of
-              the `sumrec` of its readbacks, the branches read back under
-              the part's variable.
+            - (n5d5e3b3) At a head reading a neutral (which the sum's
+              gluing clause holds as a neutral form, `ne_of`), in parts,
+              in order:
+              - (n5d5e3b3b) The motive read back under the variable
+                reflected at the sum, and the branches under the
+                variables reflected at the parts, each with the normal
+                form it is related to (as `gnatrec_base` and
+                `gl_natrec_step` are), the variables reflected at the
+                neutral's closure related to those at the sum's
+                (NbeSumVar.v).
+              - (n5d5e3b3c) The reflection of the `sumrec` of those
+                readbacks (`no_sumrec`, `rcof_sumrec_ne`, `glu_reflect`,
+                `glu_along`), for a scrutinee of `Γ` as `gnatrec_ne`,
+                then at the variable under a glued substitution, the
+                parts weakened under their binders.
             - (n5d5e3b4) The rule `gsem_T_sumrec`, by the cases of
               `gsum_head`, moved along the model to the instance's
               closure, as `gsem_T_natrec` is.

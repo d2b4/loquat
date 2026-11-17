@@ -3,7 +3,7 @@
     head is tied and glued at its type over the tail ([genv_head]). Where
     the type is a sum, the head's gluing at the identity stage reads either
     an injection, which the head equals, with its payload glued at the
-    injection's part, or a neutral, a normal form of the head
+    injection's part, or a neutral, a neutral form of the head
     ([gsum_head]): the gluing family names the parts' types only up to
     conversion, and these equal the instances of the sum's parts, both
     being read back from the same closures ([tyof_unique]). At an
@@ -60,7 +60,7 @@ Section Head.
   Theorem gsum_head :
     (exists bp v l, cpart bp X /\ tm_eq [] Delta u (sinj bp v) (TSum A' B') /\
        gl l (spart bp A B) rho delta Delta (spart bp A' B') v (cout X)) \/
-    (exists e, cneut_sum X e /\ nf_of Delta (TSum A' B') u e).
+    (exists e, cneut_sum X e /\ ne_of Delta u e (TSum A' B')).
   Proof.
     pose proof Hg as (_ & _ & HD & Gx & _).
     pose proof (genv_tail _ _ _ _ _ _ _ Hg) as Hg1; pose proof Hg1 as (_ & _ & _ & Gr & _).

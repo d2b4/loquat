@@ -144,7 +144,7 @@ Section Family.
           [exact (tm_eq_ren _ _ _ _ _ _ _ Hxi HD Ev)
           | exact (glu_part_ren_out _ _ _ _ _ _ Gr HB IB _ _ _ _ _ _ Hxi HD Ro Eo Hv)].
       + right; right; exists (tm_ren xi e); split;
-          [exact (cneut_sum_ren _ _ _ Hn) | exact (nf_of_ren _ _ _ _ _ _ Hxi HD Hf)].
+          [exact (cneut_sum_ren _ _ _ Hn) | exact (ne_of_ren _ _ _ _ _ _ Hxi HD Hf)].
   Qed.
 
   (** * Identity types *)

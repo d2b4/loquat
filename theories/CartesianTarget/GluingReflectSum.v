@@ -1,11 +1,12 @@
 (** Reflection and reification for C5's gluing family
     (GluingReflectBase.v) at a sum, given them at its parts. Reflection
-    of a neutral: its computation reads the neutral, which is a normal
-    form. Reification of an injection: its payload, glued at every later
-    stage, related to its computation in the completeness model
-    ([gtie_out]) and reified at the part, gives the normal form of the
-    injection; of a neutral, the clause's normal form. A part of C5's
-    Norm (docs/plans/c5-norm.md).
+    of a neutral: its computation reads the neutral, which the clause
+    holds as a neutral form of the term. Reification of an injection:
+    its payload, glued at every later stage, related to its computation
+    in the completeness model ([gtie_out]) and reified at the part,
+    gives the normal form of the injection; of a neutral, the clause's
+    neutral form, a normal form at the sum. A part of C5's Norm
+    (docs/plans/c5-norm.md).
 
     Source: Written here, following the case at Σ of C4's
     GluingReflectSigma.v (CartesianUniverses), for the clause of
@@ -110,8 +111,7 @@ Proof.
     pose proof (proj1 (cper_reg _ _ _ _ _ Hc)) as Rc.
     split; [exact (Logic.conj Rc (Logic.conj (ne_of_typed _ _ _ _ He) Ht)) |].
     exists T1, T2; split; [exact EqT | split; [exact Hp |]].
-    right; right; exists e; split; [exact (reflect_sum_neut _ _ _ _ _ _ Gr Hq) |].
-    exact (nf_of_ty _ _ _ _ _ (nf_ne_sum _ _ _ _ _ (ne_of_ty _ _ _ _ _ He EqT)) (TE_sym _ _ _ _ EqT)).
+    right; right; exists e; split; [exact (reflect_sum_neut _ _ _ _ _ _ Gr Hq) | exact He].
   - intros l' Gamma T u c t0 ((Rc & Tu & Ht) & T1 & T2 & EqT & Hp & H) Gc Hy Hc Hd.
     pose proof (has_ty_wf_ctx _ _ _ _ Tu) as Wc.
     destruct (gsum_parts_nfty _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Wc HA HB Ht EqT Hp) as (NA & NB & Na & Nb & Nq).
@@ -130,7 +130,7 @@ Proof.
       exact (nf_of_ty _ _ _ _ _ (nf_inr _ _ _ _ _ _ _ _ Ev Na Nb Nq N1) (TE_sym _ _ _ _ EqT)).
     + rewrite (crb_unique _ _ _ _ _ _ (cereg_mono _ Gr) (proj1 Rc) Hd
         (crb_neut _ _ _ _ _ _ Rc (cneut_sum_cneut _ _ Hn))).
-      exact Hf.
+      exact (nf_of_ty _ _ _ _ _ (nf_ne_sum _ _ _ _ _ (ne_of_ty _ _ _ _ _ Hf EqT)) (TE_sym _ _ _ _ EqT)).
 Qed.
 
 (** * Examples *)

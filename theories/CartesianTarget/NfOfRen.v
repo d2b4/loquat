@@ -1,5 +1,5 @@
-(** Renaming of C5's normal forms as a relation (NfOf.v): a term
-    related to a normal form in a context stays related, after a
+(** Renaming of C5's normal and neutral forms as a relation (NfOf.v):
+    a term related to a normal form in a context stays related, after a
     renaming of term variables into a well-formed context, to the
     renamed normal form, at the renamed type. Renaming commutes with
     the eliminations through which a normal form is related, with the
@@ -126,6 +126,11 @@ Corollary nf_of_ren xi Gamma Delta A u t :
   ren_ok xi Gamma Delta -> wf_ctx [] Delta -> nf_of Gamma A u t ->
   nf_of Delta (ty_ren xi A) (tm_ren xi u) (tm_ren xi t).
 Proof. intros Hxi HD H; exact (proj1 (proj2 nf_of_ren_all) _ _ _ _ H _ _ Hxi HD). Qed.
+
+Corollary ne_of_ren xi Gamma Delta A u e :
+  ren_ok xi Gamma Delta -> wf_ctx [] Delta -> ne_of Gamma u e A ->
+  ne_of Delta (tm_ren xi u) (tm_ren xi e) (ty_ren xi A).
+Proof. intros Hxi HD H; exact (proj1 nf_of_ren_all _ _ _ _ H _ _ Hxi HD). Qed.
 
 (** * Examples *)
 

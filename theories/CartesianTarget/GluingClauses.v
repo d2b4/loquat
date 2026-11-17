@@ -177,7 +177,8 @@ Definition gsum_ty A B rho delta PA PB : gtype :=
     injection, which the term equals, with its payload glued at the part
     at every later stage, as [gfam] holds arguments, for reification,
     which reads the payload under later stages and has no injectivity of
-    [tinl] to name another; or a neutral, a normal form of the term. *)
+    [tinl] to name another; or a neutral, a neutral form of the term,
+    which [sumrec] of the term takes to its own neutral form. *)
 Definition gsum_tm A B rho delta PA (EA : (nat -> nat) -> stage -> gterm) PB
     (EB : (nat -> nat) -> stage -> gterm) : gterm :=
   fun Gamma T u c => gbase (TSum A B) rho delta Gamma T u c /\
@@ -186,7 +187,7 @@ Definition gsum_tm A B rho delta PA (EA : (nat -> nat) -> stage -> gterm) PB
         gout EA (fun n => n) dvar Gamma T1 v (cout c)) \/
      (cinr c /\ exists v, tm_eq [] Gamma u (tinr v) (TSum T1 T2) /\
         gout EB (fun n => n) dvar Gamma T2 v (cout c)) \/
-     (exists e, cneut_sum c e /\ nf_of Gamma T u e)).
+     (exists e, cneut_sum c e /\ ne_of Gamma u e T)).
 
 (** An identity type's parts: its type related to its closure in the
     completeness model; its type and its path type glued to their

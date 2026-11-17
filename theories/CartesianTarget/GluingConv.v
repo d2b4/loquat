@@ -151,7 +151,7 @@ Section Family.
         exact (Logic.conj (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ Eu') Ev) Hv).
       + right; left; split; [exact Hl |]; exists v.
         exact (Logic.conj (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ Eu') Ev) Hv).
-      + right; right; exists e; exact (Logic.conj Hn (nf_conv _ _ _ _ _ _ Hf Eu EX)).
+      + right; right; exists e; exact (Logic.conj Hn (no_conv _ _ _ _ _ _ Hf Eu EX)).
     (* identity types *)
     - intros Gamma X X' H EX; apply HP in H; apply HP; destruct H as (Ht & T1 & t0 & t1 & E1 & Hp).
       split; [exact (tyof_conv _ _ _ _ _ _ Ht EX) |].
