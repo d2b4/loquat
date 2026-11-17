@@ -127,7 +127,7 @@ the work it names lands or its question is answered. Not here:
   `LogicalRelation/` and its `Definition/` and `Introductions/`,
   `TypingProperties/`, `Validity/` and its `Introductions/`); D3 with D5 (top
   level, `Algorithmic/`, `Checker/`,
-  `LogicalRelation/` and its `Definition/` and `Introductions/`,
+  `LogicalRelation/` and its `Introductions/`,
   `TypingProperties/`, `Validity/` and its `Introductions/`); D4 with
   D5 (`AxiomsTyping.v`). The groups of `Syntax/` and `AutoSubst/` left,
   which came first, stay, each file's header saying why (2026-10-22);

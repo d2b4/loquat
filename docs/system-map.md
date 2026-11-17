@@ -965,11 +965,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-- A stale backlog line (review of D3, 2026-11-17): the line of
-  2026-10-20 in `docs/process/backlog.md` listing the groups of
-  `scripts/duplicate-exceptions.txt` left to merge names, for D3 with
-  D5, `LogicalRelation/Definition/`, whose eight pairs 7da20336
-  retired. Fixing it keeps the backlog naming only open work. Nothing
-  builds on it. The fix, one batch, drops that group from the line's
-  D3-with-D5 list and checks the line's other groups against the
-  exception list's comments.
