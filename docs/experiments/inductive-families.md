@@ -1,6 +1,6 @@
 # Inductive families on a small system
 
-In progress, batch 2 of at most six, 2026-11-16. Item 8 of the owner's
+In progress, batch 3 of at most six, 2026-11-16. Item 8 of the owner's
 decision of 2026-11-16 ([decisions](../process/decisions.md)):
 inductive types, experiment first, on a small system, then a variant
 of D5 with them, its schema and technique chosen under the
@@ -56,39 +56,28 @@ batch that plans the variant settles that.
 
 ## Plan
 
-The open batches; batches 1 and 2, (A)'s specification and stability,
-are recorded below.
+The open batches; batches 1 to 3 are recorded below.
 
-3. A revision of (A)'s schema, then its model. The model's case for a
-   family needs, for each constructor, the meaning of its non-recursive
-   argument types at every related prefix of arguments; as specified,
-   such a type may name an earlier recursive argument's variable (only
-   trivially, as in `(λ _. ℕ) v`, since a type before the family cannot
-   take the family's elements), so its meaning would need the family's
-   own, still being defined, and the declaration's derivations live in
-   contexts holding the family. The revision orders each constructor's
-   arguments as a non-recursive telescope, then the recursive arguments,
-   whose domains, indices and the return indices depend on the
-   parameters and the non-recursive arguments only, and types a
-   declaration over the signature's prefix before it; the model is
-   then built family by family. No family of the examples loses its
-   form. Then (A)'s model on closed terms: a predicate in `Prop` for each closed
-   type, judgmental equality to a canonical form as in the canonicity
-   proofs by gluing, with a family's case an inductive predicate over
-   its constructors' telescopes; and its invariance under judgmental
-   equality.
-4. (A)'s fundamental lemma, with the schema's cases (former,
-   constructors, and the eliminator by induction on the family's
-   predicate), then canonicity and consistency of closed terms.
-5. (B): indexed W-types in the same language, their model's case, the
+4. (A)'s model, its properties: an induction principle that reaches
+   the relation's occurrences nested in `TeleRel`, which Rocq's
+   generated one does not; then symmetry, transitivity and invariance
+   under judgmental equality of the types and terms.
+5. (A)'s fundamental lemma, family by family as the revision allows,
+   with the schema's cases (former, constructors, and the eliminator by
+   induction on `IndRel`), then canonicity and consistency of closed
+   terms. If the budget runs out here, the experiment records how far
+   it reached and stops.
+6. (B), as a probe: indexed W-types in the same language, their model's case, the
    natural numbers, vectors and the identity family elaborated with
    their ι-rules checked, and the generativity point above.
-6. Measures, verdict, and the decision entry for D5's variant.
+   Then the measures, the verdict, and the decision entry for D5's
+   variant.
 
 ## Method
 
 Scratch files `Syntax.v`, `Typing.v`, `Examples.v`, `Laws.v`,
-`Inst.v`, `SchemaSubst.v` and `Subst.v` import only `Stdlib`, under the
+`Inst.v`, `SchemaSubst.v`, `Subst.v`, `Model.v` and `ModelExamples.v`
+import only `Stdlib`, under the
 logical prefix `IF`, compiled in that order with
 `rocq compile -Q . IF` from the repository's switch, Rocq 9.1.1. Lines
 are counted without blank lines and comments.
@@ -200,9 +189,65 @@ What surprised:
   induction hypotheses commute with substitution, the substituted
   instance is the rule's own instance at the substituted terms.
 
+## Batch 3: the schema revised, and the model defined
+
+The revision planned after batch 2. A constructor is now a telescope
+of non-recursive arguments, then its recursive arguments, whose
+domains and indices depend on the parameters and the non-recursive
+arguments only, as do its return indices (`c_args`, `c_recs`,
+`c_ret`); a constructor's term still takes all its arguments in one
+list, the non-recursive first. A declaration is well formed over the
+signature's prefix before it (`wf_decl` uses `firstn d Σ`), which
+replaces the check that it names only earlier families, and
+`sig_weaken` carries any derivation over a prefix to the whole
+signature. All five example families keep their form, and every
+result of batches 1 and 2 was carried over; the induction-hypothesis
+types got simpler, since every one now lives under the same arguments
+(`ih_ty`, the argument at `var (m - 1)`).
+
+The model, in `Model.v`, is a relation `LR rec A B R` on closed types,
+in `Prop`, with the term relation `R` as an argument, as D5's is, and
+two levels: `LR0` for the small types and `LR1`, whose universe case
+decodes `LR0`. Its cases are the universe, Π, and the family's
+(`LRInd`), which holds when both types are judgmentally a family's
+former at equal parameters and indices related at the index telescope,
+and carries one relation for each non-recursive argument type of each
+constructor at each related prefix (`RA`) and one for each infinitary
+argument's domain (`RD`), with premises that these are reducible and
+that every return index and recursive argument's index list is related.
+Its term relation, `IndRel`, is inductive, together with `RecRel` for
+the recursive arguments: two terms are related when both are
+judgmentally the same constructor with related non-recursive arguments
+(`PreRel`) and recursive arguments related by `IndRel` again, an
+infinitary one at every related pair of points. The revision is what
+makes this definable: `RA` and `RD` are given before `IndRel`, since
+no argument type depends on a recursive argument.
+
+`ModelExamples.v` checks the definition on the natural numbers: `ℕ` is
+reducible at level 0 (`N_red`), and `0` and `1` are in its relation.
+
+Measures: the revision left the specification at `Syntax.v` 152 and
+`Typing.v` 115 lines, and took `SchemaSubst.v` to 230 and `Subst.v` to
+280, of which signature weakening is 34. The model is 86 lines, of
+which the family's case and its relations are 58, against 7 for Π.
+
+What surprised:
+
+- Rocq rejected the first `LRInd` as not strictly positive: one premise
+  was a `match` on whether a recursive argument has a domain, and the
+  positivity check does not look into a `match` on a variable. Split
+  into one premise per kind of argument, it is accepted, as is the
+  relation's occurrence as the argument of `TeleRel`, a nested
+  inductive. That nesting means Rocq's generated induction principle
+  gives no hypothesis for the index telescopes, so batch 4 writes its
+  own.
+- A family's case has eleven premises against Π's five, because it has to
+  carry the meaning of every type its constructors mention, at every
+  prefix that can instantiate it.
+
 ## Scratch code
 
-As of batch 2.
+As of batch 3.
 
 ### Syntax.v
 
@@ -338,47 +383,44 @@ Definition inst_tele (ps : list tm) (D : list tm) : list tm :=
 
 (** ** The schema *)
 
-(** An argument of a constructor: a non-recursive one of a small type,
-    or a recursive one, at indices [ix] and, if [dom] is [Some D],
-    under a binder of type [D] (an infinitary argument, as [W]'s). The
-    types live under the parameters and the arguments before it;
-    [ix] under [D] as well, when there is one. *)
-Inductive arg : Type :=
-| Nonrec (A : tm)
-| Rec (dom : option tm) (ix : list tm).
+(** A recursive argument, at indices [ix] and, if [dom] is [Some A],
+    under a binder of type [A] (an infinitary argument, as [W]'s). [A]
+    lives under the parameters and the constructor's non-recursive
+    arguments, [ix] under them and [A]'s binder when there is one. *)
+Definition recarg : Type := option tm * list tm.
 
-Record ctor : Type := { c_args : list arg; c_ret : list tm }.
+(** A constructor: its non-recursive arguments, a telescope under the
+    parameters; its recursive arguments, which come after them and
+    depend on them only; and its return indices, under the parameters
+    and the non-recursive arguments. *)
+Record ctor : Type := { c_args : list tm; c_recs : list recarg; c_ret : list tm }.
 
 (** A declaration: parameter types, each under the ones before;
     index types, under the parameters and the indices before; and the
-    constructors, whose return indices live under the parameters and
-    all of the constructor's arguments. *)
+    constructors. *)
 Record decl : Type := { d_pars : list tm; d_idx : list tm; d_ctors : list ctor }.
 
 Section Schema.
   Variable (d : nat) (D : decl).
   Let np := length (d_pars D).
 
-  (** The type of an argument, under the parameters and the [j]
-      arguments before it. *)
-  Definition arg_ty (j : nat) (a : arg) : tm :=
-    match a with
-    | Nonrec A => A
-    | Rec None ix => Ind d (map (lift j) (vars np)) ix
-    | Rec (Some A) ix => Pi A (Ind d (map (lift (S j)) (vars np)) ix)
+  (** The type of a recursive argument, under the parameters and the
+      [n] non-recursive arguments. *)
+  Definition rec_ty (n : nat) (ra : recarg) : tm :=
+    match ra with
+    | (None, ix) => Ind d (map (lift n) (vars np)) ix
+    | (Some A, ix) => Pi A (Ind d (map (lift (S n)) (vars np)) ix)
     end.
 
+  (** All of a constructor's arguments as a telescope: the [r]-th
+      recursive argument's type is lifted over the [r] before it. *)
   Definition arg_tele (c : ctor) : list tm :=
-    mapi arg_ty 0 (c_args c).
+    let n := length (c_args c) in
+    c_args c ++ mapi (fun r ra => lift r (rec_ty n ra)) 0 (c_recs c).
 
-  (** The positions of the recursive arguments, with them. *)
-  Fixpoint recs_from (j : nat) (l : list arg) : list (nat * option tm * list tm) :=
-    match l with
-    | [] => []
-    | Nonrec _ :: l => recs_from (S j) l
-    | Rec o ix :: l => (j, o, ix) :: recs_from (S j) l
-    end.
-  Definition recs (c : ctor) : list (nat * option tm * list tm) := recs_from 0 (c_args c).
+  (** The return indices at parameters [ps] and arguments [xs]. *)
+  Definition con_ret (c : ctor) (ps xs : list tm) : list tm :=
+    map (subst (inst (ps ++ firstn (length (c_args c)) xs))) (c_ret c).
 
   (** The motive's type at parameters [ps]: a function of the indices
       and of an element of the family at them, into the universe. *)
@@ -388,55 +430,34 @@ Section Schema.
       (Pi (Ind d (map (lift ni) ps) (vars ni)) U).
 
   (** The type of the induction hypothesis for the [r]-th recursive
-      argument, [(j, o, ix)], under [Γ], the [n] arguments and the [r]
-      hypotheses before it, for the motive [P] and parameters [ps] in
-      [Γ]. *)
-  Definition ih_ty (ps : list tm) (P : tm) (n r : nat) (rc : nat * option tm * list tm) : tm :=
-    let '(j, o, ix) := rc in
-    let w := n - j + r in
-    match o with
-    | None =>
-        apps (lift (n + r) P)
-          (map (fun t => lift w (subst (upn j (inst ps)) t)) ix
-             ++ [var (n - 1 - j + r)])
-    | Some A =>
-        Pi (lift w (subst (upn j (inst ps)) A))
-          (apps (lift (S (n + r)) P)
-             (map (fun t => ren (up_ren (fun i => w + i)) (subst (upn (S j) (inst ps)) t)) ix
-                ++ [app (var (n - j + r)) (var 0)]))
+      argument, under [Γ], the [n] non-recursive and [m] recursive
+      arguments and the [r] hypotheses before it, for the motive [P]
+      and parameters [ps] in [Γ]. The argument is [var (m - 1)] there. *)
+  Definition ih_ty (ps : list tm) (P : tm) (n m r : nat) (ra : recarg) : tm :=
+    let w := m + r in
+    match ra with
+    | (None, ix) =>
+        apps (lift (n + w) P)
+          (map (fun t => lift w (subst (upn n (inst ps)) t)) ix ++ [var (m - 1)])
+    | (Some A, ix) =>
+        Pi (lift w (subst (upn n (inst ps)) A))
+          (apps (lift (S (n + w)) P)
+             (map (fun t => ren (up_ren (fun i => w + i)) (subst (upn (S n) (inst ps)) t)) ix
+                ++ [app (var m) (var 0)]))
     end.
-
-  (** Each argument closed below the parameters and the arguments
-      before it, and the return indices below them all. *)
-  Definition arg_closed (j : nat) (a : arg) : bool :=
-    match a with
-    | Nonrec A => closedb (np + j) A
-    | Rec None ix => forallb (closedb (np + j)) ix
-    | Rec (Some A) ix => closedb (np + j) A && forallb (closedb (S (np + j))) ix
-    end.
-
-  Fixpoint args_closed (j : nat) (l : list arg) : bool :=
-    match l with [] => true | a :: l => arg_closed j a && args_closed (S j) l end.
-
-  Definition decl_closed : bool :=
-    tele_closed 0 (d_pars D) && tele_closed np (d_idx D)
-    && forallb (fun c => args_closed 0 (c_args c)
-                         && forallb (closedb (np + length (c_args c))) (c_ret c))
-         (d_ctors D).
 
   Definition ih_tele (ps : list tm) (P : tm) (c : ctor) : list tm :=
-    let n := length (c_args c) in
-    mapi (ih_ty ps P n) 0 (recs c).
+    mapi (ih_ty ps P (length (c_args c)) (length (c_recs c))) 0 (c_recs c).
 
   (** The type of the branch for the constructor [k], [c]. *)
   Definition branch_ty (ps : list tm) (P : tm) (k : nat) (c : ctor) : tm :=
     let n := length (c_args c) in
-    let m := length (recs c) in
+    let m := length (c_recs c) in
     Pis (inst_tele ps (arg_tele c))
       (Pis (ih_tele ps P c)
-         (apps (lift (n + m) P)
-            (map (fun t => lift m (subst (upn n (inst ps)) t)) (c_ret c)
-               ++ [Con d k (map (lift (n + m)) ps) (map (lift m) (vars n))]))).
+         (apps (lift (n + (m + m)) P)
+            (map (fun t => lift (m + m) (subst (upn n (inst ps)) t)) (c_ret c)
+               ++ [Con d k (map (lift (n + (m + m))) ps) (map (lift m) (vars (n + m)))]))).
 
   (** As a telescope: the [k]-th entry is lifted over the [k] branches
       before it, which its instantiation drops again. *)
@@ -444,20 +465,35 @@ Section Schema.
     mapi (fun k c => lift k (branch_ty ps P k c)) 0 (d_ctors D).
 
   (** The induction hypotheses of the ι-rule, for arguments [xs]. *)
-  Definition ih_val (ps : list tm) (P : tm) (bs : list tm) (xs : list tm)
-      (rc : nat * option tm * list tm) : tm :=
-    let '(j, o, ix) := rc in
-    let pre := ps ++ firstn j xs in
-    let x := nth j xs U in
-    match o with
-    | None => Elim d ps P bs (map (subst (inst pre)) ix) x
-    | Some _ =>
+  Definition ih_val (ps : list tm) (P : tm) (bs : list tm) (n : nat) (xs : list tm)
+      (r : nat) (ra : recarg) : tm :=
+    let pre := ps ++ firstn n xs in
+    let x := nth (n + r) xs U in
+    match ra with
+    | (None, ix) => Elim d ps P bs (map (subst (inst pre)) ix) x
+    | (Some _, ix) =>
         lam (Elim d (map (lift 1) ps) (lift 1 P) (map (lift 1) bs)
                (map (subst (up (inst pre))) ix) (app (lift 1 x) (var 0)))
     end.
 
   Definition ih_vals ps P bs (c : ctor) xs : list tm :=
-    map (ih_val ps P bs xs) (recs c).
+    mapi (ih_val ps P bs (length (c_args c)) xs) 0 (c_recs c).
+
+  (** Each recursive argument closed below the parameters and the [n]
+      non-recursive arguments, its indices below them and its binder. *)
+  Definition rec_closed (n : nat) (ra : recarg) : bool :=
+    match ra with
+    | (None, ix) => forallb (closedb (np + n)) ix
+    | (Some A, ix) => closedb (np + n) A && forallb (closedb (S (np + n))) ix
+    end.
+
+  Definition decl_closed : bool :=
+    tele_closed 0 (d_pars D) && tele_closed np (d_idx D)
+    && forallb (fun c => let n := length (c_args c) in
+                 tele_closed np (c_args c)
+                 && forallb (rec_closed n) (c_recs c)
+                 && forallb (closedb (np + n)) (c_ret c))
+         (d_ctors D).
 End Schema.
 ```
 
@@ -501,7 +537,7 @@ Section Judgments.
   | ty_Con Γ d k D c ps xs :
       ctor_of d k D c ->
       tys Γ [] ps (d_pars D) -> tys Γ ps xs (arg_tele d D c) ->
-      ty Γ (Con d k ps xs) (Ind d ps (map (subst (inst (ps ++ xs))) (c_ret c)))
+      ty Γ (Con d k ps xs) (Ind d ps (con_ret c ps xs))
   | ty_Elim Γ d D ps P bs is t :
       nth_error Σ d = Some D ->
       tys Γ [] ps (d_pars D) ->
@@ -540,7 +576,7 @@ Section Judgments.
       ctor_of d k D c ->
       eqs Γ [] ps ps' (d_pars D) -> eqs Γ ps xs xs' (arg_tele d D c) ->
       eq Γ (Con d k ps xs) (Con d k ps' xs')
-        (Ind d ps (map (subst (inst (ps ++ xs))) (c_ret c)))
+        (Ind d ps (con_ret c ps xs))
   | eq_Elim Γ d D ps ps' P P' bs bs' is is' t t' :
       nth_error Σ d = Some D ->
       eqs Γ [] ps ps' (d_pars D) ->
@@ -558,7 +594,7 @@ Section Judgments.
       tys Γ [] bs (branch_tys d D ps P) ->
       nth_error bs k = Some b ->
       tys Γ ps xs (arg_tele d D c) ->
-      let is := map (subst (inst (ps ++ xs))) (c_ret c) in
+      let is := con_ret c ps xs in
       eq Γ (Elim d ps P bs is (Con d k ps xs)) (apps b (xs ++ ih_vals d ps P bs c xs))
         (apps P (is ++ [Con d k ps xs]))
 
@@ -575,41 +611,44 @@ Section Judgments.
       eq Γ t t' (subst (inst pre) A) -> eqs Γ (pre ++ [t]) ts ts' Δ ->
       eqs Γ pre (t :: ts) (t' :: ts') (A :: Δ).
 
-  (** ** Well-formed signatures *)
-
   (** [small Γ Δ]: each entry of the telescope [Δ] is a small type in
       [Γ] and the entries before it. *)
   Inductive small : list tm -> list tm -> Prop :=
   | small_nil Γ : wf_ctx Γ -> small Γ []
   | small_cons Γ A Δ : ty Γ A U -> small (A :: Γ) Δ -> small Γ (A :: Δ).
-
-  Definition arg_below (d : nat) (a : arg) : bool :=
-    match a with
-    | Nonrec A => below d A
-    | Rec None ix => forallb (below d) ix
-    | Rec (Some A) ix => below d A && forallb (below d) ix
-    end.
-
-  (** A declaration is well formed when its telescopes are, its
-      constructors' arguments are small, their return indices fit
-      its index telescope, and it names only the families before it:
-      so it occurs in its constructors' arguments only as a recursive
-      argument's type, which is strict positivity. *)
-  Definition wf_decl (d : nat) (D : decl) : Prop :=
-    let pars := rev (d_pars D) in
-    decl_closed D = true /\
-    forallb (below d) (d_pars D ++ d_idx D) = true /\
-    wf_ctx (rev (d_idx D) ++ pars) /\
-    Forall (fun c =>
-      forallb (arg_below d) (c_args c) = true /\
-      forallb (below d) (c_ret c) = true /\
-      small pars (arg_tele d D c) /\
-      tys (rev (arg_tele d D c) ++ pars)
-        (map (lift (length (c_args c))) (vars (length (d_pars D)))) (c_ret c) (d_idx D))
-      (d_ctors D).
-
-  Definition wf_sig : Prop := forall d D, nth_error Σ d = Some D -> wf_decl d D.
 End Judgments.
+
+(** ** Well-formed signatures *)
+
+(** A declaration is well formed when it is scoped, and, over the
+    declarations before it: its telescopes are, its constructors'
+    non-recursive arguments are small, the domains of their recursive
+    arguments are small types and their indices fit the index
+    telescope, as do the return indices. The family is named only in
+    its recursive arguments' types, which gives strict positivity, and
+    nothing a constructor's types depend on names it. *)
+Definition wf_rec (Σ : list decl) (D : decl) (Γ : list tm) (n : nat) (ra : recarg) : Prop :=
+  let pv k := map (lift k) (vars (length (d_pars D))) in
+  match ra with
+  | (None, ix) => tys Σ Γ (pv n) ix (d_idx D)
+  | (Some A, ix) => ty Σ Γ A U /\ tys Σ (A :: Γ) (pv (S n)) ix (d_idx D)
+  end.
+
+Definition wf_decl (Σ : list decl) (d : nat) (D : decl) : Prop :=
+  let Σd := firstn d Σ in
+  let pars := rev (d_pars D) in
+  decl_closed D = true /\
+  wf_ctx Σd (rev (d_idx D) ++ pars) /\
+  Forall (fun c =>
+    let n := length (c_args c) in
+    let Γ := rev (c_args c) ++ pars in
+    small Σd pars (c_args c) /\
+    Forall (wf_rec Σd D Γ n) (c_recs c) /\
+    tys Σd Γ (map (lift n) (vars (length (d_pars D)))) (c_ret c) (d_idx D))
+    (d_ctors D).
+
+Definition wf_sig (Σ : list decl) : Prop :=
+  forall d D, nth_error Σ d = Some D -> wf_decl Σ d D.
 ```
 
 ### Examples.v
@@ -626,24 +665,24 @@ From IF Require Import Syntax Typing.
 (** [ℕ], index 0: [zero] and [succ (n : ℕ)]. *)
 Definition natD : decl :=
   {| d_pars := []; d_idx := [];
-     d_ctors := [ {| c_args := []; c_ret := [] |};
-                  {| c_args := [Rec None []]; c_ret := [] |} ] |}.
+     d_ctors := [ {| c_args := []; c_recs := []; c_ret := [] |};
+                  {| c_args := []; c_recs := [(None, [])]; c_ret := [] |} ] |}.
 (** [Vec (A : U) : ℕ -> U], index 1: [nil : Vec A 0] and
     [cons (n : ℕ) (a : A) (v : Vec A n) : Vec A (succ n)]. *)
 Definition vecD : decl :=
   {| d_pars := [U]; d_idx := [Ind 0 [] []];
-     d_ctors := [ {| c_args := []; c_ret := [Con 0 0 [] []] |};
-                  {| c_args := [Nonrec (Ind 0 [] []); Nonrec (var 1); Rec None [var 1]];
-                     c_ret := [Con 0 1 [] [var 2]] |} ] |}.
+     d_ctors := [ {| c_args := []; c_recs := []; c_ret := [Con 0 0 [] []] |};
+                  {| c_args := [Ind 0 [] []; var 1]; c_recs := [(None, [var 1])];
+                     c_ret := [Con 0 1 [] [var 1]] |} ] |}.
 (** [Id (A : U) (a : A) : A -> U], index 2: [refl : Id A a a]. *)
 Definition idD : decl :=
   {| d_pars := [U; var 0]; d_idx := [var 1];
-     d_ctors := [ {| c_args := []; c_ret := [var 0] |} ] |}.
+     d_ctors := [ {| c_args := []; c_recs := []; c_ret := [var 0] |} ] |}.
 (** [W (A : U) (B : A -> U)], index 3:
     [sup (a : A) (f : B a -> W A B)]. *)
 Definition wD : decl :=
   {| d_pars := [U; Pi (var 0) U]; d_idx := [];
-     d_ctors := [ {| c_args := [Nonrec (var 1); Rec (Some (app (var 1) (var 0))) []];
+     d_ctors := [ {| c_args := [var 1]; c_recs := [(Some (app (var 1) (var 0)), [])];
                      c_ret := [] |} ] |}.
 (** [⊥], index 4, with no constructor. *)
 Definition emptyD : decl := {| d_pars := []; d_idx := []; d_ctors := [] |}.
@@ -655,11 +694,11 @@ Notation zero := (Con 0 0 [] []).
 Notation succ n := (Con 0 1 [] [n]).
 
 (** [ty_Con] with its constructor named and its type computed. *)
-Lemma ty_Con' Γ d k D c ps xs T :
-  nth_error Σ0 d = Some D -> nth_error (d_ctors D) k = Some c ->
-  T = Ind d ps (map (subst (inst (ps ++ xs))) (c_ret c)) ->
-  tys Σ0 Γ [] ps (d_pars D) -> tys Σ0 Γ ps xs (arg_tele d D c) ->
-  ty Σ0 Γ (Con d k ps xs) T.
+Lemma ty_Con' Σ Γ d k D c ps xs T :
+  nth_error Σ d = Some D -> nth_error (d_ctors D) k = Some c ->
+  T = Ind d ps (con_ret c ps xs) ->
+  tys Σ Γ [] ps (d_pars D) -> tys Σ Γ ps xs (arg_tele d D c) ->
+  ty Σ Γ (Con d k ps xs) T.
 Proof. intros h1 h2 -> h3 h4. eapply ty_Con; [split|..]; eauto. Qed.
 
 Lemma wf_nil' : wf_ctx Σ0 [].
@@ -673,12 +712,12 @@ Proof. intros h. apply wf_small, ty_N, h. Qed.
 
 Lemma ty_zero Γ : wf_ctx Σ0 Γ -> ty Σ0 Γ zero N.
 Proof.
-  intros h. eapply (ty_Con' _ 0 0 natD); [reflexivity | reflexivity | reflexivity | cbn; cbn; constructor; auto | cbn; constructor; auto].
+  intros h. eapply (ty_Con' _ _ 0 0 natD); [reflexivity | reflexivity | reflexivity | cbn; cbn; constructor; auto | cbn; constructor; auto].
 Qed.
 
 Lemma ty_succ Γ n : ty Σ0 Γ n N -> wf_ctx Σ0 Γ -> ty Σ0 Γ (succ n) N.
 Proof.
-  intros hn h. eapply (ty_Con' _ 0 1 natD); [reflexivity | reflexivity | reflexivity | cbn; cbn; constructor; auto |].
+  intros hn h. eapply (ty_Con' _ _ 0 1 natD); [reflexivity | reflexivity | reflexivity | cbn; cbn; constructor; auto |].
   cbn. constructor; [exact hn | cbn; constructor; auto].
 Qed.
 
@@ -691,18 +730,18 @@ Example ty_vec_one :
 Proof.
   pose proof wf_nil' as h.
   assert (hp : tys Σ0 [] [] [N] [U]) by (constructor; [apply ty_N, h | cbn; constructor; auto]).
-  eapply (ty_Con' _ 1 1 vecD); [reflexivity | reflexivity | reflexivity | cbn; exact hp |].
+  eapply (ty_Con' _ _ 1 1 vecD); [reflexivity | reflexivity | reflexivity | cbn; exact hp |].
   cbn. constructor; [apply ty_zero, h|].
   constructor; [cbn; apply ty_zero, h|].
   constructor; [|cbn; constructor; auto]. cbn.
-  eapply (ty_Con' _ 1 0 vecD); [reflexivity | reflexivity | reflexivity | cbn; exact hp | cbn; constructor; auto].
+  eapply (ty_Con' _ _ 1 0 vecD); [reflexivity | reflexivity | reflexivity | cbn; exact hp | cbn; constructor; auto].
 Qed.
 
 (** [refl : Id ℕ 0 0]. *)
 Example ty_refl_zero : ty Σ0 [] (Con 2 0 [N; zero] []) (Ind 2 [N; zero] [zero]).
 Proof.
   pose proof wf_nil' as h.
-  eapply (ty_Con' _ 2 0 idD); [reflexivity | reflexivity | reflexivity | | cbn; constructor; auto].
+  eapply (ty_Con' _ _ 2 0 idD); [reflexivity | reflexivity | reflexivity | | cbn; constructor; auto].
   constructor; [apply ty_N, h|]. constructor; [cbn; apply ty_zero, h|]. cbn; constructor; auto.
 Qed.
 
@@ -721,7 +760,7 @@ Proof.
   assert (h1 : wf_ctx Σ0 [Pi N (Ind 3 [N; lam N] [])]).
   { constructor. apply wf_Pi; [apply wf_N, h0|]. apply wf_small.
     eapply ty_Ind; [reflexivity | apply hp | cbn; constructor; auto]; constructor; apply wf_N, h0. }
-  eapply (ty_Con' _ 3 0 wD); [reflexivity | reflexivity | reflexivity | cbn; apply hp, h1 |].
+  eapply (ty_Con' _ _ 3 0 wD); [reflexivity | reflexivity | reflexivity | cbn; apply hp, h1 |].
   cbn. constructor; [apply ty_zero, h1|]. constructor; [|cbn; constructor; auto]. cbn.
   eapply ty_conv; [eapply ty_var; [exact h1 | reflexivity] |]. cbn.
   apply eq_ty_Pi; [apply wf_N, h1 | |].
@@ -734,12 +773,12 @@ Proof.
 Qed.
 
 (** [ty_var] and [ty_app] with their types computed. *)
-Lemma ty_var' Γ n A T :
-  wf_ctx Σ0 Γ -> nth_error Γ n = Some A -> T = lift (S n) A -> ty Σ0 Γ (var n) T.
+Lemma ty_var' Σ Γ n A T :
+  wf_ctx Σ Γ -> nth_error Γ n = Some A -> T = lift (S n) A -> ty Σ Γ (var n) T.
 Proof. intros h1 h2 ->. apply ty_var; auto. Qed.
 
-Lemma ty_app' Γ A B t u T :
-  ty Σ0 Γ t (Pi A B) -> ty Σ0 Γ u A -> T = subst1 u B -> ty Σ0 Γ (app t u) T.
+Lemma ty_app' Σ Γ A B t u T :
+  ty Σ Γ t (Pi A B) -> ty Σ Γ u A -> T = subst1 u B -> ty Σ Γ (app t u) T.
 Proof. intros h1 h2 ->. eapply ty_app; eauto. Qed.
 
 (** One ι-step, for a motive [P] and branches [b0] and [b1] given as
@@ -771,7 +810,7 @@ Section Iota.
                         | eapply ty_var'; [exact h2 | reflexivity | reflexivity] | reflexivity].
       - apply wf_small. eapply ty_app'; [eapply ty_var'; [exact h3 | reflexivity | reflexivity] | |reflexivity].
         apply ty_succ; [|exact h3]. eapply ty_var'; [exact h3 | reflexivity | reflexivity]. }
-    refine (eq_iota Σ0 Γ 0 1 natD {| c_args := [Rec None []]; c_ret := [] |}
+    refine (eq_iota Σ0 Γ 0 1 natD {| c_args := []; c_recs := [(None, [])]; c_ret := [] |}
               [] (var 2) [var 1; var 0] (var 0) [zero] _ _ _ _ _ _);
       [split; reflexivity | cbn; constructor; exact hΓ | | | reflexivity | ].
     - eapply ty_var'; [exact hΓ | reflexivity | reflexivity].
@@ -800,11 +839,11 @@ Proof.
   intros d D hd.
   destruct d as [|[|[|[|[|d]]]]]; cbn in hd; inversion hd; subst; clear hd;
     [| | | | | destruct d; discriminate].
-  all: split; [reflexivity|]; split; [reflexivity|]; split; [repeat tstep|].
-  all: repeat constructor; cbn.
+  all: split; [reflexivity|]; split; [repeat tstep|].
+  all: repeat (constructor || split); cbn.
   all: repeat tstep.
-  all: try (eapply (ty_Con' _ 0 1 natD); [reflexivity | reflexivity | reflexivity | |]; repeat tstep).
-  all: try (eapply (ty_Con' _ 0 0 natD); [reflexivity | reflexivity | reflexivity | |]; repeat tstep).
+  all: try (eapply (ty_Con' _ _ 0 1 natD); [reflexivity | reflexivity | reflexivity | |]; repeat tstep).
+  all: try (eapply (ty_Con' _ _ 0 0 natD); [reflexivity | reflexivity | reflexivity | |]; repeat tstep).
   all: try (eapply ty_app'; [eapply ty_var'; [ | reflexivity | reflexivity] | | reflexivity]; repeat tstep).
 Qed.
 ```
@@ -1150,39 +1189,6 @@ Section Schema.
     - cbn. rewrite map_subst_lift, map_closed_upn by apply vars_closed. reflexivity.
   Qed.
 
-  Lemma arg_tele_closed j0 l :
-    args_closed D j0 l = true -> tele_closed (np + j0) (mapi (arg_ty d D) j0 l) = true.
-  Proof.
-    induction l as [|a l ih] in j0 |- *; cbn; [reflexivity|].
-    intros h. apply andb_true_iff in h as [h1 h2]. apply andb_true_iff. split.
-    - destruct a as [A|[A|] ix]; cbn in *; fold np in h1 |- *.
-      + exact h1.
-      + apply andb_true_iff in h1 as [h1 h3]. rewrite h1. cbn.
-        apply andb_true_iff. split; [|exact h3].
-        rewrite forallb_forall. intros x hx. apply in_map_iff in hx as [y [<- hy]].
-        replace (S (np + j0)) with (S j0 + np) by lia. apply closedb_lift.
-        pose proof (vars_closed np) as hv. rewrite forallb_forall in hv. auto.
-      + apply andb_true_iff. split; [|exact h1].
-        rewrite forallb_forall. intros x hx. apply in_map_iff in hx as [y [<- hy]].
-        replace (np + j0) with (j0 + np) by lia. apply closedb_lift.
-        pose proof (vars_closed np) as hv. rewrite forallb_forall in hv. auto.
-    - rewrite <- Nat.add_succ_r. apply ih. exact h2.
-  Qed.
-
-  (** The recursive arguments' positions and closedness. *)
-  Lemma recs_from_spec j0 l j o ix :
-    args_closed D j0 l = true -> In (j, o, ix) (recs_from j0 l) ->
-    j0 <= j < j0 + length l /\ arg_closed D j (Rec o ix) = true.
-  Proof.
-    induction l as [|a l ih] in j0 |- *; cbn; [tauto|].
-    intros h hin. apply andb_true_iff in h as [h1 h2].
-    destruct a as [A|o' ix'].
-    - destruct (ih _ h2 hin) as [h3 h4]. split; [lia | exact h4].
-    - destruct hin as [e|hin].
-      + inversion e; subst. split; [lia | exact h1].
-      + destruct (ih _ h2 hin) as [h3 h4]. split; [lia | exact h4].
-  Qed.
-
   Lemma upn_shift n r w j s i : n + r = w + j -> upn (n + r) s (w + i) = lift w (upn j s i).
   Proof. intros e. rewrite e, upn_add, upn_ge. reflexivity. Qed.
 
@@ -1209,142 +1215,207 @@ Section Schema.
     rewrite hl, Nat.add_comm. exact hc.
   Qed.
 
-  Lemma ih_ty_subst s ps P n r j o ix :
-    length ps = np -> j < n -> arg_closed D j (Rec o ix) = true ->
-    subst (upn (n + r) s) (ih_ty ps P n r (j, o, ix))
-    = ih_ty (map (subst s) ps) (subst s P) n r (j, o, ix).
+
+  Lemma tele_closed_app b l1 l2 :
+    tele_closed b (l1 ++ l2) = tele_closed b l1 && tele_closed (b + length l1) l2.
   Proof.
-    intros hl hj hc. assert (e : n + r = (n - j + r) + j) by lia.
-    destruct o as [A|]; cbn [ih_ty arg_closed] in *; fold np in hc.
+    induction l1 as [|A l1 ih] in b |- *; cbn.
+    - rewrite Nat.add_0_r. reflexivity.
+    - rewrite ih, Nat.add_succ_r, andb_assoc. reflexivity.
+  Qed.
+
+  Lemma rec_ty_closed n ra : rec_closed D n ra = true -> closedb (np + n) (rec_ty d D n ra) = true.
+  Proof.
+    pose proof (vars_closed np) as hv. rewrite forallb_forall in hv.
+    destruct ra as [[A|] ix]; cbn [rec_closed rec_ty closedb]; fold np; intros h.
+    - apply andb_true_iff in h as [h1 h2]. rewrite h1. cbn.
+      rewrite h2, andb_true_r. rewrite forallb_forall. intros x hx.
+      apply in_map_iff in hx as [y [<- hy]].
+      replace (S (np + n)) with (S n + np) by lia. apply closedb_lift. auto.
+    - rewrite h, andb_true_r. rewrite forallb_forall. intros x hx.
+      apply in_map_iff in hx as [y [<- hy]].
+      replace (np + n) with (n + np) by lia. apply closedb_lift. auto.
+  Qed.
+
+  Lemma recs_tele_closed n r0 rs :
+    forallb (rec_closed D n) rs = true ->
+    tele_closed (np + n + r0) (mapi (fun r ra => lift r (rec_ty d D n ra)) r0 rs) = true.
+  Proof.
+    induction rs as [|ra rs ih] in r0 |- *; cbn; [reflexivity|].
+    intros h. apply andb_true_iff in h as [h1 h2].
+    replace (S (np + n + r0)) with (np + n + S r0) by lia. rewrite ih by exact h2.
+    rewrite andb_true_r. replace (np + n + r0) with (r0 + (np + n)) by lia.
+    apply closedb_lift, rec_ty_closed, h1.
+  Qed.
+
+  Lemma arg_tele_closed c :
+    tele_closed np (c_args c) = true -> forallb (rec_closed D (length (c_args c))) (c_recs c) = true ->
+    tele_closed np (arg_tele d D c) = true.
+  Proof.
+    intros h1 h2. unfold arg_tele. rewrite tele_closed_app, h1. cbn.
+    pose proof (recs_tele_closed _ 0 _ h2) as h. rewrite Nat.add_0_r in h. exact h.
+  Qed.
+
+  Lemma ih_ty_subst s ps P n m r ra :
+    length ps = np -> r < m -> rec_closed D n ra = true ->
+    subst (upn (n + (m + r)) s) (ih_ty ps P n m r ra)
+    = ih_ty (map (subst s) ps) (subst s P) n m r ra.
+  Proof.
+    intros hl hr hc. assert (e : n + (m + r) = (m + r) + n) by lia.
+    destruct ra as [[A|] ix]; cbn [ih_ty rec_closed] in *; fold np in hc.
     - apply andb_true_iff in hc as [hA hix]. cbn [subst]. f_equal.
-      + rewrite (subst_lift_at n r (n - j + r) j s) by exact e. rewrite inst_closed; auto.
-      + change (up (upn (n + r) s)) with (upn (S (n + r)) s).
+      + rewrite (subst_lift_at n (m + r) (m + r) n s) by exact e. rewrite inst_closed; auto.
+      + change (up (upn (n + (m + r)) s)) with (upn (S (n + (m + r))) s).
         rewrite apps_subst, map_app, map_map. f_equal.
-        * apply (subst_lift (S (n + r))).
+        * apply (subst_lift (S (n + (m + r)))).
         * f_equal.
-          -- apply map_ext_in. intros t ht. rewrite (subst_lift_under n r (n - j + r) j s) by exact e.
+          -- apply map_ext_in. intros t ht.
+             rewrite (subst_lift_under n (m + r) (m + r) n s) by exact e.
              rewrite forallb_forall in hix.
-             rewrite (inst_closed s ps (S j)); auto. rewrite Nat.add_succ_r. auto.
-          -- cbn [map subst]. rewrite (upn_lt (S (n + r)) s (n - j + r)), (upn_lt (S (n + r)) s 0) by lia. reflexivity.
+             rewrite (inst_closed s ps (S n)); auto. rewrite Nat.add_succ_r. auto.
+          -- cbn [map subst].
+             rewrite (upn_lt (S (n + (m + r))) s m), (upn_lt (S (n + (m + r))) s 0) by lia.
+             reflexivity.
     - rewrite apps_subst, map_app, map_map. f_equal.
       + apply subst_lift.
       + f_equal.
-        * apply map_ext_in. intros t ht. rewrite (subst_lift_at n r (n - j + r) j s) by exact e.
+        * apply map_ext_in. intros t ht.
+          rewrite (subst_lift_at n (m + r) (m + r) n s) by exact e.
           rewrite forallb_forall in hc. rewrite inst_closed; auto.
-        * cbn. rewrite upn_lt by lia. reflexivity.
+        * cbn [map subst]. rewrite upn_lt by lia. reflexivity.
   Qed.
 
-  Lemma ih_tele_subst s ps P n r0 rs :
-    length ps = np ->
-    Forall (fun '(j, o, ix) => j < n /\ arg_closed D j (Rec o ix) = true) rs ->
-    tele_subst (n + r0) s (mapi (ih_ty ps P n) r0 rs)
-    = mapi (ih_ty (map (subst s) ps) (subst s P) n) r0 rs.
+  Lemma ih_tele_subst s ps P n m r0 rs :
+    length ps = np -> r0 + length rs <= m -> forallb (rec_closed D n) rs = true ->
+    tele_subst (n + (m + r0)) s (mapi (ih_ty ps P n m) r0 rs)
+    = mapi (ih_ty (map (subst s) ps) (subst s P) n m) r0 rs.
   Proof.
-    intros hl h. induction h as [|[[j o] ix] rs [hj hc] h ih] in r0 |- *; cbn; [reflexivity|].
-    f_equal.
-    - apply ih_ty_subst; auto.
-    - rewrite <- Nat.add_succ_r. apply ih.
-  Qed.
-
-  Lemma recs_ok c :
-    args_closed D 0 (c_args c) = true ->
-    Forall (fun '(j, o, ix) => j < length (c_args c) /\ arg_closed D j (Rec o ix) = true)
-      (recs c).
-  Proof.
-    intros h. apply Forall_forall. intros [[j o] ix] hin.
-    destruct (recs_from_spec 0 (c_args c) j o ix h hin) as [h1 h2]. split; [lia | exact h2].
+    intros hl. induction rs as [|ra rs ih] in r0 |- *; cbn; [reflexivity|].
+    intros hm h. apply andb_true_iff in h as [h1 h2]. f_equal.
+    - apply ih_ty_subst; auto. lia.
+    - replace (S (n + (m + r0))) with (n + (m + S r0)) by lia. apply ih; auto. lia.
   Qed.
 
   Lemma branch_ty_subst s ps P k c :
-    length ps = np -> args_closed D 0 (c_args c) = true ->
+    length ps = np -> tele_closed np (c_args c) = true ->
+    forallb (rec_closed D (length (c_args c))) (c_recs c) = true ->
     forallb (closedb (np + length (c_args c))) (c_ret c) = true ->
     subst s (branch_ty d D ps P k c)
     = branch_ty d D (map (subst s) ps) (subst s P) k c.
   Proof.
-    intros hl ha hr. unfold branch_ty.
-    set (n := length (c_args c)). set (m := length (recs c)).
+    intros hl ha hrc hr. unfold branch_ty.
+    set (n := length (c_args c)). set (m := length (c_recs c)).
+    assert (hlt : length (inst_tele ps (arg_tele d D c)) = n + m).
+    { unfold inst_tele, arg_tele. rewrite mapi_length, length_app, mapi_length. reflexivity. }
     change (subst s) with (subst (upn 0 s)) at 1.
-    rewrite Pis_subst. unfold inst_tele, arg_tele. rewrite !mapi_length. f_equal.
-    - apply inst_tele_subst. rewrite hl. apply (arg_tele_closed 0). exact ha.
-    - cbn [Nat.add]. fold n. rewrite Pis_subst. unfold ih_tele. fold n. rewrite mapi_length. fold m. f_equal.
-      + pose proof (ih_tele_subst s ps P n 0 (recs c) hl (recs_ok c ha)) as e.
+    rewrite Pis_subst, hlt. f_equal.
+    - apply inst_tele_subst. rewrite hl, Nat.add_0_r. apply arg_tele_closed; auto.
+    - cbn [Nat.add]. rewrite Pis_subst.
+      assert (hli : length (ih_tele ps P c) = m) by (unfold ih_tele; apply mapi_length).
+      rewrite hli. f_equal.
+      + unfold ih_tele. fold n m.
+        pose proof (ih_tele_subst s ps P n m 0 (c_recs c) hl ltac:(lia) hrc) as e.
         rewrite Nat.add_0_r in e. exact e.
-      + rewrite apps_subst, map_app, map_map. f_equal.
+      + replace (n + m + m) with (n + (m + m)) by lia.
+        rewrite apps_subst, map_app, map_map. f_equal.
         * apply subst_lift.
         * f_equal.
           -- apply map_ext_in. intros t ht.
-             rewrite (subst_lift_at n m m n s) by lia.
+             rewrite (subst_lift_at n (m + m) (m + m) n s) by lia.
              rewrite forallb_forall in hr. rewrite inst_closed; auto.
           -- cbn [map subst]. f_equal. f_equal.
              ++ apply map_subst_lift.
              ++ rewrite map_map. apply map_ext_in. intros t ht.
-                rewrite (subst_lift_at n m m n s) by lia.
+                rewrite (subst_lift_at n (m + m) m (n + m) s) by lia.
                 f_equal. apply closed_upn.
-                pose proof (vars_closed n) as hv. rewrite forallb_forall in hv. auto.
+                pose proof (vars_closed (n + m)) as hv. rewrite forallb_forall in hv. auto.
+  Qed.
+
+  Lemma decl_closed_ctor c :
+    decl_closed D = true -> In c (d_ctors D) ->
+    tele_closed np (c_args c) = true
+    /\ forallb (rec_closed D (length (c_args c))) (c_recs c) = true
+    /\ forallb (closedb (np + length (c_args c))) (c_ret c) = true.
+  Proof.
+    intros hc hin. unfold decl_closed in hc. fold np in hc.
+    apply andb_true_iff in hc as [_ hc]. rewrite forallb_forall in hc.
+    specialize (hc c hin). cbn in hc. repeat rewrite andb_true_iff in hc. tauto.
   Qed.
 
   Lemma branch_tys_subst s ps P :
     length ps = np -> decl_closed D = true ->
     tele_subst 0 s (branch_tys d D ps P) = branch_tys d D (map (subst s) ps) (subst s P).
   Proof.
-    intros hl hc. unfold decl_closed in hc. fold np in hc.
-    apply andb_true_iff in hc as [_ hc]. rewrite forallb_forall in hc.
+    intros hl hc. pose proof (decl_closed_ctor) as hcc.
     unfold branch_tys. generalize 0 as k0.
-    induction (d_ctors D) as [|c cs ih]; intros k0; cbn; [reflexivity|]. f_equal.
+    assert (hin : forall c, In c (d_ctors D) -> In c (d_ctors D)) by auto.
+    revert hin. generalize (d_ctors D) at 1 3 4 as cs.
+    intros cs hin. induction cs as [|c cs ih]; intros k0; cbn; [reflexivity|]. f_equal.
     - rewrite subst_lift. f_equal.
-      pose proof (hc c (or_introl eq_refl)) as hcc. apply andb_true_iff in hcc as [ha hr].
+      destruct (hcc c hc (hin c (or_introl eq_refl))) as (h1 & h2 & h3).
       apply branch_ty_subst; auto.
-    - apply ih. intros c' h'. apply hc. right. exact h'.
+    - apply ih. intros c' h'. apply hin. right. exact h'.
   Qed.
 
-  Lemma ret_subst s ps xs ret :
-    forallb (closedb (length ps + length xs)) ret = true ->
-    map (subst s) (map (subst (inst (ps ++ xs))) ret)
-    = map (subst (inst (map (subst s) ps ++ map (subst s) xs))) ret.
+  Lemma con_ret_subst s c ps xs :
+    length ps = np -> length (c_args c) <= length xs ->
+    forallb (closedb (np + length (c_args c))) (c_ret c) = true ->
+    map (subst s) (con_ret c ps xs) = con_ret c (map (subst s) ps) (map (subst s) xs).
   Proof.
-    intros h. rewrite map_map. apply map_ext_in. intros t ht.
-    rewrite inst_subst0, <- map_app, (closed_upn (length (ps ++ xs)) s t); [reflexivity|].
-    rewrite length_app. rewrite forallb_forall in h. auto.
+    intros hl hx h. unfold con_ret. rewrite map_map. apply map_ext_in. intros t ht.
+    rewrite inst_subst0, map_app, firstn_map.
+    rewrite (closed_upn (length (ps ++ firstn (length (c_args c)) xs)) s t); [reflexivity|].
+    rewrite length_app, length_firstn, hl. replace (Nat.min _ _) with (length (c_args c)) by lia.
+    rewrite forallb_forall in h. auto.
   Qed.
 
-  Lemma ih_val_subst s ps P bs xs j o ix :
-    length ps = np -> j < length xs -> arg_closed D j (Rec o ix) = true ->
-    subst s (ih_val d ps P bs xs (j, o, ix))
-    = ih_val d (map (subst s) ps) (subst s P) (map (subst s) bs) (map (subst s) xs) (j, o, ix).
+  Lemma ih_val_subst s ps P bs n xs r ra :
+    length ps = np -> n + r < length xs -> rec_closed D n ra = true ->
+    subst s (ih_val d ps P bs n xs r ra)
+    = ih_val d (map (subst s) ps) (subst s P) (map (subst s) bs) n (map (subst s) xs) r ra.
   Proof.
     intros hl hj hc. unfold ih_val.
-    assert (hpre : length (ps ++ firstn j xs) = np + j)
+    assert (hpre : length (ps ++ firstn n xs) = np + n)
       by (rewrite length_app, length_firstn; lia).
-    assert (hx : subst s (nth j xs U) = nth j (map (subst s) xs) U)
+    assert (hx : subst s (nth (n + r) xs U) = nth (n + r) (map (subst s) xs) U)
       by (change U with (subst s U) at 2; rewrite map_nth; reflexivity).
-    assert (hp : map (subst s) (ps ++ firstn j xs) = map (subst s) ps ++ firstn j (map (subst s) xs))
+    assert (hp : map (subst s) (ps ++ firstn n xs) = map (subst s) ps ++ firstn n (map (subst s) xs))
       by (rewrite map_app, firstn_map; reflexivity).
-    destruct o as [A|]; cbn [arg_closed] in hc; fold np in hc.
+    destruct ra as [[A|] ix]; cbn [rec_closed] in hc; fold np in hc.
     - apply andb_true_iff in hc as [_ hix]. cbn [subst]. f_equal. f_equal.
       + rewrite !map_map. apply map_ext. intros. apply (subst_lift 1).
       + apply (subst_lift 1).
       + rewrite !map_map. apply map_ext. intros. apply (subst_lift 1).
       + rewrite map_map. apply map_ext_in. intros t ht.
-        rewrite (inst_subst s _ 1), hp, (closed_upn (1 + length (ps ++ firstn j xs)) s t);
+        rewrite (inst_subst s _ 1), hp, (closed_upn (1 + length (ps ++ firstn n xs)) s t);
           [reflexivity|].
-        rewrite hpre. rewrite forallb_forall in hix. replace (1 + (np + j)) with (S (np + j)) by lia.
+        rewrite hpre. rewrite forallb_forall in hix. replace (1 + (np + n)) with (S (np + n)) by lia.
         auto.
       + cbn [subst]. f_equal. rewrite <- hx. apply (subst_lift 1).
     - cbn [subst]. f_equal.
       + rewrite map_map. apply map_ext_in. intros t ht.
-        rewrite inst_subst0, hp, (closed_upn (length (ps ++ firstn j xs)) s t); [reflexivity|].
+        rewrite inst_subst0, hp, (closed_upn (length (ps ++ firstn n xs)) s t); [reflexivity|].
         rewrite hpre. rewrite forallb_forall in hc. auto.
       + exact hx.
   Qed.
 
   Lemma ih_vals_subst s ps P bs c xs :
-    length ps = np -> length xs = length (c_args c) -> args_closed D 0 (c_args c) = true ->
+    length ps = np -> length xs = length (c_args c) + length (c_recs c) ->
+    forallb (rec_closed D (length (c_args c))) (c_recs c) = true ->
     map (subst s) (ih_vals d ps P bs c xs)
     = ih_vals d (map (subst s) ps) (subst s P) (map (subst s) bs) c (map (subst s) xs).
   Proof.
-    intros hl hx ha. unfold ih_vals. rewrite map_map. apply map_ext_in.
-    intros [[j o] ix] hin. pose proof (recs_ok c ha) as h. rewrite Forall_forall in h.
-    destruct (h _ hin) as [h1 h2]. apply ih_val_subst; auto. lia.
+    intros hl hx ha. unfold ih_vals.
+    assert (hm : forall r0 rs, r0 + length rs <= length (c_recs c) ->
+      forallb (rec_closed D (length (c_args c))) rs = true ->
+      map (subst s) (mapi (ih_val d ps P bs (length (c_args c)) xs) r0 rs)
+      = mapi (ih_val d (map (subst s) ps) (subst s P) (map (subst s) bs) (length (c_args c))
+                (map (subst s) xs)) r0 rs).
+    { intros r0 rs. induction rs as [|ra rs ih] in r0 |- *; cbn; [reflexivity|].
+      intros h1 h2. apply andb_true_iff in h2 as [h2 h3]. f_equal.
+      - apply ih_val_subst; auto. lia.
+      - apply ih; auto. lia. }
+    apply hm; [lia | exact ha].
   Qed.
 End Schema.
 ```
@@ -1407,13 +1478,11 @@ Section Stability.
 
   Lemma closed_ctor d k D c :
     ctor_of Σ d k D c ->
-    args_closed D 0 (c_args c) = true
+    tele_closed (length (d_pars D)) (c_args c) = true
+    /\ forallb (rec_closed D (length (c_args c))) (c_recs c) = true
     /\ forallb (closedb (length (d_pars D) + length (c_args c))) (c_ret c) = true.
   Proof.
-    intros [h1 h2]. pose proof (closed_sig d D h1) as hc. unfold decl_closed in hc.
-    repeat rewrite andb_true_iff in hc. destruct hc as [_ hc].
-    rewrite forallb_forall in hc. apply nth_error_In in h2.
-    specialize (hc c h2). apply andb_true_iff in hc. exact hc.
+    intros [h1 h2]. apply decl_closed_ctor; [apply (closed_sig d D h1) | eapply nth_error_In; eauto].
   Qed.
 
   Theorem subst_judgments :
@@ -1458,15 +1527,15 @@ Section Stability.
       + specialize (H _ _ H1). rewrite tele_closed_subst in H by exact hp. exact H.
       + specialize (H0 _ _ H1). rewrite tele_closed_subst in H0 by (rewrite hl; exact hi).
         exact H0.
-    - destruct (closed_ctor _ _ _ _ c0) as [ha hr].
+    - destruct (closed_ctor _ _ _ _ c0) as (ha & hrc & hr).
       destruct c0 as [hd hk]. destruct (closed_parts _ _ hd) as [hp hi].
       pose proof (tys_length _ _ _ _ _ t) as hl. pose proof (tys_length _ _ _ _ _ t0) as hx.
-      unfold arg_tele in hx. rewrite mapi_length in hx.
-      rewrite ret_subst by (rewrite hl, hx; exact hr).
+      unfold arg_tele in hx. rewrite length_app, mapi_length in hx.
+      rewrite (con_ret_subst D) by (rewrite ?hl; auto; lia).
       eapply ty_Con; [split; eassumption | |].
       + specialize (H _ _ H1). rewrite tele_closed_subst in H by exact hp. exact H.
       + specialize (H0 _ _ H1). rewrite tele_closed_subst in H0; [exact H0|].
-        rewrite hl. pose proof (arg_tele_closed d D 0 _ ha) as h. rewrite Nat.add_0_r in h. exact h.
+        rewrite hl. apply arg_tele_closed; auto.
     - destruct (closed_parts _ _ e) as [hp hi].
       pose proof (tys_length _ _ _ _ _ t0) as hl.
       rewrite apps_subst, map_app. cbn [map].
@@ -1497,15 +1566,15 @@ Section Stability.
       + specialize (H _ _ H1). rewrite tele_closed_subst in H by exact hp. exact H.
       + specialize (H0 _ _ H1). rewrite tele_closed_subst in H0 by (rewrite hl; exact hi).
         exact H0.
-    - destruct (closed_ctor _ _ _ _ c0) as [ha hr].
+    - destruct (closed_ctor _ _ _ _ c0) as (ha & hrc & hr).
       destruct c0 as [hd hk]. destruct (closed_parts _ _ hd) as [hp hi].
       pose proof (eqs_length _ _ _ _ _ _ e) as hl. pose proof (eqs_length _ _ _ _ _ _ e0) as hx.
-      unfold arg_tele in hx. rewrite mapi_length in hx.
-      rewrite ret_subst by (rewrite hl, hx; exact hr).
+      unfold arg_tele in hx. rewrite length_app, mapi_length in hx.
+      rewrite (con_ret_subst D) by (rewrite ?hl; auto; lia).
       eapply eq_Con; [split; eassumption | |].
       + specialize (H _ _ H1). rewrite tele_closed_subst in H by exact hp. exact H.
       + specialize (H0 _ _ H1). rewrite tele_closed_subst in H0; [exact H0|].
-        rewrite hl. pose proof (arg_tele_closed d D 0 _ ha) as h. rewrite Nat.add_0_r in h. exact h.
+        rewrite hl. apply arg_tele_closed; auto.
     - destruct (closed_parts _ _ e) as [hp hi].
       pose proof (eqs_length _ _ _ _ _ _ e0) as hl.
       rewrite apps_subst, map_app. cbn [map].
@@ -1516,12 +1585,12 @@ Section Stability.
       + specialize (H2 _ _ H4). rewrite tele_closed_subst in H2 by (rewrite hl; exact hi).
         exact H2.
     - subst is.
-      destruct (closed_ctor _ _ _ _ c0) as [ha hr].
+      destruct (closed_ctor _ _ _ _ c0) as (ha & hrc & hr).
       destruct c0 as [hd hk]. destruct (closed_parts _ _ hd) as [hp hi].
       pose proof (tys_length _ _ _ _ _ t) as hl. pose proof (tys_length _ _ _ _ _ t2) as hx.
-      unfold arg_tele in hx. rewrite mapi_length in hx.
+      unfold arg_tele in hx. rewrite length_app, mapi_length in hx.
       rewrite !apps_subst, !map_app, (ih_vals_subst d D) by eauto. cbn [map subst].
-      rewrite !ret_subst by (rewrite hl, hx; exact hr).
+      rewrite !(con_ret_subst D) by (rewrite ?hl; auto; lia).
       refine (eq_iota _ _ d k D c (map (subst s) ps) (subst s P) (map (subst s) bs)
                 (subst s b) (map (subst s) xs) _ _ _ _ _ _).
       + split; eassumption.
@@ -1530,7 +1599,7 @@ Section Stability.
       + rewrite <- branch_tys_subst by eauto. apply (H1 _ _ H3).
       + rewrite nth_error_map, e. reflexivity.
       + specialize (H2 _ _ H3). rewrite tele_closed_subst in H2; [exact H2|].
-        rewrite hl. pose proof (arg_tele_closed d D 0 _ ha) as h. rewrite Nat.add_0_r in h. exact h.
+        rewrite hl. apply arg_tele_closed; auto.
     (* tys *)
     - apply tys_nil. eauto.
     - apply tys_cons.
@@ -1647,4 +1716,225 @@ Section Substitution.
     intros hw hu ht. eapply (proj1 (proj2 (proj2 subst_judgments'))); eauto using subst_ok_one.
   Qed.
 End Substitution.
+
+(** ** Weakening of the signature *)
+
+Section SigWeakening.
+  Variables Σ' Σ : list decl.
+  Hypothesis prefix : forall e D, nth_error Σ' e = Some D -> nth_error Σ e = Some D.
+
+  Lemma ctor_of_prefix d k D c : ctor_of Σ' d k D c -> ctor_of Σ d k D c.
+  Proof. intros [h1 h2]. split; auto. Qed.
+
+  Theorem sig_weaken :
+    (forall Γ, wf_ctx Σ' Γ -> wf_ctx Σ Γ) /\
+    (forall Γ A, wf_ty Σ' Γ A -> wf_ty Σ Γ A) /\
+    (forall Γ t A, ty Σ' Γ t A -> ty Σ Γ t A) /\
+    (forall Γ A B, eq_ty Σ' Γ A B -> eq_ty Σ Γ A B) /\
+    (forall Γ t u A, eq Σ' Γ t u A -> eq Σ Γ t u A) /\
+    (forall Γ pre ts D, tys Σ' Γ pre ts D -> tys Σ Γ pre ts D) /\
+    (forall Γ pre ts ts' D, eqs Σ' Γ pre ts ts' D -> eqs Σ Γ pre ts ts' D).
+  Proof.
+    apply judg_mut; intros;
+      [ eapply wf_nil | eapply wf_cons | eapply wf_U | eapply wf_Pi | eapply wf_small
+      | eapply ty_var | eapply ty_Pi | eapply ty_lam | eapply ty_app | eapply ty_Ind
+      | eapply ty_Con | eapply ty_Elim | eapply ty_conv
+      | eapply eq_ty_U | eapply eq_ty_Pi | eapply eq_ty_small | eapply eq_ty_sym | eapply eq_ty_trans
+      | eapply eq_refl | eapply eq_sym | eapply eq_trans | eapply eq_conv | eapply eq_Pi
+      | eapply eq_lam | eapply eq_app | eapply eq_beta | eapply eq_eta | eapply eq_Ind
+      | eapply eq_Con | eapply eq_Elim | eapply eq_iota
+      | eapply tys_nil | eapply tys_cons | eapply eqs_nil | eapply eqs_cons ];
+      eauto using ctor_of_prefix.
+  Qed.
+
+  Lemma small_weaken Γ D : small Σ' Γ D -> small Σ Γ D.
+  Proof.
+    induction 1; constructor; auto; apply sig_weaken; auto.
+  Qed.
+End SigWeakening.
+
+Lemma firstn_prefix (Σ : list decl) d e D : nth_error (firstn d Σ) e = Some D -> nth_error Σ e = Some D.
+Proof.
+  revert Σ e. induction d as [|d ih]; intros [|D' Σ] [|e] h; cbn in *; try discriminate; auto.
+Qed.
+```
+
+### Model.v
+
+```coq
+(** Scratch, experiment "Inductive families on a small system", variant
+    (A): a model of closed terms. A reducible pair of closed types comes
+    with the relation it relates their terms by, as D5's relation does;
+    a relation holds of terms judgmentally equal at the type, with the
+    behaviour of its case. A family's case relates two terms when both
+    are judgmentally equal to the same constructor, with related
+    arguments: the non-recursive ones by relations the case carries,
+    one for each argument type at each related prefix, and the
+    recursive ones by the family's relation again, an inductive
+    predicate. *)
+From Stdlib Require Import List.
+Import ListNotations.
+From IF Require Import Syntax Typing.
+
+Definition Rel := tm -> tm -> Prop.
+Definition RelEquiv (R R' : Rel) : Prop := forall a b, R a b <-> R' a b.
+
+(** [PreRel RA j pre pre']: the prefixes [pre] and [pre'] of [j]
+    non-recursive arguments are related, each argument by the relation
+    [RA j pre pre'] of its type at the prefix before it. *)
+Inductive PreRel (RA : nat -> list tm -> list tm -> Rel) : nat -> list tm -> list tm -> Prop :=
+| pre_nil : PreRel RA 0 [] []
+| pre_snoc j pre pre' x x' :
+    PreRel RA j pre pre' -> RA j pre pre' x x' -> PreRel RA (S j) (pre ++ [x]) (pre' ++ [x']).
+
+(** [TeleRel L Δ pre pre' ts ts']: the lists [ts] and [ts'] are related
+    at the telescope [Δ], instantiated by [pre] and [pre'], each entry
+    by a relation that [L] gives its two instances. *)
+Inductive TeleRel (L : tm -> tm -> Rel -> Prop) :
+    list tm -> list tm -> list tm -> list tm -> list tm -> Prop :=
+| tr_nil pre pre' : TeleRel L [] pre pre' [] []
+| tr_cons A Δ pre pre' t t' ts ts' R :
+    L (subst (inst pre) A) (subst (inst pre') A) R -> R t t' ->
+    TeleRel L Δ (pre ++ [t]) (pre' ++ [t']) ts ts' ->
+    TeleRel L (A :: Δ) pre pre' (t :: ts) (t' :: ts').
+
+Section Model.
+  Variable Σ : list decl.
+  Notation conv A B := (eq_ty Σ [] A B).
+  Notation teq t u A := (eq Σ [] t u A).
+
+  (** ** A family's relation *)
+
+  Section Family.
+    Variables (d : nat) (D : decl) (ps ps' : list tm).
+    (** [RA k j pre pre']: the relation of the [j]-th non-recursive
+        argument's type of constructor [k] at the prefixes; [RD k r xs
+        xs']: that of the domain of its [r]-th recursive argument, at
+        its non-recursive arguments. *)
+    Variables (RA RD : nat -> nat -> list tm -> list tm -> Rel).
+
+    Inductive IndRel : list tm -> list tm -> tm -> tm -> Prop :=
+    | ir_con is is' t t' k c xs xs' ys ys' :
+        nth_error (d_ctors D) k = Some c ->
+        teq t (Con d k ps (xs ++ ys)) (Ind d ps is) ->
+        teq t' (Con d k ps' (xs' ++ ys')) (Ind d ps' is') ->
+        PreRel (RA k) (length (c_args c)) xs xs' ->
+        RecRel k xs xs' 0 (c_recs c) ys ys' ->
+        IndRel is is' t t'
+    with RecRel : nat -> list tm -> list tm -> nat -> list recarg -> list tm -> list tm -> Prop :=
+    | rr_nil k xs xs' r : RecRel k xs xs' r [] [] []
+    | rr_fin k xs xs' r ix rs y y' ys ys' :
+        IndRel (map (subst (inst (ps ++ xs))) ix) (map (subst (inst (ps' ++ xs'))) ix) y y' ->
+        RecRel k xs xs' (S r) rs ys ys' ->
+        RecRel k xs xs' r ((None, ix) :: rs) (y :: ys) (y' :: ys')
+    | rr_inf k xs xs' r A ix rs y y' ys ys' :
+        (forall a a', RD k r xs xs' a a' ->
+           IndRel (map (subst (inst (ps ++ xs ++ [a]))) ix)
+             (map (subst (inst (ps' ++ xs' ++ [a']))) ix) (app y a) (app y' a')) ->
+        RecRel k xs xs' (S r) rs ys ys' ->
+        RecRel k xs xs' r ((Some A, ix) :: rs) (y :: ys) (y' :: ys').
+  End Family.
+
+  (** ** The relation *)
+
+  (** [LR rec A B R]: the closed types [A] and [B] are equal reducible
+      types, whose terms [R] relates; [rec], when given, is the relation
+      of the small types, which the universe's case decodes. *)
+  Inductive LR (rec : option (tm -> tm -> Rel -> Prop)) : tm -> tm -> Rel -> Prop :=
+  | LRU A B R L0 :
+      rec = Some L0 -> conv A U -> conv B U ->
+      RelEquiv R (fun a b => teq a b U /\ exists Ra, L0 a b Ra) ->
+      LR rec A B R
+  | LRPi A B R A0 B0 A1 B1 RA RB :
+      conv A (Pi A0 B0) -> conv B (Pi A1 B1) ->
+      LR rec A0 A1 RA ->
+      (forall a b, RA a b -> LR rec (subst1 a B0) (subst1 b B1) (RB a b)) ->
+      RelEquiv R (fun f g => teq f g (Pi A0 B0) /\
+                             forall a b, RA a b -> RB a b (app f a) (app g b)) ->
+      LR rec A B R
+  | LRInd A B R d D ps ps' is is' RA RD :
+      conv A (Ind d ps is) -> conv B (Ind d ps' is') ->
+      nth_error Σ d = Some D ->
+      eqs Σ [] [] ps ps' (d_pars D) ->
+      TeleRel (LR rec) (d_idx D) ps ps' is is' ->
+      (** The non-recursive arguments' types at related prefixes. *)
+      (forall k c j pre pre', nth_error (d_ctors D) k = Some c -> j < length (c_args c) ->
+         PreRel (RA k) j pre pre' ->
+         LR rec (subst (inst (ps ++ pre)) (nth j (c_args c) U))
+           (subst (inst (ps' ++ pre')) (nth j (c_args c) U)) (RA k j pre pre')) ->
+      (** The return indices, the recursive arguments' indices and
+          their domains, at related non-recursive arguments. *)
+      (forall k c xs xs', nth_error (d_ctors D) k = Some c ->
+         PreRel (RA k) (length (c_args c)) xs xs' ->
+         TeleRel (LR rec) (d_idx D) ps ps'
+           (map (subst (inst (ps ++ xs))) (c_ret c)) (map (subst (inst (ps' ++ xs'))) (c_ret c))) ->
+      (forall k c xs xs' r ix, nth_error (d_ctors D) k = Some c ->
+         PreRel (RA k) (length (c_args c)) xs xs' -> nth_error (c_recs c) r = Some (None, ix) ->
+         TeleRel (LR rec) (d_idx D) ps ps'
+           (map (subst (inst (ps ++ xs))) ix) (map (subst (inst (ps' ++ xs'))) ix)) ->
+      (forall k c xs xs' r A0 ix, nth_error (d_ctors D) k = Some c ->
+         PreRel (RA k) (length (c_args c)) xs xs' -> nth_error (c_recs c) r = Some (Some A0, ix) ->
+         LR rec (subst (inst (ps ++ xs)) A0) (subst (inst (ps' ++ xs')) A0) (RD k r xs xs')) ->
+      (forall k c xs xs' r A0 ix a a', nth_error (d_ctors D) k = Some c ->
+         PreRel (RA k) (length (c_args c)) xs xs' -> nth_error (c_recs c) r = Some (Some A0, ix) ->
+         RD k r xs xs' a a' ->
+         TeleRel (LR rec) (d_idx D) ps ps'
+           (map (subst (inst (ps ++ xs ++ [a]))) ix) (map (subst (inst (ps' ++ xs' ++ [a']))) ix)) ->
+      RelEquiv R (IndRel d D ps ps' RA RD is is') ->
+      LR rec A B R.
+
+  (** The small types, and all types. *)
+  Definition LR0 : tm -> tm -> Rel -> Prop := LR None.
+  Definition LR1 : tm -> tm -> Rel -> Prop := LR (Some LR0).
+End Model.
+```
+
+### ModelExamples.v
+
+```coq
+(** Scratch, experiment "Inductive families on a small system", variant
+    (A): the natural numbers in the model of closed terms. *)
+From Stdlib Require Import List Lia.
+Import ListNotations.
+From IF Require Import Syntax Typing Examples Model.
+
+Definition noRel : nat -> nat -> list tm -> list tm -> Rel := fun _ _ _ _ _ _ => False.
+Definition NatRel : Rel := IndRel Σ0 0 natD [] [] noRel noRel [] [].
+
+Lemma N_red : LR0 Σ0 N N NatRel.
+Proof.
+  assert (h0 : wf_ctx Σ0 []) by constructor.
+  eapply (LRInd Σ0 None N N NatRel 0 natD [] [] [] [] noRel noRel).
+  - apply eq_ty_small, eq_refl, ty_N, h0.
+  - apply eq_ty_small, eq_refl, ty_N, h0.
+  - reflexivity.
+  - constructor. exact h0.
+  - constructor.
+  - intros k c j pre pre' hk hj. destruct k as [|[|k]]; cbn in hk; [| | destruct k; discriminate]; inversion hk; subst; cbn in hj; lia.
+  - intros k c xs xs' hk _. destruct k as [|[|k]]; cbn in hk; [| | destruct k; discriminate]; inversion hk; subst; constructor.
+  - intros k c xs xs' r ix hk _ hr. destruct k as [|[|k]]; cbn in hk; [| | destruct k; discriminate]; inversion hk; subst;
+      destruct r as [|r]; cbn in hr; try (destruct r; discriminate); inversion hr; subst; constructor.
+  - intros k c xs xs' r A0 ix hk _ hr. destruct k as [|[|k]]; cbn in hk; [| | destruct k; discriminate]; inversion hk; subst;
+      destruct r as [|r]; cbn in hr; try (destruct r; discriminate); inversion hr.
+  - intros k c xs xs' r A0 ix a a' hk _ hr. destruct k as [|[|k]]; cbn in hk; [| | destruct k; discriminate]; inversion hk; subst;
+      destruct r as [|r]; cbn in hr; try (destruct r; discriminate); inversion hr.
+  - intros a b. reflexivity.
+Qed.
+
+Lemma zero_red : NatRel zero zero.
+Proof.
+  assert (h0 : wf_ctx Σ0 []) by constructor.
+  apply (ir_con _ _ _ _ _ _ _ _ _ _ _ 0 {| c_args := []; c_recs := []; c_ret := [] |} [] [] [] []);
+    [reflexivity | | | constructor | constructor]; apply eq_refl, ty_zero, h0.
+Qed.
+
+Lemma one_red : NatRel (succ zero) (succ zero).
+Proof.
+  assert (h0 : wf_ctx Σ0 []) by constructor.
+  apply (ir_con _ _ _ _ _ _ _ _ _ _ _ 1 {| c_args := []; c_recs := [(None, [])]; c_ret := [] |}
+           [] [] [zero] [zero]);
+    [reflexivity | | | constructor | ].
+  1, 2: apply eq_refl, ty_succ; [apply ty_zero|]; exact h0.
+  constructor; [exact zero_red | constructor].
+Qed.
 ```

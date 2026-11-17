@@ -922,7 +922,12 @@ runs before the work that depends on it
   weakening and substitution of every judgment, by one induction for
   any class of substitutions; the schema's computed types commute with
   substitution given each declaration's scoping, at 200 lines, and its
-  six cases of the induction take 62 of 248.
+  six cases of the induction take 62 of 248. Batch 3, 2026-11-16: the
+  schema revised so that no argument type depends on a recursive
+  argument, which makes the model definable family by family; the
+  model of closed terms defined, in `Prop`, the family's case an
+  inductive relation with its argument types' relations as premises,
+  58 lines against Π's 7, checked on ℕ.
 
 ## Coherence defects
 

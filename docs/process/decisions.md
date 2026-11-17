@@ -73,6 +73,25 @@ or "below", it means the backlog of its date, which
   coherence slot as `selecting-work.md` ranks it (item 1, a coherence
   defect of the map). Recorded as a defect in the map's "Coherence
   defects" section, its parts in `docs/plans/certificates.md`.
+- 2026-11-16: the shape of a constructor in variant (A) of the
+  experiment "Inductive families on a small system"
+  (`docs/experiments/inductive-families.md`, batch 3). Options: (a)
+  arguments in any order, a non-recursive one's type depending on
+  earlier recursive ones, as Rocq allows; (b) the non-recursive
+  arguments first, then the recursive ones, whose domains and indices,
+  like the return indices, depend on the parameters and the
+  non-recursive arguments only, with a declaration typed over the
+  signature before it. Chosen: (b). Under (a) the model's case for a
+  family needs its argument types' meanings at prefixes holding the
+  family's own elements, and the declaration's derivations live in
+  contexts holding the family, so the model cannot be built family by
+  family; a type before the family cannot take the family's elements,
+  so (a)'s extra dependence is only trivial (`(λ _. ℕ) v`), and no
+  family the owner's items 8 and 9 name needs it. Reversing it costs
+  the experiment's scratch files; it stops being cheap when D5's
+  variant is built on (b). Decided under the reversible-decision
+  rule; the owner may overturn it.
+
 - 2026-11-16: how item 8 of the owner's decision below (inductive
   families, experiment first) is run. Options for where: (a) a small
   system as a directory under `theories/`, which needs a row in
