@@ -887,18 +887,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `_stability1` in `TypingProperties/SubstConsequences.v` of D1, D2
-  and D2-W keeps LogRel-Coq's premise `[Γ |- A']`, which its proof
-  discards (`intros hA _`) since d39b0718 proved it by `LibLogRel`'s
-  `SubstStability.stability1`, whose premises are `[Γ |- A]` and
-  `[Γ |- A ≅ A']`; D3's and D5's `_stability1` already state those
-  two. Each use of `_stability1` in D1's, D2's and D2-W's
-  `TypingProperties/Boundary.v` (four in D1, eight in each of the
-  others) and `ConvCtx.v` (one each) proves a premise nothing needs. Fixing it
-  states the lemma as the library does, and as D3 and D5 do. Nothing
-  outside those files builds on it. Fix in one batch: drop the premise
-  in the three systems, keeping D2's and D2-W's identical files
-  identical, and adjust the callers.
 - D2's and D2-W's `Fundamental/CasesId.v` require
   `LibLogRel.HoistLetIn`, whose tactic `hoist_let_in` they stopped using
   when 605cf52d moved J's validity and its fundamental cases into

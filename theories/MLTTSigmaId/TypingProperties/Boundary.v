@@ -118,13 +118,13 @@ Section Boundary.
       split.
       all: constructor ; tea.
       eapply _stability1.
-      3: now symmetry.
+      2: now symmetry.
       all: eassumption.
     - intros * ? _ ? [] ? []; split.
       1: gen_typing.
       constructor; tea.
       eapply _stability1.
-      3: now symmetry.
+      2: now symmetry.
       all: tea.
     - intros; prod_hyp_splitter; split; econstructor; tea; now eapply wfTermConv.
     - intros * ? [].
@@ -142,7 +142,7 @@ Section Boundary.
       + now econstructor.
       + econstructor ; tea.
         eapply _stability1.
-        4: eassumption.
+        3: eassumption.
         all: econstructor ; tea.
         now symmetry.
     - intros * ? [] ? [].
@@ -211,7 +211,7 @@ Section Boundary.
       1: gen_typing.
       constructor; tea.
       eapply _stability1.
-      3: symmetry; gen_typing.
+      2: symmetry; gen_typing.
       all: gen_typing.
     - intros ** ; prod_hyp_splitter.
       split.

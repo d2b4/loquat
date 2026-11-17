@@ -498,9 +498,7 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
      `SubstProperties.v` since 2026-11-16, are retired in parts, each
      having the callers use the library's lemma:
      - `ctx_refl`, `_stability1` and the wrappers of `Stability.v` in
-       D1, D2 and D2-W (with the map's coherence entry on
-       `_stability1`'s premise), and those of `Stability.v` in D3 and
-       D5;
+       D1, D2 and D2-W, and those of `Stability.v` in D3 and D5;
      - `typing_subst1` and `typing_subst2` in D1, D2 and D2-W (about
        260 caller lines);
      - `SubstitutionBasics.v` and `subst_refl` of

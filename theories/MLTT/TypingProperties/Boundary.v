@@ -72,7 +72,7 @@ Section Boundary.
       split.
       all: constructor ; tea.
       eapply _stability1.
-      3: now symmetry.
+      2: now symmetry.
       all: eassumption.
     - intros * ? [].
       split.
@@ -89,7 +89,7 @@ Section Boundary.
       + now econstructor.
       + econstructor ; tea.
         eapply _stability1.
-        4: eassumption.
+        3: eassumption.
         all: econstructor ; tea.
         now symmetry.
     - intros * ? [] ? [].
