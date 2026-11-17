@@ -5,11 +5,11 @@
     normalise is accessible for reduction, and recursion on that
     accessibility computes its normal form, without axioms. Every
     well-formed type and well-typed term then normalises in [Type].
-    The normal form computes by [vm_compute]: the proofs are
-    transparent, and the recursion is guarded by [Acc_intro_generator]
-    on [ored_n], reduction between normalising terms, which is
-    well-founded without a premise; the guard's layers stand in for
-    the opaque accessibility proof.
+    The recursion, and its guard by [Acc_intro_generator] so that the
+    normal form computes by [vm_compute], are LibLogRel's
+    NormalisationType, generic over the terms; this file gives the
+    deciders of one step and of weak-head normality, by induction on
+    the terms.
 
     Source: Written here, following the Type-valued normalisation of
     LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard, Pédrot and Pujet,
@@ -29,6 +29,7 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import DeclarativeTyping DeclarativeInstances.
 From Loquat.MLTTTarget.TypingProperties Require Import
   NormalisationDefinition Normalisation.
+From Loquat.LibLogRel Require NormalisationType.
 
 Import DeclarativeTypingData.
 
@@ -69,47 +70,13 @@ Defined. (* computes: a decider, run by reduction *)
 
 (** ** Normal forms from normalisation in [Prop] *)
 
-Definition ored_inv (u t : term) : Prop := inhabited ([t ⤳ u]).
-
-Lemma normalising_acc t : normalising t -> Acc ored_inv t.
-Proof.
-  intros [nf r w]; induction r as [|t t' nf o r IH].
-  - constructor; intros u [h]; exfalso; now eapply whnf_nored.
-  - constructor; intros u [h].
-    rewrite <- (ored_det o h); now apply IH.
-Qed.
-
-(** Reduction restricted to normalising terms is well-founded; guarded
-    by [Acc_intro_generator], recursion on it computes. *)
-Definition ored_n (u t : term) : Prop :=
-  ored_inv u t /\ inhabited (normalising t).
-
-Lemma ored_n_wf : well_founded ored_n.
-Proof.
-  intros t; constructor; intros u [o [h]].
-  pose proof (normalising_acc t h) as a.
-  destruct a as [a]; specialize (a u o); clear o.
-  induction a as [u _ IH]; constructor; intros v hv; exact (IH v (proj1 hv)).
-Qed.
-
-Theorem normalising_type t : inhabited (normalising t) -> normalising t.
-Proof.
-  intros h.
-  pose proof (Acc_intro_generator 40 ored_n_wf t) as a.
-  induction a as [t _ IH] in h |- *.
-  destruct (ored_dec t) as [[u o]|n].
-  - assert (hu : inhabited (normalising u)).
-    { destruct h as [[nf r w]]; constructor.
-      destruct r as [|t t' nf o' r].
-      + exfalso; now eapply whnf_nored.
-      + rewrite (ored_det o o'); now exists nf. }
-    destruct (IH u (conj (inhabits o) h) hu) as [nf r w].
-    exists nf; [now econstructor|exact w].
-  - destruct (whnf_dec t) as [w|w].
-    + exists t; [constructor|exact w].
-    + exfalso; destruct h as [[nf r w']].
-      destruct r as [|t t' nf o' r]; [exact (w w')|exact (n _ o')].
-Defined. (* data: a normal form in Type, computed by reduction *)
+(** LibLogRel's, at this system's reduction: its closure's constructors
+    and induction principle, and the deciders above. *)
+Definition normalising_type t : inhabited (normalising t) -> normalising t :=
+  Loquat.LibLogRel.NormalisationType.normalising_type
+    (@redIdAlg) (@redSuccAlg)
+    (fun P => RedClosureAlg_ind (fun t v _ => P t v))
+    whnf_nored (@ored_det) ored_dec whnf_dec t.
 
 Corollary ty_norm_type {Γ A} : [Γ |- A] -> normalising A.
 Proof.
