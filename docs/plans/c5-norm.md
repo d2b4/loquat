@@ -34,10 +34,6 @@ in its commit message.
         (`GluingFundamental.v`), in parts, in order:
         - (n5d5e3) Sums, in parts, in order:
           - (n5d5e3b) The eliminator, in parts, in order:
-            - (n5d5e3b2) `sumrec` glued at a head of the glued
-              substitution reading an injection: its branch at the
-              payload, under `genv_payload`, moved along `E_sumrec_inl`
-              and `E_sumrec_inr`.
             - (n5d5e3b3) At a head reading a neutral: the reflection of
               the `sumrec` of its readbacks, the branches read back under
               the part's variable.

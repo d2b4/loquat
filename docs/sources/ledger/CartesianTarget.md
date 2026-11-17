@@ -797,3 +797,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingNatrecRule.v` | written | new: C5's `GluingS1indRule.v` (`gsem_T_s1ind`), at `natrec` |
 | `CartesianTarget/GluingSumRules.v` | written | new: C5's `GluingBindAt.v` (`gbind_at_intro`), `GluingSigmaRules.v` (`gsem_T_pair`) and `GluingCodePath.v` (`gsem_T_cpath`), at sums' formation, injections and code |
 | `CartesianTarget/GluingSumrecHead.v` | written | new: C5's `GluingNatrecInd.v` (`natrec_ih_head`), `GluingNatPred.v` (`genv_pred`) and `GluingWeaken.v` (`genv_tail`), at a glued substitution's head at a sum |
+| `CartesianTarget/GluingSumrecInj.v` | written | new: C5's `GluingNatrecSucc.v` (`natrec_succ_model`, `natrec_ih_succ`), at `sumrec` over a head reading an injection |
