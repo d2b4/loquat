@@ -17,6 +17,67 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-17: how D5's variant with inductive families (item 8 of the
+  owner's decision of 2026-11-16, its schema (A) by the owner's
+  decision of 2026-11-17 below) reuses D5, whose syntax and judgments
+  are closed inductive types, and by which technique. Options: (a) a
+  closed syntax and judgments of its own, D5's files restated with the
+  family's cases added, each copy listed in
+  `scripts/near-copy-pairs.txt` as waiting on the `LibLogRel` file the
+  D-ladder's deduplication ((p6) of `../plans/cubical-reuse.md`) would
+  make of it: a third copy of most of D5's 171 files, 138 of which
+  already copy D3's; (b) the family as a feature first, generic over
+  the terms and the judgments as `LibLogRel`'s files are (its schema,
+  its rules, its case of the logical relation with that case's laws,
+  and the validity of its rules), in `theories/MLTTTarget/Families/`,
+  and the variant's assembly (its closed syntax and judgments, and the
+  proofs that dispatch to the cases) after it, taking from `LibLogRel`
+  what the deduplication has made generic by then and restating
+  anything else only with a `waits on` line or a boundary; (c) an
+  elaboration into D5, as D5-Sig's: D5 has no W-types, so a recursive
+  family has no image with its ι-rule judgmental, and an elaborated
+  family is not generative, the experiment's point against (B); (d)
+  D5's syntax and judgments extended in place by the three forms over
+  a signature, D5's theorems holding at the empty one: the least code,
+  but the owner's decision of 2026-11-16 keeps D5 itself unchanged.
+  Chosen: (b), with D5's technique, `LibLogRel`'s Kripke logical
+  relation with neutral terms, the family a new case of it: the
+  experiment found its obstacles in its own model of closed terms,
+  which D5's relation does not share (its "Verdict"). The motive stays
+  a term, as in the experiment, a function of the indices and the
+  family's element into a universe `U l`, its type decoded by `El`, so
+  that the syntax's substitution needs no arity from the signature;
+  D5's codes give elimination into any type of a universe. The two
+  parts the owner's decision places in the variant are proved in
+  (b)'s validity part. Cost of (b): the variant's cells come only with
+  the assembly, which waits on the files it needs being generic,
+  where (a) would give them sooner at about the cost of D5's 26,000
+  lines again. Reversing it costs the feature's files, which (a)'s
+  copies could still instantiate. Plan:
+  [`../plans/d5-families.md`](../plans/d5-families.md). Decided under
+  the reversible-decision rule; the owner may overturn it.
+- 2026-11-17: owner decision, relayed by another session, on item 8 of
+  the owner's decision of 2026-11-16 below (inductive families, which
+  the backlog's line of 2026-11-16 left waiting on the owner after the
+  experiment "Inductive families on a small system" stopped
+  inconclusive). The text, unchanged:
+  D5's variant for inductive families takes (A), the schema of global
+  declarations (a former `Ind d ps is`, constructors `Con d k ps xs`
+  and an eliminator `Elim d ps P bs is t`, typed from each
+  declaration). The owner's words: "Go with a".
+  1. **On the evidence so far.** `docs/experiments/inductive-families.md`
+     ended inconclusive at its budget, and its verdict offered this
+     choice. The experiment is not revived, and (B) is not probed.
+  2. **The two parts the verdict lists as not shown** are proved in
+     D5's variant itself: the motive's and branches' meanings from
+     their computed types, and the family's meaning at related
+     parameters.
+  3. **How the variant reuses D5,** whose syntax is closed, is settled
+     by the batch that plans it, under your rules. Note especially the
+     rule of `systems-and-layers.md` that no new system starts from a
+     copy.
+  4. **Item 9 follows** over items 7 and 8, as the 2026-11-16 decision
+     says.
 - 2026-11-17: the shape of the Norm column's record, part (c5) of
   `docs/plans/certificates.md` (item 5 of the owner request of
   2026-11-16 below). Options: (a) a record over closed terms, as the

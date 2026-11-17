@@ -953,7 +953,9 @@ runs before the work that depends on it
   meanings. Stopped inconclusive at its budget: the four schema lemmas
   also need those meanings from the computed types and the family's
   meaning at related parameters (by induction on the signature), not
-  done; (B) not probed; D5's variant waits on the owner.
+  done; (B) not probed. The owner chose (A) for D5's variant on
+  2026-11-17, the two parts to be proved in it
+  (`docs/plans/d5-families.md`).
 
 ## Coherence defects
 

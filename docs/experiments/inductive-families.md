@@ -1,7 +1,10 @@
 # Inductive families on a small system
 
 Stopped inconclusive at its budget of six batches, 2026-11-16 (see
-"Verdict"). Item 8 of the owner's
+"Verdict"); on 2026-11-17 the owner chose (A) for D5's variant without
+reviving it, the two parts not shown to be proved in the variant
+([decisions](../process/decisions.md);
+[plan](../plans/d5-families.md)). Item 8 of the owner's
 decision of 2026-11-16 ([decisions](../process/decisions.md)):
 inductive types, experiment first, on a small system, then a variant
 of D5 with them, its schema and technique chosen under the

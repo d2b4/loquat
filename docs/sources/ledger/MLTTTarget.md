@@ -193,6 +193,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Signature/Normalisation.v` | written | Weak-head normalisation over a signature: δ-steps at the head terminate, a term with no definition at its head takes the step of its elaboration, and D5's normalisation lifted back |
 | `MLTTTarget/Signature/Decidability.v` | written | Deciders for well-formed signatures and the four judgments over one, by D5's on the elaboration |
 | `MLTTTarget/Signature/Examples.v` | written | A signature of an axiom, an opaque constant and a definition; δ as conversion and as a reduction step, the opaque constant not unfolding, by D5's algorithmic conversion, normal forms over the signature, and the deciders run by `vm_compute` |
+| `MLTTTarget/Families/Schema.v` | written | The schema of inductive families of D5-Ind, generic over the terms: the three forms, declarations, signatures and the computed types, following the scratch `Syntax.v` of the experiment "Inductive families on a small system" (variant (A), as of its batch 6) |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
