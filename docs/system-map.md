@@ -987,7 +987,12 @@ runs before the work that depends on it
   also when a cycle has negative weight; the rules' side conditions
   and level substitution's then close by computation; a maximum on
   the right of a constraint is dropped, so the decision is not
-  complete.
+  complete. Batch 4, 2026-11-17: a sound checker on fuel, inference
+  and checking with types compared in decoded form, the codes' and the
+  lift's decoding laws applied and levels compared by batch 3's
+  entailment; sound at every instance by D5's rules, with no inversion
+  of D5's typing; it reduces no term, so a type that decodes only after
+  a β-step is refused although its judgment holds.
 
 ## Coherence defects
 

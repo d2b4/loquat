@@ -55,7 +55,7 @@ Budget: six batches, from 2026-11-17. Parts, in order:
    assignments. Done, batch 3.
 4. A sound checker for the fragment: inference and checking with level
    expressions, conversion with the lifts' laws, accepting only
-   judgments that hold at every instance.
+   judgments that hold at every instance. Done, batch 4.
 5. What a decider needs beyond it: completeness of the entailment
    (a maximum on the right is a disjunction), and whether conversion at
    every instance is decided by one check on the polymorphic terms.
@@ -201,6 +201,54 @@ context.
   side is one atom says exactly what its edges say; whether the
   decision is complete for such constraints, and what a maximum on the
   right of the entailed inequality needs, are part 5's questions.
+
+## Batch 4, 2026-11-17
+
+Scratch file `LevelCheck.v` (below, 333 lines, about 165 of them in
+proofs), compiled against the built tree beside batches 1 and 3's,
+which it imports; no admitted step, and every theorem closed under the
+global context.
+
+- The checker runs on fuel, as five functions defined together: the
+  type of a term, the check of a type returning its decoded form, the
+  decoded form of `El a` for a code `a`, the check of a term against a
+  type, and the level of a code. A call at one fuel calls the others
+  at one less, since a type got by substituting into a product's
+  codomain is checked again, not decoded once and for all.
+- A type's decoded form applies D5's laws for decoding the codes
+  (`El` of `cU`, `cNat` and `cProd`) and the lift's (`El` of a lift is
+  `El` of the code, across any gap, by induction on the gap); a code
+  headed by a variable or an application stays `El a`. Two types are
+  convertible when their decoded forms are equal up to levels, levels
+  compared by batch 3's entailment both ways. Such terms have one
+  instance at every assignment meeting the constraints (`peqb_inst`),
+  so their conversion at an instance is reflexivity.
+- The side conditions, `j < e` for `cU e j`, `e1 ≤ e2` for a lift and
+  equal levels for a product code's parts, are batch 3's decision.
+- Soundness (`checker_sound`, 82 lines, one induction on the fuel over
+  the five functions, a case for each rule): each answer holds at every
+  instance meeting the constraints, by D5's rule at the instance. No
+  lemma of D5 is restated, and no inversion of D5's typing is used,
+  since each function checks the premises its rule needs. A checked
+  context is well formed and a checked judgment holds
+  (`pcheck_sound`); Norm and canonicity at ℕ of a checked closed term
+  follow from batch 1's (`pcheck_norm`, `pcheck_nat_canonicity`, one
+  line each).
+- Decided by computation, at fuel 10: batch 1's `up`; the polymorphic
+  identity; an element of `El (lift A)` used as one of `El A` under
+  `u ≤ v`; `cNat` at `max(u, v)` as a code at `v` under `u ≤ v`; a
+  product code decoded to `ℕ → ℕ`. Refused: `cU v u` under `u ≤ v`
+  alone.
+- What it costs and leaves out. The checker reduces no term: a
+  variable of type `El ((λ a. a) (cNat u))` has type `ℕ` at every
+  instance (`beta_holds`, by D5's β at the instance), and the checker
+  refuses it (`beta_refused`). Codes are compared syntactically up to
+  levels, so neither η nor D5's laws pushing a lift into a code
+  (`cLift (cNat l) ≅ cNat (S l)`) are used, and a product code is
+  accepted only when its parts' levels are equal, since no lift is
+  inserted. So the checker is sound, not complete; part 5 asks what a
+  decider needs beyond it: reduction of polymorphic terms whose result
+  does not depend on the assignment, and complete entailment.
 
 ## Scratch code
 
@@ -1481,4 +1529,343 @@ Proof. reflexivity. Qed.
 Example entails_max_right_refused :
   entails_k (cons (CLe (LVar 0) (LMax (LVar 1) (LVar 2))) nil) 0 (LVar 0) (LMax (LVar 1) (LVar 2)) = false.
 Proof. reflexivity. Qed.
+```
+
+`LevelCheck.v`, batch 4, compiled the same way with `-R <its directory> LV`
+beside `LevelVars.v` and `LevelEntail.v`:
+
+```coq
+From Stdlib Require Import List Lia PeanoNat ZArith Bool.
+From Loquat.MLTTTarget.Syntax Require Import All.
+From Loquat.MLTTTarget Require Import DeclarativeTyping DeclarativeInstances.
+From Loquat.MLTTTarget.TypingProperties Require Import NormalisationDefinition.
+From LV Require Import LevelVars LevelEntail.
+Import DeclarativeTypingData.
+
+(** * Levels compared by entailment *)
+
+Definition leqv (C : list cstr) (e e' : lvl) : bool := entails_k C 0 e e' && entails_k C 0 e' e.
+
+Lemma leqv_sound C e e' : leqv C e e' = true -> forall s, csat s C -> leval s e = leval s e'.
+Proof.
+  unfold leqv; intros H s Hs; apply andb_prop in H as (H1 & H2).
+  pose proof (entails_k_sound _ _ _ _ H1 s Hs); pose proof (entails_k_sound _ _ _ _ H2 s Hs); lia.
+Qed.
+
+(** Syntactic equality up to levels the constraints make equal. *)
+Fixpoint peqb (C : list cstr) (t u : pterm) : bool :=
+  match t, u with
+  | pRel n, pRel m => Nat.eqb n m
+  | pSort e, pSort e' => leqv C e e'
+  | pProd A B, pProd A' B' => peqb C A A' && peqb C B B'
+  | pLambda A t, pLambda A' t' => peqb C A A' && peqb C t t'
+  | pApp t u, pApp t' u' => peqb C t t' && peqb C u u'
+  | pNat, pNat | pZero, pZero => true
+  | pSucc t, pSucc t' => peqb C t t'
+  | pEl a, pEl a' => peqb C a a'
+  | pcU e j, pcU e' j' => leqv C e e' && leqv C j j'
+  | pcNat e, pcNat e' => leqv C e e'
+  | pcProd a b, pcProd a' b' => peqb C a a' && peqb C b b'
+  | pLift e1 e2 a, pLift e1' e2' a' => leqv C e1 e1' && leqv C e2 e2' && peqb C a a'
+  | _, _ => false
+  end.
+
+(** Such terms have one instance at every assignment meeting the constraints. *)
+Lemma peqb_inst C t u : peqb C t u = true -> forall s, csat s C -> inst s t = inst s u.
+Proof.
+  revert u; induction t; intros [] H s Hs; cbn in H |- *; try discriminate;
+    repeat match goal with H : _ && _ = true |- _ => apply andb_prop in H as [? ?] end;
+    repeat match goal with H : leqv _ _ _ = true |- _ => rewrite (leqv_sound _ _ _ H s Hs); clear H end;
+    try (f_equal; eauto; fail); try reflexivity.
+  now apply Nat.eqb_eq in H as ->.
+Qed.
+
+(** * Context lookup *)
+
+Fixpoint plookup (G : list pterm) (n : nat) : option pterm :=
+  match G, n with
+  | nil, _ => None
+  | cons d _, 0 => Some (pren S d)
+  | cons _ G, S n => option_map (pren S) (plookup G n)
+  end.
+
+Lemma plookup_in G n d : plookup G n = Some d -> pin_ctx G n d.
+Proof.
+  revert n d; induction G as [|d' G IH]; intros [|n] d H; cbn in H; try discriminate.
+  - injection H as <-; constructor.
+  - destruct (plookup G n) as [d''|] eqn:E; cbn in H; [|discriminate].
+    injection H as <-; constructor; exact (IH _ _ E).
+Qed.
+
+(** * The checker
+
+    By fuel: [pinfer] infers a term's type, [pwty] checks a type and returns
+    its decoded form, [pdecode] the decoded form of [El a] for a code [a],
+    [pcheck] checks a term against a type, and [pcode] infers the level of a
+    code. Two types are convertible when their decoded forms are equal up to
+    levels; there is no reduction of terms. *)
+
+Fixpoint pinfer (n : nat) (C : list cstr) (G : list pterm) (t : pterm) {struct n} : option pterm :=
+  match n with 0 => None | S n =>
+  match t with
+  | pRel x => plookup G x
+  | pLambda A b =>
+      match pwty n C G A, pinfer n C (cons A G) b with
+      | Some _, Some B => Some (pProd A B) | _, _ => None end
+  | pApp f a =>
+      match pinfer n C G f with
+      | Some T => match pwty n C G T with
+                  | Some (pProd A B) => if pcheck n C G a A then Some (psubst1 a B) else None
+                  | _ => None end
+      | None => None end
+  | pZero => Some pNat
+  | pSucc t => if pcheck n C G t pNat then Some pNat else None
+  | pcU e j => if entails_k C 1 j e then Some (pSort e) else None
+  | pcNat e => Some (pSort e)
+  | pcProd a b =>
+      match pcode n C G a, pcode n C (cons (pEl a) G) b with
+      | Some e1, Some e2 => if leqv C e1 e2 then Some (pSort e1) else None
+      | _, _ => None end
+  | pLift e1 e2 a =>
+      match pcode n C G a with
+      | Some e => if leqv C e e1 && entails_k C 0 e1 e2 then Some (pSort e2) else None
+      | None => None end
+  | _ => None
+  end end
+with pwty (n : nat) (C : list cstr) (G : list pterm) (T : pterm) {struct n} : option pterm :=
+  match n with 0 => None | S n =>
+  match T with
+  | pSort e => Some (pSort e)
+  | pNat => Some pNat
+  | pProd A B =>
+      match pwty n C G A, pwty n C (cons A G) B with
+      | Some A', Some B' => Some (pProd A' B') | _, _ => None end
+  | pEl a => match pcode n C G a with Some _ => pdecode n C G a | None => None end
+  | _ => None
+  end end
+with pdecode (n : nat) (C : list cstr) (G : list pterm) (a : pterm) {struct n} : option pterm :=
+  match n with 0 => None | S n =>
+  match a with
+  | pcU e j => if entails_k C 1 j e then Some (pSort j) else None
+  | pcNat _ => Some pNat
+  | pcProd a1 b1 =>
+      match pcode n C G a1, pcode n C (cons (pEl a1) G) b1 with
+      | Some e1, Some e2 =>
+          if leqv C e1 e2 then
+            match pwty n C G (pEl a1), pwty n C (cons (pEl a1) G) (pEl b1) with
+            | Some A', Some B' => Some (pProd A' B') | _, _ => None end
+          else None
+      | _, _ => None end
+  | pLift _ _ a1 => match pcode n C G a1 with Some _ => pwty n C G (pEl a1) | None => None end
+  | _ => Some (pEl a)
+  end end
+with pcheck (n : nat) (C : list cstr) (G : list pterm) (t A : pterm) {struct n} : bool :=
+  match n with 0 => false | S n =>
+  match pinfer n C G t, pwty n C G A with
+  | Some B, Some A' => match pwty n C G B with Some B' => peqb C B' A' | None => false end
+  | _, _ => false
+  end end
+with pcode (n : nat) (C : list cstr) (G : list pterm) (a : pterm) {struct n} : option lvl :=
+  match n with 0 => None | S n =>
+  match pinfer n C G a with
+  | Some T => match pwty n C G T with Some (pSort e) => Some e | _ => None end
+  | None => None
+  end end.
+
+(** * Soundness *)
+
+Definition PConvType C G A B := forall s, csat s C -> [ pctx s G |-[de] inst s A ≅ inst s B ].
+
+Lemma pty_conv C G t A B : PTyping C G t A -> PConvType C G A B -> PTyping C G t B.
+Proof. intros D H s Hs; exact (wfTermConv (D s Hs) (H s Hs)). Qed.
+
+Lemma pty_sort_eq C G a e e' : leqv C e e' = true -> PTyping C G a (pSort e) -> PTyping C G a (pSort e').
+Proof. intros H D s Hs; cbn; rewrite <- (leqv_sound _ _ _ H s Hs); exact (D s Hs). Qed.
+
+Lemma el_iter_lift G a l k : [G |-[de] a : U l] -> [G |-[de] tEl (Nat.iter k cLift a) ≅ tEl a].
+Proof.
+  intros D; induction k as [|k IH]; [exact (TypeRefl (wfTypeEl D)) |].
+  rewrite Nat.iter_succ; exact (TypeTrans (TypeElLift (iter_lift_typed _ _ _ k D)) IH).
+Qed.
+
+Definition SInfer n := forall C G t A, PWfCtx C G -> pinfer n C G t = Some A -> PTyping C G t A.
+Definition SWty n := forall C G T T', PWfCtx C G -> pwty n C G T = Some T' ->
+  PWfType C G T × PConvType C G T T'.
+Definition SDecode n := forall C G a e T', PWfCtx C G -> PTyping C G a (pSort e) ->
+  pdecode n C G a = Some T' -> PConvType C G (pEl a) T'.
+Definition SCheck n := forall C G t A, PWfCtx C G -> pcheck n C G t A = true -> PTyping C G t A.
+Definition SCode n := forall C G a e, PWfCtx C G -> pcode n C G a = Some e -> PTyping C G a (pSort e).
+
+Theorem checker_sound n : SInfer n × SWty n × SDecode n × SCheck n × SCode n.
+Proof.
+  induction n as [|n IH].
+  { repeat split; intros until 1; cbn; discriminate. }
+  destruct IH as (Hi & Hw & Hd & Hc & Hk).
+  assert (Hpi : SInfer (S n)).
+  { intros C G t A HG E; destruct t; cbn in E; try discriminate.
+    - intros s Hs; exact (wfVar (HG s Hs) (pin_ctx_inst s _ _ _ (plookup_in _ _ _ E))).
+    - destruct (pwty n C G t1) as [A'|] eqn:E1; [|discriminate].
+      destruct (pinfer n C (cons t1 G) t2) as [B|] eqn:E2; [|discriminate].
+      injection E as <-; destruct (Hw _ _ _ _ HG E1) as (W & _).
+      exact (pty_lam _ _ _ _ _ W (Hi _ _ _ _ (pwf_cons _ _ _ HG W) E2)).
+    - destruct (pinfer n C G t1) as [T|] eqn:E1; [|discriminate].
+      destruct (pwty n C G T) as [[]|] eqn:E2; try discriminate.
+      destruct (pcheck n C G t2 _) eqn:E3; [|discriminate].
+      injection E as <-; destruct (Hw _ _ _ _ HG E2) as (_ & Cv).
+      exact (pty_app _ _ _ _ _ _ (pty_conv _ _ _ _ _ (Hi _ _ _ _ HG E1) Cv) (Hc _ _ _ _ HG E3)).
+    - injection E as <-; intros s Hs; exact (wfTermZero (HG s Hs)).
+    - destruct (pcheck n C G t pNat) eqn:E1; [|discriminate].
+      injection E as <-; intros s Hs; exact (wfTermSucc (Hc _ _ _ _ HG E1 s Hs)).
+    - destruct (entails_k C 1 j e) eqn:E1; [|discriminate].
+      injection E as <-; exact (pty_cU_dec _ _ _ _ HG E1).
+    - injection E as <-; exact (pty_cNat _ _ _ HG).
+    - destruct (pcode n C G t1) as [e1|] eqn:E1; [|discriminate].
+      destruct (pcode n C (cons (pEl t1) G) t2) as [e2|] eqn:E2; [|discriminate].
+      destruct (leqv C e1 e2) eqn:E3; [|discriminate].
+      injection E as <-; pose proof (Hk _ _ _ _ HG E1) as Da.
+      pose proof (Hk _ _ _ _ (pwf_cons _ _ _ HG (pwf_el _ _ _ _ Da)) E2) as Db.
+      apply pty_cProd; [exact Da |].
+      refine (pty_sort_eq _ _ _ _ _ _ Db); unfold leqv in *; apply andb_true_iff; apply andb_prop in E3; tauto.
+    - destruct (pcode n C G t) as [e|] eqn:E1; [|discriminate].
+      destruct (leqv C e e1 && entails_k C 0 e1 e2) eqn:E2; [|discriminate].
+      apply andb_prop in E2 as (E2 & E3); injection E as <-.
+      exact (pty_lift_dec _ _ _ _ _ E3 (pty_sort_eq _ _ _ _ _ E2 (Hk _ _ _ _ HG E1))). }
+  assert (Hpk : SCode (S n)).
+  { intros C G a e HG E; cbn in E.
+    destruct (pinfer n C G a) as [T|] eqn:E1; [|discriminate].
+    destruct (pwty n C G T) as [[]|] eqn:E2; try discriminate.
+    injection E as <-; destruct (Hw _ _ _ _ HG E2) as (_ & Cv).
+    exact (pty_conv _ _ _ _ _ (Hi _ _ _ _ HG E1) Cv). }
+  assert (Hpd : SDecode (S n)).
+  { intros C G a e T' HG Da E; destruct a as [n'|e'|A B|A t|t u| | |t|a0|e0 j|e0|a1 b|e1 e2 a1]; cbn in E.
+    all: try (injection E as <-; intros s Hs; exact (TypeRefl (wfTypeEl (Da s Hs)))).
+    - destruct (entails_k C 1 j e0) eqn:E1; [|discriminate].
+      injection E as <-; intros s Hs; pose proof (entails_k_sound _ _ _ _ E1 s Hs).
+      refine (TypeElU (HG s Hs) _); lia.
+    - injection E as <-; intros s Hs; exact (TypeElNat (HG s Hs)).
+    - destruct (pcode n C G a1) as [e1|] eqn:E1; [|discriminate].
+      destruct (pcode n C (cons (pEl a1) G) b) as [e2|] eqn:E2; [|discriminate].
+      destruct (leqv C e1 e2) eqn:E3; [|discriminate].
+      destruct (pwty n C G (pEl a1)) as [A'|] eqn:E4; [|discriminate].
+      destruct (pwty n C (cons (pEl a1) G) (pEl b)) as [B'|] eqn:E5; [|discriminate].
+      injection E as <-; pose proof (Hk _ _ _ _ HG E1) as Da1.
+      assert (HG' : PWfCtx C (cons (pEl a1) G)) by exact (pwf_cons _ _ _ HG (pwf_el _ _ _ _ Da1)).
+      pose proof (Hk _ _ _ _ HG' E2) as Db.
+      assert (Db' : PTyping C (cons (pEl a1) G) b (pSort e1)).
+      { refine (pty_sort_eq _ _ _ _ _ _ Db); unfold leqv in *; apply andb_true_iff; apply andb_prop in E3; tauto. }
+      destruct (Hw _ _ _ _ HG E4) as (WA & CA); destruct (Hw _ _ _ _ HG' E5) as (_ & CB).
+      intros s Hs; exact (TypeTrans (TypeElProd (Da1 s Hs) (Db' s Hs)) (TypePiCong (WA s Hs) (CA s Hs) (CB s Hs))).
+    - destruct (pcode n C G a1) as [e3|] eqn:E1; [|discriminate].
+      destruct (Hw _ _ _ _ HG E) as (_ & CA); pose proof (Hk _ _ _ _ HG E1) as Da1.
+      intros s Hs; cbn; exact (TypeTrans (el_iter_lift _ _ _ _ (Da1 s Hs)) (CA s Hs)). }
+  assert (Hpw : SWty (S n)).
+  { intros C G T T' HG E; destruct T as [n'|e'|T1 T2|A t|t u| | |t|a|e0 j|e0|a1 b|e1 e2 a1]; cbn in E; try discriminate.
+    - injection E as <-; split; [exact (pwf_sort _ _ _ HG) | intros s Hs; exact (TypeRefl (wfTypeU (HG s Hs)))].
+    - destruct (pwty n C G T1) as [A'|] eqn:E1; [|discriminate].
+      destruct (pwty n C (cons T1 G) T2) as [B'|] eqn:E2; [|discriminate].
+      injection E as <-; destruct (Hw _ _ _ _ HG E1) as (WA & CA).
+      destruct (Hw _ _ _ _ (pwf_cons _ _ _ HG WA) E2) as (WB & CB).
+      split; [exact (pwf_prod _ _ _ _ WA WB) | intros s Hs; exact (TypePiCong (WA s Hs) (CA s Hs) (CB s Hs))].
+    - injection E as <-; split; intros s Hs; [exact (wfTypeNat (HG s Hs)) | exact (TypeRefl (wfTypeNat (HG s Hs)))].
+    - destruct (pcode n C G a) as [e|] eqn:E1; [|discriminate].
+      pose proof (Hk _ _ _ _ HG E1) as Da.
+      split; [exact (pwf_el _ _ _ _ Da) | exact (Hd _ _ _ _ _ HG Da E)]. }
+  assert (Hpc : SCheck (S n)).
+  { intros C G t A HG E; cbn in E.
+    destruct (pinfer n C G t) as [B|] eqn:E1; [|discriminate].
+    destruct (pwty n C G A) as [A'|] eqn:E2; [|discriminate].
+    destruct (pwty n C G B) as [B'|] eqn:E3; [|discriminate].
+    destruct (Hw _ _ _ _ HG E2) as (_ & CA); destruct (Hw _ _ _ _ HG E3) as (_ & CB).
+    refine (pty_conv _ _ _ _ _ (Hi _ _ _ _ HG E1) _); intros s Hs.
+    pose proof (CB s Hs) as CB'; rewrite (peqb_inst _ _ _ E s Hs) in CB'.
+    exact (TypeTrans CB' (TypeSym (CA s Hs))). }
+  exact (Hpi, (Hpw, (Hpd, (Hpc, Hpk)))).
+Qed.
+
+(** * The checker's interface *)
+
+Fixpoint pwctx (n : nat) (C : list cstr) (G : list pterm) : bool :=
+  match G with
+  | nil => true
+  | cons A G => pwctx n C G && match pwty n C G A with Some _ => true | None => false end
+  end.
+
+Lemma pwctx_sound n C G : pwctx n C G = true -> PWfCtx C G.
+Proof.
+  induction G as [|A G IH]; cbn; intros H; [exact (pwf_nil C) |].
+  apply andb_prop in H as (H1 & H2).
+  destruct (pwty n C G A) as [A'|] eqn:E; [|discriminate].
+  pose proof (IH H1) as HG; exact (pwf_cons _ _ _ HG (fst (fst (snd (checker_sound n)) _ _ _ _ HG E))).
+Qed.
+
+(** A checked judgment holds at every instance meeting the constraints. *)
+Theorem pcheck_sound n C G t A : pwctx n C G = true -> pcheck n C G t A = true -> PTyping C G t A.
+Proof.
+  intros H1 H2; exact (fst (snd (snd (snd (checker_sound n)))) _ _ _ _ (pwctx_sound _ _ _ H1) H2).
+Qed.
+
+(** Norm and canonicity of a checked closed term, from D5's at each instance. *)
+Corollary pcheck_norm n C t A : pcheck n C nil t A = true ->
+  forall s, csat s C -> inhabited (normalising (inst s t)).
+Proof. intros H; exact (ptm_norm _ _ _ _ (pcheck_sound n C nil t A eq_refl H)). Qed.
+
+Corollary pcheck_nat_canonicity n C t : pcheck n C nil t pNat = true -> forall s, csat s C ->
+  exists k, inhabited (ConvTermDecl nil tNat (inst s t) (Nat.iter k tSucc tZero)).
+Proof. intros H; exact (pnat_canonicity _ _ (pcheck_sound n C nil t pNat eq_refl H)). Qed.
+
+(** * Examples, each decided by computation *)
+
+Definition u := LVar 0.
+Definition v := LVar 1.
+
+(** Rocq's [up@{u v | u <= v}], batch 1's [up_typed], now by the checker. *)
+Example up_checked : pcheck 10 up_cstr nil up_body up_type = true.
+Proof. reflexivity. Qed.
+
+(** The polymorphic identity [fun (A : Type@{u}) (x : A) => x], under no constraint. *)
+Example id_checked : pcheck 10 nil nil (pLambda (pSort u) (pLambda (pEl (pRel 0)) (pRel 0)))
+  (pProd (pSort u) (pProd (pEl (pRel 0)) (pEl (pRel 1)))) = true.
+Proof. reflexivity. Qed.
+
+(** An element of a lifted code is one of the code: [El (lift A) ≅ El A]. *)
+Example el_lift_checked : pcheck 10 up_cstr nil
+  (pLambda (pSort u) (pLambda (pEl (pLift u v (pRel 0))) (pRel 0)))
+  (pProd (pSort u) (pProd (pEl (pLift u v (pRel 0))) (pEl (pRel 1)))) = true.
+Proof. reflexivity. Qed.
+
+(** Levels equal under the constraints: [cNat] at [max(u, v)] is a code at [v]
+    when [u ≤ v]. *)
+Example max_level_checked : pcheck 10 up_cstr nil (pcNat (LMax u v)) (pSort v) = true.
+Proof. reflexivity. Qed.
+
+(** Decoding a product code: [El (cProd ℕ ℕ)] is [ℕ → ℕ]. *)
+Example el_prod_checked : pcheck 10 nil nil
+  (pLambda (pEl (pcProd (pcNat u) (pcNat u))) (pRel 0))
+  (pProd (pEl (pcProd (pcNat u) (pcNat u))) (pProd pNat pNat)) = true.
+Proof. reflexivity. Qed.
+
+(** A level the constraints do not fix is refused: [cU v u] needs [u < v]. *)
+Example cU_refused : pcheck 10 up_cstr nil (pcU v u) (pSort v) = false.
+Proof. reflexivity. Qed.
+
+(** Refused although it holds at every instance: the code [(fun a => a) (cNat u)]
+    decodes to [ℕ] only after a β-step, and the checker reduces no term. *)
+Definition beta_code : pterm := pApp (pLambda (pSort u) (pRel 0)) (pcNat u).
+
+Example beta_refused : pcheck 10 nil nil (pLambda (pEl beta_code) (pRel 0)) (pProd (pEl beta_code) pNat) = false.
+Proof. reflexivity. Qed.
+
+Lemma beta_holds : PTyping nil nil (pLambda (pEl beta_code) (pRel 0)) (pProd (pEl beta_code) pNat).
+Proof.
+  assert (Dc : PTyping nil nil beta_code (pSort u)).
+  { refine (pcheck_sound 10 nil nil _ _ eq_refl _); reflexivity. }
+  refine (pty_lam _ _ _ _ _ (pwf_el _ _ _ _ Dc) _).
+  intros s Hs; pose proof (wfTypeEl (Dc s Hs)) as W; cbn in W |- *.
+  pose proof (concons connil W) as HG.
+  assert (Db : [ε ,, tEl (tApp (tLambda (U (s 0)) (tRel 0)) (cNat (s 0))) |-[de]
+                tApp (tLambda (U (s 0)) (tRel 0)) (cNat (s 0)) ≅ cNat (s 0) : U (s 0)])
+    by exact (TermBRed (wfTypeU HG) (wfVar (concons HG (wfTypeU HG)) (in_here _ _)) (wfTermcNat HG)).
+  refine (wfTermConv (wfVar HG (in_here _ _)) _).
+  exact (TypeTrans (TypeElCong Db) (TypeElNat HG)).
+Qed.
 ```
