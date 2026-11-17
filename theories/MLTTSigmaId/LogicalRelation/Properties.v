@@ -16,6 +16,6 @@
 From Stdlib Require Export CRelationClasses.
 From Loquat.MLTTSigmaId Require Export LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Export Induction Inversion Escape
-  IrrelevanceSigId Irrelevance SymmetryLemmas Symmetry TransitivityLemmas
-  TransitivityLemmasSigId Transitivity TransitivityConsequences WeakeningLemmas Weakening
-  NeutralLemmas Neutral ReductionLemmas Reduction InstKripke NormalRed.
+  IrrelevanceSigId Irrelevance Symmetry TransitivityLemmas
+  TransitivityLemmasSigId Transitivity TransitivityConsequences Weakening
+  Neutral Reduction InstKripke NormalRed.

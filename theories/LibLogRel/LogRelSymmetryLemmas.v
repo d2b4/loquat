@@ -6,7 +6,7 @@
     types and natural numbers. Its proofs for Σ and identity types are
     LibLogRel.LogRelSymmetrySigId, and symmetry of the whole relation
     is LibLogRel.LogRelSymmetry. Each system's
-    LogicalRelation/SymmetryLemmas.v re-exports this file.
+    LogicalRelation/Symmetry.v (of D2 and D2-W) re-exports this file.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

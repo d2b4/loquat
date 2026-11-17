@@ -2,7 +2,7 @@
     LogRel-Coq that have Σ and identity types, generic over the terms,
     at Σ and identity types, from the lemmas of
     LibLogRel.LogRelSymmetryLemmas. Each system's
-    LogicalRelation/SymmetryLemmas.v re-exports this file and keeps
+    LogicalRelation/Symmetry.v (of D2 and D2-W) re-exports this file and keeps
     symLRΣ and symLRId, headline theorems, proved by the lemmas of the
     same names here.
 
