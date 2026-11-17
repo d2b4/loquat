@@ -40,7 +40,7 @@ CERT_EXCEPTIONS = {}
 # docs/plans/certificates.md has yet to write; each part of (c3)
 # removes the cells it certifies, and the last empties the table.
 CERT_PENDING = {
-    "Cost Cons", "Session Cons", "D1 Cons", "D2 Cons", "D3 Cons",
+    "D1 Cons", "D2 Cons", "D3 Cons",
     "D2-W Cons", "C1b Cons", "C1b-SNe Cons", "C1c Cons", "C2 Cons",
     "C2-Plain Cons", "C3 Cons", "C4 Cons", "C4-SNe Cons",
 }

@@ -63,7 +63,7 @@ NumFuzz Dec Loquat.NumFuzz.CheckerSound.synth_sound Loquat.NumFuzz.CheckerSound.
 Cost Stab Loquat.Cost.Substitution.typing_ren Loquat.Cost.Substitution.typing_subst
 Cost Safe Loquat.Cost.Safety.preservation Loquat.Cost.Safety.progress Loquat.Cost.Safety.exec_preservation Loquat.Cost.Safety.exec_progress Loquat.Cost.Safety.type_safety Loquat.Cost.Determinism.step_deterministic
 Cost Norm Loquat.Cost.Normalization.normalization Loquat.Cost.Normalization.exec_normalization
-Cost Cons Loquat.Cost.Canonicity.canonicity Loquat.Cost.Canonicity.exec_canonicity
+Cost Cons Loquat.Certificates.ConsNonDependent.cost_canonical Loquat.Cost.Canonicity.canonicity Loquat.Cost.Canonicity.exec_canonicity
 Cost Bound Loquat.Cost.Bound.cost_bound
 Cost Dec Loquat.Cost.Checker.infer_sound Loquat.Cost.Checker.infer_complete Loquat.Cost.Checker.check_correct Loquat.Cost.Checker.has_type_dec Loquat.Certificates.DecNonDependent.cost_dec
 AARA Stab Loquat.AARA.Substitution.typing_app Loquat.AARA.Substitution.typing_subst
@@ -73,7 +73,7 @@ AARA Dec Loquat.AARA.Checker.check_correct Loquat.AARA.Checker.has_type_dec Loqu
 Session Stab Loquat.Session.Renaming.typing_ren
 Session Safe Loquat.Session.Safety.preservation Loquat.Session.Safety.comm_safe
 Session Norm Loquat.Session.RenamingSteps.step_ren Loquat.Session.Hereditary.hn_ren Loquat.Session.Normalization.cut_HN Loquat.Session.Normalization.typed_HN Loquat.Session.Normalization.top_cut_elim Loquat.Session.Normalization.pass_cut_elim
-Session Cons Loquat.Session.Progress.no_closed
+Session Cons Loquat.Certificates.ConsNonDependent.session_consistent Loquat.Session.Progress.no_closed
 Session Bound Loquat.Session.Progress.progress Loquat.Session.Progress.deadlock_freedom
 Session Dec Loquat.Session.Renaming.occurs_iff Loquat.Session.Checker.check_sound Loquat.Session.Checker.check_complete Loquat.Session.Checker.check_correct Loquat.Session.Checker.has_type_dec Loquat.Certificates.DecNonDependent.session_dec
 D1 Stab Loquat.MLTT.TypingProperties.DeclarativeProperties.typing_wk Loquat.MLTT.TypingProperties.Substitution._typing_subst Loquat.MLTT.TypingProperties.Substitution.TypingSubstLogRel

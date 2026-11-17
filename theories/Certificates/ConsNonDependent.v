@@ -23,6 +23,8 @@ From Loquat.STLC_Intrinsic Require Syntax Safety Checker Canonicity.
 From Loquat.STLC_Scoped Require Syntax Typing Canonicity.
 From Loquat.STLC_NbE Require Conversion Canonicity.
 From Loquat.SystemF Require Syntax Typing Consistency.
+From Loquat.Cost Require Syntax Typing Determinism Canonicity.
+From Loquat.Session Require Typing Progress.
 
 (** * Simple types (section 1) *)
 
@@ -97,3 +99,29 @@ Definition systemf_consistent :
   Consistent (Loquat.SystemF.Typing.has_type nil)
     (Loquat.SystemF.Syntax.TAll (Loquat.SystemF.Syntax.TVar 0)) :=
   {| consistent := Loquat.SystemF.Consistency.consistency |}.
+
+(** * Cost (section 4) *)
+
+(** A closed boolean reduces to [tru] or to [fls]. The cell's other
+    theorem, that a computation of type [TM n TBool] returns one of
+    them within [n] counted steps, fixes its type's cost [n], so it
+    fits a record only once for each [n], and is not restated here. *)
+Definition cost_canonical :
+  Canonical (Loquat.Cost.Typing.has_type nil)
+    (fun t u _ => Loquat.Cost.Determinism.steps t u) Loquat.Cost.Syntax.TBool
+    (fun c => c = Loquat.Cost.Syntax.tru \/ c = Loquat.Cost.Syntax.fls).
+Proof.
+  constructor; intros t H.
+  destruct (Loquat.Cost.Canonicity.canonicity t H); eauto.
+Qed.
+
+(** * Session types (section 5) *)
+
+(** A process is typed by a context of channels, which stands for the
+    record's type: no process is typed in the empty context. *)
+Definition session_consistent :
+  Consistent (fun P G => Loquat.Session.Typing.proc_ok G P)
+    ((fun _ => None) : Loquat.Session.Typing.ctx) :=
+  {| consistent P :=
+       Loquat.Session.Progress.no_closed (fun _ => None) P (fun _ => eq_refl) |}.
+

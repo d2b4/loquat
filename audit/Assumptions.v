@@ -328,3 +328,5 @@ Print Assumptions Loquat.Certificates.ConsNonDependent.stlc_intrinsic_canonical.
 Print Assumptions Loquat.Certificates.ConsNonDependent.stlc_scoped_canonical.
 Print Assumptions Loquat.Certificates.ConsNonDependent.stlc_nbe_canonical.
 Print Assumptions Loquat.Certificates.ConsNonDependent.systemf_consistent.
+Print Assumptions Loquat.Certificates.ConsNonDependent.cost_canonical.
+Print Assumptions Loquat.Certificates.ConsNonDependent.session_consistent.
