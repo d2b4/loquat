@@ -999,3 +999,21 @@ techniques.
   imports, rebuilds, and gives the import to any file above that loaded
   the module through them (the files of `Signature/` and
   `Certificates/DecDependent.v` import `Judgments.v`).
+- Wrappers of `LibLogRel/SubstStability.v`'s lemmas, restated in
+  `TypingProperties/ConvCtx.v` though no audit file lists them (review
+  of D1, 2026-11-17): `in_ctx_conv_r`, `in_ctx_conv_l` and
+  `stability1` of D1, D2 and D2-W, and `in_ctx_conv_r` of D3 and D5,
+  each the library's lemma at `de` with its well-formedness premises
+  discharged by `boundary`. The (p6) pattern of
+  `docs/plans/cubical-reuse.md` restates only audit-listed statements,
+  other callers using the library's lemma (D3's and D5's `stability1`,
+  which `audit/Dependent.v` lists, stay). Fixing it removes eleven
+  restated statements and counts toward (p6)'s checkpoint. Nothing
+  builds on them but their callers, about 30 lines in the
+  `Algorithmic/` files `ConvConv.v`, `ConvSymmetry.v`,
+  `ConvTransitivity.v`, `ConvInvariants.v` and `ConvInvariantsTerm.v`
+  of D1, D2 and D2-W, with D1's `UConvInvariants.v` and
+  `UConvInvariantsRed.v` and D2's and D2-W's `ConvInvariantsSigId.v`,
+  and three uses of `in_ctx_conv_r` in each of D3 and D5. The fix, one batch, deletes the wrappers and gives each
+  caller the library's lemma with `boundary` for its premises; for
+  `stability1`, the library's tactic `SubstStability.eapply_stability1`.
