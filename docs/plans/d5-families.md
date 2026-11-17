@@ -31,7 +31,10 @@ being Tarski's; and λ carries its domain, as D5's does.
 
 - (i5b) The rest of that case's laws, in the pattern of `LibLogRel`'s
   `*CasesProp` files, after those of `Families/LogRelIndBase.v`:
-  reflexivity, irrelevance, symmetry, transitivity and weakening,
+  reflexivity; irrelevance between two records of one left type,
+  which reduce it to one family by the reduction's determinism and the
+  former's injectivity, the relations' part being
+  `Families/LogRelIndIrr.v`; symmetry, transitivity and weakening,
   each taking the case's premises (`IndRedAdequate`) and the
   properties of its relations as hypotheses, as the `*CasesProp`
   lemmas do. A relation `L` whose case asks `IndRedAdequate ... L`
