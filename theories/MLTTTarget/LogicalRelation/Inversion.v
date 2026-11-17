@@ -5,7 +5,7 @@
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
-    theories/LogicalRelation/Inversion.v and
+    theories/LogicalRelation/Induction.v and
     theories/LogicalRelation/NormalRed.v at commit 9ca549d, whose
     invLRΠ and normRedΠ give the Π case of a derivation at a Π type,
     with its parts in weak-head normal form. The file is D3's

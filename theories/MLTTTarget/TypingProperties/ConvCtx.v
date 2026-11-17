@@ -8,9 +8,9 @@
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), at commit 9ca549d:
-    file theories/TypingProperties/Stability.v, its sections ConvCtx and
-    TypingStronger, and _idElimMotiveCtxConv of
-    theories/TypingProperties/Boundary.v, as adapted for D2 in
+    file theories/TypingProperties/SubstConsequences.v, its sections
+    ConvCtx and TypingStronger and its lemma _idElimMotiveCtxConv, as
+    adapted for D2 in
     MLTTSigmaId.TypingProperties.ConvCtx. conv_ctx_wf is written here:
     LogRel-Coq reads it off its boundary lemmas. The proofs of
     conv_ctx_trans and in_ctx_conv_r are LibLogRel's SubstStability's,

@@ -6,7 +6,7 @@
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/LogicalRelation/Introductions/SigmaPair.v at commit
+    theories/LogicalRelation/Introductions/Sigma.v at commit
     9ca549d: pairFstRed, pairSndRed, mkPair_isLRPair, pairSigRedTm and
     pairCongRed.
 

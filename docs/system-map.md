@@ -964,31 +964,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Five upstream files that D3, D5 and `LibLogRel` cite from LogRel-Coq
-  at commit `9ca549d` do not exist there, nor anywhere in its history
-  (review of D3, 2026-11-16): `theories/TypingProperties/Boundary.v` and
-  `Stability.v` (headers of D3's and D5's `TypingProperties/Boundary.v`
-  and `ConvCtx.v`, notes 76 and 83 of
-  `docs/sources/ledger/MLTTUniverses.md`), whose cited names
-  (`boundary_tm`, `boundary_ty_conv_l`, the sections `ConvCtx` and
-  `TypingStronger`, `_idElimMotiveCtxConv`) are in
-  `theories/TypingProperties/SubstConsequences.v`;
-  `theories/LogicalRelation/Introductions/SigmaPair.v` (D3's and D5's
-  `LogicalRelation/Introductions/SigmaPair.v` and their ledger rows,
-  `LibLogRel/LogRelIntroSigmaPairProp.v` and its row), whose
-  `pairFstRed` to `pairCongRed` are in `Introductions/Sigma.v`;
-  `theories/LogicalRelation/Inversion.v` (D3's and D5's
-  `LogicalRelation/Inversion.v`), whose `invLRΠ` is in
-  `theories/LogicalRelation/Induction.v`; and
-  `theories/TypingProperties/Substitution.v` (D3's and D5's
-  `TypingProperties/SubstitutionConv.v`,
-  `LibLogRel/FundamentalSubstProp.v`), whose `_typing_subst` is in
-  `theories/TypingProperties/LogRelConsequences.v`. Fixing it makes
-  every credit name a file a reader can open. Nothing builds on it. The
-  fix, one batch, changes only comments and ledger text: it greps the
-  headers and ledger files of D1 to D5, D2-W and `LibLogRel` for each
-  LogRel-Coq path, checks each against the checkout at `9ca549d`, and
-  names the file that holds the cited declarations.
 - Two imports of D5 that their files do not need, each the sole route
   by which the file loads a module (review of D5, 2026-11-17):
   `MLTTTarget/Funext.v` imports `MLTTTarget.Axioms`, which only its

@@ -6,8 +6,8 @@
     Source: Written here, following the corollaries boundary_tm,
     boundary_ty_conv_l and the like of LogRel-Coq (Adjedj,
     Lennon-Bertrand, Maillard, Pédrot and Pujet, Martin-Löf à la Coq,
-    CPP 2024), file theories/TypingProperties/Boundary.v at commit
-    9ca549d. LogRel-Coq proves them by induction on derivations, with
+    CPP 2024), file theories/TypingProperties/SubstConsequences.v at
+    commit 9ca549d, its section Boundary. LogRel-Coq proves them by induction on derivations, with
     substitution and injectivity of the type constructors; here they
     are escape of the fundamental lemma at the declarative instance,
     since boundaries in [Set] would need injectivity in [Set], which

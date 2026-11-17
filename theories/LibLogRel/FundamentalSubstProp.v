@@ -17,7 +17,7 @@
     VCtx_ConvSubst_prop from Fundamental_subst_conv in
     theories/Fundamental.v, rewritten for ValidityProp's validity after
     McTT; typing_subst_conv_prop from _typing_subst in
-    theories/TypingProperties/Substitution.v; and typing_subst1_conv_prop
+    theories/TypingProperties/LogRelConsequences.v; and typing_subst1_conv_prop
     from typing_subst1 in theories/TypingProperties/SubstConsequences.v.
     Moved here from D3's TypingProperties/SubstitutionConv.v and its
     copy in MLTTTarget, with the terms and the relation made parameters,

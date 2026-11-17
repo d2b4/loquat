@@ -15,7 +15,7 @@
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/LogicalRelation/Introductions/SigmaPair.v at commit
+    theories/LogicalRelation/Introductions/Sigma.v at commit
     9ca549d (pairFstRed, pairSndRed), here over the Prop-valued
     relation. Moved here from D3's
     LogicalRelation/Introductions/SigmaPair.v and its copy in

@@ -8,7 +8,7 @@
     VCtx_ConvSubst_prop from Fundamental_subst_conv in
     theories/Fundamental.v, rewritten for D3's validity after McTT;
     typing_subst_conv from _typing_subst in
-    theories/TypingProperties/Substitution.v; and typing_subst1_conv
+    theories/TypingProperties/LogRelConsequences.v; and typing_subst1_conv
     from typing_subst1 in theories/TypingProperties/SubstConsequences.v.
 
     typing_subst_conv and typing_subst1_conv are instances of LibLogRel's
