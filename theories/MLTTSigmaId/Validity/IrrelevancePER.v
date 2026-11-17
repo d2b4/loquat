@@ -1,14 +1,16 @@
-(** Validity in D2 as partial equivalences: valid contexts,
-    substitutions, types and terms are each a PER, and validity of types
+(** Irrelevance for validity in D2: valid substitutions do not depend
+    on the witness of validity of their context; valid contexts,
+    substitutions, types and terms are each a PER; and validity of types
     and terms is irrelevant to the witnesses it is stated over.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/Validity/Irrelevance.v at commit 9ca549d, from perValid to
-    the end. The instances and lemmas are generic over the terms and
-    come from LibLogRel.ValidityIrrelevancePER, which this file
-    re-exports; transValidTm, a headline theorem, is restated here and
-    proved by the library's.
+    theories/Validity/Irrelevance.v at commit 9ca549d. The instances and
+    lemmas are generic over the terms and come from
+    LibLogRel.ValidityIrrelevance (up to transValid) and
+    LibLogRel.ValidityIrrelevancePER (from perValid to the end), which
+    this file re-exports; transValid and transValidTm, headline
+    theorems, are restated here and proved by the library's.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
 
@@ -20,9 +22,13 @@ From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId.Validity Require Import Validity.
-From Loquat.LibLogRel Require Export ValidityIrrelevancePER.
+From Loquat.LibLogRel Require Export ValidityIrrelevance ValidityIrrelevancePER.
 
 Set Universe Polymorphism.
+
+Lemma transValid `{GenericTypingProperties} {Γ Γ' Γ''} :
+  [||-v Γ ≅ Γ'] -> [||-v Γ' ≅ Γ''] -> [||-v Γ ≅ Γ''].
+Proof. apply ValidityIrrelevance.transValid. Qed.
 
 Lemma transValidTm `{GenericTypingProperties} {Γ Γ' Γ'' l A A' A'' t t' t''}
   {VΓ : [||-v Γ ≅ Γ']} (VΓ' : [||-v Γ' ≅ Γ'']) (VΓ'' : [||-v Γ ≅ Γ''])
