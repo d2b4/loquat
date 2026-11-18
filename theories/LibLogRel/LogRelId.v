@@ -1,8 +1,8 @@
 (** The reducibility of identity types and of terms at them,
     reflexivity proofs of reducibly convertible terms and neutrals, for
     the logical relations of the systems built from LogRel-Coq that
-    have identity types, generic over the terms. Each system's
-    LogicalRelation/Definition/Id.v re-exports these definitions, names
+    have identity types, generic over the terms. D2's and D2-W's
+    LogicalRelation/Definition/Def.v re-export these definitions, each names
     them for its identity type and reflexivity, and gives IdPropEq_isId
     and the access to weak-head normal forms, whose proofs use its
     normal-form constructors.

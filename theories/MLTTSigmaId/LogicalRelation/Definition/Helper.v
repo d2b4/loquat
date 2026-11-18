@@ -29,7 +29,7 @@ From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTSigmaId Require Import GenericAll.
 From Loquat.LibLogRel Require Import LogRelPoly.
-From Loquat.MLTTSigmaId.LogicalRelation.Definition Require Import Id.
+From Loquat.MLTTSigmaId.LogicalRelation.Definition Require Import Def.
 From Loquat.LibLogRel Require Export LogRelHelper LogRelWhRedTyHelper
   LogRelWhRedTmHelper TermFormerLaws LogRelHelperId.
 

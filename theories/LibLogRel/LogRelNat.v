@@ -1,7 +1,8 @@
 (** The reducibility of the type of natural numbers and of terms at it,
     for the logical relations of the systems built from LogRel-Coq,
-    generic over the terms. Each system's
-    LogicalRelation/Definition/Nat.v re-exports these definitions, names
+    generic over the terms. D1's
+    LogicalRelation/Definition/Nat.v, and D2's and D2-W's Def.v,
+    re-export these definitions, each names
     them for its natural numbers, gives the access to their weak-head
     normal forms, whose proofs use its normal-form constructors, and
     proves its induction principle NatRedEqInduction from the combined

@@ -10,5 +10,4 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.LibLogRel Require Export LogRelPoly.
-From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Definition Require Export Nat Id
-  Def Helper.
+From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Definition Require Export Def Helper.
