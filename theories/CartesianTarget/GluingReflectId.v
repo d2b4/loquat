@@ -1,13 +1,14 @@
 (** Reflection and reification for C5's gluing family
     (GluingReflectBase.v) at an identity type, given them at its type
     and its path type. Reflection of a neutral: its computation reads
-    the neutral, which is a normal form. Reification of a pair: its
-    path, glued at every later stage and related to its computation in
-    the completeness model ([gtie_idpath]), is reified at the path type;
-    the endpoints, which the clause holds alike, at the type; the pair's
-    cofibration is equivalent to its reading ([cread_entails]). Of a
-    neutral, the clause's normal form. A part of C5's Norm
-    (docs/plans/c5-norm.md).
+    the neutral, which the clause holds as a neutral form of the term.
+    Reification of a pair: its path, glued at every later stage and
+    related to its computation in the completeness model
+    ([gtie_idpath]), is reified at the path type; the endpoints, which
+    the clause holds alike, at the type; the pair's cofibration is
+    equivalent to its reading ([cread_entails]). Of a neutral, the
+    clause's neutral form, a normal form at the identity type. A part of
+    C5's Norm (docs/plans/c5-norm.md).
 
     Source: Written here, following the case at Σ of C4's
     GluingReflectSigma.v (CartesianUniverses), for the clause of
@@ -121,8 +122,7 @@ Proof.
     pose proof (proj1 (cper_reg _ _ _ _ _ Hc)) as Rc.
     split; [exact (Logic.conj Rc (Logic.conj (ne_of_typed _ _ _ _ He) Ht)) |].
     exists T1, t0, t1; split; [exact EqT | split; [exact Hp |]].
-    right; exists e; split; [exact (reflect_id_neut _ _ _ _ _ _ _ Gr Hq) |].
-    exact (nf_of_ty _ _ _ _ _ (nf_ne_id _ _ _ _ _ _ (ne_of_ty _ _ _ _ _ He EqT)) (TE_sym _ _ _ _ EqT)).
+    right; exists e; split; [exact (reflect_id_neut _ _ _ _ _ _ _ Gr Hq) | exact He].
   - intros l' Gamma T u c t' ((Rc & Tu & Ht) & T1 & t0 & t1 & EqT & Hp & H) Gc Hy Hc Hd.
     destruct H as [(cf & cf' & p & Hcp & F1 & F2 & Eu & Ep & Hw) | (e & Hn & Hf)].
     + pose proof (has_ty_wf_ctx _ _ _ _ Tu) as Wc.
@@ -142,7 +142,7 @@ Proof.
         intros c0 [<- | []]; exact Q2.
     + rewrite (crb_unique _ _ _ _ _ _ (cereg_mono _ Gr) (proj1 Rc) Hd
         (crb_neut_id _ _ _ _ _ _ _ Rc (cneut_id_cneut _ _ Hn))).
-      exact Hf.
+      exact (nf_of_ty _ _ _ _ _ (nf_ne_id _ _ _ _ _ _ (ne_of_ty _ _ _ _ _ Hf EqT)) (TE_sym _ _ _ _ EqT)).
 Qed.
 
 (** * Examples *)

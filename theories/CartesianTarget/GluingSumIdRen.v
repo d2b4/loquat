@@ -207,7 +207,7 @@ Section Family.
             (creg_idpath _ (creg_ren xi _ (proj1 Hb))) (comp_eq_sym _ _ (cidpath_ren xi c)) Hw) as K.
           rewrite ty_ren_idpath in K; exact K.
       + right; exists (tm_ren xi e); split;
-          [exact (cneut_id_ren _ _ _ Hn) | exact (nf_of_ren _ _ _ _ _ _ Hxi HD Hf)].
+          [exact (cneut_id_ren _ _ _ Hn) | exact (ne_of_ren _ _ _ _ _ _ Hxi HD Hf)].
   Qed.
 End Family.
 

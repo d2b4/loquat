@@ -164,7 +164,7 @@ Section Family.
       destruct H as [(cf & cf' & p & Hc & F1 & F2 & Ep & Epp & Hw) | (e & Hn & Hf)].
       + left; exists cf, cf', p; do 3 (split; [assumption |]).
         exact (Logic.conj (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ Eu') Ep) (Logic.conj Epp Hw)).
-      + right; exists e; exact (Logic.conj Hn (nf_conv _ _ _ _ _ _ Hf Eu EX)).
+      + right; exists e; exact (Logic.conj Hn (no_conv _ _ _ _ _ _ Hf Eu EX)).
     (* a Glue type off its cofibration *)
     - intros Gamma X X' H EX; apply HP in H; apply HP; destruct H as (Ht & a' & T' & f' & B' & E1 & Hp).
       split; [exact (tyof_conv _ _ _ _ _ _ Ht EX) |].

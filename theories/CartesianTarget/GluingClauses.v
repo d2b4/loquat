@@ -215,7 +215,8 @@ Definition gid_ty A a0 a1 rho delta PA EA PP : gtype :=
     reads a pair, which the term equals, with a cofibration equivalent to
     the reading's, a path constant under it ([T_idpair]'s premise), and
     the path glued at the path type at every later stage; or a neutral, a
-    normal form of the term. *)
+    neutral form of the term, which [idJ] of the term takes to its own
+    neutral form. *)
 Definition gid_tm A a0 a1 rho delta PA EA PP (EP : (nat -> nat) -> stage -> gterm) : gterm :=
   fun Gamma T u c => gbase (TId A a0 a1) rho delta Gamma T u c /\
     exists T1 t0 t1, ty_eq [] Gamma T (TId T1 t0 t1) /\ gid_parts A a0 a1 rho delta PA EA PP Gamma T1 t0 t1 /\
@@ -223,7 +224,7 @@ Definition gid_tm A a0 a1 rho delta PA EA PP (EP : (nat -> nat) -> stage -> gter
         tm_eq [] Gamma u (idpair cf p) (TId T1 t0 t1) /\
         tm_eq [cf] Gamma p (plam (tm_dshift t0)) (TPath (ty_dshift T1) t0 t1) /\
         gout EP (fun n => n) dvar Gamma (TPath (ty_dshift T1) t0 t1) p (cidpath c)) \/
-     (exists e, cneut_id c e /\ nf_of Gamma T u e)).
+     (exists e, cneut_id c e /\ ne_of Gamma u e T)).
 
 (** A code is related to its readback, and its decoding is glued, at a
     level below, to [TEl] of it. *)

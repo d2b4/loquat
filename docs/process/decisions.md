@@ -17,6 +17,34 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-18: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): the route of `idJ` at a pair in C5's gluing,
+  part (n5d5e4c) of C5's Norm (`../plans/c5-norm.md`). At a glued
+  substitution whose head reads a pair `(α, p)`, `idJ` evaluates
+  `idJ_pair` with the pair's path as a variable (NbeIdJPair.v's
+  `rcof_idJ_pair`), and `idJ_pair` is typed only where that path is
+  constant under `α`, which no judgment over every glued substitution
+  states, as the entry of 2026-11-14 found for the completeness model.
+  Options: (a) guarded gluing judgments: GluingSemantic.v's judgments at
+  a context `P :: Γ` over glued substitutions whose head equals a given
+  term where a given cofibration holds, in the terms under its instance
+  (`T_idpair`'s premise) and in the model by NbeSemGuard.v's `cguard`,
+  with the rules `idJ_pair` uses restated over them and `idJ_under`'s
+  typing read off them, as the completeness model's guarded judgments
+  are; (b) the same gluing shown only at the one substitution consing
+  the read path and its extensions by dimensions, from the Kan
+  predicates of the gluing families of `A` and of the motive, with no
+  new judgment but each rule's argument restated without its
+  generality; (c) GluingSemantic.v's judgments and rules made generic
+  over a class of glued substitutions closed under later stages,
+  dimension binders and cofibrations, the present rules its instances,
+  which rewrites every rule file of the gluing. Chosen (a): each guarded
+  gluing rule reads its computations off the completeness model's
+  guarded rule of the same former, which (b) would also need, and it
+  touches no existing file, which (c) does. Reversing it costs the
+  guarded gluing files only; it stops being cheap once `gsem_T_idJ` and
+  the fundamental lemma build on them. Decided under the
+  reversible-decision rule; the owner may overturn it.
 - 2026-11-17: when and where D5's variant with universe-polymorphic
   declarations (D5-Lvl), planned by the verdict of the experiment on
   level variables (`../experiments/level-variables.md`), is built.

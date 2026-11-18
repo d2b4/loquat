@@ -34,7 +34,32 @@ in its commit message.
         (`GluingFundamental.v`), in parts, in order:
         - (n5d5e4) Identity types, in parts, in order:
           - (n5d5e4c) J: the rule `gsem_T_idJ`, by the cases of the
-            scrutinee's head, a pair or a neutral, as `gsem_T_sumrec` is.
+            scrutinee's head, a pair or a neutral, as `gsem_T_sumrec` is,
+            in parts, in order:
+            - (n5d5e4c2) Guarded gluing judgments (decisions.md,
+              2026-11-18): GluingSemantic.v's judgments at a context
+              `P :: Γ` over glued substitutions whose head equals `k`
+              where `a` holds, in the terms under `a`'s instance and in
+              the model by NbeSemGuard.v's `cguard`; their closure under
+              later stages, a dimension binder and a further
+              cofibration; the substitution consing a term constant
+              where `a` holds. After NbeSemGuard.v.
+            - (n5d5e4c3) The rules `idJ_pair` uses, over the guarded
+              gluing judgments, after NbeSemGuardPath.v to
+              NbeSemGuardTransport.v: paths, pairs, identity pairs,
+              split, compositions and their lines, `scontr_path` and
+              transport, in parts.
+            - (n5d5e4c4) `idJ_under` in the guarded gluing judgments,
+              after NbeSemGuardIdJ.v and NbeSemGuardWk.v; and `idJ` of
+              the variable under a glued substitution whose head reads a
+              pair, glued as `idJ_under` at the substitution consing the
+              pair's path.
+            - (n5d5e4c5) `idJ` at a head reading a neutral: the motive
+              and base read back under the variables reflected at the
+              neutral's closure, and the neutral `idJ` reflected, after
+              GluingSumrecMotive.v to GluingSumrecNeVar.v.
+            - (n5d5e4c6) The rule `gsem_T_idJ`, after
+              GluingSumrecRule.v.
         - (n5d5e5) The fundamental lemma (`GluingFundamental.v`).
   - (n5e) Soundness and normalization, C4's `Soundness.v` and the
     files that read it.
