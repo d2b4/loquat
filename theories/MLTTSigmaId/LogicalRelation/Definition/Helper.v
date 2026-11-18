@@ -73,10 +73,3 @@ Module SigRedTy.
   Include ParamRedTyPack.
 End SigRedTy.
 
-Module IdRedTy.
-
-  Definition outTy `{GenericTypingProperties} {l Γ A B} (IA : IdRedTy Γ l A B) := IdRedTyPack.outTy (IdRedTy.toPack IA).
-
-End IdRedTy.
-
-Arguments IdRedTy.outTy _ /.

@@ -46,9 +46,6 @@ Notation NatRedTy := (LogRelNat.NatRedTy.NatRedTy (term := term) (Nat := tNat)).
 Notation NatRedTmEq :=
   (LogRelNat.NatRedTmEq.NatRedTmEq (term := term) (Nat := tNat) (Zero := tZero)
     (Succ := tSucc)).
-Notation NatPropEq :=
-  (LogRelNat.NatRedTmEq.NatPropEq (term := term) (Nat := tNat) (Zero := tZero)
-    (Succ := tSucc)).
 
 Notation "[ Γ ||-Nat A ≅ B ]" := (NatRedTy Γ A B) (at level 0, Γ, A at level 50).
 
@@ -57,18 +54,6 @@ Section NatRedTmEq.
   Context `{ta : tag} `{WfContext ta} `{WfType ta} `{ConvType ta}
     `{RedType ta} `{Typing ta} `{ConvNeuConv ta} `{ConvTerm ta}
     `{RedTerm ta} {Γ : context}.
-
-  Section Def.
-    Context `{!GenericTypingProperties _ _ _ _ _ _ _ _ _}.
-
-    Lemma NatPropEq_isNat {t t' : term} :
-      NatPropEq Γ t t' -> isNat t × isNat t'.
-    Proof.
-      intros [| |?? []]; split; constructor.
-      all: eapply convneu_whne; eassumption + now symmetry.
-    Defined. (* data: a witness in Type; matches and projections on it reduce *)
-
-  End Def.
 
 Let _NatRedEqInductionType :=
   ltac:(let ind := fresh "ind" in
@@ -93,7 +78,7 @@ Defined. (* computes: an eliminator, which reduces on constructors *)
 End NatRedTmEq.
 End NatRedTmEq.
 
-Export NatRedTmEq(NatRedEqInduction, NatPropEq_isNat).
+Export NatRedTmEq(NatRedEqInduction).
 
 Notation "[ Γ ||-Nat t ≅ u :Nat]" := (NatRedTmEq Γ t u).  (* (at level 0, Γ, t, u, A, RA at level 50). *)
 

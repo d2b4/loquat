@@ -115,7 +115,7 @@ Proof.
   + escape; eapply redtm_idElim; tea.
     1,3: now eapply ty_conv.
     2: eapply redtm_conv; [eapply tmr_wf_red; exact (whredtmR nRee').(tmred_whnf_red)|].
-    2: unfold IdRedTy.outTy; cbn; gtyping.
+    2: cbn; gtyping.
     eapply ty_conv; tea; eapply escapeEq, RP; tea.
 Qed.
 

@@ -131,7 +131,7 @@ Section Id.
       by (symmetry; apply convty_Id; assumption).
     assert (tyz0 : [Γ |- z : A0]) by (eapply ty_conv; eassumption).
     assert (tyz1 : [Γ |- z' : A1]) by (eapply ty_conv; eassumption).
-    exists (tRefl A0 z) (tRefl A1 z'); unfold IdRedTy_outTy; cbn.
+    exists (tRefl A0 z) (tRefl A1 z'); cbn.
     - apply redtmwf_refl; eapply ty_conv; [apply ty_refl|]; eassumption.
     - apply redtmwf_refl; eapply ty_conv; [apply ty_refl|]; eassumption.
     - eapply convtm_conv; [apply convtm_refl|exact e0].

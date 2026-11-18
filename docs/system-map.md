@@ -983,26 +983,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- Declarations nothing reads, in D2's and D2-W's logical relation
-  (review of D2-W, 2026-11-18): `LogicalRelation/Definition/Def.v` of
-  D2 and of D2-W (an identical pair) declares `NatPropEq_isNat`, read
-  only by the file's own `Export` line, and the abbreviation
-  `NatPropEq`, read only by that lemma; D1's copy in
-  `MLTT/LogicalRelation/Definition/Nat.v` is read by two lemmas of the
-  same file and stays. Fixing it spares the pair a lemma and an
-  abbreviation that the folds of part (p6) carried along. Nothing
-  builds on them; `IdPropEq_isId` beside them is a headline theorem and
-  stays. The fix, one batch, deletes both from the pair and the lemma's
-  name from the `Export` line, and rebuilds.
-- A definition read only by a vacuous `unfold` (review of D2-W,
-  2026-11-18): `LogicalRelation/Definition/Helper.v` of D2 and of D2-W
-  (an identical pair) declares `IdRedTy.outTy`, with an `Arguments`
-  line; nothing in D2-W reads it, and in D2 only `unfold
-  IdRedTy.outTy` in `LogicalRelation/Introductions/Id.v`, whose proof
-  compiles without that `unfold` (tested on a copy against the built
-  tree). Fixing it spares the pair a module and a definition that no
-  goal mentions. Nothing builds on it. The fix, one batch, deletes the
-  module `IdRedTy` and its `Arguments` line from the pair and the
-  `unfold` from D2's `Introductions/Id.v`, and checks D3's and D5's
-  `unfold IdRedTy_outTy` in their `Introductions/Id.v` the same way.
