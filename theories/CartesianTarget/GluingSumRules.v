@@ -7,7 +7,8 @@
     ([gsum_at_intro]), as Π's and Σ's do in GluingBindAt.v. An injection's
     payload is glued at its part at every later stage, moved along the
     completeness model from the payload's own computation to the
-    projection [cout] of the injection's ([gout_sinj]). The code reads
+    projection [cout] of the injection's ([gout_sinj]), an instance of
+    [gout_ccof], which GluingIdPairRule.v uses for a pair's path. The code reads
     back as the code of its parts' readbacks. Part (n5d5e3a) of C5's Norm
     (docs/plans/c5-norm.md).
 
@@ -91,6 +92,29 @@ Qed.
 
 (** * The injections *)
 
+(** A term glued to its own computation is glued at every later stage to
+    any regular computation cofinal with it, along the completeness
+    model: an injection's payload to the projection [cout] of the
+    injection's, and a pair's path to the path [cidpath] read off the
+    pair's (GluingIdPairRule.v). *)
+Lemma gout_ccof l X rho delta PX EX Delta T t v d : cereg rho -> creg d -> ccof (ceval t rho delta) d ->
+  (forall xi s, glu l X (cenv_ren xi (cenv_shift s rho)) (dcomp s delta) (PX xi s) (EX xi s)) ->
+  (exists k, cteq k X rho delta X rho delta) -> cper X rho delta (ceval t rho delta) (ceval t rho delta) ->
+  (exists l1, gl l1 X rho delta Delta T v (ceval t rho delta)) ->
+  gout EX (fun n => n) dvar Delta T v d.
+Proof.
+  intros Gr Rd Hc HX (k & C) Pt (l1 & Gt).
+  pose proof (cper_r_ccof _ _ _ _ _ _ Gr Rd Hc Pt) as Pu.
+  pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr C Pu Gt) as M.
+  pose proof (cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr)) as G1.
+  pose proof (gl_ext _ _ _ _ _ _ _ _ _ _ _ Gr G1 (ceenv_sym _ _ (ceenv_ren_id_shift _ Gr))
+    (seq_sym _ _ (dcomp_id_l _)) Rd (comp_eq_refl _) M) as M1.
+  assert (L1 : l <= max l (max l1 k)) by lia.
+  assert (L2 : max l1 k <= max l (max l1 k)) by lia.
+  exact (gout_of_gl _ _ _ _ _ _ _ _ _ _ _ _ Gr (fun xi s => glu_cumu _ _ _ _ _ _ _ L1 (HX xi s))
+    (gl_cumu _ _ _ _ _ _ _ _ _ L2 M1)).
+Qed.
+
 (** An injection's payload, glued to its own computation, is glued at the
     part at every later stage to the projection of the injection's. *)
 Lemma gout_sinj bp l X rho delta PX EX Delta T t v : cereg rho ->
@@ -99,17 +123,8 @@ Lemma gout_sinj bp l X rho delta PX EX Delta T t v : cereg rho ->
   (exists l1, gl l1 X rho delta Delta T v (ceval t rho delta)) ->
   gout EX (fun n => n) dvar Delta T v (cout (ceval (sinj bp t) rho delta)).
 Proof.
-  intros Gr HX (k & C) Pt (l1 & Gt).
-  assert (Rc := creg_eval (sinj bp t) rho delta Gr).
-  pose proof (cper_r_ccof _ _ _ _ _ _ Gr (creg_out _ Rc) (ccof_sym _ _ (ccof_out_sinj bp t rho delta Gr)) Pt) as Pu.
-  pose proof (gl_model _ _ _ _ _ _ _ _ _ _ _ _ _ Gr Gr C Pu Gt) as M.
-  pose proof (cereg_ren (fun n => n) _ (cereg_shift dvar _ Gr)) as G1.
-  pose proof (gl_ext _ _ _ _ _ _ _ _ _ _ _ Gr G1 (ceenv_sym _ _ (ceenv_ren_id_shift _ Gr))
-    (seq_sym _ _ (dcomp_id_l _)) (creg_out _ Rc) (comp_eq_refl _) M) as M1.
-  assert (L1 : l <= max l (max l1 k)) by lia.
-  assert (L2 : max l1 k <= max l (max l1 k)) by lia.
-  exact (gout_of_gl _ _ _ _ _ _ _ _ _ _ _ _ Gr (fun xi s => glu_cumu _ _ _ _ _ _ _ L1 (HX xi s))
-    (gl_cumu _ _ _ _ _ _ _ _ _ L2 M1)).
+  intros Gr; apply (gout_ccof l X rho delta PX EX Delta T t v _ Gr
+    (creg_out _ (creg_eval (sinj bp t) rho delta Gr)) (ccof_sym _ _ (ccof_out_sinj bp t rho delta Gr))).
 Qed.
 
 (** The rule of either injection, by the part [bp] it injects into. *)
