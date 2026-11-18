@@ -73,11 +73,9 @@ identical theories/MLTTSigmaId/AutoSubst/Extra.v theories/MLTTSigmaId_WeakJ/Auto
 identical theories/MLTTSigmaId/Checker/DecisionBasics.v theories/MLTTSigmaId_WeakJ/Checker/DecisionBasics.v
 identical theories/MLTTSigmaId/LogicalRelation/Escape.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Escape.v
 identical theories/MLTTSigmaId/LogicalRelation/Examples.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Examples.v
-identical theories/MLTTSigmaId/LogicalRelation/InstKripke.v theories/MLTTSigmaId_WeakJ/LogicalRelation/InstKripke.v
 identical theories/MLTTSigmaId/LogicalRelation/Inversion.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Inversion.v
 identical theories/MLTTSigmaId/LogicalRelation/Irrelevance.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Irrelevance.v
 identical theories/MLTTSigmaId/LogicalRelation/Neutral.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Neutral.v
-identical theories/MLTTSigmaId/LogicalRelation/NormalRed.v theories/MLTTSigmaId_WeakJ/LogicalRelation/NormalRed.v
 identical theories/MLTTSigmaId/LogicalRelation/Reduction.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Reduction.v
 identical theories/MLTTSigmaId/LogicalRelation/Symmetry.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Symmetry.v
 identical theories/MLTTSigmaId/LogicalRelation/Transitivity.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Transitivity.v

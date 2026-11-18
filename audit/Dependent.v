@@ -172,11 +172,11 @@ Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Weakening.wkLRΣ.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Neutral.reflectLR.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Neutral.reflect_Sig.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Neutral.reflect_Id.
-Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.InstKripke.instKripkeSubstTm.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Weakening.instKripkeSubstTm.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Reduction.redSubstTmEq.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Reduction.redTmFwd'.
-Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.NormalRed.normRedΣ.
-Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.NormalRed.normRedId.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Inversion.normRedΣ.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Inversion.normRedId.
 
 From Loquat.MLTTSigmaId.LogicalRelation.Introductions Require Application Nat Empty Sigma
   SigmaPair Id.
@@ -1045,11 +1045,11 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Weakening.wkLRΣ.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Neutral.reflectLR.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Neutral.reflect_Sig.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Neutral.reflect_Id.
-Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.InstKripke.instKripkeSubstTm.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Weakening.instKripkeSubstTm.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Reduction.redSubstTmEq.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Reduction.redTmFwd'.
-Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.NormalRed.normRedΣ.
-Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.NormalRed.normRedId.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Inversion.normRedΣ.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Inversion.normRedId.
 
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions Require Application Nat Empty
   Sigma SigmaPair Id.

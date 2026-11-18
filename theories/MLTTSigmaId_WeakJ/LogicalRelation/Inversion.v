@@ -15,6 +15,13 @@
     whredL_conv come from LibLogRel.LogRelEscape, also re-exported. The
     inversions at a type former, invLRU, invLRΠ, invLRΣ and
     invLRId, also come from LibLogRel.LogRelInversion.
+    Then normalized witnesses of reducibility, after LogRel-Coq's
+    theories/LogicalRelation/NormalRed.v at the same commit: a reducible
+    type already in weak-head normal form has a witness whose reducts are
+    the type itself. The definitions are generic over the terms and come
+    from LibLogRel.LogRelNormalRed, also re-exported; normRedΣ and
+    normRedId, headline theorems, are restated here and defined by the
+    library's.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
 
@@ -22,8 +29,8 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
-From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
-From Loquat.LibLogRel Require Export LogRelEscape LogRelInversion.
+From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll LogicalRelation.
+From Loquat.LibLogRel Require Export LogRelEscape LogRelInversion LogRelNormalRed.
 
 Set Universe Polymorphism.
 
@@ -51,3 +58,18 @@ Proof.
   - intros ??? w; now rewrite (isType_uniq w IdType).
   - intros ? ne w; now rewrite (isType_uniq w (NeType ne)).
 Defined. (* data: a witness in Set; matches and projections on it reduce *)
+
+(** ** Normalized witnesses *)
+
+(** The definitions are generic over the terms and come from
+    LibLogRel.LogRelNormalRed, which this file re-exports; normRedΣ and
+    normRedId, headline theorems, are stated here for this system's
+    logical relation. *)
+
+Definition normRedΣ `{GenericTypingProperties} {Γ F F' G G' l}
+  (h : [Γ ||-<l> tSig F G ≅ tSig F' G']) : [Γ ||-Σ<l> tSig F G ≅ tSig F' G'] :=
+  LogRelNormalRed.normRedΣ h.
+
+Definition normRedId `{GenericTypingProperties} {Γ A A' x x' y y' l}
+  (h : [Γ ||-<l> tId A x y ≅ tId A' x' y']) : [Γ ||-Id<l> tId A x y ≅ tId A' x' y'] :=
+  LogRelNormalRed.normRedId h.
