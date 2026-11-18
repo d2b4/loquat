@@ -59,7 +59,11 @@ being Tarski's; and λ carries its domain, as D5's does.
   weakening, of which the data and the case's premises at a weakening
   are in `Families/LogRelIndWk.v` (the index relation's weakening at
   related prefixes a hypothesis, which (i7) gets from the relation's
-  weakening and irrelevance) and the term relation's is left, then
+  weakening and irrelevance), and the term relation at weakenings
+  equal as renamings in `Families/LogRelIndTmExt.v` (the case's
+  relations holding there too, `TeleExt`, which (i7) gets from their
+  irrelevance); the term relation's monotonicity along a weakening and
+  its move to the weakened data are left, then
   reflexivity from symmetry and transitivity, each taking the case's
   premises (`IndRedAdequate`) and the properties of its relations, at
   related prefixes, as hypotheses, as the `*CasesProp` lemmas do.

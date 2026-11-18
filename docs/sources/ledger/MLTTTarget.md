@@ -207,6 +207,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Families/LogRelIndInv.v` | written | Inversions of the family's term relation, generic over the terms: its normal forms weak-head normal, a neutral related to a neutral only, a constructor to the same constructor only, following `LibLogRel`'s `IdPropEq_whnf` and the inversions in its `IdPropEq_trans` (adapted from LogRel-Coq at 9ca549d) |
 | `MLTTTarget/Families/LogRelIndTrans.v` | written | Transitivity of the family's case, generic over the terms: `IndRedTy_trans`, the data of two types composed, the case's premises at the composed data, and the term relations composed, the index and argument telescopes' related lists taken as partial equivalences agreeing with the second type's, following `LibLogRel`'s `IdRedTy_trans`, `IdPropEq_trans`, `IdRedTmEq_trans` and `PiRedTmEq_trans` (adapted from LogRel-Coq at 9ca549d) and `Families/LogRelIndSym.v` |
 | `MLTTTarget/Families/LogRelIndWk.v` | written | Weakening of the family's case, generic over the terms, its first part: the former's renaming, `IndRedTy_wk`, the relations weakened by composing their weakenings, and `IndRedAdequate_wk`; after LibLogRel's `LogRelWeakeningCasesProp.v` (`IdRedTy_wk`) |
+| `MLTTTarget/Families/LogRelIndTmExt.v` | written | The family's term relation at weakenings equal as renamings, given the case's relations are (`TeleExt`), toward its weakening, generic over the terms; no source |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
