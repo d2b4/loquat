@@ -21,7 +21,12 @@
     the type itself. The definitions are generic over the terms and come
     from LibLogRel.LogRelNormalRed, also re-exported; normRedΣ and
     normRedId, headline theorems, are restated here and defined by the
-    library's.
+    library's. Last, escape, after LogRel-Coq's
+    theories/LogicalRelation/Escape.v at the same commit: reducible
+    types and terms are well typed, and reducibly equal ones are
+    convertible; the lemmas and the tactic escape come from
+    LibLogRel.LogRelEscape, and escapeTm, a headline theorem, is
+    restated here and proved by the library's.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
 
@@ -73,3 +78,15 @@ Definition normRedΣ `{GenericTypingProperties} {Γ F F' G G' l}
 Definition normRedId `{GenericTypingProperties} {Γ A A' x x' y y' l}
   (h : [Γ ||-<l> tId A x y ≅ tId A' x' y']) : [Γ ||-Id<l> tId A x y ≅ tId A' x' y'] :=
   LogRelNormalRed.normRedId h.
+
+(** ** Escape *)
+
+(** Escape is generic over the terms and comes from
+    LibLogRel.LogRelEscape, which this file re-exports with the tactic
+    escape; escapeTm, a headline theorem, is stated here for this
+    system's logical relation. *)
+
+Lemma escapeTm `{GenericTypingProperties} {l Γ A B t u} (lr : [Γ ||-< l > A ≅ B]) :
+  [Γ ||-< l > t ≅ u : A | lr ] ->
+  [Γ |- t : A] × [Γ |- u : A] × [Γ |- t ≅ u : A].
+Proof. apply LogRelEscape.escapeTm. Qed.

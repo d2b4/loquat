@@ -16,5 +16,5 @@
 From Stdlib Require Export CRelationClasses.
 From Loquat.MLTTSigmaId_WeakJ Require Export LogicalRelation.
 From Loquat.LibLogRel Require Export LogRelInduction.
-From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Export Inversion Escape
-  Irrelevance Symmetry Transitivity Weakening.
+From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Export Inversion
+  Irrelevance Transitivity Weakening.

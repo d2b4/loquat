@@ -1,7 +1,12 @@
-(** Transitivity of the logical relation of D2: reducible
-    equality of types composes, and the composite witness relates the
-    composite of related terms; first one type former at a time, for
-    neutral, Π, Σ and identity types, through the record [trans]; then
+(** Symmetry and transitivity of the logical relation of D2.
+    First symmetry: if A and B are reducibly equal then so are B and A,
+    and the two witnesses relate the same terms in opposite orders; one
+    type former at a time, through the record [sym] packing a symmetric
+    witness, for Σ and identity types, then at every reducible type.
+    Then transitivity: reducible equality of types composes, and the
+    composite witness relates the composite of related terms; first one
+    type former at a time, for neutral, Π, Σ and identity types, through
+    the record [trans]; then
     its consequences: reducibility of types and of terms are partial
     equivalence relations. Then reflection: well-typed neutral terms
     related by neutral conversion are reducibly equal at every
@@ -9,17 +14,18 @@
     terms, with its converse for weak-head normal forms.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
-    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/LogicalRelation/Transitivity.v, Neutral.v and Reduction.v
-    at commit 9ca549d. The
-    lemmas are generic over the terms and come from
+    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
+    theories/LogicalRelation/Symmetry.v, Transitivity.v, Neutral.v and
+    Reduction.v at commit 9ca549d. The lemmas are generic over the
+    terms and come from LibLogRel.LogRelSymmetryLemmas,
+    LibLogRel.LogRelSymmetrySigId, LibLogRel.LogRelSymmetry,
     LibLogRel.LogRelTransitivityLemmas,
     LibLogRel.LogRelTransitivityLemmasSigId,
     LibLogRel.LogRelTransitivity and
     LibLogRel.LogRelTransitivityConsequences,
     LibLogRel.LogRelNeutralLemmas, LibLogRel.LogRelNeutral,
     LibLogRel.LogRelReductionLemmas and LibLogRel.LogRelReduction,
-    which this file re-exports; transLRΣ, transLRId, transLR, perLRTm,
+    which this file re-exports; symLRΣ, symLRId, symLR, transLRΣ, transLRId, transLR, perLRTm,
     reflect_Sig, reflect_Id, reflectLR, redSubstTmEq and redTmFwd',
     headline theorems, are restated here and proved by the library's,
     and the instances are stated here for this system's logical
@@ -35,12 +41,48 @@ From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.LibLogRel Require Import PackedPER.
 From Loquat.MLTTSigmaId Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Inversion.
-From Loquat.LibLogRel Require Export LogRelTransitivityLemmas
+From Loquat.LibLogRel Require Export LogRelSymmetryLemmas
+  LogRelSymmetrySigId LogRelSymmetry LogRelTransitivityLemmas
   LogRelTransitivityLemmasSigId LogRelTransitivity
   LogRelTransitivityConsequences LogRelNeutralLemmas LogRelNeutral
   LogRelReductionLemmas LogRelReduction.
 
 Set Universe Polymorphism.
+
+(** ** Symmetry, one type former at a time *)
+
+Section Symmetry.
+  Context `{GenericTypingProperties}.
+
+  Universe i j k l v.
+
+  Section SymΣ.
+    Context {Γ l A A'} (ΣA : [Γ ||-Σ<l> A ≅ A'])
+      (ihdom: forall (Δ : context) (ρ : Δ ≤ Γ) (h : [ |-[ ta ] Δ]), sym@{i j k l v} (PolyRed.shpRed ΣA ρ h))
+      (ihcod: forall (Δ : context) (a b : term) (ρ : Δ ≤ Γ) (h : [ |-[ ta ] Δ])
+        (ha : [PolyRed.shpRed ΣA ρ h | Δ ||- a ≅ b : _]), sym@{i j k l v} (PolyRed.posRed ΣA ρ h ha)).
+
+    Definition symLRΣ : sym@{i j k l v} (LRSig' ΣA).
+    Proof. exact (LogRelSymmetrySigId.symLRΣ ΣA ihdom ihcod). Qed.
+  End SymΣ.
+
+  Section SymId.
+  Context {Γ l A B} (IA: [Γ ||-Id< l > A ≅ B]) (ihdom:  sym@{i j k l v} (IdRedTy.tyRed IA)).
+
+  Lemma symLRId : sym@{i j k l v} (LRId' IA).
+  Proof. exact (LogRelSymmetrySigId.symLRId IA ihdom). Qed.
+
+  End SymId.
+
+End Symmetry.
+
+(** ** Symmetry at every reducible type *)
+
+Theorem symLR@{h i j k l v} `{GenericTypingProperties} :
+  forall {l Γ  A B} (R : [Γ ||-<l> A ≅ B]), sym@{i j k l v} R.
+Proof. intros l Γ A B R; exact (LogRelSymmetry.symLR R). Qed.
+
+(** ** Transitivity, one type former at a time *)
 
 Section TransitivitySigId.
   Context `{GenericTypingProperties}.

@@ -155,14 +155,14 @@ Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Examples.lr_sig_nat.
 
 From Loquat.MLTTSigmaId.LogicalRelation Require Properties.
 
-Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Escape.escapeTm.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Inversion.escapeTm.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Irrelevance.irrLR.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Irrelevance.cumLR.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Irrelevance.irrΣ.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Irrelevance.irrId.
-Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Symmetry.symLR.
-Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Symmetry.symLRΣ.
-Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Symmetry.symLRId.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Transitivity.symLR.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Transitivity.symLRΣ.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Transitivity.symLRId.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Transitivity.transLR.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Transitivity.transLRΣ.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Transitivity.transLRId.
@@ -1028,14 +1028,14 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Examples.lr_sig_nat.
 
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Properties.
 
-Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Escape.escapeTm.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Inversion.escapeTm.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Irrelevance.irrLR.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Irrelevance.cumLR.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Irrelevance.irrΣ.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Irrelevance.irrId.
-Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Symmetry.symLR.
-Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Symmetry.symLRΣ.
-Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Symmetry.symLRId.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Transitivity.symLR.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Transitivity.symLRΣ.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Transitivity.symLRId.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Transitivity.transLR.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Transitivity.transLRΣ.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Transitivity.transLRId.

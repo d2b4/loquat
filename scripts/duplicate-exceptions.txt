@@ -151,12 +151,10 @@ identical theories/MLTTSigmaId/AutoSubst/Extra.v theories/MLTTSigmaId_WeakJ/Auto
 # D2 and D2-W, Checker/ (1): D2-W's terms add tIdElimComp to D2's; these reach them through D2's AlgorithmicInstances and AlgorithmicJudgments.
 identical theories/MLTTSigmaId/Checker/DecisionBasics.v theories/MLTTSigmaId_WeakJ/Checker/DecisionBasics.v  imports D2's AlgorithmicInstances, AlgorithmicJudgments, GenericAll and more
 
-# D2 and D2-W, LogicalRelation/ (7): D2-W's terms add tIdElimComp to D2's; these reach them through D2's GenericAll.
-identical theories/MLTTSigmaId/LogicalRelation/Escape.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Escape.v  imports D2's GenericAll
+# D2 and D2-W, LogicalRelation/ (5): D2-W's terms add tIdElimComp to D2's; these reach them through D2's GenericAll.
 identical theories/MLTTSigmaId/LogicalRelation/Examples.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Examples.v  imports D2's DeclarativeInstances, DeclarativeTyping, GenericAll and more
 identical theories/MLTTSigmaId/LogicalRelation/Inversion.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Inversion.v  imports D2's GenericAll
 identical theories/MLTTSigmaId/LogicalRelation/Irrelevance.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Irrelevance.v  imports D2's GenericAll
-identical theories/MLTTSigmaId/LogicalRelation/Symmetry.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Symmetry.v  imports D2's GenericAll
 identical theories/MLTTSigmaId/LogicalRelation/Transitivity.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Transitivity.v  imports D2's GenericAll
 identical theories/MLTTSigmaId/LogicalRelation/Weakening.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Weakening.v  imports D2's GenericAll
 
