@@ -807,3 +807,5 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingSumrecNeVar.v` | written | new: C5's `GluingNatrecIh.v` (`natrec_ih_ne`, `natrec_ih_inst`, `cnf_var0`), at `sumrec` of the variable over a head reading a neutral |
 | `CartesianTarget/GluingSumrecRule.v` | written | new: C5's `GluingNatrecRule.v` (`gsem_T_natrec`, `cper_natrec_var0`), at `sumrec`, by the cases of the head (`gsum_head`) |
 | `CartesianTarget/GluingIdJHead.v` | written | new: C5's `GluingSumrecHead.v` (`gsum_head`) and `GluingIdPart.v` (`gip_part`), at a glued substitution's head at an identity type |
+| `CartesianTarget/GluingGuard.v` | written | new: C5's `GluingSemantic.v` and `GluingEnv.v` (`genv_later`), over glued substitutions guarded as `NbeSemGuard.v`'s (`cguard`) |
+| `CartesianTarget/GluingGuardCons.v` | written | new: C5's `GluingEnvExtend.v` (`genv_cons`) and `NbeSemGuard.v` (`cguard_scons`), at guarded glued substitutions |

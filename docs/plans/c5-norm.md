@@ -36,14 +36,6 @@ in its commit message.
           - (n5d5e4c) J: the rule `gsem_T_idJ`, by the cases of the
             scrutinee's head, a pair or a neutral, as `gsem_T_sumrec` is,
             in parts, in order:
-            - (n5d5e4c2) Guarded gluing judgments (decisions.md,
-              2026-11-18): GluingSemantic.v's judgments at a context
-              `P :: Γ` over glued substitutions whose head equals `k`
-              where `a` holds, in the terms under `a`'s instance and in
-              the model by NbeSemGuard.v's `cguard`; their closure under
-              later stages, a dimension binder and a further
-              cofibration; the substitution consing a term constant
-              where `a` holds. After NbeSemGuard.v.
             - (n5d5e4c3) The rules `idJ_pair` uses, over the guarded
               gluing judgments, after NbeSemGuardPath.v to
               NbeSemGuardTransport.v: paths, pairs, identity pairs,
