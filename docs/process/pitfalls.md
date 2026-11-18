@@ -77,6 +77,7 @@ also goes into its standards.
 - `rewrite E` with `E : cof_iff a b`, a `Definition` over `forall sigma, _ <-> _`, fails with "setoid rewrite failed: UNDEFINED EVARS": `rewrite` does not unfold the name to find the iff. Apply it to the stage first, `rewrite (E s)`. (2026-11-12)
 - `repeat match type of H with context [match ?x with _ => _ end] => destruct x; try discriminate end`, to invert a value function (`vcom_id … = RIdPair cf p`), loses the equation of an `if` it destructs inside, and does nothing on a branch already reduced to `RBot = RIdPair …`, which has no `match` left: close the other branches with `try solve [discriminate H | repeat …]`, then `revert H; destruct (cond) eqn:E; intros H` on the branch that keeps the `if`. (2026-11-13)
 - "Not convertible" from `change (inst [u] (S n)) with (var n)`, where the instantiation computes `var (S n - 1)`: `S n - 1` reduces to `n - 0`, and `Nat.sub` matches on its first argument, so `n - 0` is stuck for a variable `n`. Use `replace ... by (cbn; rewrite Nat.sub_0_r; reflexivity)`. (2026-11-16)
+- `Found no subterm matching "nth_error (d_idx (IndRedTy_decl IA)) ..."` or `congruence failed` after `apply nth_error_Some` in a section with `Let D := IndRedTy_decl IA`: after `split; cbn` the hypotheses show the Let unfolded, while a goal built from a lemma stated with `D` keeps `D`, and `rewrite` and `congruence` do not unfold it. `unfold D` in the goal first. (2026-11-18)
 
 ## Rocq: induction names, statements and records
 

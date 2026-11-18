@@ -45,7 +45,18 @@ being Tarski's; and λ carries its domain, as D5's does.
   transitivity, the second from `fam_ind_cong`, the escape of the
   index relations and a conversion of the parameters in `IndRedTy`,
   to add there, with the telescopes' conversion under convertible
-  instances): transitivity and weakening, then
+  instances), and the transitivity of `Families/LogRelIndTrans.v`
+  (its hypotheses, besides symmetry's: the second type's index and
+  argument relations relate the lists the first's do; an infinitary
+  argument's domain relation does not depend on its right prefix, is
+  reflexive on both sides and agrees with the second type's from its
+  left prefix; the family's indices, and each recursive argument's,
+  number as many as its index telescope, `RecLen`; the former and the
+  constructors are injective, and a constructor is a weak-head normal
+  form and no neutral, which `Families/LogRelIndInv.v`'s inversions
+  take too; (i7) gets them from the relations' irrelevance,
+  symmetry and transitivity, the declaration's check and the terms):
+  weakening, then
   reflexivity from symmetry and transitivity, each taking the case's
   premises (`IndRedAdequate`) and the properties of its relations, at
   related prefixes, as hypotheses, as the `*CasesProp` lemmas do.
