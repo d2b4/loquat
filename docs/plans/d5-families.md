@@ -56,7 +56,10 @@ being Tarski's; and λ carries its domain, as D5's does.
   form and no neutral, which `Families/LogRelIndInv.v`'s inversions
   take too; (i7) gets them from the relations' irrelevance,
   symmetry and transitivity, the declaration's check and the terms):
-  weakening, then
+  weakening, of which the data and the case's premises at a weakening
+  are in `Families/LogRelIndWk.v` (the index relation's weakening at
+  related prefixes a hypothesis, which (i7) gets from the relation's
+  weakening and irrelevance) and the term relation's is left, then
   reflexivity from symmetry and transitivity, each taking the case's
   premises (`IndRedAdequate`) and the properties of its relations, at
   related prefixes, as hypotheses, as the `*CasesProp` lemmas do.
