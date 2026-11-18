@@ -3,19 +3,27 @@
     composite of related terms; first one type former at a time, for
     neutral, Π, Σ and identity types, through the record [trans]; then
     its consequences: reducibility of types and of terms are partial
-    equivalence relations.
+    equivalence relations. Then reflection: well-typed neutral terms
+    related by neutral conversion are reducibly equal at every
+    reducible type; and closure under weak-head expansion of types and
+    terms, with its converse for weak-head normal forms.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/LogicalRelation/Transitivity.v at commit 9ca549d. The
+    theories/LogicalRelation/Transitivity.v, Neutral.v and Reduction.v
+    at commit 9ca549d. The
     lemmas are generic over the terms and come from
     LibLogRel.LogRelTransitivityLemmas,
     LibLogRel.LogRelTransitivityLemmasSigId,
     LibLogRel.LogRelTransitivity and
-    LibLogRel.LogRelTransitivityConsequences, which this file
-    re-exports; transLRΣ, transLRId, transLR and perLRTm, headline
-    theorems, are restated here and proved by the library's, and the
-    instances are stated here for this system's logical relation.
+    LibLogRel.LogRelTransitivityConsequences,
+    LibLogRel.LogRelNeutralLemmas, LibLogRel.LogRelNeutral,
+    LibLogRel.LogRelReductionLemmas and LibLogRel.LogRelReduction,
+    which this file re-exports; transLRΣ, transLRId, transLR, perLRTm,
+    reflect_Sig, reflect_Id, reflectLR, redSubstTmEq and redTmFwd',
+    headline theorems, are restated here and proved by the library's,
+    and the instances are stated here for this system's logical
+    relation.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
 
@@ -29,7 +37,8 @@ From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll LogicalRelation.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Inversion.
 From Loquat.LibLogRel Require Export LogRelTransitivityLemmas
   LogRelTransitivityLemmasSigId LogRelTransitivity
-  LogRelTransitivityConsequences.
+  LogRelTransitivityConsequences LogRelNeutralLemmas LogRelNeutral
+  LogRelReductionLemmas LogRelReduction.
 
 Set Universe Polymorphism.
 
@@ -90,3 +99,41 @@ Proof. exact (LogRelTransitivityConsequences.perLRTm RAB). Qed.
 Instance iperLRTm `{GenericTypingProperties} {Γ l} :
   IPER (LRAdequate Γ (LogRel l)) (fun _ => term) (fun _ _ RA => RA.(LRPack.eqTm)).
 Proof. exact LogRelTransitivityConsequences.iperLRTm. Qed.
+
+(** ** Reflection *)
+
+Theorem reflect_Sig `{GenericTypingProperties} {l Γ A B}
+  (RA : [Γ ||-Σ< l > A ≅ B])
+  (ihdom : forall (Δ : context) (ρ : Δ ≤ Γ) (h : [ |-[ ta ] Δ]),
+        reflect (PolyRed.shpRed RA ρ h))
+  (ihcod : forall (Δ : context) (a b : term) (ρ : Δ ≤ Γ) (h : [ |-[ ta ] Δ])
+          (ha : [PolyRed.shpRed RA ρ h | Δ ||- a ≅ b: _]),
+        reflect (PolyRed.posRed RA ρ h ha))
+  : reflect (LRSig' RA).
+Proof. exact (LogRelNeutralLemmas.reflect_Sig RA ihdom ihcod). Qed.
+
+Theorem reflect_Id `{GenericTypingProperties} {l Γ A B}
+  (IA : [Γ ||-Id<l> A ≅ B]) : reflect (LRId' IA).
+Proof. exact (LogRelNeutral.reflect_Id IA). Qed.
+
+Theorem reflectLR `{GenericTypingProperties} {l Γ A B}
+  (RA : [Γ ||-<l> A ≅ B]) : reflect RA.
+Proof. exact (LogRelNeutral.reflectLR RA). Qed.
+
+(** ** Closure under weak-head expansion *)
+
+Lemma redSubstTmEq `{GenericTypingProperties} {Γ A A' tl tr ul ur l} (RA : [Γ ||-<l> A ≅ A']) :
+  [Γ ||-<l> ul ≅ ur : A | RA] ->
+  [Γ |- tl ⤳* ul : A ] ->
+  [Γ |- tr ⤳* ur : A' ] ->
+  [Γ ||-<l> tl ≅ tr : A | RA].
+Proof. exact (LogRelReductionLemmas.redSubstTmEq RA). Qed.
+
+Lemma redTmFwd' `{GenericTypingProperties} {Γ l A B t u} {RA : [Γ ||-<l> A ≅ B]}
+  (Rtu : [Γ ||-<l> t ≅ u : A | RA]) :
+  [× [Γ ||-<l> t ≅ (whredtmL Rtu).(tmred_whnf) : _| RA],
+    [Γ ||-<l> (whredtmL Rtu).(tmred_whnf) ≅ (whredtmR Rtu).(tmred_whnf) : _  | RA],
+    [Γ ||-<l> (whredtmR Rtu).(tmred_whnf) ≅ u : _ | RA],
+    [Γ ||-<l> A ≅ (whredtyL RA).(tyred_whnf)] &
+    [Γ ||-<l> A ≅ (whredtyR RA).(tyred_whnf)] ].
+Proof. exact (LogRelReduction.redTmFwd' Rtu). Qed.

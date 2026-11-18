@@ -75,8 +75,6 @@ identical theories/MLTTSigmaId/LogicalRelation/Escape.v theories/MLTTSigmaId_Wea
 identical theories/MLTTSigmaId/LogicalRelation/Examples.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Examples.v
 identical theories/MLTTSigmaId/LogicalRelation/Inversion.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Inversion.v
 identical theories/MLTTSigmaId/LogicalRelation/Irrelevance.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Irrelevance.v
-identical theories/MLTTSigmaId/LogicalRelation/Neutral.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Neutral.v
-identical theories/MLTTSigmaId/LogicalRelation/Reduction.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Reduction.v
 identical theories/MLTTSigmaId/LogicalRelation/Symmetry.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Symmetry.v
 identical theories/MLTTSigmaId/LogicalRelation/Transitivity.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Transitivity.v
 identical theories/MLTTSigmaId/LogicalRelation/Weakening.v theories/MLTTSigmaId_WeakJ/LogicalRelation/Weakening.v
