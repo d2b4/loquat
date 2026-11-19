@@ -122,6 +122,25 @@ Proof.
     constructor; [exact H|exact r].
 Qed.
 
+(** Conversely, two lists of one length are related when each entry is
+    related at the relation of the prefixes before it, given that
+    those prefixes are related. *)
+Lemma PreRel_of_nth {Γ} (R : TeleRel Γ) {Δ} (ρ : Δ ≤ Γ) ts us (dflt : term) :
+  length ts = length us ->
+  (forall j, j < length ts -> PreRel R ρ (firstn j ts) (firstn j us) ->
+    R Δ ρ (firstn j ts) (firstn j us) (nth j ts dflt) (nth j us dflt)) ->
+  PreRel R ρ ts us.
+Proof.
+  intros e h.
+  assert (snoc : forall (l : list term) j, j < length l -> firstn (S j) l = firstn j l ++ nth j l dflt :: nil).
+  { induction l as [|x l IH]; intros [|j] hj; cbn in *; try lia; [reflexivity|].
+    rewrite IH by lia; reflexivity. }
+  assert (H : forall j, j <= length ts -> PreRel R ρ (firstn j ts) (firstn j us)).
+  { induction j as [|j IH]; intros hj; [constructor|].
+    rewrite !snoc by lia; constructor; [apply IH; lia|apply h; [lia|apply IH; lia]]. }
+  rewrite <- (firstn_all ts), <- (firstn_all us), <- e; exact (H _ (le_n _)).
+Qed.
+
 (** [TeleFlip R]: the relations [R] with their two sides swapped, the
     prefixes as the terms. *)
 Definition TeleFlip {Γ} (R : TeleRel Γ) : TeleRel Γ :=

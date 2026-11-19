@@ -17,6 +17,33 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-19: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): how D5-Ind's eliminator meets a constructor's
+  infinitary recursive arguments, found planning part (i6d3) of
+  `../plans/d5-families.md`. The ι-reduct applies the branch to the
+  constructor's arguments, and the branch is related at its Π-type,
+  so each infinitary recursive argument must be related at its own
+  Π-type, the domain into the family; D5's Π relation (`LibLogRel`'s
+  `PiRedTmEq`) asks a weak-head normal form that is an abstraction or
+  a neutral, while the family's case (`Families/LogRelIndTm.v`) gives
+  only the argument's applications related, and no law of the relation
+  recovers the rest before normalization. Options: (a) add to the
+  case's constructor clause the argument's normal form and its
+  function predicate, a third mutual relation whose abstraction case
+  relates bodies, which every law of the case (`LogRelInd*.v`,
+  `LogRelDeclCon*.v`) then handles; (b) η-expand the infinitary
+  arguments in the eliminator's ι-reduct: `Elim` at `Con d k ps' xs`
+  reduces to `iota_rhs` at the arguments with each infinitary one `y`
+  replaced by `λ A. y⟨↑⟩ 0`, whose Π relation follows from its
+  applications by the λ rule D5 already proves (`LibLogRel`'s
+  `ValidityIntroLambdaProp.v`, hypothesis `tm_lam`). Chosen: (b). The
+  declarative ι-rule of `Families/Rules.v` stays the textbook one; the
+  η-expanded reduct is convertible to it by Π's η-rule, which D5 has,
+  so only the assembly's reduction (part (i7)) takes the new form, and
+  no landed file changes. Reversing it costs (a) and the files of
+  (i6d3); it stops being cheap once (i7)'s reduction and its Dec build
+  on it. Decided under the reversible-decision rule; the owner may
+  overturn it.
 - 2026-11-19: owner decision, relayed by another session, to Loquat
   and to another repository alike: write things so that a change
   elsewhere does not require editing them. The owner's words: "I'm

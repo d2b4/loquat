@@ -54,12 +54,21 @@ being Tarski's; and λ carries its domain, as D5's does.
     `branch_ty_valid_con`. Its open parts:
     - (i6d3) The eliminator's reducibility: the eliminator at terms
       related at the family related at the motive's instance, by
-      induction on the term relation (`IndRedTmEq`): a neutral
-      scrutinee by the neutral case, a constructor by the ι-rule's
-      reduction, the branch applied to related arguments
-      (`LogRelApps.v`'s `appsTerm`) and the induction hypotheses, the
-      infinitary ones under λ, and closure under expansion; the
-      eliminator's reduction and neutral rules hypotheses.
+      induction on the term relation (`IndRedTmEq`) at the data at
+      `Γ`. The ι-reduct η-expands the constructor's infinitary
+      recursive arguments (entry of 2026-11-19 in
+      `docs/process/decisions.md`). Its open parts:
+      - (i6d3b) The induction hypotheses' values, given the
+        eliminator's relation at the recursive arguments, related
+        along the rest of the branch telescope, so the ι-reducts are
+        related at the branch's codomain (`appsTerm`); the scrutinee
+        related at the family to the constructor at the family's
+        parameters and the η-expanded arguments, so that codomain is
+        the motive's instance at the scrutinee.
+      - (i6d3c) The induction: a neutral scrutinee by the neutral case,
+        a constructor by the ι-reduction and closure under expansion;
+        the eliminator's typing, reduction and neutral rules
+        hypotheses.
     - (i6d4) Validity of the four rules over `LibLogRel`'s
       `ValidityProp.v` (`VTyEq`, `VTmEq`): under related
       substitutions, the parameters', indices' and arguments' validity
