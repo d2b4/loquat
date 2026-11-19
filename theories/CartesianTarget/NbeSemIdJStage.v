@@ -11,8 +11,9 @@
     [entails_complete]). At each later stage each [idJ] reads its
     guarded instance there (NbeIdJPair.v's [rcof_idJ_pair]), at the
     cofibration it reads then, which is equivalent to the shifted one,
-    so [cper_glue] relates both [idJ]s to the right instance. A part of
-    C5's Norm (docs/plans/c5-norm.md).
+    so [cper_glue] relates both [idJ]s to the right instance, as it is
+    related to the left one ([cper_idJ_meet]). A part of C5's Norm
+    (docs/plans/c5-norm.md).
 
     Source: Written here, following C5's NbeSemIdJPair.v
     ([idJ_pair_stage], [csem_idJ_pair]), which glues [J] at a constant
@@ -174,14 +175,19 @@ Qed.
 Local Notation b tau rho delta := (ceval (tm_subst tau u) rho delta).
 Local Notation b' tau' rho' delta := (ceval (tm_subst tau' u') rho' delta).
 
-(** Where the left scrutinee reads a pair, related [idJ]s are related. *)
-Lemma cper_idJ_stage delta tau rho tau' rho' cf :
+(** Where the left scrutinee reads a pair, both [idJ]s and the left
+    guarded instance are related to one computation, the right guarded
+    instance. *)
+Lemma cper_idJ_meet delta tau rho tau' rho' cf :
   csat delta phi -> cereg rho -> cereg rho' -> csub_per Gamma delta tau rho tau' rho' ->
   cper (ty_subst tau (TId A a0 a1)) rho delta (b tau rho delta) (b' tau' rho' delta) ->
   cper (ty_subst tau' (TId A a0 a1)) rho' delta (b' tau' rho' delta) (b' tau' rho' delta) ->
   cidp (b tau rho delta) cf ->
-  cper (ty_subst tau (ty_subst1 (pair a0 u) C)) rho delta
-    (ceval (tm_subst tau (idJ A C c u)) rho delta) (ceval (tm_subst tau' (idJ A' C' c' u')) rho' delta).
+  exists Y, cper (ty_subst tau (ty_subst1 (pair a0 u) C)) rho delta (ceval (tm_subst tau (idJ A C c u)) rho delta) Y /\
+    cper (ty_subst tau (ty_subst1 (pair a0 u) C)) rho delta (ceval (tm_subst tau' (idJ A' C' c' u')) rho' delta) Y /\
+    cper (ty_subst tau (ty_subst1 (pair a0 u) C)) rho delta
+      (ceval (idJ_under (ty_dsubst delta (ty_subst tau A)) (ty_dsubst delta (ty_subst (up tau) C))
+                (tm_dsubst delta (tm_subst tau c)) cf) (ccons (cidpath (b tau rho delta)) rho) dvar) Y.
 Proof.
   intros Hs G G' E P P' X.
   pose proof (cper_reg _ _ _ _ _ P) as (Rb & Rb').
@@ -234,6 +240,20 @@ Proof.
         (KL s cfs Xs Es)).
       intros s0; rewrite (Es s0), (E1s s0); apply Ec.
     - left; exact (rcof_idJ_pair _ _ _ _ _ _ _ _ G' (cidp_reads _ _ _ Rb' X1s)). }
+  exists Y'; split; [exact L | split; [exact L' | exact HY]].
+Qed.
+
+(** Where the left scrutinee reads a pair, related [idJ]s are related. *)
+Lemma cper_idJ_stage delta tau rho tau' rho' cf :
+  csat delta phi -> cereg rho -> cereg rho' -> csub_per Gamma delta tau rho tau' rho' ->
+  cper (ty_subst tau (TId A a0 a1)) rho delta (b tau rho delta) (b' tau' rho' delta) ->
+  cper (ty_subst tau' (TId A a0 a1)) rho' delta (b' tau' rho' delta) (b' tau' rho' delta) ->
+  cidp (b tau rho delta) cf ->
+  cper (ty_subst tau (ty_subst1 (pair a0 u) C)) rho delta
+    (ceval (tm_subst tau (idJ A C c u)) rho delta) (ceval (tm_subst tau' (idJ A' C' c' u')) rho' delta).
+Proof.
+  intros Hs G G' E P P' X.
+  destruct (cper_idJ_meet _ _ _ _ _ _ Hs G G' E P P' X) as (Y & L & L' & _).
   exact (cper_trans _ _ _ _ _ _ G L (cper_sym _ _ _ _ _ G L')).
 Qed.
 

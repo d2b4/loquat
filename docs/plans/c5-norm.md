@@ -36,29 +36,15 @@ in its commit message.
           - (n5d5e4c) J: the rule `gsem_T_idJ`, by the cases of the
             scrutinee's head, a pair or a neutral, as `gsem_T_sumrec` is,
             in parts, in order:
-            - (n5d5e4c4) `idJ` at a head reading a pair, its last part:
-              - (n5d5e4c4c) `idJ` of the variable under a glued
-                substitution whose head reads a pair, glued as
-                GluingGuardIdJUnder.v's `ggsem_idJ_under` at the
-                substitution consing the pair's path, taken at the
-                stage's instance of the context
-                (`GluingStageCtx.v`'s `genv_dctx`), since the read
-                cofibration is a value at the stage, as
-                NbeSemIdJRead.v takes `cgsem_idJ_under`, at the
-                guarded glued substitution there consing the read path
-                (GluingGuardRead.v's `gid_head_guard`). Its open part:
-                - (n5d5e4c4c2b) The motive's instance at the scrutinee
-                  through η, after NbeSemIdJRead.v's
-                  `cteq_read_motive`, and `idJ` glued by
-                  `ggsem_idJ_under` at the stage's instance of the
-                  pair's data and NbeIdJPair.v's `rcof_idJ_pair`;
-                  split further if needed.
             - (n5d5e4c5) `idJ` at a head reading a neutral: the motive
               and base read back under the variables reflected at the
               neutral's closure, and the neutral `idJ` reflected, after
               GluingSumrecMotive.v to GluingSumrecNeVar.v.
             - (n5d5e4c6) The rule `gsem_T_idJ`, after
-              GluingSumrecRule.v.
+              GluingSumrecRule.v. At a head reading a pair it applies
+              GluingIdJPair.v's `gidJ_pair`, stated at the scrutinee,
+              to GluingGuardRead.v's `gid_head_guard` at the glued
+              substitution extended by the scrutinee.
         - (n5d5e5) The fundamental lemma (`GluingFundamental.v`).
   - (n5e) Soundness and normalization, C4's `Soundness.v` and the
     files that read it. The batch that copies `FaceNormalization.v`,
