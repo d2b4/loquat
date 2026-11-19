@@ -36,12 +36,14 @@ being Tarski's; and λ carries its domain, as D5's does.
   branches' meanings from their computed types. Its parts:
   - (i6b) The motive's and branches' meanings: their computed types
     (`motive_ty`, `branch_ty`, `ih_tele`) reducible at related
-    parameters, so that `LibLogRel`'s `appsTerm`, with
-    `Families/LogRelApps.v`'s `PisRel_apps`, applies them to related
-    indices, constructor arguments and induction hypotheses. By
-    `LibLogRel`'s `ProdsRed_red` (`LogRelIntroPi.v`), at the
+    parameters, so that `Families/LogRelApps.v`'s `appsTerm`, with
+    its `PisRel_apps`, applies them to related indices, constructor
+    arguments and induction hypotheses. By its `ProdsRed_red`, at the
     instantiations of the parameters (`motive_ty_subst`,
-    `branch_ty_subst`), in parts, in order:
+    `branch_ty_subst`), in parts, in order. All of (i6) is over D5's
+    Prop-valued relation (`LibLogRel`'s `*Prop.v` files, its rules as
+    hypotheses), as `LogRelApps.v` is, not over `LibLogRel`'s
+    Type-valued one, which D5's does not instantiate:
     - (i6b2) The motive's type at related parameters, from the index
       telescope's types reducible at related prefixes.
     - (i6b3) The branches' types and the induction hypotheses'

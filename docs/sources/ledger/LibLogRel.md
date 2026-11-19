@@ -118,8 +118,8 @@ Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024),
 | `LibLogRel/LogRelNormalRed.v` | adapted | LogRel-Coq `theories/LogicalRelation/NormalRed.v` at `9ca549d`; `normRedNe0`, which nothing used, deleted [84] |
 | `LibLogRel/LogRelIntroUniverse.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Universe.v` at `9ca549d` [85] |
 | `LibLogRel/LogRelIntroPoly.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Poly.v` at `9ca549d` [85] |
-| `LibLogRel/LogRelIntroPi.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Pi.v` at `9ca549d`; `LRPiPoly`, which nothing used, deleted [85] [147]; `subst_up_scons_wk`, `ProdsRed` and `ProdsRed_red`, iterated Π-types reducible piece by piece, written here on 2026-11-18 for D5-Ind |
-| `LibLogRel/LogRelIntroApplication.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Application.v` at `9ca549d`; `codSubst`, which nothing used, deleted [85] [147]; `AppsRel` and `appsTerm`, the iteration of `appcongTerm` along a list of arguments, written here for D5-Ind (2026-11-18) |
+| `LibLogRel/LogRelIntroPi.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Pi.v` at `9ca549d`; `LRPiPoly`, which nothing used, deleted [85] [147] |
+| `LibLogRel/LogRelIntroApplication.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Application.v` at `9ca549d`; `codSubst`, which nothing used, deleted [85] [147] |
 | `LibLogRel/LogRelIntroSimpleArr.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/SimpleArr.v` at `9ca549d`; `polyRedArrExt`, which nothing used, deleted [85] |
 | `LibLogRel/LogRelIntroEmpty.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Empty.v` at `9ca549d` [86] |
 | `LibLogRel/LogRelIntroSigma.v` | adapted | LogRel-Coq `theories/LogicalRelation/Introductions/Sigma.v` at `9ca549d`, up to `sndRed` [86] |

@@ -1,6 +1,6 @@
-(** Reducibility of Π types from a reducible domain and codomain, and
-    of iterated Π-types piece by piece, for the systems built from
-    LogRel-Coq that have Σ and identity types, generic over the terms.
+(** Reducibility of Π types from a reducible domain and codomain, for
+    the systems built from LogRel-Coq that have Σ and identity types,
+    generic over the terms.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -8,10 +8,7 @@
     Moved here from the copies of LogicalRelation/Introductions/Pi.v
     in MLTTSigmaId and MLTTSigmaId_WeakJ, with the terms made a parameter,
     and the typing of Π types proved by the fields wft_prod and
-    convty_prod, where the rows used their gen_typing hints. Written
-    here, by LRPiPoly0 at each domain: iterated Π-types reducible piece
-    by piece ([ProdsRed], [ProdsRed_red]), for the motive's and the
-    branches' types of D5-Ind (docs/plans/d5-families.md, part (i6b1)).
+    convty_prod, where the rows used their gen_typing hints.
 
     System: LibLogRel. Layer: semantic metatheory.
 
@@ -23,7 +20,6 @@ From Stdlib Require Import CRelationClasses.
     subst would otherwise declare inside the polymorphic section below,
     where it cannot. *)
 From Stdlib Require EqdepFacts.
-From Stdlib Require List.
 From Equations.Prop Require EqDecInstances.
 From Loquat.LibLogRel Require Import Utils Tactics TermFormers TermFormerLaws
   JudgmentNotations GenericJudgments GenericProperties TypingBaseProperties
@@ -114,54 +110,5 @@ Section PolyRedPi.
   Proof.
     eapply mkParamRedTy; tea; intros; [now eapply wft_prod | now eapply convty_prod].
   Defined. (* data: a witness in Type; matches and projections on it reduce *)
-
-  (** ** Iterated Π-types *)
-
-  (** A substitution under a binder, then the extension of a weakening
-      by an argument: the substitution weakened, extended by it. *)
-  Lemma subst_up_scons_wk (t a : term) (σ : nat -> term) (ρ : nat -> nat) :
-    t[Rel 0 .: σ >> ren1 ↑][a .: ρ >> ids] = t[a .: (fun n => (σ n)⟨ρ⟩)].
-  Proof.
-    rewrite subst_comp; apply subst_ext; intros [|n]; cbn.
-    - now rewrite Rel_subst.
-    - unfold funcomp; rewrite ren_as_subst, subst_comp, ren_as_subst.
-      apply subst_ext; intros m; unfold funcomp; now rewrite subst_var.
-  Qed.
-
-  (** [ProdsRed Γ l D D' B B' σ σ']: the iterated Π-types
-      [List.fold_right Prod B D] and [List.fold_right Prod B' D'], at [σ] and
-      [σ'], reducible piece by piece, as [PolyRed] has a Π-type's
-      pieces: each domain in every weaker context, and the rest at
-      every two arguments related there, the substitutions weakened and
-      extended by them; the codomains at the end. *)
-  Fixpoint ProdsRed (Γ : list term) (l : TypeLevel) (D D' : list term) (B B' : term)
-    (σ σ' : nat -> term) : Type :=
-    match D, D' with
-    | nil, nil => [Γ ||-<l> B[σ] ≅ B'[σ']]
-    | cons A D, cons A' D' =>
-      ∑ (shp : forall Δ (ρ : Δ ≤ Γ), [|- Δ] -> [Δ ||-<l> A[σ]⟨ρ⟩ ≅ A'[σ']⟨ρ⟩]),
-        forall Δ a b (ρ : Δ ≤ Γ) (h : [|- Δ]), [shp Δ ρ h | Δ ||- a ≅ b : A[σ]⟨ρ⟩] ->
-          ProdsRed Δ l D D' B B' (a .: (fun n => (σ n)⟨ρ⟩)) (b .: (fun n => (σ' n)⟨ρ⟩))
-    | _, _ => False
-    end.
-
-  (** Iterated Π-types reducible piece by piece are reducible. *)
-  Lemma ProdsRed_red {l} D : forall {Γ D' B B' σ σ'}, [|- Γ] -> ProdsRed Γ l D D' B B' σ σ' ->
-    [Γ ||-<l> (List.fold_right Prod B D)[σ] ≅ (List.fold_right Prod B' D')[σ']].
-  Proof.
-    induction D as [|A D IH]; intros Γ D' B B' σ σ' wfΓ R;
-      destruct D' as [|A' D']; cbn in R; [exact R|destruct R|destruct R|].
-    destruct R as (shp & pos).
-    cbn [List.fold_right]; rewrite 2!Prod_subst.
-    eapply LRPi', LRPiPoly0; [exact wfΓ|].
-    unshelve econstructor; [exact shp|].
-    intros Δ a b ρ h ha; rewrite 2!subst_up_scons_wk.
-    exact (IH _ _ _ _ _ _ h (pos Δ a b ρ h ha)).
-  Qed.
-
-  (** No domains: the codomains' reducibility. *)
-  Example ProdsRed_nil Γ l B B' σ σ' :
-    ProdsRed Γ l nil nil B B' σ σ' = [Γ ||-<l> B[σ] ≅ B'[σ']].
-  Proof. reflexivity. Qed.
 
 End PolyRedPi.

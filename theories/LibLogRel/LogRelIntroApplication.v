@@ -7,10 +7,7 @@
     theories/LogicalRelation/Introductions/Application.v at commit 9ca549d.
     Moved here from the copies of LogicalRelation/Introductions/Application.v
     in MLTTSigmaId and MLTTSigmaId_WeakJ, with the terms made a parameter;
-    appcongTerm, a headline theorem, is restated in the rows. Its
-    iteration along a list of arguments, AppsRel and appsTerm, is
-    written here, for D5-Ind's eliminator (docs/plans/d5-families.md,
-    part (i6a)).
+    appcongTerm, a headline theorem, is restated in the rows.
 
     System: LibLogRel. Layer: semantic metatheory.
 
@@ -18,7 +15,6 @@
     docs/sources/licenses/LogRel-Coq.txt. *)
 
 From Stdlib Require Import CRelationClasses.
-From Stdlib Require List.
 (** Loaded for the rewriting schemes of eq that they declare, which
     subst would otherwise declare inside the polymorphic section below,
     where it cannot. *)
@@ -129,40 +125,6 @@ Section Application.
     + rewrite wk_id_ren_on; eapply redtm_app.
       2: eapply ty_conv; now escape.
       1: eapply redtm_conv; [now destruct (PiRedTmEq.red Rt')| now escape].
-  Qed.
-
-  (** [AppsRel Γ l T T' us us' V V']: the arguments [us] and [us'] are
-      related along the Π-types [T] and [T'], each at the domain of the
-      Π-type that the arguments before it give, and [V] and [V'] are
-      the codomains the last of them gives. *)
-  Fixpoint AppsRel (Γ : list term) (l : TypeLevel) (T T' : term) (us us' : list term)
-    (V V' : term) {struct us} : Type :=
-    match us, us' with
-    | nil, nil => (T = V) × (T' = V')
-    | cons u us, cons u' us' =>
-      ∑ (A A' G G' : term) (RA : [Γ ||-<l> A ≅ A']),
-        (T = Prod A G) × (T' = Prod A' G') × [Γ ||-<l> u ≅ u' : A | RA] ×
-        AppsRel Γ l G[u..] G'[u'..] us us' V V'
-    | _, _ => False
-    end.
-
-  (** Functions related at [T] and [T'], applied to arguments related
-      along them, are related at the codomains: appcongTerm at each
-      argument, the codomain's reducibility given by the Π-type's at
-      the argument. *)
-  Lemma appsTerm {Γ l} us : forall {us' T T' V V' t t'}
-    (RT : [Γ ||-<l> T ≅ T']) (Rt : [Γ ||-<l> t ≅ t' : T | RT])
-    (Rus : AppsRel Γ l T T' us us' V V') (RV : [Γ ||-<l> V ≅ V']),
-    [Γ ||-<l> List.fold_left App us t ≅ List.fold_left App us' t' : V | RV].
-  Proof.
-    induction us as [|u us IH]; intros us' T T' V V' t t' RT Rt Rus RV.
-    - destruct us' as [|u' us']; [|destruct Rus].
-      destruct Rus as [-> ->]; cbn; now eapply irrLREq.
-    - destruct us' as [|u' us']; [destruct Rus|].
-      destruct Rus as (A & A' & G & G' & RA & -> & -> & Ru & Rus).
-      assert (RG : [Γ ||-<l> G[u..] ≅ G'[u'..]])
-        by exact (instKripkeSubst (normRedΠ RT).(PolyRed.posRed) RA Ru).
-      exact (IH _ _ _ _ _ _ _ RG (appcongTerm RT Rt Ru RG) Rus RV).
   Qed.
 
 End Application.
