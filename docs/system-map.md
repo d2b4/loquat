@@ -1001,4 +1001,13 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-No defect is open.
+- C5's `ScontrTyping.v` imports `IdentityTyping` without using it
+  (review of section 7 of 2026-11-19, completed after 914c1f17): a
+  copy without the import compiles against the built tree, and no other
+  import of the file loads it, so it alone brings `IdentityTyping.v`,
+  `IdentityFiber.v` and `IdentitySquare.v` into the file. Fixing it
+  gains a file that loads what it needs and no more (reviewing.md).
+  What builds on it: the importers of `ScontrTyping.v`
+  (`GluingGuardScontr.v` and those above it), any of which may reach
+  those modules only through it. The fix, one batch: remove the import,
+  rebuild, and give the import to any file above that then fails.
