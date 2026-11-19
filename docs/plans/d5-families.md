@@ -61,7 +61,23 @@ being Tarski's; and λ carries its domain, as D5's does.
       hypotheses, the eliminator's rules at the family's data, its
       branches' relation and a constructor's conversion to its
       η-expansion, are discharged here or in (i7)), and the
-      constructor's relation (`con_red`).
+      constructor's relation (`con_red`). Lists valid along a
+      telescope (`Families/ValidityTele.v`'s `VTele`, built by
+      `VTele_snoc` and `VTele_all`) carry the parameters, indices and
+      arguments, and the former's validity is `VTyEq_Ind` there,
+      given the formers' reducibility at related parameters
+      (`sig_ind_red`'s conclusion). Its open parts:
+      - (i6d4b) The constructor's validity: arguments valid along the
+        constructor's argument telescope related at the branch
+        relation (`branch_rel`) that `con_red` reads, the recursive
+        ones at the family's case, and `con_red` under related
+        substitutions.
+      - (i6d4c) The eliminator's validity: the motive, branches and
+        scrutinee valid, `elim_rel` under related substitutions, its
+        section hypotheses discharged from the eliminator's rules at
+        the substituted data.
+      - (i6d4d) The ι-rule's validity, from (i6d4c) at a constructor
+        and the reduction on the left.
 - (i7) The assembly, the row D5-Ind: its closed syntax with D5's
   formers and the three forms, its judgments, its logical relation
   with the family's case, and the proofs that dispatch to the cases,
