@@ -1011,3 +1011,17 @@ techniques.
   The rename changes lines that `scripts/duplicate-exceptions-other.txt`
   freezes, so the fix waits on the owner (`process/decisions.md`,
   2026-11-18, "asked of the owner") and is blocked until then.
+- C5 states the guarded judgments at fewer hypotheses twice (review of
+  section 7 of 2026-11-19): `GluingGuard.v`'s `ggenv_cof_inv`,
+  `ggsem_ty_cof` and `ggsem_tm_cof`, at one added cofibration, are the
+  case `b :: phi` (`cof_le_tl`) of `GluingGuardSdata.v`'s `ggenv_le`,
+  `ggsem_ty_le` and `ggsem_tm_le`, at any `psi` with `cof_le psi phi`;
+  nothing reads `ggsem_ty_cof` or `ggsem_tm_cof`, and `ggenv_cof_inv`
+  only they. Fixing it gains one statement of the notion, in the file
+  that defines the judgments, where later parts of C5's Norm look for
+  it. What builds on it: `GluingGuardSgen.v`'s tube lemmas read the
+  `_le` forms, and so will parts (g3) and (g4) of
+  `docs/plans/c5-norm.md`. The fix, one batch: move `ggenv_le`,
+  `ggsem_ty_le` and `ggsem_tm_le` into `GluingGuard.v`, delete the three
+  `_cof` lemmas, and grep C5's `GluingGuard*.v` for other guarded
+  lemmas stated at one added cofibration.
