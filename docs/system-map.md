@@ -1011,3 +1011,29 @@ techniques.
   The rename changes lines that `scripts/duplicate-exceptions-other.txt`
   freezes, so the fix waits on the owner (`process/decisions.md`,
   2026-11-18, "asked of the owner") and is blocked until then.
+- Seventeen `LibLogRel` headers name as their re-exporter a system
+  file that the (p6) folds of 2026-11-17 and 2026-11-18 deleted
+  (review of `LibLogRel` of 2026-11-19): sentences about the present
+  that are false, though no standard names them. `LogRelEmptyProp`, `LogRelIdProp`, `LogRelNatProp`,
+  `LogRelNeutralProp`, `LogRelPiProp`, `LogRelPreludeProp`,
+  `LogRelSigProp` and `LogRelUniverseProp` say D3's and D5's
+  `LogicalRelation/Definition/<Former>.v` re-export them; it is each
+  one's `Definition/Def.v` (and D5's `Unit.v`, `Bool.v` or `Sum.v`
+  for some). For D2 and D2-W: `LogRelEscape`, `LogRelIrrelevance` and
+  `LogRelIrrelevanceSigId` name `Escape.v` or `Irrelevance.v`, now
+  `Inversion.v`, which keeps `escapeTm`, `irrLR`, `cumLR`, `irrΣ` and
+  `irrId`; `LogRelSymmetry`, `LogRelSymmetryLemmas` and
+  `LogRelSymmetrySigId` name `Symmetry.v`, now `Transitivity.v`,
+  which keeps `symLR`, `symLRΣ` and `symLRId`; `LogRelInduction`
+  names `Induction.v`, now `Properties.v`; `LogRelSig` names
+  `Definition/Sig.v`, now `Def.v` and `Helper.v`; `LogRelPoly` names
+  `Definition/Poly.v`, now D1's, D2's and D2-W's `Definition/Helper.v`
+  and `LogicalRelation.v`. A reader following a header to the
+  headline theorem it names finds no such file; fixing it gains
+  headers that lead to the theorem. Nothing compiles against a
+  header, and every later (p6) fold can stale more of them. The fix,
+  one batch: rewrite each sentence to name the file that now
+  re-exports the module (`git grep -lw <module> -- theories audit`),
+  and grep the headers of D1, D2, D2-W, D3, D5 and `LibLogRel` for
+  other names of files the (p6) folds deleted, in sentences about
+  the present rather than a file's provenance ("Moved here from").
