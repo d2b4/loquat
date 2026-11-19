@@ -37,10 +37,15 @@ in its commit message.
             scrutinee's head, a pair or a neutral, as `gsem_T_sumrec` is,
             in parts, in order:
             - (n5d5e4c4) `idJ_under` in the guarded gluing judgments,
-              after NbeSemGuardIdJ.v and NbeSemGuardWk.v; and `idJ` of
-              the variable under a glued substitution whose head reads a
-              pair, glued as `idJ_under` at the substitution consing the
-              pair's path.
+              and `idJ` at a head reading a pair, in parts, in order:
+              - (n5d5e4c4b) `idJ_under` in the guarded gluing
+                judgments: GluingGuardIdJ.v's `ggsem_idJ_pair` at the
+                data weakened past the pair's path, after
+                NbeSemGuardWk.v.
+              - (n5d5e4c4c) `idJ` of the variable under a glued
+                substitution whose head reads a pair, glued as
+                `idJ_under` at the substitution consing the pair's
+                path.
             - (n5d5e4c5) `idJ` at a head reading a neutral: the motive
               and base read back under the variables reflected at the
               neutral's closure, and the neutral `idJ` reflected, after
