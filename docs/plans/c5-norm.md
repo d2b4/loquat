@@ -42,7 +42,15 @@ in its commit message.
               relations and ties read off GluingGuardEnv.v, in parts, in
               order:
               - (n5d5e4c3f) Compositions and their lines, after
-                NbeSemGuardCom.v, NbeSemGuardLine.v and GluingComRule.v.
+                NbeSemGuardCom.v, NbeSemGuardLine.v and GluingComRule.v,
+                in parts:
+                - (n5d5e4c3f2) The hypotheses of GluingGuardCom.v's
+                  `ggsem_com_at` on the line, glued, valid (`kvalid`)
+                  and Kan (`gkanv`) at guarded instances, from the
+                  line's guarded judgments, for a family's instance
+                  under the binder (NbeSemGuardLine.v's
+                  `cgkan_line_subst1`), and its model judgment by
+                  `cgsem_com_line`.
               - (n5d5e4c3g) `scontr_path` and transport, after
                 NbeSemGuardSgen.v to NbeSemGuardTransport.v.
             - (n5d5e4c4) `idJ_under` in the guarded gluing judgments,
