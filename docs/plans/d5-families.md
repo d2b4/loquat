@@ -44,8 +44,6 @@ being Tarski's; and λ carries its domain, as D5's does.
     Prop-valued relation (`LibLogRel`'s `*Prop.v` files, its rules as
     hypotheses), as `LogRelApps.v` is, not over `LibLogRel`'s
     Type-valued one, which D5's does not instantiate:
-    - (i6b2) The motive's type at related parameters, from the index
-      telescope's types reducible at related prefixes.
     - (i6b3) The branches' types and the induction hypotheses'
       telescope at related parameters and motives.
   - (i6c) The family's meaning at related parameters, by induction on
