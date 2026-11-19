@@ -989,8 +989,13 @@ runs before the work that depends on it
   in the refactoring slot, before (p5); its note goes under
   `docs/experiments/`, and no file under `theories/` changes (owner
   decision of 2026-11-19, item 7, `docs/process/decisions.md`, which
-  lists its measures). Batch 1 of 2 done 2026-11-19 (`Empty.v` in both
-  systems; `docs/experiments/generic-files-d-ladder.md`).
+  lists its measures). Done 2026-11-19 in its two batches
+  (`docs/experiments/generic-files-d-ladder.md`): the functors built
+  with every importer unedited and every headline theorem closed, at
+  1.8 times the copies' lines, with the rows new identical pairs and
+  13 of `Pi.v`'s 22 fields owned by no former; class dispatch left
+  `DeepNormalisation.v`'s eliminator, the same text in both systems,
+  where it was.
 
 ## Coherence defects
 

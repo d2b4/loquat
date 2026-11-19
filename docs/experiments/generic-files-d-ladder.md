@@ -1,12 +1,13 @@
 # Generic files on the D-ladder
 
-In progress: batch 1 of 2 done on 2026-11-19. The experiment of the
+Done on 2026-11-19, in its budget of two batches. The experiment of the
 owner's decision of 2026-11-19 on which mechanism new library code
 uses (item 7, [`../process/decisions.md`](../process/decisions.md)),
 run in the refactoring slot before part (p5) of
 [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md). Both batches
 work on scratch trees outside the repository; no file under
-`theories/` changes.
+`theories/` changes. The verdict for (p5) is at the end of the
+measures.
 
 ## Question
 
@@ -132,15 +133,153 @@ The text of the module types, D3's row and the stub is in the appendix.
   replace; whether `Base` and the rows pay for themselves depends on
   how many of their fields the next files reuse, which batch 2 measures.
 
-## Batch 2
+## Method (batch 2)
 
-`Validity/Introductions/Nat.v` (its row needs the recursor's
-successor-case type and its laws, the reduction rules of the
-recursor, which are fields of the bundle, and the validity of Π types,
-application and expansion, which are other files' lemmas), and
-`LogicalRelation/Introductions/Pi.v`, over the same `Base`, counting
-which of its fields they reuse; `Algorithmic/DeepNormalisation.v` by
-class dispatch; then the verdict for (p5).
+The scratch tree is `git archive` of `2a7c9cd3` with the repository's
+`_build` copied beside it; batch 1's files were rewritten from the
+appendix. On top of `Base` and `EmptyRow`:
+
+- `Validity/Introductions/Nat.v`: `LibLogRel/ValidityIntroNatRow.v`, a
+  module type `NatRow` over `Base` and `EmptyRow` and a functor `Make`
+  stating the file's eight theorems once; each system's
+  `Validity/RowNat.v` (`RN <: NatRow RB RE`); the stub includes
+  `Make Row.RB Row.RE RowNat.RN`.
+- `LogicalRelation/Introductions/Pi.v`: `LibLogRel/LogRelIntroPiRow.v`,
+  a module type `PiRow` over `Base` and a functor `Make` stating the
+  file's five theorems; each system's `LogicalRelation/RowPi.v`
+  (`RP <: PiRow RB`), which also takes the file's lemma
+  `prod_red_inj`, whose proof cases on the system's terms (by
+  `injection`); the stub re-exports it by a notation and includes
+  `Make Row.RB RowPi.RP`.
+- `Algorithmic/DeepNormalisation.v` by class dispatch:
+  `LibLogRel/DeepNormDispatch.v` declares a class `AlgoConvDNorm` (the
+  two projections of a system's eliminator that the corollaries read)
+  and states the two corollaries once, in a section over completeness
+  and reflexivity of declarative conversion; each system keeps its
+  eliminator (`algo_conv_dnorm`, by `AlgoConvInduction` and `now
+  econstructor`), declares the instance, and proves its corollaries by
+  the generic ones. The text is in the appendix.
+
+## Measures (batch 2)
+
+- Fields. `NatRow` 22: the three formers, the code, the successor
+  case's type and its law class, five substitution equations, five
+  rules of the relation, two reductions of the recursor, and four
+  lemmas of other validity files (Π types, arrows, application,
+  expansion), quantified over the bundle like the rest. `PiRow` 22:
+  the relation `LogRel` itself; a second projection of the bundle
+  (`ConvTypeBaseProperties`, beside `Base`'s `wfc_prop`); four
+  conversions between `Base`'s relation and `LogRel`; eight laws of
+  `LogRel` (symmetry, transitivity, escape for types and terms, the
+  variable, the relation read from a type, irrelevance, expansion);
+  and eight of Π (introduction, inversion, injectivity of reduction,
+  and five rules of the bundle). No field is declared twice.
+- Reuse of `Base`. `Nat.v` reads all 24 of its fields (the laws by
+  instance resolution) and `EmptyRow`'s `HasNatElim` and `ElimLaws`,
+  as batch 1 predicted. `Pi.v` reads 21 (all but the universe and its
+  laws). So `Base` pays for itself across the files; the per-former
+  rows do not, since each repeats what the library section already
+  lists as hypotheses.
+- Fields of no single former, measure (c). Besides batch 1's two,
+  `Pi.v`'s eight laws of `LogRel`, its four conversions and its second
+  projection of the bundle: thirteen of its 22. Every file at the
+  level of the relation (the other `Introductions` files, `Reduction`,
+  `Irrelevance`) would need them again, so a second base, under
+  `LogicalRelation/`, would hold them. The conversions exist because
+  inside the functor `Base`'s relation is opaque, while the library's
+  lemmas state theirs as `exists R, LogRel ...`, which each system's
+  relation is by definition; a manifest field would remove them but
+  needs `Base with Definition`, which every row would then repeat.
+  Five of Π's fields are methods of the bundle (`wft_prod`,
+  `convty_prod`, `redtywf_refl`, `redtm_app`, `redtm_conv`), restated
+  as fields because the bundle is a field, not a class.
+- Hand-written non-blank lines, without headers: `Nat.v` 99 + 99
+  before; after 156 (`NatRow` and `Make`) + 51 + 51 (rows) + 3 + 3
+  (stubs) = 264 against 198. `Pi.v` 73 + 73 before; after 144 + 61 +
+  61 + 5 + 5 = 276 against 146. `DeepNormalisation.v` 38 + 38 before;
+  after 20 + 39 + 39 = 98 against 76. Over the experiment's four files,
+  with `Base` (55) counted once: 866 against 486, 1.8 times.
+- Compile attempts. `Nat.v` 6 to green, 3 failed: a notation that does
+  not parse as an argument of `inhabited`; a missing import in the row;
+  D5's `elimSuccHypTy_subst` in another file than D3's
+  (`TypingProperties/SubstitutionPremises.v`, not `Substitution.v`),
+  so the rows differ in one import. `Pi.v` 10, 7 failed: the context
+  notation `,,` and the weakening coercion, local to the library's
+  files, needed again; `PiRedTmEq` takes its formers as plain
+  implicit functions, not instances; a row field named like the
+  system's `LogRel` shadowed it in later fields' types; `RedTyEq_LogRel`
+  is a notation, which takes no named argument; two implicit terms
+  not inferable in a field's value. `DeepNormalisation.v` 1. The stubs
+  built with every importer unchanged at the first attempt in all
+  three files.
+- `Print Assumptions`: `scripts/check_assumptions.sh` on the scratch
+  tree with all four stubs in both systems: all 2956 headline theorems
+  closed.
+- `scripts/check_standards.py` on the scratch tree: the four library
+  module types declare parameters, which the standards allow only
+  under `LibCubical`; three new identical pairs, the rows (`Row.v`,
+  `RowNat.v`, `RowPi.v`), while the converted stubs leave the
+  exception list; `DeepNormalisation.v` stays an identical pair (its
+  line in `scripts/duplicate-exceptions-other.txt` stays), since the
+  eliminator's proof is the same text in both systems. No near-copy
+  warning on the new files.
+- (a) Audited statements: the audit names 8 theorems of `Nat.v`, 5 of
+  `Pi.v` and 3 of `DeepNormalisation.v` in each system. The included
+  theorems keep their paths, so the audit files are unchanged; the
+  statements are the systems' own after inlining (`Pi.v`'s say
+  `ρ >> ids` where D3 wrote `ρ >> tRel`, convertible).
+- (b) Build order: `RowNat.v` sits in `Validity/` after
+  `Validity/Introductions/Pi.v` and `Validity/Expansion.v`, whose
+  lemmas are its fields; `RowPi.v` sits in `LogicalRelation/` but
+  requires `Validity/Row.v` for `Base`'s row, so a conversion in the
+  repository would move that row under `LogicalRelation/`. One lemma
+  (`prod_red_inj`) moved from `Pi.v` into its row, since the row
+  needs it and cannot import the stub, and `Lambda.v` reads it through
+  the stub's notation. No importer was edited.
+- (d) `.vo` sizes, before and after (stub + row): D3's `Nat.vo` 19260,
+  21507 + 17825; D5's 19221, 21457 + 17795; D3's `Pi.vo` 18895, 20462 +
+  24028; D5's 19088, 20442 + 24203; D3's `DeepNormalisation.vo` 13847,
+  16371; D5's 16701, 19224. Library files: `ValidityIntroNatRow` 59484,
+  `LogRelIntroPiRow` 56308, `DeepNormDispatch` 7656. No build failed or
+  fell back to fewer jobs.
+
+## What broke or surprised (batch 2)
+
+- The rows are the cost. Each functor's module type restates, as
+  fields, the hypotheses of the library section it applies, and each
+  system's row then names its lemma for every field. Since D3 and D5
+  name their constants alike, the rows are the same text, and the
+  identical pairs move from the instance files to the rows.
+- The relation's level needs its own base. `Pi.v`'s row is mostly
+  laws of `LogRel` and of the bundle that no former owns; the
+  validity files did not need them because the library's validity
+  sections take the relation's two law classes, which `Base` had.
+- Class dispatch shares nothing that matters for a file that cases
+  on derivations: the eliminator's proof is one tactic line, the same
+  text in both systems, and it cannot be shared, because each run of
+  `econstructor` finds that system's constructors. Only the two
+  corollaries move, at more lines than they had.
+
+## Verdict for (p5)
+
+This note reports; the choice is the owner's at (p5). By the
+outcomes stated under "Question": the functors built with every
+downstream file unedited and every audited theorem closed, but at
+1.8 times the hand-written lines (2.6 for `Empty.v` without `Base`, 1.3 for `Nat.v`,
+1.9 for `Pi.v`); the fields multiply at the relation's level (13 of
+`Pi.v`'s 22 belong to no former); the rows repeat across systems as
+new identical pairs, which need an owner decision under the freeze;
+and the build order forced one lemma's move and a row below its
+directory. Each of these weighs against module types for
+`LibLogRel`'s per-system instance files, whose present form (a
+library section, and in each system a file applying its lemma to the
+system's constants) is the cheaper one there. What the experiment does
+not show: a file whose proofs are long and would move into the
+library (the files here apply one lemma each), and rungs whose
+constants are named differently, where the rows would not be copies.
+A convention adopted for `LibCubical` at (p5) need not extend to these
+files; adopting module types for them would also need the standards'
+allowance of parameters to cover `LibLogRel`.
 
 ## Appendix: the scratch files of batch 1
 
@@ -343,4 +482,79 @@ From Loquat.MLTTUniverses.Validity Require Row.
 From Loquat.LibLogRel Require ValidityIntroEmptyRow.
 
 Include ValidityIntroEmptyRow.Make Row.RB Row.RE.
+```
+
+## Appendix: from the scratch files of batch 2
+
+`LibLogRel/DeepNormDispatch.v`:
+
+```coq
+From Loquat.LibLogRel Require Import TermFormers JudgmentNotations GenericJudgments.
+
+(** A system's eliminator of algorithmic conversion into deep normalisation. *)
+Class AlgoConvDNorm {term : Set} {al : tag} `{ConvType term al} `{ConvTerm term al}
+  (dnorm_ty : list term -> term -> Type) (dnorm_tm : list term -> term -> term -> Type) := {
+  algo_conv_ty_dnorm : forall Γ A B, [Γ |-[al] A ≅ B] -> dnorm_ty Γ A;
+  algo_conv_tm_dnorm : forall Γ A t u, [Γ |-[al] t ≅ u : A] -> dnorm_tm Γ A t }.
+
+Section Complete.
+  Context {term : Set} {de al : tag} `{WfType term de} `{Typing term de}
+    `{ConvType term de} `{ConvTerm term de} `{ConvType term al} `{ConvTerm term al}
+    {dnorm_ty : list term -> term -> Type} {dnorm_tm : list term -> term -> term -> Type}
+    `{!AlgoConvDNorm (al := al) dnorm_ty dnorm_tm}.
+
+  Hypothesis complete_ty : forall {Γ A B}, [Γ |-[de] A ≅ B] -> inhabited [Γ |-[al] A ≅ B].
+  Hypothesis complete_tm : forall {Γ A t u}, [Γ |-[de] t ≅ u : A] -> inhabited [Γ |-[al] t ≅ u : A].
+  Hypothesis refl_ty : forall {Γ A}, [Γ |-[de] A] -> [Γ |-[de] A ≅ A].
+  Hypothesis refl_tm : forall {Γ A t}, [Γ |-[de] t : A] -> [Γ |-[de] t ≅ t : A].
+
+  Theorem dnorm_tm_complete_gen {Γ A t} : [Γ |-[de] t : A] -> inhabited (dnorm_tm Γ A t).
+  Proof. intros h; destruct (complete_tm (refl_tm h)) as [c]; exact (inhabits (algo_conv_tm_dnorm _ _ _ _ c)). Qed.
+
+  Theorem dnorm_ty_complete_gen {Γ A} : [Γ |-[de] A] -> inhabited (dnorm_ty Γ A).
+  Proof. intros h; destruct (complete_ty (refl_ty h)) as [c]; exact (inhabits (algo_conv_ty_dnorm _ _ _ c)). Qed.
+End Complete.
+```
+
+Each system's `DeepNormalisation.v` keeps its section `AlgoConvNorm`
+and ends:
+
+```coq
+#[export] Instance AlgoConvDNorm_inst :
+  DeepNormDispatch.AlgoConvDNorm (al := al) dnorm_ty dnorm_tm :=
+  {| DeepNormDispatch.algo_conv_ty_dnorm := fst algo_conv_dnorm;
+     DeepNormDispatch.algo_conv_tm_dnorm := fst (snd (snd (snd (snd algo_conv_dnorm)))) |}.
+
+Corollary dnorm_tm_complete {Γ A t} :
+  [Γ |-[de] t : A] -> inhabited (dnorm_tm Γ A t).
+Proof.
+  exact (DeepNormDispatch.dnorm_tm_complete_gen (@algo_conv_tm_complete) (fun _ _ _ h => TermRefl h)).
+Qed.
+```
+
+A field of `PiRow` that converts `Base`'s relation, and the functor's
+use of it (`g_ X` abbreviates `X _ _ _ _ _ _ _ _ _ G`):
+
+```coq
+  Parameter Inline ty_out : forall ta a b c d e f g h, @GTP ta a b c d e f g h -> forall l Γ A B,
+    (exists R, @LogRel ta a b c d e f g h l Γ A B R) -> @RedTyEq ta a b c d e f g h l Γ A B.
+
+  Theorem RedTyEq_prod_dom {l Γ F F' G' G''} :
+    RTy l Γ (Prod F G') (Prod F' G'') -> RTy l Γ F F'.
+  Proof.
+    intros h'; apply (g_ ty_out).
+    exact (LogRelIntroParamProp.param_dom_prop LR Prod TmRel (g_ prod_inv) (g_ prod_red_inj)
+      (g_ ty_in _ _ _ _ h')).
+  Qed.
+```
+
+D3's `LogicalRelation/Introductions/Pi.v` after the conversion:
+
+```coq
+From Loquat.MLTTUniverses.LogicalRelation Require RowPi.
+From Loquat.MLTTUniverses.Validity Require Row.
+From Loquat.LibLogRel Require LogRelIntroPiRow.
+
+Notation prod_red_inj := RowPi.prod_red_inj.
+Include LogRelIntroPiRow.Make Row.RB RowPi.RP.
 ```
