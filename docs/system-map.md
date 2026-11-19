@@ -1016,4 +1016,20 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-No defect is open.
+- C5's `Presupposition.v` imports `CtxConv` without using it (review
+  of section 7 of 2026-11-19): a copy without the import compiles
+  against the built tree, and no other import of the file loads it, so
+  it alone brings `CtxConv.v` (and `RowCtxConv.v` and
+  `LibCubical/CtxConvRow.v` through it) into the file. The import came
+  with the file (417afc52). Fixing it gains a file that loads what it
+  needs and no more (reviewing.md). What builds on it: the 72 files of
+  C5 that require `Presupposition.v`, any of which may reach `CtxConv`
+  only through it. The fix, one batch: remove the import, rebuild, and
+  give the import to any file above that then fails.
+- C5's `GluingIdJNe.v` credits a file that does not exist (review of
+  section 7 of 2026-11-19): its header's source line reads "following
+  C5's.v ([gsumrec_ne])", a file name lost from "C5's
+  GluingSumrecNe.v", which its ledger row names. Fixing it gains a
+  header that names its source (file-layout.md). Nothing builds on it.
+  The fix, one batch: restore the name in the header; no other header
+  under `theories/` has the pattern `'s.v`.
