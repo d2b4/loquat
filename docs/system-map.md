@@ -1011,3 +1011,27 @@ techniques.
   The rename changes lines that `scripts/duplicate-exceptions-other.txt`
   freezes, so the fix waits on the owner (`process/decisions.md`,
   2026-11-18, "asked of the owner") and is blocked until then.
+
+- D5's `MLTTTarget/Families/LogRelBranch.v` (304 lines, over the
+  guideline of 250) holds, beside the branch telescope's relation it is
+  named for, laws of other files' subjects (review of D5 of
+  2026-11-19): `PreRel_firstn`, a law of `LogRelTele.v`'s `PreRel`;
+  `lift1_subst_scons` and `upn1_inst_scons`, substitution laws of
+  `BranchInst.v`'s instances; `rec_inf_scoped`, a scoping fact of
+  `BranchScoped.v`'s kind; and `inf_cod`, an instance of the family
+  along weakenings, of `MotiveInst.v`'s kind. Stated inside the file's
+  section, `PreRel_firstn`, `upn1_inst_scons` and `inf_cod` take the
+  section's `psL`, `psR`, `lenL` and `lenR` (and the first two `D`),
+  which their statements do not mention: `lia` in their proofs
+  reverts them, so a caller must supply parameter lists and length
+  proofs unrelated to the law. Fixing it gains a file under the
+  guideline, laws found in the files of their subjects, and statements
+  without the unused arguments. What builds on it: part (i6b3c2b) of
+  `docs/plans/d5-families.md` and later parts of (i6), which will
+  import `LogRelBranch.v` and may use these laws. The fix, one batch:
+  move the five lemmas out of the section into those files (stated
+  over their own variables, `Proof using` or no `lia` where the
+  section would add arguments), update `LogRelBranch.v`'s calls and
+  imports, and grep D5's `Families/` for other `PreRel` laws stated
+  outside `LogRelTele.v` in the same way (`LogRelMotiveApp.v`'s
+  `PreRel_nth` is one, if its default `fam_dflt` lets it move).
