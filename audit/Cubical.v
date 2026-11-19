@@ -2087,6 +2087,14 @@ From Loquat.CartesianTarget Require GluingFundamental.
 
 Print Assumptions Loquat.CartesianTarget.GluingFundamental.gsem_fundamental.
 
+From Loquat.CartesianTarget Require Soundness.
+
+Print Assumptions Loquat.CartesianTarget.Soundness.genv_vars.
+Print Assumptions Loquat.CartesianTarget.Soundness.nf_of_norm.
+Print Assumptions Loquat.CartesianTarget.Soundness.nfty_of_normty.
+Print Assumptions Loquat.CartesianTarget.Soundness.tm_eq_norm.
+Print Assumptions Loquat.CartesianTarget.Soundness.ty_eq_normty.
+
 (** * Certificates of the Norm cells of section 7 *)
 
 From Loquat.Certificates Require NormCubical.

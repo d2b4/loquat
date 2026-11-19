@@ -11,7 +11,7 @@ and its part (p3), which ran before the parts below (owner decisions of
 2026-11-13, decisions.md), are done.
 Norm finishes by copy and edit (owner decision of 2026-11-16,
 decisions.md, item 1): of C4's files only
-`Soundness.v` is left to copy, the rest being new. Checkpoint: if
+`FaceNormalization.v` ((n5e2)) is left to copy, the rest being new. Checkpoint: if
 Norm is still open after about 120 commits whose subject begins
 "C5:", counted after `e8175606`
 (`git log --oneline e8175606..main | grep -c ' C5:'`), the batch that
@@ -30,6 +30,9 @@ in its commit message.
     `scripts/check_standards.py`), for C5 only (owner decision of
     2026-11-19 on C5's Norm and (p4), in
     `docs/process/decisions.md`). Cons follows Norm with no copy.
+    - (n5e2) C4's `FaceNormalization.v`, the Norm certificate in
+      `Certificates/NormCubical.v`, `audit/cells.txt`'s C5 Norm line
+      and the map's cell.
   The `dup (face_mgu e)` sites of C4's `GluingKanEl.v` are restated over
   clauses as C5's `GluingReifyS1.v` and `GluingComBool.v` restate
   `decide_face_shift` (`face_mgu C`, a `clause_ok C = true`
