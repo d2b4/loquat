@@ -181,9 +181,8 @@ identical theories/MLTTSigmaId/TypingProperties/TypeConstructors.v theories/MLTT
 identical theories/MLTTSigmaId/Validity/Escape.v theories/MLTTSigmaId_WeakJ/Validity/Escape.v  imports D2's GenericAll, LogicalRelation, LogicalRelation/Properties and more
 identical theories/MLTTSigmaId/Validity/IrrelevancePER.v theories/MLTTSigmaId_WeakJ/Validity/IrrelevancePER.v  imports D2's GenericAll, LogicalRelation, LogicalRelation/Properties and more
 
-# D2 and D2-W, Validity/Introductions/ (5): D2-W's terms add tIdElimComp to D2's; these reach them through D2's Validity/IrrelevancePER.
+# D2 and D2-W, Validity/Introductions/ (4): D2-W's terms add tIdElimComp to D2's; these reach them through D2's Validity/IrrelevancePER.
 identical theories/MLTTSigmaId/Validity/Introductions/Empty.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Empty.v  imports D2's GenericAll, Validity/Escape and more
-identical theories/MLTTSigmaId/Validity/Introductions/Id.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Id.v  imports D2's GenericAll, Validity/Escape and more
 identical theories/MLTTSigmaId/Validity/Introductions/Lambda.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Lambda.v  imports D2's GenericAll, Validity/Escape and more
 identical theories/MLTTSigmaId/Validity/Introductions/Nat.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Nat.v  imports D2's GenericAll, Validity/Escape and more
 identical theories/MLTTSigmaId/Validity/Introductions/Sigma.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Sigma.v  imports D2's GenericAll, Validity/Escape and more

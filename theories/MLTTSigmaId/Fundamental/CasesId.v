@@ -18,7 +18,7 @@ From Loquat.MLTTSigmaId Require Import GenericAll.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
 From Loquat.LibLogRel Require Import ValidityDef.
 From Loquat.MLTTSigmaId.Validity Require Import IrrelevancePER.
-From Loquat.MLTTSigmaId.Validity.Introductions Require Import Id IdElim.
+From Loquat.MLTTSigmaId.Validity.Introductions Require Import IdElim.
 From Loquat.LibLogRel Require Import FundamentalDef.
 
 Set Primitive Projections.

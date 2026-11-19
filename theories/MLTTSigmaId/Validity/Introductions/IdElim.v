@@ -1,12 +1,15 @@
-(** Validity of J and of its computation rule on refl.
+(** Validity of the rules for identity types: the type former and its
+    congruence, at a type level and in the universe, refl, J and J's
+    computation rule on refl.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/Validity/Introductions/Id.v at commit 9ca549d, from
-    IdElimValid to the end; the lemmas before it are in
-    MLTTSigmaId.Validity.Introductions.Id. IdElimValid, a headline
-    theorem, is stated here and proved by LibLogRel's
-    ValidityIntroIdElim, given J's substitution law (IdElim_subst) and
+    theories/Validity/Introductions/Id.v at commit 9ca549d. The
+    lemmas up to idElimMotiveScons2Red are generic over the terms and
+    come from LibLogRel.ValidityIntroId, which this file re-exports;
+    IdValidU and reflValid, headline theorems, are restated here and
+    proved by the library's. IdElimValid, a headline theorem, is
+    stated here and proved by LibLogRel's ValidityIntroIdElim, given J's substitution law (IdElim_subst) and
     its congruence in the relation at any proof that refl is reducible
     (idElimCongRedAny, from idElimCongRed). IdElimReflValid rewrites
     with the library's equations between substitutions (up_twice_subst,
@@ -24,11 +27,29 @@ From Loquat.MLTTSigmaId.LogicalRelation.Introductions Require Import Id.
 From Loquat.MLTTSigmaId.Validity Require Import IrrelevancePER Escape.
 From Loquat.LibLogRel Require Import ValidityDef ValidityInduction
   ValidityProperties.
-From Loquat.MLTTSigmaId.Validity.Introductions Require Import Id.
-From Loquat.LibLogRel Require Import ValidityIntroIdElim.
+From Loquat.LibLogRel Require Import ValidityIntroUniverse ValidityIntroIdElim.
+From Loquat.LibLogRel Require Export ValidityIntroId.
 
 Set Universe Polymorphism.
 Set Printing Primitive Projection Parameters.
+
+Lemma IdValidU `{GenericTypingProperties} {Γ Γ' l A A' x x' y y'}
+    (VΓ : [||-v Γ ≅ Γ'])
+    (VU := UValid VΓ)
+    (VAU : [_ ||-v<one> A ≅ A' : U | VΓ | VU])
+    (VA := univValid l VAU)
+    (Vx : [_ ||-v<l> x ≅ x' : _ | _ | VA])
+    (Vy : [_ ||-v<l> y ≅ y' : _ | _ | VA]) :
+    [_ ||-v<one> tId A x y ≅ tId A' x' y' : _ | VΓ | VU].
+Proof. exact (ValidityIntroId.IdValidU VΓ VAU Vx Vy). Qed.
+
+Lemma reflValid `{GenericTypingProperties} {Γ Γ' l A A' B x x'}
+    (VΓ : [||-v Γ ≅ Γ'])
+    (VA : [_ ||-v<l> A ≅ A' | VΓ ])
+    (Vx : [_ ||-v<l> x ≅ x' : _ | _ | VA])
+    (VId : [_ ||-v<l> tId A x x ≅ B | VΓ]) :
+    [_ ||-v<l> tRefl A x ≅ tRefl A' x' : _ | _ | VId].
+Proof. exact (ValidityIntroId.reflValid VΓ VA Vx VId). Qed.
 
 Section IdElim.
 Context `{GenericTypingProperties}.
