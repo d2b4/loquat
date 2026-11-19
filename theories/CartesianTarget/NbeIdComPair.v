@@ -28,7 +28,7 @@
 
     License: MIT. *)
 
-From Loquat.CartesianTarget Require Import NbeKanSelf NbeKanSumInj NbeIdStab NbeIdOutPart NbeIdLeftPath
+From Loquat.CartesianTarget Require Import NbeCofSumId NbeKanSelf NbeKanSumInj NbeIdStab NbeIdOutPart NbeIdLeftPath
   NbeComId NbeIdGlue NbeKanPathLaws NbeSemS1indNe NbeKanIdPair NbeIdPrem NbeSemId NbeSumPrem KanEquations
   NbeSimClo.
 

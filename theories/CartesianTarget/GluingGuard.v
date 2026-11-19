@@ -25,7 +25,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Export GluingSemantic NbeSemGuard.
-From Loquat.CartesianTarget Require Import GluingGlueAt.
+From Loquat.CartesianTarget Require Import GluingGlueAt NbeSemGuardId.
 Import ListNotations.
 
 (** * Guarded glued substitutions *)
@@ -54,23 +54,6 @@ Definition ggsem_tm phi Gamma P a k (t : tm) (A : ty) : Prop :=
 
 (** * Later stages and renamings *)
 
-Lemma cguard_later phi Gamma P a k delta tau rho xi sigma : csem_ctx phi (P :: Gamma) ->
-  csat delta phi -> cereg rho -> cguard Gamma P a k delta tau rho ->
-  cguard Gamma P a k (dcomp sigma delta) tau (cenv_ren xi (cenv_shift sigma rho)).
-Proof.
-  intros HG Hs G K s Ha.
-  assert (Q : seq (dcomp (dcomp s sigma) delta) (dcomp s (dcomp sigma delta))) by apply dcomp_assoc.
-  pose proof (K _ (csat_seq _ _ _ (seq_sym _ _ Q) Ha)) as H.
-  assert (G1 : cereg (cenv_shift (dcomp s sigma) rho)) by (apply cereg_shift, G).
-  destruct (csem_kripke _ _ _ _ _ _ _ xi dvar HG (csat_comp _ _ _ Hs) G1 G1 H) as (_ & G2 & _ & H2).
-  assert (G3 : cereg (cenv_shift s (cenv_ren xi (cenv_shift sigma rho))))
-    by (apply cereg_shift, cereg_ren, cereg_shift, G).
-  pose proof (NbeKanPiLaws.ceenv_kripke_shift xi sigma s rho G) as E.
-  assert (Q2 : seq (dcomp dvar (dcomp (dcomp s sigma) delta)) (dcomp s (dcomp sigma delta)))
-    by (eapply seq_trans; [apply dcomp_id_l | exact Q]).
-  exact (csub_per_ext _ _ _ _ _ _ _ _ _ G2 G3 G2 G3 E E Q2 H2).
-Qed.
-
 Lemma ghead_later sigma xi Theta P a k Delta tau delta :
   ghead P a k Delta tau delta -> ren_ok xi (dctx sigma Delta) Theta -> wf_ctx [] Theta ->
   ghead P a k Theta (fun n => tm_ren xi (tm_dsubst sigma (tau n))) (dcomp sigma delta).
@@ -90,7 +73,7 @@ Theorem ggenv_later sigma xi Theta phi Gamma P a k Delta tau rho delta :
 Proof.
   intros (Hg & K & Hh) Hxi HT; pose proof Hg as (Hs & HG & _ & Gr & _).
   split; [exact (genv_later _ _ _ _ _ _ _ _ _ Hg Hxi HT) |].
-  split; [exact (cguard_later _ _ _ _ _ _ _ _ _ _ (csem_ctx_of _ _ HG) Hs Gr K) |].
+  split; [exact (cguard_kripke _ _ _ _ _ _ _ _ _ _ (csem_ctx_of _ _ HG) Hs Gr K) |].
   exact (ghead_later _ _ _ _ _ _ _ _ _ Hh Hxi HT).
 Qed.
 

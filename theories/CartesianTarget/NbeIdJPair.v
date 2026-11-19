@@ -5,8 +5,7 @@
     the terms; so from a fuel at which the scrutinee reads a pair at the
     stage [σ], [idJ] reads there, up to the fuel, [idJ_under] at the
     environment consing the scrutinee's path shifted to [σ]
-    ([rcof_idJ_pair]). At a constant pair, the path read is cofinal with
-    the evaluated path. A part of C5's Norm (docs/plans/c5-norm.md).
+    ([rcof_idJ_pair]). A part of C5's Norm (docs/plans/c5-norm.md).
 
     Source: Written here, following C5's NbeSemSumrecInj.v
     ([rcof_sumrec_inj]), whose branch binds the payload where
@@ -74,12 +73,3 @@ Lemma idpair_reads a p rho delta sigma :
     ceval (idpair a p) rho delta m (dcomp dvar sigma) = RIdPair (csubst (dcomp (dcomp dvar sigma) delta) a) w.
 Proof. exists 1; intros [| m] Hm; [lia | eexists; reflexivity]. Qed.
 
-(** The path read off a constant pair is the evaluated path. *)
-Lemma ccof_cidpath_idpair a p rho delta : cereg rho ->
-  ccof (cidpath (ceval (idpair a p) rho delta)) (ceval p rho delta).
-Proof.
-  intros G; split; intros m.
-  - exists m; destruct m as [| n]; intros s; [exact I |].
-    apply eval_le; [lia | apply env_le_refl].
-  - exists (S m); intros s; apply eval_le; [lia | apply cat_le; [exact G | lia]].
-Qed.

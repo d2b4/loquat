@@ -92,7 +92,7 @@ Proof.
     pose proof (nbety_unique _ _ _ _ _ EP Hn Hn') as EN; injection EN as <- <-.
     pose proof (IHA _ HA') as EA'.
     pose proof (IHB _ (nfty_of_binder _ _ _ _ _ (nfty_of_wf _ _ _ HA) EA' HB')) as EB.
-    pose proof (IHt _ (nf_of_conv_ty _ _ _ _ _ Hv' (TE_sym _ _ _ _ EA'))) as Ev.
+    pose proof (IHt _ (nf_of_ty _ _ _ _ _ Hv' (TE_sym _ _ _ _ EA'))) as Ev.
     exact (ne_close _ _ _ _ _ _ _ (E_app _ _ _ _ _ _ _ _ Eu Ev)
       (ty_eq_subst1_both _ _ _ _ _ _ _ EB Ev) E EA).
   - intros Gamma u e A B NA NB _ IHe HA IHA HB IHB Hn u2 A2 H2.
@@ -124,9 +124,9 @@ Proof.
     pose proof (has_ty_wf_ctx _ _ _ _ (ne_of_typed _ _ _ _ Hu)) as H3.
     pose proof (IHC _ HC2) as EC.
     destruct (IHe _ _ Hu') as [Eu _].
-    pose proof (IHv1 _ (nf_of_conv_ty _ _ _ _ _ Hv1
+    pose proof (IHv1 _ (nf_of_ty _ _ _ _ _ Hv1
       (ty_eq_subst1 _ _ _ _ _ _ H3 (TE_sym _ _ _ _ EC) (T_true _ _ H3)))) as Ev1.
-    pose proof (IHv2 _ (nf_of_conv_ty _ _ _ _ _ Hv2
+    pose proof (IHv2 _ (nf_of_ty _ _ _ _ _ Hv2
       (ty_eq_subst1 _ _ _ _ _ _ H3 (TE_sym _ _ _ _ EC) (T_false _ _ H3)))) as Ev2.
     exact (ne_close _ _ _ _ _ _ _ (E_if _ _ _ _ _ _ _ _ _ _ EC Eu Ev1 Ev2)
       (ty_eq_subst1_both _ _ _ _ _ _ _ EC Eu) E EA).
@@ -150,7 +150,7 @@ Proof.
     destruct (ne_of_inv _ _ _ _ H2)
       as (w0 & A0 & (B' & a0 & t' & b' & -> & -> & Hw & HB' & Ha0c & Hca0 & Hs' & Hb') & E & EA).
     pose proof (IHA _ HB') as EAB.
-    pose proof (IHb _ (nf_of_conv_ty _ _ _ _ _ Hb' (TE_sym _ _ _ _ (ty_eq_dsubst1 [] _ _ _ r EAB))))
+    pose proof (IHb _ (nf_of_ty _ _ _ _ _ Hb' (TE_sym _ _ _ _ (ty_eq_dsubst1 [] _ _ _ r EAB))))
       as Eb.
     pose proof (com_stuck_eq Gamma A B' r r' a a0 c t t' b b' Hc Hw EAB Hac Hca Ha0c Hca0
       (IHs _ _ Hs' (fun C _ _ => ty_eq_dsubst _ _ _ _ EAB)) Eb) as Ec.
@@ -163,10 +163,10 @@ Proof.
     pose proof (has_ty_wf_ctx _ _ _ _ Hs) as HG.
     pose proof (IHC _ HC2) as EC.
     destruct (IHe _ _ Hu') as [Eu _].
-    pose proof (IHb _ (nf_of_conv_ty _ _ _ _ _ Hb'
+    pose proof (IHb _ (nf_of_ty _ _ _ _ _ Hb'
       (ty_eq_subst1 _ _ _ _ _ _ HG (TE_sym _ _ _ _ EC) (T_base _ _ HG)))) as Eb.
     pose proof (wf_ctx_dshift _ _ HG) as HGd.
-    pose proof (IHl _ (nf_of_conv_ty _ _ _ _ _ Hl'
+    pose proof (IHl _ (nf_of_ty _ _ _ _ _ Hl'
       (ty_eq_subst1 _ _ _ _ _ _ HGd (TE_sym _ _ _ _ (ty_eq_dshift _ _ _ _ EC))
         (T_loop _ _ _ HGd)))) as El.
     exact (ne_close _ _ _ _ _ _ _ (E_s1ind _ _ _ _ _ _ _ _ _ _ Hs EC Eb El Eu)
@@ -189,10 +189,10 @@ Proof.
     pose proof (has_ty_wf_ctx _ _ _ _ (ne_of_typed _ _ _ _ Hu)) as HG.
     pose proof (IHC _ HC2) as EC; pose proof (nfty_of_wf _ _ _ HC) as HCw.
     destruct (IHe _ _ Hu') as [Eu _].
-    pose proof (IHz _ (nf_of_conv_ty _ _ _ _ _ Hz'
+    pose proof (IHz _ (nf_of_ty _ _ _ _ _ Hz'
       (ty_eq_subst1 _ _ _ _ _ _ HG (TE_sym _ _ _ _ EC) (T_zero _ _ HG)))) as Ez.
     pose proof (C_cons _ _ _ (wf_ty_wf_ctx _ _ _ HCw) HCw) as HD.
-    pose proof (IHs _ (nf_of_conv_ty _ _ _ _ _ (nf_of_binder _ _ _ _ _ _ HCw EC Hs')
+    pose proof (IHs _ (nf_of_ty _ _ _ _ _ (nf_of_binder _ _ _ _ _ _ HCw EC Hs')
       (ty_eq_natrec_step _ _ _ _ _ HD (TE_sym _ _ _ _ EC)))) as Es.
     exact (ne_close _ _ _ _ _ _ _ (E_natrec _ _ _ _ _ _ _ _ _ _ HCw EC Ez Es Eu)
       (ty_eq_subst1_both _ _ _ _ _ _ _ EC Eu) E EA).
@@ -221,8 +221,8 @@ Proof.
     assert (ER : ty_eq [] (B :: Gamma) (sumrec_inr_ty C2) (sumrec_inr_ty C)).
     { exact (ty_eq_subst _ _ _ _ _ _ (TE_sym _ _ _ _ EC) (subst_ok_sumrec_inr _ _ _ _ HDB HAw HBw)
         HDB). }
-    pose proof (IHl _ (nf_of_conv_ty _ _ _ _ _ (nf_of_binder _ _ _ _ _ _ HAw EA1 Hl') EL)) as El.
-    pose proof (IHr _ (nf_of_conv_ty _ _ _ _ _ (nf_of_binder _ _ _ _ _ _ HBw EB1 Hr') ER)) as Er.
+    pose proof (IHl _ (nf_of_ty _ _ _ _ _ (nf_of_binder _ _ _ _ _ _ HAw EA1 Hl') EL)) as El.
+    pose proof (IHr _ (nf_of_ty _ _ _ _ _ (nf_of_binder _ _ _ _ _ _ HBw EB1 Hr') ER)) as Er.
     exact (ne_close _ _ _ _ _ _ _ (E_sumrec _ _ _ _ _ _ _ _ _ _ _ _ EC HAw HBw El Er Eu)
       (ty_eq_subst1_both _ _ _ _ _ _ _ EC Eu) E EA).
   - (* A neutral [J]: the motive under the singleton type, whose
@@ -235,13 +235,13 @@ Proof.
     destruct (IHe _ _ Hp2) as [Ep EP].
     pose proof (nbety_unique _ _ _ _ _ EP Hn Hn2) as EN; injection EN as <- <-.
     pose proof (IHA _ HA1) as EA1; pose proof (nfty_of_wf _ _ _ HA) as HAw.
-    pose proof (IH0 _ (nf_of_conv_ty _ _ _ _ _ H02 (TE_sym _ _ _ _ EA1))) as E0.
-    pose proof (IH1 _ (nf_of_conv_ty _ _ _ _ _ H12 (TE_sym _ _ _ _ EA1))) as E1.
+    pose proof (IH0 _ (nf_of_ty _ _ _ _ _ H02 (TE_sym _ _ _ _ EA1))) as E0.
+    pose proof (IH1 _ (nf_of_ty _ _ _ _ _ H12 (TE_sym _ _ _ _ EA1))) as E1.
     pose proof (ty_eq_singleton_both _ _ _ _ _ HAw EA1 E1) as ES.
     pose proof (proj1 (ty_eq_wf_ty _ _ _ _ ES)) as HSw.
     pose proof (IHC _ (nfty_of_binder _ _ _ _ _ HSw ES HC2)) as EC.
     pose proof (ty_eq_subst1_both _ _ _ _ _ _ _ EC (tm_eq_pair_refl _ _ _ _ HAw E1)) as Ecty.
-    pose proof (IHc _ (nf_of_conv_ty _ _ _ _ _ Hc2 (TE_sym _ _ _ _ Ecty))) as Ec.
+    pose proof (IHc _ (nf_of_ty _ _ _ _ _ Hc2 (TE_sym _ _ _ _ Ecty))) as Ec.
     pose proof (nf_of_typed _ _ _ _ H1) as Ha1.
     exact (ne_close _ _ _ _ _ _ _ (E_idJ _ _ _ _ _ _ _ _ _ _ _ _ EA1 Ep HSw EC Ec)
       (ty_eq_subst1_both _ _ _ _ _ _ _ EC (tm_eq_pair_id _ _ _ _ _ _ _ HAw Ha1 E0 Ep)) E EA).
@@ -278,7 +278,7 @@ Proof.
       as (w0 & A0 & (A1 & B1 & a0 & t' & b' & -> & -> & Hw & HA1 & HB1 & Ha0c & Hca0 & Hs' & Hb')
         & E & EA).
     pose proof (TE_sum _ _ _ _ _ _ (IHA _ HA1) (IHB _ HB1)) as EAB.
-    pose proof (IHb _ (nf_of_conv_ty _ _ _ _ _ Hb' (TE_sym _ _ _ _ (ty_eq_dsubst1 [] _ _ _ r EAB))))
+    pose proof (IHb _ (nf_of_ty _ _ _ _ _ Hb' (TE_sym _ _ _ _ (ty_eq_dsubst1 [] _ _ _ r EAB))))
       as Eb.
     pose proof (com_stuck_eq Gamma (TSum A B) (TSum A1 B1) r r' a a0 c t t' b b' Hc Hw EAB Hac Hca
       Ha0c Hca0 (IHs _ _ Hs' (fun C _ _ => ty_eq_dsubst _ _ _ _ EAB)) Eb) as Ec.
@@ -291,10 +291,10 @@ Proof.
       as (w0 & A0 & (A1 & b0 & b1 & a0' & t' & b' & -> & -> & Hw & HA1 & H01 & H11 & Ha0c & Hca0
         & Hs' & Hb') & E & EA).
     pose proof (IHA _ HA1) as EA1.
-    pose proof (IH0 _ (nf_of_conv_ty _ _ _ _ _ H01 (TE_sym _ _ _ _ EA1))) as E0.
-    pose proof (IH1 _ (nf_of_conv_ty _ _ _ _ _ H11 (TE_sym _ _ _ _ EA1))) as E1.
+    pose proof (IH0 _ (nf_of_ty _ _ _ _ _ H01 (TE_sym _ _ _ _ EA1))) as E0.
+    pose proof (IH1 _ (nf_of_ty _ _ _ _ _ H11 (TE_sym _ _ _ _ EA1))) as E1.
     pose proof (TE_id _ _ _ _ _ _ _ _ EA1 E0 E1) as EAB.
-    pose proof (IHb _ (nf_of_conv_ty _ _ _ _ _ Hb' (TE_sym _ _ _ _ (ty_eq_dsubst1 [] _ _ _ r EAB))))
+    pose proof (IHb _ (nf_of_ty _ _ _ _ _ Hb' (TE_sym _ _ _ _ (ty_eq_dsubst1 [] _ _ _ r EAB))))
       as Eb.
     pose proof (com_stuck_eq Gamma (TId A a0 a1) (TId A1 b0 b1) r r' a a0' c t t' b b' Hc Hw EAB
       Hac Hca Ha0c Hca0 (IHs _ _ Hs' (fun C _ _ => ty_eq_dsubst _ _ _ _ EAB)) Eb) as Ec.
@@ -314,7 +314,7 @@ Proof.
     pose proof (IHA _ HA1) as EA1; pose proof (nfty_of_wf _ _ _ HA) as HAw.
     pose proof (IHB _ (nfty_of_binder _ _ _ _ _ HAw EA1 HB1)) as EB1.
     pose proof (nf_of_binder _ _ _ _ _ _ HAw EA1 Hb) as Hb1.
-    pose proof (IHt _ (nf_of_conv_ty _ _ _ _ _ Hb1 (TE_sym _ _ _ _ EB1))) as Eb.
+    pose proof (IHt _ (nf_of_ty _ _ _ _ _ Hb1 (TE_sym _ _ _ _ EB1))) as Eb.
     pose proof (T_conv _ _ _ _ _ Hw EA) as Hw'.
     apply (E_trans _ _ _ _ _ _ (E_lam_eta _ _ _ _ _ Hu)).
     apply (E_trans _ _ _ _ _ _ (E_lam _ _ _ _ _ _ HAw Eb)).
@@ -327,8 +327,8 @@ Proof.
     pose proof (IHA _ HA1) as EA1; pose proof (nfty_of_wf _ _ _ HA) as HAw.
     pose proof (IHB _ (nfty_of_binder _ _ _ _ _ HAw EA1 HB1)) as EB1.
     destruct (ty_eq_wf_ty _ _ _ _ EB1) as [HBw _].
-    pose proof (IH1 _ (nf_of_conv_ty _ _ _ _ _ Hf (TE_sym _ _ _ _ EA1))) as Ef.
-    pose proof (IH2 _ (nf_of_conv_ty _ _ _ _ _ Hs
+    pose proof (IH1 _ (nf_of_ty _ _ _ _ _ Hf (TE_sym _ _ _ _ EA1))) as Ef.
+    pose proof (IH2 _ (nf_of_ty _ _ _ _ _ Hs
       (TE_sym _ _ _ _ (ty_eq_subst1_both _ _ _ _ _ _ _ EB1 Ef)))) as Es.
     pose proof (T_conv _ _ _ _ _ Hw EA) as Hw'.
     apply (E_trans _ _ _ _ _ _ (E_pair_eta _ _ _ _ _ Hu)).
@@ -340,7 +340,7 @@ Proof.
       as (w0 & A0 & (A1 & b0 & b1 & NA' & s0 & s1 & -> & Hw & HA1 & Hn' & Hb) & E & EA).
     pose proof (nbety_unique _ _ _ _ _ (TE_sym _ _ _ _ EA) Hn Hn') as EN; injection EN as <- _ _.
     pose proof (IHA _ HA1) as EA1.
-    pose proof (IHt _ (nf_of_conv_ty _ _ _ _ _ Hb (TE_sym _ _ _ _ EA1))) as Eb.
+    pose proof (IHt _ (nf_of_ty _ _ _ _ _ Hb (TE_sym _ _ _ _ EA1))) as Eb.
     pose proof (T_conv _ _ _ _ _ Hw EA) as Hw'.
     apply (E_trans _ _ _ _ _ _ (E_path_eta _ _ _ _ _ _ Hu)).
     apply (E_trans _ _ _ (plam (papp (tm_dshift w0) (dvar 0))));
@@ -420,9 +420,9 @@ Proof.
     pose proof (ty_eq_U_level _ _ _ EA) as Hl; subst l2.
     pose proof (IHa _ Ha2) as Ea.
     pose proof (TE_El _ _ _ _ _ Ea) as EEl.
-    pose proof (IH0 _ (nf_of_conv_ty _ _ _ _ _ H02 (TE_sym _ _ _ _ (ty_eq_dsubst1 [] _ _ _ d0 EEl))))
+    pose proof (IH0 _ (nf_of_ty _ _ _ _ _ H02 (TE_sym _ _ _ _ (ty_eq_dsubst1 [] _ _ _ d0 EEl))))
       as E0.
-    pose proof (IH1 _ (nf_of_conv_ty _ _ _ _ _ H12 (TE_sym _ _ _ _ (ty_eq_dsubst1 [] _ _ _ d1 EEl))))
+    pose proof (IH1 _ (nf_of_ty _ _ _ _ _ H12 (TE_sym _ _ _ _ (ty_eq_dsubst1 [] _ _ _ d1 EEl))))
       as E1.
     exact (nf_close _ _ _ _ _ _ _ Eu (E_cpath [] _ _ _ _ _ _ _ _ Ea E0 E1) Ew E).
   - (* A Glue code: its parts at the clauses of its cofibration, so
@@ -481,8 +481,8 @@ Proof.
       as (w0 & A0 & (l2 & a2 & b0 & b1 & -> & Ew & Ha2 & H02 & H12) & E & EA).
     pose proof (ty_eq_U_level _ _ _ EA) as Hl; subst l2.
     pose proof (IHa _ Ha2) as Ea; pose proof (TE_El _ _ _ _ _ Ea) as EEl.
-    pose proof (IH0 _ (nf_of_conv_ty _ _ _ _ _ H02 (TE_sym _ _ _ _ EEl))) as E0.
-    pose proof (IH1 _ (nf_of_conv_ty _ _ _ _ _ H12 (TE_sym _ _ _ _ EEl))) as E1.
+    pose proof (IH0 _ (nf_of_ty _ _ _ _ _ H02 (TE_sym _ _ _ _ EEl))) as E0.
+    pose proof (IH1 _ (nf_of_ty _ _ _ _ _ H12 (TE_sym _ _ _ _ EEl))) as E1.
     exact (nf_close _ _ _ _ _ _ _ Eu (E_cid _ _ _ _ _ _ _ _ _ Ea E0 E1) Ew E).
   (* At the decoding of a code *)
   - intros; nf_ne_case.
@@ -502,7 +502,7 @@ Proof.
       as (w0 & A0 & (A1 & B1 & v2 & NA' & NB' & -> & Ew & HA1 & HB1 & Hn' & Hv2) & E & EA).
     pose proof (nbety_unique _ _ _ _ _ (TE_sym _ _ _ _ EA) Hn Hn') as EN; injection EN as <- <-.
     pose proof (IHA _ HA1) as EA1.
-    pose proof (IHv _ (nf_of_conv_ty _ _ _ _ _ Hv2 (TE_sym _ _ _ _ EA1))) as Ev.
+    pose proof (IHv _ (nf_of_ty _ _ _ _ _ Hv2 (TE_sym _ _ _ _ EA1))) as Ev.
     exact (nf_close _ _ _ _ _ _ _ Eu
       (E_inl _ _ _ _ _ _ (nfty_of_wf _ _ _ HA) (nfty_of_wf _ _ _ HB) Ev)
       (E_conv _ _ _ _ _ _ Ew EA) (E_conv _ _ _ _ _ _ E EA)).
@@ -511,7 +511,7 @@ Proof.
       as (w0 & A0 & (A1 & B1 & v2 & NA' & NB' & -> & Ew & HA1 & HB1 & Hn' & Hv2) & E & EA).
     pose proof (nbety_unique _ _ _ _ _ (TE_sym _ _ _ _ EA) Hn Hn') as EN; injection EN as <- <-.
     pose proof (IHB _ HB1) as EB1.
-    pose proof (IHv _ (nf_of_conv_ty _ _ _ _ _ Hv2 (TE_sym _ _ _ _ EB1))) as Ev.
+    pose proof (IHv _ (nf_of_ty _ _ _ _ _ Hv2 (TE_sym _ _ _ _ EB1))) as Ev.
     exact (nf_close _ _ _ _ _ _ _ Eu
       (E_inr _ _ _ _ _ _ (nfty_of_wf _ _ _ HA) (nfty_of_wf _ _ _ HB) Ev)
       (E_conv _ _ _ _ _ _ Ew EA) (E_conv _ _ _ _ _ _ E EA)).
@@ -524,18 +524,18 @@ Proof.
         & E & EA).
     pose proof (nbety_unique _ _ _ _ _ (TE_sym _ _ _ _ EA) Hn Hn') as EN; injection EN as <- <- <-.
     pose proof (IHA _ HA1) as EA1.
-    pose proof (IH0 _ (nf_of_conv_ty _ _ _ _ _ H02 (TE_sym _ _ _ _ EA1))) as E0.
-    pose proof (IH1 _ (nf_of_conv_ty _ _ _ _ _ H12 (TE_sym _ _ _ _ EA1))) as E1.
+    pose proof (IH0 _ (nf_of_ty _ _ _ _ _ H02 (TE_sym _ _ _ _ EA1))) as E0.
+    pose proof (IH1 _ (nf_of_ty _ _ _ _ _ H12 (TE_sym _ _ _ _ EA1))) as E1.
     assert (EP : ty_eq [] Gamma (TPath (ty_dshift A) a0 a1) (TPath (ty_dshift A1) b0 b1)).
     { apply TE_path; [exact (ty_eq_dshift _ _ _ _ EA1) | |]; rewrite ?ty_dsubst1_shift; assumption. }
-    pose proof (IHp _ (nf_of_conv_ty _ _ _ _ _ Hp2 (TE_sym _ _ _ _ EP))) as Ep.
+    pose proof (IHp _ (nf_of_ty _ _ _ _ _ Hp2 (TE_sym _ _ _ _ EP))) as Ep.
     pose proof (proj2 (tm_eq_has_ty _ _ _ _ _ Eu)) as Hid.
     assert (Eid : tm_eq [] Gamma (idpair c p) (idpair c p2) (TId A a0 a1)).
     { apply E_idpair; [exact Hid | split; apply entails_head | exact Ep | exact Ep0]. }
     exact (nf_close _ _ _ _ _ _ _ Eu Eid (E_conv _ _ _ _ _ _ Ew EA) (E_conv _ _ _ _ _ _ E EA)).
   - intros; nf_ne_case.
   - intros Gamma A A' u u' t _ IH Euu EAA u2 H2.
-    pose proof (IH _ (nf_of_conv_ty _ _ _ _ _ H2 (TE_sym _ _ _ _ EAA))) as E.
+    pose proof (IH _ (nf_of_ty _ _ _ _ _ H2 (TE_sym _ _ _ _ EAA))) as E.
     exact (E_conv _ _ _ _ _ _ (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ Euu) E) EAA).
   (* Normal types *)
   - intros Gamma HG C2 H2.
@@ -561,9 +561,9 @@ Proof.
   - intros Gamma A A' a0 t0 a1 t1 HA IHA H0 IH0 H1 IH1 C2 H2.
     destruct (nfty_of_inv _ _ _ H2) as (C0 & (A2 & b0 & b1 & -> & HA2 & H02 & H12) & E).
     pose proof (IHA _ HA2) as EA.
-    pose proof (IH0 _ (nf_of_conv_ty _ _ _ _ _ H02 (TE_sym _ _ _ _ (ty_eq_dsubst1 [] _ _ _ d0 EA))))
+    pose proof (IH0 _ (nf_of_ty _ _ _ _ _ H02 (TE_sym _ _ _ _ (ty_eq_dsubst1 [] _ _ _ d0 EA))))
       as E0.
-    pose proof (IH1 _ (nf_of_conv_ty _ _ _ _ _ H12 (TE_sym _ _ _ _ (ty_eq_dsubst1 [] _ _ _ d1 EA))))
+    pose proof (IH1 _ (nf_of_ty _ _ _ _ _ H12 (TE_sym _ _ _ _ (ty_eq_dsubst1 [] _ _ _ d1 EA))))
       as E1.
     apply (TE_trans _ _ _ (TPath A2 b0 b1)); [apply TE_path; [exact EA | exact E0 | exact E1] | exact E].
   - intros Gamma c T f B Cs T' f' B' Hg IHg C2 H2.
@@ -584,8 +584,8 @@ Proof.
   - intros Gamma A A' a0 t0 a1 t1 HA IHA H0 IH0 H1 IH1 C2 H2.
     destruct (nfty_of_inv _ _ _ H2) as (C0 & (A2 & b0 & b1 & -> & HA2 & H02 & H12) & E).
     pose proof (IHA _ HA2) as EA.
-    pose proof (IH0 _ (nf_of_conv_ty _ _ _ _ _ H02 (TE_sym _ _ _ _ EA))) as E0.
-    pose proof (IH1 _ (nf_of_conv_ty _ _ _ _ _ H12 (TE_sym _ _ _ _ EA))) as E1.
+    pose proof (IH0 _ (nf_of_ty _ _ _ _ _ H02 (TE_sym _ _ _ _ EA))) as E0.
+    pose proof (IH1 _ (nf_of_ty _ _ _ _ _ H12 (TE_sym _ _ _ _ EA))) as E1.
     exact (TE_trans _ _ _ _ _ (TE_id _ _ _ _ _ _ _ _ EA E0 E1) E).
   - intros Gamma C C2 C' _ IH EC C3 H3.
     exact (TE_trans _ _ _ _ _ (TE_sym _ _ _ _ EC) (IH _ H3)).
@@ -621,7 +621,7 @@ Proof.
     inversion H2; subst; [| congruence].
     destruct Hin as [<- | Hin].
     + match goal with Hn2 : nf_of _ _ (tm_dsubst _ u2) _ |- _ =>
-        apply IHn, (nf_of_conv_ty _ _ _ _ _ Hn2), TE_sym, (HT C (or_introl eq_refl) Hok) end.
+        apply IHn, (nf_of_ty _ _ _ _ _ Hn2), TE_sym, (HT C (or_introl eq_refl) Hok) end.
     + match goal with Hs2 : nfsys_of _ T2 u2 Cs _ |- _ =>
         apply (IHs _ _ Hs2); [intros C1 HC1 Hok1; apply HT; [now right | exact Hok1] | exact Hin |
           exact Hok0] end.

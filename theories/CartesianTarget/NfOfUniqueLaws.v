@@ -136,12 +136,6 @@ Proof.
   exact (E_trans _ _ _ _ _ _ (E_sym _ _ _ _ _ E3) E4).
 Qed.
 
-(** A related term at the type its derivation converts to. *)
-Lemma nf_of_conv_ty Gamma A A' u t : nf_of Gamma A u t -> ty_eq [] Gamma A A' -> nf_of Gamma A' u t.
-Proof.
-  intros H E; exact (nf_conv _ _ _ _ _ _ H (Typing.E_refl _ _ _ _ (nf_of_typed _ _ _ _ H)) E).
-Qed.
-
 (** * Examples *)
 
 (** The type of a context's variable is its entry. *)

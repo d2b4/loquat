@@ -22,7 +22,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianTarget Require Import Typing IdentityLaws NbeSemGuardWk NbeIdJPair NbeSemGuardUp
+From Loquat.CartesianTarget Require Import NbeCofSumId Typing IdentityLaws NbeSemGuardWk NbeIdJPair NbeSemGuardUp
   EvalSimilar NbeKanUCong NbeKanValid.
 Import ListNotations.
 
@@ -157,7 +157,7 @@ Proof.
   assert (Hw : cper (ty_subst tau PT) rs D w (ceval (tm_subst tau p) rs D)).
   { pose proof (proj2 Hp0 _ _ _ _ _ Hs G G E) as P0.
     pose proof (cper_l_ccof _ _ _ _ _ _ G (creg_idpath _ RU)
-      (ccof_sym _ _ (ccof_cidpath_idpair a _ rho delta G)) P0) as P1.
+      (ccof_sym _ _ (ccof_eval_idpath a _ rho delta G)) P0) as P1.
     exact (cper_r_eq _ _ _ _ _ _ Gs (creg_eval _ _ _ Gs) (comp_eq_shift_eval sigma _ rho delta G)
       (cper_shift _ _ _ _ _ sigma G P1)). }
   assert (Hg : forall s', csat (dcomp s' D) [a] ->

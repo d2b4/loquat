@@ -16,7 +16,7 @@
 
     License: MIT. *)
 
-From Loquat.CartesianTarget Require Import NbeSemId NbePlam NbeIdJPair NbeIdPart EvalSimilar NbeShiftLaws
+From Loquat.CartesianTarget Require Import NbeCofSumId NbeSemId NbePlam NbeIdPart EvalSimilar NbeShiftLaws
   NbeSemS1indNe NbeKanIdPair NbeIdGlue NbeKanSumInj NbeReflectSum.
 
 (** * The path where the cofibration holds *)
@@ -74,7 +74,7 @@ Proof.
   assert (CS : forall xi S, ccof (cidpath (cren xi (comp_shift S y))) (cidpath (cren xi (comp_shift S x)))).
   { intros xi S.
     assert (C0 : ccof (cidpath y) (cidpath x))
-      by exact (ccof_trans _ _ _ (ccof_cidpath_idpair cf (var 0) _ dvar G1) (ccof_var 0 _ dvar G1)).
+      by exact (ccof_trans _ _ _ (ccof_eval_idpath cf (var 0) _ dvar G1) (ccof_var 0 _ dvar G1)).
     exact (ccof_trans _ _ _ (ccof_comp_eq _ _ (cidpath_ren xi _))
       (ccof_trans _ _ _ (ccof_ren xi _ _ (ccof_shift S _ _ C0))
          (ccof_comp_eq _ _ (comp_eq_sym _ _ (cidpath_ren xi _))))). }

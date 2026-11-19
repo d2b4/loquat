@@ -352,6 +352,10 @@ Definition ne_of_typed Gamma u e A := proj1 nf_of_typed_all Gamma u e A.
 Definition nf_of_typed Gamma A u t := proj1 (proj2 nf_of_typed_all) Gamma A u t.
 Definition nfty_of_wf Gamma C C' := proj1 (proj2 (proj2 nf_of_typed_all)) Gamma C C'.
 
+(** A normal form at the type its derivation converts to. *)
+Lemma nf_of_ty Gamma A A' u t : nf_of Gamma A u t -> ty_eq [] Gamma A A' -> nf_of Gamma A' u t.
+Proof. intros H E; exact (nf_conv _ _ _ _ _ _ H (Typing.E_refl _ _ _ _ (nf_of_typed _ _ _ _ H)) E). Qed.
+
 (** * Examples *)
 
 (** [true] is its own normal form at [bool]. *)

@@ -21,7 +21,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval_Conj Require Faces.
 From Loquat.CartesianTarget Require Export GluingReflectSum.
-From Loquat.CartesianTarget Require Import GluingS1Per NbeIdPart NbeIdComPair NbeSemId NbeKanIdPair NbeRbId
+From Loquat.CartesianTarget Require Import NbeCofSumId GluingS1Per NbeIdPart NbeIdComPair NbeSemId NbeKanIdPair NbeRbId
   NbeSemIdJRead Presupposition NbeSemComplete NbeRegularRead.
 Import ListNotations.
 

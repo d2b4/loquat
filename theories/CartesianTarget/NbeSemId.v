@@ -22,7 +22,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Import NbeKanIdLaws NbePerLeft NbeSemS1indNe NbeKanIdPair
-  NbeKanSumInj NbeIdGlue NbeLineStage NbeStageCases SubstLaws NbeSemPathLam.
+  NbeKanSumInj NbeIdGlue NbeLineStage NbeStageCases SubstLaws NbeSemPathLam NbeCofSumId.
 From Loquat.CartesianTarget Require Export NbeSemForm.
 Import ListNotations.
 
@@ -93,17 +93,6 @@ Corollary csem_wf_id phi Gamma A a0 a1 :
 Proof. apply csem_ty_id. Qed.
 
 (** * Pairs *)
-
-(** A pair's path is cofinal with the path's value. *)
-Lemma ccof_eval_idpath a p rho delta : cereg rho ->
-  ccof (cidpath (ceval (idpair a p) rho delta)) (ceval p rho delta).
-Proof.
-  intros G; split; intros m.
-  - exists m; intros sigma; destruct m as [| k]; [exact I |].
-    exact (eval_le k (S k) p (cat rho (S k)) (cat rho (S k)) delta sigma (le_S _ _ (le_n _)) (env_le_refl _)).
-  - exists (S m); intros sigma.
-    exact (eval_le m m p (cat rho m) (cat rho (S m)) delta sigma (le_n _) (cat_le _ _ _ G (le_S _ _ (le_n _)))).
-Qed.
 
 (** A pair's value reads a pair at every stage, whose cofibration is
     the pair's at that stage. *)

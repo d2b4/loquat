@@ -3,7 +3,7 @@
     cofibration is the instance's; its path, glued to its own computation
     at the path type, is glued at every later stage to the path read off
     the pair's ([gout_ccof] of GluingSumRules.v, by
-    [ccof_cidpath_idpair]); and the rule's equation under the cofibration
+    [ccof_eval_idpath]); and the rule's equation under the cofibration
     holds at the glued substitution under the cofibration's instance
     ([genv_tm_eq_cof]), as [gid_tm] asks of a pair. The identity type's
     parts come from GluingIdRules.v's [gid_at_intro]. Part (n5d5e4b) of
@@ -19,7 +19,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Export GluingIdRules.
-From Loquat.CartesianTarget Require Import GluingSumRules GluingPathRules GluingWeaken NbeIdJPair.
+From Loquat.CartesianTarget Require Import NbeCofSumId GluingSumRules GluingPathRules GluingWeaken.
 Import ListNotations.
 
 (** * Judgments under a cofibration at a glued substitution *)
@@ -70,7 +70,7 @@ Proof.
   pose proof (genv_tm_cper _ _ _ _ _ _ _ _ Tp Hg) as Pp.
   pose proof (genv_tm_eq_cof _ _ _ _ _ _ _ _ _ _ Hg Ep) as Ep'.
   pose proof (gout_ccof _ _ _ _ _ _ _ _ _ _ _ Gr (creg_idpath _ Rc)
-    (ccof_sym _ _ (ccof_cidpath_idpair a p rho delta Gr)) TP C Pp Gp) as Go.
+    (ccof_sym _ _ (ccof_eval_idpath a p rho delta Gr)) TP C Pp Gp) as Go.
   eexists; eexists; split; [exact (glu_id _ _ _ _ _ _ _ _ _ _ _ _ _ TA TP (gty_same_refl _) (gtm_same_refl _)) |].
   cbn [ty_dsubst ty_subst tm_dsubst tm_subst] in Tl, HT', Ep', Go |- *.
   rewrite ?ty_dsubst_up_shift, ?ty_subst_dshift, ?tm_dsubst_up_shift, ?tm_subst_dshift in Ep', Go.

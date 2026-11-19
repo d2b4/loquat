@@ -12,7 +12,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianTarget Require Import NbeKanIdLaws NbePerLeft NbeSemS1indNe NbeKanIdPair
+From Loquat.CartesianTarget Require Import NbeCofSumId NbeKanIdLaws NbePerLeft NbeSemS1indNe NbeKanIdPair
   NbeKanSumInj NbeIdGlue NbeLineStage SubstLaws NbeSemPathLam NbeSemId NbeKanPiLaws NbeKanLine.
 From Loquat.CartesianTarget Require Export NbeSemGuardEquiv.
 Import ListNotations.

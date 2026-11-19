@@ -986,20 +986,3 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
-
-- C5 states three lemmas twice under two names (review of section 7
-  of 2026-11-18): `GluingGuard.v`'s `cguard_later` is
-  `NbeSemGuardId.v`'s `cguard_kripke`, which it already loads;
-  `NfOfUniqueLaws.v`'s `nf_of_conv_ty` is `GluingReflectBase.v`'s
-  `nf_of_ty`, with the same one-line proof; and `NbeIdJPair.v`'s
-  `ccof_cidpath_idpair` is `NbeSemId.v`'s `ccof_eval_idpath`. In the
-  last two pairs neither file loads the other. Fixing them leaves one
-  statement of each. What builds on them: one reader of
-  `cguard_later`, about forty uses of the other four, and the guarded
-  rules of `docs/plans/c5-norm.md` still to come, which read these
-  files. The fix, one batch: delete `cguard_later` and read
-  `cguard_kripke`; move `nf_of_ty` and `ccof_eval_idpath` each to a
-  file both of its pair's files load (C4's `GluingReflectBase.v`
-  keeps its own `nf_of_ty`, the two files not being identical), and
-  rename the readers of the deleted copies; grep C1 to C4 and
-  `LibCubical` for the same pairs.

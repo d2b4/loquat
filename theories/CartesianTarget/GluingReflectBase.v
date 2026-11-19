@@ -99,9 +99,6 @@ Proof. destruct e; cbn; easy. Qed.
 Lemma unlift_ne e : ne_head e -> unlift e = e.
 Proof. destruct e; cbn; easy. Qed.
 
-Lemma nf_of_ty Gamma A A' u t : nf_of Gamma A u t -> ty_eq [] Gamma A A' -> nf_of Gamma A' u t.
-Proof. intros H E; exact (nf_conv _ _ _ _ _ _ H (Typing.E_refl _ _ _ _ (nf_of_typed _ _ _ _ H)) E). Qed.
-
 Lemma ne_of_ty Gamma A A' u e : ne_of Gamma u e A -> ty_eq [] Gamma A A' -> ne_of Gamma u e A'.
 Proof. intros H E; exact (no_conv _ _ _ _ _ _ H (Typing.E_refl _ _ _ _ (ne_of_typed _ _ _ _ H)) E). Qed.
 

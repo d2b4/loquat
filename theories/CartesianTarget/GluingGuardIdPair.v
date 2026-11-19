@@ -18,7 +18,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Export GluingGuardId.
-From Loquat.CartesianTarget Require Import GluingSumRules GluingWeaken NbeIdJPair.
+From Loquat.CartesianTarget Require Import NbeCofSumId GluingSumRules GluingWeaken.
 Import ListNotations.
 
 (** * Pairs *)
@@ -74,7 +74,7 @@ Proof.
   pose proof (ggenv_cteq _ _ _ _ _ _ _ _ _ _ _ (cgsem_ty_dc_at _ _ _ _ _ _ HPz) Hg) as C.
   pose proof (ggenv_tm_cper _ _ _ _ _ _ _ _ _ _ _ _ Cp Hg) as Pp.
   pose proof (gout_ccof _ _ _ _ _ _ _ _ _ _ _ Gr (creg_idpath _ Rc)
-    (ccof_sym _ _ (ccof_cidpath_idpair a p rho delta Gr)) TP C Pp (ex_intro _ lp Gp)) as Go.
+    (ccof_sym _ _ (ccof_eval_idpath a p rho delta Gr)) TP C Pp (ex_intro _ lp Gp)) as Go.
   eexists; eexists; split; [exact (glu_id _ _ _ _ _ _ _ _ _ _ _ _ _ TA TP (gty_same_refl _) (gtm_same_refl _)) |].
   cbn [ty_dsubst ty_subst tm_dsubst tm_subst] in Tl, HT', Ep', Go |- *.
   rewrite ?ty_dsubst_up_shift, ?ty_subst_dshift, ?tm_dsubst_up_shift, ?tm_subst_dshift in Ep', Go.

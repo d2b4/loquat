@@ -3,7 +3,8 @@
     the empty type and the unit type, and the clauses [sum_at] and
     [id_at] of sums and identity types, hold of regular computations
     cofinally equivalent to related ones, as C4's [bool_rel_cof]
-    (NbeCofReadings.v) holds at [bool].
+    (NbeCofReadings.v) holds at [bool]; and a pair's evaluated path is
+    cofinally equivalent to its path's value ([ccof_eval_idpath]).
 
     Source: Written here, following C5's NbeExtSumId.v and the
     relations at [nat], the empty and unit types in NbeExtReadings.v,
@@ -85,6 +86,17 @@ Proof. intros [L L']; split; apply cle_out; assumption. Qed.
 
 Lemma ccof_idpath c d : ccof c d -> ccof (cidpath c) (cidpath d).
 Proof. intros [L L']; split; apply cle_idpath; assumption. Qed.
+
+(** A pair's path is cofinal with the path's value. *)
+Lemma ccof_eval_idpath a p rho delta : cereg rho ->
+  ccof (cidpath (ceval (idpair a p) rho delta)) (ceval p rho delta).
+Proof.
+  intros G; split; intros m.
+  - exists m; intros sigma; destruct m as [| k]; [exact I |].
+    exact (eval_le k (S k) p (cat rho (S k)) (cat rho (S k)) delta sigma (le_S _ _ (le_n _)) (env_le_refl _)).
+  - exists (S m); intros sigma.
+    exact (eval_le m m p (cat rho m) (cat rho (S m)) delta sigma (le_n _) (cat_le _ _ _ G (le_S _ _ (le_n _)))).
+Qed.
 
 (** * Heads *)
 
