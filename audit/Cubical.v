@@ -2075,12 +2075,13 @@ Print Assumptions Loquat.CartesianTarget.GluingSumRules.gsem_T_inl.
 Print Assumptions Loquat.CartesianTarget.GluingSumRules.gsem_T_inr.
 Print Assumptions Loquat.CartesianTarget.GluingSumRules.gsem_T_csum.
 
-From Loquat.CartesianTarget Require GluingSumrecRule GluingIdRules GluingIdPairRule.
+From Loquat.CartesianTarget Require GluingSumrecRule GluingIdRules GluingIdPairRule GluingIdJRule.
 
 Print Assumptions Loquat.CartesianTarget.GluingSumrecRule.gsem_T_sumrec.
 Print Assumptions Loquat.CartesianTarget.GluingIdRules.gsem_W_id.
 Print Assumptions Loquat.CartesianTarget.GluingIdRules.gsem_T_cid.
 Print Assumptions Loquat.CartesianTarget.GluingIdPairRule.gsem_T_idpair.
+Print Assumptions Loquat.CartesianTarget.GluingIdJRule.gsem_T_idJ.
 
 (** * Certificates of the Norm cells of section 7 *)
 

@@ -29,22 +29,15 @@ in its commit message.
       `GluingFundamental.v`, with the rules of C5's new types, in parts,
       in order (C4's import order of the files that
       `GluingFundamental.v` needs):
-      - (n5d5e) The rules of the natural numbers, the empty type, unit,
-        sums and identity types, new, then the fundamental lemma
-        (`GluingFundamental.v`), in parts, in order:
-        - (n5d5e4) Identity types, in parts, in order:
-          - (n5d5e4c) J: the rule `gsem_T_idJ`, by the cases of the
-            scrutinee's head, a pair or a neutral, as `gsem_T_sumrec` is,
-            in parts, in order:
-            - (n5d5e4c6) The rule `gsem_T_idJ`, after
-              GluingSumrecRule.v. At a head reading a pair it applies
-              GluingIdJPair.v's `gidJ_pair`, stated at the scrutinee,
-              to GluingGuardRead.v's `gid_head_guard` at the glued
-              substitution extended by the scrutinee; at a head reading
-              a neutral, GluingIdJNe.v's `gidJ_ne`, also stated at the
-              scrutinee, to the second case of GluingIdJHead.v's
-              `gid_head` there.
+      - (n5d5e) After the rules of the natural numbers, the empty type,
+        unit, sums and identity types, new:
         - (n5d5e5) The fundamental lemma (`GluingFundamental.v`).
+          `gsem_T_idpair` and `gsem_T_idJ` take the endpoints' gluing
+          (`gsem_tm a0 A`, `gsem_tm a1 A`), which no premise of
+          `T_idpair` or `T_idJ` gives as an induction hypothesis: the
+          part supplies it, by a clause of the motive at identity types
+          as C4's `gsem_wf` supplies a Glue type's parts, or by reading
+          it from the glued identity type (`glu_id_inv`).
   - (n5e) Soundness and normalization, C4's `Soundness.v` and the
     files that read it. The batch that copies `FaceNormalization.v`,
     which C4's audit line for Norm needs, adds it to the exemption of
