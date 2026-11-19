@@ -101,6 +101,10 @@ the batch that lands the experiment's last variant. It has five parts:
   constraints and β-reduction of codes; a decider needs the
   entailment's completeness, open. The variant is planned in
   `../plans/d5-levels.md`.
+- [Generic files on the D-ladder](generic-files-d-ladder.md): D3's
+  and D5's per-system instance files as functors over module types, on
+  scratch files, for part (p5) of `../plans/cubical-reuse.md`; batch 1
+  of 2 done 2026-11-19 (`Empty.v`).
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).

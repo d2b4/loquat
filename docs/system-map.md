@@ -989,7 +989,8 @@ runs before the work that depends on it
   in the refactoring slot, before (p5); its note goes under
   `docs/experiments/`, and no file under `theories/` changes (owner
   decision of 2026-11-19, item 7, `docs/process/decisions.md`, which
-  lists its measures). Not started.
+  lists its measures). Batch 1 of 2 done 2026-11-19 (`Empty.v` in both
+  systems; `docs/experiments/generic-files-d-ladder.md`).
 
 ## Coherence defects
 
