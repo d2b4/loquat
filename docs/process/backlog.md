@@ -20,6 +20,14 @@ the work it names lands or its question is answered. Not here:
 - pitfalls met in proofs or tools, which go in
   [pitfalls.md](pitfalls.md) (owner decision of 2026-10-21).
 
+- 2026-11-19: the source ledger generated, or checked in `make verify`,
+  from the files' headers (item 3 of the owner's decision of
+  2026-11-19 on bookkeeping, [decisions.md](decisions.md)): first a
+  trial in a scratch copy, whether every ledger row can be read from,
+  or moved into, its file's header, and which rows carry what no header
+  can hold; landed if mechanical, otherwise what does not fit is
+  recorded here and asked of the owner. One or two batches, when a
+  session judges; the ledger loses no row's licensing content.
 - 2026-11-18: owner decisions of 2026-11-18 (decisions.md) still to
   do: after (i6) of [`../plans/d5-families.md`](../plans/d5-families.md),
   the features slot takes D5's `LEM l -> Resize l`, then parts (l1) to

@@ -78,6 +78,11 @@ List a module's statements instead of reading it, as in any batch.
 - A map row whose notes break the map's "Notes" rule.
 - A map cell whose state no longer matches its files, or a ledger row
   or backlog line that is stale.
+  A stale derivable reference (a header naming its importers or
+  re-exporters, a hand-kept count, a list of paths the tree
+  determines) is not a finding: the review deletes it in its own
+  commit, and a review whose only such finding that was counts as
+  empty (owner decision of 2026-11-19, [decisions.md](decisions.md)).
 - A citation that overstates its formal statement: a header or comment
   citing a numbered result of a paper, book or development, where the
   statement proved is not that result and the difference is not named
@@ -94,7 +99,8 @@ nothing.
 
 ## What a review produces
 
-A review changes no `.v` file. Each finding becomes an entry in the
+A review changes no `.v` file, except to delete a stale derivable
+reference, as above. Each finding becomes an entry in the
 map's "Coherence defects" section, saying what is wrong, the files
 involved, what fixing it gains, what builds on it (so that the cost of
 waiting shows), and a fix sized to one batch. The commit's subject is

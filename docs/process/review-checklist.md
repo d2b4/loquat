@@ -61,7 +61,12 @@ Before a commit to `main`:
 - A variant that reaches the properties of the system it is compared
   with has its experiment note in `docs/experiments/`.
 - An adapted file's source has passed the license gate.
-- A `Review:` commit changes no `.v` file, and each of its findings
+- Each changed file states facts about itself: the change removes its
+  derivable cross-references (importers, re-exporters, where else its
+  content lives) and hand-kept counts, and adds none
+  (`../standards/file-layout.md`, owner decision of 2026-11-19).
+- A `Review:` commit changes no `.v` file but to delete a stale
+  derivable reference, and each of its findings
   has an entry in the map's "Coherence defects" section
   ([reviewing.md](reviewing.md)).
 - A commit that fixes a finding removes its entry, and names the

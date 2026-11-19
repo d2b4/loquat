@@ -39,6 +39,18 @@ Example:
     License: MIT. *)
 ```
 
+**A file states facts about itself** (owner decision of 2026-11-19,
+[`../process/decisions.md`](../process/decisions.md)). Its header says
+what it proves, where its content comes from (source and license) and
+its layer; not which files import or re-export it, which file it was
+folded from beyond provenance, where else the same content lives, or
+which check reads it. A fact the tree determines (who imports a file,
+counts of entries, lines or theorems, lists of paths) is computed by a
+script when a check or a reader needs it, never kept by hand, and no
+hand-kept list or heading carries a count. A batch that edits a file
+removes that file's derivable cross-references and hand-kept counts;
+no batch is spent on a sweep.
+
 **Then imports, then content.** Section headers use `(** * Title *)`.
 
 **One directory per system or variant.** `theories/<System>/` holds

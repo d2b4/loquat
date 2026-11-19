@@ -17,6 +17,52 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-19: owner decision, relayed by another session, to Loquat
+  and to another repository alike: write things so that a change
+  elsewhere does not require editing them. The owner's words: "I'm
+  noticing a lot of effort spent on trivial bookkeeping updates and I'd
+  like to encourage favoring ways of writing things that do not require
+  maintenance as other parts of the codebase change." The evidence: in
+  Loquat, 197 of 487 file edits since 2026-11-18 12:00 (40%) changed
+  four lines or fewer, among them 59 source-ledger rows, 42
+  exception-list lines (with hand-kept group counts) and 21 `LibLogRel`
+  headers naming the files that re-export them; the Coherence batch
+  `fe037451` existed only to fix such headers.
+  1. The rule, standing from the next batch. A file states facts about
+     itself, not about other files: a header says what the file proves,
+     where its content comes from (source and license) and its layer,
+     and not which files import or re-export it, which file it was
+     folded from beyond provenance, where else the same content lives,
+     or which check reads it. A derivable fact (who imports a file,
+     counts of entries, lines or theorems, lists of paths the tree
+     determines) is computed by a script, not written by hand; a check
+     that needs such a list derives it, and a human who needs one has a
+     script print it. No counts in hand-kept lists or headings (an
+     exception-list group's "(4)"); if a count matters, a script
+     reports it. Reviews do not raise a defect for a stale derivable
+     reference: they delete it in the batch at hand, and a review whose
+     only such finding that was counts as empty.
+  2. Existing references are removed when touched, with no sweep: a
+     batch that edits a file removes that file's derivable
+     cross-references and hand-kept counts; no batch is spent on a
+     sweep.
+  3. The source ledger is to be generated, or checked, from the files'
+     headers, each header the single source of its file's provenance
+     (source, pinned commit, license and kind), by a script in
+     `make verify`, so that a rename, fold or move costs no ledger
+     edit. Planned and trialled first in a scratch copy (can every row
+     be read from, or moved into, its header; which rows carry what no
+     header can hold); landed if mechanical, otherwise what does not
+     fit goes to the backlog and to the owner. The ledger loses no
+     row's licensing content. The trial takes one or two batches when a
+     session judges.
+  4. Not changed: the licensing rule, the audit, the checks'
+     strictness and the order of work.
+  Recorded in `../standards/file-layout.md` (headers),
+  [reviewing.md](reviewing.md) and [review-checklist.md](review-checklist.md).
+  Where it meets an earlier rule: `reviewing.md`'s "A review changes no
+  `.v` file" now has the exception this decision makes, the deletion of
+  a stale derivable reference.
 - 2026-11-19: owner decision, relayed by another session: stop the
   file folds of (p6) item 1, the D-ladder's deduplication
   (`../plans/cubical-reuse.md`). Why: the recent folds lower the count
