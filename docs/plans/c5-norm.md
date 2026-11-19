@@ -44,7 +44,28 @@ in its commit message.
               - (n5d5e4c3g) `scontr_path` and transport, after
                 NbeSemGuardSgen.v to NbeSemGuardTransport.v, the
                 transport's composition by GluingGuardComLine.v's
-                `ggsem_com_subst1`.
+                `ggsem_com_subst1`, in parts, in order (the guarded
+                judgments along a substitution of dimensions,
+                GluingGuardDsubst.v, are done):
+                - (n5d5e4c3g2) The data and `sgen_line`: the gluing
+                  data of a pair, NbeSemGuardSdata.v's `cgsdata` with
+                  `A`, `a0` and `a1` judged unguarded at `P :: Γ`, the
+                  path's guarded gluing judgment and its constancy
+                  under the pair's cofibration at each guarded glued
+                  substitution, as GluingGuardIdPair.v's
+                  `ggsem_T_idpair` asks it; ScontrData.v's `sdata` at
+                  each guarded instance; the tube by
+                  GluingGuardSplit.v's `ggsem_T_split`, its instances
+                  typed by ScontrLine.v; `sgen_line` by
+                  GluingGuardComLine.v's `ggsem_com_line`, after
+                  NbeSemGuardSgen.v.
+                - (n5d5e4c3g3) `scontr_path`, after
+                  NbeSemGuardScontr.v: the pair at the singleton type
+                  by GluingGuardSigma.v's `ggsem_T_pair_singleton` and
+                  GluingGuardIdPair.v's `ggsem_T_idpair`, the path by
+                  GluingGuardPath.v's `ggsem_T_plam`.
+                - (n5d5e4c3g4) Transport, after
+                  NbeSemGuardTransport.v, by `ggsem_com_subst1`.
             - (n5d5e4c4) `idJ_under` in the guarded gluing judgments,
               after NbeSemGuardIdJ.v and NbeSemGuardWk.v; and `idJ` of
               the variable under a glued substitution whose head reads a
