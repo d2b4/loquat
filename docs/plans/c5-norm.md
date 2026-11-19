@@ -36,10 +36,12 @@ in its commit message.
           - (n5d5e4c) J: the rule `gsem_T_idJ`, by the cases of the
             scrutinee's head, a pair or a neutral, as `gsem_T_sumrec` is,
             in parts, in order:
-            - (n5d5e4c5) `idJ` at a head reading a neutral: the motive
-              and base read back under the variables reflected at the
-              neutral's closure, and the neutral `idJ` reflected, after
-              GluingSumrecMotive.v to GluingSumrecNeVar.v.
+            - (n5d5e4c5) `idJ` at a head reading a neutral, in parts:
+              - (n5d5e4c5b) The neutral `idJ` reflected, after
+                GluingSumrecNe.v and GluingSumrecNeVar.v, from
+                GluingIdJMotive.v's `gidJ_motive` and `gidJ_base`,
+                NbeNeIdJ.v's `rcof_idJ_ne` and the normal types of the
+                endpoints' type and of the singleton.
             - (n5d5e4c6) The rule `gsem_T_idJ`, after
               GluingSumrecRule.v. At a head reading a pair it applies
               GluingIdJPair.v's `gidJ_pair`, stated at the scrutinee,
