@@ -1,6 +1,6 @@
 # Univalence in C5
 
-In progress: batch 1 of 2 done on 2026-11-19. Item 3 of the owner's
+Done on 2026-11-19 in its two batches. Item 3 of the owner's
 decision of 2026-11-18 (`../process/decisions.md`): two batches under
 the rules for experiments, trying to type `ua` in C5
 (`CartesianTarget/`) to price the least-known step of the consistency
@@ -51,14 +51,65 @@ C1a-Conj's `conj` shadowing the Stdlib's (`docs/process/pitfalls.md`).
 
 ## Batch 2: the contractibility, priced
 
-To do. The step left is the paper's Corollary 10 (p. 16): for `A : U`,
-`(X : U) × Equiv X A` is contractible, from its Theorem 9 (`unglue` is
-an equivalence, by its Lemma 7, an equivalence's fibres extended along
-a cofibration) and its Lemma 5 (a type is contractible when each
-partial element extends to a total one up to a path). D5's form puts
-`A` on the left, `Σ (B : U l), El A ≃ El B`; the batch says whether the
-same proof gives it or an inverse equivalence is needed, attempts the
-typing of Theorem 9's term in C5 on scratch files, and records which
-rules and lemmas each step needs and the batches the whole would take,
-including the passage from C5's paths to its identity types, in which
-D5's `isContr` and `≃` are stated.
+Done 2026-11-19, on a scratch file outside the repository (about 150
+lines, five compiles), as a functor over LibCubical's
+`WeakGlueTypingRow.WeakGlueJudgments` extended by C5's `E_glue`,
+`E_glue_eta` and `E_or_r`, applied at C5's row.
+
+What C5 already has. The paper's Lemma 5 operation (p. 12),
+`contr p [φ ↦ u] = comp^i A [φ ↦ p.2 u i] p.1`, is LibCubical's
+`contr_extend` (`ComGlue.v`), typed with its face by `FiberTypingRow.v`'s
+`has_ty_contr_extend`; its Lemma 7 operation (p. 13) is `contr_extend`
+at a fiber's contraction (`has_ty_equiv_contr`). Theorem 9's element
+(p. 16), `b̃ = glue [φ ↦ t] (comp^i A [φ ↦ β i, ψ ↦ α i] u)`, is
+LibCubical's `wglue` (`WeakGlueTypingRow.v`), which C5's Glue
+composition uses, except that `wglue`'s tube on `ψ` is the constant
+line at `unglue b`, equal to the base, where Theorem 9's is a path `α`
+from `unglue b` to `u`.
+
+What was typed. `wglue` with the tube on `ψ` a path: the premises of
+its composition, its typing in the Glue type, and its face, equal to
+`b` where `ψ` holds when the fiber element under `φ` extends `(b, α)`
+there. Each proof is `WeakGlueTypingRow.v`'s for `wglue`, with the
+constant tube's equations replaced by the path's ends (`E_papp0`,
+`E_papp1`) and the face's step through `E_glue` and `E_glue_eta`. No
+rule was added; the friction was only the row's module type, which
+lists the rules its own proofs use and so lacks `E_glue` and
+`E_glue_eta`.
+
+D5's form. The paper proves the contractibility of
+`(X : U) × Equiv X A` (Corollary 10, p. 16) and states that of
+`(X : U) × Equiv A X` in Corollary 11's proof without a proof. D5's
+assumption, `Σ (B : U l), El A ≃ El B`, has `A` on the left, so the
+same proof does not give it: it needs the inverse of an equivalence
+(that `Equiv A X` is a retract of `Equiv X A`), or the construction
+redone with the Glue type's base on the other side.
+
+The steps left, priced in batches, each from C5's present rules
+(`com` and `fill`, the Glue type and code with their face, β and η
+rules, `tsplit`, Π's and Σ's β and η, `idpair`), none needing a rule C5
+lacks as far as the scratch and the rules' statements show:
+
+- Theorem 9 landed: the element above, its path `α̃ = fill^i A [φ ↦ β
+  i, ψ ↦ α i] u` by `FillTypingRow.v`, and `unglue b̃` equal to the
+  composition by `E_unglue_beta`: one batch.
+- Lemma 7's converse at `unglue`, a term of `isEquiv`: the operation at
+  `ψ = ⊥` for the center and at `ψ = (i = 0) ∨ (i = 1)`, split as `ua`'s
+  line is, for the contraction: one to two batches.
+- Corollary 10: Lemma 5's converse at `C`, its total element a Glue
+  code, the function `unglue` and the proof above, equal to the partial
+  element on its face by `E_cglue_face`, `E_unglue_face` and Π's η; the
+  proof of `isEquiv` must restrict to `f.2` there, which the paper's
+  footnote 11 (p. 32) says a variant of Theorem 9's proof does, so that
+  no proof that `isEquiv` is a proposition is needed: two batches.
+- `A` on the left: inverse equivalences and the retract, three batches,
+  the least certain.
+- From C5's paths to its Swan identity types, in which D5's `isContr`
+  and `≃` are to be translated: a path `p` is `idpair ⊥ p`, and the
+  converse goes through `idJ`; two batches.
+
+Verdict: the univalence step of the route costs C5 terms and their
+typing alone, about nine to ten batches, of which the inverse
+equivalences and the passage to identity types are the parts priced
+from their statements rather than tried. The route's plan adds no rule
+to C5 for it.

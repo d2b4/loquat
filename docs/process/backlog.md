@@ -32,9 +32,7 @@ the work it names lands or its question is answered. Not here:
   do: after (i6) of [`../plans/d5-families.md`](../plans/d5-families.md),
   the features slot takes D5's `LEM l -> Resize l`, then parts (l1) to
   (l4) of [`../plans/d5-levels.md`](../plans/d5-levels.md), then (i7);
-  batch 2 of the experiment typing `ua` in C5
-  ([`../experiments/univalence-c5.md`](../experiments/univalence-c5.md),
-  the experiments slot); and a scratch test of whether C4's `tm_eq_dec` and
+  and a scratch test of whether C4's `tm_eq_dec` and
   D3's deciders reduce on a tiny input, its result recorded and the
   "computes" comments and the map's Dec notes corrected if they do not.
 - 2026-11-17: universe-polymorphic declarations over D5-Sig (D5-Lvl),
@@ -53,7 +51,9 @@ the work it names lands or its question is answered. Not here:
   the owner's decision of 2026-11-16 ([decisions.md](decisions.md)):
   univalence by translating D4 and D5 into C5, once C5's Norm and Cons
   (which includes `Consistent`) are done, C5's Dec not needed (owner
-  decision of 2026-11-18, decisions.md); resizing by a D5 lemma that excluded middle for
+  decision of 2026-11-18, decisions.md), its univalence step about
+  nine to ten batches of C5 terms and their typing, with no new rule
+  (the experiment `../experiments/univalence-c5.md`); resizing by a D5 lemma that excluded middle for
   propositions at a level implies `Resize` there (startable now), and
   a model on paper. Excluded middle is stated as a named D5 type
   `LEM l`, with a context assuming it, as `funext_axioms n` does

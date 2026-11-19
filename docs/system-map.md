@@ -1003,9 +1003,14 @@ runs before the work that depends on it
   D4's and D5's Cons by translation into C5: its univalence step costs
   C5 terms alone, or a rule C5 lacks. Leaves out the translation, the
   computation of transport along `ua`, and resizing. Budget: two
-  batches. Batch 1 done 2026-11-19
+  batches. Done 2026-11-19 in its two batches
   (`docs/experiments/univalence-c5.md`): `ua` typed as a path in the
-  universe, with no rule added.
+  universe, and Theorem 9's element, LibCubical's `wglue` with a path
+  as its tube, typed on a scratch file, with no rule added. Verdict:
+  the step costs C5 terms and their typing alone, about nine to ten
+  batches, the inverse equivalences that D5's form (`A` on the left)
+  needs and the passage to identity types priced from their statements
+  rather than tried.
 
 ## Coherence defects
 
