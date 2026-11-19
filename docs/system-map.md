@@ -261,7 +261,7 @@ first rung on (`vision.md`).
 | D3. D2 with a countable, cumulative hierarchy of Tarski universes with lifts (`MLTTUniverses/`) | present | present (weakening; substitution, by induction on derivations) | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, canonicity) | n/a | present (decision procedures) |
 | D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | present (D3's, applied in D4's contexts) | present (subject reduction, D3's) | present (weak-head, D3's) | absent | n/a | present (decision procedures, D3's) |
 | D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | present (weakening; substitution, by induction on derivations) | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | partial (consistency, canonicity, in the empty context) | n/a | present (decision procedures) |
-| D5-Sig. D5 with a global signature of typed axioms, opaque constants and definitions that unfold, by elaboration into D5 (`MLTTTarget/`, its `Signature/`) | present | present (weakening of the signature; instantiation of an axiom, D5's substitution) | present (subject reduction, δ included, D5's through the elaboration) | present (weak-head, δ included, D5's lifted back over the signature) | absent | n/a | present (decision procedures, D5's on the elaboration) |
+| D5-Sig. D5 with a global signature of typed axioms, opaque constants and definitions that unfold, by elaboration into D5 (`MLTTTarget/`, its `Signature/`) | present | present (weakening of the signature; instantiation of an axiom, D5's substitution) | present (subject reduction, δ included, D5's through the elaboration) | present (weak-head, δ included, D5's lifted back over the signature) | n/a | n/a | present (decision procedures, D5's on the elaboration) |
 | D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, by translation into D2) | n/a | present (decision procedures) |
 
 Notes.
@@ -368,7 +368,9 @@ Notes.
   Safe, Norm and Dec are D5's carried through the elaboration: a
   reduction over a signature unfolds a definition at its head (δ) and
   elaborates to D5's, and normalisation lifts D5's back over the
-  signature. Cons is `absent`: an axiom may be inconsistent.
+  signature. Cons is `n/a`: an axiom may be inconsistent, so
+  consistency is a property of a signature, not of D5-Sig; relative
+  consistency for axiom-free signatures is not stated.
 - Whether judgmental J is conservative over weak J, in a theory with
   univalence, is a research question: no development found so far
   proves it. D2 and D2-W are where a comparison can start.
@@ -397,7 +399,7 @@ batch adapts code.
 | C1b. C1a with path types, coercion and homogeneous composition, over booleans (`CartesianPaths/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (non-degeneracy, by a model over two points; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker) |
 | C1b-SNe. Variant of C1b's fragment without Kan composition or cofibrations, normalized with stabilized neutrals (`CartesianPaths_SNe/`) | present | present (dimension substitution, renaming) | present (subject reduction, determinism) | present (every term and type equal to a normal form; stabilized neutrals, pointwise) | present (non-degeneracy, from completeness of evaluation; canonicity, from normalization) | n/a | present (decision of equality of terms and of types, by evaluation; of typing, by a bidirectional checker) |
 | C1c. C1b with Π and Σ: the whole of C1, Cartesian cubical type theory without universes (`CartesianPiSigma/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; stabilized neutrals, pointwise) | present (non-degeneracy, in a model of closed terms and from Dec's completeness; canonicity) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose λ, pairs, `abort` and systems stand in checking positions) |
-| C2. C1 with Glue types, so that univalence holds as a theorem (`CartesianGlue/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber) | present (non-degeneracy, from completeness of normalization by evaluation) | n/a | present (decision of equality of terms and types, by evaluation for terms and by inversion for types, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose λ, pairs, `abort`, systems and `glue` stand in checking positions; with a certificate on those domains) |
+| C2. C1 with Glue types and equivalences, with example equivalences and the line of Glue types along one (`CartesianGlue/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber) | present (non-degeneracy, from completeness of normalization by evaluation) | n/a | present (decision of equality of terms and types, by evaluation for terms and by inversion for types, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose λ, pairs, `abort`, systems and `glue` stand in checking positions; with a certificate on those domains) |
 | C2-Plain. Variant of C2's fragment of booleans, Glue types and `if`, without Π, Σ, paths or Kan composition, its equivalences pairs of functions of which one acts (`CartesianGlue_Plain/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution) | present (subject reduction, determinism) | present (every typed term and type related to its normal form by evaluation and readback, which is complete; under cofibration hypotheses on each face of them, at its unifier) | present (non-degeneracy and canonicity, from normalization by evaluation) | n/a | present (decision of equality of terms and of types, by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose `abort`, systems and `glue` stand in checking positions; with a certificate on those domains) |
 | C3. C2 with the circle, the first higher inductive type (`CartesianCircle/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every term equal to a normal form, under cofibration hypotheses to a normal tree; every type to a normal one on each face; computability of open terms, after Huber, at the circle after Sterling and Angiuli) | present (non-degeneracy, from completeness of normalization by evaluation) | n/a | present (decision of equality of terms and types, by evaluation for terms and by inversion for types, under cofibration hypotheses face by face; of typing, by a bidirectional checker, for terms whose λ, pairs, `abort`, systems and `glue` stand in checking positions; with a certificate on those domains) |
 | C4. C3 with a cumulative hierarchy of Tarski universes with lifts, as in D3, built the McTT way (`CartesianUniverses/`) | present | present (cofibration weakening and cut, dimension substitution, renaming, substitution, entailed equality of dimensions) | present (subject reduction, determinism) | present (every typed term and type related to its normalization by evaluation, which equal ones share; computability by gluing; under cofibration hypotheses on each face of them, at its unifier) | present (non-degeneracy, from completeness of normalization by evaluation) | n/a | present (decision of equality of terms and types, by normalization by evaluation, under cofibration hypotheses face by face; of typing, by a bidirectional checker on closures, for terms whose λ, pairs, path abstractions, `abort`, systems and `glue` stand in checking positions and whose terms that read a type's head stand under absurd or pointed hypotheses; with a certificate on those domains) |
@@ -557,7 +559,7 @@ batch adapts code.
   equality. Its Dec's checker reads path types through normal forms.
   Its `E_path_beta` takes the typing of the body, as C4's, and
   `TE_El_path` the premises of `T_cpath` (2026-10-23, decisions.md).
-- C2 states univalence without universes, as Sterling and Angiuli do.
+- C2 has Glue types without universes; no row states univalence.
   C4's universes are Tarski with lifts, as D3's, and Prop-valued in the
   proof, as decided for D3 (decisions.md, 2026-10-19).
 - C5 adds D5's other type formers to C4, and an identity type whose J
@@ -622,7 +624,8 @@ restates one; `scripts/check_map.py` does not read it.
 | Reduction sequences | STLC and its scoped and intrinsic variants, System T, System F, Graded, Fuzz, NumFuzz, Cost, Session | `LibSteps/Steps.v` | AARA (steps counted, its own) |
 | Grades and grade vectors | Graded, Fuzz, NumFuzz | `LibGrades/Grades.v`, `LibGrades/VectorsAt.v` | — |
 | Decider certificates | every `present` Dec cell | `LibCert/Decider.v`, `LibCert/PropDeciders.v`, `LibCert/TypeDeciders.v` | — |
-| Consistency certificates | the `present` Cons cells of sections 1 and 2 | `LibCert/Consistency.v` | — |
+| Consistency certificates | every `present` Cons cell | `LibCert/Consistency.v` | — |
+| Normalization certificates | every `present` Norm cell | `LibCert/Normalizing.v` | — |
 | Generic typing judgments and their per-former classes | D1 to D5, D2-W | `LibLogRel/GenericJudgments.v`, `LibLogRel/TermFormers.v`, `LibLogRel/GenericProperties.v` | — |
 | The logical relation and its laws | D1 to D5, D2-W (D4 by D3's) | `LibLogRel/LogRel*.v` (D2, D2-W, and D1's former parts), `LibLogRel/LogRel*Prop.v` (D3, D5) | D1 (its definition and laws) |
 | Validity and the fundamental lemma | D1 to D5, D2-W | `LibLogRel/Validity*.v`, `LibLogRel/Fundamental*.v` (D2, D2-W; their `*Prop.v` forms for D3, D5) | D1 |
@@ -984,21 +987,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Three map entries that no longer say what the files have (owner
-  decision of 2026-11-18, item 4, in `docs/process/decisions.md`). The
-  "Features and their libraries" row "Consistency certificates" says
-  "the `present` Cons cells of sections 1 and 2", and the table has no
-  row for `LibCert/Normalizing.v`; C2's row says "so that univalence
-  holds as a theorem", but C2, C4 and C5 have no univalence theorem,
-  only Glue types and example equivalences; and D5-Sig's Cons is
-  `absent` with the reason "an axiom may be inconsistent", though the
-  legend defines `absent` as not started. Fixing them makes the map
-  say what the files have. Nothing builds on them. The fix, one batch:
-  reword the certificates row from its uses in `theories/` and add the
-  `Normalizing.v` row; reword C2's row to Glue types and example
-  equivalences; make D5-Sig's Cons `n/a` with its reason, or restate
-  it as relative consistency for axiom-free signatures, as the batch
-  judges.
 - C5 states three lemmas twice under two names (review of section 7
   of 2026-11-18): `GluingGuard.v`'s `cguard_later` is
   `NbeSemGuardId.v`'s `cguard_kripke`, which it already loads;

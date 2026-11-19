@@ -78,6 +78,18 @@ or "below", it means the backlog of its date, which
      the build-order note that landed as `90bcb28c`; nothing more is
      asked of it.
 - 2026-11-18: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): D5-Sig's Cons, which item 4 of the owner's
+  decisions of 2026-11-18 left to the batch's judgment. Options: (a)
+  `n/a`, with the reason the notes gave for `absent` (an axiom may be
+  inconsistent, so consistency belongs to a signature, not to D5-Sig);
+  (b) a theorem of relative consistency for axiom-free signatures,
+  from D5's through the elaboration. Chosen: (a). Why: it makes the
+  map say what the files have at no cost in proofs, (b) needing new
+  theorems and a certificate that no decision waits on; and `n/a` is
+  cheaper to undo. Reversing it costs one batch proving (b) and
+  turning the cell `present`, at any time. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-18: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): the route of `idJ` at a pair in C5's gluing,
   part (n5d5e4c) of C5's Norm (`../plans/c5-norm.md`). At a glued
   substitution whose head reads a pair `(α, p)`, `idJ` evaluates
