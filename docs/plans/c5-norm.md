@@ -41,7 +41,6 @@ in its commit message.
               NbeSemGuardTransport.v, their model facts, types'
               relations and ties read off GluingGuardEnv.v, in parts, in
               order:
-              - (n5d5e4c3e) Split, after NbeSemGuardSplit.v.
               - (n5d5e4c3f) Compositions and their lines, after
                 NbeSemGuardCom.v, NbeSemGuardLine.v and GluingComRule.v.
               - (n5d5e4c3g) `scontr_path` and transport, after
