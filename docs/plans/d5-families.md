@@ -52,36 +52,15 @@ being Tarski's; and λ carries its domain, as D5's does.
     valid declaration's related parameters are `LogRelDeclTy.v`'s
     `motive_ty_valid` and `LogRelDeclConRed.v`'s
     `branch_ty_valid_con`. Its open parts:
-    - (i6d3) The eliminator's reducibility: the eliminator at terms
-      related at the family related at the motive's instance, by
-      induction on the term relation (`IndRedTmEq`) at the data at
-      `Γ`. The ι-reduct η-expands the constructor's infinitary
-      recursive arguments (entry of 2026-11-19 in
-      `docs/process/decisions.md`). Its open parts:
-      - (i6d3c) The induction: a neutral scrutinee by the neutral case,
-        a constructor by the ι-reduction and closure under expansion,
-        the eliminator's typing, reduction and neutral rules
-        hypotheses. Its open parts:
-        - (i6d3c3) The induction on the case's term relation
-          (`IndRedTmEq`, `IndPropEq`) at the data at `Γ`. Its open
-          parts:
-          - (i6d3c3b) The induction itself, by
-            `IndRedTmEq_IndPropEq_ind`: at a constructor,
-            `Families/LogRelElimCon.v`'s `elim_con_rel`, its
-            ι-reductions, the η-expanded constructor's typing and
-            conversion and the reflexive reduction of the constructor
-            discharged by the rules, the branch's relation weakened; at
-            a neutral, `Families/LogRelElimNe.v`'s `elim_ne_rel`, the
-            eliminations' typings at the motive's instance and their
-            neutral conversion discharged by the eliminator's typing and
-            neutral congruence; along the reductions to the normal
-            forms, `Families/LogRelElimRed.v`'s `elim_red_rel`, the
-            eliminator's reductions discharged by its congruence rule.
     - (i6d4) Validity of the four rules over `LibLogRel`'s
       `ValidityProp.v` (`VTyEq`, `VTmEq`): under related
       substitutions, the parameters', indices' and arguments' validity
       giving lists related at the canonical relations, a valid
-      declaration at the substituted parameters, (i6d3), and the
+      declaration at the substituted parameters, the eliminator's
+      reducibility (`Families/LogRelElim.v`'s `elim_rel`, whose section
+      hypotheses, the eliminator's rules at the family's data, its
+      branches' relation and a constructor's conversion to its
+      η-expansion, are discharged here or in (i7)), and the
       constructor's relation (`con_red`).
 - (i7) The assembly, the row D5-Ind: its closed syntax with D5's
   formers and the three forms, its judgments, its logical relation
