@@ -42,11 +42,13 @@ being Tarski's; and λ carries its domain, as D5's does.
   `branch_ty_red`), the constructor applied to related arguments
   related at the family a hypothesis that the dispatch discharges. Its
   open parts:
-  - (i6c) The family's meaning at related parameters, by induction on
-    the signature: the former's reducibility from the case's premises
-    (`IndRedAdequate`) at the declaration's telescopes.
   - (i6d) Validity of the four rules (former, constructor, eliminator,
-    ι), from the motive's and branches' types and (i6c).
+    ι), from the motive's and branches' types and the family's formers
+    at related parameters and indices (`LogRelIndRed.v`'s
+    `decl_ind_red`, over a valid declaration, and `sig_ind_red`, by
+    induction on the signature), whose canonical relations
+    (`teleRel`) are to give, by D5's irrelevance, the relations'
+    hypotheses of `LogRelMotive.v` and `LogRelBranchTy.v`.
 - (i7) The assembly, the row D5-Ind: its closed syntax with D5's
   formers and the three forms, its judgments, its logical relation
   with the family's case, and the proofs that dispatch to the cases,

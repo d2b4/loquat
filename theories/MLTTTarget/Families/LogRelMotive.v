@@ -190,8 +190,8 @@ Hypothesis idxTmRel : forall Δ (ρ : Δ ≤ Γ) is is' T a b, [|- Δ] -> PreRel
 Hypothesis idxWk : forall Δ Δ' (ρ : Δ ≤ Γ) (ρ' : Δ' ≤ Δ) is is', [|- Δ'] ->
   PreRel RI ρ is is' -> PreRel RI (ρ' ∘w ρ) (map (ren1 ρ') is) (map (ren1 ρ') is').
 
-(** The family's formers reducible at related indices, which part
-    (i6c) of the plan gives, and the universe. *)
+(** The family's formers reducible at related indices, which
+    LogRelIndRed.v's decl_ind_red gives, and the universe. *)
 Hypothesis indRed : forall Δ (ρ : Δ ≤ Γ) is is', [|- Δ] -> PreRel RI ρ is is' ->
   length is = length (d_idx D) ->
   RedTyEq l Δ (Ind d (map (ren1 ρ) psL) is) (Ind d (map (ren1 ρ) psR) is').
