@@ -36,21 +36,6 @@ in its commit message.
           - (n5d5e4c) J: the rule `gsem_T_idJ`, by the cases of the
             scrutinee's head, a pair or a neutral, as `gsem_T_sumrec` is,
             in parts, in order:
-            - (n5d5e4c3) The rules `idJ_pair` uses, over the guarded
-              gluing judgments, after NbeSemGuardPath.v to
-              NbeSemGuardTransport.v, their model facts, types'
-              relations and ties read off GluingGuardEnv.v, in parts, in
-              order:
-              - (n5d5e4c3g) `scontr_path` and transport, after
-                NbeSemGuardSgen.v to NbeSemGuardTransport.v, the
-                transport's composition by GluingGuardComLine.v's
-                `ggsem_com_subst1`, in parts, in order (the guarded
-                judgments along a substitution of dimensions,
-                GluingGuardDsubst.v, and the data and `sgen_line`,
-                GluingGuardSdata.v and GluingGuardSgen.v, and
-                `scontr_path`, GluingGuardScontr.v, are done):
-                - (n5d5e4c3g4) Transport, after
-                  NbeSemGuardTransport.v, by `ggsem_com_subst1`.
             - (n5d5e4c4) `idJ_under` in the guarded gluing judgments,
               after NbeSemGuardIdJ.v and NbeSemGuardWk.v; and `idJ` of
               the variable under a glued substitution whose head reads a
