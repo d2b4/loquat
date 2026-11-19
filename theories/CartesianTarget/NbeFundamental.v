@@ -150,7 +150,7 @@ Proof.
   - (* T_sumrec *)
     intros phi Gamma A B C l r s _ KC _ _ _ _ _ Hl _ Hr _ Hs; exact (cfund_sumrec _ _ _ _ _ _ _ _ KC Hl Hr Hs).
   - (* T_idpair *) intros phi Gamma A a0 a1 a p _ KI _ Hp _ Hk; exact (cfund_idpair _ _ _ _ _ _ _ KI Hp Hk).
-  - (* T_idJ *) intros phi Gamma A a0 a1 C c p _ Hp _ KA _ _ _ KC _ Hc; exact (cfund_idJ _ _ _ _ _ _ _ _ Hp KA KC Hc).
+  - (* T_idJ *) intros phi Gamma A a0 a1 C c p _ Hp _ KA _ _ _ KC _ Hc _ _; exact (cfund_idJ _ _ _ _ _ _ _ _ Hp KA KC Hc).
   - (* T_cnat *) intros phi Gamma l _ HG; exact (cfund_cnat _ _ _ HG).
   - (* T_cempty *) intros phi Gamma l _ HG; exact (cfund_cempty _ _ _ HG).
   - (* T_cunit *) intros phi Gamma l _ HG; exact (cfund_cunit _ _ _ HG).

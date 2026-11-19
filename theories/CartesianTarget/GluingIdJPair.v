@@ -142,7 +142,7 @@ Proof.
   destruct IT as (lT & ITl).
   pose proof (gl_at_type _ _ _ _ _ _ _ _ _ _ Gr (ITl _ _ _ _ Hg) G1) as G2.
   exists (max l k).
-  pose proof (T_idJ _ _ _ _ _ _ _ _ Ts WA HS WC Tc) as Tid.
+  pose proof (T_idJ _ _ _ _ _ _ _ _ Ts WA HS WC Tc (has_ty_wf_ty _ _ _ _ Ts)) as Tid.
   refine (gl_conv _ _ _ _ _ _ _ _ _ _ Gr G2 (TE_refl _ _ _ (genv_wf_ty _ _ _ _ _ _ Hg _ (has_ty_wf_ty _ _ _ _ Tid))) _).
   (* In the terms: [idJ] at the scrutinee is [idJ_pair] at the read pair. *)
   set (A2 := A' tau delta) in *; set (a02 := a0' tau delta) in *; set (a12 := a1' tau delta) in *.

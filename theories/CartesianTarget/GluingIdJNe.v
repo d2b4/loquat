@@ -162,7 +162,7 @@ Section IdJNe.
     destruct (gidJ_motive _ _ _ _ _ _ _ WA HS WC Ts H1 IS IC _ _ _ _ Hg _ _ _ _ _ _ _ Eb) as (TC & Hm & Nm).
     destruct (gidJ_base _ _ _ _ _ _ _ _ WA WC Ts Tc H1 IT Ic _ _ _ _ Hg _ _ _ _ _ _ _ Eb) as (tc & Hc & Nc).
     destruct gid_inst_nf as (NA & n0 & n1 & Ra & Na & N0 & N1 & Ni).
-    pose proof (T_idJ _ _ _ _ _ _ _ _ Ts WA HS WC Tc) as Tj.
+    pose proof (T_idJ _ _ _ _ _ _ _ _ Ts WA HS WC Tc (has_ty_wf_ty _ _ _ _ Ts)) as Tj.
     pose proof (genv_has_ty _ _ _ _ _ _ Hg _ _ Tj) as Tj'.
     rewrite ty_inst_subst1 in Tj'; cbn [tm_dsubst tm_subst] in Tj'.
     pose proof (no_idJ _ _ _ _ _ _ _ _ _ _ _ _ _ Tj' Hne Na Ni N0 N1 Nm Nc) as Hn.

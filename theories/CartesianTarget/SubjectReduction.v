@@ -43,7 +43,7 @@ Proof.
   - apply (T_sumrec _ _ A B); try assumption; now apply T_inr.
   - now apply (T_sumrec _ _ A B).
   - apply (T_idJ _ _ A a0 a1); try assumption; now apply (T_idpair _ _ A a0 a1).
-  - now apply (T_idJ _ _ A a0 a1).
+  - apply (T_idJ _ _ A a0 a1); try assumption; eapply has_ty_wf_ty; eassumption.
   - now apply T_clift, T_cU.
   - now apply T_clift, T_cbool.
   - now apply T_clift, T_cs1.

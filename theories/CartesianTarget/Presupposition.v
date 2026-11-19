@@ -133,7 +133,7 @@ Proof.
   - (* T_idpair *)
     intros phi Gamma A a0 a1 a p Hw _ _ _ _ _; exact Hw.
   - (* T_idJ *)
-    intros phi Gamma A a0 a1 C c p Hp HT _ _ HS _ HC _ _ _.
+    intros phi Gamma A a0 a1 C c p Hp HT _ _ HS _ HC _ _ _ _ _.
     destruct (wf_id_inv _ _ _ _ _ HT) as (_ & Ha0 & _).
     exact (wf_ty_subst1 _ _ _ _ _ (has_ty_wf_ctx _ _ _ _ Hp) HC
              (has_ty_pair_singleton _ _ _ _ _ _ HS Ha0 Hp)).
@@ -453,7 +453,7 @@ Proof.
     pose proof (has_ty_wf_ctx _ _ _ _ Hp1) as HG.
     destruct (wf_id_inv _ _ _ _ _ HT) as (_ & Ha0 & Ha1).
     repeat split; [exact (wf_ty_subst1 _ _ _ _ _ HG HC (has_ty_pair_singleton _ _ _ _ _ _ HS Ha0 Hp1))
-      | exact (T_idJ _ _ A a0 a1 C c p Hp1 HA HS HC Hc1) |].
+      | exact (T_idJ _ _ A a0 a1 C c p Hp1 HA HS HC Hc1 HT) |].
     exact (has_ty_idJ_eq _ _ _ _ _ _ _ _ _ _ _ HG HA HA' HAA' Ha0 Ha1 HS HC HC' HCC' Hc2 Ep Hp1 Hp2).
   - (* E_csum *)
     intros phi Gamma l a a' b b' _ (_ & Ha1 & Ha2) _ (_ & Hb1 & Hb2).
@@ -496,7 +496,7 @@ Proof.
     pose proof (T_idpair _ _ _ _ _ _ _ HT Hp Eq) as Hi.
     pose proof (has_ty_pair_singleton _ _ _ _ _ _ HS Ha0 Hi) as Hs.
     repeat split; [exact (wf_ty_subst1 _ _ _ _ _ (has_ty_wf_ctx _ _ _ _ Hp) HC Hs)
-      | exact (T_idJ _ _ A a0 a1 C c _ Hi HA HS HC Hc)
+      | exact (T_idJ _ _ A a0 a1 C c _ Hi HA HS HC Hc HT)
       | exact (has_ty_idJ_pair _ _ _ _ _ _ _ _ _ D HS HC Hc)].
   - (* E_app_beta *)
     intros phi Gamma A B t u HA _ Ht HB Hu _.

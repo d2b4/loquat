@@ -37,7 +37,9 @@
     typing of its left side, and of its right side where that is not a
     constructor applied to typed parts; an introduction takes the
     well-formedness of the type it names ([T_inl], [T_inr],
-    [T_idpair]), and a rule that extends the context by a type its
+    [T_idpair]), J that of its scrutinee's identity type ([T_idJ]),
+    which its other premises imply but whose induction hypothesis the
+    gluing's fundamental lemma reads the endpoints from, and a rule that extends the context by a type its
     other premises do not show well-formed takes that type's
     well-formedness ([T_sumrec], [T_idJ], [E_natrec], [E_sumrec],
     [E_idJ]), as [T_lam] takes its domain's: renaming and substitution
@@ -237,6 +239,7 @@ with has_ty : list cof -> list ty -> tm -> ty -> Prop :=
     wf_ty phi Gamma A -> wf_ty phi Gamma (singleton A a1) ->
     wf_ty phi (singleton A a1 :: Gamma) C ->
     has_ty phi Gamma c (ty_subst1 (pair a1 (trefl a1)) C) ->
+    wf_ty phi Gamma (TId A a0 a1) ->
     has_ty phi Gamma (idJ A C c p) (ty_subst1 (pair a0 p) C)
 | T_cnat phi Gamma l : wf_ctx phi Gamma -> has_ty phi Gamma (cnat l) (TU l)
 | T_cempty phi Gamma l : wf_ctx phi Gamma -> has_ty phi Gamma (cempty l) (TU l)

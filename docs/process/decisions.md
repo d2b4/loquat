@@ -17,6 +17,28 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-19: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`), found in part (n5d5e5) of
+  `../plans/c5-norm.md`. The gluing's rules of identity types
+  (`gsem_T_idpair`, `gsem_T_idJ`) take the endpoints' gluing, and the
+  fundamental lemma must supply it from an induction hypothesis.
+  `T_idpair` has the identity type's well-formedness as a premise;
+  `T_idJ` had no premise giving its left endpoint. Options: (a) give
+  `T_idJ` the premise `wf_ty phi Gamma (TId A a0 a1)`, implied by its
+  scrutinee's typing (`Presupposition.v`), so that one clause of the
+  fundamental lemma's motive at identity types serves both rules;
+  (b) read the endpoints' gluing from the scrutinee's gluing at the
+  identity type, which gives them only at terms whose conversion to
+  the endpoints would need injectivity of the identity type former in
+  the declarative judgments, not yet available; (c) a motive for type
+  equality carrying the right side's gluing, so that a term's motive
+  can carry its type's, a fundamental lemma over every equation rule.
+  Chosen: (a), the smallest; the rule derives the same judgments, and
+  no headline statement changes. Reversing it costs the premise's
+  arguments at `T_idJ`'s uses in eight files and the fundamental
+  lemma's case; it stops being cheap once C5's Cons or a translation
+  into C5 builds `T_idJ` derivations. Decided under the reversible-decision rule;
+  the owner may overturn it.
 - 2026-11-19: owner decision, relayed by another session, on C5's
   remaining Norm and Cons, and a third version for (p4). It adds a
   consideration to (p4) under item 5 of the mechanism decision of

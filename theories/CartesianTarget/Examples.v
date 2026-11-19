@@ -155,6 +155,7 @@ Proof.
   - exact Hs.
   - apply W_nat, C_cons; [apply C_nil | exact Hs].
   - apply T_zero, C_nil.
+  - apply W_id; [apply W_nat, C_nil | apply T_zero, C_nil | apply T_zero, C_nil].
 Qed.
 
 (** J on a pair is transport along the contractibility of singletons

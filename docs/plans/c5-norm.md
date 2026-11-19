@@ -33,11 +33,10 @@ in its commit message.
         unit, sums and identity types, new:
         - (n5d5e5) The fundamental lemma (`GluingFundamental.v`).
           `gsem_T_idpair` and `gsem_T_idJ` take the endpoints' gluing
-          (`gsem_tm a0 A`, `gsem_tm a1 A`), which no premise of
-          `T_idpair` or `T_idJ` gives as an induction hypothesis: the
-          part supplies it, by a clause of the motive at identity types
-          as C4's `gsem_wf` supplies a Glue type's parts, or by reading
-          it from the glued identity type (`glu_id_inv`).
+          (`gsem_tm a0 A`, `gsem_tm a1 A`): the motive's clause at
+          identity types holds it, read at `T_idpair`'s and `T_idJ`'s
+          premise `wf_ty phi Gamma (TId A a0 a1)`, as C4's `gsem_wf`
+          holds a Glue type's parts.
   - (n5e) Soundness and normalization, C4's `Soundness.v` and the
     files that read it. The batch that copies `FaceNormalization.v`,
     which C4's audit line for Norm needs, adds it to the exemption of

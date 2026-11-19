@@ -342,7 +342,7 @@ Proof.
       (subst_ok_cof _ a _ _ _ (subst_eq_ok _ _ _ _ _ Hs)) (wf_ctx_cof_weaken _ a _ HD)) as Heq'.
     fnorm; apply E_idpair; [exact Hw | apply cof_eq_refl | exact Hp' | exact Heq'].
   - (* T_idJ *)
-    intros phi Gamma A a0 a1 C c p _ IHp HA IHA Hsg _ HC IHC _ IHc tau tau' Delta Hs HD.
+    intros phi Gamma A a0 a1 C c p _ IHp HA IHA Hsg _ HC IHC _ IHc _ _ tau tau' Delta Hs HD.
     pose proof (wf_ty_subst _ _ _ _ _ Hsg (subst_eq_ok _ _ _ _ _ Hs) HD) as Hsg'.
     assert (HD1 : wf_ctx phi (ty_subst tau (singleton A a1) :: Delta)) by (apply C_cons; assumption).
     pose proof (IHC _ _ _ (subst_eq_up _ _ _ _ _ _ Hs HD1) HD1) as HC2.

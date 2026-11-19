@@ -151,7 +151,8 @@ Proof.
   assert (Hu : has_ty phi Gamma (pair a1 (trefl a1)) (singleton A a1)).
   { apply has_ty_pair_singleton; [exact HS | exact Ha1 | now apply has_ty_trefl]. }
   apply T_conv with (ty_subst1 (pair a0 p') C').
-  - apply (T_idJ _ _ A' a0 a1 C' c' p'); [ | exact HA' | exact HS' | | ].
+  - apply (T_idJ _ _ A' a0 a1 C' c' p'); [ | exact HA' | exact HS' | | |
+      exact (W_id _ _ _ _ _ HA' (T_conv _ _ _ _ _ Ha0 HAA') Ha1')].
     + apply T_conv with (TId A a0 a1); [exact Hp' |].
       apply TE_id; [exact HAA' | apply Typing.E_refl, Ha0 | apply Typing.E_refl, Ha1].
     + exact (wf_ty_binder _ _ _ _ HG HS' (TE_sym _ _ _ _ HSS) _ HC').
