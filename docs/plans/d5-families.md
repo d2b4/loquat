@@ -60,13 +60,21 @@ being Tarski's; and λ carries its domain, as D5's does.
       `docs/process/decisions.md`). Its open parts:
       - (i6d3c) The induction: a neutral scrutinee by the neutral case,
         a constructor by the ι-reduction and closure under expansion,
-        the codomain moved to the motive's instance at the scrutinee
-        by `Families/LogRelElimScrut.v`'s `scrut_eta_rel`, moved to
-        `L`'s relation by `case_red`, and the motive's relation
-        (`motive_app_red`); the eliminator's typing,
-        reduction and neutral rules, the η-expanded constructor's
-        typing and its conversion to the scrutinee's normal form
-        hypotheses.
+        the eliminator's typing, reduction and neutral rules
+        hypotheses. Its open parts:
+        - (i6d3c2) The neutral case: the eliminators at related
+          neutrals related at the motive's instance, by the relation's
+          neutral rule, given the eliminator's typing and its neutral
+          congruence.
+        - (i6d3c3) The induction on the case's term relation
+          (`IndRedTmEq`, `IndPropEq`) at the data at `Γ`: at a
+          constructor, `Families/LogRelElimCon.v`'s `elim_con_rel`,
+          its ι-reductions, the η-expanded constructor's typing and
+          conversion and the reflexive reduction of the constructor
+          discharged by the rules, the branch's relation weakened; at
+          a neutral, (i6d3c2); along the reductions to the normal
+          forms, closure under expansion and the motive moved along
+          the reduction (`motive_app_red`).
     - (i6d4) Validity of the four rules over `LibLogRel`'s
       `ValidityProp.v` (`VTyEq`, `VTmEq`): under related
       substitutions, the parameters', indices' and arguments' validity
