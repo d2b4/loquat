@@ -444,3 +444,4 @@ near theories/CartesianTarget/GluingS1indTube.v  of theories/CartesianUniverses/
 near theories/CartesianTarget/NbeS1indBaseVar.v  of theories/CartesianUniverses/NbeS1indBaseVar.v, 2026-11-15: Logic.conj for conj, and csat for C1a's Instances.sat; no proof changes otherwise
 near theories/CartesianTarget/NbeS1indComPrem.v  of theories/CartesianUniverses/NbeS1indComPrem.v, 2026-11-15: csat for C1a's Instances.sat; no proof changes otherwise
 near theories/CartesianTarget/NbeS1indTubeVar.v  of theories/CartesianUniverses/NbeS1indTubeVar.v, 2026-11-15: Logic.conj for conj, and csat for C1a's Instances.sat; no proof changes otherwise
+near theories/CartesianTarget/FaceNormalization.v  of theories/CartesianUniverses/FaceNormalization.v, 2026-11-19: csat for C1a's Instances.sat, and C1a-Conj's face_unifier (its Unifiers.v) for C1a's; no proof changes otherwise

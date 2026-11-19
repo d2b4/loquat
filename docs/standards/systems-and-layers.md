@@ -144,9 +144,9 @@ variant built for an experiment (the directories the script's
 `EXPERIMENT_VARIANTS` names, each named by the map's "Experiments"
 section; a batch that starts such a variant adds its directory), and
 those of the cubical rungs' normalization, the `Nbe*`, `Eval*` and
-`Gluing*` files and C5's `Soundness.v`, up to C5's Norm, which goes on
-by copy and edit ([`../plans/c5-norm.md`](../plans/c5-norm.md)); the
-latter exemption ends for anything begun after C5's Norm, so a later
+`Gluing*` files and C5's `Soundness.v` and `FaceNormalization.v`, up
+to C5's Norm, which went on by copy and edit and was done on
+2026-11-19; the latter exemption ends for anything begun after C5's Norm, so a later
 system's normalization takes no exemption. The near-copy warning of
 the cubical chain above stays as it is.
 
@@ -226,7 +226,7 @@ two together.
 | `CartesianUniverses_SNe` | `CartesianUniverses` (its syntax and syntax laws), `CartesianInterval` and `LibRen` |
 | `CartesianTarget` | `CartesianInterval_Conj`, as an extension, `CartesianInterval` (its dimension terms and their laws), `LibCubical` and `LibRen` |
 | `LibCert` | nothing |
-| `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session, D1 to D5 with D2-W and its translation into D2 (`MLTTSigmaId_WeakJ_to_MLTTSigmaId`), C1a to C1c with C1a-Conj and C1b-SNe, C2, C2-Plain, C3, C4 and C4-SNe |
+| `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session, D1 to D5 with D2-W and its translation into D2 (`MLTTSigmaId_WeakJ_to_MLTTSigmaId`), C1a to C1c with C1a-Conj and C1b-SNe, C2, C2-Plain, C3, C4, C4-SNe and C5 |
 
 `LibCert` holds the certificates of the map's columns, a `Decider`
 for Dec (owner request of 2026-10-22), the records `Consistent`,

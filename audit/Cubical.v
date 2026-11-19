@@ -2095,6 +2095,15 @@ Print Assumptions Loquat.CartesianTarget.Soundness.nfty_of_normty.
 Print Assumptions Loquat.CartesianTarget.Soundness.tm_eq_norm.
 Print Assumptions Loquat.CartesianTarget.Soundness.ty_eq_normty.
 
+From Loquat.CartesianTarget Require FaceNormalization.
+
+Print Assumptions Loquat.CartesianTarget.FaceNormalization.nbe_common.
+Print Assumptions Loquat.CartesianTarget.FaceNormalization.nbe_common_ty.
+Print Assumptions Loquat.CartesianTarget.FaceNormalization.face_nf.
+Print Assumptions Loquat.CartesianTarget.FaceNormalization.face_complete.
+Print Assumptions Loquat.CartesianTarget.FaceNormalization.face_nf_ty.
+Print Assumptions Loquat.CartesianTarget.FaceNormalization.face_complete_ty.
+
 (** * Certificates of the Norm cells of section 7 *)
 
 From Loquat.Certificates Require NormCubical.
@@ -2107,3 +2116,4 @@ Print Assumptions Loquat.Certificates.NormCubical.C2Plain.normalizing.
 Print Assumptions Loquat.Certificates.NormCubical.C3.normalizing.
 Print Assumptions Loquat.Certificates.NormCubical.C4.normalizing.
 Print Assumptions Loquat.Certificates.NormCubical.C4SNe.normalizing.
+Print Assumptions Loquat.Certificates.NormCubical.C5.normalizing.

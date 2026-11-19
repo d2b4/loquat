@@ -1,10 +1,10 @@
 (** Certificates of the Norm cells of map section 7: for each of C1b,
-    C1b-SNe, C1c, C2, C2-Plain, C3, C4 and C4-SNe, the record
+    C1b-SNe, C1c, C2, C2-Plain, C3, C4, C4-SNe and C5, the record
     [Normalizing] of [LibCert/Normalizing.v] over its system's typing
     judgment with no cofibration assumed, where the judgments take a
-    list of them. Each but C2-Plain and C4 relates a typed term to a
+    list of them. Each but C2-Plain, C4 and C5 relates a typed term to a
     normal form by judgmental equality at its type, and its normal forms
-    are read at the type's shape (C4-SNe's at none). C2-Plain and C4
+    are read at the type's shape (C4-SNe's at none). C2-Plain, C4 and C5
     relate a term to readback's output by [nf_of], since their normal
     Glue types are not well typed, and their normal forms are
     readback's outputs at the type.
@@ -26,6 +26,7 @@ From Loquat.CartesianGlue_Plain Require Typing Evaluation NfOf Soundness NbeComp
 From Loquat.CartesianCircle Require Typing Shapes NormalForms Normalization.
 From Loquat.CartesianUniverses Require Typing Evaluation NfOf Soundness.
 From Loquat.CartesianUniverses_SNe Require Typing NormalForms Normal.
+From Loquat.CartesianTarget Require Typing Evaluation NfOf Soundness.
 
 (** * C1b *)
 
@@ -156,3 +157,20 @@ Proof.
 Qed.
 
 End C4SNe.
+
+(** * C5 *)
+
+Module C5.
+Import Loquat.CartesianTarget.Typing.
+
+(** A typed term is related by [nf_of] to readback's output. *)
+Definition normalizing :
+  Normalizing (has_ty nil) (fun Gamma t v A => Loquat.CartesianTarget.NfOf.nf_of Gamma A t v)
+    (fun Gamma A v => exists n t, Loquat.CartesianTarget.Evaluation.norm n Gamma A t = Some v).
+Proof.
+  constructor; intros Gamma t A H.
+  destruct (Loquat.CartesianTarget.Soundness.nf_of_norm Gamma t A H) as [v [[n Hn] Hv]].
+  exists v; split; [exists n, t; exact Hn | exact Hv].
+Qed.
+
+End C5.

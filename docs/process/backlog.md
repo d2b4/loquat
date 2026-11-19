@@ -168,11 +168,9 @@ the work it names lands or its question is answered. Not here:
 - 2026-11-06: `reviewing.md`'s units are the map's sections, the systems of section 6 and `LibLogRel`, and they name no
   directory of `Certificates` or `LibCert`, so no review counts their commits or looks at them (13 and 5 commits since
   2026-10-20). Open: which unit takes them.
-- 2026-11-08: C5's Norm is split in [`../plans/c5-norm.md`](../plans/c5-norm.md);
-  its parts are open.
 - 2026-11-13: the cubical rungs' code sharing is split in
   [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md); its open
-  parts are (p4) after C5's Norm, and (p6), interleaved with other
+  parts are (p4), startable since C5's Norm was done on 2026-11-19, and (p6), interleaved with other
   work since (p3) was done on 2026-11-13 (its second item holds the
   folds of LibCubical's section files that C1b's gluing still uses).
   Waits on the owner: (p4)'s route, at (p5).

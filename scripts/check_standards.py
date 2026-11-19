@@ -58,7 +58,7 @@ SYSTEM_IMPORTS = {
     "CartesianUniverses_SNe": "CartesianUniverses CartesianInterval LibRen",
     "CartesianTarget": "CartesianInterval_Conj CartesianInterval LibCubical LibRen",
     "LibCert": "",
-    "Certificates": "LibCert STLC SystemT STLC_Intrinsic STLC_Scoped STLC_NbE SystemF Linear Graded Fuzz NumFuzz Cost AARA Session LibGrades MLTT MLTTSigmaId MLTTSigmaId_WeakJ MLTTSigmaId_WeakJ_to_MLTTSigmaId MLTTUniverses MLTTUnivalence MLTTTarget CartesianInterval CartesianInterval_Conj CartesianPaths CartesianPaths_SNe CartesianPiSigma CartesianGlue CartesianGlue_Plain CartesianCircle CartesianUniverses CartesianUniverses_SNe",
+    "Certificates": "LibCert STLC SystemT STLC_Intrinsic STLC_Scoped STLC_NbE SystemF Linear Graded Fuzz NumFuzz Cost AARA Session LibGrades MLTT MLTTSigmaId MLTTSigmaId_WeakJ MLTTSigmaId_WeakJ_to_MLTTSigmaId MLTTUniverses MLTTUnivalence MLTTTarget CartesianInterval CartesianInterval_Conj CartesianPaths CartesianPaths_SNe CartesianPiSigma CartesianGlue CartesianGlue_Plain CartesianCircle CartesianUniverses CartesianUniverses_SNe CartesianTarget",
 }
 
 EXCEPTIONS = "scripts/duplicate-exceptions.txt"
@@ -98,13 +98,17 @@ EXPERIMENT_VARIANTS = ["CartesianGlue_Plain", "CartesianInterval_Conj",
                        "STLC_Scoped"]
 # Normalization files of the cubical rungs up to C5, whose pairs stay
 # exempt until C5's Norm is done; with them C5's Soundness.v, which
-# C5's Norm copies (docs/plans/c5-norm.md).
+# C5's Norm copied (done 2026-11-19).
 NORM_EXEMPT = r"(Nbe|Eval|Gluing|Soundness\.v$)"
 # The rungs it covers, fixed: a later rung's normalization takes no
 # exemption, even once CUBICAL_CHAIN names it.
 NORM_EXEMPT_SYSTEMS = ["CartesianInterval", "CartesianPaths", "CartesianPiSigma",
                        "CartesianGlue", "CartesianCircle", "CartesianUniverses",
                        "CartesianTarget"]
+# C5's FaceNormalization.v, which C5's Norm copies from C4's, exempt for
+# C5 only (owner decision of 2026-11-19 on C5's Norm and (p4),
+# docs/process/decisions.md).
+NORM_EXEMPT_C5 = r"FaceNormalization\.v$"
 
 # The whitespace of POSIX [[:space:]], which the shell version matched.
 SP = r"[ \t\n\r\f\v]"
@@ -535,9 +539,14 @@ class Checker:
 
 def near_pair_exempt(f, g):
     """A pair with a file of a variant built for an experiment, or of
-    the cubical rungs' normalization up to C5's Norm."""
+    the cubical rungs' normalization up to C5's Norm, or C5's
+    FaceNormalization.v."""
     sa, sb = f.split("/")[1], g.split("/")[1]
     if sa in EXPERIMENT_VARIANTS or sb in EXPERIMENT_VARIANTS:
+        return True
+    if sa in NORM_EXEMPT_SYSTEMS and sb in NORM_EXEMPT_SYSTEMS and any(
+            h.split("/")[1] == "CartesianTarget"
+            and re.match(NORM_EXEMPT_C5, os.path.basename(h)) for h in (f, g)):
         return True
     return (sa in NORM_EXEMPT_SYSTEMS and sb in NORM_EXEMPT_SYSTEMS
             and any(re.match(NORM_EXEMPT, os.path.basename(h)) for h in (f, g)))

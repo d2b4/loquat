@@ -3,7 +3,9 @@
     uses: a substitution each of whose variables a list of cofibrations
     entails equal to its image fixes every valuation that satisfies the
     list, makes each cofibration equivalent to its image, and survives
-    extension and a binder of a dimension.
+    extension and a binder of a dimension; and, on each face of a list
+    of hypotheses, the unifier that solves it, or the face's
+    inconsistency, as C5's FaceNormalization.v reads them.
 
     Source: Written here, following C1a's [Unifiers.v]
     (CartesianInterval), whose statements follow Angiuli, Brunerie,
@@ -19,6 +21,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
+From Loquat.CartesianInterval Require Import Unify.
 From Loquat.CartesianInterval_Conj Require Export Decision Semantics.
 Import ListNotations.
 
@@ -73,3 +76,26 @@ Qed.
 Lemma unifier_pin0 psi c :
   entails psi (ceq (dvar 0) c) -> entails_unifier psi (dscons c dshift).
 Proof. intros H [|k]; simpl; [exact H | apply E_refl]. Qed.
+
+(** * Faces *)
+
+(** On a face of the hypotheses, a choice of one conjunction from the
+    normal form of each, the unifier that [solve] (C1a's Unify.v)
+    computes is most general and satisfies the hypotheses, and where it
+    computes none the face is inconsistent. *)
+Lemma face_unifier phi C :
+  In C (choices (map nf phi)) ->
+  entails (map eqc C ++ phi) cbot \/
+  exists theta, (forall c, In c phi -> sat theta c) /\ entails_unifier (map eqc C ++ phi) theta.
+Proof.
+  intros HC; set (psi := map eqc C ++ phi).
+  assert (HtC : forall e, In e C -> entails psi (eqc e))
+    by (intros e He; apply E_hyp, in_app_iff; left; now apply in_map).
+  pose proof (solve_entails psi C dvar HtC ltac:(intros k; apply E_refl)) as Hs.
+  destruct (solve dvar C) as [theta |] eqn:Hsolve; [right | now left].
+  exists theta; split; [| exact Hs].
+  destruct (solve_unifies C dvar theta ltac:(intros k; reflexivity) Hsolve) as (_ & Hun & _).
+  intros c Hc; destruct (choices_pick _ _ _ HC (in_map _ _ _ Hc)) as (C0 & HC0 & Hi).
+  apply sat_nf; exists C0; split; [exact HC0 |].
+  intros e He; exact (Hun e (Hi e He)).
+Qed.
