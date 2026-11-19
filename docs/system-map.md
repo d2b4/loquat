@@ -996,6 +996,16 @@ runs before the work that depends on it
   13 of `Pi.v`'s 22 fields owned by no former; class dispatch left
   `DeepNormalisation.v`'s eliminator, the same text in both systems,
   where it was.
+- **Univalence in C5.** Whether `ua` and the contractibility of a
+  universe's equivalences out of a code, the form of univalence D4 and
+  D5 assume, are typed in C5 from its present rules, and at what cost;
+  item 3 of the owner's decision of 2026-11-18. Informs the plan of
+  D4's and D5's Cons by translation into C5: its univalence step costs
+  C5 terms alone, or a rule C5 lacks. Leaves out the translation, the
+  computation of transport along `ua`, and resizing. Budget: two
+  batches. Batch 1 done 2026-11-19
+  (`docs/experiments/univalence-c5.md`): `ua` typed as a path in the
+  universe, with no rule added.
 
 ## Coherence defects
 

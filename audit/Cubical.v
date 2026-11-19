@@ -2104,6 +2104,12 @@ Print Assumptions Loquat.CartesianTarget.FaceNormalization.face_complete.
 Print Assumptions Loquat.CartesianTarget.FaceNormalization.face_nf_ty.
 Print Assumptions Loquat.CartesianTarget.FaceNormalization.face_complete_ty.
 
+From Loquat.CartesianTarget Require UaTyping.
+
+Print Assumptions Loquat.CartesianTarget.UaTyping.ua_line_typed.
+Print Assumptions Loquat.CartesianTarget.UaTyping.ua_end.
+Print Assumptions Loquat.CartesianTarget.UaTyping.ua_typed.
+
 (** * Certificates of the Norm cells of section 7 *)
 
 From Loquat.Certificates Require NormCubical.

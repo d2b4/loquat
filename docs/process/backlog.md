@@ -32,8 +32,9 @@ the work it names lands or its question is answered. Not here:
   do: after (i6) of [`../plans/d5-families.md`](../plans/d5-families.md),
   the features slot takes D5's `LEM l -> Resize l`, then parts (l1) to
   (l4) of [`../plans/d5-levels.md`](../plans/d5-levels.md), then (i7);
-  after C5's Norm, the experiment typing `ua` in C5 (two batches, the
-  experiments slot); and a scratch test of whether C4's `tm_eq_dec` and
+  batch 2 of the experiment typing `ua` in C5
+  ([`../experiments/univalence-c5.md`](../experiments/univalence-c5.md),
+  the experiments slot); and a scratch test of whether C4's `tm_eq_dec` and
   D3's deciders reduce on a tiny input, its result recorded and the
   "computes" comments and the map's Dec notes corrected if they do not.
 - 2026-11-17: universe-polymorphic declarations over D5-Sig (D5-Lvl),
