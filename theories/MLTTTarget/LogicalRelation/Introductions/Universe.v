@@ -1,7 +1,10 @@
 (** Reducible universes of D5: the universe [U j] is reducible at every
     level above [j], reducibly equal codes of [U j] have reducibly
     convertible decodings at level [j], and codes with reducibly
-    convertible decodings are reducibly equal. The conversion of the
+    convertible decodings are reducibly equal; and the lift of
+    reducibly equal codes of [U j] is reducibly equal at [U (S j)], the
+    decoding of a lift reducibly convertible to that of the code
+    (section Lift). The conversion of the
     lifts of reducibly equal codes ([RedTmEq_U_conv_lifts]) and the
     introduction from reductions ([RedTmEq_U_intro_red]) are
     LibLogRel's (LogRelIntroUniverseProp.v), at this relation.
@@ -10,7 +13,13 @@
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Introductions/Universe.v at commit 9ca549d,
     its redUOne and UnivEq, with Tarski universes at every level in
-    place of one Russell universe.
+    place of one Russell universe. The section Lift is written here:
+    the universe's term relation records the lifts of its codes
+    (Definition/Def.v), so both its lemmas follow from it and from
+    cumulativity; the first is LibLogRel's LogRelIntroLiftProp.v's
+    [RedTmEq_cLift_prop], instantiated at this system's relation. Until
+    2026-11-19 that section was the file
+    LogicalRelation/Introductions/Lift.v.
 
     The file is D3's MLTTUniverses.LogicalRelation.Introductions.Universe,
     unchanged but for its imports, which give D5's terms and
@@ -25,7 +34,7 @@ From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.LogicalRelation Require Import Escape Inversion
   Reduction.
-From Loquat.LibLogRel Require LogRelIntroUniverseProp.
+From Loquat.LibLogRel Require LogRelIntroUniverseProp LogRelIntroLiftProp.
 
 Section Universe.
   Context `{GenericTypingProperties}.
@@ -109,3 +118,26 @@ Section Universe.
   Qed.
 
 End Universe.
+
+Section Lift.
+  Context `{GenericTypingProperties}.
+
+  (** The lift of reducibly equal codes, at any level above that of its
+      universe: LibLogRel's, at this relation. *)
+  Theorem RedTmEq_cLift {l l' Γ j a a'} :
+    S j < l' -> [Γ ||-<l> a ≅ a' : U j] ->
+    [Γ ||-<l'> cLift a ≅ cLift a' : U (S j)].
+  Proof.
+    exact (LogRelIntroLiftProp.RedTmEq_cLift_prop RedTyEq RedTmEq
+      (fun _ _ _ _ _ hj c r => RedTmEq_U_intro hj c r)
+      (fun _ _ _ _ _ n h => RedTmEq_U_code n h)
+      (fun _ _ _ _ _ n m h => RedTmEq_U_El_lifts n m h)).
+  Qed.
+
+  (** The decoding of a lift is reducibly convertible to the decoding of
+      the code, at the level of the code's universe. *)
+  Theorem RedTyEq_El_lift {l Γ j a a'} :
+    [Γ ||-<l> a ≅ a' : U j] -> [Γ ||-<j> tEl (cLift a) ≅ tEl a'].
+  Proof. exact (RedTmEq_U_El_lifts 1 0). Qed.
+
+End Lift.

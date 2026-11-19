@@ -7,7 +7,7 @@
     valid-convertible to that of the code ([VTyEq_El_lift_prop]). The
     relation's rules for the universe, decodings and lifts are
     hypotheses, which each system proves of its own relation (its
-    LogicalRelation/Introductions/Universe.v and Lift.v).
+    LogicalRelation/Introductions/Universe.v).
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

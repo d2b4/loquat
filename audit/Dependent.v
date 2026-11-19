@@ -301,7 +301,7 @@ From Loquat.MLTTUniverses.LogicalRelation Require Examples Escape Cumulativity
   Irrelevance Symmetry Transitivity Weakening Reduction Neutral Inversion.
 From Loquat.MLTTUniverses.LogicalRelation Require Conversion.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Pi Lambda Universe
-  Nat Empty Sigma SigmaPair Id Codes Lift.
+  Nat Empty Sigma SigmaPair Id Codes.
 
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Definition.Def.LogRelBelow_lt.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Examples.red_U0.
@@ -386,8 +386,8 @@ Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Codes.RedTm
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Codes.RedTmEq_cSig.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Universe.RedTmEq_U_El_lifts.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Universe.RedTmEq_U_intro_red.
-Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Lift.RedTmEq_cLift.
-Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Lift.RedTyEq_El_lift.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Universe.RedTmEq_cLift.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Universe.RedTyEq_El_lift.
 
 From Loquat.MLTTUniverses.Validity Require Validity Properties Escape.
 
@@ -729,7 +729,7 @@ Print Assumptions Loquat.MLTTTarget.LogicalRelation.Neutral.RedTmEq_var0.
 
 From Loquat.MLTTTarget.LogicalRelation Require Inversion.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Pi Lambda Universe
-  Nat Empty Sigma SigmaPair SigmaEta Id Codes Lift.
+  Nat Empty Sigma SigmaPair SigmaEta Id Codes.
 
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Inversion.LogRel_prod_inv.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Inversion.LogRel_sig_inv.
@@ -774,8 +774,8 @@ Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Codes.RedTmEq_
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Codes.RedTmEq_cSig.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Universe.RedTmEq_U_El_lifts.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Universe.RedTmEq_U_intro_red.
-Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Lift.RedTmEq_cLift.
-Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Lift.RedTyEq_El_lift.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Universe.RedTmEq_cLift.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Universe.RedTyEq_El_lift.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Inversion.LogRel_unit_inv.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Inversion.LogRel_bool_inv.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Inversion.LogRel_sum_inv.

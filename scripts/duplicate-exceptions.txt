@@ -205,12 +205,11 @@ identical theories/MLTTTarget/AutoSubst/Extra.v theories/MLTTUniverses/AutoSubst
 identical theories/MLTTTarget/LogicalRelation/Conversion.v theories/MLTTUniverses/LogicalRelation/Conversion.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Irrelevance and more
 identical theories/MLTTTarget/LogicalRelation/NeutralCases.v theories/MLTTUniverses/LogicalRelation/NeutralCases.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Reduction and more
 
-# D3 and D5, LogicalRelation/Introductions/ (11): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, GenericAll and LogicalRelation/Definition/Def.
+# D3 and D5, LogicalRelation/Introductions/ (10): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, GenericAll and LogicalRelation/Definition/Def.
 identical theories/MLTTTarget/LogicalRelation/Introductions/Codes.v theories/MLTTUniverses/LogicalRelation/Introductions/Codes.v  imports D5's GenericAll, LogicalRelation/Conversion, LogicalRelation/Definition/Def and more
 identical theories/MLTTTarget/LogicalRelation/Introductions/Empty.v theories/MLTTUniverses/LogicalRelation/Introductions/Empty.v  imports D5's GenericAll, LogicalRelation/Conversion, LogicalRelation/Definition/Def and more
 identical theories/MLTTTarget/LogicalRelation/Introductions/Id.v theories/MLTTUniverses/LogicalRelation/Introductions/Id.v  imports D5's GenericAll, LogicalRelation/Conversion, LogicalRelation/Definition/Def and more
 identical theories/MLTTTarget/LogicalRelation/Introductions/Lambda.v theories/MLTTUniverses/LogicalRelation/Introductions/Lambda.v  imports D5's GenericAll, LogicalRelation/Conversion, LogicalRelation/Definition/Def and more
-identical theories/MLTTTarget/LogicalRelation/Introductions/Lift.v theories/MLTTUniverses/LogicalRelation/Introductions/Lift.v  imports D5's GenericAll, LogicalRelation/Cumulativity, LogicalRelation/Definition/Def and more
 identical theories/MLTTTarget/LogicalRelation/Introductions/Nat.v theories/MLTTUniverses/LogicalRelation/Introductions/Nat.v  imports D5's GenericAll, LogicalRelation/Conversion, LogicalRelation/Definition/Def and more
 identical theories/MLTTTarget/LogicalRelation/Introductions/Pi.v theories/MLTTUniverses/LogicalRelation/Introductions/Pi.v  imports D5's GenericAll, LogicalRelation/Conversion, LogicalRelation/Definition/Def and more
 identical theories/MLTTTarget/LogicalRelation/Introductions/Sigma.v theories/MLTTUniverses/LogicalRelation/Introductions/Sigma.v  imports D5's GenericAll, LogicalRelation/Conversion, LogicalRelation/Definition/Def and more
@@ -245,7 +244,7 @@ identical theories/MLTTTarget/Validity/Introductions/LiftCodes.v theories/MLTTUn
 identical theories/MLTTTarget/Validity/Introductions/Nat.v theories/MLTTUniverses/Validity/Introductions/Nat.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Escape and more
 identical theories/MLTTTarget/Validity/Introductions/Pi.v theories/MLTTUniverses/Validity/Introductions/Pi.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Irrelevance and more
 identical theories/MLTTTarget/Validity/Introductions/Sigma.v theories/MLTTUniverses/Validity/Introductions/Sigma.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Irrelevance and more
-identical theories/MLTTTarget/Validity/Introductions/Universe.v theories/MLTTUniverses/Validity/Introductions/Universe.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Introductions/Lift and more
+identical theories/MLTTTarget/Validity/Introductions/Universe.v theories/MLTTUniverses/Validity/Introductions/Universe.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Introductions/Universe and more
 
 # D4 and D5, top level (1): D4 is over D3's terms and its own axioms, D5 over terms that add unit, booleans and sums; these reach them through D5's Syntax/All and GenericTypingRenToWk.
 identical theories/MLTTTarget/AxiomsTyping.v theories/MLTTUnivalence/AxiomsTyping.v  imports D5's Axioms, GenericConsequences, GenericDerived and more

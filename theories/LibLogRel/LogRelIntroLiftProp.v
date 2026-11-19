@@ -10,7 +10,8 @@
     Source: Written here. The universe's term relation records the
     lifts of its codes (LogRelUniverseProp.v), so the lift of related
     codes is related by it and by cumulativity. Moved here from D3's
-    LogicalRelation/Introductions/Lift.v and its copy in MLTTTarget,
+    LogicalRelation/Introductions/Lift.v and its copy in MLTTTarget
+    (since 2026-11-19 the section Lift of the Universe.v beside each),
     with the terms and the relation made parameters.
 
     System: LibLogRel. Layer: semantic metatheory.

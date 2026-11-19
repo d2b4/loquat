@@ -23,7 +23,7 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
-  Universe Lift.
+  Universe.
 From Loquat.MLTTTarget.Validity Require Import Validity.
 From Loquat.LibLogRel Require ValidityIntroUniverseProp.
 

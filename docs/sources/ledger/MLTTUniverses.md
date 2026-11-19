@@ -72,7 +72,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/Introductions/Pi.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/{Poly,Pi,Application,SimpleArr}.v` at `9ca549d` [47] |
 | `MLTTUniverses/LogicalRelation/Introductions/Lambda.v` | written | LogRel-Coq `theories/Validity/Introductions/Lambda.v` at `9ca549d` [48] [49] |
 | `MLTTUniverses/LogicalRelation/Conversion.v` | written | LogRel-Coq `theories/LogicalRelation/Irrelevance.v` at `9ca549d` [50]; since 2026-11-14 abbreviations of `LibLogRel/LogRelConversionProp.v`'s lemmas at this system's relation, with `RedTmEq_conv` restated |
-| `MLTTUniverses/LogicalRelation/Introductions/Universe.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Universe.v` at `9ca549d` [51] |
+| `MLTTUniverses/LogicalRelation/Introductions/Universe.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Universe.v` at `9ca549d` [51]; on 2026-11-19 `LogicalRelation/Introductions/Lift.v` (written here, the lift of reducibly equal codes and the decoding of a lift [58]) folded in as its section `Lift`, the file deleted |
 | `MLTTUniverses/LogicalRelation/Introductions/Nat.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Nat.v` at `9ca549d` [52] |
 | `MLTTUniverses/LogicalRelation/Introductions/Empty.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Empty.v` at `9ca549d` [53] |
 | `MLTTUniverses/LogicalRelation/Introductions/Sigma.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/{Poly,Sigma}.v` at `9ca549d` [54] |
@@ -80,7 +80,6 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/Introductions/SigmaEta.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Sigma.v` at `9ca549d` [56] |
 | `MLTTUniverses/LogicalRelation/Introductions/Id.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Id.v` at `9ca549d`, `IdRed`, `IdCongRedU` and `reflCongRed0` [122]; then `idElimPropCongRed` and `idElimCongRed` [121] |
 | `MLTTUniverses/LogicalRelation/Introductions/Codes.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Universe.v` [57] |
-| `MLTTUniverses/LogicalRelation/Introductions/Lift.v` | written | The lift of reducibly equal codes and the decoding of a lift [58] |
 | `MLTTUniverses/Validity/Validity.v` | written | McTT `theories/Core/Semantic/PER/Definitions.v` [59] |
 | `MLTTUniverses/Validity/Properties.v` | written | McTT `theories/Core/Semantic/PER/Lemmas.v` at `2643df3` [60] |
 | `MLTTUniverses/Validity/Escape.v` | written | LogRel-Coq `theories/Validity/Properties.v` at `9ca549d` [61] |

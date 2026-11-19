@@ -105,7 +105,6 @@ identical theories/MLTTTarget/LogicalRelation/Introductions/Codes.v theories/MLT
 identical theories/MLTTTarget/LogicalRelation/Introductions/Empty.v theories/MLTTUniverses/LogicalRelation/Introductions/Empty.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Id.v theories/MLTTUniverses/LogicalRelation/Introductions/Id.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Lambda.v theories/MLTTUniverses/LogicalRelation/Introductions/Lambda.v
-identical theories/MLTTTarget/LogicalRelation/Introductions/Lift.v theories/MLTTUniverses/LogicalRelation/Introductions/Lift.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Nat.v theories/MLTTUniverses/LogicalRelation/Introductions/Nat.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Pi.v theories/MLTTUniverses/LogicalRelation/Introductions/Pi.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Sigma.v theories/MLTTUniverses/LogicalRelation/Introductions/Sigma.v
