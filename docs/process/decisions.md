@@ -17,6 +17,106 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-19: owner decision, relayed by another session, answering
+  the question of 2026-11-18 below ("asked of the owner") on renaming
+  both files of a frozen identical pair.
+  1. The open defect: option (c). D2's and D2-W's folded files keep
+     their present names: `LogicalRelation/Introductions/Sigma.v`,
+     `Validity/Introductions/Sigma.v`, `LogicalRelation/Transitivity.v`,
+     `LogicalRelation/Inversion.v`, and also `Validity/Escape.v`, which
+     holds irrelevance, the validity tactic and the validity of
+     variables beside escape. Their headers already say what they hold,
+     and no rename batch runs. The defect "files that (p6) folds have
+     grown past their names" in `../system-map.md` is closed and its
+     backlog line removed. Not a rename: with the folds stopped on
+     2026-11-19 no new case arises, D2 and D2-W are finished rows, and
+     a rename would touch about 86 lines of `audit/Dependent.v`, both
+     ledgers and both exception lists for no change in content.
+  2. The standing rule for any later rename: option (a), narrowed. A
+     batch may rename both files of a pair in
+     `scripts/duplicate-exceptions-other.txt`, and edit that pair's
+     line in place in both lists, with no further owner decision, when
+     three conditions hold: git shows each file as a rename
+     (`git show -M --name-status`, status `R`); every line added to the
+     frozen list replaces a removed line for those two files; and the
+     commit message names the old and new paths. Any other added line
+     still needs an owner decision. The rule is stated once, where the
+     freeze is described (`../standards/systems-and-layers.md`). A
+     rename is done only when a batch has its own reason to touch the
+     files, not as a batch of its own.
+  3. Unchanged: the freeze; the stop of the folds of 2026-11-19, so no
+     file is folded into one named for both; the no-upkeep rule; the
+     order of work.
+- 2026-11-19: owner decision, relayed by another session, on which
+  mechanism new library code uses, and on the D-ladder's copies. The
+  mechanism is decided once, at part (p5) of
+  `../plans/cubical-reuse.md`; until then no file changes mechanism.
+  It revises: the entry of 2026-11-16 correcting item B (`bba2f510`),
+  which stands and gains the measures of item 3, its "(p4) decides it
+  on evidence" read with its own "the owner may overturn the choice at
+  (p5)": (p4) reports and continues, and the owner adopts the
+  convention at (p5); the owner's note of 2026-11-16 on the (p6)
+  deduplication pattern, which stands except its sentence "if module
+  types are adopted, each class becomes a module type and each
+  instance a row", which item 4 replaces; the two rules recorded for
+  (p5) in the plan, which still wait for (p5), item 4 extending the
+  second rule's clause on existing `LibCubical` module types to
+  `LibLogRel`; and the sentence of `../plans/d5-families.md` that
+  counts what (p6) has made generic, which item 6 replaces.
+  1. No file changes mechanism before (p5). Until (p5), no file under
+     `theories/` changes mechanism: no section or class file becomes a
+     functor over module types, or the reverse, and neither library
+     gains a mechanism it does not hold today. The files of (p4) are
+     the exception. Work inside one mechanism goes on, including the
+     property classes of the (p6) note. A file that would need the
+     other mechanism takes a `waits on` or `boundary:` line. (p6) item
+     1 stays stopped.
+  2. At (p5), one convention. The owner adopts one convention for new
+     library code, in `LibLogRel`, `LibCubical` and any later library.
+     Whether it is one mechanism, or differs by what is shared, is
+     decided then on the evidence of (p4) and of item 7.
+  3. (p4)'s note adds four measures for each version: (a) for the
+     statements an audit file names under a product's path, how the
+     version supplies them and the lines that takes; (b) where each row
+     or instance had to be placed in the build order, and each edit the
+     order forced; (c) where a field that belongs to no single former
+     was declared; (d) the `.vo` size of the pilot's files, and any
+     build that failed or fell back to fewer jobs. No dedicated timing
+     builds.
+  4. No conversion for uniformity. No existing file is converted for
+     uniformity. After (p5), a file is converted when a batch touches
+     it for another reason, in both libraries, unless the owner decides
+     a conversion at (p5) on a stated cost.
+  5. When the choice reopens. After (p5), a plan or note proposes a
+     different convention only on one of two grounds: a build that
+     fails or cannot complete under the adopted convention; or the same
+     statements built both ways, differing by more than a quarter in
+     hand-written non-blank lines. Before (p5), a new consideration is
+     added to (p4)'s measures instead.
+  6. The D-ladder at (i7). In `../plans/d5-families.md`, (i7)'s
+     planning pass lists the D5 files that D5-Ind's assembly needs. It
+     converts those whose statements a system owns and whose proofs
+     only apply lemmas, by the convention (p5) adopts, converting D3's
+     copies in the same batches. Files that case on D5's syntax or
+     derivations get per-former cases and a dispatcher in each system.
+  7. The experiment "Generic files on the D-ladder" gives (p5)
+     evidence from `LibLogRel`'s side, since (p4) measures only the
+     cubical libraries. Scope: two batches, on scratch copies outside
+     the repository, as (p1) was run, before (p5), in the refactoring
+     slot. The files: D3's and D5's `Validity/Introductions/Nat.v`,
+     `Validity/Introductions/Empty.v`,
+     `LogicalRelation/Introductions/Pi.v` and
+     `Algorithmic/DeepNormalisation.v`. The method: make the first
+     three functors over module types that state each field once, per
+     former; try the fourth by class dispatch over one eliminator per
+     system. The measures: fields and how often each is repeated;
+     hand-written lines; compile attempts; `Print Assumptions` on the
+     audited names; whether `scripts/check_standards.py` flags the new
+     rows as near-copies; the four measures of item 3. The note goes
+     under `../experiments/`. No file under `theories/` changes.
+  Unchanged: route (b) for the files it covers; the no-copy rule;
+  (p4)'s comparison, budget, stop criteria and tie rule; no folds; no
+  flags; D5 unchanged; the order of work.
 - 2026-11-19: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`), refining the entry below on the η-expanded
   ι-reduct, found in part (i6d3b1) of `../plans/d5-families.md`.

@@ -94,10 +94,15 @@ being Tarski's; and λ carries its domain, as D5's does.
   Rocq's positivity check, but its generated principle gives no
   hypothesis for the premises nested in the record (checked on a
   scratch relation in the batch of (i4c)); (i7) states them inline, as
-  D5's `LRPi` does, or writes the principle. Planned
-  again when (i6) lands, by counting which of D5's files the
-  deduplication ((p6) of `cubical-reuse.md`) has made generic. A
-  file it would restate is listed in `scripts/near-copy-pairs.txt`
+  D5's `LRPi` does, or writes the principle. Planned again when (i6)
+  lands (owner decision of 2026-11-19, item 6, in
+  `docs/process/decisions.md`): its planning pass lists the D5 files
+  the assembly needs, converts those whose statements a system owns
+  and whose proofs only apply lemmas by the convention (p5) of
+  `cubical-reuse.md` adopts, converting D3's copies in the same
+  batches, and gives files that case on D5's syntax or derivations
+  per-former cases and a dispatcher in each system. A file it would
+  restate is listed in `scripts/near-copy-pairs.txt`
   with the `LibLogRel` file it waits on; its closed syntax, which D5's
   AutoSubst files would give as a near-copy, needs a boundary after a
   library attempt. Both lines are under `scripts/`, so while two

@@ -19,8 +19,12 @@ is a gap, taken in the refactoring slot: when the last two batches on
 `main` are not refactoring batches (commit messages beginning
 "Reuse"), the next batch, after a review that is due, is a refactoring
 batch. While (p6) has an item that can be started, the slot takes it,
-as the paragraph above says; otherwise it takes one such gap, in map
-order, and its commit message begins "Reuse (restated):". The batch
+as the paragraph above says; otherwise, until its two batches are
+done, it takes the experiment "Generic files on the D-ladder" (owner
+decision of 2026-11-19, item 7, in [decisions.md](decisions.md); the
+map's "Experiments" section), whose commit messages begin "Reuse
+(experiment):"; otherwise it takes one such gap, in map order, and its
+commit message begins "Reuse (restated):". The batch
 moves the feature's shared part into a library, or records in the
 map's row why the feature stays restated.
 The second-user condition of

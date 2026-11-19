@@ -978,6 +978,19 @@ runs before the work that depends on it
   enters conversion at lifts of neutral codes. The variant D5-Lvl is
   planned over D5-Sig by this route (`docs/plans/d5-levels.md`).
 
+- **Generic files on the D-ladder.** D3's and D5's
+  `Validity/Introductions/Nat.v`, `Validity/Introductions/Empty.v` and
+  `LogicalRelation/Introductions/Pi.v` as functors over module types
+  stating each field once, per former, and their
+  `Algorithmic/DeepNormalisation.v` by class dispatch over one
+  eliminator per system, on scratch copies outside the repository.
+  Informs the convention the owner adopts at part (p5) of
+  `docs/plans/cubical-reuse.md`, from `LibLogRel`'s side. Two batches,
+  in the refactoring slot, before (p5); its note goes under
+  `docs/experiments/`, and no file under `theories/` changes (owner
+  decision of 2026-11-19, item 7, `docs/process/decisions.md`, which
+  lists its measures). Not started.
+
 ## Coherence defects
 
 A defect is a notion stated twice within one system, a
@@ -987,27 +1000,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- D2's and D2-W's files that (p6) folds have grown past their names
-  (review of D2 of 2026-11-18), against `docs/standards/naming.md`
-  ("named after their subject"). In each of `MLTTSigmaId/` and
-  `MLTTSigmaId_WeakJ/`: `LogicalRelation/Introductions/Sigma.v` holds
-  the natural numbers, the empty type and application before Σ;
-  `Validity/Introductions/Sigma.v` holds Π, the natural numbers and
-  the empty type before Σ; `LogicalRelation/Transitivity.v` holds
-  symmetry, reflection, closure under expansion and weakening besides
-  transitivity; `LogicalRelation/Inversion.v` holds normalized
-  witnesses, escape and irrelevance besides inversion. A reader
-  looking for the reducibility of the recursor or the validity of the
-  Π rules finds no file of that name and must read headers; fixing it
-  gains names that find the file. What builds on them: the 82 lines of
-  `audit/Dependent.v` naming these modules, each system's
-  `LogicalRelation/Properties.v` and `Transitivity.v`, which import
-  two of them, their ledger rows and exception-list lines, and every
-  later (p6) fold into them. The fix, one batch: rename each to a name
-  for what it holds (for example `Introductions/Formers.v`, the
-  formers other than identity types), in both systems, with their
-  importers, the audit, both ledgers and both exception lists; grep
-  D1, D3 and D5 for files folded past their names in the same way.
-  The rename changes lines that `scripts/duplicate-exceptions-other.txt`
-  freezes, so the fix waits on the owner (`process/decisions.md`,
-  2026-11-18, "asked of the owner") and is blocked until then.
+No defect is open.

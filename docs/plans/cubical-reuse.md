@@ -478,6 +478,10 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     closed baseline's taking what remained of the pilot's eight batches;
     it is not run if the pilot succeeds, since a collection of features
     is the aim.
+  - The note also records, for each version, the four measures of
+    item 3 of the owner's decision of 2026-11-19
+    (`docs/process/decisions.md`): (p4) reports and continues, and the
+    owner adopts the convention at (p5).
 - (p5) The owner decides on (p4)'s evidence whether its route is
   adopted. If it is, the existing rungs' normalization and gluing
   copies, C2 to C5, are converted to it, not only C6's built on it,
@@ -489,7 +493,12 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   own class or module type; and new library code follows the
   convention the owner adopts at (p5), existing `LibCubical` module
   types being converted only when a batch touches them for another
-  reason.
+  reason. Until (p5) no file under `theories/` changes mechanism; at
+  (p5) the owner adopts one convention for new library code in
+  `LibLogRel`, `LibCubical` and any later library, on the evidence of
+  (p4) and of the experiment "Generic files on the D-ladder", and the
+  second rule's clause on existing module types extends to `LibLogRel`
+  (owner decision of 2026-11-19, items 1, 2, 4 and 7).
 - (p6) The refactoring of existing developments, interleaved with
   other work: once (p3) is done, one (p6) batch between every two other
   batches, by `selecting-work.md`'s "Interleaved refactoring", until its

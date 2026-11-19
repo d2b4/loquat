@@ -111,7 +111,14 @@ hold, and on a line there that the exceptions file no longer has. That
 file froze the 209 such lines of 2026-11-13, all of D1 to D5 and D2-W;
 it shrinks as the backlog's deduplication takes their files in, and
 gains a line, with the exceptions file, only in a batch that cites the
-owner's decision for it. This holds for a variant as for a rung: a
+owner's decision for it. One standing decision covers renames (owner
+decision of 2026-11-19): a batch with its own reason to touch both
+files of a pair there may rename them, and edit that pair's line in
+place in both lists, when git shows each file as a rename
+(`git show -M --name-status`, status `R`), every line added to the
+frozen list replaces a removed line for those two files, and the
+commit message names the old and new paths; no batch runs only to
+rename. This holds for a variant as for a rung: a
 variant restates what its technique changes, and a file that comes out
 identical is shared or decided by the owner. Lines for cubical
 normalization and gluing pairs are in neither frozen list up to C5's
