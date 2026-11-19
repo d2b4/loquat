@@ -11,10 +11,10 @@ of uses; D5, D5-Sig and `LibLogRel` stay unchanged. The files go in
 `theories/MLTTTarget/Levels/`, and the row D5-Lvl is added to the
 map's section 6 with the first part. The experiment's scratch files,
 reproduced in its note, are the starting point of each part. It
-starts once item 9 of the owner's decision of 2026-11-16 is done, the
-features slot of `selecting-work.md` holding items 5, 7, 8 and 9 until
-then, and is then taken as the list's other work is (decision of
-2026-11-17 in `decisions.md`, under the reversible-decision rule).
+takes the features slot of `selecting-work.md` once part (i6) of
+`d5-families.md` and D5's `LEM l -> Resize l` are done, parts (l1)
+to (l4) before (i7) (owner decision of 2026-11-18 in `decisions.md`,
+which overturns the decision of 2026-11-17 to start it after item 9).
 Delete this file in the batch that does its last part. Each part
 leaves `make verify` green and may split further.
 Done parts: `git log -- theories/MLTTTarget/Levels`.

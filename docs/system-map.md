@@ -983,3 +983,19 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- Three map entries that no longer say what the files have (owner
+  decision of 2026-11-18, item 4, in `docs/process/decisions.md`). The
+  "Features and their libraries" row "Consistency certificates" says
+  "the `present` Cons cells of sections 1 and 2", and the table has no
+  row for `LibCert/Normalizing.v`; C2's row says "so that univalence
+  holds as a theorem", but C2, C4 and C5 have no univalence theorem,
+  only Glue types and example equivalences; and D5-Sig's Cons is
+  `absent` with the reason "an axiom may be inconsistent", though the
+  legend defines `absent` as not started. Fixing them makes the map
+  say what the files have. Nothing builds on them. The fix, one batch:
+  reword the certificates row from its uses in `theories/` and add the
+  `Normalizing.v` row; reword C2's row to Glue types and example
+  equivalences; make D5-Sig's Cons `n/a` with its reason, or restate
+  it as relative consistency for axiom-free signatures, as the batch
+  judges.

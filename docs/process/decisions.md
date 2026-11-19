@@ -17,6 +17,66 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-18: owner decisions, relayed by another session, after a
+  review of Loquat's status checked against the repository at
+  `1c483755`. They change the order of some work and add three
+  batches; everything not named stands.
+  1. D4's and D5's consistency through C5 no longer waits on C5's Dec.
+     A consistency transfer needs C5's consistency at the empty type, a
+     translation that preserves typing, and univalence inhabited in
+     C5; it needs no decider. So C5's Cons includes `Consistent`, not
+     only non-degeneracy. This revises the route of the owner's
+     decision of 2026-11-16 on D4's and D5's Cons and of the entry of
+     2026-11-17 on the family's infinitary arguments, item 1 ("these
+     cells wait on C5's Norm, Dec and Cons"): they wait on C5's Norm
+     and Cons, then on the translation. The owner asked for those
+     entries' wording to change; this file being append-only, this
+     entry revises them instead, and the backlog line on D4's and D5's
+     Cons is reworded.
+  2. The features slot after part (i6) of `../plans/d5-families.md`
+     takes, in order: (a) the lemma `LEM l -> Resize l` in D5 (the
+     owner's request of 2026-11-16 on that lemma), which now has a
+     slot; (b) D5's levels, parts (l1) to (l4) of
+     `../plans/d5-levels.md`; (c) part (i7), the families' assembly,
+     planned again when (i6) lands, as the plan says. This overturns
+     the decision of 2026-11-17 under the reversible-decision rule on
+     when D5-Lvl is built (option (c), once item 9 is done).
+  3. An experiment after C5's Norm lands: univalence in C5, two
+     batches under the rules for experiments, trying to type `ua` in
+     C5 to price the least-known step of the consistency route; its
+     outcome and estimated cost recorded under `../experiments/`. It
+     takes the experiments slot; (p4) of `../plans/cubical-reuse.md`
+     still follows C5's Norm.
+  4. One coherence batch, at the next coherence opportunity: the open
+     D2 and D2-W defect (an unused import in
+     `LogicalRelation/Definition/Helper.v`), which `8cbf126f` had
+     already fixed when this arrived; the map's "Features and their
+     libraries" table, whose row "Consistency certificates" still says
+     "the present Cons cells of sections 1 and 2" and which has no row
+     for `LibCert/Normalizing.v`; C2's row, which says "so that
+     univalence holds as a theorem" though no univalence theorem
+     exists in C2, C4 or C5, to say what C2 has (Glue types and
+     example equivalences); and D5-Sig's Cons, `absent` with the
+     reason "an axiom may be inconsistent" though the legend defines
+     `absent` as not started, made `n/a` with that reason or restated
+     as relative consistency for axiom-free signatures, as the batch
+     judges. Recorded in the map's "Coherence defects".
+  5. One scratch test: whether the deciders compute. `TypeDeciders`
+     (`LibCert/TypeDeciders.v`) and C4's `fuel_search`
+     (`CartesianUniverses/Fuel.v`) are marked as computing, yet
+     `DeepNormInduction` is closed with `Qed` in D1 to D3 and
+     `fuel_search` is fed `nbe_norm`, closed with `Qed`. Test in a
+     scratch file whether C4's `tm_eq_dec` and D3's deciders reduce on
+     a tiny input; record the result in the backlog or under
+     `../experiments/`; correct the "computes" comments and the map's
+     Dec notes if they do not. Making them compute is not asked yet.
+  6. Unchanged: the (p6) reuse slot; the review rules; (p4) after C5's
+     Norm; the scope of 2026-11-16 (checking Quince's terms, and any
+     exporter or translator, stay outside Loquat; no MetaRocq probe).
+  7. The library-index request of 2026-11-16 (a statement index, a
+     restatement warning, (p4)'s measures) is treated as replaced by
+     the build-order note that landed as `90bcb28c`; nothing more is
+     asked of it.
 - 2026-11-18: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): the route of `idJ` at a pair in C5's gluing,
   part (n5d5e4c) of C5's Norm (`../plans/c5-norm.md`). At a glued

@@ -20,12 +20,21 @@ the work it names lands or its question is answered. Not here:
 - pitfalls met in proofs or tools, which go in
   [pitfalls.md](pitfalls.md) (owner decision of 2026-10-21).
 
+- 2026-11-18: owner decisions of 2026-11-18 (decisions.md) still to
+  do: after (i6) of [`../plans/d5-families.md`](../plans/d5-families.md),
+  the features slot takes D5's `LEM l -> Resize l`, then parts (l1) to
+  (l4) of [`../plans/d5-levels.md`](../plans/d5-levels.md), then (i7);
+  after C5's Norm, the experiment typing `ua` in C5 (two batches, the
+  experiments slot); and a scratch test of whether C4's `tm_eq_dec` and
+  D3's deciders reduce on a tiny input, its result recorded and the
+  "computes" comments and the map's Dec notes corrected if they do not.
 - 2026-11-17: universe-polymorphic declarations over D5-Sig (D5-Lvl),
   planned by the verdict of the experiment on level variables
   (`../experiments/level-variables.md`), are split in
   [`../plans/d5-levels.md`](../plans/d5-levels.md); its parts are
-  open and start once item 9 of the owner's decision of 2026-11-16 is
-  done ([decisions.md](decisions.md), 2026-11-17).
+  open, and (l1) to (l4) take the features slot after part (i6) of
+  [`../plans/d5-families.md`](../plans/d5-families.md) and D5's
+  `LEM l -> Resize l` (owner decision of 2026-11-18, decisions.md).
 - 2026-11-16: inductive families (item 8 of the owner's decision of
   2026-11-16): D5's variant with schema (A) (owner decision of
   2026-11-17, decisions.md) is split in
@@ -33,8 +42,9 @@ the work it names lands or its question is answered. Not here:
   open, and item 9 (two higher inductive types) waits on it.
 - 2026-11-16: D4's and D5's Cons under the axioms go by the route of
   the owner's decision of 2026-11-16 ([decisions.md](decisions.md)):
-  univalence by translating D4 and D5 into C5, once C5's Norm, Dec and
-  Cons are done; resizing by a D5 lemma that excluded middle for
+  univalence by translating D4 and D5 into C5, once C5's Norm and Cons
+  (which includes `Consistent`) are done, C5's Dec not needed (owner
+  decision of 2026-11-18, decisions.md); resizing by a D5 lemma that excluded middle for
   propositions at a level implies `Resize` there (startable now), and
   a model on paper. Excluded middle is stated as a named D5 type
   `LEM l`, with a context assuming it, as `funext_axioms n` does

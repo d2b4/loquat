@@ -35,7 +35,12 @@ signature, inductive families, two higher inductive types) take a
 features slot, open once items 4 and 6 are done: when neither of the last two batches on `main` is a
 features batch (commit messages beginning "Feature (D5):"), the next
 batch, after a review that is due and the refactoring slot, is the
-first of those items, in that order, that can be started. Remove this
+first of those items, in that order, that can be started. Once part
+(i6) of item 8 ([`../plans/d5-families.md`](../plans/d5-families.md))
+lands, the slot takes, before (i7), the lemma `LEM l -> Resize l` in
+D5, then parts (l1) to (l4) of
+[`../plans/d5-levels.md`](../plans/d5-levels.md) (owner decision of
+2026-11-18, in [decisions.md](decisions.md)). Remove this
 paragraph when item 9 lands.
 
 Take the first item in this list that can be started:
