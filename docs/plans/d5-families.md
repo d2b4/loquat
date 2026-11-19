@@ -55,20 +55,20 @@ being Tarski's; and λ carries its domain, as D5's does.
       `IndRedTmEqTop`), the relation `L` taking the case's term
       relation as a hypothesis; it discharges `branch_ty_valid`'s
       `conRel`. Its open part:
-      - (i6d2b) At a valid declaration's related parameters, the left
+      - (i6d2b2) At a valid declaration's related parameters, the left
         constructor at the family's left former and the case's
-        relations (`DeclValid_adequate`'s), its right at the right
-        ones, then `LogRelDeclTy.v`'s `tm_left`: the arguments from
-        the branch's relation by `teleRel_of_left` and `teleRel_wk`;
-        the return indices on the left by `LogRelTelePer.v`'s
-        `tele_refl_l`, on the right (taken at the left parameters) by
-        `tele_zigzag` from `retValid` at the arguments and, by
-        `tele_refl_r`, at the right arguments twice; the finitary
-        recursive arguments from their entry's relation by the
-        irrelevance of `L` against the case's term relation; the
-        infinitary ones likewise under a point; the parameters'
-        conversion, the constructors' typing and conversion, and the
-        case's term relation hypotheses. May split again.
+        relations, by `LogRelDeclCon.v`'s `caseRel_iff` (its hypothesis
+        `ind_rel`, that `L` takes the case's term relation), whose
+        clause `conReq` takes `con_args`, `con_args_wk`, `con_ret_l`,
+        `con_ret_r` and `con_fin` there; what remains: the infinitary
+        recursive arguments, from their entry's Π relation applied
+        under a weakening to points related at the domain's relation
+        (`inf_cod`), moved from the case at `Δ'` to the case at
+        `ρ' ∘w wk_id` by `LogRelIndTmMove.v`'s `IndRedTmEq_move`; the
+        parameters' conversion, the constructors' typing and
+        conversion as hypotheses; then `conRel`, by
+        `LogRelDeclTy.v`'s `tm_left`, and `branch_ty_valid` without
+        it.
     - (i6d3) The eliminator's reducibility: the eliminator at terms
       related at the family related at the motive's instance, by
       induction on the term relation (`IndRedTmEq`): a neutral
