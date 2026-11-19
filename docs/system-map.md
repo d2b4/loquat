@@ -1016,10 +1016,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- C5's `GluingIdJNe.v` credits a file that does not exist (review of
-  section 7 of 2026-11-19): its header's source line reads "following
-  C5's.v ([gsumrec_ne])", a file name lost from "C5's
-  GluingSumrecNe.v", which its ledger row names. Fixing it gains a
-  header that names its source (file-layout.md). Nothing builds on it.
-  The fix, one batch: restore the name in the header; no other header
-  under `theories/` has the pattern `'s.v`.
+No defect is open.

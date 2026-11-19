@@ -16,7 +16,7 @@
     along the model ([glu_along]). Part (n5d5e4c5b) of C5's Norm
     (docs/plans/c5-norm.md).
 
-    Source: Written here, following C5's.v
+    Source: Written here, following C5's GluingSumrecNe.v
     ([gsumrec_ne]), whose header gives the sources, and NbeSemIdJNe.v
     ([idJ_stage_ne]) for the model's side. C4 has no identity types.
 
