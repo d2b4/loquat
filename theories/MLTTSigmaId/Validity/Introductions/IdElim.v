@@ -25,7 +25,6 @@ From Loquat.MLTTSigmaId.Validity Require Import IrrelevancePER Escape.
 From Loquat.LibLogRel Require Import ValidityDef ValidityInduction
   ValidityProperties.
 From Loquat.MLTTSigmaId.Validity.Introductions Require Import Id.
-From Loquat.MLTTSigmaId.Validity Require Import ValidityTactics.
 From Loquat.LibLogRel Require Import ValidityIntroIdElim.
 
 Set Universe Polymorphism.

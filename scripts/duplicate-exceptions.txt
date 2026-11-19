@@ -177,10 +177,9 @@ identical theories/MLTTSigmaId/TypingProperties/DeclarativeInstance.v theories/M
 identical theories/MLTTSigmaId/TypingProperties/Substitution.v theories/MLTTSigmaId_WeakJ/TypingProperties/Substitution.v  imports D2's DeclarativeInduction, DeclarativeInstances, DeclarativeTyping and more
 identical theories/MLTTSigmaId/TypingProperties/TypeConstructors.v theories/MLTTSigmaId_WeakJ/TypingProperties/TypeConstructors.v  imports D2's DeclarativeInstances, DeclarativeTyping, GenericAll and more
 
-# D2 and D2-W, Validity/ (3): D2-W's terms add tIdElimComp to D2's; these reach them through D2's GenericAll and LogicalRelation/Properties.
+# D2 and D2-W, Validity/ (2): D2-W's terms add tIdElimComp to D2's; these reach them through D2's GenericAll and LogicalRelation/Properties.
 identical theories/MLTTSigmaId/Validity/Escape.v theories/MLTTSigmaId_WeakJ/Validity/Escape.v  imports D2's GenericAll, LogicalRelation, LogicalRelation/Properties and more
 identical theories/MLTTSigmaId/Validity/IrrelevancePER.v theories/MLTTSigmaId_WeakJ/Validity/IrrelevancePER.v  imports D2's GenericAll, LogicalRelation, LogicalRelation/Properties and more
-identical theories/MLTTSigmaId/Validity/ValidityTactics.v theories/MLTTSigmaId_WeakJ/Validity/ValidityTactics.v  imports D2's GenericAll, LogicalRelation, LogicalRelation/Properties and more
 
 # D2 and D2-W, Validity/Introductions/ (6): D2-W's terms add tIdElimComp to D2's; these reach them through D2's Validity/IrrelevancePER.
 identical theories/MLTTSigmaId/Validity/Introductions/Empty.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Empty.v  imports D2's GenericAll, Validity/Escape and more

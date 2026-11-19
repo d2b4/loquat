@@ -23,8 +23,7 @@ From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions Require Import Id.
-From Loquat.MLTTSigmaId_WeakJ.Validity Require Import IrrelevancePER
-  ValidityTactics.
+From Loquat.MLTTSigmaId_WeakJ.Validity Require Import IrrelevancePER.
 From Loquat.LibLogRel Require Import ValidityDef ValidityInduction
   ValidityProperties.
 From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Import Id.
