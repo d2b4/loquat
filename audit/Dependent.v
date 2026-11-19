@@ -178,12 +178,12 @@ Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Transitivity.redTmFwd'.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Inversion.normRedΣ.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Inversion.normRedId.
 
-From Loquat.MLTTSigmaId.LogicalRelation.Introductions Require Application Nat Sigma Id.
+From Loquat.MLTTSigmaId.LogicalRelation.Introductions Require Nat Sigma Id.
 From Loquat.MLTTSigmaId.Validity Require Escape.
 
-Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Introductions.Application.appcongTerm.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Introductions.Nat.natElimRedEq.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Introductions.Nat.emptyElimRedEq.
+Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Introductions.Sigma.appcongTerm.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Introductions.Sigma.sndRed.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Introductions.Sigma.sigEtaRed.
 Print Assumptions Loquat.MLTTSigmaId.LogicalRelation.Introductions.Sigma.pairCongRed.
@@ -1050,13 +1050,12 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Transitivity.redTmFwd
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Inversion.normRedΣ.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Inversion.normRedId.
 
-From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions Require Application Nat
-  Sigma Id.
+From Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions Require Nat Sigma Id.
 From Loquat.MLTTSigmaId_WeakJ.Validity Require Escape.
 
-Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions.Application.appcongTerm.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions.Nat.natElimRedEq.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions.Nat.emptyElimRedEq.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions.Sigma.appcongTerm.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions.Sigma.sndRed.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions.Sigma.sigEtaRed.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions.Sigma.pairCongRed.
