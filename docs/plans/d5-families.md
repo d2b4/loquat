@@ -63,17 +63,20 @@ being Tarski's; and λ carries its domain, as D5's does.
         the eliminator's typing, reduction and neutral rules
         hypotheses. Its open parts:
         - (i6d3c3) The induction on the case's term relation
-          (`IndRedTmEq`, `IndPropEq`) at the data at `Γ`: at a
-          constructor, `Families/LogRelElimCon.v`'s `elim_con_rel`,
-          its ι-reductions, the η-expanded constructor's typing and
-          conversion and the reflexive reduction of the constructor
-          discharged by the rules, the branch's relation weakened; at
-          a neutral, `Families/LogRelElimNe.v`'s `elim_ne_rel`, the
-          eliminations' typings at the motive's instance and their
-          neutral conversion discharged by the eliminator's typing and
-          neutral congruence; along the reductions to the normal
-          forms, closure under expansion and the motive moved along
-          the reduction (`motive_app_red`).
+          (`IndRedTmEq`, `IndPropEq`) at the data at `Γ`. Its open
+          parts:
+          - (i6d3c3b) The induction itself, by
+            `IndRedTmEq_IndPropEq_ind`: at a constructor,
+            `Families/LogRelElimCon.v`'s `elim_con_rel`, its
+            ι-reductions, the η-expanded constructor's typing and
+            conversion and the reflexive reduction of the constructor
+            discharged by the rules, the branch's relation weakened; at
+            a neutral, `Families/LogRelElimNe.v`'s `elim_ne_rel`, the
+            eliminations' typings at the motive's instance and their
+            neutral conversion discharged by the eliminator's typing and
+            neutral congruence; along the reductions to the normal
+            forms, `Families/LogRelElimRed.v`'s `elim_red_rel`, the
+            eliminator's reductions discharged by its congruence rule.
     - (i6d4) Validity of the four rules over `LibLogRel`'s
       `ValidityProp.v` (`VTyEq`, `VTmEq`): under related
       substitutions, the parameters', indices' and arguments' validity
