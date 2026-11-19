@@ -38,7 +38,14 @@ being Tarski's; and λ carries its domain, as D5's does.
     (`motive_ty`, `branch_ty`, `ih_tele`) reducible at related
     parameters, so that `LibLogRel`'s `appsTerm`, with
     `Families/LogRelApps.v`'s `PisRel_apps`, applies them to related
-    indices, constructor arguments and induction hypotheses.
+    indices, constructor arguments and induction hypotheses. By
+    `LibLogRel`'s `ProdsRed_red` (`LogRelIntroPi.v`), at the
+    instantiations of the parameters (`motive_ty_subst`,
+    `branch_ty_subst`), in parts, in order:
+    - (i6b2) The motive's type at related parameters, from the index
+      telescope's types reducible at related prefixes.
+    - (i6b3) The branches' types and the induction hypotheses'
+      telescope at related parameters and motives.
   - (i6c) The family's meaning at related parameters, by induction on
     the signature: the former's reducibility from the case's premises
     (`IndRedAdequate`) at the declaration's telescopes.
