@@ -986,3 +986,25 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- D2's and D2-W's files that (p6) folds have grown past their names
+  (review of D2 of 2026-11-18), against `docs/standards/naming.md`
+  ("named after their subject"). In each of `MLTTSigmaId/` and
+  `MLTTSigmaId_WeakJ/`: `LogicalRelation/Introductions/Sigma.v` holds
+  the natural numbers, the empty type and application before Σ;
+  `Validity/Introductions/Sigma.v` holds Π, the natural numbers and
+  the empty type before Σ; `LogicalRelation/Transitivity.v` holds
+  symmetry, reflection, closure under expansion and weakening besides
+  transitivity; `LogicalRelation/Inversion.v` holds normalized
+  witnesses, escape and irrelevance besides inversion. A reader
+  looking for the reducibility of the recursor or the validity of the
+  Π rules finds no file of that name and must read headers; fixing it
+  gains names that find the file. What builds on them: the 82 lines of
+  `audit/Dependent.v` naming these modules, each system's
+  `LogicalRelation/Properties.v` and `Transitivity.v`, which import
+  two of them, their ledger rows and exception-list lines, and every
+  later (p6) fold into them. The fix, one batch: rename each to a name
+  for what it holds (for example `Introductions/Formers.v`, the
+  formers other than identity types), in both systems, with their
+  importers, the audit, both ledgers and both exception lists; grep
+  D1, D3 and D5 for files folded past their names in the same way.
