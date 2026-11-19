@@ -14,7 +14,8 @@
     abstraction, related at its Π-type by the relation's rule for
     abstractions ([tm_lam], the hypothesis of
     LibLogRel/ValidityIntroLambdaProp.v), since its body at a point is
-    the argument applied there.
+    the argument applied there ([eta_body_rel], with its domain's
+    well-formedness, [inf_dom_wf]).
 
     Source: Written here, for the case's term relation of
     Families/LogRelIndTm.v and the branch telescope's relation of
@@ -26,12 +27,12 @@
     License: MIT. *)
 
 From Stdlib Require Import List Lia PeanoNat.
-From Loquat.LibLogRel Require Import TermFormers JudgmentNotations GenericJudgments
+From Loquat.LibLogRel Require Import TermFormers JudgmentNotations
   LogRelPreludeProp LogRelPropLaws RedTypeProperties.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws PiLaws FormerLaws
   Lifts RawWeakening WellWeakening WellWeakeningLemmas.
-From Loquat.MLTTTarget.Families Require Import Schema Scoping SchemaLaws LogRelTele LogRelInd
+From Loquat.MLTTTarget.Families Require Import Schema SchemaLaws LogRelTele LogRelInd
   LogRelIndTm LogRelIndTmMove LogRelIndRed BranchTele BranchInst BranchScoped LogRelBranch
   LogRelDeclTy LogRelDeclCon LogRelDeclConRed IotaEta.
 Import UnscopedNotations.
@@ -172,7 +173,56 @@ Proof.
     + rewrite length_map; exact (recLen r (Some A) ix er).
 Qed.
 
+(** Its domain, at related non-recursive arguments, is well-formed on
+    either side and convertible. *)
+Lemma inf_dom_wf Δ (ρ : Δ ≤ Γ) xs xs' r A ix : [|- Δ] -> PreRel RAc ρ xs xs' -> length xs = n ->
+  nth_error (c_recs c) r = Some (Some A, ix) ->
+  inhabited ([Δ |- A[inst (map (ren1 ρ) psL ++ xs)]] * [Δ |- A[inst (map (ren1 ρ) psR ++ xs')]]
+    * [Δ |- A[inst (map (ren1 ρ) psL ++ xs)] ≅ A[inst (map (ren1 ρ) psL ++ xs)]]
+    * [Δ |- A[inst (map (ren1 ρ) psL ++ xs)] ≅ A[inst (map (ren1 ρ) psR ++ xs')]])%type.
+Proof.
+  intros wfΔ hp hl er.
+  pose proof (domValid L l Γ d D psL psR hV k c r A ix Δ ρ _ _ hk er wfΔ hp hl) as hdom.
+  destruct (rr_escape_ty hdom) as [[tyL tyR cLR]].
+  destruct (rr_escape_ty (rr_ty_refl_l hdom)) as [[_ _ cLL]].
+  constructor; exact (tyL, tyR, cLL, cLR).
+Qed.
+
 (** * The η-expanded arguments *)
+
+(** An infinitary recursive argument's η-expansion: its bodies at
+    points related at the domain are related at the family's former at
+    the indices those points give, when the argument's applications are
+    related at the case. *)
+Lemma eta_body_rel Δ (ρ : Δ ≤ Γ) xs xs' r A ix y y' : [|- Δ] -> PreRel RAc ρ xs xs' -> length xs = n ->
+  nth_error (c_recs c) r = Some (Some A, ix) ->
+  (forall Δ' (ρ' : Δ' ≤ Δ) a a', [|- Δ'] ->
+    RDk k r Δ' (ρ' ∘w ρ) (map (ren1 ρ') xs) (map (ren1 ρ') xs') a a' ->
+    IndRedTmEq d D psL RI RAk RDk Δ' (ρ' ∘w ρ)
+      (map (subst1 (inst_at (ρ' ∘w ρ) psL (map (ren1 ρ') xs ++ a :: nil))) ix)
+      (App (ren1 ρ' y) a) (App (ren1 ρ' y') a')) ->
+  forall Δ' a b (ρ' : Δ' ≤ Δ), [|- Δ'] ->
+  RedTmEq l Δ' a b A[inst (map (ren1 ρ) psL ++ xs)]⟨ρ'⟩ A[inst (map (ren1 ρ) psL ++ xs)]⟨ρ'⟩ ->
+  RedTmEq l Δ' (App (lift_by 1 y) (ids 0))[a .: ρ' >> ids] (App (lift_by 1 y') (ids 0))[b .: ρ' >> ids]
+    (Ind d (map (lift_by 1) (map (ren1 ρ) psL))
+      (map (subst1 (upn_subst 1 (inst (map (ren1 ρ) psL ++ xs)))) ix))[a .: ρ' >> ids]
+    (Ind d (map (lift_by 1) (map (ren1 ρ) psL))
+      (map (subst1 (upn_subst 1 (inst (map (ren1 ρ) psL ++ xs)))) ix))[a .: ρ' >> ids].
+Proof.
+  intros wfΔ hp hl er infRel Δ' a b ρ' wfΔ' hab.
+  destruct (rec_inf_scoped D c r A ix hc er) as (_ & six).
+  rewrite !eta_body_inst, (inf_cod d D c Γ ρ ρ' psL xs ix a lenL hl six).
+  rewrite (inf_dom_at D c hc Γ ρ ρ' r A ix psL _ er lenL hl) in hab.
+  pose proof (args_wk Δ Δ' ρ ρ' xs xs' wfΔ' hp) as hW.
+  assert (hl' : length (map (ren1 ρ') xs) = n) by (rewrite length_map; exact hl).
+  pose proof (domValid L l Γ d D psL psR hV k c r A ix Δ' (ρ' ∘w ρ) _ _ hk er wfΔ' hW hl') as hdom'.
+  pose proof (tm_right L L_irr hdom' hab) as hab'.
+  refine (proj2 (case_red Δ' (ρ' ∘w ρ) _ _ _ _ wfΔ'
+    (infValid L l Γ d D psL psR hV k c r A ix Δ' (ρ' ∘w ρ) _ _ a b hk er wfΔ' hW hl' hab') _) _).
+  - rewrite length_map; exact (recLen r (Some A) ix er).
+  - apply (infRel Δ' ρ' a b wfΔ').
+    cbn beta; unfold optRel, dom_at; rewrite hk, er; exact hab'.
+Qed.
 
 (** From the clause of the case for the constructor [k]: its
     non-recursive arguments [xs] and [xs'] related along their
@@ -241,25 +291,10 @@ Proof.
     + rewrite (branch_inst_inf d D c (map (ren1 ρ) psL) PL⟨ρ⟩ _ A ix r hc) by
         first [rewrite length_map; exact lenL|exact er|rewrite hlj; lia].
       rewrite fpre; cbn [eta_rec].
-      destruct (rec_inf_scoped D c r A ix hc er) as (_ & six).
       pose proof (inf_ty_red Δ ρ xs xs' r A ix wfΔ hp hl er) as hΠ.
-      pose proof (domValid L l Γ d D psL psR hV k c r A ix Δ ρ _ _ hk er wfΔ hp hl) as hdom.
-      destruct (rr_escape_ty hdom) as [[tyL tyR cLR]].
-      destruct (rr_escape_ty (rr_ty_refl_l hdom)) as [[_ _ cLL]].
-      unfold inst_at in tyL, tyR, cLR, cLL.
-      refine (tm_lam (rr_ty_refl_l hΠ) tyL tyR cLL cLR _).
-      intros Δ' a b ρ' wfΔ' hab; rewrite !eta_body_inst.
-      rewrite (inf_cod d D c Γ ρ ρ' psL xs ix a lenL hl six).
-      rewrite (inf_dom_at D c hc Γ ρ ρ' r A ix psL _ er lenL hl) in hab.
-      pose proof (args_wk Δ Δ' ρ ρ' xs xs' wfΔ' hp) as hW.
-      assert (hl' : length (map (ren1 ρ') xs) = n) by (rewrite length_map; exact hl).
-      pose proof (domValid L l Γ d D psL psR hV k c r A ix Δ' (ρ' ∘w ρ) _ _ hk er wfΔ' hW hl') as hdom'.
-      pose proof (tm_right L L_irr hdom' hab) as hab'.
-      refine (proj2 (case_red Δ' (ρ' ∘w ρ) _ _ _ _ wfΔ'
-        (infValid L l Γ d D psL psR hV k c r A ix Δ' (ρ' ∘w ρ) _ _ a b hk er wfΔ' hW hl' hab') _) _).
-      * rewrite length_map; exact (recLen r (Some A) ix er).
-      * apply (infRel r A ix er Δ' ρ' a b wfΔ').
-        cbn beta; unfold optRel, dom_at; rewrite hk, er; exact hab'.
+      destruct (inf_dom_wf Δ ρ xs xs' r A ix wfΔ hp hl er) as [[[[tyL tyR] cLL] cLR]].
+      exact (tm_lam (rr_ty_refl_l hΠ) tyL tyR cLL cLR
+        (eta_body_rel Δ ρ xs xs' r A ix _ _ wfΔ hp hl er (infRel r A ix er))).
     (* Finitary: as it is. *)
     + rewrite (branch_inst_fin d D c (map (ren1 ρ) psL) PL⟨ρ⟩ _ ix r hc) by
         first [rewrite length_map; exact lenL|exact er|rewrite hlj; lia].

@@ -2,12 +2,14 @@
     generic over the terms and over the relation: β-reduction under a
     weakening; the bodies of an abstraction whose bodies map related
     arguments to related results, well-typed and convertible over any
-    type convertible to the domain; and the applications under a
-    weakening, and the η-expansions, of two such abstractions. The
+    type convertible to the domain; the applications under a
+    weakening, and the η-expansions, of two such abstractions; and one
+    of them applied, related to the other's body by β on one side. The
     relation's escape, weakening, symmetry, transitivity, conversion
     and closure under typed reduction, its Π types' domains and
     codomains, the type of related terms, the reducibility of the first
-    variable, and the typing rules these proofs use are hypotheses,
+    variable, and the typing rules and the reflexivity of typed
+    reduction these proofs use are hypotheses,
     which each system proves of its own relation and typing.
 
     Of these, the laws the relation's class RedRelLaws states
@@ -136,6 +138,26 @@ Section IntroLambdaProp.
       - exact (redtm_beta_wk_prop ρ wfΔ tyA tytA (ty_conv tya (convty_wk ρ wfΔ cFA))).
       - apply (redtm_conv (A := G[b .: (ρ >> ids)])); [|exact (convty_sym cG)].
         exact (redtm_beta_wk_prop ρ wfΔ tyA' tyuA' (ty_conv tyb (convty_wk ρ wfΔ cFA'))).
+    Qed.
+
+    (** The reflexivity of typed reduction, for the next lemma. *)
+    Hypothesis redtm_self : forall {Γ A t}, [Γ |- t : A] -> [Γ |- t ⤳* t : A].
+
+    (** The first abstraction applied under a weakening to a point is
+        related to the second body at a related point: β on the left
+        only. *)
+    Lemma lam_beta_wk_prop {Δ a b} (ρ : Δ ≤ Γ) :
+      [|- Δ] -> RedTmEq l Δ a b F⟨ρ⟩ F⟨ρ⟩ ->
+      RedTmEq l Δ (App (Lam A t)⟨ρ⟩ a) u[b .: (ρ >> ids)]
+        G[a .: (ρ >> ids)] G[a .: (ρ >> ids)].
+    Proof.
+      intros wfΔ hab.
+      destruct (lam_body_wf_prop tyA cFA) as [[_ [_ [tytA _]]]].
+      destruct (rr_escape_tm hab) as [[tya _ _]].
+      pose proof (htu _ _ _ ρ wfΔ hab) as h.
+      destruct (rr_escape_tm h) as [[_ tyu _]].
+      apply (rr_tm_redSubst h); [|exact (redtm_self tyu)].
+      exact (redtm_beta_wk_prop ρ wfΔ tyA tytA (ty_conv tya (convty_wk ρ wfΔ cFA))).
     Qed.
 
     (** Their η-expansions are convertible under the domain. *)

@@ -2,8 +2,9 @@
     infinitary recursive arguments η-expanded, generic over the terms:
     an infinitary recursive argument [y], of domain [A], is passed to
     the branch, and to its induction hypothesis, as [λ A. y⟨↑⟩ 0]
-    ([eta_rec], [eta_args], [iota_eta]). By Π's η-rule the reduct is
-    convertible to the ι-rule's right side ([iota_rhs] of
+    ([eta_rec], [eta_args]); the induction hypotheses are computed
+    from the arguments as given ([iota_eta]). By Π's η-rule the reduct
+    is convertible to the ι-rule's right side ([iota_rhs] of
     Families/Schema.v); it is the form in which the branch's Π relation
     meets the family's case, which relates only the applications of an
     infinitary argument. With the reduct's lists' lengths, prefixes
@@ -20,8 +21,8 @@
 From Stdlib Require Import List Lia PeanoNat.
 From Loquat.LibLogRel Require Import TermFormers.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
-From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws PiLaws FormerLaws Lifts.
-From Loquat.MLTTTarget.Families Require Import Schema Scoping SchemaLaws BranchTele BranchInst.
+From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws PiLaws FormerLaws.
+From Loquat.MLTTTarget.Families Require Import Schema Scoping BranchTele BranchInst.
 Import UnscopedNotations.
 
 Section Eta.
@@ -46,10 +47,13 @@ Definition eta_args (ps : list term) (c : ctor term) (xs : list term) : list ter
   let n := length (c_args c) in
   firstn n xs ++ mapi (fun r ra => eta_rec (ps ++ firstn n xs) ra (nth (n + r) xs fam_dflt)) 0 (c_recs c).
 
-(** The ι-reduct at the η-expanded arguments. *)
+(** The ι-reduct: the branch applied to the η-expanded arguments and to
+    the induction hypotheses at the arguments as given, so that an
+    infinitary one's hypothesis at a point is the eliminator at the
+    argument applied there. *)
 Definition iota_eta (d : nat) (ps : list term) (P : term) (bs : list term) (k : nat)
     (c : ctor term) (xs : list term) : term :=
-  iota_rhs d ps P bs k c (eta_args ps c xs).
+  apps (nth k bs fam_dflt) (eta_args ps c xs ++ ih_vals d ps P bs c xs).
 
 End Eta.
 

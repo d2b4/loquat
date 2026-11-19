@@ -18,6 +18,22 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-19: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`), refining the entry below on the η-expanded
+  ι-reduct, found in part (i6d3b1) of `../plans/d5-families.md`.
+  Options for the reduct's induction hypotheses: (a) computed from the
+  η-expanded arguments, as that entry's `iota_rhs` at them gives, so
+  an infinitary hypothesis at a point is the eliminator at a β-redex,
+  the expansion applied there, which needs the eliminator's reduction
+  rules to meet the eliminator's relation at the argument applied;
+  (b) computed from the arguments as given (`Families/IotaEta.v`'s
+  `iota_eta`), so it is the eliminator at the argument applied there.
+  Chosen: (b); the redex stays only in the hypothesis's type, met by β
+  on one side (`LibLogRel`'s `lam_beta_wk_prop`). Both are convertible
+  to `iota_rhs` by Π's η-rule. Reversing it costs `iota_eta` and
+  `Families/LogRelElimIH.v`'s infinitary case; it stops being cheap
+  once (i7)'s reduction builds on it. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-19: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): how D5-Ind's eliminator meets a constructor's
   infinitary recursive arguments, found planning part (i6d3) of
   `../plans/d5-families.md`. The ι-reduct applies the branch to the
