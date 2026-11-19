@@ -26,7 +26,20 @@ constructor reads back as its base, so a neutral needs a variable.
   of `eval`, the compositions of `DomainCom.v` and `readback` over
   readings at stages, the stage applied to a term's names being the
   only source of free names besides the fresh ones bound under a
-  binder. It may split by groups of `eval`'s clauses.
+  binder. Split in three; (c3a), the predicates, is
+  `ConsistencyBound.v`, `ConsistencyClauses.v`, `ConsistencyReadings.v`
+  and `ConsistencyStuck.v`:
+  - (c3b) The invariant, by induction on the fuel over `eval`'s
+    mutual block, as `EvalStageExt.v`'s `eval_vrel`: a term below `k`
+    through its stage, under an environment below `k`
+    (`ConsistencyBound.v`'s `tm_nb`, `ConsistencyReadings.v`'s `enb`), has a value below `k`
+    (`vnb`), and readback of a value below `k`, at a type below `k`
+    through its stage, writes a term below `k`. It needs
+    `Abstraction.v`'s `ty_abs` and `ty_parts` below a bound (a code's
+    composition, `vcom_el`) and `vidcof` below a bound.
+  - (c3c) `norm` of a closed term with no free name, at a type with
+    none, writes a term with none, by (c3b) at `k = 0`
+    (`tm_nb_dfree`).
 - (c4) What readback writes for a neutral at a type: a variable, a
   path applied at a name, or an elimination or stuck composition whose
   scrutinee or base is neutral, except a stuck composition whose
