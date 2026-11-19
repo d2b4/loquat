@@ -36,17 +36,14 @@ in its commit message.
           - (n5d5e4c) J: the rule `gsem_T_idJ`, by the cases of the
             scrutinee's head, a pair or a neutral, as `gsem_T_sumrec` is,
             in parts, in order:
-            - (n5d5e4c5) `idJ` at a head reading a neutral, in parts:
-              - (n5d5e4c5b) The neutral `idJ` reflected, after
-                GluingSumrecNe.v and GluingSumrecNeVar.v, from
-                GluingIdJMotive.v's `gidJ_motive` and `gidJ_base`,
-                NbeNeIdJ.v's `rcof_idJ_ne` and the normal types of the
-                endpoints' type and of the singleton.
             - (n5d5e4c6) The rule `gsem_T_idJ`, after
               GluingSumrecRule.v. At a head reading a pair it applies
               GluingIdJPair.v's `gidJ_pair`, stated at the scrutinee,
               to GluingGuardRead.v's `gid_head_guard` at the glued
-              substitution extended by the scrutinee.
+              substitution extended by the scrutinee; at a head reading
+              a neutral, GluingIdJNe.v's `gidJ_ne`, also stated at the
+              scrutinee, to the second case of GluingIdJHead.v's
+              `gid_head` there.
         - (n5d5e5) The fundamental lemma (`GluingFundamental.v`).
   - (n5e) Soundness and normalization, C4's `Soundness.v` and the
     files that read it. The batch that copies `FaceNormalization.v`,
