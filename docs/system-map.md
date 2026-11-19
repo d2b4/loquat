@@ -1021,4 +1021,26 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-No defect is open.
+- `LibLogRel/LogRelIntroLambdaProp.v` takes as section hypotheses
+  rules that `LibLogRel`'s base classes state (review of `LibLogRel`
+  of 2026-11-19): `wft_wk` (`WfTypeBaseProperties`), `ty_wk` and
+  `ty_conv` (`TypingBaseProperties`), `convty_wk` and `convty_sym`
+  (`ConvTypeBaseProperties`), and `redtm_conv` and `redtm_self`,
+  added on 2026-11-19 for `lam_beta_wk_prop`, which is
+  `RedTermBaseProperties`' `redtm_refl`; these classes need only the
+  terms, their renaming and the judgments, and D3's and D5's
+  `GenericTypingProperties` bundles hold instances of them, as
+  `LogRelIntroEmptyProp.v` takes them. A hypothesis that a present
+  file makes removable. Fixing it gains call sites with no wrapper
+  per rule: D3's and D5's `LogicalRelation/Introductions/Lambda.v`
+  pass the rules as `fun _ _ _ ρ w h => ...` wrappers, seven of them to
+  `lam_app_eta_prop`, and D5's part (i6d4c) of `../plans/d5-families.md`, which
+  discharges `Families/LogRelElimIH.v`'s `tm_beta` by
+  `lam_beta_wk_prop`, would pass them again. What builds on it: those
+  two `Lambda.v` files. The fix, one batch: take the four classes'
+  instances in the section's context in place of the seven
+  hypotheses, keeping `redtm_beta`, which no base class states, and
+  drop the arguments at the call sites; the sibling
+  `LogRelIntroParamElimProp.v`'s hypothesis `redtm_conv` and its call
+  sites (D3's and D5's `LogicalRelation/Introductions/Pi.v` and
+  `Sigma.v`) go the same way. No headline statement changes.
