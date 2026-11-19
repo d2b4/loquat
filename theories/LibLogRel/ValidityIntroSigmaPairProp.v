@@ -14,8 +14,9 @@
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Validity/Introductions/Sigma.v at commit 9ca549d
     (pairFstValid, pairSndValid, pairCongValid). Moved here from D3's
-    Validity/Introductions/SigmaPair.v and its copy in MLTTTarget, with
-    the terms and the relation made parameters.
+    Validity/Introductions/SigmaPair.v and its copy in MLTTTarget
+    (since 2026-11-19 the section SigmaPair of the Sigma.v beside each),
+    with the terms and the relation made parameters.
 
     System: LibLogRel. Layer: semantic metatheory.
 

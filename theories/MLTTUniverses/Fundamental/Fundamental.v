@@ -21,7 +21,7 @@ From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
 From Loquat.MLTTUniverses.LogicalRelation Require Import Reduction.
 From Loquat.MLTTUniverses.Validity Require Import Structural.
 From Loquat.MLTTUniverses.Validity.Introductions Require Import Universe Pi
-  Lambda Nat Empty Sigma SigmaPair Id Decoding LiftCodes.
+  Lambda Nat Empty Sigma Id Decoding LiftCodes.
 From Loquat.LibLogRel Require Import FundamentalCasesTypingProp
   FundamentalCasesTypingSigIdProp FundamentalCasesTypingCodesProp
   FundamentalCasesConvProp

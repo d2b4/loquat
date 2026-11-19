@@ -134,6 +134,5 @@ identical theories/MLTTTarget/Validity/Introductions/LiftCodes.v theories/MLTTUn
 identical theories/MLTTTarget/Validity/Introductions/Nat.v theories/MLTTUniverses/Validity/Introductions/Nat.v
 identical theories/MLTTTarget/Validity/Introductions/Pi.v theories/MLTTUniverses/Validity/Introductions/Pi.v
 identical theories/MLTTTarget/Validity/Introductions/Sigma.v theories/MLTTUniverses/Validity/Introductions/Sigma.v
-identical theories/MLTTTarget/Validity/Introductions/SigmaPair.v theories/MLTTUniverses/Validity/Introductions/SigmaPair.v
 identical theories/MLTTTarget/Validity/Introductions/Universe.v theories/MLTTUniverses/Validity/Introductions/Universe.v
 identical theories/MLTTTarget/AxiomsTyping.v theories/MLTTUnivalence/AxiomsTyping.v

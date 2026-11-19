@@ -445,15 +445,15 @@ Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Lambda.VTmEq_lam.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Lambda.VTmEq_beta.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Lambda.VTmEq_eta.
 
-From Loquat.MLTTUniverses.Validity.Introductions Require Sigma SigmaPair.
+From Loquat.MLTTUniverses.Validity.Introductions Require Sigma.
 
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Sigma.VTyEq_sig.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Sigma.VTmEq_fst.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Sigma.VTmEq_snd.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Sigma.VTmEq_cSig.
-Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.SigmaPair.VTmEq_pair.
-Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.SigmaPair.VTmEq_fst_beta.
-Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.SigmaPair.VTmEq_snd_beta.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Sigma.VTmEq_pair.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Sigma.VTmEq_fst_beta.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Sigma.VTmEq_snd_beta.
 
 From Loquat.MLTTUniverses.Validity.Introductions Require Id.
 
@@ -833,7 +833,7 @@ Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Universe.VTmEq_cLift.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Universe.VTyEq_El_lift.
 
 From Loquat.MLTTTarget.Validity.Introductions Require Empty Nat Pi Lambda
-  Sigma SigmaPair Id Unit Bool Sum SumElim Decoding LiftCodes
+  Sigma Id Unit Bool Sum SumElim Decoding LiftCodes
   CodesUnitBoolSum.
 
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Nat.VTyEq_nat.
@@ -856,9 +856,9 @@ Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Sigma.VTyEq_sig.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Sigma.VTmEq_fst.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Sigma.VTmEq_snd.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Sigma.VTmEq_cSig.
-Print Assumptions Loquat.MLTTTarget.Validity.Introductions.SigmaPair.VTmEq_pair.
-Print Assumptions Loquat.MLTTTarget.Validity.Introductions.SigmaPair.VTmEq_fst_beta.
-Print Assumptions Loquat.MLTTTarget.Validity.Introductions.SigmaPair.VTmEq_snd_beta.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Sigma.VTmEq_pair.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Sigma.VTmEq_fst_beta.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Sigma.VTmEq_snd_beta.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Id.VTyEq_Id.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Id.VTmEq_refl.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Id.VTmEq_cId.

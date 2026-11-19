@@ -237,7 +237,7 @@ identical theories/MLTTTarget/Validity/Expansion.v theories/MLTTUniverses/Validi
 identical theories/MLTTTarget/Validity/Substitution.v theories/MLTTUniverses/Validity/Substitution.v  imports D5's GenericAll, LogicalRelation/Conversion, LogicalRelation/Definition/Def and more
 identical theories/MLTTTarget/Validity/Validity.v theories/MLTTUniverses/Validity/Validity.v  imports D5's GenericAll, LogicalRelation/Definition/Def, Syntax/All
 
-# D3 and D5, Validity/Introductions/ (10): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, GenericAll and LogicalRelation/Definition/Def.
+# D3 and D5, Validity/Introductions/ (9): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, GenericAll and LogicalRelation/Definition/Def.
 identical theories/MLTTTarget/Validity/Introductions/Decoding.v theories/MLTTUniverses/Validity/Introductions/Decoding.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Escape and more
 identical theories/MLTTTarget/Validity/Introductions/Empty.v theories/MLTTUniverses/Validity/Introductions/Empty.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Escape and more
 identical theories/MLTTTarget/Validity/Introductions/Id.v theories/MLTTUniverses/Validity/Introductions/Id.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Irrelevance and more
@@ -246,7 +246,6 @@ identical theories/MLTTTarget/Validity/Introductions/LiftCodes.v theories/MLTTUn
 identical theories/MLTTTarget/Validity/Introductions/Nat.v theories/MLTTUniverses/Validity/Introductions/Nat.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Escape and more
 identical theories/MLTTTarget/Validity/Introductions/Pi.v theories/MLTTUniverses/Validity/Introductions/Pi.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Irrelevance and more
 identical theories/MLTTTarget/Validity/Introductions/Sigma.v theories/MLTTUniverses/Validity/Introductions/Sigma.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Irrelevance and more
-identical theories/MLTTTarget/Validity/Introductions/SigmaPair.v theories/MLTTUniverses/Validity/Introductions/SigmaPair.v  imports D5's GenericAll, LogicalRelation/Conversion, LogicalRelation/Definition/Def and more
 identical theories/MLTTTarget/Validity/Introductions/Universe.v theories/MLTTUniverses/Validity/Introductions/Universe.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Introductions/Lift and more
 
 # D4 and D5, top level (1): D4 is over D3's terms and its own axioms, D5 over terms that add unit, booleans and sums; these reach them through D5's Syntax/All and GenericTypingRenToWk.
