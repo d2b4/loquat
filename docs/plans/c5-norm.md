@@ -46,19 +46,8 @@ in its commit message.
                 transport's composition by GluingGuardComLine.v's
                 `ggsem_com_subst1`, in parts, in order (the guarded
                 judgments along a substitution of dimensions,
-                GluingGuardDsubst.v, are done):
-                - (n5d5e4c3g2) The data and `sgen_line`: the gluing
-                  data of a pair, NbeSemGuardSdata.v's `cgsdata` with
-                  `A`, `a0` and `a1` judged unguarded at `P :: Γ`, the
-                  path's guarded gluing judgment and its constancy
-                  under the pair's cofibration at each guarded glued
-                  substitution, as GluingGuardIdPair.v's
-                  `ggsem_T_idpair` asks it; ScontrData.v's `sdata` at
-                  each guarded instance; the tube by
-                  GluingGuardSplit.v's `ggsem_T_split`, its instances
-                  typed by ScontrLine.v; `sgen_line` by
-                  GluingGuardComLine.v's `ggsem_com_line`, after
-                  NbeSemGuardSgen.v.
+                GluingGuardDsubst.v, and the data and `sgen_line`,
+                GluingGuardSdata.v and GluingGuardSgen.v, are done):
                 - (n5d5e4c3g3) `scontr_path`, after
                   NbeSemGuardScontr.v: the pair at the singleton type
                   by GluingGuardSigma.v's `ggsem_T_pair_singleton` and
