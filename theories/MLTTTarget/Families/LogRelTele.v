@@ -6,7 +6,8 @@
     context that weakens the family's and at every two prefixes, the
     relation of the next entry instantiated by them. Two lists are
     related along a telescope when each entry is related at the
-    relation of the prefixes before it.
+    relation of the prefixes before it. The identity weakening renames
+    a list to itself ([map_wk_id]).
 
     Source: Written here, following LibLogRel's DomRel
     (LibLogRel/LogRelPiProp.v, adapted from LogRel-Coq at commit
@@ -21,7 +22,7 @@
 
 From Stdlib Require Import List Lia PeanoNat.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
-From Loquat.LibLogRel.Syntax Require Import WellWeakening.
+From Loquat.LibLogRel.Syntax Require Import RenamingLaws WellWeakening WellWeakeningLemmas.
 
 Section Tele.
 
@@ -155,3 +156,13 @@ Proof.
 Qed.
 
 End Tele.
+
+Section WkId.
+
+Context {term : Set} {RenT : Ren1 (nat -> nat) term term} {RLaws : RenamingLaws term}.
+
+(** The identity renames a list to itself. *)
+Lemma map_wk_id {Δ : list term} (ps : list term) : map (ren1 (wk_id (Γ := Δ))) ps = ps.
+Proof. rewrite <- (map_id ps) at 2; apply map_ext; intros t; apply wk_id_ren_on. Qed.
+
+End WkId.

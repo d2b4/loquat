@@ -61,12 +61,6 @@ Local Notation VCtx := (VCtx RedTyEq RedTmEq).
 Local Notation VTyEq := (VTyEq RedTyEq RedTmEq).
 Local Notation VTmEq := (VTmEq RedTyEq RedTmEq).
 
-(** The identity renames a list to itself. *)
-Lemma map_ren_wk_id {Δ : list term} (ts : list term) : map (ren1 (wk_id (Γ := Δ))) ts = ts.
-Proof.
-  rewrite <- (map_id ts) at 2; apply map_ext; intros t; apply wk_id_ren_on.
-Qed.
-
 (** A term under [n] variables is fixed by a substitution lifted over
     them, so substituting after instantiating it is instantiating it by
     the substituted terms. *)
@@ -106,7 +100,7 @@ Proof.
   pose proof (hts Δ σ σ' hσ) as hp.
   pose proof (PreRel_length _ _ _ _ hp) as hl; rewrite !length_map in hl.
   rewrite !map_app; cbn [map]; constructor; [exact hp|].
-  unfold teleRel, optRel, inst_at; rewrite length_map, hT, !map_ren_wk_id, <- !map_app.
+  unfold teleRel, optRel, inst_at; rewrite length_map, hT, !map_wk_id, <- !map_app.
   rewrite <- !inst_subst_scoped
     by (rewrite length_app; first [exact sc | rewrite lenP, <- hl; exact sc]).
   apply (tm_right L L_irr (l' := l)).
@@ -167,7 +161,7 @@ Proof.
   rewrite !Ind_subst.
   pose proof (hInd Δ _ _ wfΔ (hp Δ σ σ' hσ) Δ wk_id (map (subst1 σ) is) (map (subst1 σ') is')
     wfΔ (hi Δ σ σ' (proj1 (VCtx_irrel_prop _ _ hS1 hS2 Δ σ σ') hσ))) as h.
-  rewrite !map_ren_wk_id in h; apply h; rewrite length_map; exact hl.
+  rewrite !map_wk_id in h; apply h; rewrite length_map; exact hl.
 Qed.
 
 End ValidityTele.

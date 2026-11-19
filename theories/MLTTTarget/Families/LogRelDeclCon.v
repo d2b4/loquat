@@ -68,10 +68,6 @@ Local Notation RedTmEq := (RedTmEqL L).
 
 Context {RP : RedRelPER RedTyEq RedTmEq} {RW : RedRelWkVar RedTyEq RedTmEq}.
 
-(** The identity renames a list to itself. *)
-Lemma map_wk_id {Δ : list term} (ps : list term) : map (ren1 (wk_id (Γ := Δ))) ps = ps.
-Proof. rewrite <- (map_id ps) at 2; apply map_ext; intros t; apply wk_id_ren_on. Qed.
-
 Section Decl.
 
 Variables (l : nat) (Γ : list term) (d : nat) (D : decl term) (psL psR : list term).
