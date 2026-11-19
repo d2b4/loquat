@@ -41,9 +41,6 @@ in its commit message.
               NbeSemGuardTransport.v, their model facts, types'
               relations and ties read off GluingGuardEnv.v, in parts, in
               order:
-              - (n5d5e4c3b) Paths: formation, abstraction and
-                application, after NbeSemGuardPath.v and
-                GluingPathRules.v.
               - (n5d5e4c3c) Pairs, after NbeSemGuardSigma.v and
                 GluingSigmaRules.v.
               - (n5d5e4c3d) Identity pairs, after NbeSemGuardId.v and
