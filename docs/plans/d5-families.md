@@ -33,7 +33,17 @@ being Tarski's; and λ carries its domain, as D5's does.
   experiment's verdict lists as not shown, here as the owner's
   decision of 2026-11-17 asks: the family's meaning at related
   parameters, by induction on the signature, and the motive's and
-  branches' meanings from their computed types.
+  branches' meanings from their computed types. Its parts:
+  - (i6b) The motive's and branches' meanings: their computed types
+    (`motive_ty`, `branch_ty`, `ih_tele`) reducible at related
+    parameters, so that `LibLogRel`'s `appsTerm`, with
+    `Families/LogRelApps.v`'s `PisRel_apps`, applies them to related
+    indices, constructor arguments and induction hypotheses.
+  - (i6c) The family's meaning at related parameters, by induction on
+    the signature: the former's reducibility from the case's premises
+    (`IndRedAdequate`) at the declaration's telescopes.
+  - (i6d) Validity of the four rules (former, constructor, eliminator,
+    ι), from (i6b) and (i6c).
 - (i7) The assembly, the row D5-Ind: its closed syntax with D5's
   formers and the three forms, its judgments, its logical relation
   with the family's case, and the proofs that dispatch to the cases,
