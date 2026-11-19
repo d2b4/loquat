@@ -10,8 +10,8 @@ The pilots (p1) and (p1b) of [`cubical-reuse.md`](cubical-reuse.md)
 and its part (p3), which ran before the parts below (owner decisions of
 2026-11-13, decisions.md), are done.
 Norm finishes by copy and edit (owner decision of 2026-11-16,
-decisions.md, item 1): of C4's files only `GluingFundamental.v` and
-`Soundness.v` are left to copy, the rest being new. Checkpoint: if
+decisions.md, item 1): of C4's files only
+`Soundness.v` is left to copy, the rest being new. Checkpoint: if
 Norm is still open after about 120 commits whose subject begins
 "C5:", counted after `e8175606`
 (`git log --oneline e8175606..main | grep -c ' C5:'`), the batch that
@@ -23,20 +23,6 @@ in its commit message.
   normal form of `NormalForms.v`, and under hypotheses a normal tree;
   with `audit/cells.txt`'s C5 Norm line. Its parts, in order, after
   C4's files of the same names:
-  - (n5d) The gluing relation and its laws, C4's `Gluing*.v`, in
-    parts, in order (C4's import order of its `Gluing*.v` files):
-    - (n5d5) The rules, C4's files from `GluingBranch.v` to
-      `GluingFundamental.v`, with the rules of C5's new types, in parts,
-      in order (C4's import order of the files that
-      `GluingFundamental.v` needs):
-      - (n5d5e) After the rules of the natural numbers, the empty type,
-        unit, sums and identity types, new:
-        - (n5d5e5) The fundamental lemma (`GluingFundamental.v`).
-          `gsem_T_idpair` and `gsem_T_idJ` take the endpoints' gluing
-          (`gsem_tm a0 A`, `gsem_tm a1 A`): the motive's clause at
-          identity types holds it, read at `T_idpair`'s and `T_idJ`'s
-          premise `wf_ty phi Gamma (TId A a0 a1)`, as C4's `gsem_wf`
-          holds a Glue type's parts.
   - (n5e) Soundness and normalization, C4's `Soundness.v` and the
     files that read it. The batch that copies `FaceNormalization.v`,
     which C4's audit line for Norm needs, adds it to the exemption of

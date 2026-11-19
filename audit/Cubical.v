@@ -2083,6 +2083,10 @@ Print Assumptions Loquat.CartesianTarget.GluingIdRules.gsem_T_cid.
 Print Assumptions Loquat.CartesianTarget.GluingIdPairRule.gsem_T_idpair.
 Print Assumptions Loquat.CartesianTarget.GluingIdJRule.gsem_T_idJ.
 
+From Loquat.CartesianTarget Require GluingFundamental.
+
+Print Assumptions Loquat.CartesianTarget.GluingFundamental.gsem_fundamental.
+
 (** * Certificates of the Norm cells of section 7 *)
 
 From Loquat.Certificates Require NormCubical.
