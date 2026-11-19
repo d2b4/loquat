@@ -6,10 +6,12 @@
     former, the instances of the declaration's telescopes and the
     related lists agree at the two ([tyAt_move], [inst_at_move]); the
     case's relations hold at weakenings equal as renamings ([TeleExt]).
-    With the relation's monotonicity along a weakening
-    (Families/LogRelIndTmMon.v), the family's case's term relation
-    weakens to the weakened data ([IndRedTmEqTop_wk]). Part (i5b) of
-    docs/plans/d5-families.md.
+    Conversely, terms related at the weakened data are related at the
+    data itself ([IndRedTmEq_unmove]). With the relation's
+    monotonicity along a weakening (Families/LogRelIndTmMon.v), the
+    family's case's term relation weakens to the weakened data
+    ([IndRedTmEqTop_wk]). Part (i5b) of docs/plans/d5-families.md, and
+    the converse, of part (i6d2b2).
 
     Source: Written here, following LibLogRel's weakening of the term
     relations of its cases (LibLogRel/LogRelWeakeningCasesProp.v),
@@ -113,6 +115,52 @@ Proof.
       exact (eD k r _ _ _ _ _ _ _ (fun x => eq_sym (e' x)) ha).
   - intros Δ' σρ is n n' tn tn' c σ e.
     rewrite (tyAt_move σρ σ is e) in tn, tn', c; apply neReq; assumption.
+Qed.
+
+Lemma PreRel_unmove {Δ'} (R : TeleRel Γ) (σρ : Δ' ≤ Γ) (σ : Δ' ≤ Δ) ts us :
+  TeleExt R -> σρ =1 σ ∘w ρ -> PreRel (TeleWk ρ R) σ ts us -> PreRel R σρ ts us.
+Proof.
+  intros hR e h; apply (PreRel_ext R (σ ∘w ρ) σρ ts us hR (fun x => eq_sym (e x))).
+  exact (proj1 (PreRel_TeleWk ρ R σ ts us) h).
+Qed.
+
+(** Conversely, terms related at the weakened data are related at the
+    data itself. *)
+Theorem IndRedTmEq_unmove Δ' (σ : Δ' ≤ Δ) is t u :
+  IndRedTmEqW Δ' σ is t u ->
+  forall σρ : Δ' ≤ Γ, σρ =1 σ ∘w ρ ->
+  IndRedTmEq d D psL RI RA RD Δ' σρ is t u.
+Proof.
+  intros H; revert Δ' σ is t u H.
+  apply (IndRedTmEq_mut_ind d D (map (ren1 ρ) psL) (TeleWk ρ RI) (fun k => TeleWk ρ (RA k))
+    (fun k r => TeleWk ρ (RD k r))
+    (fun Δ' σ is t u _ => forall σρ : Δ' ≤ Γ, σρ =1 σ ∘w ρ ->
+      IndRedTmEq d D psL RI RA RD Δ' σρ is t u)
+    (fun Δ' σ is t u _ => forall σρ : Δ' ≤ Γ, σρ =1 σ ∘w ρ ->
+      IndPropEq d D psL RI RA RD Δ' σρ is t u)).
+  - intros Δ' σ is t u nfL nfR redL redR eq prop IH σρ e.
+    rewrite <- (tyAt_move σρ σ is e) in redL, redR, eq.
+    econstructor; [exact redL|exact redR|exact eq|exact (IH σρ e)].
+  - intros Δ' σ is k c ps ps' xs xs' ys ys' hc pL pR aR aRW aL rL rR lL lR fR IHf iR IHi σρ e.
+    eapply conReq with (c := c); [exact hc|..].
+    + rewrite (map_ren_move σρ σ e); exact pL.
+    + rewrite (map_ren_move σρ σ e); exact pR.
+    + exact (PreRel_unmove (RA k) σρ σ xs xs' (eA k) e aR).
+    + intros Δ'' ρ' wf.
+      exact (PreRel_unmove (RA k) _ _ _ _ (eA k) (wk_comp_move σρ σ ρ' e) (aRW Δ'' ρ' wf)).
+    + exact aL.
+    + rewrite (inst_at_move σρ σ xs e); exact (PreRel_unmove RI σρ σ _ _ eI e rL).
+    + rewrite (inst_at_move σρ σ xs' e); exact (PreRel_unmove RI σρ σ _ _ eI e rR).
+    + exact lL.
+    + exact lR.
+    + intros r ix hr; rewrite (inst_at_move σρ σ xs e); exact (IHf r ix hr σρ e).
+    + intros r T ix hr Δ'' ρ' a a' wf ha.
+      pose proof (wk_comp_move σρ σ ρ' e) as e'.
+      rewrite (inst_at_move _ _ _ e').
+      refine (IHi r T ix hr Δ'' ρ' a a' wf _ _ e').
+      exact (eD k r _ _ _ _ _ _ _ e' ha).
+  - intros Δ' σ is n n' tn tn' c σρ e.
+    rewrite <- (tyAt_move σρ σ is e) in tn, tn', c; apply neReq; assumption.
 Qed.
 
 (** Related at [ρ] itself, they are related at the identity of the

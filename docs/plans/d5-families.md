@@ -40,35 +40,18 @@ being Tarski's; and λ carries its domain, as D5's does.
   branches' types are reducible at related parameters
   (`LogRelMotive.v`'s `motive_ty_red`, `LogRelBranchTy.v`'s
   `branch_ty_red`), the constructor applied to related arguments
-  related at the family a hypothesis that the dispatch discharges. Its
-  open parts:
+  related at the family by the case's term relation
+  (`LogRelDeclConRed.v`'s `con_red`, given the constructor's typing and
+  conversion and the parameters' conversion, which the dispatch
+  discharges). Its open parts:
   - (i6d) Validity of the four rules (former, constructor, eliminator,
     ι), from the motive's and branches' types and the family's formers
     at related parameters and indices (`LogRelIndRed.v`'s
     `decl_ind_red`, over a valid declaration, and `sig_ind_red`, by
     induction on the signature). The motive's and branch types at a
     valid declaration's related parameters are `LogRelDeclTy.v`'s
-    `motive_ty_valid` and `branch_ty_valid`. Its open parts:
-    - (i6d2) The constructor's reducibility: a constructor applied to
-      related parameters and arguments related at the family, by the
-      term relation of the family's case (`LogRelIndTm.v`'s
-      `IndRedTmEqTop`), the relation `L` taking the case's term
-      relation as a hypothesis; it discharges `branch_ty_valid`'s
-      `conRel`. Its open part:
-      - (i6d2b2) At a valid declaration's related parameters, the left
-        constructor at the family's left former and the case's
-        relations, by `LogRelDeclCon.v`'s `caseRel_iff` (its hypothesis
-        `ind_rel`, that `L` takes the case's term relation), whose
-        clause `conReq` takes `con_args`, `con_args_wk`, `con_ret_l`,
-        `con_ret_r` and `con_fin` there; what remains: the infinitary
-        recursive arguments, from their entry's Π relation applied
-        under a weakening to points related at the domain's relation
-        (`inf_cod`), moved from the case at `Δ'` to the case at
-        `ρ' ∘w wk_id` by `LogRelIndTmMove.v`'s `IndRedTmEq_move`; the
-        parameters' conversion, the constructors' typing and
-        conversion as hypotheses; then `conRel`, by
-        `LogRelDeclTy.v`'s `tm_left`, and `branch_ty_valid` without
-        it.
+    `motive_ty_valid` and `LogRelDeclConRed.v`'s
+    `branch_ty_valid_con`. Its open parts:
     - (i6d3) The eliminator's reducibility: the eliminator at terms
       related at the family related at the motive's instance, by
       induction on the term relation (`IndRedTmEq`): a neutral
@@ -81,7 +64,8 @@ being Tarski's; and λ carries its domain, as D5's does.
       `ValidityProp.v` (`VTyEq`, `VTmEq`): under related
       substitutions, the parameters', indices' and arguments' validity
       giving lists related at the canonical relations, a valid
-      declaration at the substituted parameters, and (i6d1) to (i6d3).
+      declaration at the substituted parameters, (i6d3), and the
+      constructor's relation (`con_red`).
 - (i7) The assembly, the row D5-Ind: its closed syntax with D5's
   formers and the three forms, its judgments, its logical relation
   with the family's case, and the proofs that dispatch to the cases,
