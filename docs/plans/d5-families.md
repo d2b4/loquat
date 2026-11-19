@@ -66,12 +66,10 @@ being Tarski's; and λ carries its domain, as D5's does.
       `VTele_snoc` and `VTele_all`) carry the parameters, indices and
       arguments, and the former's validity is `VTyEq_Ind` there,
       given the formers' reducibility at related parameters
-      (`sig_ind_red`'s conclusion). Its open parts:
-      - (i6d4b) The constructor's validity: arguments valid along the
-        constructor's argument telescope related at the branch
-        relation (`branch_rel`) that `con_red` reads, the recursive
-        ones at the family's case, and `con_red` under related
-        substitutions.
+      (`sig_ind_red`'s conclusion); the constructor's validity is
+      `Families/ValidityCon.v`'s `VTmEq_Con`, given the constructor's
+      judgments that `con_red` takes (`ConJudg`), discharged in (i7).
+      Its open parts:
       - (i6d4c) The eliminator's validity: the motive, branches and
         scrutinee valid, `elim_rel` under related substitutions, its
         section hypotheses discharged from the eliminator's rules at
