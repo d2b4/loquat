@@ -83,7 +83,6 @@ identical theories/MLTTSigmaId/TypingProperties/DeclarativeInstance.v theories/M
 identical theories/MLTTSigmaId/TypingProperties/Substitution.v theories/MLTTSigmaId_WeakJ/TypingProperties/Substitution.v
 identical theories/MLTTSigmaId/TypingProperties/TypeConstructors.v theories/MLTTSigmaId_WeakJ/TypingProperties/TypeConstructors.v
 identical theories/MLTTSigmaId/Validity/Escape.v theories/MLTTSigmaId_WeakJ/Validity/Escape.v
-identical theories/MLTTSigmaId/Validity/Introductions/Lambda.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Lambda.v
 identical theories/MLTTSigmaId/Validity/Introductions/Sigma.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Sigma.v
 identical theories/MLTTTarget/AlgorithmicExamples.v theories/MLTTUniverses/AlgorithmicExamples.v
 identical theories/MLTTTarget/Examples.v theories/MLTTUniverses/Examples.v

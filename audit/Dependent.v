@@ -195,14 +195,14 @@ Print Assumptions Loquat.MLTTSigmaId.Validity.Escape.escapeValidTm.
 Print Assumptions Loquat.MLTTSigmaId.Validity.Escape.wkValidTm.
 Print Assumptions Loquat.MLTTSigmaId.Validity.Escape.substSTm.
 
-From Loquat.MLTTSigmaId.Validity.Introductions Require Lambda Sigma IdElim.
+From Loquat.MLTTSigmaId.Validity.Introductions Require Sigma IdElim.
 
 Print Assumptions Loquat.MLTTSigmaId.Validity.Escape.varnValid.
-Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Lambda.PiValidU.
-Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Lambda.appValid.
-Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Lambda.lamValid.
-Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Lambda.betaValid.
-Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Lambda.etaValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Sigma.PiValidU.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Sigma.appValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Sigma.lamValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Sigma.betaValid.
+Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Sigma.etaValid.
 Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Sigma.natElimValid.
 Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Sigma.natElimSuccValid.
 Print Assumptions Loquat.MLTTSigmaId.Validity.Introductions.Sigma.emptyElimValid.
@@ -1067,14 +1067,14 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Escape.wkValidTm.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Escape.substSTm.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.LogicalRelation.Introductions.Id.idElimCompCongRed.
 
-From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Lambda Sigma IdElim.
+From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Sigma IdElim.
 
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Escape.varnValid.
-Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Introductions.Lambda.PiValidU.
-Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Introductions.Lambda.appValid.
-Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Introductions.Lambda.lamValid.
-Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Introductions.Lambda.betaValid.
-Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Introductions.Lambda.etaValid.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Introductions.Sigma.PiValidU.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Introductions.Sigma.appValid.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Introductions.Sigma.lamValid.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Introductions.Sigma.betaValid.
+Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Introductions.Sigma.etaValid.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Introductions.Sigma.natElimValid.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Introductions.Sigma.natElimSuccValid.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ.Validity.Introductions.Sigma.emptyElimValid.

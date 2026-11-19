@@ -1,21 +1,28 @@
-(** Validity of the natural numbers, of zero and successor, and of
-    the recursor with its computation rules, and of the empty type and
-    of its eliminator; then of the rules for Σ types: the type former
-    and its congruence, at a type level and in the universe, the
-    projections, the projections of a pair computing to its components,
-    pairs and their congruence, and η for Σ types.
+(** Validity of the rules for Π types: the type former as a term of the
+    universe, abstraction and its congruence, β-reduction, application
+    and its congruence, and η (η-expansion, and equality of functions
+    that agree on a fresh variable); then of the natural numbers, of
+    zero and successor, and of the recursor with its computation rules,
+    and of the empty type and of its eliminator; then of the rules for
+    Σ types: the type former and its congruence, at a type level and in
+    the universe, the projections, the projections of a pair computing
+    to its components, pairs and their congruence, and η for Σ types.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
-    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
-    theories/Validity/Introductions/Nat.v and Empty.v (the first part)
-    and theories/Validity/Introductions/Sigma.v (the rest) at commit
-    9ca549d. The lemmas are generic over the terms and come from
-    LibLogRel.ValidityIntroNat, LibLogRel.ValidityIntroEmpty,
-    LibLogRel.ValidityIntroSigma (up to section ProjRed) and
-    LibLogRel.ValidityIntroSigmaPair (its section PairRed), which this
-    file re-exports; natElimValid, natElimSuccValid, emptyElimValid,
-    SigValidU, fstValid, sndValid, pairCongValid and sigEtaValid,
-    headline theorems, are restated here and proved by the library's.
+    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), at commit 9ca549d:
+    files theories/Validity/Introductions/Pi.v, Lambda.v and
+    Application.v (the first part, on Π types), Nat.v and Empty.v (the
+    second part) and Sigma.v (the rest). The lemmas are generic over
+    the terms and come from LibLogRel.ValidityIntroPi,
+    LibLogRel.ValidityIntroLambda, LibLogRel.ValidityIntroNat,
+    LibLogRel.ValidityIntroEmpty, LibLogRel.ValidityIntroSigma (up to
+    section ProjRed) and LibLogRel.ValidityIntroSigmaPair (its section
+    PairRed), which this file re-exports, and from
+    LibLogRel.ValidityIntroApplication and LibLogRel.ValidityIntroEta;
+    PiValidU, lamValid, betaValid, appValid, etaValid, natElimValid,
+    natElimSuccValid, emptyElimValid, SigValidU, fstValid, sndValid,
+    pairCongValid and sigEtaValid, headline theorems, are restated here
+    and proved by the library's.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
 
@@ -25,13 +32,73 @@
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
-From Loquat.LibLogRel Require Import ValidityDef.
+From Loquat.LibLogRel Require Import ValidityDef ValidityIntroUniverse.
 From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Escape.
-From Loquat.LibLogRel Require Import ValidityIntroUniverse.
+From Loquat.LibLogRel Require Export ValidityIntroPi ValidityIntroLambda.
+From Loquat.LibLogRel Require ValidityIntroApplication ValidityIntroEta.
 From Loquat.LibLogRel Require Export ValidityIntroNat ValidityIntroEmpty.
 From Loquat.LibLogRel Require Export ValidityIntroSigma ValidityIntroSigmaPair.
 
 Set Universe Polymorphism.
+
+(** * Π types *)
+
+Lemma PiValidU `{GenericTypingProperties} {Γ Γ' F F' G G'}
+  (VΓ : [||-v Γ ≅ Γ'])
+  (VF : [ Γ ||-v< one > F ≅ F' | VΓ ])
+  (VΓF := validSnoc VΓ VF)
+  (VU : [ Γ ||-v< one > U | VΓ ])
+  (VU' : [ Γ ,, F ||-v< one > U | VΓF ])
+  (VFU : [ Γ ||-v< one > F ≅ F' : U | VΓ | VU ])
+  (VGU : [ Γ ,, F ||-v< one > G ≅ G' : U | VΓF | VU' ]) :
+  [ Γ ||-v< one > tProd F G ≅ tProd F' G' : U | VΓ | UValid VΓ ].
+Proof. exact (ValidityIntroPi.PiValidU VΓ VF VU VU' VFU VGU). Qed.
+
+Section LambdaValid.
+Context `{GenericTypingProperties} {Γ Γ' F F' G G' l}
+  {VΓ : [||-v Γ ≅ Γ']}
+  (VF : [Γ ||-v<l> F ≅ F' | VΓ])
+  (VΓF := validSnoc VΓ VF)
+  (VG : [Γ ,, F ||-v<l> G ≅ G' | VΓF])
+  (VΠFG := PiValid VΓ VF VG).
+
+Lemma lamValid {t t'} (Vtt' : [Γ ,, F ||-v<l> t ≅ t' : G | VΓF | VG]) :
+  [Γ ||-v<l> tLambda F t : tProd F G | VΓ | VΠFG ].
+Proof. exact (ValidityIntroLambda.lamValid VF VG Vtt'). Qed.
+
+Lemma betaValid {t t' a a'} (Vt : [Γ ,, F ||-v<l> t ≅ t' : G | VΓF | VG])
+  (Va : [Γ ||-v<l> a ≅ a' : F | VΓ | VF]) :
+  [Γ ||-v<l> tApp (tLambda F t) a ≅ t[a..] : G[a..] | VΓ | substS VG Va].
+Proof. exact (ValidityIntroLambda.betaValid VF VG Vt Va). Qed.
+
+End LambdaValid.
+
+Lemma appValid `{GenericTypingProperties} {Γ F G t u l}
+  {VΓ : [||-v Γ]}
+  {VΠFG : [Γ ||-v<l> tProd F G | VΓ]}
+  (Vt : [Γ ||-v<l> t : tProd F G | VΓ | VΠFG])
+  (Vu : [Γ ||-v<l> u : F | VΓ | _])
+  (VGu := substSΠ VΠFG Vu) :
+  [Γ ||-v<l> tApp t u : G[u..] | VΓ | VGu].
+Proof. exact (ValidityIntroApplication.appValid Vt Vu). Qed.
+
+Section EtaValid.
+Context `{GenericTypingProperties}.
+
+Context {Γ F G l}
+  {VΓ : [||-v Γ]}
+  (VF : [Γ ||-v<l> F | VΓ])
+  (VΓF := validSnoc VΓ VF)
+  (VG : [Γ ,, F ||-v<l> G | VΓF])
+  (VΠFG := PiValid VΓ VF VG).
+
+Lemma etaValid {f} (ρ := @wk1 Γ F)
+  (Vf : [Γ ||-v<l> f : tProd F G | VΓ | VΠFG ]) :
+  [Γ ||-v<l> (tLambda F (eta_expand f)) ≅ f : tProd F G | VΓ | VΠFG].
+Proof. exact (ValidityIntroEta.etaValid VF VG Vf). Qed.
+
+End EtaValid.
+
 
 (** * The natural numbers and the empty type *)
 
