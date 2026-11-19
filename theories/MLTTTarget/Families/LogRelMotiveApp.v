@@ -92,23 +92,6 @@ Proof.
     rewrite <- app_assoc; reflexivity.
 Qed.
 
-(** Lists related along a telescope: each entry at the relation of
-    the prefixes before it. *)
-Lemma PreRel_nth {Γ} (R : TeleRel Γ) {Δ} (ρ : Δ ≤ Γ) ts us : PreRel R ρ ts us ->
-  forall j, j < length ts -> PreRel R ρ (firstn j ts) (firstn j us) /\
-    R Δ ρ (firstn j ts) (firstn j us) (nth j ts fam_dflt) (nth j us fam_dflt).
-Proof.
-  induction 1 as [|ts us t u hp IH r]; intros j hj; cbn in hj; [lia|].
-  assert (hl := PreRel_length R ρ ts us hp); rewrite length_app in hj; cbn in hj.
-  destruct (Nat.lt_ge_cases j (length ts)) as [hj'|hj'].
-  - rewrite !firstn_app, !app_nth1 by lia.
-    replace (j - length ts) with 0 by lia; replace (j - length us) with 0 by lia.
-    cbn [firstn]; rewrite !app_nil_r; apply IH; exact hj'.
-  - replace j with (length ts) by lia.
-    rewrite firstn_app, Nat.sub_diag, firstn_all, nth_middle, hl, firstn_app, Nat.sub_diag,
-      firstn_all, nth_middle; cbn [firstn]; rewrite !app_nil_r; split; assumption.
-Qed.
-
 Section Rel.
 
 Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
@@ -232,7 +215,7 @@ Proof.
     - rewrite nth_error_app1 in hT by exact hj.
       rewrite firstn_app, !app_nth1 by lia.
       replace (j - length is) with 0 by lia; cbn [firstn]; rewrite app_nil_r.
-      destruct (PreRel_nth RI ρ is is' hp j ltac:(lia)) as (hpre & hr).
+      destruct (PreRel_nth RI ρ is is' fam_dflt hp j ltac:(lia)) as (hpre & hr).
       assert (hT' : nth_error (d_idx D) (length (firstn j is)) = Some T)
         by (rewrite length_firstn, Nat.min_l by lia; exact hT).
       exact (idxTm Δ ρ _ _ T _ _ wfΔ hpre hT' hr).

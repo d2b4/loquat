@@ -19,7 +19,7 @@
 
     License: MIT. *)
 
-From Stdlib Require Import List Lia.
+From Stdlib Require Import List Lia PeanoNat.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import WellWeakening.
 
@@ -89,6 +89,37 @@ Proof.
   rewrite length_app in hn; cbn in hn.
   assert (H' : PreRel R' ρ ts us) by (apply IH; lia).
   constructor; [exact H'|apply h; [lia|exact H|exact H'|exact r]].
+Qed.
+
+(** Lists related along a telescope: each entry at the relation of
+    the prefixes before it. *)
+Lemma PreRel_nth {Γ} (R : TeleRel Γ) {Δ} (ρ : Δ ≤ Γ) ts us (dflt : term) : PreRel R ρ ts us ->
+  forall j, j < length ts -> PreRel R ρ (firstn j ts) (firstn j us) /\
+    R Δ ρ (firstn j ts) (firstn j us) (nth j ts dflt) (nth j us dflt).
+Proof.
+  induction 1 as [|ts us t u hp IH r]; intros j hj; cbn in hj; [lia|].
+  assert (hl := PreRel_length R ρ ts us hp); rewrite length_app in hj; cbn in hj.
+  destruct (Nat.lt_ge_cases j (length ts)) as [hj'|hj'].
+  - rewrite !firstn_app, !app_nth1 by lia.
+    replace (j - length ts) with 0 by lia; replace (j - length us) with 0 by lia.
+    cbn [firstn]; rewrite !app_nil_r; apply IH; exact hj'.
+  - replace j with (length ts) by lia.
+    rewrite firstn_app, Nat.sub_diag, firstn_all, nth_middle, hl, firstn_app, Nat.sub_diag,
+      firstn_all, nth_middle; cbn [firstn]; rewrite !app_nil_r; split; assumption.
+Qed.
+
+
+(** The prefixes of related lists of one length are related. *)
+Lemma PreRel_firstn {Γ} (R : TeleRel Γ) {Δ} (ρ : Δ ≤ Γ) ts us j :
+  PreRel R ρ ts us -> PreRel R ρ (firstn j ts) (firstn j us).
+Proof.
+  induction 1 as [|ts us t u H IH r]; [rewrite !firstn_nil; constructor|].
+  pose proof (PreRel_length R ρ ts us H) as e.
+  destruct (Nat.le_gt_cases j (length ts)) as [le|gt].
+  - rewrite !firstn_app, <- e; replace (j - length ts) with 0 by lia.
+    rewrite !app_nil_r; exact IH.
+  - rewrite !firstn_all2 by (rewrite length_app; cbn; lia).
+    constructor; [exact H|exact r].
 Qed.
 
 (** [TeleFlip R]: the relations [R] with their two sides swapped, the

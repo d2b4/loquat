@@ -30,7 +30,7 @@ From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws PiLaws FormerLaws
   Lifts RawWeakening WellWeakening.
 From Loquat.MLTTTarget.Families Require Import Schema Scoping SchemaLaws LogRelTele LogRelInd
-  LogRelIndWk LogRelMotive LogRelMotiveApp MotiveInst BranchTele BranchInst BranchScoped.
+  LogRelIndWk LogRelMotive MotiveInst BranchTele BranchInst BranchScoped.
 Import UnscopedNotations.
 
 Section Branch.
@@ -84,22 +84,6 @@ Proof.
   exact h'.
 Qed.
 
-Lemma PreRel_firstn {Δ} (R : TeleRel Γ) (ρ : Δ ≤ Γ) xs xs' j : PreRel R ρ xs xs' -> j <= length xs ->
-  PreRel R ρ (firstn j xs) (firstn j xs').
-Proof.
-  intros h hj; destruct (Nat.lt_ge_cases j (length xs)) as [lt|ge];
-    [exact (proj1 (PreRel_nth R ρ xs xs' h j lt))|].
-  pose proof (PreRel_length R ρ xs xs' h) as e.
-  rewrite !firstn_all2 by lia; exact h.
-Qed.
-
-Lemma branch_tele_arg j T : nth_error (c_args c) j = Some T -> nth_error (branch_tele d D c) j = Some T.
-Proof.
-  intros h; pose proof (nth_error_Some (c_args c) j) as e; rewrite h in e.
-  assert (hj : j < n) by (apply e; discriminate).
-  unfold branch_tele, arg_tele; cbv zeta; rewrite <- app_assoc, nth_error_app1 by exact hj; exact h.
-Qed.
-
 (** * The non-recursive arguments *)
 
 Variable RA : TeleRel Γ.
@@ -112,9 +96,6 @@ Hypothesis argRed : forall Δ (ρ : Δ ≤ Γ) xs xs' T, [|- Δ] -> PreRel RA ρ
   nth_error (c_args c) (length xs) = Some T ->
   RedTyEq l Δ T[inst_at ρ psL xs] T[inst_at ρ psR xs'].
 
-Lemma inst_at_cons {Δ} (ρ : Δ ≤ Γ) P ps xs : inst_at ρ (P :: ps) xs = inst (P⟨ρ⟩ :: map (ren1 ρ) ps ++ xs).
-Proof. reflexivity. Qed.
-
 Lemma branch_rel_args Δ (ρ : Δ ≤ Γ) xs xs' : [|- Δ] -> PreRel branch_rel ρ xs xs' -> length xs <= n ->
   PreRel RA ρ xs xs'.
 Proof.
@@ -122,7 +103,7 @@ Proof.
   intros ts us hl _ hA t u r.
   destruct (nth_error (c_args c) (length ts)) as [T|] eqn:eT; [|apply nth_error_None in eT; lia].
   apply (argRel Δ ρ ts us T t u wfΔ hA eT).
-  specialize (r T (branch_tele_arg _ _ eT)); rewrite inst_at_cons in r.
+  specialize (r T (branch_tele_arg d D c _ _ eT)); rewrite inst_at_cons in r.
   rewrite (branch_inst_arg D c (map (ren1 ρ) psL) PL⟨ρ⟩ ts T hc) in r
     by (rewrite ?length_map; assumption).
   exact r.
@@ -158,7 +139,7 @@ Lemma branch_rel_argsn Δ (ρ : Δ ≤ Γ) xs xs' : [|- Δ] -> PreRel branch_rel
   PreRel RA ρ (firstn n xs) (firstn n xs').
 Proof.
   intros wfΔ h hn; apply (branch_rel_args Δ ρ); [exact wfΔ| |rewrite length_firstn; lia].
-  exact (PreRel_firstn _ ρ xs xs' n h hn).
+  exact (PreRel_firstn _ ρ xs xs' n h).
 Qed.
 
 Lemma branch_ent_fin Δ (ρ : Δ ≤ Γ) xs xs' r ix : [|- Δ] -> PreRel branch_rel ρ xs xs' ->
@@ -177,29 +158,6 @@ Proof.
 Qed.
 
 (** * The infinitary recursive arguments *)
-
-Lemma lift1_subst_scons (a p : term) (ξ : nat -> nat) : (lift_by 1 p)[a .: ξ >> ids] = p⟨ξ⟩.
-Proof.
-  rewrite lift_by_as_subst, subst_comp, ren_as_subst; apply subst_ext; intros i; unfold funcomp.
-  rewrite subst_var; reflexivity.
-Qed.
-
-Lemma upn1_inst_scons L (a : term) (ξ : nat -> nat) t : scoped (S (length L)) t ->
-  t[upn_subst 1 (inst L)][a .: ξ >> ids] = t[inst (map (ren1 ξ) L ++ a :: nil)].
-Proof.
-  intros st; rewrite subst_comp; apply st; intros [|i] hi; unfold funcomp, inst; rewrite inst_from_snoc.
-  - rewrite upn_subst_low by lia; rewrite subst_var; reflexivity.
-  - change (S i) with (1 + i); rewrite upn_subst_high, (lift1_subst_scons a _ ξ : (lift_by 1 _)[a .: (fun x => ids (ξ x))] = _); cbn [scons Nat.add].
-    rewrite ren_as_subst, (inst_from_subst 0 0 (ξ >> ids) L i) by (cbn in hi; lia).
-    f_equal; apply map_ext; intros u; symmetry; apply ren_as_subst.
-Qed.
-
-Lemma rec_inf_scoped r A ix : nth_error (c_recs c) r = Some (Some A, ix) ->
-  scoped (n + np) A /\ Forall (scoped (S (n + np))) ix.
-Proof.
-  intros er; destruct hc as (_ & hr & _).
-  exact (proj1 (Forall_forall _ _) hr _ (nth_error_In _ _ er)).
-Qed.
 
 Lemma inf_cod {Δ Δ'} (ρ : Δ ≤ Γ) (ρ' : Δ' ≤ Δ) ps xs ix (a : term) : length ps = np -> length xs = n ->
   Forall (scoped (S (n + np))) ix ->
@@ -241,7 +199,7 @@ Lemma branch_ent_inf Δ (ρ : Δ ≤ Γ) xs xs' r A ix : [|- Δ] -> PreRel branc
     (lift_by r (rec_ty d D n (Some A, ix)))[inst_at ρ (PR :: psR) xs'].
 Proof.
   intros wfΔ h er hl; pose proof (PreRel_length _ ρ xs xs' h) as e.
-  destruct (rec_inf_scoped r A ix er) as (sA & six).
+  destruct (rec_inf_scoped D c r A ix hc er) as (sA & six).
   rewrite !inst_at_cons.
   rewrite (branch_inst_inf d D c (map (ren1 ρ) psL) PL⟨ρ⟩ xs A ix r hc),
     (branch_inst_inf d D c (map (ren1 ρ) psR) PR⟨ρ⟩ xs' A ix r hc) by (rewrite ?length_map, <- ?e; assumption).

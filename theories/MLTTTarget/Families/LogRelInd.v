@@ -73,6 +73,11 @@ Definition IndRedTy_outTy {Γ A B} (IA : IndRedTy Γ A B) : term :=
 Definition inst_at {Γ Δ : list term} (ρ : Δ ≤ Γ) (ps xs : list term) : nat -> term :=
   inst (map (ren1 ρ) ps ++ xs).
 
+(** [inst_at] at parameters headed by the motive. *)
+Lemma inst_at_cons {Γ Δ : list term} (ρ : Δ ≤ Γ) P ps xs :
+  inst_at ρ (P :: ps) xs = inst (ren1 ρ P :: map (ren1 ρ) ps ++ xs).
+Proof. reflexivity. Qed.
+
 Section Adequate.
 
 Variables (Γ : list term) (A B : term) (IA : IndRedTy Γ A B).

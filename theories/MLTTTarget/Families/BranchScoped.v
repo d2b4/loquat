@@ -6,8 +6,10 @@
     the motive, the parameters and the [j] entries before it
     ([branch_tele_scoped]), and the codomain under them all
     ([branch_cod_scoped]), as LogRelMotive.v's [tele_red] asks of the
-    telescope and the codomain it is given. Part (i6b3c1) of
-    docs/plans/d5-families.md.
+    telescope and the codomain it is given; and a constructor's
+    infinitary recursive argument has its domain under the arguments
+    and the parameters, its indices under one more variable
+    ([rec_inf_scoped]). Part (i6b3c1) of docs/plans/d5-families.md.
 
     Source: Written here, for the branch types of Families/Schema.v.
 
@@ -73,6 +75,16 @@ Qed.
 Variables (d : nat) (D : decl term).
 
 Local Notation np := (length (d_pars D)).
+
+(** A constructor's infinitary recursive argument: its domain is
+    scoped under the arguments and the parameters, its indices under
+    one more variable. *)
+Lemma rec_inf_scoped c r A ix : ctor_scoped np c -> nth_error (c_recs c) r = Some (Some A, ix) ->
+  scoped (length (c_args c) + np) A /\ Forall (scoped (S (length (c_args c) + np))) ix.
+Proof.
+  intros hc er; destruct hc as (_ & hr & _).
+  exact (proj1 (Forall_forall _ _) hr _ (nth_error_In _ _ er)).
+Qed.
 
 (** An instantiation of the parameters by their own variables, under
     [n] binders, leaves an index or a domain unchanged. *)

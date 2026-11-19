@@ -7,7 +7,8 @@
     [P :: ps] ([branch_ty_tele]), so that LogRelMotiveApp.v's
     [PisRel_inst] applies to it; the telescope's entries are an
     argument's type, a recursive argument's type or an induction
-    hypothesis's ([branch_tele_cases]). With the instances these need:
+    hypothesis's ([branch_tele_cases]), an argument's type at its own
+    position ([branch_tele_arg]). With the instances these need:
     by a list with the motive before the parameters, and by the
     variables themselves ([upn_inst_vars], [inst_tele_vars]). Their
     instances at a prefix are BranchInst.v's. Part (i6b3b) of
@@ -209,6 +210,15 @@ Proof.
       exists (j - (n + m)); destruct (nth_error (c_recs c) (j - (n + m))) as [ra|] eqn:e;
         cbn in h; [|discriminate].
       injection h as <-; exists ra; split; [lia|]; split; reflexivity.
+Qed.
+
+(** An argument's type is the entry of the branch's telescope at its
+    position. *)
+Lemma branch_tele_arg c j T : nth_error (c_args c) j = Some T -> nth_error (branch_tele c) j = Some T.
+Proof.
+  intros h; pose proof (nth_error_Some (c_args c) j) as e; rewrite h in e.
+  assert (hj : j < length (c_args c)) by (apply e; discriminate).
+  unfold branch_tele, arg_tele; cbv zeta; rewrite <- app_assoc, nth_error_app1 by exact hj; exact h.
 Qed.
 
 End BranchTy.

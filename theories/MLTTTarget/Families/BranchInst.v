@@ -7,7 +7,10 @@
     argument, for an induction hypothesis ([branch_inst_ih_fin],
     applied for an infinitary one, [branch_inst_ih_inf]); and the
     motive at the constructor's return indices and at the constructor
-    applied, for the codomain ([branch_inst_cod]). Part (i6b3b) of
+    applied, for the codomain ([branch_inst_cod]). Before them, a term
+    and a renaming substituted after a lift by one
+    ([lift1_subst_scons]) and after an instance under one binder
+    ([upn1_inst_scons]). Part (i6b3b) of
     docs/plans/d5-families.md.
 
     Source: Written here, for the branch types of Families/Schema.v.
@@ -22,6 +25,7 @@ From Loquat.LibLogRel Require Import TermFormers.
 From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws PiLaws FormerLaws Lifts.
 From Loquat.MLTTTarget.Families Require Import Schema Scoping SchemaLaws MotiveInst BranchTele.
+Import UnscopedNotations.
 
 (** * The branch type's entries instantiated *)
 
@@ -37,6 +41,24 @@ Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
   {PLaws : PiLaws (Rel := Rel) (Prod := Prod) (Lam := Lam) (App := App)}
   {SoLaws : FormerLaws (Sort := Sort)} {ElLaws : LiftLaws (Lift := Lift) (El := El)}
   {FLaws : FamilyLaws (Ind := Ind) (Con := Con) (Elim := Elim)}.
+
+(** Substituting the variable [a] and a renaming [ξ] after lifting by
+    one, and after instantiating under one binder. *)
+Lemma lift1_subst_scons (a p : term) (ξ : nat -> nat) : (lift_by 1 p)[a .: ξ >> ids] = p⟨ξ⟩.
+Proof.
+  rewrite lift_by_as_subst, subst_comp, ren_as_subst; apply subst_ext; intros i; unfold funcomp.
+  rewrite subst_var; reflexivity.
+Qed.
+
+Lemma upn1_inst_scons L (a : term) (ξ : nat -> nat) t : scoped (S (length L)) t ->
+  t[upn_subst 1 (inst L)][a .: ξ >> ids] = t[inst (map (ren1 ξ) L ++ a :: nil)].
+Proof.
+  intros st; rewrite subst_comp; apply st; intros [|i] hi; unfold funcomp, inst; rewrite inst_from_snoc.
+  - rewrite upn_subst_low by lia; rewrite subst_var; reflexivity.
+  - change (S i) with (1 + i); rewrite upn_subst_high, (lift1_subst_scons a _ ξ : (lift_by 1 _)[a .: (fun x => ids (ξ x))] = _); cbn [scons Nat.add].
+    rewrite ren_as_subst, (inst_from_subst 0 0 (ξ >> ids) L i) by (cbn in hi; lia).
+    f_equal; apply map_ext; intros u; symmetry; apply ren_as_subst.
+Qed.
 
 Variables (d : nat) (D : decl term).
 
