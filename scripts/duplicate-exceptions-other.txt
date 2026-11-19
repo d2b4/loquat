@@ -95,7 +95,6 @@ identical theories/MLTTTarget/Algorithmic/DeepNormalisation.v theories/MLTTUnive
 identical theories/MLTTTarget/Algorithmic/IntermediateData.v theories/MLTTUniverses/Algorithmic/IntermediateData.v
 identical theories/MLTTTarget/Algorithmic/IntermediateNeuStructural.v theories/MLTTUniverses/Algorithmic/IntermediateNeuStructural.v
 identical theories/MLTTTarget/Checker/CheckDecision.v theories/MLTTUniverses/Checker/CheckDecision.v
-identical theories/MLTTTarget/Checker/ConvDecisionClosed.v theories/MLTTUniverses/Checker/ConvDecisionClosed.v
 identical theories/MLTTTarget/Checker/Decidability.v theories/MLTTUniverses/Checker/Decidability.v
 identical theories/MLTTTarget/Checker/ConvInvariantsNeu.v theories/MLTTUniverses/Checker/ConvInvariantsNeu.v
 identical theories/MLTTTarget/AutoSubst/Extra.v theories/MLTTUniverses/AutoSubst/Extra.v

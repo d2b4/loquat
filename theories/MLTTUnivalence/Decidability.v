@@ -23,7 +23,7 @@ From Loquat.MLTTUniverses Require Import GenericTyping DeclarativeTyping
 From Loquat.MLTTUniverses.TypingProperties Require Import
   WeakDeclarativeInstance ConvCtx TypeConstructors.
 From Loquat.MLTTUniverses.Checker Require Import DecisionBasics
-  CheckDecision ConvDecisionClosed Decidability.
+  CheckDecision Decidability.
 From Loquat.MLTTUnivalence Require Import Axioms AxiomsTyping Examples.
 Import DeclarativeTypingData WeakDeclarativeTypingProperties.
 

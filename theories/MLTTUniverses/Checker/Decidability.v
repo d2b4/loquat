@@ -1,16 +1,21 @@
-(** Decidability of typing in D3: algorithmic inference, checking and
-    well-formedness of types in a well-formed context, and, with
-    soundness and completeness of algorithmic typing, declarative
-    typing, well-formedness of types and of contexts. Declarative
-    derivations of D3 come from its logical relation in [Prop], so the
-    declarative decisions are of [inhabited] judgments, and their
-    preconditions are [inhabited] too.
+(** Decidability of D3's judgments. Typing: algorithmic inference,
+    checking and well-formedness of types in a well-formed context,
+    and, with soundness and completeness of algorithmic typing,
+    declarative typing, well-formedness of types and of contexts.
+    Conversion, for well-typed sides: typed algorithmic conversion, and
+    with its soundness and completeness declarative conversion.
+    Declarative derivations of D3 come from its logical relation in
+    [Prop], so the declarative decisions are of [inhabited] judgments,
+    and the preconditions of those of typing are [inhabited] too.
 
-    Source: Adapted from MLTTSigmaId.Checker.Decidability, which
-    follows LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard, Pédrot and
-    Pujet, Martin-Löf à la Coq, CPP 2024), at commit 9ca549d:
-    theories/Decidability.v, which combines termination, soundness and
-    completeness of the checker.
+    Source: Adapted from MLTTSigmaId.Checker.Decidability and
+    MLTTSigmaId.Checker.ConvDecisionClosed, which follow LogRel-Coq
+    (Adjedj, Lennon-Bertrand, Maillard, Pédrot and Pujet, Martin-Löf à
+    la Coq, CPP 2024), at commit 9ca549d: theories/Decidability.v,
+    which combines termination, soundness and completeness of the
+    checker, as the part on conversion does for the decision of
+    conversion. Until 2026-11-19 that part was the file
+    Checker/ConvDecisionClosed.v.
 
     System: MLTTUniverses. Layer: algorithms.
 
@@ -20,9 +25,11 @@
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
   DeclarativeInstances AlgorithmicJudgments AlgorithmicInstances.
-From Loquat.MLTTUniverses.Algorithmic Require Import TypingCompleteness.
+From Loquat.MLTTUniverses.Algorithmic Require Import TypingCompleteness
+  ConvSoundness ConvCompleteness.
 From Loquat.MLTTUniverses.Checker Require Import DecisionBasics
-  TypingDecisionBasics CheckDecision TypingDecision.
+  TypingDecisionBasics CheckDecision TypingDecision DeepNormType
+  ConvDecision.
 
 Import DeclarativeTypingData AlgorithmicTypingData AlgorithmicTypedConvData.
 
@@ -87,4 +94,47 @@ Proof.
     destruct (wf_ty_dec Γ A wΓ) as [HA|HA].
     + left ; destruct wΓ as [wΓ'], HA as [HA'] ; now do 2 constructor.
     + right ; intros [H] ; inversion H ; subst ; eauto using inhabits.
+Defined. (* computes: a decider, run by reduction *)
+
+(** ** Conversion, for well-typed sides *)
+
+(** Every well-formed type and well-typed term deeply normalises, so
+    the decision applies to them. *)
+
+Definition algo_conv_ty_dec Γ A B :
+  [Γ |-[de] A] -> [Γ |-[de] B] -> dec ([Γ |-[al] A ≅ B]).
+Proof.
+  intros HA HB.
+  exact (fst (snd (snd (snd (snd _conv_dec)))) _ _ (dnorm_ty_complete_type HA)
+    B (inhabits HA) (inhabits HB)).
+Defined. (* computes: a decider, run by reduction *)
+
+Definition algo_conv_tm_dec Γ A t u :
+  [Γ |-[de] t : A] -> [Γ |-[de] u : A] -> dec ([Γ |-[al] t ≅ u : A]).
+Proof.
+  intros Ht Hu.
+  exact (fst _conv_dec _ _ _ (dnorm_tm_complete_type Ht)
+    u (inhabits Ht) (inhabits Hu)).
+Defined. (* computes: a decider, run by reduction *)
+
+(** With soundness and completeness of algorithmic conversion,
+    declarative conversion between well-formed types, and between
+    terms of a type, is decidable. *)
+
+Definition conv_ty_dec Γ A B :
+  [Γ |-[de] A] -> [Γ |-[de] B] -> dec (inhabited ([Γ |-[de] A ≅ B])).
+Proof.
+  intros HA HB.
+  destruct (algo_conv_ty_dec Γ A B HA HB) as [Hc|Hc].
+  - left; exact (algo_conv_sound_ty _ _ _ HA HB Hc).
+  - right; intros [Hc']; destruct (algo_conv_ty_complete Hc') as [c]; exact (Hc c).
+Defined. (* computes: a decider, run by reduction *)
+
+Definition conv_tm_dec Γ A t u :
+  [Γ |-[de] t : A] -> [Γ |-[de] u : A] -> dec (inhabited ([Γ |-[de] t ≅ u : A])).
+Proof.
+  intros Ht Hu.
+  destruct (algo_conv_tm_dec Γ A t u Ht Hu) as [Hc|Hc].
+  - left; exact (algo_conv_sound_tm _ _ _ _ Ht Hu Hc).
+  - right; intros [Hc']; destruct (algo_conv_tm_complete Hc') as [c]; exact (Hc c).
 Defined. (* computes: a decider, run by reduction *)

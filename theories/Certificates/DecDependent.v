@@ -12,7 +12,8 @@
 
     Source: Written here (owner request of 2026-10-22, recorded in
     docs/process/backlog.md); each bundle restates its system's
-    [Decidability.v] and [ConvDecisionClosed.v].
+    deciders, those of its [Decidability.v] and, in D1, D2 and D2-W, of
+    its [ConvDecisionClosed.v].
 
     System: Certificates. Layer: algorithms.
 
@@ -30,11 +31,11 @@ From Loquat.MLTTSigmaId_WeakJ Require DeclarativeTyping DeclarativeInstances.
 From Loquat.MLTTSigmaId_WeakJ.Checker Require Decidability ConvDecisionClosed.
 From Loquat.MLTTUniverses.Syntax Require All.
 From Loquat.MLTTUniverses Require DeclarativeTyping DeclarativeInstances.
-From Loquat.MLTTUniverses.Checker Require Decidability ConvDecisionClosed.
+From Loquat.MLTTUniverses.Checker Require Decidability.
 From Loquat.MLTTUnivalence Require Axioms.
 From Loquat.MLTTTarget.Syntax Require All.
 From Loquat.MLTTTarget Require DeclarativeTyping DeclarativeInstances.
-From Loquat.MLTTTarget.Checker Require Decidability ConvDecisionClosed.
+From Loquat.MLTTTarget.Checker Require Decidability.
 From Loquat.MLTTTarget.Signature Require Judgments Decidability.
 
 (** * D1 *)
@@ -112,8 +113,8 @@ Definition deciders :
     (fun _ _ _ => inh_inh _) (fun _ _ _ => inh_inh _) (fun _ _ _ _ => inh_inh _)
     Loquat.MLTTUniverses.Checker.Decidability.wf_ctx_dec Loquat.MLTTUniverses.Checker.Decidability.wf_ty_dec
     Loquat.MLTTUniverses.Checker.Decidability.typing_dec
-    Loquat.MLTTUniverses.Checker.ConvDecisionClosed.conv_ty_dec
-    Loquat.MLTTUniverses.Checker.ConvDecisionClosed.conv_tm_dec.
+    Loquat.MLTTUniverses.Checker.Decidability.conv_ty_dec
+    Loquat.MLTTUniverses.Checker.Decidability.conv_tm_dec.
 
 End D3.
 
@@ -143,10 +144,8 @@ Definition deciders :
     (fun '(n, G) => Loquat.MLTTUniverses.Checker.Decidability.wf_ctx_dec (axioms n ,,, G))
     (fun '(n, G) => Loquat.MLTTUniverses.Checker.Decidability.wf_ty_dec (axioms n ,,, G))
     (fun '(n, G) => Loquat.MLTTUniverses.Checker.Decidability.typing_dec (axioms n ,,, G))
-    (fun '(n, G) => Loquat.MLTTUniverses.Checker.ConvDecisionClosed.conv_ty_dec
-       (axioms n ,,, G))
-    (fun '(n, G) => Loquat.MLTTUniverses.Checker.ConvDecisionClosed.conv_tm_dec
-       (axioms n ,,, G)).
+    (fun '(n, G) => Loquat.MLTTUniverses.Checker.Decidability.conv_ty_dec (axioms n ,,, G))
+    (fun '(n, G) => Loquat.MLTTUniverses.Checker.Decidability.conv_tm_dec (axioms n ,,, G)).
 
 End D4.
 
@@ -167,8 +166,8 @@ Definition deciders :
     (fun _ _ _ => inh_inh _) (fun _ _ _ => inh_inh _) (fun _ _ _ _ => inh_inh _)
     Loquat.MLTTTarget.Checker.Decidability.wf_ctx_dec Loquat.MLTTTarget.Checker.Decidability.wf_ty_dec
     Loquat.MLTTTarget.Checker.Decidability.typing_dec
-    Loquat.MLTTTarget.Checker.ConvDecisionClosed.conv_ty_dec
-    Loquat.MLTTTarget.Checker.ConvDecisionClosed.conv_tm_dec.
+    Loquat.MLTTTarget.Checker.Decidability.conv_ty_dec
+    Loquat.MLTTTarget.Checker.Decidability.conv_tm_dec.
 
 End D5.
 

@@ -139,11 +139,10 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/Checker/ConvInvariantsNeu.v` | adapted | `MLTTSigmaId/Algorithmic/ConvInvariants.v` [114] |
 | `MLTTUniverses/Checker/ConvInvariantsTerm.v` | adapted | `MLTTSigmaId/Algorithmic/ConvInvariantsTerm.v` [111] |
 | `MLTTUniverses/Checker/ConvDecision.v` | adapted | `MLTTSigmaId/Checker/ConvDecision.v` [112] |
-| `MLTTUniverses/Checker/ConvDecisionClosed.v` | adapted | `MLTTSigmaId/Checker/ConvDecisionClosed.v` [113] |
 | `MLTTUniverses/Checker/TypingDecisionBasics.v` | written | for `Checker/TypingDecision.v` [115] |
 | `MLTTUniverses/Checker/CheckDecision.v` | adapted | `MLTTSigmaId/Checker/TypingDecision.v` [116] |
 | `MLTTUniverses/Checker/TypingDecision.v` | adapted | `MLTTSigmaId/Checker/TypingDecision.v` [117] |
-| `MLTTUniverses/Checker/Decidability.v` | adapted | `MLTTSigmaId/Checker/Decidability.v` [118] |
+| `MLTTUniverses/Checker/Decidability.v` | adapted | `MLTTSigmaId/Checker/Decidability.v` [118]; on 2026-11-19 `Checker/ConvDecisionClosed.v` (`MLTTSigmaId/Checker/ConvDecisionClosed.v` [113]) folded in as its part on conversion, the file deleted |
 
 Notes, continuing the Follows cell of the row marked with their number:
 

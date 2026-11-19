@@ -35,7 +35,7 @@ theorems. Written here. No code is adapted.
 | `Certificates/NormNonDependent.v` | written | The theorem of the Norm cell of each system of map sections 1 to 5 |
 | `Certificates/NormDependent.v` | written | The weak-head normalisation in `Normalisation.v` of D1, D2, D2-W, D3 and D5, D4's contexts, and D5-Sig's `Signature/Normalisation.v` |
 | `Certificates/NormCubical.v` | written | The `Normalization.v` of C1b, C1b-SNe, C1c, C2 and C3, C2-Plain's `Soundness.v` and `NbeCompleteness.v`, C4's `Soundness.v` and C4-SNe's `Normal.v` |
-| `Certificates/DecDependent.v` | written | The `Decidability.v` and `ConvDecisionClosed.v` of D1, D2, D2-W, D3 and D5, D4's contexts, and D5-Sig's `Signature/Decidability.v` |
+| `Certificates/DecDependent.v` | written | The `Decidability.v` and `ConvDecisionClosed.v` of D1, D2 and D2-W, the `Decidability.v` of D3 and D5, which holds both since 2026-11-19, D4's contexts, and D5-Sig's `Signature/Decidability.v` |
 | `Certificates/DecCubical.v` | written | The `Decision.v`, `CheckerDecision.v` and `FaceDecision.v` of C1a, C1a-Conj, C1b, C1b-SNe and C1c |
 | `Certificates/DecGlue.v` | written | C2's `Decision.v` and `CheckerDecision.v`, for its Dec cell, after `DecCubical.v`'s certificate of C1c |
 | `Certificates/DecGluePlain.v` | written | C2-Plain's `FaceDecision.v` and `CheckerDecision.v`, for its Dec cell, after `DecGlue.v`'s certificate of C2 |

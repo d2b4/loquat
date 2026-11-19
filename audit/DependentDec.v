@@ -461,15 +461,15 @@ Print Assumptions Loquat.MLTTUniverses.Checker.DeepNormType.dnorm_tm_complete_ty
 Print Assumptions Loquat.MLTTUniverses.Checker.DeepNormType.dnorm_ty_complete_type.
 
 From Loquat.MLTTUniverses.Checker Require DecisionBasics ConvDecision
-  ConvDecisionClosed.
+  Decidability.
 
 Print Assumptions Loquat.MLTTUniverses.Checker.DecisionBasics.dneu_conv_ty.
 Print Assumptions Loquat.MLTTUniverses.Checker.DecisionBasics.dneu_red_conv_ty.
 Print Assumptions Loquat.MLTTUniverses.Checker.ConvDecision._conv_dec.
-Print Assumptions Loquat.MLTTUniverses.Checker.ConvDecisionClosed.algo_conv_ty_dec.
-Print Assumptions Loquat.MLTTUniverses.Checker.ConvDecisionClosed.algo_conv_tm_dec.
-Print Assumptions Loquat.MLTTUniverses.Checker.ConvDecisionClosed.conv_ty_dec.
-Print Assumptions Loquat.MLTTUniverses.Checker.ConvDecisionClosed.conv_tm_dec.
+Print Assumptions Loquat.MLTTUniverses.Checker.Decidability.algo_conv_ty_dec.
+Print Assumptions Loquat.MLTTUniverses.Checker.Decidability.algo_conv_tm_dec.
+Print Assumptions Loquat.MLTTUniverses.Checker.Decidability.conv_ty_dec.
+Print Assumptions Loquat.MLTTUniverses.Checker.Decidability.conv_tm_dec.
 
 From Loquat.MLTTUniverses.Checker Require CheckDecision TypingDecision
   Decidability.
@@ -550,15 +550,15 @@ Print Assumptions Loquat.MLTTTarget.Checker.DeepNormType.dnorm_tm_complete_type.
 Print Assumptions Loquat.MLTTTarget.Checker.DeepNormType.dnorm_ty_complete_type.
 
 From Loquat.MLTTTarget.Checker Require DecisionBasics ConvDecision
-  ConvDecisionClosed.
+  Decidability.
 
 Print Assumptions Loquat.MLTTTarget.Checker.DecisionBasics.dneu_conv_ty.
 Print Assumptions Loquat.MLTTTarget.Checker.DecisionBasics.dneu_red_conv_ty.
 Print Assumptions Loquat.MLTTTarget.Checker.ConvDecision._conv_dec.
-Print Assumptions Loquat.MLTTTarget.Checker.ConvDecisionClosed.algo_conv_ty_dec.
-Print Assumptions Loquat.MLTTTarget.Checker.ConvDecisionClosed.algo_conv_tm_dec.
-Print Assumptions Loquat.MLTTTarget.Checker.ConvDecisionClosed.conv_ty_dec.
-Print Assumptions Loquat.MLTTTarget.Checker.ConvDecisionClosed.conv_tm_dec.
+Print Assumptions Loquat.MLTTTarget.Checker.Decidability.algo_conv_ty_dec.
+Print Assumptions Loquat.MLTTTarget.Checker.Decidability.algo_conv_tm_dec.
+Print Assumptions Loquat.MLTTTarget.Checker.Decidability.conv_ty_dec.
+Print Assumptions Loquat.MLTTTarget.Checker.Decidability.conv_tm_dec.
 
 From Loquat.MLTTTarget.Checker Require CheckDecision TypingDecision
   Decidability.

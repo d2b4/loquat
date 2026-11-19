@@ -16,8 +16,7 @@
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericTyping DeclarativeTyping
   DeclarativeInstances.
-From Loquat.MLTTTarget.Checker Require Import DecisionBasics Decidability
-  ConvDecisionClosed.
+From Loquat.MLTTTarget.Checker Require Import DecisionBasics Decidability.
 From Loquat.MLTTTarget.Signature Require Import Judgments Properties.
 Import DeclarativeTypingData.
 

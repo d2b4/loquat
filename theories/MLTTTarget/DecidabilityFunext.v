@@ -23,7 +23,7 @@ From Loquat.MLTTTarget Require Import GenericTyping DeclarativeTyping
 From Loquat.MLTTTarget.TypingProperties Require Import
   WeakDeclarativeInstance ConvCtx TypeConstructors.
 From Loquat.MLTTTarget.Checker Require Import DecisionBasics
-  CheckDecision ConvDecisionClosed Decidability.
+  CheckDecision Decidability.
 From Loquat.MLTTTarget Require Import Axioms Funext ExamplesFunext.
 Import DeclarativeTypingData WeakDeclarativeTypingProperties.
 
