@@ -17,6 +17,28 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-19: owner decision, relayed by another session: stop the
+  file folds of (p6) item 1, the D-ladder's deduplication
+  (`../plans/cubical-reuse.md`). Why: the recent folds lower the count
+  of identical pairs without removing any copy; `cf64f1aa` merged
+  `Checker/ConvDecisionClosed.v` into `Checker/Decidability.v` in D3
+  and in D5, and the two `Decidability.v` files are still the same 140
+  lines, differing only in headers and in importing each system's
+  syntax, so the count went from 128 to 127 because two pairs became
+  one, the 43 lines saved being headers and import blocks, while the
+  folds took a third of the batches. What stops: any further fold that
+  merges one file of a pair into another file of a pair within each
+  system; nothing is reverted, and the remaining pairs stay in the
+  exception lists with their reasons. The refactoring slot: (p6) has
+  no item that can be started (item 2 waits on (p5)), so by
+  `selecting-work.md` the slot passes to "Restated features", which
+  continues. Next: the owner has asked for a study of a different
+  approach to the D-ladder's duplication (shared files generic over
+  each system's syntax, or copies produced mechanically from one source
+  with a check that they match); nothing is asked of a session until a
+  request follows. The session that received it dropped its batch in
+  progress, a fold of `TypingProperties/WeakeningCasesUniv.v` into
+  `WeakeningCases.v` in D3 and D5, uncommitted.
 - 2026-11-18: asked of the owner: may a batch rename both files of a
   frozen identical pair? The review of D2 of 2026-11-18 records a
   defect (`../system-map.md`, "Coherence defects"): D2's and D2-W's

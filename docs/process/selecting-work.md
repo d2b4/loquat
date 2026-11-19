@@ -6,7 +6,11 @@ done, and while its part (p6) has an item that can be started: when
 the last two batches on `main` are not (p6) batches (whose commit
 messages begin "Reuse (p6):"), the next batch is (p6)'s first open
 item, ahead of the list below, but after a review that is due (item
-0). Remove this paragraph when (p6) is done.
+0). (p6)'s item 1, the D-ladder's file folds, was stopped by the owner
+on 2026-11-19 ([decisions.md](decisions.md)), and its item 2 waits on
+(p5), so (p6) has no item that can be started and the refactoring slot
+takes restated features, as the next paragraph says. Remove this
+paragraph when (p6) is done.
 
 **Restated features** (owner recommendations of 2026-11-16, R6). A
 feature restated in two or more systems with no library file (a row of

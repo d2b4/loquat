@@ -497,7 +497,14 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   (owner decision of 2026-11-13). Its items, in order, each taken when
   what it waits on is decided:
   1. The D-ladder's deduplication into `LibLogRel` (the backlog's line
-     of 2026-10-19).
+     of 2026-10-19). Stopped by the owner on 2026-11-19
+     (`docs/process/decisions.md`): no further fold that merges one
+     file of an identical pair into another file of a pair within each
+     system, since such folds lower the count of pairs without removing
+     a copy. At stopping: 127 `identical` lines of the D-ladder in
+     `scripts/duplicate-exceptions.txt` (`caf92cce`), after 122 (p6)
+     batches. The remaining pairs stay in the exception lists with
+     their reasons; the slot does not take this item.
   2. Normalization and gluing copies, C2 to C5, once (p5) adopts a
      route for them. With them, `KanTyping.v` and `KanSystems.v` are
      folded into their functors once C1b no longer uses them, as its
