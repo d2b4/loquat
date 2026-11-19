@@ -15,7 +15,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Export ScontrIdentity.
-From Loquat.CartesianTarget Require Import IdentityTyping Inversion.
+From Loquat.CartesianTarget Require Import Inversion.
 Import ListNotations.
 
 (** * The path in the singleton type *)
