@@ -30,13 +30,9 @@ the work it names lands or its question is answered. Not here:
   session judges; the ledger loses no row's licensing content.
 - 2026-11-19: C5's Cons, part (b), which makes the cell present: the
   record `Consistent` of `LibCert/Consistency.v`, no closed term of the
-  empty type (owner decision of 2026-11-18, item 1, decisions.md),
-  new, from C5's normalization: a closed term of the empty type is
-  related by `nf_of` to a normal form there, and no normal form of the
-  empty type exists in the empty context with no cofibration assumed,
-  a neutral needing a variable at its head; then its certificate in
-  `Certificates/ConsCubical.v` and its audit line. Part (a),
-  non-degeneracy, is `CartesianTarget/Consistency.v`.
+  empty type (owner decision of 2026-11-18, item 1, decisions.md), is
+  split in [`../plans/c5-cons.md`](../plans/c5-cons.md); its parts
+  (c2) to (c5) are open.
 - 2026-11-18: owner decisions of 2026-11-18 (decisions.md) still to
   do: after (i6) of [`../plans/d5-families.md`](../plans/d5-families.md),
   the features slot takes D5's `LEM l -> Resize l`, then parts (l1) to

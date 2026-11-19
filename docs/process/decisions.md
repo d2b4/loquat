@@ -18,6 +18,28 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-19: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): the route of C5's `Consistent`, part (b) of its
+  Cons. The backlog's sketch (a closed term of the empty type related
+  by `nf_of` to a normal form there, a neutral needing a variable at
+  its head) fails: C5's names are not scoped by a context, so a
+  composition over a cofibration naming them is a closed neutral at the
+  booleans, and `tif` eliminates it into any type. Options: (a) remove
+  the names first, by substituting `0` for each (a closed term of the
+  empty type stays one), then show that normalization at a term with
+  no free name writes a normal form with none, and that readback writes
+  a closed neutral only where a name or a variable is, so none is left;
+  (b) a computability model of closed terms with no free name, with
+  the empty type empty, by a fundamental lemma over all of C5's rules.
+  Chosen: (a). Why: it reuses C5's normalization, present, and its
+  new invariants are over one evaluator, where (b) would restate a
+  fundamental lemma over every former, Glue and the universes
+  included. Reversing it costs the parts of `../plans/c5-cons.md`
+  landed by then, all in their own files; it stops being cheap once
+  (c3), the invariant over the evaluator, lands, and the plan's
+  checkpoint reopens the choice if (c3) and (c4) exceed six batches.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+- 2026-11-19: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`), found in part (n5d5e5) of
   `../plans/c5-norm.md`. The gluing's rules of identity types
   (`gsem_T_idpair`, `gsem_T_idJ`) take the endpoints' gluing, and the
