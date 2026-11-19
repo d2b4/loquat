@@ -20,10 +20,6 @@ head" fails in the empty context. With no free name, a cofibration is
 true or false, and a composition over a false one whose base is a
 constructor reads back as its base, so a neutral needs a variable.
 
-- (c2) A cofibration that names no dimension and that the empty list
-  does not entail has only absurd clauses in its normal form
-  (`CartesianInterval_Conj`'s `Normal.nf`, after `cshift`), by the
-  cube model: its truth is the same at every assignment.
 - (c3) Normalization (`Evaluation.v`'s `norm`) of a closed term that
   names no dimension (`ConsistencyNames.v`'s `tm_dfree`) at a type
   that names none writes a normal form that names none: an invariant
@@ -41,7 +37,9 @@ constructor reads back as its base, so a neutral needs a variable.
   clauses, so that its `ne_com` holds of closed terms with no free
   name.
 - (c5) No closed normal form of the empty type that names no
-  dimension, by (c2) and (c4), and `Consistent` at C5 from
+  dimension, by (c4) and `ConsistencyCof.v`'s `dfree_canon_absurd`
+  (every clause of a stuck composition's tube absurd when its
+  cofibration names no dimension and does not hold), and `Consistent` at C5 from
   `Soundness.v`'s `nf_of_norm` at `ConsistencyNames.v`'s
   `empty_dfree`; its certificate in `Certificates/ConsCubical.v`, its
   audit line, and the Cons cell `present`.
