@@ -51,12 +51,15 @@ being Tarski's; and λ carries its domain, as D5's does.
         `P :: ps` (the branch type as its instance is
         `BranchTele.v`'s `branch_ty_tele`, its entries at a prefix
         `BranchInst.v`'s, the telescope's and the codomain's scoping
-        `BranchScoped.v`'s), its entries' reducibility from the family's case's
-        premises (`argRed`, `domRed`, `finIdxRel`, `infIdxRel`), the
-        family's formers at related indices, and
-        `LogRelMotiveApp.v`'s `motive_app_red` for the induction
-        hypotheses and the codomain, the constructor applied to
-        related arguments related at the family a hypothesis.
+        `BranchScoped.v`'s), in parts:
+        - (i6b3c2b) The induction hypotheses' entries and the
+          codomain, by `LogRelMotiveApp.v`'s `motive_app_red` (the
+          recursive argument at its entry from `LogRelBranch.v`'s
+          `branch_rel`, the indices from `finIdxRel`, `infIdxRel`
+          and `retRel`, the constructor applied to related arguments
+          related at the family a hypothesis), then the branch types
+          by `tele_red` at `LogRelBranch.v`'s `branch_rel`, its
+          entries before the hypotheses by `branch_ent_red`.
   - (i6c) The family's meaning at related parameters, by induction on
     the signature: the former's reducibility from the case's premises
     (`IndRedAdequate`) at the declaration's telescopes.
