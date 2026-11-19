@@ -96,7 +96,6 @@ identical theories/MLTTSigmaId/Validity/Introductions/Lambda.v theories/MLTTSigm
 identical theories/MLTTSigmaId/Validity/Introductions/Nat.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Nat.v
 identical theories/MLTTSigmaId/Validity/Introductions/Pi.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Pi.v
 identical theories/MLTTSigmaId/Validity/Introductions/Sigma.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/Sigma.v
-identical theories/MLTTSigmaId/Validity/Introductions/SigmaPair.v theories/MLTTSigmaId_WeakJ/Validity/Introductions/SigmaPair.v
 identical theories/MLTTTarget/AlgorithmicExamples.v theories/MLTTUniverses/AlgorithmicExamples.v
 identical theories/MLTTTarget/Examples.v theories/MLTTUniverses/Examples.v
 identical theories/MLTTTarget/ExamplesUniverses.v theories/MLTTUniverses/ExamplesUniverses.v

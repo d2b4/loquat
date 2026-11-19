@@ -1,15 +1,17 @@
 (** Validity of the rules for Σ types: the type former and its
-    congruence, at a type level and in the universe, and the
-    projections.
+    congruence, at a type level and in the universe, the projections,
+    the projections of a pair computing to its components, pairs and
+    their congruence, and η for Σ types.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/Validity/Introductions/Sigma.v at commit 9ca549d, up to
-    section ProjRed; the rest of that file is in
-    MLTTSigmaId.Validity.Introductions.SigmaPair. The lemmas are generic over
-    the terms and come from LibLogRel.ValidityIntroSigma, which this
-    file re-exports; SigValidU, fstValid and sndValid, headline
-    theorems, are restated here and proved by the library's.
+    theories/Validity/Introductions/Sigma.v at commit 9ca549d. The
+    lemmas are generic over the terms and come from
+    LibLogRel.ValidityIntroSigma (up to section ProjRed) and
+    LibLogRel.ValidityIntroSigmaPair (its section PairRed), which this
+    file re-exports; SigValidU, fstValid, sndValid, pairCongValid and
+    sigEtaValid, headline theorems, are restated here and proved by the
+    library's.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
 
@@ -22,7 +24,7 @@ From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
 From Loquat.LibLogRel Require Import ValidityDef.
 From Loquat.MLTTSigmaId.Validity Require Import Escape.
 From Loquat.LibLogRel Require Import ValidityIntroUniverse.
-From Loquat.LibLogRel Require Export ValidityIntroSigma.
+From Loquat.LibLogRel Require Export ValidityIntroSigma ValidityIntroSigmaPair.
 
 Set Universe Polymorphism.
 
@@ -48,3 +50,20 @@ Lemma sndValid `{GenericTypingProperties} {l Γ Γ' F F' G G'} (VΓ : [||-v Γ �
     (VGfst := substS VG (ValidityIntroSigma.fstValid VΓ VF VG Vp)) :
     [Γ ||-v<l> tSnd p ≅ tSnd p' : _ | VΓ | VGfst].
 Proof. exact (ValidityIntroSigma.sndValid VΓ VF VG Vp). Qed.
+
+Lemma pairCongValid `{GenericTypingProperties} {Γ Γ' A A' B B' a a' b b' l}
+    (VΓ : [||-v Γ ≅ Γ'])
+    (VA : [ Γ ||-v<l> A ≅ A' | VΓ ])
+    (VB : [ Γ ,, A ||-v<l> B ≅ B' | validSnoc VΓ VA])
+    (Va : [Γ ||-v<l> a ≅ a' : A | VΓ | VA])
+    (Vb : [Γ ||-v<l> b ≅ b' : B[a..] | VΓ | substS VB Va]) :
+    [Γ ||-v<l> tPair A B a b ≅ tPair A' B' a' b' : _ | VΓ | SigValid VΓ VA VB].
+Proof. exact (ValidityIntroSigmaPair.pairCongValid VΓ VA VB Va Vb). Qed.
+
+Lemma sigEtaValid `{GenericTypingProperties} {Γ A B p l}
+    (VΓ : [||-v Γ])
+    (VA : [ Γ ||-v<l> A | VΓ ])
+    (VB : [ Γ ,, A ||-v<l> B | validSnoc VΓ VA])
+    (Vp : [Γ ||-v<l> p : _ | VΓ | SigValid VΓ VA VB]) :
+    [Γ ||-v<l> tPair A B (tFst p) (tSnd p) ≅ p : _ | VΓ | SigValid VΓ VA VB].
+Proof. exact (ValidityIntroSigmaPair.sigEtaValid VΓ VA VB Vp). Qed.
