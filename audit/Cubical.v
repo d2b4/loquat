@@ -1962,6 +1962,7 @@ Print Assumptions Loquat.Certificates.ConsCubical.C3.non_degenerate.
 Print Assumptions Loquat.Certificates.ConsCubical.C4.non_degenerate.
 Print Assumptions Loquat.Certificates.ConsCubical.C4SNe.non_degenerate.
 Print Assumptions Loquat.Certificates.ConsCubical.C4SNe.canonical.
+Print Assumptions Loquat.Certificates.ConsCubical.C5.non_degenerate.
 
 (** * CartesianTarget (C5) *)
 
@@ -2109,6 +2110,10 @@ From Loquat.CartesianTarget Require UaTyping.
 Print Assumptions Loquat.CartesianTarget.UaTyping.ua_line_typed.
 Print Assumptions Loquat.CartesianTarget.UaTyping.ua_end.
 Print Assumptions Loquat.CartesianTarget.UaTyping.ua_typed.
+
+From Loquat.CartesianTarget Require Consistency.
+
+Print Assumptions Loquat.CartesianTarget.Consistency.consistency.
 
 (** * Certificates of the Norm cells of section 7 *)
 

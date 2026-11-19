@@ -31,7 +31,7 @@ theorems. Written here. No code is adapted.
 | `Certificates/DecNonDependent.v` | written | The `check_correct` theorem of each system of map sections 1 to 5 |
 | `Certificates/ConsNonDependent.v` | written | The theorem of the Cons cell of each system of map sections 1 to 5 |
 | `Certificates/ConsDependent.v` | written | The `Consistency.v` and `Canonicity.v` of D1, D2 and D3, and D2-W's consistency through its translation into D2 |
-| `Certificates/ConsCubical.v` | written | The `Consistency.v` and `Canonicity.v` of C1b, C1b-SNe, C1c, C2, C2-Plain, C3, C4 and C4-SNe |
+| `Certificates/ConsCubical.v` | written | The `Consistency.v` and `Canonicity.v` of C1b, C1b-SNe, C1c, C2, C2-Plain, C3, C4, C4-SNe and C5 (C5's `Consistency.v` only) |
 | `Certificates/NormNonDependent.v` | written | The theorem of the Norm cell of each system of map sections 1 to 5 |
 | `Certificates/NormDependent.v` | written | The weak-head normalisation in `Normalisation.v` of D1, D2, D2-W, D3 and D5, D4's contexts, and D5-Sig's `Signature/Normalisation.v` |
 | `Certificates/NormCubical.v` | written | The `Normalization.v` of C1b, C1b-SNe, C1c, C2 and C3, C2-Plain's `Soundness.v` and `NbeCompleteness.v`, C4's `Soundness.v` and C4-SNe's `Normal.v` |
