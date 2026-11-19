@@ -809,3 +809,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingIdJHead.v` | written | new: C5's `GluingSumrecHead.v` (`gsum_head`) and `GluingIdPart.v` (`gip_part`), at a glued substitution's head at an identity type |
 | `CartesianTarget/GluingGuard.v` | written | new: C5's `GluingSemantic.v` and `GluingEnv.v` (`genv_later`), over glued substitutions guarded as `NbeSemGuard.v`'s (`cguard`) |
 | `CartesianTarget/GluingGuardCons.v` | written | new: C5's `GluingEnvExtend.v` (`genv_cons`) and `NbeSemGuard.v` (`cguard_scons`), at guarded glued substitutions |
+| `CartesianTarget/GluingGuardEnv.v` | written | new: C5's `GluingEnv.v` (`genv_cteq`, `genv_tm_cper`, `genv_ty_rel`, `genv_tm_tie`) and `GluingSemantic.v` (`gsem_tm_inst`), at guarded glued substitutions |

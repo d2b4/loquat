@@ -38,9 +38,21 @@ in its commit message.
             in parts, in order:
             - (n5d5e4c3) The rules `idJ_pair` uses, over the guarded
               gluing judgments, after NbeSemGuardPath.v to
-              NbeSemGuardTransport.v: paths, pairs, identity pairs,
-              split, compositions and their lines, `scontr_path` and
-              transport, in parts.
+              NbeSemGuardTransport.v, their model facts, types'
+              relations and ties read off GluingGuardEnv.v, in parts, in
+              order:
+              - (n5d5e4c3b) Paths: formation, abstraction and
+                application, after NbeSemGuardPath.v and
+                GluingPathRules.v.
+              - (n5d5e4c3c) Pairs, after NbeSemGuardSigma.v and
+                GluingSigmaRules.v.
+              - (n5d5e4c3d) Identity pairs, after NbeSemGuardId.v and
+                GluingIdRules.v.
+              - (n5d5e4c3e) Split, after NbeSemGuardSplit.v.
+              - (n5d5e4c3f) Compositions and their lines, after
+                NbeSemGuardCom.v, NbeSemGuardLine.v and GluingComRule.v.
+              - (n5d5e4c3g) `scontr_path` and transport, after
+                NbeSemGuardSgen.v to NbeSemGuardTransport.v.
             - (n5d5e4c4) `idJ_under` in the guarded gluing judgments,
               after NbeSemGuardIdJ.v and NbeSemGuardWk.v; and `idJ` of
               the variable under a glued substitution whose head reads a
