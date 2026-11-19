@@ -1021,4 +1021,22 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-No defect is open.
+- D5's `Families/ValidityTele.v` restates `map_wk_id` (review of D5
+  of 2026-11-19): its `map_ren_wk_id`, that renaming a list by the
+  identity weakening leaves it unchanged, has the statement of
+  `Families/LogRelDeclCon.v`'s `map_wk_id` under another name, a notion
+  stated twice within one system. Fixing it gains one statement of the
+  fact, which (i6d4)'s later parts will reach for again. What builds on
+  it: `ValidityTele.v`'s `VTele_all`, and `LogRelDeclCon.v` and
+  `LogRelDeclConRed.v` through `map_wk_id`. The fix, one batch: move
+  `map_wk_id` to `Families/LogRelTele.v`, which both files import,
+  delete `map_ren_wk_id` and use `map_wk_id` in its place; no other
+  file under `theories/` states the lemma.
+- D5's `Families/LogRelElimCon.v` names the wrong file for `case_red`
+  (review of D5 of 2026-11-19): its header cites
+  "Families/LogRelElimScrut.v's [scrut_eta_rel], [case_red]", but
+  `case_red` is declared in `Families/LogRelElimArgs.v`, as
+  `LogRelElimNe.v`'s header says. Fixing it gains a header whose
+  references lead to the lemmas (file-layout.md). Nothing builds on
+  it. The fix, one batch: credit `case_red` to `LogRelElimArgs.v` in
+  the header.
