@@ -33,38 +33,20 @@ being Tarski's; and λ carries its domain, as D5's does.
   experiment's verdict lists as not shown, here as the owner's
   decision of 2026-11-17 asks: the family's meaning at related
   parameters, by induction on the signature, and the motive's and
-  branches' meanings from their computed types. Its parts:
-  - (i6b) The motive's and branches' meanings: their computed types
-    (`motive_ty`, `branch_ty`, `ih_tele`) reducible at related
-    parameters, so that `Families/LogRelApps.v`'s `appsTerm`, with
-    its `PisRel_apps`, applies them to related indices, constructor
-    arguments and induction hypotheses. By its `ProdsRed_red`, at the
-    instantiations of the parameters (`motive_ty_subst`,
-    `branch_ty_subst`), in parts, in order. All of (i6) is over D5's
-    Prop-valued relation (`LibLogRel`'s `*Prop.v` files, its rules as
-    hypotheses), as `LogRelApps.v` is, not over `LibLogRel`'s
-    Type-valued one, which D5's does not instantiate:
-    - (i6b3) The branches' types and the induction hypotheses'
-      telescope at related parameters and motives, in parts:
-      - (i6b3c2) The branch types at related parameters and motives
-        reducibly convertible, by `LogRelMotive.v`'s `tele_red` at
-        `P :: ps` (the branch type as its instance is
-        `BranchTele.v`'s `branch_ty_tele`, its entries at a prefix
-        `BranchInst.v`'s, the telescope's and the codomain's scoping
-        `BranchScoped.v`'s), in parts:
-        - (i6b3c2b) The induction hypotheses' entries and the
-          codomain, by `LogRelMotiveApp.v`'s `motive_app_red` (the
-          recursive argument at its entry from `LogRelBranch.v`'s
-          `branch_rel`, the indices from `finIdxRel`, `infIdxRel`
-          and `retRel`, the constructor applied to related arguments
-          related at the family a hypothesis), then the branch types
-          by `tele_red` at `LogRelBranch.v`'s `branch_rel`, its
-          entries before the hypotheses by `branch_ent_red`.
+  branches' meanings from their computed types, over D5's
+  Prop-valued relation (`LibLogRel`'s `*Prop.v` files, its rules as
+  hypotheses), as `Families/LogRelApps.v` is, not over `LibLogRel`'s
+  Type-valued one, which D5's does not instantiate. The motive's and
+  branches' types are reducible at related parameters
+  (`LogRelMotive.v`'s `motive_ty_red`, `LogRelBranchTy.v`'s
+  `branch_ty_red`), the constructor applied to related arguments
+  related at the family a hypothesis that the dispatch discharges. Its
+  open parts:
   - (i6c) The family's meaning at related parameters, by induction on
     the signature: the former's reducibility from the case's premises
     (`IndRedAdequate`) at the declaration's telescopes.
   - (i6d) Validity of the four rules (former, constructor, eliminator,
-    ι), from (i6b) and (i6c).
+    ι), from the motive's and branches' types and (i6c).
 - (i7) The assembly, the row D5-Ind: its closed syntax with D5's
   formers and the three forms, its judgments, its logical relation
   with the family's case, and the proofs that dispatch to the cases,

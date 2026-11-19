@@ -1,21 +1,24 @@
 (** The branch types' telescope of D5-Ind's eliminator at related
     parameters and motives, for the logical relation of D5-Ind, generic
     over the terms and over the relation, in D5's form
-    (Families/LogRelApps.v): Prop-valued, at numbered levels, its rules
-    for Π types and weakening hypotheses. The telescope
-    (BranchTele.v's [branch_tele]) is related entry by entry at each
-    entry's instance on the left ([branch_rel]), as LogRelMotive.v's
-    [tele_red] asks, along weakenings ([branch_rel_wk]); its prefix of
-    non-recursive arguments is then related at the constructor's
-    argument relation of the family's case ([branch_rel_args]); and
-    each entry before the induction hypotheses is reducible at related
-    prefixes ([branch_ent_red]): an argument's type by the case's
-    premise on arguments, a finitary recursive argument's, the family
-    at its indices, by the family's formers at related indices, and an
-    infinitary one's, a Π type, by the Π rule, its domain's premise and
-    the indices' relation under a related argument. The case's premises
+    (Families/LogRelApps.v): Prop-valued, at numbered levels, its rule
+    for weakening a hypothesis. The telescope (BranchTele.v's
+    [branch_tele]) is related entry by entry at each entry's instance
+    on the left ([branch_rel]), as LogRelMotive.v's [tele_red] asks,
+    along weakenings ([branch_rel_wk]); its prefix of non-recursive
+    arguments is then related at the constructor's argument relation
+    of the family's case ([branch_rel_args]), also along weakenings
+    ([branch_rel_argsn_wk]); an argument's type and a finitary
+    recursive argument's, the family at its indices, are reducible at
+    related prefixes ([branch_ent_arg], [branch_ent_fin]), by the
+    case's premise on arguments and the family's formers at related
+    indices; and an infinitary recursive argument's domain and its
+    codomain's indices are instantiated at a weakening and a point
+    ([inf_dom_at], [inf_idx], [inf_cod]), for LogRelBranchEnt.v, which
+    proves the other entries reducible. The case's premises
     (LogRelInd.v's [IndRedAdequate]) are hypotheses at the relation's
-    types. Part (i6b3c2a) of docs/plans/d5-families.md.
+    types. Part (i6b3c2a) of docs/plans/d5-families.md, and the steps of
+    (i6b3c2b) in common with it.
 
     Source: Written here, for the branch types of Families/Schema.v,
     over LogRelMotive.v's [ent_at] and BranchInst.v's instances.
@@ -26,7 +29,7 @@
 
 From Stdlib Require Import List Lia PeanoNat.
 From Loquat.LibLogRel Require Import TermFormers JudgmentNotations.
-From Loquat.LibLogRel.AutoSubst Require Import core unscoped.
+From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws PiLaws FormerLaws
   Lifts RawWeakening WellWeakening.
 From Loquat.MLTTTarget.Families Require Import Schema Scoping SchemaLaws LogRelTele LogRelInd
@@ -142,6 +145,16 @@ Proof.
   exact (PreRel_firstn _ ρ xs xs' n h).
 Qed.
 
+(** The non-recursive arguments of a related prefix, along a
+    weakening. *)
+Lemma branch_rel_argsn_wk Δ Δ' (ρ : Δ ≤ Γ) (ρ' : Δ' ≤ Δ) xs xs' : [|- Δ'] -> PreRel branch_rel ρ xs xs' ->
+  n <= length xs -> PreRel RA (ρ' ∘w ρ) (map (ren1 ρ') (firstn n xs)) (map (ren1 ρ') (firstn n xs')).
+Proof.
+  intros wfΔ' h hn; rewrite <- !firstn_map.
+  apply branch_rel_argsn; [exact wfΔ'|exact (branch_rel_wk Δ Δ' ρ ρ' xs xs' wfΔ' h)|].
+  rewrite length_map; exact hn.
+Qed.
+
 Lemma branch_ent_fin Δ (ρ : Δ ≤ Γ) xs xs' r ix : [|- Δ] -> PreRel branch_rel ρ xs xs' ->
   nth_error (c_recs c) r = Some (None, ix) -> length xs = n + r ->
   RedTyEq l Δ (lift_by r (rec_ty d D n (None, ix)))[inst_at ρ (PL :: psL) xs]
@@ -159,6 +172,27 @@ Qed.
 
 (** * The infinitary recursive arguments *)
 
+(** An infinitary recursive argument's domain, instantiated and
+    weakened, is instantiated at the composed weakening. *)
+Lemma inf_dom_at {Δ Δ'} (ρ : Δ ≤ Γ) (ρ' : Δ' ≤ Δ) r A ix ps ys :
+  nth_error (c_recs c) r = Some (Some A, ix) -> length ps = np -> length ys = n ->
+  A[inst (map (ren1 ρ) ps ++ ys)]⟨ρ'⟩ = A[inst_at (ρ' ∘w ρ) ps (map (ren1 ρ') ys)].
+Proof.
+  intros er hp hy; destruct (rec_inf_scoped D c r A ix hc er) as (sA & _).
+  refine (ent_at Γ ps ρ ρ' ps ys A _ _ eq_refl (fun _ _ => eq_refl)).
+  rewrite hp, hy; exact sA.
+Qed.
+
+Lemma inf_idx {Δ Δ'} (ρ : Δ ≤ Γ) (ρ' : Δ' ≤ Δ) ps xs ix (a : term) : length ps = np -> length xs = n ->
+  Forall (scoped (S (n + np))) ix ->
+  map (subst1 (a .: ρ' >> ids)) (map (subst1 (upn_subst 1 (inst (map (ren1 ρ) ps ++ xs)))) ix) =
+  map (subst1 (inst_at (ρ' ∘w ρ) ps (map (ren1 ρ') xs ++ a :: nil))) ix.
+Proof.
+  intros hp hx six; rewrite map_map; apply map_ext_in; intros t ht; rewrite upn1_inst_scons.
+  + unfold inst_at; rewrite map_app, <- (map_wk_comp ρ ρ' ps), <- app_assoc; reflexivity.
+  + rewrite length_app, length_map, hp, hx, Nat.add_comm; exact (proj1 (Forall_forall _ _) six t ht).
+Qed.
+
 Lemma inf_cod {Δ Δ'} (ρ : Δ ≤ Γ) (ρ' : Δ' ≤ Δ) ps xs ix (a : term) : length ps = np -> length xs = n ->
   Forall (scoped (S (n + np))) ix ->
   (Ind d (map (lift_by 1) (map (ren1 ρ) ps)) (map (subst1 (upn_subst 1 (inst (map (ren1 ρ) ps ++ xs)))) ix))
@@ -167,84 +201,7 @@ Lemma inf_cod {Δ Δ'} (ρ : Δ ≤ Γ) (ρ' : Δ' ≤ Δ) ps xs ix (a : term) :
 Proof.
   intros hp hx six; rewrite Ind_subst, !map_map; f_equal.
   - rewrite <- map_wk_comp, map_map; apply map_ext; intros p; apply lift1_subst_scons.
-  - apply map_ext_in; intros t ht; rewrite upn1_inst_scons.
-    + unfold inst_at; rewrite map_app, <- (map_wk_comp ρ ρ' ps), <- app_assoc; reflexivity.
-    + rewrite length_app, length_map, hp, hx, Nat.add_comm; exact (proj1 (Forall_forall _ _) six t ht).
-Qed.
-
-Hypothesis ty_prod : forall {l Γ F F' G G'}, [|- Γ] ->
-  (forall Δ (ρ : Δ ≤ Γ), [|- Δ] -> RedTyEq l Δ F⟨ρ⟩ F'⟨ρ⟩) ->
-  (forall Δ a b (ρ : Δ ≤ Γ), [|- Δ] -> RedTmEq l Δ a b F⟨ρ⟩ F⟨ρ⟩ ->
-    RedTyEq l Δ G[a .: (ρ >> ids)] G'[b .: (ρ >> ids)]) ->
-  RedTyEq l Γ (Prod F G) (Prod F' G').
-
-Variable RD : nat -> TeleRel Γ.
-
-Hypothesis domRed : forall r A ix Δ (ρ : Δ ≤ Γ) xs xs', nth_error (c_recs c) r = Some (Some A, ix) ->
-  [|- Δ] -> PreRel RA ρ xs xs' -> length xs = n ->
-  RedTyEq l Δ A[inst_at ρ psL xs] A[inst_at ρ psR xs'].
-
-Hypothesis domRel : forall r A ix Δ (ρ : Δ ≤ Γ) xs xs' a b, nth_error (c_recs c) r = Some (Some A, ix) ->
-  [|- Δ] -> PreRel RA ρ xs xs' -> length xs = n ->
-  RedTmEq l Δ a b A[inst_at ρ psL xs] A[inst_at ρ psL xs] -> RD r Δ ρ xs xs' a b.
-
-Hypothesis infIdxRel : forall r A ix Δ (ρ : Δ ≤ Γ) xs xs' a a', nth_error (c_recs c) r = Some (Some A, ix) ->
-  [|- Δ] -> PreRel RA ρ xs xs' -> length xs = n -> RD r Δ ρ xs xs' a a' ->
-  PreRel RI ρ (map (subst1 (inst_at ρ psL (xs ++ a :: nil))) ix)
-    (map (subst1 (inst_at ρ psR (xs' ++ a' :: nil))) ix).
-
-Lemma branch_ent_inf Δ (ρ : Δ ≤ Γ) xs xs' r A ix : [|- Δ] -> PreRel branch_rel ρ xs xs' ->
-  nth_error (c_recs c) r = Some (Some A, ix) -> length xs = n + r ->
-  RedTyEq l Δ (lift_by r (rec_ty d D n (Some A, ix)))[inst_at ρ (PL :: psL) xs]
-    (lift_by r (rec_ty d D n (Some A, ix)))[inst_at ρ (PR :: psR) xs'].
-Proof.
-  intros wfΔ h er hl; pose proof (PreRel_length _ ρ xs xs' h) as e.
-  destruct (rec_inf_scoped D c r A ix hc er) as (sA & six).
-  rewrite !inst_at_cons.
-  rewrite (branch_inst_inf d D c (map (ren1 ρ) psL) PL⟨ρ⟩ xs A ix r hc),
-    (branch_inst_inf d D c (map (ren1 ρ) psR) PR⟨ρ⟩ xs' A ix r hc) by (rewrite ?length_map, <- ?e; assumption).
-  set (xsn := firstn n xs); set (xsn' := firstn n xs').
-  assert (hx : length xsn = n) by (unfold xsn; rewrite length_firstn; lia).
-  assert (hx' : length xsn' = n) by (unfold xsn'; rewrite length_firstn; lia).
-  assert (hW : forall Δ' (ρ' : Δ' ≤ Δ), [|- Δ'] ->
-      PreRel RA (ρ' ∘w ρ) (map (ren1 ρ') xsn) (map (ren1 ρ') xsn')).
-  { intros Δ' ρ' wfΔ'; unfold xsn, xsn'; rewrite <- !firstn_map.
-    apply branch_rel_argsn; [exact wfΔ'|exact (branch_rel_wk Δ Δ' ρ ρ' xs xs' wfΔ' h)|].
-    rewrite length_map; lia. }
-  assert (eA : forall Δ' (ρ' : Δ' ≤ Δ) ps ys, length ps = np -> length ys = n ->
-      A[inst (map (ren1 ρ) ps ++ ys)]⟨ρ'⟩ = A[inst_at (ρ' ∘w ρ) ps (map (ren1 ρ') ys)]).
-  { intros Δ' ρ' ps ys hp hy.
-    refine (ent_at Γ ps ρ ρ' ps ys A _ _ eq_refl (fun _ _ => eq_refl)).
-    rewrite hp, hy; exact sA. }
-  apply (ty_prod wfΔ).
-  - intros Δ' ρ' wfΔ'; rewrite (eA Δ' ρ' psL xsn lenL hx), (eA Δ' ρ' psR xsn' lenR hx').
-    exact (domRed r A ix Δ' (ρ' ∘w ρ) _ _ er wfΔ' (hW Δ' ρ' wfΔ') ltac:(rewrite length_map; exact hx)).
-  - intros Δ' a b ρ' wfΔ' hab; rewrite (eA Δ' ρ' psL xsn lenL hx) in hab.
-    pose proof (domRel r A ix Δ' (ρ' ∘w ρ) _ _ a b er wfΔ' (hW Δ' ρ' wfΔ')
-      ltac:(rewrite length_map; exact hx) hab) as hRD.
-    rewrite (inf_cod ρ ρ' psL xsn ix a lenL hx six), (inf_cod ρ ρ' psR xsn' ix b lenR hx' six).
-    apply (indRed Δ' (ρ' ∘w ρ) _ _ wfΔ').
-    + exact (infIdxRel r A ix Δ' (ρ' ∘w ρ) _ _ a b er wfΔ' (hW Δ' ρ' wfΔ')
-        ltac:(rewrite length_map; exact hx) hRD).
-    + rewrite length_map; exact (recLen r (Some A) ix er).
-Qed.
-
-(** * The entries up to the induction hypotheses *)
-
-(** Each entry of the branch telescope before the induction
-    hypotheses, an argument's type or a recursive argument's, is
-    reducible at related prefixes. *)
-Theorem branch_ent_red Δ (ρ : Δ ≤ Γ) xs xs' T : [|- Δ] -> PreRel branch_rel ρ xs xs' ->
-  nth_error (branch_tele d D c) (length xs) = Some T -> length xs < n + length (c_recs c) ->
-  RedTyEq l Δ T[inst_at ρ (PL :: psL) xs] T[inst_at ρ (PR :: psR) xs'].
-Proof.
-  intros wfΔ h eT hl.
-  destruct (branch_tele_cases d D c (length xs) T eT) as [ha|[(r & ra & hj & er & ->)|(r & ra & hj & _)]].
-  - exact (branch_ent_arg Δ ρ xs xs' T wfΔ h ha).
-  - destruct ra as [[A|] ix].
-    + exact (branch_ent_inf Δ ρ xs xs' r A ix wfΔ h er hj).
-    + exact (branch_ent_fin Δ ρ xs xs' r ix wfΔ h er hj).
-  - lia.
+  - rewrite <- map_map; exact (inf_idx ρ ρ' ps xs ix a hp hx six).
 Qed.
 
 (** * Examples *)

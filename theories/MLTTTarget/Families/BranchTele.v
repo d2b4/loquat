@@ -221,4 +221,16 @@ Proof.
   unfold branch_tele, arg_tele; cbv zeta; rewrite <- app_assoc, nth_error_app1 by exact hj; exact h.
 Qed.
 
+(** A recursive argument's type is the entry of the branch's telescope
+    after the arguments and the recursive arguments before it. *)
+Lemma branch_tele_rec c r ra : nth_error (c_recs c) r = Some ra ->
+  nth_error (branch_tele c) (length (c_args c) + r) = Some (lift_by r (rec_ty d D (length (c_args c)) ra)).
+Proof.
+  intros h; pose proof (nth_error_Some (c_recs c) r) as e; rewrite h in e.
+  assert (hr : r < length (c_recs c)) by (apply e; discriminate).
+  unfold branch_tele, arg_tele; cbv zeta.
+  rewrite nth_error_app1 by (rewrite length_app, length_mapi; lia).
+  rewrite nth_error_app2, Nat.add_comm, Nat.add_sub, nth_error_mapi, h by lia; reflexivity.
+Qed.
+
 End BranchTy.
