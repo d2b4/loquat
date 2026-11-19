@@ -16,7 +16,8 @@
     theories/Validity/Introductions/Lambda.v at commit 9ca549d
     (lamCongValid, lamValid, betaValid). Moved here from D3's
     Validity/Introductions/Lambda.v and its copy in MLTTTarget, with the
-    terms and the relation made parameters.
+    terms and the relation made parameters; their instances are now the
+    section Lambda of each one's Validity/Introductions/Pi.v.
 
     System: LibLogRel. Layer: semantic metatheory.
 

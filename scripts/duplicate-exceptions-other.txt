@@ -129,7 +129,6 @@ identical theories/MLTTTarget/Validity/Validity.v theories/MLTTUniverses/Validit
 identical theories/MLTTTarget/Validity/Introductions/Decoding.v theories/MLTTUniverses/Validity/Introductions/Decoding.v
 identical theories/MLTTTarget/Validity/Introductions/Empty.v theories/MLTTUniverses/Validity/Introductions/Empty.v
 identical theories/MLTTTarget/Validity/Introductions/Id.v theories/MLTTUniverses/Validity/Introductions/Id.v
-identical theories/MLTTTarget/Validity/Introductions/Lambda.v theories/MLTTUniverses/Validity/Introductions/Lambda.v
 identical theories/MLTTTarget/Validity/Introductions/LiftCodes.v theories/MLTTUniverses/Validity/Introductions/LiftCodes.v
 identical theories/MLTTTarget/Validity/Introductions/Nat.v theories/MLTTUniverses/Validity/Introductions/Nat.v
 identical theories/MLTTTarget/Validity/Introductions/Pi.v theories/MLTTUniverses/Validity/Introductions/Pi.v

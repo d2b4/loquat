@@ -237,11 +237,10 @@ identical theories/MLTTTarget/Validity/Expansion.v theories/MLTTUniverses/Validi
 identical theories/MLTTTarget/Validity/Substitution.v theories/MLTTUniverses/Validity/Substitution.v  imports D5's GenericAll, LogicalRelation/Conversion, LogicalRelation/Definition/Def and more
 identical theories/MLTTTarget/Validity/Validity.v theories/MLTTUniverses/Validity/Validity.v  imports D5's GenericAll, LogicalRelation/Definition/Def, Syntax/All
 
-# D3 and D5, Validity/Introductions/ (9): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, GenericAll and LogicalRelation/Definition/Def.
+# D3 and D5, Validity/Introductions/ (8): D5's terms add unit, booleans, sums and their codes to D3's; these reach them through D5's Syntax/All, GenericAll and LogicalRelation/Definition/Def.
 identical theories/MLTTTarget/Validity/Introductions/Decoding.v theories/MLTTUniverses/Validity/Introductions/Decoding.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Escape and more
 identical theories/MLTTTarget/Validity/Introductions/Empty.v theories/MLTTUniverses/Validity/Introductions/Empty.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Escape and more
 identical theories/MLTTTarget/Validity/Introductions/Id.v theories/MLTTUniverses/Validity/Introductions/Id.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Irrelevance and more
-identical theories/MLTTTarget/Validity/Introductions/Lambda.v theories/MLTTUniverses/Validity/Introductions/Lambda.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Escape and more
 identical theories/MLTTTarget/Validity/Introductions/LiftCodes.v theories/MLTTUniverses/Validity/Introductions/LiftCodes.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Escape and more
 identical theories/MLTTTarget/Validity/Introductions/Nat.v theories/MLTTUniverses/Validity/Introductions/Nat.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Escape and more
 identical theories/MLTTTarget/Validity/Introductions/Pi.v theories/MLTTUniverses/Validity/Introductions/Pi.v  imports D5's GenericAll, LogicalRelation/Definition/Def, LogicalRelation/Irrelevance and more
