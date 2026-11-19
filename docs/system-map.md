@@ -1021,11 +1021,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- D5's `Families/LogRelElimCon.v` names the wrong file for `case_red`
-  (review of D5 of 2026-11-19): its header cites
-  "Families/LogRelElimScrut.v's [scrut_eta_rel], [case_red]", but
-  `case_red` is declared in `Families/LogRelElimArgs.v`, as
-  `LogRelElimNe.v`'s header says. Fixing it gains a header whose
-  references lead to the lemmas (file-layout.md). Nothing builds on
-  it. The fix, one batch: credit `case_red` to `LogRelElimArgs.v` in
-  the header.
+No defect is open.

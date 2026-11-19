@@ -11,8 +11,9 @@
     arguments (Families/LogRelElimIota.v's [iota_eta_rel]), which is
     reducibly convertible to the motive's instance, the constructor and
     its η-expansion being related at the case
-    (Families/LogRelElimScrut.v's [scrut_eta_rel], [case_red]) and the
-    indices at the return indices ([motive_app_red]); closure under
+    (Families/LogRelElimScrut.v's [scrut_eta_rel],
+    Families/LogRelElimArgs.v's [case_red]) and the indices at the
+    return indices ([motive_app_red]); closure under
     expansion ([rr_tm_redSubst]) gives the two terms. Part (i6d3c1) of
     docs/plans/d5-families.md.
 
