@@ -17,6 +17,36 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-19: owner decision, relayed by another session, on C5's
+  remaining Norm and Cons, and a third version for (p4). It adds a
+  consideration to (p4) under item 5 of the mechanism decision of
+  2026-11-19 below (`6bd254ed`).
+  1. C5's Norm, then Cons, as decided. Norm finishes by copy and edit,
+     as decided on 2026-11-16 (`../plans/c5-norm.md`). The exemption
+     gap: C5's `FaceNormalization.v`, which C4's audit line for Norm
+     needs, does not match the exemption that Norm's copies have from
+     the no-copy check (`Nbe`, `Eval`, `Gluing`, `Soundness.v`); the
+     batch that copies it adds it to that exemption, for C5 only. Cons
+     follows Norm and needs no copy: `NonDegenerate` comes through
+     `LibCubical/ConsistencyRow.v`, and `Consistent` is new. (p4) stays
+     after C5's Norm.
+  2. (p4)'s first deliverable builds a third version beside (i) classes
+     and (ii) per-former module types: (iii) one syntax indexed by a
+     feature record. Each optional former's constructors and rules are
+     guarded by its feature, and every lemma is proved once for all
+     feature sets; each product is a feature set whose audited names
+     are defined at it. Budget: two more batches, ten in all.
+  3. (iii) goes as far as (i) and (ii), then through sums. The stop
+     criterion does not apply to (iii): adding sums edits its shared
+     files by construction, so the criterion on edited files has
+     nothing to measure there. Its note counts those edits, the guard
+     form chosen (boolean equations or `SProp`), the lines spent on
+     guards, the cost of the product that is not a prefix, and the
+     measures of item 3 of the mechanism decision.
+  4. (p4) continues in (i) or (ii) by its tie rule; (iii) is evidence
+     for (p5).
+  5. Unchanged: the flags fallback, the no-copy rule, the mechanism
+     decision of 2026-11-19, and the order of work.
 - 2026-11-19: owner decision, relayed by another session, answering
   the question of 2026-11-18 below ("asked of the owner") on renaming
   both files of a frozen identical pair.

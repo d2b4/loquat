@@ -61,7 +61,12 @@ in its commit message.
               GluingSumrecRule.v.
         - (n5d5e5) The fundamental lemma (`GluingFundamental.v`).
   - (n5e) Soundness and normalization, C4's `Soundness.v` and the
-    files that read it.
+    files that read it. The batch that copies `FaceNormalization.v`,
+    which C4's audit line for Norm needs, adds it to the exemption of
+    Norm's copies from the no-copy check (`NORM_EXEMPT` in
+    `scripts/check_standards.py`), for C5 only (owner decision of
+    2026-11-19 on C5's Norm and (p4), in
+    `docs/process/decisions.md`). Cons follows Norm with no copy.
   The `dup (face_mgu e)` sites of C4's `GluingKanEl.v` are restated over
   clauses as C5's `GluingReifyS1.v` and `GluingComBool.v` restate
   `decide_face_shift` (`face_mgu C`, a `clause_ok C = true`

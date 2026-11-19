@@ -442,13 +442,16 @@ Whether normalization can be built from features, each with its own
 modules over an interface (its clauses, its case of the gluing relation
 and of the fundamental lemma, its induction and inversion principles),
 which a system puts together, is part (p4) of the reuse plan: a pilot
-of eight batches, run after C5's Norm and before C6, on booleans and Π
+of ten batches, run after C5's Norm and before C6, on booleans and Π
 with their universe codes first and sums last, with at least one
 product that is not a prefix of the others. Its first deliverable is
 the interface convention, decided on evidence: the same per-former
 interface is built both as classes and as module types on the first
-stage, and the pilot goes on in the version its measures favour. It
-stops if adding sums edits a file of the universe, of Π or of the
+stage, and the pilot goes on in the version its measures favour. A
+third version, one syntax indexed by a feature record with each
+optional former guarded by its feature, is built beside them as
+evidence for (p5), through sums (owner decision of 2026-11-19). The
+pilot stops if adding sums edits a file of the universe, of Π or of the
 booleans, or a relation several products share, or if the hand-written
 text exceeds the restated fragment by more than a quarter. Only if it
 stops does the fallback run: one syntax with each system a set of

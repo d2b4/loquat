@@ -286,9 +286,10 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   as near-copies under option (d); route (g) is not adopted (owner
   decision of 2026-11-13, on (p1b)'s evidence and an independent
   review of it). (p2) is decided.
-- (p4) A feature pilot that starts with the universe, budget eight
+- (p4) A feature pilot that starts with the universe, budget ten
   batches (six, raised by two by the owner's correction of 2026-11-16
-  to the follow-up's item B), run after C5's Norm and before C6 (owner
+  to the follow-up's item B, and by two more for version (iii) by the
+  owner decision of 2026-11-19 on C5's Norm and (p4)), run after C5's Norm and before C6 (owner
   decision of 2026-11-16, decisions.md, item 4, replacing the fragment
   of C1b-SNe's booleans and paths and the circle that the decision of
   2026-11-13 gave it). Loquat favours library-based reuse over copying, and
@@ -338,6 +339,19 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     2026-11-16, item 2). Nor is editing or adding an interaction module
     that names sums (next bullet) an edit to a file of the universe, of
     Π or of the booleans.
+  - A third version (owner decision of 2026-11-19 on C5's Norm and
+    (p4), in `decisions.md`): the first deliverable builds, beside (i)
+    classes and (ii) per-former module types, (iii) one syntax indexed
+    by a feature record, each optional former's constructors and rules
+    guarded by its feature and every lemma proved once for all feature
+    sets, each product a feature set whose audited names are defined at
+    it. (iii) goes as far as (i) and (ii), then through sums; the stop
+    criterion above does not apply to it. Its note counts the edits
+    that adding sums makes to its shared files, the guard form chosen
+    (boolean equations or `SProp`), the lines spent on guards, the cost
+    of the product that is not a prefix, and the measures of item 3 of
+    the mechanism decision. The pilot continues in (i) or (ii) by its
+    tie rule; (iii) is evidence for (p5).
   - Interaction modules (same recommendations, item 3): a file that
     needs the constructors of two features belongs to neither; it is an
     interaction module, named for both. The note counts the interaction
@@ -475,7 +489,7 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     fallback; its cheap first step is entailment's conservativity on
     cofibrations without `cand`, through the two libraries'
     `entails_sound` and `entails_complete`. The fallback replaces the
-    closed baseline's taking what remained of the pilot's eight batches;
+    closed baseline's taking what remained of the pilot's batches;
     it is not run if the pilot succeeds, since a collection of features
     is the aim.
   - The note also records, for each version, the four measures of
