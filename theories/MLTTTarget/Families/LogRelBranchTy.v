@@ -47,7 +47,6 @@ Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
 
 (** The relation at level [l], and its rules for weakening,
     application and the decoding of the motive's universe [U um]. *)
-(** The hypotheses of LogRelBranchEnt.v. *)
 Variables (RedTyEq : nat -> list term -> term -> term -> Prop)
   (RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop) (l um : nat).
 
@@ -75,48 +74,12 @@ Hypothesis lenR : length psR = np.
 
 Local Notation BR := (branch_rel RedTmEq l d D c Γ psL PL).
 
-Variable RI : TeleRel Γ.
+(** The relations of the index telescope, of the non-recursive
+    arguments and of the recursive arguments' domains, and
+    LogRelBranchEnt.v's premises on them. *)
+Variables (RI RA : TeleRel Γ) (RD : nat -> TeleRel Γ).
 
-Hypothesis idxTm : forall Δ (ρ : Δ ≤ Γ) is is' T a b, [|- Δ] -> PreRel RI ρ is is' ->
-  nth_error (d_idx D) (length is) = Some T -> RI Δ ρ is is' a b ->
-  RedTmEq l Δ a b T[inst_at ρ psL is] T[inst_at ρ psL is].
-
-Hypothesis motRel : RedTmEq l Γ PL PR (motive_ty d D psL um) (motive_ty d D psL um).
-
-Hypothesis recLen : forall r o ix, nth_error (c_recs c) r = Some (o, ix) -> length ix = length (d_idx D).
-
-Variable RA : TeleRel Γ.
-
-Hypothesis argRel : forall Δ (ρ : Δ ≤ Γ) xs xs' T a b, [|- Δ] -> PreRel RA ρ xs xs' ->
-  nth_error (c_args c) (length xs) = Some T ->
-  RedTmEq l Δ a b T[inst_at ρ psL xs] T[inst_at ρ psL xs] -> RA Δ ρ xs xs' a b.
-
-Hypothesis argRed : forall Δ (ρ : Δ ≤ Γ) xs xs' T, [|- Δ] -> PreRel RA ρ xs xs' ->
-  nth_error (c_args c) (length xs) = Some T ->
-  RedTyEq l Δ T[inst_at ρ psL xs] T[inst_at ρ psR xs'].
-
-Hypothesis finIdxRel : forall r ix Δ (ρ : Δ ≤ Γ) xs xs', nth_error (c_recs c) r = Some (None, ix) ->
-  [|- Δ] -> PreRel RA ρ xs xs' -> length xs = n ->
-  PreRel RI ρ (map (subst1 (inst_at ρ psL xs)) ix) (map (subst1 (inst_at ρ psR xs')) ix).
-
-Hypothesis indRed : forall Δ (ρ : Δ ≤ Γ) is is', [|- Δ] -> PreRel RI ρ is is' ->
-  length is = length (d_idx D) ->
-  RedTyEq l Δ (Ind d (map (ren1 ρ) psL) is) (Ind d (map (ren1 ρ) psR) is').
-
-Variable RD : nat -> TeleRel Γ.
-
-Hypothesis domRed : forall r A ix Δ (ρ : Δ ≤ Γ) xs xs', nth_error (c_recs c) r = Some (Some A, ix) ->
-  [|- Δ] -> PreRel RA ρ xs xs' -> length xs = n ->
-  RedTyEq l Δ A[inst_at ρ psL xs] A[inst_at ρ psR xs'].
-
-Hypothesis domRel : forall r A ix Δ (ρ : Δ ≤ Γ) xs xs' a b, nth_error (c_recs c) r = Some (Some A, ix) ->
-  [|- Δ] -> PreRel RA ρ xs xs' -> length xs = n ->
-  RedTmEq l Δ a b A[inst_at ρ psL xs] A[inst_at ρ psL xs] -> RD r Δ ρ xs xs' a b.
-
-Hypothesis infIdxRel : forall r A ix Δ (ρ : Δ ≤ Γ) xs xs' a a', nth_error (c_recs c) r = Some (Some A, ix) ->
-  [|- Δ] -> PreRel RA ρ xs xs' -> length xs = n -> RD r Δ ρ xs xs' a a' ->
-  PreRel RI ρ (map (subst1 (inst_at ρ psL (xs ++ a :: nil))) ix)
-    (map (subst1 (inst_at ρ psR (xs' ++ a' :: nil))) ix).
+Hypothesis BA : BranchRedAdequate RedTyEq RedTmEq l um d D c Γ psL psR PL PR RI RA RD.
 
 Hypothesis ty_prod : forall {l Γ F F' G G'}, [|- Γ] ->
   (forall Δ (ρ : Δ ≤ Γ), [|- Δ] -> RedTyEq l Δ F⟨ρ⟩ F'⟨ρ⟩) ->
@@ -124,12 +87,12 @@ Hypothesis ty_prod : forall {l Γ F F' G G'}, [|- Γ] ->
     RedTyEq l Δ G[a .: (ρ >> ids)] G'[b .: (ρ >> ids)]) ->
   RedTyEq l Γ (Prod F G) (Prod F' G').
 
-Local Notation argsn := (branch_rel_argsn RedTmEq l d D c hc Γ psL psR PL lenL lenR RA argRel).
+Local Notation argsn := (branch_rel_argsn RedTmEq l d D c hc Γ psL psR PL lenL lenR RA (br_argRel BA)).
 Local Notation ent_red := (branch_ent_red RedTyEq RedTmEq l um (@tm_wk) (@tm_app) tm_el d D c hc scIdx
-  Γ psL psR PL PR lenL lenR RI idxTm motRel recLen RA argRel argRed finIdxRel indRed RD domRed domRel
-  infIdxRel (@ty_prod)).
+  Γ psL psR PL PR lenL lenR RI RA RD BA (@ty_prod)).
 Local Notation motive_red :=
-  (motive_app_red d D scIdx RedTyEq l l um RedTmEq (@tm_app) (@tm_wk) tm_el Γ psL RI PL PR lenL idxTm motRel).
+  (motive_app_red d D scIdx RedTyEq l l um RedTmEq (@tm_app) (@tm_wk) tm_el Γ psL RI PL PR lenL
+    (br_idxTm BA) (br_motRel BA)).
 
 (** * The codomain *)
 

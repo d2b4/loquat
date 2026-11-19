@@ -2,21 +2,22 @@
     parameters of a valid declaration, for the logical relation of
     D5-Ind, generic over the terms and over a Prop-valued reducibility
     relation at numbered levels in D5's form ([L], D5's LogRel), whose
-    irrelevance across levels and right-hand types is a hypothesis
-    (D5's LogRel_irrel) and whose symmetry, weakening and the other
-    laws of LibLogRel's RedRelPER and RedRelWkVar are classes. Two
-    terms related at an entry's left instance are related at its
-    canonical relation (LogRelIndRed.v's [teleRel]), the two instances
-    being reducibly convertible ([tm_right]); the canonical relations
-    of a scoped telescope are stable under weakening
-    ([teleRel_wk]). With a valid declaration ([DeclValid]) and its
-    formers at related indices ([decl_ind_red]), they meet the
-    hypotheses of LogRelMotive.v's [motive_ty_red] and
-    LogRelBranchTy.v's [branch_ty_red]: the motive's types at the two
-    parameters are reducibly convertible ([motive_ty_valid]), and so
-    are the branch types at related motives ([branch_ty_valid]), given
-    the constructor applied to related arguments related at the family.
-    Part (i6d1) of docs/plans/d5-families.md.
+    irrelevance across levels and right-hand types is a hypothesis (D5's
+    LogRel_irrel) and whose symmetry, weakening and the other laws of
+    LibLogRel's RedRelPER and RedRelWkVar are classes. Two terms related
+    at an entry's left instance are related at its canonical relation
+    (LogRelIndRed.v's [teleRel]), the two instances being reducibly
+    convertible ([tm_right]); the canonical relations of a scoped
+    telescope are stable under weakening ([teleRel_wk]). With a valid
+    declaration ([DeclValid]) and its formers at related indices
+    ([decl_ind_red]), they meet the hypotheses of LogRelMotive.v's
+    [motive_ty_red] and the premises of LogRelBranchEnt.v's
+    [BranchRedAdequate] ([branch_adequate]), so LogRelBranchTy.v's
+    [branch_ty_red] applies: the motive's types at the two parameters
+    are reducibly convertible ([motive_ty_valid]), and so are the branch
+    types at related motives ([branch_ty_valid]), given the constructor
+    applied to related arguments related at the family. Part (i6d1) of
+    docs/plans/d5-families.md.
 
     Source: Written here, instantiating LogRelMotive.v's motive_ty_red
     and LogRelBranchTy.v's branch_ty_red at the canonical relations of
@@ -33,7 +34,7 @@ From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws PiLaws FormerLaws
   Lifts RawWeakening WellWeakening.
 From Loquat.MLTTTarget.Families Require Import Schema Scoping SchemaLaws LogRelTele LogRelInd
-  LogRelIndWk LogRelIndRed LogRelMotive LogRelBranch LogRelBranchTy MotiveInst.
+  LogRelIndWk LogRelIndRed LogRelMotive LogRelBranch LogRelBranchEnt LogRelBranchTy MotiveInst.
 Import UnscopedNotations.
 
 Section DeclTy.
@@ -220,14 +221,12 @@ Definition domRel (r : nat) : TeleRel Γ :=
   fun Δ ρ xs xs' => optRel L l
     (match nth_error (c_recs c) r with Some (o, _) => o | None => None end) psL psR Δ ρ xs xs'.
 
-(** The branch types at [psL] and [psR] and related motives are
-    reducibly convertible. *)
-Theorem branch_ty_valid : [|- Γ] ->
-  RedTyEq l Γ (branch_ty d D psL PL k c) (branch_ty d D psR PR k c).
+(** The canonical relations meet LogRelBranchEnt.v's premises on a
+    branch. *)
+Lemma branch_adequate : BranchRedAdequate RedTyEq RedTmEq l um d D c Γ psL psR PL PR RI
+  (teleRel L l (c_args c) psL psR) domRel.
 Proof.
-  refine (branch_ty_red RedTyEq RedTmEq l um (fun Γ Δ ρ t t' A wfΔ h => rr_tm_wk ρ wfΔ h)
-    (@tm_app) tm_el d D c hc scIdx Γ psL psR PL PR lenL lenR RI _ motRel recLen
-    (teleRel L l (c_args c) psL psR) _ _ _ decl_ind_at domRel _ _ _ (@ty_prod) k retLen _ conRel).
+  split; [| exact motRel | exact recLen | | | | exact decl_ind_at | | |].
   - intros Δ ρ is is' T a b _ _ hT h; exact (teleRel_left l Γ _ psL psR Δ ρ is is' T a b hT h).
   - intros Δ ρ xs xs' T a b wfΔ hp hT hab.
     apply (teleRel_of_left l Γ _ psL psR Δ ρ xs xs' T a b hT); [|exact hab].
@@ -239,7 +238,17 @@ Proof.
     apply (tm_right (l' := l)); [eapply domValid; eassumption|exact hab].
   - intros r A ix Δ ρ xs xs' a a' hr wfΔ hp hl h; unfold domRel, optRel in h; rewrite hr in h.
     eapply infValid; eassumption.
-  - intros Δ ρ xs xs' wfΔ hp hl; eapply retValid; eassumption.
+Qed.
+
+(** The branch types at [psL] and [psR] and related motives are
+    reducibly convertible. *)
+Theorem branch_ty_valid : [|- Γ] ->
+  RedTyEq l Γ (branch_ty d D psL PL k c) (branch_ty d D psR PR k c).
+Proof.
+  refine (branch_ty_red RedTyEq RedTmEq l um (fun Γ Δ ρ t t' A wfΔ h => rr_tm_wk ρ wfΔ h)
+    (@tm_app) tm_el d D c hc scIdx Γ psL psR PL PR lenL lenR RI _ domRel branch_adequate
+    (@ty_prod) k retLen _ conRel).
+  intros Δ ρ xs xs' wfΔ hp hl; eapply retValid; eassumption.
 Qed.
 
 End Decl.
