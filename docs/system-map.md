@@ -650,7 +650,7 @@ restates one; `scripts/check_map.py` does not read it.
 | Glue types and equivalences | C2, C2-Plain, C3 to C5 | `LibCubical/GlueTypingRow.v`, `LibCubical/WeakGlueTypingRow.v`, `LibCubical/ComGlue*.v`, `LibCubical/Equivalences.v`, `LibCubical/EquivTypingRow.v`, `LibCubical/FiberTypingRow.v` | C2-Plain (its fragment's own rules) |
 | The circle | C3 to C5 | `LibCubical/CircleTyping.v` | — |
 | The open-terms completeness model | C1b to C3 | `LibCubical/Open*Row.v`, `LibCubical/OpenGlue.v`, `LibCubical/OpenKanGlue.v` (C2, C3; C1c for its formers but Σ) | C1b; C1c's case at Σ |
-| Normalization by evaluation and gluing | C1b to C5 and their variants | — | each of them (`Nbe*`, `Eval*`, `Gluing*`; the subject of part (p4) of `docs/plans/cubical-reuse.md`) |
+| Normalization by evaluation and gluing | STLC_NbE; C1b to C5 and their variants | — | each of them: STLC_NbE, the one simple system with it (the simple systems and the cubical family stay apart, `docs/standards/systems-and-layers.md`), and each cubical row (`Nbe*`, `Eval*`, `Gluing*`), whose copies, those identical across rungs among them, option (d) of the owner's decision of 2026-11-13 allows until part (p5) of `docs/plans/cubical-reuse.md` decides, on the evidence of (p4)'s feature pilot, run after C5's Norm, whether they move to the pilot's route by (p6)'s item 2 or stay as a recorded boundary; a library for them before (p5) would choose that route, which is the owner's |
 | Polymorphism | System F | — | System F |
 
 ## Experiments
