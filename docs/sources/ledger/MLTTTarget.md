@@ -210,6 +210,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Families/LogRelIndTmExt.v` | written | The family's term relation at weakenings equal as renamings, given the case's relations are (`TeleExt`), toward its weakening, generic over the terms; no source |
 | `MLTTTarget/Families/LogRelIndTmMon.v` | written | The family's term relation along a weakening, generic over the terms: the former, the constructors, the telescopes' instances and their conversion renamed, and `IndRedTmEq_mon`; after LibLogRel's `LogRelWeakeningCasesProp.v` |
 | `MLTTTarget/Families/LogRelIndTmMove.v` | written | The family's term relation moved to the weakened data and relations (`IndRedTmEq_move`), and with its monotonicity the case's term relation at a weakening (`IndRedTmEqTop_wk`), generic over the terms; after LibLogRel's `LogRelWeakeningCasesProp.v` |
+| `MLTTTarget/Families/LogRelIndRefl.v` | written | Reflexivity of the family's case, generic over the terms: `IndRedTmEqTop_lrefl`, by `Families/LogRelIndSym.v`'s symmetry and `Families/LogRelIndTrans.v`'s transitivity at the data and its swap, the flipped relations' agreement derived from symmetry's hypotheses; following `LibLogRel`'s `lrefl` (`Utils.v`, adapted from LogRel-Coq at 9ca549d) |
 
 Notes, continuing the Follows cell of the row marked with their number:
 
