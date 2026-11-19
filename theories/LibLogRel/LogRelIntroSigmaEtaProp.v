@@ -20,7 +20,8 @@
     (sigEtaRed), and theories/Validity/Introductions/Sigma.v
     (sigEtaValid), here over the Prop-valued relation. Moved here from
     D3's LogicalRelation/Introductions/SigmaEta.v and its copy in
-    MLTTTarget, with the terms and the relation made parameters.
+    MLTTTarget (since 2026-11-19 the section SigmaEta of the SigmaPair.v
+    beside each), with the terms and the relation made parameters.
 
     System: LibLogRel. Layer: semantic metatheory.
 

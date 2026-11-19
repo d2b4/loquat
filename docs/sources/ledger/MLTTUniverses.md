@@ -76,8 +76,7 @@ not, since D3's universes are indexed by a natural number.
 | `MLTTUniverses/LogicalRelation/Introductions/Nat.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Nat.v` at `9ca549d` [52] |
 | `MLTTUniverses/LogicalRelation/Introductions/Empty.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Empty.v` at `9ca549d` [53] |
 | `MLTTUniverses/LogicalRelation/Introductions/Sigma.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/{Poly,Sigma}.v` at `9ca549d` [54] |
-| `MLTTUniverses/LogicalRelation/Introductions/SigmaPair.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Sigma.v` at `9ca549d` [55] |
-| `MLTTUniverses/LogicalRelation/Introductions/SigmaEta.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Sigma.v` at `9ca549d` [56] |
+| `MLTTUniverses/LogicalRelation/Introductions/SigmaPair.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Sigma.v` at `9ca549d` [55]; on 2026-11-19 `LogicalRelation/Introductions/SigmaEta.v` (LogRel-Coq `theories/LogicalRelation/Introductions/Sigma.v` at `9ca549d`, extensionality and η of pairs [56]) folded in as its section `SigmaEta`, the file deleted |
 | `MLTTUniverses/LogicalRelation/Introductions/Id.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Id.v` at `9ca549d`, `IdRed`, `IdCongRedU` and `reflCongRed0` [122]; then `idElimPropCongRed` and `idElimCongRed` [121] |
 | `MLTTUniverses/LogicalRelation/Introductions/Codes.v` | written | LogRel-Coq `theories/LogicalRelation/Introductions/Universe.v` [57] |
 | `MLTTUniverses/Validity/Validity.v` | written | McTT `theories/Core/Semantic/PER/Definitions.v` [59] |

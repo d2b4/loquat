@@ -108,7 +108,6 @@ identical theories/MLTTTarget/LogicalRelation/Introductions/Lambda.v theories/ML
 identical theories/MLTTTarget/LogicalRelation/Introductions/Nat.v theories/MLTTUniverses/LogicalRelation/Introductions/Nat.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Pi.v theories/MLTTUniverses/LogicalRelation/Introductions/Pi.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Sigma.v theories/MLTTUniverses/LogicalRelation/Introductions/Sigma.v
-identical theories/MLTTTarget/LogicalRelation/Introductions/SigmaEta.v theories/MLTTUniverses/LogicalRelation/Introductions/SigmaEta.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/SigmaPair.v theories/MLTTUniverses/LogicalRelation/Introductions/SigmaPair.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Universe.v theories/MLTTUniverses/LogicalRelation/Introductions/Universe.v
 identical theories/MLTTTarget/TypingProperties/ConvCtx.v theories/MLTTUniverses/TypingProperties/ConvCtx.v

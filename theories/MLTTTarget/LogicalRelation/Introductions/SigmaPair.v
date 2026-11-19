@@ -1,14 +1,22 @@
 (** Reducible pairs of D5: the projections of a pair of reducibly equal
     components are reducibly equal to them, and such pairs are reducibly
-    equal at their Σ type. The projections and the second components
-    under a weakening are instances of LibLogRel's
-    LogRelIntroSigmaPairProp.v.
+    equal at their Σ type (section SigmaPair); and their extensionality,
+    reducible terms of a Σ type whose projections are reducibly equal
+    being reducibly equal, so that the η-expansion of a reducible pair
+    is reducibly equal to it (section SigmaEta). The projections and the
+    second components under a weakening are instances of LibLogRel's
+    LogRelIntroSigmaPairProp.v, extensionality of its
+    LogRelIntroSigExtProp.v and the η-expansion of its
+    LogRelIntroSigmaEtaProp.v.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Introductions/Sigma.v at commit
     9ca549d: pairFstRed, pairSndRed, mkPair_isLRPair, pairSigRedTm and
-    pairCongRed.
+    pairCongRed; and sigEtaRed, with the projections given at the
+    identity weakening and transported to every weakening through the
+    normal forms, and theories/Validity/Introductions/Sigma.v
+    (sigEtaValid), stated here for the relation.
 
     The file is D3's MLTTUniverses.LogicalRelation.Introductions.SigmaPair,
     unchanged but for its imports, which give D5's terms and
@@ -25,7 +33,9 @@ From Loquat.MLTTTarget.LogicalRelation Require Import Escape Irrelevance
   Symmetry Weakening Neutral Reduction Inversion Conversion.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
   Sigma.
-From Loquat.LibLogRel Require LogRelIntroSigmaPairProp LogRelIntroParamPartsProp.
+From Loquat.LibLogRel Require Import LogRelTransitivityParamProp.
+From Loquat.LibLogRel Require LogRelIntroSigmaPairProp LogRelIntroParamPartsProp
+  LogRelIntroSigmaEtaProp LogRelIntroSigExtProp.
 
 Section SigmaPair.
   Context `{GenericTypingProperties}.
@@ -169,3 +179,49 @@ Section SigmaPair.
   Qed.
 
 End SigmaPair.
+
+Section SigmaEta.
+  Context `{GenericTypingProperties}.
+
+  (** ** Extensionality of pairs *)
+
+  Theorem RedTmEq_sig_ext {l Γ F G p q} :
+    [Γ ||-<l> p : tSig F G] -> [Γ ||-<l> q : tSig F G] ->
+    [Γ ||-<l> tFst p ≅ tFst q : F] ->
+    [Γ ||-<l> tSnd p ≅ tSnd q : G[(tFst p)..]] ->
+    [Γ ||-<l> p ≅ q : tSig F G].
+  Proof.
+    exact (LogRelIntroSigExtProp.RedTmEq_sig_ext_prop LogRel
+      (fun _ _ _ _ _ _ _ _ h h' => LogRel_irrel h h')
+      (fun _ _ _ _ _ _ h => LogRel_sig_inv h) (fun _ _ _ _ _ r => sig_red_inj r)
+      (fun _ _ _ _ _ _ h => RedTyEq_sig_dom h)
+      (fun _ _ _ _ _ _ _ _ h h' => RedTyEq_sig_cod h h')
+      (fun _ _ _ _ _ _ h => let 'inhabits (a, _) := RedTyEq_sig_wf h in inhabits a)
+      (fun _ _ _ _ _ _ h => RedTmEq_fst h) (fun _ _ _ _ _ _ h => RedTmEq_snd h)
+      (fun _ _ _ _ _ _ _ h => isLRPairProp_whnf h)
+      (fun _ _ _ _ _ _ w w' r r' => redtmwf_det w w' r r')
+      (fun _ _ _ h => redtmwf_refl h)
+      (fun _ _ _ _ _ tA tB tp wp tq wq cf cs => convtm_eta_sig tA tB tp wp tq wq cf cs)).
+  Qed.
+
+  (** ** η *)
+
+  Theorem RedTmEq_pair_eta {l Γ F G p} :
+    [Γ ||-<l> p : tSig F G] ->
+    [Γ ||-<l> tPair F G (tFst p) (tSnd p) ≅ p : tSig F G].
+  Proof.
+    exact (LogRelIntroSigmaEtaProp.pair_eta_prop
+      (Sig := tSig) (Pair := tPair) (Fst := tFst) (Snd := tSnd)
+      RedTyEq RedTmEq
+      (fun _ _ _ _ _ _ _ _ h h' => RedTyEq_sig_cod h h')
+      (fun _ _ _ _ _ _ h => RedTmEq_fst h) (fun _ _ _ _ _ _ h => RedTmEq_snd h)
+      (fun _ _ _ _ _ h => let 'ex_intro _ R (conj h' _) := h in ex_intro _ R h')
+      (fun _ _ _ _ _ _ h => RedTyEq_sig_wf h) (fun _ _ _ _ _ _ h => RedTyEq_sig_dom h)
+      (fun _ _ _ _ _ tA tB ta tb => redtm_fst_beta tA tB ta tb)
+      (fun _ _ _ _ _ tA tB ta tb => redtm_snd_beta tA tB ta tb)
+      (fun _ _ _ h => redtm_refl h)
+      (fun _ _ _ _ _ _ _ _ _ _ h ha hb => RedTmEq_pair h ha hb)
+      (fun _ _ _ _ _ _ hp hq hf hs => RedTmEq_sig_ext hp hq hf hs)).
+  Qed.
+
+End SigmaEta.

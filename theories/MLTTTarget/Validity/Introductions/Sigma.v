@@ -32,7 +32,7 @@ From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.LogicalRelation Require Import Irrelevance Neutral Transitivity.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
-  Universe Sigma SigmaEta SigmaPair Codes.
+  Universe Sigma SigmaPair Codes.
 From Loquat.MLTTTarget.LogicalRelation Require Import Reduction.
 From Loquat.MLTTTarget.Validity Require Import Validity.
 From Loquat.LibLogRel Require ValidityIntroPiProp ValidityIntroSigmaProp

@@ -377,10 +377,8 @@ Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Id.RedTmEq_
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Id.RedTmEq_refl.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Id.RedTmEq_IdElim.
 
-From Loquat.MLTTUniverses.LogicalRelation.Introductions Require SigmaEta.
-
-Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.SigmaEta.RedTmEq_sig_ext.
-Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.SigmaEta.RedTmEq_pair_eta.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.SigmaPair.RedTmEq_sig_ext.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.SigmaPair.RedTmEq_pair_eta.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Codes.RedTmEq_cU.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Codes.RedTmEq_cProd.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Codes.RedTmEq_cSig.
@@ -729,7 +727,7 @@ Print Assumptions Loquat.MLTTTarget.LogicalRelation.Neutral.RedTmEq_var0.
 
 From Loquat.MLTTTarget.LogicalRelation Require Inversion.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Pi Lambda Universe
-  Nat Empty Sigma SigmaPair SigmaEta Id Codes.
+  Nat Empty Sigma SigmaPair Id Codes.
 
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Inversion.LogRel_prod_inv.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Inversion.LogRel_sig_inv.
@@ -767,8 +765,8 @@ Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Id.RedTmEq_cId
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Id.RedTmEq_refl_gen.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Id.RedTmEq_refl.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Id.RedTmEq_IdElim.
-Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.SigmaEta.RedTmEq_sig_ext.
-Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.SigmaEta.RedTmEq_pair_eta.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.SigmaPair.RedTmEq_sig_ext.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.SigmaPair.RedTmEq_pair_eta.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Codes.RedTmEq_cU.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Codes.RedTmEq_cProd.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Codes.RedTmEq_cSig.
