@@ -121,9 +121,12 @@ Variables (d : nat) (D : decl term).
 Local Notation np := (length (d_pars D)).
 Local Notation ni := (length (d_idx D)).
 
+(** The motive's last domain, the family at the indices, under the
+    parameters and the indices. *)
+Definition motive_dom : term := Ind d (map (lift_by ni) (vars np)) (vars ni).
+
 (** The motive's codomain, under the parameters and the indices. *)
-Definition motive_cod (m : nat) : term :=
-  Prod (Ind d (map (lift_by ni) (vars np)) (vars ni)) (Sort m).
+Definition motive_cod (m : nat) : term := Prod motive_dom (Sort m).
 
 Lemma scoped_motive_cod m : scoped (ni + np) (motive_cod m).
 Proof.
@@ -134,16 +137,23 @@ Proof.
   - intros σ τ _; now rewrite !Sort_subst.
 Qed.
 
+(** The last domain at the parameters [pre] and the indices [is]. *)
+Lemma motive_dom_inst pre is : length pre = np -> length is = ni ->
+  subst1 (inst (pre ++ is)) motive_dom = Ind d pre is.
+Proof.
+  intros hp hi; unfold motive_dom; rewrite Ind_subst, map_map; f_equal.
+  - rewrite (map_ext (fun t => subst1 (inst (pre ++ is)) (lift_by ni t)) (subst1 (inst pre)))
+      by (intros t; rewrite <- hi; apply inst_app_lift).
+    rewrite <- hp; exact (inst_vars nil pre).
+  - rewrite <- hi; exact (inst_vars pre is).
+Qed.
+
 (** The codomain at the parameters [pre] and the indices [is]. *)
 Lemma motive_cod_inst m pre is : length pre = np -> length is = ni ->
   subst1 (inst (pre ++ is)) (motive_cod m) = Prod (Ind d pre is) (Sort m).
 Proof.
   intros hp hi; unfold motive_cod.
-  rewrite Prod_subst, Ind_subst, Sort_subst, map_map; do 2 f_equal.
-  - rewrite (map_ext (fun t => subst1 (inst (pre ++ is)) (lift_by ni t)) (subst1 (inst pre)))
-      by (intros t; rewrite <- hi; apply inst_app_lift).
-    rewrite <- hp; exact (inst_vars nil pre).
-  - rewrite <- hi; exact (inst_vars pre is).
+  rewrite Prod_subst, Sort_subst, motive_dom_inst by assumption; reflexivity.
 Qed.
 
 (** The motive's type at the parameters [ps]: the iterated Π-type of
@@ -151,7 +161,7 @@ Qed.
 Lemma motive_ty_inst ps m : length ps = np ->
   motive_ty d D ps m = subst1 (inst ps) (Pis (d_idx D) (motive_cod m)).
 Proof.
-  intros hp; rewrite Pis_subst; unfold motive_ty, motive_cod; f_equal.
+  intros hp; rewrite Pis_subst; unfold motive_ty, motive_cod, motive_dom; f_equal.
   rewrite Prod_subst, Ind_subst, Sort_subst, map_map; do 2 f_equal.
   - rewrite (map_ext (fun t => subst1 (upn_subst ni (inst ps)) (lift_by ni t))
       (fun t => lift_by ni (subst1 (inst ps) t))) by (intros t; apply lift_by_upn).

@@ -45,7 +45,22 @@ being Tarski's; and λ carries its domain, as D5's does.
     hypotheses), as `LogRelApps.v` is, not over `LibLogRel`'s
     Type-valued one, which D5's does not instantiate:
     - (i6b3) The branches' types and the induction hypotheses'
-      telescope at related parameters and motives.
+      telescope at related parameters and motives, in parts:
+      - (i6b3b) The branch type as an instance: `branch_ty d D ps P k c`
+        the iterated Π-type of one telescope over the motive and the
+        parameters, `P :: ps` (the argument telescope, then the
+        induction hypotheses'), and its entries and codomain
+        instantiated at a prefix: an argument's type, a recursive
+        argument's family at its indices, an induction hypothesis's
+        and the result's `motive_at`.
+      - (i6b3c) The branch types at related parameters and motives
+        reducibly convertible, by `LogRelMotive.v`'s `tele_red` at
+        `P :: ps`, its entries' reducibility from the family's case's
+        premises (`argRed`, `domRed`, `finIdxRel`, `infIdxRel`), the
+        family's formers at related indices, and
+        `LogRelMotiveApp.v`'s `motive_app_red` for the induction
+        hypotheses and the codomain, the constructor applied to
+        related arguments related at the family a hypothesis.
   - (i6c) The family's meaning at related parameters, by induction on
     the signature: the former's reducibility from the case's premises
     (`IndRedAdequate`) at the declaration's telescopes.
