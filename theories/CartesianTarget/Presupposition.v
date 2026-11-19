@@ -24,7 +24,6 @@
 From Stdlib Require Import List Lia.
 From Loquat.CartesianTarget Require Export TypingInversion ComPiSigmaTyping ComPathTyping
   ComGlueTyping GlueTyping CircleTyping ComUTyping CodeInversion ElimEqTyping.
-From Loquat.CartesianTarget Require Import CtxConv.
 Import ListNotations.
 
 (** * Contexts *)
