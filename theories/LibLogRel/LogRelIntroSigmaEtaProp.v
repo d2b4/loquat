@@ -13,6 +13,8 @@
     (LogRelPropLaws.v: escape, symmetry, transitivity, left
     reflexivity, conversion and closure under typed reduction) are
     taken as one instance of that class since 2026-11-16.
+    The reflexivity of typed reduction is the instance of
+    RedTermBaseProperties since 2026-11-19.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -27,7 +29,8 @@
 
     License: MIT. *)
 
-From Loquat.LibLogRel Require Import LogRelPropLaws Utils TermFormers JudgmentNotations GenericJudgments.
+From Loquat.LibLogRel Require Import LogRelPropLaws Utils TermFormers JudgmentNotations GenericJudgments
+  RedTermBaseProperties.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 Import UnscopedNotations.
 
@@ -80,6 +83,8 @@ Section IntroSigmaEtaProp.
   (** ** η *)
 
   Section Eta.
+    Context {RenT : Ren1 (nat -> nat) term term} {red : term -> term -> Set}
+      `{!RedTermBaseProperties (term := term) (red := red) (ta := ta)}.
     Hypothesis tm_ty : forall {l Γ t u A}, RedTmEq l Γ t u A A -> RedTyEq l Γ A A.
     (** The codomains of a related Σ type are well-formed. *)
     Hypothesis sig_wf : forall {l Γ A A' B B'}, RedTyEq l Γ (Sig A B) (Sig A' B') ->
@@ -92,7 +97,6 @@ Section IntroSigmaEtaProp.
     Hypothesis snd_beta : forall {Γ A B a b},
       [Γ |- A] -> [A :: Γ |- B] -> [Γ |- a : A] -> [Γ |- b : B[a..]] ->
       [Γ |- Snd (Pair A B a b) ⤳* b : B[(Fst (Pair A B a b))..]].
-    Hypothesis red_refl : forall {Γ A t}, [Γ |- t : A] -> [Γ |- t ⤳* t : A].
     Hypothesis pair_intro : forall {l Γ A A' B B' a a' b b'},
       RedTyEq l Γ (Sig A B) (Sig A' B') -> RedTmEq l Γ a a' A A ->
       RedTmEq l Γ b b' B[a..] B[a..] ->
@@ -116,11 +120,11 @@ Section IntroSigmaEtaProp.
       destruct (rr_escape_ty (sig_dom hΣ)) as [[tyF _ _]].
       destruct (rr_escape_tm hf) as [[tyf _ _]].
       destruct (rr_escape_tm hs) as [[tys _ _]].
-      pose proof (rr_tm_redSubst hf (fst_beta tyF tyG tyf tys) (red_refl tyf)) as hfβ.
+      pose proof (rr_tm_redSubst hf (fst_beta tyF tyG tyf tys) (redtm_refl tyf)) as hfβ.
       apply (sig_ext (pair_intro hΣ hf hs) hp hfβ).
       pose proof (rr_tm_conv (sig_cod hΣ hfβ) hs) as hs'.
       destruct (rr_escape_tm hs') as [[tys' _ _]].
-      exact (rr_tm_redSubst hs' (snd_beta tyF tyG tyf tys) (red_refl tys')).
+      exact (rr_tm_redSubst hs' (snd_beta tyF tyG tyf tys) (redtm_refl tys')).
     Qed.
   End Eta.
 

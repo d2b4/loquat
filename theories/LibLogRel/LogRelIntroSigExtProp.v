@@ -12,6 +12,8 @@
     reflexivity, conversion and closure under typed reduction) are
     taken as one instance of that class since 2026-11-16,
     and its weakening as one instance of RedRelWkVar since 2026-11-17.
+    The reflexivity of well-typed term reduction is
+    RedTermBaseProperties' since 2026-11-19.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -29,7 +31,7 @@
 
 From Loquat.LibLogRel Require Import LogRelPropLaws TermFormers JudgmentNotations GenericJudgments
   GenericProperties WellTypedForms LogRelPreludeProp LogRelPiProp LogRelSigProp
-  LogRelIntroSigmaEtaProp LogRelIntroParamPartsProp.
+  LogRelIntroSigmaEtaProp LogRelIntroParamPartsProp RedTermBaseProperties.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws RawWeakening
   WellWeakening WellWeakeningLemmas WeakeningSubstLemmas SigIdLaws.
@@ -39,7 +41,7 @@ Import UnscopedNotations.
 Local Notation " Γ ,, d " := (@cons _ d Γ) (at level 20, d at next level).
 
 Section IntroSigExtProp.
-  Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
+  Context {term : Set} {RenT : Ren1 (nat -> nat) term term} {red : term -> term -> Set}
     {Laws : RenamingLaws term}
     {SubstT : Subst1 (nat -> term) term term} {VarT : Var nat term}
     {SLaws : SubstitutionLaws term}
@@ -50,7 +52,8 @@ Section IntroSigExtProp.
     `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
     `{!ConvType term ta} `{!ConvTerm term ta} `{!ConvNeuConv term ta}
     `{!RedType term ta} `{!RedTerm term ta}
-    `{!WfContextProperties (term := term) (ta := ta)}.
+    `{!WfContextProperties (term := term) (ta := ta)}
+    `{!RedTermBaseProperties (term := term) (red := red) (ta := ta)}.
 
   Local Notation SigRedTmEq := (SigRedTmEq (Pair := Pair) (Fst := Fst) (Snd := Snd)).
 
@@ -98,7 +101,6 @@ Section IntroSigExtProp.
       isLRPairProp (Pair := Pair) ΣA RA RB p -> inhabited (whnf p).
     Hypothesis red_det : forall {Γ t u u' A A'}, whnf u -> whnf u' ->
       [Γ |- t :⤳*: u : A] -> [Γ |- t :⤳*: u' : A'] -> u = u'.
-    Hypothesis red_wf_refl : forall {Γ t A}, [Γ |- t : A] -> [Γ |- t :⤳*: t : A].
     Hypothesis conv_eta_sig : forall {Γ p p' A B},
       [Γ |- A] -> [Γ ,, A |- B] ->
       [Γ |- p : Sig A B] -> isWfPair Γ A B p ->
@@ -152,7 +154,7 @@ Section IntroSigExtProp.
         - unfold outTy in redt; rewrite eD, eC in redt; constructor; exact redt.
         - exists R; split; [exact h|]; apply hE; exists nt nt.
           + exact redt.
-          + exact (red_wf_refl (tmr_wf_r redt)).
+          + exact (redtmwf_refl (tmr_wf_r redt)).
           + exact pairt.
           + exact pairt.
           + exact eqt.

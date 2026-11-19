@@ -68,9 +68,7 @@ Section SigmaPair.
         (fun _ _ _ _ _ _ h => RedTyEq_sig_wf h) (fun _ _ _ _ _ _ h => RedTyEq_sig_dom h)
         (fun _ _ _ _ _ _ _ _ h h' => RedTyEq_sig_cod h h')
         (fun _ _ _ _ _ tA tB ta tb => redtm_fst_beta tA tB ta tb)
-        (fun _ _ _ _ _ tA tB ta tb => redtm_snd_beta tA tB ta tb)
-        (fun _ _ _ _ _ r c => redtm_conv r c) (fun _ _ _ h => redtm_refl h)
-        (fun _ _ _ _ h c => ty_conv h c) (fun _ _ _ c => CRelationClasses.symmetry c) hΣ ha hb).
+        (fun _ _ _ _ _ tA tB ta tb => redtm_snd_beta tA tB ta tb) hΣ ha hb).
     Qed.
 
     Lemma pair_snd :
@@ -82,9 +80,7 @@ Section SigmaPair.
         (fun _ _ _ _ _ _ h => RedTyEq_sig_wf h) (fun _ _ _ _ _ _ h => RedTyEq_sig_dom h)
         (fun _ _ _ _ _ _ _ _ h h' => RedTyEq_sig_cod h h')
         (fun _ _ _ _ _ tA tB ta tb => redtm_fst_beta tA tB ta tb)
-        (fun _ _ _ _ _ tA tB ta tb => redtm_snd_beta tA tB ta tb)
-        (fun _ _ _ _ _ r c => redtm_conv r c) (fun _ _ _ h => redtm_refl h)
-        (fun _ _ _ _ h c => ty_conv h c) (fun _ _ _ c => CRelationClasses.symmetry c) hΣ ha hb).
+        (fun _ _ _ _ _ tA tB ta tb => redtm_snd_beta tA tB ta tb) hΣ ha hb).
     Qed.
 
   End Pair.
@@ -200,7 +196,6 @@ Section SigmaEta.
       (fun _ _ _ _ _ _ h => RedTmEq_fst h) (fun _ _ _ _ _ _ h => RedTmEq_snd h)
       (fun _ _ _ _ _ _ _ h => isLRPairProp_whnf h)
       (fun _ _ _ _ _ _ w w' r r' => redtmwf_det w w' r r')
-      (fun _ _ _ h => redtmwf_refl h)
       (fun _ _ _ _ _ tA tB tp wp tq wq cf cs => convtm_eta_sig tA tB tp wp tq wq cf cs)).
   Qed.
 
@@ -219,7 +214,6 @@ Section SigmaEta.
       (fun _ _ _ _ _ _ h => RedTyEq_sig_wf h) (fun _ _ _ _ _ _ h => RedTyEq_sig_dom h)
       (fun _ _ _ _ _ tA tB ta tb => redtm_fst_beta tA tB ta tb)
       (fun _ _ _ _ _ tA tB ta tb => redtm_snd_beta tA tB ta tb)
-      (fun _ _ _ h => redtm_refl h)
       (fun _ _ _ _ _ _ _ _ _ _ h ha hb => RedTmEq_pair h ha hb)
       (fun _ _ _ _ _ _ hp hq hf hs => RedTmEq_sig_ext hp hq hf hs)).
   Qed.

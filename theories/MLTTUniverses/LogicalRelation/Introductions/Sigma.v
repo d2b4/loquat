@@ -48,8 +48,7 @@ Section Sigma.
       (fun _ _ _ _ h c t => RedTmEq_var0 h c t) (fun _ _ _ _ h => RedTyEq_LogRel h)
       tSig (fun _ _ _ ΣA RA RB => SigRedTmEq ΣA RA RB)
       (fun l _ _ _ _ ΣA RA RB hd hc he => LRSig l (LogRelBelow l) ΣA RA RB hd hc he)
-      (fun _ _ _ h h' => wft_sig h h') (fun _ _ _ _ _ h c c' => convty_sig h c c')
-      (fun _ _ h => redtywf_refl h)).
+      (fun _ _ _ h h' => wft_sig h h') (fun _ _ _ _ _ h c c' => convty_sig h c c')).
   Qed.
 
   (** ** Domain and codomain *)
@@ -92,7 +91,7 @@ Section Sigma.
       (fun _ _ _ _ _ _ _ h h' => RedTmEq_conv h h')
       (fun _ _ _ _ _ _ _ _ h h' r => LogRel_redSubstTm h h' r) h_redsubst h_inv
       (fun _ _ _ _ _ r => sig_red_inj r) (fun _ _ _ _ _ r => redtm_fst r)
-      (fun _ _ _ _ _ r => redtm_snd r) (fun _ _ _ _ _ r c => redtm_conv r c)).
+      (fun _ _ _ _ _ r => redtm_snd r)).
   Qed.
 
 End Sigma.

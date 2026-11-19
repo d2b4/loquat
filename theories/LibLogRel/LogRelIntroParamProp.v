@@ -8,7 +8,8 @@
     transitivity, escape and irrelevance, the reflection of the last
     variable, and the typing of the former, are hypotheses, which each
     system proves of its own relation and typing; Π and Σ are two
-    instances.
+    instances. The reflexivity of well-typed type reduction is
+    RedTypeProperties' since 2026-11-19.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
@@ -24,7 +25,7 @@
     License: MIT. *)
 
 From Loquat.LibLogRel Require Import JudgmentNotations GenericJudgments GenericProperties
-  ConvTypeBaseProperties LogRelPreludeProp LogRelPiProp LogRelInstKripkeProp.
+  ConvTypeBaseProperties RedTypeProperties LogRelPreludeProp LogRelPiProp LogRelInstKripkeProp.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws RawWeakening WellWeakening
   WellWeakeningLemmas WeakeningSubstLemmas.
@@ -34,7 +35,7 @@ Import UnscopedNotations.
 Local Notation " Γ ,, d " := (@cons _ d Γ) (at level 20, d at next level).
 
 Section IntroParamProp.
-  Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
+  Context {term : Set} {RenT : Ren1 (nat -> nat) term term} {red : term -> term -> Set}
     {Laws : RenamingLaws term}
     {SubstT : Subst1 (nat -> term) term term} {VarT : Var nat term}
     {SLaws : SubstitutionLaws term}
@@ -43,7 +44,8 @@ Section IntroParamProp.
     `{!ConvType term ta} `{!ConvTerm term ta} `{!ConvNeuConv term ta}
     `{!RedType term ta} `{!RedTerm term ta}
     `{!WfContextProperties (term := term) (ta := ta)}
-    `{!ConvTypeBaseProperties (term := term) (ta := ta)}.
+    `{!ConvTypeBaseProperties (term := term) (ta := ta)}
+    `{!RedTypeProperties (term := term) (red := red) (ta := ta)}.
 
   (** The relation, at a level, between two types in a context, with
       its term relation. *)
@@ -99,7 +101,6 @@ Section IntroParamProp.
   Hypothesis wft_T : forall {Γ F G}, [Γ |- F] -> [Γ ,, F |- G] -> [Γ |- T F G].
   Hypothesis convty_T : forall {Γ F F' G G'},
     [Γ |- F] -> [Γ |- F ≅ F'] -> [Γ ,, F |- G ≅ G'] -> [Γ |- T F G ≅ T F' G'].
-  Hypothesis redtywf_refl : forall {Γ A}, [Γ |- A] -> [Γ |- A :⤳*: A].
 
   (** ** The type *)
 

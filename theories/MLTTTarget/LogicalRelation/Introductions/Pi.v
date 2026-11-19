@@ -57,8 +57,7 @@ Section Pi.
       (fun _ _ _ _ h c t => RedTmEq_var0 h c t) (fun _ _ _ _ h => RedTyEq_LogRel h)
       tProd (fun _ _ _ ΠA RA RB => PiRedTmEq ΠA RA RB)
       (fun l _ _ _ _ ΠA RA RB hd hc he => LRPi l (LogRelBelow l) ΠA RA RB hd hc he)
-      (fun _ _ _ h h' => wft_prod h h') (fun _ _ _ _ _ h c c' => convty_prod h c c')
-      (fun _ _ h => redtywf_refl h)).
+      (fun _ _ _ h h' => wft_prod h h') (fun _ _ _ _ _ h c c' => convty_prod h c c')).
   Qed.
 
   (** ** Codomains at reducible arguments *)
@@ -90,8 +89,7 @@ Section Pi.
     exact (LogRelIntroParamElimProp.RedTmEq_app_prop (Prod := tProd) (Lam := tLambda)
       (App := tApp) LogRel h_sym h_trans h_esc h_esctm h_irrel
       (fun _ _ _ _ _ _ _ _ _ h h' r r' => LogRel_redSubstTmEq h h' r r') h_inv
-      (fun _ _ _ _ _ r => prod_red_inj r) (fun _ _ _ _ _ _ r t => redtm_app r t)
-      (fun _ _ _ _ _ r c => redtm_conv r c)).
+      (fun _ _ _ _ _ r => prod_red_inj r) (fun _ _ _ _ _ _ r t => redtm_app r t)).
   Qed.
 
   (** ** Simple arrows *)

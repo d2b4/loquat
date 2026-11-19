@@ -13,6 +13,10 @@
     reflexivity, conversion and closure under typed reduction) are
     taken as one instance of that class since 2026-11-16,
     and its weakening as one instance of RedRelWkVar since 2026-11-17.
+    The conversion of terms and of typed reductions, the symmetry of
+    type conversion and the reflexivity of typed reduction are the
+    instances of TypingBaseProperties, ConvTypeBaseProperties and
+    RedTermBaseProperties since 2026-11-19.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -26,7 +30,8 @@
 
     License: MIT. *)
 
-From Loquat.LibLogRel Require Import LogRelPropLaws Utils TermFormers JudgmentNotations GenericJudgments.
+From Loquat.LibLogRel Require Import LogRelPropLaws Utils TermFormers JudgmentNotations GenericJudgments
+  TypingBaseProperties ConvTypeBaseProperties RedTermBaseProperties.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws
   WellWeakening WeakeningSubstLemmas.
@@ -37,14 +42,17 @@ Section IntroSigmaPairProp.
       instantiates the two projections with the same arguments. *)
   Local Set Default Proof Using "All".
 
-  Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
+  Context {term : Set} {RenT : Ren1 (nat -> nat) term term} {red : term -> term -> Set}
     {Laws : RenamingLaws term}
     {SubstT : Subst1 (nat -> term) term term} {VarT : Var nat term}
     {SLaws : SubstitutionLaws term}
     `{Sig : HasSig term} `{Pair : HasPair term} `{Fst : HasFst term} `{Snd : HasSnd term}
     `{ta : tag}
     `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
-    `{!ConvType term ta} `{!ConvTerm term ta} `{!RedType term ta} `{!RedTerm term ta}.
+    `{!ConvType term ta} `{!ConvTerm term ta} `{!RedType term ta} `{!RedTerm term ta}
+    `{!TypingBaseProperties (term := term) (ta := ta)}
+    `{!ConvTypeBaseProperties (term := term) (ta := ta)}
+    `{!RedTermBaseProperties (term := term) (red := red) (ta := ta)}.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
@@ -79,11 +87,6 @@ Section IntroSigmaPairProp.
     Hypothesis snd_beta : forall {Γ A B a b},
       [Γ |- A] -> [A :: Γ |- B] -> [Γ |- a : A] -> [Γ |- b : B[a..]] ->
       [Γ |- Snd (Pair A B a b) ⤳* b : B[(Fst (Pair A B a b))..]].
-    Hypothesis red_conv : forall {Γ t u A B},
-      [Γ |- t ⤳* u : A] -> [Γ |- A ≅ B] -> [Γ |- t ⤳* u : B].
-    Hypothesis red_refl : forall {Γ A t}, [Γ |- t : A] -> [Γ |- t ⤳* t : A].
-    Hypothesis tm_ty_conv : forall {Γ t A B}, [Γ |- t : A] -> [Γ |- A ≅ B] -> [Γ |- t : B].
-    Hypothesis ty_conv_sym : forall {Γ A B}, [Γ |- A ≅ B] -> [Γ |- B ≅ A].
 
     Section Pair.
       Context {l Γ A A' B B' a a' b b'}
@@ -101,8 +104,8 @@ Section IntroSigmaPairProp.
         destruct (rr_escape_tm ha) as [[tya tya' _]].
         destruct (rr_escape_tm hb) as [[tyb tyb' _]].
         refine (rr_tm_redSubst ha (fst_beta tyA tyB tya tyb) _).
-        refine (red_conv _ (ty_conv_sym cA)).
-        exact (fst_beta tyA' tyB' (tm_ty_conv tya' cA) (tm_ty_conv tyb' cB)).
+        refine (redtm_conv _ (CRelationClasses.symmetry cA)).
+        exact (fst_beta tyA' tyB' (ty_conv tya' cA) (ty_conv tyb' cB)).
       Qed.
 
       (** The second projections are reducibly equal. *)
@@ -117,10 +120,10 @@ Section IntroSigmaPairProp.
         destruct (rr_escape_tm ha) as [[tya tya' _]].
         destruct (rr_escape_tm hb) as [[tyb tyb' _]].
         assert (hfa : RedTmEq l Γ (Fst (Pair A B a b)) a A A)
-          by exact (rr_tm_redSubst (rr_tm_refl_l ha) (fst_beta tyA tyB tya tyb) (red_refl tya)).
+          by exact (rr_tm_redSubst (rr_tm_refl_l ha) (fst_beta tyA tyB tya tyb) (redtm_refl tya)).
         refine (rr_tm_redSubst (rr_tm_conv (sig_cod (rr_ty_refl_l hΣ) hfa) hb) (snd_beta tyA tyB tya tyb) _).
-        refine (red_conv _ (ty_conv_sym cBf)).
-        exact (snd_beta tyA' tyB' (tm_ty_conv tya' cA) (tm_ty_conv tyb' cB)).
+        refine (redtm_conv _ (CRelationClasses.symmetry cBf)).
+        exact (snd_beta tyA' tyB' (ty_conv tya' cA) (ty_conv tyb' cB)).
       Qed.
     End Pair.
   End Proj.

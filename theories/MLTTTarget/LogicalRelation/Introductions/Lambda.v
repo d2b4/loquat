@@ -83,9 +83,7 @@ Section Lambda.
       inhabited ([Γ ,, A |- G] × [Γ ,, A |- G ≅ G] × [Γ ,, A |- t : G]
         × [Γ ,, A |- u : G] × [Γ ,, A |- t ≅ u : G]).
     Proof.
-      exact (LogRelIntroLambdaProp.lam_body_wf_prop
-        (fun _ _ _ _ ρ w c => convty_wk ρ w c) (fun _ _ _ c => CRelationClasses.symmetry c)
-        RedTyEq RedTmEq
+      exact (LogRelIntroLambdaProp.lam_body_wf_prop RedTyEq RedTmEq
         (fun _ _ _ _ _ h => let 'ex_intro _ R (conj h' _) := h in ex_intro _ R h')
         (fun _ _ _ _ h => RedTyEq_prod_dom h)
         hΠ htu).
@@ -98,8 +96,8 @@ Section Lambda.
     [|- Δ] -> [Γ |- A] -> [Γ ,, A |- t : G] -> [Δ |- a : A⟨ρ⟩] ->
     [Δ |- tApp (tLambda A t)⟨ρ⟩ a ⤳* t[a .: (ρ >> tRel)] : G[a .: (ρ >> tRel)]].
   Proof.
-    exact (LogRelIntroLambdaProp.redtm_beta_wk_prop (fun _ _ _ ρ w h => wft_wk ρ w h)
-      (fun _ _ _ _ ρ w h => ty_wk ρ w h) (fun _ _ _ _ _ tA tt tu => redtm_beta tA tt tu) ρ).
+    exact (LogRelIntroLambdaProp.redtm_beta_wk_prop
+      (fun _ _ _ _ _ tA tt tu => redtm_beta tA tt tu) ρ).
   Qed.
 
   (** ** Abstractions *)
@@ -128,11 +126,7 @@ Section Lambda.
     { eapply ty_conv; [exact (ty_lam tyA' tyuA')|].
       apply convty_prod; [exact tyA'|symmetry; exact cFA'|exact cGA']. }
     pose proof (LogRelIntroLambdaProp.lam_app_eta_prop
-      (fun _ _ _ ρ w h => wft_wk ρ w h) (fun _ _ _ _ ρ w h => ty_wk ρ w h)
-      (fun _ _ _ _ h c => ty_conv h c) (fun _ _ _ _ ρ w c => convty_wk ρ w c)
-      (fun _ _ _ c => CRelationClasses.symmetry c)
-      (fun _ _ _ _ _ tA tt tu => redtm_beta tA tt tu) (fun _ _ _ _ _ r c => redtm_conv r c)
-      RedTyEq RedTmEq
+      (fun _ _ _ _ _ tA tt tu => redtm_beta tA tt tu) RedTyEq RedTmEq
       (fun _ _ _ _ _ h => let 'ex_intro _ R (conj h' _) := h in ex_intro _ R h')
       (fun _ _ _ _ h => RedTyEq_prod_dom h)
       (fun _ _ _ _ _ _ _ _ h hu => RedTyEq_cod_subst h hu)
@@ -175,7 +169,6 @@ Section Eta.
     [Δ |- tApp f⟨ρ⟩ a ⤳* tApp nf⟨ρ⟩ a : G[a .: (ρ >> tRel)]].
   Proof.
     exact (LogRelIntroEtaProp.redtm_app_wk_prop
-      (fun _ _ _ _ _ ρ w h => redtm_wk ρ w h)
       (fun _ _ _ _ _ _ h h' => redtm_app h h') ρ).
   Qed.
 
@@ -192,7 +185,6 @@ Section Eta.
   Proof.
     exact (LogRelIntroFunextProp.RedTmEq_funext_prop LogRel
       (fun _ _ _ _ _ _ _ _ h h' => LogRel_irrel h h')
- (fun _ _ _ h => redtm_refl h)
       (fun _ _ _ _ _ _ h => LogRel_prod_inv h) (fun _ _ _ _ _ r => prod_red_inj r)
       (fun _ _ _ _ _ _ h => RedTyEq_prod_dom h)
       (fun _ _ _ _ _ _ _ ρ w h h' => RedTyEq_cod_wk ρ w h h')
@@ -216,8 +208,7 @@ Section Eta.
         inhabits tyt)
       (fun _ _ _ _ _ _ _ _ hΠ tA tA' c c' htu => RedTmEq_lam hΠ tA tA' c c' htu)
       (fun _ _ _ _ _ _ hf hg h => RedTmEq_funext hf hg h)
-      (fun _ _ _ _ _ _ ρ w tA tt ta => redtm_beta_wk ρ w tA tt ta)
-      (fun _ _ _ h => redtm_refl h)).
+      (fun _ _ _ _ _ _ ρ w tA tt ta => redtm_beta_wk ρ w tA tt ta)).
   Qed.
 
 End Eta.

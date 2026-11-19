@@ -13,6 +13,8 @@
     reflexivity, conversion and closure under typed reduction) are
     taken as one instance of that class since 2026-11-16,
     and its weakening as one instance of RedRelWkVar since 2026-11-17.
+    The weakening and reflexivity of typed reduction are the instance
+    of RedTermBaseProperties since 2026-11-19.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -27,14 +29,14 @@
     License: MIT. *)
 
 From Loquat.LibLogRel Require Import LogRelPropLaws TermFormers JudgmentNotations GenericJudgments
-  GenericProperties.
+  GenericProperties RedTermBaseProperties.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws PiLaws
   RawWeakening WellWeakening WeakeningSubstLemmas.
 Import UnscopedNotations.
 
 Section IntroEtaProp.
-  Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
+  Context {term : Set} {RenT : Ren1 (nat -> nat) term term} {red : term -> term -> Set}
     {Laws : RenamingLaws term}
     {SubstT : Subst1 (nat -> term) term term} {VarT : Var nat term}
     {SLaws : SubstitutionLaws term}
@@ -43,7 +45,8 @@ Section IntroEtaProp.
     `{ta : tag}
     `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
     `{!ConvType term ta} `{!ConvTerm term ta} `{!RedType term ta} `{!RedTerm term ta}
-    `{!WfContextProperties (term := term) (ta := ta)}.
+    `{!WfContextProperties (term := term) (ta := ta)}
+    `{!RedTermBaseProperties (term := term) (red := red) (ta := ta)}.
 
   Variable RedTyEq : nat -> list term -> term -> term -> Prop.
   Variable RedTmEq : nat -> list term -> term -> term -> term -> term -> Prop.
@@ -67,8 +70,6 @@ Section IntroEtaProp.
   End App.
 
   Section RedApp.
-    Hypothesis red_wk : forall {Γ Δ t u A} (ρ : Δ ≤ Γ), [|- Δ] ->
-      [Γ |- t ⤳* u : A] -> [Δ |- t⟨ρ⟩ ⤳* u⟨ρ⟩ : A⟨ρ⟩].
     Hypothesis red_app : forall {Γ A B f f' t},
       [Γ |- f ⤳* f' : Prod A B] -> [Γ |- t : A] -> [Γ |- App f t ⤳* App f' t : B[t..]].
 
@@ -76,7 +77,7 @@ Section IntroEtaProp.
       [|- Δ] -> [Γ |- f ⤳* nf : Prod F G] -> [Δ |- a : F⟨ρ⟩] ->
       [Δ |- App f⟨ρ⟩ a ⤳* App nf⟨ρ⟩ a : G[a .: (ρ >> ids)]].
     Proof.
-      intros wfΔ hr tya; pose proof (red_wk ρ wfΔ hr) as hrρ.
+      intros wfΔ hr tya; pose proof (redtm_wk ρ wfΔ hr) as hrρ.
       rewrite <- (wk_prod ρ) in hrρ.
       rewrite (subst1_ren_wk_up (A := F) ρ); exact (red_app hrρ tya).
     Qed.
@@ -117,7 +118,6 @@ Section IntroEtaProp.
     Hypothesis beta_wk : forall {Γ Δ A t G a} (ρ : Δ ≤ Γ),
       [|- Δ] -> [Γ |- A] -> [A :: Γ |- t : G] -> [Δ |- a : A⟨ρ⟩] ->
       [Δ |- App (Lam A t)⟨ρ⟩ a ⤳* t[a .: (ρ >> ids)] : G[a .: (ρ >> ids)]].
-    Hypothesis red_refl : forall {Γ A t}, [Γ |- t : A] -> [Γ |- t ⤳* t : A].
 
     (** The η-expansion of a reducible function is reducibly equal to
         it. *)
@@ -142,7 +142,7 @@ Section IntroEtaProp.
       destruct (rr_escape_tm happ) as [[_ tyr _]].
       pose proof (beta_wk ρ wfΔ tyF tyt tya) as hβ.
       rewrite eta_expand_subst_wk_prop in hβ.
-      exact (rr_tm_redSubst happ hβ (red_refl tyr)).
+      exact (rr_tm_redSubst happ hβ (redtm_refl tyr)).
     Qed.
   End Eta.
 

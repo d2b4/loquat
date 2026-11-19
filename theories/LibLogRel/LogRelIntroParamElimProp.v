@@ -7,7 +7,8 @@
     transitivity, escape, irrelevance, conversion and closure under
     typed reduction, and the typed reductions of the eliminations, are
     hypotheses, which each system proves of its own relation and
-    typing.
+    typing; the conversion of typed reductions is the instance of the
+    class RedTermBaseProperties.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
@@ -22,7 +23,7 @@
     License: MIT. *)
 
 From Loquat.LibLogRel Require Import JudgmentNotations GenericJudgments GenericProperties
-  ConvTypeBaseProperties LogRelPreludeProp LogRelPiProp LogRelSigProp.
+  ConvTypeBaseProperties RedTermBaseProperties LogRelPreludeProp LogRelPiProp LogRelSigProp.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws RawWeakening
   WellWeakening WellWeakeningLemmas WeakeningSubstLemmas.
@@ -32,7 +33,7 @@ Section IntroParamElimProp.
   Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
     {Laws : RenamingLaws term}
     {SubstT : Subst1 (nat -> term) term term} {VarT : Var nat term}
-    {SLaws : SubstitutionLaws term}
+    {SLaws : SubstitutionLaws term} {red : term -> term -> Set}
     {Prod Lam App Sig : term -> term -> term} {Pair : term -> term -> term -> term -> term}
     {Fst Snd : term -> term}
     `{ta : tag}
@@ -40,7 +41,8 @@ Section IntroParamElimProp.
     `{!ConvType term ta} `{!ConvTerm term ta} `{!ConvNeuConv term ta}
     `{!RedType term ta} `{!RedTerm term ta}
     `{!WfContextProperties (term := term) (ta := ta)}
-    `{!ConvTypeBaseProperties (term := term) (ta := ta)}.
+    `{!ConvTypeBaseProperties (term := term) (ta := ta)}
+    `{!RedTermBaseProperties (term := term) (red := red) (ta := ta)}.
 
   Local Notation PiRedTmEq := (PiRedTmEq (Lam := Lam) (App := App)).
   Local Notation SigRedTmEq := (SigRedTmEq (Pair := Pair) (Fst := Fst) (Snd := Snd)).
@@ -101,8 +103,6 @@ Section IntroParamElimProp.
     [Γ |- p ⤳* p' : Sig A B] -> [Γ |- Fst p ⤳* Fst p' : A].
   Hypothesis redtm_snd : forall {Γ A B p p'},
     [Γ |- p ⤳* p' : Sig A B] -> [Γ |- Snd p ⤳* Snd p' : B[(Fst p)..]].
-  Hypothesis redtm_conv : forall {Γ t u A A'},
-    [Γ |- t ⤳* u : A] -> [Γ |- A ≅ A'] -> [Γ |- t ⤳* u : A'].
 
   (** ** Application *)
 

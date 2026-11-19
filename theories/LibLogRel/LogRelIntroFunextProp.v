@@ -12,6 +12,8 @@
     reflexivity, conversion and closure under typed reduction) are
     taken as one instance of that class since 2026-11-17,
     and its weakening and last variable as one instance of RedRelWkVar since 2026-11-17.
+    The reflexivity of typed reduction is the instance of
+    RedTermBaseProperties since 2026-11-19.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
@@ -27,7 +29,7 @@
 
 From Loquat.LibLogRel Require Import LogRelPropLaws TermFormers JudgmentNotations
   GenericJudgments GenericProperties WellTypedForms LogRelPreludeProp LogRelPiProp
-  LogRelIntroParamPartsProp.
+  LogRelIntroParamPartsProp RedTermBaseProperties.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws RawWeakening
   WellWeakening WellWeakeningLemmas WeakeningSubstLemmas PiLaws.
@@ -37,7 +39,7 @@ Import UnscopedNotations.
 Local Notation " Γ ,, d " := (@cons _ d Γ) (at level 20, d at next level).
 
 Section IntroFunextProp.
-  Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
+  Context {term : Set} {RenT : Ren1 (nat -> nat) term term} {red : term -> term -> Set}
     {Laws : RenamingLaws term}
     {SubstT : Subst1 (nat -> term) term term} {VarT : Var nat term}
     {SLaws : SubstitutionLaws term}
@@ -47,7 +49,8 @@ Section IntroFunextProp.
     `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
     `{!ConvType term ta} `{!ConvTerm term ta} `{!ConvNeuConv term ta}
     `{!RedType term ta} `{!RedTerm term ta}
-    `{!WfContextProperties (term := term) (ta := ta)}.
+    `{!WfContextProperties (term := term) (ta := ta)}
+    `{!RedTermBaseProperties (term := term) (red := red) (ta := ta)}.
 
   Local Notation PiRedTmEq := (PiRedTmEq (Lam := Lam) (App := App)).
 
@@ -66,7 +69,6 @@ Section IntroFunextProp.
       RedRelLaws, and its weakening and last variable, as one of
       RedRelWkVar. *)
   Context {RL : RedRelLaws RedTyEq RedTmEq} {RW : RedRelWkVar RedTyEq RedTmEq}.
-  Hypothesis red_refl : forall {Γ t A}, [Γ |- t : A] -> [Γ |- t ⤳* t : A].
 
   (** ** Function extensionality *)
 
@@ -132,9 +134,9 @@ Section IntroFunextProp.
         destruct (rr_escape_tm A1) as [[_ tyA1 _]].
         destruct (rr_escape_tm B1) as [[_ tyB1 _]].
         pose proof (rr_tm_redSubst A1 (red_app_wk ρ wfΔ (tmr_wf_red redf) tya)
-          (red_refl tyA1)) as A2.
+          (redtm_refl tyA1)) as A2.
         pose proof (rr_tm_redSubst B1 (red_app_wk ρ wfΔ (tmr_wf_red redg') tyb)
-          (red_refl tyB1)) as B2.
+          (redtm_refl tyB1)) as B2.
         refine (rr_tm_trans (rr_tm_trans A1 (rr_tm_sym A2)) (rr_tm_trans (hfg _ _ _ ρ wfΔ hab) _)).
         exact (rr_tm_conv (cod_wk ρ wfΔ hΠ hab) B2). }
       (* At the last variable, for the conversion by η. *)

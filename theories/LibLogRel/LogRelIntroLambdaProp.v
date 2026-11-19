@@ -8,9 +8,11 @@
     relation's escape, weakening, symmetry, transitivity, conversion
     and closure under typed reduction, its Π types' domains and
     codomains, the type of related terms, the reducibility of the first
-    variable, and the typing rules and the reflexivity of typed
-    reduction these proofs use are hypotheses,
-    which each system proves of its own relation and typing.
+    variable, and β-reduction are hypotheses, which each system proves
+    of its own relation and typing; the other typing rules these proofs
+    use are the instances of the classes WfTypeBaseProperties and
+    TypingBaseProperties (TypingBaseProperties.v),
+    ConvTypeBaseProperties and RedTermBaseProperties.
 
     Of these, the laws the relation's class RedRelLaws states
     (LogRelPropLaws.v: escape, symmetry, transitivity, left
@@ -31,7 +33,8 @@
     License: MIT. *)
 
 From Loquat.LibLogRel Require Import LogRelPropLaws Utils TermFormers JudgmentNotations GenericJudgments
-  GenericProperties LogRelIntroPiProp.
+  GenericProperties TypingBaseProperties ConvTypeBaseProperties RedTermBaseProperties
+  LogRelIntroPiProp.
 From Loquat.LibLogRel.AutoSubst Require Import unscoped.
 From Loquat.LibLogRel.Syntax Require Import RenamingLaws SubstitutionLaws PiLaws
   RawWeakening WellWeakening WellWeakeningLemmas WeakeningSubstLemmas.
@@ -41,26 +44,21 @@ Section IntroLambdaProp.
   Context {term : Set} {RenT : Ren1 (nat -> nat) term term}
     {Laws : RenamingLaws term}
     {SubstT : Subst1 (nat -> term) term term} {VarT : Var nat term}
-    {SLaws : SubstitutionLaws term}
+    {SLaws : SubstitutionLaws term} {red : term -> term -> Set}
     `{Rel : HasRel term} `{Prod : HasProd term} `{Lam : HasLam term} `{App : HasApp term}
     {PLaws : PiLaws (Rel := Rel) (Prod := Prod) (Lam := Lam) (App := App)}
     `{ta : tag}
     `{!WfContext term ta} `{!WfType term ta} `{!Typing term ta}
     `{!ConvType term ta} `{!ConvTerm term ta} `{!RedType term ta} `{!RedTerm term ta}
-    `{!WfContextProperties (term := term) (ta := ta)}.
+    `{!WfContextProperties (term := term) (ta := ta)}
+    `{!WfTypeBaseProperties (term := term) (ta := ta)}
+    `{!TypingBaseProperties (term := term) (ta := ta)}
+    `{!ConvTypeBaseProperties (term := term) (ta := ta)}
+    `{!RedTermBaseProperties (term := term) (red := red) (ta := ta)}.
 
-  (** The typing rules used below. *)
-  Hypothesis wft_wk : forall {Γ Δ A} (ρ : Δ ≤ Γ), [|- Δ] -> [Γ |- A] -> [Δ |- A⟨ρ⟩].
-  Hypothesis ty_wk : forall {Γ Δ t A} (ρ : Δ ≤ Γ), [|- Δ] -> [Γ |- t : A] ->
-    [Δ |- t⟨ρ⟩ : A⟨ρ⟩].
-  Hypothesis ty_conv : forall {Γ t A B}, [Γ |- t : A] -> [Γ |- A ≅ B] -> [Γ |- t : B].
-  Hypothesis convty_wk : forall {Γ Δ A B} (ρ : Δ ≤ Γ), [|- Δ] -> [Γ |- A ≅ B] ->
-    [Δ |- A⟨ρ⟩ ≅ B⟨ρ⟩].
-  Hypothesis convty_sym : forall {Γ A B}, [Γ |- A ≅ B] -> [Γ |- B ≅ A].
+  (** β-reduction, which no base class states. *)
   Hypothesis redtm_beta : forall {Γ A B t u}, [Γ |- A] -> [A :: Γ |- t : B] -> [Γ |- u : A] ->
     [Γ |- App (Lam A t) u ⤳* t[u..] : B[u..]].
-  Hypothesis redtm_conv : forall {Γ t u A A'}, [Γ |- t ⤳* u : A] -> [Γ |- A ≅ A'] ->
-    [Γ |- t ⤳* u : A'].
 
   (** ** β-reduction under a weakening *)
 
@@ -105,7 +103,7 @@ Section IntroLambdaProp.
       assert (wfΓA : [|- A :: Γ]) by (apply wfc_cons; [eapply wfc_wft|]; exact tyA).
       pose proof (rr_ty_wk (@wk1 _ _ _ Γ A) wfΓA (prod_dom hΠ)) as hF1.
       assert (c : [A :: Γ |- A⟨↑⟩ ≅ F⟨@wk1 _ _ _ Γ A⟩]).
-      { pose proof (convty_sym (convty_wk (@wk1 _ _ _ Γ A) wfΓA cFA)) as c.
+      { pose proof (CRelationClasses.symmetry (convty_wk (@wk1 _ _ _ Γ A) wfΓA cFA)) as c.
         rewrite wk1_ren_on in c; exact c. }
       pose proof (rr_var0 (RedRelWkVar := RW) hF1 c tyA) as hv.
       rewrite <- (Rel_ids 0) in hv.
@@ -136,12 +134,9 @@ Section IntroLambdaProp.
         ρ wfΔ hΠ hab)) as [[_ _ cG]].
       apply (rr_tm_redSubst (htu _ _ _ ρ wfΔ hab)).
       - exact (redtm_beta_wk_prop ρ wfΔ tyA tytA (ty_conv tya (convty_wk ρ wfΔ cFA))).
-      - apply (redtm_conv (A := G[b .: (ρ >> ids)])); [|exact (convty_sym cG)].
+      - apply (redtm_conv (A := G[b .: (ρ >> ids)])); [|exact (CRelationClasses.symmetry cG)].
         exact (redtm_beta_wk_prop ρ wfΔ tyA' tyuA' (ty_conv tyb (convty_wk ρ wfΔ cFA'))).
     Qed.
-
-    (** The reflexivity of typed reduction, for the next lemma. *)
-    Hypothesis redtm_self : forall {Γ A t}, [Γ |- t : A] -> [Γ |- t ⤳* t : A].
 
     (** The first abstraction applied under a weakening to a point is
         related to the second body at a related point: β on the left
@@ -156,7 +151,7 @@ Section IntroLambdaProp.
       destruct (rr_escape_tm hab) as [[tya _ _]].
       pose proof (htu _ _ _ ρ wfΔ hab) as h.
       destruct (rr_escape_tm h) as [[_ tyu _]].
-      apply (rr_tm_redSubst h); [|exact (redtm_self tyu)].
+      apply (rr_tm_redSubst h); [|exact (redtm_refl tyu)].
       exact (redtm_beta_wk_prop ρ wfΔ tyA tytA (ty_conv tya (convty_wk ρ wfΔ cFA))).
     Qed.
 
