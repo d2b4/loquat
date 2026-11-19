@@ -1011,16 +1011,3 @@ techniques.
   The rename changes lines that `scripts/duplicate-exceptions-other.txt`
   freezes, so the fix waits on the owner (`process/decisions.md`,
   2026-11-18, "asked of the owner") and is blocked until then.
-
-- `LibLogRel/ValidityIntroSigmaEtaProp.v`'s header (review of D3 of
-  2026-11-19) says that each system proves the relation's η for pairs,
-  its hypothesis, in "its LogicalRelation/Introductions/SigmaEta.v",
-  a file that `8a79498a` folded, in D3 and in D5, its only importers,
-  into the section `SigmaEta` of the `SigmaPair.v` beside it. A reader
-  following the pointer finds no such file; fixing it gains a header
-  that leads to the proof. Nothing builds on it, being a comment. The
-  fix, one batch: name the section and file the proof is in now, and
-  grep `LibLogRel`'s headers, and those of D1, D2, D2-W, D3 and D5, for
-  other present-tense pointers to files the (p6) folds deleted (a
-  path no system has, outside a sentence saying where a proof was
-  moved from), fixing each.

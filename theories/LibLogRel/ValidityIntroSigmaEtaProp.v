@@ -3,10 +3,10 @@
     η-expansion of a valid term of a Σ type is valid-equal to it
     ([VTmEq_pair_eta_prop]), from the relation's η for pairs under each
     pair of related substitutions. The relation's η for pairs is a
-    hypothesis, which each system proves of its own relation (its
-    LogicalRelation/Introductions/SigmaEta.v), and its transitivity and
-    reflexivity on the left are read from the class RedRelPER
-    (LogRelPropLaws.v).
+    hypothesis, which each system proves of its own relation (the
+    section SigmaEta of its LogicalRelation/Introductions/SigmaPair.v),
+    and its transitivity and reflexivity on the left are read from the
+    class RedRelPER (LogRelPropLaws.v).
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
