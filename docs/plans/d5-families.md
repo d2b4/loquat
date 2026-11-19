@@ -58,16 +58,14 @@ being Tarski's; and λ carries its domain, as D5's does.
       `Γ`. The ι-reduct η-expands the constructor's infinitary
       recursive arguments (entry of 2026-11-19 in
       `docs/process/decisions.md`). Its open parts:
-      - (i6d3b2) The scrutinee related at the family to the
-        constructor at the family's parameters and the η-expanded
-        arguments, so that the codomain at which `LogRelElimIota.v`'s
-        `iota_eta_rel` relates the ι-reducts is the motive's instance
-        at the scrutinee; the constructor's parameters are only
-        convertible to the family's, and an infinitary argument is
-        related to its η-expansion by β (`tm_beta` of `LogRelElimIHInf.v`).
       - (i6d3c) The induction: a neutral scrutinee by the neutral case,
-        a constructor by the ι-reduction and closure under expansion;
-        the eliminator's typing, reduction and neutral rules
+        a constructor by the ι-reduction and closure under expansion,
+        the codomain moved to the motive's instance at the scrutinee
+        by `Families/LogRelElimScrut.v`'s `scrut_eta_rel`, moved to
+        `L`'s relation by `case_red`, and the motive's relation
+        (`motive_app_red`); the eliminator's typing,
+        reduction and neutral rules, the η-expanded constructor's
+        typing and its conversion to the scrutinee's normal form
         hypotheses.
     - (i6d4) Validity of the four rules over `LibLogRel`'s
       `ValidityProp.v` (`VTyEq`, `VTmEq`): under related
