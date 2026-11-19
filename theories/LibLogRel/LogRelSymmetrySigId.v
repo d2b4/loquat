@@ -1,18 +1,19 @@
 (** Symmetry of the logical relation of the systems built from
     LogRel-Coq that have Σ and identity types, generic over the terms,
     at Σ and identity types, from the lemmas of
-    LibLogRel.LogRelSymmetryLemmas. Each system's
-    LogicalRelation/Symmetry.v (of D2 and D2-W) re-exports this file and keeps
-    symLRΣ and symLRId, headline theorems, proved by the lemmas of the
-    same names here.
+    LibLogRel.LogRelSymmetryLemmas. D2's and D2-W's
+    LogicalRelation/Transitivity.v re-export this file and keep symLRΣ
+    and symLRId, headline theorems, proved by the lemmas of the same
+    names here.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Symmetry.v at commit 9ca549d. Moved here
     from the copies of SymmetryLemmas.v and Symmetry.v in MLTTSigmaId
     and MLTTSigmaId_WeakJ, with the terms made a parameter and the term
-    formers found by instance resolution (LibLogRel.TermFormers), and split from LibLogRel.LogRelSymmetry, which was over the
-    line guideline.
+    formers found by instance resolution (LibLogRel.TermFormers), and
+    split from LibLogRel.LogRelSymmetry, which was over the line
+    guideline.
 
     System: LibLogRel. Layer: semantic metatheory.
 

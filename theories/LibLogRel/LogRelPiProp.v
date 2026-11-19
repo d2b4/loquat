@@ -3,7 +3,7 @@
     former with a domain and a codomain, shared with dependent sums,
     and the reducible equality of functions, given the term relations
     of the domain and of each instance of the codomain. Each of those
-    systems' LogicalRelation/Definition/Pi.v re-exports these and names
+    systems' LogicalRelation/Definition/Def.v re-exports these and names
     them for its Π, λ and application.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,

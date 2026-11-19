@@ -2,8 +2,8 @@
     LogRel-Coq that have Σ and identity types, generic over the terms,
     by induction on the relation from the cases of
     LibLogRel.LogRelSymmetryLemmas and LibLogRel.LogRelSymmetrySigId.
-    Each system's LogicalRelation/Symmetry.v re-exports this file and
-    keeps symLR, a headline theorem, proved by the lemma of the same
+    D2's and D2-W's LogicalRelation/Transitivity.v re-export this file
+    and keep symLR, a headline theorem, proved by the lemma of the same
     name here.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,

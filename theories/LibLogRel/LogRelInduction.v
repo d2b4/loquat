@@ -1,6 +1,6 @@
 (** Induction principles for the logical relation of
     LibLogRel.LogRelDef, and embedding between levels, generic over the
-    terms. Each system's LogicalRelation/Induction.v re-exports it.
+    terms. D2's and D2-W's LogicalRelation/Properties.v re-export it.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

@@ -3,7 +3,7 @@
     terms: types that reduce to the natural numbers, and the reducible
     equality of their terms, which reduce to zero, to successors of
     related terms, or to convertible neutrals. Each of those systems'
-    LogicalRelation/Definition/Nat.v re-exports these and names them
+    LogicalRelation/Definition/Def.v re-exports these and names them
     for its natural numbers.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,

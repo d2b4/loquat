@@ -5,8 +5,8 @@
     same terms in the other order, and its proofs for Π types, neutral
     types and natural numbers. Its proofs for Σ and identity types are
     LibLogRel.LogRelSymmetrySigId, and symmetry of the whole relation
-    is LibLogRel.LogRelSymmetry. Each system's
-    LogicalRelation/Symmetry.v (of D2 and D2-W) re-exports this file.
+    is LibLogRel.LogRelSymmetry. D2's and D2-W's
+    LogicalRelation/Transitivity.v re-export this file.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

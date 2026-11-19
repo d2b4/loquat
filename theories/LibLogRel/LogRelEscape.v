@@ -1,9 +1,9 @@
-(** Escape for the logical relation of the systems built from
-    LogRel-Coq that have Σ and identity types, generic over the terms:
-    reducible types and terms are well typed, and reducibly equal ones
-    are convertible. Each system's LogicalRelation/Escape.v re-exports
-    this file and keeps escapeTm, a headline theorem, proved by the
-    lemma of the same name here.
+(** Escape for the logical relation of the systems built from LogRel-Coq
+    that have Σ and identity types, generic over the terms: reducible
+    types and terms are well typed, and reducibly equal ones are
+    convertible. D2's and D2-W's LogicalRelation/Inversion.v re-export
+    this file and keep escapeTm, a headline theorem, proved by the lemma
+    of the same name here.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files

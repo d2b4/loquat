@@ -3,7 +3,7 @@
     identity types with convertible parts, and the reducible equality of
     their terms, given the term relation of the carrier: reflexivities
     at terms related to both endpoints, and convertible neutrals. Each
-    of those systems' LogicalRelation/Definition/Id.v re-exports these
+    of those systems' LogicalRelation/Definition/Def.v re-exports these
     and names them for its identity types and reflexivity.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,

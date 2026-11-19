@@ -2,8 +2,8 @@
     built from LogRel-Coq that have Σ and identity types, generic over
     the terms: two witnesses that a type is reducible, at any levels and
     universe instances, relate the same terms, and reducibility at one
-    universe instance gives reducibility at another. Each system's
-    LogicalRelation/Irrelevance.v re-exports this file and keeps irrLR
+    universe instance gives reducibility at another. D2's and D2-W's
+    LogicalRelation/Inversion.v re-export this file and keep irrLR
     and cumLR, headline theorems, proved by the lemmas of the same names
     here.
 

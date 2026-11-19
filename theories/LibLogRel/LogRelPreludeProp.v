@@ -3,7 +3,7 @@
     the reducible equality of their terms as an argument, and
     equivalence of term relations, up to which every case of the
     relation holds. Each of those systems'
-    LogicalRelation/Definition/Prelude.v re-exports these and names the
+    LogicalRelation/Definition/Def.v re-exports these and names the
     reducibility relation for its terms.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,

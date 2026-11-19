@@ -1,9 +1,9 @@
 (** The reducibility data of polynomials, a type of shapes with a
     dependent type of positions, and of the type formers built from
     them, for the logical relations of the systems built from
-    LogRel-Coq, generic over the terms. Each system's
-    LogicalRelation/Definition/Poly.v re-exports these records and
-    definitions.
+    LogRel-Coq, generic over the terms. D1's, D2's and D2-W's
+    LogicalRelation.v re-export these records and definitions, which
+    their LogicalRelation/Definition/Helper.v uses.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

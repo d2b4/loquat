@@ -1,11 +1,11 @@
 (** The reducibility of Σ types and of terms at them, pairs and
     neutrals whose projections are reducible in every weakened context,
     for the logical relations of the systems built from LogRel-Coq that
-    have Σ types, generic over the terms. Each system's
-    LogicalRelation/Definition/Sig.v re-exports these definitions, names
-    them for its Σ, pairs and projections, and gives the access to
-    weak-head normal forms, whose proofs use its normal-form
-    constructors.
+    have Σ types, generic over the terms. D2's and D2-W's
+    LogicalRelation/Definition/Def.v re-export these definitions and
+    name them for their Σ, pairs and projections, and their
+    Definition/Helper.v gives the access to weak-head normal forms,
+    whose proofs use their normal-form constructors.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file

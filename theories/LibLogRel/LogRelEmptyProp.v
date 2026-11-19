@@ -1,7 +1,7 @@
 (** The reducibility of the empty type and of terms at it, in Prop, for
     the logical relations of D3 and D5, generic over the terms: types
     that reduce to the empty type, and terms that reduce to convertible
-    neutrals. Each of those systems' LogicalRelation/Definition/Empty.v
+    neutrals. Each of those systems' LogicalRelation/Definition/Def.v
     re-exports these and names them for its empty type.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,

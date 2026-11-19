@@ -2,7 +2,7 @@
     for the logical relations of D3 and D5, generic over the terms:
     types that reduce to decodings of neutral codes, and the reducible
     equality of their terms, which reduce to neutrals convertible as
-    neutrals. Each of those systems' LogicalRelation/Definition/Neutral.v
+    neutrals. Each of those systems' LogicalRelation/Definition/Def.v
     re-exports these and names them for its decoding, lifts and
     universes.
 

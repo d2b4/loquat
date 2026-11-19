@@ -6,7 +6,7 @@
     every [n] the [n]-fold lifts of related codes reduce to convertible
     codes of [U (n + j)], and the decodings of their lifts, any number
     of times on each side, are related at level [j]. Each of those
-    systems' LogicalRelation/Definition/Universe.v re-exports these and
+    systems' LogicalRelation/Definition/Def.v re-exports these and
     names them for its universes, codes and decoding.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,

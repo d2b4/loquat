@@ -3,7 +3,7 @@
     equality of pairs, given the term relations of the first component
     and of each instance of the second, over the data of a type former
     of LogRelPiProp.v. Each of those systems'
-    LogicalRelation/Definition/Sig.v re-exports these and names them
+    LogicalRelation/Definition/Def.v re-exports these and names them
     for its pairs and projections.
 
     Source: Written here, following LogRel-Coq (Adjedj, Lennon-Bertrand,
