@@ -29,7 +29,22 @@
     reflect_Sig, reflect_Id, reflectLR, redSubstTmEq and redTmFwd',
     headline theorems, are restated here and proved by the library's,
     and the instances are stated here for this system's logical
-    relation.
+    relation. Last, stability under weakening, after LogRel-Coq's
+    theories/LogicalRelation/Weakening.v at the same commit: a reducible
+    type stays reducible in every larger context, and so do its
+    reducible terms, first one type former at a time, through the record
+    [kripke] packing the weakenings of a witness; the lemmas come from
+    LibLogRel.LogRelWeakeningLemmas, LibLogRel.LogRelWeakeningLemmasSigId
+    and LibLogRel.LogRelWeakening, also re-exported, and wkLRΣ and wkLR,
+    headline theorems, are stated here for this system's logical
+    relation. With it, the instantiation of the Kripke-style
+    quantifications of the relation, at the identity weakening, at the
+    last variable and at a reducible argument, after LogRel-Coq's
+    theories/LogicalRelation/InstKripke.v at the same commit; the
+    lemmas, and instKripke of theories/LogicalRelation/Definition/Helper.v,
+    come from LibLogRel.LogRelInstKripke, also re-exported, and
+    instKripkeSubstTm, a headline theorem, is restated here and proved
+    by the library's.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
 
@@ -45,7 +60,8 @@ From Loquat.LibLogRel Require Export LogRelSymmetryLemmas
   LogRelSymmetrySigId LogRelSymmetry LogRelTransitivityLemmas
   LogRelTransitivityLemmasSigId LogRelTransitivity
   LogRelTransitivityConsequences LogRelNeutralLemmas LogRelNeutral
-  LogRelReductionLemmas LogRelReduction.
+  LogRelReductionLemmas LogRelReduction LogRelWeakeningLemmas
+  LogRelWeakeningLemmasSigId LogRelWeakening LogRelInstKripke.
 
 Set Universe Polymorphism.
 
@@ -179,3 +195,33 @@ Lemma redTmFwd' `{GenericTypingProperties} {Γ l A B t u} {RA : [Γ ||-<l> A ≅
     [Γ ||-<l> A ≅ (whredtyL RA).(tyred_whnf)] &
     [Γ ||-<l> A ≅ (whredtyR RA).(tyred_whnf)] ].
 Proof. exact (LogRelReduction.redTmFwd' Rtu). Qed.
+
+(** ** Weakening *)
+
+Lemma wkLRΣ `{GenericTypingProperties} {Γ l A B} (ΣA : [Γ ||-Σ< l > A ≅ B]) :
+  kripke (LRSig' ΣA).
+Proof. exact (LogRelWeakeningLemmasSigId.wkLRΣ ΣA). Qed.
+
+Theorem wkLR@{i j k l} `{GenericTypingProperties} {l} : wkStmt@{i j k l} l.
+Proof. exact LogRelWeakening.wkLR. Qed.
+
+(** ** Instantiation of Kripke-style quantifications *)
+
+(** The lemmas are generic over the terms and come from
+    LibLogRel.LogRelInstKripke, which this file re-exports;
+    instKripkeSubstTm, a headline theorem, is stated here for this
+    system's logical relation. *)
+
+Theorem instKripkeSubstTm `{GenericTypingProperties} {Γ A A' B B' u u' l}
+  {hA : forall Δ (ρ : Δ ≤ Γ) (wfΔ : [|-Δ]), [Δ ||-<l> A⟨ρ⟩ ≅ A'⟨ρ⟩]}
+  {hB : forall Δ a b (ρ : Δ ≤ Γ) (wfΔ : [|-Δ])
+    (hab : [hA Δ ρ wfΔ | Δ ||- a ≅ b : _]),
+    [Δ ||-<l> B[a .: ρ >> tRel] ≅ B'[b .: ρ >> tRel]]}
+  (eq : forall Δ a b (ρ : Δ ≤ Γ) (wfΔ : [|-Δ])
+    (hab : [hA Δ ρ wfΔ | Δ ||- a ≅ b : _]),
+    [hB Δ a b ρ wfΔ hab | Δ ||- u[a .: ρ >> tRel] ≅ u'[b .: ρ >> tRel] : _])
+  (RA : [Γ ||-<l> A ≅ A'])
+  [t t' ]
+  (ht : [_ ||-<l> t ≅ t' : _ | RA])
+  : [ _ ||-<l> u[t..] ≅ u'[t'..] : _ | instKripkeSubst hB RA ht].
+Proof. exact (LogRelInstKripke.instKripkeSubstTm eq RA ht). Qed.
