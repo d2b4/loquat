@@ -983,3 +983,17 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- An import nothing needs, in D2's and D2-W's logical relation (review
+  of D2-W, 2026-11-18): `LogicalRelation/Definition/Helper.v` of D2 and
+  of D2-W (an identical pair but for the system's name) imports
+  `LogicalRelation/Definition/Def.v`, but a copy of either without that
+  import compiles against the built tree, and `Print Libraries` then
+  shows `Def` not loaded, so the import loads it by no other route; the
+  module `IdRedTy` that a2bb2558 deleted from `Helper.v` was its last
+  part near `Def`'s names. D1's `Helper.v` needs its `Def` (a copy
+  without it fails); D3 and D5 have no such file. Fixing it spares the
+  pair a module load, and makes `Helper.v` checkable before `Def.v`.
+  Nothing builds on the import: `Helper.v`'s one importer in each
+  system, `LogicalRelation.v`, exports `Def` beside it. The fix, one batch, deletes the line from both files and
+  rebuilds.
