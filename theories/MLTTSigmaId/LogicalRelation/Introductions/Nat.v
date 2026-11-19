@@ -1,13 +1,15 @@
 (** Reducibility of the natural numbers of D2, of zero and
-    successor, and of the recursor applied to reducible arguments.
+    successor, and of the recursor applied to reducible arguments; then
+    reducibility of the empty type, and of its eliminator applied to
+    reducible arguments.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
-    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/LogicalRelation/Introductions/Nat.v at commit 9ca549d. The
-    lemmas are generic over the terms and come from
-    LibLogRel.LogRelIntroNat, which this file re-exports;
-    natElimRedEq, a headline theorem, is restated here and proved by
-    the library's.
+    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
+    theories/LogicalRelation/Introductions/Nat.v and Empty.v at commit
+    9ca549d. The lemmas are generic over the terms and come from
+    LibLogRel.LogRelIntroNat and LibLogRel.LogRelIntroEmpty, which this
+    file re-exports; natElimRedEq and emptyElimRedEq, headline
+    theorems, are restated here and proved by the library's.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
 
@@ -17,14 +19,14 @@
 From Loquat.MLTTSigmaId.Syntax Require Import All.
 From Loquat.MLTTSigmaId Require Import GenericAll.
 From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
-From Loquat.LibLogRel Require Export LogRelIntroNat.
+From Loquat.LibLogRel Require Export LogRelIntroNat LogRelIntroEmpty.
 
 Set Universe Polymorphism.
 
-(** The lemmas are generic over the terms and come from
-    LibLogRel.LogRelIntroNat, which this file re-exports; natElimRedEq,
-    a headline theorem, is stated here for this system's logical
-    relation. *)
+(** The natural numbers. The lemmas are generic over the terms and
+    come from LibLogRel.LogRelIntroNat, which this file re-exports;
+    natElimRedEq, a headline theorem, is stated here for this system's
+    logical relation. *)
 
 Section NatElimRedEq.
   Context `{GenericTypingProperties} {Γ l P Q hs hs' hz hz'}
@@ -45,3 +47,24 @@ Section NatElimRedEq.
       [Γ ||-<l> tNatElim P hz hs n ≅ tNatElim Q hz' hs' n' : _ | RPQext _ _ Rnn' ]).
   Proof. intros; now eapply LogRelIntroNat.natElimRedEq. Qed.
 End NatElimRedEq.
+
+(** The empty type, after LogRel-Coq's
+    theories/LogicalRelation/Introductions/Empty.v. The lemmas are
+    generic over the terms and come from LibLogRel.LogRelIntroEmpty,
+    which this file re-exports; emptyElimRedEq, a headline theorem, is
+    stated here for this system's logical relation. *)
+
+Section EmptyElimRedEq.
+  Context `{GenericTypingProperties} {Γ l P Q}
+    (wfΓ : [|- Γ])
+    (NN : [Γ ||-Empty tEmpty ≅ tEmpty])
+    (RN := LREmpty_ _ NN)
+    (WtP : [Γ,, tEmpty |- P])
+    (WtQ : [Γ,, tEmpty |- Q])
+    (eqPQ : [Γ,, tEmpty |- P ≅ Q])
+    (RPQext : forall n n', [Γ ||-<l> n ≅ n' : _ | RN] -> [Γ ||-<l> P[n..] ≅ Q[n'..]]).
+
+  Theorem emptyElimRedEq n n' (Rnn' : [Γ ||-<l> n ≅ n' : _ | RN]) :
+    [Γ ||-<l> tEmptyElim P n ≅ tEmptyElim Q n' : _ | RPQext _ _ Rnn' ].
+  Proof. now eapply LogRelIntroEmpty.emptyElimRedEq. Qed.
+End EmptyElimRedEq.

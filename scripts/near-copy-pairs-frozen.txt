@@ -558,8 +558,6 @@ pair theories/MLTTSigmaId/TypingProperties/Examples.v theories/MLTTTarget/Typing
 pair theories/MLTTSigmaId/TypingProperties/Examples.v theories/MLTTUniverses/TypingProperties/Examples.v
 pair theories/MLTTSigmaId/TypingProperties/WeakeningCases.v theories/MLTTTarget/TypingProperties/WeakeningCases.v
 pair theories/MLTTSigmaId/TypingProperties/WeakeningCases.v theories/MLTTUniverses/TypingProperties/WeakeningCases.v
-pair theories/MLTT/Validity/Introductions/Empty.v theories/MLTTSigmaId/Validity/Introductions/Empty.v
-pair theories/MLTT/Validity/Introductions/Nat.v theories/MLTTSigmaId/Validity/Introductions/Nat.v
 pair theories/MLTTTarget/Algorithmic/ConvConvBasics.v theories/MLTTUniverses/Algorithmic/ConvConvBasics.v
 pair theories/MLTTTarget/Algorithmic/ConvProperties.v theories/MLTTUniverses/Algorithmic/ConvProperties.v
 pair theories/MLTTTarget/Algorithmic/ConvTransitivityBasics.v theories/MLTTUniverses/Algorithmic/ConvTransitivityBasics.v
