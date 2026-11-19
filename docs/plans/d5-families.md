@@ -46,11 +46,12 @@ being Tarski's; and λ carries its domain, as D5's does.
     Type-valued one, which D5's does not instantiate:
     - (i6b3) The branches' types and the induction hypotheses'
       telescope at related parameters and motives, in parts:
-      - (i6b3c) The branch types at related parameters and motives
+      - (i6b3c2) The branch types at related parameters and motives
         reducibly convertible, by `LogRelMotive.v`'s `tele_red` at
         `P :: ps` (the branch type as its instance is
         `BranchTele.v`'s `branch_ty_tele`, its entries at a prefix
-        `BranchInst.v`'s), its entries' reducibility from the family's case's
+        `BranchInst.v`'s, the telescope's and the codomain's scoping
+        `BranchScoped.v`'s), its entries' reducibility from the family's case's
         premises (`argRed`, `domRed`, `finIdxRel`, `infIdxRel`), the
         family's formers at related indices, and
         `LogRelMotiveApp.v`'s `motive_app_red` for the induction
