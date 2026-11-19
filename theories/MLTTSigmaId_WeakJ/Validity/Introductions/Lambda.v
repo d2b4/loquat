@@ -1,17 +1,19 @@
-(** Validity of the rules of Π's terms in D2-W: abstraction and its
-    congruence, β-reduction, application and its congruence, and η
-    (η-expansion, and equality of functions that agree on a fresh
-    variable).
+(** Validity of Π types in D2-W, as terms of the universe, and of the
+    rules of their terms: abstraction and its congruence, β-reduction,
+    application and its congruence, and η (η-expansion, and equality of
+    functions that agree on a fresh variable).
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), at commit 9ca549d:
-    file theories/Validity/Introductions/Lambda.v for abstraction, β and
-    η, and file theories/Validity/Introductions/Application.v for
+    file theories/Validity/Introductions/Pi.v for Π types, file
+    theories/Validity/Introductions/Lambda.v for abstraction, β and η,
+    and file theories/Validity/Introductions/Application.v for
     application. The lemmas are generic over the terms and come from
-    LibLogRel.ValidityIntroLambda, which this file re-exports, and from
-    LibLogRel.ValidityIntroApplication and LibLogRel.ValidityIntroEta;
-    lamValid, betaValid, appValid and etaValid, headline theorems, are
-    restated here and proved by the library's.
+    LibLogRel.ValidityIntroPi and LibLogRel.ValidityIntroLambda, which
+    this file re-exports, and from LibLogRel.ValidityIntroApplication
+    and LibLogRel.ValidityIntroEta; PiValidU, lamValid, betaValid,
+    appValid and etaValid, headline theorems, are restated here and
+    proved by the library's.
 
     System: MLTTSigmaId_WeakJ. Layer: semantic metatheory.
 
@@ -21,14 +23,24 @@
 From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
-From Loquat.LibLogRel Require Import ValidityDef.
+From Loquat.LibLogRel Require Import ValidityDef ValidityIntroUniverse.
 From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Escape.
-From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Import Pi.
 
-From Loquat.LibLogRel Require Export ValidityIntroLambda.
+From Loquat.LibLogRel Require Export ValidityIntroPi ValidityIntroLambda.
 From Loquat.LibLogRel Require ValidityIntroApplication ValidityIntroEta.
 
 Set Universe Polymorphism.
+
+Lemma PiValidU `{GenericTypingProperties} {Γ Γ' F F' G G'}
+  (VΓ : [||-v Γ ≅ Γ'])
+  (VF : [ Γ ||-v< one > F ≅ F' | VΓ ])
+  (VΓF := validSnoc VΓ VF)
+  (VU : [ Γ ||-v< one > U | VΓ ])
+  (VU' : [ Γ ,, F ||-v< one > U | VΓF ])
+  (VFU : [ Γ ||-v< one > F ≅ F' : U | VΓ | VU ])
+  (VGU : [ Γ ,, F ||-v< one > G ≅ G' : U | VΓF | VU' ]) :
+  [ Γ ||-v< one > tProd F G ≅ tProd F' G' : U | VΓ | UValid VΓ ].
+Proof. exact (ValidityIntroPi.PiValidU VΓ VF VU VU' VFU VGU). Qed.
 
 Section LambdaValid.
 Context `{GenericTypingProperties} {Γ Γ' F F' G G' l}
