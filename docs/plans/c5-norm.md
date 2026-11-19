@@ -47,12 +47,8 @@ in its commit message.
                 `ggsem_com_subst1`, in parts, in order (the guarded
                 judgments along a substitution of dimensions,
                 GluingGuardDsubst.v, and the data and `sgen_line`,
-                GluingGuardSdata.v and GluingGuardSgen.v, are done):
-                - (n5d5e4c3g3) `scontr_path`, after
-                  NbeSemGuardScontr.v: the pair at the singleton type
-                  by GluingGuardSigma.v's `ggsem_T_pair_singleton` and
-                  GluingGuardIdPair.v's `ggsem_T_idpair`, the path by
-                  GluingGuardPath.v's `ggsem_T_plam`.
+                GluingGuardSdata.v and GluingGuardSgen.v, and
+                `scontr_path`, GluingGuardScontr.v, are done):
                 - (n5d5e4c3g4) Transport, after
                   NbeSemGuardTransport.v, by `ggsem_com_subst1`.
             - (n5d5e4c4) `idJ_under` in the guarded gluing judgments,
