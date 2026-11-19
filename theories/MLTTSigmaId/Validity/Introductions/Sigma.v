@@ -1,17 +1,21 @@
-(** Validity of the rules for Σ types: the type former and its
-    congruence, at a type level and in the universe, the projections,
-    the projections of a pair computing to its components, pairs and
-    their congruence, and η for Σ types.
+(** Validity of the natural numbers, of zero and successor, and of
+    the recursor with its computation rules, and of the empty type and
+    of its eliminator; then of the rules for Σ types: the type former
+    and its congruence, at a type level and in the universe, the
+    projections, the projections of a pair computing to its components,
+    pairs and their congruence, and η for Σ types.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
-    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/Validity/Introductions/Sigma.v at commit 9ca549d. The
-    lemmas are generic over the terms and come from
+    Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), files
+    theories/Validity/Introductions/Nat.v and Empty.v (the first part)
+    and theories/Validity/Introductions/Sigma.v (the rest) at commit
+    9ca549d. The lemmas are generic over the terms and come from
+    LibLogRel.ValidityIntroNat, LibLogRel.ValidityIntroEmpty,
     LibLogRel.ValidityIntroSigma (up to section ProjRed) and
     LibLogRel.ValidityIntroSigmaPair (its section PairRed), which this
-    file re-exports; SigValidU, fstValid, sndValid, pairCongValid and
-    sigEtaValid, headline theorems, are restated here and proved by the
-    library's.
+    file re-exports; natElimValid, natElimSuccValid, emptyElimValid,
+    SigValidU, fstValid, sndValid, pairCongValid and sigEtaValid,
+    headline theorems, are restated here and proved by the library's.
 
     System: MLTTSigmaId. Layer: semantic metatheory.
 
@@ -24,9 +28,53 @@ From Loquat.MLTTSigmaId.LogicalRelation Require Import Properties.
 From Loquat.LibLogRel Require Import ValidityDef.
 From Loquat.MLTTSigmaId.Validity Require Import Escape.
 From Loquat.LibLogRel Require Import ValidityIntroUniverse.
+From Loquat.LibLogRel Require Export ValidityIntroNat ValidityIntroEmpty.
 From Loquat.LibLogRel Require Export ValidityIntroSigma ValidityIntroSigmaPair.
 
 Set Universe Polymorphism.
+
+(** * The natural numbers and the empty type *)
+
+Lemma natElimValid `{GenericTypingProperties} {Γ Γ' l P hz hz' hs hs' n n'}
+    (VΓ : [||-v Γ ≅ Γ'])
+    (VN := natValid (l:=l) VΓ)
+    (VΓN := validSnoc VΓ VN)
+    (VP : [Γ ,, tNat ||-v<l> P | VΓN])
+    (VPz := substS VP (zeroValid VΓ))
+    (Vhz : [Γ ||-v<l> hz ≅ hz' : P[tZero..] | VΓ | VPz])
+    (Vhs : [Γ ||-v<l> hs ≅ hs' : _ | VΓ | elimSuccHypTyValid VΓ VP])
+    (Vn : [Γ ||-v<l> n ≅ n' : _ | VΓ | VN])
+    (VPn := substS VP Vn):
+    [Γ ||-v<l> tNatElim P hz hs n : _ | VΓ | VPn].
+Proof. exact (ValidityIntroNat.natElimValid VΓ VP Vhz Vhs Vn). Qed.
+
+Lemma natElimSuccValid `{GenericTypingProperties} {Γ Γ' l P P' hz hz' hs hs' n}
+    (VΓ : [||-v Γ ≅ Γ'])
+    (VN := natValid (l:=l) VΓ)
+    (VΓN := validSnoc VΓ VN)
+    (VP : [Γ ,, tNat ||-v<l> P ≅ P' | VΓN ])
+    (VPz := substS VP (zeroValid VΓ))
+    (Vhz : [Γ ||-v<l> hz ≅ hz' : P[tZero..] | VΓ | VPz])
+    (Vhs : [Γ ||-v<l> hs ≅ hs' : _ | VΓ | elimSuccHypTyValid VΓ VP])
+    (Vn : [Γ ||-v<l> n : tNat | VΓ | VN])
+    (VPSn := substS VP (succValid _ Vn)) :
+    [Γ ||-v<l> tNatElim P hz hs (tSucc n) ≅ tApp (tApp hs n) (tNatElim P hz hs n) : _ | VΓ | VPSn].
+Proof. exact (ValidityIntroNat.natElimSuccValid VΓ VP Vhz Vhs Vn). Qed.
+
+(** The empty type, after LogRel-Coq's
+    theories/Validity/Introductions/Empty.v. *)
+
+Lemma emptyElimValid `{GenericTypingProperties} {Γ l P n n'}
+    (VΓ : [||-v Γ])
+    (VN := emptyValid (l:=l) VΓ)
+    (VΓN := validSnoc VΓ VN)
+    (VP : [Γ ,, tEmpty ||-v<l> P | VΓN])
+    (Vn : [Γ ||-v<l> n ≅ n' : _ | VΓ | VN])
+    (VPn := substS VP Vn):
+    [Γ ||-v<l> tEmptyElim P n : _ | VΓ | VPn].
+Proof. exact (ValidityIntroEmpty.emptyElimValid VΓ VP Vn). Qed.
+
+(** * Σ types *)
 
 Lemma SigValidU `{GenericTypingProperties} {Γ Γ' F F' G G'} {VΓ : [||-v Γ ≅ Γ']}
     {VF : [ Γ ||-v< one > F ≅ F' | VΓ ]}
