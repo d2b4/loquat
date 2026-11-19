@@ -983,3 +983,21 @@ cell whose state is wrong, or any other finding of a review
 fixing it gains, what builds on it, and a fix sized to one batch. When two systems state the same notion
 differently, that is not a defect: it is how variants compare
 techniques.
+
+- Abbreviations nothing reads, in D2's and D2-W's logical relation
+  (review of D2, 2026-11-18): `LogicalRelation/Definition/Def.v` of D2
+  and of D2-W (an identical pair) names `URedTm`, `PiRedTmEq` and
+  `SigRedTmEq` by abbreviations of LibLogRel's records, and no file of
+  either system, of `MLTTSigmaId_WeakJ_to_MLTTSigmaId`, `Certificates`
+  or `audit/` reads them (token counts; the files use the library's
+  notations, which name the records directly). The sweep of 6cda759e
+  deleted D3's and D5's `URedTm` and eleven other abbreviations of the
+  pair, but these three were already unread then; D1, D3 and D5 read
+  every abbreviation they still declare. Fixing it spares the pair
+  three abbreviations, and with `PiRedTmEq` and `SigRedTmEq` their
+  subsections, whose comments say the definitions are named here.
+  Nothing builds on them. The fix, one batch, deletes the three from
+  the pair with the two subsections and their comments, rebuilds, and
+  updates the ledger notes that say the records are named here by
+  abbreviations: 15, 18 and 19 of `MLTTSigmaId.md`, and 19, 22 and 23
+  of `MLTTSigmaId_WeakJ.md`.
