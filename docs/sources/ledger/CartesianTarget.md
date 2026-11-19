@@ -812,3 +812,4 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/GluingGuardEnv.v` | written | new: C5's `GluingEnv.v` (`genv_cteq`, `genv_tm_cper`, `genv_ty_rel`, `genv_tm_tie`) and `GluingSemantic.v` (`gsem_tm_inst`), at guarded glued substitutions |
 | `CartesianTarget/GluingGuardPath.v` | written | new: C5's `GluingPathRules.v` (`gsem_W_path`, `gsem_T_plam`, `gsem_T_papp`), at guarded glued substitutions |
 | `CartesianTarget/GluingGuardPathParts.v` | written | new: C5's `GluingPathParts.v` (`gpath_at`, `gpath_at_intro`) and `GluingPathRules.v` (`gl_line_of`), at guarded glued substitutions |
+| `CartesianTarget/GluingGuardSigma.v` | written | new: C5's `GluingSigmaRules.v` (`gsem_T_pair`) and `NbeSemGuardSigma.v` (`cgsem_family_at`, `cgsem_pair_singleton`), at guarded glued substitutions |
