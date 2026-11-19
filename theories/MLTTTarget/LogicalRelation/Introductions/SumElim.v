@@ -1,12 +1,12 @@
 (** Reducible eliminator of D5's binary sums: the eliminator applied to
     reducible arguments.
 
-    Source: Written here, in the form of D5's
-    MLTTTarget.LogicalRelation.Introductions.IdElim (after LogRel-Coq
+    Source: Written here, in the form of J in D5's
+    MLTTTarget.LogicalRelation.Introductions.Id (after LogRel-Coq
     at commit 9ca549d, its IdElimRedEq), for the sums of
     MLTTTarget.LogicalRelation.Definition.Sum. Split from
     MLTTTarget.LogicalRelation.Introductions.Sum, whose injections it
-    uses, as IdElim is split from Id.
+    uses.
 
     System: MLTTTarget. Layer: semantic metatheory.
 

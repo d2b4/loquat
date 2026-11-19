@@ -22,7 +22,8 @@
     idElimPropCongRed and idElimCongRed, here over the Prop-valued
     relation. Moved here from D3's
     LogicalRelation/Introductions/IdElim.v and its copy in MLTTTarget,
-    with the terms and the relation made parameters.
+    with the terms and the relation made parameters; since 2026-11-18
+    those files are the section IdElim of the Id.v beside each.
 
     System: LibLogRel. Layer: semantic metatheory.
 

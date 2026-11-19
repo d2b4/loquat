@@ -104,7 +104,6 @@ identical theories/MLTTTarget/LogicalRelation/NeutralCases.v theories/MLTTUniver
 identical theories/MLTTTarget/LogicalRelation/Introductions/Codes.v theories/MLTTUniverses/LogicalRelation/Introductions/Codes.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Empty.v theories/MLTTUniverses/LogicalRelation/Introductions/Empty.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Id.v theories/MLTTUniverses/LogicalRelation/Introductions/Id.v
-identical theories/MLTTTarget/LogicalRelation/Introductions/IdElim.v theories/MLTTUniverses/LogicalRelation/Introductions/IdElim.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Lambda.v theories/MLTTUniverses/LogicalRelation/Introductions/Lambda.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Lift.v theories/MLTTUniverses/LogicalRelation/Introductions/Lift.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Nat.v theories/MLTTUniverses/LogicalRelation/Introductions/Nat.v
@@ -130,7 +129,6 @@ identical theories/MLTTTarget/Validity/Validity.v theories/MLTTUniverses/Validit
 identical theories/MLTTTarget/Validity/Introductions/Decoding.v theories/MLTTUniverses/Validity/Introductions/Decoding.v
 identical theories/MLTTTarget/Validity/Introductions/Empty.v theories/MLTTUniverses/Validity/Introductions/Empty.v
 identical theories/MLTTTarget/Validity/Introductions/Id.v theories/MLTTUniverses/Validity/Introductions/Id.v
-identical theories/MLTTTarget/Validity/Introductions/IdElim.v theories/MLTTUniverses/Validity/Introductions/IdElim.v
 identical theories/MLTTTarget/Validity/Introductions/Lambda.v theories/MLTTUniverses/Validity/Introductions/Lambda.v
 identical theories/MLTTTarget/Validity/Introductions/LiftCodes.v theories/MLTTUniverses/Validity/Introductions/LiftCodes.v
 identical theories/MLTTTarget/Validity/Introductions/Nat.v theories/MLTTUniverses/Validity/Introductions/Nat.v

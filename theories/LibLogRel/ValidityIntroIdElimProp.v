@@ -19,8 +19,9 @@
     Maillard, Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Validity/Introductions/Id.v at commit 9ca549d
     (substIdElimMotive, IdElimValid, IdElimReflValid). Moved here from
-    D3's Validity/Introductions/IdElim.v and its copy in MLTTTarget,
-    with the terms and the relation made parameters. Validity here is
+    D3's Validity/Introductions/IdElim.v and its copy in MLTTTarget
+    (since 2026-11-18 the section IdElim of the Id.v beside each), with
+    the terms and the relation made parameters. Validity here is
     homogeneous in contexts, so the right motive's typing over the right
     context comes from replacing the last two types of the motive's
     context ([VCtx_conv_snoc_prop]) rather than from heterogeneous

@@ -301,7 +301,7 @@ From Loquat.MLTTUniverses.LogicalRelation Require Examples Escape Cumulativity
   Irrelevance Symmetry Transitivity Weakening Reduction Neutral Inversion.
 From Loquat.MLTTUniverses.LogicalRelation Require Conversion.
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require Pi Lambda Universe
-  Nat Empty Sigma SigmaPair Id IdElim Codes Lift.
+  Nat Empty Sigma SigmaPair Id Codes Lift.
 
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Definition.Def.LogRelBelow_lt.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Examples.red_U0.
@@ -375,7 +375,7 @@ Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Id.RedTyEq_
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Id.RedTmEq_cId.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Id.RedTmEq_refl_gen.
 Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Id.RedTmEq_refl.
-Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.IdElim.RedTmEq_IdElim.
+Print Assumptions Loquat.MLTTUniverses.LogicalRelation.Introductions.Id.RedTmEq_IdElim.
 
 From Loquat.MLTTUniverses.LogicalRelation.Introductions Require SigmaEta.
 
@@ -455,14 +455,14 @@ Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.SigmaPair.VTmEq_pa
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.SigmaPair.VTmEq_fst_beta.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.SigmaPair.VTmEq_snd_beta.
 
-From Loquat.MLTTUniverses.Validity.Introductions Require Id IdElim.
+From Loquat.MLTTUniverses.Validity.Introductions Require Id.
 
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Id.VTyEq_Id.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Id.VTmEq_refl.
 Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Id.VTmEq_cId.
-Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.IdElim.VTyEq_idElimMotive_subst.
-Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.IdElim.VTmEq_IdElim.
-Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.IdElim.VTmEq_IdElim_refl.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Id.VTyEq_idElimMotive_subst.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Id.VTmEq_IdElim.
+Print Assumptions Loquat.MLTTUniverses.Validity.Introductions.Id.VTmEq_IdElim_refl.
 Print Assumptions Loquat.MLTTUniverses.Validity.Structural.VCtx_conv_snoc.
 
 From Loquat.MLTTUniverses.Validity Require Expansion.
@@ -729,7 +729,7 @@ Print Assumptions Loquat.MLTTTarget.LogicalRelation.Neutral.RedTmEq_var0.
 
 From Loquat.MLTTTarget.LogicalRelation Require Inversion.
 From Loquat.MLTTTarget.LogicalRelation.Introductions Require Pi Lambda Universe
-  Nat Empty Sigma SigmaPair SigmaEta Id IdElim Codes Lift.
+  Nat Empty Sigma SigmaPair SigmaEta Id Codes Lift.
 
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Inversion.LogRel_prod_inv.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Inversion.LogRel_sig_inv.
@@ -766,7 +766,7 @@ Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Id.RedTyEq_Id.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Id.RedTmEq_cId.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Id.RedTmEq_refl_gen.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Id.RedTmEq_refl.
-Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.IdElim.RedTmEq_IdElim.
+Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Id.RedTmEq_IdElim.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.SigmaEta.RedTmEq_sig_ext.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.SigmaEta.RedTmEq_pair_eta.
 Print Assumptions Loquat.MLTTTarget.LogicalRelation.Introductions.Codes.RedTmEq_cU.
@@ -833,7 +833,7 @@ Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Universe.VTmEq_cLift.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Universe.VTyEq_El_lift.
 
 From Loquat.MLTTTarget.Validity.Introductions Require Empty Nat Pi Lambda
-  Sigma SigmaPair Id IdElim Unit Bool Sum SumElim Decoding LiftCodes
+  Sigma SigmaPair Id Unit Bool Sum SumElim Decoding LiftCodes
   CodesUnitBoolSum.
 
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Nat.VTyEq_nat.
@@ -862,9 +862,9 @@ Print Assumptions Loquat.MLTTTarget.Validity.Introductions.SigmaPair.VTmEq_snd_b
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Id.VTyEq_Id.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Id.VTmEq_refl.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Id.VTmEq_cId.
-Print Assumptions Loquat.MLTTTarget.Validity.Introductions.IdElim.VTyEq_idElimMotive_subst.
-Print Assumptions Loquat.MLTTTarget.Validity.Introductions.IdElim.VTmEq_IdElim.
-Print Assumptions Loquat.MLTTTarget.Validity.Introductions.IdElim.VTmEq_IdElim_refl.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Id.VTyEq_idElimMotive_subst.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Id.VTmEq_IdElim.
+Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Id.VTmEq_IdElim_refl.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Nat.VTmEq_natElim_zero.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Nat.VTmEq_natElim_succ.
 Print Assumptions Loquat.MLTTTarget.Validity.Introductions.Unit.VTyEq_unit.

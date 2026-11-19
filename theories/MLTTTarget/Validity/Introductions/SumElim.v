@@ -1,8 +1,8 @@
 (** Validity of D5's eliminator of binary sums: it maps valid arguments
     to valid results, and its two β rules are valid.
 
-    Source: Written here, in the form of D5's
-    MLTTTarget.Validity.Introductions.IdElim and .Bool (after
+    Source: Written here, in the form of J's validity in D5's
+    MLTTTarget.Validity.Introductions.Id and of .Bool (after
     LogRel-Coq at commit 9ca549d, its IdElimValid and natElimZeroValid),
     for the reducible eliminator of
     MLTTTarget.LogicalRelation.Introductions.SumElim. As for J's motive
