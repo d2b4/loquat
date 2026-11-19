@@ -138,8 +138,6 @@ Export IdRedTmEq(IdPropEq_isId).
     LibLogRel.LogRelUniverse; they are named here for this system's
     universe and weak-head normal types. *)
 Notation URedTy := (LogRelUniverse.URedTy.URedTy (term := term) (U := U)).
-Notation URedTm :=
-  (LogRelUniverse.URedTm.URedTm (term := term) (U := U) (isType := isType)).
 Notation URedTmEq :=
   (LogRelUniverse.URedTm.URedTmEq (term := term) (U := U) (isType := isType)).
 
@@ -179,24 +177,6 @@ Notation "[ Γ ||-ne t ≅ u : A | R ] " := (neRedTmEq (Γ:=Γ) (A:=A) R t u).
 (** ** Reducibility of neutrals at an arbitrary type *)
 
 Notation "[ Γ ||-NeNf k ≅ l : A ]" := (NeNf.RedTmEq Γ A k l) (at level 0, Γ, k, l, A at level 50).
-
-(** ** Reducibility of product types *)
-
-(** The definitions are generic over the terms and come from
-    LibLogRel.LogRelPi; they are named here for this system's Π, λ and
-    application. *)
-Notation PiRedTmEq :=
-  (LogRelPi.PiRedTmEq.PiRedTmEq (term := term) (Prod := tProd) (Lam := tLambda)
-    (App := tApp)).
-
-(** ** Reducibility of dependent sum types *)
-
-(** The definitions are generic over the terms and come from
-    LibLogRel.LogRelSig; they are named here for this system's Σ, pairs
-    and projections. *)
-Notation SigRedTmEq :=
-  (LogRelSig.SigRedTmEq.SigRedTmEq (term := term) (Sig := tSig) (Pair := tPair)
-    (Fst := tFst) (Snd := tSnd)).
 
 (** ** Reducibility of empty type *)
 
