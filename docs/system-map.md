@@ -1008,6 +1008,22 @@ techniques.
   formers other than identity types), in both systems, with their
   importers, the audit, both ledgers and both exception lists; grep
   D1, D3 and D5 for files folded past their names in the same way.
+- D5-Ind's branch premises are stated twice within D5 (review of D5 of
+  2026-11-19). `MLTTTarget/Families/LogRelBranchEnt.v` and
+  `LogRelBranchTy.v` each declare the same thirteen section hypotheses
+  on the relations of a branch's telescope (`idxTm`, `motRel`,
+  `recLen`, `argRel`, `argRed`, `finIdxRel`, `indRed`, `domRed`,
+  `domRel`, `infIdxRel` and the rules `tm_wk`, `tm_app`, `tm_el`), in
+  the same words, and `LogRelBranchTy.v` passes all of them by position
+  into `branch_ent_red`. A change to one premise edits both files and
+  every caller's argument list. What builds on it: `LogRelDeclTy.v`'s
+  `branch_ty_valid`, which discharges each premise again, and part
+  (i7) of `docs/plans/d5-families.md`, whose dispatch is to discharge
+  them once more. The fix, one batch: bundle the relational premises in
+  one record in `LogRelBranchEnt.v` (as `LogRelInd.v`'s
+  `IndRedAdequate` bundles the case's), have both sections and
+  `branch_ty_valid` take or build it, so that each premise is stated
+  once.
   The rename changes lines that `scripts/duplicate-exceptions-other.txt`
   freezes, so the fix waits on the owner (`process/decisions.md`,
   2026-11-18, "asked of the owner") and is blocked until then.
