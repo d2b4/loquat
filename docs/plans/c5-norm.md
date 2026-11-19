@@ -44,14 +44,15 @@ in its commit message.
                 stage's instance of the context
                 (`GluingStageCtx.v`'s `genv_dctx`), since the read
                 cofibration is a value at the stage, as
-                NbeSemIdJRead.v takes `cgsem_idJ_under`. Its open part:
-                - (n5d5e4c4c2) The guarded glued substitution there
-                  consing the read path (GluingGuardCons.v's
-                  `ggenv_cons`, from GluingIdJHead.v's `gid_head`),
-                  the motive's instance at the scrutinee through η,
-                  and `idJ` glued by `ggsem_idJ_under` and
-                  NbeIdJPair.v's `rcof_idJ_pair`; split further if
-                  needed.
+                NbeSemIdJRead.v takes `cgsem_idJ_under`, at the
+                guarded glued substitution there consing the read path
+                (GluingGuardRead.v's `gid_head_guard`). Its open part:
+                - (n5d5e4c4c2b) The motive's instance at the scrutinee
+                  through η, after NbeSemIdJRead.v's
+                  `cteq_read_motive`, and `idJ` glued by
+                  `ggsem_idJ_under` at the stage's instance of the
+                  pair's data and NbeIdJPair.v's `rcof_idJ_pair`;
+                  split further if needed.
             - (n5d5e4c5) `idJ` at a head reading a neutral: the motive
               and base read back under the variables reflected at the
               neutral's closure, and the neutral `idJ` reflected, after
