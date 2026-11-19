@@ -3,7 +3,7 @@
     η-expansion of a valid function is valid-equal to it
     ([VTmEq_eta_prop]), from the relation's η under each pair of related
     substitutions. The relation's η is a hypothesis, which each system
-    proves of its own relation (its LogicalRelation/Introductions/Eta.v),
+    proves of its own relation (its LogicalRelation/Introductions/Lambda.v),
     and its transitivity is read from the class RedRelPER
     (LogRelPropLaws.v).
 

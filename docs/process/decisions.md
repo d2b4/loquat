@@ -17,6 +17,27 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-18: asked of the owner: may a batch rename both files of a
+  frozen identical pair? The review of D2 of 2026-11-18 records a
+  defect (`../system-map.md`, "Coherence defects"): D2's and D2-W's
+  files that (p6) folds have grown past their names
+  (`LogicalRelation/Introductions/Sigma.v` holds the natural numbers,
+  the empty type and application before Σ, and three others alike).
+  Its fix renames both files of each identical pair, so the pair's line
+  in `scripts/duplicate-exceptions.txt` names new paths, which
+  `scripts/duplicate-exceptions-other.txt`, frozen on 2026-11-13, does
+  not hold; that list's entry asks for an owner decision for "a new
+  line for such a pair". The same question stops (p6) from folding two
+  identical files into one named for both (D2's `TypingProperties/`
+  `Substitution.v` and `TypeConstructors.v`, both from LogRel-Coq's
+  one `LogRelConsequences.v`), so (p6)'s folds in D2 and D2-W keep a
+  host's name or stop. Options: (a) a rename that keeps both files of a
+  pair identical and adds no pair edits the frozen line in place, the
+  commit naming the old and new paths; (b) every such rename waits on
+  its own owner decision; (c) folded files keep their names, their
+  headers naming what they hold, and the defect is closed as such.
+  Recommendation: (a), since the freeze is meant to stop new copies,
+  and a renamed pair is the same copy under a name that finds it.
 - 2026-11-18: owner decisions, relayed by another session, after a
   review of Loquat's status checked against the repository at
   `1c483755`. They change the order of some work and add three

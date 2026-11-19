@@ -1008,3 +1008,6 @@ techniques.
   formers other than identity types), in both systems, with their
   importers, the audit, both ledgers and both exception lists; grep
   D1, D3 and D5 for files folded past their names in the same way.
+  The rename changes lines that `scripts/duplicate-exceptions-other.txt`
+  freezes, so the fix waits on the owner (`process/decisions.md`,
+  2026-11-18, "asked of the owner") and is blocked until then.

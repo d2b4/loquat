@@ -103,7 +103,6 @@ identical theories/MLTTTarget/LogicalRelation/Conversion.v theories/MLTTUniverse
 identical theories/MLTTTarget/LogicalRelation/NeutralCases.v theories/MLTTUniverses/LogicalRelation/NeutralCases.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Codes.v theories/MLTTUniverses/LogicalRelation/Introductions/Codes.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Empty.v theories/MLTTUniverses/LogicalRelation/Introductions/Empty.v
-identical theories/MLTTTarget/LogicalRelation/Introductions/Eta.v theories/MLTTUniverses/LogicalRelation/Introductions/Eta.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Id.v theories/MLTTUniverses/LogicalRelation/Introductions/Id.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/IdElim.v theories/MLTTUniverses/LogicalRelation/Introductions/IdElim.v
 identical theories/MLTTTarget/LogicalRelation/Introductions/Lambda.v theories/MLTTUniverses/LogicalRelation/Introductions/Lambda.v

@@ -22,8 +22,7 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.LogicalRelation Require Import Reduction Irrelevance Neutral Transitivity.
-From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import
-  Lambda Eta.
+From Loquat.MLTTTarget.LogicalRelation.Introductions Require Import Lambda.
 From Loquat.MLTTTarget.Validity Require Import Validity.
 From Loquat.MLTTTarget.Validity.Introductions Require Import Pi.
 From Loquat.LibLogRel Require ValidityIntroLambdaProp ValidityIntroEtaProp.

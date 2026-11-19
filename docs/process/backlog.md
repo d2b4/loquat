@@ -211,3 +211,7 @@ the work it names lands or its question is answered. Not here:
   Danielsson, Favier and Kubánek (POPL 2026). To check against the
   works before a header or the map cites them. Bezem, Coquand, Dybjer
   and Escardó was read at arXiv 2212.03284v5, §5, p. 8.
+- 2026-11-18: waits on the owner: whether a batch may rename both
+  files of a frozen identical pair ([decisions.md](decisions.md),
+  2026-11-18, "asked of the owner"); the map's defect on D2's and
+  D2-W's files folded past their names waits on it.
