@@ -5,8 +5,7 @@
     ([ggsdata]), which gives ScontrData.v's [sdata] at each guarded
     instance ([ggsdata_inst]), the path's instances judged
     ([ggsdata_papp]), and holds under a dimension binder
-    ([ggsdata_shift]); the guarded judgments at fewer hypotheses
-    ([ggsem_tm_le]). Part (n5d5e4c3g2) of C5's Norm
+    ([ggsdata_shift]). Part (n5d5e4c3g2) of C5's Norm
     (docs/plans/c5-norm.md).
 
     Source: Written here, following C5's NbeSemGuardSdata.v, restated
@@ -20,23 +19,6 @@ From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Import GluingGuardPath NbeSemGuardSdata GluingWeaken Presupposition.
 From Loquat.CartesianTarget Require Export GluingGuardDsubst.
 Import ListNotations.
-
-(** * Fewer hypotheses *)
-
-Lemma ggenv_le psi phi Gamma P c k Delta tau rho delta : cof_le psi phi -> wf_ctx phi (P :: Gamma) ->
-  ggenv psi Gamma P c k Delta tau rho delta -> ggenv phi Gamma P c k Delta tau rho delta.
-Proof.
-  intros Hi HG ((Hs & _ & H) & K & Hh); split; [| exact (Logic.conj K Hh)].
-  exact (Logic.conj (csat_cof_le _ _ _ Hi Hs) (Logic.conj HG H)).
-Qed.
-
-Lemma ggsem_ty_le psi phi Gamma P c k A : cof_le psi phi -> wf_ctx phi (P :: Gamma) ->
-  ggsem_ty phi Gamma P c k A -> ggsem_ty psi Gamma P c k A.
-Proof. intros Hi HG (l & I); exists l; intros Delta tau rho delta Hg; exact (I _ _ _ _ (ggenv_le _ _ _ _ _ _ _ _ _ _ Hi HG Hg)). Qed.
-
-Lemma ggsem_tm_le psi phi Gamma P c k t A : cof_le psi phi -> wf_ctx phi (P :: Gamma) ->
-  ggsem_tm phi Gamma P c k t A -> ggsem_tm psi Gamma P c k t A.
-Proof. intros Hi HG I Delta tau rho delta Hg; exact (I _ _ _ _ (ggenv_le _ _ _ _ _ _ _ _ _ _ Hi HG Hg)). Qed.
 
 (** * The data *)
 

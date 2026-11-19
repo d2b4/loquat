@@ -9,7 +9,7 @@
     under the pair's cofibration (decisions.md, 2026-11-18). Here: the
     definitions; guarded glued substitutions at later stages and
     renamings, under a dimension binder and under a further
-    cofibration; the guarded completeness substitutions they give
+    cofibration, and the judgments at fewer hypotheses; the guarded completeness substitutions they give
     ([ggenv_cgsub]); and the judgments' introduction at the identity
     stage. GluingGuardCons.v has the guarded glued substitutions that
     cons a term equal to [k] where [a] holds. Part (n5d5e4c2) of C5's
@@ -112,11 +112,11 @@ Lemma ggenv_cof b phi Gamma P a k Delta tau rho delta : ggenv phi Gamma P a k De
   decide [] (csubst delta b) = true -> ggenv (b :: phi) Gamma P a k Delta tau rho delta.
 Proof. intros (Hg & K & Hh) Hd; exact (Logic.conj (genv_cof _ _ _ _ _ _ _ Hg Hd) (Logic.conj K Hh)). Qed.
 
-Lemma ggenv_cof_inv b phi Gamma P a k Delta tau rho delta : wf_ctx phi (P :: Gamma) ->
-  ggenv (b :: phi) Gamma P a k Delta tau rho delta -> ggenv phi Gamma P a k Delta tau rho delta.
+Lemma ggenv_le psi phi Gamma P a k Delta tau rho delta : cof_le psi phi -> wf_ctx phi (P :: Gamma) ->
+  ggenv psi Gamma P a k Delta tau rho delta -> ggenv phi Gamma P a k Delta tau rho delta.
 Proof.
-  intros HG ((Hs & _ & H) & K & Hh); split; [| exact (Logic.conj K Hh)].
-  exact (Logic.conj (fun c Hc => Hs c (or_intror Hc)) (Logic.conj HG H)).
+  intros Hi HG ((Hs & _ & H) & K & Hh); split; [| exact (Logic.conj K Hh)].
+  exact (Logic.conj (csat_cof_le _ _ _ Hi Hs) (Logic.conj HG H)).
 Qed.
 
 (** * The judgments *)
@@ -165,16 +165,13 @@ Proof.
   exact (comp_eq_eval _ _ _ _ _ (ceenv_sym _ _ (ceenv_ren_id _)) (seq_refl _)).
 Qed.
 
-Lemma ggsem_ty_cof b phi Gamma P a k A : wf_ctx phi (P :: Gamma) -> ggsem_ty phi Gamma P a k A ->
-  ggsem_ty (b :: phi) Gamma P a k A.
-Proof.
-  intros HG (l & I); exists l; intros Delta tau rho delta Hg.
-  exact (I _ _ _ _ (ggenv_cof_inv _ _ _ _ _ _ _ _ _ _ HG Hg)).
-Qed.
+Lemma ggsem_ty_le psi phi Gamma P a k A : cof_le psi phi -> wf_ctx phi (P :: Gamma) ->
+  ggsem_ty phi Gamma P a k A -> ggsem_ty psi Gamma P a k A.
+Proof. intros Hi HG (l & I); exists l; intros Delta tau rho delta Hg; exact (I _ _ _ _ (ggenv_le _ _ _ _ _ _ _ _ _ _ Hi HG Hg)). Qed.
 
-Lemma ggsem_tm_cof b phi Gamma P a k t A : wf_ctx phi (P :: Gamma) -> ggsem_tm phi Gamma P a k t A ->
-  ggsem_tm (b :: phi) Gamma P a k t A.
-Proof. intros HG I Delta tau rho delta Hg; exact (I _ _ _ _ (ggenv_cof_inv _ _ _ _ _ _ _ _ _ _ HG Hg)). Qed.
+Lemma ggsem_tm_le psi phi Gamma P a k t A : cof_le psi phi -> wf_ctx phi (P :: Gamma) ->
+  ggsem_tm phi Gamma P a k t A -> ggsem_tm psi Gamma P a k t A.
+Proof. intros Hi HG I Delta tau rho delta Hg; exact (I _ _ _ _ (ggenv_le _ _ _ _ _ _ _ _ _ _ Hi HG Hg)). Qed.
 
 (** * Examples *)
 
