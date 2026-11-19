@@ -17,7 +17,7 @@ From Loquat.MLTTSigmaId_WeakJ.Syntax Require Import All.
 From Loquat.MLTTSigmaId_WeakJ Require Import GenericAll.
 From Loquat.MLTTSigmaId_WeakJ.LogicalRelation Require Import Properties.
 From Loquat.LibLogRel Require Import ValidityDef.
-From Loquat.MLTTSigmaId_WeakJ.Validity Require Import IrrelevancePER.
+From Loquat.MLTTSigmaId_WeakJ.Validity Require Import Escape.
 From Loquat.MLTTSigmaId_WeakJ.Validity.Introductions Require Import IdElim.
 From Loquat.LibLogRel Require Import FundamentalDef FundamentalCasesId
   FundamentalCasesIdElim.
