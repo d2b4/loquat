@@ -46,9 +46,28 @@ being Tarski's; and λ carries its domain, as D5's does.
     ι), from the motive's and branches' types and the family's formers
     at related parameters and indices (`LogRelIndRed.v`'s
     `decl_ind_red`, over a valid declaration, and `sig_ind_red`, by
-    induction on the signature), whose canonical relations
-    (`teleRel`) are to give, by D5's irrelevance, the relations'
-    hypotheses of `LogRelMotive.v` and `LogRelBranchTy.v`.
+    induction on the signature). The motive's and branch types at a
+    valid declaration's related parameters are `LogRelDeclTy.v`'s
+    `motive_ty_valid` and `branch_ty_valid`. Its open parts:
+    - (i6d2) The constructor's reducibility: a constructor applied to
+      related parameters and arguments related at the family, by the
+      term relation of the family's case (`LogRelIndTm.v`'s
+      `IndRedTmEqTop`), the relation `L` taking the case's term
+      relation as a hypothesis; it discharges `branch_ty_valid`'s
+      `conRel`.
+    - (i6d3) The eliminator's reducibility: the eliminator at terms
+      related at the family related at the motive's instance, by
+      induction on the term relation (`IndRedTmEq`): a neutral
+      scrutinee by the neutral case, a constructor by the ι-rule's
+      reduction, the branch applied to related arguments
+      (`LogRelApps.v`'s `appsTerm`) and the induction hypotheses, the
+      infinitary ones under λ, and closure under expansion; the
+      eliminator's reduction and neutral rules hypotheses.
+    - (i6d4) Validity of the four rules over `LibLogRel`'s
+      `ValidityProp.v` (`VTyEq`, `VTmEq`): under related
+      substitutions, the parameters', indices' and arguments' validity
+      giving lists related at the canonical relations, a valid
+      declaration at the substituted parameters, and (i6d1) to (i6d3).
 - (i7) The assembly, the row D5-Ind: its closed syntax with D5's
   formers and the three forms, its judgments, its logical relation
   with the family's case, and the proofs that dispatch to the cases,
