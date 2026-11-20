@@ -1,6 +1,7 @@
 standards: theories/STLC/Apache.v is Apache-2.0 but its header names no existing notice in docs/sources/licenses/
 standards: theories/STLC/Apache.v is Apache-2.0 but its header has no 'Changes:' line
 standards: theories/STLC/ApacheMissing.v is Apache-2.0 but its header names no existing notice in docs/sources/licenses/
+standards: theories/STLC/AxiomSplit.v declares an axiom or parameter
 standards: theories/STLC/Axioms.v declares an axiom or parameter
 standards: theories/STLC/BadLicense.v header has no 'License:' line naming one of: MIT|Apache-2\.0
 standards: theories/STLC/Defined.v has a Defined. with no comment after it on its line

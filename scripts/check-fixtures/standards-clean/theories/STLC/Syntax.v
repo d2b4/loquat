@@ -6,7 +6,10 @@
 
     License: MIT. *)
 
-From Loquat.LibSteps Require Import Steps.
+From Loquat.LibSteps Require Import
+  Steps.
+From Coq Require Import
+  Axioms Parameters.
 
 Definition ty := step.
 

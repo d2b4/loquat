@@ -209,12 +209,15 @@ class Checker:
         # No axioms or parameters in theories/ (proofs.md), but for a
         # Parameter Inline inside a Module Type under theories/LibCubical/
         # (owner decision of 2026-11-13, route (b) of
-        # docs/plans/cubical-reuse.md).
+        # docs/plans/cubical-reuse.md). A line of an import sentence,
+        # such as a wrapped one naming a module Axioms, declares nothing.
         if f.startswith("theories/") and any(
-                re.match(r" *(Axiom|Axioms|Parameter|Parameters|Conjecture) ", l)
+                re.match(r" *(Axiom|Axioms|Parameter|Parameters|Conjecture)( |$)", l)
+                and not in_import
                 and not (in_type and f.startswith("theories/LibCubical/")
                          and re.match(r" *Parameter Inline\b", l))
-                for l, in_type in module_type_lines(lines)):
+                for (l, in_type), in_import
+                in zip(module_type_lines(lines), import_lines(lines))):
             self.report(f"{f} declares an axiom or parameter")
         # Admitted only with the stuck marker (proofs.md).
         if (any("Admitted." in l for l in lines)
@@ -603,6 +606,18 @@ def is_cubical(f):
 
 def is_normalization(f):
     return re.match(NORMALIZATION, os.path.basename(f)) is not None
+
+
+def import_lines(lines):
+    """For each line, whether it lies in an import sentence, which may
+    run over several lines through the period that ends it."""
+    in_import = False
+    for line in lines:
+        if in_import or re.match(rf"(From|Require|Import|Export){SP}", line):
+            in_import = not re.search(rf"\.({SP}|$)", line)
+            yield True
+        else:
+            yield False
 
 
 def module_type_lines(lines):

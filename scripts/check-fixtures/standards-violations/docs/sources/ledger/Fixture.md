@@ -10,6 +10,7 @@
 | `STLC/Apache.v` | written | fixture |
 | `STLC/ApacheMissing.v` | written | fixture |
 | `STLC/ApacheOk.v` | written | fixture |
+| `STLC/AxiomSplit.v` | written | fixture |
 | `STLC/Axioms.v` | written | fixture |
 | `STLC/BadLicense.v` | written | fixture |
 | `STLC/Copy1.v` | written | fixture |

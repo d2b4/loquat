@@ -139,3 +139,23 @@ dates in [decisions-archive.md](decisions-archive.md).
   ties `LibCert` to a library it does not import. Reversing it costs
   one line of `reviewing.md`; it stays cheap. This entry leaves with
   the first review of the certificates.
+
+- 2026-11-20: decided under the reversible-decision rule; the owner
+  may overturn it. The backlog's line of 2026-11-15: whether
+  `scripts/check_standards.py` should fail on a plan bullet whose label
+  a commit subject names as landed ("part (x) of"). Options: (a) yes,
+  from every subject naming the part; (b) yes, only from a subject
+  that says the part is finished ("the last", "its last piece"), with
+  a new convention for subjects; (c) no, the check stays as it is.
+  Chosen: (c). Subjects name a part both when they land it whole and
+  when they land a piece of it: 79 subjects name part (p6) of
+  `../plans/cubical-reuse.md`, which stays open, and (u5) and (i5b)
+  were named by each of their pieces, so (a) fails on open parts. The
+  subject that left (n5d4a) behind named "C5's Norm", not the plan
+  file, so (b) would not have caught the one case seen, and a subject
+  convention written for one occurrence is the rule
+  [README.md](README.md), "How the guidelines change", advises
+  against. Reversing it costs a script change and a fixture; it stays
+  cheap. This entry leaves when a second plan bullet is found left
+  behind by the batch that landed its part, which reopens the
+  question.
