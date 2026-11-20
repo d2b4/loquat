@@ -59,6 +59,8 @@ certificates, and a headline theorem that depends on an axiom.
 - The backlog lines that the change resolves are removed, a plan part
   that landed has lost its bullet, and no line anywhere says what
   landed ([README.md](README.md), "Where things go").
+- A change that alters whether queued work can start (a budget spent,
+  a block lifted) updates every backlog line that says it can or cannot.
 - The final message lists, before the STOP line, the decisions made
   under rule 3 and the backlog lines the batch removed, or says
   "Rule-3 decisions: none." and "Backlog lines removed: none."

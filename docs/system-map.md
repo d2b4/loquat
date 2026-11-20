@@ -1040,14 +1040,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- A stale backlog line on part (p4) (review of section 7 of
-  2026-11-20): the line of 2026-11-13 under "Lines the fallback
-  skips" in `docs/process/backlog.md` says (p4) is "startable since
-  C5's Norm was done on 2026-11-19" and that only (p4)'s route waits
-  on the owner, while since (p4g1) the pilot's ten batches are spent
-  and (p4) waits on the owner's answer on its budget (the backlog's
-  question of 2026-11-20). Fixing it gains a backlog that tells a
-  session at once why the owner's first item cannot start. What builds
-  on it: each session's planning reads the line. The fix, part of one
-  small batch: say in that line that (p4) waits on the budget
-  question, pointing to it.
+No defect is open.

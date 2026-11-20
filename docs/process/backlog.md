@@ -145,10 +145,10 @@ moves to the end of the list above.
   and Escardó was read at arXiv 2212.03284v5, §5, p. 8.
 - 2026-11-13: the cubical rungs' code sharing is split in
   [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md); its open
-  parts are (p4), startable since C5's Norm was done on 2026-11-19, and (p6), interleaved with other
-  work since (p3) was done on 2026-11-13 (its second item holds the
-  folds of LibCubical's section files that C1b's gluing still uses).
-  Waits on the owner: (p4)'s route, at (p5).
+  parts are (p4), which waits on the owner's answer on its budget (the
+  question of 2026-11-20 above), and (p6), interleaved with other work
+  (its second item holds the folds of LibCubical's section files that
+  C1b's gluing still uses). Waits on the owner: (p4)'s route, at (p5).
 - 2026-10-23: check the published version of the C6 candidate's
   reference. arXiv 1801.01568v3 has now been read at the locators the
   map and `docs/literature.md` give. Cavallo's thesis (CMU-CS-21-100)
