@@ -1045,6 +1045,14 @@ Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxStability.ptm_subst1.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxStability.pconv_ty_subst1.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxStability.pconv_tm_subst1.
 
+From Loquat.MLTTTarget.Levels Require LevelSigWeakening.
+
+Print Assumptions Loquat.MLTTTarget.Levels.LevelSigWeakening.pwf_ctx_sig_wk.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelSigWeakening.pwf_ty_sig_wk.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelSigWeakening.ptm_sig_wk.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelSigWeakening.pconv_ty_sig_wk.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelSigWeakening.pconv_tm_sig_wk.
+
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 
 From Loquat.MLTTSigmaId_WeakJ Require Syntax.All DeclarativeInduction
