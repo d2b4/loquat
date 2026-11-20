@@ -39,9 +39,9 @@ constructor reads back as its base, so a neutral needs a variable.
     (`ConsistencyEvalSyntax.v`), the steps of reflection, the
     projections, `unglue` and application (`ConsistencyEvalSmall.v`),
     those of the eliminators (`ConsistencyEvalElim.v`) and those of the
-    compositions (`ConsistencyEvalCom.v`) are done. Open, in order:
-    - (c3b4) the steps of `readback`, `readback_ty` and
-      `readback_code`;
+    compositions (`ConsistencyEvalCom.v`) and those of readback
+    (`ConsistencyEvalReadback.v`, `ConsistencyEvalReadbackTy.v`) are
+    done. Open:
     - (c3b5) the step of `eval` and the induction on the fuel.
   - (c3c) `norm` of a closed term with no free name, at a type with
     none, writes a term with none, by (c3b) at `k = 0`
