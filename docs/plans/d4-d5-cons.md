@@ -15,19 +15,10 @@ parts land, since what it needs of them is known only then. Delete
 this file in the batch that lands its last part; `git log --
 docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
 
-- (u3) Corollary 10 (p. 16): the contractibility of
-  `Σ (X : U l), Equiv X A`, Lemma 5's converse at a Glue code, with the
-  proof of (u2) restricted to the equivalence on its face (the paper's
-  footnote 11, p. 32), split:
-  - (u3c) Corollary 10: the extension of a partial element `(X, e)` of
-    `Σ (X : U l), Equiv X A` to `(cglue φ X e A, unglue_equiv_ext)`
-    (`CartesianTarget/UaUnglueEquivExt.v`), equal to it on `φ` by
-    `E_cglue_face` and `unglue_equiv_ext_face`, and the
-    contractibility by Lemma 5's line at `(i = 0) ∨ (i = 1)`, as
-    `CartesianTarget/UaUnglueEquiv.v`'s `unglue_contr`. One or two
-    batches.
 - (u4) `A` on the left: the contractibility of
-  `Σ (X : U l), Equiv A X`, D5's form, from (u3) by the inverse of an
+  `Σ (X : U l), Equiv A X`, D5's form, from Corollary 10
+  (`CartesianTarget/UaEquivSigContr.v`'s `glue_sig_contr_typed`, at
+  `Σ (X : U l), Equiv (El X) (El b)`) by the inverse of an
   equivalence (that `Equiv A X` is a retract of `Equiv X A`), or by the
   construction redone with the Glue type's base on the other side.
   About three batches; split when reached.
