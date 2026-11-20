@@ -5,42 +5,45 @@ Part (b) of C5's Cons (owner decision of 2026-11-18, item 1, in
 `LibCert/Consistency.v` at C5, no term of the empty type in the empty
 context with no cofibration assumed. Part (a), non-degeneracy, is
 `theories/CartesianTarget/Consistency.v`. The route is decided in
-`decisions.md`'s entry of 2026-11-19 on it: normal forms in the
-context with no free dimension name. Delete this file in the batch
-that lands its last part; `git log -- docs/plans/c5-cons.md` lists the
-batches that took parts from it.
+`decisions.md`'s entry of 2026-11-19 on it, as revised by the entry
+of the same day on the readback test: normal forms in the empty
+context, with names allowed, whose shape readback writes. Delete this
+file in the batch that lands its last part; `git log --
+docs/plans/c5-cons.md` lists the batches that took parts from it.
 
-Why the route needs names removed: C5's dimension names are not scoped
-by a context, so a closed term may name dimensions, and a composition
-over a cofibration that names them is stuck there with no term
-variable (`NormalForms.v`'s `ne_com`, and `NfOf.v`'s `no_com`, which
-states no side condition). Such a closed neutral at the booleans is
-eliminated by `tif` into any type, so "a neutral has a variable at its
-head" fails in the empty context. With no free name, a cofibration is
-true or false, and a composition over a false one whose base is a
-constructor reads back as its base, so a neutral needs a variable.
+Why readback's test and not names removed: a stuck composition at a
+line of decodings of a neutral code (`Evaluation.v`'s `vcom_el`)
+reads its base without a test, and its code names the direction, so
+removing the free names of the closed term does not reach it. Instead,
+every stuck composition that readback writes failed readback's own
+test (its base not canonical, or an entry at a consistent clause of
+another head), and the typing of a closed composition refutes the
+failure (`ConsistencyClosed.v`'s `closed_ne_none`).
 
-- (c4) What readback writes for a neutral at a type: a variable, a
-  path applied at a name, or an elimination or stuck composition whose
-  scrutinee or base is neutral, except a stuck composition whose
-  cofibration has a clause that is not absurd (`DomainCom.v`'s
-  `rstuck` and its siblings read a constant base under an all-absurd
-  tube as the base). Stated over `norm`'s outputs, not over
-  `NormalForms.v`'s `ne`, whose `nf_sys` admits entries at absurd
-  clauses, so that its `ne_com` holds of closed terms with no free
-  name.
-- (c5) No closed normal form of the empty type that names no
-  dimension, by (c4) and `ConsistencyCof.v`'s `dfree_canon_absurd`
-  (every clause of a stuck composition's tube absurd when its
-  cofibration names no dimension and does not hold), and `Consistent` at C5 from
-  `Soundness.v`'s `nf_of_norm` at `ConsistencyNames.v`'s
-  `empty_dfree`, the normal form naming no dimension by
-  `ConsistencyNorm.v`'s `norm_dfree`; its certificate in `Certificates/ConsCubical.v`, its
-  audit line, and the Cons cell `present`.
+- (w2) The evaluator's invariant: every term that C5's evaluator
+  writes, as a reading's payload or by readback, has the shape `wr` of
+  `ConsistencyWritten.v`, a neutral reading's payload a neutral head.
+  One statement per function of `Evaluation.v`'s mutual block but
+  `readback_ty`, whose types `wr` does not read, as
+  `ConsistencyEvalStmt.v`'s `nb_at`, with no premise on syntax, since
+  `wr` constrains written terms only; the stuck tests by `rsys`'s
+  entries (`sys_ents`) and, at sums and identity types, readback's
+  head of a reading that is or is not an injection or a pair. About
+  three batches: (w2a) the readings' predicate, the statement at a
+  fuel, the small cases and `DomainCom.v`'s stuck compositions; (w2b)
+  the eliminators and the compositions at sums, identity types and
+  decodings; (w2c) readback, `readback_code` and every fuel, giving
+  `wr` of `norm`'s output.
+- (w3) `Consistent` at C5: a closed term of the empty type has a
+  normal form by `Soundness.v`'s `nf_of_norm`, which (w2) makes `wr`,
+  which `ConsistencyClosed.v`'s `closed_empty_none` refutes; its
+  certificate in `Certificates/ConsCubical.v`, its audit line, and the
+  Cons cell `present`. The files of the earlier route's parts (c1) to
+  (c3), `ConsistencyNames.v`, `ConsistencyCof.v`, `ConsistencyBound.v`,
+  `ConsistencyClauses.v`, `ConsistencyReadings.v`,
+  `ConsistencyStuck.v`, `ConsistencyEval*.v` and `ConsistencyNorm.v`,
+  which this route does not use, are deleted then, with their ledger
+  rows.
 
-Checkpoint: (c3a) and (c3b) took six batches (from 78386c69 on,
-`git log -- docs/plans/c5-cons.md`); the other option of the decision, a
-computability model of closed terms with no free name, was priced
-then, and the route kept (`decisions.md`, entry of 2026-11-19 on the
-checkpoint), and (c3c) took one more. If (c4) takes more than two
-more batches, price it again before going on.
+Checkpoint: if (w2) takes more than four batches, price the
+computability model of closed terms again (`decisions.md`).

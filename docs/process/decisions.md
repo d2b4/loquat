@@ -18,6 +18,33 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-19: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`), revising the two entries below on the route of
+  C5's `Consistent` (`../plans/c5-cons.md`). Finding: route (a), names
+  removed and then normal forms with no free name, has a gap. A stuck
+  composition at a line of decodings of a neutral code
+  (`Evaluation.v`'s `vcom_el`) is read with no test of its base, and
+  its code lies under the composition's direction, so it may name that
+  direction even when the closed term names nothing; with a canonical
+  base, such a composition is a closed neutral that no part of (c1) to
+  (c5) excludes, and `tif` eliminates it into any type. Options: (a')
+  keep normal forms, but drop the removal of names: every stuck
+  composition that readback writes failed readback's own test (its
+  base not canonical at its type, or an entry at a consistent clause
+  of another head), and in the empty context the typing of the
+  composition refutes the failure, the base and entries being
+  canonical by induction and one head by non-degeneracy at the
+  booleans, the natural numbers and sums; a neutral code is again a
+  closed neutral; left are an invariant over the evaluator, about
+  three batches by the size of (c3b), and the theorem, one; (b) the
+  computability model of closed terms, tens of batches, as priced
+  below. Chosen: (a'), whose typing side, the uncertain half, landed
+  with this entry (`ConsistencyClosed.v`'s `closed_ne_none`). It
+  makes the files of (c1) to (c3) unused; they stay until the route's
+  last part, which deletes them. Reversing it costs the files of
+  parts (w1) to (w3); it stops being cheap once (w2), the invariant
+  over the evaluator, lands. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-19: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): the form and route of D5's lemma that excluded
   middle implies resizing (owner request of 2026-11-16 on the lemma),
   planned in `../plans/d5-lem.md`. (1) Where `LEM l` lives. Options:
