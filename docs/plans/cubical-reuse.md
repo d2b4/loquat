@@ -583,15 +583,8 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     - The parts after the syntax layer, each in the three versions in
       one batch, version (i) generated from (ii) by a script and fixed
       by hand (split of 2026-11-20, second and third passes), sums in
-      two. The open parts below take the last two of the pilot's
-      fourteen batches (owner decision of 2026-11-20).
-      - (p4e4) Each former's cases of the judgments' stability under
-        cofibrations and dimension substitutions (C5's
-        `CofStability.v` and `DimStability.v`), which discharge the two
-        hypotheses that the products' renaming takes, that a context
-        stays well formed under one more cofibration and past a
-        dimension binder (`docs/process/decisions.md`, entry of
-        2026-11-20 on (p4e3)).
+      two. The open part below takes the last of the pilot's fourteen
+      batches (owner decision of 2026-11-20).
       - (p4h) The pilot's note under `docs/experiments/`, with each
         layer's measures from the commit messages of its batches.
     Each version's shared files are under `theories/LibCubical/`, where

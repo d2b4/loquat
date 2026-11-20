@@ -7,19 +7,24 @@
     examples of the operations the typing rules read; and its judgments,
     the library's at this feature set, with an example derivation by
     sums' lemma at every feature set with sums, and that derivation
-    weakened by the library's renaming; and sums' case of the
+    weakened by the library's renaming, under the two facts of contexts
+    the renaming takes and without them, the library's stability under
+    cofibrations and under dimension substitutions giving both at the
+    laws of C1a-Conj's interval; and sums' case of the
     fundamental lemma at the left injection of [true], over any model
     of the product's syntax as a parameter. It is not a prefix of the
     pilot's other products: it has sums and no Π.
 
     Source: Written here, following C5's [Syntax.v], [SyntaxLaws.v],
     [SubstLaws.v] and [Typing.v] (CartesianTarget), whose constructors,
-    laws and rules these are at this product's formers, and Angiuli,
-    Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and
-    models of Cartesian cubical type theory, Mathematical Structures in
-    Computer Science 31, 2021, published version, §2.3 (dimension
-    substitution and its composition law, p. 436). Part (p4) of the
-    reuse plan, version (iii): one syntax indexed by a feature record.
+    laws and rules these are at this product's formers, and its
+    [CofStability.v] and [DimStability.v], whose two facts of contexts
+    these are; Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and
+    Licata, Syntax and models of Cartesian cubical type theory,
+    Mathematical Structures in Computer Science 31, 2021, published
+    version, §2.3 (dimension substitution and its composition law,
+    p. 436) and §2.4 (p. 439). Part (p4) of the reuse plan, version
+    (iii): one syntax indexed by a feature record.
 
     System: FeaturePilot_Indexed. Layer: specification.
 
@@ -27,8 +32,8 @@
 
 From Stdlib Require Import List.
 From Loquat.LibCubical.FeatureIndexed Require Import SubstLaws Typing Renaming
-  FundamentalSum.
-From Loquat.FeaturePilot_Indexed Require Import Intervals.
+  CofStability DimStability FundamentalSum.
+From Loquat.FeaturePilot_Indexed Require Import Intervals IntervalLaws.
 
 Import ListNotations.
 
@@ -142,6 +147,20 @@ Proof.
   intros Hcof Hdsh; apply (IndexRen.has_ty_weaken Hcof Hdsh _ [TU 0] _ _ (TU 0) inl_var).
   repeat first [apply C_cons | apply C_nil | apply W_U].
 Qed.
+
+(** * Stability under cofibrations and dimension substitutions
+
+    Both hold at every feature set, given the laws of its interval; at
+    C1a-Conj's, they give the renaming's two hypotheses, and with them
+    the weakened injection holds without them. *)
+Corollary wf_ctx_cof_cons : IndexRen.cof_stable (F := F).
+Proof. exact (IndexCof.wf_ctx_cof_cons (F := F) C1aConjLaws.laws). Qed.
+Corollary wf_ctx_dshift : IndexRen.dshift_stable (F := F).
+Proof. exact (IndexDim.wf_ctx_dshift (F := F) C1aConjLaws.laws). Qed.
+
+Example inl_var_weakened_unconditional :
+  has_ty [] [TU 0; TU 0] (tinl (var 1)) (TSum (TU 0) (TU 0)).
+Proof. exact (inl_var_weakened wf_ctx_cof_cons wf_ctx_dshift). Qed.
 
 (** * Sums' case of the fundamental lemma
 
