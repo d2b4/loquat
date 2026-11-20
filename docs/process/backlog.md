@@ -17,7 +17,49 @@ owner decision on the order of work edits these lines.
 
 **Owner's first.**
 
-1. Part (p4) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md),
+1. The guidelines fixes of the owner's decision of 2026-11-20
+   (morning), relayed by another session, from a second independent
+   review of the merged guidelines: the next batch, ahead of every
+   other item of "The order" ("take the fixes as your next batch, after
+   the batch in progress lands"); the session that received it had
+   reached its batch budget, so the next session takes it. Documents only, no `.v` file; the standard checks.
+   An item that conflicts with the repository or with a decision still
+   standing is left, with why in the commit message and one line under
+   "Questions for the owner". The items, in the owner's words where
+   short:
+   1. The refactoring slot's fallback: in this file, give the work that
+      fills no cell and can start now a short ordered list of its own,
+      which the fallback takes from the top; move blocked, long-horizon
+      and unread-source lines under their own heading, which the
+      fallback skips; delete the stopped D-ladder deduplication lines
+      of 2026-10-19 and 2026-10-20; split the `relative` state in
+      `check_map.py` from T1 and T2 into its own line. Point
+      `selecting-work.md` at the new list.
+   2. Guard rail 1 in `mechanical-changes.md`: a change whose only
+      effect on `About` is argument order or implicit status counts as
+      source text, not as a change to what Rocq checks; the test is
+      whether a theorem's statement, hypotheses or axioms change.
+   3. Restore `(owner, date)` on the owner-decided rules lacking one,
+      each date taken from `decisions-archive.md` and checked there: no
+      timing-only builds; a new dependency; extensible-base features,
+      and families kept apart; the (p6) lemma pattern; no new system or
+      feature from a copy, and the 80% near-copy pairs; the frozen-pair
+      rename; Safe, Stab and Bound certificates out of scope.
+   4. `AGENTS.md` lists `decisions.md` under "never whole", but the
+      file says to read it whole: take it off that list.
+   5. Where the record-first rule is stated, add: if the push is
+      rejected and the tree is dirty, run `git stash push
+      --include-untracked`, `git pull --rebase origin main`, push, then
+      `git stash pop`; if any step conflicts, stop and keep the local
+      state.
+   6. Small items: `writing-workflow.md`, delete "and what is
+      proposed"; `docs/design.md`, the archive runs to 2026-11-20 and
+      directory notes are now in `directories.md`;
+      `systems-and-layers.md`, one clause of reason for why simple
+      systems and families stay apart, and drop or explain "unless the
+      shared statement has a second user"; `reviewing.md`, bound "small
+      findings" with a count or a size.
+2. Part (p4) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md),
    the feature pilot. The owner placed it right after C5's Norm, which
    is present, and before C6 (owner, 2026-11-16 and 2026-11-20).
 
