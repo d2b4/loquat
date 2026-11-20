@@ -20,6 +20,10 @@ the work it names lands or its question is answered. Not here:
 - pitfalls met in proofs or tools, which go in
   [pitfalls.md](pitfalls.md) (owner decision of 2026-10-21).
 
+- 2026-11-19: `scripts/check_standards.py`'s axiom check reports a line
+  beginning with the module name `Axioms` or `Parameters` (a wrapped
+  import line) as a declaration; it should match only a declaration
+  keyword followed by a name and a colon or binder, not an import.
 - 2026-11-19: the source ledger generated, or checked in `make verify`,
   from the files' headers (item 3 of the owner's decision of
   2026-11-19 on bookkeeping, [decisions.md](decisions.md)): first a
@@ -35,7 +39,9 @@ the work it names lands or its question is answered. Not here:
   (c3c), (c4) and (c5) are open.
 - 2026-11-18: owner decisions of 2026-11-18 (decisions.md) still to
   do: (i6) of [`../plans/d5-families.md`](../plans/d5-families.md) has
-  landed, so the features slot takes D5's `LEM l -> Resize l`, then parts (l1) to
+  landed, so the features slot takes D5's `LEM l -> Resize l`, split
+  in [`../plans/d5-lem.md`](../plans/d5-lem.md), whose parts from
+  (m2) on are open, then parts (l1) to
   (l4) of [`../plans/d5-levels.md`](../plans/d5-levels.md), then (i7);
   and a scratch test of whether C4's `tm_eq_dec` and
   D3's deciders reduce on a tiny input, its result recorded and the
@@ -60,9 +66,8 @@ the work it names lands or its question is answered. Not here:
   nine to ten batches of C5 terms and their typing, with no new rule
   (the experiment `../experiments/univalence-c5.md`); resizing by a D5 lemma that excluded middle for
   propositions at a level implies `Resize` there (startable now), and
-  a model on paper. Excluded middle is stated as a named D5 type
-  `LEM l`, with a context assuming it, as `funext_axioms n` does
-  (owner request of 2026-11-16, decisions.md). The citations of that entry (de Jong and Escardó,
+  a model on paper. The lemma is split in
+  [`../plans/d5-lem.md`](../plans/d5-lem.md). The citations of that entry (de Jong and Escardó,
   arXiv 2111.00482, p. 8:2, 8:3 and Proposition 2.7 (i); Kapulkin and
   Lumsdaine, arXiv 1211.2851) are the owner's, to check against the
   works before a header or the map cites them.

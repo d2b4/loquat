@@ -18,6 +18,32 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-19: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): the form and route of D5's lemma that excluded
+  middle implies resizing (owner request of 2026-11-16 on the lemma),
+  planned in `../plans/d5-lem.md`. (1) Where `LEM l` lives. Options:
+  (a) D5's own file, `MLTTTarget/ExcludedMiddle.v`, at D5's terms;
+  (b) `LibLogRel`, generic over the terms, as `FunextAxiom.v` is.
+  Chosen: (a): `LEM l` needs binary sums and the empty type, and D5 is
+  the one system of the ladder with sums, so no second user exists
+  ("Extract at the second user"). (2) The context. Options: (a)
+  `lem_axioms n`, univalence and excluded middle at each level, as
+  `axioms n` holds univalence and resizing; (b) excluded middle alone,
+  as `funext_axioms n` holds function extensionality alone. Chosen:
+  (a), the request's item 2 ("a context can assume univalence and
+  excluded middle without resizing"). (3) The lemma's form. `Resize l`
+  resizes the propositions of `U (S l)` to `U l`, and `LEM l` speaks
+  only of codes of `U l`, so the lemma is stated as a closed term of
+  `LEM (S l) → Resize l`; options for its proof: (a) by cases on
+  excluded middle, a proposition with an element equivalent to unit and
+  one with a refutation to the empty type; (b) through the type of
+  propositions equivalent to the booleans, as de Jong and Escardó's
+  Proposition 2.7 (i) (the owner's citation, not checked here). Chosen:
+  (a), which needs no type of propositions and no univalence. Reversing
+  any of the three costs `ExcludedMiddle.v` and the plan's later files,
+  nothing outside them; it stops being cheap once a theorem of Quince
+  checks against `lem_axioms n`. Decided under the reversible-decision
+  rule; the owner may overturn it.
+- 2026-11-19: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`), at the checkpoint of `../plans/c5-cons.md`:
   whether C5's `Consistent` keeps route (a) of the entry below (names
   removed, then normal forms with no free name) or turns to (b), a
