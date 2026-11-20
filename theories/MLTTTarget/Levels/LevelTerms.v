@@ -108,7 +108,7 @@ Fixpoint pinst (s : nat -> nat) (κ : nat -> list nat -> term) (t : pterm) : ter
   | pcUnit e => cUnit (leval s e)
   | pcBool e => cBool (leval s e)
   | pcSum a b => cSum (pinst s κ a) (pinst s κ b)
-  | pLift e1 e2 a => Nat.iter (leval s e2 - leval s e1) cLift (pinst s κ a)
+  | pLift e1 e2 a => lifts (leval s e2 - leval s e1) (pinst s κ a)
   end.
 
 Lemma kup_ext κ κ' : (forall c ls, κ c ls = κ' c ls) -> forall c ls, kup κ c ls = kup κ' c ls.

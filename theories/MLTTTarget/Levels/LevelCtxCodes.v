@@ -25,6 +25,8 @@ From Stdlib Require Import List Lia.
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import DeclarativeTyping DeclarativeInstances.
 From Loquat.MLTTTarget.TypingProperties Require Import Boundary.
+From Loquat.MLTTTarget.TypingProperties Require WeakDeclarativeInstance.
+From Loquat.MLTTTarget.LogicalRelation Require Reduction.
 From Loquat.MLTTTarget.Levels Require Import LevelExpr LevelTerms LevelSig LevelCtx LevelCtxJudgments.
 Import DeclarativeTypingData.
 
@@ -140,13 +142,16 @@ Qed.
 
 (** ** A lift across a gap *)
 
-Lemma iter_cLift_typed Δ a l k : [Δ |-[de] a : U l] -> [Δ |-[de] Nat.iter k cLift a : U (k + l)].
-Proof. intros J; induction k as [|k IH]; [exact J | exact (wfTermcLift IH)]. Qed.
+(** D5's lifts of a typed code are typed, at the declarative instance
+    through the generic properties of its weak data, which share its
+    typing. *)
+Local Notation ty_lifts := (Reduction.ty_lifts
+  (H := WeakDeclarativeInstance.WeakDeclarativeTypingProperties.DeclarativeTypingProperties)).
 
-Lemma el_iter_cLift Δ a l k : [Δ |-[de] a : U l] -> [Δ |-[de] tEl (Nat.iter k cLift a) ≅ tEl a].
+Lemma el_lifts Δ a l k : [Δ |-[de] a : U l] -> [Δ |-[de] tEl (lifts k a) ≅ tEl a].
 Proof.
   intros J; induction k as [|k IH]; [exact (TypeRefl (wfTypeEl J)) |].
-  exact (TypeTrans (TypeElLift (iter_cLift_typed _ _ _ k J)) IH).
+  exact (TypeTrans (TypeElLift (ty_lifts k J)) IH).
 Qed.
 
 (** A lift from [e1] to [e2] when [e1] is at most [e2] at every
@@ -159,7 +164,7 @@ Proof.
   split; [exact Hu |]; split; [exact Hua |]; split; [intros ? ? [] |].
   exists V0; split; [exact HV0 |]; split; [exact Hc0 |]; split; [exact Hca |]; split; [intros ? ? [] |].
   intros V HV Hv; destruct (K V HV Hv) as [J]; constructor; cbn.
-  pose proof (iter_cLift_typed _ _ _ (leval s e2 - leval s e1) J) as J'.
+  pose proof (ty_lifts (leval s e2 - leval s e1) J) as J'.
   replace (leval s e2 - leval s e1 + leval s e1) with (leval s e2) in J' by (specialize (Hle s Hs); lia).
   exact J'.
 Qed.
@@ -170,7 +175,7 @@ Proof.
   intros Ha s Hs; destruct (Ha s Hs) as (Hu & Hua & _ & V0 & HV0 & Hc0 & Hca & _ & K).
   split; [exact Hu |]; split; [exact Hua |]; split; [exact Hua |].
   exists V0; split; [exact HV0 |]; split; [exact Hc0 |]; split; [exact Hca |]; split; [exact Hca |].
-  intros V HV Hv; destruct (K V HV Hv) as [J]; constructor; exact (el_iter_cLift _ _ _ _ J).
+  intros V HV Hv; destruct (K V HV Hv) as [J]; constructor; exact (el_lifts _ _ _ _ J).
 Qed.
 
 (** * Conversion of types *)

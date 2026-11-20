@@ -76,13 +76,13 @@ Inductive PRedStar : pterm -> pterm -> Type :=
 
 (** * The instance of a step is D5's *)
 
-Lemma iter_cLift_red k a a' : [a ⤳ a'] -> [Nat.iter k cLift a ⤳ Nat.iter k cLift a'].
+Lemma lifts_red k a a' : [a ⤳ a'] -> [lifts k a ⤳ lifts k a'].
 Proof. intros r; induction k as [|k IH]; [exact r | exact (liftSubst IH)]. Qed.
 
 Lemma pred_inst s κ t u : PRed t u -> [pinst s κ t ⤳ pinst s κ u].
 Proof.
   intros r; induction r; cbn [pinst]; rewrite ?pinst_psubst1;
-    try (apply iter_cLift_red; assumption); now constructor.
+    try (apply lifts_red; assumption); now constructor.
 Qed.
 
 Lemma pred_star_inst s κ t u : PRedStar t u -> [pinst s κ t ⤳* pinst s κ u].

@@ -17,7 +17,6 @@
 
     License: MIT. *)
 
-From Stdlib Require Import PeanoNat.
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget.Levels Require Import LevelTerms.
 
@@ -71,11 +70,12 @@ Fixpoint pren (xi : nat -> nat) (t : pterm) : pterm :=
   | pLift e1 e2 a => pLift e1 e2 (pren xi a)
   end.
 
-Lemma iter_cLift_ren k xi a : ren_term xi (Nat.iter k cLift a) = Nat.iter k cLift (ren_term xi a).
-Proof. induction k as [|k IH]; [reflexivity |]; rewrite !Nat.iter_succ; cbn; now rewrite IH. Qed.
-
-Lemma iter_cLift_subst k sg a : subst_term sg (Nat.iter k cLift a) = Nat.iter k cLift (subst_term sg a).
-Proof. induction k as [|k IH]; [reflexivity |]; rewrite !Nat.iter_succ; cbn; now rewrite IH. Qed.
+(** LibLogRel's laws of iterated lifts, at D5's renaming and
+    substitution as the instance writes them, so that they rewrite. *)
+Definition lifts_ren_term k xi a : ren_term xi (lifts k a) = lifts k (ren_term xi a) :=
+  lifts_ren k a xi.
+Definition lifts_subst_term k sg a : subst_term sg (lifts k a) = lifts k (subst_term sg a) :=
+  lifts_subst k a sg.
 
 (** Under a binder, constants that commute with a renaming commute with its lift. *)
 Lemma kup_ren xi κ κ' : (forall c ls, ren_term xi (κ c ls) = κ' c ls) ->
@@ -88,7 +88,7 @@ Qed.
 Lemma pinst_pren s xi κ κ' t : (forall c ls, ren_term xi (κ c ls) = κ' c ls) ->
   pinst s κ' (pren xi t) = ren_term xi (pinst s κ t).
 Proof.
-  induction t in xi, κ, κ' |- *; intros Hk; cbn; rewrite ?iter_cLift_ren;
+  induction t in xi, κ, κ' |- *; intros Hk; cbn; rewrite ?lifts_ren_term;
     try (symmetry; apply Hk);
     pose proof (kup_ren _ _ _ Hk) as Hk1; pose proof (kup_ren _ _ _ Hk1) as Hk2; f_equal; auto.
 Qed.
@@ -165,7 +165,7 @@ Lemma pinst_psubst s sg tau κ κ' t :
   (forall c ls, subst_term sg (κ c ls) = κ' c ls) -> (forall n, sg n = pinst s κ' (tau n)) ->
   pinst s κ' (psubst tau t) = subst_term sg (pinst s κ t).
 Proof.
-  induction t in sg, tau, κ, κ' |- *; intros Hk Hs; cbn; rewrite ?iter_cLift_subst;
+  induction t in sg, tau, κ, κ' |- *; intros Hk Hs; cbn; rewrite ?lifts_subst_term;
     try (symmetry; apply Hk); try (symmetry; apply Hs);
     destruct (kup_subst _ _ _ _ _ Hk Hs) as [Hk1 Hs1];
     destruct (kup_subst _ _ _ _ _ Hk1 Hs1) as [Hk2 Hs2]; f_equal; eauto.

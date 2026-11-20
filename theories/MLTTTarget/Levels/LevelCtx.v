@@ -64,7 +64,7 @@ Qed.
 Lemma pinst_ksubst s d t : pclosed d t -> forall sg κ κ', (forall n, n < d -> sg n = tRel n) ->
   (forall c ls, subst_term sg (κ c ls) = κ' c ls) -> subst_term sg (pinst s κ t) = pinst s κ' t.
 Proof.
-  induction t in d |- *; cbn; intros Hc sg κ κ' Hs Hk; rewrite ?iter_cLift_subst;
+  induction t in d |- *; cbn; intros Hc sg κ κ' Hs Hk; rewrite ?lifts_subst_term;
     repeat match goal with H : _ /\ _ |- _ => destruct H end; try reflexivity.
   all: try (rewrite Hs by lia; reflexivity).
   all: try apply Hk.

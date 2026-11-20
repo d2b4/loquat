@@ -1040,24 +1040,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- D5-Lvl's iterated lifts restate D5's (review of D5 of 2026-11-20):
-  `Levels/LevelTerms.v`'s instance of a lift `pLift e1 e2 a` is
-  `Nat.iter k cLift a`, where D5 and `LibLogRel` write `lifts k a`
-  (`LibLogRel/Syntax/Lifts.v`, which `Syntax/All.v` exports), so D5-Lvl
-  restates the laws of `lifts`: `LevelTermSubst.v`'s `iter_cLift_ren`
-  and `iter_cLift_subst` are `Lifts.v`'s `lifts_ren` and
-  `lifts_subst`, which hold at D5's `LiftLaws_term`, and
-  `LevelCtxCodes.v`'s `iter_cLift_typed` is D5's `ty_lifts`
-  (`LogicalRelation/Reduction.v`) at the declarative instance; its
-  `el_iter_cLift` and `LevelReduction.v`'s `iter_cLift_red` have no
-  counterpart. Fixing it gains one notion of iterated lift in D5's
-  directory, and two restated laws fewer. What builds on it: the
-  readers of the instance, `LevelTermSubst.v`, `LevelCtx.v`,
-  `LevelReduction.v` and `LevelCtxCodes.v`, and part (l5) of
-  `docs/plans/d5-levels.md`, which compares lifts of neutral codes by
-  their gaps. The fix, one batch: the instance at `lifts`; the two
-  substitution laws deleted for `lifts_ren` and `lifts_subst`; the
-  other three stated at `lifts`, `iter_cLift_typed` replaced by
-  `ty_lifts` at the declarative instance if importing it loads no
-  module that `LevelCtxCodes.v` does not already load, and kept at
-  `lifts` with that reason otherwise; no headline statement changes.
+No defect is open.
