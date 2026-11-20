@@ -2125,6 +2125,13 @@ Print Assumptions Loquat.CartesianTarget.UaUnglue.has_ty_unglue_fun.
 Print Assumptions Loquat.CartesianTarget.UaUnglue.unglue_fun_app.
 Print Assumptions Loquat.CartesianTarget.UaUnglue.has_ty_unglue_centre.
 
+From Loquat.CartesianTarget Require UaFiberExtend UaUnglueEquiv.
+
+Print Assumptions Loquat.CartesianTarget.UaFiberExtend.fib_extend_typed.
+Print Assumptions Loquat.CartesianTarget.UaUnglueEquiv.unglue_contr_typed.
+Print Assumptions Loquat.CartesianTarget.UaUnglueEquiv.unglue_is_equiv_typed.
+Print Assumptions Loquat.CartesianTarget.UaUnglueEquiv.unglue_equiv_typed.
+
 From Loquat.CartesianTarget Require Consistency ConsistencyEmpty.
 
 Print Assumptions Loquat.CartesianTarget.Consistency.consistency.
