@@ -15,15 +15,6 @@ parts land, since what it needs of them is known only then. Delete
 this file in the batch that lands its last part; `git log --
 docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
 
-- (u4) `A` on the left: the contractibility of
-  `Σ (X : U l), Equiv (El b) (El X)`, D5's form, by the route of the
-  decision of 2026-11-20 (`docs/process/decisions.md`): `ua`'s line
-  (`CartesianTarget/UaTyping.v`) paired with a line of equivalences
-  from the identity to the given one. Split:
-  - (u4c) The contractibility: centre `(b, id_equiv)`, contraction to
-    `y` the line of pairs of `ua b (fst y) (snd y)`'s code and the line
-    of equivalences of `CartesianTarget/UaEquivLine.v` (part (u4b)),
-    its ends by Σ's, Π's and the path's η.
 - (u5) From C5's paths to its Swan identity types, in which D5's
   `isContr` and `Equiv` are translated: a path `p` is `idpair ⊥ p`, the
   converse through `idJ`; then the image of D5's `UA l` as a closed C5

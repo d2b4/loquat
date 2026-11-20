@@ -2180,6 +2180,11 @@ Print Assumptions Loquat.CartesianTarget.UaEquivLine.ua_equiv_typed.
 Print Assumptions Loquat.CartesianTarget.UaEquivLine.ua_equiv_end0.
 Print Assumptions Loquat.CartesianTarget.UaEquivLine.ua_equiv_end1.
 
+From Loquat.CartesianTarget Require UaEquivSigLeft.
+
+Print Assumptions Loquat.CartesianTarget.UaEquivSigLeft.equiv_contr_typed.
+Print Assumptions Loquat.CartesianTarget.UaEquivSigLeft.equiv_sig_contr_typed.
+
 From Loquat.CartesianTarget Require Consistency ConsistencyEmpty.
 
 Print Assumptions Loquat.CartesianTarget.Consistency.consistency.
