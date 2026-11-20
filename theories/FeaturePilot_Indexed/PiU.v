@@ -3,27 +3,28 @@
     indexed syntax: its types, terms and constructors, each guard
     discharged, and the laws of its substitution of dimension terms,
     renaming of term variables and substitution of terms, each the
-    library's at this feature set; and examples of the operations the
-    typing rules read.
+    library's at this feature set; examples of the operations the
+    typing rules read; and its judgments, the library's at this feature
+    set, with an example derivation by Π's lemma at every feature set
+    with Π.
     The booleans' constructors stay in its syntax with a guard that
     cannot hold, so it names none of them.
 
-    Source: Written here, following C5's [Syntax.v], [SyntaxLaws.v] and
-    [SubstLaws.v]
-    (CartesianTarget), whose constructors and laws these are at this
-    product's formers, and Angiuli, Brunerie, Coquand, Harper, Hou
-    (Favonia) and Licata, Syntax and models of Cartesian cubical type
-    theory, Mathematical Structures in Computer Science 31, 2021,
-    published version, §2.3 (dimension substitution and its composition
-    law, p. 436). Part (p4) of the reuse plan, version (iii): one syntax
-    indexed by a feature record.
+    Source: Written here, following C5's [Syntax.v], [SyntaxLaws.v],
+    [SubstLaws.v] and [Typing.v] (CartesianTarget), whose constructors,
+    laws and rules these are at this product's formers, and Angiuli,
+    Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and
+    models of Cartesian cubical type theory, Mathematical Structures in
+    Computer Science 31, 2021, published version, §2.3 (dimension
+    substitution and its composition law, p. 436). Part (p4) of the
+    reuse plan, version (iii): one syntax indexed by a feature record.
 
-    System: FeaturePilot_Indexed. Layer: syntax.
+    System: FeaturePilot_Indexed. Layer: specification.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.LibCubical.FeatureIndexed Require Import SubstLaws.
+From Loquat.LibCubical.FeatureIndexed Require Import SubstLaws Typing.
 From Loquat.FeaturePilot_Indexed Require Import Intervals.
 
 Import ListNotations.
@@ -106,5 +107,24 @@ Example in_ctx_second (A B : ty) : Ops.in_ctx [A; B] 1 (ty_ren S (ty_ren S B)).
 Proof. repeat constructor. Qed.
 Example com_pi_lam A B r r' a t b : exists u, com_pi A B r r' a t b = lam u.
 Proof. eexists; reflexivity. Qed.
+
+(** * Judgments
+
+    The judgments at this feature set; a rule of an optional former
+    takes its guards, here [eq_refl]. *)
+
+Notation wf_ctx := (wf_ctx F).
+Notation wf_ty := (wf_ty F).
+Notation has_ty := (has_ty F).
+Notation ty_eq := (ty_eq F).
+Notation tm_eq := (tm_eq F).
+
+(** The identity of the universe's elements, by Π's lemma at every
+    feature set with Π. *)
+Example lam_id : has_ty [] [] (lam (var 0)) (TPi (TU 0) (TU 0)).
+Proof.
+  change (TPi (TU 0) (TU 0)) with (TPi (TU 0) (ty_ren S (TU 0))).
+  apply TypingFacts.lam_id_typed; repeat first [apply C_cons | apply C_nil | apply W_U].
+Qed.
 
 End PiU.

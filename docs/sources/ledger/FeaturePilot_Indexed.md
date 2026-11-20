@@ -18,5 +18,5 @@ and Licata, "Syntax and models of Cartesian cubical type theory" (MSCS
 | File | Kind | Follows |
 | --- | --- | --- |
 | `FeaturePilot_Indexed/Intervals.v` | written | The values of version (i)'s interval class at C1a's `Syntax.v`, `SyntaxLaws.v` and `Entailment.v` and at C1a-Conj's `Syntax.v` and `Entailment.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
-| `FeaturePilot_Indexed/BoolPiU.v` | written | C5's `Syntax.v`, `SyntaxLaws.v` and `SubstLaws.v` at booleans, Π, the universes and their codes, over C1a-Conj; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
-| `FeaturePilot_Indexed/PiU.v` | written | C5's `Syntax.v`, `SyntaxLaws.v` and `SubstLaws.v` at Π, the universes and Π's code, over C1a; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
+| `FeaturePilot_Indexed/BoolPiU.v` | written | C5's `Syntax.v`, `SyntaxLaws.v`, `SubstLaws.v` and `Typing.v` (without `E_com_U`) at booleans, Π, the universes and their codes, over C1a-Conj; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
+| `FeaturePilot_Indexed/PiU.v` | written | C5's `Syntax.v`, `SyntaxLaws.v`, `SubstLaws.v` and `Typing.v` (without `E_com_U`) at Π, the universes and Π's code, over C1a; Angiuli et al., MSCS 2021, §2.3 (p. 436) |

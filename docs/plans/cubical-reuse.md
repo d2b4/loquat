@@ -581,15 +581,12 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     - The parts after the syntax layer, each in the three versions in
       one batch, version (i) generated from (ii) by a script and fixed
       by hand (split of 2026-11-20, second and third passes). They take
-      five batches, one more than the pilot's ten leave; the question
+      one batch more than the pilot's ten leave; the question
       is the owner's (`docs/process/decisions.md`, "Waiting on the
       owner").
       - (p4e) The typing layer, too large for one batch: C5's
         `Typing.v` has 59 rules at the fragment, `E_com_U` left out
         with `com_u`.
-        - (p4e2) The judgments' interface, each former's rules stated
-          once in its module type or class, and each product's
-          judgments.
         - (p4e3) Each former's cases of the judgments' stability under
           renaming (C5's `Renaming.v`).
       - (p4f) One shared case: Π's case of the fundamental lemma,

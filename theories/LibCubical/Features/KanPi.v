@@ -27,3 +27,8 @@ Module KanPiDefs (Import I : Interval) (Import D : IntervalDefsT I) (Import B : 
            (app (tm_ren S t) F)
            (app (tm_ren S b) (coe (ty_ren S A) r' r (var 0)))).
 End KanPiDefs.
+
+Module Type KanPiDefsT (I : Interval) (D : IntervalDefsT I) (B : Base I)
+    (BD : BaseDefsT I D B) (K : KanSyntax I B) (KD : KanDefsT I D B K) (P : PiSyntax I B).
+  Include KanPiDefs I D B BD K KD P.
+End KanPiDefsT.
