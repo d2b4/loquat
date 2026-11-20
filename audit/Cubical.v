@@ -2156,6 +2156,13 @@ Print Assumptions Loquat.CartesianTarget.UaEquivSig.glue_ext_face.
 Print Assumptions Loquat.CartesianTarget.UaEquivSigContr.glue_contr_typed.
 Print Assumptions Loquat.CartesianTarget.UaEquivSigContr.glue_sig_contr_typed.
 
+From Loquat.CartesianTarget Require UaContrProp.
+
+Print Assumptions Loquat.CartesianTarget.UaContrProp.contr_line_typed.
+Print Assumptions Loquat.CartesianTarget.UaContrProp.contr_ext_typed.
+Print Assumptions Loquat.CartesianTarget.UaContrProp.pi_contr_ext_typed.
+Print Assumptions Loquat.CartesianTarget.UaContrProp.is_equiv_ext_typed.
+
 From Loquat.CartesianTarget Require Consistency ConsistencyEmpty.
 
 Print Assumptions Loquat.CartesianTarget.Consistency.consistency.

@@ -16,12 +16,19 @@ this file in the batch that lands its last part; `git log --
 docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
 
 - (u4) `A` on the left: the contractibility of
-  `Σ (X : U l), Equiv A X`, D5's form, from Corollary 10
-  (`CartesianTarget/UaEquivSigContr.v`'s `glue_sig_contr_typed`, at
-  `Σ (X : U l), Equiv (El X) (El b)`) by the inverse of an
-  equivalence (that `Equiv A X` is a retract of `Equiv X A`), or by the
-  construction redone with the Glue type's base on the other side.
-  About three batches; split when reached.
+  `Σ (X : U l), Equiv (El b) (El X)`, D5's form, by the route of the
+  decision of 2026-11-20 (`docs/process/decisions.md`): `ua`'s line
+  (`CartesianTarget/UaTyping.v`) paired with a line of equivalences
+  from the identity to the given one. Split:
+  - (u4b) The line of equivalences: under `i`, the function
+    `x ↦ glue [(i = 0) ↦ x, (i = 1) ↦ e x] (e x)` into `ua`'s line,
+    its proof of `is_equiv` the coercion from `i = 0` of the
+    identity's, corrected at `(i = 0) ∨ (i = 1)` by
+    `CartesianTarget/UaContrProp.v`'s `is_equiv_ext`; typed, and
+    equal to `id_equiv` at `i = 0` and to `e` at `i = 1`.
+  - (u4c) The contractibility: centre `(b, id_equiv)`, contraction to
+    `y` the line of pairs of `ua b (fst y) (snd y)`'s code and (u4b)'s
+    equivalence, its ends by Σ's, Π's and the path's η.
 - (u5) From C5's paths to its Swan identity types, in which D5's
   `isContr` and `Equiv` are translated: a path `p` is `idpair ⊥ p`, the
   converse through `idJ`; then the image of D5's `UA l` as a closed C5

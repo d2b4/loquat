@@ -17,6 +17,30 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-20: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): the route of part (u4) of
+  `../plans/d4-d5-cons.md`, the contractibility of
+  `Σ (X : U l), Equiv (El b) (El X)` in C5. Options: (a) the plan's
+  first, that `Equiv A X` is a retract of `Equiv X A` by inverse
+  equivalences, from Corollary 10 (`glue_sig_contr_typed`); (b) its
+  second, Corollary 10's construction redone with the Glue type's base
+  on the other side; (c) the contraction to `(X, e)` as `ua`'s line
+  (`UaTyping.v`) paired with the line of equivalences whose function is
+  `b ↦ glue [(i = 0) ↦ b, (i = 1) ↦ e b] (e b)`, its proof of
+  `isEquiv` the coercion from `i = 0` of the identity's, corrected at
+  `(i = 0) ∨ (i = 1)` to the identity's and `e`'s by extending a
+  partial proof of contractibility from a total one (that
+  contractibility is a proposition, in the form of Lemma 5's
+  extension). Chosen: (c). Why: (a) needs inverse equivalences, the
+  inverse of the inverse path equal to the given equivalence, and a
+  path over that path between proofs of `isEquiv`, which needs (c)'s
+  extension anyway; (b) needs the inverse of a partial equivalence
+  restricted judgmentally to the given one on its face; (c) needs only
+  the extension, one coercion and `ua`'s present line, and does not use
+  Corollary 10. Reversing it costs the three files of (u4)'s parts;
+  it stops being cheap once part (u5) builds on (u4)'s statement's
+  proof term. Decided under the reversible-decision rule; the owner may
+  overturn it.
 - 2026-11-19: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): the technique of part (m3) of
   `../plans/d5-lem.md`, the code of unit equivalent to a proposition
