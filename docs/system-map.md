@@ -1038,4 +1038,30 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-No defect is open.
+- `MLTTTarget/Levels/LevelSig.v` has 338 lines, over the guideline of
+  250, and holds two subjects (review of D5 of 2026-11-20): constants
+  renamed and closed terms (`pcren`, `pclosed`, `kren` and their laws
+  with the instance, its first section, about 120 lines) and
+  signatures binding level variables (declarations, uses, lists of
+  uses, the instance of a signature, a fitting list's existence).
+  Fixing it gains two files by subject under the guideline. What
+  builds on it: `LevelSigJudgments.v`, `LevelCtx.v`,
+  `LevelCtxJudgments.v`, `LevelSubstJudgments.v`,
+  `LevelCtxStability.v`, and parts (l3c2) to (l4) of
+  `docs/plans/d5-levels.md`, each a further importer to edit. The fix,
+  one batch: the first section moved to its own file under `Levels/`
+  (its header and ledger row), imported where its names are used; no
+  headline statement changes.
+- `MLTTTarget/ExcludedMiddle.v` declares `lem_axioms_LemContext`,
+  `LemContext_cons` and `ty_lem_ua_axiom`, which nothing in the tree
+  reads, and `ty_lem_ua_axiom` (univalence's variable typed in a
+  context with excluded middle) is not in `audit/Dependent.v` beside
+  `ty_lem_axiom` (review of D5 of 2026-11-20). `LibLogRel`'s
+  `FunextContext_cons` and `AxiomsContext_cons`, which they mirror, are
+  read by examples. Fixing it gains no declaration left unread, or the
+  statement audited. What builds on it: nothing yet; the translation
+  of part (t) of `docs/plans/d4-d5-cons.md` may want the univalence
+  variable. The fix, one batch: an example in a context with excluded
+  middle that uses the three (as `ExamplesFunext.v` does for funext),
+  with `ty_lem_ua_axiom` added to the audit, or the unread ones
+  deleted.
