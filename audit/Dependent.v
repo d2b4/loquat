@@ -642,6 +642,13 @@ Print Assumptions Loquat.MLTTTarget.Funext.ty_funext_axiom.
 Print Assumptions Loquat.MLTTTarget.ExamplesFunext.ty_funext_axiom_nat.
 Print Assumptions Loquat.MLTTTarget.ExamplesFunext.ty_funext_unit_family.
 
+From Loquat.MLTTTarget Require ExcludedMiddle ExcludedMiddleResize.
+
+Print Assumptions Loquat.MLTTTarget.ExcludedMiddle.wfc_lem_axioms.
+Print Assumptions Loquat.MLTTTarget.ExcludedMiddle.ty_lem_axiom.
+Print Assumptions Loquat.MLTTTarget.ExcludedMiddleResize.ty_lem_resize.
+Print Assumptions Loquat.MLTTTarget.ExcludedMiddleResize.ty_lem_resize_axiom.
+
 (** * D5-Sig, a global signature over D5 *)
 
 From Loquat.MLTTTarget.Signature Require Properties Stability Reduction

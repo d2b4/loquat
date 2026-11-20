@@ -5,7 +5,7 @@ of D5's under the axioms, go by the route of the owner's decisions of
 2026-11-16 and 2026-11-18 (`docs/process/decisions.md`): translate D4
 and D5 into C5 and use C5's consistency, with univalence inhabited in
 C5; resizing rests on D5's lemma `LEM l -> Resize l`
-(`d5-lem.md`, in the features slot) and on a model on paper. The
+(present, `MLTTTarget/ExcludedMiddleResize.v`) and on a model on paper. The
 univalence step is priced by the experiment
 `docs/experiments/univalence-c5.md` at about nine to ten batches of C5
 terms and their typing, with no new rule; its parts follow that

@@ -33,12 +33,9 @@ the work it names lands or its question is answered. Not here:
   recorded here and asked of the owner. One or two batches, when a
   session judges; the ledger loses no row's licensing content.
 - 2026-11-18: owner decisions of 2026-11-18 (decisions.md) still to
-  do: (i6) of [`../plans/d5-families.md`](../plans/d5-families.md) has
-  landed, so the features slot takes D5's `LEM l -> Resize l`, split
-  in [`../plans/d5-lem.md`](../plans/d5-lem.md), whose last part,
-  (m4), is open, then parts (l1) to
-  (l4) of [`../plans/d5-levels.md`](../plans/d5-levels.md), then (i7);
-  and a scratch test of whether C4's `tm_eq_dec` and
+  do: the features slot takes parts (l1) to
+  (l4) of [`../plans/d5-levels.md`](../plans/d5-levels.md), then (i7) of
+  [`../plans/d5-families.md`](../plans/d5-families.md); and a scratch test of whether C4's `tm_eq_dec` and
   D3's deciders reduce on a tiny input, its result recorded and the
   "computes" comments and the map's Dec notes corrected if they do not.
 - 2026-11-17: universe-polymorphic declarations over D5-Sig (D5-Lvl),
@@ -61,10 +58,8 @@ the work it names lands or its question is answered. Not here:
   nine to ten batches of C5 terms and their typing, with no new rule
   (the experiment `../experiments/univalence-c5.md`), split in
   [`../plans/d4-d5-cons.md`](../plans/d4-d5-cons.md) with the
-  translation after it; resizing by a D5 lemma that excluded middle for
-  propositions at a level implies `Resize` there (startable now), and
-  a model on paper. The lemma is split in
-  [`../plans/d5-lem.md`](../plans/d5-lem.md). The citations of that entry (de Jong and Escardó,
+  translation after it; resizing by D5's lemma `LEM (S l) → Resize l`
+  (`MLTTTarget/ExcludedMiddleResize.v`) and a model on paper. The citations of that entry (de Jong and Escardó,
   arXiv 2111.00482, p. 8:2, 8:3 and Proposition 2.7 (i); Kapulkin and
   Lumsdaine, arXiv 1211.2851) are the owner's, to check against the
   works before a header or the map cites them.
