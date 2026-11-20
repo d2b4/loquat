@@ -57,6 +57,19 @@ Proof.
   rewrite ty_subst1_shift; reflexivity.
 Qed.
 
+(** A centre [c : X] and a line [l] from it to [var 0] in [X :: Γ] prove [X] contractible. *)
+Lemma contr_pair_typed phi Gamma X c l :
+  wf_ty phi Gamma X -> has_ty phi Gamma c X ->
+  has_ty phi (X :: Gamma) l (TPath (ty_dshift (ty_ren S X)) (tm_ren S c) (var 0)) ->
+  has_ty phi Gamma (pair c (lam l)) (contractible X).
+Proof.
+  intros HX Hc Hl; pose proof (IdentityEquivTyping.contractible_wf _ _ _ HX) as HCX.
+  try rewrite contractible_def in HCX |- *; unfold contractible in HCX |- *.
+  destruct (wf_sigma_inv _ _ _ _ HCX) as [_ HP].
+  apply Typing.T_pair; [exact HX | exact HP | exact Hc |]; rewrite <- contr_snd_ty.
+  apply Typing.T_lam; [exact HX | exact (Presupposition.has_ty_wf_ty _ _ _ _ Hl) | exact Hl].
+Qed.
+
 Lemma unglue_fun_dshift a f : tm_dshift (unglue_fun a f) = unglue_fun (cshift a) (tm_dshift f).
 Proof. unfold unglue_fun; cbn; now rewrite tm_ren_dshift. Qed.
 
@@ -153,12 +166,8 @@ Proof.
     (ty_ren S (ty_ren S B)) (unglue_fun a (tm_ren S (tm_ren S f))) (var 1)).
   { rewrite <- unglue_fun_ren; unfold X; apply ComGlueLaws.ty_ren_hfiber. }
   rewrite <- EX in Hl.
-  try rewrite contractible_def in HCX |- *; unfold contractible in HCX |- *.
-  destruct (wf_sigma_inv _ _ _ _ HCX) as [_ HP].
   unfold unglue_is_equiv_with; apply Typing.T_lam; [exact HB | exact HCX |].
-  apply Typing.T_pair; [exact HX | exact HP | exact Hc |].
-  rewrite <- contr_snd_ty, unglue_centre_ren.
-  apply Typing.T_lam; [exact HX | exact (Presupposition.has_ty_wf_ty _ _ _ _ Hl) | exact Hl].
+  apply (contr_pair_typed _ _ _ _ _ HX Hc); rewrite unglue_centre_ren; exact Hl.
 Qed.
 
 Definition unglue_is_equiv (a : cof) (T : ty) (f : tm) (B : ty) : tm :=

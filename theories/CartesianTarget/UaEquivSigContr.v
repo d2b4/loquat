@@ -138,7 +138,6 @@ Theorem glue_sig_contr_typed phi Gamma l b :
   has_ty phi Gamma b (TU l) -> has_ty phi Gamma (glue_sig_contr b) (contractible (glue_sig l b)).
 Proof.
   intros Hb; pose proof (glue_sig_wf _ _ _ _ Hb) as HS.
-  pose proof (IdentityEquivTyping.contractible_wf _ _ _ HS) as HCS.
   assert (HC1 : wf_ctx phi (glue_sig l b :: Gamma))
     by (apply Typing.C_cons; [exact (wf_ty_wf_ctx _ _ _ HS) | exact HS]).
   pose proof (has_ty_weaken _ _ _ _ _ Hb HC1) as Hb1.
@@ -146,9 +145,5 @@ Proof.
   { rewrite <- glue_sig_ren; apply Typing.T_var; [exact HC1 | constructor]. }
   pose proof (glue_contr_typed _ _ _ _ _ Hb1 Hy1) as Hl.
   rewrite <- glue_sig_ren in Hl.
-  try rewrite contractible_def in HCS |- *; unfold contractible in HCS |- *.
-  destruct (wf_sigma_inv _ _ _ _ HCS) as [_ HP].
-  unfold glue_sig_contr; apply Typing.T_pair; [exact HS | exact HP | exact (glue_centre_typed _ _ _ _ Hb) |].
-  rewrite <- contr_snd_ty, glue_centre_ren.
-  apply Typing.T_lam; [exact HS | exact (Presupposition.has_ty_wf_ty _ _ _ _ Hl) | exact Hl].
+  apply (contr_pair_typed _ _ _ _ _ HS (glue_centre_typed _ _ _ _ Hb)); rewrite glue_centre_ren; exact Hl.
 Qed.

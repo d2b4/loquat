@@ -1038,19 +1038,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Contractibility's introduction is restated in C5's route to D4's
-  Cons (review of section 7 of 2026-11-20): `UaEquivSigLeft.v`'s
-  `equiv_centre` and `equiv_centre_ren` are `UaEquivSigContr.v`'s
-  `glue_centre` and `glue_centre_ren` (the term `(b, id_equiv (El b))`
-  and its renaming law), and the last step from a centre `c : X` and a
-  line from `c` to `var 0` in `X :: Γ` to `contractible X`
-  (`contr_snd_ty`, the centre's renaming law, `T_pair`, `T_lam`, and
-  the family's well-formedness from `contractible_wf`) is proved inline
-  in `glue_sig_contr_typed`, `equiv_sig_contr_typed` and
-  `UaUnglueEquiv.v`'s `unglue_is_equiv_with_typed`. Fixing it gains
-  one centre and one statement of the step. What builds on it: part
-  (u5b), whose contractibility by identity types would add a fourth
-  copy. The fix, one batch: one centre, and one lemma beside
-  `contr_snd_ty` in `UaUnglueEquiv.v` that `pair c (lam l)` is typed in
-  `contractible X`, used by the three proofs; no headline statement
-  changes.
+No defect is open.

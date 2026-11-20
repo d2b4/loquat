@@ -1,8 +1,9 @@
 (** Part (u4c) of docs/plans/d4-d5-cons.md, in C5: the type
     [Σ (X : U l), Equiv (El b) (El X)], D5's form, with the base [b] on
     the left ([equiv_sig]), is contractible ([equiv_sig_contr_typed]).
-    Its centre is [(b, id)] ([equiv_centre]); its contraction to [y]
-    ([equiv_contr], [equiv_contr_typed]) is the line of pairs of the code
+    Its centre is UaEquivSigContr.v's [(b, id)] ([glue_centre]), typed
+    here ([equiv_centre_typed]); its contraction to [y] ([equiv_contr],
+    [equiv_contr_typed]) is the line of pairs of the code
     of UaTyping.v's [ua b (fst y) (snd y)] at a fresh dimension [i] and
     UaEquivLine.v's line of equivalences from the identity to [snd y],
     the identity's pair where [i = 0] and [y] where [i = 1], by Σ's η.
@@ -75,10 +76,10 @@ Qed.
 
 (** * The centre [(b, id)] *)
 
-Definition equiv_centre (b : tm) : tm := pair b (id_equiv (TEl b)).
+Local Notation glue_centre := UaEquivSigContr.glue_centre.
 
 Lemma equiv_centre_typed phi Gamma l b :
-  has_ty phi Gamma b (TU l) -> has_ty phi Gamma (equiv_centre b) (equiv_sig l b).
+  has_ty phi Gamma b (TU l) -> has_ty phi Gamma (glue_centre b) (equiv_sig l b).
 Proof.
   intros Hb; pose proof (equiv_sig_wf _ _ _ _ Hb) as HS; unfold equiv_sig in HS |- *.
   destruct (wf_sigma_inv _ _ _ _ HS) as [HU HP].
@@ -86,16 +87,9 @@ Proof.
   apply IdentityEquivTyping.id_equiv_typed, (Typing.W_El _ _ l), Hb.
 Qed.
 
-Lemma equiv_centre_ren b : tm_ren S (equiv_centre b) = equiv_centre (tm_ren S b).
+Lemma glue_centre_dshift b : tm_dshift (glue_centre b) = glue_centre (tm_dshift b).
 Proof.
-  unfold equiv_centre.
-  transitivity (Syntax.pair (tm_ren S b) (tm_ren S (id_equiv (TEl b)))); [reflexivity |].
-  rewrite IdentityEquiv.tm_ren_id_equiv; reflexivity.
-Qed.
-
-Lemma equiv_centre_dshift b : tm_dshift (equiv_centre b) = equiv_centre (tm_dshift b).
-Proof.
-  unfold equiv_centre.
+  unfold UaEquivSigContr.glue_centre.
   transitivity (Syntax.pair (tm_dshift b) (tm_dshift (id_equiv (TEl b)))); [reflexivity |].
   exact (f_equal (Syntax.pair (tm_dshift b)) (IdentityEquiv.tm_dsubst_id_equiv _ _)).
 Qed.
@@ -109,7 +103,7 @@ Definition equiv_contr (b y : tm) : tm :=
 
 Lemma equiv_contr_typed phi Gamma l b y :
   has_ty phi Gamma b (TU l) -> has_ty phi Gamma y (equiv_sig l b) ->
-  has_ty phi Gamma (equiv_contr b y) (TPath (ty_dshift (equiv_sig l b)) (equiv_centre b) y).
+  has_ty phi Gamma (equiv_contr b y) (TPath (ty_dshift (equiv_sig l b)) (glue_centre b) y).
 Proof.
   intros Hb Hy; pose proof (equiv_sig_wf _ _ _ _ Hb) as HS.
   assert (HX : has_ty phi Gamma (fst y) (TU l)) by (unfold equiv_sig in Hy; exact (Typing.T_fst _ _ _ _ _ Hy)).
@@ -163,7 +157,7 @@ Proof.
   assert (HEb1 : wf_ty (c1 :: p) G (TEl b')) by (eapply wf_ty_incl; [exact HEb | inc_cof]).
   unfold equiv_contr; fold L.
   apply (UaTyping.plam_ends_typed _ _ _ _ _ _ HS Hl); rewrite equiv_sig_dshift; unfold equiv_sig.
-  - rewrite equiv_centre_dshift; unfold equiv_centre.
+  - rewrite glue_centre_dshift; unfold UaEquivSigContr.glue_centre.
     apply Typing.E_pair; [eapply wf_ty_incl; [exact HU | inc_cof] | eapply wf_ty_incl; [exact HP | inc_cof] | exact HL0 |].
     rewrite equiv_sig_subst1.
     apply (Typing.E_conv _ _ _ _ _ _ (UaEquivLine.ua_equiv_end0 _ _ _ _ _ _ Hb' HX' He')).
@@ -181,13 +175,12 @@ Qed.
 (** * The contractibility *)
 
 Definition equiv_sig_contr (b : tm) : tm :=
-  pair (equiv_centre b) (lam (equiv_contr (tm_ren S b) (var 0))).
+  pair (glue_centre b) (lam (equiv_contr (tm_ren S b) (var 0))).
 
 Theorem equiv_sig_contr_typed phi Gamma l b :
   has_ty phi Gamma b (TU l) -> has_ty phi Gamma (equiv_sig_contr b) (contractible (equiv_sig l b)).
 Proof.
   intros Hb; pose proof (equiv_sig_wf _ _ _ _ Hb) as HS.
-  pose proof (IdentityEquivTyping.contractible_wf _ _ _ HS) as HCS.
   assert (HC1 : wf_ctx phi (equiv_sig l b :: Gamma))
     by (apply Typing.C_cons; [exact (wf_ty_wf_ctx _ _ _ HS) | exact HS]).
   pose proof (has_ty_weaken _ _ _ _ _ Hb HC1) as Hb1.
@@ -195,9 +188,6 @@ Proof.
   { rewrite <- equiv_sig_ren; apply Typing.T_var; [exact HC1 | constructor]. }
   pose proof (equiv_contr_typed _ _ _ _ _ Hb1 Hy1) as Hl.
   rewrite <- equiv_sig_ren in Hl.
-  try rewrite contractible_def in HCS |- *; unfold contractible in HCS |- *.
-  destruct (wf_sigma_inv _ _ _ _ HCS) as [_ HP].
-  unfold equiv_sig_contr; apply Typing.T_pair; [exact HS | exact HP | exact (equiv_centre_typed _ _ _ _ Hb) |].
-  rewrite <- UaUnglueEquiv.contr_snd_ty, equiv_centre_ren.
-  apply Typing.T_lam; [exact HS | exact (Presupposition.has_ty_wf_ty _ _ _ _ Hl) | exact Hl].
+  apply (UaUnglueEquiv.contr_pair_typed _ _ _ _ _ HS (equiv_centre_typed _ _ _ _ Hb)).
+  rewrite UaEquivSigContr.glue_centre_ren; exact Hl.
 Qed.
