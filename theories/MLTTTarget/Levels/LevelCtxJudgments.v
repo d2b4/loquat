@@ -29,7 +29,7 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import DeclarativeTyping DeclarativeInstances.
 From Loquat.MLTTTarget.TypingProperties Require Import DeclarativeProperties.
 From Loquat.MLTTTarget.Signature Require Import Properties.
-From Loquat.MLTTTarget.Levels Require Import LevelExpr LevelTerms LevelTermSubst LevelSig LevelSigJudgments
+From Loquat.MLTTTarget.Levels Require Import LevelExpr LevelTerms LevelTermSubst LevelConstRen LevelSig LevelSigJudgments
   LevelCtx.
 Import DeclarativeTypingData.
 

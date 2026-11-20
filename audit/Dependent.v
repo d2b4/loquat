@@ -1008,9 +1008,9 @@ Print Assumptions Loquat.MLTTTarget.Levels.LevelTermSubst.pinst_pren.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelTermSubst.pinst_psubst.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelTermSubst.pinst_psubst1.
 
-From Loquat.MLTTTarget.Levels Require LevelSig LevelSigJudgments.
+From Loquat.MLTTTarget.Levels Require LevelConstRen LevelSigJudgments.
 
-Print Assumptions Loquat.MLTTTarget.Levels.LevelSig.pinst_kren.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelConstRen.pinst_kren.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelSigJudgments.isig_wf.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelSigJudgments.psig_const.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelSigJudgments.psig_const_conv.
