@@ -384,6 +384,7 @@ class Checker:
                 return True
             return False
 
+        includes = Includes(self.root)
         for sys_name in systems:
             files = {}
             for d, subdirs, names in os.walk(self.path(os.path.join("theories", sys_name))):
@@ -391,6 +392,8 @@ class Checker:
                     if n.endswith(".v"):
                         f = os.path.relpath(os.path.join(d, n), self.root)
                         for name in declarations(read_lines(self.path(f))[0]):
+                            files.setdefault(name, set()).add(f)
+                        for name in includes.brought(f, sys_name, self.report):
                             files.setdefault(name, set()).add(f)
             for name in sorted(files):
                 if len(files[name]) > 1 and not is_listed(f"name {sys_name} {name}"):
@@ -609,6 +612,130 @@ def declarations(lines):
             name = m.group(0).split()[-1]
             if name != "Derive":
                 yield "".join(q + "." for q in stack if q is not None) + name
+
+
+# The names a file brings by `Include` of a module outside its own
+# directory, such as a route (b) file's `Include` of a LibCubical functor
+# (backlog line of 2026-11-13): each declaration of the included module,
+# and of the modules it includes in turn, qualified by the modules around
+# the `Include`. An `Include` inside a Module Type brings only an
+# interface, and one of a module of the file's own directory brings
+# names that its own file already declares; neither is read.
+REQUIRE = re.compile(
+    rf"(?:From{SP}+Loquat\.([\w']+){SP}+)?Require{SP}+(?:(?:Import|Export){SP}+)?"
+    rf"((?:[A-Za-z_][\w']*(?:\.[A-Za-z_][\w']*)*{SP}*)+)\.(?![\w'])")
+
+
+class Includes:
+    def __init__(self, root):
+        self.root = root
+        self.files = {}
+
+    def structure(self, rel):
+        """Each module of a file, by its path in the file: its declarations,
+        relative to it, and its Includes, each with whether a Module Type
+        holds it; and the Loquat files the file requires."""
+        if rel in self.files:
+            return self.files[rel]
+        lines = read_lines(os.path.join(self.root, rel))[0]
+        mods = {(): ([], [])}
+        stack = []
+        in_comment = False
+        pending = None
+        for line in lines:
+            if in_comment:
+                in_comment = "*)" not in line
+                continue
+            if pending is None and re.match(rf"{SP}*\(\*", line) and "*)" not in line:
+                in_comment = True
+                continue
+            here = tuple(n for n, _ in stack if n is not None)
+            in_type = any(t for _, t in stack)
+            m = re.match(rf"{SP}*Include{SP}+(.*)", line)
+            if pending is not None or m:
+                pending = (pending or (here, in_type, ""))
+                pending = (pending[0], pending[1],
+                           pending[2] + " " + (m.group(1) if m and not pending[2] else line))
+                if re.search(rf"\.{SP}*$", line):
+                    mods[pending[0]][1].append((pending[2].split()[0].split("(")[0].rstrip("."),
+                                                pending[1]))
+                    pending = None
+                continue
+            m = re.match(rf"{SP}*Module{SP}+(Type{SP}+)?((Import|Export){SP}+)?"
+                         rf"[^ \t\n\r\f\v:({{.]+", line)
+            if m:
+                if ":=" not in line:
+                    stack.append((m.group(0).split()[-1], bool(m.group(1))))
+                    mods.setdefault(tuple(n for n, _ in stack if n is not None), ([], []))
+                continue
+            if re.match(rf"{SP}*Section{SP}+[^ \t\n\r\f\v.]+", line):
+                stack.append((None, False))
+                continue
+            if re.match(rf"{SP}*End{SP}+[^ \t\n\r\f\v.]+{SP}*\.", line):
+                if stack:
+                    stack.pop()
+                continue
+            mods[here][0].extend(declarations([line]))
+        required = []
+        for m in REQUIRE.finditer("\n".join(lines)):
+            for name in m.group(2).split():
+                path = (["Loquat", m.group(1)] if m.group(1) else []) + name.split(".")
+                if path[0] == "Loquat":
+                    f = os.path.join("theories", *path[1:]) + ".v"
+                    if os.path.isfile(os.path.join(self.root, f)):
+                        required.append(f)
+        self.files[rel] = (mods, required)
+        return self.files[rel]
+
+    def resolve(self, head, rel, at):
+        """The file and module path that an Include's module names: a
+        Loquat path, a module around it or before it in its file, or a
+        module at the top of a file it requires, directly or not."""
+        parts = head.split(".")
+        if parts[0] == "Loquat":
+            for k in range(len(parts), 2, -1):
+                f = os.path.join("theories", *parts[1:k]) + ".v"
+                if os.path.isfile(os.path.join(self.root, f)):
+                    return f, tuple(parts[k:])
+            return None
+        mods = self.structure(rel)[0]
+        for k in range(len(at), -1, -1):
+            if at[:k] + tuple(parts) in mods:
+                return rel, at[:k] + tuple(parts)
+        seen, todo = {rel}, list(self.structure(rel)[1])
+        while todo:
+            f = todo.pop(0)
+            if f in seen:
+                continue
+            seen.add(f)
+            if tuple(parts) in self.structure(f)[0]:
+                return f, tuple(parts)
+            todo.extend(self.structure(f)[1])
+        return None
+
+    def names(self, rel, mod, report, seen=()):
+        decls, incs = self.structure(rel)[0].get(mod, ([], []))
+        out = list(decls)
+        for head, _ in incs:
+            target = self.resolve(head, rel, mod)
+            if target is None:
+                report(f"{rel} includes {head}, a module the duplicate check cannot find")
+            elif target not in seen:
+                out += self.names(*target, report, seen + ((rel, mod),))
+        return out
+
+    def brought(self, rel, sys_name, report):
+        own = os.path.join("theories", sys_name) + os.sep
+        for mod, (_, incs) in self.structure(rel)[0].items():
+            for head, in_type in incs:
+                if in_type:
+                    continue
+                target = self.resolve(head, rel, mod)
+                if target is None:
+                    report(f"{rel} includes {head}, a module the duplicate check cannot find")
+                elif not target[0].startswith(own):
+                    for name in self.names(*target, report):
+                        yield "".join(q + "." for q in mod) + name
 
 
 def run(root, system_imports=SYSTEM_IMPORTS):

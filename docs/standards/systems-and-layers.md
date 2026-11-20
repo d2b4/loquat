@@ -153,7 +153,9 @@ lists only shrink, except as the last paragraph of this section
 allows.
 
 - **Duplicate names.** A declaration name defined in two files of one
-  directory fails, unless a `name` line of `duplicate-exceptions.txt`
+  directory fails, counting the names a file brings by `Include` of a
+  module outside its directory, such as a route (b) file's LibCubical
+  functor, unless a `name` line of `duplicate-exceptions.txt`
   gives the reason: the name is kept as an adapted source has it, or
   names two notions. `name` lines are not frozen, and a line with no
   reason fails.

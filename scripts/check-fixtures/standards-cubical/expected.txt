@@ -4,6 +4,8 @@ standards: theories/LibCubical/IfacePlain.v declares an axiom or parameter
 standards: theories/LibCubical/Loose.v declares an axiom or parameter
 standards: scripts/duplicate-exceptions.txt lists 'identical theories/CartesianCircle/Same.v theories/CartesianGlue/Same.v', a cubical pair outside normalization and gluing not in scripts/duplicate-exceptions-cubical.txt: the file takes route (b) of docs/plans/cubical-reuse.md
 standards: scripts/duplicate-exceptions-cubical.txt lists 'identical theories/CartesianCircle/Gone.v theories/CartesianGlue/Gone.v', which scripts/duplicate-exceptions.txt no longer lists: delete it
+standards: theories/CartesianGlue/Stub.v includes Missing.Make, a module the duplicate check cannot find
+standards: shared is declared in more than one file of theories/CartesianGlue: theories/CartesianGlue/Clash.v theories/CartesianGlue/Stub.v
 standards: scripts/near-copies.txt lists 'near theories/CartesianCircle/NoReason.v' with no reason
 standards: warning: theories/CartesianCircle/Near.v is a near-copy of theories/CartesianGlue/Near.v (90% of its lines unchanged): its batch says what in its proofs changes, and scripts/near-copies.txt lists it
 standards: scripts/near-copies.txt lists 'near theories/CartesianCircle/Stale.v', which is no longer a near-copy
