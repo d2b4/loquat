@@ -5,7 +5,9 @@
     to the η-expanded arguments and the induction hypotheses, which
     Families/LogRelElimIH.v relates along the branch telescope, is
     related at the motive at the constructor's return indices and the
-    constructor at the η-expanded arguments ([iota_eta_rel]).
+    constructor at the η-expanded arguments ([iota_eta_rel]), by the
+    step that applies the branch to any list related to those
+    arguments and hypotheses along the telescope ([iota_apps_rel]).
 
     Source: Written here, for the ι-reduct of Families/IotaEta.v and the
     branch telescope's relation of Families/LogRelBranch.v
@@ -121,6 +123,58 @@ Local Notation ihValsRel := (ih_vals_rel Σ L L_equiv L_irr (@ty_prod) (@tm_lam)
 
 (** * The ι-reduct *)
 
+(** A branch related at its type, applied on the left to the
+    η-expanded arguments and the induction hypotheses and on the right
+    to any list related to them along the branch telescope, is related
+    at the motive at the constructor's return indices and the
+    constructor at the η-expanded arguments. *)
+Lemma iota_apps_rel Δ (ρ : Δ ≤ Γ) xs ys vs : length xs = n -> length ys = m ->
+  PreRel BR ρ
+    (eta_args (map (ren1 ρ) psL) c (xs ++ ys) ++ ih_vals d (map (ren1 ρ) psL) PL⟨ρ⟩ (map (ren1 ρ) bsL) c (xs ++ ys))
+    vs ->
+  RedTmEq l Δ (nth k (map (ren1 ρ) bsL) fam_dflt) (nth k (map (ren1 ρ) bsR) fam_dflt)
+    (branch_ty d D (map (ren1 ρ) psL) PL⟨ρ⟩ k c) (branch_ty d D (map (ren1 ρ) psL) PL⟨ρ⟩ k c) ->
+  RedTmEq l Δ
+    (iota_eta d (map (ren1 ρ) psL) PL⟨ρ⟩ (map (ren1 ρ) bsL) k c (xs ++ ys))
+    (apps (nth k (map (ren1 ρ) bsR) fam_dflt) vs)
+    (motive_at PL⟨ρ⟩ (map (subst1 (inst_at ρ psL xs)) (c_ret c))
+      (Con d k (map (ren1 ρ) psL) (eta_args (map (ren1 ρ) psL) c (xs ++ ys))))
+    (motive_at PL⟨ρ⟩ (map (subst1 (inst_at ρ psL xs)) (c_ret c))
+      (Con d k (map (ren1 ρ) psL) (eta_args (map (ren1 ρ) psL) c (xs ++ ys)))).
+Proof.
+  intros hl hy hR hb.
+  set (us := eta_args (map (ren1 ρ) psL) c (xs ++ ys) ++ _) in hR.
+  set (us' := vs) in hR.
+  assert (hps : length (map (ren1 ρ) psL) = np) by (rewrite length_map; exact lenL).
+  assert (hlu : length us = length (branch_tele d D c)).
+  { unfold us, ih_vals; rewrite length_branch_tele, length_app, length_eta_args, length_mapi
+      by (rewrite length_app; lia); lia. }
+  assert (hlu' : length us' = length (branch_tele d D c))
+    by (rewrite <- (PreRel_length _ ρ us us' hR); exact hlu).
+  rewrite (branch_ty_tele d D _ PL⟨ρ⟩ k c hps hc) in hb.
+  assert (hP : PisRel RedTmEq Δ l (inst_tele (PL⟨ρ⟩ :: map (ren1 ρ) psL) (branch_tele d D c))
+    (subst1 (upn_subst (length (branch_tele d D c)) (inst (PL⟨ρ⟩ :: map (ren1 ρ) psL)))
+      (branch_cod d D k c)) us us').
+  { apply PisRel_inst; [exact hlu|exact hlu'|]; intros j T hT.
+    assert (hj : j < length us) by (rewrite hlu; apply nth_error_Some; congruence).
+    destruct (PreRel_nth BR ρ us us' fam_dflt hR j hj) as (_ & h).
+    unfold branch_rel in h; rewrite length_firstn, Nat.min_l in h by lia; exact (h T hT). }
+  pose proof (appsTerm RedTmEq (@tm_app) _ hb (PisRel_apps RedTmEq _ hP)) as h.
+  rewrite pis_inst_inst in h by exact hlu.
+  change ((PL⟨ρ⟩ :: map (ren1 ρ) psL) ++ us) with (PL⟨ρ⟩ :: map (ren1 ρ) psL ++ us) in h.
+  rewrite (branch_inst_cod d D c k _ PL⟨ρ⟩ us hc hps) in h by (rewrite <- (length_branch_tele d D c); exact hlu).
+  unfold con_ret in h.
+  assert (hn : n <= length (xs ++ ys)) by (rewrite length_app; lia).
+  assert (fu : firstn (n + m) us = eta_args (map (ren1 ρ) psL) c (xs ++ ys)).
+  { unfold us; rewrite firstn_app, length_eta_args, Nat.sub_diag by exact hn; cbn [firstn].
+    rewrite app_nil_r; apply firstn_all2; rewrite length_eta_args by exact hn; lia. }
+  assert (fn : firstn n us = xs).
+  { transitivity (firstn n (firstn (n + m) us)); [rewrite firstn_firstn, Nat.min_l by lia; reflexivity|].
+    rewrite fu, firstn_eta_args by exact hn.
+    rewrite firstn_app, hl, Nat.sub_diag, firstn_all2 by lia; cbn [firstn]; apply app_nil_r. }
+  rewrite fu, fn in h; exact h.
+Qed.
+
 (** A branch related at its type, applied to the η-expanded arguments
     and the induction hypotheses, is related at the motive at the
     constructor's return indices and the constructor at the η-expanded
@@ -164,38 +218,8 @@ Corollary iota_eta_rel Δ (ρ : Δ ≤ Γ) xs xs' ys ys' : [|- Δ] ->
       (Con d k (map (ren1 ρ) psL) (eta_args (map (ren1 ρ) psL) c (xs ++ ys)))).
 Proof.
   intros wfΔ hp hl hy hy' finRel infRel finElim infElim hb.
-  pose proof (PreRel_length _ ρ xs xs' hp) as e.
-  pose proof (ihValsRel Δ ρ xs xs' ys ys' wfΔ hp hl hy hy' finRel infRel finElim infElim) as hR.
-  set (us := eta_args (map (ren1 ρ) psL) c (xs ++ ys) ++ _) in hR.
-  set (us' := eta_args (map (ren1 ρ) psR) c (xs' ++ ys') ++ _) in hR.
-  assert (hps : length (map (ren1 ρ) psL) = np) by (rewrite length_map; exact lenL).
-  assert (hlu : length us = length (branch_tele d D c)).
-  { unfold us, ih_vals; rewrite length_branch_tele, length_app, length_eta_args, length_mapi
-      by (rewrite length_app; lia); lia. }
-  assert (hlu' : length us' = length (branch_tele d D c))
-    by (rewrite <- (PreRel_length _ ρ us us' hR); exact hlu).
-  rewrite (branch_ty_tele d D _ PL⟨ρ⟩ k c hps hc) in hb.
-  assert (hP : PisRel RedTmEq Δ l (inst_tele (PL⟨ρ⟩ :: map (ren1 ρ) psL) (branch_tele d D c))
-    (subst1 (upn_subst (length (branch_tele d D c)) (inst (PL⟨ρ⟩ :: map (ren1 ρ) psL)))
-      (branch_cod d D k c)) us us').
-  { apply PisRel_inst; [exact hlu|exact hlu'|]; intros j T hT.
-    assert (hj : j < length us) by (rewrite hlu; apply nth_error_Some; congruence).
-    destruct (PreRel_nth BR ρ us us' fam_dflt hR j hj) as (_ & h).
-    unfold branch_rel in h; rewrite length_firstn, Nat.min_l in h by lia; exact (h T hT). }
-  pose proof (appsTerm RedTmEq (@tm_app) _ hb (PisRel_apps RedTmEq _ hP)) as h.
-  rewrite pis_inst_inst in h by exact hlu.
-  change ((PL⟨ρ⟩ :: map (ren1 ρ) psL) ++ us) with (PL⟨ρ⟩ :: map (ren1 ρ) psL ++ us) in h.
-  rewrite (branch_inst_cod d D c k _ PL⟨ρ⟩ us hc hps) in h by (rewrite <- (length_branch_tele d D c); exact hlu).
-  unfold con_ret in h.
-  assert (hn : n <= length (xs ++ ys)) by (rewrite length_app; lia).
-  assert (fu : firstn (n + m) us = eta_args (map (ren1 ρ) psL) c (xs ++ ys)).
-  { unfold us; rewrite firstn_app, length_eta_args, Nat.sub_diag by exact hn; cbn [firstn].
-    rewrite app_nil_r; apply firstn_all2; rewrite length_eta_args by exact hn; lia. }
-  assert (fn : firstn n us = xs).
-  { transitivity (firstn n (firstn (n + m) us)); [rewrite firstn_firstn, Nat.min_l by lia; reflexivity|].
-    rewrite fu, firstn_eta_args by exact hn.
-    rewrite firstn_app, hl, Nat.sub_diag, firstn_all2 by lia; cbn [firstn]; apply app_nil_r. }
-  rewrite fu, fn in h; exact h.
+  exact (iota_apps_rel Δ ρ xs ys _ hl hy
+    (ihValsRel Δ ρ xs xs' ys ys' wfΔ hp hl hy hy' finRel infRel finElim infElim) hb).
 Qed.
 
 End Con.

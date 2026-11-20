@@ -76,7 +76,19 @@ being Tarski's; and λ carries its domain, as D5's does.
       (`LibLogRel`'s `lam_beta_wk_prop`), application and neutrals,
       and the validity of the motive's instance. Its open part:
       - (i6d4d) The ι-rule's validity, from `VTmEq_Elim` at a
-        constructor and the reduction on the left.
+        constructor and the reduction on the left. The relation's
+        reduct (`IotaEta.v`'s `iota_eta`) applies the branch to the
+        η-expanded arguments, the rule's (`Schema.v`'s `iota_rhs`) to
+        the arguments as given; `Families/LogRelElimIotaRhs.v`'s
+        `iota_rhs_rel` relates the first on the left to the second on
+        the right, given each infinitary argument on the right related
+        to its η-expansion. Open, in order:
+        - (i6d4d2) that premise, from the argument's relation at its
+          Π-type by `LibLogRel`'s `RedTmEq_eta_prop`;
+        - (i6d4d3) the rule's validity under related substitutions:
+          the eliminator at the constructor reduces on the left to
+          `iota_eta`, related by `elim_rel`, and the reduct by
+          `iota_rhs_rel`.
 - (i7) The assembly, the row D5-Ind: its closed syntax with D5's
   formers and the three forms, its judgments, its logical relation
   with the family's case, and the proofs that dispatch to the cases,
