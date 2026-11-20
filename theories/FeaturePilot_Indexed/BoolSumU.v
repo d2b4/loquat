@@ -7,7 +7,9 @@
     examples of the operations the typing rules read; and its judgments,
     the library's at this feature set, with an example derivation by
     sums' lemma at every feature set with sums, and that derivation
-    weakened by the library's renaming. It is not a prefix of the
+    weakened by the library's renaming; and sums' case of the
+    fundamental lemma at the left injection of [true], over any model
+    of the product's syntax as a parameter. It is not a prefix of the
     pilot's other products: it has sums and no Π.
 
     Source: Written here, following C5's [Syntax.v], [SyntaxLaws.v],
@@ -24,7 +26,8 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.LibCubical.FeatureIndexed Require Import SubstLaws Typing Renaming.
+From Loquat.LibCubical.FeatureIndexed Require Import SubstLaws Typing Renaming
+  FundamentalSum.
 From Loquat.FeaturePilot_Indexed Require Import Intervals.
 
 Import ListNotations.
@@ -139,5 +142,21 @@ Proof.
   intros Hcof Hdsh; apply (IndexRen.has_ty_weaken Hcof Hdsh _ [TU 0] _ _ (TU 0) inl_var).
   repeat first [apply C_cons | apply C_nil | apply W_U].
 Qed.
+
+(** * Sums' case of the fundamental lemma
+
+    Over any model of this product's syntax, the left injection of
+    [true] is valid. *)
+Section SumFundamental.
+Import IndexFund.Model IndexFundSum.
+Context (M : BaseModel F) (SM : SumModel F M).
+
+Example inl_true_valid phi Gamma :
+  sty F M phi Gamma TBool -> shas F M phi Gamma ttrue TBool ->
+  fv_has F M phi Gamma (tinl ttrue) (TSum TBool TBool).
+Proof.
+  intros HA Ht; apply (IndexFundSum.fund_T_inl M SM); [exact HA | exact HA | split; assumption].
+Qed.
+End SumFundamental.
 
 End BoolSumU.

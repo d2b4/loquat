@@ -31,6 +31,7 @@ published version). No code is adapted.
 | `FeaturePilot_Modules/BoolSumU/Operations.v` | written | The definitions of C5's `Syntax.v` and `KanEquations.v` that its typing rules read, at the same formers, with examples |
 | `FeaturePilot_Modules/BoolSumU/Typing.v` | written | C5's `Typing.v` at booleans, binary sums, the universes and their codes, without `E_com_U`, with an example derivation |
 | `FeaturePilot_Modules/BoolSumU/Renaming.v` | written | C5's `judg_ren` and `has_ty_weaken` of `Renaming.v` at booleans, binary sums, the universes and their codes, under two facts of well-formed contexts as hypotheses, with an example |
+| `FeaturePilot_Modules/BoolSumU/Fundamental.v` | written | C5's cases at sums' rules of `cfundamental` of `NbeFundamental.v`, at booleans, binary sums, the universes and their codes, over any model as a parameter, with an example |
 | `FeaturePilot_Modules/PiU/Syntax.v` | written | C5's `Syntax.v` at Π, the universes and Π's code, over C1a; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `FeaturePilot_Modules/PiU/SyntaxLaws.v` | written | C5's `SyntaxLaws.v` at the same formers; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `FeaturePilot_Modules/PiU/SubstLaws.v` | written | C5's `SubstLaws.v` at the same formers, without the consequences C5 takes from LibCubical's `TermSubst.v` |
