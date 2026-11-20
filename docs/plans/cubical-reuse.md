@@ -286,10 +286,12 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   as near-copies under option (d); route (g) is not adopted (owner
   decision of 2026-11-13, on (p1b)'s evidence and an independent
   review of it). (p2) is decided.
-- (p4) A feature pilot that starts with the universe, budget ten
+- (p4) A feature pilot that starts with the universe, budget fourteen
   batches (six, raised by two by the owner's correction of 2026-11-16
-  to the follow-up's item B, and by two more for version (iii) by the
-  owner decision of 2026-11-19 on C5's Norm and (p4)), run after C5's Norm and before C6 (owner
+  to the follow-up's item B, by two more for version (iii) by the
+  owner decision of 2026-11-19 on C5's Norm and (p4), and by four more
+  for its four open parts, (p4g2), (p4g3), (p4e4) and (p4h), in that
+  order, by the owner decision of 2026-11-20, option (a)), run after C5's Norm and before C6 (owner
   decision of 2026-11-16, decisions.md, item 4, replacing the fragment
   of C1b-SNe's booleans and paths and the circle that the decision of
   2026-11-13 gave it). Loquat favours library-based reuse over copying, and
@@ -581,10 +583,8 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     - The parts after the syntax layer, each in the three versions in
       one batch, version (i) generated from (ii) by a script and fixed
       by hand (split of 2026-11-20, second and third passes), sums in
-      two. The four parts below lie beyond the pilot's ten batches;
-      the question
-      is the owner's (`docs/process/decisions.md`, "Waiting on the
-      owner").
+      two. The four open parts below take the last four of the
+      pilot's fourteen batches (owner decision of 2026-11-20).
       - (p4g) Sums, with their code and Kan case, through the same
         layers, in (ii), which the measures favour by the tie rule
         above ((i), built second, takes 2 to 12 % fewer lines a

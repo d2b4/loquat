@@ -60,24 +60,6 @@ reversible decision and its entry says so.
   (p4) and of the experiment "Generic files on the D-ladder". The plan
   states the two rules recorded for it and what holds until then.
 
-- 2026-11-20, the budget of (p4) of
-  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md): after six
-  batches (the baseline, the syntax layer in three, the substitution of
-  terms, the operations the typing rules read), its open parts take
-  five more, one beyond its ten, and the typing layer may take more,
-  as it split once already. Options: (a) raise the budget to twelve;
-  (b) keep ten, writing the note in the batch of sums and building sums
-  in (iii) and one of (i) and (ii); (c) stop after the typing layer and
-  record the pilot as inconclusive at the shared case. Recommended:
-  (a), since the shared case and sums are where the versions are meant
-  to separate, and (b)'s sums in fewer versions weaken the comparison
-  (p5) rests on. Until the owner answers, the pilot goes on through its
-  ten batches. Since (p4e3), whose renaming takes two facts of
-  contexts as hypotheses, a part (p4e4) discharges them; and sums,
-  (p4g), split in three, of which the first is the tenth batch. The
-  open parts, (p4g2), (p4g3), (p4e4) and (p4h), take four batches
-  beyond the ten, so (a) would need fourteen.
-
 ## Owner decisions that no rule or plan states yet
 
 - 2026-11-20, what D4's and D5's Cons under their axioms must prove,

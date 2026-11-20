@@ -58,10 +58,7 @@ Each waits on the owner (rule 4 of [selecting-work.md](selecting-work.md)),
 one dated line per question, with the options. The batch that records
 the answer removes the line.
 
-- 2026-11-20: (p4)'s budget, spent at ten: raise it (to fourteen
-  since sums split in three), keep ten with fewer versions at sums, or
-  stop after the typing layer ([decisions.md](decisions.md), "Waiting
-  on the owner"). Until the owner answers, (p4) cannot start.
+None open.
 
 ## Work that fills no cell
 
@@ -141,8 +138,8 @@ moves to the end of the list above.
   and Escardó was read at arXiv 2212.03284v5, §5, p. 8.
 - 2026-11-13: the cubical rungs' code sharing is split in
   [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md); its open
-  parts are (p4), which waits on the owner's answer on its budget (the
-  question of 2026-11-20 above), and (p6), interleaved with other work
+  parts are (p4), in the owner's first queue, and (p6), interleaved
+  with other work
   (its second item holds the folds of LibCubical's section files that
   C1b's gluing still uses). Waits on the owner: (p4)'s route, at (p5).
 - 2026-10-23: check the published version of the C6 candidate's
