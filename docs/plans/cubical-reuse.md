@@ -314,6 +314,22 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
      `ComPathTyping.v`'s section, which C1b alone uses and whose local
      `ty_dsubst1_fill` restates `FillTypingRow.v`'s (review of section
      7, 2026-11-13).
+     Counted on 2026-11-20, before the first batch
+     (`../process/mechanical-changes.md`, rule 2): 1,605 files named
+     `Nbe*`, `Eval*` or `Gluing*` in C2 to C5 (C2 154, C3 238, C4 505,
+     C5 708), 283,821 lines; 251 `identical` lines of
+     `scripts/duplicate-exceptions.txt` with both files among them (C2
+     and C3 92, C3 and C4 2, C4 and C5 157), and 32 more with one file
+     in C1c (28) or C2-Plain (4); 341 `near` lines of
+     `scripts/near-copies.txt` with both files among them; 750 of the
+     files are in no pair. With
+     `D='theories/(CartesianGlue|CartesianCircle|CartesianUniverses|CartesianTarget)/(Nbe|Eval|Gluing)[^/
+     ]*\.v'`: `git ls-files theories | grep -cE "^$D$"`, `grep -cE
+     "^identical $D $D( |$)" scripts/duplicate-exceptions.txt`, `grep
+     -cE "^near $D +of $D" scripts/near-copies.txt`. The conversion
+     changes source text if each rung keeps its statements, and its
+     measure is copies removed. It waits on the owner's answer to the
+     count (`../process/decisions.md`, "Waiting on the owner").
   Identical files that route (b) could not take in (p3), and files that
   differ between rungs, stay restated with their reasons: route (g) is
   not adopted (owner decision of 2026-11-13).

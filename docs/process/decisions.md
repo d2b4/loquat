@@ -95,6 +95,37 @@ reversible decision and its entry says so.
   and cross-references that the rule of 2026-11-19 asks not to keep by
   hand.
 
+- 2026-11-20, item 3 of the owner's decision of 2026-11-20 at (p5): the
+  conversion of C2's to C5's normalization and gluing copies to classes,
+  (p6)'s item 2 of `../plans/cubical-reuse.md`, which gives the count
+  and its commands. It fits `mechanical-changes.md`'s rule 2: the
+  request came without a count. The count: 1,605 files (283,821 lines)
+  named `Nbe*`, `Eval*` or `Gluing*` in C2 to C5; 251 identical pairs
+  among them, nearly all C2 with C3 (92) and C4 with C5 (157); 341
+  near-copies among them; 750 files in no pair. What it changes (rule
+  1): source text, if each rung keeps the statements of its audited
+  theorems, the copies' proofs moving to library files over classes with
+  an instance per rung; the measure is copies removed, at most the 251
+  pairs and the shared part of the 341 near-copies. The evidence: the
+  feature pilot built syntax, typing, stability and a fundamental
+  lemma's cases over a model, not normalization or gluing, and its note
+  gives low confidence for these layers, where a relation is defined by
+  recursion on the syntax and must be stated per former
+  (`../experiments/feature-pilot.md`, "Verdict"); where it measured,
+  versions (i) and (ii) cost about three times the lines of the closed
+  form. Options: (a) the sweep the decision names, every shared part of
+  the 1,605 files, at a rate the pilot cannot predict; (b) the identical
+  pairs only, 502 files, each pair one library file over classes with an
+  instance per rung, the near-copies and the files in no pair staying;
+  (c) a trial first, by rule 4: at most 20 files, ten C4 and C5
+  identical pairs of one subject converted, with lines, edits and build
+  time against the copies, then (a), (b) or stop on its result; (d) no
+  sweep, converting a file only when a batch touches it for another
+  reason, rule 1's default for source text. Recommendation: (c), since
+  these are the layers the pilot did not reach and (a) or (b) edits
+  hundreds of files on a cost no measure yet gives. Meanwhile the
+  refactoring slot takes its queue's next items.
+
 ## Owner decisions that no rule or plan states yet
 
 - 2026-11-20, what D4's and D5's Cons under their axioms must prove,
