@@ -22,6 +22,12 @@ A decision is written where its reader will apply it, and once.
   records it. One that changes the order of work edits the queues in
   [backlog.md](backlog.md). One about a piece of work goes into that
   work's plan under [`../plans/`](../plans/), or its map note.
+- **A decision that settles a question** also updates every line that
+  still calls the question open: grep `docs/` for its name (a plan
+  part such as "(p5)", a backlog date) and reword each line to the
+  decision, the design note and the map's tables included. Two
+  reviews of section 7 found lines that decisions had left behind
+  (2026-11-20).
 - **An entry here** is for what none of those can hold yet: the
   decision's reasons and the options it weighed, a decision about work
   that has no plan, or a revision of an earlier decision that needs

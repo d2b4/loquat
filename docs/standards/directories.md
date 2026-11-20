@@ -128,9 +128,10 @@ dimension terms' laws that C1a-Conj does not restate.
 (p4) of `docs/plans/cubical-reuse.md`, in its version of one module
 type per former: each product's closed syntax, its rows of the module
 types in `LibCubical/Features/`, and the proofs that assemble their
-cases. Its products fill no cell of the map and it has no map row,
-since a row's cells would be gaps that the order of work takes before
-the owner decides the pilot's route at (p5).
+cases. Its products fill no cell of the map and it has no map row:
+they are the pilot's evidence (`docs/experiments/feature-pilot.md`), on
+which the owner adopted classes on 2026-11-20, and a row's cells would
+be gaps that the order of work takes.
 
 `FeaturePilot_Classes` holds the same pilot's products in its version
 of one class per former: each product's closed syntax, its instances

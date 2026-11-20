@@ -64,8 +64,8 @@ being Tarski's; and λ carries its domain, as D5's does.
   lands (owner decision of 2026-11-19, item 6, in
   `docs/process/decisions.md`): its planning pass lists the D5 files
   the assembly needs, converts those whose statements a system owns
-  and whose proofs only apply lemmas by the convention (p5) of
-  `cubical-reuse.md` adopts, converting D3's copies in the same
+  and whose proofs only apply lemmas by the convention adopted at (p5)
+  of `cubical-reuse.md`, classes, converting D3's copies in the same
   batches, and gives files that case on D5's syntax or derivations
   per-former cases and a dispatcher in each system. A file it would
   restate is listed in `scripts/near-copy-pairs.txt`

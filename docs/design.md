@@ -40,13 +40,14 @@ reasons in order.
    from open designs is an experiment the vision makes on purpose, not
    an application of known practice.
 5. **The migration is partway done.** The cubical rungs' identical files
-   outside normalization are moving to shared functors. Normalization
+   outside normalization have moved to shared functors. Normalization
    and gluing, about three quarters of the cubical code and of its
-   copies, go on by copy and edit only until C5's Norm is done; a
-   feature pilot then decides how later normalization is built. Files
-   that differ between rungs stay restated with their reasons, and the
-   dependent ladder's deduplication goes on now, interleaved with other
-   work.
+   copies, went on by copy and edit until C5's Norm was done; on the
+   feature pilot's evidence the owner adopted classes for new library
+   code, and C2's to C5's copies are to be converted to them,
+   interleaved with other work. Files that differ between rungs stay
+   restated with their reasons, and the dependent ladder's deduplication
+   was stopped by the owner with its remaining pairs listed.
 
 ## What is being built
 
@@ -423,12 +424,12 @@ Shared parts are extracted from the existing copies one file at a time,
 with a pilot before each choice of route and the owner deciding on its
 evidence. Once part (p3) is done, refactoring is interleaved with other
 work, one refactoring batch between every two others
-([`process/selecting-work.md`](process/selecting-work.md),
-"The slots"). The existing rungs are refactored too,
-not only new ones: (p3) converts each identical file in every rung
-that holds a copy, and (p5) would convert the normalization of C2 to
-C5. By the vision's default for extension, a new rung such as C6
-starts from shared parts, not from a copy.
+([`process/selecting-work.md`](process/selecting-work.md), "The slots").
+The existing rungs are refactored too, not only new ones: (p3) converts
+each identical file in every rung that holds a copy, and (p6) converts
+the normalization of C2 to C5 to classes (owner decision of 2026-11-20).
+By the vision's default for extension, a new rung such as C6 starts from
+shared parts, not from a copy.
 
 - **Answers:** copies, without stopping the work that adds systems.
 - **Grounding:** Krueger's extractive adoption, recovering assets from
@@ -441,25 +442,26 @@ starts from shared parts, not from a copy.
 Whether normalization can be built from features, each with its own
 modules over an interface (its clauses, its case of the gluing relation
 and of the fundamental lemma, its induction and inversion principles),
-which a system puts together, is part (p4) of the reuse plan, whose
-note is `experiments/feature-pilot.md`: a pilot of fourteen batches,
-run after C5's Norm and before C6, on booleans and Π with their
-universe codes first and sums last, with at least one product that is
-not a prefix of the others. Its first deliverable is
-the interface convention, decided on evidence: the same per-former
-interface is built both as classes and as module types on the first
-stage, and the pilot goes on in the version its measures favour. A
-third version, one syntax indexed by a feature record with each
-optional former guarded by its feature, is built beside them as
-evidence for (p5), through sums (owner decision of 2026-11-19). The
-pilot stops if adding sums edits a file of the universe, of Π or of the
-booleans, or a relation several products share, or if the hand-written
-text exceeds the restated fragment by more than a quarter. Only if it
-stops does the fallback run: one syntax with each system a set of
-flags (route (f)), with its own budget of six batches. The owner
-decides on the pilot's evidence at part (p5). Until the pilot, C5's
-Norm finishes by copy and edit, and that is the last normalization to
-take the copying exemption.
+which a system puts together, is part (p4) of the reuse plan, whose note
+is `experiments/feature-pilot.md`: a pilot of fourteen batches, run
+after C5's Norm and before C6, on booleans and Π with their universe
+codes first and sums last, with at least one product that is not a
+prefix of the others. Its first deliverable is the interface convention,
+decided on evidence: the same per-former interface is built both as
+classes and as module types on the first stage, and the pilot goes on in
+the version its measures favour. A third version, one syntax indexed by
+a feature record with each optional former guarded by its feature, is
+built beside them as evidence for (p5), through sums (owner decision of
+2026-11-19). The pilot stops if adding sums edits a file of the
+universe, of Π or of the booleans, or a relation several products share,
+or if the hand-written text exceeds the restated fragment by more than a
+quarter. Only if it stops does the fallback run: one syntax with each
+system a set of flags (route (f)), with its own budget of six batches.
+The owner decided on the pilot's evidence on 2026-11-20: version (i),
+classes, is the convention for new library code
+([`standards/systems-and-layers.md`](standards/systems-and-layers.md)).
+C5's Norm finished by copy and edit, the last normalization to take the
+copying exemption.
 
 - **Answers:** extension and feature interaction, where they are
   hardest.
@@ -569,18 +571,18 @@ of `scripts/near-copies.txt`:
 | Copies | Entries | Status |
 | --- | --- | --- |
 | Cubical, outside normalization and gluing | 67 | Frozen; leaving through route (b), part (p3) |
-| Cubical normalization and gluing | 214 | Allowed up to C5's Norm, no further; (p5) decides on (p4) how the copies go |
-| No cubical file (D1 to D5, D2-W) | 209 | Frozen; deduplication into `LibLogRel` is (p6)'s first item, after (p3) |
+| Cubical normalization and gluing | 214 | Allowed up to C5's Norm, no further; converted to classes by (p6)'s second item (owner, 2026-11-20) |
+| No cubical file (D1 to D5, D2-W) | 209 | Frozen; deduplication into `LibLogRel`, (p6)'s first item, stopped by the owner on 2026-11-19 |
 | Cubical near-copies | 313 | Listed with reasons; 226 are normalization or gluing |
 
 Open questions:
 
-- **Normalization and gluing.** These files are 73% of the lines of
-  C1c to C5 (234,884 of 320,707, by `wc -l`) and 76% of their identical
+- **Normalization and gluing.** These files are 73% of the lines of C1c
+  to C5 (234,884 of 320,707, by `wc -l`) and 76% of their identical
   copies (214 of 281), so they are copied about as often as the rest;
   they are most of the copies because they are most of the code. C5's
-  normalization is still being built by copying C4's. Their future
-  rests on (p4) and (p5).
+  normalization was built by copying C4's. They are to be converted to
+  classes by (p6)'s second item (owner, 2026-11-20).
 - **The interface's shape.** The plan first described rows by layer and
   type former; route (b)'s interface was built as one module type per
   shared file. `LibCubical` has 492 `Parameter Inline` declarations
@@ -593,10 +595,10 @@ Open questions:
   so the per-file rows stay.
 - **Statements that grow.** Inversion lemmas, canonical forms and
   normal forms stay per rung under every route Loquat has adopted.
-- **The dependent ladder.** The deduplication begun on 2026-10-19
-  goes on as the first item of the reuse plan's part (p6), one batch
-  between every two others; its copies that remain are the frozen
-  lines of `scripts/duplicate-exceptions-other.txt`
+- **The dependent ladder.** The deduplication begun on 2026-10-19, the
+  first item of the reuse plan's part (p6), was stopped by the owner on
+  2026-11-19; its copies that remain are the frozen lines of
+  `scripts/duplicate-exceptions-other.txt`
   ([`process/backlog.md`](process/backlog.md)).
 
 ## Where each part is recorded

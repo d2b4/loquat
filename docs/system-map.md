@@ -668,7 +668,7 @@ the tree, and reads nothing else of it.
 | Glue types and equivalences | C2, C2-Plain, C3 to C5 | `LibCubical/GlueTypingRow.v`, `LibCubical/WeakGlueTypingRow.v`, `LibCubical/ComGlue*.v`, `LibCubical/Equivalences.v`, `LibCubical/EquivTypingRow.v`, `LibCubical/FiberTypingRow.v` | C2-Plain (its fragment's own rules) |
 | The circle | C3 to C5 | `LibCubical/CircleTyping.v` | — |
 | The open-terms completeness model | C1b to C3 | `LibCubical/Open*Row.v`, `LibCubical/OpenGlue.v`, `LibCubical/OpenKanGlue.v` (C2, C3; C1c for its formers but Σ) | C1b; C1c's case at Σ |
-| Normalization by evaluation and gluing | STLC_NbE; C1b to C5 and their variants | — | each of them: STLC_NbE, the one simple system with it (the simple systems and the cubical family stay apart, `docs/standards/systems-and-layers.md`), and each cubical row (`Nbe*`, `Eval*`, `Gluing*`), whose copies, those identical across rungs among them, option (d) of the owner's decision of 2026-11-13 allows until part (p5) of `docs/plans/cubical-reuse.md` decides, on the evidence of (p4)'s feature pilot, run after C5's Norm, whether they move to the pilot's route by (p6)'s item 2 or stay as a recorded boundary; a library for them before (p5) would choose that route, which is the owner's |
+| Normalization by evaluation and gluing | STLC_NbE; C1b to C5 and their variants | — | each of them: STLC_NbE, the one simple system with it (the simple systems and the cubical family stay apart, `docs/standards/systems-and-layers.md`), and each cubical row (`Nbe*`, `Eval*`, `Gluing*`), whose copies, those identical across rungs among them, option (d) of the owner's decision of 2026-11-13 allowed until C5's Norm; the owner's decision of 2026-11-20 at part (p5) of `docs/plans/cubical-reuse.md`, on the evidence of (p4)'s feature pilot, moves them to classes by (p6)'s item 2, which builds their library |
 | Polymorphism | System F | — | System F |
 
 ## Experiments
@@ -1042,31 +1042,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Stale lines on the cubical reuse after the owner's decisions (review
-  of section 7 of 2026-11-20). `docs/design.md` still describes the
-  reuse as waiting: its Summary's item 5 says a feature pilot "then
-  decides" how later normalization is built and that the dependent
-  ladder's deduplication "goes on now"; "Migrate step by step, after
-  pilots" says (p5) "would convert" C2's to C5's normalization;
-  "Normalization per type former is an experiment" says the owner
-  "decides on the pilot's evidence at part (p5)"; its table of copies
-  in "Where it stands" says "(p5) decides on (p4) how the copies go"
-  and that the D-ladder's deduplication "is (p6)'s first item"; its
-  open questions say normalization's future "rests on (p4) and (p5)"
-  and that the deduplication "goes on as the first item" of (p6). The
-  owner stopped (p6)'s first item on 2026-11-19 and decided (p5) on
-  2026-11-20: classes for new library code, and C2's to C5's copies
-  converted through (p6)'s second item
-  (`docs/plans/cubical-reuse.md`). `docs/standards/directories.md`
-  gives as the reason the three `FeaturePilot_` directories have no
-  map row that the owner has yet to decide the pilot's route "at
-  (p5)". Of the kind of the last review of section 7's finding, a line
-  not updated when an owner's decision changed the state it describes.
-  Fixing it gains a design note that says what was decided. What
-  builds on it: each session that reads the design note to see why the
-  code is organized as it is. The fix, one small batch: reword those
-  lines to the decisions, grep `docs/` for other lines that call (p5)
-  or (p6)'s first item open, and, since the kind recurs, add to
-  `docs/process/decisions.md`, "Where a decision is written", that a
-  decision settling a pending question updates every line that names
-  the question as open.
+No defect is open.
