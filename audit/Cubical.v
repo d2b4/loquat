@@ -2112,6 +2112,11 @@ Print Assumptions Loquat.CartesianTarget.UaTyping.ua_line_typed.
 Print Assumptions Loquat.CartesianTarget.UaTyping.ua_end.
 Print Assumptions Loquat.CartesianTarget.UaTyping.ua_typed.
 
+From Loquat.CartesianTarget Require UaWeakGlue.
+
+Print Assumptions Loquat.CartesianTarget.UaWeakGlue.has_ty_wglue_path.
+Print Assumptions Loquat.CartesianTarget.UaWeakGlue.wglue_path_face.
+
 From Loquat.CartesianTarget Require Consistency ConsistencyEmpty.
 
 Print Assumptions Loquat.CartesianTarget.Consistency.consistency.

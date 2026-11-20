@@ -59,7 +59,9 @@ the work it names lands or its question is answered. Not here:
   (which includes `Consistent`) are present since 2026-11-19, C5's Dec
   not needed (owner decision of 2026-11-18, decisions.md), its univalence step about
   nine to ten batches of C5 terms and their typing, with no new rule
-  (the experiment `../experiments/univalence-c5.md`); resizing by a D5 lemma that excluded middle for
+  (the experiment `../experiments/univalence-c5.md`), split in
+  [`../plans/d4-d5-cons.md`](../plans/d4-d5-cons.md) with the
+  translation after it; resizing by a D5 lemma that excluded middle for
   propositions at a level implies `Resize` there (startable now), and
   a model on paper. The lemma is split in
   [`../plans/d5-lem.md`](../plans/d5-lem.md). The citations of that entry (de Jong and Escardó,
