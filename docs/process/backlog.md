@@ -20,6 +20,17 @@ the work it names lands or its question is answered. Not here:
 - pitfalls met in proofs or tools, which go in
   [pitfalls.md](pitfalls.md) (owner decision of 2026-10-21).
 
+- 2026-11-20: owner decision, relayed by another session: the next
+  batch merges the revised guidelines of branch `guidelines`
+  (`origin/guidelines`, commit `6038c86a` on `b85cbc54`) into `main`,
+  keeping main's decisions and rules recorded after `b85cbc54` and
+  folding them into the new structure, dropping neither side; then the
+  standard checks, push, and `git push origin --delete guidelines`;
+  later batches start from the reading order in `AGENTS.md`. If a
+  conflict cannot be resolved without dropping a decision, or the
+  checks fail for a reason in the merge: `git merge --abort`, push
+  nothing of it, and leave one line here saying what blocked it. Not
+  taken by the session that received it, whose batch budget had run out.
 - 2026-11-20: owner decision of 2026-11-20 on D4's and D5's Cons
   under their axioms ([decisions.md](decisions.md)) still to do: the
   state `relative` in the map's preamble and in

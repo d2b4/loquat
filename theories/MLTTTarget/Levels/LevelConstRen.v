@@ -1,8 +1,11 @@
 (** Constants renamed, and closed terms, of D5-Lvl (part (l3a) of
     docs/plans/d5-levels.md): the renaming of a term's constants
-    ([pcren]), terms whose variables are below a bound ([pclosed]), on
-    which a renaming that fixes the bound variables moves only the
-    constants of an instance ([pinst_kren]).
+    ([pcren]), terms whose variables are below a bound ([pclosed]),
+    kept closed by renaming constants and substituting levels
+    ([pclosed_pcren], [pclosed_plsub]), on which a renaming that fixes
+    the bound variables moves only the constants of an instance
+    ([pinst_kren]), with the constants' terms renamed ([kren],
+    [kren_add_S]).
 
     Source: Written here, following the scratch file `LevelSig.v` of
     the experiment docs/experiments/level-variables.md (batch 2), on
@@ -112,6 +115,13 @@ Fixpoint pclosed (d : nat) (t : pterm) : Prop :=
   | pLift _ _ a => pclosed d a
   end.
 
+(** Renaming constants and substituting levels keep a term closed. *)
+Lemma pclosed_pcren f d t : pclosed d (pcren f t) <-> pclosed d t.
+Proof. induction t in d |- *; cbn; rewrite ?IHt, ?IHt1, ?IHt2, ?IHt3, ?IHt4, ?IHt5, ?IHt6; tauto. Qed.
+
+Lemma pclosed_plsub th d t : pclosed d (plsub th t) <-> pclosed d t.
+Proof. induction t in d |- *; cbn; rewrite ?IHt, ?IHt1, ?IHt2, ?IHt3, ?IHt4, ?IHt5, ?IHt6; tauto. Qed.
+
 Lemma up_ren_fix xi d : (forall n, n < d -> xi n = n) ->
   forall n, n < S d -> upRen_term_term xi n = n.
 Proof. intros H [|n] Hn; cbn; [reflexivity |]; unfold funcomp; rewrite H by lia; reflexivity. Qed.
@@ -125,6 +135,10 @@ Qed.
 (** The constants' terms, renamed by [ρ]. *)
 Definition kren (ρ : nat -> nat) (κ : nat -> list nat -> term) : nat -> list nat -> term :=
   fun c ls => ren_term ρ (κ c ls).
+
+(** A shift after a shift by [n] is a shift by [S n]. *)
+Lemma kren_add_S n κ c ls : ren_term ↑ (kren (Nat.add n) κ c ls) = kren (Nat.add (S n)) κ c ls.
+Proof. unfold kren; now asimpl. Qed.
 
 (** A renaming that fixes the bound variables moves only the constants. *)
 Lemma pinst_kren s κ ρ d t : pclosed d t -> (forall n, n < d -> ρ n = n) ->

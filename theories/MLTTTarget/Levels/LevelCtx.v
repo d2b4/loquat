@@ -137,11 +137,6 @@ Proof.
   intros H; destruct (uses_psubst _ _ _ _ H) as [H' | [[|n] Hn]]; auto; destruct Hn.
 Qed.
 
-Lemma pclosed_pcren f d t : pclosed d (pcren f t) <-> pclosed d t.
-Proof. induction t in d |- *; cbn; rewrite ?IHt, ?IHt1, ?IHt2, ?IHt3, ?IHt4, ?IHt5, ?IHt6; tauto. Qed.
-
-Lemma pclosed_plsub th d t : pclosed d (plsub th t) <-> pclosed d t.
-Proof. induction t in d |- *; cbn; rewrite ?IHt, ?IHt1, ?IHt2, ?IHt3, ?IHt4, ?IHt5, ?IHt6; tauto. Qed.
 (** * Lists of uses that contain one another *)
 
 Definition vincl (V V' : puses) : Prop := forall c ls, In ls (nth c V nil) -> In ls (nth c V' nil).

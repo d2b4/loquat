@@ -1037,17 +1037,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- D5-Lvl's laws of closed terms are stated outside their file (review
-  of D5 of 2026-11-20): `Levels/LevelCtx.v`'s `pclosed_pcren` and
-  `pclosed_plsub`, that renaming constants and substituting levels keep
-  a term closed, are laws of `Levels/LevelConstRen.v`'s `pcren` and
-  `pclosed` (and `LevelTermSubst.v`'s `plsub`, which `LevelConstRen.v`
-  imports), left behind when that file was split from `LevelSig.v`;
-  they sit in `LevelCtx.v` under no heading and its header does not
-  name them. Fixing it gains one file per subject, so that a reader of
-  `LevelConstRen.v` finds the laws of its notions there. What builds on
-  it: `LevelCtxJudgments.v`'s rule of a constant, their one reader, and
-  parts (l3c4) and (l4) of `docs/plans/d5-levels.md`, which will read
-  closed terms. The fix, one batch: move the two lemmas to
-  `LevelConstRen.v`, which `LevelCtxJudgments.v` already imports; no
-  headline statement changes.
+No defect is open.

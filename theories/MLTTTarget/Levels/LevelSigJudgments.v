@@ -76,9 +76,6 @@ Qed.
 
 (** ** The instance is a well-formed signature of D5-Sig *)
 
-Lemma kren_add_S n κ c ls : ren_term ↑ (kren (Nat.add n) κ c ls) = kren (Nat.add (S n)) κ c ls.
-Proof. unfold kren; now asimpl. Qed.
-
 Lemma entry_type_ientry e κ ls : entry_type (ientry e κ ls) = pinst (tup ls) κ (etype e).
 Proof. now destruct e. Qed.
 
