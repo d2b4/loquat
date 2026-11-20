@@ -63,6 +63,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/ExamplesAxioms.v` | written | `MLTTUnivalence/Examples.v`, with univalence at the code of a sum |
 | `MLTTTarget/Funext.v` | written | `LibLogRel/FunextAxiom.v` and `LibLogRel/FunextAxiomTyping.v` at D5's terms and generic typing interface (HoTT book, section 4.9, Definition 4.9.1) |
 | `MLTTTarget/ExcludedMiddle.v` | written | here, following `MLTTTarget/Funext.v` and `LibLogRel/UnivalenceAxiomsWeakening.v` for the context: excluded middle for propositions at a level as a D5 type, the context assuming univalence and excluded middle, its well-formedness and its axioms as variables (HoTT book, section 3.4, (3.4.1)); part (m1) of `docs/plans/d5-lem.md` |
+| `MLTTTarget/ExcludedMiddleEmpty.v` | written | here, following `MLTTTarget/ExcludedMiddle.v` and `LibLogRel/UnivalenceAxioms.v` for equivalences: the code of the empty type equivalent to a type with a refutation, typed in every well-formed context (HoTT book, equivalences by contractible fibres); part (m2) of `docs/plans/d5-lem.md` |
 | `MLTTTarget/ExamplesFunext.v` | written | Examples of `Funext.v`, with the axiom applied to the constant family of the code of unit over the code of ℕ |
 | `MLTTTarget/LogicalRelation/Definition/Unit.v` | written | The unit type's case, in the form of `LibLogRel/LogRelEmptyProp.v`, each side reducible on its own since unit has η |
 | `MLTTTarget/LogicalRelation/Definition/Bool.v` | written | The booleans' case, in the form of `LibLogRel/LogRelNatProp.v` with no recursive case |

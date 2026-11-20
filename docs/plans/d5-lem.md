@@ -17,12 +17,6 @@ small code to `El A`, as `Resize` states them. Delete this file in the
 batch that lands its last part; `git log -- docs/plans/d5-lem.md`
 lists the batches that took parts from it.
 
-- (m2) From the code of the empty type: for a type `X` with a
-  refutation `X → Empty`, a term of `Equiv (El (cEmpty l)) X`, the map
-  out of the empty type by its eliminator, each fibre's
-  contractibility at an element of `X` by the refutation and the
-  eliminator. Its typing in every well-formed context, in a new file
-  beside `ExcludedMiddle.v`.
 - (m3) From the code of unit: for a proposition `X` with an element
   `x`, a term of `Equiv (El (cUnit l)) X`, the constant map at `x`;
   each fibre over `y` is `Σ (_ : Unit), Id X x y`, contractible since
