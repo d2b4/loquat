@@ -1000,6 +1000,14 @@ Print Assumptions Loquat.MLTTTarget.Levels.LevelEntail.entails_split_sound.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelEntail.centails_sound.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelEntail.lentails_dec_sound.
 
+From Loquat.MLTTTarget.Levels Require LevelTerms LevelTermSubst.
+
+Print Assumptions Loquat.MLTTTarget.Levels.LevelTerms.pinst_ext.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelTerms.pinst_plsub.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelTermSubst.pinst_pren.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelTermSubst.pinst_psubst.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelTermSubst.pinst_psubst1.
+
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 
 From Loquat.MLTTSigmaId_WeakJ Require Syntax.All DeclarativeInduction

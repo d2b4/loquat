@@ -374,9 +374,11 @@ Notes.
   consistency for axiom-free signatures is not stated.
 - D5-Lvl follows `docs/plans/d5-levels.md`, by the route of the
   experiment "Level variables for D5, by instantiation": its levels
-  and the sound decision of entailment between their constraints are
-  present (`Levels/`); its terms, signature and judgments, from which
-  each cell follows at an instance, are not. Cons is `n/a`, as
+  and the sound decision of entailment between their constraints, and
+  its terms with their instance at an assignment, commuting with
+  renaming, substitution and level substitution, are present
+  (`Levels/`); its signature and judgments, from which each cell
+  follows at an instance, are not. Cons is `n/a`, as
   D5-Sig's.
 - Whether judgmental J is conservative over weak J, in a theory with
   univalence, is a research question: no development found so far
