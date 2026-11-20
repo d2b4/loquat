@@ -17,16 +17,11 @@ small code to `El A`, as `Resize` states them. Delete this file in the
 batch that lands its last part; `git log -- docs/plans/d5-lem.md`
 lists the batches that took parts from it.
 
-- (m3) From the code of unit: for a proposition `X` with an element
-  `x`, a term of `Equiv (El (cUnit l)) X`, the constant map at `x`;
-  each fibre over `y` is `Σ (_ : Unit), Id X x y`, contractible since
-  an identity type of a proposition is (HoTT book, first edition,
-  Lemma 3.11.10, through Lemma 3.3.4: a proposition is a set), which
-  needs the paths of `isProp` composed and inverted by `J`. Split if it
-  outgrows one batch: the identity types of a proposition first.
 - (m4) The lemma: a closed term of `LEM (S l) → Resize l`, by the sum's
   eliminator on excluded middle at `A` into
   `Σ (B : U l), Equiv (El B) (El A)`, with `(m2)` and `(m3)` in the
-  branches; its typing in every well-formed context, and resizing at
+  branches; its typing in every well-formed context, at the declarative
+  instance as (m3)'s files are (the generic interface has no reflexivity
+  of term conversion), and resizing at
   each level below the bound of a context extending `lem_axioms n`
   as a term of that context. The map's features table names the file.

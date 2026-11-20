@@ -35,8 +35,8 @@ the work it names lands or its question is answered. Not here:
 - 2026-11-18: owner decisions of 2026-11-18 (decisions.md) still to
   do: (i6) of [`../plans/d5-families.md`](../plans/d5-families.md) has
   landed, so the features slot takes D5's `LEM l -> Resize l`, split
-  in [`../plans/d5-lem.md`](../plans/d5-lem.md), whose parts from
-  (m2) on are open, then parts (l1) to
+  in [`../plans/d5-lem.md`](../plans/d5-lem.md), whose last part,
+  (m4), is open, then parts (l1) to
   (l4) of [`../plans/d5-levels.md`](../plans/d5-levels.md), then (i7);
   and a scratch test of whether C4's `tm_eq_dec` and
   D3's deciders reduce on a tiny input, its result recorded and the
