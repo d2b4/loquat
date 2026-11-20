@@ -355,7 +355,8 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     sections in its own `Stability.v` and `SubstConsequences.v`). The
     property classes of the pattern below are what makes such a change
     one file.
-  - References by name, from dune's `.glob` files (uses through a
+  - References by name, from dune's `.glob` files, which
+    `scripts/library_refs.py` now counts (uses through a
     notation or a tactic are not counted; systems are the directories
     of `theories/` other than the libraries, `Certificates/` and the
     translation `MLTTSigmaId_WeakJ_to_MLTTSigmaId/`). Constants

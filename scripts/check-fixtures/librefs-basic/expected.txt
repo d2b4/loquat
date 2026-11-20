@@ -1,0 +1,21 @@
+$ library_refs.py
+Systems: 2 directories of theories/.
+Constants of each library referenced by two or more systems, by one, by none; then its lemmas:
+  LibA: 2, 1, 5 of 8, 2 of the last in a module; lemmas 1, 1, 2 of 4
+  LibB: 0, 0, 0 of 0, 0 of the last in a module; lemmas 0, 0, 0 of 0
+System lemmas named as a lemma of each library, per system, and of them those whose file references a library lemma of their name:
+  LibA: 2 (SysX 2); 1 reference it
+  LibB: 0; 0 reference it
+$ library_refs.py --list LibA
+Systems: 2 directories of theories/.
+Constants of each library referenced by two or more systems, by one, by none; then its lemmas:
+  LibA: 2, 1, 5 of 8, 2 of the last in a module; lemmas 1, 1, 2 of 4
+  LibB: 0, 0, 0 of 0, 0 of the last in a module; lemmas 0, 0, 0 of 0
+System lemmas named as a lemma of each library, per system, and of them those whose file references a library lemma of their name:
+  LibA: 2 (SysX 2); 1 reference it
+    Loquat.SysX.X l_none
+  * Loquat.SysX.X l_two
+  LibB: 0; 0 reference it
+$ library_refs.py --list LibC
+library_refs: LibC is no library
+status 2

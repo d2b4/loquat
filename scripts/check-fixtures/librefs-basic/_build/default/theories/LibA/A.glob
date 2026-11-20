@@ -1,0 +1,13 @@
+DIGEST 0
+FLoquat.LibA.A
+def 1:2 <> d1
+prf 3:4 <> l_two
+prf 5:6 <> l_one
+prf 7:8 <> l_none
+binder 9:9 <> x:1
+R9:9 Loquat.LibA.A <> x:1 var
+not 10:11 <> ::type_scope:x_x
+modtype 12:13 <> T
+ax 14:15 T f
+mod 18:19 <> M
+prf 16:17 M l_inner

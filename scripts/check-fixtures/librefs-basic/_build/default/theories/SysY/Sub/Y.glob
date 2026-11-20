@@ -1,0 +1,5 @@
+DIGEST 0
+FLoquat.SysY.Sub.Y
+R1:2 Loquat.LibA.A <> l_two thm
+R3:4 Loquat.LibA.A <> d1 def
+R5:6 Loquat.LibA.A <> l_two thm

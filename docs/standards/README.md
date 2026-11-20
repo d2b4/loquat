@@ -26,7 +26,9 @@ the mechanical rules, and `make verify` runs both, with
 `scripts/check_map.py`, which checks the system map's notes, cells
 and the library paths of its features table,
 and `scripts/test_checks.py`, which runs the two Python checks, and
-`scripts/importers.py`, on the fixtures of `scripts/check-fixtures/`:
+`scripts/importers.py` and `scripts/library_refs.py` (the reference
+counts of each library, from dune's `.glob` files), on the fixtures of
+`scripts/check-fixtures/`:
 a change to a rule changes a fixture's `expected.txt` with it.
 
 When a rule and an adapted source conflict, the rule wins inside

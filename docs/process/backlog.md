@@ -71,13 +71,7 @@ refactoring slot's fallback takes the first item that can be started
 ([selecting-work.md](selecting-work.md), "The slots"). The items are
 in order of date, oldest first; a new item goes at the end.
 
-1. 2026-11-16: tooling from the owner's recommendations of 2026-11-16
-   ([the archive](decisions-archive.md)), taken when interleaving allows and
-   not ahead of cells. (11) The (p6) checkpoint report counts,
-   per library, the constants two or more systems reference, those only
-   one references, and the system lemmas whose statement repeats a
-   library lemma's.
-2. 2026-11-19: the source ledger generated, or checked in `make verify`,
+1. 2026-11-19: the source ledger generated, or checked in `make verify`,
    from the files' headers (item 3 of the owner's decision of
    2026-11-19 on bookkeeping, [the archive](decisions-archive.md)): first a
    trial in a scratch copy, whether every ledger row can be read from,
@@ -85,7 +79,7 @@ in order of date, oldest first; a new item goes at the end.
    can hold; landed if mechanical, otherwise what does not fit is
    recorded here and asked of the owner. One or two batches, when a
    session judges; the ledger loses no row's licensing content.
-3. 2026-11-20: owner decision of 2026-11-20 on D4's and D5's Cons
+2. 2026-11-20: owner decision of 2026-11-20 on D4's and D5's Cons
    under their axioms ([the archive](decisions-archive.md)), its item 4:
    the state `relative` in the map's preamble and in
    `scripts/check_map.py`, and the map's D4 and D5 notes and the

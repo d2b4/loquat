@@ -28,3 +28,6 @@
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Fixtures of scripts/library_refs.py
+!/scripts/check-fixtures/**/*.glob

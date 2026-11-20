@@ -1,0 +1,4 @@
+DIGEST 0
+FLoquat.Certificates.C
+R1:2 Loquat.LibA.A <> l_none thm
+prf 3:4 <> l_one

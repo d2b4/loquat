@@ -1,0 +1,8 @@
+DIGEST 0
+FLoquat.SysX.X
+R1:2 Loquat.LibA.A <> l_two thm
+R3:4 Loquat.LibA.A <> d1 def
+R5:6 Loquat.LibA.A <> l_one thm
+prf 7:8 <> l_none
+prf 9:10 <> l_two
+def 11:12 <> l_one
