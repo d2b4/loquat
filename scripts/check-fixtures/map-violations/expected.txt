@@ -1,3 +1,6 @@
+map: the features table names theories/Certificates/Missing.v, which the tree does not have
+map: the features table names theories/Certificates/None*.v, which the tree does not have
+map: the features table names theories/NoSuchDir/, which the tree does not have
 map: row STLC has 19 lines of notes (limit 15)
 map: row STLC_Scoped has 19 lines of notes (limit 15)
 map: row Session has 18 lines of notes (limit 15)

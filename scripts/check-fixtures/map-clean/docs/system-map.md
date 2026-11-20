@@ -36,6 +36,7 @@ as system rows.
 | Feature | Systems | Library file | Restated in |
 | --- | --- | --- | --- |
 | X1. Booleans (`LibX/`) | present | `LibX/Bool.v` | — |
+| Certificates | every row | `Certificates/Cons.v` (`Cons`), `Certificates/D*.v`, `Certificates/` | — |
 
 ## Coherence defects
 

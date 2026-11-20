@@ -72,12 +72,8 @@ refactoring slot's fallback takes the first item that can be started
 in order of date, oldest first; a new item goes at the end.
 
 1. 2026-11-16: tooling from the owner's recommendations of 2026-11-16
-   ([the archive](decisions-archive.md)), one batch each, taken when interleaving allows and
-   not ahead of cells. (10)
-   `scripts/check_map.py` checks each library file that the map's
-   feature table names against the tree, and a review reads every
-   `boundary:` line added since the last review and reports any whose
-   reason every copy could give. (11) The (p6) checkpoint report counts,
+   ([the archive](decisions-archive.md)), taken when interleaving allows and
+   not ahead of cells. (11) The (p6) checkpoint report counts,
    per library, the constants two or more systems reference, those only
    one references, and the system lemmas whose statement repeats a
    library lemma's.

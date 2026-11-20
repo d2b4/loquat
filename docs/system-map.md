@@ -631,7 +631,9 @@ fundamental lemma in section 6, and typing laws, Kan composition and
 the open-terms model in section 7. Files are under `theories/`; a
 library file named as `X*.v` stands for its family. The table is
 updated by the batch that adds a feature, moves one into a library, or
-restates one; `scripts/check_map.py` does not read it.
+restates one; `scripts/check_map.py` fails on a path in its
+library column that names no file, directory or family of files in
+the tree, and reads nothing else of it.
 
 | Feature | Systems | Library file | Restated in |
 | --- | --- | --- | --- |

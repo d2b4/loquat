@@ -195,6 +195,13 @@ Ended.
 | C3. Two certificates (`Circle/`) | present | absent | absent | absent | absent | n/a | present |
 | C4. An explicit index (`Universes/`) | present | absent | absent | absent | absent | n/a | present |
 
+## Features and their libraries
+
+| Feature | Systems | Library file | Restated in |
+| --- | --- | --- | --- |
+| Missing | C1a | `Certificates/Missing.v`, `Certificates/None*.v`, `NoSuchDir/`, `Certificates/Bad.v` | — |
+| Not paths | C1b | `name`, `*Prop.v` | — |
+
 ## Coherence defects
 
 None.

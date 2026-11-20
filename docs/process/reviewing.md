@@ -58,6 +58,10 @@ module's statements instead of reading it, as in any batch.
   or listing lemmas or files.
 - Imports: each file under review imports exactly what it needs and
   nothing else (owner, 2026-11-06; "Testing an import", below).
+- Every `boundary:` line that `scripts/near-copy-pairs.txt` gained
+  since the last review, whatever its section (owner's recommendations
+  of 2026-11-16, item 10): `git log -p` on that file since the last
+  `Review:` commit lists them.
 
 ## What counts as a finding
 
@@ -73,6 +77,8 @@ module's statements instead of reading it, as in any batch.
 - An import that a file does not need, where removing it spares the
   file modules it loads by no other route. The fix takes the import
   out.
+- A `boundary:` line whose reason every copy could give, and which so
+  says nothing of why this pair cannot share a library file.
 - A map row whose notes break the map's "Notes" rule.
 - A map cell whose state no longer matches its files, or a ledger row
   or backlog line that is stale.

@@ -139,6 +139,25 @@ def certificate(root, entry):
     return None if ty is None else (" ".join(ty.split()), imports)
 
 
+def feature_files(lines):
+    """Each path in the library column of the map's table
+    "Features and their libraries": every backticked text in that cell
+    with a "/" in it, a path under theories/. A path ending in "/" names
+    a directory, and one with "*" a family of files (the table's
+    preamble); a backticked text without "/" is a name, not a path."""
+    out, inside = [], False
+    for line in lines:
+        if line.startswith("## "):
+            inside = line.strip() == "## Features and their libraries"
+        elif inside and line.startswith("| "):
+            cells = line.split("|")
+            if len(cells) < 5 or cells[1].strip() in ("Feature", "---"):
+                continue
+            for path in re.findall(r"`([^`]*/[^`]*)`", cells[3]):
+                out.append(path)
+    return out
+
+
 def map_cells(lines):
     """Each cell's state, by "<row key> <property>"."""
     state = {}
@@ -241,7 +260,22 @@ def run(root, pending=None, exceptions=None):
     def warn(msg):
         print(f"map: warning: {msg}", file=sys.stderr)
 
-    lines = system_lines(read_lines(os.path.join(root, MAP)))
+    all_lines = read_lines(os.path.join(root, MAP))
+    lines = system_lines(all_lines)
+
+    # Every library file that the features table names exists under
+    # theories/ (owner's recommendations of 2026-11-16, item 10): a
+    # file, a directory, or a family "X*.v" with at least one member.
+    for path in feature_files(all_lines):
+        full = os.path.join(root, "theories", path)
+        if path.endswith("/"):
+            found = os.path.isdir(full)
+        elif "*" in path:
+            found = any(os.path.isfile(f) for f in glob.glob(full))
+        else:
+            found = os.path.isfile(full)
+        if not found:
+            report(f"the features table names theories/{path}, which the tree does not have")
 
     # Notes rule (system-map.md, "Notes").
     for key, n in note_lines(lines):

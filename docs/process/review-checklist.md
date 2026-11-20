@@ -15,7 +15,8 @@ import outside the import table, a duplicate or copied file or a
 top-level lemma stated twice in one system that no list file holds, a
 plan line that says a part landed, a map row over
 the notes limit, a `present` cell without its audit entries and
-certificates, and a headline theorem that depends on an axiom.
+certificates, a library path in the map's features table that the
+tree does not have, and a headline theorem that depends on an axiom.
 
 ## Every batch
 
