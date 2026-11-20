@@ -1040,4 +1040,22 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-No defect is open.
+- The feature pilot's base files hold two subjects over the line
+  guideline (review of section 7 of 2026-11-20):
+  `LibCubical/Features/Base.v` (293 lines) and
+  `LibCubical/FeatureClasses/Base.v` (283) state the base syntax with
+  the operations derived from it, and then the laws of the base's
+  operations as predicates, the tactics and hint databases that prove
+  each former's cases, and the variables' cases, which grew past 250
+  lines with part (p4d)'s substitution laws. `docs/standards/file-layout.md`
+  splits syntax from stability lemmas. Fixing it gains files of one
+  subject each, a former's syntax readable without its laws. What
+  builds on it: every former's file of both versions (`Kan.v`,
+  `Bool.v`, `Pi.v`, `Univ.v`, `BoolCode.v`, `PiCode.v`) and the
+  products, and each later layer of part (p4), whose renaming and
+  fundamental-lemma cases will add to the laws. The fix, one batch:
+  move the predicates, tactics, hints and variables' cases of each
+  `Base.v` into a new `BaseLaws.v` beside it, which exports `Base.v`,
+  and have each former's file export `BaseLaws.v` in place of
+  `Base.v`, no statement changing; the pilot's measures count the two
+  new headers.
