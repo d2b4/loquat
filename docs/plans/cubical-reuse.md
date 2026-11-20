@@ -578,13 +578,10 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     syntax layer: its module types and each former's cases of the laws
     of C5's `SyntaxLaws.v` in `theories/LibCubical/Features/`, its
     products in `theories/FeaturePilot_Modules/`.
-    - (p4c) Version (iii), one syntax indexed by a feature record, at
-      the same layer: its syntax and laws in a subdirectory of
-      `theories/LibCubical/` of their own, its products, feature sets,
-      in `theories/FeaturePilot_Indexed/`.
-    - The parts after (p4c), through the per-former laws of the typing
-      and one shared case, are planned from the three versions'
-      measures at the syntax layer.
+    - The parts after the syntax layer, through the per-former laws of
+      the typing and one shared case, are planned from the three
+      versions' measures at the syntax layer, which the commit
+      messages of their batches give.
     Each version's shared files are under `theories/LibCubical/`, where
     a module type's `Parameter Inline` fields are allowed, and its
     products in a directory of their own with no map row (reading of

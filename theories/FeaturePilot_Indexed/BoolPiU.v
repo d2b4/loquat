@@ -1,0 +1,75 @@
+(** The feature pilot's product of booleans and Π with their codes in
+    the universes, over C1a-Conj's interval, as a feature set of the
+    indexed syntax: its types, terms and constructors, each guard
+    discharged, and the laws of its substitution of dimension terms and
+    renaming of term variables, each the library's at this feature set.
+
+    Source: Written here, following C5's [Syntax.v] and [SyntaxLaws.v]
+    (CartesianTarget), whose constructors and laws these are at this
+    product's formers, and Angiuli, Brunerie, Coquand, Harper, Hou
+    (Favonia) and Licata, Syntax and models of Cartesian cubical type
+    theory, Mathematical Structures in Computer Science 31, 2021,
+    published version, §2.3 (dimension substitution and its composition
+    law, p. 436). Part (p4) of the reuse plan, version (iii): one syntax
+    indexed by a feature record.
+
+    System: FeaturePilot_Indexed. Layer: syntax.
+
+    License: MIT. *)
+
+From Loquat.LibCubical.FeatureIndexed Require Import SyntaxLaws.
+From Loquat.FeaturePilot_Indexed Require Import Intervals.
+
+Module BoolPiU.
+
+Definition F : Features :=
+  {| fint := C1aConj.interval;
+     has_bool := true; has_pi := true; has_univ := true |}.
+
+(** * Types and terms *)
+
+Notation ty := (ty F).
+Notation tm := (tm F).
+Notation TBool := (TBool F eq_refl).
+Notation TPi := (TPi F eq_refl).
+Notation TU := (TU F eq_refl).
+Notation TEl := (TEl F eq_refl).
+Notation var := (var F).
+Notation com := (com F).
+Notation abort := (abort F).
+Notation tsplit := (tsplit F).
+Notation ttrue := (ttrue F eq_refl).
+Notation tfalse := (tfalse F eq_refl).
+Notation tif := (tif F eq_refl).
+Notation lam := (lam F eq_refl).
+Notation app := (app F eq_refl).
+Notation cU := (cU F eq_refl).
+Notation clift := (clift F eq_refl).
+Notation cbool := (cbool F eq_refl eq_refl).
+Notation cpi := (cpi F eq_refl eq_refl).
+
+(** * Laws of the substitution of dimension terms *)
+
+Definition ty_dsubst_ext := ty_dsubst_ext (F := F).
+Definition tm_dsubst_ext := tm_dsubst_ext (F := F).
+Definition ty_dsubst_id := ty_dsubst_id (F := F).
+Definition tm_dsubst_id := tm_dsubst_id (F := F).
+Definition ty_dsubst_comp := ty_dsubst_comp (F := F).
+Definition tm_dsubst_comp := tm_dsubst_comp (F := F).
+
+(** * Laws of the renaming of term variables *)
+
+Definition ty_ren_ext := ty_ren_ext (F := F).
+Definition tm_ren_ext := tm_ren_ext (F := F).
+Definition ty_ren_comp := ty_ren_comp (F := F).
+Definition tm_ren_comp := tm_ren_comp (F := F).
+Definition ty_dsubst_ren := ty_dsubst_ren (F := F).
+Definition tm_dsubst_ren := tm_dsubst_ren (F := F).
+
+(** The laws rewrite as equations, and the constructors compute. *)
+Example dsubst_id_rewrites A : ty_dsubst dvar (TPi A A) = TPi A A.
+Proof. rewrite ty_dsubst_id; reflexivity. Qed.
+Example ren_lam xi t : tm_ren xi (lam t) = lam (tm_ren (up_ren xi) t).
+Proof. reflexivity. Qed.
+
+End BoolPiU.

@@ -135,6 +135,12 @@ of one class per former: each product's closed syntax, its instances
 of the classes in `LibCubical/FeatureClasses/`, and the proofs that
 assemble their cases. It has no map row, for the same reason.
 
+`FeaturePilot_Indexed` holds the same pilot's products in its version
+of one syntax indexed by a feature record: the interval's values,
+and each product's feature set with its names defined at it, over the
+syntax and laws in `LibCubical/FeatureIndexed/`. It has no map row,
+for the same reason.
+
 `CartesianGlue_Plain` is C2-Plain, the variant that runs the
 experiment "Lifting plainness from C2's Dec": C2's fragment of
 booleans, `if` and Glue types, over C2's terms with its own judgments,

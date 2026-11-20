@@ -58,6 +58,9 @@ The rows are kept in the files of `ledger/`, one per system:
 - [`ledger/FeaturePilot_Classes.md`](ledger/FeaturePilot_Classes.md):
   the products of the feature pilot in its version of one class per
   former.
+- [`ledger/FeaturePilot_Indexed.md`](ledger/FeaturePilot_Indexed.md):
+  the products of the feature pilot in its version of one syntax
+  indexed by a feature record.
 - [`ledger/FeaturePilot_Modules.md`](ledger/FeaturePilot_Modules.md):
   the products of the feature pilot in its version of one module type
   per former.

@@ -125,6 +125,21 @@ dates in [decisions-archive.md](decisions-archive.md).
   stops being cheap at (p5), when the adopted version's files become
   the library's. This entry leaves with (p4).
 
+- 2026-11-20: decided under the reversible-decision rule; the owner
+  may overturn it. The guard form of part (p4)'s version (iii), which
+  the plan leaves to the pilot: (a) a boolean equation `b = true` in
+  `Prop`; (b) a proposition in `SProp`, definitionally irrelevant.
+  Chosen: (a). A scratch build of the syntax laws with (b) left every
+  guarded case open, since `f_equal` cannot state an equation of
+  `SProp` proofs, while with (a) C5's proofs build unchanged; (a)'s
+  cost, that two proofs of one guard are equal only propositionally
+  (by `Eqdep_dec` on `bool`, with no axiom), falls on a later layer
+  that compares terms built at different proofs, and none does yet.
+  Reversing it costs changing one definition (`On`) and the products'
+  `eq_refl`s, and a tactic for the guarded cases; it stops being cheap
+  once a later layer of version (iii) builds on the guards' proofs.
+  This entry leaves with (p4).
+
 ## Reversible decisions on process
 
 - 2026-11-20: decided under the reversible-decision rule; the owner
