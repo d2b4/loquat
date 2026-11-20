@@ -20,12 +20,11 @@ docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
   decision of 2026-11-20 (`docs/process/decisions.md`): `ua`'s line
   (`CartesianTarget/UaTyping.v`) paired with a line of equivalences
   from the identity to the given one. Split:
-  - (u4b) The line of equivalences: under `i`, the function
-    `x ↦ glue [(i = 0) ↦ x, (i = 1) ↦ e x] (e x)` into `ua`'s line,
-    its proof of `is_equiv` the coercion from `i = 0` of the
-    identity's, corrected at `(i = 0) ∨ (i = 1)` by
-    `CartesianTarget/UaContrProp.v`'s `is_equiv_ext`; typed, and
-    equal to `id_equiv` at `i = 0` and to `e` at `i = 1`.
+  - (u4b) The line of equivalences, split:
+    - (u4b2) Its proof of `is_equiv`: the coercion from `i = 0` of the
+      identity's, corrected at `(i = 0) ∨ (i = 1)` by
+      `CartesianTarget/UaContrProp.v`'s `is_equiv_ext`; the pair typed,
+      and equal to `id_equiv` at `i = 0` and to `e` at `i = 1`.
   - (u4c) The contractibility: centre `(b, id_equiv)`, contraction to
     `y` the line of pairs of `ua b (fst y) (snd y)`'s code and (u4b)'s
     equivalence, its ends by Σ's, Π's and the path's η.

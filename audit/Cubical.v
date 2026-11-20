@@ -2163,6 +2163,13 @@ Print Assumptions Loquat.CartesianTarget.UaContrProp.contr_ext_typed.
 Print Assumptions Loquat.CartesianTarget.UaContrProp.pi_contr_ext_typed.
 Print Assumptions Loquat.CartesianTarget.UaContrProp.is_equiv_ext_typed.
 
+From Loquat.CartesianTarget Require UaFunLine.
+
+Print Assumptions Loquat.CartesianTarget.UaFunLine.ua_glue_typed.
+Print Assumptions Loquat.CartesianTarget.UaFunLine.ua_fun_typed.
+Print Assumptions Loquat.CartesianTarget.UaFunLine.ua_fun_end0.
+Print Assumptions Loquat.CartesianTarget.UaFunLine.ua_fun_end1.
+
 From Loquat.CartesianTarget Require Consistency ConsistencyEmpty.
 
 Print Assumptions Loquat.CartesianTarget.Consistency.consistency.

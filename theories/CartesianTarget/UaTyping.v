@@ -54,6 +54,48 @@ Proof.
   apply CartesianInterval_Conj.Stability.cof_le_incl; intros x [<- | [<- | []]]; cbn; auto.
 Qed.
 
+(** Close an inclusion of explicit lists of cofibrations. *)
+Local Ltac inc_cof := intros ? ?; simpl in *; tauto.
+
+(** The line's parts at any context, for codes [b] and [X] and an
+    equivalence [e] from [El b] to [El X]: the system of codes [b] and
+    [X], and the system of equivalences [e] and the identity, into
+    [El X]. *)
+Lemma ua_parts_at psi G l b X e :
+  has_ty psi G b (TU l) -> has_ty psi G X (TU l) -> has_ty psi G e (equiv (TEl b) (TEl X)) ->
+  has_ty (cor ua_c0 ua_c1 :: psi) G (tsplit ua_c0 b ua_c1 X) (TU l) /\
+  has_ty (cor ua_c0 ua_c1 :: psi) G (tsplit ua_c0 e ua_c1 (id_equiv (TEl X)))
+    (equiv (TEl (tsplit ua_c0 b ua_c1 X)) (TEl X)).
+Proof.
+  intros Hb HX He.
+  pose proof (has_ty_wf_ctx _ _ _ _ Hb) as HG.
+  assert (HU : wf_ty (cor ua_c0 ua_c1 :: psi) G (TU l)) by (apply W_U, wf_ctx_cof_weaken, HG).
+  assert (Ht : has_ty (cor ua_c0 ua_c1 :: psi) G (tsplit ua_c0 b ua_c1 X) (TU l)).
+  { apply T_split; [apply CartesianInterval_Conj.Entailment.E_hyp; now left | exact HU |
+      eapply has_ty_incl; [exact Hb | inc_cof] | eapply has_ty_incl; [exact HX | inc_cof] |].
+    apply (E_trans _ _ _ abort); [| apply E_sym]; apply E_absurd; try apply ua_bot.
+    all: eapply has_ty_incl; [eassumption | inc_cof]. }
+  split; [exact Ht |].
+  assert (HEX : forall psi', List.incl psi psi' -> wf_ty psi' G (TEl X))
+    by (intros psi' Hi; apply (W_El _ _ l); eapply has_ty_incl; [exact HX | exact Hi]).
+  assert (He0 : has_ty (ua_c0 :: cor ua_c0 ua_c1 :: psi) G e (equiv (TEl (tsplit ua_c0 b ua_c1 X)) (TEl X))).
+  { apply (T_conv _ _ _ (equiv (TEl b) (TEl X))); [eapply has_ty_incl; [exact He | inc_cof] |].
+    apply equiv_eq; [apply (W_El _ _ l); eapply has_ty_incl; [exact Hb | inc_cof] | apply HEX; inc_cof | |
+      apply TE_refl, HEX; inc_cof].
+    apply (TE_El _ _ l), E_sym, E_split_l; [eapply has_ty_incl; [exact Ht | inc_cof] |].
+    apply CartesianInterval_Conj.Entailment.E_hyp; now left. }
+  assert (Hi1 : has_ty (ua_c1 :: cor ua_c0 ua_c1 :: psi) G (id_equiv (TEl X))
+    (equiv (TEl (tsplit ua_c0 b ua_c1 X)) (TEl X))).
+  { apply (T_conv _ _ _ (equiv (TEl X) (TEl X))); [apply id_equiv_typed, HEX; inc_cof |].
+    apply equiv_eq; [apply HEX; inc_cof | apply HEX; inc_cof | | apply TE_refl, HEX; inc_cof].
+    apply (TE_El _ _ l), E_sym, E_split_r; [eapply has_ty_incl; [exact Ht | inc_cof] |].
+    apply CartesianInterval_Conj.Entailment.E_hyp; now left. }
+  apply T_split; [apply CartesianInterval_Conj.Entailment.E_hyp; now left | | exact He0 | exact Hi1 |].
+  - apply IdentityEquivTyping.equiv_wf; [apply (W_El _ _ l), Ht | apply HEX; inc_cof].
+  - apply (E_trans _ _ _ abort); [| apply E_sym]; apply E_absurd; try apply ua_bot.
+    all: eapply has_ty_incl; [eassumption | inc_cof].
+Qed.
+
 (** The line's parts, typed under its dimension: the base [b], the
     system of codes [a] and [b], and the system of equivalences [e] and
     the identity, into the base. *)
@@ -71,44 +113,7 @@ Proof.
   pose proof (has_ty_dshift _ _ _ _ He) as He'.
   cbn [ty_dshift ty_dsubst] in Ha', Hb'.
   unfold ty_dshift in He'; rewrite ComGlueLaws.ty_dsubst_equiv in He'; cbn [ty_dsubst] in He'.
-  set (p := cshift_ctx phi) in *; set (G := dshift_ctx Gamma) in *.
-  set (a' := tm_dshift a) in *; set (b' := tm_dshift b) in *; set (e' := tm_dshift e) in *.
-  change (has_ty p G e' (equiv (TEl a') (TEl b'))) in He'.
-  pose proof (has_ty_wf_ctx _ _ _ _ Ha') as HG.
-  assert (HU : forall psi, CartesianInterval_Conj.Stability.cof_le psi p -> wf_ty psi G (TU l))
-    by (intros psi Hle; apply W_U, (proj1 judg_cof_le _ _ HG _ Hle)).
-  assert (Hle2 : forall x y, CartesianInterval_Conj.Stability.cof_le (x :: y :: p) p).
-  { intros x y; apply CartesianInterval_Conj.Stability.cof_le_incl; intros z Hz; right; right; exact Hz. }
-  assert (Hle1 : forall x, CartesianInterval_Conj.Stability.cof_le (x :: p) p).
-  { intros x; apply CartesianInterval_Conj.Stability.cof_le_incl; intros z Hz; right; exact Hz. }
-  assert (Ht : has_ty (cor ua_c0 ua_c1 :: p) G (tsplit ua_c0 a' ua_c1 b') (TU l)).
-  { apply T_split; [apply CartesianInterval_Conj.Entailment.E_hyp; now left | apply HU, Hle1 |
-      apply (ua_has_ty_le _ _ _ _ _ Ha'), Hle2 | apply (ua_has_ty_le _ _ _ _ _ Hb'), Hle2 |].
-    apply (E_trans _ _ _ abort); [| apply E_sym]; apply E_absurd; try apply ua_bot.
-    all: apply (ua_has_ty_le _ p); [assumption |].
-    all: apply CartesianInterval_Conj.Stability.cof_le_incl; intros z Hz; right; right; right; exact Hz. }
-  set (t := tsplit ua_c0 a' ua_c1 b') in *.
-  assert (Hb1 : forall psi, CartesianInterval_Conj.Stability.cof_le psi p -> wf_ty psi G (TEl b'))
-    by (intros psi Hle; apply (W_El _ _ l), (ua_has_ty_le _ _ _ _ _ Hb' Hle)).
-  assert (Hf : has_ty (cor ua_c0 ua_c1 :: p) G (tsplit ua_c0 e' ua_c1 (id_equiv (TEl b'))) (equiv (TEl t) (TEl b'))).
-  { assert (Hwf : wf_ty (cor ua_c0 ua_c1 :: p) G (equiv (TEl t) (TEl b')))
-      by (apply IdentityEquivTyping.equiv_wf; [apply (W_El _ _ l), Ht | apply Hb1, Hle1]).
-    assert (He0 : has_ty (ua_c0 :: cor ua_c0 ua_c1 :: p) G e' (equiv (TEl t) (TEl b'))).
-    { apply (T_conv _ _ _ (equiv (TEl a') (TEl b'))); [apply (ua_has_ty_le _ _ _ _ _ He'), Hle2 |].
-      apply equiv_eq; [apply (W_El _ _ l), (ua_has_ty_le _ _ _ _ _ Ha'), Hle2 | apply Hb1, Hle2 | | apply TE_refl, Hb1, Hle2].
-      apply (TE_El _ _ l), E_sym, E_split_l; [apply (ua_has_ty_le _ _ _ _ _ Ht), CartesianInterval_Conj.Stability.cof_le_tl |].
-      apply CartesianInterval_Conj.Entailment.E_hyp; now left. }
-    assert (Hi1 : has_ty (ua_c1 :: cor ua_c0 ua_c1 :: p) G (id_equiv (TEl b')) (equiv (TEl t) (TEl b'))).
-    { apply (T_conv _ _ _ (equiv (TEl b') (TEl b'))); [apply id_equiv_typed, Hb1, Hle2 |].
-      apply equiv_eq; [apply Hb1, Hle2 | apply Hb1, Hle2 | | apply TE_refl, Hb1, Hle2].
-      apply (TE_El _ _ l), E_sym, E_split_r; [apply (ua_has_ty_le _ _ _ _ _ Ht), CartesianInterval_Conj.Stability.cof_le_tl |].
-      apply CartesianInterval_Conj.Entailment.E_hyp; now left. }
-    apply T_split; [apply CartesianInterval_Conj.Entailment.E_hyp; now left | exact Hwf | exact He0 | exact Hi1 |].
-    apply (E_trans _ _ _ abort); [| apply E_sym]; apply E_absurd; try apply ua_bot.
-    + apply (ua_has_ty_le _ _ _ _ _ He0), CartesianInterval_Conj.Stability.cof_le_tl.
-    + apply (ua_has_ty_le _ _ _ _ _ Hi1), CartesianInterval_Conj.Stability.cof_le_incl.
-      intros w [<- | Hw]; [now left | right; right; exact Hw]. }
-  exact (Logic.conj Hb' (Logic.conj Ht Hf)).
+  split; [exact Hb' |]; exact (ua_parts_at _ _ _ _ _ _ Ha' Hb' He').
 Qed.
 
 (** The line is a code under its dimension. *)
