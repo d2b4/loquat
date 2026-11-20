@@ -2131,6 +2131,16 @@ Print Assumptions Loquat.CartesianTarget.UaFiberExtend.fib_extend_typed.
 Print Assumptions Loquat.CartesianTarget.UaUnglueEquiv.unglue_contr_typed.
 Print Assumptions Loquat.CartesianTarget.UaUnglueEquiv.unglue_is_equiv_typed.
 Print Assumptions Loquat.CartesianTarget.UaUnglueEquiv.unglue_equiv_typed.
+Print Assumptions Loquat.CartesianTarget.UaFiberExtend.fib_glue_typed.
+
+From Loquat.CartesianTarget Require UaUnglueFace UaContrExt.
+
+Print Assumptions Loquat.CartesianTarget.UaUnglueFace.unglue_fun_face.
+Print Assumptions Loquat.CartesianTarget.UaUnglueFace.unglue_fiber_face.
+Print Assumptions Loquat.CartesianTarget.UaUnglueFace.wglue_pair_face.
+Print Assumptions Loquat.CartesianTarget.UaUnglueFace.unglue_centre_face.
+Print Assumptions Loquat.CartesianTarget.UaContrExt.unglue_contr_ext_typed.
+Print Assumptions Loquat.CartesianTarget.UaContrExt.unglue_contr_ext_face.
 
 From Loquat.CartesianTarget Require Consistency ConsistencyEmpty.
 

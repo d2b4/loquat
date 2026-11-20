@@ -3,10 +3,13 @@
     [c] of the fiber of [unglue_fun a f] over [v] extended to a total
     element [fib_extend a T f B v c x] of that fiber, equal to [x] where
     [c] holds ([fib_extend_typed]). Where [a] holds, [x]'s parts are in
-    the fiber of [f] ([fib_pair_face]); Lemma 7's operation, the
-    contraction of [f]'s fiber extended from them ([fib_extend_h]),
-    gives the element [h] of UaWeakGlue.v's [wglue_path], whose tube on
-    [c] is [x]'s path.
+    the fiber of [f] ([fib_pair_face]). Any element [h] of [f]'s fiber
+    where [a] holds that is [x] where [c] holds also gives one
+    ([fib_glue], [fib_glue_typed]): the weak glue [wglue_path] of
+    UaWeakGlue.v at [h], whose tube on [c] is [x]'s path. Lemma 7's
+    operation, the contraction of [f]'s fiber extended from [x]'s parts
+    ([fib_extend_h]), is such an [h]; part (u3a) takes another
+    (UaContrExt.v).
 
     Source: Written here, following Cohen, Coquand, Huber and Mörtberg,
     Cubical Type Theory: a constructive interpretation of the univalence
@@ -34,10 +37,14 @@ Local Ltac inc_cof := intros ? ?; rewrite ?cshift_ctx_cons in *; simpl in *; tau
 Definition fib_extend_h (T : ty) (f : tm) (B : ty) (v : tm) (c : cof) (x : tm) : tm :=
   contr_extend (hfiber T B (equiv_fun f) v) (app (snd f) v) c (pair (fst x) (snd x)).
 
-(** Theorem 9's [(b̃, α̃)] at the partial element [x]. *)
+(** Theorem 9's [(b̃, α̃)] at the partial element [x], from an element
+    [h] of [f]'s fiber where [a] holds that extends [x]. *)
+Definition fib_glue (a : cof) (f : tm) (B : ty) (h v : tm) (c : cof) (x : tm) : tm :=
+  pair (wglue_path a f B h v c (snd x)) (wglue_path_line a f B h v c (snd x)).
+
+(** At Lemma 7's operation. *)
 Definition fib_extend (a : cof) (T : ty) (f : tm) (B : ty) (v : tm) (c : cof) (x : tm) : tm :=
-  pair (wglue_path a f B (fib_extend_h T f B v c x) v c (snd x))
-    (wglue_path_line a f B (fib_extend_h T f B v c x) v c (snd x)).
+  fib_glue a f B (fib_extend_h T f B v c x) v c x.
 
 
 (** The parts of a partial element [x] of [unglue_fun]'s fiber. *)
@@ -84,8 +91,83 @@ Proof.
   - rewrite ty_dsubst1_shift; apply Typing.E_refl; exact Hv.
 Qed.
 
-(** Theorem 9 with Lemma 7: a partial element [x] of [unglue_fun]'s
-    fiber over [v] on [c] extended to a total one, equal to [x] on [c]. *)
+(** Where [a] and [c] hold, [h]'s parts are [x]'s, the premises of
+    UaWeakGlue.v's lemmas. *)
+Lemma fib_glue_eqs phi Gamma a T f B h v c x :
+  wf_ty phi Gamma (TGlue a T f B) -> has_ty phi Gamma v B ->
+  has_ty (c :: phi) Gamma x (hfiber (TGlue a T f B) B (unglue_fun a f) v) ->
+  tm_eq (c :: a :: phi) Gamma h (pair (fst x) (snd x)) (hfiber T B (equiv_fun f) v) ->
+  tm_eq (c :: a :: phi) Gamma (fst h) (fst x) T /\
+  tm_eq (c :: a :: phi) Gamma (snd h) (snd x) (TPath (ty_dshift B) (app (equiv_fun f) (fst h)) v).
+Proof.
+  intros HG Hv Hx Eh0.
+  assert (HGca : wf_ty (c :: a :: phi) Gamma (TGlue a T f B)) by (eapply wf_ty_incl; [exact HG | inc_cof]).
+  assert (Hxca : has_ty (c :: a :: phi) Gamma x (hfiber (TGlue a T f B) B (unglue_fun a f) v))
+    by (eapply has_ty_incl; [exact Hx | inc_cof]).
+  assert (Hvca : has_ty (c :: a :: phi) Gamma v B) by (eapply has_ty_incl; [exact Hv | inc_cof]).
+  destruct (fib_pair_face _ _ _ _ _ _ _ _ HGca ltac:(apply E_hyp; right; now left) Hvca Hxca)
+    as (HTca & HPca & H1a & H2a).
+  try rewrite hfiber_def in Eh0; unfold hfiber in Eh0.
+  rewrite <- hfiber_path_ty in H2a.
+  pose proof (Typing.E_fst_beta _ _ _ _ _ _ HTca HPca H1a H2a) as Ef1.
+  pose proof (Typing.E_snd_beta _ _ _ _ _ _ HTca HPca H1a H2a) as Es1.
+  assert (Ef : tm_eq (c :: a :: phi) Gamma (fst h) (fst x) T)
+    by exact (E_trans _ _ _ _ _ _ (Typing.E_fst _ _ _ _ _ _ Eh0) Ef1).
+  assert (Eh : tm_eq (c :: a :: phi) Gamma (snd h) (snd x)
+    (TPath (ty_dshift B) (app (equiv_fun f) (fst h)) v)).
+  { rewrite <- hfiber_path_ty.
+    pose proof (ty_eq_subst1_arg _ _ _ _ _ _ (wf_ty_wf_ctx _ _ _ HTca) HPca H1a (E_sym _ _ _ _ _ Ef)) as TE.
+    exact (E_trans _ _ _ _ _ _ (Typing.E_snd _ _ _ _ _ _ Eh0) (Typing.E_conv _ _ _ _ _ _ Es1 TE)). }
+  split; [exact Ef | exact Eh].
+Qed.
+
+(** Theorem 9: a partial element [x] of [unglue_fun]'s fiber over [v]
+    on [c] extended to a total one, equal to [x] on [c], given an
+    element [h] of [f]'s fiber where [a] holds, equal to [x]'s parts
+    where both hold. *)
+Lemma fib_glue_typed phi Gamma a T f B h v c x :
+  wf_ty phi Gamma (TGlue a T f B) -> has_ty phi Gamma v B ->
+  has_ty (c :: phi) Gamma x (hfiber (TGlue a T f B) B (unglue_fun a f) v) ->
+  has_ty (a :: phi) Gamma h (hfiber T B (equiv_fun f) v) ->
+  tm_eq (c :: a :: phi) Gamma h (pair (fst x) (snd x)) (hfiber T B (equiv_fun f) v) ->
+  has_ty phi Gamma (fib_glue a f B h v c x) (hfiber (TGlue a T f B) B (unglue_fun a f) v) /\
+  tm_eq (c :: phi) Gamma (fib_glue a f B h v c x) x (hfiber (TGlue a T f B) B (unglue_fun a f) v).
+Proof.
+  intros HG Hv Hx Hh Eh0; destruct (wf_glue_inv _ _ _ _ _ _ HG) as (HB & HT & Hf).
+  assert (HGc : wf_ty (c :: phi) Gamma (TGlue a T f B)) by (eapply wf_ty_incl; [exact HG | inc_cof]).
+  assert (Hvc := has_ty_cof_weaken _ c _ _ _ Hv).
+  destruct (fib_parts _ _ _ _ _ _ _ _ HGc Hvc Hx) as (H1 & H2 & H3).
+  destruct (fib_glue_eqs _ _ _ _ _ _ _ _ _ _ HG Hv Hx Eh0) as [Ef Eh].
+  pose proof (has_ty_wglue_path _ _ _ _ _ _ _ _ _ _ _ HG Hh Hv H2 Eh) as Hw.
+  pose proof (has_ty_wglue_path_line _ _ _ _ _ _ _ _ _ _ _ HG Hh Hv H2 Eh) as HL.
+  pose proof (hfiber_wf _ _ _ _ _ _ HG HB (has_ty_unglue_fun _ _ _ _ _ _ HG) Hv) as HF.
+  try rewrite hfiber_def in HF |- *; unfold hfiber in HF |- *.
+  destruct (wf_sigma_inv _ _ _ _ HF) as [_ HP].
+  split.
+  - unfold fib_glue; apply Typing.T_pair; [exact HG | exact HP | exact Hw |].
+    rewrite hfiber_path_ty; apply (Typing.T_conv _ _ _ _ _ HL), Typing.TE_path.
+    + apply Typing.TE_refl, wf_ty_dshift; exact HB.
+    + rewrite ty_dsubst1_shift; apply E_sym, (unglue_fun_app _ _ _ T); [exact HG | exact Hw].
+    + rewrite ty_dsubst1_shift; apply Typing.E_refl; exact Hv.
+  - pose proof (wglue_path_face _ _ _ _ _ _ _ _ _ _ _ HG Hh Hv H1 H3 Eh Ef) as Ew.
+    pose proof (wglue_path_line_face _ _ _ _ _ _ _ _ _ _ _ HG Hh Hv H1 H3 Eh Ef) as EL.
+    assert (Hwc : has_ty (c :: phi) Gamma (wglue_path a f B h v c (snd x)) (TGlue a T f B))
+      by (eapply has_ty_incl; [exact Hw | inc_cof]).
+    assert (Eu : tm_eq (c :: phi) Gamma (unglue a f (fst x))
+      (app (unglue_fun a f) (wglue_path a f B h v c (snd x))) B).
+    { apply E_sym, (E_trans _ _ _ _ _ _ (unglue_fun_app _ _ _ T _ _ _ HGc Hwc)).
+      apply (Typing.E_unglue _ _ _ _ T); [exact Hwc | apply E_hyp; now left | apply E_hyp; now left | | exact Ew].
+      apply Typing.E_refl; eapply has_ty_incl; [exact Hf | inc_cof]. }
+    unfold fib_glue.
+    apply (E_trans _ _ _ (pair (fst x) (snd x))); [| apply E_sym, Typing.E_pair_eta; exact Hx].
+    apply Typing.E_pair; [exact HGc | eapply wf_ty_incl; [exact HP | inc_cof] | exact Ew |].
+    rewrite hfiber_path_ty; apply (Typing.E_conv _ _ _ _ _ _ EL), Typing.TE_path.
+    + apply Typing.TE_refl, wf_ty_dshift; eapply wf_ty_incl; [exact HB | inc_cof].
+    + rewrite ty_dsubst1_shift; exact Eu.
+    + rewrite ty_dsubst1_shift; apply Typing.E_refl; exact Hvc.
+Qed.
+
+(** Theorem 9 with Lemma 7: the extension at Lemma 7's operation. *)
 Lemma fib_extend_typed phi Gamma a T f B v c x :
   wf_ty phi Gamma (TGlue a T f B) -> has_ty phi Gamma v B ->
   has_ty (c :: phi) Gamma x (hfiber (TGlue a T f B) B (unglue_fun a f) v) ->
@@ -93,10 +175,6 @@ Lemma fib_extend_typed phi Gamma a T f B v c x :
   tm_eq (c :: phi) Gamma (fib_extend a T f B v c x) x (hfiber (TGlue a T f B) B (unglue_fun a f) v).
 Proof.
   intros HG Hv Hx; destruct (wf_glue_inv _ _ _ _ _ _ HG) as (HB & HT & Hf).
-  assert (HGc : wf_ty (c :: phi) Gamma (TGlue a T f B)) by (eapply wf_ty_incl; [exact HG | inc_cof]).
-  assert (Hvc := has_ty_cof_weaken _ c _ _ _ Hv).
-  destruct (fib_parts _ _ _ _ _ _ _ _ HGc Hvc Hx) as (H1 & H2 & H3).
-  (* the fiber of [f] where [a] holds *)
   assert (Hva := has_ty_cof_weaken _ a _ _ _ Hv).
   pose proof (has_ty_equiv_contr _ _ _ _ _ _ Hf Hva) as Hk.
   pose proof (hfiber_wf _ _ _ _ _ _ HT (wf_ty_cof_le _ _ _ HB _ (cof_le_tl _ _))
@@ -111,44 +189,5 @@ Proof.
   { try rewrite hfiber_def; unfold hfiber; apply Typing.T_pair; try assumption.
     now rewrite hfiber_path_ty. }
   destruct (has_ty_contr_extend _ _ _ _ _ _ HFf Hk Hxf) as [Hh Eh0].
-  fold (fib_extend_h T f B v c x) in Hh, Eh0.
-  set (h := fib_extend_h T f B v c x) in *.
-  try rewrite hfiber_def in Eh0; unfold hfiber in Eh0.
-  rewrite <- hfiber_path_ty in H2a.
-  pose proof (Typing.E_fst_beta _ _ _ _ _ _ HTca HPca H1a H2a) as Ef1.
-  pose proof (Typing.E_snd_beta _ _ _ _ _ _ HTca HPca H1a H2a) as Es1.
-  assert (Ef : tm_eq (c :: a :: phi) Gamma (fst h) (fst x) T)
-    by exact (E_trans _ _ _ _ _ _ (Typing.E_fst _ _ _ _ _ _ Eh0) Ef1).
-  assert (Eh : tm_eq (c :: a :: phi) Gamma (snd h) (snd x)
-    (TPath (ty_dshift B) (app (equiv_fun f) (fst h)) v)).
-  { rewrite <- hfiber_path_ty.
-    pose proof (ty_eq_subst1_arg _ _ _ _ _ _ (wf_ty_wf_ctx _ _ _ HTca) HPca H1a (E_sym _ _ _ _ _ Ef)) as TE.
-    exact (E_trans _ _ _ _ _ _ (Typing.E_snd _ _ _ _ _ _ Eh0) (Typing.E_conv _ _ _ _ _ _ Es1 TE)). }
-  pose proof (has_ty_wglue_path _ _ _ _ _ _ _ _ _ _ _ HG Hh Hv H2 Eh) as Hw.
-  pose proof (has_ty_wglue_path_line _ _ _ _ _ _ _ _ _ _ _ HG Hh Hv H2 Eh) as HL.
-  pose proof (hfiber_wf _ _ _ _ _ _ HG HB (has_ty_unglue_fun _ _ _ _ _ _ HG) Hv) as HF.
-  try rewrite hfiber_def in HF |- *; unfold hfiber in HF |- *.
-  destruct (wf_sigma_inv _ _ _ _ HF) as [_ HP].
-  split.
-  - unfold fib_extend; fold h; apply Typing.T_pair; [exact HG | exact HP | exact Hw |].
-    rewrite hfiber_path_ty; apply (Typing.T_conv _ _ _ _ _ HL), Typing.TE_path.
-    + apply Typing.TE_refl, wf_ty_dshift; exact HB.
-    + rewrite ty_dsubst1_shift; apply E_sym, (unglue_fun_app _ _ _ T); [exact HG | exact Hw].
-    + rewrite ty_dsubst1_shift; apply Typing.E_refl; exact Hv.
-  - pose proof (wglue_path_face _ _ _ _ _ _ _ _ _ _ _ HG Hh Hv H1 H3 Eh Ef) as Ew.
-    pose proof (wglue_path_line_face _ _ _ _ _ _ _ _ _ _ _ HG Hh Hv H1 H3 Eh Ef) as EL.
-    assert (Hwc : has_ty (c :: phi) Gamma (wglue_path a f B h v c (snd x)) (TGlue a T f B))
-      by (eapply has_ty_incl; [exact Hw | inc_cof]).
-    assert (Eu : tm_eq (c :: phi) Gamma (unglue a f (fst x))
-      (app (unglue_fun a f) (wglue_path a f B h v c (snd x))) B).
-    { apply E_sym, (E_trans _ _ _ _ _ _ (unglue_fun_app _ _ _ T _ _ _ HGc Hwc)).
-      apply (Typing.E_unglue _ _ _ _ T); [exact Hwc | apply E_hyp; now left | apply E_hyp; now left | | exact Ew].
-      apply Typing.E_refl; eapply has_ty_incl; [exact Hf | inc_cof]. }
-    unfold fib_extend; fold h.
-    apply (E_trans _ _ _ (pair (fst x) (snd x))); [| apply E_sym, Typing.E_pair_eta; exact Hx].
-    apply Typing.E_pair; [exact HGc | eapply wf_ty_incl; [exact HP | inc_cof] | exact Ew |].
-    rewrite hfiber_path_ty; apply (Typing.E_conv _ _ _ _ _ _ EL), Typing.TE_path.
-    + apply Typing.TE_refl, wf_ty_dshift; eapply wf_ty_incl; [exact HB | inc_cof].
-    + rewrite ty_dsubst1_shift; exact Eu.
-    + rewrite ty_dsubst1_shift; apply Typing.E_refl; exact Hvc.
+  exact (fib_glue_typed _ _ _ _ _ _ _ _ _ _ HG Hv Hx Hh Eh0).
 Qed.
