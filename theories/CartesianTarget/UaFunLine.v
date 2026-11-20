@@ -5,7 +5,7 @@
     line ([ua_fun], [ua_fun_typed]), the identity where [i = 0]
     ([ua_fun_end0]) and [e]'s function where [i = 1] ([ua_fun_end1]):
     the function of the line of equivalences from the identity to [e]
-    that part (u4b2) completes with a proof that it is an equivalence.
+    that UaEquivLine.v completes with a proof that it is an equivalence.
 
     Source: Written here, following Cohen, Coquand, Huber and Mörtberg,
     Cubical Type Theory: a constructive interpretation of the univalence
@@ -136,6 +136,37 @@ Proof.
       apply (E_trans _ _ _ _ _ _ H), id_fun_beta; [apply HEX; inc_cof | eapply has_ty_incl; [exact Hex | inc_cof]].
 Qed.
 
+(** Where [i = 0], the line is [El b]; where [i = 1], it is [El X]. *)
+Lemma ua_glue_ty_end0 psi G l b X e :
+  has_ty psi G b (TU l) -> has_ty psi G X (TU l) -> has_ty psi G e (equiv (TEl b) (TEl X)) ->
+  ty_eq (c0 :: psi) G (ua_glue_ty b X e) (TEl b).
+Proof.
+  intros Hb HX He; destruct (UaTyping.ua_parts_at _ _ _ _ _ _ Hb HX He) as (Ht & _).
+  pose proof (ua_glue_ty_wf _ _ _ _ _ _ Hb HX He) as Hw.
+  assert (Ha : entails (c0 :: psi) (cor c0 c1))
+    by (apply CartesianInterval_Conj.Entailment.E_or_l, E_hyp, List.in_eq).
+  assert (Hle : CartesianInterval_Conj.Stability.cof_le (c0 :: psi) (cor c0 c1 :: psi))
+    by (apply CartesianInterval_Conj.Stability.cof_le_cons_r; [apply cof_le_incl; inc_cof | exact Ha]).
+  apply (TE_trans _ _ _ (TEl (tsplit c0 b c1 X))).
+  - apply Typing.TE_glue_face; [eapply wf_ty_incl; [exact Hw | inc_cof] | exact Ha].
+  - apply (Typing.TE_El _ _ l), E_split_l; [exact (has_ty_cof_le _ _ _ _ Ht _ Hle) | apply E_hyp, List.in_eq].
+Qed.
+
+Lemma ua_glue_ty_end1 psi G l b X e :
+  has_ty psi G b (TU l) -> has_ty psi G X (TU l) -> has_ty psi G e (equiv (TEl b) (TEl X)) ->
+  ty_eq (c1 :: psi) G (ua_glue_ty b X e) (TEl X).
+Proof.
+  intros Hb HX He; destruct (UaTyping.ua_parts_at _ _ _ _ _ _ Hb HX He) as (Ht & _).
+  pose proof (ua_glue_ty_wf _ _ _ _ _ _ Hb HX He) as Hw.
+  assert (Ha : entails (c1 :: psi) (cor c0 c1))
+    by (apply CartesianInterval_Conj.Entailment.E_or_r, E_hyp, List.in_eq).
+  assert (Hle : CartesianInterval_Conj.Stability.cof_le (c1 :: psi) (cor c0 c1 :: psi))
+    by (apply CartesianInterval_Conj.Stability.cof_le_cons_r; [apply cof_le_incl; inc_cof | exact Ha]).
+  apply (TE_trans _ _ _ (TEl (tsplit c0 b c1 X))).
+  - apply Typing.TE_glue_face; [eapply wf_ty_incl; [exact Hw | inc_cof] | exact Ha].
+  - apply (Typing.TE_El _ _ l), E_split_r; [exact (has_ty_cof_le _ _ _ _ Ht _ Hle) | apply E_hyp, List.in_eq].
+Qed.
+
 (** Where [i = 0], the glued element is [x]; where [i = 1], it is [e x]. *)
 Lemma ua_glue_end0 psi G l b X e x :
   has_ty psi G b (TU l) -> has_ty psi G X (TU l) -> has_ty psi G e (equiv (TEl b) (TEl X)) ->
@@ -143,7 +174,6 @@ Lemma ua_glue_end0 psi G l b X e x :
 Proof.
   intros Hb HX He Hx; destruct (UaTyping.ua_parts_at _ _ _ _ _ _ Hb HX He) as (Ht & _).
   pose proof (ua_glue_typed _ _ _ _ _ _ _ Hb HX He Hx) as Hg.
-  pose proof (ua_glue_ty_wf _ _ _ _ _ _ Hb HX He) as Hw.
   assert (Ha : entails (c0 :: psi) (cor c0 c1))
     by (apply CartesianInterval_Conj.Entailment.E_or_l, E_hyp, List.in_eq).
   assert (Hle : CartesianInterval_Conj.Stability.cof_le (c0 :: psi) (cor c0 c1 :: psi))
@@ -151,9 +181,7 @@ Proof.
   assert (Hg0 : has_ty (c0 :: psi) G (ua_glue e x) (ua_glue_ty b X e)) by (eapply has_ty_incl; [exact Hg | inc_cof]).
   assert (Esb : ty_eq (c0 :: psi) G (TEl (tsplit c0 b c1 X)) (TEl b)).
   { apply (Typing.TE_El _ _ l), E_split_l; [exact (has_ty_cof_le _ _ _ _ Ht _ Hle) | apply E_hyp, List.in_eq]. }
-  assert (Ew : ty_eq (c0 :: psi) G (ua_glue_ty b X e) (TEl b)).
-  { apply (TE_trans _ _ _ (TEl (tsplit c0 b c1 X))); [| exact Esb].
-    apply Typing.TE_glue_face; [eapply wf_ty_incl; [exact Hw | inc_cof] | exact Ha]. }
+  pose proof (ua_glue_ty_end0 _ _ _ _ _ _ Hb HX He) as Ew.
   apply (E_trans _ _ _ (tsplit c0 x c1 (app (equiv_fun e) x))).
   - exact (Typing.E_conv _ _ _ _ _ _ (Typing.E_glue_face _ _ _ _ _ _ _ _ Hg0 Ha) Ew).
   - apply (fun H => Typing.E_conv _ _ _ _ _ _ H Esb), E_split_l; [| apply E_hyp, List.in_eq].
@@ -166,7 +194,6 @@ Lemma ua_glue_end1 psi G l b X e x :
 Proof.
   intros Hb HX He Hx; destruct (UaTyping.ua_parts_at _ _ _ _ _ _ Hb HX He) as (Ht & _).
   pose proof (ua_glue_typed _ _ _ _ _ _ _ Hb HX He Hx) as Hg.
-  pose proof (ua_glue_ty_wf _ _ _ _ _ _ Hb HX He) as Hw.
   assert (Ha : entails (c1 :: psi) (cor c0 c1))
     by (apply CartesianInterval_Conj.Entailment.E_or_r, E_hyp, List.in_eq).
   assert (Hle : CartesianInterval_Conj.Stability.cof_le (c1 :: psi) (cor c0 c1 :: psi))
@@ -174,9 +201,7 @@ Proof.
   assert (Hg0 : has_ty (c1 :: psi) G (ua_glue e x) (ua_glue_ty b X e)) by (eapply has_ty_incl; [exact Hg | inc_cof]).
   assert (Esb : ty_eq (c1 :: psi) G (TEl (tsplit c0 b c1 X)) (TEl X)).
   { apply (Typing.TE_El _ _ l), E_split_r; [exact (has_ty_cof_le _ _ _ _ Ht _ Hle) | apply E_hyp, List.in_eq]. }
-  assert (Ew : ty_eq (c1 :: psi) G (ua_glue_ty b X e) (TEl X)).
-  { apply (TE_trans _ _ _ (TEl (tsplit c0 b c1 X))); [| exact Esb].
-    apply Typing.TE_glue_face; [eapply wf_ty_incl; [exact Hw | inc_cof] | exact Ha]. }
+  pose proof (ua_glue_ty_end1 _ _ _ _ _ _ Hb HX He) as Ew.
   apply (E_trans _ _ _ (tsplit c0 x c1 (app (equiv_fun e) x))).
   - exact (Typing.E_conv _ _ _ _ _ _ (Typing.E_glue_face _ _ _ _ _ _ _ _ Hg0 Ha) Ew).
   - apply (fun H => Typing.E_conv _ _ _ _ _ _ H Esb), E_split_r; [| apply E_hyp, List.in_eq].

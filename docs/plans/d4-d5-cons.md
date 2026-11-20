@@ -20,14 +20,10 @@ docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
   decision of 2026-11-20 (`docs/process/decisions.md`): `ua`'s line
   (`CartesianTarget/UaTyping.v`) paired with a line of equivalences
   from the identity to the given one. Split:
-  - (u4b) The line of equivalences, split:
-    - (u4b2) Its proof of `is_equiv`: the coercion from `i = 0` of the
-      identity's, corrected at `(i = 0) ∨ (i = 1)` by
-      `CartesianTarget/UaContrProp.v`'s `is_equiv_ext`; the pair typed,
-      and equal to `id_equiv` at `i = 0` and to `e` at `i = 1`.
   - (u4c) The contractibility: centre `(b, id_equiv)`, contraction to
-    `y` the line of pairs of `ua b (fst y) (snd y)`'s code and (u4b)'s
-    equivalence, its ends by Σ's, Π's and the path's η.
+    `y` the line of pairs of `ua b (fst y) (snd y)`'s code and the line
+    of equivalences of `CartesianTarget/UaEquivLine.v` (part (u4b)),
+    its ends by Σ's, Π's and the path's η.
 - (u5) From C5's paths to its Swan identity types, in which D5's
   `isContr` and `Equiv` are translated: a path `p` is `idpair ⊥ p`, the
   converse through `idJ`; then the image of D5's `UA l` as a closed C5

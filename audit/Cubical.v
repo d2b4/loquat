@@ -2170,6 +2170,16 @@ Print Assumptions Loquat.CartesianTarget.UaFunLine.ua_fun_typed.
 Print Assumptions Loquat.CartesianTarget.UaFunLine.ua_fun_end0.
 Print Assumptions Loquat.CartesianTarget.UaFunLine.ua_fun_end1.
 
+From Loquat.CartesianTarget Require UaEquivLine.
+
+Print Assumptions Loquat.CartesianTarget.UaEquivLine.ua_is_equiv_coe_typed.
+Print Assumptions Loquat.CartesianTarget.UaEquivLine.ua_is_equiv_typed.
+Print Assumptions Loquat.CartesianTarget.UaEquivLine.ua_is_equiv_end0.
+Print Assumptions Loquat.CartesianTarget.UaEquivLine.ua_is_equiv_end1.
+Print Assumptions Loquat.CartesianTarget.UaEquivLine.ua_equiv_typed.
+Print Assumptions Loquat.CartesianTarget.UaEquivLine.ua_equiv_end0.
+Print Assumptions Loquat.CartesianTarget.UaEquivLine.ua_equiv_end1.
+
 From Loquat.CartesianTarget Require Consistency ConsistencyEmpty.
 
 Print Assumptions Loquat.CartesianTarget.Consistency.consistency.
