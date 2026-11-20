@@ -1022,4 +1022,17 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-No defect is open.
+- `CartesianTarget/ConsistencyWrReadings.v` declares lemmas that
+  nothing reads (review of section 7 of 2026-11-19): its renaming
+  section, `ne_head_ren`, `ne_head_ren_inv`, `canon_head_ren`,
+  `sys_ents_ren`, `wr_ren`, `wrs_ren`, `rwr_ren`, `vwr_ren` and
+  `ewr_renv`, each read only by the next and the last by nothing, and
+  the constants' lemmas `vwr_bot`, `vwr_var0`, `vwr_nf` and
+  `vwr_loop0`. Readback at Π writes `lam` of what it reads under the
+  renamed environment, a term the shape `wr` admits whatever it holds,
+  so C5's consistency (`ConsistencyWrEval.v`'s `ws_readback_S`) never
+  needed written readings kept by renaming. None is a headline
+  theorem. Fixing it gains a file of about 60 lines fewer with only
+  what the invariant uses. Nothing builds on them. The fix, one batch:
+  delete the thirteen declarations, and the header's sentence on
+  renaming; no headline statement changes.
