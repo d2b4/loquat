@@ -31,12 +31,20 @@ constructor reads back as its base, so a neutral needs a variable.
   and `ConsistencyStuck.v`:
   - (c3b) The invariant, by induction on the fuel over `eval`'s
     mutual block, as `EvalStageExt.v`'s `eval_vrel`: a term below `k`
-    through its stage, under an environment below `k`
-    (`ConsistencyBound.v`'s `tm_nb`, `ConsistencyReadings.v`'s `enb`), has a value below `k`
-    (`vnb`), and readback of a value below `k`, at a type below `k`
-    through its stage, writes a term below `k`. It needs
-    `Abstraction.v`'s `ty_abs` and `ty_parts` below a bound (a code's
-    composition, `vcom_el`) and `vidcof` below a bound.
+    through its stage, under an environment below `k`, has a value
+    below `k`, and readback of a value below `k`, at a type below `k`
+    through its stage, writes a term below `k`. Stated at a fuel in
+    `ConsistencyEvalStmt.v` (`nb_at`), one step lemma per function from
+    `nb_at n` to its statement at `n + 1`; the derived syntax
+    (`ConsistencyEvalSyntax.v`) and the steps of reflection, the
+    projections, `unglue` and application (`ConsistencyEvalSmall.v`)
+    are done. Open, in order:
+    - (c3b2) the steps of `vif`, `vnatrec`, `vemptyrec`, `vsumrec`,
+      `vidJ` and `vs1ind`;
+    - (c3b3) the steps of `vcom_el`, `vcom_sum` and `vcom_id`;
+    - (c3b4) the steps of `readback`, `readback_ty` and
+      `readback_code`;
+    - (c3b5) the step of `eval` and the induction on the fuel.
   - (c3c) `norm` of a closed term with no free name, at a type with
     none, writes a term with none, by (c3b) at `k = 0`
     (`tm_nb_dfree`).
