@@ -68,6 +68,13 @@ The rows are kept in the files of `ledger/`, one per system:
   per former.
 - [`ledger/Audit.md`](ledger/Audit.md): the audit files under `audit/`.
 
+The rows are to be generated (owner decision of 2026-11-20, option
+(a) of the question on the ledger): a script in `make verify`
+generates the rows from the files' headers; each ledger file keeps its
+preamble; the 23 `ported` headers say "Ported from"; the Follows
+cells' notes and history are dropped, and git keeps them. Until that
+script lands, the rows are kept by hand as below.
+
 A new file's row goes in its system's file. A new system gets a new
 file, named after its directory under `theories/`, and a line here; a
 new system of map sections 1 to 5 may instead join `ledger/Simple.md`.

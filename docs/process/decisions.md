@@ -60,71 +60,7 @@ reversible decision and its entry says so.
 
 ## Waiting on the owner
 
-- 2026-11-20, item 3 of the owner's decision of 2026-11-19 on
-  bookkeeping ([decisions-archive.md](decisions-archive.md)): the
-  source ledger generated from the files' headers. The trial, over the
-  tree as it stood: the ledger has 3,965 rows, one per file. The
-  header's `Source:` gives the Kind of every row but two: one row
-  (D5's `Checker/TypingDecisionBasics.v`, `adapted` for a file written
-  here) was wrong and is fixed, and C4's `NbePerMove.v` says "Moved
-  from", which reads as written. The headers name every upstream
-  commit that an `adapted` or `ported` row names (574 rows), but the
-  23 `ported` rows' headers say "Adapted from", so a generated Kind
-  cannot tell the two apart. What no header can hold: 3,496 rows name
-  another `.v` file in their Follows cell, 490 numbered notes continue
-  those cells, and 791 row and note lines carry dated history (what
-  moved where, what was deleted); `../standards/file-layout.md` keeps
-  all of it out of headers. The ledger files' preambles (each system's
-  source, license and notice, 427 lines) are per system, and a rename
-  of one file seldom touches them.
-  Landed meanwhile, as the narrow reading (decided under the
-  reversible-decision rule; the owner may overturn it): the ledger
-  stays hand-kept and `scripts/check_standards.py` checks each row's
-  Kind and commits against its header. Options for the rest: (a) the
-  rows generated from the headers by a script in `make verify`, each
-  ledger file keeping its preamble, the 23 `ported` headers saying
-  "Ported from", and the Follows cells' notes and history dropped, git
-  keeping them; about 30 files edited besides the 23 headers, and a
-  rename then costs no ledger edit; (b) as (a), with the notes kept in
-  a hand-kept file per system keyed by path, so that a rename costs an
-  edit only where a note names the file; (c) nothing more: the check
-  stays, and a rename still edits its row. Recommendation: (a). The licensing
-  facts a row holds, its kind, upstream and commit, are in its header
-  (the check reads the kind and commit; the sampled headers name the
-  upstream file too); the rest is history that `git log --follow` gives
-  and cross-references that the rule of 2026-11-19 asks not to keep by
-  hand.
-
-- 2026-11-20, item 3 of the owner's decision of 2026-11-20 at (p5): the
-  conversion of C2's to C5's normalization and gluing copies to classes,
-  (p6)'s item 2 of `../plans/cubical-reuse.md`, which gives the count
-  and its commands. It fits `mechanical-changes.md`'s rule 2: the
-  request came without a count. The count: 1,605 files (283,821 lines)
-  named `Nbe*`, `Eval*` or `Gluing*` in C2 to C5; 251 identical pairs
-  among them, nearly all C2 with C3 (92) and C4 with C5 (157); 341
-  near-copies among them; 750 files in no pair. What it changes (rule
-  1): source text, if each rung keeps the statements of its audited
-  theorems, the copies' proofs moving to library files over classes with
-  an instance per rung; the measure is copies removed, at most the 251
-  pairs and the shared part of the 341 near-copies. The evidence: the
-  feature pilot built syntax, typing, stability and a fundamental
-  lemma's cases over a model, not normalization or gluing, and its note
-  gives low confidence for these layers, where a relation is defined by
-  recursion on the syntax and must be stated per former
-  (`../experiments/feature-pilot.md`, "Verdict"); where it measured,
-  versions (i) and (ii) cost about three times the lines of the closed
-  form. Options: (a) the sweep the decision names, every shared part of
-  the 1,605 files, at a rate the pilot cannot predict; (b) the identical
-  pairs only, 502 files, each pair one library file over classes with an
-  instance per rung, the near-copies and the files in no pair staying;
-  (c) a trial first, by rule 4: at most 20 files, ten C4 and C5
-  identical pairs of one subject converted, with lines, edits and build
-  time against the copies, then (a), (b) or stop on its result; (d) no
-  sweep, converting a file only when a batch touches it for another
-  reason, rule 1's default for source text. Recommendation: (c), since
-  these are the layers the pilot did not reach and (a) or (b) edits
-  hundreds of files on a cost no measure yet gives. Meanwhile the
-  refactoring slot takes its queue's next items.
+None.
 
 ## Owner decisions that no rule or plan states yet
 

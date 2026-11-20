@@ -328,8 +328,12 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
      "^identical $D $D( |$)" scripts/duplicate-exceptions.txt`, `grep
      -cE "^near $D +of $D" scripts/near-copies.txt`. The conversion
      changes source text if each rung keeps its statements, and its
-     measure is copies removed. It waits on the owner's answer to the
-     count (`../process/decisions.md`, "Waiting on the owner").
+     measure is copies removed. The owner's answer to the count
+     (2026-11-20, option (c), a trial first): convert at most 20
+     files, "ten C4 and C5 identical pairs of one subject"; report
+     lines, edits and build time against the copies; put the result to
+     the owner, with options (a) the sweep, (b) the identical pairs
+     only, or stop. The rest of the conversion waits for that answer.
   Identical files that route (b) could not take in (p3), and files that
   differ between rungs, stay restated with their reasons: route (g) is
   not adopted (owner decision of 2026-11-13).

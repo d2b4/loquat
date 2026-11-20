@@ -25,9 +25,9 @@ None queued.
    [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) that can be
    started. The owner stopped its item 1, the D-ladder's file folds;
    its item 2, the conversion of C2's to C5's normalization and gluing
-   copies to classes (owner, 2026-11-20), was counted on 2026-11-20 and
-   waits on the owner's answer to the count (the question of that date
-   below).
+   copies to classes, starts with the trial the owner chose on
+   2026-11-20: at most 20 files, ten C4 and C5 identical pairs of one
+   subject, its result put to the owner.
 2. A restated feature, in map order
    ([selecting-work.md](selecting-work.md), "A restated feature").
 3. When neither of those can be started: the first item of "Work
@@ -58,17 +58,7 @@ Each waits on the owner (rule 4 of [selecting-work.md](selecting-work.md)),
 one dated line per question, with the options. The batch that records
 the answer removes the line.
 
-- 2026-11-20: the source ledger's rows generated from the files'
-  headers, after the trial: (a) generated, notes and history dropped;
-  (b) generated, notes kept apart by path; (c) the check of each row
-  against its header only, which has landed. Options and recommendation
-  in [decisions.md](decisions.md), "Waiting on the owner".
-- 2026-11-20: (p6)'s item 2, C2's to C5's normalization and gluing
-  copies converted to classes, counted at 1,605 files, 251 identical
-  pairs and 341 near-copies: (a) the sweep; (b) the identical pairs
-  only; (c) a trial of at most 20 files first; (d) only files touched
-  for another reason. Options and recommendation in
-  [decisions.md](decisions.md), "Waiting on the owner".
+None waiting.
 
 ## Work that fills no cell
 
@@ -83,6 +73,13 @@ in order of date, oldest first; a new item goes at the end.
    the state `relative` in the map's preamble and in
    `scripts/check_map.py`, and the map's D4 and D5 notes and the
    features table citing the entry.
+2. 2026-11-20: owner decision of that day on the source ledger,
+   option (a) ([`../sources/ledger.md`](../sources/ledger.md)): a
+   script in `make verify` generating each ledger file's rows from the
+   files' headers, each file keeping its preamble; the 23 `ported`
+   headers made to say "Ported from"; the Follows cells' notes and
+   history dropped; the hand-kept rules of `../sources/ledger.md` and
+   `../standards/file-layout.md` reworded to the generated rows.
 
 ## Lines the fallback skips
 
