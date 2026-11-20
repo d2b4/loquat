@@ -272,6 +272,7 @@ two together.
 | `MLTTTarget` | `LibLogRel` |
 | `MLTTSigmaId_WeakJ` | `LibLogRel` |
 | `MLTTSigmaId_WeakJ_to_MLTTSigmaId` | `MLTTSigmaId_WeakJ`, `MLTTSigmaId` and `LibLogRel`, as a translation |
+| `MLTTTarget_to_CartesianTarget` | `MLTTTarget` and `CartesianTarget`, as a translation, and `LibRen` (C5's renamings) |
 | `CartesianInterval` | nothing |
 | `CartesianInterval_Conj` | `CartesianInterval` (its dimension terms and their laws) |
 | `LibCubical` | `LibRen` |

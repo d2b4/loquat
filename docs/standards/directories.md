@@ -64,7 +64,9 @@ well-formed weakenings, over the renaming laws of
 `Syntax/RenamingLaws`); D1 to D5 and D2-W
 import them from it, D3 and D5 all but `Syntax/BasicAst`, which they
 restate. `MLTTSigmaId_WeakJ_to_MLTTSigmaId`
-translates D2-W into D2, to prove D2-W's consistency from D2's.
+translates D2-W into D2, to prove D2-W's consistency from D2's. `MLTTTarget_to_CartesianTarget`
+translates D5 into C5, toward D4's and D5's consistency under
+univalence from C5's.
 
 `CartesianInterval` is C1a, the Cartesian interval and its
 cofibrations, the first sub-row of the cubical branch; the later rows

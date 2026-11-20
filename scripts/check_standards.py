@@ -45,6 +45,7 @@ SYSTEM_IMPORTS = {
     "MLTTTarget": "LibLogRel",
     "MLTTSigmaId_WeakJ": "LibLogRel",
     "MLTTSigmaId_WeakJ_to_MLTTSigmaId": "MLTTSigmaId_WeakJ MLTTSigmaId LibLogRel",
+    "MLTTTarget_to_CartesianTarget": "MLTTTarget CartesianTarget LibRen",
     "CartesianInterval": "",
     "CartesianInterval_Conj": "CartesianInterval",
     "LibCubical": "LibRen",

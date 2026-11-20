@@ -91,8 +91,25 @@ reversible decision and its entry says so.
 
 ## Reversible decisions on open work
 
-Each plan states the choice. The reasons are the entries of these
-dates in [decisions-archive.md](decisions-archive.md).
+Each plan states the choice. The reasons are the entries below, or,
+for a line naming only dates, the entries of those dates in
+[decisions-archive.md](decisions-archive.md).
+
+- 2026-11-20, [`../plans/d4-d5-cons.md`](../plans/d4-d5-cons.md),
+  part (t): how the translation of D5 into C5 sends identity types.
+  D5's J is based at the left end, its motive over `y` and
+  `e : Id A x y`; C5's J is based at the right end, its motive over the
+  singleton type `Σ (y : A), Id A y x`. Options: (a) D5's `Id A x y`
+  to C5's `TId A y x`, so that D5's J is C5's J with the motive read
+  off the singleton's pair; (b) the ends kept, and J through a symmetry
+  of C5's identity types, whose computation on `refl` would have to
+  hold judgmentally for D5's J rule, and whose round trip does not.
+  Chosen: (a), since it needs no new C5 term and keeps J's computation
+  rule an instance of C5's. Reversing it rewrites
+  `MLTTTarget_to_CartesianTarget/Translation.v`'s two clauses and
+  whatever parts (t2) to (t4) build on them; it stops being cheap
+  once (t4) lands. Decided under the reversible-decision rule; the
+  owner may overturn it.
 
 - [`../plans/d5-families.md`](../plans/d5-families.md), which part
   (i7) builds on: 2026-11-17, how D5-Ind reuses D5 and by which
