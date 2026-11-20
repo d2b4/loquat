@@ -1041,4 +1041,22 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-No defect is open.
+- C5's route to D4's Cons restates two syntax lemmas of C5 (review of
+  section 7 of 2026-11-20): `UaPathId.v`'s `singleton_snd_subst1` is
+  `ScontrTyping.v`'s `singleton_fam_subst` with its arguments
+  reordered, and `UaUnglueFace.v`'s `path_dshift_ty` is
+  `ScontrData.v`'s `ty_dshift_path`, statement for statement. Both
+  files state their lemmas through the aliases of
+  `RowWeakGlueTyping.R`, under which the existing lemmas may not
+  rewrite as written. The review of section 7 before this one recorded
+  the same kind of finding in `UaPathId.v`, so this is its second
+  time. Fixing it gains one statement of each. What builds on it:
+  `UaIdRound.v` (four uses of `singleton_snd_subst1`) and the rest of
+  part (u5) of `docs/plans/d4-d5-cons.md`. The fix, one batch: delete
+  the two restatements and use the existing lemmas (through `change`
+  to the `Syntax` form where an alias blocks `rewrite`), no headline
+  statement changing; and, as `docs/process/reviewing.md` asks of a
+  second finding of a kind, a check or guideline that stops a third:
+  for instance a scan of `scripts/check_standards.py` for two
+  top-level lemmas of one system with the same statement, with the
+  existing pairs listed.
