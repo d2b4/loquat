@@ -1062,6 +1062,14 @@ Print Assumptions Loquat.MLTTTarget.Levels.LevelReduction.psubject_reduction_typ
 Print Assumptions Loquat.MLTTTarget.Levels.LevelReduction.psubject_reduction_inst.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelReduction.pred_star_inst.
 
+From Loquat.MLTTTarget.Levels Require LevelNormalisation.
+
+Print Assumptions Loquat.MLTTTarget.Levels.LevelNormalisation.ptm_norm.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelNormalisation.pty_norm.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelNormalisation.ptm_norm_inst.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelNormalisation.pty_norm_inst.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelNormalisation.pstep_spec.
+
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 
 From Loquat.MLTTSigmaId_WeakJ Require Syntax.All DeclarativeInduction
@@ -1224,3 +1232,4 @@ Print Assumptions Loquat.Certificates.NormDependent.D3.normalizing.
 Print Assumptions Loquat.Certificates.NormDependent.D4.normalizing.
 Print Assumptions Loquat.Certificates.NormDependent.D5.normalizing.
 Print Assumptions Loquat.Certificates.NormDependent.D5Sig.normalizing.
+Print Assumptions Loquat.Certificates.NormDependent.D5Lvl.normalizing.

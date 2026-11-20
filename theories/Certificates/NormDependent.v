@@ -1,5 +1,5 @@
 (** Certificates of the Norm cells of map section 6: for each of D1 to
-    D5, D2-W and D5-Sig, the record [Normalizing] of
+    D5, D2-W, D5-Sig and D5-Lvl, the record [Normalizing] of
     [LibCert/Normalizing.v] over the [inhabited] of its system's
     declarative typing, built from its weak-head normalisation theorem
     ([_tm_norm] or [tm_norm]): a typed term reduces, by the system's
@@ -12,7 +12,11 @@
     certificate, and its theorem D3's there. D5-Sig's contexts are
     signatures, its reduction unfolds their definitions, and its normal
     forms are the weak-head normal forms whose head no definition
-    unfolds.
+    unfolds. D5-Lvl's contexts are a signature, constraints, a local
+    context and an assignment meeting the constraints; its reduction is
+    its own weak-head reduction, and its normal forms the terms with no
+    step of it, whose instances may still step at a lift or a defined
+    constant (LevelNormalisation.v's header).
 
     Source: Written here (owner request of 2026-11-16, recorded in
     docs/process/decisions.md, item 5); each certificate restates its
@@ -40,6 +44,8 @@ From Loquat.MLTTTarget.Syntax Require All.
 From Loquat.MLTTTarget Require DeclarativeTyping DeclarativeInstances.
 From Loquat.MLTTTarget.TypingProperties Require Normalisation.
 From Loquat.MLTTTarget.Signature Require Judgments Reduction Normalisation.
+From Loquat.MLTTTarget.Levels Require LevelExpr LevelTerms LevelSig LevelCtxJudgments LevelReduction
+  LevelNormalisation.
 
 (** * D1 *)
 
@@ -177,3 +183,28 @@ Proof.
 Qed.
 
 End D5Sig.
+
+(** * D5-Lvl *)
+
+(** The judgments with a local context of D5-Lvl, at an assignment
+    meeting their constraints: the signature, the constraints, the local
+    context and the assignment in the place of a context. *)
+Module D5Lvl.
+Import Loquat.MLTTTarget.Levels.LevelExpr Loquat.MLTTTarget.Levels.LevelTerms Loquat.MLTTTarget.Levels.LevelSig
+  Loquat.MLTTTarget.Levels.LevelCtxJudgments Loquat.MLTTTarget.Levels.LevelReduction
+  Loquat.MLTTTarget.Levels.LevelNormalisation.
+
+Definition lctx : Type := psig * list cstr * list pterm * (nat -> nat).
+
+(** A typed term reduces, by D5-Lvl's weak-head reduction, to a term
+    with no step of it. *)
+Definition normalizing :
+  Normalizing (fun (G : lctx) t A => let '(Σ, C, Γ, s) := G in inhabited (PTyping Σ C Γ t A) /\ csat s C)
+    (fun _ t n _ => inhabited (PRedStar t n)) (fun _ _ n => forall w, PRed n w -> False).
+Proof.
+  constructor; intros [[[Σ C] Γ] s] t A [[H] Hs].
+  destruct (ptm_norm Σ C Γ t A H s Hs) as [[n [Hr Hw]]].
+  exists n; split; [exact Hw | constructor; exact Hr].
+Qed.
+
+End D5Lvl.

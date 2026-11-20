@@ -262,7 +262,7 @@ first rung on (`vision.md`).
 | D4. D3 with univalence and resizing as context variables (`MLTTUnivalence/`) | present | present (D3's, applied in D4's contexts) | present (subject reduction, D3's) | present (weak-head, D3's) | absent | n/a | present (decision procedures, D3's) |
 | D5. The target: D4 with unit, booleans and binary sums (`MLTTTarget/`) | present | present (weakening; substitution, by induction on derivations) | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | partial (consistency, canonicity, in the empty context) | n/a | present (decision procedures) |
 | D5-Sig. D5 with a global signature of typed axioms, opaque constants and definitions that unfold, by elaboration into D5 (`MLTTTarget/`, its `Signature/`) | present | present (weakening of the signature; instantiation of an axiom, D5's substitution) | present (subject reduction, δ included, D5's through the elaboration) | present (weak-head, δ included, D5's lifted back over the signature) | n/a | n/a | present (decision procedures, D5's on the elaboration) |
-| D5-Lvl. D5-Sig with declarations that bind level variables under constraints, judgments by instantiation at every assignment meeting them (`MLTTTarget/`, its `Levels/`) | present | present (level substitution; weakening of the signature; weakening and substitution of the local context) | present (subject reduction, D5's at an instance) | absent | n/a | n/a | absent |
+| D5-Lvl. D5-Sig with declarations that bind level variables under constraints, judgments by instantiation at every assignment meeting them (`MLTTTarget/`, its `Levels/`) | present | present (level substitution; weakening of the signature; weakening and substitution of the local context) | present (subject reduction, D5's at an instance) | present (weak-head, D5's at an instance; D5-Lvl's reduction terminates) | n/a | n/a | absent |
 | D2-W. Variant of D2 with weak J (`MLTTSigmaId_WeakJ/`) | present | present | present (subject reduction) | present (weak-head, logical relation; deep, from algorithmic conversion) | present (consistency, by translation into D2) | n/a | present (decision procedures) |
 
 Notes.
@@ -382,10 +382,10 @@ Notes.
   variables, binders, application, decoding, conversion and constants.
   Stab (level substitution, weakening and substitution of the local
   context, weakening of the signature for terms whose variables are
-  local) and Safe are D5's at the instance; Safe's weak-head reduction
-  takes the steps needing no condition on levels, a lift's own
-  depending on its gap. Norm, from D5-Sig's at an instance, is not.
-  Cons is `n/a`, as D5-Sig's.
+  local), Safe and Norm are D5's at the instance; Safe's weak-head
+  reduction takes the steps needing no condition on levels, a lift's
+  own depending on its gap, and terminates on typed terms. Cons is
+  `n/a`, as D5-Sig's.
 - Whether judgmental J is conservative over weak J, in a theory with
   univalence, is a research question: no development found so far
   proves it. D2 and D2-W are where a comparison can start.

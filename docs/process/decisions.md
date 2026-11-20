@@ -90,8 +90,6 @@ dates in [decisions-archive.md](decisions-archive.md).
 - [`../plans/d5-levels.md`](../plans/d5-levels.md): 2026-11-17, where
   D5-Lvl is built. The owner overturned that entry's "when" on
   2026-11-18; the features queue in the backlog holds the order.
-  2026-11-20, the lists of uses at which the judgments with a local
-  context hold, part (l3b).
 
 ## Reversible decisions on process
 
