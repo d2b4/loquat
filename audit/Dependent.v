@@ -1008,6 +1008,14 @@ Print Assumptions Loquat.MLTTTarget.Levels.LevelTermSubst.pinst_pren.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelTermSubst.pinst_psubst.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelTermSubst.pinst_psubst1.
 
+From Loquat.MLTTTarget.Levels Require LevelSig LevelSigJudgments.
+
+Print Assumptions Loquat.MLTTTarget.Levels.LevelSig.pinst_kren.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelSigJudgments.isig_wf.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelSigJudgments.psig_const.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelSigJudgments.psig_const_conv.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelSigJudgments.fits_exist.
+
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 
 From Loquat.MLTTSigmaId_WeakJ Require Syntax.All DeclarativeInduction

@@ -19,15 +19,15 @@ Delete this file in the batch that does its last part. Each part
 leaves `make verify` green and may split further.
 Done parts: `git log -- theories/MLTTTarget/Levels`.
 
-- (l3) The signature and the judgments: declarations binding level
-  variables under constraints, the map giving a use of a constant at
-  levels its term (LevelTerms.v's terms have the constant former
-  `pConst`), the instance of a signature at a fitting list of uses,
-  a fitting list's existence and the instance's well-formedness; the
-  judgments by instantiation, with a local context, the instance
-  commuting with substitution in the presence of constants by
-  LevelTermSubst.v's `pinst_psubst` (the experiment left it out). The
-  Spec, Stab, Safe and Norm cells, each from D5-Sig's at an instance.
+- (l3) The signature and the judgments, split:
+  - (l3b) The judgments with a local context: a context of terms with
+    levels, its instance after the signature's elaborated context, the
+    instance commuting with substitution in the presence of constants
+    by LevelTermSubst.v's `pinst_psubst` (the experiment left it out);
+    the rules of variables and binders. The Spec cell.
+  - (l3c) The Stab, Safe and Norm cells, each from D5-Sig's at an
+    instance: level substitution, weakening of the signature,
+    substitution; subject reduction; weak-head normalisation.
 - (l4) A sound checker: inference and checking on fuel, types
   compared in decoded form up to levels by (l1)'s entailment, codes
   reduced by weak-head β-reduction, constants typed from their

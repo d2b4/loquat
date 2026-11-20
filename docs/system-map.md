@@ -377,9 +377,10 @@ Notes.
   and the sound decision of entailment between their constraints, and
   its terms with their instance at an assignment, commuting with
   renaming, substitution and level substitution, are present
-  (`Levels/`); its signature and judgments, from which each cell
-  follows at an instance, are not. Cons is `n/a`, as
-  D5-Sig's.
+  (`Levels/`), and so are its signatures, their instance at a fitting
+  list of uses and the judgments with no local context; its judgments
+  with a local context, from which each cell follows at an instance,
+  are not. Cons is `n/a`, as D5-Sig's.
 - Whether judgmental J is conservative over weak J, in a theory with
   univalence, is a research question: no development found so far
   proves it. D2 and D2-W are where a comparison can start.
