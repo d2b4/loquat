@@ -7,8 +7,8 @@ fail. Split by concept: syntax, typing, stability lemmas, the logical
 relation, its fundamental lemma. A file over 250 lines that is still one
 subject stays whole, as does an adapted file whose split would lose its
 correspondence to the source. Never compress code, join lines or drop
-comments to get under the guideline. Dan Blick made the limit a
-guideline on 2026-10-18; until then the script failed on a longer file.
+comments to get under the guideline: a hard limit bought short files
+at the price of readable ones.
 
 **Line 1 opens a docstring.** Every `.v` file starts with a
 `(** ... *)` comment that states, in this order:
@@ -39,8 +39,7 @@ Example:
     License: MIT. *)
 ```
 
-**A file states facts about itself** (owner decision of 2026-11-19,
-[`../process/decisions.md`](../process/decisions.md)). Its header says
+**A file states facts about itself** (owner, 2026-11-19). Its header says
 what it proves, where its content comes from (source and license) and
 its layer; not which files import or re-export it, which file it was
 folded from beyond provenance, where else the same content lives, or
@@ -49,23 +48,23 @@ counts of entries, lines or theorems, lists of paths) is computed by a
 script when a check or a reader needs it, never kept by hand, and no
 hand-kept list or heading carries a count. A batch that edits a file
 removes that file's derivable cross-references and hand-kept counts;
-no batch is spent on a sweep.
+no batch is spent on a sweep. A fact about another file goes stale
+when that file changes. When this rule was made, two in five file
+edits changed four lines or fewer, most of them ledger rows,
+exception-list lines and headers naming other files.
 
 **Then imports, then content.** Section headers use `(** * Title *)`.
 
 **One directory per system or variant.** `theories/<System>/` holds
 one system. A new system gets a directory, a row in the import table in
 [systems-and-layers.md](systems-and-layers.md), a row in
-`docs/system-map.md`, and its headline theorems in its audit file
-(`audit/Assumptions.v`, or `audit/Dependent.v` and
-`audit/DependentDec.v` for the dependent ladder, or `audit/Cubical.v`
-for the cubical branch).
+`docs/system-map.md`, and its headline theorems in the audit file of
+its map section ([proofs.md](proofs.md), "Closed headline theorems").
 
 **Each file has a ledger row.** A `.v` file under `theories/` is
 named, as `` `<System>/<File>.v` ``, in a row of its system's file under
 `docs/sources/ledger/`, which records where it came from;
-`scripts/check_standards.py` fails on a file that no ledger file names
-(added 2026-10-22, after a review found two files without rows).
+`scripts/check_standards.py` fails on a file that no ledger file names.
 
 **No trailing whitespace, no tabs.** The script checks both.
 

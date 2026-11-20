@@ -424,7 +424,7 @@ with a pilot before each choice of route and the owner deciding on its
 evidence. Once part (p3) is done, refactoring is interleaved with other
 work, one refactoring batch between every two others
 ([`process/selecting-work.md`](process/selecting-work.md),
-"Interleaved refactoring"). The existing rungs are refactored too,
+"The slots"). The existing rungs are refactored too,
 not only new ones: (p3) converts each identical file in every rung
 that holds a copy, and (p5) would convert the normalization of C2 to
 C5. By the vision's default for extension, a new rung such as C6
@@ -605,7 +605,7 @@ Open questions:
 | [`vision.md`](vision.md) | The purpose, the commitments, and the defaults for extension and variation |
 | [`standards/systems-and-layers.md`](standards/systems-and-layers.md) | The rules for sharing, the import table with what each directory holds, the duplicate checks |
 | [`plans/cubical-reuse.md`](plans/cubical-reuse.md) | The reuse problem, the routes and the parts; deleted when its last part lands |
-| [`process/decisions.md`](process/decisions.md) | Each decision with its date and reasons |
+| [`process/decisions.md`](process/decisions.md) and its archive, [`process/decisions-archive.md`](process/decisions-archive.md) | Open decisions; in the archive, each decision up to 2026-11-19 with its date and reasons |
 | [`experiments/`](experiments/) | The pilots' measurements |
 | [`product-line-review.md`](product-line-review.md) | The literature review and its references |
 | [`literature.md`](literature.md) | The wider bibliography |

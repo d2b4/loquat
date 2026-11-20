@@ -1,5 +1,9 @@
 # Systems and layers
 
+How directories relate, what a system may import, and what may be
+copied. [directories.md](directories.md) says what each directory
+holds.
+
 **Three kinds of directory.** Each directory under `theories/` is a
 system, a library or a translation, and has a row in the import table
 below. A system has its own row in the system map and owns its
@@ -8,11 +12,17 @@ library holds code that several systems share, and has no row in the
 map. A translation relates two systems, for instance by mapping one
 into the other to prove a property of the first from the second.
 
+## Sharing
+
 **Systems may share code; they need not.** A system imports the Rocq
 standard library, Equations, its own files, and the libraries and
-systems its row lists. Independence stays a legitimate choice: a system
-whose row lists nothing restates everything it uses, as most do today.
-A system that shares code does so in one of two ways.
+systems its row lists. A system whose row lists nothing restates
+everything it uses, and that stays a legitimate choice where binders
+or techniques are what an experiment compares. Restating everything
+keeps a change to one system from breaking another, but the dependent
+ladder showed its cost: `MLTT`, `MLTTSigmaId` and `MLTTSigmaId_WeakJ`
+began as near-copies of about 75,000 lines together. A system that
+shares code does so in one of two ways.
 
 - **Through a library.** Shared material, such as substitution
   infrastructure, the generic typing interface, or lemmas about
@@ -26,7 +36,10 @@ A system that shares code does so in one of two ways.
   and judgments are the earlier system's, and it adds assumptions or
   results. Here a library would split one system in two for nothing.
 
-A shared import respects these rules.
+A shared import respects these rules. They keep what independence
+protected: a shared file's statements hold unchanged in each system
+that imports it, and each system's audit still covers everything its
+theorems use.
 
 1. **Statements hold unchanged.** A system imports a file only if every
    statement in it holds, unchanged, of the importing system. A file
@@ -47,10 +60,11 @@ A shared import respects these rules.
 **Translations.** A translation directory is named
 `<Source>_to_<Target>` after the two systems it relates, and imports
 both, with the libraries and systems they import. Nothing else imports
-a translation, but `Certificates`, which imports one whose theorem
-fills a cell it certifies, as D2-W's Cons (decisions.md, 2026-11-17). Its results fill cells of the source system in the map,
-and its headline theorems are listed in the audit file of the source
-system's section. Its file headers name the directory in `System:`.
+a translation but `Certificates`, which imports one whose theorem
+fills a cell it certifies, as D2-W's Cons. Its results fill cells of
+the source system in the map, and its headline theorems are listed in
+the audit file of the source system's section. Its file headers name
+the directory in `System:`.
 
 **Variants are systems.** A second version of a system, proved with a
 different technique, is its own directory named after the original with
@@ -58,119 +72,151 @@ a suffix for the technique (`STLC_LN` for locally nameless, `STLC_NbE`
 for normalization by evaluation), with its own row below and in the
 system map.
 
-**A variant does not copy a sibling.** A new variant, or a new rung,
-imports or extends the library, or the system it extends, for what
-holds of it unchanged, and never copies a sibling's file; it restates
-only what its own terms or technique change (owner request of
-2026-10-20, after the ladder's copies of LogRel-Coq took about 83
-commits to make and then move into `LibLogRel`).
-`scripts/check_standards.py` fails when a declaration name is defined
-in two files of one directory, or when two files under `theories/` are
-identical apart from their headers and imports (a file with nothing
-after its imports only re-exports, and is no copy). Intended
-exceptions are listed, each with its reason, in
-`scripts/duplicate-exceptions.txt`; on 2026-10-20 they were ten names
-kept as LogRel-Coq has them or naming two notions, and 182 files of D1
-to D5 and D2-W restated over different terms, which the deduplication
-in the backlog removes. A copied file is exempt only with a reason it
-cannot import its sibling: the files restated over different terms
-are grouped by pair of systems and subdirectory, each group with a
-line saying how the terms differ and each file with the modules of its
-own rung it imports (owner request of 2026-10-20). A listed exception
-with no reason, or one that no longer occurs, fails the check, so the
-list only shrinks unless a batch adds a line with its reason; since
-2026-11-13 the two freezes below limit which lines a batch may add.
-Since 2026-11-13 (owner decision, option (d) of
-[`../plans/cubical-reuse.md`](../plans/cubical-reuse.md)), importing its
-own rung's modules is no reason for a new copy of a cubical file
-outside normalization and gluing (the `Nbe*`, `Eval*` and `Gluing*`
-files, which stay allowed up to C5's Norm and no further, as the
-paragraph "No new system or feature starts from a copy" below says): a
-file identical across rungs takes route (b) of that plan, and a new
-copy states what in its proofs changes. Lines already in the
-exceptions file stay until their files are converted. A file that
-shares its name with a file of another rung of its extension chain,
-with 80% or more of its lines unchanged from it, is a near-copy;
-the batch that adds it says in its plan what in its proofs changes,
-and lists it with that in `scripts/near-copies.txt`. That warning path
-holds only for the near-copies it already lists: a new cubical
-near-copy outside C5's Norm follows the no-copy rule below, naming the
-library file it waits on (`waits on`) or recording a boundary
-(`boundary:`). `scripts/check_standards.py` warns on a near-copy not listed there,
-and fails on a listed file that is no longer one; the near-copies
-present when the check began, on 2026-11-13, are listed as such. It
-also fails on an exceptions line for a cubical pair outside
-normalization and gluing that `scripts/duplicate-exceptions-cubical.txt`
-does not hold: that file froze those lines on 2026-11-13, and only
-shrinks, as route (b) takes their files in.
-An `identical` line for a pair with no cubical file is added only with
-an owner decision (owner decision of 2026-11-13,
-[`../process/decisions.md`](../process/decisions.md)): the check fails
-on such a line that `scripts/duplicate-exceptions-other.txt` does not
-hold, and on a line there that the exceptions file no longer has. That
-file froze the 209 such lines of 2026-11-13, all of D1 to D5 and D2-W;
-it shrinks as the backlog's deduplication takes their files in, and
-gains a line, with the exceptions file, only in a batch that cites the
-owner's decision for it. One standing decision covers renames (owner
-decision of 2026-11-19): a batch with its own reason to touch both
-files of a pair there may rename them, and edit that pair's line in
-place in both lists, when git shows each file as a rename
-(`git show -M --name-status`, status `R`), every line added to the
-frozen list replaces a removed line for those two files, and the
-commit message names the old and new paths; no batch runs only to
-rename. This holds for a variant as for a rung: a
-variant restates what its technique changes, and a file that comes out
-identical is shared or decided by the owner. Lines for cubical
-normalization and gluing pairs are in neither frozen list up to C5's
-Norm; after it, no such pair is added, and `name` lines are not
-frozen.
+## Features
 
-**No new system or feature starts from a copy** (owner decision of
-2026-11-16, [`../process/decisions.md`](../process/decisions.md), which
-favours library-based reuse over copying). Two files under `theories/`,
-of any system and any name, not identical apart from header and
-imports, are a near-copy pair when one keeps 80% or more of the lines
-of its body (the file without its header, imports and blank lines) in
-the other's. `scripts/check_standards.py` fails on such a pair unless
-`scripts/near-copy-pairs-frozen.txt`, which froze the 642 pairs of
-2026-11-16 and only shrinks, holds it, or the plan of the batch that
-adds it does one of two things, and `scripts/near-copy-pairs.txt` lists
-the pair with it: names the library file the copy waits on
-(`waits on theories/Lib…/….v`), or records a boundary (`boundary: …`),
-which needs a library attempt of at most two batches and that
-attempt's result. A line in either file that no longer names a pair
-fails too. Two kinds of pair are exempt: those with a file of a
-variant built for an experiment (the directories the script's
-`EXPERIMENT_VARIANTS` names, each named by the map's "Experiments"
-section; a batch that starts such a variant adds its directory), and
-those of the cubical rungs' normalization, the `Nbe*`, `Eval*` and
-`Gluing*` files and C5's `Soundness.v` and `FaceNormalization.v`, up
-to C5's Norm, which went on by copy and edit and was done on
-2026-11-19; the latter exemption ends for anything begun after C5's Norm, so a later
-system's normalization takes no exemption. The near-copy warning of
-the cubical chain above stays as it is.
+Loquat favours library-based reuse over copying, and builds a
+collection of features that systems compose, not a strict ladder of
+rungs. Build as if there will be more systems than the ones planned.
 
-**A system is features plus an assembly** (owner recommendations of
-2026-11-16, item 6, [`../process/decisions.md`](../process/decisions.md)).
-A system's directory holds its assembly: its closed syntax, judgments
-and relations; the instances, or rows, of each feature's interface;
-and the proofs that dispatch to shared cases. A statement that holds
-for another system belongs in a library. A batch that adds a system
-reports the size of its assembly, in lines.
+**A system is features plus an assembly.** A system's directory holds
+its assembly: its closed syntax, judgments and relations; the
+instances, or rows, of each feature's interface; and the proofs that
+dispatch to shared cases. A statement that holds for another system
+belongs in a library. A batch that adds a system reports the size of
+its assembly, in lines.
 
-**Extract at the second user, written as a feature from the first**
-(same recommendations, item 7). A feature moves into a library when a
-second system needs it with the same statements. Until then its files
-stay in their system, written so that they name no other feature's
-constructors; a file that needs two features' constructors is an
-interaction module, named for both ([`../vision.md`](../vision.md),
-"Extension and variation").
+**Extract at the second user, written as a feature from the first.** A
+feature moves into a library when a second system needs it with the
+same statements; before that, a library would generalize from one
+case. Until then its files stay in their system, written so that they
+name no other feature's constructors. A file that needs two features'
+constructors is an interaction module, named for both
+([`../vision.md`](../vision.md), "Extension and variation").
 
-**The simple systems and the two families stay apart** (same
-recommendations). No batch unifies the binding code of the simple
-systems (sections 1 to 5 of the map), or a dependent feature with its
-cubical namesake (Π of section 6 with Π of section 7, say), unless the
-shared statement has a second user.
+**The simple systems and the two families stay apart.** No batch
+unifies the binding code of the simple systems (sections 1 to 5 of the
+map), or a dependent feature with its cubical namesake (Π of section 6
+with Π of section 7, say), unless the shared statement has a second
+user.
+
+**A library lemma takes only the hypotheses its proof uses.** State
+hypotheses in groups (the basic ones; the substitution theorem), so
+that a lemma does not require a group it never reads; `Default Proof
+Using "All"` makes every lemma of a section require them all. Where a
+group recurs across a system's files, declare it once in the library
+as a property class, like `LibLogRel`'s `TypingBaseProperties`, with
+one instance per system. New files of `LibLogRel` do this, and old
+ones are converted when a batch touches them; this is that library's
+convention and does not pre-empt (p5), below. A system restates only the
+statements an audit file lists; other callers use the library's lemma,
+and a wrapper file that holds only one-line proofs is deleted with its
+line in `scripts/duplicate-exceptions.txt`.
+
+**One mechanism per file, until the owner adopts a convention** (owner,
+2026-11-19). The
+libraries share code by two mechanisms: sections and classes, as
+`LibLogRel` does, and module types with functors, as route (b) of
+[`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) does in
+`LibCubical`. The owner adopts one convention for new library code at
+part (p5) of that plan, on measured evidence. Until then no file under
+`theories/` changes mechanism, neither library gains a mechanism it
+does not hold, and a file that would need the other mechanism takes a
+`waits on` or `boundary:` line (below); the files of the plan's part
+(p4) are the exception. Work inside one mechanism goes on, and a new
+consideration before (p5) is added to (p4)'s measures. No existing file is converted for uniformity:
+after (p5) a file is converted when a batch touches it for another
+reason, unless the owner decides a conversion on a stated cost. After
+(p5), a plan proposes a different convention only when a build fails
+or cannot complete under the adopted one, or when the same statements
+built both ways differ by more than a quarter in hand-written
+non-blank lines.
+
+## No copies
+
+**A variant does not copy a sibling, and no new system or feature
+starts from a copy.** A new system, variant, rung or feature imports
+or extends the library, or the system it extends, for what holds of
+it unchanged, and restates only what its own terms or
+technique change. A file that comes out identical to another is
+shared, or decided by the owner. Copies cost three times: the ladder's
+copies of LogRel-Coq took about 83 commits to make and then to move
+into `LibLogRel`; a fix is made once per copy; and what a system adds
+is hidden among what it repeats.
+
+`scripts/check_standards.py` enforces the rule with the checks below.
+Each has list files under `scripts/` for the copies that were present
+when the check began. A line that no longer names a copy fails, so the
+lists only shrink, except as the last paragraph of this section
+allows.
+
+- **Duplicate names.** A declaration name defined in two files of one
+  directory fails, unless a `name` line of `duplicate-exceptions.txt`
+  gives the reason: the name is kept as an adapted source has it, or
+  names two notions. `name` lines are not frozen, and a line with no
+  reason fails.
+- **Identical files.** Two files under `theories/` that are identical
+  apart from their headers and imports fail, unless an `identical`
+  line of `duplicate-exceptions.txt` holds the pair. A file with
+  nothing after its imports only re-exports, and is no copy. The lines
+  are grouped by pair of systems and subdirectory, each group saying
+  how the terms differ and each file naming the modules of its own
+  rung it imports (owner, 2026-10-20). Two frozen lists limit the
+  lines:
+  `duplicate-exceptions-cubical.txt` for pairs of cubical files
+  outside normalization and gluing, and `duplicate-exceptions-other.txt`
+  for pairs with no cubical file. The check fails on a line that its
+  frozen list does not hold, and on a frozen line the exceptions file
+  no longer has.
+- **Near-copy pairs.** Two files under `theories/`, of any system and
+  any name, are a near-copy pair when one keeps 80% or more of the
+  lines of its body (the file without its header, imports and blank
+  lines) in the other's. The pair fails unless
+  `near-copy-pairs-frozen.txt` holds it, or `near-copy-pairs.txt`
+  lists it with one of two reasons that the batch's plan also gives:
+  the library file the copy waits on (`waits on theories/Lib…/….v`),
+  or a boundary (`boundary: …`), which needs a library attempt of at
+  most two batches and that attempt's result.
+- **Near-copies in the cubical chain.** A file that shares its name
+  with a file of another rung of its extension chain, with 80% or more
+  of its lines unchanged from it, is listed in `near-copies.txt` with
+  what in its proofs changes. The script warns on one not listed and
+  fails on a listed file that is no longer one. This list is for the
+  near-copies it already holds: a new one follows the rule for
+  near-copy pairs.
+
+Two kinds of pair are exempt from the near-copy pairs check. The first
+is a pair with a file of a variant built for an experiment: the
+directories the script's `EXPERIMENT_VARIANTS` names, each named by
+the map's "Experiments" section. A batch that starts such a variant
+adds its directory; a translation is no variant. The second is the
+normalization of the cubical rungs C1a to C5, which went in by copy
+before this rule: their `Nbe*`, `Eval*` and `Gluing*` files and C5's
+`Soundness.v` and `FaceNormalization.v`, fixed by name in the script.
+Nothing begun after C5's Norm takes that exemption, and no new
+exception line is added for a normalization or gluing pair.
+
+What a batch may add to the lists:
+
+- A `waits on` or `boundary:` line for a new near-copy pair, as above.
+- For a cubical file outside normalization and gluing, nothing:
+  importing its own rung's modules is no reason for a copy. A file
+  identical across rungs takes route (b) of
+  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md), and a file
+  that differs says in its plan what in its proofs changes.
+- An `identical` line for a pair with no cubical file, with the same
+  line in `duplicate-exceptions-other.txt`, only in a batch that cites
+  an owner decision for that pair (owner, 2026-11-13). The script cannot check the
+  decision, so the review checklist asks for it.
+- A rename of both files of a pair in `duplicate-exceptions-other.txt`,
+  with that pair's line edited in place in both lists, needs no new
+  decision when three conditions hold: git shows each file as a rename
+  (`git show -M --name-status`, status `R`); every line added to the
+  frozen list replaces a removed line for those two files; and the
+  commit message names the old and new paths. A batch renames only
+  when it has its own reason to touch both files; no batch runs only
+  to rename.
+
+## Layers
 
 **Layers are descriptive.** The stages in [`../vision.md`](../vision.md)
 (specification, syntactic metatheory, semantic metatheory, algorithms)
@@ -227,123 +273,3 @@ two together.
 | `CartesianTarget` | `CartesianInterval_Conj`, as an extension, `CartesianInterval` (its dimension terms and their laws), `LibCubical` and `LibRen` |
 | `LibCert` | nothing |
 | `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session, D1 to D5 with D2-W and its translation into D2 (`MLTTSigmaId_WeakJ_to_MLTTSigmaId`), C1a to C1c with C1a-Conj and C1b-SNe, C2, C2-Plain, C3, C4, C4-SNe and C5 |
-
-`LibCert` holds the certificates of the map's columns, a `Decider`
-for Dec (owner request of 2026-10-22), the records `Consistent`,
-`NonDegenerate` and `Canonical` for Cons and the record `Normalizing`
-for Norm (owner request of 2026-11-16). `Certificates` gives one
-certificate for each `present` cell they cover, from the cell's
-theorems, so it imports the systems it certifies, and nothing imports
-it but the audit.
-`STLC_NbE` extends `STLC`: its terms, typing and reduction are STLC's,
-so it imports STLC's files and adds conversion, normal forms and
-normalization by evaluation.
-`LibSteps` holds the facts about reduction sequences that hold for any
-reduction relation, transitivity and closure under an evaluation
-context, which eight systems stated alike until 2026-10-19; Session
-uses them for its cut elimination.
-`LibGrades` holds the preordered semirings of grades and the grade
-vectors over them, which Graded defined and Fuzz restated for its
-sensitivities until 2026-10-20, and the vectors at an index that
-Graded's usage substitution and NumFuzz's substitution share.
-`NumFuzz` imports Fuzz's sensitivities, `Fuzz/Grade.v` and their
-semiring instance in `Fuzz/Sensitivity.v`, the weighted sums of
-distances in `Fuzz/Metric.v`, and the decider of their order in
-`Fuzz/SensInference.v` and of their equality in `Fuzz/Checker.v`,
-rather than restating them.
-`LibRen` holds the lifting of a renaming of de Bruijn indices under a
-binder, and its extensionality, which nine systems with unscoped terms
-stated alike until 2026-10-20.
-`MLTTSigmaId` is D2, the second rung of the ladder. Its terms have
-constructors that D1's lack, so a file that mentions terms is restated
-in it unless `LibLogRel` holds it generic over the terms; the files
-that do not mention terms come from `LibLogRel` too.
-`MLTTUniverses` is D3, the third rung, built from D2's files in the
-same way. `MLTTUnivalence` is D4, the fourth rung. Its terms
-and judgments are D3's, so it imports `MLTTUniverses` whole, as an
-extension, and adds only the axioms it assumes in the context, which
-it takes from `LibLogRel` at D3's terms, as D5 does at its own.
-`MLTTTarget` is D5, the target. Its terms add unit, booleans and sums
-to D3's, so it is built from D3's files as D3 was built from D2's.
-`MLTTSigmaId_WeakJ` is D2-W, the variant of D2 with weak J. Its terms
-add J's propositional computation rule to D2's, so it is built from
-D2's files in the same way. `LibLogRel` holds the files of LogRel-Coq
-that do not mention terms (`Utils`, `Tactics`, `PackedPER`, the PER
-tactics, `AutoSubst/core`, `AutoSubst/unscoped` and
-`Syntax/BasicAst`), the parts of its syntax files that mention neither
-terms nor contexts, and parts made generic over the terms
-(`Syntax/ContextAccess`, the relation `in_ctx`, and
-`Syntax/WellWeakening` and `Syntax/WellWeakeningLemmas`, the
-well-formed weakenings, over the renaming laws of
-`Syntax/RenamingLaws`); D1 to D5 and D2-W
-import them from it, D3 and D5 all but `Syntax/BasicAst`, which they
-restate. Until 2026-10-19 these files were in `MLTT`, or copied in each
-system, and imported from there; moving them is the deduplication the
-backlog lists. `MLTTSigmaId_WeakJ_to_MLTTSigmaId`
-translates D2-W into D2, to prove D2-W's consistency from D2's.
-`CartesianInterval` is C1a, the Cartesian interval and its
-cofibrations, the first sub-row of the cubical branch; the later rows
-state their rules over its entailment.
-`CartesianInterval_Conj` is C1a-Conj, the variant that runs the
-experiment "Swan's identity type in Cartesian cubical type theory":
-C1a's cofibrations with conjunction and the equality of interprovable
-cofibrations, over C1a's dimension terms, whose names for cofibrations
-it shadows.
-`LibCubical` holds what the cubical rows restate from each other, made
-generic over the terms and the judgments, which each row takes at its
-own operations, judgments and rules (owner request of 2026-10-22): the
-laws of substitution, renaming and contexts that the rows derive from
-their inductions over their syntax; the judgments at an instance by a
-unifier; the premises of Kan composition and the typing of systems,
-filling and coercion and of the right sides of the Kan equations of
-the type formers; the typing of equivalences and their fibers; and,
-generic over each row's computability too, the parts of open
-computability that the rows restate, such as computable substitutions.
-Each row takes the parts its syntax has, from C1b on. Since a library
-imports no system, it is generic over C1a's dimension terms and
-cofibrations too.
-`CartesianPaths` is C1b, which extends C1a with path types and Kan
-composition over booleans; its judgments use C1a's cofibrations and
-entailment, so it imports them as an extension.
-`CartesianPaths_SNe` is C1b-SNe, the variant of C1b that runs the
-experiment "Cubical normalization": a fragment of C1b's terms with its
-own judgments, without cofibrations, so it imports C1b's syntax and
-its laws but not C1b's judgments.
-`CartesianPiSigma` is C1c, which extends C1b with Π and Σ types. Its
-terms are C1b's with more constructors, so it restates C1b's syntax
-and judgments over its own terms and imports C1a, as C1b does.
-`CartesianGlue` is C2, which extends C1c with Glue types; for the
-same reason it restates C1c's syntax and judgments over its own terms
-and imports C1a. `CartesianCircle` is C3, which extends C2 with the
-circle, and restates C2's syntax and judgments in the same way.
-`CartesianUniverses` is C4, which extends C3 with universes, and
-restates C3's syntax and judgments in the same way.
-`CartesianUniverses_SNe` is C4-SNe, the variant that runs the
-experiment "Injectivity under a cubical universe": C1b-SNe's fragment
-with one universe of codes, over C4's terms with its own judgments, so
-it imports C4's syntax and its laws but not C4's judgments.
-`CartesianTarget` is C5, which extends C4 with natural numbers, the
-empty type, unit, binary sums and an identity type, and restates C4's
-syntax and judgments in the same way, over C1a-Conj's cofibrations,
-whose conjunction the identity type needs; it imports C1a for the
-dimension terms' laws that C1a-Conj does not restate.
-`CartesianGlue_Plain` is C2-Plain, the variant that runs the
-experiment "Lifting plainness from C2's Dec": C2's fragment of
-booleans, `if` and Glue types, over C2's terms with its own judgments,
-so it imports C2's syntax and its laws but not C2's judgments, and
-C2's normalization function only to compare it with its own.
-
-**Why sharing is allowed.** Until 2026-10-19 every system restated
-every file that mentions its terms, so that a change to one system
-could not break another and binders could be compared across systems.
-The dependent ladder made the cost plain: `MLTT`, `MLTTSigmaId` and
-`MLTTSigmaId_WeakJ` are near-copies, about 75,000 lines together
-(counted with `wc -l` on 2026-10-19), and by a line diff about 96% of
-`MLTTSigmaId_WeakJ`'s lines are unchanged from `MLTTSigmaId`. The owner decided on 2026-10-19 to allow sharing
-without requiring it; the preference for a common library over imports
-between systems follows the owner's suggestion of the same day. The rules above keep what independence protected: a
-shared file's statements hold unchanged in each system that imports
-it, and each system's audit still covers everything its theorems use.
-Restating stays the right choice where binders or techniques are what
-an experiment compares. Existing systems are not refactored by this
-decision; deduplicating them is ordinary candidate work.

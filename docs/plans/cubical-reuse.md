@@ -515,7 +515,7 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   (owner decision of 2026-11-19, items 1, 2, 4 and 7).
 - (p6) The refactoring of existing developments, interleaved with
   other work: once (p3) is done, one (p6) batch between every two other
-  batches, by `selecting-work.md`'s "Interleaved refactoring", until its
+  batches, by the refactoring slot of `selecting-work.md`, until its
   items are done
   (owner decision of 2026-11-13). Its items, in order, each taken when
   what it waits on is decided:
@@ -592,8 +592,8 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   reports the identical pairs it retired and the statements it
   restated.
   A (p6) batch's commit message begins "Reuse (p6):", by which sessions
-  count the batches since the last one. Delete (p6), and with it
-  `selecting-work.md`'s "Interleaved refactoring", when its last item is
+  count the batches since the last one. Delete (p6), and with it its
+  entry in the backlog's refactoring queue, when its last item is
   done or recorded as a boundary.
 
 ## Measures

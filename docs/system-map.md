@@ -676,7 +676,10 @@ system, each in its own directory, and is written up in
 `docs/experiments/`. Each line below names the comparison and the
 decision it informs. An experiment that informs an upcoming decision
 runs before the work that depends on it
-(`docs/process/selecting-work.md`).
+(`docs/process/selecting-work.md`). The batch that closes an experiment
+deletes its line here, since its note in `docs/experiments/` holds the
+result (owner, 2026-11-20). The lines of experiments closed before
+that rule leave when a batch next edits this section.
 
 - **Binder representation for the dependent ladder.** STLC or System T
   in locally nameless or scope-indexed form, beside the de Bruijn

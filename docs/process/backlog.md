@@ -1,27 +1,72 @@
 # Backlog
 
-Dated lines for open work: work that is blocked, open questions, and
-checks still to make, including work that fills no cell of the map
-(the deduplication, and copies a review recorded here). A line says
-what is blocked or left to do, not what has been done; remove it when
-the work it names lands or its question is answered. Not here:
+Open work that the system map's cells do not show: the queues of the
+slots, questions for the owner, and dated lines for work that is
+blocked, open questions, and checks still to make. A line says what is
+blocked or left to do, not what has been done. The batch that lands a
+line's work or answers its question removes the line
+([selecting-work.md](selecting-work.md), rule 6).
+[README.md](README.md), "Where things go", says what belongs here and
+what belongs elsewhere.
 
-- landed work, which `git log` records (owner request of 2026-10-20);
-- decisions, made under rule 3 of `selecting-work.md`'s "Evidence
-  first, and decide what can be undone" or relayed from the owner,
-  which go in [decisions.md](decisions.md); a decision still waiting
-  on the owner leaves one line here, pointing to its entry (owner
-  decision of 2026-10-23);
-- plans with more than a few parts, which live in their own files
-  under [`../plans/`](../plans/) or, for an experiment, in its file
-  under [`../experiments/`](../experiments/), with one line here
-  pointing to each; a plan's file is deleted in the batch that lands
-  its last part (owner decision of 2026-10-23);
-- pitfalls met in proofs or tools, which go in
-  [pitfalls.md](pitfalls.md) (owner decision of 2026-10-21).
+## Slot queues
+
+The work that the slots of [selecting-work.md](selecting-work.md)
+take, in order. The batch that finishes an entry deletes it, and an
+owner decision on the order of work edits these lines.
+
+**Owner's first.**
+
+1. Part (p4) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md),
+   the feature pilot. The owner placed it right after C5's Norm, which
+   is present, and before C6 (owner, 2026-11-16 and 2026-11-20).
+
+**The refactoring slot.**
+
+1. The first item of part (p6) of
+   [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) that can be
+   started. The owner stopped its item 1, the D-ladder's file folds,
+   and its item 2 waits on (p5), so nothing here can be started until
+   the owner decides (p5).
+2. A restated feature, in map order
+   ([selecting-work.md](selecting-work.md), "A restated feature").
+3. When neither of those can be started: the oldest line under "Dated
+   lines" whose work fills no cell and has no slot
+   ([selecting-work.md](selecting-work.md), "The slots").
+
+**The features slot.** Features over D5, for a later use outside
+Loquat: checking the terms of a library of book homotopy type theory
+against D5's theory. Each is a variant row over D5 or a feature
+module, and D5 itself stays unchanged.
+
+1. D5's level variables (D5-Lvl): parts (l1) to (l4) of
+   [`../plans/d5-levels.md`](../plans/d5-levels.md), planned by the
+   verdict of the experiment `../experiments/level-variables.md`.
+2. Part (i7) of [`../plans/d5-families.md`](../plans/d5-families.md),
+   the assembly of the inductive families, planned again first, as the
+   plan says.
+3. Two higher inductive types as stated rules, over the global
+   signature and the inductive families: `GraphQuotient` and
+   `Trunc n`, encoded as Coq-HoTT does at commit fd312335
+   (`Colimits/GraphQuotient.v`, `Truncations/Core.v`). Point
+   constructors and the eliminator's computation on them are
+   judgmental; path constructors and their computation rules are
+   signature axioms; their Cons stays out of scope for this row. The
+   Coq-HoTT locators are the owner's, to check against the work before
+   a header cites them.
+
+## Questions for the owner
+
+Each waits on the owner (rule 4 of [selecting-work.md](selecting-work.md)),
+one dated line per question, with the options. The batch that records
+the answer removes the line.
+
+None.
+
+## Dated lines
 
 - 2026-11-20: owner decision of 2026-11-20 on D4's and D5's Cons
-  under their axioms ([decisions.md](decisions.md)) still to do: the
+  under their axioms ([the archive](decisions-archive.md)) still to do: the
   state `relative` in the map's preamble and in
   `scripts/check_map.py` (its item 4), the map's D4 and D5 notes and
   the features table citing the entry, and T1 and T2 by the plan
@@ -32,45 +77,36 @@ the work it names lands or its question is answered. Not here:
   keyword followed by a name and a colon or binder, not an import.
 - 2026-11-19: the source ledger generated, or checked in `make verify`,
   from the files' headers (item 3 of the owner's decision of
-  2026-11-19 on bookkeeping, [decisions.md](decisions.md)): first a
+  2026-11-19 on bookkeeping, [the archive](decisions-archive.md)): first a
   trial in a scratch copy, whether every ledger row can be read from,
   or moved into, its file's header, and which rows carry what no header
   can hold; landed if mechanical, otherwise what does not fit is
   recorded here and asked of the owner. One or two batches, when a
   session judges; the ledger loses no row's licensing content.
-- 2026-11-18: owner decisions of 2026-11-18 (decisions.md) still to
-  do: the features slot takes parts (l1) to
-  (l4) of [`../plans/d5-levels.md`](../plans/d5-levels.md), then (i7) of
-  [`../plans/d5-families.md`](../plans/d5-families.md); and a scratch test of whether C4's `tm_eq_dec` and
-  D3's deciders reduce on a tiny input, its result recorded and the
-  "computes" comments and the map's Dec notes corrected if they do not.
-- 2026-11-17: universe-polymorphic declarations over D5-Sig (D5-Lvl),
-  planned by the verdict of the experiment on level variables
-  (`../experiments/level-variables.md`), are split in
-  [`../plans/d5-levels.md`](../plans/d5-levels.md); its parts are
-  open, and (l1) to (l4) take the features slot after part (i6) of
-  [`../plans/d5-families.md`](../plans/d5-families.md) and D5's
-  `LEM l -> Resize l` (owner decision of 2026-11-18, decisions.md).
-- 2026-11-16: inductive families (item 8 of the owner's decision of
-  2026-11-16): D5's variant with schema (A) (owner decision of
-  2026-11-17, decisions.md) is split in
-  [`../plans/d5-families.md`](../plans/d5-families.md); its parts are
-  open, and item 9 (two higher inductive types) waits on it.
+- 2026-11-18: a scratch test of whether C4's `tm_eq_dec` and D3's
+  deciders reduce on a tiny input (owner decision of 2026-11-18): its
+  result recorded here or under `../experiments/`, and the "computes"
+  comments and the map's Dec notes corrected if they do not. Making
+  them compute is not asked yet.
 - 2026-11-16: D4's and D5's Cons under the axioms go by the route of
-  the owner's decision of 2026-11-16 ([decisions.md](decisions.md)):
+  the owner's decision of 2026-11-16 ([the archive](decisions-archive.md)):
   univalence by translating D4 and D5 into C5, whose Norm and Cons
   (which includes `Consistent`) are present since 2026-11-19, C5's Dec
-  not needed (owner decision of 2026-11-18, decisions.md), its univalence step about
+  not needed (owner decision of 2026-11-18, [the archive](decisions-archive.md)), its univalence step about
   nine to ten batches of C5 terms and their typing, with no new rule
   (the experiment `../experiments/univalence-c5.md`), split in
   [`../plans/d4-d5-cons.md`](../plans/d4-d5-cons.md) with the
   translation after it; resizing by D5's lemma `LEM (S l) → Resize l`
-  (`MLTTTarget/ExcludedMiddleResize.v`) and a model on paper. The citations of that entry (de Jong and Escardó,
+  (`MLTTTarget/ExcludedMiddleResize.v`) and a model on paper. No other
+  model is chosen, and no classical model in Loquat is asked for. When
+  these cells land, the map's note says which part is mechanized
+  (univalence, through C5), which rests on the lemma and which on the
+  paper model. The citations of that entry (de Jong and Escardó,
   arXiv 2111.00482, p. 8:2, 8:3 and Proposition 2.7 (i); Kapulkin and
   Lumsdaine, arXiv 1211.2851) are the owner's, to check against the
   works before a header or the map cites them.
 - 2026-10-19: deduplication of the ladder into `LibLogRel` (owner
-  decision of 2026-10-19, in [decisions.md](decisions.md)). The groups
+  decision of 2026-10-19, in [the archive](decisions-archive.md)). The groups
   already moved are in `git log -- theories/LibLogRel`, whose commits
   say what each moved and how. What remains: what is left of
   `AutoSubst/Extra.v`, `Syntax/WeakeningLemmas.v` and
@@ -207,7 +243,7 @@ the work it names lands or its question is answered. Not here:
   argument alone (batch 2 of the experiment). D1, D2 and D2-W have no
   such step decider.
 - 2026-11-16: tooling from the owner's recommendations of 2026-11-16
-  (decisions.md), one batch each, taken when interleaving allows and
+  ([the archive](decisions-archive.md)), one batch each, taken when interleaving allows and
   not ahead of cells. (9) A script in `scripts/`, run by hand, that
   counts the files importing a given file, directly or through others,
   from `Require` lines; a batch that changes a library file states that
