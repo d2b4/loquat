@@ -68,18 +68,7 @@ refactoring slot's fallback takes the first item that can be started
 ([selecting-work.md](selecting-work.md), "The slots"). The items are
 in order of date, oldest first; a new item goes at the end.
 
-1. 2026-11-16: the deciders of D1, D2, D2-W and D3 claim to compute
-   (`Defined. (* computes: ... *)`) but recurse on data from opaque
-   proofs: D2's ran out of memory by `vm_compute` on `0 : ℕ`, D1's,
-   D2-W's and D3's were not run. D5's were made to run by the first
-   batch of the experiment `docs/experiments/decider-timing.md`, whose
-   fix (transparent normalisation and deep normalisation, equations
-   decided again, recursion guarded by `Acc_intro_generator`) shows the
-   route; D3's `TypingProperties/NormalisationType.v`, identical to
-   D5's, already has its part, its step deciders recursing on the head
-   argument alone (batch 2 of the experiment). D1, D2 and D2-W have no
-   such step decider.
-2. 2026-11-16: tooling from the owner's recommendations of 2026-11-16
+1. 2026-11-16: tooling from the owner's recommendations of 2026-11-16
    ([the archive](decisions-archive.md)), one batch each, taken when interleaving allows and
    not ahead of cells. (9) A script in `scripts/`, run by hand, that
    counts the files importing a given file, directly or through others,
@@ -92,12 +81,7 @@ in order of date, oldest first; a new item goes at the end.
    per library, the constants two or more systems reference, those only
    one references, and the system lemmas whose statement repeats a
    library lemma's.
-3. 2026-11-18: a scratch test of whether C4's `tm_eq_dec` and D3's
-   deciders reduce on a tiny input (owner decision of 2026-11-18): its
-   result recorded here or under `../experiments/`, and the "computes"
-   comments and the map's Dec notes corrected if they do not. Making
-   them compute is not asked yet.
-4. 2026-11-19: the source ledger generated, or checked in `make verify`,
+2. 2026-11-19: the source ledger generated, or checked in `make verify`,
    from the files' headers (item 3 of the owner's decision of
    2026-11-19 on bookkeeping, [the archive](decisions-archive.md)): first a
    trial in a scratch copy, whether every ledger row can be read from,
@@ -105,7 +89,7 @@ in order of date, oldest first; a new item goes at the end.
    can hold; landed if mechanical, otherwise what does not fit is
    recorded here and asked of the owner. One or two batches, when a
    session judges; the ledger loses no row's licensing content.
-5. 2026-11-20: owner decision of 2026-11-20 on D4's and D5's Cons
+3. 2026-11-20: owner decision of 2026-11-20 on D4's and D5's Cons
    under their axioms ([the archive](decisions-archive.md)), its item 4:
    the state `relative` in the map's preamble and in
    `scripts/check_map.py`, and the map's D4 and D5 notes and the
@@ -119,6 +103,11 @@ sources still to read, and reminders for work that fills a cell, which
 skips these lines; one that becomes startable work that fills no cell
 moves to the end of the list above.
 
+- 2026-11-20: making the deciders of D1 to D3 and of C1c to C4 run
+  by reduction, which the scratch test of that date found stuck
+  (`../experiments/decider-timing.md`, "The other systems'
+  deciders"), by the route D5's took there: not asked yet (item 5 of
+  the owner's decision of 2026-11-18, [the archive](decisions-archive.md)).
 - 2026-11-20: owner decision of 2026-11-20 on D4's and D5's Cons
   under their axioms ([the archive](decisions-archive.md)): T1 and T2,
   by the plan `../plans/d4-d5-cons.md`; they fill D4's and D5's Cons

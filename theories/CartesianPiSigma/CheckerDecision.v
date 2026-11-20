@@ -64,7 +64,7 @@ Proof.
     [| right; intros H; exact (N (has_ty_wf_ctx _ _ _ _ H))].
   destruct (form A HA phi Gamma HG') as [HA' | N];
     [exact (tc t true Ht phi Gamma A HG' HA') | right; intros H; exact (N (has_ty_wf_ty _ _ _ _ H))].
-Defined. (* computes: a decider, run by reduction *)
+Defined. (* a decider, but stuck by reduction on opaque proofs: docs/experiments/decider-timing.md *)
 
 Theorem infer_dec phi Gamma t :
   bidir_ctx Gamma = true -> bidir t false = true ->

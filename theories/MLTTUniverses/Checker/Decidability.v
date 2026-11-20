@@ -60,7 +60,7 @@ Proof.
   - left ; exact (check_sound hA H).
   - right ; intros [Ht].
     destruct (algo_check_complete Γ A t Ht) as [H'] ; exact (H H').
-Defined. (* computes: a decider, run by reduction *)
+Defined. (* computes: a decider, run by reduction in D5; stuck on opaque proofs in D3: docs/experiments/decider-timing.md *)
 
 (** Whether a term has a type is decidable, and the decision gives
     one. *)
@@ -128,7 +128,7 @@ Proof.
   destruct (algo_conv_ty_dec Γ A B HA HB) as [Hc|Hc].
   - left; exact (algo_conv_sound_ty _ _ _ HA HB Hc).
   - right; intros [Hc']; destruct (algo_conv_ty_complete Hc') as [c]; exact (Hc c).
-Defined. (* computes: a decider, run by reduction *)
+Defined. (* computes: a decider, run by reduction in D5; stuck on opaque proofs in D3: docs/experiments/decider-timing.md *)
 
 Definition conv_tm_dec Γ A t u :
   [Γ |-[de] t : A] -> [Γ |-[de] u : A] -> dec (inhabited ([Γ |-[de] t ≅ u : A])).
@@ -137,4 +137,4 @@ Proof.
   destruct (algo_conv_tm_dec Γ A t u Ht Hu) as [Hc|Hc].
   - left; exact (algo_conv_sound_tm _ _ _ _ Ht Hu Hc).
   - right; intros [Hc']; destruct (algo_conv_tm_complete Hc') as [c]; exact (Hc c).
-Defined. (* computes: a decider, run by reduction *)
+Defined. (* computes: a decider, run by reduction in D5; stuck on opaque proofs in D3: docs/experiments/decider-timing.md *)

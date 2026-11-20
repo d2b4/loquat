@@ -58,7 +58,7 @@ Definition norm_found Gamma A t : has_ty [] Gamma t A ->
 Proof.
   intros H; apply Loquat.CartesianGlue.Fuel.fuel_search.
   destruct (nbe_norm _ _ _ H) as (v & n & E); now exists n, v.
-Defined. (* computes: a search, run by reduction *)
+Defined. (* a search, but stuck by reduction on an opaque proof: docs/experiments/decider-timing.md *)
 
 Definition normty_found Gamma A : wf_ty [] Gamma A ->
   {T | exists n, normty n Gamma A = Some T}.
@@ -81,7 +81,7 @@ Proof.
     destruct H as (x & (n & En) & (m & Em)), Ev as (n' & Ev), Ew as (m' & Ew); apply Hne.
     rewrite (norm_fuel_irrel _ _ _ _ _ _ _ Ev En), (norm_fuel_irrel _ _ _ _ _ _ _ Ew Em).
     reflexivity.
-Defined. (* computes: a decider, run by reduction *)
+Defined. (* a decider, but stuck by reduction on opaque proofs: docs/experiments/decider-timing.md *)
 
 Theorem ty_eq_dec Gamma A B :
   wf_ty [] Gamma A -> wf_ty [] Gamma B ->

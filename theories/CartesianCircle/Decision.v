@@ -107,7 +107,7 @@ Definition norm_found Gamma A t : has_ty [] Gamma t A ->
   {v | exists n, norm n Gamma A t = Some v}.
 Proof.
   intros H; apply fuel_search; destruct (nbe_norm _ _ _ H) as (v & n & E); now exists n, v.
-Defined. (* computes: a search, run by reduction *)
+Defined. (* a search, but stuck by reduction on an opaque proof: docs/experiments/decider-timing.md *)
 
 (** * Decision of equality *)
 
@@ -123,7 +123,7 @@ Proof.
     destruct H as (x & (n & En) & (m & Em)), Ev as (n' & Ev), Ew as (m' & Ew); apply Hne.
     rewrite (norm_fuel_irrel _ _ _ _ _ _ _ Ev En), (norm_fuel_irrel _ _ _ _ _ _ _ Ew Em).
     reflexivity.
-Defined. (* computes: a decider, run by reduction *)
+Defined. (* a decider, but stuck by reduction on opaque proofs: docs/experiments/decider-timing.md *)
 
 (** Equality of types, by inversion with [tm_eq_dec] for the
     terms they mention. *)

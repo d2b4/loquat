@@ -179,5 +179,33 @@ substitution into large bodies. By the outcomes above, the design,
 recursion on a deep normalisation rebuilt in `Type`, stays, and the
 features over D5 build on it. The batch-1 quadratic factor was the
 step decider's induction principle, now replaced. The result does not
-show extraction, terms of a real library, or D4's axioms, nor D1's,
-D2's and D2-W's deciders, which did not run (`docs/process/backlog.md`).
+show extraction, terms of a real library, or D4's axioms, nor the
+other systems' deciders, which do not run (below).
+
+## The other systems' deciders
+
+Tested on 2026-11-20 (item 5 of the owner's decision of 2026-11-18),
+as in the method above: one `vm_compute` each from a scratch file, under
+a 2 GB cap and a 60 s timeout, the typing derivations a conversion
+decider takes proved by `Qed`. Making these deciders run is not asked
+yet; their `Defined.` comments say they are stuck.
+
+- D1, D2, D2-W and D3: well-formedness of the empty context and of `ℕ`
+  in it is decided in under 0.2 s (D2's was not run alone). Typing `0 : ℕ`, conversion
+  `ℕ ≅ ℕ` and conversion `0 ≅ 0 : ℕ` each ran out of memory, or (D1's
+  conversions) returned a stuck term after about 5 s: the step
+  deciders and the deep normalisation recurse on opaque proofs, as
+  D5's did before batch 1.
+- C4: well-formedness of the empty context and of `Bool`, and inference
+  of `true`, run. Typing `true : Bool` (`has_ty_dec`), equality
+  `true ≡ true : Bool` (`tm_eq_dec`, and `tm_eq_dec_cof` under no
+  hypotheses) and `Bool ≡ Bool` (`ty_eq_dec`) ran out of memory: the
+  search over fuels is given an existence proof closed by `Qed`
+  (`nbe_norm`), so the search is stuck at the first fuel at which
+  normalisation gives nothing.
+- C1c, C2, C2-Plain and C3: `tm_eq_dec` at `true ≡ true : Bool` ran
+  out of memory, or (C2-Plain) returned a stuck term after 19 s, by the
+  same search. Typing `true : Bool` runs in C3 and is stuck in C1c.
+
+The deciders not named here were not tested, and their comments are
+unchanged.

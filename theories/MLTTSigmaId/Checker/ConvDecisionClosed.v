@@ -54,7 +54,7 @@ Proof.
   - left ; now eapply algo_conv_ty_sound_closed.
   - right ; intros Hc'.
     now eapply Hc, algo_conv_ty_complete_closed.
-Defined. (* computes: a decider, run by reduction *)
+Defined. (* a decider, but stuck by reduction on opaque proofs: docs/experiments/decider-timing.md *)
 
 Definition conv_tm_dec_closed Γ A t u :
   [Γ |-[de] t : A] -> [Γ |-[de] u : A] -> dec ([Γ |-[de] t ≅ u : A]).
@@ -64,4 +64,4 @@ Proof.
   - left ; now eapply algo_conv_tm_sound_closed.
   - right ; intros Hc'.
     now eapply Hc, algo_conv_tm_complete_closed.
-Defined. (* computes: a decider, run by reduction *)
+Defined. (* a decider, but stuck by reduction on opaque proofs: docs/experiments/decider-timing.md *)

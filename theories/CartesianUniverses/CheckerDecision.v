@@ -84,7 +84,7 @@ Proof.
   pose proof (ty_of_syn _ _ _ _ HG' (W _ HG')) as HC.
   destruct (tc phi t true Ht (ctx_clo Gamma) (syn_clo (ctx_clo Gamma) A) (ex_intro _ Gamma (ex_intro _ A (conj HG' HC))))
     as [Y | N]; [left; exact (Y _ _ HG' HC) | right; exact (N _ _ HG' HC)].
-Defined. (* computes: a decider, run by reduction *)
+Defined. (* a decider, but stuck by reduction on opaque proofs: docs/experiments/decider-timing.md *)
 
 (** A term of the fragment infers a closure related to a principal type,
     or has no type. *)

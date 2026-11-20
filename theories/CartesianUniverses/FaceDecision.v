@@ -95,7 +95,7 @@ Proof.
   intros Ht Hu.
   destruct (Forall_in_dec _ _ (fun C HC => face_tm_dec _ _ _ _ _ C Ht Hu HC)) as [E | E];
     [left | right]; rewrite (tm_eq_on_faces _ _ _ _ _ Ht Hu); exact E.
-Defined. (* computes: a decider, run by reduction *)
+Defined. (* a decider, but stuck by reduction on opaque proofs: docs/experiments/decider-timing.md *)
 
 (** * Equality of types *)
 

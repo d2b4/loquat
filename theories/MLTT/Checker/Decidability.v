@@ -52,7 +52,7 @@ Proof.
   - left ; now eapply algo_check_sound_closed.
   - right ; intros Ht.
     now eapply H, algo_check_complete_closed.
-Defined. (* computes: a decider, run by reduction *)
+Defined. (* a decider, but stuck by reduction on opaque proofs: docs/experiments/decider-timing.md *)
 
 (** Whether a term has a type is decidable, and the decision gives
     one. *)
