@@ -1028,6 +1028,22 @@ Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxJudgments.psig_in_ctx.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxJudgments.ptm_const.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxJudgments.id_Tu.
 
+From Loquat.MLTTTarget.Levels Require LevelSubstJudgments LevelCtxStability.
+
+Print Assumptions Loquat.MLTTTarget.Levels.LevelSubstJudgments.pwf_ctx_lsub.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelSubstJudgments.pwf_ty_lsub.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelSubstJudgments.ptm_lsub.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelSubstJudgments.pconv_ty_lsub.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelSubstJudgments.pconv_tm_lsub.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxStability.pwf_ty_wk.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxStability.ptm_wk.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxStability.pconv_ty_wk.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxStability.pconv_tm_wk.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxStability.pwf_ty_subst1.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxStability.ptm_subst1.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxStability.pconv_ty_subst1.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxStability.pconv_tm_subst1.
+
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 
 From Loquat.MLTTSigmaId_WeakJ Require Syntax.All DeclarativeInduction
