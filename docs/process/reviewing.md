@@ -30,7 +30,10 @@ three or more open entries: those are fixed first.
 ## What one review covers
 
 One section of the [system map](../system-map.md), or, in section 6,
-one system (D1, D2, D2-W, D3, D4 or D5) or the library `LibLogRel`.
+one system (D1, D2, D2-W, D3, D4 or D5) or the library `LibLogRel`,
+or the certificates: `Certificates/` and `LibCert/`, which state the
+map's cells for every section and so belong to none. Its review reads
+a certificate against the cell it states and the theorem it cites.
 Take the one with the most commits touching its directories under
 `theories/` since its last `Review:` commit
 (`git log --oneline <that commit>..main -- <its directories> | wc -l`),

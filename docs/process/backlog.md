@@ -210,9 +210,6 @@ None.
   PACMPL 3, POPL 2019, 1:1–1:27, doi:10.1145/3290314, as the
   publication of its Part II. That published version is not in the
   library and is unread.
-- 2026-11-06: `reviewing.md`'s units are the map's sections, the systems of section 6 and `LibLogRel`, and they name no
-  directory of `Certificates` or `LibCert`, so no review counts their commits or looks at them (13 and 5 commits since
-  2026-10-20). Open: which unit takes them.
 - 2026-11-13: the cubical rungs' code sharing is split in
   [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md); its open
   parts are (p4), startable since C5's Norm was done on 2026-11-19, and (p6), interleaved with other

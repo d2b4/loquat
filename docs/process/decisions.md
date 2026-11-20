@@ -92,3 +92,29 @@ dates in [decisions-archive.md](decisions-archive.md).
   2026-11-18; the features queue in the backlog holds the order.
   2026-11-20, the lists of uses at which the judgments with a local
   context hold, part (l3b).
+
+## Reversible decisions on process
+
+- 2026-11-20: decided under the reversible-decision rule; the owner
+  may overturn it. Two readings, made when the refactoring slot first
+  took its "unslotted" entry. (1) Which dated backlog lines that slot
+  can start: the lines of the D-ladder's deduplication (2026-10-19,
+  and of 2026-10-20 its review of D5 and the owner's request on the
+  groups) belong to part (p6) of `../plans/cubical-reuse.md`, item 1
+  stopped and item 2 waiting on (p5), so they have a slot; the
+  locator checks of 2026-10-20 and 2026-10-23 cannot be started while
+  their works are unread (TAPL and ATTAPL are books; the publishers'
+  PDFs of Wright and Felleisen 1994 and of doi:10.1145/3290314 refuse
+  scripted downloads, status 403 on 2026-11-20); the line of
+  2026-10-22 asks a question about C2's normal forms and names no
+  work. The first that can be started is the line of 2026-11-06.
+  Options: those readings, or the deduplication lines read as
+  unslotted. Chosen: the readings, since the owner stopped (p6)'s item
+  1. (2) The line of 2026-11-06, which unit of `reviewing.md` takes
+  `Certificates/` and `LibCert/`. Options: (a) a unit of their own;
+  (b) each certificate's module reviewed with the system it
+  certifies, and `LibCert` with `LibLogRel`. Chosen: (a), one rule
+  line, while (b) splits files whose modules cover every section and
+  ties `LibCert` to a library it does not import. Reversing it costs
+  one line of `reviewing.md`; it stays cheap. This entry leaves with
+  the first review of the certificates.
