@@ -82,13 +82,15 @@ being Tarski's; and λ carries its domain, as D5's does.
         the arguments as given; `Families/LogRelElimIotaRhs.v`'s
         `iota_rhs_rel` relates the first on the left to the second on
         the right, given each infinitary argument on the right related
-        to its η-expansion. Open, in order:
-        - (i6d4d2) that premise, from the argument's relation at its
-          Π-type by `LibLogRel`'s `RedTmEq_eta_prop`;
+        to its η-expansion, which `Families/LogRelElimIotaEta.v`'s
+        `eta_arg_rel` gives from the argument on the right related to
+        itself at its Π-type on the left and its domain on the right
+        typed and convertible to the left's. Open:
         - (i6d4d3) the rule's validity under related substitutions:
           the eliminator at the constructor reduces on the left to
           `iota_eta`, related by `elim_rel`, and the reduct by
-          `iota_rhs_rel`.
+          `iota_rhs_rel` with `eta_arg_rel`'s premises from the
+          arguments' validity along the constructor's telescope.
 - (i7) The assembly, the row D5-Ind: its closed syntax with D5's
   formers and the three forms, its judgments, its logical relation
   with the family's case, and the proofs that dispatch to the cases,
