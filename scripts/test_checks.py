@@ -8,7 +8,9 @@ line, the exit status. A case's imports.txt, if any, holds rows
 check_standards.py for that case, and its certs.txt, if any, rows
 "pending <row> <column>" and "exception <row> <column> <reason>" that
 replace the certificate tables of check_map.py, which are otherwise
-empty for a case. Exits non-zero if any case differs.
+empty for a case. A name beginning "importers-" runs importers.py on
+the tree once for each line of its args.txt, with that line's
+arguments. Exits non-zero if any case differs.
 
 Usage: test_checks.py [--print CASE]. With --print, prints the output
 of one case in the form of expected.txt instead of comparing it.
@@ -27,6 +29,7 @@ sys.path.insert(0, HERE)
 
 import check_map  # noqa: E402
 import check_standards  # noqa: E402
+import importers  # noqa: E402
 
 FIXTURES = os.path.join(HERE, "check-fixtures")
 
@@ -56,6 +59,11 @@ def output(case):
                         else:
                             exceptions[f"{row} {col}"] = " ".join(why)
             status = check_map.run(root, pending, exceptions)
+        elif case.startswith("importers-"):
+            status = 0
+            for line in check_standards.read_lines(os.path.join(root, "args.txt"))[0]:
+                print(f"$ importers.py {line}")
+                status = max(status, importers.main(["--root", root] + line.split()))
         else:
             raise SystemExit(f"checks: fixture {case} names no check")
     return out.getvalue() + f"status {status}\n"

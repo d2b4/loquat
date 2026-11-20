@@ -24,9 +24,9 @@ last column says a script checks only part.
 `scripts/check_standards.py` and `scripts/check_assumptions.sh` check
 the mechanical rules, and `make verify` runs both, with
 `scripts/check_map.py`, which checks the system map's notes and cells,
-and `scripts/test_checks.py`, which runs the two Python checks on the
-fixtures of `scripts/check-fixtures/`: a change to a rule changes a
-fixture's `expected.txt` with it.
+and `scripts/test_checks.py`, which runs the two Python checks, and
+`scripts/importers.py`, on the fixtures of `scripts/check-fixtures/`:
+a change to a rule changes a fixture's `expected.txt` with it.
 
 When a rule and an adapted source conflict, the rule wins inside
 `theories/`, and the ledger row (in `docs/sources/ledger/`, indexed by

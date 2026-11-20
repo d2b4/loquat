@@ -1,0 +1,15 @@
+$ importers.py theories/Lib/A.v --list
+theories/Lib/A.v: 1 direct, 4 in all (3 under theories/, 1 under audit/)
+    audit/Au.v
+    theories/Other/D.v
+  * theories/Sys/B.v
+    theories/Sys/Sub/C.v
+$ importers.py Loquat.Other.D
+theories/Other/D.v: 0 direct, 0 in all (0 under theories/, 0 under audit/)
+$ importers.py theories/Sys/B.v theories/Lib/A.v
+theories/Sys/B.v: 1 direct, 3 in all (2 under theories/, 1 under audit/)
+theories/Lib/A.v: 1 direct, 4 in all (3 under theories/, 1 under audit/)
+any of the 2: 3 importers in all, besides the files themselves
+$ importers.py theories/Missing.v
+importers: theories/Missing.v is no file under theories/
+status 2

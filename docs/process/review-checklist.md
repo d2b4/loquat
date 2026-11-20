@@ -71,6 +71,13 @@ the scripts hold the lists. These are the parts a script cannot check.
 - The plan names where the file's lemmas live, a library or the
   system's own directory, and why
   ([writing-workflow.md](writing-workflow.md), step 2).
+- A change to a library file (under a `Lib*` directory, or C1a's
+  `CartesianInterval/`) states in its commit message how many files
+  import it, directly or through others, as
+  `python3 scripts/importers.py <file>` counts them, so that the
+  reach of a library edit is seen without a build (owner recommendation
+  of 2026-11-16, item 9). No build runs only to measure it
+  (`../standards/foundation-and-build.md`).
 - A feature that a second system now needs with the same statements
   has moved into a library, and a feature with one user names no other
   feature's constructors outside an interaction module.

@@ -72,10 +72,7 @@ in order of date, oldest first; a new item goes at the end.
 
 1. 2026-11-16: tooling from the owner's recommendations of 2026-11-16
    ([the archive](decisions-archive.md)), one batch each, taken when interleaving allows and
-   not ahead of cells. (9) A script in `scripts/`, run by hand, that
-   counts the files importing a given file, directly or through others,
-   from `Require` lines; a batch that changes a library file states that
-   count; no batch runs a build only to time it. (10)
+   not ahead of cells. (10)
    `scripts/check_map.py` checks each library file that the map's
    feature table names against the tree, and a review reads every
    `boundary:` line added since the last review and reports any whose
