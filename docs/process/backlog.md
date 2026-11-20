@@ -32,11 +32,6 @@ the work it names lands or its question is answered. Not here:
   can hold; landed if mechanical, otherwise what does not fit is
   recorded here and asked of the owner. One or two batches, when a
   session judges; the ledger loses no row's licensing content.
-- 2026-11-19: C5's Cons, part (b), which makes the cell present: the
-  record `Consistent` of `LibCert/Consistency.v`, no closed term of the
-  empty type (owner decision of 2026-11-18, item 1, decisions.md), is
-  split in [`../plans/c5-cons.md`](../plans/c5-cons.md); its parts
-  (w2) and (w3) are open.
 - 2026-11-18: owner decisions of 2026-11-18 (decisions.md) still to
   do: (i6) of [`../plans/d5-families.md`](../plans/d5-families.md) has
   landed, so the features slot takes D5's `LEM l -> Resize l`, split
@@ -60,9 +55,9 @@ the work it names lands or its question is answered. Not here:
   open, and item 9 (two higher inductive types) waits on it.
 - 2026-11-16: D4's and D5's Cons under the axioms go by the route of
   the owner's decision of 2026-11-16 ([decisions.md](decisions.md)):
-  univalence by translating D4 and D5 into C5, once C5's Norm and Cons
-  (which includes `Consistent`) are done, C5's Dec not needed (owner
-  decision of 2026-11-18, decisions.md), its univalence step about
+  univalence by translating D4 and D5 into C5, whose Norm and Cons
+  (which includes `Consistent`) are present since 2026-11-19, C5's Dec
+  not needed (owner decision of 2026-11-18, decisions.md), its univalence step about
   nine to ten batches of C5 terms and their typing, with no new rule
   (the experiment `../experiments/univalence-c5.md`); resizing by a D5 lemma that excluded middle for
   propositions at a level implies `Resize` there (startable now), and

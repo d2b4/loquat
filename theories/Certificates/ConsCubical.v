@@ -1,9 +1,9 @@
 (** Certificates of the Cons cells of map section 7: for each of C1b,
-    C1b-SNe, C1c, C2, C2-Plain, C3, C4, C4-SNe and C5 (whose cell is
-    partial), a [NonDegenerate] record ([true] and [false] are closed
-    booleans that are not equal), and for C1b, C1b-SNe, C1c, C2-Plain
-    and C4-SNe a [Canonical] one (a closed boolean equals [true] or
-    [false]). Each record is over its system's typing and equality
+    C1b-SNe, C1c, C2, C2-Plain, C3, C4, C4-SNe and C5, a
+    [NonDegenerate] record ([true] and [false] are closed booleans that
+    are not equal), for C1b, C1b-SNe, C1c, C2-Plain and C4-SNe a
+    [Canonical] one (a closed boolean equals [true] or [false]), and
+    for C5 a [Consistent] one (no closed term has the empty type). Each record is over its system's typing and equality
     judgments in the empty context, with no cofibration assumed where
     the judgments take a list of them.
 
@@ -24,7 +24,7 @@ From Loquat.CartesianGlue_Plain Require Typing Consistency.
 From Loquat.CartesianCircle Require Typing Consistency.
 From Loquat.CartesianUniverses Require Typing Consistency.
 From Loquat.CartesianUniverses_SNe Require Typing Canonicity.
-From Loquat.CartesianTarget Require Typing Consistency.
+From Loquat.CartesianTarget Require Typing Consistency ConsistencyEmpty.
 
 (** * C1b *)
 
@@ -194,5 +194,9 @@ Definition non_degenerate :
   {| nd_ty := TBool; nd_l := ttrue; nd_r := tfalse;
      nd_ty_l := T_true nil nil (C_nil nil); nd_ty_r := T_false nil nil (C_nil nil);
      nd_neq := Loquat.CartesianTarget.Consistency.consistency |}.
+
+(** No closed term has the empty type. *)
+Definition consistent : Consistent (has_ty nil nil) TEmpty :=
+  {| consistent := Loquat.CartesianTarget.ConsistencyEmpty.consistency_empty |}.
 
 End C5.

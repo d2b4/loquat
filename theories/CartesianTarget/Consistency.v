@@ -6,8 +6,7 @@
     all, they read back to themselves. This gives non-degeneracy, not
     canonicity: a composition at the booleans whose cofibration does
     not hold is neutral, even in the empty context, whose terms may
-    name dimensions. Part (a) of C5's Cons; part (b), that no closed
-    term has the empty type, is open.
+    name dimensions. Part (a) of C5's Cons.
 
     Source: Written here, following C4's Consistency.v
     (CartesianUniverses), which follows C3's, C2's and C1c's, and the
