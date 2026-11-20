@@ -40,8 +40,8 @@ against D5's theory. Each is a variant row over D5 or a feature
 module, and D5 itself stays unchanged.
 
 1. Part (i7) of [`../plans/d5-families.md`](../plans/d5-families.md),
-   the assembly of the inductive families, planned again first, as the
-   plan says.
+   the assembly of the inductive families, the first of its parts
+   (i7a) to (i7h) that can be started.
 2. Two higher inductive types as stated rules, over the global
    signature and the inductive families: `GraphQuotient` and
    `Trunc n`, encoded as Coq-HoTT does at commit fd312335

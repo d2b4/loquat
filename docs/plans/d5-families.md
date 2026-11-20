@@ -29,51 +29,120 @@ element of the family into a universe `U l`, so the eliminator's type
 and each induction hypothesis's are decoded by `El`, D5's universes
 being Tarski's; and λ carries its domain, as D5's does.
 
-- (i7) The assembly, the row D5-Ind: its closed syntax with D5's
-  formers and the three forms, its judgments, its logical relation
-  with the family's case, and the proofs that dispatch to the cases,
-  for the Spec, Stab, Safe and Norm cells; then Dec and Cons. The
-  case's laws, in `Families/LogRelInd*.v`, take as hypotheses the
-  case's premises (`IndRedAdequate`) and the properties of its
-  relations at related prefixes, each file's sections naming them; the
-  proofs that dispatch to the case discharge them from the relations'
-  own irrelevance, symmetry, transitivity and weakening, the
-  declaration's check (`RetLen`, `RecLen`, its scoping and number of
-  parameters) and the terms (the former and the constructors injective,
-  a constructor a weak-head normal form and no neutral), and get the
-  parameters' conversion from `fam_ind_cong` and a conversion of the
-  parameters to add to `IndRedTy`. The term on the right is related to
-  itself at the swapped data, by `IndRedTmEqTop_lrefl` there. The four
-  rules' validity (`Families/ValidityTele.v`'s `VTyEq_Ind`,
-  `ValidityCon.v`'s `VTmEq_Con`, `ValidityElim.v`'s `VTmEq_Elim`,
-  `ValidityIota.v`'s `VTmEq_Iota`) takes as hypotheses what (i7)
-  discharges: the formers' reducibility at related parameters
-  (`sig_ind_red`'s conclusion), the declaration's validity at related
-  parameters, the constructor's judgments (`ConJudg`), the
-  eliminator's (`ElimJudg`) with `LogRelElim.v`'s `elim_rel`'s rules
-  for Π, abstractions, β on one side (`LibLogRel`'s
-  `lam_beta_wk_prop`), application and neutrals, for the ι-rule the
-  rules `LogRelElimIotaEta.v`'s `eta_arg_rel` takes (Π's domain, a
-  related abstraction's body, function extensionality, β under a
-  weakening), and the validity of the motive's instance. A
-  relation `L` whose case asks `IndRedAdequate ... L` is accepted by
-  Rocq's positivity check, but its generated principle gives no
-  hypothesis for the premises nested in the record (checked on a
-  scratch relation in the batch of (i4c)); (i7) states them inline, as
-  D5's `LRPi` does, or writes the principle. Planned again when (i6)
-  lands (owner decision of 2026-11-19, item 6, in
-  `docs/process/decisions.md`): its planning pass lists the D5 files
-  the assembly needs, converts those whose statements a system owns
-  and whose proofs only apply lemmas by the convention adopted at (p5)
-  of `cubical-reuse.md`, classes, converting D3's copies in the same
-  batches, and gives files that case on D5's syntax or derivations
-  per-former cases and a dispatcher in each system. A file it would
-  restate is listed in `scripts/near-copy-pairs.txt`
-  with the `LibLogRel` file it waits on; its closed syntax, which D5's
-  AutoSubst files would give as a near-copy, needs a boundary after a
-  library attempt. Both lines are under `scripts/`, so while two
-  sessions share the repository they go to the other session through
-  a backlog line.
+- (i7) The assembly, the row D5-Ind, in its own directory
+  `theories/MLTTTarget/Inductive/`, as D5-Sig's is `Signature/` and
+  D5-Lvl's `Levels/`; `Families/` keeps the feature generic over the
+  terms. Planned again on 2026-11-20, after (i6), by item 6 of the
+  owner's decision of 2026-11-19 (`docs/process/decisions-archive.md`):
+  of the D5 files the assembly needs, those whose statements a system
+  owns and whose proofs only apply lemmas are converted to classes, the
+  convention adopted at (p5) of `cubical-reuse.md`, with D3's copies in
+  the same batches, so that D5-Ind instantiates them instead of copying
+  them; files that case on D5's syntax or derivations get per-former
+  cases, generic over the formers' classes, and a dispatcher in each
+  system. A conversion keeps every audited statement of D3 and D5 as it
+  is. The files the six cells read are D5's outside `Families/`,
+  `Levels/`, `Checker/` and `Signature/`, less the examples, excluded
+  middle, function extensionality and axioms files: 130 files. By a
+  line comparison of non-blank lines outside comments and imports with
+  the D3 file of the same path, 48 are identical to D3's (2,760 lines),
+  61 keep from 28% to all of D3's lines and are not identical (10,150),
+  and 21 have no D3 file (1,694: unit, booleans and sums). The
+  identical files are those expected to only apply lemmas; each part
+  reads its files first, and a file that cases on the syntax goes to
+  the per-former form, or the reverse. Each part may split further,
+  and a conversion lands before the D5-Ind file that uses it. A file
+  D5-Ind would restate is listed in `scripts/near-copy-pairs.txt` with
+  the `LibLogRel` file it waits on, or a boundary after a library
+  attempt of at most two batches. Lines under `scripts/` go to the
+  other session through a backlog line while two sessions share the
+  repository.
+  - (i7a) The closed syntax: D5-Ind's terms, D5's formers with the
+    three forms; renaming and substitution and their laws; the
+    instances of `LibLogRel`'s `TermFormers` classes and of
+    `Schema.v`'s and `SchemaLaws.v`'s; the notations. D5's files:
+    `AutoSubst/`'s `Ast`, `AstComp`, `AstCompSubst`, `AstExt`,
+    `AstLaws` and `AstSubst`, near-copies of D3's, and `AstNotations`
+    and `Extra` and `Notations.v`, identical to D3's. D5-Ind's would be
+    near-copies of D5's, so its first batches are the library attempt.
+  - (i7b) Untyped reduction and normal forms: `Syntax/`'s
+    `UntypedReduction`, `UntypedReductionLemmas`, `NormalForms`,
+    `NormalFormsRen`, `NormalFormsCanonical` and `WeakeningLemmas`,
+    near-copies of D3's, and `Weakening`, `WeakeningSimpl`, `Context`
+    and `All`, identical. The family's cases: ι a reduction step, a
+    constructor a weak-head normal form, the eliminator neutral at a
+    neutral scrutinee.
+  - (i7c) The judgments, the Spec cell: `DeclarativeTyping.v`'s rules,
+    D5's with the four of `Families/Rules.v`'s `FamilyRules`, over a
+    signature that `Schema.v`'s check accepts; `DeclarativeInduction.v`,
+    their induction, a dispatcher; `DeclarativeInstances.v`,
+    `GenericTypingBundle.v` and `GenericTypingProperties.v`,
+    near-copies of D3's; `GenericAll.v`, `GenericConsequences.v`,
+    `GenericDeterminism.v`, `GenericTyping.v` and
+    `GenericTypingRenToWk.v`, identical.
+  - (i7d) Stab, weakening and substitution: `TypingProperties/`'s
+    `WeakeningCases`, `WeakeningCasesUniv`, `ConvCtx`, `Boundary`,
+    `DeclarativeBoundaries`, `SubstitutionConv` and `Stability`,
+    identical to D3's; `DeclarativeProperties`, `Substitution`,
+    `TypeConstructors`, `TypeUniqueness` and `WeakDeclarativeInstance`,
+    near-copies; `WeakeningCasesSum` and `SubstitutionPremises`, D5's
+    own. The family's cases come from `Families/RulesSubst.v`,
+    `SchemaSubst.v` and `CongruenceSubst.v`.
+  - (i7e) The logical relation: `LogicalRelation/Definition/`'s `Def`,
+    with the family's case, and `Unit`, `Bool` and `Sum`; the laws,
+    which induct on the relation (`Escape`, `Irrelevance`, `Symmetry`,
+    `Transitivity`, `Weakening`, `Reduction`, `Neutral`, `Normalising`,
+    `Cumulativity`, `Inversion` and their `*Cases*` files), per-former
+    cases and a dispatcher; the introductions,
+    `LogicalRelation/Introductions/`'s `Empty`, `Id`, `Lambda`, `Pi`,
+    `Sigma`, `SigmaPair` and `Universe`, and `Conversion` and
+    `NeutralCases`, identical to D3's, `Codes` and `Nat`, near-copies,
+    and `Unit`, `Bool`, `Sum` and `SumElim`, D5's own. A relation `L`
+    whose case asks `IndRedAdequate ... L` is accepted by Rocq's
+    positivity check, but its generated principle gives no hypothesis
+    for the premises nested in the record (checked on a scratch
+    relation in the batch of (i4c)); D5-Ind's relation states them
+    inline, as D5's `LRPi` does, or writes the principle. The case's
+    laws, in `Families/LogRelInd*.v`, take as hypotheses the case's
+    premises (`IndRedAdequate`) and the properties of its relations at
+    related prefixes, each file's sections naming them; the dispatcher
+    discharges them from the relations' own irrelevance, symmetry,
+    transitivity and weakening, the declaration's check (`RetLen`,
+    `RecLen`, its scoping and number of parameters) and the terms (the
+    former and the constructors injective, a constructor a weak-head
+    normal form and no neutral), and gets the parameters' conversion
+    from `fam_ind_cong` and a conversion of the parameters to add to
+    `IndRedTy`. The term on the right is related to itself at the
+    swapped data, by `IndRedTmEqTop_lrefl` there.
+  - (i7f) Validity, the fundamental lemma, and the Safe and Norm cells:
+    `Validity/`'s `Escape`, `Expansion`, `Substitution` and `Validity`
+    and its introductions `Decoding`, `Empty`, `Id`, `LiftCodes`,
+    `Nat`, `Pi`, `Sigma` and `Universe`, identical to D3's;
+    `Properties` and `Structural`, near-copies; `Unit`, `Bool`, `Sum`,
+    `SumElim` and `CodesUnitBoolSum`, D5's own; `Fundamental/`'s
+    `Definitions` and `Fundamental`, the dispatcher, near-copies, and
+    `CasesSum` and `CasesUnitBool`, D5's own; `TypingProperties/`'s
+    `Normalisation`, `NormalisationDefinition`, `NormalisationType` and
+    `DeepNormProperties`, identical, `DeepNormDefinition` and
+    `SubjectReduction`, near-copies, and `SubjectReductionSteps`, D5's
+    own. The four rules' validity (`Families/ValidityTele.v`'s
+    `VTyEq_Ind`, `ValidityCon.v`'s `VTmEq_Con`, `ValidityElim.v`'s
+    `VTmEq_Elim`, `ValidityIota.v`'s `VTmEq_Iota`) takes as hypotheses
+    what the dispatcher discharges: the formers' reducibility at
+    related parameters (`sig_ind_red`'s conclusion), the declaration's
+    validity at related parameters, the constructor's judgments
+    (`ConJudg`), the eliminator's (`ElimJudg`) with `LogRelElim.v`'s
+    `elim_rel`'s rules for Π, abstractions, β on one side
+    (`LibLogRel`'s `lam_beta_wk_prop`), application and neutrals, for
+    the ι-rule the rules `LogRelElimIotaEta.v`'s `eta_arg_rel` takes
+    (Π's domain, a related abstraction's body, function
+    extensionality, β under a weakening), and the validity of the
+    motive's instance.
+  - (i7g) Dec: the `Algorithmic*` files (`ConvCompleteness`,
+    `DeepNormalisation`, `IntermediateData` and `AlgorithmicInstances`
+    identical to D3's, the others near-copies) and `Checker/`, planned
+    when (i7f) lands.
+  - (i7h) Cons: `TypingProperties/Consistency.v`, planned with (i7g).
 
 Not planned: mutual and nested families, and argument types depending
 on recursive arguments (the experiment's batch 3); a family's code in a
