@@ -63,9 +63,7 @@ Qed.
 Lemma const_path_typed psi : cof_le psi phi -> tm_eq psi Gamma a0 a1 A -> has_ty psi Gamma (plam (tm_dshift a0)) P.
 Proof.
   intros H E; destruct Hparts as (HA & H0 & H1).
-  pose proof (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ H0 _ H) as H0'.
-  apply T_plam; [exact (wf_ty_dshift _ _ _ (proj1 (proj2 judg_cof_le) _ _ _ HA _ H)) | exact (has_ty_dshift _ _ _ _ H0') | |];
-    rewrite tm_dsubst1_shift, ty_dsubst1_shift; [exact (Typing.E_refl _ _ _ _ H0') | exact E].
+  apply refl_path_typed; [exact (proj1 (proj2 judg_cof_le) _ _ _ HA _ H) | exact (proj1 (proj2 (proj2 judg_cof_le)) _ _ _ _ H0 _ H) | exact E].
 Qed.
 
 Lemma tsys_id psi : cof_le psi phi -> entails psi (dnf Cs) ->

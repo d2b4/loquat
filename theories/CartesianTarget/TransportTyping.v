@@ -1,6 +1,7 @@
 (** The typing of the right side of the paper's equation for J in C5:
-    transport along a path that is constant under its cofibration, and
-    [idJ_pair], transport along [scontr_path].
+    the constant path ([refl_path_typed]) and [trefl], transport along
+    a path that is constant under its cofibration, and [idJ_pair],
+    transport along [scontr_path].
 
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
@@ -19,6 +20,16 @@ Import ListNotations.
 
 (** * Transport *)
 
+(** The constant path at [a0] is a path from [a0] to any [a1] equal to it. *)
+Lemma refl_path_typed phi Gamma A a0 a1 :
+  wf_ty phi Gamma A -> has_ty phi Gamma a0 A -> tm_eq phi Gamma a0 a1 A ->
+  has_ty phi Gamma (plam (tm_dshift a0)) (TPath (ty_dshift A) a0 a1).
+Proof.
+  intros HA Ha E.
+  apply T_plam; [now apply wf_ty_dshift | now apply has_ty_dshift | |];
+    rewrite ty_dsubst1_shift, tm_dsubst1_shift; [now apply Typing.E_refl | exact E].
+Qed.
+
 Lemma has_ty_trefl phi Gamma A u :
   wf_ty phi Gamma A -> has_ty phi Gamma u A -> has_ty phi Gamma (trefl u) (TId A u u).
 Proof.
@@ -26,8 +37,7 @@ Proof.
   assert (Hp : forall psi, incl phi psi ->
     has_ty psi Gamma (plam (tm_dshift u)) (TPath (ty_dshift A) u u)).
   { intros psi Hi; pose proof (has_ty_incl _ _ _ _ _ Hu Hi) as Hu'.
-    apply T_plam; [apply wf_ty_dshift, (wf_ty_incl _ _ _ _ HA Hi) | now apply has_ty_dshift | |];
-      rewrite ty_dsubst1_shift, tm_dsubst1_shift; now apply Typing.E_refl. }
+    apply refl_path_typed; [exact (wf_ty_incl _ _ _ _ HA Hi) | exact Hu' | now apply Typing.E_refl]. }
   unfold trefl; apply T_idpair; [now apply W_id | apply Hp; now intros z Hz |].
   apply Typing.E_refl, Hp; intros z Hz; now right.
 Qed.

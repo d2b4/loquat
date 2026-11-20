@@ -1038,20 +1038,6 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- `CartesianTarget/UaPathId.v` restates two lemmas of C5 (review of
-  section 7 of 2026-11-20): its `trefl_typed` is `TransportTyping.v`'s
-  `has_ty_trefl`, statement for statement, and its `singleton_wf` is
-  `ElimEqTyping.v`'s `wf_ty_singleton` without the context premise;
-  its `refl_path_typed`, the constant path from `a0` to an `a1` equal
-  to it, is proved inline in `has_ty_trefl` (its `Hp`) and, at a
-  restriction of the cofibrations, stated again as `GluingIdJoin.v`'s
-  `const_path_typed`. Fixing it gains one statement of each. What
-  builds on it: part (u5b) of `docs/plans/d4-d5-cons.md`, which will
-  use `UaPathId.v`'s conversions. The fix, one batch: delete
-  `trefl_typed` and `singleton_wf` and use the existing lemmas; move
-  `refl_path_typed` into `TransportTyping.v`, prove `has_ty_trefl` by
-  it, and `const_path_typed` too where its imports allow; no headline
-  statement changes.
 - Contractibility's introduction is restated in C5's route to D4's
   Cons (review of section 7 of 2026-11-20): `UaEquivSigLeft.v`'s
   `equiv_centre` and `equiv_centre_ren` are `UaEquivSigContr.v`'s
