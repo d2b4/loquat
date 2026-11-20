@@ -2199,6 +2199,15 @@ From Loquat.CartesianTarget Require UaPathRound.
 
 Print Assumptions Loquat.CartesianTarget.UaPathRound.path_round_typed.
 
+From Loquat.CartesianTarget Require UaRetract UaEquivId.
+
+Print Assumptions Loquat.CartesianTarget.UaRetract.contr_retract_typed.
+Print Assumptions Loquat.CartesianTarget.UaEquivId.contr_from_id_typed.
+Print Assumptions Loquat.CartesianTarget.UaEquivId.fib_contr_to_id_typed.
+Print Assumptions Loquat.CartesianTarget.UaEquivId.fib_contr_of_id_typed.
+Print Assumptions Loquat.CartesianTarget.UaEquivId.is_equiv_to_id_typed.
+Print Assumptions Loquat.CartesianTarget.UaEquivId.is_equiv_of_id_typed.
+
 From Loquat.CartesianTarget Require Consistency ConsistencyEmpty.
 
 Print Assumptions Loquat.CartesianTarget.Consistency.consistency.
