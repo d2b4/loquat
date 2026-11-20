@@ -2207,6 +2207,14 @@ Print Assumptions Loquat.CartesianTarget.UaEquivId.fib_contr_to_id_typed.
 Print Assumptions Loquat.CartesianTarget.UaEquivId.fib_contr_of_id_typed.
 Print Assumptions Loquat.CartesianTarget.UaEquivId.is_equiv_to_id_typed.
 Print Assumptions Loquat.CartesianTarget.UaEquivId.is_equiv_of_id_typed.
+Print Assumptions Loquat.CartesianTarget.UaEquivId.fib_contr_paths_typed.
+
+From Loquat.CartesianTarget Require UaIdExt.
+
+Print Assumptions Loquat.CartesianTarget.UaIdExt.id_ext_typed.
+Print Assumptions Loquat.CartesianTarget.UaIdExt.contr_id_ext_typed.
+Print Assumptions Loquat.CartesianTarget.UaIdExt.pi_contr_id_ext_typed.
+Print Assumptions Loquat.CartesianTarget.UaIdExt.is_equiv_id_ext_typed.
 
 From Loquat.CartesianTarget Require Consistency ConsistencyEmpty.
 

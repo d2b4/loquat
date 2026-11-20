@@ -2,10 +2,11 @@
     contractibility by identity types as one by paths ([contr_from_id],
     [contr_from_id_typed]), the converse of [contr_to_id]; the fibre by
     paths contractible when the fibre by identity types is, and the
-    converse, each a retract of the other ([fib_contr_to_id],
-    [fib_contr_of_id]); and so maps both ways between C5's [is_equiv f]
-    and [is_equiv_id f], D5's [isEquiv f] translated ([is_equiv_to_id],
-    [is_equiv_of_id], [is_equiv_to_id_typed], [is_equiv_of_id_typed]).
+    converse, each a retract of the other ([fib_contr_paths],
+    [fib_contr_to_id], [fib_contr_of_id]); and so maps both ways
+    between C5's [is_equiv f] and [is_equiv_id f], D5's [isEquiv f]
+    translated ([is_equiv_to_id], [is_equiv_of_id],
+    [is_equiv_to_id_typed], [is_equiv_of_id_typed]).
     Source: Written here, following Cohen, Coquand, Huber and Mörtberg,
     Cubical Type Theory: a constructive interpretation of the univalence
     axiom, arXiv 1611.02108v1, §9.1 (p. 24): the identity
@@ -50,15 +51,15 @@ Qed.
 (** * Fibres contractible together, and equivalences both ways *)
 
 (** A fibre by paths contractible gives the fibre by identity types
-    contractible by identity types. *)
-Definition fib_contr_to_id (T B : ty) (f b c : tm) : tm :=
-  contr_to_id (contr_retract (hfiber_id T B f b) fib_to_id (fib_of_id B b)
-    (fib_id_round (ty_ren S B) (tm_ren S b) (var 0)) c).
+    contractible, by paths ([fib_contr_paths]), and so by identity
+    types ([fib_contr_to_id]). *)
+Definition fib_contr_paths (T B : ty) (f b c : tm) : tm :=
+  contr_retract (hfiber_id T B f b) fib_to_id (fib_of_id B b) (fib_id_round (ty_ren S B) (tm_ren S b) (var 0)) c.
 
-Theorem fib_contr_to_id_typed phi Gamma T B f b c :
+Theorem fib_contr_paths_typed phi Gamma T B f b c :
   wf_ty phi Gamma T -> wf_ty phi Gamma B -> has_ty phi Gamma f (TPi T (ty_ren S B)) -> has_ty phi Gamma b B ->
   has_ty phi Gamma c (contractible (hfiber T B f b)) ->
-  has_ty phi Gamma (fib_contr_to_id T B f b c) (contr_id (hfiber_id T B f b)).
+  has_ty phi Gamma (fib_contr_paths T B f b c) (contractible (hfiber_id T B f b)).
 Proof.
   intros HT HB Hf Hb Hc.
   pose proof (hfiber_wf _ _ _ _ _ _ HT HB Hf Hb) as HH.
@@ -71,9 +72,19 @@ Proof.
     by (rewrite <- ty_ren_hfiber_id; apply Typing.T_var; [exact HC1 | constructor]).
   pose proof (fib_id_round_typed _ _ _ _ _ _ _ HT1 HB1 Hf1 Hb1 Hv) as Hh.
   rewrite <- ty_ren_hfiber_id, <- (fib_to_id_ren S), <- fib_of_id_ren in Hh.
-  apply contr_to_id_typed; [exact HI |].
   exact (contr_retract_typed _ _ _ _ _ _ _ _ HH HI (fib_to_id_typed _ _ _ _ _ _ HT HB Hf Hb)
     (fib_of_id_typed _ _ _ _ _ _ HT HB Hf Hb) Hh Hc).
+Qed.
+
+Definition fib_contr_to_id (T B : ty) (f b c : tm) : tm := contr_to_id (fib_contr_paths T B f b c).
+
+Theorem fib_contr_to_id_typed phi Gamma T B f b c :
+  wf_ty phi Gamma T -> wf_ty phi Gamma B -> has_ty phi Gamma f (TPi T (ty_ren S B)) -> has_ty phi Gamma b B ->
+  has_ty phi Gamma c (contractible (hfiber T B f b)) ->
+  has_ty phi Gamma (fib_contr_to_id T B f b c) (contr_id (hfiber_id T B f b)).
+Proof.
+  intros HT HB Hf Hb Hc; apply contr_to_id_typed; [exact (hfiber_id_wf _ _ _ _ _ _ HT HB Hf Hb) |].
+  exact (fib_contr_paths_typed _ _ _ _ _ _ _ HT HB Hf Hb Hc).
 Qed.
 
 (** The fibre by identity types contractible by identity types gives

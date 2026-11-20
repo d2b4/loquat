@@ -23,10 +23,6 @@ docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
     C5's `is_equiv` and its translation, and the extension of a partial
     proof of contractibility by identity types, as (u4) extended one by
     paths (decision of 2026-11-20, `docs/process/decisions.md`). Split:
-    - (u5b4) A partial proof of contractibility by identity types
-      extended, given one by paths: in `Id A x y` by `contr_line` and a
-      composition along `id_round`, then at `Σ`, pointwise, and at the
-      translated `isEquiv`.
     - (u5b5) `Σ (X : U l)` of the translated `Equiv (El b) (El X)`
       contractible by paths: centre `(b, id)`, its contraction
       `UaEquivSigLeft.v`'s line with its proof of `is_equiv` mapped to
