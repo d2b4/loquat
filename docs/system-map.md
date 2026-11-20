@@ -377,16 +377,15 @@ Notes.
   sound decision of entailment between constraints, terms and their
   instance at an assignment, and signatures with their instance at a
   fitting list of uses (`Levels/`). Spec: the judgments hold at every
-  fitting list of uses containing one that covers them, so that
-  premises meet at a union (decision of 2026-11-20), with the rules of
-  variables, binders, application, the universes, ℕ, codes and lifts,
-  decoding, conversion and constants.
+  fitting list of uses containing one that covers them (decision of
+  2026-11-20), with the rules of variables, binders, application, the
+  universes, ℕ, codes and lifts, decoding, conversion and constants.
   Stab (level substitution, weakening and substitution of the local
   context, weakening of the signature for terms whose variables are
-  local), Safe and Norm are D5's at the instance; Safe's weak-head
-  reduction takes the steps needing no condition on levels, a lift's
-  own depending on its gap, and terminates on typed terms. Cons is
-  `n/a`, as D5-Sig's.
+  local), Safe and Norm are D5's at the instance; Safe's reduction
+  takes the steps needing no condition on levels, and terminates on
+  typed terms. Cons is `n/a`, as D5-Sig's. Dec is absent: a checker on
+  fuel is sound, not complete, comparing decoded types up to levels.
 - Whether judgmental J is conservative over weak J, in a theory with
   univalence, is a research question: no development found so far
   proves it. D2 and D2-W are where a comparison can start.

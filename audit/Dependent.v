@@ -1082,6 +1082,15 @@ Print Assumptions Loquat.MLTTTarget.Levels.LevelNormalisation.ptm_norm_inst.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelNormalisation.pty_norm_inst.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelNormalisation.pstep_spec.
 
+From Loquat.MLTTTarget.Levels Require LevelCheck LevelCheckSound.
+
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCheck.peqb_inst.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCheck.pwh_red.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCheckSound.checker_sound.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCheckSound.pcheck_sound.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCheckSound.lifted_var.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCheckSound.beta_var.
+
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 
 From Loquat.MLTTSigmaId_WeakJ Require Syntax.All DeclarativeInduction

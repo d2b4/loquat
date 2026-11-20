@@ -39,13 +39,10 @@ Loquat: checking the terms of a library of book homotopy type theory
 against D5's theory. Each is a variant row over D5 or a feature
 module, and D5 itself stays unchanged.
 
-1. D5's level variables (D5-Lvl): parts (l1) to (l4) of
-   [`../plans/d5-levels.md`](../plans/d5-levels.md), planned by the
-   verdict of the experiment `../experiments/level-variables.md`.
-2. Part (i7) of [`../plans/d5-families.md`](../plans/d5-families.md),
+1. Part (i7) of [`../plans/d5-families.md`](../plans/d5-families.md),
    the assembly of the inductive families, planned again first, as the
    plan says.
-3. Two higher inductive types as stated rules, over the global
+2. Two higher inductive types as stated rules, over the global
    signature and the inductive families: `GraphQuotient` and
    `Trunc n`, encoded as Coq-HoTT does at commit fd312335
    (`Colimits/GraphQuotient.v`, `Truncations/Core.v`). Point
