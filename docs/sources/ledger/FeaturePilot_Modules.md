@@ -1,0 +1,24 @@
+# Source ledger: FeaturePilot_Modules
+
+Part of the [source ledger](../ledger.md), which explains the Kind
+column.
+
+## FeaturePilot_Modules
+
+The products of the feature pilot, part (p4) of
+[`../../plans/cubical-reuse.md`](../../plans/cubical-reuse.md), in its
+version (ii), one module type per former: each product's closed
+syntax, its rows of the module types under `LibCubical/Features/`, and
+the proofs that assemble each former's cases. Written here, following
+C5's files (CartesianTarget) at the product's formers, whose rules
+follow Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
+"Syntax and models of Cartesian cubical type theory" (MSCS 31, 2021,
+published version). No code is adapted.
+
+| File | Kind | Follows |
+| --- | --- | --- |
+| `FeaturePilot_Modules/Intervals.v` | written | The interval's rows at C1a's `Syntax.v` and `SyntaxLaws.v` and at C1a-Conj's `Syntax.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
+| `FeaturePilot_Modules/BoolPiU/Syntax.v` | written | C5's `Syntax.v` at booleans, Π, the universes and their codes, over C1a-Conj; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
+| `FeaturePilot_Modules/BoolPiU/SyntaxLaws.v` | written | C5's `SyntaxLaws.v` at the same formers; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
+| `FeaturePilot_Modules/PiU/Syntax.v` | written | C5's `Syntax.v` at Π, the universes and Π's code, over C1a; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
+| `FeaturePilot_Modules/PiU/SyntaxLaws.v` | written | C5's `SyntaxLaws.v` at the same formers; Angiuli et al., MSCS 2021, §2.3 (p. 436) |

@@ -109,6 +109,22 @@ dates in [decisions-archive.md](decisions-archive.md).
   reports a measure against the baseline. This entry leaves with
   (p4).
 
+- 2026-11-20: decided under the reversible-decision rule; the owner
+  may overturn it. Where part (p4)'s files go, which the plan does not
+  say. Options: (a) each version's shared files in a subdirectory of
+  `theories/LibCubical/` and its products in a directory
+  `theories/FeaturePilot_<version>/` with no map row; (b) one new
+  directory for all of the pilot, a system with a map row; (c) a new
+  library `LibFeatures` beside a products directory. Chosen: (a).
+  `Parameter Inline` fields are allowed only in module types under
+  `theories/LibCubical/` (AGENTS.md), and the features are library
+  code that two products share; a map row's absent cells would be gaps
+  that the order of work takes before (p5); and separate product
+  directories keep each version's measures apart and its names from
+  clashing. Reversing it costs moving files and their ledger rows; it
+  stops being cheap at (p5), when the adopted version's files become
+  the library's. This entry leaves with (p4).
+
 ## Reversible decisions on process
 
 - 2026-11-20: decided under the reversible-decision rule; the owner

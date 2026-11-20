@@ -9,3 +9,5 @@
 #   pair <file> <file> boundary: <the attempt and its result>
 # scripts/check_standards.py fails on a line in neither form, and on a
 # line that no longer names a near-copy pair.
+pair theories/FeaturePilot_Modules/BoolPiU/Syntax.v theories/FeaturePilot_Modules/PiU/Syntax.v boundary: part (p4) of docs/plans/cubical-reuse.md measures what each product restates; a product's closed types and terms, their operations and their rows are its own in version (ii), whose module types under theories/LibCubical/Features/ state each former's constructors and clauses once
+pair theories/FeaturePilot_Modules/BoolPiU/SyntaxLaws.v theories/FeaturePilot_Modules/PiU/SyntaxLaws.v boundary: part (p4) of docs/plans/cubical-reuse.md measures what each product restates; the induction over a product's closed syntax is its own in version (ii), and every case of it comes from the laws under theories/LibCubical/Features/

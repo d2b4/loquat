@@ -568,6 +568,32 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     product, the note says how their instances were kept apart, since
     Rocq does not enforce one instance per type (follow-up of
     2026-11-16, items 8 and 9).
+  - The first deliverable's open parts, one batch each, in order (split
+    of 2026-11-20). The stage's formers are the booleans, Π, the
+    universes (`TU`, `TEl`, `cU`, `clift`), the codes `cbool` and `cpi`
+    as interaction modules, and Kan composition (`com`, `abort`,
+    `tsplit`) as a former of the base; its products are booleans and Π
+    with their codes, over C1a-Conj's interval, and Π with its code
+    without booleans, over C1a's. Version (ii) is built first, at the
+    syntax layer: its module types and each former's cases of the laws
+    of C5's `SyntaxLaws.v` in `theories/LibCubical/Features/`, its
+    products in `theories/FeaturePilot_Modules/`.
+    - (p4b) Version (i), classes, at the same layer, with the same
+      formers, laws and products: its classes in a subdirectory of
+      `theories/LibCubical/` of their own, its products in
+      `theories/FeaturePilot_Classes/`.
+    - (p4c) Version (iii), one syntax indexed by a feature record, at
+      the same layer: its syntax and laws in a subdirectory of
+      `theories/LibCubical/` of their own, its products, feature sets,
+      in `theories/FeaturePilot_Indexed/`.
+    - The parts after (p4c), through the per-former laws of the typing
+      and one shared case, are planned from the three versions'
+      measures at the syntax layer.
+    Each version's shared files are under `theories/LibCubical/`, where
+    a module type's `Parameter Inline` fields are allowed, and its
+    products in a directory of their own with no map row (reading of
+    2026-11-20 under the reversible-decision rule,
+    `docs/process/decisions.md`).
   - Route (g2), flat products whose features state their clauses as
     equations (`docs/experiments/cubical-reuse-route-g.md`), is a
     candidate way to close the pilot's products, not a reversal of the

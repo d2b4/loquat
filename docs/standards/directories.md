@@ -122,6 +122,14 @@ syntax and judgments in the same way, over C1a-Conj's cofibrations,
 whose conjunction the identity type needs; it imports C1a for the
 dimension terms' laws that C1a-Conj does not restate.
 
+`FeaturePilot_Modules` holds the products of the feature pilot, part
+(p4) of `docs/plans/cubical-reuse.md`, in its version of one module
+type per former: each product's closed syntax, its rows of the module
+types in `LibCubical/Features/`, and the proofs that assemble their
+cases. Its products fill no cell of the map and it has no map row,
+since a row's cells would be gaps that the order of work takes before
+the owner decides the pilot's route at (p5).
+
 `CartesianGlue_Plain` is C2-Plain, the variant that runs the
 experiment "Lifting plainness from C2's Dec": C2's fragment of
 booleans, `if` and Glue types, over C2's terms with its own judgments,
