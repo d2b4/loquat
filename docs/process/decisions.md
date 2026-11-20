@@ -90,6 +90,24 @@ dates in [decisions-archive.md](decisions-archive.md).
 - [`../plans/d5-levels.md`](../plans/d5-levels.md): 2026-11-17, where
   D5-Lvl is built. The owner overturned that entry's "when" on
   2026-11-18; the features queue in the backlog holds the order.
+- 2026-11-20: decided under the reversible-decision rule; the owner
+  may overturn it. Which of C5's files are part (p4)'s baseline, the
+  restated fragment of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md),
+  whose words "the shared files of C5's Norm that the pilot's features
+  restate" cannot be read before the pilot is built. Options: (a) the
+  files stating a fragment's former, alone or beside others, and every
+  shared file of normalization, with the universe's own composition
+  (`com_u`, built from Glue and equivalences) listed apart; (b) the
+  same with `com_u` in; (c) only the files stating a fragment's former.
+  Chosen: (a). The pilot restates the shared machinery for any
+  fragment, so (c) would undercount it and stop the pilot early; the
+  fragment has no Glue, so `com_u` cannot be restated as C5 states it,
+  and listing it apart lets a pilot that builds a composition in its
+  universe compare like with like. Files were read by their headers,
+  by three agents with one criterion and spot checks. Reversing it
+  costs a recount of the list; it stops being cheap once the pilot
+  reports a measure against the baseline. This entry leaves with
+  (p4).
 
 ## Reversible decisions on process
 

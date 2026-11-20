@@ -324,8 +324,7 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     and fundamental lemma, and the shared files of C5's Norm that the
     pilot's features restate. The pilot's first batch writes the list
     and its count into this plan before writing any code, and the list
-    does not change afterwards; it cannot be written now, since C5's
-    Norm, which the pilot runs after, still adds files. Both sides are
+    does not change afterwards (it is the next bullet). Both sides are
     measured alike, over whole files, comments included: non-blank
     lines, `grep -cv '^[[:space:]]*$'`, and words, `wc -w`, summed over
     the files. The hand-written side is the pilot's files under
@@ -339,6 +338,121 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     2026-11-16, item 2). Nor is editing or adding an interaction module
     that names sums (next bullet) an edit to a file of the universe, of
     Π or of the booleans.
+  - The baseline, written by the pilot's first batch at `703b4e5b`
+    (2026-11-20) from each file's header: the 397 files of
+    `theories/CartesianTarget/` below, 68,316 non-blank lines and
+    804,182 words, summed over the files. A file is in when it states
+    one of the fragment's formers, alone or beside others, or shared
+    normalization that no former owns: contexts, renaming and
+    substitution, evaluation, fuel and stages, the model's and the
+    gluing relation's definitions and general laws, Kan operations in
+    general, normal forms, readback, induction and the final theorems.
+    Out: 390 files about the other formers only (Σ, ℕ, the empty type,
+    unit, paths, Glue and equivalences, identity types and J, the
+    circle); 31 of consistency, examples and the univalence
+    constructions of D4's and D5's Cons; and the universe's own
+    composition, `com_u`, built from Glue types and equivalences, which
+    the fragment does not have. Its 29 files, 3,895 non-blank lines and
+    48,057 words, are listed apart, so that a pilot that builds a
+    composition in its universe compares it with them. Reading under the
+    reversible-decision rule, 2026-11-20 (`docs/process/decisions.md`).
+    In (`.v` omitted): Abstraction, CodeInversion, CodeOrder,
+    CofStability, ComLaws, ComPiSigmaSteps, ComPiSigmaTyping,
+    Computations, ConstSystems, ContextLaws, CtxConv, Determinism,
+    DimConv, DimStability, Domain, DomainCom, ElimEqTyping, EvalRen,
+    EvalSimilar, EvalStage, EvalStageExt, EvalSubstOrder, EvalSubstSup,
+    Evaluation, FaceNormalization, FillTyping, Fuel, FuelLaws,
+    FuelOrder, Functionality, Gluing, GluingAgree, GluingAgreeFamily,
+    GluingAgreePair, GluingAgreeParts, GluingAgreeSum, GluingBindAt,
+    GluingBoolParts, GluingBranch, GluingClauses, GluingClausesRen,
+    GluingCodeBind, GluingCodeLift, GluingCodeLine, GluingCof,
+    GluingComBool, GluingComRule, GluingComSumEq, GluingComSumNe,
+    GluingConv, GluingConvParts, GluingEnv, GluingEnvExtend,
+    GluingEnvModel, GluingEnvStage, GluingEquivPair, GluingExt,
+    GluingFamilyMove, GluingFamilyRen, GluingFillAt, GluingFormTy,
+    GluingFundamental, GluingIf, GluingInversion, GluingKan,
+    GluingKanAll, GluingKanAt, GluingKanBound, GluingKanCode,
+    GluingKanEl, GluingKanFill, GluingKanLeaves, GluingKanMotive,
+    GluingKanMotiveEl, GluingKanMotiveHeads, GluingKanMotiveInd,
+    GluingKanMotiveLeaves, GluingKanMotiveValid, GluingKanMotiveValidPi,
+    GluingKanMotiveValidSumId, GluingKanOff, GluingKanPi,
+    GluingKanPiApp, GluingKanPiFam, GluingKanPiLine, GluingKanPiModel,
+    GluingKanPiPoint, GluingKanStage, GluingKanSum, GluingKanTie,
+    GluingKanTieValid, GluingLevels, GluingMove, GluingPairExt,
+    GluingPairRen, GluingParts, GluingPartsElim, GluingPartsStage,
+    GluingPiParts, GluingPiRules, GluingPiSigma, GluingReflect,
+    GluingReflectBase, GluingReflectEl, GluingReflectPi,
+    GluingReflectSum, GluingReflectVar, GluingRenaming, GluingSemantic,
+    GluingStageCtx, GluingSumIdExt, GluingSumIdRen, GluingSumOut,
+    GluingSumPart, GluingSumPrem, GluingSumRules, GluingSumrecBranch,
+    GluingSumrecHead, GluingSumrecInj, GluingSumrecMotive,
+    GluingSumrecNe, GluingSumrecNeVar, GluingSumrecRule, GluingTeq,
+    GluingTie, GluingTieEval, GluingTieLaws, GluingTieMove, GluingTotal,
+    GluingTyRel, GluingUniv, GluingWeaken, GluingWeakenUp, Induction,
+    Inversion, KanEquations, KanTyping, LiftFuel, LiftOrder,
+    LiftReadback, NbeAbsCong, NbeAbsCongSumId, NbeAbsKripke, NbeAbsMove,
+    NbeAbsSlots, NbeAgree, NbeBeta, NbeCanon, NbeCofLevels,
+    NbeCofReadings, NbeCofSumId, NbeComBool, NbeComEl, NbeComElNe,
+    NbeComRead, NbeComStage, NbeComSum, NbeComSumNe, NbeCompleteness,
+    NbeCperStat, NbeCsemSubst, NbeCtx, NbeDecode, NbeDistinct, NbeElAbs,
+    NbeElAbsRen, NbeElCof, NbeElPoints, NbeElPrem, NbeElUniv,
+    NbeExtReadings, NbeExtSumId, NbeFundCodes, NbeFundEl, NbeFundLift,
+    NbeFundMotive, NbeFundSum, NbeFundSumId, NbeFundTyEq,
+    NbeFundamental, NbeFundamentalEnv, NbeHeadAt, NbeKan, NbeKanBool,
+    NbeKanClause, NbeKanCodeLift, NbeKanCodePi, NbeKanCodeSumId,
+    NbeKanCof, NbeKanCon, NbeKanEl, NbeKanElAny, NbeKanElLeft,
+    NbeKanElNe, NbeKanElNeRR, NbeKanExt, NbeKanFill, NbeKanInst,
+    NbeKanLeftSubst, NbeKanLine, NbeKanLineAll, NbeKanLineCong,
+    NbeKanLineConst, NbeKanLineEl, NbeKanLineEq, NbeKanLinePi,
+    NbeKanLineUniv, NbeKanMove, NbeKanPair, NbeKanPi, NbeKanPiAny,
+    NbeKanPiBody, NbeKanPiLaws, NbeKanPremRb, NbeKanRel,
+    NbeKanRightLayers, NbeKanRightRead, NbeKanRightStages, NbeKanSame,
+    NbeKanSb, NbeKanSelf, NbeKanSim, NbeKanStages, NbeKanSum,
+    NbeKanSumAny, NbeKanSumEnds, NbeKanSumInj, NbeKanSumLaws,
+    NbeKanSumNe, NbeKanValid, NbeKanValidAny, NbeKanValidDsubst,
+    NbeKanValidParts, NbeKanValidWf, NbeLiftReadings, NbeLineInstance,
+    NbeLineStage, NbeLower, NbeNeApp, NbeNeIf, NbeNeIfStuck,
+    NbeNeLayers, NbeNeSumrec, NbePer, NbePerCof, NbePerExt, NbePerHead,
+    NbePerIrrel, NbePerLaws, NbePerLeft, NbePerLevels, NbePerLift,
+    NbePerLiftLaws, NbePerLower, NbePerMove, NbePerRen, NbePerSb,
+    NbePerSelf, NbePerShift, NbePerSim, NbePerSym, NbePerTrans,
+    NbePerTransitivity, NbePerUnfold, NbeRbEl, NbeRbPi, NbeRbSum,
+    NbeReach, NbeReflect, NbeReflectBool, NbeReflectNe, NbeReflectPi,
+    NbeReflectSum, NbeReflectU, NbeReflectUnfold, NbeRegular,
+    NbeRegularRead, NbeRelations, NbeRenLaws, NbeSat, NbeSbClo,
+    NbeSbComp, NbeSbDir, NbeSbLevels, NbeSbRead, NbeSbSumId,
+    NbeSemClift, NbeSemCodes, NbeSemCodesPi, NbeSemCodesSum, NbeSemCom,
+    NbeSemComBool, NbeSemComPrem, NbeSemComSum, NbeSemComTypes,
+    NbeSemComplete, NbeSemDsubst, NbeSemEl, NbeSemElCodes, NbeSemElLift,
+    NbeSemFill, NbeSemForm, NbeSemIf, NbeSemIfStage, NbeSemJudg,
+    NbeSemLiftCodes, NbeSemLiftCon, NbeSemMotive, NbeSemPi, NbeSemSplit,
+    NbeSemSum, NbeSemSumrec, NbeSemSumrecBranch, NbeSemSumrecInj,
+    NbeSemSumrecNe, NbeShiftCodes, NbeShiftLaws, NbeShiftNat,
+    NbeShiftSumId, NbeSimClo, NbeSimDir, NbeSimLevels, NbeSimNe,
+    NbeSimS1, NbeSimSumId, NbeSlotCof, NbeSplit, NbeStageCases, NbeStat,
+    NbeStatGlue, NbeStatPi, NbeStatSum, NbeStatTeq, NbeSubst,
+    NbeSubstWk, NbeSumComInj, NbeSumGlue, NbeSumHead, NbeSumIdLaws,
+    NbeSumOut, NbeSumOutPart, NbeSumPart, NbeSumPartLater, NbeSumPrem,
+    NbeSumRel, NbeSumStab, NbeSumVar, NbeUnatOfTeq, NbeUnatStages,
+    NbeUrbCodes, NbeValidDeep, NbeValidForm, NbeValidSubst, NfOf,
+    NfOfClauses, NfOfCtx, NfOfInv, NfOfInvNe, NfOfLift, NfOfNbe,
+    NfOfRen, NfOfUnique, NfOfUniqueLaws, NormalForms, Presupposition,
+    ReadingLaws, ReadingOrder, ReadingReq, Reduction, RenLaws, Renaming,
+    Row, RowComPiSigmaSteps, RowComPiSigmaTyping, RowComputations,
+    RowContexts, RowCtxConv, RowFillTyping, RowKanTyping, RowLaws,
+    RowTyping, Shapes, Similarity, Soundness, StageLaws,
+    SubjectReduction, SubstLaws, SubstOrder, SubstOrderLaws,
+    SubstOrderSup, Substitution, SumTyping, Syntax, SyntaxLaws, Typing,
+    TypingInversion, TypingLaws.
+    The universe's composition, apart: ComU, ComUTyping, GluingCoeEquiv,
+    GluingCoeFun, GluingCoeFunTy, GluingCoeIsEquiv, GluingComUGiven,
+    GluingComUParts, GluingEquivCodes, GluingIsEquivLine,
+    GluingIsEquivPoint, GluingKanUniv, NbeKanCoeEquivPair,
+    NbeKanCoeEquivRefl, NbeKanCoeEquivSnd, NbeKanCoeFun,
+    NbeKanCoeIsEquiv, NbeKanIsEquiv, NbeKanIsEquivFun,
+    NbeKanIsEquivLine, NbeKanU, NbeKanUCong, NbeKanUEquiv, NbeKanUFun,
+    NbeKanUGlueOff, NbeKanUHyps, NbeKanUReduce, NbeKanUniv,
+    NbeKanValidEquiv.
   - A third version (owner decision of 2026-11-19 on C5's Norm and
     (p4), in `decisions.md`): the first deliverable builds, beside (i)
     classes and (ii) per-former module types, (iii) one syntax indexed
