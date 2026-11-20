@@ -379,7 +379,8 @@ Notes.
   fitting list of uses (`Levels/`). Spec: the judgments hold at every
   fitting list of uses containing one that covers them, so that
   premises meet at a union (decision of 2026-11-20), with the rules of
-  variables, binders, application, decoding, conversion and constants.
+  variables, binders, application, the universes, ℕ, codes and lifts,
+  decoding, conversion and constants.
   Stab (level substitution, weakening and substitution of the local
   context, weakening of the signature for terms whose variables are
   local), Safe and Norm are D5's at the instance; Safe's weak-head

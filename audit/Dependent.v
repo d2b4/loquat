@@ -1029,6 +1029,18 @@ Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxJudgments.psig_in_ctx.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxJudgments.ptm_const.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxJudgments.id_Tu.
 
+From Loquat.MLTTTarget.Levels Require LevelCtxCodes.
+
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxCodes.ptm_cU.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxCodes.ptm_cProd.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxCodes.ptm_lift.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxCodes.pconv_el_prod.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxCodes.pconv_el_lift.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxCodes.pconv_inst.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxCodes.pconv_trans.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxCodes.pconv_prod.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxCodes.pconv_el.
+
 From Loquat.MLTTTarget.Levels Require LevelSubstJudgments LevelCtxStability.
 
 Print Assumptions Loquat.MLTTTarget.Levels.LevelSubstJudgments.pwf_ctx_lsub.

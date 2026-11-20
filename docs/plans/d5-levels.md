@@ -21,11 +21,14 @@ Delete this file in the batch that does its last part. Each part
 leaves `make verify` green and may split further.
 Done parts: `git log -- theories/MLTTTarget/Levels`.
 
-- (l4) A sound checker: inference and checking on fuel, types
-  compared in decoded form up to levels by (l1)'s entailment, codes
-  reduced by weak-head β-reduction, constants typed from their
-  declarations; examples from Rocq (`up@{u v | u <= v}`, its use at a
-  maximum). The bridge to Quince's terms needs this part only.
+- (l4) A sound checker. The bridge to Quince's terms needs this part
+  only.
+  - (l4b) Inference and checking on fuel, types compared in decoded
+    form up to levels by (l1)'s entailment, codes reduced by weak-head
+    β-reduction, constants typed from their declarations; soundness by
+    the rules of `Levels/LevelCtxJudgments.v` and
+    `Levels/LevelCtxCodes.v`; examples from Rocq (`up@{u v | u <= v}`,
+    its use at a maximum).
 - (l5) Toward a decider: completeness of (l1)'s entailment for
   constraints with one atom on each right side, then D5's laws pushing
   a lift into a code former as polymorphic steps under a decided
