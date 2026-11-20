@@ -81,6 +81,8 @@ also goes into its standards.
 - `repeat match type of H with context [match ?x with _ => _ end] => destruct x; try discriminate end`, to invert a value function (`vcom_id … = RIdPair cf p`), loses the equation of an `if` it destructs inside, and does nothing on a branch already reduced to `RBot = RIdPair …`, which has no `match` left: close the other branches with `try solve [discriminate H | repeat …]`, then `revert H; destruct (cond) eqn:E; intros H` on the branch that keeps the `if`. (2026-11-13)
 - "Not convertible" from `change (inst [u] (S n)) with (var n)`, where the instantiation computes `var (S n - 1)`: `S n - 1` reduces to `n - 0`, and `Nat.sub` matches on its first argument, so `n - 0` is stuck for a variable `n`. Use `replace ... by (cbn; rewrite Nat.sub_0_r; reflexivity)`. (2026-11-16)
 - `destruct (rr_escape_ty h) as [[_ tyR cv]]` to give a premise whose type is a judgment (`[Δ |- A]`, in `Set`), "Incorrect elimination in the inductive type inhabited": a `Prop`-valued relation's escape is `inhabited`, which only a `Prop` goal can destruct. Have the lemma that needs the judgment take the reducible conversion (`RedTyEq l Δ A B`) and escape it itself, where its goal is a `Prop` (D5's `eta_arg_rel`, ad7d3aaa). (2026-11-19)
+- `rewrite ty_subst1_var0_shift in Ha` after `pose proof (T_app _ _ _ _ _ _ Hs1 Hv) as Ha` with `Hs1 : has_ty _ (A :: Gamma) (tm_ren S f) (ty_ren S (TPi A B))`, in C5: "Found no subterm matching ty_subst1 (var 0) (ty_ren (up_ren S) ?M)". Unification solves the codomain from the unreduced `ty_ren S (TPi A B)` in a form the lemma's pattern does not match; give `T_app` its domain `ty_ren S A` and codomain `ty_ren (up_ren S) B` explicitly, then rewrite. (2026-11-20)
+- `unfold TId, ...`, "Cannot coerce TId to an evaluable reference": in C5's rows `TId` is a constructor alias, not a definition; leave it out of the `unfold` list. (2026-11-20)
 
 ## Rocq: induction names, statements and records
 
@@ -252,7 +254,7 @@ also goes into its standards.
 ## Moving `cper` relations in the completeness model (C1c to C5)
 
 - `apply cper_r_sim` (or `cper_l_sim`) to move a `cper` relation from a renamed computation back onto the original: Unable to unify. Both take the similarity from the new computation to the old and move a relation only onto the renamed side: similarity has no converse (`csim_eval` makes a renamed term's evaluation similar to the term's, never back), and the two are not cofinal, since closures and reflected neutrals hold renamed terms. Use `cper_csim_iff`, which goes both ways: `NbeSubst.v` of C1c to C3, `NbeSim.v` of C2's plain variant, `NbeKanFill.v` of C4 and C5. (2026-10-23)
-- `Lemma` moving a `cper` relation between a stage and its later stages: no error, it compiles, but restates one already proved. Run `Search` first, and look for `cper_dshift_later`, `cper_l_wpath0` and `comp_eq_eval2` (`NbeLineStage.v` of C2 to C5), `cper_unshift` (C2 and C3 only) and `wt_hyps_shift` (`NbeKanWhcom.v` of C2 to C5). (2026-10-22)
+- A new `Lemma` moving a `cper` relation between a stage and its later stages compiles with no error but restates one already proved. Run `Search` first, and look for `cper_dshift_later`, `cper_l_wpath0` and `comp_eq_eval2` (`NbeLineStage.v` of C2 to C5), `cper_unshift` (C2 and C3 only) and `wt_hyps_shift` (`NbeKanWhcom.v` of C2 to C5). (2026-10-22)
 
 ## C4-SNe's evaluation
 
