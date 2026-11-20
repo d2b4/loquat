@@ -173,7 +173,7 @@ mention terms are imported from `LibLogRel`, as for D3.
 | `MLTTTarget/Checker/ConvInvariantsNeuBoolSum.v` | written | in the form of `MLTTUniverses/Checker/ConvInvariantsNeu.v`, for the eliminators of booleans and sums |
 | `MLTTTarget/Checker/ConvInvariantsTerm.v` | adapted | `MLTTUniverses/Checker/ConvInvariantsTerm.v`, with the injections and the code of sums |
 | `MLTTTarget/Checker/ConvDecision.v` | adapted | `MLTTUniverses/Checker/ConvDecision.v`, with the cases of unit, booleans, sums and their codes |
-| `MLTTTarget/Checker/TypingDecisionBasics.v` | adapted | `MLTTUniverses/Checker/TypingDecisionBasics.v`, with the facts of the eliminators of booleans and sums |
+| `MLTTTarget/Checker/TypingDecisionBasics.v` | written | `MLTTUniverses/Checker/TypingDecisionBasics.v`, with the facts of the eliminators of booleans and sums |
 | `MLTTTarget/Checker/CheckDecision.v` | adapted | `MLTTUniverses/Checker/CheckDecision.v`, unchanged but for its imports |
 | `MLTTTarget/Checker/TypingDecision.v` | adapted | `MLTTUniverses/Checker/TypingDecision.v`, with the cases of unit, booleans, sums and their codes |
 | `MLTTTarget/Checker/Decidability.v` | adapted | `MLTTUniverses/Checker/Decidability.v`, unchanged but for its imports; on 2026-11-19 `Checker/ConvDecisionClosed.v` (D3's, unchanged but for its imports) folded in as its part on conversion, the file deleted |

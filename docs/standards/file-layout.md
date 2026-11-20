@@ -65,6 +65,11 @@ its map section ([proofs.md](proofs.md), "Closed headline theorems").
 named, as `` `<System>/<File>.v` ``, in a row of its system's file under
 `docs/sources/ledger/`, which records where it came from;
 `scripts/check_standards.py` fails on a file that no ledger file names.
+The header is the source of the row: the script also fails on a row
+whose Kind is `adapted` or `ported` while the header's `Source:` says
+neither "Adapted from" nor "Ported from", or whose Kind is `written`
+while it says one of them, and on an `adapted` or `ported` row naming
+a commit that the header does not name.
 
 **No trailing whitespace, no tabs.** The script checks both.
 

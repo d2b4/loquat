@@ -32,6 +32,9 @@ standards: theories/STLC/Sub/Deep.v (system STLC) imports from Loquat.Session
 standards: theories/Unlisted has no row in SYSTEM_IMPORTS
 standards: NOTICE names docs/sources/licenses/Missing-NOTICE, which is missing
 standards: NOTICE names docs/sources/licenses/Foo-NOTICE., which is missing
+standards: theories/STLC/ApacheOk.v: its row in Fixture.md says written, and its header's Source: says it is adapted or ported
+standards: theories/STLC/Defined.v: its row in Fixture.md names commit abcdef0, which its header does not
+standards: theories/STLC/Long.v: its row in Fixture.md says ported, and its header's Source: says neither 'Adapted from' nor 'Ported from'
 standards: theories/Unlisted/U.v has no row in docs/sources/ledger/
 standards: scripts/duplicate-exceptions.txt lists 'name STLC no_reason' with no reason
 standards: scripts/duplicate-exceptions.txt:3 says the group 'A fixture group' has 4 lines, but it has 5

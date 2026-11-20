@@ -62,6 +62,11 @@ the answer removes the line.
   classes, (c) the indexed syntax for code that cases on a syntax, (d)
   none. Options and recommendation in [decisions.md](decisions.md),
   "Waiting on the owner".
+- 2026-11-20: the source ledger's rows generated from the files'
+  headers, after the trial: (a) generated, notes and history dropped;
+  (b) generated, notes kept apart by path; (c) the check of each row
+  against its header only, which has landed. Options and recommendation
+  in [decisions.md](decisions.md), "Waiting on the owner".
 
 ## Work that fills no cell
 
@@ -71,15 +76,7 @@ refactoring slot's fallback takes the first item that can be started
 ([selecting-work.md](selecting-work.md), "The slots"). The items are
 in order of date, oldest first; a new item goes at the end.
 
-1. 2026-11-19: the source ledger generated, or checked in `make verify`,
-   from the files' headers (item 3 of the owner's decision of
-   2026-11-19 on bookkeeping, [the archive](decisions-archive.md)): first a
-   trial in a scratch copy, whether every ledger row can be read from,
-   or moved into, its file's header, and which rows carry what no header
-   can hold; landed if mechanical, otherwise what does not fit is
-   recorded here and asked of the owner. One or two batches, when a
-   session judges; the ledger loses no row's licensing content.
-2. 2026-11-20: owner decision of 2026-11-20 on D4's and D5's Cons
+1. 2026-11-20: owner decision of 2026-11-20 on D4's and D5's Cons
    under their axioms ([the archive](decisions-archive.md)), its item 4:
    the state `relative` in the map's preamble and in
    `scripts/check_map.py`, and the map's D4 and D5 notes and the

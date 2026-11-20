@@ -18,12 +18,12 @@
 | `STLC/Copy5.v` | written | fixture |
 | `STLC/Decls.v` | written | fixture |
 | `STLC/Decls2.v` | written | fixture |
-| `STLC/Defined.v` | written | fixture |
+| `STLC/Defined.v` | adapted | a fixture at `abcdef0` |
 | `STLC/DefinedTwice.v` | written | fixture |
 | `STLC/Deps.v` | written | fixture |
 | `STLC/Empty.v` | written | fixture |
 | `STLC/Imports.v` | written | fixture |
-| `STLC/Long.v` | written | fixture |
+| `STLC/Long.v` | ported | fixture |
 | `STLC/NoDoc.v` | written | fixture |
 | `STLC/NoFields.v` | written | fixture |
 | `STLC/NoNewline.v` | written | fixture |

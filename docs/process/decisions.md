@@ -77,6 +77,40 @@ reversible decision and its entry says so.
   syntax and judgments, and every product carries and rebuilds every
   former. The pilot did not reach the gluing relation or readback,
   where most copies are, so the check comes first.
+- 2026-11-20, item 3 of the owner's decision of 2026-11-19 on
+  bookkeeping ([decisions-archive.md](decisions-archive.md)): the
+  source ledger generated from the files' headers. The trial, over the
+  tree as it stood: the ledger has 3,965 rows, one per file. The
+  header's `Source:` gives the Kind of every row but two: one row
+  (D5's `Checker/TypingDecisionBasics.v`, `adapted` for a file written
+  here) was wrong and is fixed, and C4's `NbePerMove.v` says "Moved
+  from", which reads as written. The headers name every upstream
+  commit that an `adapted` or `ported` row names (574 rows), but the
+  23 `ported` rows' headers say "Adapted from", so a generated Kind
+  cannot tell the two apart. What no header can hold: 3,496 rows name
+  another `.v` file in their Follows cell, 490 numbered notes continue
+  those cells, and 791 row and note lines carry dated history (what
+  moved where, what was deleted); `../standards/file-layout.md` keeps
+  all of it out of headers. The ledger files' preambles (each system's
+  source, license and notice, 427 lines) are per system, and a rename
+  of one file seldom touches them.
+  Landed meanwhile, as the narrow reading (decided under the
+  reversible-decision rule; the owner may overturn it): the ledger
+  stays hand-kept and `scripts/check_standards.py` checks each row's
+  Kind and commits against its header. Options for the rest: (a) the
+  rows generated from the headers by a script in `make verify`, each
+  ledger file keeping its preamble, the 23 `ported` headers saying
+  "Ported from", and the Follows cells' notes and history dropped, git
+  keeping them; about 30 files edited besides the 23 headers, and a
+  rename then costs no ledger edit; (b) as (a), with the notes kept in
+  a hand-kept file per system keyed by path, so that a rename costs an
+  edit only where a note names the file; (c) nothing more: the check
+  stays, and a rename still edits its row. Recommendation: (a). The licensing
+  facts a row holds, its kind, upstream and commit, are in its header
+  (the check reads the kind and commit; the sampled headers name the
+  upstream file too); the rest is history that `git log --follow` gives
+  and cross-references that the rule of 2026-11-19 asks not to keep by
+  hand.
 
 ## Owner decisions that no rule or plan states yet
 

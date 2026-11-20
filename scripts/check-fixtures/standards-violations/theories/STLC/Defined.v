@@ -1,6 +1,6 @@
 (** A fixture file.
 
-    Source: Written here.
+    Source: Adapted from a fixture development at commit 1234567.
 
     System: STLC. Layer: specification.
 

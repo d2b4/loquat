@@ -122,6 +122,9 @@ NORM_EXEMPT_C5 = r"FaceNormalization\.v$"
 SP = r"[ \t\n\r\f\v]"
 
 
+LEDGER_ROW = re.compile(r"^\| `([^`]+\.v)` \| ([a-z]+) \| (.*) \|$")
+
+
 def collated(names):
     """Sorted as sort(1) sorts in the current locale."""
     return sorted(names, key=lambda s: (locale.strxfrm(s), s))
@@ -299,17 +302,53 @@ class Checker:
 
     # Ledger rows (file-layout.md): each file under theories/ is named,
     # as `<System>/<File>.v` in backquotes, in some file under
-    # docs/sources/ledger/.
+    # docs/sources/ledger/. A row "| `<file>` | <kind> | <follows> |"
+    # agrees with its file's header, the source of its provenance
+    # (owner, 2026-11-19): the kind is adapted or ported exactly when
+    # the header's Source: paragraph says "Adapted from" or "Ported
+    # from", and each commit an adapted or ported row names in
+    # backquotes is in the header, in full or as a prefix. A written
+    # row may name a commit through another file of Loquat.
     def check_ledger(self, vfiles):
         named = set()
         for d, _, files in os.walk(self.path(os.path.join("docs", "sources", "ledger"))):
-            for name in files:
+            for name in collated(files):
                 for line in read_lines(os.path.join(d, name))[0]:
                     named.update(re.findall(r"`([^`]+\.v)`", line))
+                    row = LEDGER_ROW.match(line)
+                    if row:
+                        self.check_row(name, *row.groups())
         for f in vfiles:
             parts = f.split(os.sep)
             if parts[0] == "theories" and "/".join(parts[1:]) not in named:
                 self.report(f"{f} has no row in docs/sources/ledger/")
+
+    def check_row(self, ledger, rel, kind, follows):
+        f = os.path.join("theories", *rel.split("/"))
+        if not os.path.isfile(self.path(f)):
+            return
+        header = []
+        for line in read_lines(self.path(f))[0]:
+            header.append(line)
+            if "*)" in line:
+                break
+        text = "\n".join(header)
+        source = re.search(r"Source:(.*?)(\n[ \t]*\n|\*\))", text, re.S)
+        source = " ".join(source.group(1).split()) if source else ""
+        said = bool(re.search(r"\b(Adapted|Ported) from", source))
+        if kind in ("adapted", "ported") and not said:
+            self.report(f"{f}: its row in {ledger} says {kind}, and its "
+                        "header's Source: says neither 'Adapted from' "
+                        "nor 'Ported from'")
+        elif kind == "written" and said:
+            self.report(f"{f}: its row in {ledger} says written, and its "
+                        "header's Source: says it is adapted or ported")
+        found = re.findall(r"\b[0-9a-f]{7,40}\b", text)
+        named = re.findall(r"`([0-9a-f]{7,40})`", follows) if kind != "written" else []
+        for c in named:
+            if not any(h.startswith(c) or c.startswith(h) for h in found):
+                self.report(f"{f}: its row in {ledger} names commit {c}, "
+                            "which its header does not")
 
     # Plans hold open work only (selecting-work.md, owner request of
     # 2026-11-05): a line of docs/plans/*.md that says a part landed
