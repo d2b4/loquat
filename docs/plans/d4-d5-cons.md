@@ -24,11 +24,11 @@ docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
   is mechanized (univalence, through C5), which rests on the lemma and
   which on the paper model (owner decision of 2026-11-16, item 2).
   Split, each part split further when reached:
-  - (t2) The translation's commutation with substitution, the
-    substitution translated pointwise.
   - (t3) Contexts translated, and D5's typing and conversion preserved
     at Π, Σ, ℕ, the empty type, unit, booleans, sums, the universes
-    and their codes.
+    and their codes. A well-typed substitution's terms satisfy
+    `Translation.v`'s `not_type`, which its commutation with
+    substitution assumes: no typed term of D5 is a type former.
   - (t4) The same at identity types: `refl` as C5's `trefl`, J by C5's
     J over the singleton type, and J's computation on `refl`.
   - (t5) D5's context of axioms with each `UA l` sent to `ua_id l`,

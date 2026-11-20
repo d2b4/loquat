@@ -1,6 +1,8 @@
-(** Part (t1) of docs/plans/d4-d5-cons.md: the translation of D5's
-    terms into C5's types ([tr_ty]) and terms ([tr_tm]), and its
-    commutation with renaming ([tr_ren]). Every former goes to its
+(** Parts (t1) and (t2) of docs/plans/d4-d5-cons.md: the translation
+    of D5's terms into C5's types ([tr_ty]) and terms ([tr_tm]), and
+    its commutation with renaming ([tr_ren]) and with substitution
+    ([tr_subst]), the substitution translated pointwise, for a
+    substitution none of whose terms is a type former ([not_type]). Every former goes to its
     namesake, the codes to C5's codes, and the annotations of D5's
     terms are dropped. D5's identity type [Id A x y] goes to C5's
     [TId A y x], ends swapped, so that D5's J, based at [x] with its
@@ -15,7 +17,7 @@
     under univalence by a translation into C5.
     System: MLTTTarget_to_CartesianTarget. Layer: syntax.
     License: MIT. *)
-From Loquat.MLTTTarget Require Import AutoSubst.Ast.
+From Loquat.MLTTTarget Require Import AutoSubst.Ast AutoSubst.AstSubst.
 From Loquat.CartesianTarget Require Syntax SyntaxLaws SubstLaws KanEquations.
 
 Module C := Loquat.CartesianTarget.Syntax.
@@ -127,3 +129,69 @@ Proof. exact (proj2 (tr_ren t xi xi (fun _ => eq_refl))). Qed.
 (** D5's identity type of [A] from [x] to [y] is C5's from [y] to [x]. *)
 Example tr_id A x y : tr_ty (tId A x y) = C.TId (tr_ty A) (tr_tm y) (tr_tm x).
 Proof. reflexivity. Qed.
+
+(** * Substitution *)
+
+Lemma up_subst_pointwise sigma tau : (forall n, tau n = tr_tm (sigma n)) ->
+  forall n, C.up tau n = tr_tm (up_term_term sigma n).
+Proof. intros H [|n]; [reflexivity |]; cbn; rewrite H; symmetry; apply tr_tm_ren. Qed.
+
+Lemma tm_subst_var_ren xi t : C.tm_subst (fun n => C.var (xi n)) t = C.tm_ren xi t.
+Proof. rewrite <- (SubstLaws.tm_subst_id (C.tm_ren xi t)), SubstLaws.tm_subst_ren; reflexivity. Qed.
+
+Lemma step_app_subst tau h :
+  C.tm_subst (C.up (C.up tau)) (step_app h) = step_app (C.tm_subst tau h).
+Proof.
+  unfold step_app; cbn [C.tm_subst].
+  rewrite !SubstLaws.tm_subst_ren, !SubstLaws.tm_ren_subst; reflexivity.
+Qed.
+
+Lemma sing_subst_subst tau P :
+  C.ty_subst (C.up tau) (C.ty_subst sing_subst P)
+  = C.ty_subst sing_subst (C.ty_subst (C.up (C.up tau)) P).
+Proof.
+  rewrite !SubstLaws.ty_subst_comp; apply SubstLaws.ty_subst_ext; intros [|[|n]]; try reflexivity.
+  cbn; unfold C.up; cbn; rewrite !SubstLaws.tm_subst_ren; symmetry; exact (tm_subst_var_ren S (tau n)).
+Qed.
+
+Lemma trefl_subst tau a : C.tm_subst tau (KanEquations.trefl a) = KanEquations.trefl (C.tm_subst tau a).
+Proof. unfold KanEquations.trefl; cbn [C.tm_subst]; now rewrite SubstLaws.tm_subst_dshift. Qed.
+
+(** No term of a substitution is a type former, as no well-typed term
+    of D5 is one: a variable in the place of a type, which goes to
+    [TUnit], then stays there under the substitution. *)
+Definition not_type (u : term) : Prop := tr_ty u = C.TUnit.
+
+Lemma up_not_type sigma : (forall n, not_type (sigma n)) ->
+  forall n, not_type (up_term_term sigma n).
+Proof.
+  unfold not_type; intros H [|n]; [reflexivity |]; cbn; unfold core.funcomp.
+  now rewrite tr_ty_ren, H.
+Qed.
+
+(** The translation commutes with substitution. *)
+Theorem tr_subst t : forall sigma tau, (forall k, not_type (sigma k)) ->
+  (forall k, tau k = tr_tm (sigma k)) ->
+  tr_ty (subst_term sigma t) = C.ty_subst tau (tr_ty t) /\ tr_tm (subst_term sigma t) = C.tm_subst tau (tr_tm t).
+Proof.
+  induction t; intros sigma tau N H; cbn [subst_term tr_ty tr_tm C.ty_subst C.tm_subst]; split; try reflexivity.
+  all: rewrite ?step_app_subst, ?sing_subst_subst, ?trefl_subst, ?H; try apply N.
+  all: repeat match goal with
+    | IH : forall sigma tau, (forall k, not_type (sigma k)) -> (forall j, tau j = tr_tm (sigma j)) -> _ /\ _ |- _ =>
+        let H1 := fresh in let H2 := fresh in let H3 := fresh in let H4 := fresh in let H5 := fresh in
+        pose proof (IH _ _ N H) as [H1 H2];
+        pose proof (IH _ _ (up_not_type _ N) (up_subst_pointwise _ _ H)) as [H3 H4];
+        pose proof (IH _ _ (up_not_type _ (up_not_type _ N))
+          (up_subst_pointwise _ _ (up_subst_pointwise _ _ H))) as [H5 _];
+        clear IH; rewrite ?H1, ?H2, ?H3, ?H4, ?H5
+    end.
+  all: reflexivity.
+Qed.
+
+Corollary tr_ty_subst sigma A : (forall n, not_type (sigma n)) ->
+  tr_ty (subst_term sigma A) = C.ty_subst (fun n => tr_tm (sigma n)) (tr_ty A).
+Proof. intros N; exact (proj1 (tr_subst A sigma _ N (fun _ => eq_refl))). Qed.
+
+Corollary tr_tm_subst sigma t : (forall n, not_type (sigma n)) ->
+  tr_tm (subst_term sigma t) = C.tm_subst (fun n => tr_tm (sigma n)) (tr_tm t).
+Proof. intros N; exact (proj2 (tr_subst t sigma _ N (fun _ => eq_refl))). Qed.

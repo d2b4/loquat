@@ -1233,6 +1233,7 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ_to_MLTTSigmaId.Consistency.consistenc
 From Loquat.MLTTTarget_to_CartesianTarget Require Translation.
 
 Print Assumptions Loquat.MLTTTarget_to_CartesianTarget.Translation.tr_ren.
+Print Assumptions Loquat.MLTTTarget_to_CartesianTarget.Translation.tr_subst.
 
 (** * Certificates of the Cons cells of section 6 *)
 
