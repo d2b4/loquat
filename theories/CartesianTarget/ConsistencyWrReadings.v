@@ -3,9 +3,8 @@
     the terms it holds have ConsistencyWritten.v's shape [wr] under
     their successors ([wrs]), a neutral's payload a neutral head, and
     the readings of its environments, tubes and paths at every stage
-    are written. Written terms and readings are kept by renaming
-    ([wr_ren], [rwr_ren]), by Domain.v's constants and operations, and
-    by lifts ([wr_pushlift], [rwr_lift]).
+    are written. Written readings are kept by Domain.v's constants and
+    operations, and by lifts ([wr_pushlift], [rwr_lift]).
 
     Source: Written here, following C5's Domain.v, whose readings and
     operations it follows clause by clause.
@@ -16,7 +15,6 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Import Domain NfOfInvNe ConsistencyWritten.
-Import ListNotations.
 
 (** * Written terms under successors *)
 
@@ -41,52 +39,6 @@ Proof. destruct t; cbn; try exact (fun _ h => h); intros h; exfalso; exact (h t 
 
 Lemma wrs_abort : wrs abort.
 Proof. exact wr_abort. Qed.
-
-(** * Renaming *)
-
-Lemma ne_head_ren xi t : ne_head t -> ne_head (tm_ren xi t).
-Proof.
-  destruct t; cbn; try exact (fun h => h).
-  match goal with T : ty |- _ => destruct T end; cbn; exact (fun h => h).
-Qed.
-
-Lemma ne_head_ren_inv xi t : ne_head (tm_ren xi t) -> ne_head t.
-Proof.
-  destruct t; cbn; try exact (fun h => h).
-  match goal with T : ty |- _ => destruct T end; cbn; exact (fun h => h).
-Qed.
-
-Lemma canon_head_ren xi T t : canon_head (ty_ren xi T) (tm_ren xi t) = canon_head T t.
-Proof. destruct T, t; reflexivity. Qed.
-
-Lemma sys_ents_ren xi Cs s :
-  sys_ents Cs (tm_ren xi s) = map (fun p => (Datatypes.fst p, tm_ren xi (Datatypes.snd p))) (sys_ents Cs s).
-Proof.
-  revert s; induction Cs as [| C Cs IH]; intros s; [reflexivity |].
-  destruct s; try reflexivity; cbn; rewrite IH; reflexivity.
-Qed.
-
-Theorem wr_ren xi t : wr t -> wr (tm_ren xi t).
-Proof.
-  induction 1 as [| | | | | | | | | | | | T r r' c s b Hst _ IHb _ IHs _ IHT | |t Hn Hl];
-    cbn; try (constructor; assumption).
-  - constructor.
-    + intros [Hc He]; apply Hst; rewrite canon_head_ren in Hc; split; [exact Hc |].
-      intros C n Hin Hok; rewrite <- (canon_head_ren xi T n), <- (canon_head_ren xi T b).
-      apply (He C (tm_ren xi n)); [| exact Hok].
-      rewrite sys_ents_ren; apply in_map_iff; exists (C, n); split; [reflexivity | exact Hin].
-    + exact IHb.
-    + intros C n Hin Hok; rewrite sys_ents_ren in Hin; apply in_map_iff in Hin as ([C' n'] & E & Hin).
-      cbn in E; injection E as <- <-; exact (IHs C' n' Hin Hok).
-    + intros e E; destruct T; try discriminate; cbn in E; injection E as <-; apply IHT; reflexivity.
-  - apply wr_other; [intros h; exact (Hn (ne_head_ren_inv xi t h)) |].
-    intros e E; destruct t; try discriminate; exact (Hl t eq_refl).
-Qed.
-
-Lemma wrs_ren xi t : wrs t -> wrs (tm_ren xi t).
-Proof.
-  induction t; cbn; try (intros h; exact (wr_ren xi _ h)); exact IHt.
-Qed.
 
 (** * Readings readback writes *)
 
@@ -121,45 +73,10 @@ Proof. intros h j s'; apply h. Qed.
 Lemma ewr_econs v rho : vwr v -> ewr rho -> ewr (econs v rho).
 Proof. intros hv hr [| j]; [exact hv | exact (hr j)]. Qed.
 
-Theorem rwr_ren xi a : rwr a -> rwr (rd_ren xi a).
-Proof.
-  induction a as [t | A rho IH delta e | t rho IH delta | a1 IH1 a2 IH2 | f IH | a1 IH
-                 | r r' c t IHt u IHu | A rho IH delta | a1 IH | a1 IH | c a1 IH |];
-    cbn; intros h.
-  - exact (wrs_ren xi t h).
-  - destruct h as (h1 & h2 & h3); split; [exact (wr_ren xi e h1) |].
-    split; [exact (ne_head_ren xi e h2) | intros j s; apply IH, h3].
-  - intros j s; apply IH, h.
-  - destruct h; split; [apply IH1 | apply IH2]; assumption.
-  - intros r; apply IH, h.
-  - apply IH, h.
-  - destruct h as [h1 h2]; split; intros s; [apply IHt, h1 | apply IHu, h2].
-  - intros j s; apply IH, h.
-  - apply IH, h.
-  - apply IH, h.
-  - apply IH, h.
-  - exact I.
-Qed.
-
-Lemma vwr_ren xi v : vwr v -> vwr (vren xi v).
-Proof. intros h s; exact (rwr_ren xi _ (h s)). Qed.
-
-Lemma ewr_renv xi rho : ewr rho -> ewr (renv xi rho).
-Proof. intros h j; exact (vwr_ren xi _ (h j)). Qed.
-
 (** * The constants and the operations of Domain.v *)
-
-Lemma vwr_bot : vwr vbot.
-Proof. intros s; exact I. Qed.
 
 Lemma vwr_dummy : vwr vdummy.
 Proof. intros s; exact wrs_abort. Qed.
-
-Lemma vwr_var0 : vwr vvar0.
-Proof. intros s; constructor. Qed.
-
-Lemma vwr_nf t : wrs t -> vwr (fun _ => RNf t).
-Proof. intros h s; exact h. Qed.
 
 Lemma wr_closed_other t : ~ ne_head t -> (forall e, t <> clift e) -> (forall u, t <> tsucc u) -> wrs t.
 Proof. intros h1 h2 h3; apply wrs_of_wr; [exact h3 | apply wr_other; assumption]. Qed.
@@ -180,9 +97,6 @@ Proof. intros s; wr_other_tac. Qed.
 
 Lemma vwr_base : vwr vbase.
 Proof. intros s; wr_other_tac. Qed.
-
-Lemma vwr_loop0 : vwr vloop0.
-Proof. intros s; unfold vloop0, rloop; destruct (s 0); wr_other_tac. Qed.
 
 Lemma rwr_loop r : rwr (rloop r).
 Proof. destruct r; wr_other_tac. Qed.
