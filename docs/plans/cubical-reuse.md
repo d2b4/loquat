@@ -286,24 +286,6 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
   as near-copies under option (d); route (g) is not adopted (owner
   decision of 2026-11-13, on (p1b)'s evidence and an independent
   review of it). (p2) is decided.
-- (p5) The owner decides on the evidence of (p4), the feature pilot
-  (`docs/experiments/feature-pilot.md`), whether its route is
-  adopted. If it is, the existing rungs' normalization and gluing
-  copies, C2 to C5, are converted to it, not only C6's built on it,
-  through (p6). If it is not, those copies are recorded as a boundary,
-  with their exception reason rewritten to say so (owner decision of
-  2026-11-13). Two rules wait for the owner's decision here, recorded
-  and not yet adopted (owner recommendations of 2026-11-16, R2 and R7):
-  an interface states each type former's fields once, in that former's
-  own class or module type; and new library code follows the
-  convention the owner adopts at (p5), existing `LibCubical` module
-  types being converted only when a batch touches them for another
-  reason. Until (p5) no file under `theories/` changes mechanism; at
-  (p5) the owner adopts one convention for new library code in
-  `LibLogRel`, `LibCubical` and any later library, on the evidence of
-  (p4) and of the experiment "Generic files on the D-ladder", and the
-  second rule's clause on existing module types extends to `LibLogRel`
-  (owner decision of 2026-11-19, items 1, 2, 4 and 7).
 - (p6) The refactoring of existing developments, interleaved with
   other work: once (p3) is done, one (p6) batch between every two other
   batches, by the refactoring slot of `selecting-work.md`, until its
@@ -319,8 +301,13 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
      `scripts/duplicate-exceptions.txt` (`caf92cce`), after 122 (p6)
      batches. The remaining pairs stay in the exception lists with
      their reasons; the slot does not take this item.
-  2. Normalization and gluing copies, C2 to C5, once (p5) adopts a
-     route for them. With them, `KanTyping.v` and `KanSystems.v` are
+  2. Normalization and gluing copies, C2 to C5, converted to version
+     (i) of (p4), classes, the convention the owner adopted on
+     2026-11-20 (`../standards/systems-and-layers.md`, "Classes for
+     new library code"). The conversion is planned before its first
+     batch, with a count of the files and pairs it touches, and where
+     it is a mechanical change it follows
+     `../process/mechanical-changes.md` (owner, 2026-11-20). With them, `KanTyping.v` and `KanSystems.v` are
      folded into their functors once C1b no longer uses them, as its
      gluing does today (owner decision of 2026-11-13, item (2) of the
      entry on the review of (p3)'s first thirteen batches). So is

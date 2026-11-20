@@ -110,29 +110,29 @@ group recurs across a system's files, declare it once in the library
 as a property class, like `LibLogRel`'s `TypingBaseProperties`, with
 one instance per system. New files of `LibLogRel` do this, and old
 ones are converted when a batch touches them; this is that library's
-convention and does not pre-empt (p5), below. A system restates only the
+convention, and the one adopted below. A system restates only the
 statements an audit file lists; other callers use the library's lemma,
 and a wrapper file that holds only one-line proofs is deleted with its
 line in `scripts/duplicate-exceptions.txt`.
 
-**One mechanism per file, until the owner adopts a convention** (owner,
-2026-11-19). The
+**Classes for new library code** (owner, 2026-11-20, at part (p5) of
+[`../plans/cubical-reuse.md`](../plans/cubical-reuse.md), on the
+evidence of its feature pilot, `../experiments/feature-pilot.md`). The
 libraries share code by two mechanisms: sections and classes, as
-`LibLogRel` does, and module types with functors, as route (b) of
-[`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) does in
-`LibCubical`. The owner adopts one convention for new library code at
-part (p5) of that plan, on measured evidence. Until then no file under
-`theories/` changes mechanism, neither library gains a mechanism it
-does not hold, and a file that would need the other mechanism takes a
-`waits on` or `boundary:` line (below); the files of the plan's part
-(p4) are the exception. Work inside one mechanism goes on, and a new
-consideration before (p5) is added to (p4)'s measures. No existing file is converted for uniformity:
-after (p5) a file is converted when a batch touches it for another
-reason, unless the owner decides a conversion on a stated cost. After
-(p5), a plan proposes a different convention only when a build fails
-or cannot complete under the adopted one, or when the same statements
-built both ways differ by more than a quarter in hand-written
-non-blank lines.
+`LibLogRel` does, and module types with functors, as route (b) of that
+plan does in `LibCubical`. In the owner's words: "Version (i),
+classes, is the convention for new library code, in `LibLogRel`,
+`LibCubical` and any later library." With it the owner adopted two
+rules: "an interface states each type former's fields once, in that
+former's own class", and "existing `LibCubical` module types, and
+those in `LibLogRel`, are converted only when a batch touches them for
+another reason". No other existing file is converted for uniformity,
+unless the owner decides a conversion on a stated cost: the cubical
+rungs' normalization and gluing copies, C2 to C5, are such a case,
+converted through the plan's part (p6). A plan proposes a different
+convention only when a build fails or cannot complete under the
+adopted one, or when the same statements built both ways differ by
+more than a quarter in hand-written non-blank lines.
 
 ## No copies
 

@@ -23,9 +23,10 @@ None queued.
 
 1. The first item of part (p6) of
    [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) that can be
-   started. The owner stopped its item 1, the D-ladder's file folds,
-   and its item 2 waits on (p5), so nothing here can be started until
-   the owner decides (p5).
+   started. The owner stopped its item 1, the D-ladder's file folds;
+   its item 2, the conversion of C2's to C5's normalization and gluing
+   copies to classes (owner, 2026-11-20), is planned first, with a
+   count of the files and pairs it touches.
 2. A restated feature, in map order
    ([selecting-work.md](selecting-work.md), "A restated feature").
 3. When neither of those can be started: the first item of "Work
@@ -56,12 +57,6 @@ Each waits on the owner (rule 4 of [selecting-work.md](selecting-work.md)),
 one dated line per question, with the options. The batch that records
 the answer removes the line.
 
-- 2026-11-20: (p5) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md),
-  the convention for new library code, on the evidence of the feature
-  pilot (`../experiments/feature-pilot.md`): (a) module types, (b)
-  classes, (c) the indexed syntax for code that cases on a syntax, (d)
-  none. Options and recommendation in [decisions.md](decisions.md),
-  "Waiting on the owner".
 - 2026-11-20: the source ledger's rows generated from the files'
   headers, after the trial: (a) generated, notes and history dropped;
   (b) generated, notes kept apart by path; (c) the check of each row
@@ -90,13 +85,6 @@ sources still to read, and reminders for work that fills a cell, which
 skips these lines; one that becomes startable work that fills no cell
 moves to the end of the list above.
 
-- 2026-11-20: the features slot's queue cannot start: its item 1,
-  part (i7) of [`../plans/d5-families.md`](../plans/d5-families.md),
-  converts D5's files by the convention the owner adopts at (p5) of
-  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) (item 6 of
-  the owner's decision of 2026-11-19, [the archive](decisions-archive.md)),
-  and its item 2 builds on the families; so the slot is not due until
-  (p5) is decided.
 - 2026-11-20: making the deciders of D1 to D3 and of C1c to C4 run
   by reduction, which the scratch test of that date found stuck
   (`../experiments/decider-timing.md`, "The other systems'
@@ -132,9 +120,9 @@ moves to the end of the list above.
   and Escardó was read at arXiv 2212.03284v5, §5, p. 8.
 - 2026-11-13: the cubical rungs' code sharing is split in
   [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md); its open
-  parts are (p5), the owner's, and (p6), interleaved with other work
+  part is (p6), interleaved with other work by the refactoring slot
   (its second item holds the folds of LibCubical's section files that
-  C1b's gluing still uses). Waits on the owner: the route, at (p5).
+  C1b's gluing still uses).
 - 2026-10-23: check the published version of the C6 candidate's
   reference. arXiv 1801.01568v3 has now been read at the locators the
   map and `docs/literature.md` give. Cavallo's thesis (CMU-CS-21-100)

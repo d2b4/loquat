@@ -54,29 +54,6 @@ reversible decision and its entry says so.
 
 ## Waiting on the owner
 
-- 2026-11-20, (p5) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md):
-  the convention for new library code and the route for the cubical
-  rungs' normalization and gluing copies, decided on the evidence of
-  (p4), now complete (`../experiments/feature-pilot.md`), and of the
-  experiment "Generic files on the D-ladder"
-  (`../experiments/generic-files-d-ladder.md`). The plan states the
-  two rules recorded for it and what holds until then. Options for new
-  library code: (a) per-former module types, version (ii); (b)
-  per-former classes, version (i); (c) one syntax indexed by a feature
-  record, version (iii), for code that states a syntax and proves by
-  induction over it or its derivations, with the present mechanism
-  (route (b)'s module types in `LibCubical`, sections in `LibLogRel`)
-  where a library states over parameters; (d) no new convention, the
-  normalization and gluing copies recorded as a boundary.
-  Recommendation: (c), with the gluing relation's case for Π built in
-  (iii) and (ii) before any of C2's to C5's normalization copies is
-  converted. At the layers built, (iii) took about a third of the
-  hand-written lines of (i) or (ii), a fifth to a sixth per product,
-  and moved C5's proofs nearly unchanged; (i) and (ii) did not
-  separate. Its cost is a closed world: a new former edits the shared
-  syntax and judgments, and every product carries and rebuilds every
-  former. The pilot did not reach the gluing relation or readback,
-  where most copies are, so the check comes first.
 - 2026-11-20, item 3 of the owner's decision of 2026-11-19 on
   bookkeeping ([decisions-archive.md](decisions-archive.md)): the
   source ledger generated from the files' headers. The trial, over the
