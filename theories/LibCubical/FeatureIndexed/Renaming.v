@@ -3,9 +3,9 @@
     in [Γ] holds of its renaming in any well-formed [Δ] into which the
     renaming maps [Γ]; and weakening by a term variable. As in versions
     (i) and (ii), the cases of Kan composition, and of composition at
-    the booleans, take two facts of well-formed contexts as hypotheses:
-    a context stays well formed under one more cofibration and past a
-    dimension binder, which C5 takes from its stability under
+    the booleans and at a sum, take two facts of well-formed contexts as
+    hypotheses: a context stays well formed under one more cofibration
+    and past a dimension binder, which C5 takes from its stability under
     cofibrations and dimension substitutions ([CofStability.v],
     [DimStability.v]) and the pilot does not state.
 
@@ -128,6 +128,21 @@ Proof.
   cbn [tm_ren tm_dsubst up_ren]; now rewrite <- ty_dsubst_ren, ty_ren_up_shift.
 Qed.
 
+(** Under [sumrec]'s binder, the types of its branches. *)
+Lemma ty_ren_sumrec_inl (g : On (has_sum F)) xi (C : ty) :
+  ty_ren (up_ren xi) (sumrec_inl_ty g C) = sumrec_inl_ty g (ty_ren (up_ren xi) C).
+Proof.
+  unfold sumrec_inl_ty; rewrite ty_ren_subst, ty_subst_ren.
+  apply ty_subst_ext; intros [|n]; reflexivity.
+Qed.
+
+Lemma ty_ren_sumrec_inr (g : On (has_sum F)) xi (C : ty) :
+  ty_ren (up_ren xi) (sumrec_inr_ty g C) = sumrec_inr_ty g (ty_ren (up_ren xi) C).
+Proof.
+  unfold sumrec_inr_ty; rewrite ty_ren_subst, ty_subst_ren.
+  apply ty_subst_ext; intros [|n]; reflexivity.
+Qed.
+
 (** * The statements of stability, and the two facts of contexts *)
 
 Definition ren_wf_ty phi Gamma (A : ty) := forall xi Delta,
@@ -158,8 +173,9 @@ Definition dshift_stable := forall phi Delta,
 #[local] Hint Unfold ren_wf_ty ren_has_ty ren_ty_eq ren_tm_eq cof_stable dshift_stable
   : ren_motives.
 #[local] Hint Rewrite ty_ren_subst1 tm_ren_subst1 ty_ren_dsubst1 tm_ren_dsubst1
-  ty_ren_up_shift tm_ren_up_shift tm_ren_com_pi : ren_eqs.
-#[local] Hint Resolve C_cons W_bool W_El ren_ok_in : ren_hints.
+  ty_ren_up_shift tm_ren_up_shift tm_ren_com_pi ty_ren_sumrec_inl ty_ren_sumrec_inr
+  : ren_eqs.
+#[local] Hint Resolve C_cons W_bool W_El W_sum ren_ok_in : ren_hints.
 
 Local Ltac rnorm := repeat progress (cbn [ty_ren tm_ren up_ren] in *;
   autorewrite with ren_eqs in *).
@@ -186,18 +202,25 @@ Theorem judg_ren : cof_stable -> dshift_stable ->
   (forall phi Gamma t u A, tm_eq phi Gamma t u A -> ren_tm_eq phi Gamma t u A).
 Proof.
   intros Hcof Hdsh; apply judg_mut; intros; try exact I; [>
-    rcase W_bool | rcase W_pi | rcase W_U | rcase W_El | rcase T_var |
+    rcase W_bool | rcase W_pi | rcase W_U | rcase W_El | rcase W_sum |
+    rcase T_var |
     rcase T_true | rcase T_false | rcase T_if | rcase T_lam | rcase T_app |
     rcase T_com | rcase T_abort | rcase T_split | rcase T_conv | rcase T_cU
-    | rcase T_cbool | rcase T_cpi | rcase T_clift | rcase TE_refl | rcase
+    | rcase T_cbool | rcase T_cpi | rcase T_clift |
+    rcase T_inl | rcase T_inr | rcase T_sumrec | rcase T_csum | rcase TE_refl | rcase
     TE_sym | rcase TE_trans | rcase TE_pi | rcase TE_absurd | rcase
     TE_split | rcase TE_El | rcase TE_El_U | rcase TE_El_bool | rcase
-    TE_El_pi | rcase TE_El_lift | rcase E_refl | rcase E_sym | rcase
+    TE_El_pi | rcase TE_El_lift | rcase TE_sum | rcase TE_El_sum |
+    rcase E_refl | rcase E_sym | rcase
     E_trans | rcase E_conv | rcase E_if | rcase E_lam | rcase E_app | rcase
-    E_com | rcase E_split | rcase E_cpi | rcase E_clift | rcase E_if_true |
-    rcase E_if_false | rcase E_app_beta | rcase E_lam_eta | rcase
+    E_com | rcase E_split | rcase E_cpi | rcase E_clift |
+    rcase E_inl | rcase E_inr | rcase E_sumrec | rcase E_csum | rcase E_if_true |
+    rcase E_if_false | rcase E_sumrec_inl | rcase E_sumrec_inr |
+    rcase E_app_beta | rcase E_lam_eta | rcase
     E_com_refl | rcase E_com_tube | rcase E_com_true | rcase E_com_false |
+    rcase E_com_inl | rcase E_com_inr |
     rcase E_com_pi | rcase E_lift_U | rcase E_lift_bool | rcase E_lift_pi |
+    rcase E_lift_sum |
     rcase E_absurd | rcase E_split_l | rcase E_split_r | rcase E_split_eta  ].
 Qed.
 

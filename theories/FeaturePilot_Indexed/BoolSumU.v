@@ -3,25 +3,28 @@
     feature set of the indexed syntax: its types, terms and
     constructors, each guard discharged, and the laws of its
     substitution of dimension terms, renaming of term variables and
-    substitution of terms, each the library's at this feature set; and
-    examples of the operations the typing rules read. It is not a
-    prefix of the pilot's other products: it has sums and no Π.
+    substitution of terms, each the library's at this feature set;
+    examples of the operations the typing rules read; and its judgments,
+    the library's at this feature set, with an example derivation by
+    sums' lemma at every feature set with sums, and that derivation
+    weakened by the library's renaming. It is not a prefix of the
+    pilot's other products: it has sums and no Π.
 
-    Source: Written here, following C5's [Syntax.v], [SyntaxLaws.v] and
-    [SubstLaws.v] (CartesianTarget), whose constructors and laws these
-    are at this product's formers, and Angiuli, Brunerie, Coquand,
-    Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian
-    cubical type theory, Mathematical Structures in Computer Science 31,
-    2021, published version, §2.3 (dimension substitution and its
-    composition law, p. 436). Part (p4) of the reuse plan, version
-    (iii): one syntax indexed by a feature record.
+    Source: Written here, following C5's [Syntax.v], [SyntaxLaws.v],
+    [SubstLaws.v] and [Typing.v] (CartesianTarget), whose constructors,
+    laws and rules these are at this product's formers, and Angiuli,
+    Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and
+    models of Cartesian cubical type theory, Mathematical Structures in
+    Computer Science 31, 2021, published version, §2.3 (dimension
+    substitution and its composition law, p. 436). Part (p4) of the
+    reuse plan, version (iii): one syntax indexed by a feature record.
 
-    System: FeaturePilot_Indexed. Layer: syntax.
+    System: FeaturePilot_Indexed. Layer: specification.
 
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.LibCubical.FeatureIndexed Require Import SubstLaws.
+From Loquat.LibCubical.FeatureIndexed Require Import SubstLaws Typing Renaming.
 From Loquat.FeaturePilot_Indexed Require Import Intervals.
 
 Import ListNotations.
@@ -105,5 +108,36 @@ Example in_ctx_second (A B : ty) : Ops.in_ctx [A; B] 1 (ty_ren S (ty_ren S B)).
 Proof. repeat constructor. Qed.
 Example coe_unfolds A r r' b : Ops.coe A r r' b = com A r r' cbot abort b.
 Proof. reflexivity. Qed.
+
+(** * Judgments
+
+    The judgments at this feature set; a rule of an optional former
+    takes its guards, here [eq_refl]. *)
+
+Notation wf_ctx := (wf_ctx F).
+Notation wf_ty := (wf_ty F).
+Notation has_ty := (has_ty F).
+Notation ty_eq := (ty_eq F).
+Notation tm_eq := (tm_eq F).
+
+(** The left injection of a variable of the universe, by sums' lemma at
+    every feature set with sums. *)
+Example inl_var : has_ty [] [TU 0] (tinl (var 0)) (TSum (TU 0) (TU 0)).
+Proof.
+  change (TSum (TU 0) (TU 0)) with (TSum (ty_ren S (TU 0)) (TU 0)).
+  apply TypingFacts.inl_var_typed; repeat first [apply C_cons | apply C_nil | apply W_U].
+Qed.
+
+(** * Renaming
+
+    Stability under renaming holds at every feature set; here the left
+    injection of a variable of the universe, weakened by a second
+    variable of the universe. *)
+Example inl_var_weakened : IndexRen.cof_stable (F := F) -> IndexRen.dshift_stable (F := F) ->
+  has_ty [] [TU 0; TU 0] (tinl (var 1)) (TSum (TU 0) (TU 0)).
+Proof.
+  intros Hcof Hdsh; apply (IndexRen.has_ty_weaken Hcof Hdsh _ [TU 0] _ _ (TU 0) inl_var).
+  repeat first [apply C_cons | apply C_nil | apply W_U].
+Qed.
 
 End BoolSumU.
