@@ -18,6 +18,26 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-19: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): the technique of part (m3) of
+  `../plans/d5-lem.md`, the code of unit equivalent to a proposition
+  with an element. Options for where: (a) over D5's generic typing
+  interface, as part (m2)'s `ExcludedMiddleEmpty.v` is; (b) at the
+  declarative instance `de`, as `ExamplesFunext.v` is. Options for the
+  fibre's contraction: (c) the plan's route, that an identity type of a
+  proposition is a proposition (HoTT book, Lemma 3.11.10 through Lemma
+  3.3.4); (d) the centre `(tt, g(x)⁻¹·g(y))` from Lemma 3.3.4's proof,
+  so that J's case at `refl` needs only `g(x)⁻¹·g(x) = refl`. Chosen:
+  (b) and (d). Why: the generic interface has no reflexivity of term
+  conversion, which converting identity types needs, so (a) needs a new
+  class field or section hypothesis; (d) needs three J terms against
+  (c)'s path algebra (concatenation, inverses, transport) for a lemma
+  nothing else uses. Reversing (b) costs restating the three files'
+  typing over the interface once it has term reflexivity, and (m4),
+  which instantiates (m2) at `de`, stays at `de` meanwhile; reversing
+  (d) costs one file of path algebra. Both stop being cheap once
+  `LEM l -> Resize l` ((m4)) builds on them. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-19: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`), revising the two entries below on the route of
   C5's `Consistent` (`../plans/c5-cons.md`). Finding: route (a), names
   removed and then normal forms with no free name, has a gap. A stuck
