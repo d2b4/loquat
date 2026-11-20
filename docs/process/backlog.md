@@ -20,6 +20,12 @@ the work it names lands or its question is answered. Not here:
 - pitfalls met in proofs or tools, which go in
   [pitfalls.md](pitfalls.md) (owner decision of 2026-10-21).
 
+- 2026-11-20: owner decision of 2026-11-20 on D4's and D5's Cons
+  under their axioms ([decisions.md](decisions.md)) still to do: the
+  state `relative` in the map's preamble and in
+  `scripts/check_map.py` (its item 4), the map's D4 and D5 notes and
+  the features table citing the entry, and T1 and T2 by the plan
+  `../plans/d4-d5-cons.md`.
 - 2026-11-19: `scripts/check_standards.py`'s axiom check reports a line
   beginning with the module name `Axioms` or `Parameters` (a wrapped
   import line) as a declaration; it should match only a declaration

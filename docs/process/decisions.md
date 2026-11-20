@@ -17,6 +17,59 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-20: owner decision, relayed by another session: what D4's
+  and D5's Cons under their axioms must prove, and a new map state,
+  `relative`, for them. It adds to the route of 2026-11-16 and
+  2026-11-18 and changes no order of work. Write `Cons Γ` for
+  `Consistent (fun t A => inhabited ([Γ |-[de] t : A])) tEmpty`, over
+  D5's declarative judgments.
+  1. A new context `ua_axioms n`: a context of D5 assuming `UA l` for
+     each `l ≤ n`, with `LibLogRel/UnivalenceAxioms.v`'s `UA`, and no
+     other variable.
+  2. T1, a certificate, in a new D5 module of
+     `Certificates/ConsDependent.v`, of type `Cons (ua_axioms n)`,
+     binding `n : nat` and nothing else; by the translation into C5,
+     using C5's `consistency_empty`.
+  3. T2, a closed theorem: for every `n`,
+     `Cons (lem_axioms (S n)) -> Cons (axioms n)`, with no other
+     hypothesis; by substituting, for each `Resize l`, the lemma
+     `LEM (S l) → Resize l` applied to the `LEM (S l)` variable, then
+     D5's substitution theorem. `Cons (lem_axioms n)` rests on
+     Voevodsky's simplicial-set model, on paper, in ZFC with
+     inaccessible cardinals; Loquat states it only as T2's hypothesis,
+     never as an `Axiom`, an `Admitted` or a theorem.
+  4. A new map state, `relative`, defined in the map's preamble as:
+     proved without axioms and audited, but only relative to a
+     hypothesis that the cell names and that rests on a model outside
+     Loquat. `scripts/check_map.py` treats `relative` like `present`
+     in three places: the audit list `audit/cells.txt`, the certificate
+     checks, and the rank used by the D4/D5-against-D3 comparison.
+     Selection treats a `relative` cell as done; `present` keeps its
+     meaning, which is unconditional.
+  5. D5's Cons cell becomes `relative` when the audit prints T1, T2,
+     and certificates of D5's consistency and canonicity in the empty
+     context, as D3's are; its text then reads "consistency,
+     canonicity, in the empty context; consistency under univalence;
+     under resizing, relative to univalence with excluded middle".
+     Until then it stays `partial`.
+  6. None of these moves a cell to `relative` or `present`: a record
+     in the empty context alone; a context with fewer axioms than item
+     1's; a hypothesis added to T1 or T2; a `NonDegenerate` or
+     `Canonical` record in a context of axioms.
+  7. D4's Cons cell becomes `relative` on the same two statements,
+     over D4's judgments and contexts; the hypothesis of D4's T2 stays
+     D5's `Cons (lem_axioms (S n))`, since D4 cannot state excluded
+     middle.
+  8. Function extensionality (decision of 2026-11-16, item 5) is the
+     closed theorem `Cons (funext_axioms n)`; the features table cites
+     it; D5's cell does not wait on it.
+  9. The plan decides how to build the translation and each proof.
+  10. Unchanged: the route of 2026-11-16 and 2026-11-18, and the order
+      of work.
+  The map's D4 and D5 notes, at their 15-line limit, cite this entry.
+  Checked against the repository when recorded: `UA`, `axioms`,
+  `lem_axioms`, `funext_axioms` and C5's `consistency_empty` exist;
+  `ua_axioms` is new.
 - 2026-11-20: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): the lists of uses at which D5-Lvl's judgments
   with a local context hold (part (l3b) of `../plans/d5-levels.md`).
