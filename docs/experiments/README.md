@@ -108,6 +108,10 @@ the batch that lands the experiment's last variant. It has five parts:
 - [Univalence in C5](univalence-c5.md): `ua` typed in C5 as a path in
   the universe, batch 1 of 2, 2026-11-19; the contractibility of
   equivalences out of a code is priced in batch 2.
+- [The feature pilot](feature-pilot.md): the cubical fragment of
+  booleans, Π, the universes and sums built from features as classes,
+  as module types and as one indexed syntax, part (p4) of
+  `../plans/cubical-reuse.md`, for (p5); done 2026-11-20.
 
 The planned experiments are listed in the "Experiments" section of
 the [system map](../system-map.md).

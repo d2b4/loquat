@@ -17,9 +17,7 @@ owner decision on the order of work edits these lines.
 
 **Owner's first.**
 
-1. Part (p4) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md),
-   the feature pilot. The owner placed it right after C5's Norm, which
-   is present, and before C6 (owner, 2026-11-16 and 2026-11-20).
+None queued.
 
 **The refactoring slot.**
 
@@ -58,7 +56,12 @@ Each waits on the owner (rule 4 of [selecting-work.md](selecting-work.md)),
 one dated line per question, with the options. The batch that records
 the answer removes the line.
 
-None open.
+- 2026-11-20: (p5) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md),
+  the convention for new library code, on the evidence of the feature
+  pilot (`../experiments/feature-pilot.md`): (a) module types, (b)
+  classes, (c) the indexed syntax for code that cases on a syntax, (d)
+  none. Options and recommendation in [decisions.md](decisions.md),
+  "Waiting on the owner".
 
 ## Work that fills no cell
 
@@ -138,10 +141,9 @@ moves to the end of the list above.
   and Escardó was read at arXiv 2212.03284v5, §5, p. 8.
 - 2026-11-13: the cubical rungs' code sharing is split in
   [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md); its open
-  parts are (p4), in the owner's first queue, and (p6), interleaved
-  with other work
+  parts are (p5), the owner's, and (p6), interleaved with other work
   (its second item holds the folds of LibCubical's section files that
-  C1b's gluing still uses). Waits on the owner: (p4)'s route, at (p5).
+  C1b's gluing still uses). Waits on the owner: the route, at (p5).
 - 2026-10-23: check the published version of the C6 candidate's
   reference. arXiv 1801.01568v3 has now been read at the locators the
   map and `docs/literature.md` give. Cavallo's thesis (CMU-CS-21-100)

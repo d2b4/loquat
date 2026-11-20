@@ -441,10 +441,11 @@ starts from shared parts, not from a copy.
 Whether normalization can be built from features, each with its own
 modules over an interface (its clauses, its case of the gluing relation
 and of the fundamental lemma, its induction and inversion principles),
-which a system puts together, is part (p4) of the reuse plan: a pilot
-of ten batches, run after C5's Norm and before C6, on booleans and Π
-with their universe codes first and sums last, with at least one
-product that is not a prefix of the others. Its first deliverable is
+which a system puts together, is part (p4) of the reuse plan, whose
+note is `experiments/feature-pilot.md`: a pilot of fourteen batches,
+run after C5's Norm and before C6, on booleans and Π with their
+universe codes first and sums last, with at least one product that is
+not a prefix of the others. Its first deliverable is
 the interface convention, decided on evidence: the same per-former
 interface is built both as classes and as module types on the first
 stage, and the pilot goes on in the version its measures favour. A

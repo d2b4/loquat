@@ -54,11 +54,29 @@ reversible decision and its entry says so.
 
 ## Waiting on the owner
 
-- (p5) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md):
+- 2026-11-20, (p5) of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md):
   the convention for new library code and the route for the cubical
   rungs' normalization and gluing copies, decided on the evidence of
-  (p4) and of the experiment "Generic files on the D-ladder". The plan
-  states the two rules recorded for it and what holds until then.
+  (p4), now complete (`../experiments/feature-pilot.md`), and of the
+  experiment "Generic files on the D-ladder"
+  (`../experiments/generic-files-d-ladder.md`). The plan states the
+  two rules recorded for it and what holds until then. Options for new
+  library code: (a) per-former module types, version (ii); (b)
+  per-former classes, version (i); (c) one syntax indexed by a feature
+  record, version (iii), for code that states a syntax and proves by
+  induction over it or its derivations, with the present mechanism
+  (route (b)'s module types in `LibCubical`, sections in `LibLogRel`)
+  where a library states over parameters; (d) no new convention, the
+  normalization and gluing copies recorded as a boundary.
+  Recommendation: (c), with the gluing relation's case for Π built in
+  (iii) and (ii) before any of C2's to C5's normalization copies is
+  converted. At the layers built, (iii) took about a third of the
+  hand-written lines of (i) or (ii), a fifth to a sixth per product,
+  and moved C5's proofs nearly unchanged; (i) and (ii) did not
+  separate. Its cost is a closed world: a new former edits the shared
+  syntax and judgments, and every product carries and rebuilds every
+  former. The pilot did not reach the gluing relation or readback,
+  where most copies are, so the check comes first.
 
 ## Owner decisions that no rule or plan states yet
 
@@ -90,94 +108,6 @@ dates in [decisions-archive.md](decisions-archive.md).
 - [`../plans/d5-levels.md`](../plans/d5-levels.md): 2026-11-17, where
   D5-Lvl is built. The owner overturned that entry's "when" on
   2026-11-18; the features queue in the backlog holds the order.
-- 2026-11-20: decided under the reversible-decision rule; the owner
-  may overturn it. Which of C5's files are part (p4)'s baseline, the
-  restated fragment of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md),
-  whose words "the shared files of C5's Norm that the pilot's features
-  restate" cannot be read before the pilot is built. Options: (a) the
-  files stating a fragment's former, alone or beside others, and every
-  shared file of normalization, with the universe's own composition
-  (`com_u`, built from Glue and equivalences) listed apart; (b) the
-  same with `com_u` in; (c) only the files stating a fragment's former.
-  Chosen: (a). The pilot restates the shared machinery for any
-  fragment, so (c) would undercount it and stop the pilot early; the
-  fragment has no Glue, so `com_u` cannot be restated as C5 states it,
-  and listing it apart lets a pilot that builds a composition in its
-  universe compare like with like. Files were read by their headers,
-  by three agents with one criterion and spot checks. Reversing it
-  costs a recount of the list; it stops being cheap once the pilot
-  reports a measure against the baseline. This entry leaves with
-  (p4).
-
-- 2026-11-20: decided under the reversible-decision rule; the owner
-  may overturn it. Where part (p4)'s files go, which the plan does not
-  say. Options: (a) each version's shared files in a subdirectory of
-  `theories/LibCubical/` and its products in a directory
-  `theories/FeaturePilot_<version>/` with no map row; (b) one new
-  directory for all of the pilot, a system with a map row; (c) a new
-  library `LibFeatures` beside a products directory. Chosen: (a).
-  `Parameter Inline` fields are allowed only in module types under
-  `theories/LibCubical/` (AGENTS.md), and the features are library
-  code that two products share; a map row's absent cells would be gaps
-  that the order of work takes before (p5); and separate product
-  directories keep each version's measures apart and its names from
-  clashing. Reversing it costs moving files and their ledger rows; it
-  stops being cheap at (p5), when the adopted version's files become
-  the library's. This entry leaves with (p4).
-
-- 2026-11-20: decided under the reversible-decision rule; the owner
-  may overturn it. The guard form of part (p4)'s version (iii), which
-  the plan leaves to the pilot: (a) a boolean equation `b = true` in
-  `Prop`; (b) a proposition in `SProp`, definitionally irrelevant.
-  Chosen: (a). A scratch build of the syntax laws with (b) left every
-  guarded case open, since `f_equal` cannot state an equation of
-  `SProp` proofs, while with (a) C5's proofs build unchanged; (a)'s
-  cost, that two proofs of one guard are equal only propositionally
-  (by `Eqdep_dec` on `bool`, with no axiom), falls on a later layer
-  that compares terms built at different proofs, and none does yet.
-  Reversing it costs changing one definition (`On`) and the products'
-  `eq_refl`s, and a tactic for the guarded cases; it stops being cheap
-  once a later layer of version (iii) builds on the guards' proofs.
-  This entry leaves with (p4).
-
-- 2026-11-20: decided under the reversible-decision rule; the owner
-  may overturn it. How part (p4e3) of
-  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md), the
-  pilot's stability under renaming, meets the two facts of
-  well-formed contexts that C5's renaming takes from its stability
-  under cofibrations and dimension substitutions: a context stays well
-  formed under one more cofibration and past a dimension binder; only
-  Kan composition's cases and composition at the booleans need them.
-  Options: (a) first build the pilot's stability under cofibrations
-  and dimension substitutions in three versions, two batches more
-  before renaming; (b) state renaming with the two facts as
-  hypotheses, which a later part discharges; (c) a combined statement
-  of stability under renaming, cofibrations and dimension substitutions
-  at once, which C5 does not have. Chosen: (b). The pilot compares how
-  each version states and assembles a former's cases, which renaming
-  shows as well as the other two stabilities would, with their shape;
-  (a) spends two of the pilot's batches before (p4f) and (p4g), where
-  the versions are meant to separate, and (c) departs from C5, so its
-  measures would not compare. The products' theorems say what they
-  prove: each takes the two facts as hypotheses. Reversing it costs
-  the plan's part (p4e4), whose two stabilities discharge the
-  hypotheses; it stops being cheap once a later layer uses renaming
-  under the hypotheses. This entry leaves with (p4).
-
-- 2026-11-20: decided under the reversible-decision rule; the owner
-  may overturn it. Which of (i) and (ii) the pilot goes on in for
-  sums, part (p4g) of
-  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md), whose tie
-  rule takes (ii) when the measures do not separate the two, and
-  counts no small margin won by the version built second. Options:
-  (a) (ii); (b) (i). The measures of (p4a) to (p4f): (i), built
-  second, generated from (ii) by a script, takes 2 to 12 % fewer lines
-  a layer (1,045 against 1,133 at the syntax, 699 against 781 at the
-  typing, 662 against 686 at renaming), with as many or more compile
-  failures in its library from the third layer on. Chosen: (a), read
-  as a small margin. Reversing it costs sums' files in (i), generated
-  from (ii)'s as before, about one batch; it stops being cheap at
-  (p5), which decides on the evidence. This entry leaves with (p4).
 
 ## Reversible decisions on process
 
