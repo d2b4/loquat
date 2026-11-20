@@ -19,13 +19,6 @@ Delete this file in the batch that does its last part. Each part
 leaves `make verify` green and may split further.
 Done parts: `git log -- theories/MLTTTarget/Levels`.
 
-- (l1) Levels: level expressions with variables, numbers, successor
-  and maximum; constraints `<`, `≤` and `=`; assignments and their
-  satisfaction; the normal form of a level as the maximum of its
-  atoms; the decision of entailment by shortest paths with each round
-  tabulated, and a maximum on the right decided by cases on the atom
-  attaining it, sound (the experiment's `LevelVars.v`,
-  `LevelEntail.v` and `LevelSplit.v`).
 - (l2) Terms: D5's terms with level expressions in place of D5's
   numbers and a lift across a gap, all of D5's formers, not the
   experiment's fragment; their instance at an assignment, and its
