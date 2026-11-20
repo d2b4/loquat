@@ -4,7 +4,9 @@
     the code of a sum, a centre of contraction: a code with an
     equivalence from the decoding of the given code.
     Under weakening, the centre stays typed and the axioms stay
-    variables.
+    variables. In the context that assumes univalence and excluded
+    middle, without resizing, both stay variables of their types after
+    a local variable.
 
     Source: Written here, following the HoTT book (Univalent Foundations
     Program, Homotopy Type Theory: Univalent Foundations of Mathematics,
@@ -12,7 +14,8 @@
     axioms of MLTTTarget.Axioms. Resizing there is stated as the
     paragraph after Axiom 3.5.5 puts it, not as the axiom, and
     univalence as (v) of Theorem 5.8.4, not as Axiom 2.10.3, over Tarski
-    universes.
+    universes. Excluded middle follows §3.4, (3.4.1) (p. 113), as
+    MLTTTarget.ExcludedMiddle states it.
 
     System: MLTTTarget. Layer: specification.
 
@@ -23,7 +26,7 @@ From Loquat.MLTTTarget Require Import GenericTyping DeclarativeTyping
   DeclarativeInstances.
 From Loquat.MLTTTarget.TypingProperties Require Import DeclarativeProperties
   WeakDeclarativeInstance.
-From Loquat.MLTTTarget Require Import Axioms AxiomsTyping AxiomsWeakening.
+From Loquat.MLTTTarget Require Import Axioms AxiomsTyping AxiomsWeakening ExcludedMiddle.
 Import DeclarativeTypingData WeakDeclarativeTypingProperties.
 
 (** The context assuming univalence and resizing at levels 0 and 1. *)
@@ -100,3 +103,22 @@ Example ty_ua_center_wk :
   [ axioms 0 ,, tNat |-[ de ] (tFst (tApp (tRel 1) (cNat 0)))⟨@wk1 (axioms 0) tNat⟩
       : (tSig (U 0) (Equiv (tEl (cNat 0)) (tEl (tRel 0))))⟨@wk1 (axioms 0) tNat⟩ ].
 Proof. apply typing_wk; [exact ty_ua_center | exact wf_ctx_nat]. Qed.
+
+(** ** Excluded middle *)
+
+(** After a local variable of type ℕ, univalence at level 0 of
+    [lem_axioms 1] is the variable 4, and excluded middle at level 0
+    the variable 3. *)
+Example ty_lem_ua_axiom_nat : [ lem_axioms 1 ,, tNat |-[ de ] tRel 4 : UA 0 ].
+Proof.
+  refine (ty_lem_ua_axiom (LemContext_cons tNat (lem_axioms_LemContext 1)) 0 _ _).
+  - cbn; auto.
+  - apply concons; [exact (wfc_lem_axioms 1) | apply wfTypeNat; exact (wfc_lem_axioms 1)].
+Qed.
+
+Example ty_lem_axiom_nat : [ lem_axioms 1 ,, tNat |-[ de ] tRel 3 : LEM 0 ].
+Proof.
+  refine (ty_lem_axiom (LemContext_cons tNat (lem_axioms_LemContext 1)) 0 _ _).
+  - cbn; auto.
+  - apply concons; [exact (wfc_lem_axioms 1) | apply wfTypeNat; exact (wfc_lem_axioms 1)].
+Qed.

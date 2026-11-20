@@ -645,6 +645,7 @@ Print Assumptions Loquat.MLTTTarget.ExamplesFunext.ty_funext_unit_family.
 From Loquat.MLTTTarget Require ExcludedMiddle ExcludedMiddleResize.
 
 Print Assumptions Loquat.MLTTTarget.ExcludedMiddle.wfc_lem_axioms.
+Print Assumptions Loquat.MLTTTarget.ExcludedMiddle.ty_lem_ua_axiom.
 Print Assumptions Loquat.MLTTTarget.ExcludedMiddle.ty_lem_axiom.
 Print Assumptions Loquat.MLTTTarget.ExcludedMiddleResize.ty_lem_resize.
 Print Assumptions Loquat.MLTTTarget.ExcludedMiddleResize.ty_lem_resize_axiom.
