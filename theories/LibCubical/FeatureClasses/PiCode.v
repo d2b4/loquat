@@ -15,7 +15,7 @@
 
     License: MIT. *)
 
-From Loquat.LibCubical.FeatureClasses Require Export Base.
+From Loquat.LibCubical.FeatureClasses Require Export BaseLaws.
 
 Class PiCodeSyntax (dim ty tm : Type) `{Base dim ty tm} := {
   cpi : tm -> tm -> tm;

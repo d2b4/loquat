@@ -14,7 +14,7 @@
 
     License: MIT. *)
 
-From Loquat.LibCubical.FeatureClasses Require Export Base.
+From Loquat.LibCubical.FeatureClasses Require Export BaseLaws.
 
 Class BoolCodeSyntax (dim ty tm : Type) `{Base dim ty tm} := {
   cbool : nat -> tm;

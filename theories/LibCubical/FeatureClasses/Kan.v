@@ -17,7 +17,7 @@
 
     License: MIT. *)
 
-From Loquat.LibCubical.FeatureClasses Require Export Base.
+From Loquat.LibCubical.FeatureClasses Require Export BaseLaws.
 
 Class KanSyntax (dim cof ty tm : Type) `{Interval dim cof} `{Base dim ty tm} := {
   com : ty -> dim -> dim -> cof -> tm -> tm -> tm;

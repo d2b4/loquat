@@ -17,7 +17,7 @@
 
     License: MIT. *)
 
-From Loquat.LibCubical.Features Require Export Base.
+From Loquat.LibCubical.Features Require Export BaseLaws.
 
 Module Type KanSyntax (Import I : Interval) (Import B : Base I).
   Parameter Inline com : ty -> dim -> dim -> cof -> tm -> tm -> tm.

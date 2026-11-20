@@ -15,7 +15,7 @@
 
     License: MIT. *)
 
-From Loquat.LibCubical.FeatureClasses Require Export Base.
+From Loquat.LibCubical.FeatureClasses Require Export BaseLaws.
 
 Class UnivSyntax (dim ty tm : Type) `{Base dim ty tm} := {
   TU : nat -> ty;

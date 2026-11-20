@@ -14,7 +14,7 @@
 
     License: MIT. *)
 
-From Loquat.LibCubical.Features Require Export Base.
+From Loquat.LibCubical.Features Require Export BaseLaws.
 
 Module Type PiSyntax (Import I : Interval) (Import B : Base I).
   Parameter Inline TPi : ty -> ty -> ty.

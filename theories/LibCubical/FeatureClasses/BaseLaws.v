@@ -1,0 +1,231 @@
+(** The laws of the feature pilot's base operations, one predicate
+    per law and sort on one type or term, which each former's cases
+    prove and a product's induction assembles, with the laws at a
+    pointwise identity or composite and at the lifted substitutions;
+    the tactics and hint databases with which a former proves its
+    cases; and the cases of the variables.
+
+    Source: Written here, following C5's [SyntaxLaws.v] and
+    [SubstLaws.v] (CartesianTarget), whose laws these are, and
+    Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
+    Syntax and models of Cartesian cubical type theory, Mathematical
+    Structures in Computer Science 31, 2021, published version, §2.3
+    (dimension substitution and its composition law, p. 436). Part
+    (p4) of the reuse plan, version (i): one class per former.
+
+    System: LibCubical. Layer: syntax.
+
+    License: MIT. *)
+
+From Loquat.LibRen Require Export Renamings.
+From Loquat.LibCubical.FeatureClasses Require Export Base.
+
+(** * The laws, one predicate per law and sort *)
+
+Section BasePreds.
+Context {dim cof : Type} {HI : Interval dim cof} {ty tm : Type} {HB : Base dim ty tm}.
+
+Definition dsubst_ext_ty A := forall sigma tau,
+  (forall n, sigma n = tau n) -> ty_dsubst sigma A = ty_dsubst tau A.
+Definition dsubst_ext_tm t := forall sigma tau,
+  (forall n, sigma n = tau n) -> tm_dsubst sigma t = tm_dsubst tau t.
+Definition dsubst_id_ty A := ty_dsubst dvar A = A.
+Definition dsubst_id_tm t := tm_dsubst dvar t = t.
+Definition dsubst_comp_ty A := forall sigma tau,
+  ty_dsubst sigma (ty_dsubst tau A) = ty_dsubst (fun n => dsubst sigma (tau n)) A.
+Definition dsubst_comp_tm t := forall sigma tau,
+  tm_dsubst sigma (tm_dsubst tau t) = tm_dsubst (fun n => dsubst sigma (tau n)) t.
+Definition ren_ext_ty A := forall xi zeta,
+  (forall n, xi n = zeta n) -> ty_ren xi A = ty_ren zeta A.
+Definition ren_ext_tm t := forall xi zeta,
+  (forall n, xi n = zeta n) -> tm_ren xi t = tm_ren zeta t.
+Definition ren_comp_ty A := forall xi zeta,
+  ty_ren xi (ty_ren zeta A) = ty_ren (fun n => xi (zeta n)) A.
+Definition ren_comp_tm t := forall xi zeta,
+  tm_ren xi (tm_ren zeta t) = tm_ren (fun n => xi (zeta n)) t.
+Definition dsubst_ren_ty A := forall sigma xi,
+  ty_dsubst sigma (ty_ren xi A) = ty_ren xi (ty_dsubst sigma A).
+Definition dsubst_ren_tm t := forall sigma xi,
+  tm_dsubst sigma (tm_ren xi t) = tm_ren xi (tm_dsubst sigma t).
+
+Definition subst_ext_ty A := forall tau rho,
+  (forall n, tau n = rho n) -> ty_subst tau A = ty_subst rho A.
+Definition subst_ext_tm t := forall tau rho,
+  (forall n, tau n = rho n) -> tm_subst tau t = tm_subst rho t.
+Definition subst_ren_ty A := forall tau xi,
+  ty_subst tau (ty_ren xi A) = ty_subst (fun n => tau (xi n)) A.
+Definition subst_ren_tm t := forall tau xi,
+  tm_subst tau (tm_ren xi t) = tm_subst (fun n => tau (xi n)) t.
+Definition ren_subst_ty A := forall xi tau,
+  ty_ren xi (ty_subst tau A) = ty_subst (fun n => tm_ren xi (tau n)) A.
+Definition ren_subst_tm t := forall xi tau,
+  tm_ren xi (tm_subst tau t) = tm_subst (fun n => tm_ren xi (tau n)) t.
+Definition dsubst_subst_ty A := forall sigma tau,
+  ty_dsubst sigma (ty_subst tau A)
+  = ty_subst (fun n => tm_dsubst sigma (tau n)) (ty_dsubst sigma A).
+Definition dsubst_subst_tm t := forall sigma tau,
+  tm_dsubst sigma (tm_subst tau t)
+  = tm_subst (fun n => tm_dsubst sigma (tau n)) (tm_dsubst sigma t).
+Definition subst_id_ty A := ty_subst var A = A.
+Definition subst_id_tm t := tm_subst var t = t.
+Definition subst_comp_ty A := forall tau rho,
+  ty_subst tau (ty_subst rho A) = ty_subst (fun n => tm_subst tau (rho n)) A.
+Definition subst_comp_tm t := forall tau rho,
+  tm_subst tau (tm_subst rho t) = tm_subst (fun n => tm_subst tau (rho n)) t.
+
+(** The identity and composition laws at a substitution equal to the
+    identity or to a composite pointwise, as binders need them. *)
+Lemma ty_dsubst_id_at A : dsubst_ext_ty A -> dsubst_id_ty A ->
+  forall sigma, (forall n, sigma n = dvar n) -> ty_dsubst sigma A = A.
+Proof. intros He Hi sigma H; rewrite (He _ _ H); exact Hi. Qed.
+Lemma tm_dsubst_id_at t : dsubst_ext_tm t -> dsubst_id_tm t ->
+  forall sigma, (forall n, sigma n = dvar n) -> tm_dsubst sigma t = t.
+Proof. intros He Hi sigma H; rewrite (He _ _ H); exact Hi. Qed.
+Lemma ty_dsubst_comp_at A : dsubst_ext_ty A -> dsubst_comp_ty A ->
+  forall sigma tau rho, (forall n, dsubst sigma (tau n) = rho n) ->
+  ty_dsubst sigma (ty_dsubst tau A) = ty_dsubst rho A.
+Proof. intros He Hc sigma tau rho H; rewrite Hc; exact (He _ _ H). Qed.
+Lemma tm_dsubst_comp_at t : dsubst_ext_tm t -> dsubst_comp_tm t ->
+  forall sigma tau rho, (forall n, dsubst sigma (tau n) = rho n) ->
+  tm_dsubst sigma (tm_dsubst tau t) = tm_dsubst rho t.
+Proof. intros He Hc sigma tau rho H; rewrite Hc; exact (He _ _ H). Qed.
+Lemma ty_ren_comp_at A : ren_ext_ty A -> ren_comp_ty A ->
+  forall xi zeta rho, (forall n, xi (zeta n) = rho n) ->
+  ty_ren xi (ty_ren zeta A) = ty_ren rho A.
+Proof. intros He Hc xi zeta rho H; rewrite Hc; exact (He _ _ H). Qed.
+Lemma tm_ren_comp_at t : ren_ext_tm t -> ren_comp_tm t ->
+  forall xi zeta rho, (forall n, xi (zeta n) = rho n) ->
+  tm_ren xi (tm_ren zeta t) = tm_ren rho t.
+Proof. intros He Hc xi zeta rho H; rewrite Hc; exact (He _ _ H). Qed.
+(** The lifted substitutions, pointwise: how each law meets a binder.
+    The laws they take hold of every term; a product has proved them
+    before it takes these. *)
+Lemma up_ext tau rho : (forall n, tau n = rho n) -> forall n, up tau n = up rho n.
+Proof. intros E [|n]; simpl; now rewrite ?E. Qed.
+Lemma dlift_ext tau rho :
+  (forall n, tau n = rho n) -> forall n, dlift tau n = dlift rho n.
+Proof. intros E n; unfold dlift; now rewrite E. Qed.
+Lemma up_up_ren tau xi n : up tau (up_ren xi n) = up (fun n => tau (xi n)) n.
+Proof. now destruct n. Qed.
+Lemma dlift_ren tau xi n : dlift tau (xi n) = dlift (fun n => tau (xi n)) n.
+Proof. reflexivity. Qed.
+Lemma ren_up : (forall t, ren_ext_tm t) -> (forall t, ren_comp_tm t) ->
+  forall xi tau n, tm_ren (up_ren xi) (up tau n) = up (fun n => tm_ren xi (tau n)) n.
+Proof.
+  intros He Hc xi tau [|n]; simpl; [now rewrite tm_ren_var |].
+  rewrite !Hc; now apply He.
+Qed.
+Lemma ren_dlift : (forall t, dsubst_ren_tm t) ->
+  forall xi tau n, tm_ren xi (dlift tau n) = dlift (fun n => tm_ren xi (tau n)) n.
+Proof. intros Hd xi tau n; unfold dlift; now rewrite Hd. Qed.
+Lemma dsubst_up : (forall t, dsubst_ren_tm t) ->
+  forall sigma tau n, tm_dsubst sigma (up tau n) = up (fun n => tm_dsubst sigma (tau n)) n.
+Proof. intros Hd sigma tau [|n]; simpl; [apply tm_dsubst_var | apply Hd]. Qed.
+Lemma dsubst_dlift : (forall t, dsubst_ext_tm t) -> (forall t, dsubst_comp_tm t) ->
+  forall sigma tau n,
+  tm_dsubst (dup sigma) (dlift tau n) = dlift (fun n => tm_dsubst sigma (tau n)) n.
+Proof.
+  intros He Hc sigma tau n; unfold dlift; rewrite !Hc; apply He; intros m.
+  apply dup_shift.
+Qed.
+Lemma up_id n : up var n = var n.
+Proof. destruct n; simpl; [reflexivity | apply tm_ren_var]. Qed.
+Lemma dlift_id n : dlift var n = var n.
+Proof. apply tm_dsubst_var. Qed.
+Lemma subst_up : (forall t, subst_ren_tm t) -> (forall t, ren_subst_tm t) ->
+  forall tau rho n,
+  tm_subst (up tau) (up rho n) = up (fun n => tm_subst tau (rho n)) n.
+Proof.
+  intros Hsr Hrs tau rho [|n]; simpl; [now rewrite tm_subst_var |].
+  rewrite Hsr, Hrs; reflexivity.
+Qed.
+Lemma subst_dlift : (forall t, dsubst_subst_tm t) ->
+  forall tau rho n,
+  tm_subst (dlift tau) (dlift rho n) = dlift (fun n => tm_subst tau (rho n)) n.
+Proof. intros Hds tau rho n; unfold dlift; now rewrite Hds. Qed.
+End BasePreds.
+
+(** Unfold the predicates of the hypotheses and the goal, rewrite with
+    the clauses of the hint database [feature_eqs], and close what
+    congruence leaves with the hypotheses and the hints of
+    [feature_laws]. A former's laws register its clauses locally; its cases go
+    into [feature_cases], from which a product's induction takes them. *)
+Create HintDb feature_eqs.
+Create HintDb feature_laws.
+Create HintDb feature_cases.
+
+Ltac law :=
+  intros;
+  repeat match goal with H : _ |- _ => progress hnf in H end;
+  hnf; intros; autorewrite with feature_eqs; f_equal;
+  eauto with feature_laws.
+
+(** A case of a law of the substitution of terms: rewrite with the
+    clauses, then each argument by its hypothesis, directly or, under a
+    binder, after the extensionality law at a pointwise equation that
+    the hints of [feature_slaws] prove. *)
+Create HintDb feature_slaws.
+
+Ltac slaw_ext :=
+  match goal with
+  | H : forall _ _, (forall _, _ = _) -> ?F _ ?x = ?F _ ?x |- ?F _ ?x = ?F _ ?x => apply H
+  | H : forall _, _ |- _ => apply H
+  end.
+
+Ltac slaw :=
+  intros;
+  repeat match goal with H : _ |- _ => progress hnf in H end;
+  hnf; intros; autorewrite with feature_eqs; cbv beta; f_equal; auto;
+  try match goal with IH : _ = ?x |- _ = ?x => rewrite <- IH at 2 end;
+  try match goal with IH : forall _ _, _ = _ |- _ => rewrite IH end;
+  slaw_ext; intros; cbv beta; eauto with feature_slaws.
+
+(** The hints [law] closes a case with: the interval's laws, the
+    laws of lifting a renaming, and the laws above at a pointwise
+    identity or composite. *)
+Global Hint Resolve dsubst_ext dup_ext csubst_ext dsubst_id dup_id csubst_id
+  dsubst_comp dup_comp csubst_comp up_ren_ext up_ren_ren
+  ty_dsubst_id_at tm_dsubst_id_at ty_dsubst_comp_at tm_dsubst_comp_at
+  ty_ren_comp_at tm_ren_comp_at : feature_laws.
+Global Hint Resolve up_ext dlift_ext up_up_ren dlift_ren ren_up ren_dlift
+  dsubst_up dsubst_dlift up_id dlift_id subst_up subst_dlift : feature_slaws.
+
+(** * The cases of the variables *)
+
+Section BaseLaws.
+Context {dim cof : Type} {HI : Interval dim cof} {ty tm : Type} {HB : Base dim ty tm}.
+Local Hint Rewrite tm_dsubst_var tm_ren_var tm_subst_var : feature_eqs.
+
+Lemma var_dsubst_ext n : dsubst_ext_tm (var n).
+Proof. law. Qed.
+Lemma var_dsubst_id n : dsubst_id_tm (var n).
+Proof. law. Qed.
+Lemma var_dsubst_comp n : dsubst_comp_tm (var n).
+Proof. law. Qed.
+Lemma var_ren_ext n : ren_ext_tm (var n).
+Proof. law. Qed.
+Lemma var_ren_comp n : ren_comp_tm (var n).
+Proof. law. Qed.
+Lemma var_dsubst_ren n : dsubst_ren_tm (var n).
+Proof. law. Qed.
+(** A variable's cases of the laws of the substitution of terms hold
+    once the clauses have been rewritten. *)
+Ltac vlaw := intros; hnf; intros; autorewrite with feature_eqs; cbv beta; auto.
+
+Lemma var_subst_ext n : subst_ext_tm (var n).
+Proof. vlaw. Qed.
+Lemma var_subst_ren n : subst_ren_tm (var n).
+Proof. vlaw. Qed.
+Lemma var_ren_subst n : ren_subst_tm (var n).
+Proof. vlaw. Qed.
+Lemma var_dsubst_subst n : dsubst_subst_tm (var n).
+Proof. vlaw. Qed.
+Lemma var_subst_id n : subst_id_tm (var n).
+Proof. vlaw. Qed.
+Lemma var_subst_comp n : subst_comp_tm (var n).
+Proof. vlaw. Qed.
+End BaseLaws.
+
+Global Hint Resolve var_dsubst_ext var_dsubst_id var_dsubst_comp var_ren_ext
+  var_ren_comp var_dsubst_ren var_subst_ext var_subst_ren var_ren_subst
+  var_dsubst_subst var_subst_id var_subst_comp : feature_cases.
