@@ -131,41 +131,42 @@ Definition cof_nb := gnb csubst.
 Definition ty_nb := gnb ty_dsubst.
 Definition tm_nb := gnb tm_dsubst.
 
-Lemma cof_act_ext s s' a : seq s s' -> csubst s a = csubst s' a.
-Proof. apply csubst_ext. Qed.
-Lemma cof_act_comp s t a : csubst s (csubst t a) = csubst (dcomp s t) a.
-Proof. apply csubst_comp. Qed.
-Lemma ty_act_ext s s' A : seq s s' -> ty_dsubst s A = ty_dsubst s' A.
-Proof. apply ty_dsubst_ext. Qed.
-Lemma ty_act_comp s t A : ty_dsubst s (ty_dsubst t A) = ty_dsubst (dcomp s t) A.
-Proof. apply ty_dsubst_comp. Qed.
-Lemma tm_act_ext s s' u : seq s s' -> tm_dsubst s u = tm_dsubst s' u.
-Proof. apply tm_dsubst_ext. Qed.
-Lemma tm_act_comp s t u : tm_dsubst s (tm_dsubst t u) = tm_dsubst (dcomp s t) u.
-Proof. apply tm_dsubst_comp. Qed.
-
-Definition cof_nb_agree := gnb_agree csubst cof_act_ext cof_act_comp.
-Definition cof_nb_subst := gnb_subst csubst cof_act_ext cof_act_comp.
-Definition cof_nb_mono := gnb_mono csubst cof_act_ext cof_act_comp csubst_id.
-Definition cof_nb_dup := gnb_dup csubst cof_act_ext.
-Definition ty_nb_agree := gnb_agree ty_dsubst ty_act_ext ty_act_comp.
-Definition ty_nb_subst := gnb_subst ty_dsubst ty_act_ext ty_act_comp.
-Definition ty_nb_mono := gnb_mono ty_dsubst ty_act_ext ty_act_comp ty_dsubst_id.
-Definition ty_nb_dup := gnb_dup ty_dsubst ty_act_ext.
-Definition tm_nb_agree := gnb_agree tm_dsubst tm_act_ext tm_act_comp.
-Definition tm_nb_subst := gnb_subst tm_dsubst tm_act_ext tm_act_comp.
-Definition tm_nb_mono := gnb_mono tm_dsubst tm_act_ext tm_act_comp tm_dsubst_id.
-Definition tm_nb_dup := gnb_dup tm_dsubst tm_act_ext.
+Definition cof_nb_agree := gnb_agree csubst csubst_ext csubst_comp.
+Definition cof_nb_subst := gnb_subst csubst csubst_ext csubst_comp.
+Definition cof_nb_mono := gnb_mono csubst csubst_ext csubst_comp csubst_id.
+Definition cof_nb_dup := gnb_dup csubst csubst_ext.
+Definition ty_nb_agree := gnb_agree ty_dsubst
+  (fun s s' A => ty_dsubst_ext A s s') (fun s t A => ty_dsubst_comp A s t).
+Definition ty_nb_subst := gnb_subst ty_dsubst
+  (fun s s' A => ty_dsubst_ext A s s') (fun s t A => ty_dsubst_comp A s t).
+Definition ty_nb_mono := gnb_mono ty_dsubst
+  (fun s s' A => ty_dsubst_ext A s s') (fun s t A => ty_dsubst_comp A s t) ty_dsubst_id.
+Definition ty_nb_dup := gnb_dup ty_dsubst
+  (fun s s' A => ty_dsubst_ext A s s').
+Definition tm_nb_agree := gnb_agree tm_dsubst
+  (fun s s' u => tm_dsubst_ext u s s') (fun s t u => tm_dsubst_comp u s t).
+Definition tm_nb_subst := gnb_subst tm_dsubst
+  (fun s s' u => tm_dsubst_ext u s s') (fun s t u => tm_dsubst_comp u s t).
+Definition tm_nb_mono := gnb_mono tm_dsubst
+  (fun s s' u => tm_dsubst_ext u s s') (fun s t u => tm_dsubst_comp u s t) tm_dsubst_id.
+Definition tm_nb_dup := gnb_dup tm_dsubst
+  (fun s s' u => tm_dsubst_ext u s s').
 
 Lemma dim_nb_mono k k' r : k <= k' -> dim_nb k r -> dim_nb k' r.
 Proof. intros h hr; apply dim_nb_iff in hr; apply dim_nb_iff; destruct r; lia. Qed.
 
 (** Below [0] is naming no dimension. *)
 Lemma tm_nb_dfree t : tm_nb 0 t <-> tm_dfree t.
-Proof. exact (gnb_zero tm_dsubst tm_act_ext tm_act_comp tm_dsubst_id t). Qed.
+Proof.
+  exact (gnb_zero tm_dsubst
+    (fun s s' u => tm_dsubst_ext u s s') (fun s t u => tm_dsubst_comp u s t) tm_dsubst_id t).
+Qed.
 
 Lemma ty_nb_dfree A : ty_nb 0 A <-> ty_dfree A.
-Proof. exact (gnb_zero ty_dsubst ty_act_ext ty_act_comp ty_dsubst_id A). Qed.
+Proof.
+  exact (gnb_zero ty_dsubst
+    (fun s s' A => ty_dsubst_ext A s s') (fun s t A => ty_dsubst_comp A s t) ty_dsubst_id A).
+Qed.
 
 Lemma cof_nb_dfree a : cof_nb 0 a <-> cof_dfree a.
-Proof. exact (gnb_zero csubst cof_act_ext cof_act_comp csubst_id a). Qed.
+Proof. exact (gnb_zero csubst csubst_ext csubst_comp csubst_id a). Qed.

@@ -198,7 +198,7 @@ Lemma vnb_code k A rho delta :
   ty_nb k (ty_dsubst delta A) -> enb k rho -> vnb k (vcode A rho delta).
 Proof.
   intros hA hr k' s hs; simpl; split.
-  - rewrite <- ty_act_comp; exact (ty_nb_subst k k' _ s hA hs).
+  - unfold dcomp; rewrite <- ty_dsubst_comp; exact (ty_nb_subst k k' _ s hA hs).
   - exact (enb_venv k k' rho s hr hs).
 Qed.
 

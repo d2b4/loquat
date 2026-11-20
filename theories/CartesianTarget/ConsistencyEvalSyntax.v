@@ -18,7 +18,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianTarget Require Import Domain Abstraction ConsistencyBound ConsistencyClauses
+From Loquat.CartesianTarget Require Import SyntaxLaws Domain Abstraction ConsistencyBound ConsistencyClauses
   ConsistencyReadings.
 Import ListNotations.
 
@@ -203,13 +203,13 @@ Proof. intros [| i]; unfold dcomp, dup, dscons; simpl; [reflexivity |]; destruct
 Lemma ty_nb_inst k A d r :
   ty_nb (S k) (ty_dsubst (dup d) A) -> dim_nb k r -> ty_nb k (ty_dsubst (dscons r d) A).
 Proof.
-  intros h hr; rewrite <- (ty_act_ext _ _ A (dscons_dup_seq r d)), <- ty_act_comp.
+  intros h hr; rewrite <- (ty_dsubst_ext A _ _ (dscons_dup_seq r d)); unfold dcomp; rewrite <- ty_dsubst_comp.
   exact (ty_nb_subst (S k) k _ _ h (stage_nb_dscons k k r dvar hr (stage_nb_dvar k k (le_n k)))).
 Qed.
 
 Lemma tm_nb_inst k t d r :
   tm_nb (S k) (tm_dsubst (dup d) t) -> dim_nb k r -> tm_nb k (tm_dsubst (dscons r d) t).
 Proof.
-  intros h hr; rewrite <- (tm_act_ext _ _ t (dscons_dup_seq r d)), <- tm_act_comp.
+  intros h hr; rewrite <- (tm_dsubst_ext t _ _ (dscons_dup_seq r d)); unfold dcomp; rewrite <- tm_dsubst_comp.
   exact (tm_nb_subst (S k) k _ _ h (stage_nb_dscons k k r dvar hr (stage_nb_dvar k k (le_n k)))).
 Qed.

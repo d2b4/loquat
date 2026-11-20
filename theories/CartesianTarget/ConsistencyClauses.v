@@ -14,7 +14,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianInterval Require Import Unify StrictSort.
+From Loquat.CartesianInterval Require Import Unify StrictSort EqnSort.
 From Loquat.CartesianTarget Require Import Domain ConsistencyBound.
 Import ListNotations.
 
@@ -90,16 +90,6 @@ Proof.
       [exact (ddown_nb k _ h1 hm1) | exact (ddown_nb k _ h2 hm2)].
 Qed.
 
-(** A sorted list's members are the list's, whatever the order. *)
-Lemma ssort_sub {A : Type} (ltb : A -> A -> bool) l x : In x (ssort ltb l) -> In x l.
-Proof.
-  assert (hi : forall e l x, In x (sinsert ltb e l) -> e = x \/ In x l).
-  { intros e l' y; induction l' as [| z l' IH]; simpl; [tauto |].
-    destruct (ltb e z); [simpl; tauto |]; destruct (ltb z e); simpl; [| tauto].
-    intros [<- | h]; [tauto | destruct (IH h); tauto]. }
-  induction l as [| y l IH]; simpl; [tauto |]; intros h; destruct (hi _ _ _ h); auto.
-Qed.
-
 Lemma cdims_nb k C : clause_nb k C -> forall r, In r (cdims C) -> dim_nb k r.
 Proof.
   intros h r [<- | [<- | hr]]; [reflexivity | reflexivity |].
@@ -109,7 +99,9 @@ Qed.
 (** A clause's canonical form names only what the clause names. *)
 Lemma clause_canon_nb k C : clause_nb k C -> clause_nb k (clause_canon C).
 Proof.
-  intros h e he; unfold clause_canon in he; apply ssort_sub, filter_In in he as (he & _).
+  intros h e he; unfold clause_canon in he.
+  apply (StrictSort.ssort_in EqnSort.elt EqnSort.eltb EqnSort.eltb_spec EqnSort.elt_total), filter_In
+    in he as (he & _).
   unfold cands in he; apply in_map_iff in he as ([r s] & <- & he); apply filter_In in he as (he & _).
   apply in_prod_iff in he as (h1 & h2); apply (cdims_nb k C h) in h1, h2.
   unfold Loquat.CartesianInterval.Faces.orient; destruct (_ <? _); split; assumption.
@@ -118,7 +110,8 @@ Qed.
 Theorem faces_nb k a : cof_nb k a -> forall C, In C (faces a) -> clause_nb k C.
 Proof.
   intros h C hC; unfold faces in hC; destruct (decide [] a); [destruct hC |].
-  apply ssort_sub, filter_In in hC as (hC & _); unfold canon_clauses in hC.
+  apply (StrictSort.ssort_in clause_lt clause_ltb clause_ltb_spec clause_lt_total), filter_In in hC
+    as (hC & _); unfold canon_clauses in hC.
   apply in_map_iff in hC as (C' & <- & hC); apply filter_In in hC as (hC & _).
   exact (clause_canon_nb k C' (nf_nb a k h C' hC)).
 Qed.
