@@ -37,10 +37,9 @@ constructor reads back as its base, so a neutral needs a variable.
     `ConsistencyEvalStmt.v` (`nb_at`), one step lemma per function from
     `nb_at n` to its statement at `n + 1`; the derived syntax
     (`ConsistencyEvalSyntax.v`), the steps of reflection, the
-    projections, `unglue` and application (`ConsistencyEvalSmall.v`)
-    and those of the eliminators (`ConsistencyEvalElim.v`) are done.
-    Open, in order:
-    - (c3b3) the steps of `vcom_el`, `vcom_sum` and `vcom_id`;
+    projections, `unglue` and application (`ConsistencyEvalSmall.v`),
+    those of the eliminators (`ConsistencyEvalElim.v`) and those of the
+    compositions (`ConsistencyEvalCom.v`) are done. Open, in order:
     - (c3b4) the steps of `readback`, `readback_ty` and
       `readback_code`;
     - (c3b5) the step of `eval` and the induction on the fuel.

@@ -32,7 +32,7 @@ the work it names lands or its question is answered. Not here:
   record `Consistent` of `LibCert/Consistency.v`, no closed term of the
   empty type (owner decision of 2026-11-18, item 1, decisions.md), is
   split in [`../plans/c5-cons.md`](../plans/c5-cons.md); its parts
-  (c3b3) to (c3b5), (c3c), (c4) and (c5) are open.
+  (c3b4), (c3b5), (c3c), (c4) and (c5) are open.
 - 2026-11-18: owner decisions of 2026-11-18 (decisions.md) still to
   do: after (i6) of [`../plans/d5-families.md`](../plans/d5-families.md),
   the features slot takes D5's `LEM l -> Resize l`, then parts (l1) to
