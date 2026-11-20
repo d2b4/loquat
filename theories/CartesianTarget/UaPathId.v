@@ -90,7 +90,72 @@ Proof.
   apply (Typing.E_fst_beta _ _ _ _ _ _ HA HP Hu); rewrite singleton_snd_subst1; exact Hq.
 Qed.
 
+Lemma path_motive_wf phi Gamma A a1 :
+  wf_ty phi Gamma A -> has_ty phi Gamma a1 A ->
+  wf_ty phi (singleton A a1 :: Gamma) (path_motive A a1).
+Proof.
+  intros HA Ha1; pose proof (Presupposition.has_ty_wf_ctx _ _ _ _ Ha1) as HC.
+  pose proof (ElimEqTyping.wf_ty_singleton _ _ _ _ HC HA Ha1) as HS.
+  assert (HC1 : wf_ctx phi (singleton A a1 :: Gamma)) by (apply Typing.C_cons; [exact HC | exact HS]).
+  assert (HA1 : wf_ty phi (singleton A a1 :: Gamma) (ty_ren S A)) by exact (wf_ty_weaken _ _ _ _ HA HC1).
+  apply Typing.W_path; [exact (wf_ty_dshift _ _ _ HA1) | |]; rewrite ty_dsubst1_shift.
+  - assert (Hv : has_ty phi (singleton A a1 :: Gamma) (var 0) (ty_ren S (singleton A a1)))
+      by (apply Typing.T_var; [exact HC1 | constructor]).
+    exact (Typing.T_fst _ _ _ _ _ Hv).
+  - exact (has_ty_weaken _ _ _ _ _ Ha1 HC1).
+Qed.
+
+(** The motive at [(a1, trefl a1)] is [Path A a1 a1]. *)
+Lemma path_motive_refl_eq phi Gamma A a1 :
+  wf_ty phi Gamma A -> has_ty phi Gamma a1 A ->
+  ty_eq phi Gamma (TPath (ty_dshift A) a1 a1) (ty_subst1 (pair a1 (trefl a1)) (path_motive A a1)).
+Proof.
+  intros HA Ha1; rewrite path_motive_subst1.
+  apply Typing.TE_path; [apply Typing.TE_refl, (wf_ty_dshift _ _ _ HA) | |]; rewrite ty_dsubst1_shift;
+    [| apply Typing.E_refl, Ha1].
+  apply E_sym, (singleton_fst_beta _ _ _ a1); [exact HA | exact Ha1 | exact Ha1 |].
+  exact (TransportTyping.has_ty_trefl _ _ _ _ HA Ha1).
+Qed.
+
+Lemma path_motive_subst_up tau A a1 :
+  ty_subst (up tau) (path_motive A a1) = path_motive (ty_subst tau A) (tm_subst tau a1).
+Proof.
+  unfold path_motive, TPath, ty_dshift, ty_ren, tm_ren, var, fst, ty_subst, tm_subst.
+  cbn [Syntax.ty_subst Syntax.tm_subst]. rewrite ty_subst_dshift.
+  change (Syntax.ty_subst (up tau) (Syntax.ty_ren S A)) with (ty_subst (up tau) (ty_ren S A)).
+  change (Syntax.tm_subst (up tau) (Syntax.tm_ren S a1)) with (tm_subst (up tau) (tm_ren S a1)).
+  rewrite ty_subst_up_shift, tm_subst_up_shift; reflexivity.
+Qed.
+
 Definition id_to_path (A : ty) (a1 q : tm) : tm := idJ A (path_motive A a1) (plam (tm_dshift a1)) q.
+
+Lemma id_to_path_subst tau A a1 q :
+  tm_subst tau (id_to_path A a1 q) = id_to_path (ty_subst tau A) (tm_subst tau a1) (tm_subst tau q).
+Proof.
+  unfold id_to_path, tm_subst at 1; cbn [Syntax.tm_subst].
+  rewrite path_motive_subst_up.
+  unfold plam, tm_dshift; cbn [Syntax.tm_subst]. rewrite tm_subst_dshift; reflexivity.
+Qed.
+
+(** J's base, the constant path at [a1], at the motive's type there. *)
+Lemma path_motive_base_typed phi Gamma A a1 :
+  wf_ty phi Gamma A -> has_ty phi Gamma a1 A ->
+  has_ty phi Gamma (plam (tm_dshift a1)) (ty_subst1 (pair a1 (trefl a1)) (path_motive A a1)).
+Proof.
+  intros HA Ha1; apply (Typing.T_conv _ _ _ (TPath (ty_dshift A) a1 a1)); [| exact (path_motive_refl_eq _ _ _ _ HA Ha1)].
+  exact (TransportTyping.refl_path_typed _ _ _ _ _ HA Ha1 (Typing.E_refl _ _ _ _ Ha1)).
+Qed.
+
+(** The motive at [(a0, q)] is [Path A a0 a1]. *)
+Lemma path_motive_pair_eq phi Gamma A a0 a1 q :
+  wf_ty phi Gamma A -> has_ty phi Gamma a0 A -> has_ty phi Gamma a1 A -> has_ty phi Gamma q (TId A a0 a1) ->
+  ty_eq phi Gamma (ty_subst1 (pair a0 q) (path_motive A a1)) (TPath (ty_dshift A) a0 a1).
+Proof.
+  intros HA Ha0 Ha1 Hq; rewrite path_motive_subst1.
+  apply Typing.TE_path; [apply Typing.TE_refl, (wf_ty_dshift _ _ _ HA) | |]; rewrite ty_dsubst1_shift;
+    [| apply Typing.E_refl, Ha1].
+  exact (singleton_fst_beta _ _ _ a1 _ _ HA Ha1 Ha0 Hq).
+Qed.
 
 Lemma id_to_path_typed phi Gamma A a0 a1 q :
   wf_ty phi Gamma A -> has_ty phi Gamma a0 A -> has_ty phi Gamma a1 A ->
@@ -100,25 +165,9 @@ Proof.
   intros HA Ha0 Ha1 Hq.
   pose proof (Presupposition.has_ty_wf_ctx _ _ _ _ Ha0) as HC.
   pose proof (ElimEqTyping.wf_ty_singleton _ _ _ _ HC HA Ha1) as HS.
-  assert (HC1 : wf_ctx phi (singleton A a1 :: Gamma)) by (apply Typing.C_cons; [exact HC | exact HS]).
-  assert (HA1 : wf_ty phi (singleton A a1 :: Gamma) (ty_ren S A)) by exact (wf_ty_weaken _ _ _ _ HA HC1).
-  assert (HM : wf_ty phi (singleton A a1 :: Gamma) (path_motive A a1)).
-  { apply Typing.W_path; [exact (wf_ty_dshift _ _ _ HA1) | |]; rewrite ty_dsubst1_shift.
-    - assert (Hv : has_ty phi (singleton A a1 :: Gamma) (var 0) (ty_ren S (singleton A a1)))
-        by (apply Typing.T_var; [exact HC1 | constructor]).
-      exact (Typing.T_fst _ _ _ _ _ Hv).
-    - exact (has_ty_weaken _ _ _ _ _ Ha1 HC1). }
-  assert (HAd : wf_ty (cshift_ctx phi) (dshift_ctx Gamma) (ty_dshift A)) by exact (wf_ty_dshift _ _ _ HA).
-  apply (Typing.T_conv _ _ _ (ty_subst1 (pair a0 q) (path_motive A a1))).
-  - apply (Typing.T_idJ _ _ _ _ a1); [exact Hq | exact HA | exact HS | exact HM | | apply Typing.W_id; assumption].
-    rewrite path_motive_subst1.
-    apply (Typing.T_conv _ _ _ (TPath (ty_dshift A) a1 a1));
-      [exact (TransportTyping.refl_path_typed _ _ _ _ _ HA Ha1 (Typing.E_refl _ _ _ _ Ha1)) |].
-    apply Typing.TE_path; [apply Typing.TE_refl, HAd | |]; rewrite ty_dsubst1_shift; [| apply Typing.E_refl, Ha1].
-    apply E_sym, (singleton_fst_beta _ _ _ a1); [exact HA | exact Ha1 | exact Ha1 | exact (TransportTyping.has_ty_trefl _ _ _ _ HA Ha1)].
-  - rewrite path_motive_subst1.
-    apply Typing.TE_path; [apply Typing.TE_refl, HAd | |]; rewrite ty_dsubst1_shift; [| apply Typing.E_refl, Ha1].
-    exact (singleton_fst_beta _ _ _ a1 _ _ HA Ha1 Ha0 Hq).
+  apply (Typing.T_conv _ _ _ (ty_subst1 (pair a0 q) (path_motive A a1))); [| exact (path_motive_pair_eq _ _ _ _ _ _ HA Ha0 Ha1 Hq)].
+  apply (Typing.T_idJ _ _ _ _ a1); [exact Hq | exact HA | exact HS | exact (path_motive_wf _ _ _ _ HA Ha1) | | apply Typing.W_id; assumption].
+  exact (path_motive_base_typed _ _ _ _ HA Ha1).
 Qed.
 
 (** * Contractibility by identity types *)

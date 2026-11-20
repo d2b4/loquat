@@ -17,6 +17,24 @@ or "below", it means the backlog of its date, which
 `git log -- docs/process/backlog.md` keeps; plans still open are under
 [`../plans/`](../plans/).
 
+- 2026-11-20: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): the route of part (u5b) of
+  `../plans/d4-d5-cons.md`, the image of D5's `UA l` in C5, whose
+  `Equiv` has fibres and contractibility by Swan identity types.
+  Options: (a) the plan's, a retraction between C5's equivalences and
+  their translation, contractibility moved along it; (b) maps both ways
+  between C5's `is_equiv` and its translation, with no round trip
+  between them, and the extension of a partial proof of contractibility
+  by identity types, so that `UaEquivSigLeft.v`'s line of pairs, its
+  proof of `is_equiv` mapped to identity types, is corrected at its
+  ends as part (u4) corrected its own. Chosen: (b). Why: (a)'s round
+  trip on the proof of `is_equiv` needs a path between two proofs of
+  it, that is, that it is a proposition, which (u4) avoided by
+  extension; (b) needs that only of single elements of identity and
+  path types (`UaIdRound.v`'s `id_round` and its converse), and reuses
+  `contr_extend` and (u4)'s technique. Reversing it costs the parts
+  after (u5b2); it stops being cheap once (u5b5) lands. Decided under
+  the reversible-decision rule; the owner may overturn it.
 - 2026-11-20: owner decision, relayed by another session: what D4's
   and D5's Cons under their axioms must prove, and a new map state,
   `relative`, for them. It adds to the route of 2026-11-16 and

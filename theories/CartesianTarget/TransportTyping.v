@@ -1,7 +1,9 @@
 (** The typing of the right side of the paper's equation for J in C5:
     the constant path ([refl_path_typed]) and [trefl], transport along
     a path that is constant under its cofibration, and [idJ_pair],
-    transport along [scontr_path].
+    transport along [scontr_path]; transport where its cofibration
+    holds is the identity ([transport_at_cof]), so J on [trefl] is its
+    argument ([idJ_trefl]).
 
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
     Hou (Favonia) and Licata, Syntax and models of Cartesian cubical
@@ -151,6 +153,74 @@ Proof.
   change (tm_dshift (pair a1 (trefl a1))) with (pair (tm_dshift a1) (tm_dsubst dshift (trefl a1)));
     rewrite tm_dsubst_trefl.
   exact E.
+Qed.
+
+(** * J at [trefl] *)
+
+(** Where its cofibration holds, transport is the identity. *)
+Lemma transport_at_cof phi Gamma S C a p u v b :
+  wf_ty phi (S :: Gamma) C ->
+  has_ty phi Gamma p (TPath (ty_dshift S) u v) ->
+  has_ty phi Gamma u S ->
+  tm_eq (cshift a :: cshift_ctx phi) (dshift_ctx Gamma)
+    (papp (tm_dshift p) (dvar 0)) (tm_dshift u) (ty_dshift S) ->
+  has_ty phi Gamma b (ty_subst1 u C) -> entails phi a ->
+  tm_eq phi Gamma (transport C a p b) b (ty_subst1 v C).
+Proof.
+  intros HC Hp Hu Eq Hb Ha.
+  pose proof (has_ty_transport _ _ _ _ _ _ _ _ _ HC Hp Hu Eq Hb) as HJ.
+  pose proof (proj1 (proj2 (proj2 judg_wf_ctx)) _ _ _ _ Hu) as HG.
+  assert (E1 : tm_eq phi Gamma (papp p d1) v S)
+    by (pose proof (E_papp1 _ _ _ _ _ _ Hp) as H; now rewrite ty_dsubst1_shift in H).
+  assert (H1 : has_ty phi Gamma (papp p d1) S)
+    by (pose proof (T_papp _ _ _ _ _ _ d1 Hp) as H; now rewrite ty_dsubst1_shift in H).
+  pose proof (ty_eq_subst1_arg _ _ _ _ _ S HG HC H1 E1) as TE.
+  apply (E_conv _ _ _ _ (ty_subst1 (papp p d1) C)); [| exact TE].
+  apply (T_conv _ _ _ _ (ty_subst1 (papp p d1) C)) in HJ; [| apply TE_sym, TE].
+  unfold transport in HJ |- *; rewrite <- (ty_dsubst1_transport_line d1 C p) in HJ |- *.
+  pose proof (E_com_tube _ _ _ _ _ _ _ _ HJ Ha) as E.
+  now rewrite tm_dsubst1_shift in E.
+Qed.
+
+(** J's computation at [trefl a1], the paper's at [refl] (p. 454):
+    [J] on [(⊤, refl)] is its transport along [scontr_path] under [⊤],
+    which is the identity. *)
+Lemma idJ_trefl phi Gamma A a1 C c :
+  wf_ty phi Gamma A -> has_ty phi Gamma a1 A -> wf_ty phi Gamma (singleton A a1) ->
+  wf_ty phi (singleton A a1 :: Gamma) C ->
+  has_ty phi Gamma c (ty_subst1 (pair a1 (trefl a1)) C) ->
+  tm_eq phi Gamma (idJ A C c (trefl a1)) c (ty_subst1 (pair a1 (trefl a1)) C).
+Proof.
+  intros HA Ha1 HS HC Hc.
+  assert (Hr : has_ty phi Gamma (plam (tm_dshift a1)) (TPath (ty_dshift A) a1 a1))
+    by exact (refl_path_typed _ _ _ _ _ HA Ha1 (Typing.E_refl _ _ _ _ Ha1)).
+  assert (Hr' : has_ty (ctop :: phi) Gamma (plam (tm_dshift a1)) (TPath (ty_dshift A) a1 a1))
+    by (eapply has_ty_incl; [exact Hr | intros ? ?; now right]).
+  assert (D : sdata phi Gamma A a1 a1 ctop (plam (tm_dshift a1)))
+    by (unfold sdata; repeat split; try assumption; exact (Typing.E_refl _ _ _ _ Hr')).
+  apply (E_trans _ _ _ (idJ_pair A C c ctop (plam (tm_dshift a1)))).
+  - unfold trefl; apply (E_idJ_pair _ _ _ _ a1); try assumption.
+    + apply W_id; assumption.
+    + exact (Typing.E_refl _ _ _ _ Hr').
+  - assert (Hu : has_ty phi Gamma (pair a1 (trefl a1)) (singleton A a1))
+      by (apply has_ty_pair_singleton; [exact HS | exact Ha1 | now apply has_ty_trefl]).
+    unfold idJ_pair; apply (transport_at_cof _ _ (singleton A a1) _ _ _ (pair a1 (trefl a1)));
+      [exact HC | exact (scontr_path_typed _ _ _ _ _ _ _ D HS) | exact Hu | | exact Hc
+      | apply CartesianInterval_Conj.Entailment.E_refl].
+    pose proof (sdata_shift _ _ _ _ _ _ _ (sdata_incl _ (ctop :: phi) _ _ _ _ _ _ D
+      ltac:(intros z Hz; now right))) as D2.
+    assert (ES : ty_dshift (singleton A a1) = singleton (ty_dshift A) (tm_dshift a1))
+      by exact (ty_dsubst_singleton dshift A a1).
+    assert (HS2 : wf_ty (cshift ctop :: cshift_ctx phi) (dshift_ctx Gamma)
+      (singleton (ty_dshift A) (tm_dshift a1))).
+    { rewrite <- ES; exact (wf_ty_dshift _ _ _ (wf_ty_cof_cons _ ctop _ _ HS)). }
+    assert (Ha : entails (cshift ctop :: cshift_ctx phi) (cshift ctop)) by (apply E_hyp; now left).
+    pose proof (scontr_path_at_cof _ _ _ _ _ _ _ (dvar 0) D2 HS2 Ha) as E.
+    rewrite ES; change (tm_dshift (scontr_path A ctop (plam (tm_dshift a1))))
+      with (tm_dsubst dshift (scontr_path A ctop (plam (tm_dshift a1)))); rewrite tm_dsubst_scontr_path.
+    change (tm_dshift (pair a1 (trefl a1))) with (pair (tm_dshift a1) (tm_dsubst dshift (trefl a1)));
+      rewrite tm_dsubst_trefl.
+    exact E.
 Qed.
 
 (** * Examples *)
