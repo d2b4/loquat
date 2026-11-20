@@ -3,15 +3,16 @@
 This file holds the standing `/goal` for this repository, so that any
 contributor or agent can start a session on it. To start one, run the
 session from the repository root, paste the block under "Standing goal"
-after `/goal`, and replace `N` with a turn budget. The section after
-the block, "Current batch", is the goal's working state: the batch in
-progress, or `(none)`. Change it only as a cycle of the goal directs.
+after `/goal`, and replace `N` with a budget. An unattended runner sets
+the budget in its prompt, as a number of landed batches. The section
+after the block, "Current batch", is the goal's working state: the
+batch in progress, or `(none)`. Change it only as a cycle of the goal
+directs.
 
 Each landed batch is recorded in its commit message, which carries the
 batch's plan; `git log --format='%h %ad %s' --date=short` lists them.
-Until 2026-10-18 this file also kept a batch log, which grew with every
-batch and was read in full at the start of every session;
-`git show 01462f3:GOAL.md` has its last version.
+This file keeps no log of batches, because every session reads it in
+full.
 
 ## Standing goal
 

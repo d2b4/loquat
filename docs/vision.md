@@ -194,3 +194,11 @@ gate, keeps the upstream notice, and is recorded in the ledger.
 Loquat proves things about type systems; it is not a library of
 mathematics proved inside one. Programs written in a system appear only
 as examples and tests of its definitions.
+
+Checking the terms of another library against one of Loquat's
+theories is a use Loquat builds toward and does not carry out. The
+checking itself, and any exporter or translator of such terms, are
+outside Loquat, and no probe of MetaRocq is run toward it (owner,
+2026-11-16 and 2026-11-18). Extracting
+a checker to OCaml would add a toolchain, so it is the owner's to
+approve.

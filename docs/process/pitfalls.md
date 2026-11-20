@@ -1,25 +1,62 @@
 # Pitfalls
 
-Traps met while writing proofs or running tools, so that a later session
-avoids them, grouped by tool or subject. Each entry is one trap, on one line,
-so that a search finds its error text whole. It starts with what a session
-would search for when it hits the trap, the tactic or command and the exact
-error text, then gives the fix and one date.
+Traps met while writing proofs or running tools, so that each is paid
+for once. Do not read this file whole. Search it when something fails,
+and add to it when a trap is new.
 
-**Search before adding.** Before writing a new pitfall, search this file
-for the tactic and the error message. If an entry matches, extend it instead
-of adding another. Name the file where a trap was met only if the fix depends
-on that file. A review consolidates one section ([reviewing.md](reviewing.md))
-(owner request of 2026-11-05).
+## When something fails
 
-A pitfall goes here, not in [backlog.md](backlog.md), which holds only open
-work, defects in the repository's scripts still to fix among it (owner
-decisions of 2026-10-21 and 2026-10-23); decisions go in
-[decisions.md](decisions.md). A pitfall that holds for the whole repository
-also goes into its standards.
+Before a second attempt at a failing tactic or command, search for the
+error's most distinctive words, then for the tactic:
+
+```bash
+grep -n -i 'incomplete proof' docs/process/pitfalls.md | cut -c1-300
+grep -n -i 'ltac:' docs/process/pitfalls.md | cut -c1-300
+```
+
+Each entry is one trap on one line, so a match prints the whole entry:
+what a session would search for (the tactic or command and the exact
+error text), then the fix and one date. Read a matching entry in full
+with `sed -n '<line>p'`. If nothing matches, list the entries of the
+section the index names, by a word of its title:
+`sed -n '/^## Exports/,/^## /p' docs/process/pitfalls.md | cut -c1-120`.
+
+## Index
+
+| When this happens | Section |
+| --- | --- |
+| A compile hangs, runs out of memory or is killed; "Attempt to save an incomplete proof"; a goal left open with no error; an `ltac:(...)` argument misbehaves | Rocq: `ltac:` arguments, runaway searches and goals left open |
+| "Unable to unify"; `apply`, `exact`, `refine` or `eapply` fails or picks the wrong instance; "Unable to find an instance for the variable" | Rocq: `apply`, `refine` and unification |
+| "Found no subterm matching"; `rewrite`, `destruct`, `simpl`, `injection` or a goal selector does the wrong thing; "Incorrect number of goals" | Rocq: `rewrite`, `destruct`, `simpl` and selectors |
+| Wrong hypothesis names after `induction`; a `Record`, `Notation`, `Example` or `Fixpoint` is rejected; universe or positivity errors; `vm_compute` of a decider does not finish | Rocq: induction names, statements and records |
+| "Could not find an instance", "Cannot infer the implicit parameter", a class field or a functor row in `LibLogRel` or `LibCubical`; converting a file to route (b) | Rocq over generic terms (`LibLogRel`, `LibCubical`) |
+| "The reference X was not found", a name means something else than expected, a notation is redefined, a dependency cycle | Exports and shadowing |
+| A search finds too little or too much; a count from `grep` is wrong | Grep and tooling: Grep and search |
+| A citation, a page, a theorem number or a formula read from a source | Grep and tooling: Reading sources and citations |
+| `standards:` or `map:` messages; `make verify` or `dune` fails for a reason outside the proof; a rejected push | Grep and tooling: The standards script and `make verify` |
+| Background tasks, scratch compiles outside the repository, shell commands | Grep and tooling: Shell, scripts and scratch files |
+| `rocq_start`, `rocq_check`, `rocq_query` or `rocq_step_multi` misreport | Grep and tooling: The MCP server |
+| Stages, `cper` relations, evaluation, readback and fuel in the cubical rungs; copying a proof from C3 to C4 or from C4 to C5 | The last five sections, each named for its rungs |
+
+## Adding an entry
+
+**Search before adding.** Search for the tactic and the error message.
+If an entry matches, extend it instead of adding another. Start an
+entry with what a session would search for, then the fix and one date.
+Name the file where a trap was met only if the fix depends on that
+file. A review consolidates one section
+([reviewing.md](reviewing.md)), and updates the index when it splits
+one.
+
+A trap goes here and not in [backlog.md](backlog.md), which holds work
+to do; a defect in the repository's scripts still to fix is such work.
+A trap that changes how every file should be written becomes a rule
+in the standard it belongs to, and its entry here is then deleted:
+each rule is stated once.
 
 ## Rocq: `ltac:` arguments, runaway searches and goals left open
 
+- `apply (IH _ ltac:(rewrite ...; lia))`: the build hangs until it runs out of memory, and coq-lsp, which checks the whole file, does too. The tactic runs before the hole `_` is unified, and a rewrite on a size of the evar keeps instantiating it. Give the argument explicitly, or prove the side condition as a later goal (`apply (IH A); [lia | ...]`). (2026-10-21)
 - `Attempt to save an incomplete proof` with goals `False` left after `destruct t; try (apply wr_other; [intros [] | intros ? [=]])`: `intros ? [=]` on `clift t <> clift e` injects and succeeds without closing the goal, so `try` keeps the partial step. Put the closing alternative first in `first [apply wr_clift; exact h | ...]`, or wrap the step in `solve`. (2026-11-19)
 - `ltac:(tac)` as an argument: status 137, a timeout or coq-lsp out of memory with no error, or "No such assumption", "Tactic failure: has_evar ... succeeds", "Not an inductive product", a failed `tauto`, or `eassumption` picking the wrong one of two hypotheses of the shape. The argument has evars that only the goal or a later argument fixes (`ltac:(reg)`, `ltac:(cregs)`, `ltac:(mono)`, `ltac:(lia)`, `ltac:(size_le)`, `ltac:(assumption)`, `ltac:(now bsimpl)`, `ltac:(intros x [<- | []]; ...)`, `ltac:(repeat rewrite ?lemma)` or any `repeat first [apply ...]`), or the tactic ran after `eapply ccof_trans` (or another transitivity) left the middle term an evar: a searching tactic loops, each `apply cereg_ren` or `cereg_shift` refining `cereg ?rho`, `creg ?c` or `cenv_mono ?e` one step further, and a closing tactic fails, "has_evar" from a generic library lemma whose term instances are still to be found, even with the binders' types given. Arguments are elaborated before the result meets the goal or later arguments, and the evar need not show: `cereg_mono _ ltac:(reg)`, or a `refine (lemma _ ... ltac:(reg))` whose `_` only the goal fixes, loops too. Name the fact first (`assert (G : cereg ...) by reg`), give a term (`cereg_code _ _ (creg_eval _ _ _ G)`), give the argument as `_` in a `refine` and close it after (`refine (lemma _ _ _ H); assumption`, `refine (lemma ... _ _ ...); intros; now bsimpl`), take the derivations first (`fun h1 h2 h3 => teq_irrel_x ... h1 h2 h3 D D'`, then `specialize`), give the evar's value (`IH (ty_dsubst sigma A) ltac:(size_le)`, `(lemma (c C :: conj C :: phi) ltac:(...))`), put the premise it fills last in the statement, give a side condition as a lemma applied to holes (`shape_skel_os1 _ _ _ _`, C5's `cof_le_head`), which unifies once, or give a transitivity's middle term (`apply (ccof_trans _ m)`, or a lemma with the middle given, as C5's `ccof_eval_seq`). An argument whose expected type the earlier arguments fix works. (2026-11-15)
 - `destruct n` inside an `ltac:(...)` argument: destructs the `n` of the whole goal. Case on the fuel in a separate `assert`. (2026-10-31)
@@ -107,6 +144,7 @@ also goes into its standards.
 
 - `rewrite`, `cbn` or `set` under `Import <Rung>.Row<File>.R` in C5 (`CartesianTarget/UaWeakGlue.v`, `UaEquivSig.v`, `UaIdRound.v`), where the row's names are aliases of the syntax and its laws: `rewrite` with a law the row gives as `eq_refl` (`kan_ok_def`, `cshift_cor`, `cshift_ctx_cons`, `hfiber_def`) fails with "Tactic generated a subgoal identical to the original goal"; write `try rewrite`, or drop it where conversion does the step. A rewrite with a `Syntax`-level law reports "Found no subterm matching" (`rewrite ComGlueLaws.ty_dsubst_equiv`, or `TransportTyping.ty_dsubst1_transport_line` in a hypothesis typed at an alias), `cbn [Syntax.tm_dsubst]` leaves `tm_dsubst σ (fst t)`, and `set (b' := tm_dshift b)` misses a hypothesis printed as `Syntax.tm_dshift`. State the step in `Syntax` form first (`transitivity (Syntax.ty_dsubst Syntax.dshift (Equivalences.equiv T B)); [reflexivity |]`, or an `assert` of the hypothesis in the form the law matches, proved by rewriting its goal and `exact`), unfold `fst`, `snd` before `cbn`, and prove a law once at the alias level (`equiv_dshift`) for the rest of the file. And `has_ty_kan _ _ _ _ _ _ _ _ Hk` at the row cannot infer the dimensions from `Hk : kan_ok ...` ("Cannot infer this placeholder of type dim"): pass them, `has_ty_kan phi Gamma A r r' a _ b Hk`; a rule whose conclusion omits a premise's type (`E_unglue_beta`, `E_unglue` with its `T`, `E_idJ_pair` with `a1`) needs it given. (2026-11-20)
 - D5's generic typing interface (`GenericTypingBundle`) has no reflexivity of term conversion, `[Γ |- t : A] -> [Γ |- t ≅ t : A]`: it holds at an instance (`TermRefl` at `de`), not in the classes. A proof that converts a type `Id X a y` to `Id X b y` needs `[Γ |- y ≅ y : X]` for an arbitrary `y`, so write it at the declarative instance (`ExamplesFunext.v`, `ExcludedMiddlePaths.v`). There `wfTermIdElim`'s motive context is `tId A⟨@wk1 Γ A⟩ ...`, which `exact` does not match with `⟨↑⟩`: `rewrite !wk1_ren_on` first. (2026-11-19)
+- `eapply` of a generic lemma such as `convty_wk` or `ty_var0`, in a file of the dependent ladder that imports no instance of the generic typing properties for its tag: it succeeds and shelves the instance arguments, and the proof fails only at `Qed`, with "Attempt to save an incomplete proof"; `Unshelve.` before `Qed` shows them. Use the declarative lemma there (`typing_wk`, the variable rule) or import the instance. A `LibLogRel` lemma generic over the weak-head normal forms, such as `redtywf_whnf`, takes `whnf` as an implicit argument fixed only by instance resolution, so in `redtywf_whnf h ltac:(constructor)` the tactic meets an evar and fails with "Not an inductive definition", which a `try ...; fail` around it hides until the goal count is wrong: write `redtywf_whnf (whnf := whnf) h ltac:(constructor)`. (2026-10-22)
 - `inversion` on a hypothesis of an inductive whose indices include a weakening `ρ : Δ ≤ Γ` or a context: its equations between dependent pairs need `inj_pair2`, an axiom, and Rocq cannot eliminate a `Prop` relation into a `Type` goal anyway. State a lemma over variable indices, `IndRedTmEq ... Δ ρ is t u -> exists nf ..., inhabited [..] /\ ...`, prove it by `intros [...]`, and use it at the instance (`Families/LogRelIndBase.v`, `IndRedTmEq_whnf`). (2026-11-17)
 - Two records of one case giving "different" term relations, `IndRedTmEqTop h` against `IndRedTmEqTop (IndRedTy_redSubst h hred)` not convertible: a relation with the whole record as a parameter has its type's indices (`A`) in its own type, so a record at another type gives another inductive. Parameterize the relation by the fields it reads (`d`, `D`, `psL`); then a record with the same fields gives the same relation by computation. (2026-11-17)
 - `eauto with db` leaving the goals a hint should close ("Attempt to save an incomplete proof"), or `eapply` leaving instances as goals over evars (`BaseEqs ... ?rty ?rtm ?sty ?stm`), with a lemma of a section over constructors, functions and an instance of equations over them, whose conclusion names only some of them (a feature's case of a law about one substitution): only the instance fixes the others. For `eauto`, add `typeclass_instances` to the databases (`eauto with db typeclass_instances`); for `eapply`, pass every section parameter, through a local `Notation B x := (x var TBool ... tm_subst) (only parsing)` and `eapply (B lemma)`. (2026-11-13)

@@ -10,9 +10,8 @@ oracle, a model) takes it as a hypothesis or a section variable, so the
 assumption is part of its statement.
 
 **No `Axiom`, `Parameter` or `Conjecture` in `theories/`.** The script
-rejects each, singular or plural, with one exception (owner decision
-of 2026-11-13, route (b) of
-[`../plans/cubical-reuse.md`](../plans/cubical-reuse.md)): a
+rejects each, singular or plural, with one exception, which route (b)
+of [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) needs: a
 `Parameter Inline` inside a `Module Type` under `theories/LibCubical/`.
 It is a field of an interface that a rung's `Row.v` instantiates, so
 no theorem a rung includes depends on it, and the audit checks that
@@ -26,7 +25,8 @@ stubbed theorem stays out of the audit until its proof is finished.
 
 **Prove interactively, then write it down.** Step through goals with
 coq-lsp. Keep scripts short; a proof over about twenty tactics gets a
-helper lemma.
+helper lemma. Twenty is a guideline for the author and the reviewer,
+not a check.
 
 **`Defined` for data, `Qed` for propositions.** Every `Defined.`
 carries a comment on its line saying why the proof stays transparent,
@@ -34,11 +34,13 @@ as `Defined. (* computes: a decider, run by reduction *)` or
 `Defined. (* data: a witness in Type; matches and projections on it
 reduce *)`; a proof of a proposition that nothing reduces through
 closes with `Qed`. `scripts/check_standards.py` fails on a `Defined.`
-with no comment after it on its line (owner request of 2026-10-20).
-Inside such a definition, take the parts of a proposition proved by
+with no comment after it on its line, so that a reader can tell a
+decider that runs from a proof left transparent by habit (owner,
+2026-10-20). Inside such
+a definition, take the parts of a proposition proved by
 `Qed` with projections (`proj1 H`), not by `destruct` or an
 intro pattern: a match on an opaque proof that wraps the data stops
-its reduction (found 2026-10-22 in C1c's checker).
+its reduction.
 
 **Test the specification.** Every new judgment or reduction relation gets
 an `Example` deriving a concrete instance, before the metatheory about
@@ -47,35 +49,19 @@ by a failed proof. A computation rule that takes the typing of an
 introduction form as its premise, where the reduct needs that form's
 own premises, is a common such error: a conversion can give the form a
 type whose annotations the premises never related, as C2's β rule of
-`unglue` showed (backlog, 2026-10-22). Take the introduction rule's
+`unglue` showed. Take the introduction rule's
 premises instead.
 
 **Write cases out when automation is brittle.** If a proof by `eauto`
 or `inversion` breaks when a rule is added, replace it with explicit
 cases rather than patching the automation.
 
-**Watch for shelved goals from the generic interface.** In a file of
-the dependent ladder that imports no instance of the generic typing
-properties for its tag, `eapply` of a generic lemma such as
-`convty_wk` or `ty_var0` succeeds and shelves the instance arguments,
-and the proof fails only at `Qed`, with "Attempt to save an incomplete
-proof"; `Unshelve.` before `Qed` shows them. Use the declarative lemma
-there (`typing_wk`, the variable rule) or import the instance
-(2026-10-20).
-
-**Name a term before an `ltac:(...)` argument that rewrites.** In
-`apply (IH _ ltac:(rewrite ...; lia))`, the tactic runs before the hole
-`_` is unified, and a rewrite on a size of the evar keeps instantiating
-it: the build hangs until it runs out of memory, and coq-lsp, which
-checks the whole file, does too. Give the argument explicitly, or prove
-the side condition as a later goal (`apply (IH A); [lia | ...]`). Hit
-twice in C1c, in `OpenStability.v` and `OpenKanPath.v` (2026-10-21).
-
-**Give a library lemma's predicate before an `ltac:(...)` argument.** A
-`LibLogRel` lemma generic over the weak-head normal forms, such as
-`redtywf_whnf`, takes `whnf` as an implicit argument fixed only by
-instance resolution, so in `redtywf_whnf h ltac:(constructor)` the
-tactic meets an evar and fails with "Not an inductive definition"; a
-`try ...; fail` around it hides the failure until the goal count is
-wrong. Write `redtywf_whnf (whnf := whnf) h ltac:(constructor)`. Hit
-when D3 and D5 took `LibLogRel/GenericDeterminism.v` (2026-10-22).
+**When a tactic misbehaves, search the pitfalls.**
+[`../process/pitfalls.md`](../process/pitfalls.md) holds the traps met
+so far, one per line, found by their error text. Two bite in almost
+every system. An `ltac:(...)` argument runs before the holes around it
+are unified, so a tactic that searches or rewrites there can hang the
+build: name the term, or prove the side condition as a later goal. A
+lemma generic over the terms can leave an implicit instance
+unresolved, so that `eapply` succeeds, shelves it, and the proof fails
+only at `Qed`: give the instance inside the application.
