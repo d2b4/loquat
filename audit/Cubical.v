@@ -2142,6 +2142,13 @@ Print Assumptions Loquat.CartesianTarget.UaUnglueFace.unglue_centre_face.
 Print Assumptions Loquat.CartesianTarget.UaContrExt.unglue_contr_ext_typed.
 Print Assumptions Loquat.CartesianTarget.UaContrExt.unglue_contr_ext_face.
 
+From Loquat.CartesianTarget Require UaUnglueEquivExt.
+
+Print Assumptions Loquat.CartesianTarget.UaUnglueEquivExt.unglue_is_equiv_ext_typed.
+Print Assumptions Loquat.CartesianTarget.UaUnglueEquivExt.unglue_is_equiv_ext_face.
+Print Assumptions Loquat.CartesianTarget.UaUnglueEquivExt.unglue_equiv_ext_typed.
+Print Assumptions Loquat.CartesianTarget.UaUnglueEquivExt.unglue_equiv_ext_face.
+
 From Loquat.CartesianTarget Require Consistency ConsistencyEmpty.
 
 Print Assumptions Loquat.CartesianTarget.Consistency.consistency.

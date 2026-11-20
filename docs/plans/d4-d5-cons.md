@@ -19,15 +19,10 @@ docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
   `Σ (X : U l), Equiv X A`, Lemma 5's converse at a Glue code, with the
   proof of (u2) restricted to the equivalence on its face (the paper's
   footnote 11, p. 32), split:
-  - (u3b) the proof of `is_equiv` for `unglue_fun` from
-    `CartesianTarget/UaContrExt.v`'s `unglue_contr_ext` and
-    `unglue_centre`, and the equivalence `(unglue_fun, that proof)`
-    equal to `f` where the cofibration holds, by
-    `CartesianTarget/UaUnglueFace.v`'s faces and
-    `unglue_contr_ext_face`, with Π's and Σ's η. One batch.
   - (u3c) Corollary 10: the extension of a partial element `(X, e)` of
-    `Σ (X : U l), Equiv X A` to `(cglue φ X e A, (u3b)'s equivalence)`,
-    equal to it on `φ` by `E_cglue_face` and (u3b), and the
+    `Σ (X : U l), Equiv X A` to `(cglue φ X e A, unglue_equiv_ext)`
+    (`CartesianTarget/UaUnglueEquivExt.v`), equal to it on `φ` by
+    `E_cglue_face` and `unglue_equiv_ext_face`, and the
     contractibility by Lemma 5's line at `(i = 0) ∨ (i = 1)`, as
     `CartesianTarget/UaUnglueEquiv.v`'s `unglue_contr`. One or two
     batches.

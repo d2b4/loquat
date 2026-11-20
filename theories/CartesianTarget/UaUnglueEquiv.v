@@ -142,16 +142,27 @@ Qed.
 
 (** ** [unglue] is an equivalence *)
 
-Definition unglue_is_equiv (a : cof) (T : ty) (f : tm) (B : ty) : tm :=
+(** The proof of [is_equiv] for [unglue_fun] from a contraction [c] of
+    its fiber: at [v : B], [unglue_centre] and, to each [y] of the
+    fiber, [c] at [v] and [y]. UaContrExt.v's contraction gives
+    another ([UaUnglueEquivExt.v]). *)
+Definition unglue_is_equiv_with (c : cof -> ty -> tm -> ty -> tm -> tm -> tm)
+    (a : cof) (T : ty) (f : tm) (B : ty) : tm :=
   lam (pair (unglue_centre a (tm_ren S f) (ty_ren S B) (var 0))
-    (lam (unglue_contr a (ty_ren S (ty_ren S T)) (tm_ren S (tm_ren S f)) (ty_ren S (ty_ren S B))
+    (lam (c a (ty_ren S (ty_ren S T)) (tm_ren S (tm_ren S f)) (ty_ren S (ty_ren S B))
        (var 1) (var 0)))).
 
-Lemma unglue_is_equiv_typed phi Gamma a T f B :
+Lemma unglue_is_equiv_with_typed (c : cof -> ty -> tm -> ty -> tm -> tm -> tm) :
+  (forall phi Gamma a T f B v y,
+    wf_ty phi Gamma (TGlue a T f B) -> has_ty phi Gamma v B ->
+    has_ty phi Gamma y (hfiber (TGlue a T f B) B (unglue_fun a f) v) ->
+    has_ty phi Gamma (c a T f B v y)
+      (TPath (ty_dshift (hfiber (TGlue a T f B) B (unglue_fun a f) v)) (unglue_centre a f B v) y)) ->
+  forall phi Gamma a T f B,
   wf_ty phi Gamma (TGlue a T f B) ->
-  has_ty phi Gamma (unglue_is_equiv a T f B) (is_equiv (TGlue a T f B) B (unglue_fun a f)).
+  has_ty phi Gamma (unglue_is_equiv_with c a T f B) (is_equiv (TGlue a T f B) B (unglue_fun a f)).
 Proof.
-  intros HG; destruct (wf_glue_inv _ _ _ _ _ _ HG) as (HB & HT & Hf).
+  intros Hcontr phi Gamma a T f B HG; destruct (wf_glue_inv _ _ _ _ _ _ HG) as (HB & HT & Hf).
   assert (HC1 : wf_ctx phi (B :: Gamma)) by (apply Typing.C_cons; [exact (wf_ty_wf_ctx _ _ _ HB) | exact HB]).
   assert (HG1 : wf_ty phi (B :: Gamma) (TGlue a (ty_ren S T) (tm_ren S f) (ty_ren S B)))
     by exact (wf_ty_weaken _ _ _ _ HG HC1).
@@ -160,7 +171,7 @@ Proof.
   set (X := hfiber (TGlue a (ty_ren S T) (tm_ren S f) (ty_ren S B)) (ty_ren S B) (unglue_fun a (tm_ren S f)) (var 0)) in *.
   pose proof (IdentityEquivTyping.contractible_wf _ _ _ HX) as HCX.
   unfold is_equiv, IdentityEquiv.is_equiv; rewrite unglue_fun_ren.
-  change (has_ty phi Gamma (unglue_is_equiv a T f B) (TPi B (contractible X))).
+  change (has_ty phi Gamma (unglue_is_equiv_with c a T f B) (TPi B (contractible X))).
   pose proof (has_ty_unglue_centre _ _ _ _ _ _ _ HG1 Hv1) as Hc; fold X in Hc.
   assert (HC2 : wf_ctx phi (X :: B :: Gamma)) by (apply Typing.C_cons; [exact HC1 | exact HX]).
   assert (HG2 : wf_ty phi (X :: B :: Gamma)
@@ -176,18 +187,26 @@ Proof.
       (ty_ren S (ty_ren S B)) (tm_ren S (unglue_fun a (tm_ren S f))) (var 1))
       by (unfold X; apply ComGlueLaws.ty_ren_hfiber).
     rewrite <- EX; apply Typing.T_var; [exact HC2 | constructor]. }
-  pose proof (unglue_contr_typed _ _ _ _ _ _ _ _ HG2 Hv2 Hy2) as Hl.
+  pose proof (Hcontr _ _ _ _ _ _ _ _ HG2 Hv2 Hy2) as Hl.
   assert (EX : ty_ren S X = hfiber (TGlue a (ty_ren S (ty_ren S T)) (tm_ren S (tm_ren S f)) (ty_ren S (ty_ren S B)))
     (ty_ren S (ty_ren S B)) (unglue_fun a (tm_ren S (tm_ren S f))) (var 1)).
   { rewrite <- unglue_fun_ren; unfold X; apply ComGlueLaws.ty_ren_hfiber. }
   rewrite <- EX in Hl.
   try rewrite contractible_def in HCX |- *; unfold contractible in HCX |- *.
   destruct (wf_sigma_inv _ _ _ _ HCX) as [_ HP].
-  unfold unglue_is_equiv; apply Typing.T_lam; [exact HB | exact HCX |].
+  unfold unglue_is_equiv_with; apply Typing.T_lam; [exact HB | exact HCX |].
   apply Typing.T_pair; [exact HX | exact HP | exact Hc |].
   rewrite <- contr_snd_ty, unglue_centre_ren.
   apply Typing.T_lam; [exact HX | exact (Presupposition.has_ty_wf_ty _ _ _ _ Hl) | exact Hl].
 Qed.
+
+Definition unglue_is_equiv (a : cof) (T : ty) (f : tm) (B : ty) : tm :=
+  unglue_is_equiv_with unglue_contr a T f B.
+
+Lemma unglue_is_equiv_typed phi Gamma a T f B :
+  wf_ty phi Gamma (TGlue a T f B) ->
+  has_ty phi Gamma (unglue_is_equiv a T f B) (is_equiv (TGlue a T f B) B (unglue_fun a f)).
+Proof. exact (unglue_is_equiv_with_typed unglue_contr unglue_contr_typed phi Gamma a T f B). Qed.
 
 (** [unglue] paired with that proof: an equivalence from the Glue type to its base. *)
 Definition unglue_equiv (a : cof) (T : ty) (f : tm) (B : ty) : tm :=
