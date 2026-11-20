@@ -24,7 +24,6 @@ Done parts: `git log -- theories/MLTTTarget/Levels`.
 - (l3) The signature and the judgments, split:
   - (l3c) The Stab, Safe and Norm cells, each from D5-Sig's at an
     instance, split:
-    - (l3c3) Safe: subject reduction.
     - (l3c4) Norm: weak-head normalisation.
 - (l4) A sound checker: inference and checking on fuel, types
   compared in decoded form up to levels by (l1)'s entailment, codes

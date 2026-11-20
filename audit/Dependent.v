@@ -1053,6 +1053,15 @@ Print Assumptions Loquat.MLTTTarget.Levels.LevelSigWeakening.ptm_sig_wk.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelSigWeakening.pconv_ty_sig_wk.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelSigWeakening.pconv_tm_sig_wk.
 
+From Loquat.MLTTTarget.Levels Require LevelReduction.
+
+Print Assumptions Loquat.MLTTTarget.Levels.LevelReduction.psubject_reduction.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelReduction.psubject_reduction_raw.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelReduction.psubject_reduction_type.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelReduction.psubject_reduction_type_raw.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelReduction.psubject_reduction_inst.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelReduction.pred_star_inst.
+
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 
 From Loquat.MLTTSigmaId_WeakJ Require Syntax.All DeclarativeInduction
