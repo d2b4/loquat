@@ -11,8 +11,9 @@ build, `scripts/check_standards.py`, `scripts/check_map.py`, the
 checks' own fixtures, the search skill's tests and the assumption
 audit. The scripts fail on a missing header field or ledger row, an
 axiom or an unmarked `Admitted`, a `Defined.` without its comment, an
-import outside the import table, a duplicate or copied file that no
-list file holds, a plan line that says a part landed, a map row over
+import outside the import table, a duplicate or copied file or a
+top-level lemma stated twice in one system that no list file holds, a
+plan line that says a part landed, a map row over
 the notes limit, a `present` cell without its audit entries and
 certificates, and a headline theorem that depends on an axiom.
 

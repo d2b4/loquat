@@ -110,7 +110,7 @@ Proof.
     apply (T_glue _ _ _ _ _ _ _ _ HW Hu Ht).
     apply (E_trans _ _ _ abort); [| apply E_sym]; apply E_absurd;
       first [exact Hbot' | exact Hft | exact (has_ty_cof_weaken _ _ _ _ _ Hu)].
-  - destruct (whd_ok _ _ _ HA) as (HW & EW).
+  - destruct (whd_eq_hyp _ _ _ HA) as (HW & EW).
     destruct (glue_view (whd phi A)) as [(a' & T' & f' & B' & EV) | NG].
     + pose proof (glue_check_inv phi Gamma a t u A _ _ _ _ Hp Na EV) as Inv.
       rewrite EV in HW, EW.
@@ -153,7 +153,7 @@ Proof.
     apply W_glue; [exact (W_bool _ _ HG) | exact (W_bool _ _ HG') | exact Hf].
   - destruct (ig _ HG) as [[P [HP Hpr]] | N];
       [| right; intros X (Y & (T & B & _ & _ & Hg) & _)%has_ty_inv; exact (N _ Hg)].
-    destruct (whd_ok _ _ _ (has_ty_wf_ty _ _ _ _ HP)) as (HW & EW).
+    destruct (whd_eq_hyp _ _ _ (has_ty_wf_ty _ _ _ _ HP)) as (HW & EW).
     destruct (glue_view (whd phi P)) as [(a' & T' & f' & B' & EV) | NG].
     + pose proof (fun X => unglue_infer_inv phi Gamma a f g P X _ _ _ _ Hp Na EV Hpr) as Inv.
       rewrite EV in HW, EW.

@@ -74,6 +74,10 @@ OTHER_FROZEN = "scripts/duplicate-exceptions-other.txt"
 # Near-copies across the cubical rungs, each with what in its proofs
 # changes (systems-and-layers.md, the same decision).
 NEAR_COPIES = "scripts/near-copies.txt"
+# Top-level lemmas of one system stated twice, kept on purpose, each
+# group with its reason (review of section 7 of 2026-11-20, the second
+# finding of a lemma restated in C5). The list only shrinks.
+STATEMENTS = "scripts/duplicate-statements.txt"
 # The cubical rungs, each extending the one before it.
 CUBICAL_CHAIN = ["CartesianInterval", "CartesianPaths", "CartesianPiSigma",
                  "CartesianGlue", "CartesianCircle", "CartesianUniverses",
@@ -422,6 +426,42 @@ class Checker:
     # file of a lower rung, as difflib matches whole lines, and is not
     # identical to it apart from header and imports, which the
     # duplicate check covers. A warning, unless NEAR_COPIES lists it.
+    def check_statements(self, systems):
+        """Two top-level lemmas of one system with the same statement
+        after their binders fail, unless a line of STATEMENTS names the
+        group, its members `<file>:<name>` in sorted order, then why."""
+        listed = {}
+        if os.path.isfile(self.path(STATEMENTS)):
+            for line in read_lines(self.path(STATEMENTS))[0]:
+                if not line or line.startswith("#"):
+                    continue
+                words = line.split()
+                members = [w for w in words if re.match(r"theories/\S+\.v:\S+$", w)]
+                key = " ".join(members)
+                listed[key] = False
+                if len(words) == len(members):
+                    self.report(f"{STATEMENTS} lists '{key}' with no reason")
+        for sys_name in systems:
+            groups = {}
+            for d, subdirs, names in sorted(os.walk(self.path(os.path.join("theories", sys_name)))):
+                for n in sorted(names):
+                    if n.endswith(".v"):
+                        f = os.path.relpath(os.path.join(d, n), self.root)
+                        for name, text in top_statements(read_lines(self.path(f))[0]):
+                            groups.setdefault(text, []).append(f"{f}:{name}")
+            for text in sorted(groups):
+                if len(groups[text]) < 2:
+                    continue
+                key = " ".join(collated(groups[text]))
+                if key in listed:
+                    listed[key] = True
+                else:
+                    self.report(f"{key} state the same lemma; use the first, "
+                                f"or give the reason in {STATEMENTS}")
+        for key, used in listed.items():
+            if not used:
+                self.report(f"{STATEMENTS} lists '{key}', which no longer states one lemma twice")
+
     def check_near_copies(self, bodies):
         listed = {}
         if os.path.isfile(self.path(NEAR_COPIES)):
@@ -615,6 +655,62 @@ def declarations(lines):
                 yield "".join(q + "." for q in stack if q is not None) + name
 
 
+def statement_end(text):
+    """The index of the colon after a statement's binders: the first one
+    outside brackets that is not part of `:=` or `::`, or -1."""
+    depth = 0
+    for i, c in enumerate(text):
+        if c in "([{":
+            depth += 1
+        elif c in ")]}":
+            depth -= 1
+        elif (c == ":" and depth == 0 and text[i + 1:i + 2] not in ("=", ":")
+              and text[i - 1:i] != ":"):
+            return i
+    return -1
+
+
+def top_statements(lines):
+    """Each top-level lemma's name and statement after its binders,
+    whitespace collapsed: Lemma, Theorem and Corollary outside every
+    section and module, up to its `Proof`. Lines inside comments that
+    open on a line of their own are skipped, as by `declarations`."""
+    depth = 0
+    in_comment = False
+    current = None
+    for line in lines + ["Proof."]:
+        if in_comment:
+            in_comment = "*)" not in line
+            continue
+        if current is not None:
+            m = re.search(r"(^|\s)Proof\b", line)
+            if m is None:
+                current[1].append(line)
+                continue
+            current[1].append(line[:m.start()])
+            name, parts = current
+            current = None
+            text = re.sub(r"\(\*.*?\*\)", " ", " ".join(parts), flags=re.S)
+            text = " ".join(text.split()).rstrip(".").rstrip()
+            colon = statement_end(text)
+            if colon >= 0 and text[colon + 1:].strip():
+                yield name, text[colon + 1:].strip()
+        if re.match(rf"{SP}*\(\*", line) and "*)" not in line:
+            in_comment = True
+            continue
+        if re.match(rf"{SP}*(Module|Section){SP}+", line) and ":=" not in line:
+            depth += 1
+            continue
+        if re.match(rf"{SP}*End{SP}+[^ \t\n\r\f\v.]+{SP}*\.", line):
+            depth = max(0, depth - 1)
+            continue
+        m = re.match(r"(Lemma|Theorem|Corollary)\s+([^ \t:({@`.]+)(.*)", line)
+        if m and depth == 0:
+            current = (m.group(2), [m.group(3)])
+            if re.search(r"(^|\s)Proof\b", m.group(3)):
+                current = None
+
+
 # The names a file brings by `Include` of a module outside its own
 # directory, such as a route (b) file's `Include` of a LibCubical functor
 # (backlog line of 2026-11-13): each declaration of the included module,
@@ -751,6 +847,7 @@ def run(root, system_imports=SYSTEM_IMPORTS):
     checker.check_notices()
     checker.check_ledger(vfiles)
     checker.check_duplicates(systems, bodies)
+    checker.check_statements(systems)
     checker.check_near_copies(bodies)
     checker.check_near_pairs(bodies)
     checker.check_plans()

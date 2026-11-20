@@ -45,5 +45,10 @@ standards: theories/STLC/Copy5.v is identical to theories/Cost/Copy6.v apart fro
 standards: scripts/duplicate-exceptions.txt lists 'name STLC no_reason', which is no longer a duplicate
 standards: scripts/duplicate-exceptions.txt lists 'name STLC gone', which is no longer a duplicate
 standards: scripts/duplicate-exceptions.txt lists 'identical theories/STLC/A.v theories/Cost/B.v', which is no longer a duplicate
+standards: scripts/duplicate-statements.txt lists 'theories/STLC/Gone.v:c theories/STLC/Gone.v:d' with no reason
+standards: theories/STLC/Long.v:long_admitted theories/STLC/Stuck.v:stuck state the same lemma; use the first, or give the reason in scripts/duplicate-statements.txt
+standards: theories/STLC/Decls.v:dup_a theories/STLC/Decls.v:listed_dup theories/STLC/Decls2.v:commented theories/STLC/Decls2.v:dup_a theories/STLC/Decls2.v:inner theories/STLC/Decls2.v:listed_dup theories/STLC/Decls2.v:sec_lemma state the same lemma; use the first, or give the reason in scripts/duplicate-statements.txt
+standards: scripts/duplicate-statements.txt lists 'theories/STLC/Gone.v:a theories/STLC/Gone.v:b', which no longer states one lemma twice
+standards: scripts/duplicate-statements.txt lists 'theories/STLC/Gone.v:c theories/STLC/Gone.v:d', which no longer states one lemma twice
 standards: docs/plans/example.md:5 says a part landed: delete the part and let the commit message record it
 status 1

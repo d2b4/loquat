@@ -83,7 +83,7 @@ Defined. (* computes: a decider, run by reduction *)
 Definition check_plam phi t : checks (cshift_ctx phi) t -> checks phi (plam t).
 Proof.
   intros ct Gamma A HG HA; pose proof (wf_ctx_dshift _ _ HG) as HG'.
-  destruct (whd_ok _ _ _ HA) as (HW & EW).
+  destruct (whd_eq_hyp _ _ _ HA) as (HW & EW).
   destruct (path_view (whd phi A)) as [(A1 & a0 & a1 & EV) | NP].
   - rewrite EV in HW, EW.
     destruct (wf_path_inv _ _ _ _ _ HW) as (HA1 & H0 & H1).
@@ -119,7 +119,7 @@ Proof.
   { intros A1 B1 HAB; destruct (wf_pi_inv _ _ _ _ HAB) as [HA1 HB1].
     destruct (ct _ B1 (C_cons _ _ _ HG HA1) HB1) as [Ht | N]; [left; now apply T_lam |].
     right; intros H; exact (N (lam_inv_hyp _ _ _ _ _ H)). }
-  destruct (whd_ok _ _ _ HA) as (HW & EW).
+  destruct (whd_eq_hyp _ _ _ HA) as (HW & EW).
   destruct (pi_view (whd phi A)) as [(A1 & B1 & EV) | NP].
   - rewrite EV in HW, EW; destruct (Hpi _ _ HW) as [H | N].
     + left; exact (T_conv _ _ _ _ _ H (TE_sym _ _ _ _ EW)).
@@ -140,7 +140,7 @@ Proof.
       [| right; intros H; exact (N (proj1 (pair_inv_hyp _ _ _ _ _ _ H)))].
     destruct (cv _ (ty_subst1 u B1) HG (wf_ty_subst1 _ _ _ _ _ HG HB1 Hu)) as [Hv | N];
       [left; now apply T_pair | right; intros H; exact (N (proj2 (pair_inv_hyp _ _ _ _ _ _ H)))]. }
-  destruct (whd_ok _ _ _ HA) as (HW & EW).
+  destruct (whd_eq_hyp _ _ _ HA) as (HW & EW).
   destruct (sigma_view (whd phi A)) as [(A1 & B1 & EV) | NS].
   - rewrite EV in HW, EW; destruct (Hsig _ _ HW) as [H | N].
     + left; exact (T_conv _ _ _ _ _ H (TE_sym _ _ _ _ EW)).

@@ -34,7 +34,7 @@ Proof.
   destruct (it _ HG) as [[T HTp] | N];
     [| right; intros X (Y & (A & B & Ht & _) & _)%has_ty_inv; exact (N _ Ht)].
   pose proof (proj1 HTp) as HT; pose proof (proj2 HTp) as Hp.
-  destruct (whd_ok _ _ _ (has_ty_wf_ty _ _ _ _ HT)) as (HW & EW).
+  destruct (whd_eq_hyp _ _ _ (has_ty_wf_ty _ _ _ _ HT)) as (HW & EW).
   destruct (pi_view (whd phi T)) as [(A & B & EV) | NP].
   - rewrite EV in HW, EW; pose proof (proj1 (wf_pi_inv _ _ _ _ HW)) as HA.
     destruct (cu _ A HG HA) as [Hu | N].
@@ -64,7 +64,7 @@ Proof.
   destruct (it _ HG) as [[T HTp] | N];
     [| right; intros X (Y & (B & Ht) & _)%has_ty_inv; exact (N _ Ht)].
   pose proof (proj1 HTp) as HT; pose proof (proj2 HTp) as Hp.
-  destruct (whd_ok _ _ _ (has_ty_wf_ty _ _ _ _ HT)) as (HW & EW).
+  destruct (whd_eq_hyp _ _ _ (has_ty_wf_ty _ _ _ _ HT)) as (HW & EW).
   destruct (sigma_view (whd phi T)) as [(A & B & EV) | NS].
   - rewrite EV in HW, EW; left; exists A; split.
     + exact (T_fst _ _ _ _ _ (T_conv _ _ _ _ _ HT EW)).
@@ -84,7 +84,7 @@ Proof.
   destruct (it _ HG) as [[T HTp] | N];
     [| right; intros X (Y & (A & B & Ht & _) & _)%has_ty_inv; exact (N _ Ht)].
   pose proof (proj1 HTp) as HT; pose proof (proj2 HTp) as Hp.
-  destruct (whd_ok _ _ _ (has_ty_wf_ty _ _ _ _ HT)) as (HW & EW).
+  destruct (whd_eq_hyp _ _ _ (has_ty_wf_ty _ _ _ _ HT)) as (HW & EW).
   destruct (sigma_view (whd phi T)) as [(A & B & EV) | NS].
   - rewrite EV in HW, EW; pose proof (T_conv _ _ _ _ _ HT EW) as HT'.
     left; exists (ty_subst1 (fst t) B); split.
@@ -106,7 +106,7 @@ Proof.
   destruct (it _ HG) as [[T HTp] | N];
     [| right; intros X (Y & (A & a0 & a1 & Ht & _) & _)%has_ty_inv; exact (N _ Ht)].
   pose proof (proj1 HTp) as HT; pose proof (proj2 HTp) as Hp.
-  destruct (whd_ok _ _ _ (has_ty_wf_ty _ _ _ _ HT)) as (HW & EW).
+  destruct (whd_eq_hyp _ _ _ (has_ty_wf_ty _ _ _ _ HT)) as (HW & EW).
   destruct (path_view (whd phi T)) as [(A & a0 & a1 & EV) | NP].
   - rewrite EV in HW, EW; pose proof (T_conv _ _ _ _ _ HT EW) as HT'.
     left; exists (ty_dsubst1 r A); split.

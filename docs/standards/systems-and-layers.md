@@ -159,6 +159,14 @@ allows.
   gives the reason: the name is kept as an adapted source has it, or
   names two notions. `name` lines are not frozen, and a line with no
   reason fails.
+- **Duplicate statements.** Two lemmas of one directory, outside every
+  section and module, whose statements after their binders are the
+  same text fail, unless a line of `duplicate-statements.txt` names
+  the group with its reason, such as two proofs of one headline
+  theorem that an experiment compares. The list only shrinks. A
+  lemma stated under a row's aliases is the same lemma: the existing
+  one rewrites there too (review of section 7 of 2026-11-20, the
+  second finding of a lemma restated in C5).
 - **Identical files.** Two files under `theories/` that are identical
   apart from their headers and imports fail, unless an `identical`
   line of `duplicate-exceptions.txt` holds the pair. A file with

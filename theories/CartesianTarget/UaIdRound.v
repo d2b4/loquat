@@ -158,15 +158,15 @@ Proof.
   pose proof (ElimEqTyping.wf_ty_singleton _ _ _ _ HG HA Ha1) as HS.
   destruct (wf_sigma_inv _ _ _ _ HS) as [_ HP].
   assert (Hq' : has_ty phi Gamma q (ty_subst1 u (TId (ty_ren S A) (var 0) (tm_ren S a1))))
-    by (rewrite singleton_snd_subst1; exact Hq).
+    by (rewrite ScontrTyping.singleton_fam_subst; exact Hq).
   pose proof (singleton_fst_beta _ _ _ _ _ _ HA Ha1 Hu Hq) as Ef.
   assert (TE : ty_eq phi Gamma (TId A u a1) (TId A (fst (pair u q)) a1))
     by (apply Typing.TE_id; [apply Typing.TE_refl, HA | apply E_sym, Ef | apply Typing.E_refl, Ha1]).
   split.
   - pose proof (Typing.T_pair _ _ _ _ _ _ HA HP Hu Hq') as Hp.
-    pose proof (Typing.T_snd _ _ _ _ _ Hp) as H; rewrite singleton_snd_subst1 in H; exact H.
+    pose proof (Typing.T_snd _ _ _ _ _ Hp) as H; rewrite ScontrTyping.singleton_fam_subst in H; exact H.
   - pose proof (Typing.E_snd_beta _ _ _ _ _ _ HA HP Hu Hq') as E.
-    rewrite singleton_snd_subst1 in E; exact (Typing.E_conv _ _ _ _ _ _ E TE).
+    rewrite ScontrTyping.singleton_fam_subst in E; exact (Typing.E_conv _ _ _ _ _ _ E TE).
 Qed.
 
 (** The two sides of the round trip's type, at equal arguments. *)
@@ -196,7 +196,7 @@ Proof.
   assert (Hv : has_ty phi (singleton A a1 :: Gamma) (var 0) (singleton (ty_ren S A) (tm_ren S a1)))
     by (rewrite <- TypingLaws.ty_ren_singleton; apply Typing.T_var; [exact HC1 | constructor]).
   pose proof (Typing.T_fst _ _ _ _ _ Hv) as Hf.
-  pose proof (Typing.T_snd _ _ _ _ _ Hv) as Hs; rewrite singleton_snd_subst1 in Hs.
+  pose proof (Typing.T_snd _ _ _ _ _ Hv) as Hs; rewrite ScontrTyping.singleton_fam_subst in Hs.
   pose proof (id_to_path_typed _ _ _ _ _ _ HA1 Hf Ha11 Hs) as Hp.
   assert (HI : wf_ty phi (singleton A a1 :: Gamma) (TId (ty_ren S A) (fst (var 0)) (tm_ren S a1)))
     by (apply Typing.W_id; assumption).

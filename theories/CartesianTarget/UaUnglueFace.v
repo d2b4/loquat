@@ -170,15 +170,6 @@ Proof.
   rewrite ty_dsubst1_fill in E; exact E.
 Qed.
 
-(** A path weakened past a fresh dimension. *)
-Lemma path_dshift_ty A a0 a1 :
-  ty_dshift (TPath (ty_dshift A) a0 a1) = TPath (ty_dshift (ty_dshift A)) (tm_dshift a0) (tm_dshift a1).
-Proof.
-  transitivity (Syntax.TPath (Syntax.ty_dsubst (Syntax.dup Syntax.dshift) (Syntax.ty_dshift A))
-    (tm_dshift a0) (tm_dshift a1)); [reflexivity |].
-  rewrite ty_dsubst_up_shift; reflexivity.
-Qed.
-
 (** A path at a fresh dimension [i], where [i = 0] and where [i = 1]. *)
 Lemma papp_shift_end0 phi Gamma A a0 a1 p :
   has_ty phi Gamma p (TPath (ty_dshift A) a0 a1) ->
@@ -186,7 +177,7 @@ Lemma papp_shift_end0 phi Gamma A a0 a1 p :
     (tm_dshift a0) (ty_dshift A).
 Proof.
   intros Hp; apply (E_trans _ _ _ _ _ _ (papp_shift_cof _ _ _ _ _ _ d0 Hp)).
-  pose proof (has_ty_dshift _ _ _ _ Hp) as H; rewrite path_dshift_ty in H.
+  pose proof (has_ty_dshift _ _ _ _ Hp) as H; rewrite ScontrData.ty_dshift_path in H.
   pose proof (Typing.E_papp0 _ _ _ _ _ _ (has_ty_cof_weaken _ (ceq (dvar 0) d0) _ _ _ H)) as E.
   rewrite ty_dsubst1_shift in E; exact E.
 Qed.
@@ -197,7 +188,7 @@ Lemma papp_shift_end1 phi Gamma A a0 a1 p :
     (tm_dshift a1) (ty_dshift A).
 Proof.
   intros Hp; apply (E_trans _ _ _ _ _ _ (papp_shift_cof _ _ _ _ _ _ d1 Hp)).
-  pose proof (has_ty_dshift _ _ _ _ Hp) as H; rewrite path_dshift_ty in H.
+  pose proof (has_ty_dshift _ _ _ _ Hp) as H; rewrite ScontrData.ty_dshift_path in H.
   pose proof (Typing.E_papp1 _ _ _ _ _ _ (has_ty_cof_weaken _ (ceq (dvar 0) d1) _ _ _ H)) as E.
   rewrite ty_dsubst1_shift in E; exact E.
 Qed.

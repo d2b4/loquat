@@ -1,0 +1,3 @@
+# A fixture list.
+theories/STLC/Gone.v:a theories/STLC/Gone.v:b gone from the tree
+theories/STLC/Gone.v:c theories/STLC/Gone.v:d

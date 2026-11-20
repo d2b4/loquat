@@ -30,15 +30,6 @@ Lemma ty_inst_wk tau delta T :
   ty_ren S (ty_subst tau (ty_dsubst delta T)).
 Proof. rewrite <- (ty_later dvar S tau delta T), ty_dsubst_id; reflexivity. Qed.
 
-(** A term under the binder of a substitution moved past its variable. *)
-Lemma tm_motive_eq t tau delta : tm_subst (scons (var 0) (fun n => tm_ren S (tm_dsubst dvar (tau n))))
-  (tm_dsubst (dcomp dvar delta) t) = tm_subst (up tau) (tm_dsubst delta t).
-Proof.
-  assert (E : tm_dsubst (dcomp dvar delta) t = tm_dsubst delta t).
-  { transitivity (tm_dsubst dvar (tm_dsubst delta t)); [rewrite tm_dsubst_comp; reflexivity | apply tm_dsubst_id]. }
-  rewrite E; apply tm_subst_ext; intros [| n]; [reflexivity |]; cbn; rewrite tm_dsubst_id; reflexivity.
-Qed.
-
 (** * Under a reflected variable *)
 
 Section Var.

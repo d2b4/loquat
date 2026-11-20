@@ -115,11 +115,6 @@ Proof.
   destruct T; first [left; now do 4 eexists | right; discriminate].
 Defined. (* data: a witness in Type; matches and projections on it reduce *)
 
-(** A type and its reading, both well formed. *)
-Lemma whd_ok phi Gamma A :
-  wf_ty phi Gamma A -> wf_ty phi Gamma (whd phi A) /\ ty_eq phi Gamma A (whd phi A).
-Proof. intros HA; destruct (whd_eq_hyp _ _ _ HA) as [HW E]; split; [exact HW | exact E]. Qed.
-
 (** * Variables *)
 
 Fixpoint lookup (Gamma : list ty) (n : nat) : option ty :=

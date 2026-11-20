@@ -1,0 +1,7 @@
+# Top-level lemmas of one system with the same statement after their
+# binders, kept on purpose (scripts/check_standards.py, check of the
+# review of section 7 of 2026-11-20). A line names one group, its
+# members `<file>:<name>` in sorted order, then the reason. A new group
+# takes a line only for a reason of this kind: two proofs of one
+# headline theorem that an experiment compares.
+theories/CartesianPiSigma/Consistency.v:consistency theories/CartesianPiSigma/ConsistencyNbe.v:consistency_nbe two proofs of C1c's consistency, by the model of closed terms and by normalization, compared by the experiment docs/experiments/consistency-from-dec.md

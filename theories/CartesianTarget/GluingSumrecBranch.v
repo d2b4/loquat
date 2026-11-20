@@ -20,6 +20,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
+From Loquat.CartesianTarget Require GluingCodeBind.
 From Loquat.CartesianTarget Require Import GluingSumrecMotive GluingBranch GluingReflect GluingSumRules
   GluingWeaken NbeRbSum NbeSumVar NbeSemSumrecNe NbeSemSum NbeSemSumrecBranch NbeSemNatrecNe NbeRegularRead SubstOrder.
 Import ListNotations.
@@ -207,7 +208,7 @@ Section Branch.
       by (intros t; rewrite (tm_subst_ext t _ var up_var); apply tm_subst_id).
     rewrite (ty_subst_id (spart bp A B)), ty_subst_up_var, !Ut in Hrb.
     destruct (Hrb PX) as (t & H0 & H1).
-    pose proof (gl_reify _ _ _ _ _ _ _ _ _ GI G3 Yb Pb' H0) as Nt; rewrite tm_motive_eq in Nt.
+    pose proof (gl_reify _ _ _ _ _ _ _ _ _ GI G3 Yb Pb' H0) as Nt; rewrite GluingCodeBind.tm_inst_var0 in Nt.
     exists t; split; [exact H1 | exact Nt].
   Qed.
 End Branch.

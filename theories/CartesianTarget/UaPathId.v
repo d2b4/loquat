@@ -69,16 +69,6 @@ Proof.
   rewrite ty_subst1_shift, tm_subst1_shift; reflexivity.
 Qed.
 
-(** The singleton's second component at [x := u]: [Id A u a1]. *)
-Lemma singleton_snd_subst1 A a1 u :
-  ty_subst1 u (TId (ty_ren S A) (var 0) (tm_ren S a1)) = TId A u a1.
-Proof.
-  unfold ty_ren, tm_ren, var, ty_subst1, Syntax.ty_subst1; cbn [Syntax.ty_subst Syntax.tm_subst].
-  change (Syntax.ty_subst (Syntax.scons u Syntax.var) (Syntax.ty_ren S A)) with (ty_subst1 u (ty_ren S A)).
-  change (Syntax.tm_subst (Syntax.scons u Syntax.var) (Syntax.tm_ren S a1)) with (tm_subst1 u (tm_ren S a1)).
-  rewrite ty_subst1_shift, tm_subst1_shift; reflexivity.
-Qed.
-
 (** [fst (a, q)] is [a] in the singleton. *)
 Lemma singleton_fst_beta phi Gamma A a1 u q :
   wf_ty phi Gamma A -> has_ty phi Gamma a1 A -> has_ty phi Gamma u A -> has_ty phi Gamma q (TId A u a1) ->
@@ -87,7 +77,7 @@ Proof.
   intros HA Ha1 Hu Hq; pose proof (Presupposition.has_ty_wf_ctx _ _ _ _ Ha1) as HC.
   pose proof (ElimEqTyping.wf_ty_singleton _ _ _ _ HC HA Ha1) as HS.
   destruct (wf_sigma_inv _ _ _ _ HS) as [_ HP].
-  apply (Typing.E_fst_beta _ _ _ _ _ _ HA HP Hu); rewrite singleton_snd_subst1; exact Hq.
+  apply (Typing.E_fst_beta _ _ _ _ _ _ HA HP Hu); rewrite ScontrTyping.singleton_fam_subst; exact Hq.
 Qed.
 
 Lemma path_motive_wf phi Gamma A a1 :
