@@ -22,7 +22,7 @@
     License: MIT. *)
 
 From Loquat.CartesianTarget Require Import WeakGlueTyping UaWeakGlue UaUnglue UaFiberExtend.
-From Loquat.CartesianTarget Require RowWeakGlueTyping Typing UaTyping DimStability ComGlueLaws
+From Loquat.CartesianTarget Require RowWeakGlueTyping Typing UaTyping ComGlueLaws
   ComLaws IsEquivTyping Presupposition.
 
 Import Loquat.CartesianTarget.RowWeakGlueTyping.R.
@@ -89,53 +89,14 @@ Proof.
   pose proof (has_ty_unglue_centre _ _ _ _ _ _ _ HG Hv) as Hc.
   pose proof (hfiber_wf _ _ _ _ _ _ HG HB (has_ty_unglue_fun _ _ _ _ _ _ HG) Hv) as HF.
   set (F := hfiber (TGlue a T f B) B (unglue_fun a f) v) in *.
-  pose proof (wf_ty_dshift _ _ _ HF) as HF'.
-  pose proof (has_ty_dshift _ _ _ _ Hc) as Hc'; pose proof (has_ty_dshift _ _ _ _ Hy) as Hy'.
+  pose proof (UaTyping.ua_split_typed _ _ _ _ _ HF Hc Hy) as Hx.
   assert (HG' : wf_ty (cshift_ctx phi) (dshift_ctx Gamma)
     (TGlue (cshift a) (ty_dshift T) (tm_dshift f) (ty_dshift B))) by exact (wf_ty_dshift _ _ _ HG).
   pose proof (has_ty_dshift _ _ _ _ Hv) as Hv'.
-  set (p := cshift_ctx phi) in *; set (G := dshift_ctx Gamma) in *.
-  set (c0 := UaTyping.ua_c0) in *; set (c1 := UaTyping.ua_c1) in *.
-  assert (Hx : has_ty (cor c0 c1 :: p) G (tsplit c0 (tm_dshift (unglue_centre a f B v)) c1 (tm_dshift y))
-    (ty_dshift F)).
-  { apply Typing.T_split; [apply E_hyp; now left | eapply wf_ty_incl; [exact HF' | inc_cof] |
-      eapply has_ty_incl; [exact Hc' | inc_cof] | eapply has_ty_incl; [exact Hy' | inc_cof] |].
-    apply (E_trans _ _ _ abort); [| apply E_sym]; apply E_absurd; try apply UaTyping.ua_bot.
-    all: eapply has_ty_incl; [eassumption | inc_cof]. }
-  unfold F in Hx, HF'; rewrite unglue_fiber_dshift in Hx, HF'.
+  unfold F in Hx; rewrite unglue_fiber_dshift in Hx.
   destruct (fib_extend_typed _ _ _ _ _ _ _ _ _ HG' Hv' Hx) as [Hb Eb].
   rewrite <- unglue_fiber_dshift in Hb, Eb, Hx; fold F in Hb, Eb, Hx.
-  set (x := tsplit c0 (tm_dshift (unglue_centre a f B v)) c1 (tm_dshift y)) in *.
-  set (b := fib_extend _ _ _ _ _ _ x) in *.
-  assert (Hend : forall r, entails phi (cor (ceq r d0) (ceq r d1)) ->
-    has_ty phi Gamma (tsplit (ceq r d0) (unglue_centre a f B v) (ceq r d1) y) F /\
-    tm_eq phi Gamma (tm_dsubst1 r b) (tsplit (ceq r d0) (unglue_centre a f B v) (ceq r d1) y) F).
-  { intros r Hr.
-    pose proof (proj1 (proj2 (proj2 DimStability.judg_dsubst)) _ _ _ _ Hx (dscons r dvar)) as Hx0.
-    pose proof (proj2 (proj2 (proj2 (proj2 DimStability.judg_dsubst))) _ _ _ _ _ Eb (dscons r dvar)) as Eb0.
-    unfold p, G in Hx0, Eb0; cbn [List.map] in Hx0, Eb0; rewrite cshift_ctx_dsubst1, dshift_ctx_dsubst1 in Hx0, Eb0.
-    assert (Ex : Syntax.tm_dsubst (dscons r dvar) x = tsplit (ceq r d0) (unglue_centre a f B v) (ceq r d1) y).
-    { unfold x, c0, c1, UaTyping.ua_c0, UaTyping.ua_c1, tsplit.
-      cbn [Syntax.tm_dsubst Syntax.csubst Syntax.dsubst dscons].
-      now rewrite !UaTyping.ua_dsubst1_shift. }
-    assert (Ec : Syntax.csubst (dscons r dvar) (cor c0 c1) = cor (ceq r d0) (ceq r d1)) by reflexivity.
-    change (Syntax.ty_dsubst (dscons r dvar) (ty_dshift F)) with (ty_dsubst1 r (ty_dshift F)) in Hx0, Eb0.
-    change (Syntax.tm_dsubst (dscons r dvar) b) with (tm_dsubst1 r b) in Eb0.
-    rewrite ty_dsubst1_shift, Ex, Ec in Hx0, Eb0.
-    split; [exact (has_ty_cof_le _ _ _ _ Hx0 _ (cof_le_cut _ _ Hr)) |].
-    exact (KanSystems.tm_eq_cof_le _ _ _ _ _ _ Eb0 (cof_le_cut _ _ Hr)). }
-  assert (H0 : entails phi (cor (ceq d0 d0) (ceq d0 d1))).
-  { apply (CartesianInterval_Conj.Stability.entails_le nil); [apply CartesianInterval_Conj.Decision.decide_sound; reflexivity |].
-    apply CartesianInterval_Conj.Stability.cof_le_incl; intros ? []. }
-  assert (H1 : entails phi (cor (ceq d1 d0) (ceq d1 d1))).
-  { apply (CartesianInterval_Conj.Stability.entails_le nil); [apply CartesianInterval_Conj.Decision.decide_sound; reflexivity |].
-    apply CartesianInterval_Conj.Stability.cof_le_incl; intros ? []. }
-  change (has_ty phi Gamma (plam b) (TPath (ty_dshift F) (unglue_centre a f B v) y)).
-  apply Typing.T_plam; [exact (wf_ty_dshift _ _ _ HF) | exact Hb | |]; rewrite ty_dsubst1_shift.
-  - destruct (Hend d0 H0) as [Hs E].
-    apply (E_trans _ _ _ _ _ _ E), E_split_l; [exact Hs | apply CartesianInterval_Conj.Entailment.E_refl].
-  - destruct (Hend d1 H1) as [Hs E].
-    apply (E_trans _ _ _ _ _ _ E), E_split_r; [exact Hs | apply CartesianInterval_Conj.Entailment.E_refl].
+  exact (UaTyping.plam_split_typed _ _ _ _ _ _ HF Hx Hb Eb).
 Qed.
 
 

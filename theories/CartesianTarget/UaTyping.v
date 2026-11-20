@@ -5,7 +5,10 @@
     typed as a path from [a] to [b] ([ua_typed]). C5's Glue type takes
     one cofibration, so the two faces are one disjunction, and the line's
     code and equivalence are splits over it. Batch 1 of the experiment
-    "Univalence in C5" (docs/experiments/univalence-c5.md).
+    "Univalence in C5" (docs/experiments/univalence-c5.md). The last
+    section types a line whose ends are given on the faces
+    [(i = 0) ∨ (i = 1)] as a path ([plam_ends_typed],
+    [plam_split_typed]), for the lines of the later Ua files.
 
     Source: Written here, following Cohen, Coquand, Huber and Mörtberg,
     Cubical Type Theory: a constructive interpretation of the univalence
@@ -163,3 +166,75 @@ Proof.
     apply (E_trans _ _ _ _ _ _ Heq), E_split_r; [exact Hs | apply CartesianInterval_Conj.Entailment.E_refl].
 Qed.
 
+
+(** * Paths whose ends are the faces [(i = 0) ∨ (i = 1)]
+
+    Used by the lines of UaUnglueEquiv.v, UaContrExt.v,
+    UaEquivSigContr.v and UaContrProp.v, each built at a fresh dimension
+    [i] from a partial element on the two faces. *)
+
+(** A line [b] at a fresh dimension that is [x] where [i = 0] and [y]
+    where [i = 1] is a path from [x] to [y]. *)
+Lemma plam_ends_typed phi Gamma A x y b :
+  wf_ty phi Gamma A ->
+  has_ty (cshift_ctx phi) (dshift_ctx Gamma) b (ty_dshift A) ->
+  tm_eq (ua_c0 :: cshift_ctx phi) (dshift_ctx Gamma) b (tm_dshift x) (ty_dshift A) ->
+  tm_eq (ua_c1 :: cshift_ctx phi) (dshift_ctx Gamma) b (tm_dshift y) (ty_dshift A) ->
+  has_ty phi Gamma (plam b) (TPath (ty_dshift A) x y).
+Proof.
+  intros HA Hb E0 E1.
+  pose proof (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _ E0 (dscons d0 dvar)) as F0.
+  pose proof (proj2 (proj2 (proj2 (proj2 judg_dsubst))) _ _ _ _ _ E1 (dscons d1 dvar)) as F1.
+  cbn [map] in F0, F1; rewrite cshift_ctx_dsubst1, dshift_ctx_dsubst1 in F0, F1.
+  apply T_plam; [exact (wf_ty_dshift _ _ _ HA) | exact Hb | |]; rewrite ty_dsubst1_shift.
+  all: change (ty_dsubst (dscons ?r dvar) (ty_dshift A)) with (ty_dsubst1 r (ty_dshift A)) in F0, F1.
+  all: rewrite ty_dsubst1_shift in F0, F1.
+  all: unfold tm_dsubst1; rewrite ?ua_dsubst1_shift in *; cbn [csubst ua_c0 ua_c1 dsubst dscons] in F0, F1.
+  - exact (KanSystems.tm_eq_cof_le _ _ _ _ _ _ F0
+      (CartesianInterval_Conj.Stability.cof_le_cut _ _ (CartesianInterval_Conj.Entailment.E_refl _ _))).
+  - exact (KanSystems.tm_eq_cof_le _ _ _ _ _ _ F1
+      (CartesianInterval_Conj.Stability.cof_le_cut _ _ (CartesianInterval_Conj.Entailment.E_refl _ _))).
+Qed.
+
+(** The split [(i = 0) ↦ x, (i = 1) ↦ y] at a fresh dimension. *)
+Lemma ua_split_typed phi Gamma A x y :
+  wf_ty phi Gamma A -> has_ty phi Gamma x A -> has_ty phi Gamma y A ->
+  has_ty (cor ua_c0 ua_c1 :: cshift_ctx phi) (dshift_ctx Gamma)
+    (tsplit ua_c0 (tm_dshift x) ua_c1 (tm_dshift y)) (ty_dshift A).
+Proof.
+  intros HA Hx Hy.
+  pose proof (wf_ty_dshift _ _ _ HA) as HA'.
+  pose proof (has_ty_dshift _ _ _ _ Hx) as Hx'; pose proof (has_ty_dshift _ _ _ _ Hy) as Hy'.
+  assert (Hinc : forall c, incl (cshift_ctx phi) (c :: cor ua_c0 ua_c1 :: cshift_ctx phi))
+    by (intros c ? ?; simpl; tauto).
+  apply T_split; [apply E_hyp; now left | eapply wf_ty_incl; [exact HA' | intros ? ?; simpl; tauto] |
+    eapply has_ty_incl; [exact Hx' | apply Hinc] | eapply has_ty_incl; [exact Hy' | apply Hinc] |].
+  apply (E_trans _ _ _ abort); [| apply E_sym]; apply E_absurd; try apply ua_bot.
+  all: eapply has_ty_incl; [eassumption | intros ? ?; simpl; tauto].
+Qed.
+
+(** A line equal on [(i = 0) ∨ (i = 1)] to the split of [x] and [y] is a
+    path from [x] to [y]. *)
+Lemma plam_split_typed phi Gamma A x y b :
+  wf_ty phi Gamma A ->
+  has_ty (cor ua_c0 ua_c1 :: cshift_ctx phi) (dshift_ctx Gamma)
+    (tsplit ua_c0 (tm_dshift x) ua_c1 (tm_dshift y)) (ty_dshift A) ->
+  has_ty (cshift_ctx phi) (dshift_ctx Gamma) b (ty_dshift A) ->
+  tm_eq (cor ua_c0 ua_c1 :: cshift_ctx phi) (dshift_ctx Gamma) b
+    (tsplit ua_c0 (tm_dshift x) ua_c1 (tm_dshift y)) (ty_dshift A) ->
+  has_ty phi Gamma (plam b) (TPath (ty_dshift A) x y).
+Proof.
+  intros HA Hs Hb Eb; apply plam_ends_typed; [exact HA | exact Hb | |].
+  - assert (Hle : cof_le (ua_c0 :: cshift_ctx phi) (cor ua_c0 ua_c1 :: cshift_ctx phi)).
+    { apply CartesianInterval_Conj.Stability.cof_le_cons_r;
+        [apply CartesianInterval_Conj.Stability.cof_le_incl; intros ? ?; simpl; tauto |].
+      apply CartesianInterval_Conj.Entailment.E_or_l, E_hyp; now left. }
+    apply (E_trans _ _ _ _ _ _ (KanSystems.tm_eq_cof_le _ _ _ _ _ _ Eb Hle)), E_split_l;
+      [exact (Loquat.CartesianTarget.RowTyping.R.has_ty_cof_le _ _ _ _ Hs _ Hle) | apply E_hyp; now left].
+  - assert (Hle : cof_le (ua_c1 :: cshift_ctx phi) (cor ua_c0 ua_c1 :: cshift_ctx phi)).
+    { apply CartesianInterval_Conj.Stability.cof_le_cons_r;
+        [apply CartesianInterval_Conj.Stability.cof_le_incl; intros ? ?; simpl; tauto |].
+      apply CartesianInterval_Conj.Entailment.E_or_r, E_hyp; now left. }
+    apply (E_trans _ _ _ _ _ _ (KanSystems.tm_eq_cof_le _ _ _ _ _ _ Eb Hle)), E_split_r;
+      [exact (Loquat.CartesianTarget.RowTyping.R.has_ty_cof_le _ _ _ _ Hs _ Hle) | apply E_hyp; now left].
+Qed.

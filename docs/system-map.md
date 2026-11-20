@@ -1032,22 +1032,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- The ends of a line split at `(i = 0) ∨ (i = 1)` are proved inline
-  four times in C5 (review of section 7 of 2026-11-20): in
-  `CartesianTarget/UaUnglueEquiv.v` (`unglue_contr_typed`),
-  `UaContrExt.v` (`unglue_contr_ext_typed`), `UaEquivSigContr.v`
-  (`glue_contr_typed`) and `UaContrProp.v` (`contr_line_typed`), each
-  by the same thirty lines: a term `b` under a fresh dimension, equal
-  on `(i = 0) ∨ (i = 1)` to the split of `x` and `y` shifted, has its
-  instance at `r` equal to the split at `(r = 0) ∨ (r = 1)`
-  (`judg_dsubst`, `ua_dsubst1_shift`, `cof_le_cut`), so `plam b` is a
-  path from `x` to `y` (`T_plam`, the two entailments by
-  `decide_sound`, `E_split_l`, `E_split_r`). `UaEquivSigContr.v`'s
-  copy has a pair of splits on its right. Fixing it gains about 90
-  lines fewer and one statement of the step. What builds on it: parts
-  (u4b) and (u4c) of `docs/plans/d4-d5-cons.md`, whose lines of
-  equivalences and of pairs are proved the same way, would add copies.
-  The fix, one batch: one lemma, beside `UaTyping.v`'s line laws, that
-  `plam b` is typed in `TPath (ty_dshift A) x y` given `b` typed under
-  the fresh dimension and that equation, used by the four proofs; no
-  headline statement changes.
+No defect is open.

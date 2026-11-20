@@ -23,7 +23,7 @@
 
 From Loquat.CartesianTarget Require Import WeakGlueTyping UaUnglueEquiv UaEquivSig.
 From Loquat.CartesianTarget Require RowWeakGlueTyping Typing Presupposition ComGlueLaws IdentityEquivTyping
-  IdentityEquiv UaTyping DimStability KanSystems.
+  IdentityEquiv UaTyping KanSystems.
 
 Import Loquat.CartesianTarget.RowWeakGlueTyping.R.
 
@@ -80,8 +80,6 @@ Proof.
   change (has_ty p G b' (TU l)) in Hb'.
   change (has_ty p G i' (equiv (TEl b') (TEl b'))) in Hid'.
   change (has_ty p G y' (glue_sig l b')) in Hy'.
-  pose proof (Presupposition.has_ty_wf_ctx _ _ _ _ Hb') as HC.
-  pose proof (Typing.W_U _ _ l HC) as HUp.
   pose proof (Typing.W_El _ _ _ _ Hb') as HEb.
   assert (Hfy : has_ty p G (fst y') (TU l)) by (unfold glue_sig in Hy'; exact (Typing.T_fst _ _ _ _ _ Hy')).
   assert (Hsy : has_ty p G (snd y') (equiv (TEl (fst y')) (TEl b'))).
@@ -90,10 +88,8 @@ Proof.
   set (X := tsplit c0 b' c1 (fst y')).
   set (E := tsplit c0 i' c1 (snd y')).
   assert (HX : has_ty (cor c0 c1 :: p) G X (TU l)).
-  { apply Typing.T_split; [apply E_hyp; now left | eapply wf_ty_incl; [exact HUp | inc_cof] |
-      eapply has_ty_incl; [exact Hb' | inc_cof] | eapply has_ty_incl; [exact Hfy | inc_cof] |].
-    apply (E_trans _ _ _ abort); [| apply E_sym]; apply E_absurd; try apply UaTyping.ua_bot.
-    all: eapply has_ty_incl; [eassumption | inc_cof]. }
+  { exact (UaTyping.ua_split_typed _ _ _ _ _ (Typing.W_U _ _ l (Presupposition.has_ty_wf_ctx _ _ _ _ Hb)) Hb
+      (Typing.T_fst _ _ _ _ _ Hy)). }
   assert (HE : has_ty (cor c0 c1 :: p) G E (equiv (TEl X) (TEl b'))).
   { assert (HE0 : has_ty (c0 :: cor c0 c1 :: p) G i' (equiv (TEl X) (TEl b'))).
     { apply (Typing.T_conv _ _ _ (equiv (TEl b') (TEl b'))); [eapply has_ty_incl; [exact Hid' | inc_cof] |].
@@ -112,64 +108,26 @@ Proof.
   assert (El : tm_eq (cor c0 c1 :: p) G (glue_ext (cor c0 c1) X E b') (pair X E) (glue_sig l b')).
   { apply glue_ext_face; [eapply has_ty_incl; [exact Hb' | inc_cof] | eapply has_ty_incl; [exact HX | inc_cof] |
       eapply has_ty_incl; [exact HE | inc_cof] | apply E_hyp; now left]. }
-  change (glue_sig l b') with (glue_sig l (tm_dshift b)) in Hl, El.
-  rewrite <- glue_sig_dshift in Hl, El.
-  set (line := glue_ext (cor c0 c1) X E b') in *.
-  assert (Hend : forall r, entails phi (cor (ceq r d0) (ceq r d1)) ->
-    has_ty phi Gamma (tsplit (ceq r d0) b (ceq r d1) (fst y)) (TU l) /\
-    has_ty phi Gamma (tsplit (ceq r d0) (id_equiv (TEl b)) (ceq r d1) (snd y))
-      (equiv (TEl (tsplit (ceq r d0) b (ceq r d1) (fst y))) (TEl b)) /\
-    tm_eq phi Gamma (tm_dsubst1 r line)
-      (pair (tsplit (ceq r d0) b (ceq r d1) (fst y)) (tsplit (ceq r d0) (id_equiv (TEl b)) (ceq r d1) (snd y)))
-      (glue_sig l b)).
-  { intros r Hr.
-    pose proof (proj1 (proj2 (proj2 DimStability.judg_dsubst)) _ _ _ _ HX (dscons r dvar)) as HX0.
-    pose proof (proj1 (proj2 (proj2 DimStability.judg_dsubst)) _ _ _ _ HE (dscons r dvar)) as HE0.
-    pose proof (proj2 (proj2 (proj2 (proj2 DimStability.judg_dsubst))) _ _ _ _ _ El (dscons r dvar)) as El0.
-    unfold p, G in HX0, HE0, El0; cbn [List.map] in HX0, HE0, El0.
-    rewrite cshift_ctx_dsubst1, dshift_ctx_dsubst1 in HX0, HE0, El0.
-    assert (Ex : Syntax.tm_dsubst (dscons r dvar) X = tsplit (ceq r d0) b (ceq r d1) (fst y)).
-    { unfold X, b', y', c0, c1, UaTyping.ua_c0, UaTyping.ua_c1, tsplit, fst.
-      cbn [Syntax.tm_dsubst Syntax.csubst Syntax.dsubst dscons].
-      now rewrite !UaTyping.ua_dsubst1_shift. }
-    assert (EE : Syntax.tm_dsubst (dscons r dvar) E = tsplit (ceq r d0) (id_equiv (TEl b)) (ceq r d1) (snd y)).
-    { unfold E, i', y', c0, c1, UaTyping.ua_c0, UaTyping.ua_c1, tsplit, snd.
-      cbn [Syntax.tm_dsubst Syntax.csubst Syntax.dsubst dscons].
-      now rewrite !UaTyping.ua_dsubst1_shift. }
-    assert (Ec : Syntax.csubst (dscons r dvar) (cor c0 c1) = cor (ceq r d0) (ceq r d1)) by reflexivity.
-    change (Syntax.ty_dsubst (dscons r dvar) (ty_dshift (glue_sig l b))) with (ty_dsubst1 r (ty_dshift (glue_sig l b))) in El0.
-    change (Syntax.tm_dsubst (dscons r dvar) line) with (tm_dsubst1 r line) in El0.
-    rewrite ty_dsubst1_shift in El0.
-    rewrite equiv_dsubst in HE0.
-    change (equiv (Syntax.ty_dsubst (dscons r dvar) (TEl X)) (Syntax.ty_dsubst (dscons r dvar) (TEl b')))
-      with (equiv (TEl (Syntax.tm_dsubst (dscons r dvar) X)) (TEl (tm_dsubst1 r (tm_dshift b)))) in HE0.
-    change (Syntax.ty_dsubst (dscons r dvar) (TU l)) with (TU l) in HX0.
-    change (Syntax.tm_dsubst (dscons r dvar) (pair X E))
-      with (pair (Syntax.tm_dsubst (dscons r dvar) X) (Syntax.tm_dsubst (dscons r dvar) E)) in El0.
-    rewrite tm_dsubst1_shift, Ex, EE, Ec in HE0; rewrite Ex, Ec in HX0; rewrite Ex, EE, Ec in El0.
-    pose proof (cof_le_cut _ _ Hr) as Hle.
-    split; [exact (has_ty_cof_le _ _ _ _ HX0 _ Hle) |].
-    split; [exact (has_ty_cof_le _ _ _ _ HE0 _ Hle) |].
-    exact (KanSystems.tm_eq_cof_le _ _ _ _ _ _ El0 Hle). }
-  assert (H0 : entails phi (cor (ceq d0 d0) (ceq d0 d1))).
-  { apply (CartesianInterval_Conj.Stability.entails_le nil); [apply CartesianInterval_Conj.Decision.decide_sound; reflexivity |].
-    apply CartesianInterval_Conj.Stability.cof_le_incl; intros ? []. }
-  assert (H1 : entails phi (cor (ceq d1 d0) (ceq d1 d1))).
-  { apply (CartesianInterval_Conj.Stability.entails_le nil); [apply CartesianInterval_Conj.Decision.decide_sound; reflexivity |].
-    apply CartesianInterval_Conj.Stability.cof_le_incl; intros ? []. }
-  pose proof HS as HS'; unfold glue_sig in HS'; destruct (wf_sigma_inv _ _ _ _ HS') as [HU HP].
-  change (has_ty phi Gamma (plam line) (TPath (ty_dshift (glue_sig l b)) (glue_centre b) y)).
-  apply Typing.T_plam; [exact (wf_ty_dshift _ _ _ HS) | exact Hl | |]; rewrite ty_dsubst1_shift.
-  - destruct (Hend d0 H0) as (HX0 & HE0 & E0).
-    apply (E_trans _ _ _ _ _ _ E0); unfold glue_sig, glue_centre.
-    apply Typing.E_pair; [exact HU | exact HP | apply E_split_l; [exact HX0 | apply CartesianInterval_Conj.Entailment.E_refl] |].
-    rewrite glue_sig_subst1; apply E_split_l; [exact HE0 | apply CartesianInterval_Conj.Entailment.E_refl].
-  - destruct (Hend d1 H1) as (HX1 & HE1 & E1).
-    apply (E_trans _ _ _ _ _ _ E1), (E_trans _ _ _ (pair (fst y) (snd y)));
-      [| apply E_sym, Typing.E_pair_eta; unfold glue_sig in Hy; exact Hy].
-    unfold glue_sig.
-    apply Typing.E_pair; [exact HU | exact HP | apply E_split_r; [exact HX1 | apply CartesianInterval_Conj.Entailment.E_refl] |].
-    rewrite glue_sig_subst1; apply E_split_r; [exact HE1 | apply CartesianInterval_Conj.Entailment.E_refl].
+  change (glue_sig l b') with (glue_sig l (tm_dshift b)) in Hl.
+  rewrite <- glue_sig_dshift in Hl.
+  (* the line is the centre where [i = 0] and [y] where [i = 1] *)
+  pose proof (glue_sig_wf _ _ _ _ Hb') as HS'; unfold glue_sig in HS', El.
+  destruct (wf_sigma_inv _ _ _ _ HS') as [HU HP].
+  assert (Hle : forall c, c = c0 \/ c = c1 -> cof_le (c :: p) (cor c0 c1 :: p)).
+  { intros c Hc; apply CartesianInterval_Conj.Stability.cof_le_cons_r; [apply cof_le_incl; inc_cof |].
+    destruct Hc as [-> | ->]; [apply CartesianInterval_Conj.Entailment.E_or_l | apply CartesianInterval_Conj.Entailment.E_or_r];
+      apply E_hyp; now left. }
+  pose proof (Hle c0 (or_introl eq_refl)) as Hle0; pose proof (Hle c1 (or_intror eq_refl)) as Hle1.
+  apply (UaTyping.plam_ends_typed _ _ _ _ _ _ HS Hl); rewrite glue_sig_dshift; unfold glue_sig.
+  - apply (E_trans _ _ _ _ _ _ (KanSystems.tm_eq_cof_le _ _ _ _ _ _ El Hle0)), Typing.E_pair;
+      [eapply wf_ty_incl; [exact HU | inc_cof] | eapply wf_ty_incl; [exact HP | inc_cof] | |].
+    + apply E_split_l; [exact (has_ty_cof_le _ _ _ _ HX _ Hle0) | apply E_hyp; now left].
+    + rewrite glue_sig_subst1; apply E_split_l; [exact (has_ty_cof_le _ _ _ _ HE _ Hle0) | apply E_hyp; now left].
+  - apply (E_trans _ _ _ _ _ _ (KanSystems.tm_eq_cof_le _ _ _ _ _ _ El Hle1)), (E_trans _ _ _ (pair (fst y') (snd y')));
+      [| apply E_sym, Typing.E_pair_eta; eapply has_ty_incl; [exact Hy' | inc_cof]].
+    apply Typing.E_pair; [eapply wf_ty_incl; [exact HU | inc_cof] | eapply wf_ty_incl; [exact HP | inc_cof] | |].
+    + apply E_split_r; [exact (has_ty_cof_le _ _ _ _ HX _ Hle1) | apply E_hyp; now left].
+    + rewrite glue_sig_subst1; apply E_split_r; [exact (has_ty_cof_le _ _ _ _ HE _ Hle1) | apply E_hyp; now left].
 Qed.
 (** ** Corollary 10 *)
 

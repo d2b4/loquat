@@ -25,10 +25,9 @@
     License: MIT. *)
 
 From Loquat.CartesianTarget Require Import WeakGlueTyping UaUnglueFace.
-From Loquat.CartesianTarget Require RowWeakGlueTyping Typing UaTyping UaUnglueEquiv DimStability
+From Loquat.CartesianTarget Require RowWeakGlueTyping Typing UaTyping UaUnglueEquiv
   Presupposition CofStability ComGlueLaws KanSystems Renaming IdentityEquivTyping ContextLaws SubstLaws.
-From Loquat Require CartesianInterval_Conj.Syntax CartesianInterval_Conj.Stability
-  CartesianInterval_Conj.Decision CartesianInterval_Conj.Entailment.
+From Loquat Require CartesianInterval_Conj.Stability CartesianInterval_Conj.Entailment.
 
 Import Loquat.CartesianTarget.RowWeakGlueTyping.R.
 
@@ -57,7 +56,6 @@ Proof.
   assert (Hc'' : has_ty (cshift_ctx phi) (dshift_ctx Gamma) (tm_dshift c) (contractible (ty_dshift A))).
   { unfold contractible, ty_dshift, Syntax.ty_dshift in *; rewrite <- ComGlueLaws.ty_dsubst_contractible; exact Hc'. }
   clear Hc'; rename Hc'' into Hc'.
-  pose proof (has_ty_dshift _ _ _ _ Hx) as Hx'; pose proof (has_ty_dshift _ _ _ _ Hy) as Hy'.
   pose proof (has_ty_papp_shift _ _ _ _ _ _ Hq) as Hh.
   pose proof (papp_shift_end0 _ _ _ _ _ _ Hq) as E0; pose proof (papp_shift_end1 _ _ _ _ _ _ Hq) as E1.
   cbn [cshift_ctx] in Hh, E0, E1.
@@ -65,11 +63,7 @@ Proof.
   set (c0 := UaTyping.ua_c0) in *; set (c1 := UaTyping.ua_c1) in *.
   set (h := papp (tm_dshift q) (dvar 0)) in *.
   set (X := tsplit c0 (tm_dshift x) c1 (tm_dshift y)).
-  assert (HX : has_ty (cor c0 c1 :: p) G X (ty_dshift A)).
-  { apply Typing.T_split; [apply E_hyp; now left | eapply wf_ty_incl; [exact HA' | inc_cof] |
-      eapply has_ty_incl; [exact Hx' | inc_cof] | eapply has_ty_incl; [exact Hy' | inc_cof] |].
-    apply (E_trans _ _ _ abort); [| apply E_sym]; apply E_absurd; try apply UaTyping.ua_bot.
-    all: eapply has_ty_incl; [eassumption | inc_cof]. }
+  assert (HX : has_ty (cor c0 c1 :: p) G X (ty_dshift A)) by exact (UaTyping.ua_split_typed _ _ _ _ _ HA Hx Hy).
   set (U := tsplit (cshift a) h (cor c0 c1) X).
   assert (HU : has_ty (cor (cshift a) (cor c0 c1) :: p) G U (ty_dshift A)).
   { apply Typing.T_split; [apply E_hyp; now left | eapply wf_ty_incl; [exact HA' | inc_cof] |
@@ -82,43 +76,13 @@ Proof.
       apply E_sym, E_split_r; [eapply has_ty_incl; [exact HX | inc_cof] | apply E_hyp; now left]. }
   destruct (has_ty_contr_extend _ _ _ _ _ _ HA' Hc' HU) as [Hb Eb].
   set (b := contr_extend (ty_dshift A) (tm_dshift c) (cor (cshift a) (cor c0 c1)) U) in *.
-  assert (Hend : forall r, entails phi (cor (ceq r d0) (ceq r d1)) ->
-    has_ty phi Gamma (tsplit (ceq r d0) x (ceq r d1) y) A /\
-    tm_eq phi Gamma (tm_dsubst1 r b) (tsplit (ceq r d0) x (ceq r d1) y) A).
-  { intros r Hr.
-    pose proof (proj2 (proj2 (proj2 (proj2 DimStability.judg_dsubst))) _ _ _ _ _ Eb (dscons r dvar)) as Eb0.
-    unfold p, G in Eb0; cbn [List.map] in Eb0; rewrite cshift_ctx_dsubst1, dshift_ctx_dsubst1 in Eb0.
-    assert (EX : Syntax.tm_dsubst (dscons r dvar) X = tsplit (ceq r d0) x (ceq r d1) y).
-    { unfold X, c0, c1, UaTyping.ua_c0, UaTyping.ua_c1, tsplit.
-      cbn [Syntax.tm_dsubst Syntax.csubst Syntax.dsubst dscons].
-      now rewrite !UaTyping.ua_dsubst1_shift. }
-    assert (EU : Syntax.tm_dsubst (dscons r dvar) U
-      = tsplit a (Syntax.tm_dsubst (dscons r dvar) h) (cor (ceq r d0) (ceq r d1)) (tsplit (ceq r d0) x (ceq r d1) y)).
-    { transitivity (tsplit (CartesianInterval_Conj.Syntax.csubst1 r (cshift a)) (Syntax.tm_dsubst (dscons r dvar) h)
-        (cor (ceq r d0) (ceq r d1)) (Syntax.tm_dsubst (dscons r dvar) X)); [reflexivity |]. now rewrite CartesianInterval_Conj.Syntax.csubst1_shift, EX. }
-    assert (Ec : Syntax.csubst (dscons r dvar) (cor (cshift a) (cor c0 c1)) = cor a (cor (ceq r d0) (ceq r d1))).
-    { transitivity (cor (CartesianInterval_Conj.Syntax.csubst1 r (cshift a)) (cor (ceq r d0) (ceq r d1))); [reflexivity |]. now rewrite CartesianInterval_Conj.Syntax.csubst1_shift. }
-    change (tm_eq (Syntax.csubst (dscons r dvar) (cor (cshift a) (cor c0 c1)) :: phi) Gamma (tm_dsubst1 r b)
-      (Syntax.tm_dsubst (dscons r dvar) U) (ty_dsubst1 r (ty_dshift A))) in Eb0.
-    rewrite Ec, EU, ty_dsubst1_shift in Eb0.
-    pose proof (KanSystems.tm_eq_cof_le _ _ _ _ _ _ Eb0
-      (cof_le_cut _ _ (CartesianInterval_Conj.Entailment.E_or_r _ _ _ Hr))) as E.
-    pose proof (proj2 (Presupposition.tm_eq_has_ty _ _ _ _ _ E)) as HS.
-    pose proof (E_split_r _ _ _ _ _ _ _ HS Hr) as ES.
-    pose proof (proj2 (Presupposition.tm_eq_has_ty _ _ _ _ _ ES)) as HS'.
-    split; [exact HS' | exact (E_trans _ _ _ _ _ _ E ES)]. }
-  assert (H0 : entails phi (cor (ceq d0 d0) (ceq d0 d1))).
-  { apply (CartesianInterval_Conj.Stability.entails_le nil); [apply CartesianInterval_Conj.Decision.decide_sound; reflexivity |].
-    apply CartesianInterval_Conj.Stability.cof_le_incl; intros ? []. }
-  assert (H1 : entails phi (cor (ceq d1 d0) (ceq d1 d1))).
-  { apply (CartesianInterval_Conj.Stability.entails_le nil); [apply CartesianInterval_Conj.Decision.decide_sound; reflexivity |].
-    apply CartesianInterval_Conj.Stability.cof_le_incl; intros ? []. }
   assert (HL : has_ty phi Gamma (plam b) (TPath (ty_dshift A) x y)).
-  { apply Typing.T_plam; [exact HA' | exact Hb | |]; rewrite ty_dsubst1_shift.
-    - destruct (Hend d0 H0) as [Hs E].
-      apply (E_trans _ _ _ _ _ _ E), E_split_l; [exact Hs | apply CartesianInterval_Conj.Entailment.E_refl].
-    - destruct (Hend d1 H1) as [Hs E].
-      apply (E_trans _ _ _ _ _ _ E), E_split_r; [exact Hs | apply CartesianInterval_Conj.Entailment.E_refl]. }
+  { assert (Hle : cof_le (cor c0 c1 :: p) (cor (cshift a) (cor c0 c1) :: p)).
+    { apply CartesianInterval_Conj.Stability.cof_le_cons_r; [apply cof_le_incl; inc_cof |].
+      apply CartesianInterval_Conj.Entailment.E_or_r, E_hyp; now left. }
+    apply (UaTyping.plam_split_typed _ _ _ _ _ _ HA HX Hb).
+    apply (E_trans _ _ _ U); [exact (KanSystems.tm_eq_cof_le _ _ _ _ _ _ Eb Hle) |].
+    apply E_split_r; [exact (has_ty_cof_le _ _ _ _ HU _ Hle) | apply E_hyp; now left]. }
   split; [exact HL |].
   (* where [a] holds, the line is [q] *)
   assert (Ea : tm_eq (cshift a :: p) G b h (ty_dshift A)).
