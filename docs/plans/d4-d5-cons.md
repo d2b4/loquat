@@ -15,11 +15,13 @@ parts land, since what it needs of them is known only then. Delete
 this file in the batch that lands its last part; `git log --
 docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
 
-- (u2) Lemma 7's converse at `unglue` (p. 13): a term of `isEquiv` for
-  `unglue`, by Theorem 9's element and path
-  (`CartesianTarget/UaWeakGlue.v`) at `ψ = ⊥` for the centre and at
-  `ψ = (i = 0) ∨ (i = 1)`, split as `ua`'s line is, for the contraction.
-  One to two batches.
+- (u2b) Lemma 7's converse at `unglue` (p. 13), its second half: the
+  contraction of the fiber of `CartesianTarget/UaUnglue.v`'s
+  `unglue_fun` over `v` onto its centre `unglue_centre`, by Theorem 9's
+  element and path (`CartesianTarget/UaWeakGlue.v`) at
+  `ψ = (i = 0) ∨ (i = 1)`, split as `ua`'s line is, with `h` at `i` by
+  `contr_extend` of the equivalence's contraction; then the term of
+  `is_equiv` for `unglue_fun`. One batch.
 - (u3) Corollary 10 (p. 16): the contractibility of
   `Σ (X : U l), Equiv X A`, Lemma 5's converse at a Glue code, with the
   proof of (u2) restricted to the equivalence on its face (the paper's
