@@ -73,8 +73,10 @@ reversible decision and its entry says so.
   to separate, and (b)'s sums in fewer versions weaken the comparison
   (p5) rests on. Until the owner answers, the pilot goes on through its
   ten batches. Since (p4e3), whose renaming takes two facts of
-  contexts as hypotheses, a part (p4e4) discharges them, and the open
-  parts take two batches beyond the ten, which (a) still covers.
+  contexts as hypotheses, a part (p4e4) discharges them; and sums,
+  (p4g), split in three, of which the first is the tenth batch. The
+  open parts, (p4g2), (p4g3), (p4e4) and (p4h), take four batches
+  beyond the ten, so (a) would need fourteen.
 
 ## Owner decisions that no rule or plan states yet
 
@@ -179,6 +181,21 @@ dates in [decisions-archive.md](decisions-archive.md).
   the plan's part (p4e4), whose two stabilities discharge the
   hypotheses; it stops being cheap once a later layer uses renaming
   under the hypotheses. This entry leaves with (p4).
+
+- 2026-11-20: decided under the reversible-decision rule; the owner
+  may overturn it. Which of (i) and (ii) the pilot goes on in for
+  sums, part (p4g) of
+  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md), whose tie
+  rule takes (ii) when the measures do not separate the two, and
+  counts no small margin won by the version built second. Options:
+  (a) (ii); (b) (i). The measures of (p4a) to (p4f): (i), built
+  second, generated from (ii) by a script, takes 2 to 12 % fewer lines
+  a layer (1,045 against 1,133 at the syntax, 699 against 781 at the
+  typing, 662 against 686 at renaming), with as many or more compile
+  failures in its library from the third layer on. Chosen: (a), read
+  as a small margin. Reversing it costs sums' files in (i), generated
+  from (ii)'s as before, about one batch; it stops being cheap at
+  (p5), which decides on the evidence. This entry leaves with (p4).
 
 ## Reversible decisions on process
 

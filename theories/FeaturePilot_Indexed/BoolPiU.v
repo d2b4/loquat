@@ -34,7 +34,7 @@ Module BoolPiU.
 
 Definition F : Features :=
   {| fint := C1aConj.interval;
-     has_bool := true; has_pi := true; has_univ := true |}.
+     has_bool := true; has_pi := true; has_sum := false; has_univ := true |}.
 
 (** * Types and terms *)
 

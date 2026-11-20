@@ -580,13 +580,22 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     products in `theories/FeaturePilot_Modules/`.
     - The parts after the syntax layer, each in the three versions in
       one batch, version (i) generated from (ii) by a script and fixed
-      by hand (split of 2026-11-20, second and third passes). They take
-      two batches more than the pilot's ten leave; the question
+      by hand (split of 2026-11-20, second and third passes), sums in
+      two. The four parts below lie beyond the pilot's ten batches;
+      the question
       is the owner's (`docs/process/decisions.md`, "Waiting on the
       owner").
       - (p4g) Sums, with their code and Kan case, through the same
-        layers, in the version of (i) and (ii) that the measures favour,
-        and in (iii).
+        layers, in (ii), which the measures favour by the tie rule
+        above ((i), built second, takes 2 to 12 % fewer lines a
+        layer), and in (iii); split in three (2026-11-20), the products
+        being booleans and sums with their codes, without Π, in both:
+        - (p4g2) Sums' typing rules, their code's and their Kan case's
+          (C5's `E_com_inl` and `E_com_inr`) included, in
+          files of their own, and their cases of the stability under
+          renaming; the products' typing and renaming.
+        - (p4g3) Sums' case of the fundamental lemma over the model as
+          a parameter, as Π's.
       - (p4e4) Each former's cases of the judgments' stability under
         cofibrations and dimension substitutions (C5's
         `CofStability.v` and `DimStability.v`), which discharge the two

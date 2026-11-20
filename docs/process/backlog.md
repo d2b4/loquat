@@ -58,9 +58,10 @@ Each waits on the owner (rule 4 of [selecting-work.md](selecting-work.md)),
 one dated line per question, with the options. The batch that records
 the answer removes the line.
 
-- 2026-11-20: (p4)'s budget: raise it to twelve, keep ten with fewer
-  versions at sums, or stop after the typing layer
-  ([decisions.md](decisions.md), "Waiting on the owner").
+- 2026-11-20: (p4)'s budget, spent at ten: raise it (to fourteen
+  since sums split in three), keep ten with fewer versions at sums, or
+  stop after the typing layer ([decisions.md](decisions.md), "Waiting
+  on the owner"). Until the owner answers, (p4) cannot start.
 
 ## Work that fills no cell
 

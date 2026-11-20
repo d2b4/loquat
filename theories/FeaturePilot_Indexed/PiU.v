@@ -36,7 +36,7 @@ Module PiU.
 
 Definition F : Features :=
   {| fint := C1a.interval;
-     has_bool := false; has_pi := true; has_univ := true |}.
+     has_bool := false; has_pi := true; has_sum := false; has_univ := true |}.
 
 (** * Types and terms *)
 
