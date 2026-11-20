@@ -1,7 +1,8 @@
 (** The interval as a parameter of the feature pilot: dimension terms,
     their variables and substitution, its lifting under a dimension
-    binder, cofibrations and their substitution, with the laws of each
-    that the syntax's laws use. A product takes it at C1a's or C1a-Conj's
+    binder, the shift of every index up by one and how lifting meets
+    it, cofibrations and their substitution, with the laws of each that
+    the syntax's laws use. A product takes it at C1a's or C1a-Conj's
     interval, so that no feature names either.
 
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
@@ -10,7 +11,8 @@
     published version, §2.3 (dimension substitution and its composition
     law, p. 436); the fields are the operations and laws of C1a's
     [Syntax.v] and [SyntaxLaws.v] (CartesianInterval), as the syntax
-    laws of C5's [SyntaxLaws.v] (CartesianTarget) use them. Part (p4)
+    laws of C5's [SyntaxLaws.v] and [SubstLaws.v] (CartesianTarget)
+    use them. Part (p4)
     of the reuse plan, version (ii): one module type per former.
 
     System: LibCubical. Layer: syntax.
@@ -23,6 +25,7 @@ Module Type Interval.
   Parameter Inline dsubst : (nat -> dim) -> dim -> dim.
   (** The lifting of a substitution under a dimension binder. *)
   Parameter Inline dup : (nat -> dim) -> nat -> dim.
+  Parameter Inline dshift : nat -> dim.
   Parameter Inline cof : Type.
   Parameter Inline csubst : (nat -> dim) -> cof -> cof.
 
@@ -41,4 +44,6 @@ Module Type Interval.
     dsubst (dup sigma) (dup tau n) = dup (fun m => dsubst sigma (tau m)) n.
   Parameter Inline csubst_comp : forall sigma tau a,
     csubst sigma (csubst tau a) = csubst (fun n => dsubst sigma (tau n)) a.
+  Parameter Inline dup_shift : forall sigma n,
+    dsubst (dup sigma) (dshift n) = dsubst dshift (sigma n).
 End Interval.

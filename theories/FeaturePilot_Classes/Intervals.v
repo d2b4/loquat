@@ -26,24 +26,28 @@ Module C1a.
   Import CartesianInterval.SyntaxLaws.
   Notation dim := dim.
   Notation cof := cof.
+  Notation dshift := dshift.
   #[export] Instance interval : Interval dim cof := {|
     Interval.dvar := dvar; Interval.dsubst := dsubst; Interval.dup := dup;
     Interval.csubst := csubst; Interval.dsubst_ext := dsubst_ext;
     Interval.dup_ext := dup_ext; Interval.csubst_ext := csubst_ext;
     Interval.dsubst_id := dsubst_id; Interval.dup_id := dup_id;
     Interval.csubst_id := csubst_id; Interval.dsubst_comp := dsubst_comp;
-    Interval.dup_comp := dup_comp; Interval.csubst_comp := csubst_comp |}.
+    Interval.dup_comp := dup_comp; Interval.csubst_comp := csubst_comp;
+    Interval.dshift := dshift; Interval.dup_shift _ _ := eq_refl |}.
 End C1a.
 
 Module C1aConj.
   Import CartesianInterval.SyntaxLaws CartesianInterval_Conj.Syntax.
   Notation dim := dim.
   Notation cof := cof.
+  Notation dshift := dshift.
   #[export] Instance interval : Interval dim cof := {|
     Interval.dvar := dvar; Interval.dsubst := dsubst; Interval.dup := dup;
     Interval.csubst := csubst; Interval.dsubst_ext := dsubst_ext;
     Interval.dup_ext := dup_ext; Interval.csubst_ext := csubst_ext;
     Interval.dsubst_id := dsubst_id; Interval.dup_id := dup_id;
     Interval.csubst_id := csubst_id; Interval.dsubst_comp := dsubst_comp;
-    Interval.dup_comp := dup_comp; Interval.csubst_comp := csubst_comp |}.
+    Interval.dup_comp := dup_comp; Interval.csubst_comp := csubst_comp;
+    Interval.dshift := dshift; Interval.dup_shift _ _ := eq_refl |}.
 End C1aConj.

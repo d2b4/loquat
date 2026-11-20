@@ -32,6 +32,9 @@ Module Dims.
   Definition dup_id := dup_id.
   Definition dsubst_comp := dsubst_comp.
   Definition dup_comp := dup_comp.
+  Definition dshift := dshift.
+  Definition dup_shift sigma n : dsubst (dup sigma) (dshift n) = dsubst dshift (sigma n)
+    := eq_refl.
 End Dims.
 
 Module C1a <: Interval.

@@ -24,13 +24,15 @@ From Loquat.LibCubical.FeatureClasses Require Import Interval.
 Module C1a.
   Import CartesianInterval.SyntaxLaws.
   Definition interval : Interval dim cof :=
-    Build_Interval _ _ dvar dsubst dup csubst dsubst_ext dup_ext
-      csubst_ext dsubst_id dup_id csubst_id dsubst_comp dup_comp csubst_comp.
+    Build_Interval _ _ dvar dsubst dup dshift csubst dsubst_ext dup_ext
+      csubst_ext dsubst_id dup_id csubst_id dsubst_comp dup_comp csubst_comp
+      (fun _ _ => eq_refl).
 End C1a.
 
 Module C1aConj.
   Import CartesianInterval.SyntaxLaws CartesianInterval_Conj.Syntax.
   Definition interval : Interval dim cof :=
-    Build_Interval _ _ dvar dsubst dup csubst dsubst_ext dup_ext
-      csubst_ext dsubst_id dup_id csubst_id dsubst_comp dup_comp csubst_comp.
+    Build_Interval _ _ dvar dsubst dup dshift csubst dsubst_ext dup_ext
+      csubst_ext dsubst_id dup_id csubst_id dsubst_comp dup_comp csubst_comp
+      (fun _ _ => eq_refl).
 End C1aConj.

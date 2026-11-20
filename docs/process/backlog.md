@@ -103,6 +103,13 @@ sources still to read, and reminders for work that fills a cell, which
 skips these lines; one that becomes startable work that fills no cell
 moves to the end of the list above.
 
+- 2026-11-20: the features slot's queue cannot start: its item 1,
+  part (i7) of [`../plans/d5-families.md`](../plans/d5-families.md),
+  converts D5's files by the convention the owner adopts at (p5) of
+  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) (item 6 of
+  the owner's decision of 2026-11-19, [the archive](decisions-archive.md)),
+  and its item 2 builds on the families; so the slot is not due until
+  (p5) is decided.
 - 2026-11-20: making the deciders of D1 to D3 and of C1c to C4 run
   by reduction, which the scratch test of that date found stuck
   (`../experiments/decider-timing.md`, "The other systems'

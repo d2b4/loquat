@@ -5,8 +5,9 @@
     each optional former (the booleans, Π, the universes);
     the types and terms of every feature set, each constructor of an
     optional former guarded by its switch, as a boolean equation; and
-    the substitution of dimension terms and the renaming of term
-    variables, whose clauses carry the guards unchanged. Kan
+    the substitution of dimension terms, the renaming of term variables
+    and the substitution of terms, whose clauses carry the guards
+    unchanged. Kan
     composition and the variables are the base, and have no guard; a
     code of the universes takes the guards of both its formers. A
     product is a feature set, and an absent former's constructors stay
@@ -134,5 +135,41 @@ with tm_ren (xi : nat -> nat) (t : tm) : tm :=
   | cbool g h l => cbool g h l
   | cpi g h a b => cpi g h (tm_ren xi a) (tm_ren (up_ren xi) b)
   end.
+(** * Substitution of terms *)
+
+(** A substitution of terms lifted under a term binder and under a
+    dimension binder. *)
+Definition up_tm (tau : nat -> tm) (n : nat) : tm :=
+  match n with 0 => var 0 | S m => tm_ren S (tau m) end.
+Definition dlift_tm (tau : nat -> tm) (n : nat) : tm := tm_dsubst dshift (tau n).
+
+Fixpoint ty_subst (tau : nat -> tm) (A : ty) : ty :=
+  match A with
+  | TBool g => TBool g
+  | TPi g A B => TPi g (ty_subst tau A) (ty_subst (up_tm tau) B)
+  | TU g l => TU g l
+  | TEl g a => TEl g (tm_subst tau a)
+  end
+with tm_subst (tau : nat -> tm) (t : tm) : tm :=
+  match t with
+  | var n => tau n
+  | com A r r' a t b =>
+      com (ty_subst (dlift_tm tau) A) r r' a (tm_subst (dlift_tm tau) t)
+        (tm_subst tau b)
+  | abort => abort
+  | tsplit a t b u => tsplit a (tm_subst tau t) b (tm_subst tau u)
+  | ttrue g => ttrue g
+  | tfalse g => tfalse g
+  | tif g C u v1 v2 =>
+      tif g (ty_subst (up_tm tau) C) (tm_subst tau u) (tm_subst tau v1)
+        (tm_subst tau v2)
+  | lam g t => lam g (tm_subst (up_tm tau) t)
+  | app g t u => app g (tm_subst tau t) (tm_subst tau u)
+  | cU g l j => cU g l j
+  | clift g a => clift g (tm_subst tau a)
+  | cbool g h l => cbool g h l
+  | cpi g h a b => cpi g h (tm_subst tau a) (tm_subst (up_tm tau) b)
+  end.
 End Syntax.
 Arguments ty_dsubst {F}. Arguments tm_dsubst {F}. Arguments ty_ren {F}. Arguments tm_ren {F}.
+Arguments up_tm {F}. Arguments dlift_tm {F}. Arguments ty_subst {F}. Arguments tm_subst {F}.

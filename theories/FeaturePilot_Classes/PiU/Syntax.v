@@ -1,10 +1,10 @@
 (** The syntax of the feature pilot's product of Π with its code in the
-    universes, without booleans, over C1a's interval: its types and
-    terms, the substitution of dimension terms and the renaming of
-    term variables, and its instances of the base's and of each
+    universes, without booleans, over C1a's interval: its types and terms,
+    the substitution of dimension terms, the renaming of term variables and
+    the substitution of terms, and its instances of the base's and of each
     former's class, each declared canonical. The closed syntax is in a
-    module [S] of its own, since its constructors and operations have
-    the names of the classes' methods.
+    module [S] of its own, since its constructors and operations have the
+    names of the classes' methods.
 
     Source: Written here, following C5's [Syntax.v] (CartesianTarget),
     whose constructors and clauses at these formers these are, and
@@ -89,6 +89,32 @@ with tm_ren (xi : nat -> nat) (t : tm) : tm :=
   | cpi a b => cpi (tm_ren xi a) (tm_ren (up_ren xi) b)
   end.
 
+(** * Substitution of terms *)
+
+Definition up (tau : nat -> tm) (n : nat) : tm :=
+  match n with 0 => var 0 | S m => tm_ren S (tau m) end.
+Definition dlift (tau : nat -> tm) (n : nat) : tm := tm_dsubst dshift (tau n).
+
+Fixpoint ty_subst (tau : nat -> tm) (A : ty) : ty :=
+  match A with
+  | TPi A B0 => TPi (ty_subst tau A) (ty_subst (up tau) B0)
+  | TU l => TU l
+  | TEl a => TEl (tm_subst tau a)
+  end
+with tm_subst (tau : nat -> tm) (t : tm) : tm :=
+  match t with
+  | var n => tau n
+  | com A r r' a t b =>
+      com (ty_subst (dlift tau) A) r r' a (tm_subst (dlift tau) t) (tm_subst tau b)
+  | abort => abort
+  | tsplit a t b u => tsplit a (tm_subst tau t) b (tm_subst tau u)
+  | lam t => lam (tm_subst (up tau) t)
+  | app t u => app (tm_subst tau t) (tm_subst tau u)
+  | cU l j => cU l j
+  | clift a => clift (tm_subst tau a)
+  | cpi a b => cpi (tm_subst tau a) (tm_subst (up tau) b)
+  end.
+
 End S.
 
 (** * Instances
@@ -98,7 +124,8 @@ End S.
 #[export] Instance base : Base dim S.ty S.tm := {|
   var := S.var; ty_dsubst := S.ty_dsubst; tm_dsubst := S.tm_dsubst;
   ty_ren := S.ty_ren; tm_ren := S.tm_ren; tm_dsubst_var _ _ := eq_refl;
-  tm_ren_var _ _ := eq_refl |}.
+  tm_ren_var _ _ := eq_refl; ty_subst := S.ty_subst; tm_subst := S.tm_subst;
+  tm_subst_var _ _ := eq_refl |}.
 Canonical Structure base.
 
 #[export] Instance kan : KanSyntax dim cof S.ty S.tm := {|
@@ -106,14 +133,18 @@ Canonical Structure base.
   tm_dsubst_com _ _ _ _ _ _ _ := eq_refl; tm_dsubst_abort _ := eq_refl;
   tm_dsubst_tsplit _ _ _ _ _ := eq_refl;
   tm_ren_com _ _ _ _ _ _ _ := eq_refl; tm_ren_abort _ := eq_refl;
-  tm_ren_tsplit _ _ _ _ _ := eq_refl |}.
+  tm_ren_tsplit _ _ _ _ _ := eq_refl;
+  tm_subst_com _ _ _ _ _ _ _ := eq_refl; tm_subst_abort _ := eq_refl;
+  tm_subst_tsplit _ _ _ _ _ := eq_refl |}.
 Canonical Structure kan.
 
 #[export] Instance pi : PiSyntax dim S.ty S.tm := {|
   TPi := S.TPi; lam := S.lam; app := S.app; ty_dsubst_TPi _ _ _ := eq_refl;
   tm_dsubst_lam _ _ := eq_refl; tm_dsubst_app _ _ _ := eq_refl;
   ty_ren_TPi _ _ _ := eq_refl; tm_ren_lam _ _ := eq_refl;
-  tm_ren_app _ _ _ := eq_refl |}.
+  tm_ren_app _ _ _ := eq_refl;
+  ty_subst_TPi _ _ _ := eq_refl; tm_subst_lam _ _ := eq_refl;
+  tm_subst_app _ _ _ := eq_refl |}.
 Canonical Structure pi.
 
 #[export] Instance univ : UnivSyntax dim S.ty S.tm := {|
@@ -121,12 +152,15 @@ Canonical Structure pi.
   ty_dsubst_TU _ _ := eq_refl; ty_dsubst_TEl _ _ := eq_refl;
   tm_dsubst_cU _ _ _ := eq_refl; tm_dsubst_clift _ _ := eq_refl;
   ty_ren_TU _ _ := eq_refl; ty_ren_TEl _ _ := eq_refl;
-  tm_ren_cU _ _ _ := eq_refl; tm_ren_clift _ _ := eq_refl |}.
+  tm_ren_cU _ _ _ := eq_refl; tm_ren_clift _ _ := eq_refl;
+  ty_subst_TU _ _ := eq_refl; ty_subst_TEl _ _ := eq_refl;
+  tm_subst_cU _ _ _ := eq_refl; tm_subst_clift _ _ := eq_refl |}.
 Canonical Structure univ.
 
 #[export] Instance piCode : PiCodeSyntax dim S.ty S.tm := {|
   cpi := S.cpi; tm_dsubst_cpi _ _ _ := eq_refl;
-  tm_ren_cpi _ _ _ := eq_refl |}.
+  tm_ren_cpi _ _ _ := eq_refl;
+  tm_subst_cpi _ _ _ := eq_refl |}.
 Canonical Structure piCode.
 
 End PiU.

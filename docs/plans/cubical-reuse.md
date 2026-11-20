@@ -578,10 +578,21 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     syntax layer: its module types and each former's cases of the laws
     of C5's `SyntaxLaws.v` in `theories/LibCubical/Features/`, its
     products in `theories/FeaturePilot_Modules/`.
-    - The parts after the syntax layer, through the per-former laws of
-      the typing and one shared case, are planned from the three
-      versions' measures at the syntax layer, which the commit
-      messages of their batches give.
+    - The parts after the syntax layer, each in the three versions in
+      one batch, version (i) generated from (ii) by a script and fixed
+      by hand, within the pilot's ten batches (split of 2026-11-20,
+      second pass):
+      - (p4e) The typing layer: each product's judgments at the
+        fragment's rules of C5's `Typing.v`, and each former's cases of
+        their stability under renaming (C5's `Renaming.v`).
+      - (p4f) One shared case: Π's case of the fundamental lemma,
+        stated over the model as a parameter, so that no product
+        restates the model.
+      - (p4g) Sums, with their code and Kan case, through the same
+        layers, in the version of (i) and (ii) that the measures favour,
+        and in (iii).
+      - (p4h) The pilot's note under `docs/experiments/`, with each
+        layer's measures from the commit messages of its batches.
     Each version's shared files are under `theories/LibCubical/`, where
     a module type's `Parameter Inline` fields are allowed, and its
     products in a directory of their own with no map row (reading of

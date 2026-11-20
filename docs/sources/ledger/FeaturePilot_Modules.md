@@ -17,8 +17,10 @@ published version). No code is adapted.
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `FeaturePilot_Modules/Intervals.v` | written | The interval's rows at C1a's `Syntax.v` and `SyntaxLaws.v` and at C1a-Conj's `Syntax.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
+| `FeaturePilot_Modules/Intervals.v` | written | The interval's rows at C1a's `Syntax.v` and `SyntaxLaws.v` and at C1a-Conj's `Syntax.v`, with the shift of dimension terms; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `FeaturePilot_Modules/BoolPiU/Syntax.v` | written | C5's `Syntax.v` at booleans, Π, the universes and their codes, over C1a-Conj; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `FeaturePilot_Modules/BoolPiU/SyntaxLaws.v` | written | C5's `SyntaxLaws.v` at the same formers; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
+| `FeaturePilot_Modules/BoolPiU/SubstLaws.v` | written | C5's `SubstLaws.v` at the same formers, without the consequences C5 takes from LibCubical's `TermSubst.v` |
 | `FeaturePilot_Modules/PiU/Syntax.v` | written | C5's `Syntax.v` at Π, the universes and Π's code, over C1a; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `FeaturePilot_Modules/PiU/SyntaxLaws.v` | written | C5's `SyntaxLaws.v` at the same formers; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
+| `FeaturePilot_Modules/PiU/SubstLaws.v` | written | C5's `SubstLaws.v` at the same formers, without the consequences C5 takes from LibCubical's `TermSubst.v` |

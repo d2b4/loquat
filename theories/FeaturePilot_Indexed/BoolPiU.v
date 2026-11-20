@@ -1,10 +1,12 @@
 (** The feature pilot's product of booleans and Π with their codes in
     the universes, over C1a-Conj's interval, as a feature set of the
     indexed syntax: its types, terms and constructors, each guard
-    discharged, and the laws of its substitution of dimension terms and
-    renaming of term variables, each the library's at this feature set.
+    discharged, and the laws of its substitution of dimension terms,
+    renaming of term variables and substitution of terms, each the
+    library's at this feature set.
 
-    Source: Written here, following C5's [Syntax.v] and [SyntaxLaws.v]
+    Source: Written here, following C5's [Syntax.v], [SyntaxLaws.v] and
+    [SubstLaws.v]
     (CartesianTarget), whose constructors and laws these are at this
     product's formers, and Angiuli, Brunerie, Coquand, Harper, Hou
     (Favonia) and Licata, Syntax and models of Cartesian cubical type
@@ -17,7 +19,7 @@
 
     License: MIT. *)
 
-From Loquat.LibCubical.FeatureIndexed Require Import SyntaxLaws.
+From Loquat.LibCubical.FeatureIndexed Require Import SubstLaws.
 From Loquat.FeaturePilot_Indexed Require Import Intervals.
 
 Module BoolPiU.
@@ -65,6 +67,21 @@ Definition ty_ren_comp := ty_ren_comp (F := F).
 Definition tm_ren_comp := tm_ren_comp (F := F).
 Definition ty_dsubst_ren := ty_dsubst_ren (F := F).
 Definition tm_dsubst_ren := tm_dsubst_ren (F := F).
+
+(** * Laws of the substitution of terms *)
+
+Definition ty_subst_ext := ty_subst_ext (F := F).
+Definition tm_subst_ext := tm_subst_ext (F := F).
+Definition ty_subst_ren := ty_subst_ren (F := F).
+Definition tm_subst_ren := tm_subst_ren (F := F).
+Definition ty_ren_subst := ty_ren_subst (F := F).
+Definition tm_ren_subst := tm_ren_subst (F := F).
+Definition ty_dsubst_subst := ty_dsubst_subst (F := F).
+Definition tm_dsubst_subst := tm_dsubst_subst (F := F).
+Definition ty_subst_id := ty_subst_id (F := F).
+Definition tm_subst_id := tm_subst_id (F := F).
+Definition ty_subst_comp := ty_subst_comp (F := F).
+Definition tm_subst_comp := tm_subst_comp (F := F).
 
 (** The laws rewrite as equations, and the constructors compute. *)
 Example dsubst_id_rewrites A : ty_dsubst dvar (TPi A A) = TPi A A.
