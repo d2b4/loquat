@@ -6,7 +6,7 @@
     library's at this feature set; examples of the operations the
     typing rules read; and its judgments, the library's at this feature
     set, with an example derivation by Π's lemma at every feature set
-    with Π.
+    with Π, and that derivation weakened by the library's renaming.
     The booleans' constructors stay in its syntax with a guard that
     cannot hold, so it names none of them.
 
@@ -24,7 +24,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.LibCubical.FeatureIndexed Require Import SubstLaws Typing.
+From Loquat.LibCubical.FeatureIndexed Require Import SubstLaws Typing Renaming.
 From Loquat.FeaturePilot_Indexed Require Import Intervals.
 
 Import ListNotations.
@@ -125,6 +125,18 @@ Example lam_id : has_ty [] [] (lam (var 0)) (TPi (TU 0) (TU 0)).
 Proof.
   change (TPi (TU 0) (TU 0)) with (TPi (TU 0) (ty_ren S (TU 0))).
   apply TypingFacts.lam_id_typed; repeat first [apply C_cons | apply C_nil | apply W_U].
+Qed.
+
+(** * Renaming
+
+    Stability under renaming holds at every feature set; here the
+    identity of the universe's elements, weakened by a variable of the
+    universe. *)
+Example lam_id_weakened : IndexRen.cof_stable (F := F) -> IndexRen.dshift_stable (F := F) ->
+  has_ty [] [TU 0] (lam (var 0)) (TPi (TU 0) (TU 0)).
+Proof.
+  intros Hcof Hdsh; apply (IndexRen.has_ty_weaken Hcof Hdsh _ [] _ _ (TU 0) lam_id).
+  repeat first [apply C_cons | apply C_nil | apply W_U].
 Qed.
 
 End PiU.

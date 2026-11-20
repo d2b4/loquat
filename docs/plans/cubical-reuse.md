@@ -581,20 +581,23 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
     - The parts after the syntax layer, each in the three versions in
       one batch, version (i) generated from (ii) by a script and fixed
       by hand (split of 2026-11-20, second and third passes). They take
-      one batch more than the pilot's ten leave; the question
+      two batches more than the pilot's ten leave; the question
       is the owner's (`docs/process/decisions.md`, "Waiting on the
       owner").
-      - (p4e) The typing layer, too large for one batch: C5's
-        `Typing.v` has 59 rules at the fragment, `E_com_U` left out
-        with `com_u`.
-        - (p4e3) Each former's cases of the judgments' stability under
-          renaming (C5's `Renaming.v`).
       - (p4f) One shared case: Π's case of the fundamental lemma,
         stated over the model as a parameter, so that no product
         restates the model.
       - (p4g) Sums, with their code and Kan case, through the same
         layers, in the version of (i) and (ii) that the measures favour,
         and in (iii).
+      - (p4e4) Each former's cases of the judgments' stability under
+        cofibrations and dimension substitutions (C5's
+        `CofStability.v` and `DimStability.v`), which discharge the two
+        hypotheses that the products' renaming takes, that a context
+        stays well formed under one more cofibration and past a
+        dimension binder (`docs/process/decisions.md`, entry of
+        2026-11-20 on (p4e3)). After (p4g), since neither (p4f) nor
+        (p4g) needs it.
       - (p4h) The pilot's note under `docs/experiments/`, with each
         layer's measures from the commit messages of its batches.
     Each version's shared files are under `theories/LibCubical/`, where

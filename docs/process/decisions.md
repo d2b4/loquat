@@ -72,7 +72,9 @@ reversible decision and its entry says so.
   (a), since the shared case and sums are where the versions are meant
   to separate, and (b)'s sums in fewer versions weaken the comparison
   (p5) rests on. Until the owner answers, the pilot goes on through its
-  ten batches.
+  ten batches. Since (p4e3), whose renaming takes two facts of
+  contexts as hypotheses, a part (p4e4) discharges them, and the open
+  parts take two batches beyond the ten, which (a) still covers.
 
 ## Owner decisions that no rule or plan states yet
 
@@ -153,6 +155,30 @@ dates in [decisions-archive.md](decisions-archive.md).
   `eq_refl`s, and a tactic for the guarded cases; it stops being cheap
   once a later layer of version (iii) builds on the guards' proofs.
   This entry leaves with (p4).
+
+- 2026-11-20: decided under the reversible-decision rule; the owner
+  may overturn it. How part (p4e3) of
+  [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md), the
+  pilot's stability under renaming, meets the two facts of
+  well-formed contexts that C5's renaming takes from its stability
+  under cofibrations and dimension substitutions: a context stays well
+  formed under one more cofibration and past a dimension binder; only
+  Kan composition's cases and composition at the booleans need them.
+  Options: (a) first build the pilot's stability under cofibrations
+  and dimension substitutions in three versions, two batches more
+  before renaming; (b) state renaming with the two facts as
+  hypotheses, which a later part discharges; (c) a combined statement
+  of stability under renaming, cofibrations and dimension substitutions
+  at once, which C5 does not have. Chosen: (b). The pilot compares how
+  each version states and assembles a former's cases, which renaming
+  shows as well as the other two stabilities would, with their shape;
+  (a) spends two of the pilot's batches before (p4f) and (p4g), where
+  the versions are meant to separate, and (c) departs from C5, so its
+  measures would not compare. The products' theorems say what they
+  prove: each takes the two facts as hypotheses. Reversing it costs
+  the plan's part (p4e4), whose two stabilities discharge the
+  hypotheses; it stops being cheap once a later layer uses renaming
+  under the hypotheses. This entry leaves with (p4).
 
 ## Reversible decisions on process
 
