@@ -10,27 +10,15 @@ univalence step is priced by the experiment
 `docs/experiments/univalence-c5.md` at about nine to ten batches of C5
 terms and their typing, with no new rule; its parts follow that
 experiment's list, in Cohen, Coquand, Huber and Mörtberg's numbering
-(arXiv 1611.02108v1). The translation is planned when the univalence
-parts land, since what it needs of them is known only then. Delete
+(arXiv 1611.02108v1). The image of D5's `UA l` is C5's closed term
+`ua_id l` (`CartesianTarget/UaEquivIdContr.v`). Delete
 this file in the batch that lands its last part; `git log --
 docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
 
-- (u5) From C5's paths to its Swan identity types, in which D5's
-  `isContr` and `Equiv` are translated. Split:
-  - (u5b) The image of D5's `UA l` as a closed C5 term: D5's `Equiv`
-    translated (its fibres and contractibility by identity types), and
-    `Σ (X : U l)` of it contractible. Route: maps both ways between
-    C5's `is_equiv` and its translation, and the extension of a partial
-    proof of contractibility by identity types, as (u4) extended one by
-    paths (decision of 2026-11-20, `docs/process/decisions.md`). Split:
-    - (u5b5) `Σ (X : U l)` of the translated `Equiv (El b) (El X)`
-      contractible by paths: centre `(b, id)`, its contraction
-      `UaEquivSigLeft.v`'s line with its proof of `is_equiv` mapped to
-      identity types and corrected at its ends by (u5b4); then, by
-      `contr_to_id`, the image of `UA l`, a closed term.
 - (t) The translation of D4 and D5 into C5, its preservation of typing
   and the transfer of C5's `Consistent` to D4's and D5's contexts
-  assuming univalence: planned when (u5) lands. The map's notes then
+  assuming univalence, sending each `UA l` to `ua_id l`: to be split
+  into parts in this file by the batch that takes it. The map's notes then
   say which part is mechanized (univalence, through C5), which rests
   on the lemma and which on the paper model (owner decision of
   2026-11-16, item 2).

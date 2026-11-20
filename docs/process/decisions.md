@@ -94,10 +94,6 @@ reversible decision and its entry says so.
 Each plan states the choice. The reasons are the entries of these
 dates in [decisions-archive.md](decisions-archive.md).
 
-- [`../plans/d4-d5-cons.md`](../plans/d4-d5-cons.md): 2026-11-20, the
-  route of part (u4), the contractibility of the type of equivalences
-  in C5; 2026-11-20, the route of part (u5b), the image of D5's `UA l`
-  in C5.
 - [`../plans/d5-families.md`](../plans/d5-families.md), which part
   (i7) builds on: 2026-11-17, how D5-Ind reuses D5 and by which
   technique; 2026-11-17, the form of the family's case of the logical
