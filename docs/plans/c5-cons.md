@@ -22,18 +22,17 @@ failure (`ConsistencyClosed.v`'s `closed_ne_none`).
 
 - (w2) The evaluator's invariant: every term that C5's evaluator
   writes, as a reading's payload or by readback, has the shape `wr` of
-  `ConsistencyWritten.v`, a neutral reading's payload a neutral head.
-  One statement per function of `Evaluation.v`'s mutual block but
-  `readback_ty`, whose types `wr` does not read, as
-  `ConsistencyEvalStmt.v`'s `nb_at`, with no premise on syntax, since
-  `wr` constrains written terms only; the stuck tests by `rsys`'s
-  entries (`sys_ents`) and, at sums and identity types, readback's
-  head of a reading that is or is not an injection or a pair. About
-  three batches: (w2a) the readings' predicate, the statement at a
-  fuel, the small cases and `DomainCom.v`'s stuck compositions; (w2b)
-  the eliminators and the compositions at sums, identity types and
-  decodings; (w2c) readback, `readback_code` and every fuel, giving
-  `wr` of `norm`'s output.
+  `ConsistencyWritten.v`, a neutral reading's payload a neutral head
+  (`ConsistencyWrReadings.v`'s `rwr`), stated at a fuel as
+  `ConsistencyWrStmt.v`'s `ws_at`, whose steps at reflection, the
+  projections, application, paths, `unglue` and the eliminators are
+  there, and `DomainCom.v`'s stuck compositions in
+  `ConsistencyWrStuck.v`. Open, in two batches: (w2b) the steps of
+  `vcom_el`, `vcom_sum` and `vcom_id`, the stuck tests at sums and
+  identity types by readback's head of a reading that is or is not an
+  injection or a pair, and `eval`'s step; (w2c) the steps of readback
+  and `readback_code`, and `ws_at` at every fuel, giving `wr` of
+  `norm`'s output.
 - (w3) `Consistent` at C5: a closed term of the empty type has a
   normal form by `Soundness.v`'s `nf_of_norm`, which (w2) makes `wr`,
   which `ConsistencyClosed.v`'s `closed_empty_none` refutes; its
