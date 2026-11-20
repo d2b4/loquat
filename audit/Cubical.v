@@ -2195,6 +2195,10 @@ From Loquat.CartesianTarget Require UaIdRound.
 
 Print Assumptions Loquat.CartesianTarget.UaIdRound.id_round_typed.
 
+From Loquat.CartesianTarget Require UaPathRound.
+
+Print Assumptions Loquat.CartesianTarget.UaPathRound.path_round_typed.
+
 From Loquat.CartesianTarget Require Consistency ConsistencyEmpty.
 
 Print Assumptions Loquat.CartesianTarget.Consistency.consistency.

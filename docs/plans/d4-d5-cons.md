@@ -23,10 +23,6 @@ docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
     C5's `is_equiv` and its translation, and the extension of a partial
     proof of contractibility by identity types, as (u4) extended one by
     paths (decision of 2026-11-20, `docs/process/decisions.md`). Split:
-    - (u5b2) The round trip from paths: `id_to_path (path_to_id p)`
-      joined to `p` in the path type, by path induction (transport along
-      the contraction of the identity's fibres, C5's `IdentityEquiv`),
-      from `id_to_path` applied along `UaIdRound.v`'s `trefl_line`.
     - (u5b3) Contractibility along a retraction (paths composed by
       `com`); fibres by paths and by identity types contractible
       together, so maps both ways between C5's `is_equiv` and its
