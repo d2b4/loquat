@@ -24,9 +24,11 @@ published version). No code is adapted.
 | `FeaturePilot_Classes/BoolPiU/Operations.v` | written | The definitions of C5's `Syntax.v` and `KanEquations.v` that its typing rules read, at the same formers, with examples |
 | `FeaturePilot_Classes/BoolPiU/Typing.v` | written | C5's `Typing.v` at booleans, Π, the universes and their codes, without `E_com_U`, with an example derivation |
 | `FeaturePilot_Classes/BoolPiU/Renaming.v` | written | C5's `judg_ren` and `has_ty_weaken` of `Renaming.v` at booleans, Π, the universes and their codes, under two facts of well-formed contexts as hypotheses, with an example |
+| `FeaturePilot_Classes/BoolPiU/Fundamental.v` | written | C5's cases at Π's rules of `cfundamental` of `NbeFundamental.v`, at booleans, Π, the universes and their codes, over any model as a parameter, with an example |
 | `FeaturePilot_Classes/PiU/Syntax.v` | written | C5's `Syntax.v` at Π, the universes and Π's code, over C1a; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `FeaturePilot_Classes/PiU/SyntaxLaws.v` | written | C5's `SyntaxLaws.v` at the same formers; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `FeaturePilot_Classes/PiU/SubstLaws.v` | written | C5's `SubstLaws.v` at the same formers, without the consequences C5 takes from LibCubical's `TermSubst.v` |
 | `FeaturePilot_Classes/PiU/Operations.v` | written | The definitions of C5's `Syntax.v` and `KanEquations.v` that its typing rules read, at the same formers, with examples |
 | `FeaturePilot_Classes/PiU/Typing.v` | written | C5's `Typing.v` at Π, the universes and Π's code, without `E_com_U`, with an example derivation |
 | `FeaturePilot_Classes/PiU/Renaming.v` | written | C5's `judg_ren` and `has_ty_weaken` of `Renaming.v` at Π, the universes and Π's code, under two facts of well-formed contexts as hypotheses, with an example |
+| `FeaturePilot_Classes/PiU/Fundamental.v` | written | C5's cases at Π's rules of `cfundamental` of `NbeFundamental.v`, at Π, the universes and Π's code, over any model as a parameter, with an example |

@@ -584,9 +584,6 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
       two batches more than the pilot's ten leave; the question
       is the owner's (`docs/process/decisions.md`, "Waiting on the
       owner").
-      - (p4f) One shared case: Π's case of the fundamental lemma,
-        stated over the model as a parameter, so that no product
-        restates the model.
       - (p4g) Sums, with their code and Kan case, through the same
         layers, in the version of (i) and (ii) that the measures favour,
         and in (iii).
@@ -596,8 +593,8 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
         hypotheses that the products' renaming takes, that a context
         stays well formed under one more cofibration and past a
         dimension binder (`docs/process/decisions.md`, entry of
-        2026-11-20 on (p4e3)). After (p4g), since neither (p4f) nor
-        (p4g) needs it.
+        2026-11-20 on (p4e3)). After (p4g), which does not need
+        it.
       - (p4h) The pilot's note under `docs/experiments/`, with each
         layer's measures from the commit messages of its batches.
     Each version's shared files are under `theories/LibCubical/`, where

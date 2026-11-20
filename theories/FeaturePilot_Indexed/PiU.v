@@ -6,7 +6,9 @@
     library's at this feature set; examples of the operations the
     typing rules read; and its judgments, the library's at this feature
     set, with an example derivation by Π's lemma at every feature set
-    with Π, and that derivation weakened by the library's renaming.
+    with Π, and that derivation weakened by the library's renaming;
+    and Π's case of the fundamental lemma at the identity, over any
+    model of the product's syntax as a parameter.
     The booleans' constructors stay in its syntax with a guard that
     cannot hold, so it names none of them.
 
@@ -24,7 +26,8 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.LibCubical.FeatureIndexed Require Import SubstLaws Typing Renaming.
+From Loquat.LibCubical.FeatureIndexed Require Import SubstLaws Typing Renaming
+  Fundamental.
 From Loquat.FeaturePilot_Indexed Require Import Intervals.
 
 Import ListNotations.
@@ -138,5 +141,22 @@ Proof.
   intros Hcof Hdsh; apply (IndexRen.has_ty_weaken Hcof Hdsh _ [] _ _ (TU 0) lam_id).
   repeat first [apply C_cons | apply C_nil | apply W_U].
 Qed.
+
+(** * Π's case of the fundamental lemma
+
+    Over any model of this product's syntax, the identity of the
+    universe's elements is valid. *)
+Section PiFundamental.
+Import IndexFund.Model.
+Context (M : BaseModel F) (PM : PiModel F M).
+
+Example lam_id_valid phi Gamma :
+  sty F M phi Gamma (TU 0) -> sty F M phi ((TU 0) :: Gamma) (TU 0) ->
+  shas F M phi ((TU 0) :: Gamma) (var 0) (TU 0) ->
+  fv_has F M phi Gamma (lam (var 0)) (TPi (TU 0) (TU 0)).
+Proof.
+  intros HA HA' Hv; apply (IndexFund.fund_T_lam M PM); [exact HA | exact HA' | split; assumption].
+Qed.
+End PiFundamental.
 
 End PiU.
