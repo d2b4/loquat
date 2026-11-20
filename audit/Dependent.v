@@ -1016,6 +1016,18 @@ Print Assumptions Loquat.MLTTTarget.Levels.LevelSigJudgments.psig_const.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelSigJudgments.psig_const_conv.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelSigJudgments.fits_exist.
 
+From Loquat.MLTTTarget.Levels Require LevelCtx LevelCtxJudgments.
+
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtx.pinst_kel.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtx.wk_pctx.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtx.uok_union.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxJudgments.ptm_var.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxJudgments.ptm_app.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxJudgments.ptm_conv.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxJudgments.psig_in_ctx.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxJudgments.ptm_const.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelCtxJudgments.id_Tu.
+
 (** * MLTTSigmaId_WeakJ (D2-W) *)
 
 From Loquat.MLTTSigmaId_WeakJ Require Syntax.All DeclarativeInduction

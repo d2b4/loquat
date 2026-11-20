@@ -18,6 +18,33 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-20: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`): the lists of uses at which D5-Lvl's judgments
+  with a local context hold (part (l3b) of `../plans/d5-levels.md`).
+  The judgments with no local context (part (l3a)) hold at every list
+  of uses that fits the signature and covers the judgment. Taken over
+  unchanged, a rule whose premise mentions constants its conclusion
+  does not (application's domain, conversion's middle type) cannot use
+  its premise at a list covering only the conclusion: that would need
+  the instance strengthened past declarations no term uses, which D5
+  has not. Options: (a) every covering fitting list, with that
+  strengthening proved first; (b) some covering fitting list, with the
+  instance weakened along an inclusion of lists, for which D5's
+  weakening would be applied to declarations inserted between others;
+  (c) some covering fitting list such that the instance holds at every
+  fitting list containing it. Chosen: (c). Why: two premises meet at
+  the union of their lists, which fits when both do, so the rules need
+  no weakening or strengthening of the instance; (a) and (b) each need
+  a lemma about D5-Sig's elaboration that no part plans; and (c)
+  follows from (l3a)'s judgments for closed terms, so l3a's rule of a
+  constant carries over to every context. What it gives up: the
+  instance is claimed only at lists containing one chosen list, not at
+  every covering one, so a cell transported from D5-Sig holds at those
+  instances. Reversing it costs `Levels/LevelCtxJudgments.v`'s
+  definitions and the proofs of its rules, and the parts after (l3b)
+  that build on them; it stops being cheap once (l3c) or (l4) uses the
+  judgments. Decided under the reversible-decision rule; the owner may
+  overturn it.
+- 2026-11-20: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): the route of part (u4) of
   `../plans/d4-d5-cons.md`, the contractibility of
   `Σ (X : U l), Equiv (El b) (El X)` in C5. Options: (a) the plan's

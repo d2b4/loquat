@@ -7,7 +7,9 @@ decision of 2026-11-17 directs for that outcome
 (`docs/process/decisions.md`). The route is the experiment's: a
 judgment holds when, at every assignment of natural numbers meeting
 its constraints, its instance holds in D5-Sig, at every fitting list
-of uses; D5, D5-Sig and `LibLogRel` stay unchanged. The files go in
+of uses (with a local context, at every one containing a fitting list
+that covers it: decision of 2026-11-20 in `decisions.md`); D5, D5-Sig
+and `LibLogRel` stay unchanged. The files go in
 `theories/MLTTTarget/Levels/`, and the row D5-Lvl is added to the
 map's section 6 with the first part. The experiment's scratch files,
 reproduced in its note, are the starting point of each part. It
@@ -20,11 +22,6 @@ leaves `make verify` green and may split further.
 Done parts: `git log -- theories/MLTTTarget/Levels`.
 
 - (l3) The signature and the judgments, split:
-  - (l3b) The judgments with a local context: a context of terms with
-    levels, its instance after the signature's elaborated context, the
-    instance commuting with substitution in the presence of constants
-    by LevelTermSubst.v's `pinst_psubst` (the experiment left it out);
-    the rules of variables and binders. The Spec cell.
   - (l3c) The Stab, Safe and Norm cells, each from D5-Sig's at an
     instance: level substitution, weakening of the signature,
     substitution; subject reduction; weak-head normalisation.
