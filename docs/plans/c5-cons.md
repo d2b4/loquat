@@ -36,11 +36,10 @@ constructor reads back as its base, so a neutral needs a variable.
     through its stage, writes a term below `k`. Stated at a fuel in
     `ConsistencyEvalStmt.v` (`nb_at`), one step lemma per function from
     `nb_at n` to its statement at `n + 1`; the derived syntax
-    (`ConsistencyEvalSyntax.v`) and the steps of reflection, the
+    (`ConsistencyEvalSyntax.v`), the steps of reflection, the
     projections, `unglue` and application (`ConsistencyEvalSmall.v`)
-    are done. Open, in order:
-    - (c3b2) the steps of `vif`, `vnatrec`, `vemptyrec`, `vsumrec`,
-      `vidJ` and `vs1ind`;
+    and those of the eliminators (`ConsistencyEvalElim.v`) are done.
+    Open, in order:
     - (c3b3) the steps of `vcom_el`, `vcom_sum` and `vcom_id`;
     - (c3b4) the steps of `readback`, `readback_ty` and
       `readback_code`;
