@@ -1040,4 +1040,17 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-No defect is open.
+- Stale rows in the certificates' ledger (review of the certificates,
+  2026-11-20). In `docs/sources/ledger/Certificates.md`: the
+  "Certificates" section's preamble counts "one for C2's partial Dec",
+  but C2's Dec cell is `present`; the row of `ConsCubical.v` says
+  "C5's `Consistency.v` only", but its C5 module also restates
+  `ConsistencyEmpty.v`'s `consistency_empty`; the row of
+  `NormCubical.v` names no file of C5, whose certificate restates C5's
+  `Soundness.v`. Fixing it gains a ledger that says where each
+  certificate comes from; nothing builds on it. The kind repeats: the
+  review of D5 of 2026-11-16 (1e2c43a7) found ledger rows left stale
+  by batches that changed their files, though the review checklist
+  asks that a changed file match its row. Fix, in one small batch with
+  no `.v` file: the three sentences corrected, and what stops a third
+  (`docs/process/README.md`, "A finding repeats").
