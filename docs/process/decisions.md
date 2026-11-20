@@ -18,6 +18,26 @@ or "below", it means the backlog of its date, which
 [`../plans/`](../plans/).
 
 - 2026-11-19: decision under the reversible-decision rule (rule 3 of
+  `selecting-work.md`), at the checkpoint of `../plans/c5-cons.md`:
+  whether C5's `Consistent` keeps route (a) of the entry below (names
+  removed, then normal forms with no free name) or turns to (b), a
+  computability model of closed terms with no free name. (c3a) and
+  (c3b), the evaluator's invariant below a bound, took six batches,
+  the checkpoint's budget for (c3) and (c4) together. Options: (a)
+  keep the route: left are (c3c), a corollary of `ConsistencyEval.v`'s
+  `nb_all` at `k = 0` and `norm`'s definition, about one batch; (c4),
+  what readback writes for a neutral, one more induction over
+  readback's cases with the stuck compositions' readings, about two
+  batches by the size of (c3b4); and (c5), about one; (b) a fundamental
+  lemma over every rule of C5, Glue, the universes and the
+  compositions included, which C5's gluing for Norm took dozens of
+  batches to do for its own model. Chosen: (a); four batches
+  left against tens, and (c3) is not reused by (b). Reversing it
+  costs the files of (c3) and (c4), all `Consistency*.v`, and nothing
+  outside them; the plan's checkpoint prices (b) again if (c3c) and
+  (c4) take more than three batches. Decided under the
+  reversible-decision rule; the owner may overturn it.
+- 2026-11-19: decision under the reversible-decision rule (rule 3 of
   `selecting-work.md`): the route of C5's `Consistent`, part (b) of its
   Cons. The backlog's sketch (a closed term of the empty type related
   by `nf_of` to a normal form there, a neutral needing a variable at

@@ -28,23 +28,12 @@ constructor reads back as its base, so a neutral needs a variable.
   only source of free names besides the fresh ones bound under a
   binder. Split in three; (c3a), the predicates, is
   `ConsistencyBound.v`, `ConsistencyClauses.v`, `ConsistencyReadings.v`
-  and `ConsistencyStuck.v`:
-  - (c3b) The invariant, by induction on the fuel over `eval`'s
-    mutual block, as `EvalStageExt.v`'s `eval_vrel`: a term below `k`
-    through its stage, under an environment below `k`, has a value
-    below `k`, and readback of a value below `k`, at a type below `k`
-    through its stage, writes a term below `k`. Stated at a fuel in
-    `ConsistencyEvalStmt.v` (`nb_at`), one step lemma per function from
-    `nb_at n` to its statement at `n + 1`; the derived syntax
-    (`ConsistencyEvalSyntax.v`), the steps of reflection, the
-    projections, `unglue` and application (`ConsistencyEvalSmall.v`),
-    those of the eliminators (`ConsistencyEvalElim.v`) and those of the
-    compositions (`ConsistencyEvalCom.v`) and those of readback
-    (`ConsistencyEvalReadback.v`, `ConsistencyEvalReadbackTy.v`) are
-    done. Open:
-    - (c3b5) the step of `eval` and the induction on the fuel.
+  and `ConsistencyStuck.v`; (c3b), the invariant, by induction on the
+  fuel over `eval`'s mutual block, as `EvalStageExt.v`'s `eval_vrel`,
+  is `ConsistencyEvalStmt.v` (`nb_at`), the files of its steps, and
+  `ConsistencyEval.v`, whose `nb_all` gives it at every fuel. Open:
   - (c3c) `norm` of a closed term with no free name, at a type with
-    none, writes a term with none, by (c3b) at `k = 0`
+    none, writes a term with none, by `nb_all` at `k = 0`
     (`tm_nb_dfree`).
 - (c4) What readback writes for a neutral at a type: a variable, a
   path applied at a name, or an elimination or stuck composition whose
@@ -63,6 +52,9 @@ constructor reads back as its base, so a neutral needs a variable.
   `empty_dfree`; its certificate in `Certificates/ConsCubical.v`, its
   audit line, and the Cons cell `present`.
 
-Checkpoint: if (c3) and (c4) together take more than six batches,
-stop and price the other option of the decision, a computability
-model of closed terms with no free name, before going on.
+Checkpoint: (c3a) and (c3b) took six batches (from 78386c69 on,
+`git log -- docs/plans/c5-cons.md`); the other option of the decision, a
+computability model of closed terms with no free name, was priced
+then, and the route kept (`decisions.md`, entry of 2026-11-19 on the
+checkpoint). If (c3c) and (c4) together take more than three more
+batches, price it again before going on.
