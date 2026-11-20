@@ -2185,6 +2185,12 @@ From Loquat.CartesianTarget Require UaEquivSigLeft.
 Print Assumptions Loquat.CartesianTarget.UaEquivSigLeft.equiv_contr_typed.
 Print Assumptions Loquat.CartesianTarget.UaEquivSigLeft.equiv_sig_contr_typed.
 
+From Loquat.CartesianTarget Require UaPathId.
+
+Print Assumptions Loquat.CartesianTarget.UaPathId.path_to_id_typed.
+Print Assumptions Loquat.CartesianTarget.UaPathId.id_to_path_typed.
+Print Assumptions Loquat.CartesianTarget.UaPathId.contr_to_id_typed.
+
 From Loquat.CartesianTarget Require Consistency ConsistencyEmpty.
 
 Print Assumptions Loquat.CartesianTarget.Consistency.consistency.

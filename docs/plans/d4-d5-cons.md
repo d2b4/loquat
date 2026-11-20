@@ -16,9 +16,13 @@ this file in the batch that lands its last part; `git log --
 docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
 
 - (u5) From C5's paths to its Swan identity types, in which D5's
-  `isContr` and `Equiv` are translated: a path `p` is `idpair ⊥ p`, the
-  converse through `idJ`; then the image of D5's `UA l` as a closed C5
-  term. Two batches.
+  `isContr` and `Equiv` are translated. Split:
+  - (u5b) The image of D5's `UA l` as a closed C5 term: D5's `Equiv`
+    translated (its fibres and contractibility by identity types), and
+    `Σ (X : U l)` of it contractible from `UaEquivSigLeft.v`'s
+    contractibility by paths, by `UaPathId.v`'s conversions and a
+    retraction between the two types of equivalences; its own split
+    decided when it starts.
 - (t) The translation of D4 and D5 into C5, its preservation of typing
   and the transfer of C5's `Consistent` to D4's and D5's contexts
   assuming univalence: planned when (u5) lands. The map's notes then
