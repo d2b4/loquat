@@ -80,5 +80,4 @@ marker and what was tried, add a line to the backlog, and leave the
 theorem out of the audit (`../standards/proofs.md`).
 
 **The change would touch many files in the same way.** See
-[mechanical-changes.md](mechanical-changes.md) for what is decided and
-what is proposed.
+[mechanical-changes.md](mechanical-changes.md) for what is decided.

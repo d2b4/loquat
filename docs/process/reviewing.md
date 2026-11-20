@@ -155,7 +155,9 @@ Findings are coherence defects, so "The order" takes them before the
 slots. A finding whose fix fills a batch has a batch of its own; the
 small findings of one review share one fix batch, whose commit cites
 each, because a batch apiece for fixes of a few lines spends more on
-planning and verifying than on the fixes (owner, 2026-11-20). A fix
+planning and verifying than on the fixes (owner, 2026-11-20). A
+finding is small when its fix changes at most three files and about 40
+lines. A fix
 that refactors keeps every headline statement unchanged:
 the audit files list them, so compare their statements before and
 after, and check that the assumption audit still prints "Closed under

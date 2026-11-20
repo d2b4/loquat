@@ -59,8 +59,11 @@ session ends, and the next session cannot know it came.
    to its rule when the batch lands. A "Decision:" commit is not a
    batch, so the slots and the review interval do not count it
    ([selecting-work.md](selecting-work.md), "The slots";
-   [reviewing.md](reviewing.md), "When a review is due"). Then go on
-   with the batch.
+   [reviewing.md](reviewing.md), "When a review is due"). If the push
+   is rejected and the tree is dirty, run `git stash push
+   --include-untracked`, `git pull --rebase origin main`, push, then
+   `git stash pop`; if any step conflicts, stop and keep the local
+   state. Then go on with the batch.
 2. **Say what the owner approved, in the owner's words where the relay
    gives them.** Attribute nothing else to the owner. A relay's own
    proposal, estimate or reading is labelled as the relay's.

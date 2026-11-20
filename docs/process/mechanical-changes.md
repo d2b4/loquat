@@ -46,7 +46,10 @@ more than about 20 files, callers included.
 1. **Say what it changes before the first edit.** The plan states
    whether the change alters what Rocq checks (the closed statements
    `About` prints for audited names, the assumption audit, a count
-   that a script checks) or only source text. A change to source text
+   that a script checks) or only source text. The test is whether a
+   theorem's statement, hypotheses or axioms change: a change whose
+   only effect on `About` is argument order or implicit status counts
+   as source text. A change to source text
    only applies to new files and files a batch touches anyway, with no
    sweep, unless the owner asks for the sweep knowing its size. The
    plan also names the measure the change is meant to move: copies

@@ -9,7 +9,7 @@ import table the entries explain.
 for Dec (owner, 2026-10-22), the records `Consistent`,
 `NonDegenerate` and `Canonical` for Cons and the record `Normalizing`
 for Norm (owner, 2026-11-16). No certificate exists for Safe, Stab or Bound, whose
-cells fit no common shape, and none bundles several columns; adding
+cells fit no common shape (owner, 2026-10-22), and none bundles several columns; adding
 one, or renaming these, is the owner's to ask. `Certificates` gives one
 certificate for each `present` cell they cover, from the cell's
 theorems, so it imports the systems it certifies, and nothing imports

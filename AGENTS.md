@@ -34,8 +34,6 @@ Read these when their moment comes, and never whole:
 - `docs/process/pitfalls.md`: search it for the error text when a
   tactic or tool fails, before a second attempt.
 - `docs/process/reviewing.md`: when a review is due.
-- `docs/process/decisions.md`: the decisions still open. Its archive
-  is for looking up one dated entry that a header or plan cites.
 - `docs/process/README.md`: where each kind of record goes, what to do
   with a message from the owner, and how these guidelines change.
 - `docs/vision.md` and `docs/design.md`: what the collection is for,
@@ -45,6 +43,10 @@ Read these when their moment comes, and never whole:
 - `docs/experiments/`: how techniques compare. Systems may differ in
   binder representation and proof technique (`docs/vision.md`,
   "Discovery over uniformity").
+
+`docs/process/decisions.md`, the decisions still open, is short and
+read whole. Its archive is for looking up one dated entry that a
+header or plan cites.
 
 ## What outranks what
 

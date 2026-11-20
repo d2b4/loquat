@@ -62,9 +62,10 @@ and is not a batch; a slot does not count it (owner, 2026-11-20).
   [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md), "Reuse
   (restated):" for a restated feature, and "Reuse (unslotted):" for
   the queue's last entry: when no cell needs refactoring, the slot
-  takes the oldest dated backlog line whose work fills no cell and has
-  no slot, such as a tool defect or a pending check, which would
-  otherwise wait until nothing else can start (owner, 2026-11-20).
+  takes the first item that can be started of the backlog's list "Work
+  that fills no cell", such as a tool defect or a pending check, which
+  would otherwise wait until nothing else can start (owner,
+  2026-11-20).
 - **The features slot** is due when neither of the last two batches on
   `main` is a features batch (subject beginning "Feature") and its
   queue has an item that can be started. It takes the queue's first

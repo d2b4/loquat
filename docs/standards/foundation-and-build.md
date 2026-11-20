@@ -26,11 +26,11 @@ repository, with those flags and the `_build` path made absolute, never
 with `rocq compile` on a file under `theories/` or `audit/`, since dune
 refuses to build while a `.vo` or `.glob` sits beside a source.
 
-**No build runs only to be timed.** Clean builds take too long to
-spend on a measurement. A batch may note a build time it sees in a
+**No build runs only to be timed** (owner, 2026-11-13). Clean builds
+take too long to spend on a measurement. A batch may note a build time it sees in a
 build it runs anyway.
 
-**A new dependency** is the owner's to approve. It goes into
+**A new dependency** is the owner's to approve (owner, 2026-11-16). It goes into
 `loquat.opam` with an exact version, into the pin list in `scripts/verify_toolchain.sh`, and into the
 license table in [licensing.md](licensing.md), all in one commit.
 Likely candidates are Flocq for floating point, Autosubst for binders,

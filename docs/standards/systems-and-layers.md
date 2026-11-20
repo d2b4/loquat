@@ -78,28 +78,31 @@ Loquat favours library-based reuse over copying, and builds a
 collection of features that systems compose, not a strict ladder of
 rungs. Build as if there will be more systems than the ones planned.
 
-**A system is features plus an assembly.** A system's directory holds
-its assembly: its closed syntax, judgments and relations; the
+**A system is features plus an assembly** (owner, 2026-11-16). A
+system's directory holds its assembly: its closed syntax, judgments and relations; the
 instances, or rows, of each feature's interface; and the proofs that
 dispatch to shared cases. A statement that holds for another system
 belongs in a library. A batch that adds a system reports the size of
 its assembly, in lines.
 
-**Extract at the second user, written as a feature from the first.** A
-feature moves into a library when a second system needs it with the
+**Extract at the second user, written as a feature from the first**
+(owner, 2026-11-16). A feature moves into a library when a second system needs it with the
 same statements; before that, a library would generalize from one
 case. Until then its files stay in their system, written so that they
 name no other feature's constructors. A file that needs two features'
 constructors is an interaction module, named for both
 ([`../vision.md`](../vision.md), "Extension and variation").
 
-**The simple systems and the two families stay apart.** No batch
-unifies the binding code of the simple systems (sections 1 to 5 of the
-map), or a dependent feature with its cubical namesake (Π of section 6
-with Π of section 7, say), unless the shared statement has a second
-user.
+**The simple systems and the two families stay apart** (owner,
+2026-11-16). No batch unifies the binding code of the simple systems
+(sections 1 to 5 of the map), or a dependent feature with its cubical
+namesake (Π of section 6 with Π of section 7, say): they differ in
+binders, judgments and proof technique, so a statement general enough
+for both would say less of each. Extraction at the second user, above,
+applies within the simple systems and within each family.
 
-**A library lemma takes only the hypotheses its proof uses.** State
+**A library lemma takes only the hypotheses its proof uses** (owner,
+2026-11-16). State
 hypotheses in groups (the basic ones; the substitution theorem), so
 that a lemma does not require a group it never reads; `Default Proof
 Using "All"` makes every lemma of a section require them all. Where a
@@ -134,7 +137,7 @@ non-blank lines.
 ## No copies
 
 **A variant does not copy a sibling, and no new system or feature
-starts from a copy.** A new system, variant, rung or feature imports
+starts from a copy** (owner, 2026-11-16). A new system, variant, rung or feature imports
 or extends the library, or the system it extends, for what holds of
 it unchanged, and restates only what its own terms or
 technique change. A file that comes out identical to another is
@@ -170,7 +173,7 @@ allows.
 - **Near-copy pairs.** Two files under `theories/`, of any system and
   any name, are a near-copy pair when one keeps 80% or more of the
   lines of its body (the file without its header, imports and blank
-  lines) in the other's. The pair fails unless
+  lines) in the other's (owner, 2026-11-16). The pair fails unless
   `near-copy-pairs-frozen.txt` holds it, or `near-copy-pairs.txt`
   lists it with one of two reasons that the batch's plan also gives:
   the library file the copy waits on (`waits on theories/Lib…/….v`),
@@ -214,7 +217,7 @@ What a batch may add to the lists:
   frozen list replaces a removed line for those two files; and the
   commit message names the old and new paths. A batch renames only
   when it has its own reason to touch both files; no batch runs only
-  to rename.
+  to rename (owner, 2026-11-19).
 
 ## Layers
 

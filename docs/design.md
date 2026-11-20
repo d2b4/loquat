@@ -603,9 +603,10 @@ Open questions:
 | Document | Holds |
 | --- | --- |
 | [`vision.md`](vision.md) | The purpose, the commitments, and the defaults for extension and variation |
-| [`standards/systems-and-layers.md`](standards/systems-and-layers.md) | The rules for sharing, the import table with what each directory holds, the duplicate checks |
+| [`standards/systems-and-layers.md`](standards/systems-and-layers.md) | The rules for sharing, the import table, the duplicate checks |
+| [`standards/directories.md`](standards/directories.md) | What each directory holds and why it imports what it does |
 | [`plans/cubical-reuse.md`](plans/cubical-reuse.md) | The reuse problem, the routes and the parts; deleted when its last part lands |
-| [`process/decisions.md`](process/decisions.md) and its archive, [`process/decisions-archive.md`](process/decisions-archive.md) | Open decisions; in the archive, each decision up to 2026-11-19 with its date and reasons |
+| [`process/decisions.md`](process/decisions.md) and its archive, [`process/decisions-archive.md`](process/decisions-archive.md) | Open decisions; in the archive, each decision up to 2026-11-20 with its date and reasons |
 | [`experiments/`](experiments/) | The pilots' measurements |
 | [`product-line-review.md`](product-line-review.md) | The literature review and its references |
 | [`literature.md`](literature.md) | The wider bibliography |
