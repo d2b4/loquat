@@ -1021,4 +1021,24 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-No defect is open.
+- C5's consistency files restate laws that C5 and C1a state already
+  (review of section 7 of 2026-11-19). `CartesianTarget/ConsistencyBound.v`'s
+  `cof_act_ext`, `cof_act_comp`, `ty_act_ext`, `ty_act_comp`,
+  `tm_act_ext` and `tm_act_comp` are C1a-Conj's `csubst_ext` and
+  `csubst_comp` and `SyntaxLaws.v`'s `ty_dsubst_ext`, `ty_dsubst_comp`,
+  `tm_dsubst_ext` and `tm_dsubst_comp`, the last four with their
+  arguments reordered; and `ConsistencyClauses.v`'s `ssort_sub`
+  re-proves, by its own induction, the half of C1a's `StrictSort.ssort_in`
+  that its two uses need, at orders (`EqnSort.v`'s `elt`, `ClauseOrder.v`'s
+  `clause_lt`) whose specification and totality C1a and C1a-Conj prove.
+  A lemma restated under a new name. Fixing it gains one name per law
+  for parts (c3b2) to (c5) of `../plans/c5-cons.md`, which build on
+  these files. What builds on it: `ConsistencyBound.v`'s instances of
+  `gnb`, and the rewrites by `ty_act_comp` and `tm_act_ext` in
+  `ConsistencyReadings.v` and `ConsistencyEvalSyntax.v`. The fix, one
+  batch: delete the seven lemmas, pass `csubst_ext`, `csubst_comp` and
+  `fun s s' A => ty_dsubst_ext A s s'` and its siblings to `gnb`'s
+  lemmas, rewrite by the laws themselves, and apply `StrictSort.ssort_in`
+  at the two orders (scratch compiles of `ConsistencyBound.v` and
+  `ConsistencyClauses.v` so changed passed).
+  No headline statement changes.
