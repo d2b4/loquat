@@ -17,10 +17,12 @@ published version). No code is adapted.
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `FeaturePilot_Classes/Intervals.v` | written | The interval's instances at C1a's `Syntax.v` and `SyntaxLaws.v` and at C1a-Conj's `Syntax.v`, with the shift of dimension terms; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
+| `FeaturePilot_Classes/Intervals.v` | written | The interval's instances at C1a's `Syntax.v` and `SyntaxLaws.v` and `Entailment.v` and at C1a-Conj's `Syntax.v` and `Entailment.v`, with the shift of dimension terms; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `FeaturePilot_Classes/BoolPiU/Syntax.v` | written | C5's `Syntax.v` at booleans, Π, the universes and their codes, over C1a-Conj; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `FeaturePilot_Classes/BoolPiU/SyntaxLaws.v` | written | C5's `SyntaxLaws.v` at the same formers; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `FeaturePilot_Classes/BoolPiU/SubstLaws.v` | written | C5's `SubstLaws.v` at the same formers, without the consequences C5 takes from LibCubical's `TermSubst.v` |
+| `FeaturePilot_Classes/BoolPiU/Operations.v` | written | The definitions of C5's `Syntax.v` and `KanEquations.v` that its typing rules read, at the same formers, with examples |
 | `FeaturePilot_Classes/PiU/Syntax.v` | written | C5's `Syntax.v` at Π, the universes and Π's code, over C1a; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `FeaturePilot_Classes/PiU/SyntaxLaws.v` | written | C5's `SyntaxLaws.v` at the same formers; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
 | `FeaturePilot_Classes/PiU/SubstLaws.v` | written | C5's `SubstLaws.v` at the same formers, without the consequences C5 takes from LibCubical's `TermSubst.v` |
+| `FeaturePilot_Classes/PiU/Operations.v` | written | The definitions of C5's `Syntax.v` and `KanEquations.v` that its typing rules read, at the same formers, with examples |

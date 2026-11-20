@@ -2,7 +2,8 @@
     [com A r r' a t b], whose type [A] and tube [t] bind a dimension
     variable, the empty system [abort] and the split [tsplit a t b u]
     of a system over two cofibrations; their clauses of the base's
-    operations, and their cases of its laws.
+    operations, and their cases of its laws; and coercion and filling,
+    derived from composition.
 
     Source: Written here, following C5's [Syntax.v], [SyntaxLaws.v] and
     [SubstLaws.v] (CartesianTarget), whose constructors, clauses and laws
@@ -192,3 +193,22 @@ Module KanSubstLaws (Import I : Interval) (Import B : Base I)
     com_subst_id abort_subst_id tsplit_subst_id com_subst_comp abort_subst_comp
     tsplit_subst_comp : feature_cases.
 End KanSubstLaws.
+
+(** * Coercion and filling
+
+    Coercion along a line of types, the composition with an empty tube
+    (the paper's §2.7, p. 444), and filling, the composition from [r]
+    to a fresh dimension variable, index 0, past which the line, the
+    tube and the base are weakened (p. 442). *)
+Module KanDefs (Import I : Interval) (Import D : IntervalDefsT I) (Import B : Base I)
+    (Import K : KanSyntax I B).
+  Definition coe (A : ty) (r r' : dim) (b : tm) : tm := com A r r' cbot abort b.
+  Definition fill (A : ty) (r : dim) (a : cof) (t b : tm) : tm :=
+    com (ty_dsubst (dup dshift) A) (dshift_dim r) (dvar 0) (cshift a)
+      (tm_dsubst (dup dshift) t) (tm_dsubst dshift b).
+End KanDefs.
+
+Module Type KanDefsT (I : Interval) (D : IntervalDefsT I) (B : Base I)
+    (K : KanSyntax I B).
+  Include KanDefs I D B K.
+End KanDefsT.

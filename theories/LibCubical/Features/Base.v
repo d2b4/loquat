@@ -5,7 +5,10 @@
     the lifting of a substitution of terms under a term binder and
     under a dimension binder; the laws of those operations as
     predicates on one type or term, which each former's cases prove and
-    a product's induction assembles; and the cases of the variables. A
+    a product's induction assembles; the cases of the variables; and
+    the operations the typing rules read, derived from the base: the
+    single substitutions, the shift by a dimension, and a variable's
+    type in a context. A
     product's syntax is a closed inductive type, and its rows of these
     module types give its constructors and their clauses.
 
@@ -43,6 +46,32 @@ Module Type Base (Import I : Interval).
     match n with 0 => var 0 | S m => tm_ren S (tau m) end.
   Definition dlift (tau : nat -> tm) (n : nat) : tm := tm_dsubst dshift (tau n).
 End Base.
+
+(** * Operations derived from the base
+
+    The typing rules' single substitutions of a term and of a dimension
+    term for index 0, the shift of types, terms and contexts past a
+    dimension binder, and [in_ctx Γ n A], variable [n] of type [A] in
+    [Γ], weakened past the entries after it. *)
+Module BaseDefs (Import I : Interval) (Import D : IntervalDefsT I) (Import B : Base I).
+  Definition scons (u : tm) (tau : nat -> tm) (n : nat) : tm :=
+    match n with 0 => u | S m => tau m end.
+  Definition ty_subst1 (u : tm) (C : ty) : ty := ty_subst (scons u var) C.
+  Definition tm_subst1 (u : tm) (t : tm) : tm := tm_subst (scons u var) t.
+  Definition ty_dsubst1 (r : dim) (A : ty) : ty := ty_dsubst (dscons r dvar) A.
+  Definition tm_dsubst1 (r : dim) (t : tm) : tm := tm_dsubst (dscons r dvar) t.
+  Definition ty_dshift (A : ty) : ty := ty_dsubst dshift A.
+  Definition tm_dshift (t : tm) : tm := tm_dsubst dshift t.
+  Definition dshift_ctx (Gamma : list ty) : list ty := List.map ty_dshift Gamma.
+  Inductive in_ctx : list ty -> nat -> ty -> Prop :=
+  | in_here Gamma A : in_ctx (A :: Gamma) 0 (ty_ren S A)
+  | in_there Gamma A B n :
+      in_ctx Gamma n A -> in_ctx (B :: Gamma) (S n) (ty_ren S A).
+End BaseDefs.
+
+Module Type BaseDefsT (I : Interval) (D : IntervalDefsT I) (B : Base I).
+  Include BaseDefs I D B.
+End BaseDefsT.
 
 (** * The laws, one predicate per law and sort *)
 

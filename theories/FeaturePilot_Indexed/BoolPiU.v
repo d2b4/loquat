@@ -3,7 +3,8 @@
     indexed syntax: its types, terms and constructors, each guard
     discharged, and the laws of its substitution of dimension terms,
     renaming of term variables and substitution of terms, each the
-    library's at this feature set.
+    library's at this feature set; and examples of the operations the
+    typing rules read.
 
     Source: Written here, following C5's [Syntax.v], [SyntaxLaws.v] and
     [SubstLaws.v]
@@ -19,8 +20,11 @@
 
     License: MIT. *)
 
+From Stdlib Require Import List.
 From Loquat.LibCubical.FeatureIndexed Require Import SubstLaws.
 From Loquat.FeaturePilot_Indexed Require Import Intervals.
+
+Import ListNotations.
 
 Module BoolPiU.
 
@@ -88,5 +92,17 @@ Example dsubst_id_rewrites A : ty_dsubst dvar (TPi A A) = TPi A A.
 Proof. rewrite ty_dsubst_id; reflexivity. Qed.
 Example ren_lam xi t : tm_ren xi (lam t) = lam (tm_ren (up_ren xi) t).
 Proof. reflexivity. Qed.
+
+(** * Operations the typing rules read
+
+    A variable's type in a context, and Π's composition, at this feature
+    set, with Π's guard discharged. *)
+
+Notation com_pi := (Ops.com_pi (F := F) eq_refl).
+
+Example in_ctx_second (A B : ty) : Ops.in_ctx [A; B] 1 (ty_ren S (ty_ren S B)).
+Proof. repeat constructor. Qed.
+Example com_pi_lam A B r r' a t b : exists u, com_pi A B r r' a t b = lam u.
+Proof. eexists; reflexivity. Qed.
 
 End BoolPiU.

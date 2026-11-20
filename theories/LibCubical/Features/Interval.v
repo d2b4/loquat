@@ -2,7 +2,9 @@
     their variables and substitution, its lifting under a dimension
     binder, the shift of every index up by one and how lifting meets
     it, cofibrations and their substitution, with the laws of each that
-    the syntax's laws use. A product takes it at C1a's or C1a-Conj's
+    the syntax's laws use; the cofibrations the typing rules name
+    (equations, the false one, disjunction) and their entailment; and
+    the operations derived from them. A product takes it at C1a's or C1a-Conj's
     interval, so that no feature names either.
 
     Source: Written here, following Angiuli, Brunerie, Coquand, Harper,
@@ -12,12 +14,15 @@
     law, p. 436); the fields are the operations and laws of C1a's
     [Syntax.v] and [SyntaxLaws.v] (CartesianInterval), as the syntax
     laws of C5's [SyntaxLaws.v] and [SubstLaws.v] (CartesianTarget)
-    use them. Part (p4)
+    use them, and the cofibrations and entailment of C1a's
+    [Entailment.v] that C5's [Typing.v] reads. Part (p4)
     of the reuse plan, version (ii): one module type per former.
 
     System: LibCubical. Layer: syntax.
 
     License: MIT. *)
+
+From Stdlib Require List.
 
 Module Type Interval.
   Parameter Inline dim : Type.
@@ -46,4 +51,26 @@ Module Type Interval.
     csubst sigma (csubst tau a) = csubst (fun n => dsubst sigma (tau n)) a.
   Parameter Inline dup_shift : forall sigma n,
     dsubst (dup sigma) (dshift n) = dsubst dshift (sigma n).
+  Parameter Inline ceq : dim -> dim -> cof.
+  Parameter Inline cbot : cof.
+  Parameter Inline cor : cof -> cof -> cof.
+  Parameter Inline entails : list cof -> cof -> Prop.
 End Interval.
+
+(** * Operations derived from the interval
+
+    A functor of definitions, with the module type that includes it, so
+    that a later module type can name them and a product applies the
+    functor rather than restating them. *)
+Module IntervalDefs (Import I : Interval).
+  (** A dimension term for index 0, then [sigma]. *)
+  Definition dscons (r : dim) (sigma : nat -> dim) (n : nat) : dim :=
+    match n with 0 => r | S m => sigma m end.
+  Definition dshift_dim (r : dim) : dim := dsubst dshift r.
+  Definition cshift (a : cof) : cof := csubst dshift a.
+  Definition cshift_ctx (phi : list cof) : list cof := List.map cshift phi.
+End IntervalDefs.
+
+Module Type IntervalDefsT (I : Interval).
+  Include IntervalDefs I.
+End IntervalDefsT.

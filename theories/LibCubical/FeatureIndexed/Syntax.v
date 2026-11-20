@@ -7,14 +7,15 @@
     optional former guarded by its switch, as a boolean equation; and
     the substitution of dimension terms, the renaming of term variables
     and the substitution of terms, whose clauses carry the guards
-    unchanged. Kan
+    unchanged; and the operations the typing rules read. Kan
     composition and the variables are the base, and have no guard; a
     code of the universes takes the guards of both its formers. A
     product is a feature set, and an absent former's constructors stay
     in its syntax with a guard that cannot hold.
 
-    Source: Written here, following C5's [Syntax.v] (CartesianTarget),
-    whose constructors and clauses at these formers these are, and
+    Source: Written here, following C5's [Syntax.v] and [KanEquations.v]
+    (CartesianTarget), whose constructors, clauses and definitions at
+    these formers these are, and
     Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata,
     Syntax and models of Cartesian cubical type theory, Mathematical
     Structures in Computer Science 31, 2021, published version, §2.3
@@ -173,3 +174,47 @@ with tm_subst (tau : nat -> tm) (t : tm) : tm :=
 End Syntax.
 Arguments ty_dsubst {F}. Arguments tm_dsubst {F}. Arguments ty_ren {F}. Arguments tm_ren {F}.
 Arguments up_tm {F}. Arguments dlift_tm {F}. Arguments ty_subst {F}. Arguments tm_subst {F}.
+
+(** * Operations the typing rules read
+
+    The single substitutions of a term and of a dimension term for
+    index 0, the shift past a dimension binder, a variable's type in a
+    context, coercion, filling and composition in a Π type, at every
+    feature set; Π's composition takes Π's guard. They are in a module
+    of their own, since version (i)'s classes, in the same library,
+    define the same names. *)
+Module Ops.
+Section Ops.
+Context {F : Features}.
+Local Notation ty := (ty F).
+Local Notation tm := (tm F).
+Local Notation var := (var F).
+Local Notation dim := (fdim F).
+Local Notation cof := (fcof F).
+
+Definition scons (u : tm) (tau : nat -> tm) (n : nat) : tm :=
+  match n with 0 => u | S m => tau m end.
+Definition ty_subst1 (u : tm) (C : ty) : ty := ty_subst (scons u var) C.
+Definition tm_subst1 (u : tm) (t : tm) : tm := tm_subst (scons u var) t.
+Definition ty_dsubst1 (r : dim) (A : ty) : ty := ty_dsubst (dscons r dvar) A.
+Definition tm_dsubst1 (r : dim) (t : tm) : tm := tm_dsubst (dscons r dvar) t.
+Definition ty_dshift (A : ty) : ty := ty_dsubst dshift A.
+Definition tm_dshift (t : tm) : tm := tm_dsubst dshift t.
+Definition dshift_ctx (Gamma : list ty) : list ty := List.map ty_dshift Gamma.
+Inductive in_ctx : list ty -> nat -> ty -> Prop :=
+| in_here Gamma A : in_ctx (A :: Gamma) 0 (ty_ren S A)
+| in_there Gamma A B n :
+    in_ctx Gamma n A -> in_ctx (B :: Gamma) (S n) (ty_ren S A).
+
+Definition coe (A : ty) (r r' : dim) (b : tm) : tm := com F A r r' cbot (abort F) b.
+Definition fill (A : ty) (r : dim) (a : cof) (t b : tm) : tm :=
+  com F (ty_dsubst (dup dshift) A) (dshift_dim r) (dvar 0) (cshift a)
+    (tm_dsubst (dup dshift) t) (tm_dsubst dshift b).
+Definition com_pi (g : On (has_pi F)) (A B0 : ty) (r r' : dim) (a : cof) (t b : tm)
+    : tm :=
+  let Fl := fill (ty_ren S A) r' cbot (abort F) (var 0) in
+  lam F g (com F (ty_subst (scons Fl (fun n => var (S n))) B0) r r' a
+             (app F g (tm_ren S t) Fl)
+             (app F g (tm_ren S b) (coe (ty_ren S A) r' r (var 0)))).
+End Ops.
+End Ops.
