@@ -130,6 +130,11 @@ cases. Its products fill no cell of the map and it has no map row,
 since a row's cells would be gaps that the order of work takes before
 the owner decides the pilot's route at (p5).
 
+`FeaturePilot_Classes` holds the same pilot's products in its version
+of one class per former: each product's closed syntax, its instances
+of the classes in `LibCubical/FeatureClasses/`, and the proofs that
+assemble their cases. It has no map row, for the same reason.
+
 `CartesianGlue_Plain` is C2-Plain, the variant that runs the
 experiment "Lifting plainness from C2's Dec": C2's fragment of
 booleans, `if` and Glue types, over C2's terms with its own judgments,

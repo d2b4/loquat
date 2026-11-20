@@ -285,5 +285,6 @@ two together.
 | `CartesianUniverses_SNe` | `CartesianUniverses` (its syntax and syntax laws), `CartesianInterval` and `LibRen` |
 | `CartesianTarget` | `CartesianInterval_Conj`, as an extension, `CartesianInterval` (its dimension terms and their laws), `LibCubical` and `LibRen` |
 | `FeaturePilot_Modules` | `CartesianInterval` and `CartesianInterval_Conj` (the rows of the interval) and `LibCubical` (the pilot's features) |
+| `FeaturePilot_Classes` | `CartesianInterval` and `CartesianInterval_Conj` (the instances of the interval) and `LibCubical` (the pilot's features) |
 | `LibCert` | nothing |
 | `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session, D1 to D5 with D2-W and its translation into D2 (`MLTTSigmaId_WeakJ_to_MLTTSigmaId`), C1a to C1c with C1a-Conj and C1b-SNe, C2, C2-Plain, C3, C4, C4-SNe and C5 |

@@ -55,6 +55,9 @@ The rows are kept in the files of `ledger/`, one per system:
   C4-SNe, C1b-SNe's fragment with one universe of codes.
 - [`ledger/CartesianTarget.md`](ledger/CartesianTarget.md): C5, C4
   with natural numbers, the empty type, unit, sums and identity types.
+- [`ledger/FeaturePilot_Classes.md`](ledger/FeaturePilot_Classes.md):
+  the products of the feature pilot in its version of one class per
+  former.
 - [`ledger/FeaturePilot_Modules.md`](ledger/FeaturePilot_Modules.md):
   the products of the feature pilot in its version of one module type
   per former.
