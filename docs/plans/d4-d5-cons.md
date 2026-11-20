@@ -15,13 +15,9 @@ parts land, since what it needs of them is known only then. Delete
 this file in the batch that lands its last part; `git log --
 docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
 
-- (u1) Theorem 9's path (p. 16) in C5: `α̃`, a filling
-  (`FillTypingRow.v`) of the composition of `wglue_path`
-  (`CartesianTarget/UaWeakGlue.v`), from `unglue b̃` (by
-  `E_unglue_beta`) to the base, equal to the tube's path where `ψ`
-  holds.
 - (u2) Lemma 7's converse at `unglue` (p. 13): a term of `isEquiv` for
-  `unglue`, by (u1) at `ψ = ⊥` for the centre and at
+  `unglue`, by Theorem 9's element and path
+  (`CartesianTarget/UaWeakGlue.v`) at `ψ = ⊥` for the centre and at
   `ψ = (i = 0) ∨ (i = 1)`, split as `ua`'s line is, for the contraction.
   One to two batches.
 - (u3) Corollary 10 (p. 16): the contractibility of

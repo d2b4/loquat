@@ -2116,6 +2116,8 @@ From Loquat.CartesianTarget Require UaWeakGlue.
 
 Print Assumptions Loquat.CartesianTarget.UaWeakGlue.has_ty_wglue_path.
 Print Assumptions Loquat.CartesianTarget.UaWeakGlue.wglue_path_face.
+Print Assumptions Loquat.CartesianTarget.UaWeakGlue.has_ty_wglue_path_line.
+Print Assumptions Loquat.CartesianTarget.UaWeakGlue.wglue_path_line_face.
 
 From Loquat.CartesianTarget Require Consistency ConsistencyEmpty.
 

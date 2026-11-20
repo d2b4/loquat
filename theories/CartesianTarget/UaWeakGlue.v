@@ -1,23 +1,28 @@
-(** Theorem 9's element in C5 (part (u1) of docs/plans/d4-d5-cons.md):
+(** Theorem 9's element and path in C5 (part (u1) of
+    docs/plans/d4-d5-cons.md):
     [wglue_path (α ↦ h) (b) (β ↦ p)], the weak glue of WeakGlueTyping.v
     with the tube on [β] a path [p] ending at the base [b], not the
     constant line at [unglue g]. It is in the Glue type
     ([has_ty_wglue_path]) when [h] is in the fiber over [b] where [α]
     holds, [p] is a path to [b] where [β] holds, and [snd h] is [p]
     where both hold; where [β] holds it is [g] ([wglue_path_face]) when
-    [p] starts at [unglue g] and [fst h] is [g] where both hold.
+    [p] starts at [unglue g] and [fst h] is [g] where both hold. Its
+    path [wglue_path_line], the filling of its composition, goes from
+    its [unglue] to [b] ([has_ty_wglue_path_line]) and is [p] where [β]
+    holds ([wglue_path_line_face]).
 
     Source: Written here, following Cohen, Coquand, Huber and Mörtberg,
     Cubical Type Theory: a constructive interpretation of the univalence
     axiom, arXiv 1611.02108v1, the proof of Theorem 9 (p. 16), its
-    element [b̃ = glue [φ ↦ t] (comp^i A [φ ↦ β i, ψ ↦ α i] u)], with
+    element [b̃ = glue [φ ↦ t] (comp^i A [φ ↦ β i, ψ ↦ α i] u)] and its
+    path [α̃ = fill^i A [φ ↦ β i, ψ ↦ α i] u], one step of that proof, with
     these differences: the fiber element [(t, β)] where [φ] holds is a
     premise, which the paper gets by Lemma 7; the paths end at the base,
-    as C5's fibers' do, so the composition runs from 1 to 0; and the
-    face is shown here, the path [α̃] not yet. The proofs are those of
+    as C5's fibers' do, so the composition runs from 1 to 0, and the
+    path [α̃] from [unglue b̃] to the base. The proofs are those of
     LibCubical.WeakGlueTypingRow for [wglue], with the constant tube's
-    equations replaced by the path's ends, and the face by C5's [E_glue]
-    and [E_glue_eta].
+    equations replaced by the path's ends, the face by C5's [E_glue]
+    and [E_glue_eta], and the path by LibCubical.FillTypingRow.
 
     System: CartesianTarget. Layer: syntactic metatheory.
 
@@ -173,4 +178,79 @@ Proof.
   - apply (E_trans _ _ _ _ _ _ E), (E_trans _ _ _ (papp p d0)); [| exact Ep0].
     apply (E_split_r _ _ B); [exact Ht0' | apply E_hyp; now left].
   - eapply tm_eq_incl; [exact Ea | inc_cof].
+Qed.
+
+(** ** Theorem 9's path *)
+
+(** The filling of [wglue_path]'s composition, a path from [unglue] of
+    it to the base. *)
+Definition wglue_path_line (a : cof) (f : tm) (B : ty) (h b : tm) (c : cof) (p : tm) : tm :=
+  plam (fill (ty_dshift B) d1 (cor a c)
+    (tsplit (cshift a) (papp (tm_dshift (snd h)) (dvar 0)) (cshift c) (papp (tm_dshift p) (dvar 0)))
+    b).
+
+Lemma has_ty_wglue_path_line phi Gamma a T f B h b c p v :
+  wf_ty phi Gamma (TGlue a T f B) ->
+  has_ty (a :: phi) Gamma h (hfiber T B (equiv_fun f) b) ->
+  has_ty phi Gamma b B ->
+  has_ty (c :: phi) Gamma p (TPath (ty_dshift B) v b) ->
+  tm_eq (c :: a :: phi) Gamma (snd h) p (TPath (ty_dshift B) (app (equiv_fun f) (fst h)) b) ->
+  has_ty phi Gamma (wglue_path_line a f B h b c p)
+    (TPath (ty_dshift B) (unglue a f (wglue_path a f B h b c p)) b).
+Proof.
+  intros HG Hh Hb Hp Eh; destruct (wf_glue_inv _ _ _ _ _ _ HG) as (HB & HT & Hf).
+  pose proof (kan_ok_wglue_path _ _ _ _ _ _ _ _ _ _ _ HG Hh Hb Hp Eh) as Hk.
+  pose proof (has_ty_kan phi Gamma (ty_dshift B) d1 d0 (cor a c) _ b Hk) as Hcom.
+  rewrite ty_dsubst1_shift in Hcom.
+  pose proof (wglue_path_fun_eq _ _ _ _ _ _ _ _ _ _ _ HG Hh Hb Hp Eh) as Ea.
+  assert (Hfst : has_ty (a :: phi) Gamma (fst h) T)
+    by (try rewrite hfiber_def in Hh; exact (T_fst _ _ _ _ _ Hh)).
+  unfold wglue_path_line, wglue_path; apply Typing.T_plam.
+  - exact (wf_ty_dshift _ _ _ HB).
+  - exact (has_ty_fill phi Gamma (ty_dshift B) d1 d0 (cor a c) _ b Hk).
+  - try rewrite fill_dsubst1; rewrite ty_dsubst1_shift.
+    apply E_sym, (Typing.E_unglue_beta _ _ _ T); [exact HG | exact Hcom | exact Hfst | exact Ea].
+  - exact (fill_base phi Gamma (ty_dshift B) d1 d0 (cor a c) _ b Hk).
+Qed.
+
+(** Where [β] holds, the path is [p], under the premises of
+    [wglue_path_face]. *)
+Lemma wglue_path_line_face phi Gamma a T f B h b c p g :
+  wf_ty phi Gamma (TGlue a T f B) ->
+  has_ty (a :: phi) Gamma h (hfiber T B (equiv_fun f) b) ->
+  has_ty phi Gamma b B ->
+  has_ty (c :: phi) Gamma g (TGlue a T f B) ->
+  has_ty (c :: phi) Gamma p (TPath (ty_dshift B) (unglue a f g) b) ->
+  tm_eq (c :: a :: phi) Gamma (snd h) p (TPath (ty_dshift B) (app (equiv_fun f) (fst h)) b) ->
+  tm_eq (c :: a :: phi) Gamma (fst h) g T ->
+  tm_eq (c :: phi) Gamma (wglue_path_line a f B h b c p) p (TPath (ty_dshift B) (unglue a f g) b).
+Proof.
+  intros HG Hh Hb Hg Hp Eh Ef; destruct (wf_glue_inv _ _ _ _ _ _ HG) as (HB & HT & Hf).
+  pose proof (kan_ok_wglue_path _ _ _ _ _ _ _ _ _ _ _ HG Hh Hb Hp Eh) as Hk.
+  pose proof Hk as Hk'; try rewrite kan_ok_def in Hk'.
+  pose proof (proj1 (proj2 Hk')) as Ht.
+  pose proof (has_ty_wglue_path_line _ _ _ _ _ _ _ _ _ _ _ HG Hh Hb Hp Eh) as HL.
+  pose proof (has_ty_wglue_path _ _ _ _ _ _ _ _ _ _ _ HG Hh Hb Hp Eh) as Hw.
+  pose proof (wglue_path_face _ _ _ _ _ _ _ _ _ _ _ HG Hh Hb Hg Hp Eh Ef) as Ew.
+  assert (Hcc : entails (cshift c :: cshift_ctx phi) (cshift (cor a c)))
+    by (apply Loquat.CartesianInterval_Conj.Entailment.E_or_r, E_hyp; now left).
+  assert (Hle : cof_le (cshift c :: cshift_ctx phi) (cshift (cor a c) :: cshift_ctx phi))
+    by exact (cof_le_cons_r _ _ _ (cof_le_tl _ _) Hcc).
+  assert (HL' : has_ty (c :: phi) Gamma (wglue_path_line a f B h b c p)
+    (TPath (ty_dshift B) (unglue a f g) b)).
+  { apply (Typing.T_conv _ _ _ (TPath (ty_dshift B) (unglue a f (wglue_path a f B h b c p)) b));
+      [eapply has_ty_incl; [exact HL | inc_cof] |].
+    apply Typing.TE_path.
+    - apply Typing.TE_refl, wf_ty_dshift; eapply wf_ty_incl; [exact HB | inc_cof].
+    - rewrite ty_dsubst1_shift; apply (Typing.E_unglue _ _ _ _ T);
+        [eapply has_ty_incl; [exact Hw | inc_cof] | apply E_hyp; now left | apply E_hyp; now left | | exact Ew].
+      apply Typing.E_refl; eapply has_ty_incl; [exact Hf | inc_cof].
+    - rewrite ty_dsubst1_shift; apply Typing.E_refl; eapply has_ty_incl; [exact Hb | inc_cof]. }
+  apply (E_trans _ _ _ (plam (papp (tm_dshift p) (dvar 0)))); [| apply E_sym, Typing.E_path_eta; exact Hp].
+  unfold wglue_path_line; apply Typing.E_plam; [exact HL' |].
+  pose proof (fill_tube phi Gamma (ty_dshift B) d1 d0 (cor a c) _ b Hk) as Et.
+  pose proof (KanSystems.tm_eq_cof_le _ (cshift c :: cshift_ctx phi) _ _ _ _ Et Hle) as Et'.
+  apply (E_trans _ _ _ _ _ _ Et').
+  apply (E_split_r _ _ (ty_dshift B)); [| apply E_hyp; now left].
+  exact (has_ty_cof_le _ _ _ _ Ht _ Hle).
 Qed.
