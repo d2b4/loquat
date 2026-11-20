@@ -29,73 +29,6 @@ element of the family into a universe `U l`, so the eliminator's type
 and each induction hypothesis's are decoded by `El`, D5's universes
 being Tarski's; and λ carries its domain, as D5's does.
 
-- (i6) Validity of the four rules, which proves the two parts the
-  experiment's verdict lists as not shown, here as the owner's
-  decision of 2026-11-17 asks: the family's meaning at related
-  parameters, by induction on the signature, and the motive's and
-  branches' meanings from their computed types, over D5's
-  Prop-valued relation (`LibLogRel`'s `*Prop.v` files, its rules as
-  hypotheses), as `Families/LogRelApps.v` is, not over `LibLogRel`'s
-  Type-valued one, which D5's does not instantiate. The motive's and
-  branches' types are reducible at related parameters
-  (`LogRelMotive.v`'s `motive_ty_red`, `LogRelBranchTy.v`'s
-  `branch_ty_red`), the constructor applied to related arguments
-  related at the family by the case's term relation
-  (`LogRelDeclConRed.v`'s `con_red`, given the constructor's typing and
-  conversion and the parameters' conversion, which the dispatch
-  discharges). Its open parts:
-  - (i6d) Validity of the four rules (former, constructor, eliminator,
-    ι), from the motive's and branches' types and the family's formers
-    at related parameters and indices (`LogRelIndRed.v`'s
-    `decl_ind_red`, over a valid declaration, and `sig_ind_red`, by
-    induction on the signature). The motive's and branch types at a
-    valid declaration's related parameters are `LogRelDeclTy.v`'s
-    `motive_ty_valid` and `LogRelDeclConRed.v`'s
-    `branch_ty_valid_con`. Its open parts:
-    - (i6d4) Validity of the four rules over `LibLogRel`'s
-      `ValidityProp.v` (`VTyEq`, `VTmEq`): under related
-      substitutions, the parameters', indices' and arguments' validity
-      giving lists related at the canonical relations, a valid
-      declaration at the substituted parameters, the eliminator's
-      reducibility (`Families/LogRelElim.v`'s `elim_rel`, whose section
-      hypotheses, the eliminator's rules at the family's data, its
-      branches' relation and a constructor's conversion to its
-      η-expansion, are discharged here or in (i7)), and the
-      constructor's relation (`con_red`). Lists valid along a
-      telescope (`Families/ValidityTele.v`'s `VTele`, built by
-      `VTele_snoc` and `VTele_all`) carry the parameters, indices and
-      arguments, and the former's validity is `VTyEq_Ind` there,
-      given the formers' reducibility at related parameters
-      (`sig_ind_red`'s conclusion); the constructor's validity is
-      `Families/ValidityCon.v`'s `VTmEq_Con`, given the constructor's
-      judgments that `con_red` takes (`ConJudg`), discharged in (i7);
-      the eliminator's validity is `Families/ValidityElim.v`'s
-      `VTmEq_Elim`, given the eliminator's judgments that `elim_rel`
-      takes at the substituted data (`ElimJudg`), discharged in (i7)
-      with `elim_rel`'s rules for Π, abstractions, β on one side
-      (`LibLogRel`'s `lam_beta_wk_prop`), application and neutrals,
-      and the validity of the motive's instance. Its open part:
-      - (i6d4d) The ι-rule's validity, from `VTmEq_Elim` at a
-        constructor and the reduction on the left. The relation's
-        reduct (`IotaEta.v`'s `iota_eta`) applies the branch to the
-        η-expanded arguments, the rule's (`Schema.v`'s `iota_rhs`) to
-        the arguments as given; `Families/LogRelElimIotaRhs.v`'s
-        `iota_rhs_rel` relates the first on the left to the second on
-        the right, given each infinitary argument on the right related
-        to its η-expansion, which `Families/LogRelElimIotaEta.v`'s
-        `eta_arg_rel` gives from the argument on the right related to
-        itself at its Π-type on the left and its domain on the right
-        typed and convertible to the left's. Open:
-        - (i6d4d3) the rule's validity under related substitutions,
-          over `Families/LogRelElimCon.v`'s `iota_rule_rel` (a term
-          reducing on the left to `iota_eta` related to `iota_rhs` on
-          the right, given `elim_con_rel`'s premises and
-          `eta_arg_rel`'s): the eliminator at the constructor reduces
-          on the left to `iota_eta`, and `iota_rule_rel`'s premises
-          come from the arguments' validity along the constructor's
-          telescope (`LogRelDeclConRed.v`'s `con_fin` and `con_inf`
-          give the recursive arguments at the case, `elim_rel` their
-          eliminations).
 - (i7) The assembly, the row D5-Ind: its closed syntax with D5's
   formers and the three forms, its judgments, its logical relation
   with the family's case, and the proofs that dispatch to the cases,
@@ -110,7 +43,19 @@ being Tarski's; and λ carries its domain, as D5's does.
   a constructor a weak-head normal form and no neutral), and get the
   parameters' conversion from `fam_ind_cong` and a conversion of the
   parameters to add to `IndRedTy`. The term on the right is related to
-  itself at the swapped data, by `IndRedTmEqTop_lrefl` there. A
+  itself at the swapped data, by `IndRedTmEqTop_lrefl` there. The four
+  rules' validity (`Families/ValidityTele.v`'s `VTyEq_Ind`,
+  `ValidityCon.v`'s `VTmEq_Con`, `ValidityElim.v`'s `VTmEq_Elim`,
+  `ValidityIota.v`'s `VTmEq_Iota`) takes as hypotheses what (i7)
+  discharges: the formers' reducibility at related parameters
+  (`sig_ind_red`'s conclusion), the declaration's validity at related
+  parameters, the constructor's judgments (`ConJudg`), the
+  eliminator's (`ElimJudg`) with `LogRelElim.v`'s `elim_rel`'s rules
+  for Π, abstractions, β on one side (`LibLogRel`'s
+  `lam_beta_wk_prop`), application and neutrals, for the ι-rule the
+  rules `LogRelElimIotaEta.v`'s `eta_arg_rel` takes (Π's domain, a
+  related abstraction's body, function extensionality, β under a
+  weakening), and the validity of the motive's instance. A
   relation `L` whose case asks `IndRedAdequate ... L` is accepted by
   Rocq's positivity check, but its generated principle gives no
   hypothesis for the premises nested in the record (checked on a

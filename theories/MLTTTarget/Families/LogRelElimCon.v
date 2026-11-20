@@ -20,9 +20,9 @@
     The ι-rule ([iota_rule_rel]): a term reducing on the left to the
     η-expanded ι-reduct is related to the rule's reduct with the
     arguments as given ([iota_rhs]) on the right, given, at each
-    infinitary recursive argument, its domain on the right typed and
-    convertible to the left's and the argument on the right related to
-    itself at its type on the left: the arguments are then related to
+    infinitary recursive argument, its domain's instances on the left
+    and the right reducibly convertible and the argument on the right
+    related to itself at its type on the left: the arguments are then related to
     their η-expansions (Families/LogRelElimIotaEta.v's [eta_arg_rel]),
     so the reducts are (Families/LogRelElimIotaRhs.v's
     [iota_rhs_rel]), and closure under expansion on the left, with no
@@ -255,9 +255,9 @@ Qed.
     meet the case's clause for [k], is related to the rule's reduct with
     the arguments on the right as given, at the motive's instance at the
     constructor, given the premises of [elim_con_rel] and, at each
-    infinitary recursive argument, its domain on the right typed and
-    convertible to the left's and the argument on the right related to
-    itself at its type on the left. *)
+    infinitary recursive argument, its domain's instances on the left
+    and the right reducibly convertible and the argument on the right
+    related to itself at its type on the left. *)
 Theorem iota_rule_rel Δ (ρ : Δ ≤ Γ) is ps xs xs' ys ys' tL : [|- Δ] ->
   [Δ |- Con d k ps (xs ++ ys) :⤳*: Con d k ps (xs ++ ys) : Ind d (map (ren1 ρ) psL) is] ->
   tele_conv Δ nil ps (map (ren1 ρ) psL) (d_pars D) ->
@@ -294,9 +294,7 @@ Theorem iota_rule_rel Δ (ρ : Δ ≤ Γ) is ps xs xs' ys ys' tL : [|- Δ] ->
       (motive_at PL⟨ρ' ∘w ρ⟩ (ixAt ρ ρ' psL xs ix a) (App (ren1 ρ' (nth r ys fam_dflt)) a))
       (motive_at PL⟨ρ' ∘w ρ⟩ (ixAt ρ ρ' psL xs ix a) (App (ren1 ρ' (nth r ys fam_dflt)) a))) ->
   (forall r A ix, nth_error (c_recs c) r = Some (Some A, ix) ->
-    [Δ |- subst1 (inst_at ρ psR xs') A]) ->
-  (forall r A ix, nth_error (c_recs c) r = Some (Some A, ix) ->
-    [Δ |- subst1 (inst_at ρ psL xs) A ≅ subst1 (inst_at ρ psR xs') A]) ->
+    RedTyEq l Δ (subst1 (inst_at ρ psL xs) A) (subst1 (inst_at ρ psR xs') A)) ->
   (forall r A ix, nth_error (c_recs c) r = Some (Some A, ix) ->
     RedTmEq l Δ (nth r ys' fam_dflt) (nth r ys' fam_dflt) (infTy ρ psL xs A ix) (infTy ρ psL xs A ix)) ->
   RedTmEq l Δ (nth k (map (ren1 ρ) bsL) fam_dflt) (nth k (map (ren1 ρ) bsR) fam_dflt)
@@ -310,10 +308,10 @@ Theorem iota_rule_rel Δ (ρ : Δ ≤ Γ) is ps xs xs' ys ys' tL : [|- Δ] ->
     (motive_at PL⟨ρ⟩ is (Con d k ps (xs ++ ys)))
     (motive_at PL⟨ρ⟩ is (Con d k ps (xs ++ ys))).
 Proof.
-  intros wfΔ rc pc pc' hp hpw hl hli hret hy hy' finRel infRel finElim infElim hty hconv hrel hb ty cv
+  intros wfΔ rc pc pc' hp hpw hl hli hret hy hy' finRel infRel finElim infElim hdom hrel hb ty cv
     redL.
   pose proof (eta_arg_rel L (@tm_lam) (@tm_app) (@prod_dom) (@body_wf) (@tm_funext) (@beta_wk)
-    l Γ d D psL psR c PL hc lenL Δ ρ xs xs' ys ys' hl hy hty hconv hrel) as infEta.
+    l Γ d D psL psR c PL hc lenL Δ ρ xs xs' ys ys' hl hy hdom hrel) as infEta.
   pose proof (iotaRhs Δ ρ xs xs' ys ys' wfΔ hp hl hy hy' finRel infRel finElim infElim infEta hb)
     as h0.
   pose proof (scrutEta Δ ρ is _ ps xs xs' ys ys' wfΔ rc pc pc' hp hpw hl hret hy hy' finRel infRel ty cv)

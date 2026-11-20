@@ -7,8 +7,8 @@
     type's ([eta_conv_rel], by LibLogRel's [RedTmEq_eta_prop] and the
     abstraction rule); so an infinitary argument on the right, related
     to itself at its type in the branch telescope, is related to its
-    η-expansion at the right's domain, given that domain convertible to
-    the left's ([eta_arg_rel]). Part (i6d4d2) of
+    η-expansion at the right's domain, given that domain reducibly
+    convertible to the left's ([eta_arg_rel]). Part (i6d4d2) of
     docs/plans/d5-families.md.
 
     Source: Written here, for the η-expansion of Families/IotaEta.v's
@@ -126,13 +126,12 @@ Local Notation infTy ρ ps xs A ix :=
     (Ind d (map (lift_by 1) (map (ren1 ρ) ps)) (map (subst1 (upn_subst 1 (inst_at ρ ps xs))) ix))).
 
 (** An infinitary recursive argument on the right, related to itself
-    at its type on the left, its domain on the right typed and
-    convertible to the left's, is related to its η-expansion: the
+    at its type on the left, its domain's instances on the left and
+    the right reducibly convertible, is related to its η-expansion: the
     premise of LogRelElimIotaRhs.v's [iota_rhs_rel]. *)
 Lemma eta_arg_rel Δ (ρ : Δ ≤ Γ) xs xs' ys ys' : length xs = n -> length ys = m ->
-  (forall r A ix, nth_error (c_recs c) r = Some (Some A, ix) -> [Δ |- subst1 (inst_at ρ psR xs') A]) ->
   (forall r A ix, nth_error (c_recs c) r = Some (Some A, ix) ->
-    [Δ |- subst1 (inst_at ρ psL xs) A ≅ subst1 (inst_at ρ psR xs') A]) ->
+    RedTyEq l Δ (subst1 (inst_at ρ psL xs) A) (subst1 (inst_at ρ psR xs') A)) ->
   (forall r A ix, nth_error (c_recs c) r = Some (Some A, ix) ->
     RedTmEq l Δ (nth r ys' fam_dflt) (nth r ys' fam_dflt) (infTy ρ psL xs A ix) (infTy ρ psL xs A ix)) ->
   forall r A ix T, nth_error (c_recs c) r = Some (Some A, ix) ->
@@ -143,7 +142,7 @@ Lemma eta_arg_rel Δ (ρ : Δ ≤ Γ) xs xs' ys ys' : length xs = n -> length ys
     RedTmEq l Δ (eta_rec (map (ren1 ρ) psR ++ xs') (Some A, ix) (nth r ys' fam_dflt))
       (nth r ys' fam_dflt) X X.
 Proof.
-  intros hl hy hty hconv hrel r A ix T er hT X -> _.
+  intros hl hy hdom hrel r A ix T er hT X -> _.
   assert (eT : T = lift_by r (rec_ty d D n (Some A, ix)))
     by (rewrite (branch_tele_rec d D c r _ er) in hT; congruence); subst T.
   assert (hr : r < m) by (apply nth_error_Some; congruence).
@@ -154,7 +153,8 @@ Proof.
   rewrite firstn_firstn, Nat.min_l, firstn_eta_args, firstn_app, hl, Nat.sub_diag, firstn_all2
     by (try exact hn; lia).
   cbn [firstn]; rewrite app_nil_r.
-  exact (eta_conv_rel (hrel r A ix er) (hty r A ix er) (hconv r A ix er)).
+  destruct (rr_escape_ty (hdom r A ix er)) as [[_ tyR cv]].
+  exact (eta_conv_rel (hrel r A ix er) tyR cv).
 Qed.
 
 End Con.
