@@ -20,7 +20,11 @@ certificates, and a headline theorem that depends on an axiom.
 
 - Each new or changed `.v` file's header credits the work it follows
   or adapts, names its system, and matches its row in its system's
-  file under `docs/sources/ledger/`.
+  file under `docs/sources/ledger/`. A batch that adds a part
+  following another file (a system's module in a certificate file, a
+  lemma moved in) reads the row too and adds that file to its
+  "Follows" column; a row's sentence about a cell's state is checked
+  against the map.
 - Each new or changed `.v` file imports exactly what it needs and
   nothing else: each import names a module whose declarations,
   notations, instances, hints or tactics it uses. When in doubt,
