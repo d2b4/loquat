@@ -347,7 +347,10 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
      `Fixpoint`, `Inductive`, `Record`, `Notation`, `Let` or `Fact`
      of another C5 file outside the ten), an upper bound on the fields
      the trial's classes state; C5's other files import `NbeKan` 24
-     times. Its parts:
+     times. A library file that derives a lemma a rung proves above
+     its instance takes the rung's place: the rung's lemma becomes the
+     library's at the rung, by `nbe_at` in the rung's file, under its
+     name (review of section 7, 2026-11-21). Its parts:
      - (2c) The report: lines of the library files and instances
        against the copies' 2,392, the importers edited, the build
        times, the fields per class, and the lines of `NbeModel.v`

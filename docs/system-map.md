@@ -1042,38 +1042,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- Rung lemmas restating LibCubical's (review of section 7 of
-  2026-11-21). `LibCubical/NbeKanExt.v` (`47087513`, part (2b) of
-  `docs/plans/cubical-reuse.md`) derives `cper_move` and
-  `sat_later_iff` over the classes, and the rungs import it through
-  their `NbeModelInstance.v`; yet C4's and C5's `NbeKanFill.v` still
-  prove `cper_move`, and C5's `NbeKanIcomPrem.v` `sat_later_iff`, each
-  above the instance, so each could be the library's lemma at the
-  rung, as `NbeModelInstance.v` gives `ckan_at_ext`. C4's
-  `sat_later_iff` is C1a's (`StageDecisions.v`), below the instance,
-  and stays. The kind was found before: a rung restating a
-  `LibCubical` lemma (`tm_subst_var_ren`, `55b3c5dd`). Fixing it
-  gains each notion stated once in each rung. Builds on it: 21 files
-  of C4 and 29 of C5 read `cper_move`, 18 of C5 `sat_later_iff`, by
-  name, so a fix that keeps the names edits none of them; the report
-  of part (2c) counts the trial's lines. Fix, small (three files,
-  about 20 lines): each lemma replaced by
-  `ltac:(nbe_at (@NbeKanExt.<name> ...))` at the rung's instances,
-  under its name; and, as the kind recurs, a line in the plan's
-  item 2 (`docs/plans/cubical-reuse.md`) saying that a pair moved
-  into a library file leaves no rung lemma above the instance that
-  the library file derives.
-- A special case proved beside its general lemma (review of section 7
-  of 2026-11-21). `CartesianTarget/UaIdSym.v`'s `id_sym_eq`,
-  `id_sym`'s congruence at one end held fixed, is the case
-  `a1' = a1` of `UaIdSymSym.v`'s `id_sym_cong`, and each is proved by
-  J on its own (8 and 20 lines). The kind was found before (Session's
-  `held_lt`, `5d1e1a22`). Fixing it gains `id_sym`'s congruence
-  stated once. Builds on it: four uses of `id_sym_eq` in
-  `UaIdSymSym.v` and `UaPathRid.v`, and parts (t5c) and (t5d) of
-  `docs/plans/d4-d5-cons.md`, which read `id_sym` through its
-  congruence. Fix, small (two files, about 40 lines moved):
-  `trefl_eq` and `id_sym_cong` move into `UaIdSym.v`, and
-  `id_sym_eq` is proved from `id_sym_cong` at `E_refl`; and, as the
-  kind recurs, a line in `docs/process/writing-workflow.md` asking a
-  new congruence lemma at more arguments to replace the one at fewer.
+No defect is open.

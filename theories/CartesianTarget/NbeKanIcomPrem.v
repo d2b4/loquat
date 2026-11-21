@@ -8,8 +8,8 @@
 
     Source: Written here, following C4's NbeKanIcomPrem.v
     (CartesianUniverses), whose header gives the sources. Departure:
-    [sat_later_iff], C1a's (StageDecisions.v), is stated here for
-    C1a-Conj's cofibrations.
+    [sat_later_iff], C1a's (StageDecisions.v), is LibCubical's
+    NbeKanExt.v's at C5's instances, for C1a-Conj's cofibrations.
 
     System: CartesianTarget. Layer: algorithms.
 
@@ -22,9 +22,8 @@ Import ListNotations.
 
 (** A cofibration at a stage later than a later stage, read at their
     composite. *)
-Lemma sat_later_iff sigma s delta a :
-  Semantics.sat (dcomp sigma (dcomp s delta)) a <-> Semantics.sat (dcomp (dcomp sigma s) delta) a.
-Proof. apply Semantics.sat_ext; intros n; symmetry; apply dcomp_assoc. Qed.
+Definition sat_later_iff :=
+  ltac:(nbe_at (@NbeKanExt.sat_later_iff _ _ _ _ _ c5_interval c5_base c5_bool)).
 
 (** * The premises of composition at every later stage *)
 

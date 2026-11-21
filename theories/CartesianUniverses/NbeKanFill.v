@@ -83,14 +83,10 @@ Proof.
 Qed.
 
 (** C3's [cper_ext]: a relation moved to equal environments and stages
-    of its type, and to equal computations. *)
-Lemma cper_move A rho delta rho1 delta1 c c' d d' : cereg rho -> cereg rho1 ->
-  ceenv rho rho1 -> seq delta delta1 -> comp_eq c d -> comp_eq c' d' -> creg d -> creg d' ->
-  cper A rho delta c c' -> cper A rho1 delta1 d d'.
-Proof.
-  intros G G1 E Q Ec Ec' Rd Rd' P.
-  exact (cper_ext _ _ _ _ _ _ _ G1 Ec Ec' Rd Rd' (cper_eenv _ _ _ _ _ _ _ G G1 E Q P)).
-Qed.
+    of its type, and to equal computations, LibCubical's NbeKanExt.v's
+    at the rung. *)
+Definition cper_move :=
+  ltac:(nbe_at (@NbeKanExt.cper_move _ _ _ _ _ c4_interval c4_base c4_bool)).
 
 
 (** A term with its dimensions substituted by [τ] reads, at a stage,

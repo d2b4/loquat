@@ -3,8 +3,7 @@
     ([id_sym_sym], [id_sym_sym_typed]), by J from the constant path at
     [trefl a1]; [id_sym] along a path ([id_sym_path],
     [id_sym_path_typed]), as UaPathRound.v's [ap] of [id_sym] as a
-    function; and [id_sym]'s congruence at both its arguments
-    ([id_sym_cong]).
+    function.
 
     Source: Written here, following The Univalent Foundations Program,
     Homotopy Type Theory: Univalent Foundations of Mathematics, first
@@ -25,45 +24,6 @@ From Loquat.CartesianTarget Require RowWeakGlueTyping Typing Presupposition Tran
 From Loquat Require CartesianInterval_Conj.Entailment.
 
 Import Loquat.CartesianTarget.RowWeakGlueTyping.R.
-
-(** * Congruence *)
-
-(** [trefl] at equal elements. *)
-Lemma trefl_eq phi Gamma A a a' :
-  wf_ty phi Gamma A -> has_ty phi Gamma a A -> tm_eq phi Gamma a a' A ->
-  tm_eq phi Gamma (trefl a) (trefl a') (TId A a a).
-Proof.
-  intros HA Ha E.
-  pose proof (TransportTyping.refl_path_typed _ _ _ _ _ HA Ha (Typing.E_refl _ _ _ _ Ha)) as Hr.
-  pose proof (TransportTyping.has_ty_trefl _ _ _ _ HA Ha) as Ht.
-  unfold trefl, KanEquations.trefl in Ht |- *.
-  apply Typing.E_idpair; [exact Ht | split; apply CartesianInterval_Conj.Entailment.E_refl | |].
-  - apply Typing.E_plam; [exact Hr |].
-    exact (ScontrData.tm_eq_dshift _ _ _ _ _ E).
-  - apply Typing.E_refl; eapply has_ty_incl; [exact Hr | intros ? ?; now right].
-Qed.
-
-(** [id_sym] at equal ends and equal elements. *)
-Lemma id_sym_cong phi Gamma A a0 a1 a1' q q' :
-  wf_ty phi Gamma A -> has_ty phi Gamma a0 A -> has_ty phi Gamma a1 A ->
-  tm_eq phi Gamma a1 a1' A -> tm_eq phi Gamma q q' (TId A a0 a1) ->
-  tm_eq phi Gamma (id_sym A a1 q) (id_sym A a1' q') (TId A a1 a0).
-Proof.
-  intros HA Ha0 Ha1 E1 E; destruct (Presupposition.tm_eq_has_ty _ _ _ _ _ E) as [Hq _].
-  pose proof (Presupposition.has_ty_wf_ctx _ _ _ _ Ha1) as HC.
-  pose proof (ElimEqTyping.wf_ty_singleton _ _ _ _ HC HA Ha1) as HS.
-  assert (HC1 : wf_ctx phi (singleton A a1 :: Gamma)) by (apply Typing.C_cons; [exact HC | exact HS]).
-  apply (Typing.E_conv _ _ _ _ (ty_subst1 (pair a0 q) (sym_motive A a1)));
-    [| exact (sym_motive_pair_eq _ _ _ _ _ _ HA Ha0 Ha1 Hq)].
-  apply (Typing.E_idJ _ _ _ _ _ a1); [apply Typing.TE_refl, HA | exact E | exact HS | |].
-  - assert (Hv : has_ty phi (singleton A a1 :: Gamma) (var 0) (ty_ren S (singleton A a1)))
-      by (apply Typing.T_var; [exact HC1 | constructor]).
-    unfold sym_motive; apply Typing.TE_id;
-      [apply Typing.TE_refl, (wf_ty_weaken _ _ _ _ HA HC1) | | apply Typing.E_refl, (Typing.T_fst _ _ _ _ _ Hv)].
-    exact (tm_eq_ren _ _ _ _ _ _ _ (ren_ok_shift _ _) HC1 E1).
-  - apply (Typing.E_conv _ _ _ _ (TId A a1 a1)); [exact (trefl_eq _ _ _ _ _ HA Ha1 E1) |].
-    exact (sym_motive_refl_eq _ _ _ _ HA Ha1).
-Qed.
 
 (** * [id_sym] along a path *)
 

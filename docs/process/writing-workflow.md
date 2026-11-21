@@ -43,7 +43,10 @@ when the step comes up.
    `LibCubical`; owner, 2026-11-16), then the system's own files and
    the other libraries its row imports. Use what is found instead of
    restating it: a restated lemma is a coherence defect that a later
-   batch pays for (owner, 2026-10-20).
+   batch pays for (owner, 2026-10-20). A lemma that generalizes one
+   already proved, such as a congruence at more arguments, replaces
+   the special case's proof: the special case becomes a one-line
+   corollary or goes (review of section 7, 2026-11-21).
 7. **Prove**, choosing the binder representation and proof techniques
    that suit the system (`../standards/binders.md` lists the binder
    options). Step through proofs with coq-lsp
