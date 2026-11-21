@@ -78,6 +78,22 @@ None.
 Each plan states the choice. The reasons are the entries below, or,
 for a line naming only dates, the entries of those dates in
 [decisions-archive.md](decisions-archive.md).
+- 2026-11-20, [`../plans/d5-families.md`](../plans/d5-families.md),
+  part (i7b2): how D5-Ind's judgments read the global signature, which
+  the ι-step of its reduction looks its constructor up in. Options:
+  (a) a section variable `Σ` of each file, each judgment taking it as
+  an argument and each notation restated per section; (b) a class
+  `Signature`, its value the list of declarations, which each file
+  takes as `Context {Σ : Signature}`, so that D5's text and notations
+  stay as they are and the instances of `LibLogRel`'s judgment classes
+  can be found under it; (c) a module functor over the signature,
+  which needs a `Parameter` outside `LibCubical`. Chosen: (b). The
+  generic files of `Families/` take the signature as an explicit
+  argument, which the class's value is. Reversing it adds `Σ` to every
+  D5-Ind judgment and notation; it stops being cheap once (i7c)'s
+  judgments build on it. Decided under the reversible-decision rule;
+  the owner may overturn it.
+
 
 - 2026-11-20, [`../plans/d5-families.md`](../plans/d5-families.md),
   part (i7b1): whether a family's former is a positive type

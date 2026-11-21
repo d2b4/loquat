@@ -27,3 +27,5 @@ not copied.
 | `MLTTTarget_Ind/AutoSubst/FamilyInstances.v` | written | The instances of `MLTTTarget/Families/`'s classes of the three forms and of their laws under substitution at D5-Ind's terms |
 | `MLTTTarget_Ind/Syntax/NormalForms.v` | adapted | `MLTTTarget/Syntax/NormalForms.v`, adapted from LogRel-Coq at `9ca549d`; the family's cases written here |
 | `MLTTTarget_Ind/Syntax/NormalFormsCanonical.v` | adapted | `MLTTTarget/Syntax/NormalFormsCanonical.v`, adapted from LogRel-Coq at `9ca549d`; the family's cases written here |
+| `MLTTTarget_Ind/Notations.v` | adapted | `MLTTTarget/Notations.v` and `MLTTTarget/Syntax/Context.v`, adapted from LogRel-Coq at `9ca549d`; the class of the signature written here |
+| `MLTTTarget_Ind/Syntax/UntypedReduction.v` | adapted | `MLTTTarget/Syntax/UntypedReduction.v`, adapted from LogRel-Coq at `9ca549d`; the family's cases written here |

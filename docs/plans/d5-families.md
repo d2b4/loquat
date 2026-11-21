@@ -58,14 +58,19 @@ being Tarski's; and λ carries its domain, as D5's does.
   other session through a backlog line while two sessions share the
   repository.
   - (i7b) Untyped reduction and normal forms: `Syntax/`'s
-    `UntypedReduction`, `UntypedReductionLemmas`, `NormalFormsRen` and
-    `WeakeningLemmas`, near-copies of D3's, and `Weakening`,
-    `WeakeningSimpl`, `Context` and `All`, identical, whose lines go
-    into a file of D5-Ind's own. The family's cases: ι a reduction
-    step; the renaming of the family's normal forms. The library
-    attempt for normal forms over eliminator frames saved no line
-    (`scripts/near-copy-pairs.txt`); `WeakeningSimpl`'s `bsimpl` may
-    take `LibLogRel/Syntax/AsimplLaws.v`'s `asimpl_with`.
+    `UntypedReductionLemmas`, `NormalFormsRen` and `WeakeningLemmas`,
+    near-copies of D3's, and `Weakening`, `WeakeningSimpl` and `All`,
+    identical, whose lines go into a file of D5-Ind's own. The
+    family's cases: the renaming of the family's normal forms and of
+    the ι-step's reduct. The library attempts for normal forms over
+    eliminator frames, and for the reduction over a system's frames
+    and steps, saved no line (`scripts/near-copy-pairs.txt`);
+    `WeakeningSimpl`'s `bsimpl` may take
+    `LibLogRel/Syntax/AsimplLaws.v`'s `asimpl_with`. D5-Ind's
+    judgments read the global signature as a class, `Notations.v`'s
+    `Signature`, from their context (decision of 2026-11-20 in
+    `docs/process/decisions.md`), and the ι-step reduces to
+    `Families/IotaEta.v`'s `iota_eta`.
   - (i7c) The judgments, the Spec cell: `DeclarativeTyping.v`'s rules,
     D5's with the four of `Families/Rules.v`'s `FamilyRules`, over a
     signature that `Schema.v`'s check accepts; `DeclarativeInduction.v`,
@@ -75,9 +80,7 @@ being Tarski's; and λ carries its domain, as D5's does.
     `GenericDeterminism.v`, `GenericTyping.v` and
     `GenericTypingRenToWk.v`, identical, with the instances of
     `LibLogRel`'s `TermFormers` classes that D5 gives in
-    `GenericTyping.v`; and `Notations.v`, identical to D5's, which
-    can take no new identical pair (`docs/standards/systems-and-layers.md`),
-    so its lines go into a file of D5-Ind's own.
+    `GenericTyping.v`.
   - (i7d) Stab, weakening and substitution: `TypingProperties/`'s
     `WeakeningCases`, `WeakeningCasesUniv`, `ConvCtx`, `Boundary`,
     `DeclarativeBoundaries`, `SubstitutionConv` and `Stability`,
