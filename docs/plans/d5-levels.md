@@ -24,5 +24,9 @@ Done parts: `git log -- theories/MLTTTarget/Levels`.
   `PLiftStep`), and the comparison of lifts of neutral codes by their
   gaps. Planned again on 2026-11-21 as the Dec cell's
   parts:
-  - (l5d) The comparison of lifts of neutral codes by their gaps, and
-    the decider's statement, the Dec cell's certificate.
+  - (l5d2) The comparison's converse at an instance: in D5, lifts of
+    a neutral code across different gaps are not convertible, by D5's
+    algorithmic conversion, so that with the entailment's completeness
+    (for constraints whose right sides are single atoms) the comparison of lifts of neutral codes by `LevelLiftConv.v`'s
+    `lgap_eqb` is exact.
+  - (l5d3) The decider's statement, the Dec cell's certificate.

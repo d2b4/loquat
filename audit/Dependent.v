@@ -1093,6 +1093,12 @@ Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftSteps.plred_star_inst.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftSteps.plsubject_reduction.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftSteps.plsubject_reduction_type.
 
+From Loquat.MLTTTarget.Levels Require LevelLiftConv.
+
+Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftConv.pconvtm_lift_refl.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftConv.pconvtm_lift_lift.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftConv.pconvtm_lift_gapb.
+
 From Loquat.MLTTTarget.Levels Require LevelNormalisation.
 
 Print Assumptions Loquat.MLTTTarget.Levels.LevelNormalisation.ptm_norm.
