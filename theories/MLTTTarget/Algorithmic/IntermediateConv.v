@@ -67,7 +67,7 @@ Module IntermediateConvProperties.
       econstructor; [constructor|constructor|constructor].
   Qed.
 
-  #[export, refine] Instance ConvTypeSumIntProperties : ConvTypeSumProperties (ta := ai) := {}.
+  #[export, refine] Instance ConvTypeSumIntProperties : ConvTypeSumProperties ai := {}.
   Proof.
     all: unfold_ai.
     - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
@@ -183,7 +183,7 @@ Module IntermediateConvProperties.
       + econstructor; [constructor|constructor|constructor|now constructor].
   Qed.
 
-  #[export, refine] Instance ConvTermSumIntProperties : ConvTermSumProperties (ta := ai) := {}.
+  #[export, refine] Instance ConvTermSumIntProperties : ConvTermSumProperties ai := {}.
   Proof.
     all: unfold_ai.
     - intros * ht hu; split; [destruct ht as [ht], hu as [hu]; constructor; split; tea|].

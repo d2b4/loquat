@@ -51,7 +51,7 @@ Module WeakDeclarativeTypingProperties.
     all: now econstructor.
   Qed.
 
-  #[export, refine] Instance WfTypeSumDeclProperties : WfTypeSumProperties (ta := de) := {}.
+  #[export, refine] Instance WfTypeSumDeclProperties : WfTypeSumProperties de := {}.
   Proof.
     all: now econstructor.
   Qed.
@@ -76,7 +76,7 @@ Module WeakDeclarativeTypingProperties.
     all: intros; now econstructor.
   Qed.
 
-  #[export, refine] Instance TypingSumDeclProperties : TypingSumProperties (ta := de) := {}.
+  #[export, refine] Instance TypingSumDeclProperties : TypingSumProperties de := {}.
   Proof.
     all: intros; now econstructor.
   Qed.
@@ -97,7 +97,7 @@ Module WeakDeclarativeTypingProperties.
     now econstructor.
   Qed.
 
-  #[export, refine] Instance ConvTypeSumDeclProperties : ConvTypeSumProperties (ta := de) := {}.
+  #[export, refine] Instance ConvTypeSumDeclProperties : ConvTypeSumProperties de := {}.
   Proof.
   - econstructor.
     now econstructor.
@@ -154,7 +154,7 @@ Module WeakDeclarativeTypingProperties.
   - now econstructor.
   Qed.
 
-  #[export, refine] Instance ConvTermSumDeclProperties : ConvTermSumProperties (ta := de) := {}.
+  #[export, refine] Instance ConvTermSumDeclProperties : ConvTermSumProperties de := {}.
   Proof.
   - intros; now econstructor.
   - now do 2 econstructor.

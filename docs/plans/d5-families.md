@@ -58,22 +58,16 @@ being Tarski's; and λ carries its domain, as D5's does.
   other session through a backlog line while two sessions share the
   repository.
   - (i7c2) D5's generic interface's level classes stated once, in
-    two parts left, each converting D3's, D5's and D5-Ind's files and
-    keeping every audited statement of D3 and D5:
-    - (i7c2b) the classes of the unit type, booleans and sums
-      (`WfTypeSumProperties`, `TypingSumProperties`,
-      `ConvTypeSumProperties`, `ConvTermSumProperties`, in D5's and
-      D5-Ind's `GenericTypingProperties.v`) in
-      `theories/LibLogRel/SumTypingProperties.v`, over classes of
-      their formers and codes, which D5 and D5-Ind name at their
-      terms as they name `LevelTypingProperties.v`'s classes;
+    one part left, converting D3's, D5's and D5-Ind's files and keeping
+    every audited statement of D3 and D5:
     - (i7c2c) `GenericTypingBundle.v`'s `ConvNeuLevelProperties`,
       `RedTypeElProperties` and `RedTermLevelProperties`, with
       `redtywf_el`, `redtmwf_det` and `isWfPair_isPair`, in
       `theories/LibLogRel/LevelRedProperties.v`, over the same
       classes of the formers, unit, booleans and sums apart as in
-      (i7c2b); D3's, D5's and D5-Ind's `GenericTypingBundle.v` and
-      `GenericDeterminism.v` then name them, and D5-Ind's
+      `theories/LibLogRel/SumTypingProperties.v`; D3's, D5's and
+      D5-Ind's `GenericTypingBundle.v` and `GenericDeterminism.v` then
+      name them, and D5-Ind's
       eliminator's fields stay its own. D5-Ind's copies wait on it
       (`scripts/near-copy-pairs.txt`).
   - (i7d) Stab, weakening and substitution: `TypingProperties/`'s

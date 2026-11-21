@@ -88,8 +88,8 @@ Section Examples.
     assert [Γ |- tTrue : tBool] by (eapply ty_true; tea).
     eapply Build_SumRedTmEq with
       (nfL := tInl tBool tUnit tTrue) (nfR := tInl tBool tUnit tTrue); cbn.
-    1,2: eapply redtmwf_refl, ty_inl; tea.
-    1: eapply convtm_inl; tea; eapply convtm_true; tea.
+    1,2: eapply redtmwf_refl, (ty_inl (Sum := tSum)); tea.
+    1: eapply (convtm_inl (Sum := tSum)); tea; eapply convtm_true; tea.
     eapply inlReq; tea.
     econstructor; [eapply redtmwf_refl; tea .. | | constructor].
     eapply convtm_true; tea.

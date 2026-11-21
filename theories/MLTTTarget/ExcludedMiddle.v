@@ -117,12 +117,12 @@ Section LemTyping.
   `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
   `{!RedType ta} `{!RedTerm ta}
   `{!WfContextProperties} `{!WfTypeBaseProperties ta} `{!WfTypeProperties ta}
-  `{!WfTypeLevelProperties ta} `{!WfTypeSumProperties}
+  `{!WfTypeLevelProperties ta} `{!WfTypeSumProperties ta}
   `{!TypingBaseProperties ta} `{!TypingProperties ta}
-  `{!TypingLevelProperties ta} `{!TypingSumProperties} `{!ConvTypeBaseProperties ta}
-  `{!ConvTypeProperties ta} `{!ConvTypeLevelProperties ta} `{!ConvTypeSumProperties}
+  `{!TypingLevelProperties ta} `{!TypingSumProperties ta} `{!ConvTypeBaseProperties ta}
+  `{!ConvTypeProperties ta} `{!ConvTypeLevelProperties ta} `{!ConvTypeSumProperties ta}
   `{!ConvTermBaseProperties ta} `{!ConvTermProperties ta}
-  `{!ConvTermLevelProperties ta} `{!ConvTermSumProperties}
+  `{!ConvTermLevelProperties ta} `{!ConvTermSumProperties ta}
   `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties ta} `{!ConvNeuLevelProperties}
   `{!RedTypeProperties ta} `{!RedTypeElProperties}
   `{!RedTermBaseProperties ta} `{!RedTermProperties ta} `{!RedTermLevelProperties}.

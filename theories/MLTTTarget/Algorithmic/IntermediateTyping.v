@@ -73,7 +73,7 @@ Module IntermediateWfTypingProperties.
     - now eapply (wft_el (ta := de)).
   Qed.
 
-  #[export, refine] Instance WfTypeSumIntProperties : WfTypeSumProperties (ta := ai) := {}.
+  #[export, refine] Instance WfTypeSumIntProperties : WfTypeSumProperties ai := {}.
   Proof.
     all: unfold_ai; int_to_de.
     - now eapply (wft_unit (ta := de)).
@@ -109,7 +109,7 @@ Module IntermediateWfTypingProperties.
     - now eapply (ty_cLift (ta := de)).
   Qed.
 
-  #[export, refine] Instance TypingSumIntProperties : TypingSumProperties (ta := ai) := {}.
+  #[export, refine] Instance TypingSumIntProperties : TypingSumProperties ai := {}.
   Proof.
     all: unfold_ai; int_to_de.
     - now eapply (ty_tt (ta := de)).

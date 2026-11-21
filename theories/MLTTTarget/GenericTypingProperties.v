@@ -13,12 +13,13 @@
     conversion of terms but codes from LibLogRel.SigIdConvTermProperties,
     and the formation of the universes and decodings, the typing of
     the codes and their lifts and their conversions from
-    LibLogRel.LevelTypingProperties, which this file re-exports.
+    LibLogRel.LevelTypingProperties, and those of the unit type,
+    booleans and sums from LibLogRel.SumTypingProperties, which this
+    file re-exports.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/GenericTyping.v at commit 9ca549d. The properties of unit,
-    booleans and sums are written here.
+    theories/GenericTyping.v at commit 9ca549d.
 
     System: MLTTTarget. Layer: semantic metatheory.
 
@@ -30,7 +31,7 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.LibLogRel Require Export GenericProperties TypingBaseProperties
   ConvTypeBaseProperties ConvTermBaseProperties SigIdTypeProperties
   SigIdTypingProperties SigIdConvTermProperties
-  LevelFormers LevelTypingProperties.
+  LevelFormers LevelTypingProperties SumFormers SumTypingProperties.
 
 (** The properties of type formation, typing and type and term
     conversion that mention no term constructor are generic over the
@@ -104,113 +105,33 @@ Notation ConvTypeLevelProperties ta :=
 Notation ConvTermLevelProperties ta :=
   (Loquat.LibLogRel.LevelTypingProperties.ConvTermLevelProperties (term := term) (ta := ta)).
 
-(** ** The unit type, booleans and sums, this system's own *)
+(** ** The unit type, booleans and sums *)
 
-Section GenericTyping.
+(** Their formers and codes, for LibLogRel.SumFormers' classes. *)
 
-  Context `{ta : tag}
-    `{!WfContext ta} `{!WfType ta} `{!Typing ta} `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
-    `{!RedType ta} `{!RedTerm ta}.
+#[export] Hint Extern 0 (HasUnit _) => exact tUnit : typeclass_instances.
+#[export] Hint Extern 0 (HasTt _) => exact tTt : typeclass_instances.
+#[export] Hint Extern 0 (HasBool _) => exact tBool : typeclass_instances.
+#[export] Hint Extern 0 (HasTrue _) => exact tTrue : typeclass_instances.
+#[export] Hint Extern 0 (HasFalse _) => exact tFalse : typeclass_instances.
+#[export] Hint Extern 0 (HasBoolElim _) => exact tBoolElim : typeclass_instances.
+#[export] Hint Extern 0 (HasSum _) => exact tSum : typeclass_instances.
+#[export] Hint Extern 0 (HasInl _) => exact tInl : typeclass_instances.
+#[export] Hint Extern 0 (HasInr _) => exact tInr : typeclass_instances.
+#[export] Hint Extern 0 (HasSumElim _) => exact tSumElim : typeclass_instances.
+#[export] Hint Extern 0 (HasCUnit _) => exact cUnit : typeclass_instances.
+#[export] Hint Extern 0 (HasCBool _) => exact cBool : typeclass_instances.
+#[export] Hint Extern 0 (HasCSum _) => exact cSum : typeclass_instances.
 
-  Class WfTypeSumProperties :=
-  {
-    wft_unit {Γ} :
-      [ |- Γ ] ->
-      [ Γ |- tUnit ] ;
-    wft_bool {Γ} :
-      [ |- Γ ] ->
-      [ Γ |- tBool ] ;
-    wft_sum {Γ} {A B} :
-      [ Γ |- A ] ->
-      [ Γ |- B ] ->
-      [ Γ |- tSum A B ] ;
-  }.
+(** Their formation, the typing of their constructors, eliminators and
+    codes, and their conversions come from LibLogRel.SumTypingProperties;
+    the classes are named here for this system's terms. *)
 
-  Class TypingSumProperties :=
-  {
-    ty_tt {Γ} :
-      [|- Γ] ->
-      [Γ |- tTt : tUnit] ;
-    ty_true {Γ} :
-      [|- Γ] ->
-      [Γ |- tTrue : tBool] ;
-    ty_false {Γ} :
-      [|- Γ] ->
-      [Γ |- tFalse : tBool] ;
-    ty_boolElim {Γ P ht hf b} :
-      [Γ ,, tBool |- P ] ->
-      [Γ |- ht : P[tTrue..]] ->
-      [Γ |- hf : P[tFalse..]] ->
-      [Γ |- b : tBool] ->
-      [Γ |- tBoolElim P ht hf b : P[b..]] ;
-    ty_inl {Γ A B a} :
-      [Γ |- A] ->
-      [Γ |- B] ->
-      [Γ |- a : A] ->
-      [Γ |- tInl A B a : tSum A B] ;
-    ty_inr {Γ A B b} :
-      [Γ |- A] ->
-      [Γ |- B] ->
-      [Γ |- b : B] ->
-      [Γ |- tInr A B b : tSum A B] ;
-    ty_sumElim {Γ A B P hl hr s} :
-      [Γ |- A] ->
-      [Γ |- B] ->
-      [Γ ,, tSum A B |- P] ->
-      [Γ ,, A |- hl : P[tInl A⟨↑⟩ B⟨↑⟩ (tRel 0)]⇑] ->
-      [Γ ,, B |- hr : P[tInr A⟨↑⟩ B⟨↑⟩ (tRel 0)]⇑] ->
-      [Γ |- s : tSum A B] ->
-      [Γ |- tSumElim A B P hl hr s : P[s..]] ;
-    ty_cUnit {Γ l} :
-      [|- Γ] ->
-      [Γ |- cUnit l : U l] ;
-    ty_cBool {Γ l} :
-      [|- Γ] ->
-      [Γ |- cBool l : U l] ;
-    ty_cSum {Γ l a b} :
-      [Γ |- a : U l] ->
-      [Γ |- b : U l] ->
-      [Γ |- cSum a b : U l] ;
-  }.
-
-  Class ConvTypeSumProperties :=
-  {
-    convty_unit {Γ} :
-      [|- Γ] -> [Γ |- tUnit ≅ tUnit] ;
-    convty_bool {Γ} :
-      [|- Γ] -> [Γ |- tBool ≅ tBool] ;
-    convty_sum {Γ A A' B B'} :
-      [Γ |- A ≅ A'] -> [Γ |- B ≅ B'] ->
-      [Γ |- tSum A B ≅ tSum A' B'] ;
-  }.
-
-  Class ConvTermSumProperties :=
-  {
-    convtm_eta_unit {Γ t t'} :
-      [Γ |- t : tUnit] ->
-      [Γ |- t' : tUnit] ->
-      [Γ |- t ≅ t' : tUnit] ;
-    convtm_true {Γ} :
-      [|- Γ] -> [Γ |- tTrue ≅ tTrue : tBool] ;
-    convtm_false {Γ} :
-      [|- Γ] -> [Γ |- tFalse ≅ tFalse : tBool] ;
-    convtm_inl {Γ A A' B B' a a'} :
-      [Γ |- A] -> [Γ |- B] ->
-      [Γ |- A ≅ A'] -> [Γ |- B ≅ B'] ->
-      [Γ |- a ≅ a' : A] ->
-      [Γ |- tInl A B a ≅ tInl A' B' a' : tSum A B] ;
-    convtm_inr {Γ A A' B B' b b'} :
-      [Γ |- A] -> [Γ |- B] ->
-      [Γ |- A ≅ A'] -> [Γ |- B ≅ B'] ->
-      [Γ |- b ≅ b' : B] ->
-      [Γ |- tInr A B b ≅ tInr A' B' b' : tSum A B] ;
-    convtm_cUnit {Γ l} :
-      [|- Γ] -> [Γ |- cUnit l ≅ cUnit l : U l] ;
-    convtm_cBool {Γ l} :
-      [|- Γ] -> [Γ |- cBool l ≅ cBool l : U l] ;
-    convtm_cSum {Γ l a a' b b'} :
-      [Γ |- a ≅ a' : U l] -> [Γ |- b ≅ b' : U l] ->
-      [Γ |- cSum a b ≅ cSum a' b' : U l] ;
-  }.
-
-End GenericTyping.
+Notation WfTypeSumProperties ta :=
+  (Loquat.LibLogRel.SumTypingProperties.WfTypeSumProperties (term := term) (ta := ta)).
+Notation TypingSumProperties ta :=
+  (Loquat.LibLogRel.SumTypingProperties.TypingSumProperties (term := term) (ta := ta)).
+Notation ConvTypeSumProperties ta :=
+  (Loquat.LibLogRel.SumTypingProperties.ConvTypeSumProperties (term := term) (ta := ta)).
+Notation ConvTermSumProperties ta :=
+  (Loquat.LibLogRel.SumTypingProperties.ConvTermSumProperties (term := term) (ta := ta)).
