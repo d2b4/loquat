@@ -17,7 +17,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Import NbeStageCases.
-From Loquat.CartesianTarget Require Export NbeKanBool.
+From Loquat.CartesianTarget Require Export NbeModelInstance.
 From Loquat.CartesianTarget Require Import NbeCperStat NbeSimClo.
 Import ListNotations.
 

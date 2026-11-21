@@ -408,7 +408,7 @@ identical theories/CartesianGlue/NbeSemJudg.v theories/CartesianGlue_Plain/NbeSe
 # C1b-SNe and C4-SNe, top level (1): C4-SNe's terms are C4's, which add Π, Σ, Glue types, the circle and universes to C1b-SNe's (systems-and-layers.md), and its judgments add one universe with its codes; this reaches them through C4-SNe's Reduction, whose rules give no code a step, so the proofs cover them unchanged.
 identical theories/CartesianPaths_SNe/SubjectReduction.v theories/CartesianUniverses_SNe/SubjectReduction.v  stays copied: its theorems go by induction on the rung's reduction relation, which a row could carry only as the theorems themselves
 
-# C4 and C5, top level (159): C5's terms add natural numbers, the empty type, unit, sums, identity types and their codes to C4's, over C1a-Conj's cofibrations (systems-and-layers.md); these reach them through C5's Syntax, SubstLaws, KanEquations, ComLaws, ComGlue, ComGlueLaws, IdentityEquiv, Typing and IdentityLaws. Eight are C3's too, against whose copies the check reports them.
+# C4 and C5, top level (158): C5's terms add natural numbers, the empty type, unit, sums, identity types and their codes to C4's, over C1a-Conj's cofibrations (systems-and-layers.md); these reach them through C5's Syntax, SubstLaws, KanEquations, ComLaws, ComGlue, ComGlueLaws, IdentityEquiv, Typing and IdentityLaws. Eight are C3's too, against whose copies the check reports them.
 identical theories/CartesianTarget/ComLaws.v theories/CartesianUniverses/ComLaws.v  stays copied: its proofs unfold fill and the right sides of the Kan equations (KanEquations.v) and compute the rung's substitutions on the terms they build with simpl, which a row could carry only as fields giving each definition's clauses
 identical theories/CartesianTarget/Induction.v theories/CartesianUniverses/Induction.v  stays copied: it holds only the Scheme and Combined Scheme commands over the rung's inductive judgments, which Rocq derives from those inductive types themselves and a functor over a row cannot state
 identical theories/CartesianCircle/TypingInversion.v theories/CartesianTarget/TypingInversion.v  stays copied: if_inv, com_inv and split_inv go by induction on the rung's typing and inversion on its terms, and subst_ok_conv by inversion on its contexts, which a row could carry only as the lemmas themselves
@@ -458,14 +458,13 @@ identical theories/CartesianTarget/NbeGlueCodes.v theories/CartesianUniverses/Nb
 identical theories/CartesianTarget/NbeAbsKripke.v theories/CartesianUniverses/NbeAbsKripke.v  imports C5's NbeAbsCong, NbeGlueCodes, NbeSimLevels and more
 identical theories/CartesianTarget/NbeAbsEquiv.v theories/CartesianUniverses/NbeAbsEquiv.v  imports C5's NbeAbsKripke and Equivalences
 identical theories/CartesianTarget/NbeEquivLower.v theories/CartesianUniverses/NbeEquivLower.v  imports C5's NbeLower, NbeAbsEquiv, NbePerSelf and Equivalences
-identical theories/CartesianTarget/NbeKanBool.v theories/CartesianUniverses/NbeKanBool.v  imports C5's NbeKan, NbeStageCases and NbeCperStat
 identical theories/CartesianTarget/NbeKanGlueOn.v theories/CartesianUniverses/NbeKanGlueOn.v  imports C5's NbeKan, NbeStageCases and NbeUnglueCross
 identical theories/CartesianTarget/NbeKanS1Coh.v theories/CartesianUniverses/NbeKanS1Coh.v  imports C5's NbeKanS1Read, NbeStageCases and NbeReflectS1
 identical theories/CartesianTarget/NbeKanU.v theories/CartesianUniverses/NbeKanU.v  imports C5's NbeKan, NbeGlueReadings, NbeStageCases and more
 identical theories/CartesianTarget/NbeLower.v theories/CartesianUniverses/NbeLower.v  imports C5's NbeAbsKripke, NbePerLower and NbeGlueCodes
 identical theories/CartesianTarget/NbeElPoints.v theories/CartesianUniverses/NbeElPoints.v  imports C5's NbeAbsMove, NbeUnatStages and more
 identical theories/CartesianTarget/NbeGlueEval.v theories/CartesianUniverses/NbeGlueEval.v  imports C5's NbeSemGlueTy, NbeShiftSumId, NbeNeUnglue and NbeShiftCodes
-identical theories/CartesianTarget/NbeKanPathLaws.v theories/CartesianUniverses/NbeKanPathLaws.v  imports C5's NbeKanBool, KanTyping, NbePlam and NbeSplit
+identical theories/CartesianTarget/NbeKanPathLaws.v theories/CartesianUniverses/NbeKanPathLaws.v  imports C5's NbeModelInstance, KanTyping, NbePlam and NbeSplit
 identical theories/CartesianTarget/NbeKanSigmaLaws.v theories/CartesianUniverses/NbeKanSigmaLaws.v  imports C5's NbeSigmaRel, SubstLaws, NbeCperStat and more
 identical theories/CartesianTarget/NbeElAbs.v theories/CartesianUniverses/NbeElAbs.v  imports C5's NbeElPoints, NbeComEl, NbeAbsSlots and more
 identical theories/CartesianTarget/NbeEquivParts.v theories/CartesianUniverses/NbeEquivParts.v  imports C5's NbeKanPiLaws and Equivalences

@@ -10,12 +10,16 @@
     cofinality, and the relations [cper] and [cteq] with the laws the
     predicate's proofs use. [NbePi], [NbeSigma] and [NbePath] give a
     former's composition and its equation of evaluation, and [NbeGlue]
-    also the reading of a Glue type on its cofibration. A computation
+    also the reading of a Glue type on its cofibration. [NbeBool] gives
+    the rung's equality of computations, its readings of normal forms,
+    its booleans and its relation there, with the laws that the
+    predicate at [bool] reads (NbeKanBool.v). A computation
     is a sequence over fuel of values, each a function of a stage.
 
     Source: Written here, for the shared cubical library; the fields
     are the definitions and lemmas of C4's and C5's own files that their
-    copies of [NbeKan.v] used (CartesianUniverses, CartesianTarget).
+    copies of [NbeKan.v] and [NbeKanBool.v] used (CartesianUniverses,
+    CartesianTarget).
 
     System: LibCubical. Layer: algorithms.
 
@@ -114,3 +118,103 @@ Class NbeGlue (dim cof ty tm rd : Type) `{NbeBase dim cof ty tm rd} := {
   cteq_glue_l_inv : forall l c T f B rho delta Y rho' delta',
     decide0 (csubst delta c) = true ->
     cteq l (TGlue c T f B) rho delta Y rho' delta' -> cteq l T rho delta Y rho' delta' }.
+
+(** * The rung's readings and relation at [bool] *)
+
+Local Notation seq sigma tau := (forall n : nat, sigma n = tau n).
+Local Notation ceenv comp_eq rho rho' := (forall k : nat, comp_eq (rho k) (rho' k)).
+
+(** The identity stage and the laws of stages the proofs use; the
+    rung's equality of computations, its readings of normal forms, its
+    type of booleans and relation there, and its readings of a
+    composition at [bool], with their laws. Each field is one of the
+    rung's own definitions or lemmas. *)
+Class NbeBool (dim cof ty tm rd : Type) `{NbeBase dim cof ty tm rd} := {
+  (** The identity stage, and the laws of stages the proofs use. *)
+  dvar : nat -> dim;
+  dcomp_id_l : forall sigma, seq (dcomp dvar sigma) sigma;
+  dsubst_dcomp : forall sigma tau r,
+    dsubst (dcomp sigma tau) r = dsubst sigma (dsubst tau r);
+  dcomp_dscons : forall sigma x delta,
+    seq (dscons (dsubst sigma x) (dcomp sigma delta)) (dcomp sigma (dscons x delta));
+  dscons_seq : forall x sigma tau, seq sigma tau -> seq (dscons x sigma) (dscons x tau);
+  sat_mono : forall delta sigma a, sat delta a -> sat (dcomp sigma delta) a;
+  sat_csubst : forall theta delta a, sat theta (csubst delta a) <-> sat (dcomp theta delta) a;
+  stage_cases : forall r r' a (D : nat -> dim),
+    dsubst D r = dsubst D r' \/
+    (dsubst D r <> dsubst D r' /\ sat D a) \/
+    (dsubst D r <> dsubst D r' /\ ~ sat D a);
+
+  (** The rung's equality of computations, its environments' equality,
+    and their laws. *)
+  comp_eq : comp dim rd -> comp dim rd -> Prop;
+  comp_eq_refl : forall c, comp_eq c c;
+  comp_eq_sym : forall c d, comp_eq c d -> comp_eq d c;
+  comp_eq_trans : forall c d e, comp_eq c d -> comp_eq d e -> comp_eq c e;
+  comp_eq_eval : forall t rho rho' delta delta',
+    ceenv comp_eq rho rho' -> seq delta delta' -> comp_eq (ceval t rho delta) (ceval t rho' delta');
+  comp_eq_shift_eval : forall tau t rho delta, cereg rho ->
+    comp_eq (comp_shift tau (ceval t rho delta)) (ceval t (cenv_shift tau rho) (dcomp tau delta));
+  ceenv_shift_dvar : forall rho, cereg rho -> ceenv comp_eq (cenv_shift dvar rho) rho;
+  ctube_eval : forall t rho delta sigma x,
+    ctube t rho delta sigma x = ceval t (cenv_shift sigma rho) (dscons x (dcomp sigma delta));
+
+  (** The rung's normal forms read off a computation at a stage, and
+    their laws. *)
+  cnf : comp dim rd -> (nat -> dim) -> tm -> Prop;
+  rnfs : rd -> Prop;
+  cnf_unique : forall c sigma t t', cnf c sigma t -> cnf c sigma t' -> t = t';
+  cnf_ext : forall c d sigma t, comp_eq c d -> cnf c sigma t -> cnf d sigma t;
+  cnf_seq : forall c sigma sigma' t, creg c -> seq sigma sigma' ->
+    cnf c sigma t -> cnf c sigma' t;
+  cnf_shift : forall c sigma tau t,
+    cnf (comp_shift sigma c) tau t = cnf c (dcomp tau sigma) t;
+  cnf_unshift : forall c sigma t, creg c -> cnf (comp_shift sigma c) dvar t -> cnf c sigma t;
+
+  (** The rung's type of booleans and its relation there, and their laws. *)
+  TBool : ty;
+  bool_rel : comp dim rd -> comp dim rd -> Prop;
+  bool_rel_per : (forall c c', bool_rel c c' -> bool_rel c' c) /\
+    (forall c c' c'', bool_rel c c' -> bool_rel c' c'' -> bool_rel c c'');
+  bool_rel_read : forall c c', bool_rel c c' ->
+    forall sigma, exists t, cnf c sigma t /\ cnf c' sigma t;
+  bool_rel_ext : forall c c' d d', bool_rel c c' -> comp_eq c d -> comp_eq c' d' ->
+    creg d -> creg d' -> bool_rel d d';
+  bool_rel_shift : forall tau c c', bool_rel c c' ->
+    bool_rel (comp_shift tau c) (comp_shift tau c');
+  bool_rel_move : forall c d c', creg d -> (forall m sigma, rnfs (d m sigma)) ->
+    (forall sigma x, cnf c sigma x <-> cnf d sigma x) -> bool_rel c c' -> bool_rel d c';
+  cper_bool_iff : forall rho delta c c', cereg rho ->
+    cper TBool rho delta c c' <-> bool_rel c c';
+
+  (** The rung's readings of a composition at [bool]. *)
+  com_bool_cof : forall r r' r1 r1' a a' t b rho delta,
+    dsubst delta r = dsubst delta r1 -> dsubst delta r' = dsubst delta r1' ->
+    (forall theta, sat theta (csubst delta a) <-> sat theta (csubst delta a')) ->
+    comp_eq (ceval (com TBool r r' a t b) rho delta) (ceval (com TBool r1 r1' a' t b) rho delta);
+  com_rnfs : forall r r' a t b rho delta, cereg rho ->
+    bool_rel (ceval b rho delta) (ceval b rho delta) ->
+    (forall sigma x, sat (dcomp sigma delta) a ->
+       bool_rel (ctube t rho delta sigma x) (ctube t rho delta sigma x)) ->
+    forall m sigma, rnfs (ceval (com TBool r r' a t b) rho delta m sigma);
+  com_read_refl : forall r r' a t b rho delta, cereg rho ->
+    forall sigma x, dsubst (dcomp sigma delta) r = dsubst (dcomp sigma delta) r' ->
+    cnf (ceval (com TBool r r' a t b) rho delta) sigma x <-> cnf (ceval b rho delta) sigma x;
+  com_read_tube : forall r r' a t b rho delta, cereg rho ->
+    forall sigma x, dsubst (dcomp sigma delta) r <> dsubst (dcomp sigma delta) r' ->
+    sat (dcomp sigma delta) a ->
+    cnf (ceval (com TBool r r' a t b) rho delta) sigma x <->
+    cnf (ctube t rho delta sigma (dsubst (dcomp sigma delta) r')) dvar x;
+  cper_com_bool : forall r r' a t t' b b' rho rho' delta,
+    cereg rho -> cereg rho' ->
+    cper TBool rho delta (ceval b rho delta) (ceval b' rho' delta) ->
+    (forall sigma x, sat (dcomp sigma delta) a ->
+       cper TBool rho delta (ctube t rho delta sigma x) (ctube t' rho' delta sigma x)) ->
+    (forall sigma, sat (dcomp sigma delta) a ->
+       cper TBool rho delta (ctube t rho delta sigma (dsubst (dcomp sigma delta) r))
+         (comp_shift sigma (ceval b rho delta))) ->
+    (forall sigma, sat (dcomp sigma delta) a ->
+       cper TBool rho delta (ctube t' rho' delta sigma (dsubst (dcomp sigma delta) r))
+         (comp_shift sigma (ceval b' rho' delta))) ->
+    cper TBool rho delta (ceval (com TBool r r' a t b) rho delta)
+      (ceval (com TBool r r' a t' b') rho' delta) }.

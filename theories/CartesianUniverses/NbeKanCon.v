@@ -25,7 +25,7 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeKanGlueAny.
 From Loquat.CartesianUniverses Require Import NbeKanPiAny NbeKanSigmaAny NbeKanPathAny NbeKanGlueOn NbeKanElNe NbeKanLineEl NbeKanSelf NbeKanSame NbeLineInstance
-  NbeKanBool NbeKanS1 NbeKanUniv NbeKanUGlueOff NbeSemCodes NbeSubst NbePerLaws NbeRegularRead.
+  NbeModelInstance NbeKanS1 NbeKanUniv NbeKanUGlueOff NbeSemCodes NbeSubst NbePerLaws NbeRegularRead.
 Import ListNotations.
 
 Section Con.

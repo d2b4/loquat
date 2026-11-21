@@ -348,7 +348,12 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
      of another C5 file outside the ten), an upper bound on the fields
      the trial's classes state; C5's other files import `NbeKan` 24
      times. Its parts:
-     - (2b) The other eight pairs, in import order.
+     - (2b) The other seven pairs, in import order: `NbeKanGlueOn`,
+       `NbeKanU`, `NbeKanExt`, `NbeKanCof`, `NbeKanMove`, `NbeKanSb`
+       and `NbeKanSim`. `NbeKanGlueOn`'s `ty_head_line` is a
+       `Fixpoint` on the rung's syntax and its case off the
+       cofibration inverts `teq_`, so only its case on the
+       cofibration can move.
      - (2c) The report: lines of the library files and instances
        against the copies' 2,392, the importers edited, the build
        times, the fields per class; then the question to the owner,

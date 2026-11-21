@@ -36,7 +36,7 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeKanFiber.
 From Loquat.CartesianUniverses Require Import NbeUnglueCross NbeGlueEval NbeSemSigmaRel NbeSemPath
-  NbeSemDsubst NbeSemS1indNe NbeKanBool NbeNeApp NbeKanFill NbeBeta FiberTyping NbeSimClo.
+  NbeSemDsubst NbeSemS1indNe NbeModelInstance NbeNeApp NbeKanFill NbeBeta FiberTyping NbeSimClo.
 Import ListNotations.
 
 (** * [glue] at one pair of environments *)

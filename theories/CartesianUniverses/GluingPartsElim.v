@@ -11,7 +11,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export GluingInversion GluingPartsStage.
-From Loquat.CartesianUniverses Require Import NbeGlueCodes NbeKanBool NbeNeApp NbeRegular NbeShiftLaws Presupposition.
+From Loquat.CartesianUniverses Require Import NbeGlueCodes NbeModelInstance NbeNeApp NbeRegular NbeShiftLaws Presupposition.
 Import ListNotations.
 
 (** * A clause at other parts *)

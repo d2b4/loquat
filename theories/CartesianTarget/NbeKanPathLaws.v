@@ -13,7 +13,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List Lia.
-From Loquat.CartesianTarget Require Export NbeKanBool.
+From Loquat.CartesianTarget Require Export NbeModelInstance.
 From Loquat.CartesianTarget Require Import KanTyping NbePlam NbeSplit NbePathEnds NbeKanFill
   NbeSimClo.
 Import ListNotations.

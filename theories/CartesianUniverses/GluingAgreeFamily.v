@@ -19,7 +19,7 @@
 From Stdlib Require Import List Wf_nat.
 From Loquat.CartesianInterval Require Import Decision Stages.
 From Loquat.CartesianUniverses Require Export GluingAgreeGlue GluingAgreeParts GluingAgreeSigma.
-From Loquat.CartesianUniverses Require Import GluingInversion GluingTeq GluingTieMove NbeCtx NbeKanBool NbeNeApp NbePer
+From Loquat.CartesianUniverses Require Import GluingInversion GluingTeq GluingTieMove NbeCtx NbeModelInstance NbeNeApp NbePer
   NbePerIrrel NbePerLaws NbeRegular NbeS1Laws NbeSubstWk NbeRegularRead.
 Import ListNotations.
 

@@ -31,7 +31,7 @@
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Semantics.
 From Loquat.CartesianInterval Require InstanceLaws.
-From Loquat.CartesianUniverses Require Export NbeKanBool.
+From Loquat.CartesianUniverses Require Export NbeModelInstance.
 From Loquat.CartesianUniverses Require Import NbeCperStat NbeSimClo NbeSubstWk NbeSemDsubst
   SubstLaws ContextLaws.
 Import ListNotations.
