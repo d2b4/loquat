@@ -32,7 +32,8 @@ counts of each library, from dune's `.glob` files), on the fixtures of
 a change to a rule changes a fixture's `expected.txt` with it.
 
 When a rule and an adapted source conflict, the rule wins inside
-`theories/`, and the ledger row (in `docs/sources/ledger/`, indexed by
-`docs/sources/ledger.md`) records how the source differed. Conventions
+`theories/`, and the file's header, whose `Source:` paragraph the
+ledger (`docs/sources/ledger.md`) repeats, records how the source
+differed. Conventions
 and guidance yield to the source instead: an adapted file keeps the
 source's names and binders.

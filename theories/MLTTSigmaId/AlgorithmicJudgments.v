@@ -5,7 +5,7 @@
     Σ types and identity types. The file is over 250 lines and stays
     whole, as one subject.
 
-    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Source: Ported from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/AlgorithmicJudgments.v at commit 9ca549d, its section
     Definitions. Its untyped conversion is left out; the instances and

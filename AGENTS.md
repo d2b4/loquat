@@ -86,7 +86,8 @@ differ in how much they change, do not land the wide reading: see
   is listed in an audit file and must print "Closed under the global
   context" (`docs/standards/proofs.md`).
 - **Provenance.** Every new `.v` file needs a `(** ... *)` header and
-  a row in its system's file under `docs/sources/ledger/`. The header
+  a row in its system's file under `docs/sources/ledger/`, which
+  `python3 scripts/gen_ledger.py` writes from the header. The header
   credits its source ("Written here, following …" or "Adapted from
   …") and names its system and license
   (`docs/standards/file-layout.md`). A new source passes the license

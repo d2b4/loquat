@@ -2,7 +2,7 @@
     that bundle the validity of a context, type, term, conversion or
     substitution with the validity of its boundaries.
 
-    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Source: Ported from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Fundamental.v at commit 9ca549d, its section Definitions.
 

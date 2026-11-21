@@ -1,7 +1,7 @@
 (** The syntax of the MLTT core in one import: terms, substitution,
     contexts, weakenings, normal forms and untyped reduction.
 
-    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Source: Ported from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Syntax/All.v at commit 9ca549d.
 

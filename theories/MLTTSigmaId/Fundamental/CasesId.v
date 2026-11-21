@@ -3,7 +3,7 @@
     which D2-W shares, are LibLogRel's FundamentalCasesId.v and, for J
     and its congruence, FundamentalCasesIdElim.v.
 
-    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Source: Ported from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Fundamental.v at commit 9ca549d, its section Fundamental,
     its lemma FundTmEqIdElimRefl.

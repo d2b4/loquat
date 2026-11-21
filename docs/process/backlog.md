@@ -70,13 +70,7 @@ refactoring slot's fallback takes the first item that can be started
 ([selecting-work.md](selecting-work.md), "The slots"). The items are
 in order of date, oldest first; a new item goes at the end.
 
-1. 2026-11-20: owner decision of that day on the source ledger,
-   option (a) ([`../sources/ledger.md`](../sources/ledger.md)): a
-   script in `make verify` generating each ledger file's rows from the
-   files' headers, each file keeping its preamble; the 23 `ported`
-   headers made to say "Ported from"; the Follows cells' notes and
-   history dropped; the hand-kept rules of `../sources/ledger.md` and
-   `../standards/file-layout.md` reworded to the generated rows.
+None queued.
 
 ## Lines the fallback skips
 

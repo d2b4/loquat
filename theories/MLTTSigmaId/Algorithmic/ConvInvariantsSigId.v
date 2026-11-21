@@ -3,7 +3,7 @@
     conversion of Σ types, pairs, identity types and refl as terms, as
     in MLTTSigmaId.Algorithmic.ConvInvariants.
 
-    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Source: Ported from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Algorithmic/Bundled.v at commit 9ca549d, its section
     Invariants from neuFstCongAlg_prem0 to neuIdElimCong_concl and from

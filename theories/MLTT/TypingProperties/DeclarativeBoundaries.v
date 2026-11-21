@@ -6,7 +6,7 @@
     are LibLogRel's RedClosureProps since 2026-11-16, which this file
     re-exports at the system's instance of RedClosureLaws.
 
-    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Source: Ported from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/DeclarativeProperties.v at commit 9ca549d.
 

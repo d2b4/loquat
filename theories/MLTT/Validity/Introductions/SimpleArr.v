@@ -1,7 +1,7 @@
 (** Validity of non-dependent function types of the MLTT core, and of
     application and abstraction at them.
 
-    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Source: Ported from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Validity/Introductions/SimpleArr.v at commit 9ca549d.
 

@@ -65,15 +65,16 @@ one system. A new system gets a directory, a row in the import table in
 `docs/system-map.md`, and its headline theorems in the audit file of
 its map section ([proofs.md](proofs.md), "Closed headline theorems").
 
-**Each file has a ledger row.** A `.v` file under `theories/` is
-named, as `` `<System>/<File>.v` ``, in a row of its system's file under
-`docs/sources/ledger/`, which records where it came from;
-`scripts/check_standards.py` fails on a file that no ledger file names.
-The header is the source of the row: the script also fails on a row
-whose Kind is `adapted` or `ported` while the header's `Source:` says
-neither "Adapted from" nor "Ported from", or whose Kind is `written`
-while it says one of them, and on an `adapted` or `ported` row naming
-a commit that the header does not name.
+**Each file has a ledger row, generated from its header.** A `.v`
+file under `theories/` is named, as `` `<System>/<File>.v` ``, in a
+row of its system's file under `docs/sources/ledger/`, which
+`scripts/gen_ledger.py` writes from the header's `Source:` paragraph
+(`../sources/ledger.md`): so the header says "Adapted from" or "Ported
+from" exactly when the file is adapted or ported, and names the
+upstream commit. Run the script after adding, moving or deleting a
+file or editing a `Source:` paragraph; `make verify` fails when the
+ledger differs from the headers, and `scripts/check_standards.py` on
+a file that no ledger file names.
 
 **No trailing whitespace, no tabs.** The script checks both.
 

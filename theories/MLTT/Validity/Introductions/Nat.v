@@ -1,7 +1,7 @@
 (** Validity of the natural numbers of the MLTT core, of zero and
     successor, and of the recursor with its computation rules.
 
-    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Source: Ported from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Validity/Introductions/Nat.v at commit 9ca549d.
 

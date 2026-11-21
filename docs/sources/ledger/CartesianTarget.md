@@ -16,862 +16,862 @@ for the identity type, with D5's empty type, unit and sums
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `CartesianTarget/Syntax.v` | written | C4's `Syntax.v`; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455); D5's `DeclarativeTyping.v` |
-| `CartesianTarget/SyntaxLaws.v` | written | C4's `SyntaxLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436); σ-calculus (Abadi et al., JFP 1991, authors' version: rule Clos, §3.1, p. 11; rule Id, §3.2, p. 17; derived laws, pp. 17–18; the file's two-sort and pointwise laws have no counterpart there); the laws derived from its inductions are `LibCubical/DimSubst.v`'s |
-| `CartesianTarget/SubstLaws.v` | written | C4's `SubstLaws.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441); σ-calculus (Abadi et al., JFP 1991, authors' version: rule Clos, §3.1, p. 11; rule Id, §3.2, p. 17; derived laws, pp. 17–18; the file's two-sort and pointwise laws have no counterpart there); the laws derived from its inductions are `LibCubical/TermSubst.v`'s; holds `ty_subst1_shift`, from `LibCubical/TermSubst.v`, since 2026-11-13 |
-| `CartesianTarget/ContextLaws.v` | written | `LibCubical/ContextLaws.v` at C5's row of contexts, since 2026-11-13; C4's `ContextLaws.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6, weakening and exchange (p. 441), whose renamings between contexts its laws serve |
-| `CartesianTarget/KanEquations.v` | written | C4's `KanEquations.v`; Angiuli et al., MSCS 2021, §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447), §2.16 (pp. 454–455); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21), the equation of `ind_S1` on `hcom_S1` being the one Fig. 11 implements on the model's `fhcom`, its one family on `i = r ∨ φ` a tube and a base here; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
-| `CartesianTarget/ComLaws.v` | written | C4's `ComLaws.v`; Angiuli et al., MSCS 2021, §2.7 (p. 442), §2.8 (p. 445), §2.9 (p. 446), §2.10 (p. 447); Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21), the equation of `ind_S1` on `hcom_S1` being the one Fig. 11 implements on the model's `fhcom`, its one family on `i = r ∨ φ` a tube and a base here |
-| `CartesianTarget/IdentityLaws.v` | written | Angiuli et al., MSCS 2021, §2.16 (pp. 454–455); C4's `ComLaws.v`, its form of laws |
-| `CartesianTarget/Row.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's names for the module types of `LibCubical`; holds `coe` since 2026-11-13, moved from `RowLaws.v` |
-| `CartesianTarget/RowContexts.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's operations, membership of contexts, computations and laws for `LibCubical/ContextLaws.v` |
-| `CartesianTarget/RowTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C1a-Conj's entailment and order, C5's judgments, its well-formed contexts and the rules for `LibCubical/KanSystemsRow.v`; the row of `RowLaws.v` since 2026-11-13 |
-| `CartesianTarget/RowGlueTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's row of equal types of equivalences with its Glue types, and the rules and laws for `LibCubical/GlueTypingRow.v`; the row of `RowFillTyping.v` since 2026-11-13 |
-| `CartesianTarget/RowLaws.v` | written | The reuse pilot's rows of laws (`docs/experiments/cubical-reuse.md`, "`ComGlueLaws.v` whole, with `ComGlue.v`"): C5's substitutions, computation rules and laws for `LibCubical/ComGlueLaws.v`, `LibCubical/IdentityEquiv.v`, `LibCubical/IdentityFiber.v` (since 2026-11-13) and `LibCubical/ComU.v` |
-| `CartesianTarget/Equivalences.v` | written | `LibCubical/Equivalences.v` at C5's row, since 2026-11-13; the definitions were written for C2 following Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), and Sterling and Angiuli, arXiv 2101.11479v2, Fig. 2 (p. 4) |
-| `CartesianTarget/ComGlue.v` | written | `LibCubical/ComGlue.v` at C5's row, since 2026-11-13; the definitions were written for C2 following Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.11 (pp. 448–449) |
-| `CartesianTarget/ComGlueLaws.v` | written | `LibCubical/ComGlueLaws.v` at C5's row of laws, since 2026-11-13; the lemmas were written for C2 following Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.6 (p. 441), §2.11 (pp. 448–449) |
-| `CartesianTarget/IdentityEquiv.v` | written | `LibCubical/IdentityEquiv.v` at C5's row of laws, since 2026-11-13; the definitions and lemmas were written for C4 following Angiuli et al., MSCS 2021, §2.7 (pp. 442–443), §2.12 (p. 450), which names `isEquiv` for p. 443's condition |
-| `CartesianTarget/IdentityFiber.v` | written | `LibCubical/IdentityFiber.v` at C5's row of laws, since 2026-11-13; the definitions and lemmas were `IdentitySquare.v`'s, and before 2026-11-13 `IdentityTyping.v`'s and `IdentityEquivTyping.v`'s; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443) |
-| `CartesianTarget/ComU.v` | written | `LibCubical/ComU.v` at C5's row of laws, since 2026-11-13; the definitions and lemmas were written for C4 following Angiuli et al., MSCS 2021, §2.12 (p. 450) |
-| `CartesianTarget/Typing.v` | written | C4's `Typing.v`; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455); Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, §4.5 (p. 11); D5's `DeclarativeTyping.v` |
-| `CartesianTarget/Induction.v` | written | C4's `Induction.v` |
-| `CartesianTarget/Examples.v` | written | C4's `Examples.v`; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455) |
-| `CartesianTarget/TypingLaws.v` | written | `Typing.v`'s premises; composition laws of `SubstLaws.v` and `SyntaxLaws.v`, rule Clos of the σ-calculus (Abadi et al., JFP 1991, authors' version, §3.1, p. 11) |
-| `CartesianTarget/CofStability.v` | written | C4's `CofStability.v`; Angiuli et al., MSCS 2021, §2.4 (p. 439) |
-| `CartesianTarget/DimStability.v` | written | C4's `DimStability.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436) |
-| `CartesianTarget/Renaming.v` | written | C4's `Renaming.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441); holds `EquivTyping.v`'s context presupposed (C1c's `Presupposition.v`) and two weakenings of equal types since 2026-11-13; holds `CtxConv.v`'s `in_ctx_wf` since 2026-11-13 |
-| `CartesianTarget/Substitution.v` | written | C4's `Substitution.v`; Angiuli et al., MSCS 2021, §2.6 (p. 441) |
-| `CartesianTarget/DimConv.v` | written | C4's `DimConv.v`; Angiuli et al., MSCS 2021, §2.3 (p. 436), §2.4, equality reflection (pp. 439–440); Huber, arXiv 1607.04156v2, the observation before Remark 4.18 (p. 23) |
-| `CartesianTarget/Inversion.v` | written | C4's `Inversion.v` |
-| `CartesianTarget/EquivTyping.v` | written | `LibCubical/EquivTypingRow.v` at C5's row of equal types of equivalences, since 2026-11-13, which proves its lemmas; its context presupposed and weakenings moved to `Renaming.v`; C4's `EquivTyping.v`; Angiuli et al., MSCS 2021, §2.7 (pp. 442–443) |
-| `CartesianTarget/RowEquivTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's single substitution, contractible types, homotopy fibers and equivalences, and the rules and lemmas for `LibCubical/EquivTypingRow.v` |
-| `CartesianTarget/KanSystems.v` | written | `LibCubical/KanSystemsRow.v` at C5's row of typing, since 2026-11-13, whose lemmas are `LibCubical/KanSystems.v`'s; C4's `KanSystems.v`; at p. 447 the paper's faces `_.a0` and `_.a1` bind `z` here, as `a0` and `a1` may depend on it |
-| `CartesianTarget/KanTyping.v` | written | `LibCubical/KanTypingRow.v` at C5's row of the typing of compositions, since 2026-11-13, whose lemmas are `LibCubical/KanTyping.v`'s; C4's `KanTyping.v`; the paper's convention (§2.5, p. 441) types both sides of the equation, `Typing.v`'s rule its left side only |
-| `CartesianTarget/RowKanTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowCtxConv.v` with C1a-Conj's substitutions of cofibrations and entailed unifiers, C5's substitutions of dimensions, and the rules and lemmas for `LibCubical/KanTypingRow.v` |
-| `CartesianTarget/CtxConv.v` | written | `LibCubical/CtxConvRow.v`'s `Make` and `MakeLe` at C5's row of the instances of judgments by a unifier, since 2026-11-13, whose lemmas are `LibCubical/UnifierInst.v`'s; its lemma `in_ctx_wf` moved to `Renaming.v`; C4's `CtxConv.v`; Angiuli et al., MSCS 2021, §2.4 (p. 439) |
-| `CartesianTarget/RowCtxConv.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C1a-Conj's entailed unifiers and least cofibrations, C5's substitutions of term variables, and the rules and lemmas for `LibCubical/CtxConvRow.v`; the row of `RowEquivTyping.v` since 2026-11-13 |
-| `CartesianTarget/TypingInversion.v` | written | C4's `TypingInversion.v` |
-| `CartesianTarget/FillTyping.v` | written | `LibCubical/FillTypingRow.v`'s `Make` at C5's row of filling and coercion, since 2026-11-13, whose proofs were `LibCubical/FillTyping.v`'s from 2026-11-02; C4's `FillTyping.v` |
-| `CartesianTarget/RowFillTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowKanTyping.v` with C1a's shift of a dimension, C5's filling, coercion and premises of `com`, and the rules and lemmas for `LibCubical/FillTypingRow.v` |
-| `CartesianTarget/Functionality.v` | written | C4's `Functionality.v`, with the cases of C5's new rules; Angiuli et al., MSCS 2021, §2.5, the functionality principles (p. 441), for every variable at once, and §2.6 (p. 441) |
-| `CartesianTarget/ComPathTyping.v` | written | C4's `ComPathTyping.v`; its proofs are LibCubical's, by the functor of `LibCubical/ComPathTypingRow.v` at `RowComPathTyping.v` since 2026-11-13 (`LibCubical/ComPathTyping.v`'s before) |
-| `CartesianTarget/ComPiSigmaSteps.v` | written | C4's `ComPiSigmaSteps.v`; its proofs are LibCubical's, by the functor of `LibCubical/ComPiSigmaStepsRow.v` at `RowComPiSigmaSteps.v` |
-| `CartesianTarget/ComPiSigmaTyping.v` | written | C4's `ComPiSigmaTyping.v`; its proofs are LibCubical's, by the functor of `LibCubical/ComPiSigmaTypingRow.v` at `RowComPiSigmaTyping.v` since 2026-11-13 (`LibCubical/ComPiSigmaTyping.v`'s from 2026-11-02) |
-| `CartesianTarget/FiberTyping.v` | written | C4's `FiberTyping.v`; its proofs are LibCubical's, by the functor of `LibCubical/FiberTypingRow.v` at `RowFiberTyping.v` since 2026-11-13, which also proves the laws of syntax the file proved before |
-| `CartesianTarget/RowFiberTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowIsEquivTyping.v` with C5's `contr_extend` and `glue_to_fiber`, their definitions, computations of substitution and dimension shift, and the laws, rules and lemmas of C5's judgments, for `LibCubical/FiberTypingRow.v` |
-| `CartesianTarget/WeakGlueTyping.v` | written | C4's `WeakGlueTyping.v`; its proofs are LibCubical's, by the functor of `LibCubical/WeakGlueTypingRow.v` at `RowWeakGlueTyping.v` since 2026-11-13, which also proves the two laws of syntax the file proved before (`papp_shift_plam` in C4's form, with a premise C2's and C3's lacked) |
-| `CartesianTarget/RowWeakGlueTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowFiberTyping.v` with C5's `wglue`, its definition, computations of dimension substitution and shift, and the laws, rules and lemmas of C5's judgments, for `LibCubical/WeakGlueTypingRow.v` |
-| `CartesianTarget/IdentitySquare.v` | written | C4's `IdentitySquare.v`; the proofs are `LibCubical/IdentitySquare.v`'s; holds `IsEquivTyping.v`'s three laws of `is_equiv` under single substitution since 2026-11-13; held `IdentityTyping.v`'s `fibX`, `fiberTy`, the laws its row takes and the four laws of the identity equivalence's types from 2026-11-13 until they moved to `LibCubical/IdentityFiber.v`, taken by `IdentityFiber.v`, the same day; its `ty_subst1_shift` moved to `LibCubical/TermSubst.v`, taken by `SubstLaws.v`, on 2026-11-13 |
-| `CartesianTarget/GlueTyping.v` | written | `LibCubical/GlueTypingRow.v` at C5's row of the typing of Glue, since 2026-11-13, whose lemmas were `LibCubical/GlueTyping.v`'s, but `glue_inv`, until it was folded into the functor on 2026-11-13; C4's `GlueTyping.v` |
-| `CartesianTarget/ComGlueTyping.v` | written | C4's `ComGlueTyping.v`; its proofs are LibCubical's, by the functor of `LibCubical/ComGlueTypingRow.v` at `RowComGlueTyping.v` since 2026-11-13 (`LibCubical/ComGlueTyping.v`'s from 2026-11-02) |
-| `CartesianTarget/RowComGlueTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowWeakGlueTyping.v` with C5's `icom_glue` and `com_glue`, their definitions, the computations of substitution of one dimension at Glue types and `unglue`, and the laws, rules and lemmas of C5's judgments, for `LibCubical/ComGlueTypingRow.v` |
-| `CartesianTarget/RowComPiSigmaTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowComGlueTyping.v` with C5's computations of substitution of one dimension at Π and Σ types and their terms, the definitions of `com_sigma` and `com_pi`, and the laws, rules and lemmas of C5's judgments, for `LibCubical/ComPiSigmaTypingRow.v` |
-| `CartesianTarget/RowComPathTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowComPiSigmaTyping.v` with C5's `com_path` and its parts, their definitions and computations under substitution of dimensions, and the laws, rules and lemmas of C5's judgments, for `LibCubical/ComPathTypingRow.v` |
-| `CartesianTarget/RowComPiSigmaSteps.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): the row of `RowComPathTyping.v` with C5's computations of substitution of terms through `com`, application, variables and `abort`, and the laws, rules and lemmas of C5's judgments, for `LibCubical/ComPiSigmaStepsRow.v` |
-| `CartesianTarget/IdentityTyping.v` | written | C4's `IdentityTyping.v`; the proofs were `LibCubical/IdentityTyping.v`'s until 2026-11-13; since then `LibCubical/IdentityTypingRow.v` at C5's row of the typing of the fibers of the identity, which proves its lemmas, its `fibX`, `fiberTy`, the laws its row takes and `IdentityEquivTyping.v`'s four laws of the identity equivalence's types moved to `IdentitySquare.v` |
-| `CartesianTarget/IdentityEquivTyping.v` | written | `LibCubical/IdentityEquivTypingRow.v` at C5's row of the typing of the identity equivalence, since 2026-11-13, which proves its lemmas; its four laws of the identity equivalence's types moved to `IdentityTyping.v`; C4's `IdentityEquivTyping.v`; the proofs are `LibCubical/IdentityEquivTyping.v`'s |
-| `CartesianTarget/RowIdentityTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's row of the typing of the fibers of the identity, with the identity function, the centre and the contraction, and the rules, laws and lemmas for `LibCubical/IdentityTypingRow.v` |
-| `CartesianTarget/RowIdentityEquivTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's row of the typing of Glue with its identity equivalence and `is_equiv`, and the rules and lemmas for `LibCubical/IdentityEquivTypingRow.v` |
-| `CartesianTarget/IsEquivTyping.v` | written | `LibCubical/IsEquivTypingRow.v` at C5's row of the typing of `is_equiv`, since 2026-11-13, which proves its lemmas; its three laws of `is_equiv` under single substitution moved to `IdentitySquare.v`; C4's `IsEquivTyping.v`; the proofs are `LibCubical/IsEquivTyping.v`'s |
-| `CartesianTarget/RowIsEquivTyping.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's row of the typing of the identity equivalence with its universes, and the rules and lemmas for `LibCubical/IsEquivTypingRow.v` |
-| `CartesianTarget/CircleTyping.v` | written | C4's `CircleTyping.v`; the proofs of the right sides are `LibCubical/CircleTyping.v`'s |
-| `CartesianTarget/ComUTyping.v` | written | C4's `ComUTyping.v`; the proofs are `LibCubical/ComUTyping.v`'s |
-| `CartesianTarget/CodeInversion.v` | written | C4's `CodeInversion.v` |
-| `CartesianTarget/NatrecTyping.v` | written | written for C5's rule `E_natrec_succ`; the form of the inversions is C3's `TypingInversion.v` |
-| `CartesianTarget/SumTyping.v` | written | written for C5's rules `E_sumrec_inl` and `E_sumrec_inr`; the form follows `NatrecTyping.v` |
-| `CartesianTarget/ScontrData.v` | written | Angiuli et al., MSCS 2021, §2.16 (p. 454) |
-| `CartesianTarget/ScontrLine.v` | written | Angiuli et al., MSCS 2021, §2.16 (p. 454) |
-| `CartesianTarget/ScontrIdentity.v` | written | Angiuli et al., MSCS 2021, §2.16 (p. 454) |
-| `CartesianTarget/ScontrTyping.v` | written | Angiuli et al., MSCS 2021, §2.16 (p. 454) |
-| `CartesianTarget/TransportTyping.v` | written | Angiuli et al., MSCS 2021, §2.16 (p. 454) |
-| `CartesianTarget/ElimEqTyping.v` | written | C5's rules `E_natrec`, `E_sumrec` and `E_idJ`; the form follows C4's `Presupposition.v` |
-| `CartesianTarget/Presupposition.v` | written | C4's `Presupposition.v` |
-| `CartesianTarget/Reduction.v` | written | C4's `Reduction.v`; Huber, arXiv 1607.04156v2, §2 (pp. 2–4), its path types dependent over the dimension, where Huber's `Path` is not; Angiuli et al., MSCS 2021, §§2.12, 2.14, 2.16 |
-| `CartesianTarget/SubjectReduction.v` | written | C4's `SubjectReduction.v`; Huber, arXiv 1607.04156v2, §2 (p. 2) |
-| `CartesianTarget/Determinism.v` | written | C4's `SubjectReduction.v`; Huber, arXiv 1607.04156v2, §2 (p. 2) |
-| `CartesianTarget/Shapes.v` | written | C4's `Shapes.v` |
-| `CartesianTarget/ConstSystems.v` | written | C4's `ConstSystems.v` |
-| `CartesianTarget/NormalForms.v` | written | C4's `NormalForms.v` |
-| `CartesianTarget/NormalExamples.v` | written | C4's `NormalForms.v` |
-| `CartesianTarget/Domain.v` | written | C4's `Domain.v`; readings of sums and identity types |
-| `CartesianTarget/FuelOrder.v` | written | C4's `FuelOrder.v`; the order on readings, with sums and identity types, and over clauses |
-| `CartesianTarget/Fuel.v` | written | C4's `Fuel.v`; monotonicity in the fuel, with the new types |
-| `CartesianTarget/FuelLaws.v` | written | C4's `Fuel.v`; its components, the environment of a context, the normalization function and the search |
-| `CartesianTarget/ReadingReq.v` | written | C4's `ReadingReq.v`; the readings of sums and identity types |
-| `CartesianTarget/ReadingLaws.v` | written | C4's `ReadingLaws.v`; the readings of sums and identity types; since 2026-11-13 `vunglue_at_env`, moved from `Computations.v` |
-| `CartesianTarget/RenLaws.v` | written | C4's `RenLaws.v`; the compositions over clauses and the readings of sums and identity types |
-| `CartesianTarget/EvalRen.v` | written | C4's `EvalRen.v`; Abel, habilitation thesis, §3.2 (p. 21), which renames nothing; the new types and eliminators |
-| `CartesianTarget/StageLaws.v` | written | C4's `StageLaws.v`; the readings of injections and of elements of identity types, the stuck compositions over clauses |
-| `CartesianTarget/EvalStageExt.v` | written | C4's `EvalStageExt.v`; the new types and eliminators |
-| `CartesianTarget/EvalStage.v` | written | C4's `EvalStage.v`; the new types and eliminators |
-| `CartesianTarget/Similarity.v` | written | C4's `Similarity.v`; the readings of injections and of elements of identity types |
-| `CartesianTarget/EvalSimilar.v` | written | C4's `EvalSimilar.v`; the new types and eliminators |
-| `CartesianTarget/SubstOrder.v` | written | C4's `SubstOrder.v`; the readings of injections and of elements of identity types |
-| `CartesianTarget/SubstOrderLaws.v` | written | C4's `SubstOrderLaws.v`; stuck compositions over clauses and the new components |
-| `CartesianTarget/EvalSubstOrder.v` | written | C4's `EvalSubstOrder.v`; the new types and eliminators |
-| `CartesianTarget/SubstOrderSup.v` | written | C4's `SubstOrderSup.v`; the readings of injections and of elements of identity types, stuck compositions over clauses and the new components |
-| `CartesianTarget/EvalSubstSup.v` | written | C4's `EvalSubstSup.v`; the new types and eliminators, as in `EvalSubstOrder.v` |
-| `CartesianTarget/LiftOrder.v` | written | C4's `LiftOrder.v`; the readings of injections and of elements of identity types, stuck compositions over clauses and the new components |
-| `CartesianTarget/LiftFuel.v` | written | C4's `LiftFuel.v`; the new types and eliminators from C5's `Fuel.v`, with a neutral's type the same or its lift |
-| `CartesianTarget/LiftReadback.v` | written | C4's `LiftReadback.v`; the new codes |
-| `CartesianTarget/ReadingOrder.v` | written | no source: the laws of an order on C5's readings, stated once; `clauses_forall_le`, `clauses_forall_gap` and `vidcof_le` moved from `FuelOrder.v` |
-| `CartesianTarget/Computations.v` | written | C4's `Computations.v`, kept over C5's readings; since 2026-11-13 `LibCubical/ComputationsRow.v` at C5's row of the computations, which gives its definitions and lemmas, its `vunglue_at_env` moved to `ReadingLaws.v` |
-| `CartesianTarget/RowComputations.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"): C5's row of the computations of normalization by evaluation, with C1a's stages, C5's readings, evaluation and readback, and the laws for `LibCubical/ComputationsRow.v` |
-| `CartesianTarget/NbePerS1.v` | written | C4's `NbePerS1.v`; C1a-Conj's cofibrations |
-| `CartesianTarget/NbeKanClause.v` | written | C4's `NbeKanClause.v`; C1a-Conj's cofibrations |
-| `CartesianTarget/NbePer.v` | written | C4's `NbePer.v`; clauses at nat, empty, unit, sums and identity types (decisions.md, 2026-11-08) |
-| `CartesianTarget/NbeRelations.v` | written | split from C5's `NbePer.v`, whose row gives its sources |
-| `CartesianTarget/NbePerLevels.v` | written | C4's `NbePerLevels.v` |
-| `CartesianTarget/NbePerHead.v` | written | C4's `NbePerIrrel.v`, its first sections |
-| `CartesianTarget/NbePerIrrel.v` | written | C4's `NbePerIrrel.v`, and through it McTT `per_univ_elem_right_irrel` at `2643df3` (MIT); the new types' cases |
-| `CartesianTarget/NbeRegular.v` | written | C4's `NbeRegular.v`; the new eliminators' clauses of `fuel_mono` and `eval_vrel` |
-| `CartesianTarget/NbeS1Laws.v` | written | C4's `NbeS1Laws.v`; C1a-Conj's cofibrations |
-| `CartesianTarget/NbePerUnfold.v` | written | C4's `NbePerUnfold.v` |
-| `CartesianTarget/NbeRegularRead.v` | written | C4's `NbeRegularRead.v` |
-| `CartesianTarget/NbeExtReadings.v` | written | C4's `NbeExtReadings.v`; the relations at the new types |
-| `CartesianTarget/NbeExtSumId.v` | written | no source for the clauses at sums and identity types; `cresp`, `cext` from C4's `NbePerExt.v` |
-| `CartesianTarget/NbeSimClo.v` | written | C4's `NbeSimClo.v`; the parts of sums and identity types |
-| `CartesianTarget/NbeSumIdLaws.v` | written | no source for the clauses at sums and identity types; `per`, `per_releq` from C4's `NbePerSym.v` |
-| `CartesianTarget/NbePerExt.v` | written | C4's `NbePerExt.v`; the new types' cases |
-| `CartesianTarget/NbePerSym.v` | written | C4's `NbePerSym.v`, and through it McTT `per_univ_elem_sym` at `2643df3` (MIT); the new types' cases |
-| `CartesianTarget/NbePerTrans.v` | written | C4's `NbePerTrans.v` |
-| `CartesianTarget/NbePerTransitivity.v` | written | C4's `NbePerTransitivity.v`, and through it McTT `per_univ_elem_trans` at `2643df3` (MIT); the new types' cases |
-| `CartesianTarget/NbePerLaws.v` | written | C4's `NbePerLaws.v` |
-| `CartesianTarget/NbeCofReadings.v` | written | C4's `NbeCofReadings.v` |
-| `CartesianTarget/NbeCofS1.v` | written | C4's `NbeCofS1.v` |
-| `CartesianTarget/NbeSimNe.v` | written | C4's `NbeSimNe.v` |
-| `CartesianTarget/NbeSbComp.v` | written | C4's `NbeSbComp.v` |
-| `CartesianTarget/NbeSbClo.v` | written | C4's `NbeSbClo.v` |
-| `CartesianTarget/NbeAgree.v` | written | C4's `NbeAgree.v` |
-| `CartesianTarget/NbeBeta.v` | written | C4's `NbeBeta.v` |
-| `CartesianTarget/NbeLiftReadings.v` | written | C4's `NbeLiftReadings.v` |
-| `CartesianTarget/NbeSimDir.v` | written | C4's `NbeSimDir.v` |
-| `CartesianTarget/NbeSimS1.v` | written | C4's `NbeSimS1.v` |
-| `CartesianTarget/NbeReflect.v` | written | C4's `NbeReflect.v` |
-| `CartesianTarget/NbeSbRead.v` | written | C4's `NbeSbRead.v`; the new readings' cases |
-| `CartesianTarget/NbeCtx.v` | written | C4's `NbeCtx.v` |
-| `CartesianTarget/NbeShiftLaws.v` | written | C4's `NbeShiftLaws.v` |
-| `CartesianTarget/NbeS1Agree.v` | written | C4's `NbeS1Agree.v` |
-| `CartesianTarget/NbeSbS1.v` | written | C4's `NbeSbS1.v` |
-| `CartesianTarget/NbeRbPath.v` | written | C4's `NbeRbPath.v` |
-| `CartesianTarget/NbeRbS1.v` | written | C4's `NbeRbS1.v` |
-| `CartesianTarget/NbeNePath.v` | written | C4's `NbeNePath.v` |
-| `CartesianTarget/NbeRenLaws.v` | written | C4's `NbeRenLaws.v` |
-| `CartesianTarget/NbeCofSumId.v` | written | C5's `NbeExtSumId.v` and `NbeExtReadings.v`, with cofinal equivalence |
-| `CartesianTarget/NbePerCof.v` | written | C4's `NbePerCof.v`; the cases of C5's new types after C5's `NbePerExt.v` |
-| `CartesianTarget/NbeCofLevels.v` | written | C4's `NbeCofLevels.v` |
-| `CartesianTarget/NbeKanStages.v` | written | C4's `NbeKanStages.v` |
-| `CartesianTarget/NbeShiftNat.v` | written | C4's `NbeShiftNat.v` |
-| `CartesianTarget/NbeShiftSumId.v` | written | C4's `NbeShiftLaws.v`; C1a's `StageDecisions.v`, over C1a-Conj's cofibrations |
-| `CartesianTarget/NbePerShift.v` | written | C4's `NbePerShift.v`, with the cases of C5's new types |
-| `CartesianTarget/NbeElUniv.v` | written | C4's `NbeElUniv.v` |
-| `CartesianTarget/NbeRenSumId.v` | written | C4's `NbeRenLaws.v` |
-| `CartesianTarget/NbePerRen.v` | written | C4's `NbePerRen.v`, with the cases of C5's new types |
-| `CartesianTarget/NbeSubst.v` | written | C4's `NbeSubst.v` |
-| `CartesianTarget/NbeNePair.v` | written | C4's `NbeNePair.v` |
-| `CartesianTarget/NbeNeApp.v` | written | C4's `NbeNeApp.v` |
-| `CartesianTarget/NbeShiftCodes.v` | written | C4's `NbeShiftCodes.v` |
-| `CartesianTarget/NbeReflectBool.v` | written | C4's `NbeReflectBool.v` |
-| `CartesianTarget/NbeReflectS1.v` | written | C4's `NbeReflectS1.v` |
-| `CartesianTarget/DomainCom.v` | written | C4's `Domain.v`; compositions read as normal forms, with systems over the clauses of C5's `NormalForms.v` |
-| `CartesianTarget/Abstraction.v` | written | C4's `Abstraction.v`, with the parts of sums and identity types |
-| `CartesianTarget/Evaluation.v` | written | C4's `Evaluation.v`; the equations of C5's `Typing.v` for the new types; Angiuli et al., MSCS 2021, §2.14 (pp. 451–452), §2.16 (pp. 453–455) |
-| `CartesianTarget/EvalExamples.v` | written | C4's `EvalExamples.v`, at C5's new types |
-| `CartesianTarget/NbePerMove.v` | written | C4's `NbePerMove.v`; the cases of the natural numbers, the empty and unit types, sums and identity types |
-| `CartesianTarget/NbeSimSumId.v` | written | C4's `NbeSimS1.v` and `NbeSimDir.v` at `bool`; the heads and parts of sums and identity types |
-| `CartesianTarget/NbePerSim.v` | written | C4's `NbePerSim.v` |
-| `CartesianTarget/NbeSimLevels.v` | written | C4's `NbeSimLevels.v` |
-| `CartesianTarget/NbeSubstWk.v` | written | C4's `NbeSubstWk.v` |
-| `CartesianTarget/NbeUnatStages.v` | written | C4's `NbeUnatStages.v` |
-| `CartesianTarget/NbeReflectU.v` | written | C4's `NbeReflectU.v` |
-| `CartesianTarget/NbeReflectUnfold.v` | written | C4's `NbeReflectUnfold.v` |
-| `CartesianTarget/NbeRbPi.v` | written | C4's `NbeRbPi.v`; C5's `nterm` |
-| `CartesianTarget/NbeRbEl.v` | written | C4's `NbeRbEl.v` |
-| `CartesianTarget/NbeRbGlue.v` | written | C4's `NbeRbGlue.v`, over C1a-Conj's clauses |
-| `CartesianTarget/NbeSigmaRel.v` | written | C4's `NbeSigmaRel.v` |
-| `CartesianTarget/NbePerSelf.v` | written | C4's `NbePerSelf.v` |
-| `CartesianTarget/NbeCanon.v` | written | C4's `NbeCanon.v` |
-| `CartesianTarget/NbeElCof.v` | written | C4's `NbeElCof.v` |
-| `CartesianTarget/NbeRbSigma.v` | written | C4's `NbeRbSigma.v` |
-| `CartesianTarget/NbeReflectPi.v` | written | C4's `NbeReflectPi.v`; C5's `nterm` |
-| `CartesianTarget/NbeReflectPath.v` | written | C4's `NbeReflectPath.v`; C5's `nterm` |
-| `CartesianTarget/NbeReflectNe.v` | written | C4's `NbeReflectNe.v` |
-| `CartesianTarget/NbePerLower.v` | written | C4's `NbePerLower.v`; with cases at C5's new types |
-| `CartesianTarget/NbePathEnds.v` | written | C4's `NbePathEnds.v` |
-| `CartesianTarget/NbeStat.v` | written | C4's `NbeStat.v` |
-| `CartesianTarget/NbeSigmaClause.v` | written | C4's `NbeSigmaClause.v`; C5's `nterm` |
-| `CartesianTarget/NbeDecode.v` | written | C4's `NbeDecode.v` |
-| `CartesianTarget/NbeNeUnglue.v` | written | C4's `NbeNeUnglue.v`; over C1a-Conj's clauses |
-| `CartesianTarget/NbeS1indBeta.v` | written | C4's `NbeS1indBeta.v`; deeper projections of C5's evaluation laws |
-| `CartesianTarget/NbeGluePath.v` | written | C4's `NbeGluePath.v` |
-| `CartesianTarget/NbeReflectGlue.v` | written | C4's `NbeReflectGlue.v`; C5's `nterm`, over C1a-Conj's clauses |
-| `CartesianTarget/NbeSigmaSndAt.v` | written | C4's `NbeSigmaSndAt.v` |
-| `CartesianTarget/NbeGlueGlue.v` | written | C4's `NbeGlueGlue.v` |
-| `CartesianTarget/NbeReflectSigma.v` | written | C4's `NbeReflectSigma.v` |
-| `CartesianTarget/NbeSigmaRen.v` | written | C4's `NbeSigmaRen.v` |
-| `CartesianTarget/NbeSigmaGlueSnd.v` | written | C4's `NbeSigmaGlueSnd.v` |
-| `CartesianTarget/NbeStatGlue.v` | written | C4's `NbeStatGlue.v`; C5's constructors of `teq_` |
-| `CartesianTarget/NbeSigmaGlue.v` | written | C4's `NbeSigmaGlue.v` |
-| `CartesianTarget/NbeStatPi.v` | written | C4's `NbeStatPi.v`; C5's constructors of `teq_` |
-| `CartesianTarget/NbeReflectNat.v` | written | C4's `NbeReflectBool.v`, its statements at `bool`, at C5's `nat`, empty type and unit |
-| `CartesianTarget/NbeStatNat.v` | written | C4's `NbeReflectBool.v` and `NbeStat.v`, at C5's `nat`, empty type and unit |
-| `CartesianTarget/NbeSumRel.v` | written | C4's `NbeSigmaRel.v` and `NbeSigmaClause.v`, their inversions and clause at `Σ`, at C5's sums |
-| `CartesianTarget/NbeReflectSum.v` | written | C4's `NbeReflectSigma.v`, its reflection at `Σ`, at C5's sums |
-| `CartesianTarget/NbeRbSum.v` | written | C4's `NbeRbSigma.v`, its readback, definedness and type readback at `Σ`, at C5's sums |
-| `CartesianTarget/NbeSumHead.v` | written | C4's `NbeSigmaGlue.v`, its gluing at `Σ`: the heads a computation glued at C5's sums reads |
-| `CartesianTarget/NbeSumGlue.v` | written | C4's `NbeSigmaGlue.v`, its gluing at `Σ`, at C5's sums |
-| `CartesianTarget/NbeStatSum.v` | written | C4's `NbeStatPi.v`, its motive at `Σ`, at C5's sums |
-| `CartesianTarget/NbeIdRel.v` | written | this system's `NbeSumRel.v`, its inversions at sums, at C5's identity types |
-| `CartesianTarget/NbeIdClause.v` | written | this system's `NbeSumRel.v`, its neutral clause at sums, at C5's identity types |
-| `CartesianTarget/NbeReflectId.v` | written | this system's `NbeReflectSum.v`, its reflection at sums, at C5's identity types |
-| `CartesianTarget/NbeRbId.v` | written | this system's `NbeRbSum.v`, its readback, definedness and type readback at sums, at C5's identity types |
-| `CartesianTarget/NbeIdHead.v` | written | this system's `NbeSumHead.v`, the heads of a computation glued at a sum, at C5's identity types |
-| `CartesianTarget/NbeIdGluePath.v` | written | this system's `NbeSumGlue.v`, its payloads of a computation glued at a sum, as the paths at C5's identity types |
-| `CartesianTarget/NbeIdGlue.v` | written | this system's `NbeSumGlue.v`, gluing at a sum, at C5's identity types, with the clause of a pair's cofibration by gluing at the underlying type |
-| `CartesianTarget/NbeStatId.v` | written | this system's `NbeStatSum.v`, the motive at sums, at C5's identity types |
-| `CartesianTarget/NbeStatTeq.v` | written | C4's `NbeStatTeq.v`; C5's constructors of `teq_` |
-| `CartesianTarget/NbeComStage.v` | written | C4's `NbeComStage.v`; C5's stuck compositions over clauses (`DomainCom.v`) |
-| `CartesianTarget/NbeSemJudg.v` | written | C4's `NbeSemJudg.v`; hypotheses satisfied in C1a-Conj's semantics (`Semantics.v`) |
-| `CartesianTarget/NbePerLeft.v` | written | C4's `NbePerLeft.v` |
-| `CartesianTarget/NbeSbSumId.v` | written | this system's `NbeSimSumId.v`, at NbeSbClo.v's relation; C4's `NbeSbRead.v` at `bool` |
-| `CartesianTarget/NbePerSb.v` | written | C4's `NbePerSb.v`; the laws at C5's new types from `NbeSbSumId.v` |
-| `CartesianTarget/NbeSemForm.v` | written | C4's `NbeSemForm.v`; split hypotheses by C1a-Conj's semantics of a disjunction (`Semantics.v`) |
-| `CartesianTarget/NbeSemEl.v` | written | C4's `NbeSemEl.v` |
-| `CartesianTarget/NbeSbLevels.v` | written | C4's `NbeSbLevels.v`; C5's conjuncts of `eval_sub` and `eval_sup` |
-| `CartesianTarget/NbeSat.v` | written | C1a's `InstanceLaws.v` (`sat`); C1a-Conj's `Semantics.v`, satisfaction and the soundness of entailment; C1a's `split_stage`; C1a's `Valuations.v` (`sat_dec`) |
-| `CartesianTarget/NbeSbDir.v` | written | C4's `NbePerSb.v`, its laws in a direction, split as this system's `NbeSimDir.v` |
-| `CartesianTarget/NbePerLiftLaws.v` | written | C4's `NbePerLift.v`, its laws and its case of `Σ`, at C5's new types |
-| `CartesianTarget/NbePerLift.v` | written | C4's `NbePerLift.v`; C5's cases of `teq_` |
-| `CartesianTarget/NbeSemMotive.v` | written | C4's `NbeSemMotive.v` |
-| `CartesianTarget/NbeSemDsubst.v` | written | C4's `NbeSemDsubst.v` |
-| `CartesianTarget/NbeCperStat.v` | written | C4's `NbeCperStat.v` |
-| `CartesianTarget/NbeSemPi.v` | written | C4's `NbeSemPi.v`; hypotheses satisfied in C1a-Conj's semantics |
-| `CartesianTarget/NbeSemPath.v` | written | C4's `NbeSemPath.v`; hypotheses satisfied in C1a-Conj's semantics |
-| `CartesianTarget/NbeSemElLift.v` | written | C4's `NbeSemElLift.v` |
-| `CartesianTarget/NbeAbsCong.v` | written | C4's `NbeAbsCong.v`, at C4's type formers |
-| `CartesianTarget/NbeSemSigmaRel.v` | written | C4's `NbeSemSigmaRel.v` |
-| `CartesianTarget/NbePlam.v` | written | C4's `NbePlam.v` |
-| `CartesianTarget/NbeSemClift.v` | written | C4's `NbeSemClift.v` |
-| `CartesianTarget/NbeNeIf.v` | written | C4's `NbeNeIf.v` |
-| `CartesianTarget/NbeNeS1ind.v` | written | C4's `NbeNeS1ind.v` |
-| `CartesianTarget/NbeSemSigma.v` | written | C4's `NbeSemSigma.v` |
-| `CartesianTarget/NbeSemPathLam.v` | written | C4's `NbeSemPathLam.v`; hypotheses satisfied in C1a-Conj's semantics |
-| `CartesianTarget/NbeNeIfStuck.v` | written | C4's `NbeNeIfStuck.v` |
-| `CartesianTarget/NbeNeS1indStuck.v` | written | C4's `NbeNeS1indStuck.v` |
-| `CartesianTarget/NbeSplit.v` | written | C4's `NbeSplit.v`; C1a-Conj's decision of entailment |
-| `CartesianTarget/NbeUnglueCross.v` | written | C4's `NbeUnglueCross.v`; C1a-Conj's decision of entailment |
-| `CartesianTarget/NbeSemComplete.v` | written | C4's `NbeSemComplete.v`; hypotheses satisfied in C1a-Conj's semantics |
-| `CartesianTarget/NbeSemSplit.v` | written | C4's `NbeSemSplit.v`; hypotheses satisfied in C1a-Conj's semantics |
-| `CartesianTarget/NbeSplitFun.v` | written | C4's `NbeSplitFun.v` |
-| `CartesianTarget/NbeSemIfStage.v` | written | C4's `NbeSemIfStage.v` |
-| `CartesianTarget/NbeGlueStages.v` | written | C4's `NbeGlueStages.v`; C1a-Conj's decision of entailment |
-| `CartesianTarget/NbeSemS1.v` | written | C4's `NbeSemS1.v`; hypotheses satisfied in C1a-Conj's semantics |
-| `CartesianTarget/CodeOrder.v` | written | C4's `ReadingOrder.v` |
-| `CartesianTarget/NbeSemIf.v` | written | C4's `NbeSemIf.v` |
-| `CartesianTarget/NbeSemS1indStage.v` | written | C4's `NbeSemS1indStage.v`; hypotheses satisfied in C1a-Conj's semantics |
-| `CartesianTarget/NbeHcomS1ind.v` | written | C4's `NbeHcomS1ind.v` |
-| `CartesianTarget/NbeSemCodes.v` | written | C4's `NbeSemCodes.v`; C1a-Conj's decision of entailment |
-| `CartesianTarget/NbeComEl.v` | written | C4's `NbeComEl.v` |
-| `CartesianTarget/NbeSemS1indNe.v` | written | C4's `NbeSemS1indNe.v`; hypotheses satisfied in C1a-Conj's semantics |
-| `CartesianTarget/NbeS1indGlue.v` | written | C4's `NbeS1indGlue.v`; satisfaction decided by C1a-Conj's decision of entailment |
-| `CartesianTarget/NbeSemElCodes.v` | written | C4's `NbeSemElCodes.v` |
-| `CartesianTarget/NbeSemLiftCon.v` | written | C4's `NbeSemLiftCon.v` |
-| `CartesianTarget/NbeSlotCof.v` | written | C4's `NbeSlotCof.v` |
-| `CartesianTarget/NbeUrbCodes.v` | written | C4's `NbeUrbCodes.v` |
-| `CartesianTarget/NbeStageCases.v` | written | C1a's `StageCases.v` |
-| `CartesianTarget/NbeComRead.v` | written | C4's `NbeComRead.v` |
-| `CartesianTarget/NbeGlueReadings.v` | written | C4's `NbeGlueReadings.v` |
-| `CartesianTarget/NbeSemCodesPi.v` | written | C4's `NbeSemCodesPi.v` |
-| `CartesianTarget/NbeSemS1indLoop.v` | written | C4's `NbeSemS1indLoop.v` |
-| `CartesianTarget/NbeComBool.v` | written | C4's `NbeComBool.v` |
-| `CartesianTarget/NbeGlueCodes.v` | written | C4's `NbeGlueCodes.v` |
-| `CartesianTarget/NbeSemCodesPath.v` | written | C4's `NbeSemCodesPath.v` |
-| `CartesianTarget/NbeSemS1ind.v` | written | C4's `NbeSemS1ind.v` |
-| `CartesianTarget/NbeAbsKripke.v` | written | C4's `NbeAbsKripke.v` |
-| `CartesianTarget/NbeSemComPrem.v` | written | C4's `NbeSemComPrem.v` |
-| `CartesianTarget/NbeSemLiftCodes.v` | written | C4's `NbeSemLiftCodes.v` |
-| `CartesianTarget/NbeAbsEquiv.v` | written | C4's `NbeAbsEquiv.v` |
-| `CartesianTarget/NbeModelInstance.v` | written | LibCubical's `NbeModel.v`, `NbeKan.v`, `NbeKanBool.v`, `NbeKanU.v`, `NbeKanExt.v` and `NbeKanMove.v`, at C5's definitions and lemmas; the moves of `cper` and `cteq` to cofinally equivalent environments from C5's `NbeKanCof.v` |
-| `CartesianTarget/NbeLower.v` | written | C4's `NbeLower.v` |
-| `CartesianTarget/NbeSemComBool.v` | written | C4's `NbeSemComBool.v` |
-| `CartesianTarget/NbeEquivLower.v` | written | C4's `NbeEquivLower.v` |
-| `CartesianTarget/NbeKanGlueOn.v` | written | C4's `NbeKanGlueOn.v` |
-| `CartesianTarget/NbeKanS1Read.v` | written | C4's `NbeKanS1Read.v` |
-| `CartesianTarget/NbeKanFill.v` | written | C4's `NbeKanFill.v` |
-| `CartesianTarget/NbeKanS1Coh.v` | written | C4's `NbeKanS1Coh.v` |
-| `CartesianTarget/NbeSemGlueTy.v` | written | C4's `NbeSemGlueTy.v` |
-| `CartesianTarget/NbeAbsCongSumId.v` | written | C5's `NbeAbsCong.v` |
-| `CartesianTarget/NbeAbsMove.v` | written | C4's `NbeAbsMove.v` |
-| `CartesianTarget/NbeCsemSubst.v` | written | C4's `NbeCsemSubst.v` |
-| `CartesianTarget/NbeElPoints.v` | written | C4's `NbeElPoints.v` |
-| `CartesianTarget/NbeGlueEval.v` | written | C4's `NbeGlueEval.v` |
-| `CartesianTarget/NbeHeadAt.v` | written | C4's `NbeHeadAt.v` |
-| `CartesianTarget/NbeKanPathLaws.v` | written | C4's `NbeKanPathLaws.v` |
-| `CartesianTarget/NbeKanS1.v` | written | C4's `NbeKanS1.v` |
-| `CartesianTarget/NbeKanSelf.v` | written | C4's `NbeKanSelf.v` |
-| `CartesianTarget/NbeKanSigmaLaws.v` | written | C4's `NbeKanSigmaLaws.v` |
-| `CartesianTarget/NbeAbsSlots.v` | written | C4's `NbeAbsSlots.v` |
-| `CartesianTarget/NbeElAbs.v` | written | C4's `NbeElAbs.v` |
-| `CartesianTarget/NbeEquivParts.v` | written | C4's `NbeEquivParts.v` |
-| `CartesianTarget/NbeFillS1.v` | written | C4's `NbeFillS1.v` |
-| `CartesianTarget/NbeFillS1End.v` | written | C4's `NbeFillS1End.v` |
-| `CartesianTarget/NbeKanInst.v` | written | C4's `NbeKanInst.v` |
-| `CartesianTarget/NbeKanPath.v` | written | C4's `NbeKanPath.v` |
-| `CartesianTarget/NbeKanPiBody.v` | written | C4's `NbeKanPiBody.v` |
-| `CartesianTarget/NbeKanPiLaws.v` | written | C4's `NbeKanPiLaws.v` |
-| `CartesianTarget/NbeKanValid.v` | written | C4's `NbeKanValid.v` |
-| `CartesianTarget/NbeKanValidDsubst.v` | written | C4's `NbeKanValidDsubst.v` |
-| `CartesianTarget/NbeLineInstance.v` | written | C4's `NbeLineInstance.v`; LibCubical's `NbeKanRel.v`, at C5's instances and derivations |
-| `CartesianTarget/NbeNeLayers.v` | written | C4's `NbeNeLayers.v` |
-| `CartesianTarget/NbeSemCodesGlue.v` | written | C4's `NbeSemCodesGlue.v` |
-| `CartesianTarget/NbeSemGlue.v` | written | C4's `NbeSemGlue.v` |
-| `CartesianTarget/NbeSemUnglue.v` | written | C4's `NbeSemUnglue.v` |
-| `CartesianTarget/NbeContrEq.v` | written | C4's `NbeContrEq.v` |
-| `CartesianTarget/NbeFiberEq.v` | written | C4's `NbeFiberEq.v` |
-| `CartesianTarget/NbeKanContr.v` | written | C4's `NbeKanContr.v` |
-| `CartesianTarget/NbeKanFiber.v` | written | C4's `NbeKanFiber.v` |
-| `CartesianTarget/NbeKanLine.v` | written | C4's `NbeKanLine.v` |
-| `CartesianTarget/NbeKanLineGlue.v` | written | C4's `NbeKanLineGlue.v` |
-| `CartesianTarget/NbeKanLinePi.v` | written | C4's `NbeKanLinePi.v` |
-| `CartesianTarget/NbeKanPi.v` | written | C4's `NbeKanPi.v` |
-| `CartesianTarget/NbeKanSigma.v` | written | C4's `NbeKanSigma.v` |
-| `CartesianTarget/NbeKanUFun.v` | written | C4's `NbeKanUFun.v` |
-| `CartesianTarget/NbeKanWglue.v` | written | C4's `NbeKanWglue.v` |
-| `CartesianTarget/NbeKanWtube.v` | written | C4's `NbeKanWtube.v` |
-| `CartesianTarget/NbeLineStage.v` | written | C4's `NbeLineStage.v` |
-| `CartesianTarget/NbeReach.v` | written | C4's `NbeReach.v` |
-| `CartesianTarget/NbeSemEquiv.v` | written | C4's `NbeSemEquiv.v` |
-| `CartesianTarget/NbeValidSubst.v` | written | C4's `NbeValidSubst.v` |
-| `CartesianTarget/NbeElPrem.v` | written | C4's `NbeElPrem.v` |
-| `CartesianTarget/NbeEquivContr.v` | written | C4's `NbeEquivContr.v` |
-| `CartesianTarget/NbeIsEquivEq.v` | written | C4's `NbeIsEquivEq.v` |
-| `CartesianTarget/NbeKanGlueUng.v` | written | C4's `NbeKanGlueUng.v` |
-| `CartesianTarget/NbeKanIcomAlign.v` | written | C4's `NbeKanIcomAlign.v` |
-| `CartesianTarget/NbeKanIcomB.v` | written | C4's `NbeKanIcomB.v` |
-| `CartesianTarget/NbeKanIcomPrem.v` | written | C4's `NbeKanIcomPrem.v` |
-| `CartesianTarget/NbeKanWeak.v` | written | C4's `NbeKanWeak.v` |
-| `CartesianTarget/NbeKanWhcom.v` | written | C4's `NbeKanWhcom.v` |
-| `CartesianTarget/NbeKanAlignTube.v` | written | C4's `NbeKanAlignTube.v` |
-| `CartesianTarget/NbeKanCof.v` | written | C4's `NbeKanCof.v` |
-| `CartesianTarget/NbeKanEl.v` | written | C4's `NbeKanEl.v` |
-| `CartesianTarget/NbeKanIcomContr.v` | written | C4's `NbeKanIcomContr.v` |
-| `CartesianTarget/NbeKanIcomTube.v` | written | C4's `NbeKanIcomTube.v` |
-| `CartesianTarget/NbeKanRightLayers.v` | written | C4's `NbeKanRightLayers.v` |
-| `CartesianTarget/NbeKanUHyps.v` | written | C4's `NbeKanUHyps.v` |
-| `CartesianTarget/NbeKanElLeft.v` | written | C4's `NbeKanElLeft.v` |
-| `CartesianTarget/NbeKanIcomFib.v` | written | C4's `NbeKanIcomFib.v` |
-| `CartesianTarget/NbeKanUCong.v` | written | C4's `NbeKanUCong.v` |
-| `CartesianTarget/NbeKanIcomW.v` | written | C4's `NbeKanIcomW.v` |
-| `CartesianTarget/NbeKanSb.v` | written | C4's `NbeKanSb.v` |
-| `CartesianTarget/NbeKanSim.v` | written | C4's `NbeKanSim.v` |
-| `CartesianTarget/NbeKanUniv.v` | written | C4's `NbeKanUniv.v` |
-| `CartesianTarget/NbeKanIcomX.v` | written | C4's `NbeKanIcomX.v` |
-| `CartesianTarget/NbeKanLineUniv.v` | written | C4's `NbeKanLineUniv.v` |
-| `CartesianTarget/NbeKanSame.v` | written | C4's `NbeKanSame.v` |
-| `CartesianTarget/NbeKanIcom.v` | written | C4's `NbeKanIcom.v` |
-| `CartesianTarget/NbeKanAlign.v` | written | C4's `NbeKanAlign.v` |
-| `CartesianTarget/NbeKanGlue.v` | written | C4's `NbeKanGlue.v` |
-| `CartesianTarget/NbeKanIcomKan.v` | written | C4's `NbeKanIcomKan.v` |
-| `CartesianTarget/NbeKanLineGlueOff.v` | written | C4's `NbeKanLineGlueOff.v` |
-| `CartesianTarget/NbeKanLineConst.v` | written | C4's `NbeKanLineConst.v` |
-| `CartesianTarget/NbeKanLineGlueAll.v` | written | C4's `NbeKanLineGlueAll.v` |
-| `CartesianTarget/NbeComElNe.v` | written | C4's `NbeComElNe.v` |
-| `CartesianTarget/NbeKanLeftSubst.v` | written | C4's `NbeKanLeftSubst.v` |
-| `CartesianTarget/NbeKanRightRead.v` | written | C4's `NbeKanRightRead.v` |
-| `CartesianTarget/NbeKanRightStages.v` | written | C4's `NbeKanRightStages.v` |
-| `CartesianTarget/NbeKanElNeRR.v` | written | C4's `NbeKanElNeRR.v` |
-| `CartesianTarget/NbeKanElNe.v` | written | C4's `NbeKanElNe.v` |
-| `CartesianTarget/NbeKanLineEl.v` | written | C4's `NbeKanLineEl.v` |
-| `CartesianTarget/NbeKanGlueClauses.v` | written | C4's `NbeKanGlueClauses.v` |
-| `CartesianTarget/NbeKanUReduce.v` | written | C4's `NbeKanUReduce.v` |
-| `CartesianTarget/NbeKanGlueParts.v` | written | C4's `NbeKanGlueParts.v` |
-| `CartesianTarget/NbeKanGlueAny.v` | written | C4's `NbeKanGlueAny.v` |
-| `CartesianTarget/NbeKanPiAny.v` | written | C4's `NbeKanPiAny.v` |
-| `CartesianTarget/NbeKanValidParts.v` | written | C4's `NbeKanValidParts.v` |
-| `CartesianTarget/NbeKanPathAny.v` | written | C4's `NbeKanPathAny.v` |
-| `CartesianTarget/NbeKanSigmaAny.v` | written | C4's `NbeKanSigmaAny.v` |
-| `CartesianTarget/NbeKanUnit.v` | written | C5's `NbeKanBool.v` and `NbeKanLine.v` |
-| `CartesianTarget/NbeKanEmpty.v` | written | C5's `NbeComRead.v`, `NbeComBool.v`, `NbeSemComPrem.v` and `NbeKanBool.v` |
-| `CartesianTarget/NbeComNat.v` | written | C5's `NbeComRead.v` |
-| `CartesianTarget/NbeComNatWf.v` | written | C5's `NbeComNat.v`, whose stages it reads; the well-founded predecessors `nwf` are `NbeNwf.v`'s, new |
-| `CartesianTarget/NbeNwf.v` | written | For C5's `NbeRelations.v`, whose relation at `nat` asks well-founded predecessors; C4 has no natural numbers, new |
-| `CartesianTarget/NbeKanNat.v` | written | C5's `NbeComBool.v`, `NbeKanBool.v` and `NbeKanEmpty.v` |
-| `CartesianTarget/NbeRcomNat.v` | written | C5's `NbeComStage.v` and `NbeComRead.v` |
-| `CartesianTarget/NbeComSum.v` | written | C5's `NbeComEl.v` |
-| `CartesianTarget/NbeKanPremRb.v` | written | C5's `NbeComElNe.v`, and its `NbeComElNeAgree.v`, whose lemmas move here |
-| `CartesianTarget/NbeComSumNe.v` | written | C5's `NbeComElNe.v` |
-| `CartesianTarget/NbeKanSumLaws.v` | written | C5's `NbeSemSigmaRel.v`, `NbeKanSigmaLaws.v` and `NbeComRead.v` |
-| `CartesianTarget/NbeSumPart.v` | written | C5's `NbeElPrem.v` |
-| `CartesianTarget/NbeSumPrem.v` | written | C5's `NbeElPrem.v` |
-| `CartesianTarget/NbeSumPartLater.v` | written | C5's `NbeElPrem.v` |
-| `CartesianTarget/NbeSumOut.v` | written | C5's `NbeKanElLeft.v` |
-| `CartesianTarget/NbeSumOutPart.v` | written | C5's `NbeKanEl.v` |
-| `CartesianTarget/NbeSumStab.v` | written | C5's `NbeKanSumLaws.v` |
-| `CartesianTarget/NbeKanSumEnds.v` | written | C5's `NbeSumOut.v` and `NbeKanSelf.v` |
-| `CartesianTarget/NbeKanSumInj.v` | written | C5's `NbeSumOutPart.v` and `NbeSumGlue.v` |
-| `CartesianTarget/NbeKanSumNe.v` | written | C5's `NbeComSumNe.v`, `NbeKanPremRb.v` and `NbeKanSumEnds.v` |
-| `CartesianTarget/NbeKanSum.v` | written | C5's `NbeKanLine.v` and `NbeKanSumNe.v` |
-| `CartesianTarget/NbeKanSumAny.v` | written | C5's `NbeKanSigmaAny.v` |
-| `CartesianTarget/NbeComId.v` | written | C5's `NbeComSum.v` |
-| `CartesianTarget/NbeComIdNe.v` | written | C5's `NbeComSumNe.v` |
-| `CartesianTarget/NbeKanIdLaws.v` | written | C5's `NbeKanSumLaws.v` |
-| `CartesianTarget/NbeIdPart.v` | written | C5's `NbeSumPart.v` |
-| `CartesianTarget/NbeIdPrem.v` | written | C5's `NbeSumPrem.v` |
-| `CartesianTarget/NbeIdPartLater.v` | written | C5's `NbeSumPartLater.v` |
-| `CartesianTarget/NbeIdOut.v` | written | C5's `NbeSumOut.v` |
-| `CartesianTarget/NbeIdOutPart.v` | written | C5's `NbeSumOutPart.v` |
-| `CartesianTarget/NbeIdLeft.v` | written | C5's `NbeSumStab.v` |
-| `CartesianTarget/NbeIdLeftPath.v` | written | C5's `NbeIdGlue.v` |
-| `CartesianTarget/NbeIdLeftBack.v` | written | C5's `NbeIdLeft.v` |
-| `CartesianTarget/NbeIdStab.v` | written | C5's `NbeSumStab.v` |
-| `CartesianTarget/NbeKanIdEnds.v` | written | C5's `NbeKanSumEnds.v` |
-| `CartesianTarget/NbeKanIdPair.v` | written | C5's `NbeKanSumInj.v` |
-| `CartesianTarget/NbeKanIdNe.v` | written | C5's `NbeKanSumNe.v` |
-| `CartesianTarget/NbeKanId.v` | written | C5's `NbeKanSum.v` |
-| `CartesianTarget/NbeKanIdAny.v` | written | C5's `NbeKanSumAny.v` |
-| `CartesianTarget/NbeKanLineAll.v` | written | C4's `NbeKanLineAll.v` (CartesianUniverses), with the cases at unit, the empty type, `nat`, sums and identity types, new |
-| `CartesianTarget/NbeKanLineEq.v` | written | C4's `NbeKanLineEq.v` (CartesianUniverses), with `line_split` over C1a-Conj's cofibrations, new |
-| `CartesianTarget/NbeSemCom.v` | written | C4's `NbeSemCom.v` (CartesianUniverses), with NbeSat.v's `csat` for C1a's satisfaction |
-| `CartesianTarget/NbeKanLineCong.v` | written | C4's `NbeKanLineCong.v` (CartesianUniverses), with the cases at C5's new types (`ckanv_nat`, `ckanv_empty`, `ckanv_unit`, `ckanv_sum`, `ckanv_id`) and the circle's, new |
-| `CartesianTarget/NbeSemComTypes.v` | written | C4's `NbeSemComTypes.v` (CartesianUniverses) |
-| `CartesianTarget/NbeSemComGlue.v` | written | C4's `NbeSemComGlue.v` (CartesianUniverses), with the hypothesis of `ckan_line_ckv` a premise |
-| `CartesianTarget/NbeSemNat.v` | written | C5's `NbeSemForm.v`, `NbeSemCodes.v` and `NbeSemLiftCon.v` for `bool`; C4 has no natural numbers, empty type or unit, new |
-| `CartesianTarget/NbeSemSum.v` | written | C5's `NbeSemForm.v` for `Σ` types and `bool`; C4 has no sums, new |
-| `CartesianTarget/NbeSemCodesSum.v` | written | C5's `NbeUrbCodes.v`, `NbeSemCodesPi.v` and `NbeSemLiftCodes.v` for the codes of `Σ` types; C4 has no sums, new |
-| `CartesianTarget/NbeSemId.v` | written | C5's `NbeSemPath.v` for path types, `NbeSemSum.v` for sums and `NbeKanIdPair.v` for pairs related at an identity type; C4 has no identity types, new |
-| `CartesianTarget/NbeSemCodesId.v` | written | C5's `NbeSemCodesPath.v` for the codes of path types and `NbeSemCodesSum.v` for codes read under no binder; C4 has no identity types, new |
-| `CartesianTarget/NbeSemEmptyrec.v` | written | C5's `NbeNeIfStuck.v`, `NbeSemIfStage.v` and `NbeSemIf.v` for `if` at a neutral scrutinee, with no branches; C4 has no empty type, new |
-| `CartesianTarget/NbeSemSumrecInj.v` | written | C5's `NbeNeIf.v` for `if` at a constant scrutinee and `NbeBeta.v` and `NbeSemPi.v` for β; C4 has no sums, new |
-| `CartesianTarget/NbeNeSumrec.v` | written | C5's `NbeNeIfStuck.v` for `if` at a neutral scrutinee and `NbeNePair.v` for the projections of a neutral at a type former; C4 has no sums, new |
-| `CartesianTarget/NbeSemSumrecBranch.v` | written | C5's `NbeNeIf.v` (`cper_if_branch`) and `NbeSemIfStage.v` (`if_stage_const`) for `if` at a constant scrutinee; C4 has no sums, new |
-| `CartesianTarget/NbeSumVar.v` | written | C5's `NbeSumRel.v`, its neutral clause at sums read at a reflection, and `NbeRbPi.v` (`creflect_rel`) for a reflection related to itself; C4 has no sums, new |
-| `CartesianTarget/NbeSemSumrecNe.v` | written | C5's `NbeSemIfStage.v` (`if_branch_rb`, `if_stage_ne`) for `if` at a neutral scrutinee; C4 has no sums, new |
-| `CartesianTarget/NbeSemSumrec.v` | written | C5's `NbeSemIf.v` (`csem_if`), the congruence of `if`; C4 has no sums, new |
-| `CartesianTarget/NbeNeNatrec.v` | written | C5's `NbeSemEmptyrec.v`, the empty type's eliminator at a normal form, and `NbeNeSumrec.v` for branches read back under reflected variables; C4 has no natural numbers, new |
-| `CartesianTarget/NbeNatrecStep.v` | written | C5's `NbeSemSumrecInj.v`, `rcof_sumrec_inj`, whose branch binds the payload where the step binds the predecessor and the recursive call; C4 has no natural numbers, new |
-| `CartesianTarget/NbeSemNatrecNe.v` | written | C5's `NbeSemIfStage.v`, `if_branch_rb` and `if_stage_ne`, and `NbeSemSumrecNe.v`, `sumrec_branch_rb`, whose branches bind no variable or one where the step binds two; C4 has no natural numbers, new |
-| `CartesianTarget/NbeSemNatrecStage.v` | written | C5's `NbeSemSumrecBranch.v`, `cper_sumrec_branch`, whose scrutinee reads an injection at every stage where `natrec`'s reads zero or a successor; C4 has no natural numbers, new |
-| `CartesianTarget/NbeSemNatrec.v` | written | C5's `NbeSemSumrec.v` (`csem_sumrec`), the congruence of `sumrec`, whose scrutinee reads an injection or a neutral at each stage where `natrec`'s reads zero, a successor or a neutral; C4 has no natural numbers, new |
-| `CartesianTarget/NbeSemNatrecComp.v` | written | C5's `NbeSemSumrecInj.v` (`csem_sumrec_inj`), the computation rules of `sumrec`, whose branch is related under the payload where `natrec`'s step is related under the predecessor and the recursive call; C4 has no natural numbers, new |
-| `CartesianTarget/NbeNeIdJ.v` | written | C5's `NbeNeSumrec.v`, `sumrec` at a neutral scrutinee, whose branches read back under reflected variables where `idJ`'s motive reads back under the singleton's variable and its base case under the reflexive pair; C4 has no `idJ`, new |
-| `CartesianTarget/NbeIdJPair.v` | written | C5's `NbeSemSumrecInj.v` (`rcof_sumrec_inj`), `sumrec` at a scrutinee reading an injection, whose branch binds the payload where `idJ_pair` binds the pair's path; C4 has no identity types, new |
-| `CartesianTarget/NbeSemComNat.v` | written | C5's `NbeSemComBool.v` (`csem_com_bool_canon`), the equations of composition at `true` and `false`, whose readings at `nat` are `NbeKanNat.v`'s (`nat_rel_com`), with `rcom_nat` at successors the successor of `rcom_nat` at the predecessors; C4 has no natural numbers, new |
-| `CartesianTarget/NbeSemComSum.v` | written | C5's `NbeSemComNat.v`, the equations of composition at `zero` and `succ`, and `NbeSemCom.v` (`csem_com_at`), the premises of composition at related substitutions; C4 has no sums, new |
-| `CartesianTarget/NbeSumComInj.v` | written | C5's `NbeKanSumInj.v` (`sum_kan_inj`), two compositions at sums related through the composition at the part, and `NbeSumPrem.v`, the premises at the part; C4 has no sums, new |
-| `CartesianTarget/NbeSemComId.v` | written | C5's `NbeSemComSum.v`, the equations of composition at injections; C4 has no identity types, new |
-| `CartesianTarget/NbeIdComPair.v` | written | C5's `NbeSumComInj.v` (`lit_sum`), a composition at a sum against injections, with a pair's path for an injection's payload, and `NbeKanIdPair.v` (`id_kan_pair`) for the pairs' cofibrations; C4 has no identity types, new |
-| `CartesianTarget/NbeSemGuard.v` | written | C5's `NbeSemJudg.v`, the judgments, over substitutions whose head is guarded by a cofibration; C4 has no identity types, new |
-| `CartesianTarget/NbeSemGuardEquiv.v` | written | C5's `NbeSemJudg.v`, the judgments' rules of equivalence, conversion and stronger hypotheses, over guarded substitutions; C4 has no identity types, new |
-| `CartesianTarget/NbeSemGuardPath.v` | written | C5's `NbeSemPath.v` and `NbeSemPathLam.v`, the rules of path types with path beta, abstraction's congruence and η, over guarded substitutions; C4 has no identity types, new |
-| `CartesianTarget/NbeSemGuardId.v` | written | C5's `NbeSemForm.v` (`csem_kripke`) and `NbeSemId.v`, the formation of identity types and identity pairs, over guarded substitutions; C4 has no identity types, new |
-| `CartesianTarget/NbeSemGuardSplit.v` | written | C5's `NbeSemSplit.v`, `NbeSemForm.v` and `CofStability.v`, the typing of a split and its readings, absurd hypotheses and a disjunction of hypotheses, over guarded substitutions; C4 has no identity types, new |
-| `CartesianTarget/NbeSemGuardSigma.v` | written | C5's `NbeSemSigma.v` (`csem_pair`), `NbeSemPi.v` (`csem_family_at`) and `NbeValidSubst.v` (`csem_ty_subst1_eq`), a family's instance at a guarded term and pairs at Σ types and the singleton, over guarded substitutions; C4 has no identity types, new |
-| `CartesianTarget/NbeSemGuardLine.v` | written | C5's `NbeKanLine.v` (`ckan_line`) and `NbeSemJudg.v` (`csem_ty_lvl`), lines Kan and equal at guarded substitutions, among them a family's instance at a guarded term, following `NbeSemGuardSigma.v`'s `cgsem_family_at`; C4 has no identity types, new |
-| `CartesianTarget/NbeSemGuardCom.v` | written | C5's `NbeSemComPrem.v` (`com_tube_rel`, `com_adj_rel`) and `NbeSemCom.v` (`csem_com_prem`, `csem_com_at` and the rules of composition), with tube and base guarded, at a line Kan at guarded substitutions and, as corollaries, at one judged at the guarded context; C4 has no identity types, new |
-| `CartesianTarget/NbeSemGuardTransport.v` | written | C5's `TransportTyping.v` (`has_ty_transport`), the typing of `transport` at a guarded path, over guarded substitutions; C4 has no identity types, new |
-| `CartesianTarget/NbeSemGuardDc.v` | written | C4's `NbeFundMotive.v` (`cv_eq`), guarded judgments at every substitution of dimensions, and C5's `TransportTyping.v` (`has_ty_idJ_pair`), the premises of its compositions over guarded substitutions; C4 has no identity types, new |
-| `CartesianTarget/NbeSemGuardSdata.v` | written | C5's `ScontrData.v`, the data of a pair, over guarded substitutions at every substitution of dimensions; C4 has no identity types, new |
-| `CartesianTarget/NbeSemGuardSgen.v` | written | C5's `ScontrLine.v`, `sgen_line`'s typing and equations, over guarded substitutions; C4 has no identity types, new |
-| `CartesianTarget/NbeSemGuardScontr.v` | written | C5's `ScontrIdentity.v`, `ScontrTyping.v` and `TransportTyping.v` (`scontr_path_at_cof`), `scontr_path`'s typing and constancy, over guarded substitutions; C4 has no identity types, new |
-| `CartesianTarget/NbeSemGuardIdJ.v` | written | C5's `TransportTyping.v` (`has_ty_idJ_pair`), `idJ_pair`'s typing, with `scontr_path` at every substitution of dimensions between two pairs' data, over guarded substitutions; C4 has no identity types, new |
-| `CartesianTarget/NbeSemGuardScontrCong.v` | written | C5's `NbeSemGuardSgen.v` and `NbeSemGuardScontr.v`, `sgen_line` and `scontr_path` congruent between two pairs' data, the tubes related by their readings case by case; C4 has no identity types, new |
-| `CartesianTarget/NbeSemGuardUp.v` | written | C5's `NbeSemMotive.v` (`csub_per_up_l`), the lifted substitution under a computation, over guarded substitutions; C4 has no identity types, new |
-| `CartesianTarget/NbeSemGuardWk.v` | written | C5's `NbeSemGuardDc.v` (`ckv_wk`), weakening under the guarded head, extended from Kan validity to judgments, and `cgsdata` of a pair's data with the head as its path; C4 has no identity types, new |
-| `CartesianTarget/NbeSemIdJPair.v` | written | C5's `NbeSemSumrecInj.v` (`csem_sumrec_inj`), an eliminator's computation rule, and `NbeSemNatrecStage.v` (`cper_cnatrec_succ`), gluing at each stage; C4 has no identity types, new |
-| `CartesianTarget/NbeIdPairRead.v` | written | C5's `NbeSemId.v` (`csem_idpair`), the identity type's clauses read off a related computation, and `NbeSemSumrecBranch.v` (`cper_sum_eta`), η at a reading; C4 has no identity types, new |
-| `CartesianTarget/NbeSemIdJRead.v` | written | C5's `NbeSemIdJPair.v` (`idJ_pair_stage`), the guarded judgment taken at a stage, and `NbeSemSumrecBranch.v` (`sumrec_inj`), the motive's instance through η; C4 has no identity types, new |
-| `CartesianTarget/NbeSemIdJStage.v` | written | C5's `NbeSemIdJPair.v` (`idJ_pair_stage`, `csem_idJ_pair`), gluing `J` at each stage, and `NbeSemSumrecBranch.v` (`sumrec_inj`), the case of an injection; C4 has no identity types, new |
-| `CartesianTarget/NbeSemIdJRefl.v` | written | C5's `NbeSemId.v` (`csem_idpair`) and `NbeSemPathLam.v` (`csem_plam`), reflexivity, and `NbeSemGuardSigma.v` (`csem_singleton_fam`, `csem_wf_singleton`), the singleton; C4 has no identity types, new |
-| `CartesianTarget/NbeIdJVar.v` | written | C5's `NbeSumVar.v` (`sum_var_part0`, `cper_sum_var`), the variables `vsumrec` reflects, and `NbeSemIdJRead.v` (`csem_motive_curry`), the pair of the identity type's components; C4 has no identity types, new |
-| `CartesianTarget/NbeSemIdJNe.v` | written | C5's `NbeSemSumrecNe.v` (`sumrec_stage_ne`), the case of a neutral of `sumrec`'s congruence; C4 has no identity types, new |
-| `CartesianTarget/NbeSemIdJ.v` | written | C5's `NbeSemSumrec.v` (`csem_sumrec`), the congruence of `sumrec`, whose scrutinee reads an injection or a neutral at each stage where `idJ`'s reads a pair or a neutral; C4 has no identity types, new |
-| `CartesianTarget/NbeFundMotive.v` | written | C4's `NbeFundMotive.v`, with `ccode_coh`'s clauses at the codes of sums and identity types new |
-| `CartesianTarget/NbeKanCoeEquivPair.v` | written | C4's `NbeKanCoeEquivPair.v` |
-| `CartesianTarget/NbeKanCoeEquivRefl.v` | written | C4's `NbeKanCoeEquivRefl.v` |
-| `CartesianTarget/NbeKanCoeEquivSnd.v` | written | C4's `NbeKanCoeEquivSnd.v` |
-| `CartesianTarget/NbeKanCoeFun.v` | written | C4's `NbeKanCoeFun.v` |
-| `CartesianTarget/NbeKanCoeIsEquiv.v` | written | C4's `NbeKanCoeIsEquiv.v` |
-| `CartesianTarget/NbeKanCon.v` | written | C4's `NbeKanCon.v`, with the clauses at the codes of `nat`, the empty type and unit, and their predicates against every right side |
-| `CartesianTarget/NbeKanIsEquiv.v` | written | C4's `NbeKanIsEquiv.v` |
-| `CartesianTarget/NbeKanIsEquivFun.v` | written | C4's `NbeKanIsEquivFun.v` |
-| `CartesianTarget/NbeKanIsEquivLine.v` | written | C4's `NbeKanIsEquivLine.v` |
-| `CartesianTarget/NbeKanUEquiv.v` | written | C4's `NbeKanUEquiv.v` |
-| `CartesianTarget/NbeKanUGlueOff.v` | written | C4's `NbeKanUGlueOff.v` |
-| `CartesianTarget/NbeKanValidEquiv.v` | written | C4's `NbeKanValidEquiv.v` |
-| `CartesianTarget/NbeSemIdEquiv.v` | written | C4's `NbeSemIdEquiv.v` |
-| `CartesianTarget/NbeSemIdFiber.v` | written | C4's `NbeSemIdFiber.v` |
-| `CartesianTarget/NbeSemIdSquare.v` | written | C4's `NbeSemIdSquare.v` |
-| `CartesianTarget/NbeValidDeep.v` | written | C4's `NbeValidDeep.v`, with `cvt`'s clauses at sums and identity types |
-| `CartesianTarget/NbeValidForm.v` | written | C4's `NbeValidForm.v` |
-| `CartesianTarget/NbeKanValidAny.v` | written | C4's `NbeKanValidAny.v`, with the cases at sums and identity types |
-| `CartesianTarget/NbeKanElAny.v` | written | C4's `NbeKanElAny.v`, with sums and identity types of decodings |
-| `CartesianTarget/NbeKanCodePi.v` | written | C4's `NbeKanCodePi.v` |
-| `CartesianTarget/NbeKanCodePath.v` | written | C4's `NbeKanCodePath.v` |
-| `CartesianTarget/NbeKanCodeLift.v` | written | C4's `NbeKanCodeLift.v` |
-| `CartesianTarget/NbeKanCodeGlue.v` | written | C4's `NbeKanCodeGlue.v` |
-| `CartesianTarget/NbeKanCodeSumId.v` | written | C4's `NbeKanCodePi.v` and `NbeKanCodePath.v`; C4 has no sums or identity types, new |
-| `CartesianTarget/NbeFundCodes.v` | written | C4's `NbeFundCodes.v` |
-| `CartesianTarget/NbeFundEl.v` | written | C4's `NbeFundEl.v` |
-| `CartesianTarget/NbeFundLift.v` | written | C4's `NbeFundLift.v` |
-| `CartesianTarget/NbeFundGlue.v` | written | C4's `NbeFundGlue.v`, with the Kan clauses of `com_u`'s codes (`cuhyps_kan_all`) |
-| `CartesianTarget/NbeFundTyEq.v` | written | C4's `NbeFundTyEq.v` |
-| `CartesianTarget/NbeFundSumId.v` | written | C4's `NbeFundCodes.v`, `NbeFundEl.v`, `NbeFundLift.v` and `NbeFundTyEq.v` at booleans and Π types; C4 has no natural numbers, empty type, unit, sums or identity types, new |
-| `CartesianTarget/NbeFundS1.v` | written | C4's `NbeFundS1.v` |
-| `CartesianTarget/NbeFundNat.v` | written | C4's `NbeFundamental.v` at booleans and `NbeFundS1.v` at an eliminator's motive; C4 has no natural numbers, empty type or unit, new |
-| `CartesianTarget/NbeFundSum.v` | written | C4's `NbeFundamental.v` at Σ types and composition at a Π type; C4 has no sums, new |
-| `CartesianTarget/NbeFundId.v` | written | C4's `NbeFundamental.v` at path types and C5's `NbeSemS1indRhs.v`; C4 has no identity types, new |
-| `CartesianTarget/NbeKanPair.v` | written | C5's `ckv` laws (`NbeKanValid.v`, `NbeKanValidDsubst.v`, `NbeValidSubst.v`, `NbeSemGuardDc.v`) and `ckanv` laws (`NbeKanLineCong.v`); new |
-| `CartesianTarget/NbeFundamental.v` | written | C4's `NbeFundamental.v` |
-| `CartesianTarget/NbeFundamentalEnv.v` | written | C4's `NbeFundamentalEnv.v` |
-| `CartesianTarget/NbeCompleteness.v` | written | C4's `NbeCompleteness.v`, `nbe_complete`, `nbe_norm`, `nbe_complete_ty` and `nbe_norm_ty` |
-| `CartesianTarget/NbeDistinct.v` | written | C4's `NbeDistinct.v`, at C5's five new type formers |
-| `CartesianTarget/NfOf.v` | written | C4's `NfOf.v`, over C5's clauses, with the clauses of C5's new types after C5's `Evaluation.v` |
-| `CartesianTarget/NfOfInvNe.v` | written | The neutral half of C4's `NfOfInv.v`, with the heads of C5's new types |
-| `CartesianTarget/NfOfInv.v` | written | C4's `NfOfInv.v` but its neutral half, with the heads of C5's new types |
-| `CartesianTarget/NfOfNbe.v` | written | C4's `NfOfNbe.v` |
-| `CartesianTarget/NfOfCtx.v` | written | C4's `NfOfCtx.v`, its relation's cases by one tactic, with C5's new clauses |
-| `CartesianTarget/NfOfRen.v` | written | C4's `NfOfRen.v`, its relation's cases by one tactic, with C5's new clauses |
-| `CartesianTarget/NfOfClauses.v` | written | LibCubical's `SysFacesRow.v`, over C1a-Conj's clauses |
-| `CartesianTarget/NfOfUniqueLaws.v` | written | C4's lemmas of `NfOfUnique.v` and `SysLaws.v`, with C5's identity types |
-| `CartesianTarget/NfOfUnique.v` | written | C4's `NfOfUnique.v`, over C5's clauses, with the cases of C5's new clauses |
-| `CartesianTarget/NbeS1indCom.v` | written | C4's `NbeS1indCom.v` |
-| `CartesianTarget/NbeS1indComEnd.v` | written | C4's `NbeS1indComEnd.v` |
-| `CartesianTarget/NbeS1indComTy.v` | written | C4's `NbeS1indComTy.v` |
-| `CartesianTarget/NbeS1indCtx.v` | written | C4's `NbeS1indCtx.v` |
-| `CartesianTarget/NbeS1indInst.v` | written | C4's `NbeS1indInst.v` |
-| `CartesianTarget/NbeS1indLine.v` | written | C4's `NbeS1indLine.v` |
-| `CartesianTarget/NbeS1indMove.v` | written | C4's `NbeS1indMove.v` |
-| `CartesianTarget/NbeS1indRule.v` | written | C4's `NbeS1indRule.v` |
-| `CartesianTarget/NbeS1indSelf.v` | written | C4's `NbeS1indSelf.v` |
-| `CartesianTarget/NbeS1indSelfOn.v` | written | C4's `NbeS1indSelfOn.v` |
-| `CartesianTarget/NbeS1indSelfSub.v` | written | C4's `NbeS1indSelfSub.v` |
-| `CartesianTarget/NbeS1indSelfTube.v` | written | C4's `NbeS1indSelfTube.v` |
-| `CartesianTarget/NbeS1indSide.v` | written | C4's `NbeS1indSide.v` |
-| `CartesianTarget/NbeS1indSideTerm.v` | written | C4's `NbeS1indSideTerm.v` |
-| `CartesianTarget/NbeS1indSides.v` | written | C4's `NbeS1indSides.v` |
-| `CartesianTarget/NbeS1indStuck.v` | written | C4's `NbeS1indStuck.v` |
-| `CartesianTarget/NbeS1indStuckInst.v` | written | C4's `NbeS1indStuckInst.v` |
-| `CartesianTarget/NbeS1indStuckSrc.v` | written | C4's `NbeS1indStuckSrc.v` |
-| `CartesianTarget/NbeS1indSub.v` | written | C4's `NbeS1indSub.v` |
-| `CartesianTarget/NbeS1indTermCom.v` | written | C4's `NbeS1indTermCom.v` |
-| `CartesianTarget/NbeS1indTermInst.v` | written | C4's `NbeS1indTermInst.v` |
-| `CartesianTarget/NbeS1indTermLine.v` | written | C4's `NbeS1indTermLine.v` |
-| `CartesianTarget/NbeS1indTermStuck.v` | written | C4's `NbeS1indTermStuck.v` |
-| `CartesianTarget/NbeS1indTermSyntax.v` | written | C4's `NbeS1indTermSyntax.v` |
-| `CartesianTarget/NbeS1indVar.v` | written | C4's `NbeS1indVar.v` |
-| `CartesianTarget/NbeS1indVarRule.v` | written | C4's `NbeS1indVarRule.v` |
-| `CartesianTarget/NbeSemFill.v` | written | C4's `NbeSemFill.v` |
-| `CartesianTarget/NbeSemS1indComRule.v` | written | C4's `NbeSemS1indComRule.v` |
-| `CartesianTarget/NbeSemS1indCong.v` | written | C4's `NbeSemS1indCong.v` |
-| `CartesianTarget/NbeSemS1indNf.v` | written | C4's `NbeSemS1indNf.v` |
-| `CartesianTarget/NbeSemS1indRhs.v` | written | C4's `NbeSemS1indRhs.v` |
-| `CartesianTarget/GluingS1.v` | written | C4's `GluingS1.v` |
-| `CartesianTarget/GluingS1Per.v` | written | C4's `GluingS1Per.v`, with `decide_agree` over C1a-Conj's cofibrations |
-| `CartesianTarget/GluingReifyS1.v` | written | C4's `GluingReifyS1.v`, over the clauses of the canonical cofibration |
-| `CartesianTarget/GluingTie.v` | written | C4's `GluingTie.v` |
-| `CartesianTarget/GluingTieLaws.v` | written | C4's `GluingTieLaws.v` |
-| `CartesianTarget/GluingTyRel.v` | written | C4's `GluingTyRel.v` |
-| `CartesianTarget/GluingEquivNf.v` | written | C4's `GluingEquivNf.v` |
-| `CartesianTarget/Gluing.v` | written | C4's `Gluing.v`, with clauses at C5's new types |
-| `CartesianTarget/GluingClauses.v` | written | C4's `GluingClauses.v`, with the clauses at sums and identity types |
-| `CartesianTarget/GluingInversion.v` | written | C4's `GluingInversion.v`, with the inversions at C5's new clauses |
-| `CartesianTarget/GluingEnvStage.v` | written | C4's `GluingEnvStage.v` |
-| `CartesianTarget/GluingTieEval.v` | written | C4's `GluingTieEval.v` |
-| `CartesianTarget/GluingRenaming.v` | written | C4's `GluingRenaming.v` |
-| `CartesianTarget/GluingConvParts.v` | written | C4's `GluingConvParts.v`, with C5's new clauses |
-| `CartesianTarget/GluingClausesRen.v` | written | C4's `GluingClausesRen.v` |
-| `CartesianTarget/GluingMove.v` | written | C4's `GluingMove.v` |
-| `CartesianTarget/GluingComBase.v` | written | C4's `GluingComBase.v`, over C1a-Conj's cofibrations |
-| `CartesianTarget/GluingReflectBase.v` | written | C4's `GluingReflectBase.v`, with the natural numbers, the empty type and unit |
-| `CartesianTarget/GluingAgree.v` | written | C4's `GluingAgree.v` |
-| `CartesianTarget/GluingAgreeGlue.v` | written | C4's `GluingAgreeGlue.v`, over C1a-Conj's cofibrations |
-| `CartesianTarget/GluingAgreePair.v` | written | C4's `GluingAgreePair.v` |
-| `CartesianTarget/GluingParts.v` | written | C4's `GluingParts.v`, with C5's new clauses |
-| `CartesianTarget/GluingPairExt.v` | written | C4's `GluingPairExt.v` |
-| `CartesianTarget/GluingPartsGlue.v` | written | C4's `GluingPartsGlue.v`, over the clauses of a cofibration's faces |
-| `CartesianTarget/GluingPathGlueExt.v` | written | C4's `GluingPathGlueExt.v` |
-| `CartesianTarget/GluingSumIdExt.v` | written | C4's `GluingPairExt.v`, for sums and identity types |
-| `CartesianTarget/GluingExt.v` | written | C4's `GluingExt.v`, with C5's new clauses |
-| `CartesianTarget/GluingFamilyMove.v` | written | C4's `GluingFamilyMove.v`, with C5's new clauses |
-| `CartesianTarget/GluingTotal.v` | written | C4's `GluingTotal.v`, with C5's new clauses |
-| `CartesianTarget/GluingLevels.v` | written | C4's `GluingLevels.v` |
-| `CartesianTarget/GluingConv.v` | written | C4's `GluingConv.v`, with C5's new clauses |
-| `CartesianTarget/GluingPartsStage.v` | written | C4's `GluingPartsStage.v` |
-| `CartesianTarget/GluingAgreeParts.v` | written | C4's `GluingAgreeParts.v` |
-| `CartesianTarget/GluingTieMove.v` | written | C4's `GluingTieMove.v` |
-| `CartesianTarget/GluingAgreeSigma.v` | written | C4's `GluingAgreeSigma.v` |
-| `CartesianTarget/GluingPairRen.v` | written | C4's `GluingPairRen.v` |
-| `CartesianTarget/GluingSumIdRen.v` | written | C4's `GluingPairRen.v`, for sums and identity types |
-| `CartesianTarget/GluingFamilyRen.v` | written | C4's `GluingFamilyRen.v`, with C5's new clauses |
-| `CartesianTarget/GluingTeq.v` | written | C4's `GluingTeq.v`, with C5's new clauses |
-| `CartesianTarget/GluingAgreeSum.v` | written | the case at Π of C4's `GluingAgreeFamily.v`, for sums |
-| `CartesianTarget/GluingAgreeId.v` | written | the case at Π of C4's `GluingAgreeFamily.v`, for identity types |
-| `CartesianTarget/GluingAgreeFamily.v` | written | C4's `GluingAgreeFamily.v`, with C5's new clauses |
-| `CartesianTarget/GluingPartsElim.v` | written | C4's `GluingPartsElim.v` |
-| `CartesianTarget/GluingEquivFun.v` | written | C4's `GluingEquivFun.v` |
-| `CartesianTarget/GluingGlueStage.v` | written | C4's `GluingGlueStage.v`, over C1a-Conj's cofibrations |
-| `CartesianTarget/GluingUnglue.v` | written | C4's `GluingUnglue.v`, over C1a-Conj's cofibrations |
-| `CartesianTarget/GluingReflectEl.v` | written | C4's `GluingReflectEl.v` |
-| `CartesianTarget/GluingReflectVar.v` | written | C4's `GluingReflectVar.v` |
-| `CartesianTarget/GluingReflectPath.v` | written | C4's `GluingReflectPath.v` |
-| `CartesianTarget/GluingTieGlue.v` | written | C4's `GluingTieGlue.v`, over C1a-Conj's cofibrations |
-| `CartesianTarget/GluingReflectGlue.v` | written | C4's `GluingReflectGlue.v`, over C1a-Conj's cofibrations |
-| `CartesianTarget/GluingReflectPi.v` | written | C4's `GluingReflectPi.v` |
-| `CartesianTarget/GluingReflectSigma.v` | written | C4's `GluingReflectSigma.v` |
-| `CartesianTarget/GluingReflectSum.v` | written | the case at Σ of C4's `GluingReflectSigma.v`, for sums |
-| `CartesianTarget/GluingReflectId.v` | written | the case at Σ of C4's `GluingReflectSigma.v`, for identity types |
-| `CartesianTarget/GluingReflect.v` | written | C4's `GluingReflect.v`, with the natural numbers, the empty type, unit, sums and identity types |
-| `CartesianTarget/GluingEnvModel.v` | written | C4's `GluingEnvModel.v`, with `csat_le` and `csat_up` for C1a's `Instances.sat_le` and `sat_up` |
-| `CartesianTarget/GluingEnv.v` | written | C4's `GluingEnv.v` |
-| `CartesianTarget/GluingEnvExtend.v` | written | C4's `GluingEnvExtend.v` |
-| `CartesianTarget/GluingSemantic.v` | written | C4's `GluingSemantic.v` |
-| `CartesianTarget/GluingPiParts.v` | written | C4's `GluingPiParts.v` |
-| `CartesianTarget/GluingBindAt.v` | written | C4's `GluingBindAt.v` |
-| `CartesianTarget/GluingPiSigma.v` | written | C4's `GluingPiSigma.v` |
-| `CartesianTarget/GluingS1Rules.v` | written | C4's `GluingS1Rules.v` |
-| `CartesianTarget/GluingUniv.v` | written | C4's `GluingUniv.v` |
-| `CartesianTarget/GluingCodeBind.v` | written | C4's `GluingCodeBind.v` |
-| `CartesianTarget/GluingPathParts.v` | written | C4's `GluingPathParts.v` |
-| `CartesianTarget/GluingPathRules.v` | written | C4's `GluingPathRules.v` |
-| `CartesianTarget/GluingPiRules.v` | written | C4's `GluingPiRules.v` |
-| `CartesianTarget/GluingWeaken.v` | written | C4's `GluingWeaken.v` |
-| `CartesianTarget/GluingEquivTy.v` | written | C4's `GluingEquivTy.v` |
-| `CartesianTarget/GluingGlueAt.v` | written | C4's `GluingGlueAt.v` |
-| `CartesianTarget/GluingBranch.v` | written | C4's `GluingBranch.v` |
-| `CartesianTarget/GluingBoolParts.v` | written | C4's `GluingBoolParts.v` |
-| `CartesianTarget/GluingCof.v` | written | C4's `GluingCof.v`, with NbeSat.v's `csat_absurd` and `csat_split_stage` for C1a's stage lemmas |
-| `CartesianTarget/GluingIf.v` | written | C4's `GluingIf.v` |
-| `CartesianTarget/GluingSigmaRules.v` | written | C4's `GluingSigmaRules.v` |
-| `CartesianTarget/GluingGlueGenv.v` | written | C4's `GluingGlueGenv.v` |
-| `CartesianTarget/GluingComBool.v` | written | C4's `GluingComBool.v`, its stuck composition over the clauses of C1a-Conj's normal form for C4's faces |
-| `CartesianTarget/GluingKan.v` | written | C4's `GluingKan.v` |
-| `CartesianTarget/GluingGlueClosure.v` | written | C4's `GluingGlueClosure.v` |
-| `CartesianTarget/GluingGlueForm.v` | written | C4's `GluingGlueForm.v` |
-| `CartesianTarget/GluingGlueRules.v` | written | C4's `GluingGlueRules.v` |
-| `CartesianTarget/GluingCodePath.v` | written | C4's `GluingCodePath.v` |
-| `CartesianTarget/NfOfLift.v` | written | C4's `NfOfLift.v`, with the codes of C5's new types and systems over clauses |
-| `CartesianTarget/GluingCodeLift.v` | written | C4's `GluingCodeLift.v` |
-| `CartesianTarget/GluingCodeGlueGiven.v` | written | C4's `GluingCodeGlueGiven.v`, with C1a-Conj's faces and `ccanon_entails` |
-| `CartesianTarget/GluingCodeGlue.v` | written | C4's `GluingCodeGlue.v` |
-| `CartesianTarget/GluingKanBound.v` | written | C4's `GluingKanBound.v` |
-| `CartesianTarget/GluingKanFill.v` | written | C4's `GluingKanFill.v` |
-| `CartesianTarget/GluingKanLeaves.v` | written | C4's `GluingKanLeaves.v` |
-| `CartesianTarget/GluingKanStage.v` | written | C4's `GluingKanStage.v` |
-| `CartesianTarget/GluingKanAt.v` | written | C4's `GluingKanAt.v` |
-| `CartesianTarget/GluingFormTy.v` | written | C4's `GluingFormTy.v` |
-| `CartesianTarget/GluingKanPiApp.v` | written | C4's `GluingKanPiApp.v`, with `eval_sim`'s application six conjuncts deeper |
-| `CartesianTarget/GluingPathConst.v` | written | C4's `GluingPathConst.v` |
-| `CartesianTarget/GluingFiberRel.v` | written | C4's `GluingFiberRel.v` |
-| `CartesianTarget/GluingKanTie.v` | written | C4's `GluingKanTie.v`, with C1a-Conj's `cof_le_cut` and NbeStageCases.v's `sat_csubst_dcomp` |
-| `CartesianTarget/NbeKanValidWf.v` | written | C4's `NbeKanValidWf.v`, with `cvalid_wf`'s cases at C5's new types |
-| `CartesianTarget/GluingFiberTy.v` | written | C4's `GluingFiberTy.v` |
-| `CartesianTarget/GluingContrTy.v` | written | C4's `GluingContrTy.v` |
-| `CartesianTarget/GluingKanTieValid.v` | written | C4's `GluingKanTieValid.v` |
-| `CartesianTarget/GluingKanPiLine.v` | written | C4's `GluingKanPiLine.v` |
-| `CartesianTarget/GluingKanPiPoint.v` | written | C4's `GluingKanPiPoint.v` |
-| `CartesianTarget/GluingKanPiModel.v` | written | C4's `GluingKanPiModel.v` |
-| `CartesianTarget/GluingKanPiFam.v` | written | C4's `GluingKanPiFam.v` |
-| `CartesianTarget/GluingKanPi.v` | written | C4's `GluingKanPi.v` |
-| `CartesianTarget/GluingKanSigmaFst.v` | written | C4's `GluingKanSigmaFst.v` |
-| `CartesianTarget/GluingKanSigmaFill.v` | written | C4's `GluingKanSigmaFill.v` |
-| `CartesianTarget/GluingKanSigmaSnd.v` | written | C4's `GluingKanSigmaSnd.v` |
-| `CartesianTarget/GluingKanSigma.v` | written | C4's `GluingKanSigma.v` |
-| `CartesianTarget/GluingKanPathLine.v` | written | C4's `GluingKanPathLine.v` |
-| `CartesianTarget/GluingKanPathTie.v` | written | C4's `GluingKanPathTie.v` |
-| `CartesianTarget/GluingKanPathEnd.v` | written | C4's `GluingKanPathEnd.v`, with C1a-Conj's cofibrations and NbeStageCases.v's `sat_cshift` |
-| `CartesianTarget/GluingKanPathTube.v` | written | C4's `GluingKanPathTube.v`, with NbeStageCases.v's `decide_csat` and NbeSat.v's `sat_stage_dec` |
-| `CartesianTarget/GluingKanPath.v` | written | C4's `GluingKanPath.v` |
-| `CartesianTarget/GluingKanMotive.v` | written | C4's `GluingKanMotive.v` |
-| `CartesianTarget/GluingKanGlueLine.v` | written | C4's `GluingKanGlueLine.v` |
-| `CartesianTarget/GluingKanGlueUnglue.v` | written | C4's `GluingKanGlueUnglue.v` |
-| `CartesianTarget/GluingTieUnglue.v` | written | C4's `GluingTieUnglue.v` |
-| `CartesianTarget/GluingIcomTubeAt.v` | written | C4's `GluingIcomTubeAt.v` |
-| `CartesianTarget/GluingContrParts.v` | written | C4's `GluingContrParts.v` |
-| `CartesianTarget/GluingEquivPoint.v` | written | C4's `GluingEquivPoint.v` |
-| `CartesianTarget/GluingIcomFiberPoint.v` | written | C4's `GluingIcomFiberPoint.v` |
-| `CartesianTarget/GluingElParts.v` | written | C4's `GluingElParts.v` |
-| `CartesianTarget/GluingGlueToFiber.v` | written | C4's `GluingGlueToFiber.v` |
-| `CartesianTarget/GluingEquivContr.v` | written | C4's `GluingEquivContr.v` |
-| `CartesianTarget/GluingContrExtend.v` | written | C4's `GluingContrExtend.v` |
-| `CartesianTarget/GluingKanFiber.v` | written | C4's `GluingKanFiber.v` |
-| `CartesianTarget/GluingKanGlueOn.v` | written | C4's `GluingKanGlueOn.v` |
-| `CartesianTarget/GluingIcomFiberAt.v` | written | C4's `GluingIcomFiberAt.v` |
-| `CartesianTarget/GluingWglueHcom.v` | written | C4's `GluingWglueHcom.v` |
-| `CartesianTarget/GluingWglueAt.v` | written | C4's `GluingWglueAt.v` |
-| `CartesianTarget/GluingIcomAt.v` | written | C4's `GluingIcomAt.v` |
-| `CartesianTarget/GluingFillAt.v` | written | C4's `GluingFillAt.v` |
-| `CartesianTarget/GluingComGlueAt.v` | written | C4's `GluingComGlueAt.v` |
-| `CartesianTarget/GluingComGlueAligned.v` | written | C4's `GluingComGlueAligned.v` |
-| `CartesianTarget/GluingKanGlueOff.v` | written | C4's `GluingKanGlueOff.v` |
-| `CartesianTarget/GluingKanMotiveGlue.v` | written | C4's `GluingKanMotiveGlue.v` |
-| `CartesianTarget/GluingKanMotiveHeads.v` | written | C4's `GluingKanMotiveHeads.v` |
-| `CartesianTarget/GluingKanOff.v` | written | C4's `GluingKanOff.v` |
-| `CartesianTarget/GluingKanEl.v` | written | C4's `GluingKanEl.v`, its tube read at the clauses of the cofibration's canonical form, as GluingComBool.v reads it |
-| `CartesianTarget/NbeElAbsRen.v` | written | C4's `NbeElAbsRen.v` |
-| `CartesianTarget/GluingKanCode.v` | written | C4's `GluingKanCode.v` |
-| `CartesianTarget/GluingKanMotiveEl.v` | written | C4's `GluingKanMotiveEl.v` |
-| `CartesianTarget/GluingKanMotiveLeaves.v` | written | C4's `GluingKanMotiveLeaves.v` |
-| `CartesianTarget/GluingCodeLine.v` | written | C4's `GluingCodeLine.v` |
-| `CartesianTarget/GluingCoeFunTy.v` | written | C4's `GluingCoeFunTy.v` |
-| `CartesianTarget/GluingCoeFun.v` | written | C4's `GluingCoeFun.v` |
-| `CartesianTarget/GluingComRule.v` | written | C4's `GluingComRule.v` |
-| `CartesianTarget/GluingIdSquare.v` | written | C4's `GluingIdSquare.v` |
-| `CartesianTarget/GluingIdEquiv.v` | written | C4's `GluingIdEquiv.v` |
-| `CartesianTarget/GluingEquivCodes.v` | written | C4's `GluingEquivCodes.v` |
-| `CartesianTarget/GluingEquivPair.v` | written | C4's `GluingEquivPair.v` |
-| `CartesianTarget/GluingIsEquivPoint.v` | written | C4's `GluingIsEquivPoint.v` |
-| `CartesianTarget/GluingIsEquivLine.v` | written | C4's `GluingIsEquivLine.v` |
-| `CartesianTarget/GluingCoeIsEquiv.v` | written | C4's `GluingCoeIsEquiv.v` |
-| `CartesianTarget/GluingCoeEquiv.v` | written | C4's `GluingCoeEquiv.v` |
-| `CartesianTarget/GluingComUParts.v` | written | C4's `GluingComUParts.v` |
-| `CartesianTarget/GluingComUGiven.v` | written | C4's `GluingComUGiven.v` |
-| `CartesianTarget/GluingKanUniv.v` | written | C4's `GluingKanUniv.v` |
-| `CartesianTarget/GluingComNat.v` | written | C5's `GluingComBool.v` (`rstuck_nf_of`) |
-| `CartesianTarget/GluingComGnf.v` | written | C5's `GluingComBool.v` |
-| `CartesianTarget/GluingKanGnf.v` | written | C5's `GluingKanLeaves.v` |
-| `CartesianTarget/GluingComSumEq.v` | written | C5's `GluingComNat.v` |
-| `CartesianTarget/GluingComSumNe.v` | written | C5's `GluingKanEl.v` (`gcom_el_ne`) |
-| `CartesianTarget/GluingSumPart.v` | written | C5's `GluingKanSigmaFst.v` and `NbeSumPrem.v` |
-| `CartesianTarget/GluingSumPrem.v` | written | C5's `GluingKanSigmaFst.v` (`gsig_fst_prem`) and `NbeSumPrem.v` |
-| `CartesianTarget/GluingSumOut.v` | written | C5's `NbeSumOutPart.v` and `GluingKanSigma.v` |
-| `CartesianTarget/GluingKanSum.v` | written | C5's `NbeKanSumNe.v` (`sum_kan_com`) and `GluingKanSigma.v` (`gkan_sigma`) |
-| `CartesianTarget/GluingComIdNe.v` | written | C5's `GluingComSumNe.v` (`gcom_sum_ne`) and `NbeComIdNe.v` |
-| `CartesianTarget/GluingClauseSys.v` | written | C5's `Evaluation.v` (`rbsys`), `Domain.v` (`vidcof`) and `NfOfClauses.v` (`tm_eq_clauses`) |
-| `CartesianTarget/GluingIdJoin.v` | written | C5's `GluingComSumEq.v` (`tm_eq_inj_proj`) |
-| `CartesianTarget/GluingComIdEq.v` | written | C5's `GluingComSumEq.v` (`com_sum_inj`) and `KanEquations.v` (`com_id`), after Angiuli et al., MSCS 2021, §2.16 |
-| `CartesianTarget/GluingComIdClauses.v` | written | C5's `NfOfClauses.v` (`tm_eq_clauses`) and `GluingComIdEq.v` |
-| `CartesianTarget/GluingIdPart.v` | written | C5's `GluingSumPart.v` (`gl_sum_part`, `gsp_part`, `gsp_tube`, `gsp_base`) |
-| `CartesianTarget/GluingIdClausePairs.v` | written | C5's `GluingIdPart.v` and `GluingComIdClauses.v` |
-| `CartesianTarget/GluingIdOverlap.v` | written | C5's `GluingComIdNe.v` and `GluingComIdClauses.v` (`entails_overlap`) |
-| `CartesianTarget/GluingIdSource.v` | written | C5's `GluingIdOverlap.v` (`gio_overlap`) |
-| `CartesianTarget/GluingIdEnv.v` | written | C5's `GluingSumPart.v` (`gsp_to_part`, `gsp_tube`, `gsp_base`) |
-| `CartesianTarget/GluingIdPrem.v` | written | C5's `GluingSumPrem.v` (`gsum_part_prem`) |
-| `CartesianTarget/GluingIdOut.v` | written | C5's `GluingSumOut.v` (`gsum_out`) |
-| `CartesianTarget/GluingIdCof.v` | written | C5's `NbeIdLeft.v` (`sat_vidcof`) and `NbeKanIdLaws.v` (`tube_clause_ridpair`) |
-| `CartesianTarget/GluingKanId.v` | written | C5's `NbeKanIdNe.v` (`id_kan_com`) and `GluingKanSum.v` (`gkan_sum`) |
-| `CartesianTarget/NbeUnatOfTeq.v` | written | C4's `NbeUnatOfTeq.v` |
-| `CartesianTarget/GluingKanMotiveValid.v` | written | C4's `GluingKanMotiveValid.v`; the leaves at `nat`, the empty type and unit new |
-| `CartesianTarget/GluingKanMotiveValidPi.v` | written | C4's `GluingKanMotiveValidPi.v` |
-| `CartesianTarget/GluingKanMotiveValidSigma.v` | written | C4's `GluingKanMotiveValidSigma.v` |
-| `CartesianTarget/GluingKanMotiveValidGlue.v` | written | C4's `GluingKanMotiveValidGlue.v` |
-| `CartesianTarget/GluingKanMotiveValidSumId.v` | written | C5's `GluingKanMotiveValidSigma.v` (`gkan_motv_path_parts`) |
-| `CartesianTarget/GluingKanMotiveInd.v` | written | C4's `GluingKanMotiveInd.v`; the cases at sums and identity types new |
-| `CartesianTarget/GluingKanAll.v` | written | C4's `GluingKanAll.v` |
-| `CartesianTarget/GluingS1indParts.v` | written | C4's `GluingS1indParts.v` |
-| `CartesianTarget/GluingS1indBranch.v` | written | C4's `GluingS1indBranch.v` |
-| `CartesianTarget/GluingS1indNf.v` | written | C4's `GluingS1indNf.v` |
-| `CartesianTarget/GluingS1indIh.v` | written | C4's `GluingS1indIh.v` |
-| `CartesianTarget/GluingS1Stuck.v` | written | C4's `GluingS1Stuck.v` |
-| `CartesianTarget/GluingS1indExt.v` | written | C4's `GluingS1indExt.v` |
-| `CartesianTarget/GluingS1indFill.v` | written | C4's `GluingS1indFill.v` |
-| `CartesianTarget/GluingS1indLine.v` | written | C4's `GluingS1indLine.v` |
-| `CartesianTarget/NbeS1indComPrem.v` | written | C4's `NbeS1indComPrem.v` |
-| `CartesianTarget/GluingS1indCom.v` | written | C4's `GluingS1indCom.v` |
-| `CartesianTarget/NbeS1indBaseVar.v` | written | C4's `NbeS1indBaseVar.v` |
-| `CartesianTarget/GluingS1indBase.v` | written | C4's `GluingS1indBase.v` |
-| `CartesianTarget/NbeS1indTubeVar.v` | written | C4's `NbeS1indTubeVar.v` |
-| `CartesianTarget/GluingS1indTube.v` | written | C4's `GluingS1indTube.v` |
-| `CartesianTarget/GluingS1indEnd.v` | written | C4's `GluingS1indEnd.v` |
-| `CartesianTarget/GluingS1indStuckRel.v` | written | C4's `GluingS1indStuckRel.v` |
-| `CartesianTarget/GluingS1indStuckIh.v` | written | C4's `GluingS1indStuckIh.v` |
-| `CartesianTarget/GluingS1indInd.v` | written | C4's `GluingS1indInd.v` |
-| `CartesianTarget/GluingS1indRule.v` | written | C4's `GluingS1indRule.v` |
-| `CartesianTarget/GluingBaseRules.v` | written | new: C5's `GluingSemantic.v` (`gsem_W_bool`, `gsem_bool_const`) and `GluingUniv.v` (`gsem_T_cbool`), at the natural numbers, the empty type and unit |
-| `CartesianTarget/GluingEmptyrec.v` | written | new: C5's `GluingIf.v` (`gif_ne`) and `GluingBoolParts.v` (`nf_of_bool_ne`, `genv_motive`), at the empty type |
-| `CartesianTarget/GluingNatPred.v` | written | new: C5's `NbeSemNatrecStage.v` (`nat_rel_pred`) and `GluingS1indExt.v` (`genv_s1_ext`), at the predecessor of a scrutinee of the natural numbers |
-| `CartesianTarget/GluingNatrecZero.v` | written | new: C5's `GluingS1indNf.v` (`gs1ind_sel`, `gs1ind_base`) and `GluingIf.v` (`gif_const`), at `natrec` over a scrutinee reading zero |
-| `CartesianTarget/GluingNatVar.v` | written | new: C5's `GluingEmptyrec.v` (`gl_var0_empty`, `genv_motive_empty`) and `GluingReflectVar.v` (`gout_var`), at a variable reflected at a glued type and at the natural numbers' variable |
-| `CartesianTarget/GluingNatrecStep.v` | written | new: C5's `GluingS1indBranch.v` (`gl_loop_branch`) and `NbeSemNatrecNe.v` (`natrec_step_rb`), at the step of a neutral `natrec` |
-| `CartesianTarget/GluingNatrecNe.v` | written | new: C5's `GluingIf.v` (`gif_scrut`, `gif_branch`, `gif_ne`) and `GluingBoolParts.v` (`nf_of_bool_ne`), at a `natrec` whose scrutinee reads a neutral |
-| `CartesianTarget/GluingNatrecWk.v` | written | new: C5's `GluingS1indIh.v` (`genv_drop1`, `gsem_ty_up_wk`) and `GluingWeaken.v` (`gsem_tm_wk`), at the natural numbers and at `natrec`'s step; `genv_drop1_nat` and `gsem_ty_up_wk_nat` from C5's `GluingWeakenUp.v` |
-| `CartesianTarget/GluingNatrecIh.v` | written | new: C5's `GluingS1indIh.v` (`s1ind_ih`, `s1ind_ih_nf`), at `natrec` |
-| `CartesianTarget/GluingNatrecRec.v` | written | new: C5's `GluingSemantic.v` (`gsem_tm_intro`) and `GluingS1indExt.v` (`genv_stuck_base`), at `natrec`'s recursive call |
-| `CartesianTarget/GluingNatrecSucc.v` | written | new: C5's `GluingNatrecZero.v` (`gnatrec_zero`, `gnatrec_sel`) and `NbeSemNatrecComp.v` (`csem_natrec_succ`), at `natrec` over a scrutinee reading a successor |
-| `CartesianTarget/GluingNatrecInd.v` | written | new: C5's `NbeSemNatrec.v` (`natrec_nwf`) and `GluingS1indInd.v` (`s1ind_ih_gs1`), at `natrec` |
-| `CartesianTarget/GluingNatrecRule.v` | written | new: C5's `GluingS1indRule.v` (`gsem_T_s1ind`), at `natrec` |
-| `CartesianTarget/GluingSumRules.v` | written | new: C5's `GluingBindAt.v` (`gbind_at_intro`), `GluingSigmaRules.v` (`gsem_T_pair`) and `GluingCodePath.v` (`gsem_T_cpath`), at sums' formation, injections and code; `gout_ccof`, of which the injections' `gout_sinj` is an instance, serves pairs of identity types too |
-| `CartesianTarget/GluingIdRules.v` | written | new: C5's `GluingSumRules.v` (`gsum_at_intro`, `gsem_W_sum`, `gsem_T_csum`) and `GluingPathParts.v` (`gpath_at_intro`, an endpoint's readback), at identity types: formation and the code |
-| `CartesianTarget/GluingIdPairRule.v` | written | new: C5's `GluingSumRules.v` (`gsem_T_sinj`, with `gout_ccof`, its payload's move along the model made general there) and `GluingIdRules.v` (`gsem_W_id`), at identity types: pairs |
-| `CartesianTarget/GluingSumrecHead.v` | written | new: C5's `GluingNatrecInd.v` (`natrec_ih_head`), `GluingNatPred.v` (`genv_pred`) and `GluingWeaken.v` (`genv_tail`), at a glued substitution's head at a sum |
-| `CartesianTarget/GluingSumrecInj.v` | written | new: C5's `GluingNatrecSucc.v` (`natrec_succ_model`, `natrec_ih_succ`), at `sumrec` over a head reading an injection |
-| `CartesianTarget/GluingSumrecMotive.v` | written | new: C5's `GluingNatrecStep.v` (`genv_step`) and `GluingNatrecNe.v` (the motive's normal type in `gnatrec_ne`), at a glued substitution under a reflected variable and `sumrec`'s motive at a neutral scrutinee |
-| `CartesianTarget/GluingSumrecBranch.v` | written | new: C5's `GluingNatrecStep.v` (`gl_natrec_step`), `GluingSumrecInj.v` (`sumrec_inj_model`) and `NbeSemSumrecNe.v` (`sumrec_branch_rb`), at `sumrec`'s branches at a neutral scrutinee |
-| `CartesianTarget/GluingSumrecNe.v` | written | new: C5's `GluingNatrecNe.v` (`gnatrec_ne`), at `sumrec` whose scrutinee reads a neutral |
-| `CartesianTarget/GluingWeakenUp.v` | written | new: C5's `GluingNatrecWk.v` (`genv_drop1_nat`, `gsem_ty_up_wk_nat`, `genv_step_drop`, `gsem_step_wk`), at any type under one binder |
-| `CartesianTarget/GluingSumrecNeVar.v` | written | new: C5's `GluingNatrecIh.v` (`natrec_ih_ne`, `natrec_ih_inst`, `cnf_var0`), at `sumrec` of the variable over a head reading a neutral |
-| `CartesianTarget/GluingSumrecRule.v` | written | new: C5's `GluingNatrecRule.v` (`gsem_T_natrec`, `cper_natrec_var0`), at `sumrec`, by the cases of the head (`gsum_head`) |
-| `CartesianTarget/GluingIdJHead.v` | written | new: C5's `GluingSumrecHead.v` (`gsum_head`) and `GluingIdPart.v` (`gip_part`), at a glued substitution's head at an identity type |
-| `CartesianTarget/GluingGuard.v` | written | new: C5's `GluingSemantic.v` and `GluingEnv.v` (`genv_later`), over glued substitutions guarded as `NbeSemGuard.v`'s (`cguard`) |
-| `CartesianTarget/GluingGuardCons.v` | written | new: C5's `GluingEnvExtend.v` (`genv_cons`) and `NbeSemGuard.v` (`cguard_scons`), at guarded glued substitutions |
-| `CartesianTarget/GluingGuardEnv.v` | written | new: C5's `GluingEnv.v` (`genv_cteq`, `genv_tm_cper`, `genv_ty_rel`, `genv_tm_tie`) and `GluingSemantic.v` (`gsem_tm_inst`), at guarded glued substitutions |
-| `CartesianTarget/GluingGuardPath.v` | written | new: C5's `GluingPathRules.v` (`gsem_W_path`, `gsem_T_plam`, `gsem_T_papp`), at guarded glued substitutions |
-| `CartesianTarget/GluingGuardPathParts.v` | written | new: C5's `GluingPathParts.v` (`gpath_at`, `gpath_at_intro`) and `GluingPathRules.v` (`gl_line_of`), at guarded glued substitutions |
-| `CartesianTarget/GluingGuardSigma.v` | written | new: C5's `GluingSigmaRules.v` (`gsem_T_pair`) and `NbeSemGuardSigma.v` (`cgsem_family_at`, `cgsem_pair_singleton`), at guarded glued substitutions |
-| `CartesianTarget/GluingGuardId.v` | written | new: C5's `GluingIdRules.v` (`gid_at`, `gid_at_intro`, `gsem_W_id`) at guarded glued substitutions, the path type by `GluingGuardPath.v`'s `ggsem_W_path` |
-| `CartesianTarget/GluingGuardIdPair.v` | written | new: C5's `GluingIdPairRule.v` (`gsem_T_idpair`) at guarded glued substitutions, the identity type's parts by `GluingGuardId.v`'s `ggid_at_intro`, the path's equation under the pair's cofibration asked at each guarded substitution |
-| `CartesianTarget/GluingGuardSplit.v` | written | new: C5's `GluingCof.v` (`gsem_T_split`) at guarded glued substitutions, the split's instance typed at each of them (`ggtm_eq`) and its model judgment by `NbeSemGuardSplit.v`'s `cgsem_split`; absurd hypotheses and disjunctions |
-| `CartesianTarget/GluingGuardCom.v` | written | new: C5's `GluingComRule.v` (`gsem_com_prem`, `gsem_com_at`) at guarded glued substitutions, the composition's instance typed at each of them (`ggtm_eq`), its tube, base and model by guarded judgments (`NbeSemGuardCom.v`'s `cgsem_com_prem`), the line's gluing, validity and Kan predicate at guarded instances hypotheses; part (n5d5e4c3f1) of `docs/plans/c5-norm.md` |
-| `CartesianTarget/GluingGuardComLine.v` | written | new: C5's `GluingComRule.v` (`genv_kvalid`, `gsem_com_of_kan`) at guarded glued substitutions: the line valid at each of them from its `cgline_lvl` (`ggenv_kvalid`), the composition glued where its line is glued at guarded instances, its model judgment by `NbeSemGuardCom.v`'s `cgsem_com_line` and its Kan predicate by `GluingKanAll.v`'s `gkan_all` (`ggsem_com_line`), and along a family's instance under the binder (`ggsem_com_subst1`); part (n5d5e4c3f2) of `docs/plans/c5-norm.md` |
-| `CartesianTarget/GluingGuardDsubst.v` | written | new: C5's `GluingWeaken.v` (`genv_dshift`, `gsem_tm_dshift`) at guarded glued substitutions and every substitution of dimensions: such a substitution at an instance of the guard is one at the guard, at the composed stage (`ggenv_dsubst`, with `GluingGuardEnv.v`'s `csub_per_dctx` conversely), and the guarded judgments of types and terms and the equations at every guarded instance carried along it (`ggsem_ty_dsubst`, `ggsem_tm_dsubst`, `ggtm_eq_dsubst`) and under a dimension binder; part (n5d5e4c3g1) of `docs/plans/c5-norm.md` |
-| `CartesianTarget/GluingGuardSdata.v` | written | new: C5's `NbeSemGuardSdata.v` at guarded glued substitutions: the data of a pair with the type and ends judged at `P :: Γ`, the path's guarded gluing judgment and its constancy under the pair's cofibration at each guarded instance (`ggsdata`), `ScontrData.v`'s `sdata` at each guarded instance, the path's instances and the data under a dimension binder; part (n5d5e4c3g2) of `docs/plans/c5-norm.md` |
-| `CartesianTarget/GluingGuardSgen.v` | written | new: C5's `NbeSemGuardSgen.v` at guarded glued substitutions: the tube of `scontr` by `GluingGuardSplit.v`'s `ggsem_T_split`, its instances typed by `ScontrLine.v`, and `sgen_line` by `GluingGuardComLine.v`'s `ggsem_com_line`; part (n5d5e4c3g2) of `docs/plans/c5-norm.md` |
-| `CartesianTarget/GluingGuardScontr.v` | written | new: C5's `NbeSemGuardScontr.v` at guarded glued substitutions: the path of `sgen_line` at a dimension by `GluingGuardPath.v`'s `ggsem_T_plam`, the pair at it in the singleton type by `GluingGuardIdPair.v`'s `ggsem_T_idpair` and `GluingGuardSigma.v`'s `ggsem_T_pair_singleton`, and `scontr_path` by `ggsem_T_plam`, its ends at each guarded instance by `ScontrTyping.v`'s `sgen_pair_end0` and `sgen_pair_end1`; part (n5d5e4c3g3) of `docs/plans/c5-norm.md` |
-| `CartesianTarget/GluingGuardTransport.v` | written | new: C5's `NbeSemGuardTransport.v` at guarded glued substitutions: conversion of the guarded gluing judgment along types equal in the guarded model, after `GluingSemantic.v`'s `gsem_conv`; a guarded path's ends and its application under the binder; `transport` along a guarded path by `GluingGuardComLine.v`'s `ggsem_com_subst1`, its instance typed by `TransportTyping.v`'s `has_ty_transport`, and moved to the path's end by `cgsem_transport_cong`; part (n5d5e4c3g4) of `docs/plans/c5-norm.md` |
-| `CartesianTarget/GluingGuardIdJ.v` | written | new: C5's `NbeSemGuardIdJ.v` at guarded glued substitutions: `idJ_pair` glued as `transport` along `scontr_path` by `GluingGuardTransport.v`'s `ggsem_transport`, its start `(a1, refl a1)` glued by the unguarded rules, its end by the guarded rule of pairs, its tube by the path's constancy under the pair's cofibration at each guarded instance (after `TransportTyping.v`'s `has_ty_idJ_pair`) and at every substitution of dimensions; part (n5d5e4c4a) of `docs/plans/c5-norm.md` |
-| `CartesianTarget/GluingGuardIdJUnder.v` | written | new: C5's `NbeSemGuardWk.v` at guarded glued substitutions: a pair's data weakened past its path's type guarded by its cofibration, the head as the path (`ggsdata_wk`), and `idJ_under` glued by `GluingGuardIdJ.v`'s `ggsem_idJ_pair` at that data, the motive weakened under its binder by `GluingWeakenUp.v`; part (n5d5e4c4b) of `docs/plans/c5-norm.md` |
-| `CartesianTarget/GluingStageCtx.v` | written | new: C5's `GluingGuardDsubst.v`'s `genv_dsubst` run backwards: a glued substitution at a stage is one at the stage's instance of its context and cofibrations at the identity stage (`genv_dctx`), each variable's gluing moved to the type's instance (`gl_dctx`); part (n5d5e4c4c1) of `docs/plans/c5-norm.md` |
-| `CartesianTarget/GluingGuardRead.v` | written | new: C5's `NbeSemIdJRead.v`'s `cguard_read` over glued substitutions: a glued substitution whose head reads a pair gives, at the stage's instance of the context, the tail extended by the pair's path guarded by the read cofibration at the constant path (`ggenv_read`, by `GluingGuardCons.v`'s `ggenv_cons`), and with `GluingIdJHead.v`'s `gid_head` the head a pair so guarded or a neutral (`gid_head_guard`); part (n5d5e4c4c2a) of `docs/plans/c5-norm.md` |
-| `CartesianTarget/NbeSemIdJGuard.v` | written | new: C5's `NbeSemIdJStage.v` (`cper_idJ_stage`) and `GluingSumrecInj.v` (`sumrec_inj_model`): at the identity substitution, the guarded instance of `idJ_under` at a scrutinee's read path typed at the motive's instance at the scrutinee and related to `idJ` there (`idJ_guard_model`); C4 has no identity types |
-| `CartesianTarget/GluingIdJPair.v` | written | new: C5's `GluingSumrecInj.v` (`sumrec_ih_inj`) for `idJ` at a scrutinee reading a pair, glued through `GluingGuardIdJUnder.v`'s `ggsem_idJ_under` at the stage's instance and `J`'s computation at the read pair (`gidJ_pair`), and `GluingGuardDsubst.v` for the unguarded judgments at a stage's instance (`gsem_ty_dsubst`, `gsem_tm_dsubst`); C4 has no identity types |
-| `CartesianTarget/GluingIdJMotive.v` | written | new: C5's `GluingSumrecMotive.v` (`gsumrec_motive`) and `GluingSumrecBranch.v` (`gsumrec_branch`) for `idJ` at a scrutinee reading a neutral: the motive read back under the variable `vsing` reflects at the neutral's closure (`gidJ_motive`, by `NbeIdJVar.v`'s `cper_sing_reflect` and `NbeSemIdJNe.v`'s `crbty_vsing`), and the base case at the motive under the pair of the neutral's right end and its reflexivity (`gidJ_base`, by `cper_pair_refl_end`), each with the normal form it is related to; C4 has no identity types |
-| `CartesianTarget/GluingIdJNe.v` | written | new: C5's `GluingSumrecNe.v` (`gsumrec_ne`) for `idJ` at a scrutinee reading a neutral: the endpoints' type's and endpoints' normal forms (`gid_inst_nf`), the glued substitution extended by the pair of the neutral's left end and the scrutinee, related to the pair of the identity type's left end and the scrutinee (`genv_idJ_pair`, by `NbeIdJVar.v`'s `cper_cjpair`), and the neutral `idJ` reflected there and crossed to the type's instance (`gidJ_ne`, by `NbeNeIdJ.v`'s `rcof_idJ_ne`); C4 has no identity types |
-| `CartesianTarget/GluingIdJRule.v` | written | new: C5's `GluingSumrecRule.v` (`gsem_T_sumrec`) at `idJ`, by the cases of the head (`gid_head_guard`): at a pair `gidJ_pair`, its model premises from NbE's `cfundamental`; at a neutral `gidJ_ne` |
-| `CartesianTarget/GluingFundamental.v` | written | here, after C4's `GluingFundamental.v`: the fundamental lemma of the gluing family, each case by its rule's semantic lemma, the motive at a Glue type holding its parts' judgments and at an identity type its endpoints', with the cases of C5's new types |
-| `CartesianTarget/Soundness.v` | written | C4's `Soundness.v`, `genv_vars`, `nf_of_norm`, `nfty_of_normty`, `tm_eq_norm` and `ty_eq_normty`, a variable's gluing by C5's `GluingNatVar.v` (`gl_var`) |
-| `CartesianTarget/FaceNormalization.v` | written | C4's `FaceNormalization.v`, its faces the choices of C1a-Conj's `Decision.v` and their unifiers C1a-Conj's `face_unifier` (`Unifiers.v`), satisfying the hypotheses by C5's `csat` |
-| `CartesianTarget/UaTyping.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Example 8 (p. 14), the path of an equivalence by Glue, at C5's codes with its two faces one disjunction |
-| `CartesianTarget/UaWeakGlue.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, the proof of Theorem 9 (p. 16), its element as a weak glue with a path tube and its path as the filling of its composition, the fiber element a premise and the paths ending at the base; proofs after `LibCubical/WeakGlueTypingRow.v`'s for `wglue` and `LibCubical/FillTypingRow.v`; part (u1) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaUnglue.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, the proof of Theorem 9 (p. 16) at ψ false, with Lemmas 5 and 7 (pp. 12–13): `unglue` as a function from a Glue type to its base, and the centre of its fiber, the weak glue of `UaWeakGlue.v` at the centre of the equivalence's fiber; the first half of part (u2) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaFiberExtend.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, the proof of Theorem 9 (p. 16) with Lemma 7 (p. 13) at any cofibration: a partial element of `unglue`'s fiber extended to a total one, by `UaWeakGlue.v`'s weak glue with the contraction of the equivalence's fiber extended as LibCubical's `contr_extend`, or at any element of that fiber extending it; part (u2b), its `fib_glue` part (u3a) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaUnglueEquiv.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Theorem 9 (p. 16) by the converse of Lemma 7 (p. 13) and the proof of Lemma 5 (p. 12): `unglue` an equivalence, its contraction the line of `UaFiberExtend.v`'s extension at `(i = 0) ∨ (i = 1)`, split as `UaTyping.v`'s line; the centre that of `UaUnglue.v`; part (u2b) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaUnglueFace.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Section 7.2 (p. 16), `unglue` extending the equivalence where the Glue type's cofibration holds, and footnote 11 (p. 32): the faces there of `unglue`, its fiber, `UaWeakGlue.v`'s pair and `UaUnglue.v`'s centre; part (u3a) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaContrExt.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, footnote 11 (p. 32), Theorem 9 (p. 16) and Lemma 5 (p. 12): the contraction of `unglue`'s fiber that is the equivalence's own where the cofibration holds, `UaFiberExtend.v`'s `fib_glue` at the equivalence's contraction path; part (u3a) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaUnglueEquivExt.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Theorem 9 (p. 16) as footnote 11 (p. 32) gives it, extending `f.2`: `unglue` an equivalence by `UaUnglueEquiv.v`'s proof at `UaContrExt.v`'s contraction, equal to the given equivalence where the cofibration holds, by Π's and Σ's η; part (u3b) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaEquivSig.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, the proof of Corollary 10 (p. 16) with footnote 11 (p. 32): a partial element of `Σ (X : U l), Equiv (El X) (El b)` extended by the Glue code and `UaUnglueEquivExt.v`'s equivalence, equal to it on its cofibration; part (u3c) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaEquivSigContr.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Corollary 10 (p. 16) by the proof of Lemma 5 (p. 12): `Σ (X : U l), Equiv (El X) (El b)` contractible, its contraction the line of `UaEquivSig.v`'s extension at `(i = 0) ∨ (i = 1)`, split as `UaTyping.v`'s line; part (u3c) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaContrProp.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, §5.1 (p. 12): the operation `contr p [φ ↦ u]` and the proof of Lemma 5, applied to a proof of contractibility with a partial one's parts added to its cofibration, so that the result extends the partial proof; pointwise at `is_equiv`; part (u4a) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaFunLine.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, the term `glue [φ ↦ t] u` of §6.1 (p. 13) in the Glue type of Example 8 (p. 14): at `ua`'s dimension, the function `x ↦ glue [(i = 0) ↦ x, (i = 1) ↦ e x] (e x)`, the identity at `i = 0` and `e`'s function at `i = 1`; part (u4b1) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaEquivLine.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, §5.1 (p. 12), the extension `contr p [φ ↦ u]` of a partial proof of contractibility, and Example 8 (p. 14): at `ua`'s dimension, the proof that `UaFunLine.v`'s function is an equivalence, the coercion from `i = 0` of the identity's corrected at `(i = 0) ∨ (i = 1)`, and the line of equivalences from the identity to `e`; part (u4b2) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaEquivSigLeft.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, the proof of Corollary 11 (p. 16), that `(X : U) × Equiv A X` is contractible, and Example 8 (p. 14): `Σ (X : U l), Equiv (El b) (El X)` contractible, its contraction to `y` the line of pairs of `ua b (fst y) (snd y)`'s code and `UaEquivLine.v`'s line of equivalences; part (u4c) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaPathId.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, §9.1 (p. 24), the identity type's elements `(ω, φ)` and its remark that contractibility by paths and by identity types agree: a path `p` as `idpair ⊥ p`, an element of an identity type as a path by J, and contractibility by paths as by identity types; part (u5a) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaIdRound.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, §9.1 (p. 24), the identity type's elements `(ω, φ)`, a path marked constant where `φ` holds, and J's equation at `refl` (Angiuli et al., MSCS 31, 2021, §2.16, p. 454): an element `q` of an identity type joined to `path_to_id (id_to_path q)` by J, from the line `i ↦ (refl, i = 1)`; part (u5b1) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaFiberContr.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, §3.2 (p. 7), singletons contractible, here the fibre of the identity over a point contracted by C5's composition (`IdentityEquiv.v`'s contraction) rather than by a connection; for part (u5b2) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaPathRound.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, §3.2 (pp. 6-7), a function applied along a path, and §4.6 (p. 12), path elimination from transport and contractible singletons: a path `p` joined to `id_to_path (path_to_id p)` by transport along the fibre's contraction, from `id_to_path` applied along `UaIdRound.v`'s line; part (u5b2) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaRetract.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, Appendix B, the second proof of Corollary 26 (p. 33), a retract of a contractible type contractible, here by paths, with paths composed by C5's transport; for part (u5b3) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaFiberId.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, §9.1 (p. 24), identity types and path types equivalent: the fibre of a function by identity types, D5's with its ends kept, beside the fibre by paths; part (u5b3) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaFiberMaps.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, §9.1 (p. 24): the maps between the fibres by paths and by identity types, pointwise `path_to_id` and `id_to_path`, with their renaming and computation; part (u5b3) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaFiberRound.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, §9.1 (p. 24): each map between the fibres after the other joined to the identity, by `UaIdRound.v`'s and `UaPathRound.v`'s round trips in the second component; part (u5b3) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaEquivId.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, §9.1 (p. 24), a type contractible by paths if, and only if, by identity types: here for the fibres, each a retract of the other, giving maps both ways between C5's `is_equiv` and D5's `isEquiv` with its ends kept; part (u5b3) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaIdExt.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, §5.1 (p. 12), the operation `contr p [φ ↦ u]` as `UaContrProp.v` follows it, and §9.1 (p. 24), identity and path types equivalent: a partial proof of contractibility by identity types extended, in `Id A x y` by a composition along `UaIdRound.v`'s round trip, then at Σ, pointwise and at D5's `isEquiv` with its ends kept; part (u5b4) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaEquivIdSig.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, §9.1 (p. 24), the identity types: D5's `Equiv` with its ends kept, with its fibres and contractibility by identity types, and `Σ (X : U l)` of it, their substitution, renaming, dimension shift and well-formedness; part (u5b5) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaEquivIdEq.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, §9.1 (p. 24), the identity types: D5's `isEquiv`, its ends kept, at equal codes and functions, and the triples of a code, a function and a proof by identity types, typed and congruent; part (u5b5) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaEquivIdContr.v` | written | Cohen, Coquand, Huber and Mörtberg, arXiv 1611.02108v1, the proof of Corollary 11 (p. 16), `(X : U) × Equiv A X` contractible, and §9.1 (p. 24), the identity types: `UaEquivSigLeft.v`'s contraction mapped to D5's `Equiv` with its ends kept and corrected at its ends by `UaIdExt.v`, so D5's `UA l` with its ends kept has a closed term, `ua_id l`; the translation exchanges the ends; part (u5b5) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaIdSym.v` | written | The Univalent Foundations Program, Homotopy Type Theory, first edition, Lemma 2.1.1 (p. 62), the inverse of a path by induction, with `refl⁻¹ ≡ refl`: an element of an identity type reversed by C5's J over the singleton; part (t5a) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaIdSymSym.v` | written | The Univalent Foundations Program, Homotopy Type Theory, first edition, Lemma 2.1.4 (iii) (p. 66), `(p⁻¹)⁻¹ = p` by induction, here a path of C5's path type, and Lemma 2.2.1 (p. 71), a function applied along a path: `id_sym` after itself joined to the identity by J, and `id_sym` along a path; part (t5b) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaPathRid.v` | written | `UaPathId.v`, `UaIdRound.v`, `UaPathRound.v` and `UaEquivId.v`, whose headers give the sources, with each identity type reversed by `UaIdSym.v`'s `id_sym`: the maps between paths and reversed identity types, their renaming and substitution, their round trips, and contractibility both ways; part (t5b) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaFiberRid.v` | written | `UaFiberId.v` and `UaFiberMaps.v`, whose headers give the sources, with each identity type reversed by `UaPathRid.v`'s maps: the fibre by reversed identity types and its maps to and from the fibre by paths; part (t5c) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaFiberRidRound.v` | written | `UaFiberRound.v`, whose header gives the source, with each identity type reversed by `UaPathRid.v`'s maps: the round trips of the maps between the fibre by paths and the fibre by reversed identity types; part (t5c) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/UaEquivRid.v` | written | `UaEquivId.v`, whose header gives the source, with each identity type reversed by `UaPathRid.v`'s maps: the fibres contractible together, and maps both ways between `is_equiv` and its form by reversed identity types; part (t5c) of `docs/plans/d4-d5-cons.md` |
-| `CartesianTarget/RowConsistency.v` | written | The reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"), as C4's `RowConsistency.v`: the row of `RowTyping.v` with C5's booleans, its normalization function, completeness theorem and its computations, for `LibCubical/ConsistencyRow.v` |
-| `CartesianTarget/Consistency.v` | written | here, following C4's `Consistency.v`: non-degeneracy from the completeness of normalization by evaluation, `LibCubical/ConsistencyRow.v`'s `Make` at C5's row of consistency; part (a) of C5's Cons |
-| `CartesianTarget/ConsistencyWritten.v` | written | here, following C5's `DomainCom.v` and `Evaluation.v`, whose readback of stuck compositions it states: the shape `wr` of what readback writes at a neutral, a stuck composition's failed readback test (`stuck_ok`) over its entries (`sys_ents`); part (w1) of `docs/plans/c5-cons.md` |
-| `CartesianTarget/ConsistencyCanon.v` | written | here, following C5's `Consistency.v` through LibCubical's `ConsistencyRow.v`, whose argument it repeats at the natural numbers and sums: canonical normal forms at the types of stuck compositions (`nf_canon`), and canonical forms of different heads not equal in the empty context (`canon_head_eq`); part (w1) of `docs/plans/c5-cons.md` |
-| `CartesianTarget/ConsistencyFace.v` | written | here, following C1a-Conj's `Normal.v` and `Unify.v` and C5's `kan_ok`: the unifier of a clause of a shifted cofibration fixes the direction (`face_mgu_shift`), and a stuck composition's canonical entries agree in head with its canonical base (`com_face_head`); part (w1) of `docs/plans/c5-cons.md` |
-| `CartesianTarget/ConsistencyClosed.v` | written | here, following C5's `NfOf.v` and `NfOfInv.v`: no neutral normal form in the empty context of the shape readback writes (`closed_ne_none`, `closed_empty_none`); part (w1) of `docs/plans/c5-cons.md` |
-| `CartesianTarget/ConsistencyWrReadings.v` | written | here, following C5's `Domain.v`: readings whose terms readback writes (`rwr`), kept by Domain.v's constants and operations and lifts; part (w2a) of `docs/plans/c5-cons.md` |
-| `CartesianTarget/ConsistencyWrStuck.v` | written | here, following C5's `DomainCom.v`: its stuck compositions at bool, the natural numbers and the empty type give written readings (`rwr_stuck`, `rwr_stuck_nat`, `rwr_stuck_empty`); part (w2a) of `docs/plans/c5-cons.md` |
-| `CartesianTarget/ConsistencyWrStmt.v` | written | here, following C5's `Evaluation.v` and `EvalStageExt.v`: the evaluator's invariant on written terms at a fuel (`ws_at`, `ws_at_0`), and its steps at reflection, projections, application, paths, unglue and the eliminators; part (w2a) of `docs/plans/c5-cons.md` |
-| `CartesianTarget/ConsistencyWrCom.v` | written | here, following C5's `Evaluation.v`: the steps of the evaluator's invariant on written terms at `vcom_el`, `vcom_sum` and `vcom_id`, a neutral composition's failed readback test by its base or by a clause of its tube (`stuck_of_base`, `stuck_of_clauses`); part (w2) of `docs/plans/c5-cons.md` |
-| `CartesianTarget/ConsistencyWrEval.v` | written | here, following C5's `Evaluation.v`: the steps of the evaluator's invariant on written terms at `eval`, `readback` and `readback_code`, the invariant at every fuel (`ws_at_all`), and every term `norm` writes written (`wr_norm`); part (w2) of `docs/plans/c5-cons.md` |
-| `CartesianTarget/ConsistencyEmpty.v` | written | here, following the route of `docs/process/decisions.md`'s entries of 2026-11-19 on C5's consistency: no closed term of the empty type (`consistency_empty`), from `Soundness.v`'s `nf_of_norm`, `wr_norm` and `ConsistencyClosed.v`'s `closed_empty_none`; part (w3) of `docs/plans/c5-cons.md` |
+| `CartesianTarget/Abstraction.v` | written | Written here, following C4's Abstraction.v (CartesianUniverses), with the parts of sums and identity types. |
+| `CartesianTarget/CircleTyping.v` | written | Written here, following C4's CircleTyping.v (CartesianUniverses), whose statements and proofs hold unchanged over C5's judgments, and through it for the rules of the circle of Sterling and Angiuli, Normalization for Cubical Type Theory, LICS 2021, arXiv 2101.11479v2, Fig. 2 (p. 4), and the equation of [ind_S1] on [hcom_S1] that their Fig. 11 (p. 21) implements on [fhcom], to which Fig. 10 takes [hcom_S1], Fig. 2's caption leaving the syntactic rule to their reference [9], whose right side KanEquations.v's [s1ind_com] states. That right side is typed as C2's right sides of [com] are (ComPiSigmaTyping.v, CartesianGlue): its line is the motive at the filling of the composition, which is the tube on [α] (FillTyping.v's [fill_tube]), the base at [r] ([fill_base]) and the composition at [r'] ([ComLaws.v]'s [fill_dsubst1]). |
+| `CartesianTarget/CodeInversion.v` | written | Written here, following C3's [TypingInversion.v] (CartesianCircle), whose inversions of [com], [if] and [tsplit] take the same form, for the codes of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.12 (pp. 449–450), with D3's codes (MLTTUniverses' [DeclarativeTyping.v]). |
+| `CartesianTarget/CodeOrder.v` | written | Written here, following C4's ReadingOrder.v (CartesianUniverses), by cases on C5's order on readings (FuelOrder.v's [rle] and [vle]). C5's ReadingOrder.v states other laws, over any order on readings. |
+| `CartesianTarget/CofStability.v` | written | Written here, following the admissible weakening, exchange and substitution for cofibrations of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.4, p. 439; C4's [CofStability.v] (CartesianUniverses), with the rules of the new types and the equality of cofibrations of [E_idpair]. |
+| `CartesianTarget/ComGlue.v` | written | Written here: the definitions of `LibCubical/ComGlue.v`, whose header gives their sources, at C5's row. |
+| `CartesianTarget/ComGlueLaws.v` | written | Written here: the lemmas of `LibCubical/ComGlueLaws.v`, whose header gives their sources, at C5's row of laws. |
+| `CartesianTarget/ComGlueTyping.v` | written | Written here, following C4's ComGlueTyping.v (CartesianUniverses), whose statements and proofs hold unchanged over C5's judgments, and through it C2's ComGlueTyping.v (CartesianGlue), itself written for the equation of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.7 ([adjust_com], p. 443) and §2.11 (pp. 448–449), which defines it from [adjust_com] and the incoherent composition [icom], argues in prose that the parts of [icom] are typed, and gives no derivation that the right side has the left side's type. The tube of the incoherent composition is the left side's tube at [r'] and its base where [r = r']; there the [unglue]s of the base at [r] and at [r'] are equal, by [TypingInversion.v]'s argument for a term under the line's cofibration. Where [∀z.α] holds, the line is [T] all along. The proofs are LibCubical's, taken at this rung's row ([RowComGlueTyping.v]) by the functor of LibCubical's [ComGlueTypingRow.v]. |
+| `CartesianTarget/ComLaws.v` | written | Written here, following Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version: filling is the paper's in §2.7, p. 442, the Kan equations of Σ and Π types are the paper's in §2.8, p. 445, and §2.9, p. 446, and that of path types in §2.10, p. 447; the equation of the eliminator of the circle on a composition is the one that Sterling and Angiuli, arXiv 2101.11479v2, Fig. 11 (p. 21), implement on the model's [fhcom], to which their Fig. 10 takes [hcom_S1], with their one family on [i = r ∨ φ] given as a tube and a base ([KanEquations.v]'s [s1ind_com]); C4's [ComLaws.v] (CartesianUniverses), over C5's terms. |
+| `CartesianTarget/ComPathTyping.v` | written | Written here, following C4's ComPathTyping.v (CartesianUniverses), and through it C2's (CartesianGlue) and C1c's (CartesianPiSigma), whose statements and proofs hold unchanged over C5's judgments, for the equation of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.10 (p. 447). At the start of the composition the tube is the base: on [α] by the left side's agreement with its base, on [x = 0] and [x = 1] because the base is a path with the line's endpoints. At [x = 0] and [x = 1] the composition is its tube, so [com_path] has the endpoints of the left side's type. The proofs are LibCubical's, taken at this rung's row ([RowComPathTyping.v]) by the functor of LibCubical's [ComPathTypingRow.v]. |
+| `CartesianTarget/ComPiSigmaSteps.v` | written | Written here, following C4's ComPiSigmaSteps.v (CartesianUniverses), and through it C3's (CartesianCircle), C2's (CartesianGlue) and C1c's (CartesianPiSigma), whose statements and proofs hold unchanged over C5's judgments, for the equations of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.8 (Σ, p. 445) and §2.9 (Π, p. 446), by their β rules. |
+| `CartesianTarget/ComPiSigmaTyping.v` | written | Written here, following C4's ComPiSigmaTyping.v (CartesianUniverses), and through it C2's (CartesianGlue) and C1c's (CartesianPiSigma), whose statements and proofs hold unchanged over C5's judgments, for the equations of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.7 (filling, p. 442), §2.8 (Σ, p. 445) and §2.9 (Π, p. 446), which state them with the typing of their left sides only. The paper says why the second component of [com_sigma] has its type (p. 445): the filler is [fst b] at [r], [fst t] on [α], and the first component at [r']; and why the base of the [com] in [com_pi] does (p. 446): at [r] the filler is the coercion of [a] to [r]. At [r'] it is [a] itself, so the body has the codomain at [a]. |
+| `CartesianTarget/ComU.v` | written | Written here: the definitions and lemmas of `LibCubical/ComU.v`, whose header gives their sources, at C5's row of laws. |
+| `CartesianTarget/ComUTyping.v` | written | Written here, following Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.12 (p. 450), where [e] is [e'] transported along the line of [isEquiv(λx.coe^{z:r'→z'}_T(x))], "which agrees with [e'] under [r = r'] as required". |
+| `CartesianTarget/Computations.v` | written | Written here, following C4's Computations.v (CartesianUniverses), which holds unchanged over C5's readings. |
+| `CartesianTarget/Consistency.v` | written | Written here, following C4's Consistency.v (CartesianUniverses), which follows C3's, C2's and C1c's, and the experiment "Consistency from Dec, on C1c" (docs/experiments/consistency-from-dec.md). The theorem and its proof are LibCubical's, taken at this rung's row of consistency ([RowConsistency.v]) by the functor of LibCubical's [ConsistencyRow.v]. |
+| `CartesianTarget/ConsistencyCanon.v` | written | Written here, following C5's Consistency.v, through LibCubical's ConsistencyRow.v, whose argument it repeats at the natural numbers and sums. |
+| `CartesianTarget/ConsistencyClosed.v` | written | Written here, following C5's NfOf.v, whose relations it inverts, and NfOfInv.v, whose inversion by heads it uses. |
+| `CartesianTarget/ConsistencyEmpty.v` | written | Written here, following the route of docs/process/ decisions.md's entries of 2026-11-19 on C5's consistency. |
+| `CartesianTarget/ConsistencyFace.v` | written | Written here, following C1a-Conj's Normal.v and Unify.v, whose normal forms and unifiers it bounds, and C5's typing of a composition ([kan_ok]). |
+| `CartesianTarget/ConsistencyWrCom.v` | written | Written here, following C5's Evaluation.v, whose compositions at sums, identity types and decodings it follows. |
+| `CartesianTarget/ConsistencyWrEval.v` | written | Written here, following C5's Evaluation.v, whose mutual block it follows clause by clause. |
+| `CartesianTarget/ConsistencyWrReadings.v` | written | Written here, following C5's Domain.v, whose readings and operations it follows clause by clause. |
+| `CartesianTarget/ConsistencyWrStmt.v` | written | Written here, following C5's Evaluation.v, whose mutual block it states function by function, as EvalStageExt.v's [eval_vrel] does. |
+| `CartesianTarget/ConsistencyWrStuck.v` | written | Written here, following C5's DomainCom.v, whose compositions it follows. |
+| `CartesianTarget/ConsistencyWritten.v` | written | Written here, following C5's DomainCom.v and Evaluation.v, whose readback of stuck compositions it states. |
+| `CartesianTarget/ConstSystems.v` | written | Written here, following C4's ConstSystems.v (CartesianUniverses), whose side conditions these are, over C5's terms, with those of the composition's equations at [nat], the sums and the identity types of [Typing.v]. |
+| `CartesianTarget/ContextLaws.v` | written | Written here, following Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.3 (dimension substitution, p. 436) and §2.6 (the weakening and exchange of term variables, p. 441, whose renamings between contexts these laws serve; the paper states no law of contexts); C4's [ContextLaws.v] (CartesianUniverses), over C5's types. |
+| `CartesianTarget/CtxConv.v` | written | Written here, following C4's CtxConv.v (CartesianUniverses), and through it C1c's CtxConv.v (CartesianPiSigma), whose statements and proofs hold unchanged over C5's judgments; and through it Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, MSCS 31, 2021, published version, §2.4 (equality reflection for dimensions, p. 439), from which DimConv.v derives that a type equals its image under [θ]. The proof substitutes each variable for itself, typed through that equality (Substitution.v). |
+| `CartesianTarget/Determinism.v` | written | Written here, following Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (p. 2), which states that its reduction is deterministic; the second part of C4's [SubjectReduction.v] (CartesianUniverses), with the rules of C5's new types. |
+| `CartesianTarget/DimConv.v` | written | Written here, following C4's DimConv.v (CartesianUniverses), with the rules of the new types, and through it Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.3 (dimension substitution, p. 436) and §2.4 (cofibrations, pp. 439–440), whose equality reflection (p. 439), with the congruence rules it gives for [r = r'] (p. 440), makes an entailed equation of dimensions an equality of the judgments that mention them; and Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, the observation before Remark 4.18 (p. 23), that in [Γ, α] the substitution [ᾱp] is the identity up to judgmental equality, of which the theorem here is the analogue, and which the remark uses to recover a judgment under a restriction from its instances. |
+| `CartesianTarget/DimStability.v` | written | Written here, following the admissible weakening, exchange and substitution for the dimension context of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.3, p. 436; C4's [DimStability.v] (CartesianUniverses), with the rules of the new types. |
+| `CartesianTarget/Domain.v` | written | Written here, following C4's Domain.v (CartesianUniverses), whose readings and departures this file keeps. Departures for C5: - Natural numbers are read as normal forms ([RNf]), as booleans are, so that a stuck composition at [nat] is a normal form. - An injection is read as [RInl] or [RInr]; a neutral at a sum is [RNe], which holds the sum's summands, since [sumrec] does not name them and its branches bind a variable of those types. - An element of an identity type is read as [RIdPair], its cofibration at the stage and its path; a neutral is [RNe], which holds the type's endpoints, since [idJ] does not name them. The compositions read as normal forms are in [DomainCom.v]. |
+| `CartesianTarget/DomainCom.v` | written | Written here, following C4's Domain.v (CartesianUniverses), with these departures for C5: natural numbers are read as normal forms, and the systems of a stuck composition are read over the clauses of the normal form of its canonical cofibration (C1a-Conj's [ccanon]), since C5's [NormalForms.v] reads them so, an absurd clause holding [abort]. |
+| `CartesianTarget/ElimEqTyping.v` | written | Written here. The rules are C5's [E_natrec], [E_sumrec] and [E_idJ] ([Typing.v]); the form follows the case of [E_if] in C4's [Presupposition.v] (CartesianUniverses). |
+| `CartesianTarget/EquivTyping.v` | written | Written here, for the definitions of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.7 (pp. 442–443); C4's [EquivTyping.v] (CartesianUniverses), whose statements and proofs hold unchanged over C5's judgments. |
+| `CartesianTarget/Equivalences.v` | written | Written here: the definitions of `LibCubical/Equivalences.v`, whose header gives their sources, at C5's row. |
+| `CartesianTarget/EvalExamples.v` | written | Written here, following C4's EvalExamples.v (CartesianUniverses), with the equations of C5's Typing.v ([E_natrec_succ], [E_sumrec_inl], [E_unit_eta], [E_com_zero], [E_com_succ], [E_idJ_pair]). |
+| `CartesianTarget/EvalRen.v` | written | Written here, following C4's EvalRen.v (CartesianUniverses), and through it Abel, Normalization by Evaluation: Dependent Types and Impredicativity, habilitation thesis, LMU München, §3.2 (p. 21), whose evaluation and readback rename nothing, its readback naming variables by de Bruijn levels, so the commutation with renaming is not from it; with the cases of C5's new types and eliminators, whose neutral forms are renamed by their binders. |
+| `CartesianTarget/EvalSimilar.v` | written | Written here, following C4's EvalSimilar.v (CartesianUniverses), with the cases of C5's new types and eliminators, and through it C2's, C1c's and C1b's EvalSubst.v (CartesianPaths), by induction on the fuel. Neither renaming nor substitution of dimensions changes the shape of a term, so both sides use the same fuel. The composition of payloads at a sum and an identity type holds a type [part_ty], renamed past its two new variables. |
+| `CartesianTarget/EvalStage.v` | written | Written here, following C4's EvalStage.v (CartesianUniverses), with the cases of C5's new types and eliminators. As C4's, it is by induction on the fuel, and only evaluation needs it, the other functions working at one stage, where EvalStageExt.v's [eval_vrel] suffices. |
+| `CartesianTarget/EvalStageExt.v` | written | Written here, following C4's EvalStageExt.v (CartesianUniverses), with the cases of C5's new types and eliminators. |
+| `CartesianTarget/EvalSubstOrder.v` | written | Written here, following C4's EvalSubstOrder.v (CartesianUniverses), with the cases of C5's new types, eliminators and compositions (Fuel.v's and EvalSimilar.v's order of cases). A composition at a sum or an identity type holds its type in variables past two new binders, so [part_ty_sub] and [part_tm_sub] move its substitution past them. |
+| `CartesianTarget/EvalSubstSup.v` | written | Written here, following C4's EvalSubstSup.v (CartesianUniverses), with the cases of C5's new types, eliminators and compositions, as in EvalSubstOrder.v. |
+| `CartesianTarget/Evaluation.v` | written | Written here, following C4's Evaluation.v (CartesianUniverses), whose cases and departures this file keeps, over C1a-Conj's cofibrations: the faces of a cofibration are conjunctions of equations, and a stuck composition's system is read over the clauses of the normal form of its canonical cofibration (Domain.v), as C5's [NormalForms.v] reads it. New cases, by the equations of C5's [Typing.v]: - [natrec], [sumrec] and [idJ] compute on a constructor and, on a neutral, reflect a neutral whose motive and branches are read back. Since [sumrec] and [idJ] do not name their scrutinee's type, its parts are read off the neutral ([RNe]). - A composition at [nat] is a normal form ([rcom_nat], [E_com_zero], [E_com_succ]); at a sum, it composes the payloads where the base and all the tube's faces are the same injection ([E_com_inl], [E_com_inr]), and at an identity type, the paths, with the paper's cofibration, where they are all pairs ([E_com_id]); otherwise it is a neutral composition, as [ne_com_sum] and [ne_com_id] say. At unit it is [tstar], by [E_unit_eta]. |
+| `CartesianTarget/Examples.v` | written | Written here, following C4's [Examples.v] (CartesianUniverses); Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.14 (pp. 451–452) and §2.16 (pp. 453–455). |
+| `CartesianTarget/FaceNormalization.v` | written | Written here, following C4's FaceNormalization.v (CartesianUniverses), whose header gives the sources. Departure: the faces are the choices of C1a-Conj's Decision.v, conjunctions of equations chosen from the disjunctive normal form of each hypothesis, and their unifiers those of its Unifiers.v ([face_unifier]), satisfying the hypotheses in the sense of NbeSat.v's [csat]. |
+| `CartesianTarget/FiberTyping.v` | written | Written here, following C4's FiberTyping.v (CartesianUniverses), whose statements and proofs hold unchanged over C5's judgments, and through it C2's FiberTyping.v (CartesianGlue), itself written for the definitions of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.7 ([Contractible], [HFiber], [Equiv] and [contr_extend_partial], pp. 442–443) and §2.11 ([glue_to_fiber], p. 448), which give the types of [contr_extend_partial] (p. 442) and [glue_to_fiber] (p. 448), the latter with the reasons its two components are typed, but derive neither. |
+| `CartesianTarget/FillTyping.v` | written | Written here, following C4's FillTyping.v (CartesianUniverses), and through it C2's (CartesianGlue) and C1c's (CartesianPiSigma), whose statements and proofs hold unchanged over C5's judgments, for the filling and coercion of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.7 (pp. 442 and 444), which defines them by [com] and lists the three boundaries of filling (p. 442), two of which [fill_base] and [fill_tube] prove here; the third is [ComLaws.v]'s [fill_dsubst1]. The lemmas are LibCubical's, taken at this rung's row of filling and coercion ([RowFillTyping.v]) by the functor of LibCubical's [FillTypingRow.v]. |
+| `CartesianTarget/Fuel.v` | written | Written here, following C4's Fuel.v (CartesianUniverses), with the cases of C5's new types and eliminators. Departure for C5: a composition at a sum or an identity type tests the heads of its branches, so where a head shows above but not below, the branch was out of fuel below and the composition's stuck reading is [RBot] (FuelOrder.v's [clauses_forall_gap]). |
+| `CartesianTarget/FuelLaws.v` | written | Written here, following C4's Fuel.v (CartesianUniverses), whose corollaries and search these are; the search is Stdlib's [ConstructiveEpsilon]. |
+| `CartesianTarget/FuelOrder.v` | written | Written here, following C4's FuelOrder.v (CartesianUniverses), whose order this file keeps. Departures for C5: the readings [RInl], [RInr] and [RIdPair]; systems over the clauses of a canonical cofibration, and a stuck composition that tests its branches ([rcom_nat]), so a branch out of fuel leaves the composition out of fuel ([sys_forall_gap]). |
+| `CartesianTarget/Functionality.v` | written | Written here, following C4's Functionality.v (CartesianUniverses), whose proof this extends with the rules of natural numbers, the empty type, unit, sums, Swan's identity types and their codes, and through it C3's (CartesianCircle) and C2's (CartesianGlue) and C1c's (CartesianPiSigma), and the functionality principles of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.5 (p. 441), which the paper states admissible for one variable and two equal types or terms, and which hold here for substitutions of every variable at one well-formed type or typed term, and its admissible substitution of terms (§2.6, p. 441). By induction on the typing derivation, each rule answered by its congruence rule; only the left substitution need be typed, since every rule of judgmental equality types only its left side. |
+| `CartesianTarget/GlueTyping.v` | written | Written here, following C4's GlueTyping.v (CartesianUniverses), whose statements and proofs hold unchanged over C5's judgments, and through it C2's GlueTyping.v (CartesianGlue), itself written for the rules of Glue types of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.11, the rules of Glue types (p. 447). C3's lemma that a weakened type at any term is the type is SubstLaws.v's [ty_subst1_shift] here. The lemmas but [glue_inv], which inducts on this row's typing, are LibCubical's, taken at this rung's row of the typing of Glue ([RowGlueTyping.v]) by the functor of LibCubical's [GlueTypingRow.v]. |
+| `CartesianTarget/Gluing.v` | written | Written here, following C4's Gluing.v (CartesianUniverses), whose clauses follow McTT, theories/Core/Soundness/LogicalRelation/Definitions.v at commit 2643df3 (MIT), with its departures from McTT (a closure is a computation, a family is asked only at arguments of the completeness model, a type former's clause holds its parts at every later stage). Departures from C4's: clauses at C5's new types, in the completeness model's order (GluingClauses.v). The natural numbers, the empty type and unit are glued as [bool] is, a computation reading normal forms of the term; at the natural numbers the predecessor of a numeral is its own normal form, so no clause by induction on numerals is needed, as McTT's [glu_nat] has. Sums and identity types hold their parts' glued relations at every renaming and stage, as [teq_sum] and [teq_id] do, an identity type's both at its type and at its path type. |
+| `CartesianTarget/GluingAgree.v` | written | Written here, following C4's GluingAgree.v (CartesianUniverses), unchanged but for FuelOrder.v's [rnfo_le], which takes no term. |
+| `CartesianTarget/GluingAgreeFamily.v` | written | Written here, following C4's GluingAgreeFamily.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingAgreeGlue.v` | written | Written here, following C4's GluingAgreeGlue.v (CartesianUniverses). Departure: a cofibration's decision at a stage is C1a-Conj's ([FacesStages.decide_stage_sat]). |
+| `CartesianTarget/GluingAgreeId.v` | written | Written here, following the case at Π of C4's GluingAgreeFamily.v (CartesianUniverses), for the clause of GluingClauses.v at identity types. |
+| `CartesianTarget/GluingAgreePair.v` | written | Written here, following C4's GluingAgreePair.v (CartesianUniverses), unchanged but for its system. |
+| `CartesianTarget/GluingAgreeParts.v` | written | Written here, following C4's GluingAgreeParts.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingAgreeSigma.v` | written | Written here, following C4's GluingAgreeSigma.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingAgreeSum.v` | written | Written here, following the case at Π of C4's GluingAgreeFamily.v (CartesianUniverses), for the clause of GluingClauses.v at sums. |
+| `CartesianTarget/GluingBaseRules.v` | written | Written here, following C5's GluingSemantic.v ([bool]'s formation and constants) and GluingUniv.v (the closed codes), whose headers give the sources. |
+| `CartesianTarget/GluingBindAt.v` | written | Written here, following C4's GluingBindAt.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingBoolParts.v` | written | Written here, following C4's GluingBoolParts.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingBranch.v` | written | Written here, following C4's GluingBranch.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingClauseSys.v` | written | Written here, following C5's Evaluation.v, whose [rbsys] writes a system read at faces, and Domain.v, whose [vidcof] joins the cofibrations of a tube's pairs; [tm_eq_dnf] follows NfOfClauses.v's [tm_eq_clauses]. C4 has no identity types. |
+| `CartesianTarget/GluingClauses.v` | written | Written here, following C4's GluingClauses.v (CartesianUniverses), with the clauses at C5's new types: the natural numbers, the empty type and unit as [bool]'s, and sums and identity types with their parts at every renaming and stage, as the completeness model's [teq_sum] and [teq_id] hold them (NbePer.v); an injection's payload glued at its part, and an identity type's pair's path glued at its path type, with its cofibration equivalent to the reading's and its path constant under it, as [T_idpair] and NfOf.v's clause at a pair ask. |
+| `CartesianTarget/GluingClausesRen.v` | written | Written here, following C4's GluingClausesRen.v (CartesianUniverses), unchanged but for its system. |
+| `CartesianTarget/GluingCodeBind.v` | written | Written here, following C4's GluingCodeBind.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingCodeGlue.v` | written | Written here, following C4's GluingCodeGlue.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingCodeGlueGiven.v` | written | Written here, following C4's GluingCodeGlueGiven.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingCodeLift.v` | written | Written here, following C4's GluingCodeLift.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingCodeLine.v` | written | Written here, following C4's GluingCodeLine.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingCodePath.v` | written | Written here, following C4's GluingCodePath.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingCoeEquiv.v` | written | Written here, following C4's GluingCoeEquiv.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingCoeFun.v` | written | Written here, following C4's GluingCoeFun.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingCoeFunTy.v` | written | Written here, following C4's GluingCoeFunTy.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingCoeIsEquiv.v` | written | Written here, following C4's GluingCoeIsEquiv.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingCof.v` | written | Written here, following C4's GluingCof.v (CartesianUniverses), whose header gives the sources. Departure: a stage's satisfaction of C1a-Conj's cofibrations (NbeSat.v) ([csat_absurd], [csat_split_stage]). |
+| `CartesianTarget/GluingComBase.v` | written | Written here, following C4's GluingComBase.v (CartesianUniverses). Departure: cofibrations are C1a-Conj's, decided at a stage by NbeStageCases.v's [decide_csat]. |
+| `CartesianTarget/GluingComBool.v` | written | Written here, following C4's GluingComBool.v (CartesianUniverses), whose header gives the sources. Departure: C4's faces are the clauses of C1a-Conj's normal form (NfOfClauses.v's [tm_eq_clauses], GluingReifyS1.v's [rsys_nfsys]). |
+| `CartesianTarget/GluingComGlueAligned.v` | written | Written here, following C4's GluingComGlueAligned.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingComGlueAt.v` | written | Written here, following C4's GluingComGlueAt.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingComGnf.v` | written | Written here, following C5's GluingComBool.v ([gnf_com] at [bool], whose proof [gnf_com_at] states over the type). C4 has none of the three types. |
+| `CartesianTarget/GluingComIdClauses.v` | written | Written here, following C5's NfOfClauses.v ([tm_eq_clauses], equality under a cofibration from equality at the unifier of each clause) and GluingComIdEq.v. C4 has no identity types. |
+| `CartesianTarget/GluingComIdEq.v` | written | Written here, following C5's GluingComSumEq.v ([com_sum_inj], the equation of a composition at a sum whose tube is an injection at every clause) and KanEquations.v's [com_id], after Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, MSCS 31, 2021, published version, §2.16. C4 has no identity types. |
+| `CartesianTarget/GluingComIdNe.v` | written | Written here, following C5's GluingComSumNe.v ([gcom_sum_ne], the stuck composition at a sum), with pairs in place of injections into one part. |
+| `CartesianTarget/GluingComNat.v` | written | Written here, following C5's GluingComBool.v ([rstuck_nf_of] at [bool]). C4 has no natural numbers. |
+| `CartesianTarget/GluingComRule.v` | written | Written here, following C4's GluingComRule.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingComSumEq.v` | written | Written here, following C5's GluingComNat.v, whose predecessor [tpred] by [natrec] plays the projection's part for [E_com_succ]. C4 has no sums. |
+| `CartesianTarget/GluingComSumNe.v` | written | Written here, following C5's GluingKanEl.v ([gcom_el_ne], the stuck composition at a decoding of a neutral code). |
+| `CartesianTarget/GluingComUGiven.v` | written | Written here, following C4's GluingComUGiven.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingComUParts.v` | written | Written here, following C4's GluingComUParts.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingContrExtend.v` | written | Written here, following C4's GluingContrExtend.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingContrParts.v` | written | Written here, following C4's GluingContrParts.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingContrTy.v` | written | Written here, following C4's GluingContrTy.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingConv.v` | written | Written here, following C4's GluingConv.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingConvParts.v` | written | Written here, following C4's GluingConvParts.v (CartesianUniverses), with the readings [tyof_nat], [tyof_empty] and [tyof_unit] and the cases of C5's new clauses. |
+| `CartesianTarget/GluingElParts.v` | written | Written here, following C4's GluingElParts.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingEmptyrec.v` | written | Written here, following C5's GluingIf.v ([gif_ne]) and GluingBoolParts.v ([nf_of_bool_ne], [genv_motive]), whose headers give the sources. |
+| `CartesianTarget/GluingEnv.v` | written | Written here, following C4's GluingEnv.v (CartesianUniverses), whose header gives the sources. Departure: the stage hypotheses are NbeSat.v's [csat]. |
+| `CartesianTarget/GluingEnvExtend.v` | written | Written here, following C4's GluingEnvExtend.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingEnvModel.v` | written | Written here, following C4's GluingEnvModel.v (CartesianUniverses), whose header gives the sources. Departure: the stage hypotheses are NbeSat.v's [csat], whose instances hold under none by C1a-Conj's completeness of entailment ([csat_le]). |
+| `CartesianTarget/GluingEnvStage.v` | written | Written here, following C4's GluingEnvStage.v (CartesianUniverses). Departure: a variable's neutrality is NbeSemNatrecNe.v's [nterm_var], and the stage hypotheses are NbeSat.v's [csat]. |
+| `CartesianTarget/GluingEquivCodes.v` | written | Written here, following C4's GluingEquivCodes.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingEquivContr.v` | written | Written here, following C4's GluingEquivContr.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingEquivFun.v` | written | Written here, following C4's GluingEquivFun.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingEquivNf.v` | written | Written here, following C4's GluingEquivNf.v (CartesianUniverses), unchanged but for its system. |
+| `CartesianTarget/GluingEquivPair.v` | written | Written here, following C4's GluingEquivPair.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingEquivPoint.v` | written | Written here, following C4's GluingEquivPoint.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingEquivTy.v` | written | Written here, following C4's GluingEquivTy.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingExt.v` | written | Written here, following C4's GluingExt.v (CartesianUniverses), with the cases of C5's new clauses: the natural numbers, the empty type and unit as [bool]'s, and sums and identity types by GluingSumIdExt.v. |
+| `CartesianTarget/GluingFamilyMove.v` | written | Written here, following C4's GluingFamilyMove.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingFamilyRen.v` | written | Written here, following C4's GluingFamilyRen.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingFiberRel.v` | written | Written here, following C4's GluingFiberRel.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingFiberTy.v` | written | Written here, following C4's GluingFiberTy.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingFillAt.v` | written | Written here, following C4's GluingFillAt.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingFormTy.v` | written | Written here, following C4's GluingFormTy.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingFundamental.v` | written | Written here, following C4's GluingFundamental.v (CartesianUniverses), with the cases of C5's natural numbers, empty type, unit, sums and identity types, and the motive's clause at identity types. |
+| `CartesianTarget/GluingGlueAt.v` | written | Written here, following C4's GluingGlueAt.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingGlueClosure.v` | written | Written here, following C4's GluingGlueClosure.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingGlueForm.v` | written | Written here, following C4's GluingGlueForm.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingGlueGenv.v` | written | Written here, following C4's GluingGlueGenv.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingGlueRules.v` | written | Written here, following C4's GluingGlueRules.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingGlueStage.v` | written | Written here, following C4's GluingGlueStage.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingGlueToFiber.v` | written | Written here, following C4's GluingGlueToFiber.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingGuard.v` | written | Written here, following C5's GluingSemantic.v and GluingEnv.v for the judgments and their substitutions, and NbeSemGuard.v for the guard. |
+| `CartesianTarget/GluingGuardCom.v` | written | Written here, following C5's GluingComRule.v ([gsem_com_prem], [gsem_com_at]), restated over guarded glued substitutions. |
+| `CartesianTarget/GluingGuardComLine.v` | written | Written here, following C5's GluingComRule.v ([genv_kvalid], [gsem_com_of_kan]), restated over guarded glued substitutions. |
+| `CartesianTarget/GluingGuardCons.v` | written | Written here, following C5's GluingEnvExtend.v ([genv_cons]) for the substitution and NbeSemGuard.v ([cguard_scons]) for the guard. |
+| `CartesianTarget/GluingGuardDsubst.v` | written | Written here, following C5's GluingWeaken.v ([genv_dshift], [gsem_tm_dshift]) and GluingGuardEnv.v ([csub_per_dctx]), restated over guarded substitutions and every substitution of dimensions. |
+| `CartesianTarget/GluingGuardEnv.v` | written | Written here, following C5's GluingEnv.v and GluingSemantic.v, restated over guarded substitutions. |
+| `CartesianTarget/GluingGuardId.v` | written | Written here, following C5's GluingIdRules.v ([gid_at], [gid_at_intro], [gsem_W_id]), restated over guarded substitutions. |
+| `CartesianTarget/GluingGuardIdJ.v` | written | Written here, following C5's NbeSemGuardIdJ.v ([cgsem_idJ_pair_cong]), restated over guarded glued substitutions, and TransportTyping.v ([has_ty_idJ_pair]) for the instance's equation under [α]. |
+| `CartesianTarget/GluingGuardIdJUnder.v` | written | Written here, following C5's NbeSemGuardWk.v ([cgsdata_wk], [cgsem_idJ_under]), restated over guarded glued substitutions. |
+| `CartesianTarget/GluingGuardIdPair.v` | written | Written here, following C5's GluingIdPairRule.v ([gsem_T_idpair]), restated over guarded substitutions. |
+| `CartesianTarget/GluingGuardPath.v` | written | Written here, following C5's GluingPathRules.v, restated over guarded substitutions. |
+| `CartesianTarget/GluingGuardPathParts.v` | written | Written here, following C5's GluingPathParts.v and GluingPathRules.v, restated over guarded substitutions. |
+| `CartesianTarget/GluingGuardRead.v` | written | Written here, following C5's NbeSemIdJRead.v ([cguard_read]), restated over glued substitutions. |
+| `CartesianTarget/GluingGuardScontr.v` | written | Written here, following C5's NbeSemGuardScontr.v, restated over guarded glued substitutions; the ends at each instance by ScontrTyping.v's [sgen_pair_end0] and [sgen_pair_end1]. |
+| `CartesianTarget/GluingGuardSdata.v` | written | Written here, following C5's NbeSemGuardSdata.v, restated over guarded glued substitutions. |
+| `CartesianTarget/GluingGuardSgen.v` | written | Written here, following C5's NbeSemGuardSgen.v, restated over guarded glued substitutions. |
+| `CartesianTarget/GluingGuardSigma.v` | written | Written here, following C5's GluingSigmaRules.v ([gsem_T_pair]), restated over guarded substitutions. |
+| `CartesianTarget/GluingGuardSplit.v` | written | Written here, following C5's GluingCof.v ([gsem_T_split]) and NbeSemGuardSplit.v, restated over guarded substitutions. |
+| `CartesianTarget/GluingGuardTransport.v` | written | Written here, following C5's NbeSemGuardTransport.v ([cgsem_transport_cong]), restated over guarded glued substitutions, and C5's GluingSemantic.v ([gsem_conv]); the instance typed by TransportTyping.v's [has_ty_transport]. |
+| `CartesianTarget/GluingIcomAt.v` | written | Written here, following C4's GluingIcomAt.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingIcomFiberAt.v` | written | Written here, following C4's GluingIcomFiberAt.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingIcomFiberPoint.v` | written | Written here, following C4's GluingIcomFiberPoint.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingIcomTubeAt.v` | written | Written here, following C4's GluingIcomTubeAt.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingIdClausePairs.v` | written | Written here, following C5's GluingIdPart.v and GluingComIdClauses.v. |
+| `CartesianTarget/GluingIdCof.v` | written | Written here, following C5's NbeIdLeft.v ([sat_vidcof], the stages at which [vidcof] holds) and NbeKanIdLaws.v ([tube_clause_ridpair], the tube's pair at a clause where the composition reads it). |
+| `CartesianTarget/GluingIdEnv.v` | written | Written here, following C5's GluingSumPart.v ([gsp_to_part], [gsp_tube] and [gsp_base], payloads of injections at the environment of the composition at a part), with a pair's path in place of an injection's payload. |
+| `CartesianTarget/GluingIdEquiv.v` | written | Written here, following C4's GluingIdEquiv.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingIdJHead.v` | written | Written here, following C5's GluingSumrecHead.v ([gsum_head]) and GluingIdPart.v ([gip_part], a pair's endpoints matched to another decomposition of its type), whose headers give the sources. C4 has no identity types. |
+| `CartesianTarget/GluingIdJMotive.v` | written | Written here, following C5's GluingSumrecMotive.v ([gsumrec_motive]) and GluingSumrecBranch.v ([gsumrec_branch]), whose headers give the sources, and NbeSemIdJNe.v ([idJ_stage_ne]) for the model's side. C4 has no identity types. |
+| `CartesianTarget/GluingIdJNe.v` | written | Written here, following C5's GluingSumrecNe.v ([gsumrec_ne]), whose header gives the sources, and NbeSemIdJNe.v ([idJ_stage_ne]) for the model's side. C4 has no identity types. |
+| `CartesianTarget/GluingIdJPair.v` | written | Written here, following C5's GluingSumrecInj.v ([sumrec_ih_inj]), and GluingGuardDsubst.v ([ggsem_ty_dsubst], [ggsem_tm_dsubst]) for the judgments at a stage's instance. C4 has no identity types. |
+| `CartesianTarget/GluingIdJRule.v` | written | Written here, following C5's GluingSumrecRule.v ([gsem_T_sumrec]), whose header gives the sources. C4 has no identity types. |
+| `CartesianTarget/GluingIdJoin.v` | written | Written here, following C5's GluingComSumEq.v, whose [tm_eq_inj_proj] makes a term equal to an injection the injection of its projection, with the system of the paths in place of the projection. C4 has no identity types. |
+| `CartesianTarget/GluingIdOut.v` | written | Written here, following C5's GluingSumOut.v ([gsum_out], the payload of a composition at a sum glued at the part), with a pair's path in place of an injection's payload. |
+| `CartesianTarget/GluingIdOverlap.v` | written | Written here, following C5's GluingComIdNe.v (the tube at a clause reified) and GluingComIdClauses.v ([entails_overlap]). |
+| `CartesianTarget/GluingIdPairRule.v` | written | Written here, following C5's GluingSumRules.v ([gsem_T_sinj], an injection's payload moved along the model) and GluingIdRules.v ([gsem_W_id]), whose headers give the sources. |
+| `CartesianTarget/GluingIdPart.v` | written | Written here, following C5's GluingSumPart.v ([gl_sum_part], [gsp_part], [gsp_tube] and [gsp_base], payloads of injections), with a pair's path in place of an injection's payload. |
+| `CartesianTarget/GluingIdPrem.v` | written | Written here, following C5's GluingSumPrem.v ([gsum_part_prem], the premises of the composition at a part of a sum), with a pair's path in place of an injection's payload. |
+| `CartesianTarget/GluingIdRules.v` | written | Written here, following C5's GluingSumRules.v ([gsum_at_intro], [gsem_W_sum], [gsem_T_csum]) and GluingPathParts.v ([gpath_at_intro], an endpoint's readback), whose headers give the sources. |
+| `CartesianTarget/GluingIdSource.v` | written | Written here, following C5's GluingIdOverlap.v ([gio_overlap]). |
+| `CartesianTarget/GluingIdSquare.v` | written | Written here, following C4's GluingIdSquare.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingIf.v` | written | Written here, following C4's GluingIf.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingInversion.v` | written | Written here, following C4's GluingInversion.v (CartesianUniverses), with the inversions at C5's new clauses. |
+| `CartesianTarget/GluingIsEquivLine.v` | written | Written here, following C4's GluingIsEquivLine.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingIsEquivPoint.v` | written | Written here, following C4's GluingIsEquivPoint.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKan.v` | written | Written here, following C4's GluingKan.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanAll.v` | written | Written here, following C4's GluingKanAll.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanAt.v` | written | Written here, following C4's GluingKanAt.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanBound.v` | written | Written here, following C4's GluingKanBound.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanCode.v` | written | Written here, following C4's GluingKanCode.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanEl.v` | written | Written here, following C4's GluingKanEl.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanFiber.v` | written | Written here, following C4's GluingKanFiber.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanFill.v` | written | Written here, following C4's GluingKanFill.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanGlueLine.v` | written | Written here, following C4's GluingKanGlueLine.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanGlueOff.v` | written | Written here, following C4's GluingKanGlueOff.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanGlueOn.v` | written | Written here, following C4's GluingKanGlueOn.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanGlueUnglue.v` | written | Written here, following C4's GluingKanGlueUnglue.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanGnf.v` | written | Written here, following C5's GluingKanLeaves.v ([gkan_bool]). C4 has none of the three types. |
+| `CartesianTarget/GluingKanId.v` | written | Written here, following C5's NbeKanIdNe.v ([id_kan_com], the case split in the completeness model) and GluingKanSum.v ([gkan_sum], the predicate at a sum from its parts'), with a pair's path in place of an injection's payload. |
+| `CartesianTarget/GluingKanLeaves.v` | written | Written here, following C4's GluingKanLeaves.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanMotive.v` | written | Written here, following C4's GluingKanMotive.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanMotiveEl.v` | written | Written here, following C4's GluingKanMotiveEl.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanMotiveGlue.v` | written | Written here, following C4's GluingKanMotiveGlue.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanMotiveHeads.v` | written | Written here, following C4's GluingKanMotiveHeads.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanMotiveInd.v` | written | Written here, following C4's GluingKanMotiveInd.v (CartesianUniverses), whose header gives the sources; the cases at sums and identity types are new. |
+| `CartesianTarget/GluingKanMotiveLeaves.v` | written | Written here, following C4's GluingKanMotiveLeaves.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanMotiveValid.v` | written | Written here, following C4's GluingKanMotiveValid.v (CartesianUniverses), whose header gives the sources; the leaves at [nat], the empty type and unit are new. |
+| `CartesianTarget/GluingKanMotiveValidGlue.v` | written | Written here, following C4's GluingKanMotiveValidGlue.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanMotiveValidPi.v` | written | Written here, following C4's GluingKanMotiveValidPi.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanMotiveValidSigma.v` | written | Written here, following C4's GluingKanMotiveValidSigma.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanMotiveValidSumId.v` | written | Written here, following C5's GluingKanMotiveValidSigma.v ([gkan_motv_path_parts], the case at a path line). |
+| `CartesianTarget/GluingKanOff.v` | written | Written here, following C4's GluingKanOff.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanPath.v` | written | Written here, following C4's GluingKanPath.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanPathEnd.v` | written | Written here, following C4's GluingKanPathEnd.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanPathLine.v` | written | Written here, following C4's GluingKanPathLine.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanPathTie.v` | written | Written here, following C4's GluingKanPathTie.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanPathTube.v` | written | Written here, following C4's GluingKanPathTube.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanPi.v` | written | Written here, following C4's GluingKanPi.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanPiApp.v` | written | Written here, following C4's GluingKanPiApp.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanPiFam.v` | written | Written here, following C4's GluingKanPiFam.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanPiLine.v` | written | Written here, following C4's GluingKanPiLine.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanPiModel.v` | written | Written here, following C4's GluingKanPiModel.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanPiPoint.v` | written | Written here, following C4's GluingKanPiPoint.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanSigma.v` | written | Written here, following C4's GluingKanSigma.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanSigmaFill.v` | written | Written here, following C4's GluingKanSigmaFill.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanSigmaFst.v` | written | Written here, following C4's GluingKanSigmaFst.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanSigmaSnd.v` | written | Written here, following C4's GluingKanSigmaSnd.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanStage.v` | written | Written here, following C4's GluingKanStage.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanSum.v` | written | Written here, following C5's NbeKanSumNe.v ([sum_kan_com], the case split in the completeness model) and GluingKanSigma.v ([gkan_sigma], the predicate at Σ from its components'). |
+| `CartesianTarget/GluingKanTie.v` | written | Written here, following C4's GluingKanTie.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanTieValid.v` | written | Written here, following C4's GluingKanTieValid.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingKanUniv.v` | written | Written here, following C4's GluingKanUniv.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingLevels.v` | written | Written here, following C4's GluingLevels.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingMove.v` | written | Written here, following C4's GluingMove.v (CartesianUniverses), unchanged but for its system. |
+| `CartesianTarget/GluingNatPred.v` | written | Written here, following C5's NbeSemNatrecStage.v ([nat_rel_pred]) and GluingS1indExt.v ([genv_s1_ext]). C4 has no natural numbers. |
+| `CartesianTarget/GluingNatVar.v` | written | Written here, in the form of C5's GluingEmptyrec.v ([gl_var0_empty], [genv_motive_empty]) and GluingReflectVar.v ([gout_var]), whose headers give the sources. C4 has no natural numbers. |
+| `CartesianTarget/GluingNatrecIh.v` | written | Written here, following C5's GluingS1indIh.v ([s1ind_ih], [s1ind_ih_nf]), whose header gives the sources. C4 has no natural numbers. |
+| `CartesianTarget/GluingNatrecInd.v` | written | Written here, following C5's NbeSemNatrec.v ([natrec_nwf]) and GluingS1indInd.v ([s1ind_ih_gs1]), whose headers give the sources. C4 has no natural numbers. |
+| `CartesianTarget/GluingNatrecNe.v` | written | Written here, following C5's GluingIf.v ([gif_scrut], [gif_branch], [gif_ne]) and GluingBoolParts.v ([nf_of_bool_ne]), whose headers give the sources. C4 has no natural numbers. |
+| `CartesianTarget/GluingNatrecRec.v` | written | Written here, following C5's GluingSemantic.v ([gsem_tm_intro], a judgment at every stage from one at each glued substitution) and GluingS1indExt.v ([genv_stuck_base]), whose headers give the sources. C4 has no natural numbers. |
+| `CartesianTarget/GluingNatrecRule.v` | written | Written here, following C5's GluingS1indRule.v ([gsem_T_s1ind]), whose header gives the sources. C4 has no natural numbers. |
+| `CartesianTarget/GluingNatrecStep.v` | written | Written here, in the form of C5's GluingS1indBranch.v ([gl_loop_branch]), and of the step's readback in C5's NbeSemNatrecNe.v ([natrec_step_rb]), whose headers give the sources. C4 has no natural numbers. |
+| `CartesianTarget/GluingNatrecSucc.v` | written | Written here, following C5's GluingNatrecZero.v ([gnatrec_zero], [gnatrec_sel]) and NbeSemNatrecComp.v ([csem_natrec_succ]), whose headers give the sources. C4 has no natural numbers. |
+| `CartesianTarget/GluingNatrecWk.v` | written | Written here, following C5's GluingS1indIh.v ([genv_drop1], [gsem_ty_up_wk]) and GluingWeaken.v ([gsem_tm_wk]), whose headers give the sources; [genv_drop1_nat] and [gsem_ty_up_wk_nat] are derived from GluingWeakenUp.v. C4 has no natural numbers. |
+| `CartesianTarget/GluingNatrecZero.v` | written | Written here, in the form of C5's GluingS1indNf.v ([gs1ind_sel], [gs1ind_base]) and GluingIf.v ([gif_const]), whose headers give the sources. C4 has no natural numbers. |
+| `CartesianTarget/GluingPairExt.v` | written | Written here, following C4's GluingPairExt.v (CartesianUniverses), unchanged but for its system. |
+| `CartesianTarget/GluingPairRen.v` | written | Written here, following C4's GluingPairRen.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingParts.v` | written | Written here, following C4's GluingParts.v (CartesianUniverses), with the cases of C5's new clauses. |
+| `CartesianTarget/GluingPartsElim.v` | written | Written here, following C4's GluingPartsElim.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingPartsGlue.v` | written | Written here, following C4's GluingPartsGlue.v (CartesianUniverses). Departures: the faces of a cofibration are clauses, consistent by [faces_canonical] ([faces_ok]), and a system over them is C5's ([nftysys_of], [nfsys_of]); the canonical cofibration's equivalence is C1a-Conj's [ccanon_entails], composed by [entails_one_trans] (GluingS1Per.v). |
+| `CartesianTarget/GluingPartsStage.v` | written | Written here, following C4's GluingPartsStage.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingPathConst.v` | written | Written here, following C4's GluingPathConst.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingPathGlueExt.v` | written | Written here, following C4's GluingPathGlueExt.v (CartesianUniverses), unchanged but for its system. |
+| `CartesianTarget/GluingPathParts.v` | written | Written here, following C4's GluingPathParts.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingPathRules.v` | written | Written here, following C4's GluingPathRules.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingPiParts.v` | written | Written here, following C4's GluingPiParts.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingPiRules.v` | written | Written here, following C4's GluingPiRules.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingPiSigma.v` | written | Written here, following C4's GluingPiSigma.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingReflect.v` | written | Written here, following C4's GluingReflect.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingReflectBase.v` | written | Written here, following C4's GluingReflectBase.v (CartesianUniverses), with reflection and reification at the natural numbers and the empty type, whose neutrals read as normal forms, and at unit, whose terms read as [tstar]. |
+| `CartesianTarget/GluingReflectEl.v` | written | Written here, following C4's GluingReflectEl.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingReflectGlue.v` | written | Written here, following C4's GluingReflectGlue.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingReflectId.v` | written | Written here, following the case at Σ of C4's GluingReflectSigma.v (CartesianUniverses), for the clause of GluingClauses.v at identity types. |
+| `CartesianTarget/GluingReflectPath.v` | written | Written here, following C4's GluingReflectPath.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingReflectPi.v` | written | Written here, following C4's GluingReflectPi.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingReflectSigma.v` | written | Written here, following C4's GluingReflectSigma.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingReflectSum.v` | written | Written here, following the case at Σ of C4's GluingReflectSigma.v (CartesianUniverses), for the clause of GluingClauses.v at sums. |
+| `CartesianTarget/GluingReflectVar.v` | written | Written here, following C4's GluingReflectVar.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingReifyS1.v` | written | Written here, following C4's GluingReifyS1.v (CartesianUniverses). Departures: a system is over the clauses of the canonical cofibration, as C1a-Conj writes it, with [abort] at an absurd clause ([ns_absurd]); the cofibration holds at a consistent clause's unifier by [clause_tail_sat] (NbeRbS1.v); and the normal composition's cofibration, the canonical one, is equivalent to the term's by [ccanon_entails]. |
+| `CartesianTarget/GluingRenaming.v` | written | Written here, following C4's GluingRenaming.v (CartesianUniverses), unchanged but for its system. |
+| `CartesianTarget/GluingS1.v` | written | Written here, following C4's GluingS1.v (CartesianUniverses), unchanged but for its system; C4's follows C3's, with the circle's readings after Sterling and Angiuli, Normalization for Cubical Type Theory, LICS 2021, arXiv 2101.11479v2, Figs. 10 and 11 (p. 21), whose [fhcom] is the stuck composition here. |
+| `CartesianTarget/GluingS1Per.v` | written | Written here, following C4's GluingS1Per.v (CartesianUniverses). Departure: cofibrations are C1a-Conj's, so the cofibrations' agreement under decision ([decide_agree]), which C1a states, is proved here from its soundness and completeness, with the composition of entailments between single hypotheses ([entails_one_trans]), which C1a's cut gives. |
+| `CartesianTarget/GluingS1Rules.v` | written | Written here, following C4's GluingS1Rules.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingS1Stuck.v` | written | Written here, following C4's GluingS1Stuck.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingS1indBase.v` | written | Written here, following C4's GluingS1indBase.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingS1indBranch.v` | written | Written here, following C4's GluingS1indBranch.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingS1indCom.v` | written | Written here, following C4's GluingS1indCom.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingS1indEnd.v` | written | Written here, following C4's GluingS1indEnd.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingS1indExt.v` | written | Written here, following C4's GluingS1indExt.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingS1indFill.v` | written | Written here, following C4's GluingS1indFill.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingS1indIh.v` | written | Written here, following C4's GluingS1indIh.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingS1indInd.v` | written | Written here, following C4's GluingS1indInd.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingS1indLine.v` | written | Written here, following C4's GluingS1indLine.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingS1indNf.v` | written | Written here, following C4's GluingS1indNf.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingS1indParts.v` | written | Written here, following C4's GluingS1indParts.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingS1indRule.v` | written | Written here, following C4's GluingS1indRule.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingS1indStuckIh.v` | written | Written here, following C4's GluingS1indStuckIh.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingS1indStuckRel.v` | written | Written here, following C4's GluingS1indStuckRel.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingS1indTube.v` | written | Written here, following C4's GluingS1indTube.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingSemantic.v` | written | Written here, following C4's GluingSemantic.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingSigmaRules.v` | written | Written here, following C4's GluingSigmaRules.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingStageCtx.v` | written | Written here, following C5's GluingGuardDsubst.v ([genv_dsubst]) run backwards. |
+| `CartesianTarget/GluingSumIdExt.v` | written | Written here, following the cases at Π and Σ of C4's GluingPairExt.v (CartesianUniverses), for the clauses of GluingClauses.v at sums and identity types. |
+| `CartesianTarget/GluingSumIdRen.v` | written | Written here, following the cases at Π and Σ of C4's GluingPairRen.v (CartesianUniverses), for the clauses of GluingClauses.v at sums and identity types. |
+| `CartesianTarget/GluingSumOut.v` | written | Written here, following C5's NbeSumOutPart.v (the payload in the completeness model) and GluingKanSigma.v (the first projection of a composition at Σ, glued by the Kan predicate at the first components' line). |
+| `CartesianTarget/GluingSumPart.v` | written | Written here, following C5's GluingKanSigmaFst.v ([gl_sigma_fst] and the line's parts, for a Σ line's first components) and NbeSumPrem.v (the part's premises in the completeness model). |
+| `CartesianTarget/GluingSumPrem.v` | written | Written here, following C5's GluingKanSigmaFst.v ([gsig_fst_prem], the premises of the composition of first components) and NbeSumPrem.v (the premises at the part in the completeness model). |
+| `CartesianTarget/GluingSumRules.v` | written | Written here, following C5's GluingBindAt.v ([gbind_at_intro], a type former's parts at a glued substitution), GluingSigmaRules.v ([gsem_T_pair], a pair's first component moved along the model) and GluingCodePath.v ([gsem_T_cpath], a code's readback from its parts'), whose headers give the sources. |
+| `CartesianTarget/GluingSumrecBranch.v` | written | Written here, following C5's GluingNatrecStep.v ([gl_natrec_step]), GluingSumrecInj.v ([sumrec_inj_model]) and NbeSemSumrecNe.v ([sumrec_branch_rb]), whose headers give the sources. C4 has no sums. |
+| `CartesianTarget/GluingSumrecHead.v` | written | Written here, following C5's GluingNatrecInd.v ([natrec_ih_head], a scrutinee's reading from the head of a glued substitution), GluingNatPred.v ([genv_pred], the tail extended by a part of the head) and GluingWeaken.v ([genv_tail]), whose headers give the sources. C4 has no sums. |
+| `CartesianTarget/GluingSumrecInj.v` | written | Written here, following C5's GluingNatrecSucc.v ([natrec_succ_model], [natrec_ih_succ]), whose header gives the sources. C4 has no sums. |
+| `CartesianTarget/GluingSumrecMotive.v` | written | Written here, following C5's GluingNatrecStep.v ([genv_step]) and GluingNatrecNe.v (the motive's normal type in [gnatrec_ne]), whose headers give the sources. C4 has no sums. |
+| `CartesianTarget/GluingSumrecNe.v` | written | Written here, following C5's GluingNatrecNe.v ([gnatrec_ne]), whose header gives the sources. C4 has no sums. |
+| `CartesianTarget/GluingSumrecNeVar.v` | written | Written here, following C5's GluingNatrecIh.v ([natrec_ih_ne], [natrec_ih_inst], [cnf_var0]), whose header gives the sources. C4 has no sums. |
+| `CartesianTarget/GluingSumrecRule.v` | written | Written here, following C5's GluingNatrecRule.v ([gsem_T_natrec], [cper_natrec_var0]), whose header gives the sources. C4 has no sums. |
+| `CartesianTarget/GluingTeq.v` | written | Written here, following C4's GluingTeq.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingTie.v` | written | Written here, following C4's GluingTie.v (CartesianUniverses), unchanged but for its system. |
+| `CartesianTarget/GluingTieEval.v` | written | Written here, following C4's GluingTieEval.v (CartesianUniverses), unchanged but for its system. |
+| `CartesianTarget/GluingTieGlue.v` | written | Written here, following C4's GluingTieGlue.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingTieLaws.v` | written | Written here, following C4's GluingTieLaws.v (CartesianUniverses). Departure: a variable's neutrality is NbeSemNatrecNe.v's [nterm_var], which dismisses C5's canonical forms. |
+| `CartesianTarget/GluingTieMove.v` | written | Written here, following C4's GluingTieMove.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingTieUnglue.v` | written | Written here, following C4's GluingTieUnglue.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingTotal.v` | written | Written here, following C4's GluingTotal.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingTyRel.v` | written | Written here, following C4's GluingTyRel.v (CartesianUniverses), unchanged but for its system. |
+| `CartesianTarget/GluingUnglue.v` | written | Written here, following C4's GluingUnglue.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingUniv.v` | written | Written here, following C4's GluingUniv.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingWeaken.v` | written | Written here, following C4's GluingWeaken.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingWeakenUp.v` | written | Written here, following C5's GluingNatrecWk.v ([genv_step_drop], [gsem_step_wk], and the proofs it then had of [genv_drop1_nat] and [gsem_ty_up_wk_nat]), whose header gives the sources. C4 has no such weakening. |
+| `CartesianTarget/GluingWglueAt.v` | written | Written here, following C4's GluingWglueAt.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/GluingWglueHcom.v` | written | Written here, following C4's GluingWglueHcom.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/IdentityEquiv.v` | written | Written here: the definitions and lemmas of `LibCubical/IdentityEquiv.v`, whose header gives their sources, at C5's row of laws; the example at bool, as in C3's file ([IdentityFibers.v], CartesianCircle), whose contraction of the fibers of the identity at bool this one is at any type. |
+| `CartesianTarget/IdentityEquivTyping.v` | written | Written here, following Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.7 (contractible types, homotopy fibers and equivalences, pp. 442–443); C3's [IdentityEquiv.v] (CartesianCircle), whose typing at [bool] these lemmas state at any type. |
+| `CartesianTarget/IdentityFiber.v` | written | Written here: the definitions and lemmas of `LibCubical/IdentityFiber.v`, whose header gives their sources, at C5's row of laws. |
+| `CartesianTarget/IdentityLaws.v` | written | Written here, following Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.16 (pp. 454–455), whose forms these are, as [ComLaws.v] states those of the other Kan equations. |
+| `CartesianTarget/IdentitySquare.v` | written | Written here, following Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.7 (contractible types, homotopy fibers and equivalences, pp. 442–443); C4's [IdentitySquare.v] (CartesianUniverses), whose statements hold unchanged over C5's judgments; and C3's [IdentityFibers.v] (CartesianCircle), whose typing at [bool] these lemmas state at any type, where C3's lemmas compute their types. |
+| `CartesianTarget/IdentityTyping.v` | written | Written here, following Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.7 (contractible types, homotopy fibers and equivalences, pp. 442–443); C3's [IdentityFibers.v] (CartesianCircle), whose typing at [bool] these lemmas state at any type. |
+| `CartesianTarget/Induction.v` | written | Written here, for the judgments of [Typing.v]; C4's [Induction.v] (CartesianUniverses), whose laws of filling and of the right sides of the Kan equations under the three substitutions are C5's [ComLaws.v] and [ComGlueLaws.v]. |
+| `CartesianTarget/Inversion.v` | written | Written here, following C4's [Inversion.v] (CartesianUniverses), whose statements and proofs hold unchanged over C5's judgments, and through it the first two sections of C3's [Injectivity.v] (CartesianCircle). C3's inversion of equal types, the rest of that file, is not restated: in C5 [TE_El] equates [TEl a] and [TEl a'] for codes equal in [TU l], and the decodings of codes equate [TEl] with every head, so two types of different heads may be equal, and C3's syntactic view does not apply. |
+| `CartesianTarget/IsEquivTyping.v` | written | Written here, following Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.7 (Voevodsky's equivalences, p. 443). The equalities come from [EquivTyping.v]'s, for the types, and from [Functionality.v], for the function and the code. |
+| `CartesianTarget/KanEquations.v` | written | Written here, following Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.8 (Σ types, p. 445), §2.9 (Π types, p. 446), §2.10 (path types, p. 447) and §2.16 (identity types, pp. 454–455), and Sterling and Angiuli, Normalization for Cubical Type Theory, LICS 2021, arXiv 2101.11479v2, Fig. 11 (p. 21), whose equation on the model's [fhcom] gives the right side at [hcom_S1]; C4's [KanEquations.v] (CartesianUniverses), whose definitions the first four are, over C5's terms. |
+| `CartesianTarget/KanSystems.v` | written | Written here, following C4's KanSystems.v (CartesianUniverses), and through it C2's (CartesianGlue) and C1c's (CartesianPiSigma), whose statements and proofs hold unchanged over C5's judgments, for the tube of the Kan equation of path types of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.10 (p. 447), whose system [[α ↦ z.t x, (x = 0) ↦ _.a0, (x = 1) ↦ _.a1]] is binary here: [α] against a system of the two endpoints, whose faces bind [z], as [a0] and [a1] may depend on it. The proofs are LibCubical.KanSystems's, taken at this rung's row of typing ([RowTyping.v]) by the functor of LibCubical's [KanSystemsRow.v]. |
+| `CartesianTarget/KanTyping.v` | written | Written here, following C4's KanTyping.v (CartesianUniverses), and through it C2's (CartesianGlue) and C1c's (CartesianPiSigma), whose statements and proofs hold unchanged over C5's judgments, for the equation of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.10 (p. 447), written there without premises: by the paper's convention (§2.5, p. 441) it has typing premises for each meta-variable, which make both sides typed, where [Typing.v]'s rule takes the typing of its left side only, so the typing of the right side's parts is proved here. The definitions and lemmas are LibCubical.KanTyping's, taken at this rung's row of the typing of compositions ([RowKanTyping.v]) by the functor of LibCubical's [KanTypingRow.v], which also defines [kan_ok], [com_path_cof] and [com_path_tube]. |
+| `CartesianTarget/LiftFuel.v` | written | Written here, following C4's LiftFuel.v (CartesianUniverses), and C5's Fuel.v for the cases of the new types and eliminators, stated at a type on the left and the same type or its lift on the right where a neutral's type enters them. |
+| `CartesianTarget/LiftOrder.v` | written | Written here, following C4's LiftOrder.v (CartesianUniverses), with the clauses of C5's injections and elements of identity types, and with stuck compositions over the clauses of a canonical cofibration. |
+| `CartesianTarget/LiftReadback.v` | written | Written here, following C4's LiftReadback.v (CartesianUniverses), with the clauses of C5's new codes. |
+| `CartesianTarget/NatrecTyping.v` | written | Written here. The equation is C5's [E_natrec_succ] ([Typing.v]); the form of the inversions is C3's [TypingInversion.v] (CartesianCircle). |
+| `CartesianTarget/NbeAbsCong.v` | written | Written here, following C4's NbeAbsCong.v (CartesianUniverses), whose header gives the sources. Departures: C5's natural numbers, empty and unit types read no environment ([ty_const]). |
+| `CartesianTarget/NbeAbsCongSumId.v` | written | Written here, following NbeAbsCong.v's [amov_sigma] and [amov_path] (after C4's NbeAbsCong.v, CartesianUniverses, whose header gives the sources), for C5's [teq_sum] and [teq_id] (NbePer.v). |
+| `CartesianTarget/NbeAbsEquiv.v` | written | Written here, following C4's NbeAbsEquiv.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeAbsKripke.v` | written | Written here, following C4's NbeAbsKripke.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeAbsMove.v` | written | Written here, following C4's NbeAbsMove.v (CartesianUniverses), whose header gives the sources. Departures: [cabs] has clauses at C5's natural numbers, empty and unit types, which read no environment; at sums, both summands under every renaming and shift; and at identity types, the line there and under a further shift, and endpoints computing cofinally there, so that the path type the relation reads moves by [amov_path] at the line weakened by a dimension ([amov_dshift], NbeAbsKripke.v); the moves are NbeAbsCongSumId.v's. |
+| `CartesianTarget/NbeAbsSlots.v` | written | Written here, following C4's NbeAbsSlots.v (CartesianUniverses), whose header gives the sources. Departure: [cabs_ty_abs] has cases at C5's sums and identity types, whose slots move under every renaming and stage. |
+| `CartesianTarget/NbeAgree.v` | written | Written here, following C4's NbeAgree.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeBeta.v` | written | Written here, following C4's NbeBeta.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeCanon.v` | written | Written here, following C4's NbeCanon.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeCofLevels.v` | written | Written here, following C4's NbeCofLevels.v (CartesianUniverses), whose header gives the source and technique. |
+| `CartesianTarget/NbeCofReadings.v` | written | Written here, following C4's NbeCofReadings.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeCofS1.v` | written | Written here, following C4's NbeCofS1.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeCofSumId.v` | written | Written here, following C5's NbeExtSumId.v and the relations at [nat], the empty and unit types in NbeExtReadings.v, with cofinal equivalence ([ccof]) in place of pointwise equality ([comp_eq]); C4 has none of these types. |
+| `CartesianTarget/NbeComBool.v` | written | Written here, following C4's NbeComBool.v (CartesianUniverses), whose header gives the sources. Departures: the tubes are read at the consistent clauses of the stuck cofibration, at each clause's unifier, as in NbeComRead.v, where C4's were read on its faces. |
+| `CartesianTarget/NbeComEl.v` | written | Written here, following C4's NbeComEl.v (CartesianUniverses), whose header gives the sources. Departure: C4's ReadingOrder.v is C5's CodeOrder.v. |
+| `CartesianTarget/NbeComElNe.v` | written | Written here, following C4's NbeComElNe.v (CartesianUniverses), whose header gives the sources. Departure: the tube of the stuck composition is read at the consistent clauses of its cofibration (NbeComStage.v's [stuck_clauses]), at [face_mgu C] and at the stage NbeStageCases.v's [face_stage] gives, where C4 reads it on the faces of C1a's cofibration, and the neutral composition takes the cofibration's canonical form, as C5's [vcom_el] does. |
+| `CartesianTarget/NbeComId.v` | written | Written here, following C5's NbeComSum.v, its composition at a sum stage by stage, where [vcom_sum] reads the composition at a part under the payloads; [vcom_id] reads the composition at the path type under the paths of the base and of the tube, and its pair's cofibration from the cofibrations of the base and the tube. |
+| `CartesianTarget/NbeComIdNe.v` | written | Written here, following C5's NbeComSumNe.v, its stuck composition at a sum; [vcom_id] reads the neutral at the identity type, with the underlying type and the endpoints read back at the line, which is the line's readback at the identity type. |
+| `CartesianTarget/NbeComNat.v` | written | Written here, following C5's NbeComRead.v at [bool], whose [com_stable] keeps a boolean where this keeps a numeral's constructors ([nsame]). |
+| `CartesianTarget/NbeComNatWf.v` | written | Written here, following C5's NbeComNat.v ([com_nat_stable]), whose stages this reads; [nwf] is this collection's (NbeNwf.v). |
+| `CartesianTarget/NbeComRead.v` | written | Written here, following C4's NbeComRead.v (CartesianUniverses), whose header gives the sources. Departures: C5's stuck composition reads its tube at the consistent clauses of its shifted canonical cofibration, at each clause's unifier (NbeStageCases.v), where C4's read it on the faces; so it reads alike from tubes that agree there ([rstuck_ext], for C4's StageLaws.v's), and [rstuck_nf] is stated here. |
+| `CartesianTarget/NbeComStage.v` | written | Written here, following C4's NbeComStage.v (CartesianUniverses), whose header gives the sources. Departure: C5's stuck composition (DomainCom.v) reads its tube at the clauses of the shifted canonical cofibration, at each clause's unifier, and at an absurd clause ([clause_ok] false) not at all, where C4's reads it at the faces of the cofibration under [dup]; the laws of stuck compositions are restated over those clauses. |
+| `CartesianTarget/NbeComSum.v` | written | Written here, following C5's NbeComEl.v, its composition at a decoding stage by stage, where [vcom_el] reads the composition at the abstraction of a code's decoding under an environment of paths; [vcom_sum] reads the composition at a part under the payloads of the base and of the tube as a path. |
+| `CartesianTarget/NbeComSumNe.v` | written | Written here, following C5's NbeComElNe.v, its stuck composition at a decoding of a neutral code, which [vcom_el] reflects at the decoding; [vcom_sum] reads the neutral at the sum, with the parts read back at the line. |
+| `CartesianTarget/NbeCompleteness.v` | written | Written here, following C4's NbeCompleteness.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeContrEq.v` | written | Written here, following C4's NbeContrEq.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeCperStat.v` | written | Written here, following C4's NbeCperStat.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeCsemSubst.v` | written | Written here, following C4's NbeCsemSubst.v (CartesianUniverses), whose header gives the sources. Departures: C5's hypotheses are satisfied at a stage ([csat_cof_le] of NbeSat.v). |
+| `CartesianTarget/NbeCtx.v` | written | Written here, following C4's NbeCtx.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeDecode.v` | written | Written here, following C4's NbeDecode.v (CartesianUniverses), whose header gives the source and departures. Departure: [Logic.conj] for [conj], which C5 names a cofibration's clause. |
+| `CartesianTarget/NbeDistinct.v` | written | Written here, following C4's NbeDistinct.v (CartesianUniverses), at C5's five new type formers. |
+| `CartesianTarget/NbeElAbs.v` | written | Written here, following C4's NbeElAbs.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeElAbsRen.v` | written | Written here, following C4's NbeElAbsRen.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeElCof.v` | written | Written here, following C4's NbeElCof.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeElPoints.v` | written | Written here, following C4's NbeElPoints.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeElPrem.v` | written | Written here, following C4's NbeElPrem.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeElUniv.v` | written | Written here, following C4's NbeElUniv.v (CartesianUniverses), whose header gives the technique and its sources. Departures: none but names; C4's [cread] is C5's [creadc], so [univ_cread_r] is [univ_creadc_r]. |
+| `CartesianTarget/NbeEquivContr.v` | written | Written here, following C4's NbeEquivContr.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeEquivLower.v` | written | Written here, following C4's NbeEquivLower.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeEquivParts.v` | written | Written here, following C4's NbeEquivParts.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeExtReadings.v` | written | Written here, following C4's NbeExtReadings.v (CartesianUniverses); the relations at the new types are new. |
+| `CartesianTarget/NbeExtSumId.v` | written | Written here. [cresp] and [cext] are C4's, from its NbePerExt.v (CartesianUniverses); the rest is new with C5's types. |
+| `CartesianTarget/NbeFiberEq.v` | written | Written here, following C4's NbeFiberEq.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeFillS1.v` | written | Written here, following C4's NbeFillS1.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeFillS1End.v` | written | Written here, following C4's NbeFillS1End.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeFundCodes.v` | written | Written here, following C4's NbeFundCodes.v (CartesianUniverses). The rules are those of Typing.v, read in the completeness model (NbeSemJudg.v). |
+| `CartesianTarget/NbeFundEl.v` | written | Written here, following C4's NbeFundEl.v (CartesianUniverses). The rules are those of Typing.v, read in the completeness model (NbeSemJudg.v). |
+| `CartesianTarget/NbeFundGlue.v` | written | Written here, following C4's NbeFundGlue.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeFundId.v` | written | Written here, following C4's NbeFundamental.v (CartesianUniverses) at its cases for path types, and C5's NbeSemS1indRhs.v ([cv_s1ind]) for a semantic rule whose premises hold at every substitution of dimensions. The rules are those of Typing.v, read in the completeness model (NbeSemJudg.v). |
+| `CartesianTarget/NbeFundLift.v` | written | Written here, following C4's NbeFundLift.v (CartesianUniverses). The rules are those of Typing.v, read in the completeness model (NbeSemJudg.v). |
+| `CartesianTarget/NbeFundMotive.v` | written | Written here, following C4's NbeFundMotive.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeFundNat.v` | written | Written here, following C4's NbeFundamental.v (CartesianUniverses) at its cases for booleans, and its NbeFundS1.v at the motive of an eliminator whose computation rules premise only its typing. The rules are those of Typing.v, read in the completeness model (NbeSemJudg.v). |
+| `CartesianTarget/NbeFundS1.v` | written | Written here, following C4's NbeFundS1.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeFundSum.v` | written | Written here, following C4's NbeFundamental.v (CartesianUniverses) at its cases for Σ types and for composition at a Π type. The rules are those of Typing.v, read in the completeness model (NbeSemJudg.v). |
+| `CartesianTarget/NbeFundSumId.v` | written | Written here, following C4's NbeFundCodes.v, NbeFundEl.v, NbeFundLift.v and NbeFundTyEq.v (CartesianUniverses) at their cases for booleans and Π types. The rules are those of Typing.v, read in the completeness model (NbeSemJudg.v). |
+| `CartesianTarget/NbeFundTyEq.v` | written | Written here, following C4's NbeFundTyEq.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeFundamental.v` | written | Written here, following C4's NbeFundamental.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeFundamentalEnv.v` | written | Written here, following C4's NbeFundamentalEnv.v (CartesianUniverses). Departure: C5's empty list of hypotheses holds at a stage by NbeSat.v's [csat_nil]. |
+| `CartesianTarget/NbeGlueCodes.v` | written | Written here, following C4's NbeGlueCodes.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeGlueEval.v` | written | Written here, following C4's NbeGlueEval.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeGlueGlue.v` | written | Written here, following C4's NbeGlueGlue.v (CartesianUniverses), whose header gives the source and departures. Departure: Syntax.v's [csubst_ext] of C1a-Conj for C1a's [csubst_seq], and NbeShiftSumId.v's [decide_assoc] for C1a's. |
+| `CartesianTarget/NbeGluePath.v` | written | Written here, following C4's NbeGluePath.v (CartesianUniverses), whose header gives the source and departures. Departure: [Logic.conj] for [conj], which C5 names a cofibration's clause. |
+| `CartesianTarget/NbeGlueReadings.v` | written | Written here, following C4's NbeGlueReadings.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeGlueStages.v` | written | Written here, following C4's NbeGlueStages.v (CartesianUniverses), whose header gives the sources. Departure: C1a-Conj's cofibrations and their decision, where C4 has C1a's. |
+| `CartesianTarget/NbeHcomS1ind.v` | written | Written here, following C4's NbeHcomS1ind.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeHeadAt.v` | written | Written here, following C4's NbeHeadAt.v (CartesianUniverses), whose header gives the sources. Departures: inductions on types run over C5's thirteen type formers. |
+| `CartesianTarget/NbeIdClause.v` | written | Written here, following NbeSumRel.v, its neutral clause at sums, after C4's NbeSigmaClause.v (CartesianUniverses), whose header gives the sources. Departure: C4 has no identity types. The clause at an identity type asks of reflection at the underlying type what the clause at a sum asks at either part, and relates the ends as C4's clause at a path type does. |
+| `CartesianTarget/NbeIdComPair.v` | written | Written here, following C5's NbeSumComInj.v, a composition at a sum against injections, with a pair's path in place of an injection's payload, and NbeKanIdPair.v for the pairs' cofibrations and the relation at the identity type. C4 has no identity types. |
+| `CartesianTarget/NbeIdGlue.v` | written | Written here, following NbeSumGlue.v's [cglue_sum], gluing at sums, after C4's NbeSigmaGlue.v (CartesianUniverses), whose header gives the sources. Departure: C4 has no identity types. The clause of a pair's cofibration has no counterpart at sums; the route by gluing at the underlying type is the one recorded in docs/process/decisions.md on 2026-11-12. |
+| `CartesianTarget/NbeIdGluePath.v` | written | Written here, following NbeSumGlue.v's [glue_sum_out], the payloads of a computation glued at a sum, after C4's NbeSigmaGlue.v (CartesianUniverses), whose header gives the sources. Departure: C4 has no identity types. A pair's path takes the place of an injection's payload, and the path type the place of the part. |
+| `CartesianTarget/NbeIdHead.v` | written | Written here, following NbeSumHead.v, the heads of a computation glued at a sum, after C4's NbeSigmaGlue.v (CartesianUniverses), whose header gives the sources. Departure: C4 has no identity types. A pair's cofibration is kept only up to the stages where it holds, as [id_at] keeps it, so the heads compare cofibrations by those stages. |
+| `CartesianTarget/NbeIdJPair.v` | written | Written here, following C5's NbeSemSumrecInj.v ([rcof_sumrec_inj]), whose branch binds the payload where [idJ_pair] binds the path. C4 has no [idJ]. |
+| `CartesianTarget/NbeIdJVar.v` | written | Written here, following C5's NbeSumVar.v ([sum_var_part0], [cper_sum_var]), which relates the variables [vsumrec] reflects, and NbeSemIdJRead.v ([csem_motive_curry]) for the pair of the identity type's components. C4 has no identity types. |
+| `CartesianTarget/NbeIdLeft.v` | written | Written here, following C5's NbeSumStab.v, whose [stab_part_later] takes the same cases for an injection at a sum; here a pair's cofibration is tracked through them. |
+| `CartesianTarget/NbeIdLeftBack.v` | written | Written here, following C5's NbeIdLeft.v, whose cases it takes backwards. |
+| `CartesianTarget/NbeIdLeftPath.v` | written | Written here, following NbeIdGlue.v's [glue_id_cof], the same clause for a computation glued at an identity type, one later stage at a time. |
+| `CartesianTarget/NbeIdOut.v` | written | Written here, following C5's NbeSumOut.v, the payload of a composition at a sum glued to the composition at a part, with a pair's path in place of an injection's payload. |
+| `CartesianTarget/NbeIdOutPart.v` | written | Written here, following C5's NbeSumOutPart.v, the payload of a composition at a sum related to the right side's composition at the part, with a pair's path in place of an injection's payload. |
+| `CartesianTarget/NbeIdPairRead.v` | written | Written here, following C5's NbeSemId.v ([csem_idpair]), whose clauses this reads off a related computation, and NbeSemSumrecBranch.v ([cper_sum_eta]). C4 has no identity types. |
+| `CartesianTarget/NbeIdPart.v` | written | Written here, following C5's NbeSumPart.v, the parts of a sum, with a pair's path in place of an injection's payload and the path type in place of the part. |
+| `CartesianTarget/NbeIdPartLater.v` | written | Written here, following C5's NbeSumPartLater.v, the composition at a part of a sum at a later stage, with a pair's path in place of an injection's payload. |
+| `CartesianTarget/NbeIdPrem.v` | written | Written here, following C5's NbeSumPrem.v, the premises of composition at a part of a sum, with a pair's path in place of an injection's payload. |
+| `CartesianTarget/NbeIdRel.v` | written | Written here, following NbeSumRel.v, its inversions at sums, after C4's NbeSigmaRel.v (CartesianUniverses), whose header gives the sources. Departure: C4 has no identity types. |
+| `CartesianTarget/NbeIdStab.v` | written | Written here, following C5's NbeSumStab.v, whose cases it takes for pairs in place of injections. |
+| `CartesianTarget/NbeIsEquivEq.v` | written | Written here, following C4's NbeIsEquivEq.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanAlign.v` | written | Written here, following C4's NbeKanAlign.v (CartesianUniverses), whose header gives the sources. Departure: NbeStageCases.v's [sat_later], [decide_csat] and [decide_call_point], NbeKanWtube.v's [entails_shift_stage] and NbeSat.v's [sat_entails_nil] for C1a's, named in full. |
+| `CartesianTarget/NbeKanAlignTube.v` | written | Written here, following C4's NbeKanAlignTube.v (CartesianUniverses), whose header gives the sources. Departure: NbeStageCases.v's [sat_later], [decide_csat] and [decide_call_point], NbeKanIcomPrem.v's [sat_later_iff] and NbeKanWtube.v's [entails_shift_stage] for C1a's, named in full. |
+| `CartesianTarget/NbeKanClause.v` | written | Written here, following C4's NbeKanClause.v (CartesianUniverses). Departure: the cofibrations are C1a-Conj's, and so is their satisfaction. |
+| `CartesianTarget/NbeKanCodeGlue.v` | written | Written here, following C4's NbeKanCodeGlue.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanCodeLift.v` | written | Written here, following C4's NbeKanCodeLift.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanCodePath.v` | written | Written here, following C4's NbeKanCodePath.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanCodePi.v` | written | Written here, following C4's NbeKanCodePi.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanCodeSumId.v` | written | Written here, following C4's NbeKanCodePi.v and NbeKanCodePath.v (CartesianUniverses), whose headers give the sources; C4 has no sums or identity types. |
+| `CartesianTarget/NbeKanCoeEquivPair.v` | written | Written here, following C4's NbeKanCoeEquivPair.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanCoeEquivRefl.v` | written | Written here, following C4's NbeKanCoeEquivRefl.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanCoeEquivSnd.v` | written | Written here, following C4's NbeKanCoeEquivSnd.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanCoeFun.v` | written | Written here, following C4's NbeKanCoeFun.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanCoeIsEquiv.v` | written | Written here, following C4's NbeKanCoeIsEquiv.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanCof.v` | written | Written here, following C4's NbeKanCof.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanCon.v` | written | Written here, following C4's NbeKanCon.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanContr.v` | written | Written here, following C4's NbeKanContr.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanEl.v` | written | Written here, following C4's NbeKanEl.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanElAny.v` | written | Written here, following C4's NbeKanElAny.v (CartesianUniverses), whose header gives the sources; the cases at sums and identity types ([ckan_at_sum_any], [ckan_at_id_any]) follow its case at path types. |
+| `CartesianTarget/NbeKanElLeft.v` | written | Written here, following C4's NbeKanElLeft.v (CartesianUniverses), whose header gives the sources. Departures: NbeStageCases.v's [decide_csat] for C1a's [decide_csubst], named in full, and C4's [rcof_req] is NbeSumHead.v's. |
+| `CartesianTarget/NbeKanElNe.v` | written | Written here, following C4's NbeKanElNe.v (CartesianUniverses), whose header gives the sources. Departure: NbeSumHead.v's [rcof_req], which C4 states in NbeKanElLeft.v. |
+| `CartesianTarget/NbeKanElNeRR.v` | written | Written here, following C4's NbeKanElNeRR.v (CartesianUniverses), whose header gives the sources. Departure: NbeStageCases.v's [decide_csat] for C1a's [decide_csubst], and NbeSumHead.v's [rcof_req]. |
+| `CartesianTarget/NbeKanEmpty.v` | written | Written here, following C5's NbeComRead.v, NbeComBool.v, NbeSemComPrem.v and NbeKanBool.v at [bool], whose stuck composition reads a boolean where its base and its tube agree on one, which the empty type's never does. |
+| `CartesianTarget/NbeKanFiber.v` | written | Written here, following C4's NbeKanFiber.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanFill.v` | written | Written here, following C4's NbeKanFill.v (CartesianUniverses), whose header gives the sources. Departures: satisfaction along stages is NbeStageCases.v's. |
+| `CartesianTarget/NbeKanGlue.v` | written | Written here, following C4's NbeKanGlue.v (CartesianUniverses), whose header gives the sources. Departure: NbeStageCases.v's [decide_csat] and [decide_call_point] and NbeSat.v's [sat_entails_nil] for C1a's, named in full. |
+| `CartesianTarget/NbeKanGlueAny.v` | written | Written here, following C4's NbeKanGlueAny.v (CartesianUniverses), whose header gives the sources. Departure: C5's [csubst_conj_sim] (Similarity.v) where C4 has C1a's [decide_sim], and NbeShiftCodes.v's and NbeStageCases.v's decisions for C1a's. |
+| `CartesianTarget/NbeKanGlueClauses.v` | written | Written here, following C4's NbeKanGlueClauses.v (CartesianUniverses), whose header gives the sources. Departure: NbeShiftCodes.v's [decide_seq] and NbeStageCases.v's [decide_csat] for C1a's. |
+| `CartesianTarget/NbeKanGlueOn.v` | written | Written here, following C4's NbeKanGlueOn.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanGlueParts.v` | written | Written here, following C4's NbeKanGlueParts.v (CartesianUniverses), whose header gives the sources. Departure: NbeShiftCodes.v's [decide_seq] and NbeStageCases.v's [decide_csat] for C1a's. |
+| `CartesianTarget/NbeKanGlueUng.v` | written | Written here, following C4's NbeKanGlueUng.v (CartesianUniverses), whose header gives the sources. Departure: the teq_ inversion at C5's seventeen branches. |
+| `CartesianTarget/NbeKanIcom.v` | written | Written here, following C4's NbeKanIcom.v (CartesianUniverses), whose header gives the sources. Departure: NbeStageCases.v's [sat_later] and [decide_csat] and NbeKanIcomPrem.v's [sat_later_iff] for C1a's, named in full. |
+| `CartesianTarget/NbeKanIcomAlign.v` | written | Written here, following C4's NbeKanIcomAlign.v (CartesianUniverses), whose header gives the sources. Departure: [sat_call_at], C1a's (StageDecisions.v), is stated here for C1a-Conj's cofibrations, NbeStageCases.v named in full. |
+| `CartesianTarget/NbeKanIcomB.v` | written | Written here, following C4's NbeKanIcomB.v (CartesianUniverses), whose header gives the sources. Departure: [csubst_line_dvar], C1a's (Stages.v), is stated here for C1a-Conj's cofibrations. |
+| `CartesianTarget/NbeKanIcomContr.v` | written | Written here, following C4's NbeKanIcomContr.v (CartesianUniverses), whose header gives the sources. Departure: NbeStageCases.v's [sat_later] and [decide_csat] for C1a's, named in full. |
+| `CartesianTarget/NbeKanIcomFib.v` | written | Written here, following C4's NbeKanIcomFib.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanIcomKan.v` | written | Written here, following C4's NbeKanIcomKan.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanIcomPrem.v` | written | Written here, following C4's NbeKanIcomPrem.v (CartesianUniverses), whose header gives the sources. Departure: [sat_later_iff], C1a's (StageDecisions.v), is LibCubical's NbeKanExt.v's at C5's instances, for C1a-Conj's cofibrations. |
+| `CartesianTarget/NbeKanIcomTube.v` | written | Written here, following C4's NbeKanIcomTube.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanIcomW.v` | written | Written here, following C4's NbeKanIcomW.v (CartesianUniverses), whose header gives the sources. Departure: [decide_csubst1], C1a's (InstanceLaws.v), is stated here for C1a-Conj's cofibrations, and NbeKanIcomB.v's [csubst_line_dvar] is named in full. |
+| `CartesianTarget/NbeKanIcomX.v` | written | Written here, following C4's NbeKanIcomX.v (CartesianUniverses), whose header gives the sources. Departure: NbeStageCases.v's [decide_csat], NbeKanIcomB.v's [csubst_line_dvar] and NbeKanIcomPrem.v's [sat_later_iff] for C1a's, named in full. |
+| `CartesianTarget/NbeKanId.v` | written | Written here, following C5's NbeKanSum.v, the Kan predicate at sums, with the path type in place of a sum's parts. |
+| `CartesianTarget/NbeKanIdAny.v` | written | Written here, following C5's NbeKanSumAny.v, with the path type in place of a sum's parts. |
+| `CartesianTarget/NbeKanIdEnds.v` | written | Written here, following C5's NbeKanSumEnds.v, whose proofs read no clause of the sum: only the readings of the composition along a trivial direction and on the cofibration change. |
+| `CartesianTarget/NbeKanIdLaws.v` | written | Written here, following C5's NbeKanSumLaws.v, its relation at a sum read at [cper] and the injections a tube reads at later stages. |
+| `CartesianTarget/NbeKanIdNe.v` | written | Written here, following C5's NbeKanSumNe.v, two compositions at sums, with pairs in place of injections into one part. Departure: the neutral composition reads back the identity type whole at the line, where a sum's read back its parts. |
+| `CartesianTarget/NbeKanIdPair.v` | written | Written here, following C5's NbeKanSumInj.v, two compositions at sums reading injections into one part, with a pair's path in place of an injection's payload. Departure: a pair carries a cofibration, which the two sides must agree on, and the relation at an identity type asks the clause of its end [a0]. |
+| `CartesianTarget/NbeKanInst.v` | written | Written here, following C4's NbeKanInst.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanIsEquiv.v` | written | Written here, following C4's NbeKanIsEquiv.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanIsEquivFun.v` | written | Written here, following C4's NbeKanIsEquivFun.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanIsEquivLine.v` | written | Written here, following C4's NbeKanIsEquivLine.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanLeftSubst.v` | written | Written here, following C4's NbeKanLeftSubst.v (CartesianUniverses), whose header gives the sources. Departures: the tube at the consistent clauses of the cofibration, where C4 has its faces; C4's [faces_subst] is [ccanon_subst], on the canonical form whose clauses those are, by C5's [csubst_conj_sim] (Similarity.v) for C1a's [csubst_sim]. |
+| `CartesianTarget/NbeKanLine.v` | written | Written here, following C4's NbeKanLine.v (CartesianUniverses), whose header gives the sources. Departure: [csat_seq], [csat_map_csubst] and [csat_line_comp], C1a's (InstanceLaws.v) for its disjunctive cofibrations, are stated here for NbeSat.v's [csat]. |
+| `CartesianTarget/NbeKanLineAll.v` | written | Written here, following C4's NbeKanLineAll.v (CartesianUniverses), with the cases at C5's new types, new. |
+| `CartesianTarget/NbeKanLineCong.v` | written | Written here, following C4's NbeKanLineCong.v (CartesianUniverses), whose header gives the sources, with the cases at C5's new types, new. Departure: NbeSat.v's [csat] for C1a's satisfaction, as in NbeKanLineGlue.v. |
+| `CartesianTarget/NbeKanLineConst.v` | written | Written here, following C4's NbeKanLineConst.v (CartesianUniverses), whose header gives the sources. Departure: NbeSat.v's [csat] and NbeKanLine.v's [csat_map_csubst] and [csat_seq] for C1a's. |
+| `CartesianTarget/NbeKanLineEl.v` | written | Written here, following C4's NbeKanLineEl.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanLineEq.v` | written | Written here, following C4's NbeKanLineEq.v (CartesianUniverses), with [line_split] over C1a-Conj's cofibrations, new; C4's file follows C3's and C2's NbeKanLineEq.v, written for the judgmental equality of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.5 (p. 441) for symmetry and transitivity and §2.4 (p. 440), through [TE_split] and [TE_absurd], for the split and absurd hypotheses, read in the completeness model of NbePer.v at judgment level (NbeSemJudg.v). |
+| `CartesianTarget/NbeKanLineGlue.v` | written | Written here, following C4's NbeKanLineGlue.v (CartesianUniverses), whose header gives the sources. Departure: [decide_call_entails], C1a's (StageDecisions.v), is stated here for NbeSat.v's [csat]. |
+| `CartesianTarget/NbeKanLineGlueAll.v` | written | Written here, following C4's NbeKanLineGlueAll.v (CartesianUniverses), whose header gives the sources. Departure: NbeSat.v's [csat] and NbeKanLine.v's [csat_seq] for C1a's, whose [sat_cons] takes an entailment where [csat_cons] takes the cofibration's satisfaction. |
+| `CartesianTarget/NbeKanLineGlueOff.v` | written | Written here, following C4's NbeKanLineGlueOff.v (CartesianUniverses), whose header gives the sources. Departures: C4's [decide_sat_iff] is [decide_csat_iff] here, since NbeStageCases.v states another; stages satisfy hypotheses by NbeSat.v's [csat], and decisions are read by NbeStageCases.v's [decide_csat], for C1a's Instances.v and Decision.v; both are named in full and loaded through NbeKanLineGlue.v, since requiring them here makes the short name [Semantics] C1a's. |
+| `CartesianTarget/NbeKanLinePi.v` | written | Written here, following C4's NbeKanLinePi.v (CartesianUniverses), whose header gives the sources. Departure: NbeKanLine.v's [csat_line_comp] for C1a's [sat_line_comp]. |
+| `CartesianTarget/NbeKanLineUniv.v` | written | Written here, following C4's NbeKanLineUniv.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanNat.v` | written | Written here, following C5's NbeKanBool.v at [bool] and NbeKanEmpty.v at the empty type, and NbeComBool.v's [cper_com_bool] for [nat_rel_com]. |
+| `CartesianTarget/NbeKanPair.v` | written | Written here, following C5's [ckv] laws (NbeKanValid.v, NbeKanValidDsubst.v, NbeValidSubst.v's [ckv_subst], NbeSemGuardDc.v's [ckv_wk]) and C5's [ckanv] laws (NbeKanLineCong.v). |
+| `CartesianTarget/NbeKanPath.v` | written | Written here, following C4's NbeKanPath.v (CartesianUniverses), whose header gives the sources. Departure: [sat_tube_stage], C1a's (InstanceLaws.v) for its disjunctive cofibrations, is stated here for C1a-Conj's. |
+| `CartesianTarget/NbeKanPathAny.v` | written | Written here, following C4's NbeKanPathAny.v (CartesianUniverses), whose header gives the sources. Departure: NbeStageCases.v's [decide_call_generic] for C1a's. |
+| `CartesianTarget/NbeKanPathLaws.v` | written | Written here, following C4's NbeKanPathLaws.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanPi.v` | written | Written here, following C4's NbeKanPi.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanPiAny.v` | written | Written here, following C4's NbeKanPiAny.v (CartesianUniverses), whose header gives the sources. Departure: NbeStageCases.v's [decide_call_generic] for C1a's. |
+| `CartesianTarget/NbeKanPiBody.v` | written | Written here, following C4's NbeKanPiBody.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanPiLaws.v` | written | Written here, following C4's NbeKanPiLaws.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanPremRb.v` | written | Written here, following C5's NbeComElNe.v and NbeComElNeAgree.v, whose lemmas at a decoding these were, stated there at [TEl c] though their proofs read no decoding. |
+| `CartesianTarget/NbeKanRightLayers.v` | written | Written here, following C4's NbeKanRightLayers.v (CartesianUniverses), whose header gives the sources. Departure: NbeStageCases.v's [decide_call_at] for C1a's, named in full. |
+| `CartesianTarget/NbeKanRightRead.v` | written | Written here, following C4's NbeKanRightRead.v (CartesianUniverses), whose header gives the sources. Departures: the left side's readbacks at the consistent clauses of the cofibration, and the neutral composition over its canonical form, where C4 has its faces and their disjunction; [rd_faces] equates the canonical forms by C1a-Conj's [ccanon_stages] (FacesStages.v) for C1a's [faces_agree]; NbeStageCases.v's [decide_csat] and [decide_call_generic], C1a-Conj's [csubst_ext] and C5's [csubst_conj_sim] for C1a's; [nterm] dismisses C5's five canonical forms; NbeSumHead.v's [rcof_req]. |
+| `CartesianTarget/NbeKanRightStages.v` | written | Written here, following C4's NbeKanRightStages.v (CartesianUniverses), whose header gives the sources. Departure: NbeShiftCodes.v's [decide_seq], NbeShiftSumId.v's [decide_dcomp] and NbeStageCases.v's [decide_call_generic] for C1a's, and NbeSumHead.v's [rcof_req]. |
+| `CartesianTarget/NbeKanS1.v` | written | Written here, following C4's NbeKanS1.v (CartesianUniverses), whose header gives the sources. Departures: decisions at a stage are NbeStageCases.v's. |
+| `CartesianTarget/NbeKanS1Coh.v` | written | Written here, following C4's NbeKanS1Coh.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanS1Read.v` | written | Written here, following C4's NbeKanS1Read.v (CartesianUniverses), whose header gives the sources. Departures: decisions at a stage are NbeStageCases.v's. |
+| `CartesianTarget/NbeKanSame.v` | written | Written here, following C4's NbeKanSame.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanSb.v` | written | Written here, following C4's NbeKanSb.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanSelf.v` | written | Written here, following C4's NbeKanSelf.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanSigma.v` | written | Written here, following C4's NbeKanSigma.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanSigmaAny.v` | written | Written here, following C4's NbeKanSigmaAny.v (CartesianUniverses), whose header gives the sources. Departure: NbeStageCases.v's [decide_call_generic] for C1a's. |
+| `CartesianTarget/NbeKanSigmaLaws.v` | written | Written here, following C4's NbeKanSigmaLaws.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanSim.v` | written | Written here, following C4's NbeKanSim.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanStages.v` | written | Written here, following C4's NbeKanStages.v (CartesianUniverses), whose header gives the source and technique. |
+| `CartesianTarget/NbeKanSum.v` | written | Written here, following C5's NbeKanLine.v, the Kan predicate at Σ along a line, and NbeKanSumNe.v. |
+| `CartesianTarget/NbeKanSumAny.v` | written | Written here, following C5's NbeKanSigmaAny.v. |
+| `CartesianTarget/NbeKanSumEnds.v` | written | Written here, following C5's NbeSumOut.v, its payload glued to the composition at a part along a trivial direction and on the cofibration, and NbeKanSelf.v, the right side's premises with itself. |
+| `CartesianTarget/NbeKanSumInj.v` | written | Written here, following C5's NbeSumOutPart.v, its payload related to the right side's composition at the part, and NbeSumGlue.v, the clauses of the relation at a sum at each renaming and stage. |
+| `CartesianTarget/NbeKanSumLaws.v` | written | Written here, following C5's NbeSemSigmaRel.v and NbeKanSigmaLaws.v, their relation at [Σ] read at [cper], and C5's NbeComRead.v, its tube at a later stage on the cofibration ([com_stuck_hit]). |
+| `CartesianTarget/NbeKanSumNe.v` | written | Written here, following C5's NbeComSumNe.v, a stuck composition at a sum read as a neutral, NbeKanPremRb.v, the readbacks of two premises equal, and NbeKanSumEnds.v. |
+| `CartesianTarget/NbeKanUCong.v` | written | Written here, following C4's NbeKanUCong.v (CartesianUniverses), whose header gives the sources. Departure: C1a-Conj's FacesStages.v and [csubst_ext] and NbeStageCases.v's [decide_csat] for C1a's FacesCanon.v, [csubst_seq] and [decide_csubst]. |
+| `CartesianTarget/NbeKanUEquiv.v` | written | Written here, following C4's NbeKanUEquiv.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanUFun.v` | written | Written here, following C4's NbeKanUFun.v (CartesianUniverses), whose header gives the sources. Departure: stages read by NbeStageCases.v's [sat_later] and C1a-Conj's [sat_ext], for C1a's StageDecisions.v. |
+| `CartesianTarget/NbeKanUGlueOff.v` | written | Written here, following C4's NbeKanUGlueOff.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanUHyps.v` | written | Written here, following C4's NbeKanUHyps.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanUReduce.v` | written | Written here, following C4's NbeKanUReduce.v (CartesianUniverses), whose header gives the sources. Departure: NbeStageCases.v's [decide_csat] for C1a's [decide_csubst]. |
+| `CartesianTarget/NbeKanUnit.v` | written | Written here, following C5's NbeKanBool.v and NbeKanLine.v's [ckan_line_bool] at [bool], whose stuck compositions the unit type does not have. |
+| `CartesianTarget/NbeKanUniv.v` | written | Written here, following C4's NbeKanUniv.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanValid.v` | written | Written here, following C4's NbeKanValid.v (CartesianUniverses), whose header gives the sources. Departures: [ckv] has clauses at C5's natural numbers, empty and unit types, valid with themselves as [bool] is, at sums, valid where their two components are, and at identity types, valid where their types are; its laws gain the cases. |
+| `CartesianTarget/NbeKanValidAny.v` | written | Written here, following C4's NbeKanValidAny.v (CartesianUniverses), whose header gives the sources; the cases at sums and identity types are new. |
+| `CartesianTarget/NbeKanValidDsubst.v` | written | Written here, following C4's NbeKanValidDsubst.v (CartesianUniverses), whose header gives the sources. Departure: the laws gain cases at C5's natural numbers, empty, unit, sum and identity types. |
+| `CartesianTarget/NbeKanValidEquiv.v` | written | Written here, following C4's NbeKanValidEquiv.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanValidParts.v` | written | Written here, following C4's NbeKanValidParts.v (CartesianUniverses), whose header gives the sources. Departure: [cvalid] has clauses at C5's sums, valid where both components are, and at identity types, valid where their type is, as at Σ and paths, and [cvalid_sb] has their cases (NbeSbSumId.v's [cclo_sb_sum_l], [cclo_sb_sum_r] and [cclo_sb_id_ty]). |
+| `CartesianTarget/NbeKanValidWf.v` | written | Written here, following C4's NbeKanValidWf.v (CartesianUniverses), whose header gives the sources. Departure: [cvalid_wf]'s cases at C5's new types. |
+| `CartesianTarget/NbeKanWeak.v` | written | Written here, following C4's NbeKanWeak.v (CartesianUniverses), whose header gives the sources. Departure: NbeSat.v's [sat_entails_nil] and NbeStageCases.v's [sat_cshift] and [decide_csat], for C1a's, named in full, since importing NbeStageCases.v here makes the short name [Semantics] C1a's. |
+| `CartesianTarget/NbeKanWglue.v` | written | Written here, following C4's NbeKanWglue.v (CartesianUniverses), whose header gives the sources. Departure: NbeShiftSumId.v's [decide_dcomp] for C1a's. |
+| `CartesianTarget/NbeKanWhcom.v` | written | Written here, following C4's NbeKanWhcom.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeKanWtube.v` | written | Written here, following C4's NbeKanWtube.v (CartesianUniverses), whose header gives the sources. Departure: [entails_shift_stage], C1a's (StageDecisions.v), is stated here for C1a-Conj's cofibrations, the lemmas of NbeSat.v and NbeStageCases.v named in full, since importing a module that loads C1a's Semantics makes the short name [Semantics] C1a's here and in the files that import this one. |
+| `CartesianTarget/NbeLiftReadings.v` | written | Written here, following C4's NbeLiftReadings.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeLineInstance.v` | written | Written here, following C4's NbeLineInstance.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeLineStage.v` | written | Written here, following C4's NbeLineStage.v (CartesianUniverses), whose header gives the sources. Departure: C1a's StageDecisions.v is not exported. |
+| `CartesianTarget/NbeLower.v` | written | Written here, following C4's NbeLower.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeModelInstance.v` | written | Written here, for part (p6), item 2 of docs/plans/cubical-reuse.md. |
+| `CartesianTarget/NbeNatrecStep.v` | written | Written here, following C5's NbeSemSumrecInj.v ([rcof_sumrec_inj]), whose branch binds the payload where the step binds the predecessor and the recursive call. C4 has no natural numbers. |
+| `CartesianTarget/NbeNeApp.v` | written | Written here, following C4's NbeNeApp.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeNeIdJ.v` | written | Written here, following C5's NbeNeSumrec.v for [sumrec] at a neutral scrutinee. C4 has no [idJ]. |
+| `CartesianTarget/NbeNeIf.v` | written | Written here, following C4's NbeNeIf.v (CartesianUniverses), whose header gives the sources. Departure: in [ccof_if_const], the evaluation is unfolded in the hypothesis before it is used, since unifying it with the goal takes half a minute over C5's larger evaluation. |
+| `CartesianTarget/NbeNeIfStuck.v` | written | Written here, following C4's NbeNeIfStuck.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeNeLayers.v` | written | Written here, following C4's NbeNeLayers.v (CartesianUniverses), whose header gives the sources. Departure: [nlay_cabs] has cases at C5's new type formers, where [cabs] relates nothing to a decoding. |
+| `CartesianTarget/NbeNeNatrec.v` | written | Written here, following C5's NbeSemEmptyrec.v, the empty type's eliminator at a normal form, and NbeNeSumrec.v, whose branches read back under reflected variables as the base and the step do here. C4 has no natural numbers. |
+| `CartesianTarget/NbeNePair.v` | written | Written here, following C4's NbeNePair.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeNePath.v` | written | Written here, following C4's NbeNePath.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeNeS1ind.v` | written | Written here, following C4's NbeNeS1ind.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeNeS1indStuck.v` | written | Written here, following C4's NbeNeS1indStuck.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeNeSumrec.v` | written | Written here, following C5's NbeNeIfStuck.v for [if] at a neutral scrutinee, whose neutral is a normal form where [sumrec]'s is a neutral at a sum ([RNe]) with an environment of its own, and NbeNePair.v for the projections of such a neutral. C4 has no sums. |
+| `CartesianTarget/NbeNeUnglue.v` | written | Written here, following C4's NbeNeUnglue.v (CartesianUniverses), whose header gives the source and departures. Departure: C1a-Conj's [ccanon_stages] (FacesStages.v) and NbeShiftSumId.v's [decide_dcomp], over C1a-Conj's cofibrations, for C1a's. |
+| `CartesianTarget/NbeNwf.v` | written | Written here, for C5's NbeRelations.v. C4 has no natural numbers. |
+| `CartesianTarget/NbePathEnds.v` | written | Written here, following C4's NbePathEnds.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbePer.v` | written | Written here, following C4's NbePer.v (CartesianUniverses), whose constructors and relations this file keeps; that file's header gives the departures and sources of each. Departures for C5: - [TNat] and [TEmpty] read normal forms, as [TBool] does, so their relations ask the same normal form at every stage. At [TNat] a normal form that starts with [tzero] or [tsucc] keeps that shape at every later stage, under every predecessor ([nsame]), since [natrec] reads it stage by stage. [TUnit] reads [tstar] at every stage ([unit_rel]). - At [TSum A B] and [TId A a0 a1], where evaluation shows the head of a value (an injection, a pair) or reflects a neutral composition, the relations ask at every stage and renaming that both sides read the same head with related parts, or the same neutral, at a sum for [TSum] and at an identity type for [TId], the forms [sumrec] and [idJ] eliminate ([sum_at], [id_at]); a head persists at later stages ([cstab]). Their elements need no normal form at those types beyond the parts. - A pair of [TId] carries a cofibration whose path is constant where it holds ([T_idpair]). The relation asks both sides' cofibrations equal and, where one holds at a later stage, the path constant at [a0] there. - The neutral readings of a sum and an identity type hold their own closures, which [vsumrec] and [vidJ] read to read back the motive, so the relations ask those closures related to the type's own, as [teq_sigma] asks of a neutral pair's family. As [teq_sigma] does, [teq_sum] and [teq_id] also take the reflections of a neutral at the two sides related, and [teq_id] the two ends, as [teq_path] does: symmetry (NbePerSym.v) moves a clause from the left closure to the right through them, the relation's own clauses reading only the left. [teq_sum] and [teq_id] relate a neutral's parts to the sum's or the identity type's at every stage after the reading's, not only at it, since a later stage may read another head and [sumrec]'s and [idJ]'s congruences read back their motives there. - [nterm] also excludes the normal forms [tzero], [tsucc _] and [tstar], which reflection would otherwise read as canonical. |
+| `CartesianTarget/NbePerCof.v` | written | Written here, following C4's NbePerCof.v (CartesianUniverses), whose header gives the source and technique. The cases of C5's new types are new, after those of [teq_ext] (NbePerExt.v), with NbeCofSumId.v's laws in place of pointwise equality's. |
+| `CartesianTarget/NbePerExt.v` | written | Written here, following C4's NbePerExt.v (CartesianUniverses), whose header gives the source and technique. The cases of C5's new types are new. |
+| `CartesianTarget/NbePerHead.v` | written | Written here, following the first sections of C4's NbePerIrrel.v (CartesianUniverses), split from the irrelevance theorem by subject. |
+| `CartesianTarget/NbePerIrrel.v` | written | Written here, following C4's NbePerIrrel.v (CartesianUniverses), whose header gives the source and departures. The cases of C5's new types are new, with [sum_at_mono] and [id_at_mono] for the clauses at sums and identity types. |
+| `CartesianTarget/NbePerLaws.v` | written | Written here, following C4's NbePerLaws.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbePerLeft.v` | written | Written here, following C4's NbePerLeft.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbePerLevels.v` | written | Written here, following C4's NbePerLevels.v (CartesianUniverses). |
+| `CartesianTarget/NbePerLift.v` | written | Written here, following C4's NbePerLift.v (CartesianUniverses), whose header gives the sources. Departure: C5's [teq_] has the cases of the natural numbers, the empty and unit types, sums and identity types. The relations at sums and identity types ask reflection at the left closure's parts related to the parts of a neutral's type, which NbePerLiftLaws.v's [creflect_liftb_iff] gives at a lifted part. |
+| `CartesianTarget/NbePerLiftLaws.v` | written | Written here, following C4's NbePerLift.v (CartesianUniverses), whose header gives the sources, and its case of [Σ] for the reflection law. |
+| `CartesianTarget/NbePerLower.v` | written | Written here, following C4's NbePerLower.v (CartesianUniverses), whose header gives the source and departures. Departure: C5's derivations have cases at [nat], the empty type, unit, sums and identity types, the last two through [tself_sum] and [tself_id], stated here; Syntax.v's [csubst_ext] of C1a-Conj for C1a's [csubst_seq]. |
+| `CartesianTarget/NbePerMove.v` | written | Written here, following C4's NbePerMove.v (CartesianUniverses), whose header gives the source and departures, with the cases of the natural numbers, the empty and unit types, sums ([dm_sum_at]) and identity types ([dm_id_at]). |
+| `CartesianTarget/NbePerRen.v` | written | Written here, following C4's NbePerRen.v (CartesianUniverses), whose header gives the technique and its sources. Departures for C5: the cases of the natural numbers, the empty type and the unit type rename their relations (NbeRenSumId.v); at a sum and an identity type, as at Π, the premises at a renaming [ξ'] are those at [ξ' ∘ ξ], whose relations agree by irrelevance, and a neutral reading of a renamed computation is the renaming of one of the computation, as at Σ. |
+| `CartesianTarget/NbePerS1.v` | written | Written here, following C4's NbePerS1.v (CartesianUniverses), on C5's computations (Computations.v), whose readings at the circle are C4's. Departure: the cofibrations are C1a-Conj's, and so is their satisfaction. |
+| `CartesianTarget/NbePerSb.v` | written | Written here, following C4's NbePerSb.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbePerSelf.v` | written | Written here, following C4's NbePerSelf.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbePerShift.v` | written | Written here, following C4's NbePerShift.v (CartesianUniverses), whose header gives the technique and its sources. Departures for C5: the cases of the natural numbers, the empty type and the unit type shift their relations (NbeShiftSumId.v); at a sum and an identity type, the shifted derivation takes the families at the composite stages, as at Π, and the clauses [sum_at] and [id_at] move from a composite shift to two shifts; at an identity type, a path constant where its cofibration holds at a later stage [s] is related at the family's stage [s ∘ σ ∘ τ], equal to [(s ∘ σ) ∘ τ] up to reassociation, whose relations agree by irrelevance. |
+| `CartesianTarget/NbePerSim.v` | written | Written here, following C4's NbePerSim.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbePerSym.v` | written | Written here, following C4's NbePerSym.v (CartesianUniverses), whose header gives the source and departures. The cases of C5's new types are new. |
+| `CartesianTarget/NbePerTrans.v` | written | Written here, following C4's NbePerTrans.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbePerTransitivity.v` | written | Written here, following C4's NbePerTransitivity.v (CartesianUniverses), whose header gives the source and departures. The cases of C5's new types are new. |
+| `CartesianTarget/NbePerUnfold.v` | written | Written here, following C4's NbePerUnfold.v (CartesianUniverses), whose proofs C5's new types leave unchanged: they have no constructor that unfolds a closure. |
+| `CartesianTarget/NbePlam.v` | written | Written here, following C4's NbePlam.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeRbEl.v` | written | Written here, following C4's NbeRbEl.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeRbGlue.v` | written | Written here, following C4's NbeRbGlue.v (CartesianUniverses), whose header gives the source and departures. Departure: C5's faces are C1a-Conj's clauses, whose system splits on [conj] of a clause and [dnf] of the rest (Evaluation.v's [rbsys]); instances that hold at the same later stages have the same faces by C1a-Conj's FacesStages.v. |
+| `CartesianTarget/NbeRbId.v` | written | Written here, following NbeRbSum.v, its readback at sums, after C4's NbeRbSigma.v (CartesianUniverses), whose header gives the sources. Departure: C4 has no identity types. Readback at an identity type reads the pair at the identity stage, so the path's readback is taken at the closures under the identity renaming and stage, where the motive gives it; a pair's cofibration reads back by [cread], which cofibrations holding at the same stages share. |
+| `CartesianTarget/NbeRbPath.v` | written | Written here, following C4's NbeRbPath.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeRbPi.v` | written | Written here, following C4's NbeRbPi.v (CartesianUniverses), whose header gives the source and departures. Departure: C5's [nterm] also excludes [tzero], [tsucc _] and [tstar], so [nterm_dsubst] and [cvar_rel] dismiss those cases too. |
+| `CartesianTarget/NbeRbS1.v` | written | Written here, following C4's NbeRbS1.v (CartesianUniverses), by the route of decisions.md, 2026-11-11. Departure: C4 reads the tube at [dup (face_mgu e)] for each face [e] of the cofibration, which [s1per]'s clause at [dscons x sigma] matches by conversion; C5 reads it at [face_mgu C] for each consistent clause [C] of [nf (cshift (ccanon a))], so the clauses are related by [vle] and regularity ([creg] replaces C4's [cmono] in the hypotheses), and inconsistent clauses read back as [abort]. |
+| `CartesianTarget/NbeRbSigma.v` | written | Written here, following C4's NbeRbSigma.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeRbSum.v` | written | Written here, following C4's NbeRbSigma.v (CartesianUniverses), its readback at [Σ], whose header gives the sources. Departure: C4 has no sums. Readback at a sum reads the head at the identity stage, so the part's readback is taken at the closures under the identity renaming and stage, where the motive gives it. |
+| `CartesianTarget/NbeRcomNat.v` | written | Written here, following C5's NbeComStage.v and NbeComRead.v, the stuck reading at [bool], whose [rstuck] reads a boolean where its base and its tube agree on one; at [nat] they agree on a numeral's constructors up to some depth, and C5's [nat_rel] asks only that later stages keep them ([nsame]). |
+| `CartesianTarget/NbeReach.v` | written | Written here, following C4's NbeReach.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeReflect.v` | written | Written here, following C4's NbeReflect.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeReflectBool.v` | written | Written here, following C4's NbeReflectBool.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeReflectGlue.v` | written | Written here, following C4's NbeReflectGlue.v (CartesianUniverses), whose header gives the source and departures. Departures: C5's [nterm] also excludes [tzero], [tsucc _] and [tstar], so the neutrals' cases dismiss them too. NbeShiftSumId.v's [decide_dcomp] and [decide_assoc], over C1a-Conj's cofibrations, for C1a's. |
+| `CartesianTarget/NbeReflectId.v` | written | Written here, following NbeReflectSum.v, its reflection at sums, after C4's NbeReflectSigma.v (CartesianUniverses), whose header gives the sources. Departure: C4 has no identity types. Reflection at an identity type is lazy, as at a sum, so a neutral there reads [RNe] and no pair; the clause of a pair's cofibration then holds of the shifted relation, moved to the stage it names. |
+| `CartesianTarget/NbeReflectNat.v` | written | Written here, following C4's NbeReflectBool.v (CartesianUniverses), its statements at [bool], whose header gives the sources. Departure: C4 has none of these types. At [nat] the relation asks, in place of [bool]'s stability, that a later stage read a numeral of the same shape ([cnumeric]); a neutral has no numeral's head, so it constrains nothing there ([nsame_nterm]). At the empty type it asks no stability, and at unit only [tstar] at every stage. |
+| `CartesianTarget/NbeReflectNe.v` | written | Written here, following C4's NbeReflectNe.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeReflectPath.v` | written | Written here, following C4's NbeReflectPath.v (CartesianUniverses), whose header gives the source and departures. Departure: C5's [nterm] also excludes [tzero], [tsucc _] and [tstar], so the neutrals' cases dismiss them too. |
+| `CartesianTarget/NbeReflectPi.v` | written | Written here, following C4's NbeReflectPi.v (CartesianUniverses), whose header gives the source and departures. Departure: C5's [nterm] also excludes [tzero], [tsucc _] and [tstar], so the neutrals' cases dismiss them too. |
+| `CartesianTarget/NbeReflectS1.v` | written | Written here, following C4's NbeReflectS1.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeReflectSigma.v` | written | Written here, following C4's NbeReflectSigma.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeReflectSum.v` | written | Written here, following C4's NbeReflectSigma.v (CartesianUniverses), its reflection at [Σ], whose header gives the sources. Departure: C4 has no sums. Reflection at a sum is lazy, as at [Σ], so a neutral there reads [RNe] and no injection. |
+| `CartesianTarget/NbeReflectU.v` | written | Written here, following C4's NbeReflectU.v (CartesianUniverses), whose header gives the source. |
+| `CartesianTarget/NbeReflectUnfold.v` | written | Written here, following C4's NbeReflectUnfold.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeRegular.v` | written | Written here, following C4's NbeRegular.v (CartesianUniverses), whose header gives the source and departures. C5's proofs read further into [fuel_mono] and [eval_vrel], which have clauses at the new eliminators. |
+| `CartesianTarget/NbeRegularRead.v` | written | Written here, following C4's NbeRegularRead.v (CartesianUniverses). |
+| `CartesianTarget/NbeRelations.v` | written | Written here, following NbePer.v, of which this was the first part; that file's header gives the sources and departures. |
+| `CartesianTarget/NbeRenLaws.v` | written | Written here, following C4's NbeRenLaws.v (CartesianUniverses), whose header gives the source and departures. The relations at C5's new types are not covered here. |
+| `CartesianTarget/NbeRenSumId.v` | written | Written here, following C4's NbeRenLaws.v (CartesianUniverses), whose [bool_rel_ren] the laws at the natural numbers and the empty type follow. Departure: [nat_rel] asks a normal form at a later stage of the same numeral shape ([nsame]) as one at an earlier stage, so its law reads the earlier normal form of the renamed computation back to one of the computation ([cnf_ren_inv]), by the monotonicity of regular computations in fuel. |
+| `CartesianTarget/NbeS1Agree.v` | written | Written here, following C4's NbeS1Agree.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeS1Laws.v` | written | Written here, following C4's NbeS1Laws.v (CartesianUniverses), over C1a-Conj's cofibrations. |
+| `CartesianTarget/NbeS1indBaseVar.v` | written | Written here, following C4's NbeS1indBaseVar.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indBeta.v` | written | Written here, following C4's NbeS1indBeta.v (CartesianUniverses), whose header gives the source and departures. Departure: C5's evaluation has six more mutual functions before [vs1ind], so the projections of [fuel_mono], [eval_sim] and [eval_vrel] are six deeper. |
+| `CartesianTarget/NbeS1indCom.v` | written | Written here, following C4's NbeS1indCom.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indComEnd.v` | written | Written here, following C4's NbeS1indComEnd.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indComPrem.v` | written | Written here, following C4's NbeS1indComPrem.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indComTy.v` | written | Written here, following C4's NbeS1indComTy.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indCtx.v` | written | Written here, following C4's NbeS1indCtx.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indGlue.v` | written | Written here, following C4's NbeS1indGlue.v (CartesianUniverses), whose header gives the sources. Departure: satisfaction of C1a-Conj's cofibrations at a stage is decided by NbeSat.v's [sat_stage_dec], where C4 uses C1a's Valuations.v. |
+| `CartesianTarget/NbeS1indInst.v` | written | Written here, following C4's NbeS1indInst.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indLine.v` | written | Written here, following C4's NbeS1indLine.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indMove.v` | written | Written here, following C4's NbeS1indMove.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indRule.v` | written | Written here, following C4's NbeS1indRule.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indSelf.v` | written | Written here, following C4's NbeS1indSelf.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indSelfOn.v` | written | Written here, following C4's NbeS1indSelfOn.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indSelfSub.v` | written | Written here, following C4's NbeS1indSelfSub.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indSelfTube.v` | written | Written here, following C4's NbeS1indSelfTube.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indSide.v` | written | Written here, following C4's NbeS1indSide.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indSideTerm.v` | written | Written here, following C4's NbeS1indSideTerm.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indSides.v` | written | Written here, following C4's NbeS1indSides.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indStuck.v` | written | Written here, following C4's NbeS1indStuck.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indStuckInst.v` | written | Written here, following C4's NbeS1indStuckInst.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indStuckSrc.v` | written | Written here, following C4's NbeS1indStuckSrc.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indSub.v` | written | Written here, following C4's NbeS1indSub.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indTermCom.v` | written | Written here, following C4's NbeS1indTermCom.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indTermInst.v` | written | Written here, following C4's NbeS1indTermInst.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indTermLine.v` | written | Written here, following C4's NbeS1indTermLine.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indTermStuck.v` | written | Written here, following C4's NbeS1indTermStuck.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indTermSyntax.v` | written | Written here, following C4's NbeS1indTermSyntax.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indTubeVar.v` | written | Written here, following C4's NbeS1indTubeVar.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indVar.v` | written | Written here, following C4's NbeS1indVar.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeS1indVarRule.v` | written | Written here, following C4's NbeS1indVarRule.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSat.v` | written | Written here, following C4's InstanceLaws.v (CartesianInterval), whose [sat] asks each instance entailed without hypotheses and whose [split_stage] decides the side, over C1a-Conj's Semantics.v. |
+| `CartesianTarget/NbeSbClo.v` | written | Written here, following C4's NbeSbClo.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeSbComp.v` | written | Written here, following C4's NbeSbComp.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeSbDir.v` | written | Written here, following C4's NbePerSb.v (CartesianUniverses), whose header gives the sources; its laws in a direction are split from its derivations here, as C5's NbeSimDir.v and NbePerSim.v split them for similarity. |
+| `CartesianTarget/NbeSbLevels.v` | written | Written here, following C4's NbeSbLevels.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSbRead.v` | written | Written here, following C4's NbeSbRead.v (CartesianUniverses), whose header gives the source and departures. The cases of [rsub_anti] at C5's new readings are new. |
+| `CartesianTarget/NbeSbS1.v` | written | Written here, following C4's NbeSbS1.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeSbSumId.v` | written | Written here, following C5's NbeSimSumId.v for similarity and C4's NbeSbRead.v (CartesianUniverses) at [bool]. |
+| `CartesianTarget/NbeSemClift.v` | written | Written here, following C4's NbeSemClift.v (CartesianUniverses), whose header gives the argument. |
+| `CartesianTarget/NbeSemCodes.v` | written | Written here, following C4's NbeSemCodes.v (CartesianUniverses), whose header gives the sources. Departure: C1a-Conj's decision of a Glue code's cofibration, where C4 has C1a's. |
+| `CartesianTarget/NbeSemCodesGlue.v` | written | Written here, following C4's NbeSemCodesGlue.v (CartesianUniverses), whose header gives the sources. Departure: the faces of a code's cofibration and its canonical form are C1a-Conj's (Faces.v, FacesStages.v), whose faces are clauses. |
+| `CartesianTarget/NbeSemCodesId.v` | written | Written here, following C5's NbeSemCodesPath.v for the codes of path types, whose ends read back alike, and NbeSemCodesSum.v for codes read under no binder. C4 has no identity types. |
+| `CartesianTarget/NbeSemCodesPath.v` | written | Written here, following C4's NbeSemCodesPath.v (CartesianUniverses), whose header gives the sources. Departures: C5's hypotheses are satisfied at a stage ([csat] of NbeSat.v). |
+| `CartesianTarget/NbeSemCodesPi.v` | written | Written here, following C4's NbeSemCodesPi.v (CartesianUniverses), whose header gives the sources. Departures: a variable is neutral against C5's five canonical forms ([nterm]). |
+| `CartesianTarget/NbeSemCodesSum.v` | written | Written here, following C5's NbeUrbCodes.v, NbeSemCodesPi.v and NbeSemLiftCodes.v for the codes of [Σ] types. C4 has no sums. |
+| `CartesianTarget/NbeSemCom.v` | written | Written here, following C4's NbeSemCom.v (CartesianUniverses), whose header gives the sources and how the rules read Huber's Theorem 4.19 (arXiv 1607.04156v2, p. 23). Departure: NbeSat.v's [csat] for C1a's satisfaction, so that two equivalent cofibrations hold at the same later stages through [csat_entails], for C1a's [stage_iff]. |
+| `CartesianTarget/NbeSemComBool.v` | written | Written here, following C4's NbeSemComBool.v (CartesianUniverses), whose header gives the sources. Departures: the stuck composition is read at the consistent clauses of its cofibration (NbeStageCases.v, NbeComRead.v). |
+| `CartesianTarget/NbeSemComGlue.v` | written | Written here, following C4's NbeSemComGlue.v (CartesianUniverses), whose header gives the sources. Departures: the hypothesis of [ckan_line_ckv] (NbeKanLineAll.v), that the clauses of the [com_u] codes hold at every level, is a premise, as in NbeSemCom.v, and NbeKanLineEq.v's [ckanv_ckv] takes it where C4's NbeFundMotive.v's [ckanv_of_ckv] discharges it; NbeSat.v's [csat_cons] and C1a-Conj's decision procedure for C1a's. |
+| `CartesianTarget/NbeSemComId.v` | written | Written here, following C5's NbeSemComSum.v for the equations at injections. C4 has no identity types. |
+| `CartesianTarget/NbeSemComNat.v` | written | Written here, following C5's NbeSemComBool.v for the equations at [true] and [false], with their premises, and NbeKanNat.v's [nat_rel_com] for the readings of a composition at [nat]. C4 has no [nat]. |
+| `CartesianTarget/NbeSemComPrem.v` | written | Written here, following C4's NbeSemComPrem.v (CartesianUniverses), whose header gives the sources. Departures: cofibrations that hold at the same stages are decided alike (NbeStageCases.v's [decide_sat_iff]) and have one canonical form (NbeRbS1.v's [ccanon_sat_iff]), for C4's [decide_iff] and [faces_iff]; C5's hypotheses are satisfied at a stage ([csat] of NbeSat.v). |
+| `CartesianTarget/NbeSemComSum.v` | written | Written here, following C5's NbeSemComNat.v for the equations at [zero] and [succ] and NbeSemCom.v's [csem_com_at] for the premises. C4 has no sums. |
+| `CartesianTarget/NbeSemComTypes.v` | written | Written here, following C4's NbeSemComTypes.v (CartesianUniverses), unchanged but for the system; its header gives the sources of the equations. |
+| `CartesianTarget/NbeSemComplete.v` | written | Written here, following C4's NbeSemComplete.v (CartesianUniverses), whose header gives the sources. Departures: C5's hypotheses are satisfied at a stage in C1a-Conj's semantics ([csat] of NbeSat.v); a reflected variable is neutral against C5's five canonical forms. |
+| `CartesianTarget/NbeSemDsubst.v` | written | Written here, following C4's NbeSemDsubst.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSemEl.v` | written | Written here, following C4's NbeSemEl.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSemElCodes.v` | written | Written here, following C4's NbeSemElCodes.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSemElLift.v` | written | Written here, following C4's NbeSemElLift.v (CartesianUniverses), whose header gives the argument. |
+| `CartesianTarget/NbeSemEmptyrec.v` | written | Written here, following C5's NbeNeIfStuck.v, NbeSemIfStage.v and NbeSemIf.v for [if] at a neutral scrutinee, with no branches. C4 has no empty type. |
+| `CartesianTarget/NbeSemEquiv.v` | written | Written here, following C4's NbeSemEquiv.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSemFill.v` | written | Written here, following C4's NbeSemFill.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSemForm.v` | written | Written here, following C4's NbeSemForm.v (CartesianUniverses), whose header gives the sources and departures. Departure: a split stage satisfies one side of the split by C1a-Conj's semantics of a disjunction ([csat_split]), with no decision of which. |
+| `CartesianTarget/NbeSemGlue.v` | written | Written here, following C4's NbeSemGlue.v (CartesianUniverses), whose header gives the sources. Departure: stages satisfy hypotheses by NbeSat.v's [csat] and decisions read at a stage by NbeStageCases.v's [decide_csat]. |
+| `CartesianTarget/NbeSemGlueTy.v` | written | Written here, following C4's NbeSemGlueTy.v (CartesianUniverses), whose header gives the sources. Departures: C5's hypotheses are satisfied at a stage ([csat] of NbeSat.v), and cofibrations equivalent under them are decided alike by NbeStageCases.v's [decide_entails_iff]. |
+| `CartesianTarget/NbeSemGuard.v` | written | Written here, following C5's NbeSemJudg.v for the judgments and their rules, restated over guarded substitutions. |
+| `CartesianTarget/NbeSemGuardCom.v` | written | Written here, following C5's NbeSemComPrem.v ([com_tube_rel], [com_adj_rel]) and NbeSemCom.v ([csem_com_prem], [csem_com_at] and the rules), restated over guarded substitutions. |
+| `CartesianTarget/NbeSemGuardDc.v` | written | Written here, following C5's TransportTyping.v ([has_ty_idJ_pair]), whose premises of [has_ty_transport] these restate over guarded substitutions. |
+| `CartesianTarget/NbeSemGuardEquiv.v` | written | Written here, following C5's NbeSemJudg.v, whose rules these restate over guarded substitutions. |
+| `CartesianTarget/NbeSemGuardId.v` | written | Written here, following C5's NbeSemForm.v ([csem_kripke]) and NbeSemId.v, restated over guarded substitutions. |
+| `CartesianTarget/NbeSemGuardIdJ.v` | written | Written here, following C5's TransportTyping.v ([has_ty_idJ_pair]), restated over guarded substitutions. |
+| `CartesianTarget/NbeSemGuardLine.v` | written | Written here, following C5's NbeKanLine.v ([ckan_line]) and NbeSemJudg.v ([csem_ty_lvl]), and, for a family's instance, NbeSemGuardSigma.v's [cgsem_family_at], restated over guarded substitutions. |
+| `CartesianTarget/NbeSemGuardPath.v` | written | Written here, following C5's NbeSemPath.v and NbeSemPathLam.v, restated over guarded substitutions. |
+| `CartesianTarget/NbeSemGuardScontr.v` | written | Written here, following C5's ScontrIdentity.v, ScontrTyping.v and TransportTyping.v's [scontr_path_at_cof], restated over guarded substitutions. Departure: the pair at [r] is typed directly, not as a substitution of dimensions of its typing at the dimension shift, which a judgment at one context does not give. |
+| `CartesianTarget/NbeSemGuardScontrCong.v` | written | Written here, following C5's NbeSemGuardSgen.v and NbeSemGuardScontr.v, whose reflexive lemmas the proofs reuse; the tubes are related case by case, by their readings where each of their cofibrations holds. |
+| `CartesianTarget/NbeSemGuardSdata.v` | written | Written here, following C5's ScontrData.v, restated over guarded substitutions. |
+| `CartesianTarget/NbeSemGuardSgen.v` | written | Written here, following C5's ScontrLine.v, restated over guarded substitutions. Departure: the tube's instance at a dimension is typed directly, not as a substitution of dimensions of the tube's typing, which a judgment at one context does not give. |
+| `CartesianTarget/NbeSemGuardSigma.v` | written | Written here, following C5's NbeSemSigma.v ([csem_pair]), NbeSemPi.v ([csem_family_at]) and NbeValidSubst.v ([csem_ty_subst1_eq]), restated over guarded substitutions. |
+| `CartesianTarget/NbeSemGuardSplit.v` | written | Written here, following C5's NbeSemSplit.v and NbeSemForm.v ([csem_tm_absurd]), restated over guarded substitutions, and CofStability.v's [tm_eq_or]. |
+| `CartesianTarget/NbeSemGuardTransport.v` | written | Written here, following C5's TransportTyping.v ([has_ty_transport]), restated over guarded substitutions with NbeSemGuardCom.v's rules of composition. |
+| `CartesianTarget/NbeSemGuardUp.v` | written | Written here, following C5's NbeSemMotive.v ([csub_per_up_l]), restated over guarded substitutions. |
+| `CartesianTarget/NbeSemGuardWk.v` | written | Written here, following C5's NbeSemGuardDc.v ([ckp_wk]), whose weakening of Kan validity these extend to judgments. |
+| `CartesianTarget/NbeSemId.v` | written | Written here, following C5's NbeSemPath.v for path types, NbeSemSum.v for sums and NbeKanIdPair.v, two compositions reading pairs related at an identity type. C4 has no identity types. |
+| `CartesianTarget/NbeSemIdEquiv.v` | written | Written here, following C4's NbeSemIdEquiv.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSemIdFiber.v` | written | Written here, following C4's NbeSemIdFiber.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSemIdJ.v` | written | Written here, following C5's NbeSemSumrec.v ([csem_sumrec]), whose scrutinee reads an injection or a neutral at each stage where [idJ]'s reads a pair or a neutral at an identity type. C4 has no identity types. |
+| `CartesianTarget/NbeSemIdJGuard.v` | written | Written here, following C5's NbeSemIdJStage.v ([cper_idJ_stage]) and GluingSumrecInj.v ([sumrec_inj_model]). C4 has no identity types. |
+| `CartesianTarget/NbeSemIdJNe.v` | written | Written here, following C5's NbeSemSumrecNe.v ([sumrec_stage_ne]), whose neutral is at a sum and whose branches read back under the variables reflected at its parts. C4 has no identity types. |
+| `CartesianTarget/NbeSemIdJPair.v` | written | Written here, following C5's NbeSemSumrecInj.v ([csem_sumrec_inj]) for the rule's shape and NbeSemNatrecStage.v ([cper_cnatrec_succ]) for the gluing at each stage. C4 has no [idJ]. |
+| `CartesianTarget/NbeSemIdJRead.v` | written | Written here, following C5's NbeSemIdJPair.v ([idJ_pair_stage]), which takes the guarded judgment at a constant pair, and NbeSemSumrecBranch.v ([sumrec_inj]) for the motive's instance through η. C4 has no identity types. |
+| `CartesianTarget/NbeSemIdJRefl.v` | written | Written here, following C5's NbeSemId.v ([csem_idpair]) and NbeSemPathLam.v ([csem_plam]) for reflexivity, and NbeSemGuardSigma.v ([csem_singleton_fam], [csem_wf_singleton]) for the singleton. C4 has no identity types. |
+| `CartesianTarget/NbeSemIdJStage.v` | written | Written here, following C5's NbeSemIdJPair.v ([idJ_pair_stage], [csem_idJ_pair]), which glues [J] at a constant pair, and NbeSemSumrecBranch.v ([sumrec_inj]), the case of an injection of [sumrec]'s congruence. C4 has no identity types. |
+| `CartesianTarget/NbeSemIdSquare.v` | written | Written here, following C4's NbeSemIdSquare.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSemIf.v` | written | Written here, following C4's NbeSemIf.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSemIfStage.v` | written | Written here, following C4's NbeSemIfStage.v (CartesianUniverses), whose header gives the sources. Departures: C5's hypotheses are satisfied at a stage ([csat] of NbeSat.v); a neutral [if] is neutral against C5's five canonical forms. |
+| `CartesianTarget/NbeSemJudg.v` | written | Written here, following C4's NbeSemJudg.v (CartesianUniverses), whose header gives the sources. Departure: C5's hypotheses are C1a-Conj's cofibrations, satisfied at a stage in C1a-Conj's semantics ([csat], NbeSat.v), where C4's ask each instance entailed without hypotheses. |
+| `CartesianTarget/NbeSemLiftCodes.v` | written | Written here, following C4's NbeSemLiftCodes.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSemLiftCon.v` | written | Written here, following C4's NbeSemLiftCon.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSemMotive.v` | written | Written here, following C4's NbeSemMotive.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSemNat.v` | written | Written here, following C5's rules for [bool] (NbeSemForm.v, NbeSemCodes.v and NbeSemLiftCon.v). C4 has none of these types. |
+| `CartesianTarget/NbeSemNatrec.v` | written | Written here, following C5's NbeSemSumrec.v ([csem_sumrec]), whose scrutinee reads an injection or a neutral at each stage where [natrec]'s reads zero, a successor or a neutral; the successor case is its own induction step. C4 has no natural numbers. |
+| `CartesianTarget/NbeSemNatrecComp.v` | written | Written here, following C5's NbeSemSumrecInj.v ([csem_sumrec_inj]), whose branch is related under the payload where [natrec]'s step is related under the predecessor and the recursive call. C4 has no natural numbers. |
+| `CartesianTarget/NbeSemNatrecNe.v` | written | Written here, following C5's NbeSemIfStage.v ([if_branch_rb], [if_stage_ne]) and NbeSemSumrecNe.v ([sumrec_branch_rb]), whose branches bind no variable or one where the step binds two. C4 has no natural numbers. |
+| `CartesianTarget/NbeSemNatrecStage.v` | written | Written here, following C5's NbeSemSumrecBranch.v ([cper_sumrec_branch]), whose scrutinee reads an injection at every stage where [natrec]'s reads zero or a successor. C4 has no natural numbers. |
+| `CartesianTarget/NbeSemPath.v` | written | Written here, following C4's NbeSemPath.v (CartesianUniverses), whose header gives the sources. Departure: C5's hypotheses are satisfied at a stage in C1a-Conj's semantics ([csat_shift] and [csat_entails_eq] of NbeSat.v). |
+| `CartesianTarget/NbeSemPathLam.v` | written | Written here, following C4's NbeSemPathLam.v (CartesianUniverses), whose header gives the sources. Departure: C5's hypotheses are satisfied at a stage in C1a-Conj's semantics ([csat] of NbeSat.v), where C4's are entailed at its instance. |
+| `CartesianTarget/NbeSemPi.v` | written | Written here, following C4's NbeSemPi.v (CartesianUniverses), whose header gives the sources. Departure: C5's hypotheses are satisfied at a stage in C1a-Conj's semantics ([csat] of NbeSat.v), where C4's are entailed at its instance. |
+| `CartesianTarget/NbeSemS1.v` | written | Written here, following C4's NbeSemS1.v (CartesianUniverses), whose header gives the sources. Departure: C5's hypotheses are satisfied at a stage in C1a-Conj's semantics ([csat] of NbeSat.v), so [loop] at an endpoint reads its dimension's value there directly. |
+| `CartesianTarget/NbeSemS1ind.v` | written | Written here, following C4's NbeSemS1ind.v (CartesianUniverses), whose header gives the sources. Departures: C5's hypotheses are satisfied at a stage ([csat] of NbeSat.v). |
+| `CartesianTarget/NbeSemS1indComRule.v` | written | Written here, following C4's NbeSemS1indComRule.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSemS1indCong.v` | written | Written here, following C4's NbeSemS1indCong.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSemS1indLoop.v` | written | Written here, following C4's NbeSemS1indLoop.v (CartesianUniverses), whose header gives the sources. Departures: C5's hypotheses are satisfied at a stage ([csat] of NbeSat.v). |
+| `CartesianTarget/NbeSemS1indNe.v` | written | Written here, following C4's NbeSemS1indNe.v (CartesianUniverses), whose header gives the sources. Departures: C5's hypotheses are satisfied at a stage ([csat] of NbeSat.v); a neutral [s1ind] is neutral against C5's five canonical forms. |
+| `CartesianTarget/NbeSemS1indNf.v` | written | Written here, following C4's NbeSemS1indNf.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSemS1indRhs.v` | written | Written here, following C4's NbeSemS1indRhs.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSemS1indStage.v` | written | Written here, following C4's NbeSemS1indStage.v (CartesianUniverses), whose header gives the sources. Departure: C5's hypotheses are satisfied at a stage in C1a-Conj's semantics ([csat] of NbeSat.v), where C4's are entailed at its instance. |
+| `CartesianTarget/NbeSemSigma.v` | written | Written here, following C4's NbeSemSigma.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSemSigmaRel.v` | written | Written here, following C4's NbeSemSigmaRel.v (CartesianUniverses), whose header gives the sources; the relation at [Σ] is read from C5's constructors of [teq_]. |
+| `CartesianTarget/NbeSemSplit.v` | written | Written here, following C4's NbeSemSplit.v (CartesianUniverses), whose header gives the sources. Departure: C5's hypotheses are satisfied at a stage in C1a-Conj's semantics ([csat] of NbeSat.v, whose [csat_split_stage] selects the branch), where C4's are entailed at its instance. |
+| `CartesianTarget/NbeSemSum.v` | written | Written here, following C5's rules for [Σ] types and for [bool] (NbeSemForm.v). C4 has no sums. |
+| `CartesianTarget/NbeSemSumrec.v` | written | Written here, following C5's NbeSemIf.v ([csem_if]), whose scrutinee reads a constant or a neutral normal form at each stage where [sumrec]'s reads an injection or a neutral at a sum. C4 has no sums. |
+| `CartesianTarget/NbeSemSumrecBranch.v` | written | Written here, following C5's NbeNeIf.v ([cper_if_branch]) and NbeSemIfStage.v ([if_stage_const]), whose scrutinee reads a constant where [sumrec]'s reads an injection with a payload that the branch binds. C4 has no sums. |
+| `CartesianTarget/NbeSemSumrecInj.v` | written | Written here, following C5's NbeNeIf.v for [if] at a constant scrutinee and NbeBeta.v and NbeSemPi.v for β, whose argument [sumrec]'s payload plays. C4 has no sums. |
+| `CartesianTarget/NbeSemSumrecNe.v` | written | Written here, following C5's NbeSemIfStage.v ([if_branch_rb], [if_stage_ne]), whose neutral is a normal form where [sumrec]'s is a neutral at a sum with an environment of its own, and whose branches bind no variable. C4 has no sums. |
+| `CartesianTarget/NbeSemUnglue.v` | written | Written here, following C4's NbeSemUnglue.v (CartesianUniverses), whose header gives the sources. Departure: stages satisfy hypotheses by NbeSat.v's [csat] and decisions read at a stage by NbeStageCases.v's [decide_csat]. |
+| `CartesianTarget/NbeShiftCodes.v` | written | Written here, following C4's NbeShiftCodes.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeShiftLaws.v` | written | Written here, following C4's NbeShiftLaws.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeShiftNat.v` | written | Written here, following C4's NbeShiftNat.v (CartesianUniverses), whose header gives the source and departures. Departure: C4's [cread] is C5's [creadc], and so are the names of the lemmas about it ([creadc_shift_r] and the others). |
+| `CartesianTarget/NbeShiftSumId.v` | written | Written here, following C4's NbeShiftLaws.v (CartesianUniverses), whose [bool_rel_shift] the laws at the natural numbers and the empty type follow, and C1a's StageDecisions.v (CartesianInterval), whose [decide_dcomp] and [decide_assoc] are stated here over C1a-Conj's cofibrations, by the same proofs. |
+| `CartesianTarget/NbeSigmaClause.v` | written | Written here, following C4's NbeSigmaClause.v (CartesianUniverses), whose header gives the source and departures. Departure: C5's [nterm] also excludes [tzero], [tsucc _] and [tstar], so the neutrals' cases dismiss them too. |
+| `CartesianTarget/NbeSigmaGlue.v` | written | Written here, following C4's NbeSigmaGlue.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeSigmaGlueSnd.v` | written | Written here, following C4's NbeSigmaGlueSnd.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeSigmaRel.v` | written | Written here, following C4's NbeSigmaRel.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeSigmaRen.v` | written | Written here, following C4's NbeSigmaRen.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeSigmaSndAt.v` | written | Written here, following C4's NbeSigmaSndAt.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeSimClo.v` | written | Written here, following C4's NbeSimClo.v (CartesianUniverses), with the parts of sums and identity types. |
+| `CartesianTarget/NbeSimDir.v` | written | Written here, following C4's NbeSimDir.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeSimLevels.v` | written | Written here, following C4's NbeSimLevels.v (CartesianUniverses), whose header gives the source. |
+| `CartesianTarget/NbeSimNe.v` | written | Written here, following C4's NbeSimNe.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeSimS1.v` | written | Written here, following C4's NbeSimS1.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeSimSumId.v` | written | Written here, following C4's NbeSimS1.v and NbeSimDir.v (CartesianUniverses) at [bool]; the heads and parts are new with C5's types. |
+| `CartesianTarget/NbeSlotCof.v` | written | Written here, following C4's NbeSlotCof.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeSplit.v` | written | Written here, following C4's NbeSplit.v (CartesianUniverses), whose header gives the sources. Departure: C1a-Conj's decision of entailment, and its stability under substitutions ([entails_nil_dcomp] here, for C1a's [entails_nil_comp]). |
+| `CartesianTarget/NbeSplitFun.v` | written | Written here, following C4's NbeSplitFun.v (CartesianUniverses), whose header gives the sources. Departure: C1a-Conj's decision of entailment, where C4 has C1a's. |
+| `CartesianTarget/NbeStageCases.v` | written | Written here, following C1a's StageCases.v (CartesianInterval), whose header gives the sources, and its [faces_hit] (Faces.v); the laws of [∀] and along stages follow C1a's StageDecisions.v, InstanceLaws.v and Semantics.v, here in C1a-Conj's semantics. Departures: C5's tube at a clause [C] of [nf (cshift (ccanon a))] (NbeComStage.v) is read at the unifier [face_mgu C] itself, which also fixes the tube's dimension, where C4's was read at [dup (face_mgu e)] for a face [e] of [a]; only a consistent clause has a stage. |
+| `CartesianTarget/NbeStat.v` | written | Written here, following C4's NbeStat.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeStatGlue.v` | written | Written here, following C4's NbeStatGlue.v (CartesianUniverses), whose header gives the source and departures. Departure: Inversions name C5's seventeen constructors of [teq_]. |
+| `CartesianTarget/NbeStatId.v` | written | Written here, following NbeStatSum.v, the motive at sums, after C4's NbeStatPi.v (CartesianUniverses), whose header gives the sources. Departure: C4 has no identity types. The motive at an identity type asks the motive at the path type too, whose relation relates the paths of pairs. |
+| `CartesianTarget/NbeStatNat.v` | written | Written here, following C4's NbeReflectBool.v and NbeStat.v (CartesianUniverses), their statements at [bool], whose headers give the sources. Departure: C4 has none of these types. Readback at [nat] and the empty type reads the normal form, as at [bool]; at unit it reads [tstar] wherever the computation is defined. |
+| `CartesianTarget/NbeStatPi.v` | written | Written here, following C4's NbeStatPi.v (CartesianUniverses), whose header gives the source and departures. Departure: Inversions name C5's seventeen constructors of [teq_]. |
+| `CartesianTarget/NbeStatSum.v` | written | Written here, following C4's NbeStatPi.v (CartesianUniverses), its motive at [Σ], whose header gives the sources. Departure: C4 has no sums. A sum's premises are all under a renaming and a stage, so the motive at a sum asks the motive at its parts there only. |
+| `CartesianTarget/NbeStatTeq.v` | written | Written here, following C4's NbeStatTeq.v (CartesianUniverses), whose header gives the sources. Departure: C5's [teq_] has the cases of the natural numbers, the empty and unit types, sums and identity types, which dispatch to their motives. |
+| `CartesianTarget/NbeSubst.v` | written | Written here, following C4's NbeSubst.v (CartesianUniverses), whose header gives the technique and its sources. |
+| `CartesianTarget/NbeSubstWk.v` | written | Written here, following C4's NbeSubstWk.v (CartesianUniverses), whose header gives the source and departures. |
+| `CartesianTarget/NbeSumComInj.v` | written | Written here, following C5's NbeKanSumInj.v, the payloads of two compositions at sums related through the composition at the part, and NbeSumPrem.v, the premises at the part. C4 has no sums. |
+| `CartesianTarget/NbeSumGlue.v` | written | Written here, following C4's NbeSigmaGlue.v (CartesianUniverses), its gluing at [Σ], whose header gives the sources. Departure: C4 has no sums. At [Σ] the projections are glued at the domain and family; at a sum, the payload is glued at the part the head names. |
+| `CartesianTarget/NbeSumHead.v` | written | Written here, following C4's NbeSigmaGlue.v (CartesianUniverses), its gluing at [Σ], whose header gives the sources. Departure: C4 has no sums. Gluing at a sum reads the head of the glued computation at the identity stage, which C4's types never do. |
+| `CartesianTarget/NbeSumIdLaws.v` | written | Written here. [per] and [per_releq] are C4's, from its NbePerSym.v (CartesianUniverses); the rest is new with C5's types. |
+| `CartesianTarget/NbeSumOut.v` | written | Written here, following C5's NbeKanElLeft.v, its composition at a decoding related to the right side's one stage at a time. |
+| `CartesianTarget/NbeSumOutPart.v` | written | Written here, following C5's NbeKanEl.v, its Kan predicate at the abstraction of a decoding read at the decoding. |
+| `CartesianTarget/NbeSumPart.v` | written | Written here, following C5's NbeElPrem.v, its abstraction of a decoding, whose environment begins, as the part's does, with the base and the tube as a path. |
+| `CartesianTarget/NbeSumPartLater.v` | written | Written here, following C5's NbeElPrem.v's [csim_com_dsubst], the right side's composition at a decoding read at the identity stage. |
+| `CartesianTarget/NbeSumPrem.v` | written | Written here, following C5's NbeElPrem.v, the premises of composition at the abstraction of a decoding. |
+| `CartesianTarget/NbeSumRel.v` | written | Written here, following C4's NbeSigmaRel.v and NbeSigmaClause.v (CartesianUniverses), their inversions at [Σ] and its neutral-pair clause, whose headers give the sources. Departure: C4 has no sums. The clause at a sum asks of reflection at each part what the clause at [Σ] asks of reflection at the family, with no argument to carry. |
+| `CartesianTarget/NbeSumStab.v` | written | Written here, following C5's NbeKanSumLaws.v, the heads of a tube persisting across later stages ([tube_part_later]). |
+| `CartesianTarget/NbeSumVar.v` | written | Written here, following C5's NbeSumRel.v, whose neutral clause it reads at a reflection, and NbeRbPi.v ([creflect_rel]) for a reflection related to itself. C4 has no sums. |
+| `CartesianTarget/NbeUnatOfTeq.v` | written | Written here, following C4's NbeUnatOfTeq.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeUnatStages.v` | written | Written here, following C4's NbeUnatStages.v (CartesianUniverses), whose header gives the source. |
+| `CartesianTarget/NbeUnglueCross.v` | written | Written here, following C4's NbeUnglueCross.v (CartesianUniverses), whose header gives the sources. Departure: C1a-Conj's decision of entailment; the relation at a Glue type is read from C5's constructors of [teq_]. |
+| `CartesianTarget/NbeUrbCodes.v` | written | Written here, following C4's NbeUrbCodes.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeValidDeep.v` | written | Written here, following C4's NbeValidDeep.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeValidForm.v` | written | Written here, following C4's NbeValidForm.v (CartesianUniverses), whose header gives the sources. |
+| `CartesianTarget/NbeValidSubst.v` | written | Written here, following C4's NbeValidSubst.v (CartesianUniverses), whose header gives the sources. Departure: [ckv_subst] gains cases at C5's natural numbers, empty, unit, sum and identity types. |
+| `CartesianTarget/NfOf.v` | written | Written here, following C4's NfOf.v (CartesianUniverses), whose header gives the sources, with the clauses of C5's new types after C5's readback (Evaluation.v). |
+| `CartesianTarget/NfOfClauses.v` | written | Written here, following LibCubical's SysFacesRow.v, over the clauses of C1a-Conj (CartesianInterval_Conj). |
+| `CartesianTarget/NfOfCtx.v` | written | Written here, following C4's NfOfCtx.v (CartesianUniverses), with the cases of C5's new types. |
+| `CartesianTarget/NfOfInv.v` | written | Written here, following C4's NfOfInv.v (CartesianUniverses), with the cases of C5's new types. Departure: a neutral at [nf_of] is at a type that [ne_type] admits, where C4 lists the types in a disjunction. |
+| `CartesianTarget/NfOfInvNe.v` | written | Written here, following the neutral half of C4's NfOfInv.v (CartesianUniverses), with the cases of C5's new types. |
+| `CartesianTarget/NfOfLift.v` | written | Written here, following C4's NfOfLift.v (CartesianUniverses), whose header gives the sources. Departures: the codes of C5's new types, and systems over clauses, whose absurd ones hold [abort] ([ns_absurd]). |
+| `CartesianTarget/NfOfNbe.v` | written | Written here, following C4's NfOfNbe.v (CartesianUniverses). Departures: C5's empty list of hypotheses holds at a stage by [csat_nil]; a reflected variable is neutral against C5's five canonical forms, as in C5's NbeSemComplete.v's [cenv_per_env]. |
+| `CartesianTarget/NfOfRen.v` | written | Written here, following C4's NfOfRen.v (CartesianUniverses), with the cases of C5's new types. |
+| `CartesianTarget/NfOfUnique.v` | written | Written here, following C4's NfOfUnique.v (CartesianUniverses), over C5's clauses, with the cases of C5's new types. |
+| `CartesianTarget/NfOfUniqueLaws.v` | written | Written here, following C4's NfOfUnique.v and SysLaws.v (CartesianUniverses), with the lemmas of C5's identity types. |
+| `CartesianTarget/NormalExamples.v` | written | Written here, following the examples of C4's NormalForms.v (CartesianUniverses), with the forms of C5's new types. |
+| `CartesianTarget/NormalForms.v` | written | Written here, following C4's NormalForms.v (CartesianUniverses), whose forms and departures this file keeps, with the new forms of natural numbers, sums and identity types, under the equations of C5's [Typing.v]. Departures: - Unit has η ([E_unit_eta]), so [tstar] is its only normal form. - The composition at [nat], a sum and an identity type is a constructor of values when its tube and base have the heads that the equations [E_com_zero], [E_com_succ], [E_com_inl], [E_com_inr] and [E_com_id] read, and neutral otherwise: the side conditions of [ne_com_nat], [ne_com_sum] and [ne_com_id] exclude those heads, as [ne_com] excludes a constant boolean. At the empty type the composition is neutral; at unit it equals [tstar]. - A normal element of an identity type is a pair of a cofibration, left as given, and a normal path: no equation identifies pairs but through their cofibrations' equality. |
+| `CartesianTarget/Presupposition.v` | written | Written here, following C4's Presupposition.v (CartesianUniverses), for the rules of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §§2.1–2.14 and 2.16 (pp. 435–455), which presents judgments whose presuppositions hold by construction. The equality [E_idJ_pair] is typed through [has_ty_idJ_pair] (TransportTyping.v), whose [sdata] the induction hypothesis on the rule's equation under the cofibration supplies; the congruences of the eliminators, through ElimEqTyping.v. |
+| `CartesianTarget/ReadingLaws.v` | written | Written here, following C4's ReadingLaws.v (CartesianUniverses), with the readings [RInl], [RInr] and [RIdPair]. |
+| `CartesianTarget/ReadingOrder.v` | written | Written here, stating over [R] the laws that C5's orders each had on their own. |
+| `CartesianTarget/ReadingReq.v` | written | Written here, following C4's ReadingReq.v (CartesianUniverses), with the readings [RInl], [RInr] and [RIdPair]. |
+| `CartesianTarget/Reduction.v` | written | Written here, following C4's [Reduction.v] (CartesianUniverses), whose rules and departures, from Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (pp. 2–4) and from Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.12 (pp. 449–450), these keep, with the steps of [natrec] (§2.14, p. 452), J on a pair (§2.16, p. 454) and the composition in an identity type (§2.16, p. 455). |
+| `CartesianTarget/RenLaws.v` | written | Written here, following C4's RenLaws.v (CartesianUniverses), with the readings of sums and identity types and the compositions of DomainCom.v, whose systems are over the clauses of a canonical cofibration, and which test their branches ([rcom_nat]). |
+| `CartesianTarget/Renaming.v` | written | Written here, following the admissible weakening and exchange of term variables of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.6, p. 441; C4's [Renaming.v] (CartesianUniverses), with the rules of the new types; the context presupposed as in C1c's [Presupposition.v] (CartesianPiSigma). |
+| `CartesianTarget/Row.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full. |
+| `CartesianTarget/RowComGlueTyping.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full, and each definition or computation holds by [eq_refl]. |
+| `CartesianTarget/RowComPathTyping.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full, and each definition or computation holds by [eq_refl]. |
+| `CartesianTarget/RowComPiSigmaSteps.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full, and each computation holds by [eq_refl]. |
+| `CartesianTarget/RowComPiSigmaTyping.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full, and each definition or computation holds by [eq_refl]. |
+| `CartesianTarget/RowComputations.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full, and each definition holds by [eq_refl]. |
+| `CartesianTarget/RowConsistency.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full, and each computation holds by [eq_refl]. |
+| `CartesianTarget/RowContexts.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full, and each computation holds by [eq_refl]. |
+| `CartesianTarget/RowCtxConv.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full, and each definition holds by [eq_refl]. |
+| `CartesianTarget/RowEquivTyping.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full, and each definition holds by [eq_refl]. |
+| `CartesianTarget/RowFiberTyping.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full, and each definition or computation holds by [eq_refl]. |
+| `CartesianTarget/RowFillTyping.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full, and each definition holds by [eq_refl]. |
+| `CartesianTarget/RowGlueTyping.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full, and each definition holds by [eq_refl]. |
+| `CartesianTarget/RowIdentityEquivTyping.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full, and each definition holds by [eq_refl]. |
+| `CartesianTarget/RowIdentityTyping.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full, and each definition holds by [eq_refl]. |
+| `CartesianTarget/RowIsEquivTyping.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full, and each definition holds by [eq_refl]. |
+| `CartesianTarget/RowKanTyping.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full, and each computation holds by [eq_refl]. |
+| `CartesianTarget/RowLaws.v` | written | Written here, as the reuse pilot's rows of laws (`docs/experiments/cubical-reuse.md`, "`ComGlueLaws.v` whole, with `ComGlue.v`"); each alias names its target in full, and each computation rule holds by [eq_refl]. |
+| `CartesianTarget/RowTyping.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full. |
+| `CartesianTarget/RowWeakGlueTyping.v` | written | Written here, as the reuse pilot's rows (`docs/experiments/cubical-reuse.md`, "Variant (b)"); each alias names its target in full, and each definition or computation holds by [eq_refl]. |
+| `CartesianTarget/ScontrData.v` | written | Written here, following Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.16, p. 454 (the definition of [scontr] and its [s]). |
+| `CartesianTarget/ScontrIdentity.v` | written | Written here, following Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.16, p. 454 (the definition of [scontr] and its [s]). |
+| `CartesianTarget/ScontrLine.v` | written | Written here, following Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.16, p. 454 (the definition of [scontr] and its [s]). |
+| `CartesianTarget/ScontrTyping.v` | written | Written here, following Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.16, p. 454 (the definition of [scontr] and its [s]). |
+| `CartesianTarget/Shapes.v` | written | Written here, following C4's Shapes.v (CartesianUniverses), whose shapes these are, with those of C5's new type formers. An identity type's shape records its type's, as a path type's records its line's. |
+| `CartesianTarget/Similarity.v` | written | Written here, following C4's Similarity.v (CartesianUniverses), with the clauses of C5's injections and elements of identity types. |
+| `CartesianTarget/Soundness.v` | written | Written here, following C4's Soundness.v (CartesianUniverses), whose header gives the sources. A variable's gluing is GluingNatVar.v's [gl_var]. |
+| `CartesianTarget/StageLaws.v` | written | Written here, following C4's StageLaws.v (CartesianUniverses), with the clauses of C5's injections and elements of identity types, which compare cofibrations as written, and the systems of a stuck composition over clauses. |
+| `CartesianTarget/SubjectReduction.v` | written | Written here, following Huber, Canonicity for Cubical Type Theory, arXiv 1607.04156v2, §2 (p. 2), which states that its reduction entails judgmental equality; C4's [SubjectReduction.v] (CartesianUniverses), with the rules of C5's new types. |
+| `CartesianTarget/SubstLaws.v` | written | Written here, following the composition laws of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.6 (term substitution, and its composition with dimension substitution, p. 441), in the σ-calculus form of Abadi, Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991, the authors' version of 31 May 1991); C4's [SubstLaws.v] (CartesianUniverses), whose proofs cover the new cases, a substitution lifted under the two binders of the step of [natrec] taken apart two variables deep. In that form the laws are of the substitutions defined by recursion on the syntax, which that calculus states as rules of its explicit substitutions: composition is its rule Clos, [a[s][t] = a[s ∘ t]] (§3.1, p. 11), with a renaming read as a substitution, and the identity law its rule Id, [a[id] = a], one of the rules its §3.2 adds (p. 17); the laws at a lifted or a single substitution are equations derived with the rules its §3.2 adds (pp. 17–18). That calculus has one sort of variables, and its substitutions are terms, not functions, so the laws relating the substitution of dimensions to that of terms, and those by which a substitution acts only through its values, have no counterpart there. |
+| `CartesianTarget/SubstOrder.v` | written | Written here, following C4's SubstOrder.v (CartesianUniverses), with the clauses of C5's injections and elements of identity types. |
+| `CartesianTarget/SubstOrderLaws.v` | written | Written here, following C4's SubstOrderLaws.v (CartesianUniverses), with the clauses of C5's injections and elements of identity types, and with stuck compositions over the clauses of a canonical cofibration. |
+| `CartesianTarget/SubstOrderSup.v` | written | Written here, following C4's SubstOrderSup.v (CartesianUniverses), with the clauses of C5's injections and elements of identity types, and with stuck compositions over the clauses of a canonical cofibration. |
+| `CartesianTarget/Substitution.v` | written | Written here, following the admissible substitution of terms of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.6, p. 441; C4's [Substitution.v] (CartesianUniverses), with the rules of the new types. |
+| `CartesianTarget/SumTyping.v` | written | Written here. The equations are C5's [E_sumrec_inl] and [E_sumrec_inr] ([Typing.v]); the form follows [NatrecTyping.v]. |
+| `CartesianTarget/Syntax.v` | written | Written here, following C4's [Syntax.v] (CartesianUniverses), whose types and terms these extend, and Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.14 (strict natural numbers, pp. 451–452) and §2.16 (identity types, pp. 453–455). The empty type, unit and binary sums are D5's (MLTTTarget's DeclarativeTyping.v), with its codes [cempty l], [cunit l] and [csum a b]; their injections, unlike D5's, carry no summands, as C4's pairs carry no family. |
+| `CartesianTarget/SyntaxLaws.v` | written | Written here, following the composition laws of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.3 (dimension substitution and its composition law, p. 436), in the σ-calculus form of Abadi, Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991, the authors' version of 31 May 1991); C4's [SyntaxLaws.v] (CartesianUniverses), whose proofs cover the new cases, the composition of renamings lifted under the two binders of the step of [natrec] by [up_ren_ren]. In that form the laws are of the substitutions defined by recursion on the syntax, which that calculus states as rules of its explicit substitutions: composition is its rule Clos, [a[s][t] = a[s ∘ t]] (§3.1, p. 11), with a renaming read as a substitution, and the identity law its rule Id, [a[id] = a], one of the rules its §3.2 adds (p. 17); the laws at a lifted or a single substitution are equations derived with the rules its §3.2 adds (pp. 17–18). That calculus has one sort of variables, and its substitutions are terms, not functions, so the laws relating the substitution of dimensions to that of terms, and those by which a substitution acts only through its values, have no counterpart there. |
+| `CartesianTarget/TransportTyping.v` | written | Written here, following Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.16, p. 454 (the equation for J and its transport). |
+| `CartesianTarget/Typing.v` | written | Written here, following C4's [Typing.v] (CartesianUniverses), whose rules and departures from Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, these keep, over C1a-Conj's entailment, with: - the natural numbers of §2.14 (pp. 451–452), with [natrec] and its two equations, and the empty type, unit with η and binary sums of D5 (MLTTTarget's DeclarativeTyping.v), with [emptyrec] and [sumrec] and its two equations. The paper's composition at [nat] is by equality reflection, which C5 omits, as C4 omits it at [bool]; instead the composition at [nat] equals [zero] where the tube and the base do, and [succ] of the composition of their predecessors where they are successors, as Cohen, Coquand, Huber and Mörtberg's (arXiv 1611.02108v1, §4.5, p. 11), and likewise at a sum where the tube and the base are injections of one side. The composition is otherwise a formal constructor, as at [bool], and the eliminators do not compute on it. Unit's composition equals [tstar] by η; - the identity types of §2.16 (pp. 453–455): [TId A a0 a1], its elements [idpair α p], equal where their cofibrations are equal, that is interprovable, the paper's rule for that equality (p. 454), and J with its motive over the singleton type. J carries the type [A] ([Syntax.v]), and its equation, the paper's definition by transport and the contractibility of singletons (p. 454), applies to a pair, as the composition's equation (p. 455) applies where the tube and the base are pairs; - the codes of the new types in each universe, their decodings, and their lifts, as D3's and C4's. As in C4, an equation of a composition or an eliminator takes the typing of its left side, and of its right side where that is not a constructor applied to typed parts; an introduction takes the well-formedness of the type it names ([T_inl], [T_inr], [T_idpair]), J that of its scrutinee's identity type ([T_idJ]), which its other premises imply but whose induction hypothesis the gluing's fundamental lemma reads the endpoints from, and a rule that extends the context by a type its other premises do not show well-formed takes that type's well-formedness ([T_sumrec], [T_idJ], [E_natrec], [E_sumrec], [E_idJ]), as [T_lam] takes its domain's: renaming and substitution under the binder need it. The equations of [sumrec] on an injection and of J on a pair take the premises of their eliminator and constructor, as [E_fst_beta] does: inverting the left side through [T_conv] would need injectivity of the type formers. |
+| `CartesianTarget/TypingInversion.v` | written | Written here, following C4's TypingInversion.v (CartesianUniverses), and through it C2's (CartesianGlue) and C1c's (CartesianPiSigma), whose statements and proofs hold unchanged over C5's judgments, for the rules of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §§2.1–2.11 and 2.13 (pp. 435–451). The first is the equality reflection for dimensions of §2.4 (p. 439), reached through DimConv.v: at a fresh dimension [x], under [x = r], [x] is both [r] and [r'], and substituting [r] for [x] gives the equality. |
+| `CartesianTarget/TypingLaws.v` | written | Written here, for the rules of [Typing.v], whose sources it names; the proofs rewrite with the composition laws of C5's [SubstLaws.v] and [SyntaxLaws.v], the rule Clos, [a[s][t] = a[s ∘ t]], of the σ-calculus of Abadi, Cardelli, Curien and Lévy (Explicit Substitutions, JFP 1991, the authors' version of 31 May 1991, §3.1, p. 11) for each sort of variables, and with their laws between the two sorts and those by which a substitution acts only through its values, which that calculus, with one sort of variables and substitutions that are terms, has no counterpart of. |
+| `CartesianTarget/UaContrExt.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, footnote 11 (p. 32): the proof of Theorem 9 (p. 16) can be given so that it extends [f.2]; the footnote points to a formal proof, not read here, and this line is written from the paper's Theorem 9 and Lemma 5 (p. 12). |
+| `CartesianTarget/UaContrProp.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, §5.1 (p. 12): the operation [contr p [φ ↦ u]], and the proof of Lemma 5, which builds a path from [contr []] to [y] as [⟨i⟩ contr [(i = 0) ∨ (i = 1) ↦ u]]. Differences: the operation is applied to a given proof [c] with the partial proof's parts added to its cofibration, so that the result extends them; the disjunctions are split with [tsplit]. |
+| `CartesianTarget/UaEquivId.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, §9.1 (p. 24): the identity types and the path types of a type are equivalent, so that a type is contractible by paths if, and only if, it is by identity types; here for the fibres of a function, D5's with their ends kept. System: CartesianTarget. Layer: syntactic metatheory. License: MIT. |
+| `CartesianTarget/UaEquivIdContr.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1: the proof of Corollary 11 (p. 16), that [(X : U) × Equiv A X] is contractible, and §9.1 (p. 24), the identity types. Differences: [A] is the decoding of a code [b] at a level [l]; equivalences have their fibres and contractibility by identity types, D5's with their ends kept, and the contraction is UaEquivSigLeft.v's by paths, mapped to them and corrected at its ends. System: CartesianTarget. Layer: syntactic metatheory. License: MIT. |
+| `CartesianTarget/UaEquivIdEq.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, §9.1 (p. 24): the identity types, in which D5's [isContr] and [Equiv] are read here, their ends kept. System: CartesianTarget. Layer: syntactic metatheory. License: MIT. |
+| `CartesianTarget/UaEquivIdSig.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, §9.1 (p. 24): the identity types, in which D5's [isContr] and [Equiv] are read here, their ends kept. System: CartesianTarget. Layer: syntactic metatheory. License: MIT. |
+| `CartesianTarget/UaEquivLine.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, §5.1 (p. 12), the extension [contr p [φ ↦ u]] of a partial proof of contractibility, applied to a proof of [isEquiv] transported along the line, and Example 8 (p. 14). Difference: the proof at a general [i] is a coercion from [i = 0], corrected on both ends, since C5's Glue type takes one cofibration and no equivalence is given at [i]. |
+| `CartesianTarget/UaEquivRid.v` | written | Written here, following UaEquivId.v, whose header gives the source, with each identity type reversed by UaPathRid.v's maps. |
+| `CartesianTarget/UaEquivSig.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, the proof of Corollary 10 (p. 16): a partial element [φ ⊢ (T, f)] of [(X : U) × Equiv X A] extends to [unglue]'s equivalence from the Glue type, which by footnote 11 (p. 32) extends [f] itself, so that no proof that [isEquiv] is a proposition is needed. Difference: [A] is the decoding of a code [b] at a level [l]. |
+| `CartesianTarget/UaEquivSigContr.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, Corollary 10 (p. 16), by the proof of Lemma 5 (p. 12): the path [⟨i⟩ contr [φ ↦ u]] with [φ = (i = 0) ∨ (i = 1)], here the extension of the partial element and the centre the total element [(b, id)]. Differences: the type [A] is the decoding of a code [b] at a level [l], and the type is [(X : U_l) × Equiv (El X) A]; the centre is given, not taken as the extension of the empty partial element. |
+| `CartesianTarget/UaEquivSigLeft.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1: the proof of Corollary 11 (p. 16), that [(X : U) × Equiv A X] is contractible, and Example 8 (p. 14), the path from an equivalence by glueing. Differences: the type [A] is the decoding of a code [b] at a level [l], and the type is [(X : U_l) × Equiv A (El X)]; the contraction is built directly from [ua]'s line and a line of equivalences, not from Corollary 10. |
+| `CartesianTarget/UaFiberContr.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, §3.2 (p. 7): singletons are contractible. The paper contracts [(x : A) × Path A a x] by a connection; this file takes IdentityEquiv.v's contraction of the fibre of the identity, by composition, at the point [a1] ([IdentityTyping.contraction_typed]). |
+| `CartesianTarget/UaFiberExtend.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, the proof of Theorem 9 (p. 16), its [t] and [β] by Lemma 7 (p. 13) and its [b̃] and [α̃], at the paper's [ψ] and partial element [(b, α)], here [c] and [x]. Differences: the fiber's path goes from [unglue b] to the base, as C5's fibers' do (UaWeakGlue.v), and Lemma 7's operation is LibCubical's [contr_extend] at the contraction [app (snd f) v]. |
+| `CartesianTarget/UaFiberId.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, §9.1 (p. 24): the identity types and the path types of a type are equivalent, so that a type is contractible by paths if, and only if, it is by identity types; here for the fibres of a function, D5's with their ends kept. System: CartesianTarget. Layer: syntactic metatheory. License: MIT. |
+| `CartesianTarget/UaFiberMaps.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, §9.1 (p. 24): the identity types and the path types of a type are equivalent, so that a type is contractible by paths if, and only if, it is by identity types; here for the fibres of a function, the translation of D5's. System: CartesianTarget. Layer: syntactic metatheory. License: MIT. |
+| `CartesianTarget/UaFiberRid.v` | written | Written here, following UaFiberId.v and UaFiberMaps.v, whose headers give the sources, with each identity type reversed by UaPathRid.v's maps. |
+| `CartesianTarget/UaFiberRidRound.v` | written | Written here, following UaFiberRound.v, whose header gives the source, with each identity type reversed by UaPathRid.v's maps. |
+| `CartesianTarget/UaFiberRound.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, §9.1 (p. 24): the identity types and the path types of a type are equivalent, so that a type is contractible by paths if, and only if, it is by identity types; here for the fibres of a function, the translation of D5's. System: CartesianTarget. Layer: syntactic metatheory. License: MIT. |
+| `CartesianTarget/UaFunLine.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, the term [glue [φ ↦ t] u] of Section 6.1 (p. 13) in the Glue type of Example 8 (p. 14), at C5's split [(i = 0) ∨ (i = 1)]. |
+| `CartesianTarget/UaIdExt.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, §5.1 (p. 12), the operation [contr p [φ ↦ u]] that UaContrProp.v follows, and §9.1 (p. 24), the identity types and the path types of a type equivalent. Difference: the partial element of the identity type is reached by a composition along the round trip of UaIdRound.v, since [path_to_id] of [id_to_path q] is joined to [q] by a path, not equal to it. System: CartesianTarget. Layer: syntactic metatheory. License: MIT. |
+| `CartesianTarget/UaIdRound.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, §9.1 (p. 24): the identity type's elements [(ω, φ)], a path marked constant where [φ] holds, which here gives the line [(refl, i = 1)] from [(refl, ⊥)] to [(refl, ⊤)]; and J's equation at [refl] in C5's Typing.v, from Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, MSCS 31, 2021, published version, §2.16 (p. 454). |
+| `CartesianTarget/UaIdSym.v` | written | Written here, following The Univalent Foundations Program, Homotopy Type Theory: Univalent Foundations of Mathematics, first edition, Lemma 2.1.1 (p. 62), the inverse of a path, by induction, with [refl⁻¹ ≡ refl]. Difference: C5's J, as its Typing.v takes it from Angiuli et al. (MSCS 31, 2021, §2.16), has its motive over the singleton type [Σ x, Id x a1], so the motive is read at [fst x], as in UaPathId.v. |
+| `CartesianTarget/UaIdSymSym.v` | written | Written here, following The Univalent Foundations Program, Homotopy Type Theory: Univalent Foundations of Mathematics, first edition, Lemma 2.1.4 (iii) (p. 66), [(p⁻¹)⁻¹ = p] by induction on [p], and Lemma 2.2.1 (p. 71), a function applied to an identity. Differences: the book's [(p⁻¹)⁻¹ = p] is an identity, and here it is a path of C5's path type over [Id A a0 a1]; the function is applied along a path of C5's path type, not to an identity; C5's J has its motive over the singleton type [Σ x, Id x a1], as in UaIdSym.v. |
+| `CartesianTarget/UaPathId.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, §9.1 (p. 24): the identity type's elements [(ω, φ)], a path marked constant where [φ] holds, and its remark that a type is contractible by paths if, and only if, it is by identity types. Difference: C5's J, as its Typing.v takes it from Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, MSCS 31, 2021, published version, §2.16, has its motive over the singleton type [Σ x, Id x a1], so the motive here is [Path (fst x) a1]. |
+| `CartesianTarget/UaPathRid.v` | written | Written here, following UaPathId.v, UaIdRound.v, UaPathRound.v and UaEquivId.v, whose headers give the sources, with each identity type reversed by [id_sym]. |
+| `CartesianTarget/UaPathRound.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1: §3.2 (pp. 6-7), a function applied along a path, [<i> f (p i)], and singletons contractible; §4.6 (p. 12), the elimination principle for paths from transport and contractible singletons. The paper's singleton is [(x : A) × Path A a x], contracted by a connection [p (i ∧ j)]; C5 has none, so the singleton here is the fibre of the identity, [(x : A) × Path A x a1], contracted by composition (UaFiberContr.v). |
+| `CartesianTarget/UaRetract.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, Appendix B, the second proof of Corollary 26 (p. 33), which uses that a retract of a contractible type is contractible; transport as C5's KanEquations.v states it. System: CartesianTarget. Layer: syntactic metatheory. License: MIT. |
+| `CartesianTarget/UaTyping.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, Example 8 (p. 14), the path [⟨i⟩ Glue [(i = 0) ↦ (A, f), (i = 1) ↦ (B, id_B)] B] of an equivalence [f : Equiv A B], at C5's codes ([cglue]) and its identity equivalence ([id_equiv]). Difference: the paper's system of two faces is here one face, their disjunction, with a split. |
+| `CartesianTarget/UaUnglue.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, the proof of Theorem 9 (p. 16), its element [b̃] and path [α̃] at [ψ] false, the centre that the proof of Lemma 5 (p. 12) takes as [contr []]. The paper's [t] and [β] come by Lemma 7 (p. 13), a composition from the centre of [f]'s fiber with an empty system at [ψ] false; this file takes that centre itself. The contraction, Lemma 5's path at [ψ = (i = 0) ∨ (i = 1)], is not here. |
+| `CartesianTarget/UaUnglueEquiv.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, Theorem 9 (p. 16), by the converse of Lemma 7 (p. 13), which follows from Lemma 5 (p. 12): the path [⟨i⟩ contr [φ ↦ u]] with [φ = (i = 0) ∨ (i = 1)] and [u = [(i = 0) ↦ x, (i = 1) ↦ y]]. Difference: the paper's centre [x] is [contr []], the operation at the empty system; here it is [unglue_centre], built from the centre of [f]'s fiber. |
+| `CartesianTarget/UaUnglueEquivExt.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, Theorem 9 (p. 16), the map [unglue] an equivalence, given as footnote 11 (p. 32) says so that it extends [f.2], whence Corollary 10 (p. 16) needs no proof that [isEquiv] is a proposition. The footnote points to a formal proof, not read here. |
+| `CartesianTarget/UaUnglueFace.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, Section 7.2 (p. 16): [unglue] extends [f] where [φ] holds, and footnote 11 (p. 32): the proof of Theorem 9 can be given so that it extends [f.2]; these lemmas are the faces that proof needs. |
+| `CartesianTarget/UaWeakGlue.v` | written | Written here, following Cohen, Coquand, Huber and Mörtberg, Cubical Type Theory: a constructive interpretation of the univalence axiom, arXiv 1611.02108v1, the proof of Theorem 9 (p. 16), its element [b̃ = glue [φ ↦ t] (comp^i A [φ ↦ β i, ψ ↦ α i] u)] and its path [α̃ = fill^i A [φ ↦ β i, ψ ↦ α i] u], one step of that proof, with these differences: the fiber element [(t, β)] where [φ] holds is a premise, which the paper gets by Lemma 7; the paths end at the base, as C5's fibers' do, so the composition runs from 1 to 0, and the path [α̃] from [unglue b̃] to the base. The proofs are those of LibCubical.WeakGlueTypingRow for [wglue], with the constant tube's equations replaced by the path's ends, the face by C5's [E_glue] and [E_glue_eta], and the path by LibCubical.FillTypingRow. |
+| `CartesianTarget/WeakGlueTyping.v` | written | Written here, following C4's WeakGlueTyping.v (CartesianUniverses), whose statements and proofs hold unchanged over C5's judgments, and through it C2's WeakGlueTyping.v (CartesianGlue), itself written for the weak glue of Angiuli, Brunerie, Coquand, Harper, Hou (Favonia) and Licata, Syntax and models of Cartesian cubical type theory, Mathematical Structures in Computer Science 31, 2021, published version, §2.11 (p. 448), which says that it is in the Glue type (where [α] holds, the composition in [B] is [f(fst h)] at its end) without a derivation. The proofs are LibCubical's, taken at this rung's row ([RowWeakGlueTyping.v]) by the functor of LibCubical's [WeakGlueTypingRow.v], which proves the two laws of this rung's syntax that they use. |

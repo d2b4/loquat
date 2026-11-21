@@ -7,7 +7,7 @@ column.
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `audit/Assumptions.v` | written | — |
-| `audit/Dependent.v` | written | — |
-| `audit/DependentDec.v` | written | — |
-| `audit/Cubical.v` | written | — |
+| `audit/Assumptions.v` | written | Written here. |
+| `audit/Cubical.v` | written | Written here. |
+| `audit/Dependent.v` | written | Written here. |
+| `audit/DependentDec.v` | written | Written here. |

@@ -69,18 +69,21 @@ The rows are kept in the files of `ledger/`, one per system:
   per former.
 - [`ledger/Audit.md`](ledger/Audit.md): the audit files under `audit/`.
 
-The rows are to be generated (owner decision of 2026-11-20, option
-(a) of the question on the ledger): a script in `make verify`
-generates the rows from the files' headers; each ledger file keeps its
-preamble; the 23 `ported` headers say "Ported from"; the Follows
-cells' notes and history are dropped, and git keeps them. Until that
-script lands, the rows are kept by hand as below.
+The rows are generated from the files' headers (owner decision of
+2026-11-20, option (a) of the question on the ledger), so the header
+is the one place a file's provenance is kept: `python3
+scripts/gen_ledger.py` writes each section's table, one row per file
+of the directory the section is named after, its Kind read from the
+header's `Source:` ("Adapted from", "Ported from", otherwise
+`written`) and its Follows cell that paragraph's text. Each section
+keeps the preamble above its table, written by hand: the source's
+license, pinned commit and notice for the files it covers. `make
+verify` runs the script with `--check`, which fails when a ledger file
+differs from the headers or a directory has no section. Notes kept
+under the tables before the script, and the rows' history, are in
+git.
 
-A new file's row goes in its system's file. A new system gets a new
-file, named after its directory under `theories/`, and a line here; a
-new system of map sections 1 to 5 may instead join `ledger/Simple.md`.
-
-A row's Follows cell stays short, at most about 120 characters. Longer
-text goes in a numbered note under the section's table, and the cell
-ends with the note's number in brackets, as `[3]`; the note continues
-the cell's text.
+A new system gets a section `## <Dir>`, named after its directory
+under `theories/`, in a new file of its own with a line here, or, for
+a system of map sections 1 to 5, in `ledger/Simple.md`; then the
+script fills its table.

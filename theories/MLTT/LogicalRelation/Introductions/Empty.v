@@ -1,7 +1,7 @@
 (** Reducibility of the empty type of the MLTT core, and of its
     eliminator applied to reducible arguments.
 
-    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Source: Ported from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Introductions/Empty.v at commit 9ca549d.
 

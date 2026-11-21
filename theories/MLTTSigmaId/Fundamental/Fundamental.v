@@ -4,7 +4,7 @@
     substitutions (Fundamental_subst_conv), an instance of LibLogRel's
     FundamentalSubst.
 
-    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Source: Ported from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Fundamental.v at commit 9ca549d, from the lemma
     Fundamental to the end.

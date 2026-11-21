@@ -12,6 +12,6 @@ other constructor to its namesake.
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `MLTTSigmaId_WeakJ_to_MLTTSigmaId/Syntax.v` | written | — |
-| `MLTTSigmaId_WeakJ_to_MLTTSigmaId/Typing.v` | written | — |
-| `MLTTSigmaId_WeakJ_to_MLTTSigmaId/Consistency.v` | written | — |
+| `MLTTSigmaId_WeakJ_to_MLTTSigmaId/Consistency.v` | written | Written here. |
+| `MLTTSigmaId_WeakJ_to_MLTTSigmaId/Syntax.v` | written | Written here. |
+| `MLTTSigmaId_WeakJ_to_MLTTSigmaId/Typing.v` | written | Written here. |

@@ -14,11 +14,11 @@ No code is adapted.
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `LibCert/Decider.v` | written | The Stdlib's `reflect` (`Bool`), for a boolean decision procedure |
-| `LibCert/TypeDeciders.v` | written | The decision procedures of D1's `Checker/Decidability.v` and `Checker/ConvDecisionClosed.v`, in the shape of the one procedure, `check` for typing, of LogRel-Coq's `theories/Decidability.v` at `9ca549d` |
-| `LibCert/PropDeciders.v` | written | `LibCert/TypeDeciders.v`, for judgments in Prop over separate sorts of types and terms, as in the cubical rows, and on given domains, as C2's |
-| `LibCert/Consistency.v` | written | `LibCert/Decider.v`, for the Cons column: the records `Consistent`, `NonDegenerate` and `Canonical` over a system's judgments of closed terms, its types and terms of one sort or two, and a toy instance of each |
-| `LibCert/Normalizing.v` | written | `LibCert/Consistency.v`, for the Norm column: the record `Normalizing` over a system's typing judgment in a context, a relation and a predicate of normal forms, and a toy instance |
+| `LibCert/Consistency.v` | written | Written here (owner request of 2026-11-16, recorded in docs/process/decisions.md, item 1), after the Dec column's [Decider] (Decider.v). |
+| `LibCert/Decider.v` | written | Written here (owner request of 2026-10-22, recorded in docs/process/backlog.md), after the characterization of a decision procedure by [reflect] in the Stdlib's [Bool]. |
+| `LibCert/Normalizing.v` | written | Written here (owner request of 2026-11-16, recorded in docs/process/decisions.md, item 5), after the Cons column's records (Consistency.v). |
+| `LibCert/PropDeciders.v` | written | Written here (owner request of 2026-10-22, recorded in docs/process/backlog.md), after LibCert's [TypeDeciders.v]. |
+| `LibCert/TypeDeciders.v` | written | Written here (owner request of 2026-10-22, recorded in docs/process/backlog.md), after the shape of LogRel-Coq's [theories/Decidability.v] at commit 9ca549d, whose one procedure, [check], decides typing given derivations of a well-formed context and type and returns a derivation or a refutation. D1 restates it and writes its other procedures, for well-formedness and conversion, to return a derivation or a refutation as it does. |
 
 ## Certificates
 
@@ -27,17 +27,17 @@ covers, built from the cell's own theorems. Written here. No code is adapted.
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `Certificates/DecNonDependent.v` | written | The `check_correct` theorem of each system of map sections 1 to 5 |
-| `Certificates/ConsNonDependent.v` | written | The theorem of the Cons cell of each system of map sections 1 to 5 |
-| `Certificates/ConsDependent.v` | written | The `Consistency.v` and `Canonicity.v` of D1, D2 and D3, and D2-W's consistency through its translation into D2 |
-| `Certificates/ConsCubical.v` | written | The `Consistency.v` and `Canonicity.v` of C1b, C1b-SNe, C1c, C2, C2-Plain, C3, C4, C4-SNe and C5 (C5's `Consistency.v` and `ConsistencyEmpty.v`) |
-| `Certificates/NormNonDependent.v` | written | The theorem of the Norm cell of each system of map sections 1 to 5 |
-| `Certificates/NormDependent.v` | written | The weak-head normalisation in `Normalisation.v` of D1, D2, D2-W, D3 and D5, D4's contexts, D5-Sig's `Signature/Normalisation.v`, and D5-Lvl's `Levels/LevelNormalisation.v` at an assignment meeting its constraints |
-| `Certificates/NormCubical.v` | written | The `Normalization.v` of C1b, C1b-SNe, C1c, C2 and C3, C2-Plain's `Soundness.v` and `NbeCompleteness.v`, C4's and C5's `Soundness.v`, and C4-SNe's `Normal.v` |
-| `Certificates/DecDependent.v` | written | The `Decidability.v` and `ConvDecisionClosed.v` of D1, D2 and D2-W, the `Decidability.v` of D3 and D5, which holds both since 2026-11-19, D4's contexts, and D5-Sig's `Signature/Decidability.v` |
-| `Certificates/DecCubical.v` | written | The `Decision.v`, `CheckerDecision.v` and `FaceDecision.v` of C1a, C1a-Conj, C1b, C1b-SNe and C1c |
-| `Certificates/DecGlue.v` | written | C2's `Decision.v` and `CheckerDecision.v`, for its Dec cell, after `DecCubical.v`'s certificate of C1c |
-| `Certificates/DecGluePlain.v` | written | C2-Plain's `FaceDecision.v` and `CheckerDecision.v`, for its Dec cell, after `DecGlue.v`'s certificate of C2 |
-| `Certificates/DecCircle.v` | written | C3's `Decision.v` and `CheckerDecision.v`, for its Dec cell, after `DecGlue.v`'s certificate of C2 |
-| `Certificates/DecUniversesSNe.v` | written | C4-SNe's `Decision.v` and `CheckerDecision.v`, for its Dec cell, after `DecCubical.v`'s certificate of C1b-SNe |
-| `Certificates/DecUniverses.v` | written | C4's `FaceDecision.v` and `CheckerDecision.v`, for its Dec cell, after `DecCircle.v`'s certificate of C3 |
+| `Certificates/ConsCubical.v` | written | Written here (owner request of 2026-11-16, recorded in docs/process/decisions.md, items 2 and 3); each certificate restates its system's [Consistency.v] or [Canonicity.v]. |
+| `Certificates/ConsDependent.v` | written | Written here (owner request of 2026-11-16, recorded in docs/process/decisions.md, items 2 and 3); each certificate restates its system's [Consistency.v] or [Canonicity.v]. |
+| `Certificates/ConsNonDependent.v` | written | Written here (owner request of 2026-11-16, recorded in docs/process/decisions.md, items 2 and 3); each certificate restates its system's Cons theorem. |
+| `Certificates/DecCircle.v` | written | Written here, following [DecGlue.v]'s certificate of C2, unchanged but for its names; it restates C3's [Decision.v] and [CheckerDecision.v]. |
+| `Certificates/DecCubical.v` | written | Written here (owner request of 2026-10-22, recorded in docs/process/backlog.md); each certificate restates its system's [Decision.v], [CheckerDecision.v] and [FaceDecision.v]. |
+| `Certificates/DecDependent.v` | written | Written here (owner request of 2026-10-22, recorded in docs/process/backlog.md); each bundle restates its system's deciders, those of its [Decidability.v] and, in D1, D2 and D2-W, of its [ConvDecisionClosed.v]. |
+| `Certificates/DecGlue.v` | written | Written here (owner request of 2026-10-22, recorded in docs/process/backlog.md), after [DecCubical.v]'s certificate of C1c; it restates C2's [Decision.v] and [CheckerDecision.v]. |
+| `Certificates/DecGluePlain.v` | written | Written here (owner request of 2026-10-22, recorded in docs/process/decisions.md), after [DecGlue.v]'s certificate of C2; it restates C2-Plain's [FaceDecision.v] and [CheckerDecision.v]. |
+| `Certificates/DecNonDependent.v` | written | Written here (owner request of 2026-10-22, recorded in docs/process/backlog.md); each certificate restates its system's [check_correct]. |
+| `Certificates/DecUniverses.v` | written | Written here, following [DecCircle.v]'s certificate of C3, unchanged but for its names; it restates C4's [FaceDecision.v] and [CheckerDecision.v]. |
+| `Certificates/DecUniversesSNe.v` | written | Written here (owner request of 2026-10-22, recorded in docs/process/decisions.md), after [DecCubical.v]'s certificate of C1b-SNe; it restates C4-SNe's [Decision.v] and [CheckerDecision.v]. |
+| `Certificates/NormCubical.v` | written | Written here (owner request of 2026-11-16, recorded in docs/process/decisions.md, item 5); each certificate restates its system's Norm theorem. |
+| `Certificates/NormDependent.v` | written | Written here (owner request of 2026-11-16, recorded in docs/process/decisions.md, item 5); each certificate restates its system's [Normalisation.v]. |
+| `Certificates/NormNonDependent.v` | written | Written here (owner request of 2026-11-16, recorded in docs/process/decisions.md, item 5); each certificate restates its system's Norm theorem. |

@@ -35,6 +35,7 @@ lock:
 
 verify: toolchain-check build
 	python3 scripts/check_standards.py
+	python3 scripts/gen_ledger.py --check
 	python3 scripts/check_map.py
 	python3 scripts/test_checks.py
 	uv run -q --project .claude/skills/rocq-search python -m unittest discover -q -s .claude/skills/rocq-search

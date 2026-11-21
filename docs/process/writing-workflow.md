@@ -7,7 +7,8 @@ when the step comes up.
 1. **Read the source.** For a textbook result, read the statement and
    the proof sketch. For an adapted development, read the files at a
    pinned commit, from a read-only checkout outside the repository, and
-   record the commit in the system's ledger file under
+   record the commit in each file's header, and the source's license
+   and notice in the preamble of its section under
    `docs/sources/ledger/`. A new source passes the license gate first
    (`../standards/licensing.md`).
 2. **Name where it lives.** Before creating a file, name where its
@@ -28,8 +29,9 @@ when the step comes up.
    lines it writes, as a ratio that gates nothing.
 3. **Write the header first.** Create `theories/<System>/<File>.v` with
    the header docstring that `../standards/file-layout.md` describes,
-   and add its row to the system's file under `docs/sources/ledger/`
-   (a new system gets a new file, listed in `docs/sources/ledger.md`).
+   and run `python3 scripts/gen_ledger.py`, which writes its row under
+   `docs/sources/ledger/` from the header (a new system first gets a
+   section there, as `docs/sources/ledger.md` says).
    dune finds the file without a listing.
 4. **Specification before metatheory.** For a new system, write syntax,
    typing and reduction or equality, with an `Example` for each

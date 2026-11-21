@@ -1,7 +1,7 @@
 (** Validity of Π types of the MLTT core, as types and as terms of the
     universe, and of their congruence.
 
-    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Source: Ported from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Validity/Introductions/Pi.v at commit 9ca549d.
 

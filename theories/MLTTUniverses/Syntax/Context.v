@@ -5,7 +5,7 @@
     stays here, the type of contexts, names this system's terms, so each
     system keeps its own copy of this file.
 
-    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Source: Ported from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Syntax/Context.v at commit 9ca549d, its type of contexts.
 

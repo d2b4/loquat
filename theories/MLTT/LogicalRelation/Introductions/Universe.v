@@ -1,7 +1,7 @@
 (** Reducibility of the universe of the MLTT core, and of the types
     that are reducible as terms of the universe.
 
-    Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
+    Source: Ported from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/LogicalRelation/Introductions/Universe.v at commit 9ca549d.
 

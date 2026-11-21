@@ -13,8 +13,8 @@ former and code to its namesake and D5's `Id A x y` to C5's
 
 | File | Kind | Follows |
 | --- | --- | --- |
-| `MLTTTarget_to_CartesianTarget/Translation.v` | written | — |
-| `MLTTTarget_to_CartesianTarget/TranslationForms.v` | written | — |
-| `MLTTTarget_to_CartesianTarget/TranslationTyping.v` | written | — |
-| `MLTTTarget_to_CartesianTarget/TranslationId.v` | written | — |
-| `MLTTTarget_to_CartesianTarget/TranslationJ.v` | written | — |
+| `MLTTTarget_to_CartesianTarget/Translation.v` | written | Written here, by the route of the owner's decision of 2026-11-16 (docs/process/decisions-archive.md): D4's and D5's Cons under univalence by a translation into C5. System: MLTTTarget_to_CartesianTarget. Layer: syntax. License: MIT. |
+| `MLTTTarget_to_CartesianTarget/TranslationForms.v` | written | Written here, by the route of the owner's decision of 2026-11-16 (docs/process/decisions-archive.md): D4's and D5's Cons under univalence by a translation into C5. System: MLTTTarget_to_CartesianTarget. Layer: syntactic metatheory. License: MIT. |
+| `MLTTTarget_to_CartesianTarget/TranslationId.v` | written | Written here, by the route of the owner's decision of 2026-11-16 (docs/process/decisions-archive.md): D4's and D5's Cons under univalence by a translation into C5. |
+| `MLTTTarget_to_CartesianTarget/TranslationJ.v` | written | Written here, by the route of the owner's decision of 2026-11-16 (docs/process/decisions-archive.md): D4's and D5's Cons under univalence by a translation into C5. |
+| `MLTTTarget_to_CartesianTarget/TranslationTyping.v` | written | Written here, by the route of the owner's decision of 2026-11-16 (docs/process/decisions-archive.md): D4's and D5's Cons under univalence by a translation into C5. System: MLTTTarget_to_CartesianTarget. Layer: syntactic metatheory. License: MIT. |
