@@ -333,31 +333,19 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
      files, "ten C4 and C5 identical pairs of one subject"; report
      lines, edits and build time against the copies; put the result to
      the owner, with options (a) the sweep, (b) the identical pairs
-     only, or stop. The rest of the conversion waits for that answer.
-     The trial's pairs (decision of 2026-11-20 under the
-     reversible-decision rule, `../process/decisions.md`): C4's and
-     C5's `NbeKan`, `NbeKanBool`, `NbeKanGlueOn`, `NbeKanU`,
+     only, or stop. The trial converted C4's and C5's `NbeKan`
+     cluster (`NbeKan`, `NbeKanBool`, `NbeKanGlueOn`, `NbeKanU`,
      `NbeKanRel`, `NbeKanExt`, `NbeKanCof`, `NbeKanMove`, `NbeKanSb`
-     and `NbeKanSim`, Kan composition in the normalization model: 20
-     files, 2,392 non-blank lines. Among identical pairs the ten are
-     closed under imports, but for `NbeKanExt`'s import of
-     `NbeKanIcomPrem`, a near-copy pair. Baseline: the ten C5 files
-     use 258 names declared in C5's other files (identifiers of each
-     file matching a `Lemma`, `Theorem`, `Corollary`, `Definition`,
-     `Fixpoint`, `Inductive`, `Record`, `Notation`, `Let` or `Fact`
-     of another C5 file outside the ten), an upper bound on the fields
-     the trial's classes state; C5's other files import `NbeKan` 24
-     times. A library file that derives a lemma a rung proves above
-     its instance takes the rung's place: the rung's lemma becomes the
-     library's at the rung, by `nbe_at` in the rung's file, under its
-     name (review of section 7, 2026-11-21). Its parts:
-     - (2c) The report: lines of the library files and instances
-       against the copies' 2,392, the importers edited, the build
-       times, the fields per class, and the lines of `NbeModel.v`
-       (330) and of each `NbeModelInstance.v` (275), over the line
-       guideline, which a sweep would split by class; then the question to the owner,
-       with options (a) the sweep, (b) the identical pairs only, or
-       stop, in `../process/decisions.md` and the backlog.
+     and `NbeKanSim`), each rung reading the library through its
+     `NbeModelInstance.v`, which gives each library definition and
+     lemma under the rung's name, reduced to the rung's constants
+     (`nbe_def`, `nbe_at`). A library file that derives a lemma a rung
+     proves above its instance takes the rung's place: the rung's
+     lemma becomes the library's at the rung, by `nbe_at` in the
+     rung's file, under its name (review of section 7, 2026-11-21).
+     Its report and the question are in `../process/decisions.md`
+     (2026-11-21); the rest of the conversion waits for the owner's
+     answer.
   Identical files that route (b) could not take in (p3), and files that
   differ between rungs, stay restated with their reasons: route (g) is
   not adopted (owner decision of 2026-11-13).

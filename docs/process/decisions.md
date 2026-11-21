@@ -60,7 +60,56 @@ reversible decision and its entry says so.
 
 ## Waiting on the owner
 
-None.
+- 2026-11-21, [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md),
+  (p6)'s item 2: the trial's report, and whether the conversion of
+  C2's to C5's normalization and gluing copies to classes goes on. The
+  trial the owner chose on 2026-11-20 (option (c)) converted the ten
+  C4 and C5 identical pairs of the `NbeKan` cluster, 20 files and
+  2,392 non-blank lines, in nine batches (`844ff560` to `96255434`),
+  and the fix `67782459`.
+  - Copies removed: six pairs moved whole into `LibCubical` (`NbeKan`,
+    `NbeKanRel`, `NbeKanBool`, `NbeKanU`, `NbeKanExt`, `NbeKanMove`),
+    so the item's `identical` lines went from 251 to 245 (C4 and C5:
+    157 to 151) and its files from 1,605 to 1,595. Four pairs stay
+    identical but for imports: `NbeKanGlueOn` and `NbeKanCof` lost
+    their lemmas over the model (now 72 and 59, 54 and 47 non-blank
+    lines) and keep those that read the rung's syntax; `NbeKanSb` and
+    `NbeKanSim` (170 and 168, 137 and 136) read the rung's
+    substitution and similarity, and moving them would add fields to
+    save about a dozen lines per rung.
+  - Lines: over `theories/`, 1,539 non-blank lines written and 1,407
+    removed, 132 more than before (the fix removed 9). The subject now
+    takes seven library files of 1,205 non-blank lines (`NbeModel.v`,
+    the classes, 308), two instance files of 244 and the eight copies
+    left, 843: 2,536 against 2,392. `NbeModel.v` (330 lines) and each
+    `NbeModelInstance.v` (275) are over the line guideline, and would
+    be split by class if the conversion goes on.
+  - Fields: 130 in eight classes (`NbeInterval` 17, `NbeBase` 40,
+    `NbePi`, `NbeSigma` and `NbePath` 3 each, `NbeGlue` 5, `NbeBool`
+    49, `NbeU` 10), against the bound of 258 names counted before.
+  - Edits: 73 import lines of importers, and no proof of an importer;
+    statements restated: none left after the fix.
+  - Build time, by compiles of copies against the built tree, as
+    (2a1) measured the baseline: the 20 files took 9.3 s before; the
+    17 that hold the subject now (seven library files, two instances,
+    eight copies) take 8.9 s, with other sessions compiling meanwhile,
+    so no change shows. An edit to `NbeModel.v`'s classes rebuilds
+    about 1,260 files (`96255434`).
+  - Rate: six pairs retired in nine batches, about 0.7 a batch.
+
+  Options: (a) the sweep, all 1,595 files of the item; (b) the 245
+  identical pairs only; (c) stop: the trial's library files and
+  instances stay, the other pairs stay restated with their reasons,
+  and classes serve new library code and the files a batch touches for
+  another reason (`../standards/systems-and-layers.md`, "One mechanism
+  per file"). Recommendation: (c). The measure the owner named is
+  copies removed: the trial removed six pairs of ten but wrote more
+  lines than it removed, since the classes and instances cost about
+  what the copies did, and at its rate (b) would take about 370
+  batches, which fill no cell of the map, and (a) more; one cluster
+  is a small sample, but its largest costs (the fields a pair reads of
+  the rung's syntax, the rebuilds behind `NbeModel.v`) grow with the
+  sweep.
 
 ## Owner decisions that no rule or plan states yet
 
@@ -203,21 +252,6 @@ for a line naming only dates, the entries of those dates in
   being cheap once (t5d) lands. Decided under the reversible-decision
   rule; the owner may overturn it.
 
-- 2026-11-20, [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md),
-  (p6)'s item 2, the trial: how a rung reads a library file stated over
-  classes. Options: (a) the library's names, resolved at the rung's
-  instances, so that its statements carry the classes' fields as
-  projections of the instances; (b) the rung's instance file giving each
-  library definition and lemma under its own name, its type or body
-  reduced by `cbn` to the rung's own constants (`nbe_def`, `nbe_at` in
-  `NbeModelInstance.v`). Chosen: (b). Under (a), C5's build stopped at
-  eleven proof steps in five files before it reached their importers
-  (`rewrite`, `congruence` and `apply` do not see through a projection
-  of an instance), each needing a reduction step; under (b) no importer changed but for its import line. Reversing
-  it costs the alias lines of the two instance files and the proofs
-  that (a) stops, so it stops being cheap as (2b) adds pairs. Decided
-  under the reversible-decision rule; the owner may overturn it.
-
 - [`../plans/d5-families.md`](../plans/d5-families.md), which part
   (i7) builds on: 2026-11-17, how D5-Ind reuses D5 and by which
   technique; 2026-11-17, the form of the family's case of the logical
@@ -228,23 +262,6 @@ for a line naming only dates, the entries of those dates in
 - [`../plans/d5-levels.md`](../plans/d5-levels.md): 2026-11-17, where
   D5-Lvl is built. The owner overturned that entry's "when" on
   2026-11-18; the features queue in the backlog holds the order.
-
-- 2026-11-20, [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md),
-  (p6)'s item 2: which ten C4 and C5 identical pairs of one subject the
-  owner's trial converts. Options: the semantic rules (`NbeSem*`,
-  nine pairs, 350 names of C5's other files used by them); the gluing
-  of Kan composition (`GluingKan*`, twelve, 416); Kan composition in
-  the normalization model (`NbeKan*`, thirty, of which a cluster of
-  ten rooted at `NbeKan` uses 258). Chosen: the `NbeKan` cluster
-  (`NbeKan`, `NbeKanBool`, `NbeKanGlueOn`, `NbeKanU`, `NbeKanRel`,
-  `NbeKanExt`, `NbeKanCof`, `NbeKanMove`, `NbeKanSb`, `NbeKanSim`),
-  since `NbeKan*` is the largest subject, so the trial's measures
-  extend to the most files, and the cluster is closed under imports
-  among identical pairs but for one, so each library file imports
-  library files; `NbeSem*` has nine pairs, not ten. Reversing it costs
-  only the plan's lines until (2a) lands; after that, the converted
-  pairs' library files and instances. Decided under the
-  reversible-decision rule; the owner may overturn it.
 
 ## Reversible decisions on process
 

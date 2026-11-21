@@ -25,9 +25,8 @@ None queued.
    [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md) that can be
    started. The owner stopped its item 1, the D-ladder's file folds;
    its item 2, the conversion of C2's to C5's normalization and gluing
-   copies to classes, starts with the trial the owner chose on
-   2026-11-20: at most 20 files, ten C4 and C5 identical pairs of one
-   subject, its result put to the owner.
+   copies to classes, waits on the owner's answer to its trial's
+   report (2026-11-21, "Questions for the owner").
 2. A restated feature, in map order
    ([selecting-work.md](selecting-work.md), "A restated feature").
 3. When neither of those can be started: the first item of "Work
@@ -58,7 +57,10 @@ Each waits on the owner (rule 4 of [selecting-work.md](selecting-work.md)),
 one dated line per question, with the options. The batch that records
 the answer removes the line.
 
-None waiting.
+- 2026-11-21: (p6)'s item 2 after its trial
+  ([decisions.md](decisions.md), "Waiting on the owner"): (a) the
+  sweep of C2's to C5's normalization and gluing copies to classes,
+  (b) the identical pairs only, or (c) stop; recommended (c).
 
 ## Work that fills no cell
 
