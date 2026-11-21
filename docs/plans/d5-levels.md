@@ -24,10 +24,15 @@ Done parts: `git log -- theories/MLTTTarget/Levels`.
   `PLiftStep`), and the comparison of lifts of neutral codes by their
   gaps. Planned again on 2026-11-21 as the Dec cell's
   parts:
-  - (l5d3) The decider's statement, the Dec cell's certificate. Its
-    answer "not convertible" at lifts of neutral codes rests on
-    `LevelLiftNeu.v`'s `plift_neutral_gap` (the gaps are equal at
-    every assignment meeting the constraints), with the levels of the
-    two sides' types and the entailment's completeness for
-    constraints whose right sides are single atoms, which make
-    `LevelLiftConv.v`'s `lgap_eqb` exact.
+  - (l5d3) The decider's statement, the Dec cell's certificate:
+    - (l5d3b) The decider. Its answer "not convertible" at lifts of
+      neutral codes rests on `LevelLiftNeu.v`'s `plift_neutral_gap`
+      (the gaps are equal at every assignment meeting the
+      constraints), with the levels of the two sides' types; its
+      level comparisons are exact by `LevelEntailSplit.v`'s
+      `centails_iff`, for any constraints, `LevelLiftConv.v`'s
+      `lgap_eqb`'s three among them. Planned again into parts
+      when it starts: the polymorphic weak-head normalization with
+      `LevelLiftSteps.v`'s steps, the conversion up to levels and
+      gaps, bidirectional typing, and the completeness of each at an
+      instance.

@@ -992,7 +992,7 @@ Print Assumptions Loquat.MLTTTarget.TypingProperties.Consistency.bool_canonicity
 (** * D5-Lvl, declarations binding level variables over D5-Sig *)
 
 From Loquat.MLTTTarget.Levels Require LevelExpr LevelAtoms LevelPaths LevelPathsWalks
-  LevelPathsCycles LevelEntail LevelEntailComplete.
+  LevelPathsCycles LevelEntail LevelEntailComplete LevelEntailSplit.
 
 Print Assumptions Loquat.MLTTTarget.Levels.LevelExpr.leval_lsub.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelExpr.csat1_csub.
@@ -1013,6 +1013,10 @@ Print Assumptions Loquat.MLTTTarget.Levels.LevelEntailComplete.entails_k_complet
 Print Assumptions Loquat.MLTTTarget.Levels.LevelEntailComplete.entails_k_iff.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelEntail.centails_sound.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelEntail.lentails_dec_sound.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelEntailSplit.entails_split_complete.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelEntailSplit.entails_split_iff.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelEntailSplit.centails_iff.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelEntailSplit.lentails_dec_iff.
 
 From Loquat.MLTTTarget.Levels Require LevelTerms LevelTermSubst.
 
