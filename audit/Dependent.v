@@ -1233,6 +1233,13 @@ From Loquat.MLTTSigmaId_WeakJ_to_MLTTSigmaId Require Typing Consistency.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ_to_MLTTSigmaId.Typing.tr_typing.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ_to_MLTTSigmaId.Consistency.consistency_closed.
 
+From Loquat.MLTTUnivalence_to_MLTTTarget Require Syntax Typing Consistency.
+
+Print Assumptions Loquat.MLTTUnivalence_to_MLTTTarget.Syntax.tr_subst.
+Print Assumptions Loquat.MLTTUnivalence_to_MLTTTarget.Syntax.tr_axioms.
+Print Assumptions Loquat.MLTTUnivalence_to_MLTTTarget.Typing.tr_typing.
+Print Assumptions Loquat.MLTTUnivalence_to_MLTTTarget.Consistency.no_empty_d4_axioms_of_lem_axioms.
+
 From Loquat.MLTTTarget_to_CartesianTarget Require Translation TranslationForms
   TranslationTyping TranslationId TranslationJ TranslationUa.
 
@@ -1260,6 +1267,7 @@ Print Assumptions Loquat.Certificates.ConsDependent.D2.canonical.
 Print Assumptions Loquat.Certificates.ConsDependent.D2W.consistent.
 Print Assumptions Loquat.Certificates.ConsDependent.D3.consistent.
 Print Assumptions Loquat.Certificates.ConsDependent.D3.canonical.
+Print Assumptions Loquat.Certificates.ConsDependent.D4.cons_axioms_of_lem_axioms.
 Print Assumptions Loquat.Certificates.ConsDependent.D5.cons_axioms_of_lem_axioms.
 
 (** * Certificates of the Norm cells of section 6 *)

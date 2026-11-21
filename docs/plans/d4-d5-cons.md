@@ -15,7 +15,10 @@ experiment's list, in Cohen, Coquand, Huber and Mörtberg's numbering
 ends of its identity types kept, but the translation exchanges them
 (below), so the image of `UA l` is `ua_id l`'s type reversed, which
 `MLTTTarget_to_CartesianTarget/TranslationUa.v`'s `ua_rid` inhabits;
-T2 (decision item 3) is `MLTTTarget/ExcludedMiddleCons.v`. Delete
+T2 (decision items 3 and 7) is `MLTTTarget/ExcludedMiddleCons.v` for
+D5 and `MLTTUnivalence_to_MLTTTarget/Consistency.v` for D4, by D3's
+syntax embedded into D5's (decision of 2026-11-21,
+`docs/process/decisions.md`). Delete
 this file in the batch that lands its last part; `git log --
 docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
 
@@ -28,7 +31,6 @@ docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
   is mechanized (univalence, through C5), which rests on the lemma and
   which on the paper model (owner decision of 2026-11-16, item 2).
   Split, each part split further when reached:
-  - (t6) D4: D3's syntax into D5's, or translated into C5 alone,
-    chosen when reached.
-  - (t7) The transfer of C5's `Consistent` to D4's and D5's contexts,
-    and the map's cells and notes.
+  - (t7) The transfer of C5's `Consistent` to D4's and D5's contexts
+    (D4's through the embedding into D5), and the map's cells and
+    notes.

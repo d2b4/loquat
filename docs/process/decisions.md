@@ -205,6 +205,22 @@ for a line naming only dates, the entries of those dates in
   the owner may overturn it.
 
 - 2026-11-21, [`../plans/d4-d5-cons.md`](../plans/d4-d5-cons.md),
+  part (t6): how D4's Cons reaches C5. Options: (a) D3's syntax, which
+  D4's judgments are over, embedded into D5's, each constructor sent to
+  its namesake, with every D3 rule sent to D5's rule of the same name,
+  so that D4's T1 and T2 are D5's carried back; (b) D3 translated into
+  C5 alone, beside D5's translation. Chosen: (a): D3's term
+  constructors are a subset of D5's and D5's judgments restate D3's,
+  so the embedding is a short translation in the form of D2-W's into
+  D2, and its T2 is D5's `no_empty_axioms_of_lem_axioms` at once; (b)
+  restates `MLTTTarget_to_CartesianTarget/`'s translation and its
+  typing, case by case, at D3's terms, and still leaves D4's T2 to be
+  proved anew. Reversing it deletes `MLTTUnivalence_to_MLTTTarget/`
+  and writes (b); it stops being cheap once (t7) builds D4's T1 on
+  the embedding. Decided under the reversible-decision rule; the owner
+  may overturn it.
+
+- 2026-11-21, [`../plans/d4-d5-cons.md`](../plans/d4-d5-cons.md),
   part (t5c): how C5's proof of univalence is read at identity types
   with their ends exchanged, the fibre, `isEquiv`, the extension of
   partial proofs and the contraction. Options: (a) restate the kept

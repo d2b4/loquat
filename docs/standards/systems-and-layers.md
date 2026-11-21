@@ -274,6 +274,7 @@ two together.
 | `MLTTSigmaId_WeakJ` | `LibLogRel` |
 | `MLTTSigmaId_WeakJ_to_MLTTSigmaId` | `MLTTSigmaId_WeakJ`, `MLTTSigmaId` and `LibLogRel`, as a translation |
 | `MLTTTarget_to_CartesianTarget` | `MLTTTarget` and `CartesianTarget`, as a translation, and `LibRen` (C5's renamings) |
+| `MLTTUnivalence_to_MLTTTarget` | `MLTTUnivalence` and `MLTTUniverses` (D4 and the D3 judgments it is over) and `MLTTTarget`, as a translation, and `LibLogRel` (the formers D4's axioms are stated over) |
 | `CartesianInterval` | nothing |
 | `CartesianInterval_Conj` | `CartesianInterval` (its dimension terms and their laws) |
 | `LibCubical` | `LibRen` |
@@ -290,4 +291,4 @@ two together.
 | `FeaturePilot_Classes` | `CartesianInterval` and `CartesianInterval_Conj` (the instances of the interval) and `LibCubical` (the pilot's features) |
 | `FeaturePilot_Indexed` | `CartesianInterval` and `CartesianInterval_Conj` (the interval at each) and `LibCubical` (the pilot's indexed syntax) |
 | `LibCert` | nothing |
-| `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session, D1 to D5 with D2-W and its translation into D2 (`MLTTSigmaId_WeakJ_to_MLTTSigmaId`), C1a to C1c with C1a-Conj and C1b-SNe, C2, C2-Plain, C3, C4, C4-SNe and C5 |
+| `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session, D1 to D5 with D2-W and its translation into D2 (`MLTTSigmaId_WeakJ_to_MLTTSigmaId`) and D4's embedding into D5 (`MLTTUnivalence_to_MLTTTarget`), C1a to C1c with C1a-Conj and C1b-SNe, C2, C2-Plain, C3, C4, C4-SNe and C5 |

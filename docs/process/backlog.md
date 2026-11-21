@@ -86,10 +86,9 @@ moves to the end of the list above.
   deciders"), by the route D5's took there: not asked yet (item 5 of
   the owner's decision of 2026-11-18, [the archive](decisions-archive.md)).
 - 2026-11-20: owner decision of 2026-11-20 on D4's and D5's Cons
-  under their axioms ([the archive](decisions-archive.md)): T1, and
-  D4's T2, by the plan `../plans/d4-d5-cons.md` (D5's T2 is
-  `MLTTTarget/ExcludedMiddleCons.v`); they fill D4's and D5's Cons
-  cells.
+  under their axioms ([the archive](decisions-archive.md)): T1, by
+  the plan `../plans/d4-d5-cons.md`, which with T2 (D4's and D5's, in
+  the files the plan names) fills D4's and D5's Cons cells.
 - 2026-11-16: D4's and D5's Cons under the axioms go by the route of
   the owner's decision of 2026-11-16 ([the archive](decisions-archive.md)):
   univalence by translating D4 and D5 into C5, whose Norm and Cons
