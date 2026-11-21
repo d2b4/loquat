@@ -64,16 +64,21 @@ Module IntermediateWfTypingProperties.
     now eapply (wft_wk (ta := de)).
   Qed.
 
-  #[export, refine] Instance WfTypeLevelIntProperties : WfTypeLevelProperties (ta := ai) := {}.
+  #[export, refine] Instance WfTypeLevelIntProperties : WfTypeLevelProperties ai := {}.
   Proof.
     all: unfold_ai; int_to_de.
     - now eapply (wft_U (ta := de)).
     - now eapply (wft_nat (ta := de)).
     - now eapply (wft_empty (ta := de)).
+    - now eapply (wft_el (ta := de)).
+  Qed.
+
+  #[export, refine] Instance WfTypeSumIntProperties : WfTypeSumProperties (ta := ai) := {}.
+  Proof.
+    all: unfold_ai; int_to_de.
     - now eapply (wft_unit (ta := de)).
     - now eapply (wft_bool (ta := de)).
     - now eapply (wft_sum (ta := de)).
-    - now eapply (wft_el (ta := de)).
   Qed.
 
   #[export, refine] Instance WfTypeIntProperties : WfTypeProperties ai := {}.
@@ -92,7 +97,19 @@ Module IntermediateWfTypingProperties.
     - now eapply (ty_conv (ta := de)).
   Qed.
 
-  #[export, refine] Instance TypingLevelIntProperties : TypingLevelProperties (ta := ai) := {}.
+  #[export, refine] Instance TypingLevelIntProperties : TypingLevelProperties ai := {}.
+  Proof.
+    all: unfold_ai; int_to_de.
+    - now eapply (ty_cU (ta := de)).
+    - now eapply (ty_cNat (ta := de)).
+    - now eapply (ty_cEmpty (ta := de)).
+    - now eapply (ty_cProd (ta := de)).
+    - now eapply (ty_cSig (ta := de)).
+    - now eapply (ty_cId (ta := de)).
+    - now eapply (ty_cLift (ta := de)).
+  Qed.
+
+  #[export, refine] Instance TypingSumIntProperties : TypingSumProperties (ta := ai) := {}.
   Proof.
     all: unfold_ai; int_to_de.
     - now eapply (ty_tt (ta := de)).
@@ -102,16 +119,9 @@ Module IntermediateWfTypingProperties.
     - now eapply (ty_inl (ta := de)).
     - now eapply (ty_inr (ta := de)).
     - now eapply (ty_sumElim (ta := de)).
-    - now eapply (ty_cU (ta := de)).
-    - now eapply (ty_cNat (ta := de)).
-    - now eapply (ty_cEmpty (ta := de)).
-    - now eapply (ty_cProd (ta := de)).
-    - now eapply (ty_cSig (ta := de)).
-    - now eapply (ty_cId (ta := de)).
     - now eapply (ty_cUnit (ta := de)).
     - now eapply (ty_cBool (ta := de)).
     - now eapply (ty_cSum (ta := de)).
-    - now eapply (ty_cLift (ta := de)).
   Qed.
 
   #[export, refine] Instance TypingIntProperties : TypingProperties ai := {}.

@@ -48,7 +48,7 @@ Qed.
 
 Module IntermediateConvProperties.
 
-  #[export, refine] Instance ConvTypeLevelIntProperties : ConvTypeLevelProperties (ta := ai) := {}.
+  #[export, refine] Instance ConvTypeLevelIntProperties : ConvTypeLevelProperties ai := {}.
   Proof.
     all: unfold_ai.
     - intros * [w d]; split.
@@ -136,7 +136,7 @@ Module IntermediateConvProperties.
       + exact (algo_conv_tm_expand _ _ _ _ _ _ _ redIdAlg rt ru d).
   Qed.
 
-  #[export, refine] Instance ConvTermLevelIntProperties : ConvTermLevelProperties (ta := ai) := {}.
+  #[export, refine] Instance ConvTermLevelIntProperties : ConvTermLevelProperties ai := {}.
   Proof.
     all: unfold_ai.
     - intros * wΓ hj; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].

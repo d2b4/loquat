@@ -5,9 +5,9 @@
     with the families' rules and their congruences, the classes
     FamilyRules of Families/Rules.v and FamilyCongruence of
     Families/Congruence.v, named here for this system's terms.
-    The properties that mention no term constructor, and those at Π, Σ
-    and identity types, come from LibLogRel, and this
-    file re-exports them.
+    The properties that mention no term constructor, those at Π, Σ
+    and identity types, and those of the universes and codes come from
+    LibLogRel, and this file re-exports them.
 
     Source: Adapted from D5's GenericTypingProperties.v, itself adapted
     from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard, Pédrot and
@@ -24,7 +24,8 @@ From Loquat.MLTTTarget_Ind.Syntax Require Import All.
 From Loquat.MLTTTarget.Families Require Export Rules Congruence.
 From Loquat.LibLogRel Require Export GenericProperties TypingBaseProperties
   ConvTypeBaseProperties ConvTermBaseProperties SigIdTypeProperties
-  SigIdTypingProperties SigIdConvTermProperties.
+  SigIdTypingProperties SigIdConvTermProperties
+  LevelFormers LevelTypingProperties.
 
 (** The properties of type formation, typing and type and term
     conversion that mention no term constructor are generic over the
@@ -44,8 +45,8 @@ Notation ConvTypeBaseProperties ta :=
     (term := term) (ta := ta)).
 (** The properties of type formation and type conversion at Π, Σ and
     identity types are those of the systems with one universe and come
-    from LibLogRel.SigIdTypeProperties; this file's classes
-    WfTypeLevelProperties and ConvTypeLevelProperties keep the
+    from LibLogRel.SigIdTypeProperties; the classes
+    WfTypeLevelProperties and ConvTypeLevelProperties, below, keep the
     universes, decodings and the types formed by a rule of their own. *)
 
 Notation WfTypeProperties ta :=
@@ -57,16 +58,16 @@ Notation ConvTypeProperties ta :=
 (** The typing rules of variables and of the introductions and
     eliminations of Π, natural numbers, the empty type, Σ and identity
     types are those of the systems with one universe and come from
-    LibLogRel.SigIdTypingProperties; this file's class
-    TypingLevelProperties keeps the typing of codes. *)
+    LibLogRel.SigIdTypingProperties; the class
+    TypingLevelProperties, below, keeps the typing of codes. *)
 
 Notation TypingProperties ta :=
   (Loquat.LibLogRel.SigIdTypingProperties.TypingProperties
     (term := term) (elimSuccHypTy := elimSuccHypTy) (ta := ta)).
 (** The conversion of neutrals, η for Π and Σ, and the conversion of
     zero, successors and reflexivity are those of the systems with one
-    universe and come from LibLogRel.SigIdConvTermProperties; this
-    file's class ConvTermLevelProperties keeps the conversion of codes. *)
+    universe and come from LibLogRel.SigIdConvTermProperties; the
+    class ConvTermLevelProperties, below, keeps the conversion of codes. *)
 
 Notation ConvTermProperties ta :=
   (Loquat.LibLogRel.SigIdConvTermProperties.ConvTermProperties
@@ -75,7 +76,30 @@ Notation ConvTermBaseProperties ta :=
   (Loquat.LibLogRel.ConvTermBaseProperties.ConvTermBaseProperties
     (term := term) (ta := ta)).
 
-(** ** Properties of the abstract interface *)
+(** The codes' formers, for LibLogRel.LevelFormers' classes. *)
+
+#[export] Hint Extern 0 (HasCU _) => exact cU : typeclass_instances.
+#[export] Hint Extern 0 (HasCNat _) => exact cNat : typeclass_instances.
+#[export] Hint Extern 0 (HasCEmpty _) => exact cEmpty : typeclass_instances.
+#[export] Hint Extern 0 (HasCProd _) => exact cProd : typeclass_instances.
+#[export] Hint Extern 0 (HasCSig _) => exact cSig : typeclass_instances.
+#[export] Hint Extern 0 (HasCId _) => exact cId : typeclass_instances.
+
+(** The formation of the universes, the natural numbers, the empty
+    type and the decodings, the typing of the codes and their lifts,
+    and their conversions, come from LibLogRel.LevelTypingProperties;
+    the classes are named here for this system's terms. *)
+
+Notation WfTypeLevelProperties ta :=
+  (Loquat.LibLogRel.LevelTypingProperties.WfTypeLevelProperties (term := term) (ta := ta)).
+Notation TypingLevelProperties ta :=
+  (Loquat.LibLogRel.LevelTypingProperties.TypingLevelProperties (term := term) (ta := ta)).
+Notation ConvTypeLevelProperties ta :=
+  (Loquat.LibLogRel.LevelTypingProperties.ConvTypeLevelProperties (term := term) (ta := ta)).
+Notation ConvTermLevelProperties ta :=
+  (Loquat.LibLogRel.LevelTypingProperties.ConvTermLevelProperties (term := term) (ta := ta)).
+
+(** ** The unit type, booleans and sums, this system's own *)
 
 Section GenericTyping.
 
@@ -83,17 +107,8 @@ Section GenericTyping.
     `{!WfContext ta} `{!WfType ta} `{!Typing ta} `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
     `{!RedType ta} `{!RedTerm ta}.
 
-  Class WfTypeLevelProperties :=
+  Class WfTypeSumProperties :=
   {
-    wft_U {Γ l} :
-      [ |- Γ ] ->
-      [ Γ |- U l ] ;
-    wft_nat {Γ} :
-      [ |- Γ ] ->
-      [ Γ |- tNat ] ;
-    wft_empty {Γ} :
-      [ |- Γ ] ->
-      [ Γ |- tEmpty ] ;
     wft_unit {Γ} :
       [ |- Γ ] ->
       [ Γ |- tUnit ] ;
@@ -104,12 +119,9 @@ Section GenericTyping.
       [ Γ |- A ] ->
       [ Γ |- B ] ->
       [ Γ |- tSum A B ] ;
-    wft_el {Γ} {l a} :
-      [ Γ |- a : U l ] ->
-      [ Γ |- tEl a ] ;
   }.
 
-  Class TypingLevelProperties :=
+  Class TypingSumProperties :=
   {
     ty_tt {Γ} :
       [|- Γ] ->
@@ -144,28 +156,6 @@ Section GenericTyping.
       [Γ ,, B |- hr : P[tInr A⟨↑⟩ B⟨↑⟩ (tRel 0)]⇑] ->
       [Γ |- s : tSum A B] ->
       [Γ |- tSumElim A B P hl hr s : P[s..]] ;
-    ty_cU {Γ l j} :
-      [|- Γ] -> j < l ->
-      [Γ |- cU l j : U l] ;
-    ty_cNat {Γ l} :
-      [|- Γ] ->
-      [Γ |- cNat l : U l] ;
-    ty_cEmpty {Γ l} :
-      [|- Γ] ->
-      [Γ |- cEmpty l : U l] ;
-    ty_cProd {Γ l a b} :
-      [Γ |- a : U l] ->
-      [Γ ,, tEl a |- b : U l] ->
-      [Γ |- cProd a b : U l] ;
-    ty_cSig {Γ l a b} :
-      [Γ |- a : U l] ->
-      [Γ ,, tEl a |- b : U l] ->
-      [Γ |- cSig a b : U l] ;
-    ty_cId {Γ l a x y} :
-      [Γ |- a : U l] ->
-      [Γ |- x : tEl a] ->
-      [Γ |- y : tEl a] ->
-      [Γ |- cId a x y : U l] ;
     ty_cUnit {Γ l} :
       [|- Γ] ->
       [Γ |- cUnit l : U l] ;
@@ -176,20 +166,10 @@ Section GenericTyping.
       [Γ |- a : U l] ->
       [Γ |- b : U l] ->
       [Γ |- cSum a b : U l] ;
-    ty_cLift {Γ l a} :
-      [Γ |- a : U l] ->
-      [Γ |- cLift a : U (S l)] ;
   }.
 
-  Class ConvTypeLevelProperties :=
+  Class ConvTypeSumProperties :=
   {
-    convty_el {Γ l a a'} : [Γ |- a ≅ a' : U l] -> [Γ |- tEl a ≅ tEl a'] ;
-    convty_uni {Γ l} :
-      [|- Γ] -> [Γ |- U l ≅ U l] ;
-    convty_nat {Γ} :
-      [|- Γ] -> [Γ |- tNat ≅ tNat] ;
-    convty_empty {Γ} :
-      [|- Γ] -> [Γ |- tEmpty ≅ tEmpty] ;
     convty_unit {Γ} :
       [|- Γ] -> [Γ |- tUnit ≅ tUnit] ;
     convty_bool {Γ} :
@@ -199,7 +179,7 @@ Section GenericTyping.
       [Γ |- tSum A B ≅ tSum A' B'] ;
   }.
 
-  Class ConvTermLevelProperties :=
+  Class ConvTermSumProperties :=
   {
     convtm_eta_unit {Γ t t'} :
       [Γ |- t : tUnit] ->
@@ -219,25 +199,6 @@ Section GenericTyping.
       [Γ |- A ≅ A'] -> [Γ |- B ≅ B'] ->
       [Γ |- b ≅ b' : B] ->
       [Γ |- tInr A B b ≅ tInr A' B' b' : tSum A B] ;
-    convtm_cU {Γ l j} :
-      [|- Γ] -> j < l -> [Γ |- cU l j ≅ cU l j : U l] ;
-    convtm_cNat {Γ l} :
-      [|- Γ] -> [Γ |- cNat l ≅ cNat l : U l] ;
-    convtm_cEmpty {Γ l} :
-      [|- Γ] -> [Γ |- cEmpty l ≅ cEmpty l : U l] ;
-    convtm_cProd {Γ l a a' b b'} :
-      [Γ |- a : U l] ->
-      [Γ |- a ≅ a' : U l] -> [Γ,, tEl a |- b ≅ b' : U l] ->
-      [Γ |- cProd a b ≅ cProd a' b' : U l] ;
-    convtm_cSig {Γ l a a' b b'} :
-      [Γ |- a : U l] ->
-      [Γ |- a ≅ a' : U l] -> [Γ,, tEl a |- b ≅ b' : U l] ->
-      [Γ |- cSig a b ≅ cSig a' b' : U l] ;
-    convtm_cId {Γ l a a' x x' y y'} :
-      [Γ |- a ≅ a' : U l] ->
-      [Γ |- x ≅ x' : tEl a] ->
-      [Γ |- y ≅ y' : tEl a] ->
-      [Γ |- cId a x y ≅ cId a' x' y' : U l] ;
     convtm_cUnit {Γ l} :
       [|- Γ] -> [Γ |- cUnit l ≅ cUnit l : U l] ;
     convtm_cBool {Γ l} :
@@ -246,7 +207,6 @@ Section GenericTyping.
       [Γ |- a ≅ a' : U l] -> [Γ |- b ≅ b' : U l] ->
       [Γ |- cSum a b ≅ cSum a' b' : U l] ;
   }.
-
 
 End GenericTyping.
 

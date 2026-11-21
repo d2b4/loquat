@@ -46,7 +46,12 @@ Module WeakDeclarativeTypingProperties.
     now eapply typing_wk.
   Qed.
 
-  #[export, refine] Instance WfTypeLevelDeclProperties : WfTypeLevelProperties (ta := de) := {}.
+  #[export, refine] Instance WfTypeLevelDeclProperties : WfTypeLevelProperties de := {}.
+  Proof.
+    all: now econstructor.
+  Qed.
+
+  #[export, refine] Instance WfTypeSumDeclProperties : WfTypeSumProperties (ta := de) := {}.
   Proof.
     all: now econstructor.
   Qed.
@@ -66,7 +71,12 @@ Module WeakDeclarativeTypingProperties.
       now apply TypeSym, RedConvTyC.
   Qed.
 
-  #[export, refine] Instance TypingLevelDeclProperties : TypingLevelProperties (ta := de) := {}.
+  #[export, refine] Instance TypingLevelDeclProperties : TypingLevelProperties de := {}.
+  Proof.
+    all: intros; now econstructor.
+  Qed.
+
+  #[export, refine] Instance TypingSumDeclProperties : TypingSumProperties (ta := de) := {}.
   Proof.
     all: intros; now econstructor.
   Qed.
@@ -76,7 +86,7 @@ Module WeakDeclarativeTypingProperties.
     all: intros; now econstructor.
   Qed.
 
-  #[export, refine] Instance ConvTypeLevelDeclProperties : ConvTypeLevelProperties (ta := de) := {}.
+  #[export, refine] Instance ConvTypeLevelDeclProperties : ConvTypeLevelProperties de := {}.
   Proof.
   - now econstructor.
   - econstructor.
@@ -85,6 +95,10 @@ Module WeakDeclarativeTypingProperties.
     now econstructor.
   - econstructor.
     now econstructor.
+  Qed.
+
+  #[export, refine] Instance ConvTypeSumDeclProperties : ConvTypeSumProperties (ta := de) := {}.
+  Proof.
   - econstructor.
     now econstructor.
   - econstructor.
@@ -130,19 +144,23 @@ Module WeakDeclarativeTypingProperties.
     all: now eapply RedConvTeC.
   Qed.
 
-  #[export, refine] Instance ConvTermLevelDeclProperties : ConvTermLevelProperties (ta := de) := {}.
+  #[export, refine] Instance ConvTermLevelDeclProperties : ConvTermLevelProperties de := {}.
+  Proof.
+  - now do 2 econstructor.
+  - now do 2 econstructor.
+  - now do 2 econstructor.
+  - now econstructor.
+  - now econstructor.
+  - now econstructor.
+  Qed.
+
+  #[export, refine] Instance ConvTermSumDeclProperties : ConvTermSumProperties (ta := de) := {}.
   Proof.
   - intros; now econstructor.
   - now do 2 econstructor.
   - now do 2 econstructor.
   - intros; now econstructor.
   - intros; now econstructor.
-  - now do 2 econstructor.
-  - now do 2 econstructor.
-  - now do 2 econstructor.
-  - now econstructor.
-  - now econstructor.
-  - now econstructor.
   - now do 2 econstructor.
   - now do 2 econstructor.
   - now econstructor.

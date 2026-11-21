@@ -53,7 +53,7 @@ Qed.
 
 Module IntermediateConvProperties.
 
-  #[export, refine] Instance ConvTypeLevelIntProperties : ConvTypeLevelProperties (ta := ai) := {}.
+  #[export, refine] Instance ConvTypeLevelIntProperties : ConvTypeLevelProperties ai := {}.
   Proof.
     all: unfold_ai.
     - intros * [w d]; split.
@@ -65,6 +65,11 @@ Module IntermediateConvProperties.
       econstructor; [constructor|constructor|constructor].
     - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
       econstructor; [constructor|constructor|constructor].
+  Qed.
+
+  #[export, refine] Instance ConvTypeSumIntProperties : ConvTypeSumProperties (ta := ai) := {}.
+  Proof.
+    all: unfold_ai.
     - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
       econstructor; [constructor|constructor|constructor].
     - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
@@ -149,7 +154,36 @@ Module IntermediateConvProperties.
       + exact (algo_conv_tm_expand _ _ _ _ _ _ _ redIdAlg rt ru d).
   Qed.
 
-  #[export, refine] Instance ConvTermLevelIntProperties : ConvTermLevelProperties (ta := ai) := {}.
+  #[export, refine] Instance ConvTermLevelIntProperties : ConvTermLevelProperties ai := {}.
+  Proof.
+    all: unfold_ai.
+    - intros * wΓ hj; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
+      econstructor; [constructor|constructor|constructor|constructor].
+    - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
+      econstructor; [constructor|constructor|constructor|constructor].
+    - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
+      econstructor; [constructor|constructor|constructor|constructor].
+    - intros * ha [wa da] [wb db]; split.
+      + destruct wa as [[_ ha']], wb as [[hb hb']], ha as [ha].
+        destruct (algo_conv_sound_tm _ _ _ _ ha ha' da) as [ca].
+        destruct (fst (snd (stability1 _ _ _ (TypeSym (TypeElCong ca)))) _ _ hb') as [hb''].
+        constructor; split; now constructor.
+      + econstructor; [constructor|constructor|constructor|now constructor].
+    - intros * ha [wa da] [wb db]; split.
+      + destruct wa as [[_ ha']], wb as [[hb hb']], ha as [ha].
+        destruct (algo_conv_sound_tm _ _ _ _ ha ha' da) as [ca].
+        destruct (fst (snd (stability1 _ _ _ (TypeSym (TypeElCong ca)))) _ _ hb') as [hb''].
+        constructor; split; now constructor.
+      + econstructor; [constructor|constructor|constructor|now constructor].
+    - intros * [wa da] [wx dx] [wy dy]; split.
+      + destruct wa as [[ha ha']], wx as [[hx hx']], wy as [[hy hy']].
+        destruct (algo_conv_sound_tm _ _ _ _ ha ha' da) as [ca].
+        pose proof (c := TypeElCong ca).
+        constructor; split; constructor; tea; now eapply wfTermConv.
+      + econstructor; [constructor|constructor|constructor|now constructor].
+  Qed.
+
+  #[export, refine] Instance ConvTermSumIntProperties : ConvTermSumProperties (ta := ai) := {}.
   Proof.
     all: unfold_ai.
     - intros * ht hu; split; [destruct ht as [ht], hu as [hu]; constructor; split; tea|].
@@ -179,30 +213,6 @@ Module IntermediateConvProperties.
         constructor; split; [now constructor|].
         eapply wfTermConv; [constructor; tea; now eapply wfTermConv|].
         now apply TypeSym, TypeSumCong.
-      + econstructor; [constructor|constructor|constructor|now constructor].
-    - intros * wΓ hj; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
-      econstructor; [constructor|constructor|constructor|constructor].
-    - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
-      econstructor; [constructor|constructor|constructor|constructor].
-    - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
-      econstructor; [constructor|constructor|constructor|constructor].
-    - intros * ha [wa da] [wb db]; split.
-      + destruct wa as [[_ ha']], wb as [[hb hb']], ha as [ha].
-        destruct (algo_conv_sound_tm _ _ _ _ ha ha' da) as [ca].
-        destruct (fst (snd (stability1 _ _ _ (TypeSym (TypeElCong ca)))) _ _ hb') as [hb''].
-        constructor; split; now constructor.
-      + econstructor; [constructor|constructor|constructor|now constructor].
-    - intros * ha [wa da] [wb db]; split.
-      + destruct wa as [[_ ha']], wb as [[hb hb']], ha as [ha].
-        destruct (algo_conv_sound_tm _ _ _ _ ha ha' da) as [ca].
-        destruct (fst (snd (stability1 _ _ _ (TypeSym (TypeElCong ca)))) _ _ hb') as [hb''].
-        constructor; split; now constructor.
-      + econstructor; [constructor|constructor|constructor|now constructor].
-    - intros * [wa da] [wx dx] [wy dy]; split.
-      + destruct wa as [[ha ha']], wx as [[hx hx']], wy as [[hy hy']].
-        destruct (algo_conv_sound_tm _ _ _ _ ha ha' da) as [ca].
-        pose proof (c := TypeElCong ca).
-        constructor; split; constructor; tea; now eapply wfTermConv.
       + econstructor; [constructor|constructor|constructor|now constructor].
     - intros * wΓ; split; [destruct wΓ as [wΓ]; constructor; split; now constructor|].
       econstructor; [constructor|constructor|constructor|constructor].

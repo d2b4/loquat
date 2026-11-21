@@ -34,12 +34,12 @@ Section GenericConsequencesEl.
   `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
   `{!RedType ta} `{!RedTerm ta}
   `{!WfContextProperties} `{!WfTypeBaseProperties ta} `{!WfTypeProperties ta}
-  `{!WfTypeLevelProperties}
+  `{!WfTypeLevelProperties ta}
   `{!TypingBaseProperties ta} `{!TypingProperties ta}
-  `{!TypingLevelProperties} `{!ConvTypeBaseProperties ta}
-  `{!ConvTypeProperties ta} `{!ConvTypeLevelProperties}
+  `{!TypingLevelProperties ta} `{!ConvTypeBaseProperties ta}
+  `{!ConvTypeProperties ta} `{!ConvTypeLevelProperties ta}
   `{!ConvTermBaseProperties ta} `{!ConvTermProperties ta}
-  `{!ConvTermLevelProperties}
+  `{!ConvTermLevelProperties ta}
   `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties ta} `{!ConvNeuLevelProperties}
   `{!RedTypeProperties ta} `{!RedTypeElProperties}
   `{!RedTermBaseProperties ta} `{!RedTermProperties ta} `{!RedTermLevelProperties}.
@@ -102,12 +102,12 @@ Section GenericConsequences.
   `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
   `{!RedType ta} `{!RedTerm ta}
   `{!WfContextProperties} `{!WfTypeBaseProperties ta} `{!WfTypeProperties ta}
-  `{!WfTypeLevelProperties}
+  `{!WfTypeLevelProperties ta}
   `{!TypingBaseProperties ta} `{!TypingProperties ta}
-  `{!TypingLevelProperties} `{!ConvTypeBaseProperties ta}
-  `{!ConvTypeProperties ta} `{!ConvTypeLevelProperties}
+  `{!TypingLevelProperties ta} `{!ConvTypeBaseProperties ta}
+  `{!ConvTypeProperties ta} `{!ConvTypeLevelProperties ta}
   `{!ConvTermBaseProperties ta} `{!ConvTermProperties ta}
-  `{!ConvTermLevelProperties}
+  `{!ConvTermLevelProperties ta}
   `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties ta} `{!ConvNeuLevelProperties}
   `{!RedTypeProperties ta} `{!RedTypeElProperties}
   `{!RedTermBaseProperties ta} `{!RedTermProperties ta} `{!RedTermLevelProperties}.

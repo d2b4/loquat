@@ -33,9 +33,9 @@ Section AxiomVariables.
   `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
   `{!RedType ta} `{!RedTerm ta}
   `{!WfContextProperties} `{!WfTypeBaseProperties ta} `{!WfTypeProperties ta}
-  `{!WfTypeLevelProperties}
+  `{!WfTypeLevelProperties ta}
   `{!TypingBaseProperties ta} `{!TypingProperties ta}
-  `{!TypingLevelProperties}.
+  `{!TypingLevelProperties ta}.
 
   Theorem ty_ua_axiom {Γ} (D : D4Context Γ) l : l <= axioms_level D -> [|- Γ] ->
     [Γ |- tRel (length (local_context D) + ua_index (axioms_level D) l) : UA l].

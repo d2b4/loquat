@@ -61,7 +61,7 @@ Module IntermediateWfTypingProperties.
     now eapply (wft_wk (ta := de)).
   Qed.
 
-  #[export, refine] Instance WfTypeLevelIntProperties : WfTypeLevelProperties (ta := ai) := {}.
+  #[export, refine] Instance WfTypeLevelIntProperties : WfTypeLevelProperties ai := {}.
   Proof.
     all: unfold_ai; int_to_de.
     - now eapply (wft_U (ta := de)).
@@ -86,7 +86,7 @@ Module IntermediateWfTypingProperties.
     - now eapply (ty_conv (ta := de)).
   Qed.
 
-  #[export, refine] Instance TypingLevelIntProperties : TypingLevelProperties (ta := ai) := {}.
+  #[export, refine] Instance TypingLevelIntProperties : TypingLevelProperties ai := {}.
   Proof.
     all: unfold_ai; int_to_de.
     - now eapply (ty_cU (ta := de)).
