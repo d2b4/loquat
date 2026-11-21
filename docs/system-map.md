@@ -1042,4 +1042,15 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-No defect is open.
+- A stale ledger row for `LibCubical/NbeModel.v` (review of section 7
+  of 2026-11-20). Its row in `docs/sources/ledger/LibCubical.md` names
+  the fields that C4's and C5's `NbeKan.v` and `NbeKanGlueOn.v` used,
+  but not the class `NbeBool`, whose 36 fields are those that their
+  `NbeKanBool.v` used (`8318a869`), which the file's header names. The
+  row understates what the file holds. Fixing it gains a row that says
+  where each class came from. Builds on it: nothing; the rows generated
+  from the headers (the backlog's "Work that fills no cell", item 2)
+  would replace it, but that work has not started, and the pairs left
+  in (2b) of `docs/plans/cubical-reuse.md` add classes to the same
+  file. Fix, small (one file, one line): the row names `NbeKanBool.v`
+  beside `NbeKan.v` and `NbeKanGlueOn.v`.
