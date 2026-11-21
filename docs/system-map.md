@@ -1042,4 +1042,25 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-No defect is open.
+- `tm_subst_var_ren` restated outside the library that states its twin
+  (review of D4 of 2026-11-20). The law that a substitution of
+  variables is the renaming it substitutes by, at terms
+  (`tm_subst (fun k => var (xi k)) t = tm_ren xi t`), is proved in five
+  files: `NbeSemEquiv.v` of C2, C3, C4 and C5 (`CartesianGlue/`,
+  `CartesianCircle/`, `CartesianUniverses/`, `CartesianTarget/`), and
+  `MLTTTarget_to_CartesianTarget/Translation.v`, which restates it
+  because C5's sits in a file of its normalization model. Its twin at
+  types, `ty_subst_var_ren`, is `LibCubical/TermSubst.v`'s, taken by
+  each rung's `SubstLaws.v`. Fixing it gains one statement for six
+  copies, a syntax law in the syntax layer, and keeps it out of the
+  library that (p6) of `docs/plans/cubical-reuse.md` would make of the
+  `NbeSem*` pairs. Builds on it: C5's normalization and gluing files
+  that rewrite with it, and parts (t4) to (t7) of
+  `docs/plans/d4-d5-cons.md`, which rewrite under the translation's
+  substitutions. Fix, one batch: prove it in `TermSubst.v` beside
+  `ty_subst_var_ren`, from the functor's `tm_subst_id` and
+  `tm_subst_ren`; give it in each rung's `SubstLaws.v` (C1c to C5) by
+  `gen`, as `ty_subst_var_ren`; delete the five copies, pointing their
+  users (`CartesianTarget/NbeSemGuardWk.v` names it qualified) at
+  `SubstLaws`. About twelve files and 30 lines, no headline statement
+  changed.
