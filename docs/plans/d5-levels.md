@@ -34,14 +34,21 @@ Done parts: `git log -- theories/MLTTTarget/Levels`.
       `lgap_eqb`'s three among them. Its terms are compared in the
       forms `LevelLiftNorm.v`'s `plwhnf` reaches, at a fuel
       `ptm_plwhnf` and `pty_plwhnf` say exists.
-      - (l5d3b2) The stuck forms: a typed term with no step, its
-        constants unfolded as their instance does, has at every
-        assignment meeting the constraints an instance in D5's
-        weak-head normal form, of the head its form gives; a lift's
-        conditions hold on typed terms, by inversion at an instance
-        and `centails_iff`.
+      - (l5d3b2b) The stuck forms: a typed term with no step, its
+        constants unfolded as their instance does, and each of its
+        lifts typed as the lift rule types it (its code at the lift's
+        source level, below its target: `LevelLiftLeaf.v`'s
+        hypotheses, under which `lift_step_typed` steps at every code
+        former), has at every assignment meeting the constraints an
+        instance in D5's weak-head normal form, of the head its form
+        gives. A lift typed otherwise may have no step and an instance
+        not in weak-head normal form (`LevelLiftLeaf.v`'s
+        `plift_stuck_typed`), so the decider is for judgments whose
+        lifts are typed so, and the Dec cell partial (decision of
+        2026-11-21 in `docs/process/decisions.md`).
       - (l5d3b3) The conversion up to levels and gaps, on fuel, its
         soundness, and its completeness at the instances.
       - (l5d3b4) Bidirectional typing, the decisions of the uses'
         conditions and of the constraints' consistency, and the
-        certificate.
+        certificate, for judgments whose lifts are typed by the lift
+        rule.

@@ -229,6 +229,28 @@ for a line naming only dates, the entries of those dates in
   logical relation's pair cases reads them. Decided under the
   reversible-decision rule; the owner may overturn it.
 
+- 2026-11-21, [`../plans/d5-levels.md`](../plans/d5-levels.md),
+  part (l5d3b2): what D5-Lvl's decider decides, now that a lift typed
+  otherwise than by the lift rule may have no step and an instance not
+  in weak-head normal form (`Levels/LevelLiftLeaf.v`'s
+  `plift_stuck_typed`: where its target is below its source its gap is
+  zero, so its source is not below its target at every assignment and
+  `lift_step` does not step, yet elsewhere its instance steps).
+  Options: (a) decide the judgments whose
+  lifts are typed by the lift rule, each lift's code at its source
+  level, below its target, which a bidirectional checker can check,
+  the Dec cell then partial; (b) decide every judgment by instances,
+  which needs level arithmetic with truncated subtraction over the
+  constraints' assignments (a lift of a code at `e` from `e1` to `e2`
+  is a code at `e + (e2 - e1)`), beyond `centails`; (c) change
+  D5-Lvl's judgments so that a lift's code must be at its source
+  level, which reopens its present cells and is the owner's. Chosen:
+  (a), the plan's route with its hypothesis stated; (b) can extend it
+  later. Reversing it costs the hypothesis's uses in (l5d3b2b) to
+  (l5d3b4); it stops being cheap once the certificate (l5d3b4) is
+  stated on it. Decided under the reversible-decision rule; the owner
+  may overturn it.
+
 ## Reversible decisions on process
 
 - 2026-11-20: decided under the reversible-decision rule; the owner
