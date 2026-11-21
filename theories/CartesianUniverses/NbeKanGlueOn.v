@@ -1,13 +1,13 @@
 (** The Kan predicate of C4's completeness model at a Glue type, the
-    cases that need no composition in a Glue type (C4's Norm, part
-    (n3d8g5a), docs/plans/c4-norm.md): a left side whose cofibration
-    holds along the whole line is Kan as its [T], since composition in
-    it evaluates as composition in [T] (Evaluation.v) and the line is
-    [T]'s at each of its stages; a right side is Kan as its head along
-    the line, which strips the Glue types whose cofibration holds along
-    it; and a left side whose cofibration fails at the line's generic
-    point is related only to a right side whose head along the line is
-    a Glue type, or the decoding of a code. NbeKanGlueAny.v's
+    cases that need no composition in a Glue type and read C4's syntax
+    (C4's Norm, part (n3d8g5a), docs/plans/c4-norm.md): a right side is
+    Kan as its head along the line, which strips the Glue types whose
+    cofibration holds along it; and a left side whose cofibration fails
+    at the line's generic point is related only to a right side whose
+    head along the line is a Glue type, or the decoding of a code. The
+    third case, a left side whose cofibration holds along the whole
+    line, is LibCubical's NbeKan.v's [ckan_at_glue_on_l], which
+    NbeModelInstance.v gives at C4. NbeKanGlueAny.v's
     [ckan_at_glue_parts_any] reads these for the predicate at a Glue
     type.
 
@@ -22,7 +22,9 @@
     [ckan_at_glue_parts_any] covers it. C3's file follows C2's
     NbeKanGlueOn.v (CartesianGlue) and C2's OpenKanGlue.v, whose
     [ocomp_com] reduces [com] at a Glue type whose cofibration holds
-    along the line to [com] at its [T] by [E_com_glue_face].
+    along the line to [com] at its [T] by [E_com_glue_face]. The case
+    on the cofibration, with its inversion of [teq_glue_l], is now
+    LibCubical's NbeKan.v's.
 
     System: CartesianUniverses. Layer: algorithms.
 
@@ -31,7 +33,6 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision StageDecisions.
 From Loquat.CartesianUniverses Require Export NbeModelInstance.
-From Loquat.CartesianUniverses Require Import NbeUnglueCross NbePerUnfold.
 Import ListNotations.
 
 (** * The head of a type along a line *)
@@ -63,45 +64,6 @@ Proof.
   intros G G'; induction A'; cbn [ty_head_line]; try exact (fun K => K).
   destruct (decide [] (csubst delta (call c))) eqn:Hc; [| exact (fun K => K)].
   intros K; exact (ckan_at_glue_r _ _ _ _ _ _ _ _ _ G G' Hc (IHA'1 K)).
-Qed.
-
-(** * The left side on its cofibration *)
-
-(** A left side whose cofibration holds along the line is Kan as its
-    [T]: its line, base and tube relate as [T]'s, and its composition
-    evaluates as [T]'s. *)
-Lemma ckan_at_glue_on_l l A' c T f B rho rho' delta : cereg rho -> cereg rho' ->
-  decide [] (csubst delta (call c)) = true ->
-  ckan_at l T A' rho rho' delta -> ckan_at l (TGlue c T f B) A' rho rho' delta.
-Proof.
-  intros G G' Hc K r r1 r' r1' a a' t t' b b' Er Er' Ea HA Hb Ht Htb.
-  assert (Hx : forall sigma x, decide [] (csubst (dscons x (dcomp sigma delta)) c) = true)
-    by (intros sigma x; exact (decide_call_at _ _ sigma x Hc)).
-  assert (Gs : forall sigma, cereg (cenv_shift sigma rho)) by (intros; apply cereg_shift, G).
-  assert (HA' : forall sigma x, cteq l T (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
-                  A' (cenv_shift sigma rho') (dscons x (dcomp sigma delta))).
-  { intros sigma x; destruct (HA sigma x) as (R & D); exists R.
-    exact (teq_glue_l_inv l (uels l) _ _ _ _ _ _ _ _ _ _ (Hx sigma x) D). }
-  rewrite (cper_glue_on _ _ _ _ _ _ _ _ G (decide_call_point _ _ _ Hc)) in Hb.
-  assert (Ht' : forall sigma x, Semantics.sat (dcomp sigma delta) a ->
-     cper T (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
-       (ctube t rho delta sigma x) (ctube t' rho' delta sigma x)).
-  { intros sigma x Hs; specialize (Ht sigma x Hs).
-    rewrite (cper_glue_on _ _ _ _ _ _ _ _ (Gs sigma) (Hx sigma x)) in Ht; exact Ht. }
-  assert (Htb' : forall sigma, Semantics.sat (dcomp sigma delta) a ->
-     cper T (cenv_shift sigma rho) (dscons (dsubst (dcomp sigma delta) r) (dcomp sigma delta))
-       (ctube t rho delta sigma (dsubst (dcomp sigma delta) r))
-       (comp_shift sigma (ceval b rho delta))).
-  { intros sigma Hs; specialize (Htb sigma Hs).
-    rewrite (cper_glue_on _ _ _ _ _ _ _ _ (Gs sigma) (Hx sigma _)) in Htb; exact Htb. }
-  destruct (K r r1 r' r1' a a' t t' b b' Er Er' Ea HA' Hb Ht' Htb') as (P & Q & R).
-  pose proof (ccof_sym _ _ (ccof_com_glue_on c T f B r r' a t b rho delta G Hc)) as Hcof.
-  pose proof (creg_eval (com (TGlue c T f B) r r' a t b) rho delta G) as Rc.
-  rewrite !(cper_glue_on _ _ _ _ _ _ _ _ G (decide_call_point _ _ _ Hc)).
-  split; [| split].
-  - exact (cper_l_ccof _ _ _ _ _ _ G Rc Hcof P).
-  - intros Hs; exact (cper_l_ccof _ _ _ _ _ _ G Rc Hcof (Q Hs)).
-  - intros E; exact (cper_l_ccof _ _ _ _ _ _ G Rc Hcof (R E)).
 Qed.
 
 (** * The left side off its cofibration *)

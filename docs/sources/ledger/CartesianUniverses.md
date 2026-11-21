@@ -252,7 +252,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanS1Read.v` | written | C3's `NbeKanS1Read.v` |
 | `CartesianUniverses/NbeKanS1Coh.v` | written | C3's `NbeKanS1Coh.v` |
 | `CartesianUniverses/NbeKanS1.v` | written | C3's `NbeKanS1.v` |
-| `CartesianUniverses/NbeKanGlueOn.v` | written | C3's `NbeKanGlueOn.v` |
+| `CartesianUniverses/NbeKanGlueOn.v` | written | C3's `NbeKanGlueOn.v`, its case on the cofibration in LibCubical's `NbeKan.v` |
 | `CartesianUniverses/NbeKanFiber.v` | written | C3's `NbeKanFiber.v` |
 | `CartesianUniverses/NbeKanWglue.v` | written | C3's `NbeKanWglue.v`, with C4's `csem_glue` (`NbeSemGlue.v`) for the case off the cofibration |
 | `CartesianUniverses/NbeKanContr.v` | written | C3's `NbeKanContr.v`, reading the contraction by `cper_sigma_iff` and `cper_path_iff`; Angiuli et al., MSCS 31 (2021), §2.7, pp. 442–443 |

@@ -10,7 +10,8 @@
     [com] at Π, Σ and path types into the right sides of their
     equations, from which the cases at those types start, and at a Glue
     type whose cofibration holds along the line into [com] at its [T],
-    so that such a right side is Kan as its [T] is.
+    so that such a right side is Kan as its [T] is, and so is such a
+    left side.
 
     Source: Written here, for the shared cubical library, from C4's and
     C5's NbeKan.v (CartesianUniverses, CartesianTarget), identical but
@@ -21,7 +22,10 @@
     cofibration reduced to its [T] by symmetry ([cteq_glue_on_r]); C3's
     follows C2's and C1c's NbeKan.v, and through them C1c's OpenKan.v,
     whose predicate [kan_comp] it reads in the completeness model, with
-    the boundary equations [E_com_tube] and [E_com_refl]. A composition
+    the boundary equations [E_com_tube] and [E_com_refl]. The left side
+    on its cofibration, [ckan_at_glue_on_l], is from C4's and C5's
+    NbeKanGlueOn.v, identical but for their imports, whose cases off
+    the cofibration stay in the rungs. A composition
     at a Glue type on its cofibration composes as its [T] by the
     evaluation, after Sterling and Angiuli, Normalization for Cubical
     Type Theory, LICS 2021, arXiv 2101.11479v2, Fig. 2, p. 4.
@@ -163,6 +167,42 @@ Proof.
   split; [| exact Q].
   exact (cper_r_ccof _ _ _ _ _ _ G (creg_eval _ _ _ G')
            (ccof_sym _ _ (ccof_com_glue_on _ _ _ _ _ _ _ _ _ _ _ G' Hc)) P).
+Qed.
+
+(** A left side whose cofibration holds along the line is Kan as its
+    [T]: its line, base and tube relate as [T]'s, and its composition
+    evaluates as [T]'s. *)
+Lemma ckan_at_glue_on_l l A' c T f B rho rho' delta : cereg rho -> cereg rho' ->
+  decide0 (csubst delta (call c)) = true ->
+  ckan_at l T A' rho rho' delta -> ckan_at l (TGlue c T f B) A' rho rho' delta.
+Proof.
+  intros G G' Hc K r r1 r' r1' a a' t t' b b' Er Er' Ea HA Hb Ht Htb.
+  assert (Hx : forall sigma x, decide0 (csubst (dscons x (dcomp sigma delta)) c) = true)
+    by (intros sigma x; exact (decide0_call_at _ _ sigma x Hc)).
+  assert (Gs : forall sigma, cereg (cenv_shift sigma rho)) by (intros; apply cereg_shift, G).
+  assert (HA' : forall sigma x, cteq l T (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
+                  A' (cenv_shift sigma rho') (dscons x (dcomp sigma delta))).
+  { intros sigma x; exact (cteq_glue_l_inv _ _ _ _ _ _ _ _ _ _ (Hx sigma x) (HA sigma x)). }
+  rewrite (cper_glue_on _ _ _ _ _ _ _ _ G (decide0_call_point _ _ _ Hc)) in Hb.
+  assert (Ht' : forall sigma x, sat (dcomp sigma delta) a ->
+     cper T (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
+       (ctube t rho delta sigma x) (ctube t' rho' delta sigma x)).
+  { intros sigma x Hs; specialize (Ht sigma x Hs).
+    rewrite (cper_glue_on _ _ _ _ _ _ _ _ (Gs sigma) (Hx sigma x)) in Ht; exact Ht. }
+  assert (Htb' : forall sigma, sat (dcomp sigma delta) a ->
+     cper T (cenv_shift sigma rho) (dscons (dsubst (dcomp sigma delta) r) (dcomp sigma delta))
+       (ctube t rho delta sigma (dsubst (dcomp sigma delta) r))
+       (comp_shift sigma (ceval b rho delta))).
+  { intros sigma Hs; specialize (Htb sigma Hs).
+    rewrite (cper_glue_on _ _ _ _ _ _ _ _ (Gs sigma) (Hx sigma _)) in Htb; exact Htb. }
+  destruct (K r r1 r' r1' a a' t t' b b' Er Er' Ea HA' Hb Ht' Htb') as (P & Q & R).
+  pose proof (ccof_sym _ _ (ccof_com_glue_on c T f B r r' a t b rho delta G Hc)) as Hcof.
+  pose proof (creg_eval (com (TGlue c T f B) r r' a t b) rho delta G) as Rc.
+  rewrite !(cper_glue_on _ _ _ _ _ _ _ _ G (decide0_call_point _ _ _ Hc)).
+  split; [| split].
+  - exact (cper_l_ccof _ _ _ _ _ _ G Rc Hcof P).
+  - intros Hs; exact (cper_l_ccof _ _ _ _ _ _ G Rc Hcof (Q Hs)).
+  - intros E; exact (cper_l_ccof _ _ _ _ _ _ G Rc Hcof (R E)).
 Qed.
 
 End Kan.

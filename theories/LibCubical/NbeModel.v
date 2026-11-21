@@ -10,7 +10,7 @@
     cofinality, and the relations [cper] and [cteq] with the laws the
     predicate's proofs use. [NbePi], [NbeSigma] and [NbePath] give a
     former's composition and its equation of evaluation, and [NbeGlue]
-    also the reading of a Glue type on its cofibration. [NbeBool] gives
+    also the readings of a Glue type on its cofibration. [NbeBool] gives
     the rung's equality of computations, its readings of normal forms,
     its booleans and its relation there, with the laws that the
     predicate at [bool] reads (NbeKanBool.v). A computation
@@ -18,7 +18,8 @@
 
     Source: Written here, for the shared cubical library; the fields
     are the definitions and lemmas of C4's and C5's own files that their
-    copies of [NbeKan.v] and [NbeKanBool.v] used (CartesianUniverses,
+    copies of [NbeKan.v] and [NbeKanBool.v], and of the case on the
+    cofibration in [NbeKanGlueOn.v], used (CartesianUniverses,
     CartesianTarget).
 
     System: LibCubical. Layer: algorithms.
@@ -40,7 +41,9 @@ Class NbeInterval (dim cof : Type) := {
     decide0 (csubst delta a) = true -> decide0 (csubst (dcomp tau delta) a) = true;
   decide0_call_at : forall c delta sigma x,
     decide0 (csubst delta (call c)) = true ->
-    decide0 (csubst (dscons x (dcomp sigma delta)) c) = true }.
+    decide0 (csubst (dscons x (dcomp sigma delta)) c) = true;
+  decide0_call_point : forall c delta x,
+    decide0 (csubst delta (call c)) = true -> decide0 (csubst (dscons x delta) c) = true }.
 
 (** * The model's base *)
 
@@ -76,6 +79,8 @@ Class NbeBase (dim cof ty tm rd : Type) `{NbeInterval dim cof} := {
   creg_eval : forall t rho delta, cereg rho -> creg (ceval t rho delta);
   cereg_shift : forall tau rho, cereg rho -> cereg (cenv_shift tau rho);
   ccof_sym : forall c d, ccof c d -> ccof d c;
+  cper_l_ccof : forall X rho delta c c' d,
+    cereg rho -> creg c' -> ccof c c' -> cper X rho delta c d -> cper X rho delta c' d;
   cper_r_ccof : forall X rho delta c d d',
     cereg rho -> creg d' -> ccof d d' -> cper X rho delta c d -> cper X rho delta c d';
   cteq_sym : forall l A rho delta A' rho' delta', cereg rho -> cereg rho' ->
@@ -106,7 +111,7 @@ Class NbePath (dim cof ty tm rd : Type) `{NbeBase dim cof ty tm rd} := {
 
 (** A Glue type's composition evaluates as its [T]'s where its
     cofibration holds; a Glue type on its cofibration is equal to what
-    its [T] is equal to. *)
+    its [T] is equal to, and relates what its [T] relates. *)
 Class NbeGlue (dim cof ty tm rd : Type) `{NbeBase dim cof ty tm rd} := {
   TGlue : cof -> ty -> tm -> ty -> ty;
   com_glue : cof -> ty -> tm -> ty -> dim -> dim -> cof -> tm -> tm -> tm;
@@ -117,7 +122,10 @@ Class NbeGlue (dim cof ty tm rd : Type) `{NbeBase dim cof ty tm rd} := {
       else eval n (com_glue c T f B r r' a t b) e delta sigma;
   cteq_glue_l_inv : forall l c T f B rho delta Y rho' delta',
     decide0 (csubst delta c) = true ->
-    cteq l (TGlue c T f B) rho delta Y rho' delta' -> cteq l T rho delta Y rho' delta' }.
+    cteq l (TGlue c T f B) rho delta Y rho' delta' -> cteq l T rho delta Y rho' delta';
+  cper_glue_on : forall c T f B rho delta d d', cereg rho ->
+    decide0 (csubst delta c) = true ->
+    cper (TGlue c T f B) rho delta d d' <-> cper T rho delta d d' }.
 
 (** * The rung's readings and relation at [bool] *)
 

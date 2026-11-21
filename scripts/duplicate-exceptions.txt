@@ -458,7 +458,7 @@ identical theories/CartesianTarget/NbeGlueCodes.v theories/CartesianUniverses/Nb
 identical theories/CartesianTarget/NbeAbsKripke.v theories/CartesianUniverses/NbeAbsKripke.v  imports C5's NbeAbsCong, NbeGlueCodes, NbeSimLevels and more
 identical theories/CartesianTarget/NbeAbsEquiv.v theories/CartesianUniverses/NbeAbsEquiv.v  imports C5's NbeAbsKripke and Equivalences
 identical theories/CartesianTarget/NbeEquivLower.v theories/CartesianUniverses/NbeEquivLower.v  imports C5's NbeLower, NbeAbsEquiv, NbePerSelf and Equivalences
-identical theories/CartesianTarget/NbeKanGlueOn.v theories/CartesianUniverses/NbeKanGlueOn.v  imports C5's NbeKan, NbeStageCases and NbeUnglueCross
+identical theories/CartesianTarget/NbeKanGlueOn.v theories/CartesianUniverses/NbeKanGlueOn.v  imports C5's NbeModelInstance and NbeStageCases
 identical theories/CartesianTarget/NbeKanS1Coh.v theories/CartesianUniverses/NbeKanS1Coh.v  imports C5's NbeKanS1Read, NbeStageCases and NbeReflectS1
 identical theories/CartesianTarget/NbeKanU.v theories/CartesianUniverses/NbeKanU.v  imports C5's NbeKan, NbeGlueReadings, NbeStageCases and more
 identical theories/CartesianTarget/NbeLower.v theories/CartesianUniverses/NbeLower.v  imports C5's NbeAbsKripke, NbePerLower and NbeGlueCodes
