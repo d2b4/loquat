@@ -3,7 +3,7 @@
     which the translation of D5 reads D5's identity types. A path from
     [a0] to [a1] as an element of [Id A a1 a0] ([path_to_rid]) and back
     ([rid_to_path]), UaPathId.v's maps composed with UaIdSym.v's
-    [id_sym]; their round trips, each joined to the identity by a path
+    [id_sym], and their renaming and substitution; their round trips, each joined to the identity by a path
     ([rid_round_typed], [rpath_round_typed]), from UaIdRound.v's and
     UaPathRound.v's round trips and UaIdSymSym.v's [id_sym_sym],
     concatenated by UaRetract.v's [concat]; and contractibility by
@@ -20,7 +20,7 @@
     License: MIT. *)
 
 From Loquat.CartesianTarget Require Import WeakGlueTyping UaPathId UaIdRound UaIdSym UaPathRound UaRetract
-  UaIdSymSym.
+  UaIdSymSym UaFiberMaps.
 From Loquat.CartesianTarget Require RowWeakGlueTyping Typing Presupposition UaUnglueEquiv
   IdentityEquivTyping.
 
@@ -74,6 +74,24 @@ Proof.
   intros HA Ha1; eapply E_trans; [| exact (id_to_path_trefl _ _ _ _ HA Ha1)].
   apply id_to_path_eq; [exact HA | exact Ha1 | exact Ha1 | exact (id_sym_trefl _ _ _ _ HA Ha1)].
 Qed.
+
+(** * Renaming and substitution *)
+
+Lemma path_to_rid_ren xi A a1 p :
+  tm_ren xi (path_to_rid A a1 p) = path_to_rid (ty_ren xi A) (tm_ren xi a1) (tm_ren xi p).
+Proof. unfold path_to_rid; now rewrite id_sym_ren. Qed.
+
+Lemma path_to_rid_subst tau A a1 p :
+  tm_subst tau (path_to_rid A a1 p) = path_to_rid (ty_subst tau A) (tm_subst tau a1) (tm_subst tau p).
+Proof. unfold path_to_rid; now rewrite id_sym_subst. Qed.
+
+Lemma rid_to_path_ren xi A a0 a1 q :
+  tm_ren xi (rid_to_path A a0 a1 q) = rid_to_path (ty_ren xi A) (tm_ren xi a0) (tm_ren xi a1) (tm_ren xi q).
+Proof. unfold rid_to_path; now rewrite id_to_path_ren, id_sym_ren. Qed.
+
+Lemma rid_to_path_subst tau A a0 a1 q :
+  tm_subst tau (rid_to_path A a0 a1 q) = rid_to_path (ty_subst tau A) (tm_subst tau a0) (tm_subst tau a1) (tm_subst tau q).
+Proof. unfold rid_to_path; now rewrite id_to_path_subst, id_sym_subst. Qed.
 
 (** * The round trips *)
 

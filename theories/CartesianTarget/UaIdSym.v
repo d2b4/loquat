@@ -1,7 +1,8 @@
 (** Part (t5a) of docs/plans/d4-d5-cons.md, in C5: the symmetry of
     identity types, an element [q] of [Id A a0 a1] reversed to one of
     [Id A a1 a0] by J at the motive [Id A a1 (fst x)] over the
-    singleton ([id_sym], [id_sym_typed]), with its congruence at both
+    singleton ([id_sym], [id_sym_typed]), its renaming and substitution
+    ([id_sym_ren], [id_sym_subst]), with its congruence at both
     its arguments ([id_sym_cong], from [trefl]'s, [trefl_eq]) and at
     its element alone ([id_sym_eq]), and J's computation, [trefl a1]
     reversed being [trefl a1] ([id_sym_trefl]). The translation of D5 into C5 exchanges
@@ -21,7 +22,7 @@
     License: MIT. *)
 
 From Loquat.CartesianTarget Require Import WeakGlueTyping UaPathId.
-From Loquat.CartesianTarget Require RowWeakGlueTyping Typing Presupposition TransportTyping ElimEqTyping.
+From Loquat.CartesianTarget Require RowWeakGlueTyping Typing Presupposition TransportTyping ElimEqTyping IdentityLaws.
 
 Import Loquat.CartesianTarget.RowWeakGlueTyping.R.
 
@@ -50,6 +51,15 @@ Proof.
   change (Syntax.ty_subst (up tau) (Syntax.ty_ren S A)) with (ty_subst (up tau) (ty_ren S A)).
   change (Syntax.tm_subst (up tau) (Syntax.tm_ren S a1)) with (tm_subst (up tau) (tm_ren S a1)).
   rewrite ty_subst_up_shift, tm_subst_up_shift; reflexivity.
+Qed.
+
+Lemma sym_motive_ren_up xi A a1 :
+  ty_ren (up_ren xi) (sym_motive A a1) = sym_motive (ty_ren xi A) (tm_ren xi a1).
+Proof.
+  unfold sym_motive.
+  transitivity (TId (ty_ren (up_ren xi) (ty_ren S A)) (tm_ren (up_ren xi) (tm_ren S a1)) (fst (var 0)));
+    [reflexivity |].
+  now rewrite ty_ren_up_shift, tm_ren_up_shift.
 Qed.
 
 Lemma sym_motive_wf phi Gamma A a1 :
@@ -107,6 +117,15 @@ Proof.
   unfold id_sym, tm_subst at 1; cbn [Syntax.tm_subst].
   rewrite sym_motive_subst_up; unfold trefl, KanEquations.trefl; cbn [Syntax.tm_subst].
   rewrite tm_subst_dshift; reflexivity.
+Qed.
+
+Lemma id_sym_ren xi A a1 q :
+  tm_ren xi (id_sym A a1 q) = id_sym (ty_ren xi A) (tm_ren xi a1) (tm_ren xi q).
+Proof.
+  unfold id_sym.
+  transitivity (idJ (ty_ren xi A) (ty_ren (up_ren xi) (sym_motive A a1)) (tm_ren xi (trefl a1)) (tm_ren xi q));
+    [reflexivity |].
+  now rewrite sym_motive_ren_up, IdentityLaws.tm_ren_trefl.
 Qed.
 
 Theorem id_sym_typed phi Gamma A a0 a1 q :

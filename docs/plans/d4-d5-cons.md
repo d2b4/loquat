@@ -35,17 +35,13 @@ docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
     type exchanged, so C5's proof is read through a symmetry of
     identity types, beside the layer with the ends kept (decision of
     2026-11-20, `docs/process/decisions.md`). Split:
-    - (t5c) The reversed fibre and `isEquiv`, the maps of
-      `UaEquivId.v` and `UaFiberRound.v` at them, and the extension
-      of partial proofs of `UaIdExt.v`.
+    - (t5c) The extension of partial proofs of `UaIdExt.v` at the
+      reversed `isEquiv` of `UaEquivRid.v`.
     - (t5d) The reversed `Equiv` and its Σ over a universe, and the
       contraction of `UaEquivIdContr.v` at them: a closed term of type
-      `tr_ty (UA l)`. Whether (t5c) and (t5d) restate their files,
-      make them generic over the maps, or obtain the reversed
-      contractions from the kept ones as retracts along `id_sym`
-      (`UaRetract.v`'s `contr_retract_typed`, with `id_sym_sym` in the
-      second component) is chosen when (t5c) is built: (t5b)'s maps are
-      compositions with `id_sym` and restated no file.
+      `tr_ty (UA l)`. (t5c) and (t5d) restate their kept files at the
+      reversed identity types, as the fibre's and `isEquiv`'s files did
+      (decision of 2026-11-21, `docs/process/decisions.md`).
     - (t5e) `ua_axioms n` (decision item 1), and a C5 substitution
       from the empty context to `tr_ctx (ua_axioms n)` by (t5d)'s
       terms.

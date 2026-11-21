@@ -2236,6 +2236,14 @@ Print Assumptions Loquat.CartesianTarget.UaPathRid.rpath_round_typed.
 Print Assumptions Loquat.CartesianTarget.UaPathRid.contr_to_rid_typed.
 Print Assumptions Loquat.CartesianTarget.UaPathRid.contr_from_rid_typed.
 
+From Loquat.CartesianTarget Require UaEquivRid.
+
+Print Assumptions Loquat.CartesianTarget.UaEquivRid.fib_contr_rpaths_typed.
+Print Assumptions Loquat.CartesianTarget.UaEquivRid.fib_contr_to_rid_typed.
+Print Assumptions Loquat.CartesianTarget.UaEquivRid.fib_contr_of_rid_typed.
+Print Assumptions Loquat.CartesianTarget.UaEquivRid.is_equiv_to_rid_typed.
+Print Assumptions Loquat.CartesianTarget.UaEquivRid.is_equiv_of_rid_typed.
+
 From Loquat.CartesianTarget Require Consistency ConsistencyEmpty.
 
 Print Assumptions Loquat.CartesianTarget.Consistency.consistency.

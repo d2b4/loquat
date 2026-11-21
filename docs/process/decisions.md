@@ -211,6 +211,31 @@ for a line naming only dates, the entries of those dates in
   instances build on them. Decided under the reversible-decision rule;
   the owner may overturn it.
 
+- 2026-11-21, [`../plans/d4-d5-cons.md`](../plans/d4-d5-cons.md),
+  part (t5c): how C5's proof of univalence is read at identity types
+  with their ends exchanged, the fibre, `isEquiv`, the extension of
+  partial proofs and the contraction. Options: (a) restate the kept
+  files (`UaFiberId.v`, `UaFiberMaps.v`, `UaFiberRound.v`,
+  `UaEquivId.v`, then `UaIdExt.v` and `UaEquivIdContr.v`) at
+  `TId B b (f x)`, with `UaPathRid.v`'s maps in place of
+  `UaPathId.v`'s; (b) make the kept files generic over the maps
+  between paths and identity types, both instances read from one
+  proof; (c) obtain each reversed contraction from the kept one as a
+  retract along `id_sym` (`UaRetract.v`'s `contr_retract_typed`, with
+  `id_sym_sym` in the second component). Chosen: (a): a scratch
+  restatement of the fibre and `isEquiv` compiled at the first
+  attempt, each proof the kept one with the identity types' arguments
+  swapped and `rid_to_path` taking the varying left end; (b) changes
+  the statements of the files `ua_id_typed` rests on, and (c) needs a
+  congruence of Σ's identity types under `id_sym` at every level of
+  the nesting (fibre, `isEquiv`, `Equiv`, its Σ). The restated files
+  differ from the kept ones in every line naming an identity type, so
+  no near-copy pair arises. Reversing it deletes `UaFiberRid.v`,
+  `UaFiberRidRound.v` and `UaEquivRid.v` and writes the other route;
+  it stops being cheap once (t5d)'s contraction builds on them.
+  Decided under the reversible-decision rule; the owner may overturn
+  it.
+
 - 2026-11-20, [`../plans/d4-d5-cons.md`](../plans/d4-d5-cons.md),
   part (t): how the translation of D5 into C5 sends identity types.
   D5's J is based at the left end, its motive over `y` and
