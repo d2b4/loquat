@@ -24,12 +24,11 @@ docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
   is mechanized (univalence, through C5), which rests on the lemma and
   which on the paper model (owner decision of 2026-11-16, item 2).
   Split, each part split further when reached:
-  - (t3) D5's typing and conversion preserved at Π, Σ, ℕ, the empty
-    type, unit, booleans, sums, the universes and their codes, by
-    mutual induction on D5's five judgments, the cases at identity
-    types left to (t4), over `TranslationForms.v`.
-  - (t4) The same at identity types: `refl` as C5's `trefl`, J by C5's
-    J over the singleton type, and J's computation on `refl`.
+  - (t4) Identity types: the five hypotheses of
+    `TranslationTyping.v`'s `tr_decl`, its cases at the rules of
+    reflexivity and J, discharged: `refl` as C5's `trefl`, J by C5's J
+    over the singleton type, their congruences, and J's computation on
+    `refl`; D5's judgments then preserved with no hypothesis.
   - (t5) D5's context of axioms with each `UA l` sent to `ua_id l`,
     and its other axioms as the owner's decision of 2026-11-20 on
     D4's and D5's Cons under their axioms
