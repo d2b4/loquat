@@ -1047,4 +1047,17 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-No defect is open.
+- D5's `Checker/DecisionExamples.v` restates `LibLogRel`'s iterated
+  lifts (review of D5 of 2026-11-21): its `Fixpoint lifts n c`,
+  `cLift` applied `n` times, is `LibLogRel/Syntax/Lifts.v`'s `lifts`
+  at D5's lift, which the file already loads through `Syntax/All.v`
+  and shadows. A finding of the kind the review of D5 of 2026-11-20
+  recorded (D5-Lvl's `Nat.iter k cLift`), whose fix grepped for
+  `Nat.iter` and missed a restatement by its own recursion. Fixing it
+  gains one notion of iterated lift in D5's directory. Nothing builds
+  on it but the file's example `conv_lifts`. The fix, one batch: the
+  `Fixpoint` deleted, the example then read at `Lifts.v`'s `lifts`
+  (a scratch copy compiles so, in a second); the siblings D1 to D5,
+  D5-Ind and `LibLogRel` grepped for a definition by recursion of a
+  notion `LibLogRel/Syntax/` defines; and, the kind being recorded a
+  second time, a check or a standards line that stops a third.
