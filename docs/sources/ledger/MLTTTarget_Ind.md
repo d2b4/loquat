@@ -22,6 +22,6 @@ not copied.
 | `MLTTTarget_Ind/AutoSubst/AstComp.v` | adapted | `MLTTTarget/AutoSubst/AstComp.v`, adapted from LogRel-Coq at `9ca549d`; the cases of the family forms written here |
 | `MLTTTarget_Ind/AutoSubst/AstCompSubst.v` | adapted | `MLTTTarget/AutoSubst/AstCompSubst.v`, adapted from LogRel-Coq at `9ca549d`; the cases of the family forms written here |
 | `MLTTTarget_Ind/AutoSubst/AstLaws.v` | adapted | `MLTTTarget/AutoSubst/AstLaws.v`, adapted from LogRel-Coq at `9ca549d`; the cases of the family forms written here |
-| `MLTTTarget_Ind/AutoSubst/AstNotations.v` | adapted | `MLTTTarget/AutoSubst/AstNotations.v`, adapted from LogRel-Coq at `9ca549d`; `List.map`'s morphism and its two laws in `asimpl` written here |
-| `MLTTTarget_Ind/AutoSubst/Extra.v` | adapted | `MLTTTarget/AutoSubst/Extra.v`, adapted from LogRel-Coq at `9ca549d`; decidable equality and the subterm relation left out |
+| `MLTTTarget_Ind/AutoSubst/AstNotations.v` | adapted | `MLTTTarget/AutoSubst/AstNotations.v`, adapted from LogRel-Coq at `9ca549d`; the morphisms and `asimpl`'s rewriting steps taken from `LibLogRel/Syntax/AsimplLaws.v` since 2026-11-20, and the instances of `SubstitutionLaws` and `SubstFunctionLaws` moved here from `Extra.v` |
+| `MLTTTarget_Ind/AutoSubst/Extra.v` | adapted | `MLTTTarget/AutoSubst/Extra.v`, adapted from LogRel-Coq at `9ca549d`; decidable equality and the subterm relation left out; the instances of `SubstitutionLaws` and `SubstFunctionLaws` in `AstNotations.v` since 2026-11-20 |
 | `MLTTTarget_Ind/AutoSubst/FamilyInstances.v` | written | The instances of `MLTTTarget/Families/`'s classes of the three forms and of their laws under substitution at D5-Ind's terms |

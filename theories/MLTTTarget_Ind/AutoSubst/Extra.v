@@ -1,9 +1,10 @@
 (** Notations for renaming and substitution on D5-Ind terms, the
     universe and arrow types as notations, substitution lemmas used
-    throughout, and the instances of LibLogRel's classes of
-    substitution laws. Its notations name this system's constructors,
+    throughout, and the instances of LibLogRel's classes of the laws of
+    the type formers. Its notations name this system's constructors,
     and its instances and abbreviations the functions and lemmas of its
-    terms, so each system keeps its own copy of this file.
+    terms; the instances of the classes of substitution laws are in
+    AstNotations.v.
 
     Source: Adapted from D5's file MLTTTarget/AutoSubst/Extra.v, itself
     adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard, Pédrot
@@ -24,7 +25,7 @@ From Loquat.LibLogRel.AutoSubst Require Export core unscoped.
 From Loquat.MLTTTarget_Ind.AutoSubst Require Export AstNotations.
 From Loquat.LibLogRel.AutoSubst Require Export SubstNotations.
 From Loquat.LibLogRel Require Import Utils Tactics.
-From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws PiLaws
+From Loquat.LibLogRel.Syntax Require Import PiLaws
   SigIdLaws FormerLaws ElimLaws ElimSuccLaws.
 From Loquat.LibLogRel.Syntax Require Export SubstLemmas.
 
@@ -51,21 +52,6 @@ Ltac refold_step ::= first [ progress change_autosubst | progress fold_autosubst
 Arguments Ren_term _ _ /.
 
 Notation arr A B := (tProd A B⟨↑⟩).
-
-(** These terms satisfy the substitution laws that the files of
-    LibLogRel generic over the terms assume, and AutoSubst's functions
-    on them are the generic operations. *)
-
-#[global] Instance SubstitutionLaws_term : SubstitutionLaws term :=
-  {| subst_ext := ext_term ; subst_var := varL'_term ;
-     subst_ids := instId'_term ; ren_as_subst := rinstInst'_term ;
-     subst_comp := substSubst_term |}.
-
-#[global] Instance SubstFunctionLaws_term :
-  SubstFunctionLaws term subst_term upRen_term_term up_term_term :=
-  {| subst_fun_eq := fun _ _ => eq_refl ;
-     up_ren_fun_eq := fun _ _ => eq_refl ;
-     up_subst_fun_eq := fun _ _ => eq_refl |}.
 
 (** These terms satisfy the laws of renaming and substitution through
     variables, Π types, abstraction and application, by computation. *)

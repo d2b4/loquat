@@ -1,14 +1,18 @@
-(** The notation classes, rewriting instances and the [asimpl] tactic
-    for D5-Ind terms. Its instances and notations name the functions of
-    this system's terms, and asimpl rewrites with their lemmas, so each
-    system keeps its own copy of this file.
+(** The notation classes and printing notations for D5-Ind terms, the
+    instances of LibLogRel's classes of substitution laws, and the
+    rewriting instances and the [asimpl] tactic over them. The laws
+    that [asimpl] rewrites with, the morphisms of renaming, substitution
+    and [List.map], and [asimpl]'s rewriting steps are LibLogRel's
+    (LibLogRel.Syntax.AsimplLaws), at this system's instance; the
+    notations and the unfolding and computation steps name this
+    system's functions.
 
     Source: Adapted from D5's file MLTTTarget/AutoSubst/AstNotations.v,
     itself adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024) at commit 9ca549d,
-    as D5's file's header and ledger row record. The morphism of
-    List.map, by which setoid_rewrite reaches the terms of the family
-    forms' lists, and List.map's two laws in asimpl are written here.
+    as D5's file's header and ledger row record. The instances of
+    SubstitutionLaws and SubstFunctionLaws are moved here from D5's
+    Extra.v, so that [asimpl]'s laws are derived from them.
 
     System: MLTTTarget_Ind. Layer: syntax.
 
@@ -19,6 +23,8 @@ From Stdlib Require Import Setoid Morphisms Relation_Definitions.
 From Loquat.LibLogRel.AutoSubst Require Export core unscoped.
 From Loquat.MLTTTarget_Ind.AutoSubst Require Export Ast AstSubst AstExt AstComp
   AstCompSubst AstLaws.
+From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws.
+From Loquat.LibLogRel.Syntax Require Export AsimplLaws.
 
 Class Up_term X Y :=
     up_term : X -> Y.
@@ -50,53 +56,37 @@ Notation "x '__term'" := (@ids _ _ VarInstance_term x)
 Notation "x '__term'" := (tRel x) ( at level 5, format "x __term")  :
 subst_scope.
 
-#[global]
-Instance subst_term_morphism :
- (Proper (respectful (pointwise_relation _ eq) (respectful eq eq))
-    (@subst_term)).
-Proof.
-exact (fun f_term g_term Eq_term s t Eq_st =>
-       eq_ind s (fun t' => subst_term f_term s = subst_term g_term t')
-         (ext_term f_term g_term Eq_term s) t Eq_st).
-Qed.
+(** These terms satisfy the laws of substitution of LibLogRel's
+    classes, and from them the laws that [asimpl] rewrites with
+    (LibLogRel.Syntax.AsimplLaws), by which renaming, substitution and
+    [List.map] respect pointwise equality. *)
 
-#[global]
-Instance subst_term_morphism2 :
- (Proper (respectful (pointwise_relation _ eq) (pointwise_relation _ eq))
-    (@subst_term)).
-Proof.
-exact (fun f_term g_term Eq_term s => ext_term f_term g_term Eq_term s).
-Qed.
+#[global] Instance SubstitutionLaws_term : SubstitutionLaws term :=
+  {| subst_ext := ext_term ; subst_var := varL'_term ;
+     subst_ids := instId'_term ; ren_as_subst := rinstInst'_term ;
+     subst_comp := substSubst_term |}.
 
-#[global]
-Instance ren_term_morphism :
- (Proper (respectful (pointwise_relation _ eq) (respectful eq eq))
-    (@ren_term)).
-Proof.
-exact (fun f_term g_term Eq_term s t Eq_st =>
-       eq_ind s (fun t' => ren_term f_term s = ren_term g_term t')
-         (extRen_term f_term g_term Eq_term s) t Eq_st).
-Qed.
+#[global] Instance SubstFunctionLaws_term :
+  SubstFunctionLaws term subst_term upRen_term_term up_term_term :=
+  {| subst_fun_eq := fun _ _ => eq_refl ;
+     up_ren_fun_eq := fun _ _ => eq_refl ;
+     up_subst_fun_eq := fun _ _ => eq_refl |}.
 
-#[global]
-Instance ren_term_morphism2 :
- (Proper (respectful (pointwise_relation _ eq) (pointwise_relation _ eq))
-    (@ren_term)).
-Proof.
-exact (fun f_term g_term Eq_term s => extRen_term f_term g_term Eq_term s).
-Qed.
+#[global] Instance AsimplLaws_term : AsimplLaws tRel ren_term subst_term :=
+  asimpl_laws_of ren_term (fun _ _ => eq_refl).
 
-(** The family forms hold lists of terms, which renaming and
-    substitution map: [List.map] respects pointwise equality, so that
-    [setoid_rewrite] reaches the terms of a list, and [asimpl] fuses two
-    maps and drops an identity map. *)
-#[global]
-Instance map_term_morphism {A B : Type} :
-  Proper (pointwise_relation A eq ==> eq ==> eq) (@List.map A B).
-Proof.
-intros f g H l l' <-.
-exact (map_ext_eq H l).
-Qed.
+#[global] Instance subst_term_morphism :
+  Proper (pointwise_relation _ eq ==> eq ==> eq) subst_term :=
+  al_subst_morphism.
+#[global] Instance subst_term_morphism2 :
+  Proper (pointwise_relation _ eq ==> pointwise_relation _ eq) subst_term :=
+  al_subst_morphism2.
+#[global] Instance ren_term_morphism :
+  Proper (pointwise_relation _ eq ==> eq ==> eq) ren_term :=
+  al_ren_morphism.
+#[global] Instance ren_term_morphism2 :
+  Proper (pointwise_relation _ eq ==> pointwise_relation _ eq) ren_term :=
+  al_ren_morphism2.
 
 Ltac auto_unfold := repeat
                      unfold VarInstance_term, Var, ids, Ren_term, Ren1, ren1,
@@ -110,28 +100,9 @@ Tactic Notation "auto_unfold" "in" "*" := repeat
                                             Subst_term, Subst1, subst1
                                             in *.
 
-Ltac asimpl' := repeat (first
-                 [ progress setoid_rewrite substSubst_term_pointwise
-                 | progress setoid_rewrite substSubst_term
-                 | progress setoid_rewrite substRen_term_pointwise
-                 | progress setoid_rewrite substRen_term
-                 | progress setoid_rewrite renSubst_term_pointwise
-                 | progress setoid_rewrite renSubst_term
-                 | progress setoid_rewrite renRen'_term_pointwise
-                 | progress setoid_rewrite renRen_term
-                 | progress setoid_rewrite varLRen'_term_pointwise
-                 | progress setoid_rewrite varLRen'_term
-                 | progress setoid_rewrite varL'_term_pointwise
-                 | progress setoid_rewrite varL'_term
-                 | progress setoid_rewrite rinstId'_term_pointwise
-                 | progress setoid_rewrite rinstId'_term
-                 | progress setoid_rewrite instId'_term_pointwise
-                 | progress setoid_rewrite instId'_term
-                 | progress setoid_rewrite List.map_map
-                 | progress setoid_rewrite List.map_id
-                 | progress unfold up_term_term, upRen_term_term, up_ren
-                 | progress cbn[subst_term ren_term]
-                 | progress fsimpl ]).
+Ltac asimpl' := asimpl_with AsimplLaws_term
+  ltac:(unfold up_term_term, upRen_term_term, up_ren)
+  ltac:(cbn [subst_term ren_term]).
 
 Ltac asimpl := check_no_evars;
                 repeat
