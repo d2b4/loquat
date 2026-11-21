@@ -1042,4 +1042,24 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-No defect is open.
+- Boundary lines with no library attempt for D5-Ind's notation files
+  (review of D5-Ind of 2026-11-20). Eight lines of
+  `scripts/near-copy-pairs.txt` pair `MLTTTarget_Ind/AutoSubst/AstNotations.v`
+  and `Extra.v` with D1's, D2's, D3's and D5's copies, giving as reason
+  that the notations, instances and `asimpl` name each system's own
+  constructors and lemmas: a reason every copy could give, and the
+  checklist asks a boundary to follow a library attempt and record its
+  result. Part (i7a) of `docs/plans/d5-families.md` made its attempt
+  for the six σ-calculus files only. Much of the two files reads only
+  what `LibLogRel`'s classes already state (`Ren1`, `Subst1`,
+  `SubstitutionLaws`, `SubstFunctionLaws`): the rewriting morphisms,
+  `asimpl`'s rewrite steps, and the substitution lemmas that `Extra.v`
+  names. Fixing it gains either a library file that D5-Ind's later
+  layers read instead of a copy, or boundary lines that say why none
+  can. Builds on it: every D5-Ind file of (i7b) onward imports
+  `Extra.v` and proves with `asimpl`, so the fix is cheapest before
+  (i7b). Fix, one batch: on a scratch copy, state `AstNotations.v`'s
+  morphisms and `asimpl` over those classes in a `LibLogRel` file and
+  reduce D5-Ind's two files to its instances and the family forms'
+  additions; land it if D5-Ind's files build unchanged, and otherwise
+  reword the eight lines with the attempt's measures.
