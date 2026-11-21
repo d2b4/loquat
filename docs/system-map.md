@@ -1047,4 +1047,23 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-No defect is open.
+- A file over the line guideline holding two subjects (review of
+  D5-Ind of 2026-11-21). `MLTTTarget_Ind/DeclarativeInstances.v`
+  (268 lines, `0ca99bc2`) is D5's file of the same name at D5-Ind's
+  judgments, the notations bound and the neutral conversion with the
+  eliminator's case, and then, in its last section, the instances of
+  `MLTTTarget/Families/`'s `FamilyRules` and `FamilyCongruence` with
+  the four lemmas between the telescope judgments and `tele_ty` and
+  `tele_conv`, a subject of its own that D5's file has not. The kind
+  was found before (the feature pilot's base, `c24037f4`). Fixing it
+  gains a file of one subject under the guideline whose pairs with D5,
+  D1, D2 and D3 are the D5 file plus the eliminator's case. Builds on
+  it: no file reads the instances yet; parts (i7c) to (i7f) of
+  `docs/plans/d5-families.md` will, through whichever file holds
+  them. Fix, small (about 50 lines moved): the section moved into a
+  file of its own beside it, with its header and ledger row, and the
+  four boundary lines of `scripts/near-copy-pairs.txt` for
+  `DeclarativeInstances.v` no longer naming the instances; and, as the
+  kind recurs, a line in `docs/standards/file-layout.md` saying that
+  an adapted file's added subject, written here, goes into a file of
+  its own once the adapted file would pass the guideline.
