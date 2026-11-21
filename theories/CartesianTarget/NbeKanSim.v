@@ -16,7 +16,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Import NbeSimLevels NbeComEl ContextLaws.
-From Loquat.CartesianTarget Require Export NbeKanCof NbeKanMove.
+From Loquat.CartesianTarget Require Export NbeKanCof.
 Import ListNotations.
 
 (** * Environments similar slot by slot *)

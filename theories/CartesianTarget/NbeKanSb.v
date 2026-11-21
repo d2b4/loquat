@@ -14,7 +14,7 @@
 
 From Stdlib Require Import List Lia.
 From Loquat.CartesianTarget Require Import NbeComEl SubstLaws.
-From Loquat.CartesianTarget Require Export NbeSbLevels NbeKanMove.
+From Loquat.CartesianTarget Require Export NbeSbLevels NbeKanCof.
 Import ListNotations.
 
 (** * Environments related up to a substitution *)

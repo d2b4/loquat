@@ -292,7 +292,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSemComPrem.v` | written | C4's `NbeSemComPrem.v` |
 | `CartesianTarget/NbeSemLiftCodes.v` | written | C4's `NbeSemLiftCodes.v` |
 | `CartesianTarget/NbeAbsEquiv.v` | written | C4's `NbeAbsEquiv.v` |
-| `CartesianTarget/NbeModelInstance.v` | written | LibCubical's `NbeModel.v`, `NbeKan.v`, `NbeKanBool.v`, `NbeKanU.v` and `NbeKanExt.v`, at C5's definitions and lemmas |
+| `CartesianTarget/NbeModelInstance.v` | written | LibCubical's `NbeModel.v`, `NbeKan.v`, `NbeKanBool.v`, `NbeKanU.v`, `NbeKanExt.v` and `NbeKanMove.v`, at C5's definitions and lemmas |
 | `CartesianTarget/NbeLower.v` | written | C4's `NbeLower.v` |
 | `CartesianTarget/NbeSemComBool.v` | written | C4's `NbeSemComBool.v` |
 | `CartesianTarget/NbeEquivLower.v` | written | C4's `NbeEquivLower.v` |
@@ -361,7 +361,6 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeKanUHyps.v` | written | C4's `NbeKanUHyps.v` |
 | `CartesianTarget/NbeKanElLeft.v` | written | C4's `NbeKanElLeft.v` |
 | `CartesianTarget/NbeKanIcomFib.v` | written | C4's `NbeKanIcomFib.v` |
-| `CartesianTarget/NbeKanMove.v` | written | C4's `NbeKanMove.v` |
 | `CartesianTarget/NbeKanUCong.v` | written | C4's `NbeKanUCong.v` |
 | `CartesianTarget/NbeKanIcomW.v` | written | C4's `NbeKanIcomW.v` |
 | `CartesianTarget/NbeKanSb.v` | written | C4's `NbeKanSb.v` |

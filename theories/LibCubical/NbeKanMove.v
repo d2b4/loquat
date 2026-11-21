@@ -1,23 +1,30 @@
-(** The Kan predicate of C4's completeness model moves along a relation
-    of environments in a direction, given a relation of computations in
-    that direction and the moves of [cper] and [cteq] along them
-    ([ckan_at_move]). NbeKanSim.v takes it at similarity, and NbeKanSb.v
-    at the relation up to a substitution of terms (C4's Norm, part
-    (n3d8h3c4d), docs/plans/c4-norm.md).
+(** The Kan predicate of the cubical rungs' completeness model moves
+    along a relation of environments in a direction, given a relation
+    of computations in that direction and the moves of [cper] and
+    [cteq] along them ([ckan_at_move]) (part (p6), item 2 of
+    docs/plans/cubical-reuse.md). The rungs' NbeKanSim.v take it at
+    similarity, and their NbeKanSb.v at the relation up to a
+    substitution of terms. Stated over the classes of NbeModel.v, whose
+    instances are C4's and C5's.
 
-    Source: Written here; the proof is moved from C4's NbeKanSim.v.
+    Source: Written here, following C4's and C5's NbeKanMove.v
+    (CartesianUniverses, CartesianTarget), identical but for their
+    headers and imports, whose proof it keeps; C4's was moved from its
+    NbeKanSim.v.
 
-    System: CartesianUniverses. Layer: algorithms.
+    System: LibCubical. Layer: algorithms.
 
     License: MIT. *)
 
-From Stdlib Require Import List.
-From Loquat.CartesianUniverses Require Export NbeKanCof.
-Import ListNotations.
+From Loquat.LibCubical Require Import NbeModel NbeKan.
 
 Section Move.
+Context {dim cof ty tm rd : Type} {HI : NbeInterval dim cof}
+  {HB : NbeBase dim cof ty tm rd} {HBool : NbeBool dim cof ty tm rd}.
 
-Variables (den : bool -> cenv -> cenv -> Prop) (dr : bool -> comp -> comp -> Prop).
+Local Notation cenv := (nat -> comp dim rd).
+
+Variables (den : bool -> cenv -> cenv -> Prop) (dr : bool -> comp dim rd -> comp dim rd -> Prop).
 
 Hypothesis den_flip : forall b rho rho', den b rho rho' -> den (negb b) rho' rho.
 Hypothesis den_shift : forall b sigma rho rho', den b rho rho' ->
@@ -50,24 +57,24 @@ Proof.
   assert (Hb0 : cper A rho (dscons (dsubst delta r) delta) (ceval b0 rho delta) (ceval b0' rho' delta)).
   { exact (cper_den nb _ _ _ _ _ _ _ _ G2 G F (creg_eval _ _ _ G2) (creg_eval _ _ _ G2')
       (creg_eval _ _ _ G) (creg_eval _ _ _ G') (dr_eval _ _ _ _ _ F) (dr_eval _ _ _ _ _ F') Hb). }
-  assert (Ht0 : forall sigma x, Semantics.sat (dcomp sigma delta) a ->
+  assert (Ht0 : forall sigma x, sat (dcomp sigma delta) a ->
      cper A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
        (ctube t rho delta sigma x) (ctube t' rho' delta sigma x)).
-  { intros sigma x Hs.
+  { intros sigma x Hs; generalize (Ht sigma x Hs); rewrite !ctube_eval; intros H0.
     exact (cper_den nb _ _ _ _ _ _ _ _ (GS _ _ G2) (GS _ _ G) (den_shift _ _ _ _ F)
       (creg_eval _ _ _ (GS _ _ G2)) (creg_eval _ _ _ (GS _ _ G2'))
       (creg_eval _ _ _ (GS _ _ G)) (creg_eval _ _ _ (GS _ _ G'))
       (dr_eval _ _ _ _ _ (den_shift _ _ _ _ F)) (dr_eval _ _ _ _ _ (den_shift _ _ _ _ F'))
-      (Ht sigma x Hs)). }
-  assert (Htb0 : forall sigma, Semantics.sat (dcomp sigma delta) a ->
+      H0). }
+  assert (Htb0 : forall sigma, sat (dcomp sigma delta) a ->
      cper A (cenv_shift sigma rho) (dscons (dsubst (dcomp sigma delta) r) (dcomp sigma delta))
        (ctube t rho delta sigma (dsubst (dcomp sigma delta) r)) (comp_shift sigma (ceval b0 rho delta))).
-  { intros sigma Hs.
+  { intros sigma Hs; generalize (Htb sigma Hs); rewrite !ctube_eval; intros H0.
     exact (cper_den nb _ _ _ _ _ _ _ _ (GS _ _ G2) (GS _ _ G) (den_shift _ _ _ _ F)
       (creg_eval _ _ _ (GS _ _ G2)) (creg_shift _ _ (creg_eval _ _ _ G2))
       (creg_eval _ _ _ (GS _ _ G)) (creg_shift _ _ (creg_eval _ _ _ G))
       (dr_eval _ _ _ _ _ (den_shift _ _ _ _ F)) (dr_shift _ _ _ _ (dr_eval _ _ _ _ _ F))
-      (Htb sigma Hs)). }
+      H0). }
   destruct (K r r1 r' r1' a a' t t' b0 b0' Er Er' Ea HA0 Hb0 Ht0 Htb0) as (C1 & C2 & C3).
   assert (CE : dr b (ceval (com A r r' a t b0) rho2 delta) (ceval (com A r r' a t b0) rho delta))
     by exact (dr_eval _ _ _ _ _ E).
@@ -84,6 +91,10 @@ End Move.
 
 (** * Examples *)
 
+Section Examples.
+Context {dim cof ty tm rd : Type} {HI : NbeInterval dim cof}
+  {HB : NbeBase dim cof ty tm rd} {HBool : NbeBool dim cof ty tm rd}.
+
 (** The relations may be equality. *)
 Example ckan_at_move_eq l A A' rho rho' delta :
   cereg rho -> cereg rho' -> ckan_at l A A' rho rho' delta -> ckan_at l A A' rho rho' delta.
@@ -91,3 +102,5 @@ Proof.
   intros G G' K; refine (ckan_at_move (fun _ r r1 => r = r1) (fun _ c d => c = d) _ _ _ _ _ _ true _ _ _ _ _ _ _ _
     G G' G G' eq_refl eq_refl K); intros; subst; auto.
 Qed.
+
+End Examples.

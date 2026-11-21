@@ -1,7 +1,8 @@
 (** C5's instances of the classes of LibCubical's NbeModel.v, the
     interface of the completeness model that LibCubical's NbeKan.v,
-    NbeKanBool.v, NbeKanU.v and NbeKanExt.v read: the interval at the
-    stages, the model's base, the formers Π, Σ, paths and Glue, the
+    NbeKanBool.v, NbeKanU.v, NbeKanExt.v and NbeKanMove.v read: the
+    interval at the stages, the model's base, the formers Π, Σ, paths
+    and Glue, the
     readings and relation at [bool], and the universes, each field one
     of C5's own definitions or lemmas. It then gives those files at these instances
     under its own names, each field reduced to C5's own definition
@@ -25,7 +26,7 @@ From Loquat.CartesianTarget Require Import NbeRelations NbeRegular NbeShiftLaws 
 From Loquat.CartesianTarget Require NbeUnglueCross.
 From Loquat.CartesianTarget Require NbeSat ComU NbeGlueReadings NbeSplit NbeSemEl EvalSimilar.
 From Loquat.CartesianTarget Require NbeSemDsubst NbeSubst.
-From Loquat.LibCubical Require NbeKan NbeKanBool NbeKanU NbeKanExt.
+From Loquat.LibCubical Require NbeKan NbeKanBool NbeKanU NbeKanExt NbeKanMove.
 
 
 (** A Glue type on its cofibration is equal to what its [T] is. *)
@@ -238,3 +239,8 @@ Definition ckan_call_later :=
   ltac:(nbe_at (@NbeKanExt.ckan_call_later _ _ _ _ _ c5_interval c5_base c5_bool)).
 Definition ckan_fill_later :=
   ltac:(nbe_at (@NbeKanExt.ckan_fill_later _ _ _ _ _ c5_interval c5_base c5_bool)).
+
+(** * LibCubical's NbeKanMove.v at this rung *)
+
+Definition ckan_at_move :=
+  ltac:(nbe_at (@NbeKanMove.ckan_at_move _ _ _ _ _ c5_interval c5_base c5_bool)).

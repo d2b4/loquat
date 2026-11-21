@@ -222,7 +222,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeComBool.v` | written | C3's `NbeComBool.v` |
 | `CartesianUniverses/NbeSemComPrem.v` | written | C3's `NbeSemComPrem.v` |
 | `CartesianUniverses/NbeSemComBool.v` | written | C3's `NbeSemComBool.v` |
-| `CartesianUniverses/NbeModelInstance.v` | written | LibCubical's `NbeModel.v`, `NbeKan.v`, `NbeKanBool.v`, `NbeKanU.v` and `NbeKanExt.v`, at C4's definitions and lemmas |
+| `CartesianUniverses/NbeModelInstance.v` | written | LibCubical's `NbeModel.v`, `NbeKan.v`, `NbeKanBool.v`, `NbeKanU.v`, `NbeKanExt.v` and `NbeKanMove.v`, at C4's definitions and lemmas |
 | `CartesianUniverses/NbeSplitFun.v` | written | C4's `NbeSplit.v` |
 | `CartesianUniverses/NbeKanUFun.v` | written | C4's `NbeSplit.v` and `NbeKanU.v`; C3 has no universes |
 | `CartesianUniverses/NbeKanUHyps.v` | written | C4's `ceenv_ren_shift` (`NbeNeApp.v`) and `comp_eq_eval_kripke` (`NbeSubst.v`); C3 has no universes |
@@ -279,7 +279,6 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanPathAny.v` | written | C4's `NbeKanPiAny.v`; C3 has no universes |
 | `CartesianUniverses/NbeKanCodePath.v` | written | C4's `NbeKanCodePi.v`; C3 has no universes |
 | `CartesianUniverses/NbeKanInst.v` | written | Abel's habilitation thesis §3.5, as C3's `SubstOrder.v` cites it, for the extensional equality; `teq_sb_lvl` at a term and variables |
-| `CartesianUniverses/NbeKanMove.v` | written | proof moved from C4's `NbeKanSim.v`, over a relation of environments in a direction |
 | `CartesianUniverses/NbeKanSame.v` | written | by induction on `clsame`, from the moves of C4's `NbeKanCof.v` and `NbeKanSim.v`; C3 has no universes |
 | `CartesianUniverses/NbeKanStages.v` | written | from C4's `NbeCofReadings.v`'s `ucl_cof`, the clause read at the identity stage; C3 has no universes |
 | `CartesianUniverses/NbeKanGlue.v` | written | C3's `NbeKanGlue.v`, with C4's PER laws and gluing (`cper_glue`, `NbeCperStat.v`), without C3's line at the identity |

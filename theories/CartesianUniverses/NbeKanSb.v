@@ -16,7 +16,7 @@
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianUniverses Require Import Abstraction NbeComEl SubstLaws Fuel.
-From Loquat.CartesianUniverses Require Export NbeSbLevels NbeKanMove.
+From Loquat.CartesianUniverses Require Export NbeSbLevels NbeKanCof.
 Import ListNotations.
 
 (** * Environments related up to a substitution *)
