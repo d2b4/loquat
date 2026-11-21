@@ -141,6 +141,27 @@ for a line naming only dates, the entries of those dates in
   read the step. Decided under the reversible-decision rule; the owner
   may overturn it.
 
+- 2026-11-21, [`../plans/d5-families.md`](../plans/d5-families.md),
+  part (i7c): how D5-Ind's declarative judgments state the typing of a
+  family's parameters, indices and arguments against a telescope.
+  `Families/Rules.v`'s `tele_ty` is a fixpoint over the judgments'
+  classes, which a premise of the inductive being defined cannot use.
+  Options: (a) two judgments mutual with D5's five, the typing and the
+  conversion of a list against a telescope, as the experiment's `tys`
+  and `eqs` were; (b) one inductive of lists generic over a relation,
+  in `Families/`, the judgments nested in it, whose scheme Rocq does
+  not generate for nested occurrences. Chosen: (a): `Scheme` gives the
+  mutual induction with the telescope cases, which part (i7c)'s
+  dispatcher needs, and the instances of `FamilyRules` and
+  `FamilyCongruence` read the two judgments as `tele_ty` and
+  `tele_conv` by induction on the list. With it, the judgments take any
+  signature from the context, as the reduction does, and include the
+  three congruences of `FamilyCongruence` beside the four rules.
+  Reversing it rewrites `MLTTTarget_Ind/DeclarativeTyping.v`'s
+  telescope premises; it stops being cheap once (i7c)'s induction and
+  instances build on them. Decided under the reversible-decision rule;
+  the owner may overturn it.
+
 - 2026-11-20, [`../plans/d4-d5-cons.md`](../plans/d4-d5-cons.md),
   part (t): how the translation of D5 into C5 sends identity types.
   D5's J is based at the left end, its motive over `y` and

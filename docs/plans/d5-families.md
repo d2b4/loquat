@@ -57,10 +57,14 @@ being Tarski's; and λ carries its domain, as D5's does.
   attempt of at most two batches. Lines under `scripts/` go to the
   other session through a backlog line while two sessions share the
   repository.
-  - (i7c) The judgments, the Spec cell: `DeclarativeTyping.v`'s rules,
-    D5's with the four of `Families/Rules.v`'s `FamilyRules`, over a
-    signature that `Schema.v`'s check accepts; `DeclarativeInduction.v`,
-    their induction, a dispatcher; `DeclarativeInstances.v`,
+  - (i7c) The judgments, the Spec cell, over D5-Ind's
+    `DeclarativeTyping.v`, whose judgments take any signature, the
+    check of `Schema.v` left to the metatheory that needs it:
+    `DeclarativeInduction.v`, their induction, a dispatcher, its scheme
+    with the two telescope judgments; `DeclarativeInstances.v`, with the
+    instances of `Families/Rules.v`'s `FamilyRules` and
+    `Families/Congruence.v`'s `FamilyCongruence`, the telescope
+    judgments read as `tele_ty` and `tele_conv`;
     `GenericTypingBundle.v` and `GenericTypingProperties.v`,
     near-copies of D3's; `GenericAll.v`, `GenericConsequences.v`,
     `GenericDeterminism.v`, `GenericTyping.v` and
