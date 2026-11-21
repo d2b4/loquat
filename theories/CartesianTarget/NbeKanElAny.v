@@ -16,7 +16,7 @@
     License: MIT. *)
 
 From Loquat.CartesianTarget Require Import NbeKanValidAny.
-From Loquat.CartesianTarget Require Import NbeKanU NbeReach NbeSemDsubst.
+From Loquat.CartesianTarget Require Import NbeGlueReadings NbeReach NbeSemDsubst.
 
 (** * A code at a point *)
 

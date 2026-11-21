@@ -23,7 +23,8 @@ From Loquat.LibCubical Require Import NbeModel.
 From Loquat.CartesianUniverses Require Import NbeRelations NbeRegular NbeShiftLaws NbeExtReadings
   NbePerSym NbeReflectBool NbeComRead NbeComBool NbeCperStat.
 From Loquat.CartesianUniverses Require NbeUnglueCross.
-From Loquat.LibCubical Require NbeKan NbeKanBool.
+From Loquat.CartesianUniverses Require ComU NbeGlueReadings NbeSplit NbeSemEl EvalSimilar.
+From Loquat.LibCubical Require NbeKan NbeKanBool NbeKanU.
 
 
 (** A Glue type on its cofibration is equal to what its [T] is. *)
@@ -34,13 +35,39 @@ Proof.
   intros Hc (R & D); exists R; exact (Loquat.CartesianUniverses.NbePerUnfold.teq_glue_l_inv _ _ _ _ _ _ _ _ _ _ _ _ Hc D).
 Qed.
 
+(** The relation at a universe does not depend on the closure. *)
+Lemma cper_univ_move j rho1 d1 rho2 d2 c c' :
+  Loquat.CartesianUniverses.NbeCtx.cper (Loquat.CartesianUniverses.Syntax.TU j) rho1 d1 c c' -> Loquat.CartesianUniverses.NbeCtx.cper (Loquat.CartesianUniverses.Syntax.TU j) rho2 d2 c c'.
+Proof.
+  intros H; apply Loquat.CartesianUniverses.NbeSemEl.cper_univ_iff, (Loquat.CartesianUniverses.NbeSemEl.cper_univ_iff j rho1 d1), H.
+Qed.
+
+(** A term with a dimension substituted for its first, on the right of
+    the relation, read at the stage extended by that dimension. *)
+Lemma cper_r_tm_dsubst1_at X rho0 d0 c t rho delta r' :
+  Loquat.CartesianUniverses.NbeKanClause.cereg rho0 -> Loquat.CartesianUniverses.NbeKanClause.cereg rho ->
+  Loquat.CartesianUniverses.NbeCtx.cper X rho0 d0 c
+    (Loquat.CartesianUniverses.Computations.ceval t rho (Loquat.CartesianInterval.Syntax.dscons (Loquat.CartesianInterval.Syntax.dsubst delta r') delta)) ->
+  Loquat.CartesianUniverses.NbeCtx.cper X rho0 d0 c (Loquat.CartesianUniverses.Computations.ceval (Loquat.CartesianUniverses.Syntax.tm_dsubst1 r' t) rho delta).
+Proof.
+  intros G0 G H; unfold Loquat.CartesianUniverses.Syntax.tm_dsubst1.
+  refine (Loquat.CartesianUniverses.NbeSubstWk.cper_r_sim _ _ _ _ _ _ G0 (Loquat.CartesianUniverses.NbeRegular.creg_eval _ _ _ G)
+            (fun m => Loquat.CartesianUniverses.EvalSimilar.eval_dsubst_sim m t _ _ _) _).
+  refine (Loquat.CartesianUniverses.NbeSubstWk.cper_r_eq _ _ _ _ _ _ G0 (Loquat.CartesianUniverses.NbeRegular.creg_eval _ _ _ G)
+            (Loquat.CartesianUniverses.NbeRegular.comp_eq_eval _ _ _ _ _ (Loquat.CartesianUniverses.NbeRegular.ceenv_refl _) _) H).
+  apply Loquat.CartesianInterval.Stages.seq_dsubst1.
+Qed.
+
 #[export] Instance c4_interval : NbeInterval Loquat.CartesianInterval.Syntax.dim Loquat.CartesianInterval.Syntax.cof := {
   dsubst := Loquat.CartesianInterval.Syntax.dsubst; dcomp := Loquat.CartesianInterval.Stages.dcomp; dscons := Loquat.CartesianInterval.Syntax.dscons;
   sat := Loquat.CartesianInterval.Semantics.sat; csubst := Loquat.CartesianInterval.Syntax.csubst; call := Loquat.CartesianInterval.Syntax.call;
   decide0 := Loquat.CartesianInterval.Decision.decide nil;
   decide0_dcomp := Loquat.CartesianInterval.StageDecisions.decide_dcomp;
   decide0_call_at := Loquat.CartesianInterval.StageDecisions.decide_call_at;
-  decide0_call_point := Loquat.CartesianInterval.StageDecisions.decide_call_point }.
+  decide0_call_point := Loquat.CartesianInterval.StageDecisions.decide_call_point;
+  decide0_sat := fun _ _ H => Loquat.CartesianInterval.Decision.decide_complete _ _ (Loquat.CartesianInterval.InstanceLaws.sat_entails_nil _ _ H);
+  ceq := Loquat.CartesianInterval.Syntax.ceq; cor := Loquat.CartesianInterval.Syntax.cor;
+  sat_ceq := fun _ _ _ => iff_refl _; sat_cor := fun _ _ _ => iff_refl _ }.
 
 #[export] Instance c4_base : NbeBase Loquat.CartesianInterval.Syntax.dim Loquat.CartesianInterval.Syntax.cof Loquat.CartesianUniverses.Syntax.ty Loquat.CartesianUniverses.Syntax.tm Loquat.CartesianUniverses.Domain.rd := {
   com := Loquat.CartesianUniverses.Syntax.com; eval := Loquat.CartesianUniverses.Evaluation.eval; rle := Loquat.CartesianUniverses.FuelOrder.rle; env_le := Loquat.CartesianUniverses.FuelOrder.env_le;
@@ -52,9 +79,13 @@ Qed.
   rle_eval_0 := fun _ _ _ _ _ => I;
   eval_le := Loquat.CartesianUniverses.Fuel.eval_le; env_le_refl := Loquat.CartesianUniverses.FuelOrder.env_le_refl;
   cat_le := Loquat.CartesianUniverses.NbeRegular.cat_le; creg_eval := Loquat.CartesianUniverses.NbeRegular.creg_eval;
+  creg_shift := Loquat.CartesianUniverses.NbeRegular.creg_shift;
   cereg_shift := Loquat.CartesianUniverses.NbeRegular.cereg_shift; ccof_sym := Loquat.CartesianUniverses.NbeCofReadings.ccof_sym;
+  ccof_refl := Loquat.CartesianUniverses.NbeCofReadings.ccof_refl; ccof_trans := Loquat.CartesianUniverses.NbeCofReadings.ccof_trans;
   cper_l_ccof := Loquat.CartesianUniverses.NbeSubstWk.cper_l_ccof;
-  cper_r_ccof := Loquat.CartesianUniverses.NbeSubstWk.cper_r_ccof; cteq_sym := Loquat.CartesianUniverses.NbeCtx.cteq_sym }.
+  cper_r_ccof := Loquat.CartesianUniverses.NbeSubstWk.cper_r_ccof;
+  cper_sym := Loquat.CartesianUniverses.NbeCtx.cper_sym; cper_trans := Loquat.CartesianUniverses.NbeCtx.cper_trans;
+  cper_shift := Loquat.CartesianUniverses.NbeCperStat.cper_shift; cteq_sym := Loquat.CartesianUniverses.NbeCtx.cteq_sym }.
 
 #[export] Instance c4_pi : NbePi Loquat.CartesianInterval.Syntax.dim Loquat.CartesianInterval.Syntax.cof Loquat.CartesianUniverses.Syntax.ty Loquat.CartesianUniverses.Syntax.tm Loquat.CartesianUniverses.Domain.rd := {
   TPi := Loquat.CartesianUniverses.Syntax.TPi; com_pi := Loquat.CartesianUniverses.KanEquations.com_pi;
@@ -76,6 +107,7 @@ Qed.
 
 #[export] Instance c4_bool : NbeBool Loquat.CartesianInterval.Syntax.dim Loquat.CartesianInterval.Syntax.cof Loquat.CartesianUniverses.Syntax.ty Loquat.CartesianUniverses.Syntax.tm Loquat.CartesianUniverses.Domain.rd := {
   dvar := Loquat.CartesianInterval.Syntax.dvar; dcomp_id_l := Loquat.CartesianInterval.Stages.dcomp_id_l;
+  dsubst_dvar := Loquat.CartesianInterval.SyntaxLaws.dsubst_id;
   dsubst_dcomp := Loquat.CartesianInterval.Stages.dsubst_dcomp;
   dcomp_dscons := ltac:(intros ? ? ? [| n]; reflexivity);
   dscons_seq := ltac:(intros ? ? ? H [| n]; [reflexivity | apply H]);
@@ -84,6 +116,7 @@ Qed.
   comp_eq := Loquat.CartesianUniverses.NbeKanClause.comp_eq; comp_eq_refl := Loquat.CartesianUniverses.NbeRegular.comp_eq_refl;
   comp_eq_sym := Loquat.CartesianUniverses.NbeRegular.comp_eq_sym; comp_eq_trans := Loquat.CartesianUniverses.NbeRegular.comp_eq_trans;
   comp_eq_eval := Loquat.CartesianUniverses.NbeRegular.comp_eq_eval; comp_eq_shift_eval := Loquat.CartesianUniverses.NbeShiftLaws.comp_eq_shift_eval;
+  comp_eq_shift_dvar := Loquat.CartesianUniverses.NbeRegular.comp_eq_shift_dvar; ccof_comp_eq := Loquat.CartesianUniverses.NbeCofReadings.ccof_comp_eq;
   ceenv_shift_dvar := Loquat.CartesianUniverses.NbeRegular.ceenv_shift_dvar; ctube_eval := fun _ _ _ _ _ => eq_refl;
   cnf := Loquat.CartesianUniverses.NbeRelations.cnf; rnfs := Loquat.CartesianUniverses.NbeRelations.rnfs; cnf_unique := Loquat.CartesianUniverses.NbeRelations.cnf_unique;
   cnf_ext := Loquat.CartesianUniverses.NbeExtReadings.cnf_ext; cnf_seq := Loquat.CartesianUniverses.NbeShiftLaws.cnf_seq;
@@ -97,6 +130,18 @@ Qed.
   com_read_refl := Loquat.CartesianUniverses.NbeComRead.com_read_refl; com_read_tube := Loquat.CartesianUniverses.NbeComRead.com_read_tube;
   cper_com_bool := Loquat.CartesianUniverses.NbeComBool.cper_com_bool }.
 
+#[export] Instance c4_u : NbeU Loquat.CartesianInterval.Syntax.dim Loquat.CartesianInterval.Syntax.cof Loquat.CartesianUniverses.Syntax.ty Loquat.CartesianUniverses.Syntax.tm Loquat.CartesianUniverses.Domain.rd := {
+  TU := Loquat.CartesianUniverses.Syntax.TU; tsplit := Loquat.CartesianUniverses.Syntax.tsplit; tm_dsubst1 := Loquat.CartesianUniverses.Syntax.tm_dsubst1;
+  com_u := Loquat.CartesianUniverses.ComU.com_u; eval_com_u := fun _ _ _ _ _ _ _ _ _ _ => eq_refl;
+  ccof_com_u_on := fun _ _ _ _ _ rho delta sigma G E => Loquat.CartesianUniverses.NbeGlueReadings.ccof_cglue_on _ _ _ _ rho delta G sigma E;
+  cper_univ_move := cper_univ_move;
+  ccof_split_l := fun a t b u rho delta G H => Loquat.CartesianUniverses.NbeSplit.ccof_split_l a t b u rho delta G (Loquat.CartesianInterval.InstanceLaws.sat_entails_nil _ _ H);
+  cper_split := fun A rho delta a t b u rho0 d G G0 P H1 H2 =>
+    Loquat.CartesianUniverses.NbeSplit.cper_split A rho delta a t b u rho0 d G G0 P
+      (fun sigma Hs => H1 sigma (Loquat.CartesianInterval.StageDecisions.entails_nil_sat _ _ Hs))
+      (fun sigma Hs => H2 sigma (fun Hs' => Hs (Loquat.CartesianInterval.InstanceLaws.sat_entails_nil _ _ Hs')));
+  cper_r_tm_dsubst1 := cper_r_tm_dsubst1_at }.
+
 (** * The library's statements at these instances *)
 
 (** A term's type, or a definition's body, with the classes' fields
@@ -109,8 +154,9 @@ Ltac nbe_at t :=
     NbeModel.ccof NbeModel.creg NbeModel.cereg NbeModel.cper NbeModel.cteq NbeModel.TPi
     NbeModel.com_pi NbeModel.TSigma NbeModel.com_sigma NbeModel.TPath NbeModel.com_path
     NbeModel.TGlue NbeModel.com_glue NbeModel.dvar NbeModel.comp_eq NbeModel.cnf
-    NbeModel.rnfs NbeModel.TBool NbeModel.bool_rel c4_interval c4_base c4_pi c4_sigma
-    c4_path c4_glue c4_bool] in T in
+    NbeModel.rnfs NbeModel.TBool NbeModel.bool_rel NbeModel.ceq NbeModel.cor NbeModel.TU
+    NbeModel.tsplit NbeModel.tm_dsubst1 NbeModel.com_u c4_interval c4_base c4_pi
+    c4_sigma c4_path c4_glue c4_bool c4_u] in T in
   exact (t : T').
 
 Ltac nbe_def t :=
@@ -121,8 +167,9 @@ Ltac nbe_def t :=
     NbeModel.ccof NbeModel.creg NbeModel.cereg NbeModel.cper NbeModel.cteq NbeModel.TPi
     NbeModel.com_pi NbeModel.TSigma NbeModel.com_sigma NbeModel.TPath NbeModel.com_path
     NbeModel.TGlue NbeModel.com_glue NbeModel.dvar NbeModel.comp_eq NbeModel.cnf
-    NbeModel.rnfs NbeModel.TBool NbeModel.bool_rel c4_interval c4_base c4_pi c4_sigma
-    c4_path c4_glue c4_bool] in u in
+    NbeModel.rnfs NbeModel.TBool NbeModel.bool_rel NbeModel.ceq NbeModel.cor NbeModel.TU
+    NbeModel.tsplit NbeModel.tm_dsubst1 NbeModel.com_u c4_interval c4_base c4_pi
+    c4_sigma c4_path c4_glue c4_bool c4_u] in u in
   exact u'.
 
 Definition ckan_at :=
@@ -158,3 +205,14 @@ Definition bool_rel_com_tube :=
   ltac:(nbe_at (@NbeKanBool.bool_rel_com_tube _ _ _ _ _ c4_interval c4_base c4_bool)).
 Definition ckan_at_bool :=
   ltac:(nbe_at (@NbeKanBool.ckan_at_bool _ _ _ _ _ c4_interval c4_base c4_bool)).
+
+(** * LibCubical's NbeKanU.v at this rung *)
+
+Definition ccof_com_u_part :=
+  ltac:(nbe_at (@NbeKanU.ccof_com_u_part _ _ _ _ _ c4_interval c4_base c4_bool c4_u)).
+Definition cper_univ_dsubst1 :=
+  ltac:(nbe_at (@NbeKanU.cper_univ_dsubst1 _ _ _ _ _ c4_interval c4_base c4_bool c4_u)).
+Definition cper_com_u_tube :=
+  ltac:(nbe_at (@NbeKanU.cper_com_u_tube _ _ _ _ _ c4_interval c4_base c4_bool c4_u)).
+Definition cper_com_u_refl :=
+  ltac:(nbe_at (@NbeKanU.cper_com_u_refl _ _ _ _ _ c4_interval c4_base c4_bool c4_u)).

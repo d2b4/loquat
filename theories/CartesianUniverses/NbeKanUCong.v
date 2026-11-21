@@ -5,7 +5,7 @@
     NbeGlueCodes.v's [urel_cglue]. Their cofibrations [α ∨ r = r']
     hold at the same stages ([cuhyps_decide]); where they hold, the
     parts, splits of the tubes at the target and the bases, are related
-    as the compositions are, which NbeKanU.v's boundary clauses relate
+    as the compositions are, which LibCubical's NbeKanU.v's boundary clauses relate
     ([cuhyps_part]); the Glue types are equal by NbeGlueStages.v, with
     [cuhyps_fun] for the functions of the equivalences
     ([cuhyps_glue]); and the codes read back alike, as their parts on
@@ -30,7 +30,7 @@
 From Stdlib Require Import List Arith.
 From Loquat.CartesianInterval Require Import Faces Decision InstanceLaws StageDecisions.
 From Loquat.CartesianInterval Require FacesCanon.
-From Loquat.CartesianUniverses Require Import NbePerShift ComU NbeKanU NbeGlueStages NbeGlueCodes NbeSemCodesGlue
+From Loquat.CartesianUniverses Require Import NbePerShift ComU NbeGlueStages NbeGlueCodes NbeSemCodesGlue
   NbeSemDsubst NbeDecode NbePerLaws NbeSemCodesPi.
 From Loquat.CartesianUniverses Require Export NbeKanUHyps.
 Import ListNotations.

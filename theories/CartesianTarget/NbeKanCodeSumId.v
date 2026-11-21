@@ -21,7 +21,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Export NbeKanCodePi.
-From Loquat.CartesianTarget Require Import NbeKanElAny NbeKanU NbeComEl.
+From Loquat.CartesianTarget Require Import NbeKanElAny NbeComEl.
 Import ListNotations.
 
 (** * The slots at the pairs reached *)

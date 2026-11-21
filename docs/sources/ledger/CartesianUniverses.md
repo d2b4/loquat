@@ -222,8 +222,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeComBool.v` | written | C3's `NbeComBool.v` |
 | `CartesianUniverses/NbeSemComPrem.v` | written | C3's `NbeSemComPrem.v` |
 | `CartesianUniverses/NbeSemComBool.v` | written | C3's `NbeSemComBool.v` |
-| `CartesianUniverses/NbeModelInstance.v` | written | LibCubical's `NbeModel.v`, `NbeKan.v` and `NbeKanBool.v`, at C4's definitions and lemmas |
-| `CartesianUniverses/NbeKanU.v` | written | C4's `NbeKanBool.v`; C3 has no universes |
+| `CartesianUniverses/NbeModelInstance.v` | written | LibCubical's `NbeModel.v`, `NbeKan.v`, `NbeKanBool.v` and `NbeKanU.v`, at C4's definitions and lemmas |
 | `CartesianUniverses/NbeSplitFun.v` | written | C4's `NbeSplit.v` |
 | `CartesianUniverses/NbeKanUFun.v` | written | C4's `NbeSplit.v` and `NbeKanU.v`; C3 has no universes |
 | `CartesianUniverses/NbeKanUHyps.v` | written | C4's `ceenv_ren_shift` (`NbeNeApp.v`) and `comp_eq_eval_kripke` (`NbeSubst.v`); C3 has no universes |

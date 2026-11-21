@@ -19,7 +19,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Export NbeKanSigmaAny.
-From Loquat.CartesianTarget Require Import NbeKanElAny NbeSlotCof NbeAbsSlots NbeKanSame NbeKanU
+From Loquat.CartesianTarget Require Import NbeKanElAny NbeSlotCof NbeAbsSlots NbeKanSame NbeGlueReadings
   NbeKanLeftSubst NbeNeApp NbeSemDsubst NbeRegularRead.
 Import ListNotations.
 

@@ -5,7 +5,7 @@
     itself, are related at [TU j] at every later stage and point of
     the line where the composition's cofibration [α] holds, as
     NbeKanIsEquiv.v's [ckan_at_is_equiv] asks of them. The relation at
-    a universe does not depend on the closure (NbeKanU.v's
+    a universe does not depend on the closure (NbeModelInstance.v's
     [cper_univ_move]), and the first code evaluates, up to similarity,
     to the tube at [r'] ([cper_univ_line_src]), as the part of [com_u]
     does ([cper_univ_dsubst1]). The line is then Kan given functions

@@ -18,7 +18,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Export NbeKanInst.
-From Loquat.CartesianTarget Require Import NbeKanSb NbeKanU SubstLaws NbeKanGlueAny.
+From Loquat.CartesianTarget Require Import NbeKanSb SubstLaws NbeKanGlueAny.
 Import ListNotations.
 
 (** * Points *)

@@ -27,7 +27,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Import NbeStageCases.
 From Loquat.CartesianTarget Require Import ComU NbeFiberEq NbeSplitFun.
-From Loquat.CartesianTarget Require Export NbeKanU.
+From Loquat.CartesianTarget Require Export NbeModelInstance NbeGlueReadings.
 Import ListNotations.
 
 (** * The function of [com_u]'s equivalence *)

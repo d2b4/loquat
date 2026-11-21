@@ -6,7 +6,7 @@
     decodings ([cuniv_lines]). A composition in [TU j] evaluates as
     [com_u] (ComU.v), so the congruence is NbeKanUCong.v's
     [urel_com_u], from NbeKanUHyps.v's bundle, and the boundary clauses
-    are NbeKanU.v's. A right side with [TU j] as its head along the line
+    are LibCubical's NbeKanU.v's. A right side with [TU j] as its head along the line
     is Kan as [TU j] ([ckan_at_univ_head]); a decoding on the right
     comes with the predicate at [TEl], as at [bool] (NbeKanBool.v).
     Whether every use of the predicate at [TU j] supplies
@@ -26,7 +26,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianUniverses Require Import ComU NbeKanU NbeKanGlueOn NbeSemEl NbeSubstWk.
+From Loquat.CartesianUniverses Require Import ComU NbeKanGlueOn NbeSemEl NbeSubstWk.
 From Loquat.CartesianUniverses Require Export NbeKanUCong.
 Import ListNotations.
 

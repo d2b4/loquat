@@ -20,8 +20,8 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Stages.
 From Loquat.CartesianUniverses Require Export NbeKanSigmaAny.
-From Loquat.CartesianUniverses Require Import NbeKanElAny NbeSlotCof NbeAbsSlots NbeAbsMove NbeReach NbeKanSame NbeLineInstance NbeKanCof NbeKanU
-  NbeModelInstance NbeKanLeftSubst NbeKanFill NbeCtx NbeSemCodes NbeSemElCodes NbeSemForm NbeSubst NbeSubstWk NbePerLaws
+From Loquat.CartesianUniverses Require Import NbeKanElAny NbeSlotCof NbeAbsSlots NbeAbsMove NbeReach NbeKanSame NbeLineInstance NbeKanCof
+  NbeKanLeftSubst NbeKanFill NbeCtx NbeSemCodes NbeSemElCodes NbeSemForm NbeSubst NbeSubstWk NbePerLaws
   NbeNeApp NbeSemDsubst NbeRegularRead.
 Import ListNotations.
 

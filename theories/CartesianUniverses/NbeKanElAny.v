@@ -14,7 +14,7 @@
     License: MIT. *)
 
 From Loquat.CartesianUniverses Require Import NbeKanValidAny.
-From Loquat.CartesianUniverses Require Import NbeDecode NbeKanU NbeReach NbeRegular NbeSemDsubst
+From Loquat.CartesianUniverses Require Import NbeDecode NbeReach NbeRegular NbeSemDsubst
   NbeSemEl NbeSubstWk.
 
 (** * A code at a point *)

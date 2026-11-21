@@ -16,7 +16,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export NbeKanCodePi.
-From Loquat.CartesianUniverses Require Import NbeKanElAny NbeSlotCof NbeSemDsubst NbeKanU.
+From Loquat.CartesianUniverses Require Import NbeKanElAny NbeSlotCof NbeSemDsubst.
 Import ListNotations.
 
 Theorem csem_kan_cpath phi Gamma l a a0 a1 : csem_ctx phi Gamma ->

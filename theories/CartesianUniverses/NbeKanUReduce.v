@@ -15,7 +15,7 @@
     bundle ([cuhyps_equiv]), which NbeKanUEquiv.v's
     [cuhyps_equiv_bundle] gives.
 
-    Source: Written here, after NbeKanU.v's [ccof_com_u_part] and
+    Source: Written here, after LibCubical's NbeKanU.v's [ccof_com_u_part] and
     NbeKanLineEl.v's [ucl_of_ukel]; C3 (CartesianCircle) has no
     universes.
 
@@ -25,7 +25,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
-From Loquat.CartesianUniverses Require Import ComU NbeKanU NbeKanLineEl NbeCofReadings NbeGlueReadings
+From Loquat.CartesianUniverses Require Import ComU NbeKanLineEl NbeCofReadings NbeGlueReadings
   NbePerLaws NbeSemEl.
 From Loquat.CartesianUniverses Require Export NbeKanUCong.
 Import ListNotations.

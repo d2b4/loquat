@@ -4,7 +4,7 @@
     NbeGlueCodes.v's [urel_cglue]. Their cofibrations [α ∨ r = r'] hold
     at the same stages ([cuhyps_decide]); where they hold, the parts,
     splits of the tubes at the target and the bases, are related as the
-    compositions are, which NbeKanU.v's boundary clauses relate
+    compositions are, which LibCubical's NbeKanU.v's boundary clauses relate
     ([cuhyps_part]); the Glue types are equal by NbeGlueStages.v, with
     [cuhyps_fun] for the functions of the equivalences ([cuhyps_glue]);
     and the codes read back alike, as their parts on the cofibration and

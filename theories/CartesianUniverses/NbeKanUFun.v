@@ -16,7 +16,7 @@
     and so [cper_com_u_fun_refl], by NbeSplitFun.v's
     [cper_app_fst_split]).
 
-    Source: Written here, following NbeKanU.v for the decodings of the
+    Source: Written here, following LibCubical's NbeKanU.v for the decodings of the
     tube and the base. C3 (CartesianCircle) has no universes.
 
     System: CartesianUniverses. Layer: algorithms.
@@ -27,7 +27,7 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import InstanceLaws StageDecisions.
 From Loquat.CartesianUniverses Require Import NbeCofReadings NbeRegular NbeNeApp NbeShiftLaws NbeDecode
   NbeCperStat NbeSubstWk ComU NbeKanFill NbeKanFiber NbeFiberEq NbeSplitFun.
-From Loquat.CartesianUniverses Require Export NbeKanU.
+From Loquat.CartesianUniverses Require Export NbeModelInstance NbeGlueReadings.
 Import ListNotations.
 
 (** * The function of [com_u]'s equivalence *)

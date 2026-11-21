@@ -3,8 +3,9 @@
     docs/plans/cubical-reuse.md): classes whose instances are C4's and
     C5's. [NbeInterval] is the interval at the stages of evaluation:
     substitution of dimensions, composition and extension of stages,
-    satisfaction of a cofibration, and the decision of a cofibration in
-    the empty context with its two laws along stages. [NbeBase] is the
+    satisfaction of a cofibration, the decision of a cofibration in the
+    empty context with its laws, and the cofibrations [r = r'] and
+    [a ∨ b]. [NbeBase] is the
     model's base: Kan composition, evaluation with fuel and its order,
     computations and their environments, their regularity and
     cofinality, and the relations [cper] and [cteq] with the laws the
@@ -13,14 +14,17 @@
     also the readings of a Glue type on its cofibration. [NbeBool] gives
     the rung's equality of computations, its readings of normal forms,
     its booleans and its relation there, with the laws that the
-    predicate at [bool] reads (NbeKanBool.v). A computation
+    predicate at [bool] reads (NbeKanBool.v). [NbeU] gives the rung's
+    universes, the code that composition there evaluates as, and the
+    split and the substitution of a dimension that its readings take
+    (NbeKanU.v). A computation
     is a sequence over fuel of values, each a function of a stage.
 
     Source: Written here, for the shared cubical library; the fields
     are the definitions and lemmas of C4's and C5's own files that their
-    copies of [NbeKan.v] and [NbeKanBool.v], and of the case on the
-    cofibration in [NbeKanGlueOn.v], used (CartesianUniverses,
-    CartesianTarget).
+    copies of [NbeKan.v], [NbeKanBool.v] and [NbeKanU.v], and of the
+    case on the cofibration in [NbeKanGlueOn.v], used
+    (CartesianUniverses, CartesianTarget).
 
     System: LibCubical. Layer: algorithms.
 
@@ -43,7 +47,13 @@ Class NbeInterval (dim cof : Type) := {
     decide0 (csubst delta (call c)) = true ->
     decide0 (csubst (dscons x (dcomp sigma delta)) c) = true;
   decide0_call_point : forall c delta x,
-    decide0 (csubst delta (call c)) = true -> decide0 (csubst (dscons x delta) c) = true }.
+    decide0 (csubst delta (call c)) = true -> decide0 (csubst (dscons x delta) c) = true;
+  decide0_sat : forall delta c, sat delta c -> decide0 (csubst delta c) = true;
+  (** The cofibrations [r = r'] and [a ∨ b]. *)
+  ceq : dim -> dim -> cof;
+  cor : cof -> cof -> cof;
+  sat_ceq : forall delta r r', sat delta (ceq r r') <-> dsubst delta r = dsubst delta r';
+  sat_cor : forall delta a b, sat delta (cor a b) <-> sat delta a \/ sat delta b }.
 
 (** * The model's base *)
 
@@ -77,12 +87,20 @@ Class NbeBase (dim cof ty tm rd : Type) `{NbeInterval dim cof} := {
   env_le_refl : forall e, env_le e e;
   cat_le : forall rho m m', cereg rho -> m <= m' -> env_le (cat rho m) (cat rho m');
   creg_eval : forall t rho delta, cereg rho -> creg (ceval t rho delta);
+  creg_shift : forall tau c, creg c -> creg (comp_shift tau c);
   cereg_shift : forall tau rho, cereg rho -> cereg (cenv_shift tau rho);
+  ccof_refl : forall c, ccof c c;
   ccof_sym : forall c d, ccof c d -> ccof d c;
+  ccof_trans : forall c d e, ccof c d -> ccof d e -> ccof c e;
   cper_l_ccof : forall X rho delta c c' d,
     cereg rho -> creg c' -> ccof c c' -> cper X rho delta c d -> cper X rho delta c' d;
   cper_r_ccof : forall X rho delta c d d',
     cereg rho -> creg d' -> ccof d d' -> cper X rho delta c d -> cper X rho delta c d';
+  cper_sym : forall A rho delta c c', cereg rho -> cper A rho delta c c' -> cper A rho delta c' c;
+  cper_trans : forall A rho delta c c' c'', cereg rho ->
+    cper A rho delta c c' -> cper A rho delta c' c'' -> cper A rho delta c c'';
+  cper_shift : forall A rho delta c c' sigma, cereg rho -> cper A rho delta c c' ->
+    cper A (cenv_shift sigma rho) (dcomp sigma delta) (comp_shift sigma c) (comp_shift sigma c');
   cteq_sym : forall l A rho delta A' rho' delta', cereg rho -> cereg rho' ->
     cteq l A rho delta A' rho' delta' -> cteq l A' rho' delta' A rho delta }.
 
@@ -141,6 +159,7 @@ Class NbeBool (dim cof ty tm rd : Type) `{NbeBase dim cof ty tm rd} := {
   (** The identity stage, and the laws of stages the proofs use. *)
   dvar : nat -> dim;
   dcomp_id_l : forall sigma, seq (dcomp dvar sigma) sigma;
+  dsubst_dvar : forall r, dsubst dvar r = r;
   dsubst_dcomp : forall sigma tau r,
     dsubst (dcomp sigma tau) r = dsubst sigma (dsubst tau r);
   dcomp_dscons : forall sigma x delta,
@@ -163,7 +182,9 @@ Class NbeBool (dim cof ty tm rd : Type) `{NbeBase dim cof ty tm rd} := {
     ceenv comp_eq rho rho' -> seq delta delta' -> comp_eq (ceval t rho delta) (ceval t rho' delta');
   comp_eq_shift_eval : forall tau t rho delta, cereg rho ->
     comp_eq (comp_shift tau (ceval t rho delta)) (ceval t (cenv_shift tau rho) (dcomp tau delta));
+  comp_eq_shift_dvar : forall c, creg c -> comp_eq (comp_shift dvar c) c;
   ceenv_shift_dvar : forall rho, cereg rho -> ceenv comp_eq (cenv_shift dvar rho) rho;
+  ccof_comp_eq : forall c d, comp_eq c d -> ccof c d;
   ctube_eval : forall t rho delta sigma x,
     ctube t rho delta sigma x = ceval t (cenv_shift sigma rho) (dscons x (dcomp sigma delta));
 
@@ -226,3 +247,40 @@ Class NbeBool (dim cof ty tm rd : Type) `{NbeBase dim cof ty tm rd} := {
          (comp_shift sigma (ceval b' rho' delta))) ->
     cper TBool rho delta (ceval (com TBool r r' a t b) rho delta)
       (ceval (com TBool r r' a t' b') rho' delta) }.
+
+(** * The rung's universes *)
+
+(** A universe, the code that composition there evaluates as (ComU.v),
+    the split of two terms along a cofibration and the substitution of
+    a dimension for a term's first, and the laws of these that the
+    proofs use. Each field is one of the rung's own definitions or
+    lemmas, or one of their consequences. *)
+Class NbeU (dim cof ty tm rd : Type) `{NbeBool dim cof ty tm rd} := {
+  TU : nat -> ty;
+  tsplit : cof -> tm -> cof -> tm -> tm;
+  tm_dsubst1 : dim -> tm -> tm;
+  com_u : dim -> dim -> cof -> tm -> tm -> tm;
+  eval_com_u : forall n j r r' a t b e delta sigma,
+    eval (S n) (com (TU j) r r' a t b) e delta sigma = eval n (com_u r r' a t b) e delta sigma;
+  (** [com_u] is a Glue type along [a ∨ r = r'], which evaluates as its
+    part where its cofibration holds. *)
+  ccof_com_u_on : forall r r' a t b rho delta sigma, cereg rho ->
+    decide0 (csubst (dcomp sigma delta) (cor a (ceq r r'))) = true ->
+    ccof (comp_shift sigma (ceval (com_u r r' a t b) rho delta))
+      (comp_shift sigma (ceval (tsplit a (tm_dsubst1 r' t) (ceq r r') b) rho delta));
+  (** The relation at a universe does not depend on the closure. *)
+  cper_univ_move : forall j rho1 d1 rho2 d2 c c',
+    cper (TU j) rho1 d1 c c' -> cper (TU j) rho2 d2 c c';
+  ccof_split_l : forall a t b u rho delta, cereg rho -> sat delta a ->
+    ccof (ceval (tsplit a t b u) rho delta) (ceval t rho delta);
+  cper_split : forall A rho delta a t b u rho0 d, cereg rho -> cereg rho0 -> cper A rho delta d d ->
+    (forall sigma, sat (dcomp sigma delta) a ->
+       cper A (cenv_shift sigma rho) (dcomp sigma delta)
+         (comp_shift sigma (ceval t rho0 delta)) (comp_shift sigma d)) ->
+    (forall sigma, ~ sat (dcomp sigma delta) a ->
+       cper A (cenv_shift sigma rho) (dcomp sigma delta)
+         (comp_shift sigma (ceval u rho0 delta)) (comp_shift sigma d)) ->
+    cper A rho delta (ceval (tsplit a t b u) rho0 delta) d;
+  cper_r_tm_dsubst1 : forall X rho0 d0 c t rho delta r', cereg rho0 -> cereg rho ->
+    cper X rho0 d0 c (ceval t rho (dscons (dsubst delta r') delta)) ->
+    cper X rho0 d0 c (ceval (tm_dsubst1 r' t) rho delta) }.
