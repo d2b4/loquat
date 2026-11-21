@@ -1047,4 +1047,16 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-No defect is open.
+- The map's D3 note on Dec claims more than D3's deciders prove
+  (review of D3 of 2026-11-21): it says Dec decides the declarative
+  judgments "under `inhabited` preconditions", but only typing's
+  deciders (`wf_ty_dec`, `typing_dec`, `well_typed_dec`) take
+  `inhabited` preconditions; `conv_ty_dec` and `conv_tm_dec`
+  (`MLTTUniverses/Checker/Decidability.v`) take the derivations of both
+  sides, as the file's header and the section's note on the Dec
+  certificates say. Fixing it makes the note say what the formal
+  statements do (`AGENTS.md`, "A statement says what it proves").
+  Nothing builds on the note; D4's and D5's notes take D3's Dec by
+  reference and inherit the overstatement. The fix, small: the note's
+  sentence restricted to typing, with conversion given the derivations
+  of its sides; the section's other notes grepped for the same claim.
