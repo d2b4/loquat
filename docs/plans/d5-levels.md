@@ -21,4 +21,12 @@ Done parts: `git log -- theories/MLTTTarget/Levels`.
   constraints with one atom on each right side, then D5's laws pushing
   a lift into a code former as polymorphic steps under a decided
   condition, and the comparison of lifts of neutral codes by their
-  gaps. Its Dec cell is planned again before this part starts.
+  gaps. Planned again on 2026-11-21 as the Dec cell's parts:
+  - (l5b) With no cycle of negative weight among the edges, an
+    assignment meeting them that puts a node as high as its paths
+    allow; then the completeness of `entails_k` for constraints whose
+    right sides are single atoms.
+  - (l5c) D5's laws pushing a lift into a code former, as polymorphic
+    steps under a condition the entailment decides.
+  - (l5d) The comparison of lifts of neutral codes by their gaps, and
+    the decider's statement, the Dec cell's certificate.
