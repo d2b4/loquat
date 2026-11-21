@@ -16,7 +16,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianUniverses Require Import Abstraction NbeSimLevels NbeComEl SyntaxLaws ContextLaws.
+From Loquat.CartesianUniverses Require Import NbeSimLevels NbeComEl ContextLaws.
 From Loquat.CartesianUniverses Require Export NbeKanCof.
 Import ListNotations.
 

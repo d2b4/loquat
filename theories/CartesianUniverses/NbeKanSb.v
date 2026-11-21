@@ -14,8 +14,8 @@
 
     License: MIT. *)
 
-From Stdlib Require Import List Arith Lia.
-From Loquat.CartesianUniverses Require Import Abstraction NbeComEl SubstLaws Fuel.
+From Stdlib Require Import List Lia.
+From Loquat.CartesianUniverses Require Import NbeComEl SubstLaws.
 From Loquat.CartesianUniverses Require Export NbeSbLevels NbeKanCof.
 Import ListNotations.
 
