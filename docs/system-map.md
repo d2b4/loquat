@@ -11,28 +11,33 @@ on `main` updates the cells it changed.
   (`audit/Assumptions.v`, or `audit/Dependent.v` and
   `audit/DependentDec.v` for section 6, or `audit/Cubical.v` for
   section 7).
+- `relative`: proved without axioms and listed in an audit file, as
+  `present`, but only relative to a hypothesis that the cell names and
+  that rests on a model outside Loquat (owner, 2026-11-20). Selection
+  treats it as done; `present` stays unconditional.
 - `partial`: proved for a fragment, or with a `TODO: stuck` stub; the
   notes say which.
 - `absent`: not started.
 - `n/a`: the property does not apply to the system.
 
-`audit/cells.txt` names the audit entries of each `present` cell but
-Spec, whose examples are checked by compiling, and of `partial` cells
+`audit/cells.txt` names the audit entries of each `present` or
+`relative` cell but Spec, whose examples are checked by compiling, and of `partial` cells
 where they exist; `scripts/check_map.py`, run by `make verify`, fails
-on a `present` cell without a line there, on an entry no audit file
+on a `present` or `relative` cell without a line there, on an entry no audit file
 prints, and on a line for a cell that is neither (owner request of
-2026-10-20). A `present` Dec cell names one certificate of
+2026-10-20). A `present` or `relative` Dec cell names one certificate of
 `Certificates`, a record of `LibCert` over its system's own judgment,
 whose domain holds any restriction of what it decides; the check
-fails otherwise (owner request of 2026-10-22). A `present` Cons cell
-names at least one, typed by a Cons record of `LibCert` over its
+fails otherwise (owner request of 2026-10-22). A `present` or
+`relative` Cons cell names at least one, typed by a Cons record of `LibCert` over its
 system's own judgment, and its text says the word of each record its
 certificates have ("consistency" for `Consistent`, "non-degeneracy"
 for `NonDegenerate`, "canonicity" for `Canonical`) and no other
 record's (owner request of 2026-11-16). A line of `audit/cells.txt`
 names its certificates before its other entries, and no entry whose
 last name starts with `_` (the same request). It also warns when a row built from another's files, D4
-or D5 from D3, has a cell behind the base row's.
+or D5 from D3, has a cell behind the base row's, `relative` ranking as
+`present`.
 
 **Notes.** A row's notes, under its section's table, say only what the
 map alone can say: the row's route and source, and how it departs from
@@ -342,10 +347,10 @@ Notes.
 - D4's Stab, Safe, Norm and Dec are D3's theorems applied in D4's
   contexts, where the axioms stay variables of their types; a term can
   be stuck on an axiom, as the centre of univalence is. Cons is
-  `absent`: consistency under the axioms needs a model. Route (owner,
-  decisions.md, 2026-11-16): univalence by a translation into C5, whose
-  Norm and Cons it needs (not its Dec, 2026-11-18); resizing by a D5 lemma from excluded middle
-  and a model on paper.
+  `absent`; route (owner, 2026-11-16 and 2026-11-18): univalence by a
+  translation into C5, using its Norm and Cons; resizing by a D5 lemma
+  from excluded middle and a model on paper. It becomes `relative` by
+  item 7 of the owner's decision of 2026-11-20 (decisions archive).
 - D5 is D3 restated in `MLTTTarget/` (ledger file `MLTTTarget.md`) with
   unit (with η, no eliminator), booleans and binary sums, each with a
   code in every universe, over D4's context of axioms, LibLogRel's, at
@@ -355,12 +360,12 @@ Notes.
 - D5's Stab under substitution is D3's induction on derivations, with
   cases for unit, booleans and sums; functionality in convertible
   substitutions, Safe, Norm and Dec (also after the axioms, as D4's)
-  are D3's proofs. Cons is `partial`: under the axioms it takes D4's route.
+  are D3's proofs. Cons is `partial`; under the axioms it takes D4's
+  route, `relative` by item 5 of the owner's decision of 2026-11-20.
 - D5's logical relation is D3's with cases for unit, booleans and
   sums, whose summands are related in the sum's context only; its
   properties, from escape to inversion, and its introductions are
-  D3's proofs, with those of unit, booleans and sums written in their
-  form.
+  D3's proofs, with the new formers' written in their form.
 - D5-Sig's judgments are D5's of the signature's elaboration: axioms
   and opaque constants become variables of a context, definitions are
   substituted by their bodies, so δ holds and an opaque constant does
@@ -659,7 +664,7 @@ the tree, and reads nothing else of it.
 | Booleans | STLC and its variants; D5; C1b to C5 | `LibCubical/OpenTermsRow.v` (C2, C3: the open-terms model's clauses at the booleans and `if`), `LibCubical/ConsistencyRow.v` (C1c to C4: consistency, `true` and `false` not equal) | STLC and its variants, and D5, the one dependent system with booleans (the simple systems and the two families stay apart, `docs/standards/systems-and-layers.md`); each cubical row's typing rules (its assembly) and its normalization (`Nbe*Bool*.v`, `Gluing*Bool*.v`, the subject of part (p4) of `docs/plans/cubical-reuse.md`, copied and edited until C5's Norm); C1b's and C1c's open-terms models |
 | Unit and binary sums | NumFuzz; D5; C5 | — | each of them, with no second user in any of the three groups: NumFuzz is the one simple system with unit and sums, D5 the one dependent system (its logical relation's cases, validity and fundamental cases, `MLTTTarget/`), and C5 the one cubical system (its typing, `CartesianTarget/SumTyping.v`, and its normalization, `Nbe*Sum*.v` and `Gluing*Sum*.v`, the subject of part (p4) of `docs/plans/cubical-reuse.md`); the simple systems and the two families stay apart (`docs/standards/systems-and-layers.md`) |
 | Univalence and resizing as context variables | D4, D5 | `LibLogRel/UnivalenceAxioms*.v` | — |
-| Function extensionality as a context variable, without univalence (weak form, HoTT book Definition 4.9.1; its Cons waits on the route of item 1 of the owner's decision of 2026-11-16) | D5 | `LibLogRel/FunextAxiom*.v` | — |
+| Function extensionality as a context variable, without univalence (weak form, HoTT book Definition 4.9.1; its Cons is to be the closed theorem `Cons (funext_axioms n)`, item 8 of the owner's decision of 2026-11-20 on D4's and D5's Cons, in `docs/process/decisions-archive.md`) | D5 | `LibLogRel/FunextAxiom*.v` | — |
 | Excluded middle for propositions as a context variable, beside univalence, without resizing (HoTT book (3.4.1)), and at the next level implying resizing in the form D4 assumes, every proposition equivalent to one a level down (HoTT book Exercise 3.10, less its equivalence of types of propositions) | D5 | — | D5 (`MLTTTarget/ExcludedMiddle.v`, and the lemma in `MLTTTarget/ExcludedMiddleResize.v`; sums are D5's alone) |
 | The interval and its cofibrations | C1a to C5 | C1a's `CartesianInterval/`, read by every cubical row; C1a-Conj's `CartesianInterval_Conj/` for C5 | — |
 | Dimension and term substitution | C1b to C5 | `LibCubical/DimSubst.v`, `LibCubical/TermSubst.v` (C1c to C5) | C1b (its term substitution's laws) |

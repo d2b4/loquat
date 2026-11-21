@@ -70,12 +70,7 @@ refactoring slot's fallback takes the first item that can be started
 ([selecting-work.md](selecting-work.md), "The slots"). The items are
 in order of date, oldest first; a new item goes at the end.
 
-1. 2026-11-20: owner decision of 2026-11-20 on D4's and D5's Cons
-   under their axioms ([the archive](decisions-archive.md)), its item 4:
-   the state `relative` in the map's preamble and in
-   `scripts/check_map.py`, and the map's D4 and D5 notes and the
-   features table citing the entry.
-2. 2026-11-20: owner decision of that day on the source ledger,
+1. 2026-11-20: owner decision of that day on the source ledger,
    option (a) ([`../sources/ledger.md`](../sources/ledger.md)): a
    script in `make verify` generating each ledger file's rows from the
    files' headers, each file keeping its preamble; the 23 `ported`

@@ -113,14 +113,7 @@ reversible decision and its entry says so.
 
 ## Owner decisions that no rule or plan states yet
 
-- 2026-11-20, what D4's and D5's Cons under their axioms must prove,
-  and the map state `relative` for them: the entry of that date in
-  [decisions-archive.md](decisions-archive.md) has the ten items, and
-  the map's D4 and D5 notes cite it. The backlog's line of 2026-11-20
-  lists what is still to do: `relative` in the map's preamble and in
-  `scripts/check_map.py`, and the two theorems by
-  [`../plans/d4-d5-cons.md`](../plans/d4-d5-cons.md). This line leaves
-  when the preamble, the script and the plan state all of it.
+None.
 
 ## Reversible decisions on open work
 

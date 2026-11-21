@@ -13,7 +13,7 @@ map: audit/cells.txt names Nowhere Stab, which the map does not have
 map: audit/cells.txt names Loquat.MLTTUniverses.Stab._wk for D3 Stab, whose last name starts with _
 map: audit/cells.txt names C1b Norm's certificates after another entry
 map: STLC_Short Stab is present, but audit/cells.txt names no audit entry for it
-map: D3 Safe is present, but audit/cells.txt names no audit entry for it
+map: D3 Safe is relative, but audit/cells.txt names no audit entry for it
 map: C1a Dec's certificate has type nat, not a Dec record of LibCert
 map: C1a Dec's certificate does not name a judgment of CartesianInterval
 map: C1b Cons's certificate has type Decider, not a Cons record of LibCert
@@ -35,6 +35,6 @@ map: C1a Cons is in a certificate table, but the map says it is absent
 map: warning: D4's Stab is partial, behind D3's (present), which D4 is built from
 map: warning: D4's Norm is absent, behind D3's (present), which D4 is built from
 map: warning: D4's Dec is absent, behind D3's (present), which D4 is built from
-map: warning: D5's Safe is absent, behind D3's (present), which D5 is built from
+map: warning: D5's Safe is absent, behind D3's (relative), which D5 is built from
 map: warning: D5's Dec is partial, behind D3's (present), which D5 is built from
 status 1

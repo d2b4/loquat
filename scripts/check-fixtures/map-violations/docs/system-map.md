@@ -160,7 +160,7 @@ Ended.
 
 | System | Spec | Stab | Safe | Norm | Cons | Bound | Dec |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| D3. Universes (`MLTTUniverses/`) | present | present | present | present | present | n/a | present |
+| D3. Universes (`MLTTUniverses/`) | present | present | relative | present | present | n/a | present |
 | D4. Target (`MLTTTarget/`) | present | partial | present | absent | n/a | n/a | absent |
 | D5. Built from D3 (`MLTTUnivalence/`) | present | present | (none) | present | present | present | partial |
 

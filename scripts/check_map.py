@@ -47,6 +47,11 @@ CERT_EXCEPTIONS = {}
 CERT_PENDING = set()
 CERT_INPUTS = ["ConvTyIn", "ConvTmIn", "ConvTmWfIn"]
 CERT_DIRS = "theories/Certificates"
+# The states of a proved cell: present, and relative, proved but only
+# relative to a hypothesis resting on a model outside Loquat, which the
+# audit list, the certificate checks and the rank below treat as
+# present (owner decision of 2026-11-20 on D4's and D5's Cons, item 4).
+DONE = ("present", "relative")
 JUDGMENT_OF = {"STLC_NbE": "STLC"}  # STLC_NbE's typing is STLC's
 ORDINALS = ["first", "second", "third", "fourth"]
 
@@ -282,9 +287,9 @@ def run(root, pending=None, exceptions=None):
         if n > MAX_NOTE_LINES:
             report(f"row {key} has {n} lines of notes (limit {MAX_NOTE_LINES})")
 
-    # Every present cell but Spec names audit entries that exist
-    # (system-map.md, "States"), and every line of the cells file names a
-    # present or partial cell.
+    # Every present or relative cell but Spec names audit entries that
+    # exist (system-map.md, "States"), and every line of the cells file
+    # names a present, relative or partial cell.
     state = map_cells(lines)
     texts = cell_texts(lines)
     audited = set()
@@ -303,7 +308,7 @@ def run(root, pending=None, exceptions=None):
         cell = f"{key} {prop}"
         cell_entries.setdefault(cell, []).extend(entries.split())
         s = state.get(cell, "")
-        if s in ("present", "partial"):
+        if s in DONE + ("partial",):
             named.add(cell)
         elif s == "":
             report(f"{CELLS} names {cell}, which the map does not have")
@@ -322,16 +327,16 @@ def run(root, pending=None, exceptions=None):
         if kinds != sorted(kinds, reverse=True):
             report(f"{CELLS} names {cell}'s certificates after another entry")
     for cell, s in state.items():
-        if s == "present" and not cell.endswith(" Spec") and cell not in named:
-            report(f"{cell} is present, but {CELLS} names no audit entry for it")
+        if s in DONE and not cell.endswith(" Spec") and cell not in named:
+            report(f"{cell} is {s}, but {CELLS} names no audit entry for it")
 
-    # A present Dec cell names one certificate, and a present Cons or Norm cell
+    # A present or relative Dec cell names one certificate, and a Cons or Norm cell
     # at least one, whose stated type is a record of LibCert for its
     # column, over its own system's judgment; a Dec certificate is
     # indexed only by an input record of LibCert (owner requests of
     # 2026-10-22 and 2026-11-16).
     dirs = row_dirs(lines)
-    for cell in sorted(c for c, s in state.items() if s == "present"):
+    for cell in sorted(c for c, s in state.items() if s in DONE):
         key, _, col = cell.rpartition(" ")
         if col not in CERT_COLUMNS or cell in exceptions:
             continue
@@ -381,11 +386,11 @@ def run(root, pending=None, exceptions=None):
                 elif said and certs and record not in heads:
                     report(f"{cell} says {word}, but names no {record} certificate")
     for cell in sorted(set(pending) | set(exceptions)):
-        if state.get(cell) != "present":
+        if state.get(cell) not in DONE:
             report(f"{cell} is in a certificate table, but the map says it is {state.get(cell, 'absent')}")
 
     # Inheriting rows (warnings only).
-    rank = {"present": 2, "partial": 1}
+    rank = {"present": 2, "relative": 2, "partial": 1}
     for row, base in INHERITS:
         for prop in PROPERTIES:
             b = state.get(f"{base} {prop}") or "absent"
