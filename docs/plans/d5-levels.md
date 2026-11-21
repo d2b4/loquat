@@ -20,10 +20,9 @@ Done parts: `git log -- theories/MLTTTarget/Levels`.
 - (l5) Toward a decider: D5's laws pushing a lift into a code former
   as polymorphic steps under a condition that `entails_k` decides
   (`LevelEntailComplete.v`'s `entails_k_iff`, for constraints with one
-  atom on each right side), and the comparison of lifts of neutral
-  codes by their gaps. Planned again on 2026-11-21 as the Dec cell's
+  atom on each right side; the steps are `LevelLiftSteps.v`'s
+  `PLiftStep`), and the comparison of lifts of neutral codes by their
+  gaps. Planned again on 2026-11-21 as the Dec cell's
   parts:
-  - (l5c) D5's laws pushing a lift into a code former, as polymorphic
-    steps under a condition the entailment decides.
   - (l5d) The comparison of lifts of neutral codes by their gaps, and
     the decider's statement, the Dec cell's certificate.
