@@ -58,12 +58,14 @@ being Tarski's; and λ carries its domain, as D5's does.
   other session through a backlog line while two sessions share the
   repository.
   - (i7b) Untyped reduction and normal forms: `Syntax/`'s
-    `UntypedReduction`, `UntypedReductionLemmas`, `NormalForms`,
-    `NormalFormsRen`, `NormalFormsCanonical` and `WeakeningLemmas`,
-    near-copies of D3's, and `Weakening`, `WeakeningSimpl`, `Context`
-    and `All`, identical. The family's cases: ι a reduction step, a
-    constructor a weak-head normal form, the eliminator neutral at a
-    neutral scrutinee.
+    `UntypedReduction`, `UntypedReductionLemmas`, `NormalFormsRen` and
+    `WeakeningLemmas`, near-copies of D3's, and `Weakening`,
+    `WeakeningSimpl`, `Context` and `All`, identical, whose lines go
+    into a file of D5-Ind's own. The family's cases: ι a reduction
+    step; the renaming of the family's normal forms. The library
+    attempt for normal forms over eliminator frames saved no line
+    (`scripts/near-copy-pairs.txt`); `WeakeningSimpl`'s `bsimpl` may
+    take `LibLogRel/Syntax/AsimplLaws.v`'s `asimpl_with`.
   - (i7c) The judgments, the Spec cell: `DeclarativeTyping.v`'s rules,
     D5's with the four of `Families/Rules.v`'s `FamilyRules`, over a
     signature that `Schema.v`'s check accepts; `DeclarativeInduction.v`,

@@ -25,3 +25,5 @@ not copied.
 | `MLTTTarget_Ind/AutoSubst/AstNotations.v` | adapted | `MLTTTarget/AutoSubst/AstNotations.v`, adapted from LogRel-Coq at `9ca549d`; the morphisms and `asimpl`'s rewriting steps taken from `LibLogRel/Syntax/AsimplLaws.v` since 2026-11-20, and the instances of `SubstitutionLaws` and `SubstFunctionLaws` moved here from `Extra.v` |
 | `MLTTTarget_Ind/AutoSubst/Extra.v` | adapted | `MLTTTarget/AutoSubst/Extra.v`, adapted from LogRel-Coq at `9ca549d`; decidable equality and the subterm relation left out; the instances of `SubstitutionLaws` and `SubstFunctionLaws` in `AstNotations.v` since 2026-11-20 |
 | `MLTTTarget_Ind/AutoSubst/FamilyInstances.v` | written | The instances of `MLTTTarget/Families/`'s classes of the three forms and of their laws under substitution at D5-Ind's terms |
+| `MLTTTarget_Ind/Syntax/NormalForms.v` | adapted | `MLTTTarget/Syntax/NormalForms.v`, adapted from LogRel-Coq at `9ca549d`; the family's cases written here |
+| `MLTTTarget_Ind/Syntax/NormalFormsCanonical.v` | adapted | `MLTTTarget/Syntax/NormalFormsCanonical.v`, adapted from LogRel-Coq at `9ca549d`; the family's cases written here |
