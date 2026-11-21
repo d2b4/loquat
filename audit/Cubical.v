@@ -2227,6 +2227,15 @@ From Loquat.CartesianTarget Require UaIdSym.
 Print Assumptions Loquat.CartesianTarget.UaIdSym.id_sym_typed.
 Print Assumptions Loquat.CartesianTarget.UaIdSym.id_sym_trefl.
 
+From Loquat.CartesianTarget Require UaIdSymSym UaPathRid.
+
+Print Assumptions Loquat.CartesianTarget.UaIdSymSym.id_sym_sym_typed.
+Print Assumptions Loquat.CartesianTarget.UaIdSymSym.id_sym_path_typed.
+Print Assumptions Loquat.CartesianTarget.UaPathRid.rid_round_typed.
+Print Assumptions Loquat.CartesianTarget.UaPathRid.rpath_round_typed.
+Print Assumptions Loquat.CartesianTarget.UaPathRid.contr_to_rid_typed.
+Print Assumptions Loquat.CartesianTarget.UaPathRid.contr_from_rid_typed.
+
 From Loquat.CartesianTarget Require Consistency ConsistencyEmpty.
 
 Print Assumptions Loquat.CartesianTarget.Consistency.consistency.
