@@ -333,10 +333,9 @@ Notes.
   statements. It departs from D2 also in substitution, by induction on
   derivations (decided 2026-10-19), and in soundness of algorithmic
   conversion, by uniqueness of types.
-- Its Dec decides the declarative judgments in `inhabited`: typing
-  under `inhabited` preconditions (decided 2026-10-20 by the batch that
-  made the intermediate tag an instance), conversion given the
-  derivations of its two sides.
+- Its Dec decides the judgments in `inhabited`, typing under
+  `inhabited` preconditions (decided 2026-10-20 by the batch that made
+  the intermediate tag an instance), conversion given both derivations.
 - D4 is D3's judgments over a context that begins with univalence and
   propositional resizing for each level up to a bound, as closed types
   of D3 assumed as variables (decided 2026-10-19 by the batch that
