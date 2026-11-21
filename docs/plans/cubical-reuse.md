@@ -350,7 +350,9 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
      times. Its parts:
      - (2c) The report: lines of the library files and instances
        against the copies' 2,392, the importers edited, the build
-       times, the fields per class; then the question to the owner,
+       times, the fields per class, and the lines of `NbeModel.v`
+       (330) and of each `NbeModelInstance.v` (275), over the line
+       guideline, which a sweep would split by class; then the question to the owner,
        with options (a) the sweep, (b) the identical pairs only, or
        stop, in `../process/decisions.md` and the backlog.
   Identical files that route (b) could not take in (p3), and files that
