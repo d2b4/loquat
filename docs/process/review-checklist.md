@@ -81,6 +81,11 @@ the scripts hold the lists. These are the parts a script cannot check.
   reach of a library edit is seen without a build (owner recommendation
   of 2026-11-16, item 9). No build runs only to measure it
   (`../standards/foundation-and-build.md`).
+- A new definition over a system's terms (an iterated former, an
+  operation on terms) is not one that a library its `Syntax/All.v`
+  exports already gives: search for it by name and by shape (the
+  `rocq-search` skill) before stating it, since a local definition
+  silently shadows the library's.
 - A feature that a second system now needs with the same statements
   has moved into a library, and a feature with one user names no other
   feature's constructors outside an interaction module.

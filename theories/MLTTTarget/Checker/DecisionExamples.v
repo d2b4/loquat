@@ -86,14 +86,12 @@ Fixpoint sums n :=
   | S n => tSumElim tUnit tUnit tNat (sums n) tZero (tInl tUnit tUnit tTt)
   end.
 
-(** The code of [ℕ → … → ℕ] with [n] arrows, a function of that type,
-    and [n] lifts of a code. *)
+(** The code of [ℕ → … → ℕ] with [n] arrows, and a function of that
+    type. *)
 Fixpoint cprods n :=
   match n with 0 => cNat 0 | S n => cProd (cNat 0) (cprods n) end.
 
 Fixpoint lams n := match n with 0 => tZero | S n => tLambda tNat (lams n) end.
-
-Fixpoint lifts n c := match n with 0 => c | S n => cLift (lifts n c) end.
 
 (** A context of [n] variables of type [ℕ], and [n] successors. *)
 Fixpoint nats n := match n with 0 => ε | S n => nats n ,, tNat end.
