@@ -114,7 +114,6 @@ identical theories/MLTTTarget/TypingProperties/DeclarativeBoundaries.v theories/
 identical theories/MLTTTarget/TypingProperties/Normalisation.v theories/MLTTUniverses/TypingProperties/Normalisation.v
 identical theories/MLTTTarget/TypingProperties/NormalisationType.v theories/MLTTUniverses/TypingProperties/NormalisationType.v
 identical theories/MLTTTarget/TypingProperties/SubstitutionConv.v theories/MLTTUniverses/TypingProperties/SubstitutionConv.v
-identical theories/MLTTTarget/TypingProperties/WeakeningCases.v theories/MLTTUniverses/TypingProperties/WeakeningCases.v
 identical theories/MLTTTarget/TypingProperties/WeakeningCasesUniv.v theories/MLTTUniverses/TypingProperties/WeakeningCasesUniv.v
 identical theories/MLTTTarget/TypingProperties/Stability.v theories/MLTTUniverses/TypingProperties/Stability.v
 identical theories/MLTTTarget/TypingProperties/DeepNormProperties.v theories/MLTTUniverses/TypingProperties/DeepNormProperties.v

@@ -8,7 +8,7 @@
     typing_wk of LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard, Pédrot
     and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/DeclarativeProperties.v at commit 9ca549d,
-    as adapted in MLTTTarget.TypingProperties.WeakeningCases.
+    as adapted in LibLogRel.WeakeningCasesSigId.
 
     System: MLTTTarget. Layer: syntactic metatheory.
 
@@ -17,7 +17,7 @@
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import DeclarativeTyping DeclarativeInstances.
-From Loquat.MLTTTarget.TypingProperties Require Import WeakeningCases.
+From Loquat.LibLogRel Require Import WeakeningCasesSigId.
 
 Import DeclarativeTypingData.
 

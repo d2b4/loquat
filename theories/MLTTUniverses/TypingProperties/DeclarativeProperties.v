@@ -6,10 +6,10 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/TypingProperties/DeclarativeProperties.v at commit 9ca549d.
     The cases for the terms and term conversions of Σ and identity types
-    are in MLTTUniverses.TypingProperties.WeakeningCases; the rest of
-    that file is in MLTTUniverses.TypingProperties.DeclarativeBoundaries
-    and MLTTUniverses.TypingProperties.WeakDeclarativeInstance. The
-    cases of the universes are in
+    are LibLogRel.WeakeningCasesSigId's, at the instance of its rules
+    given here; the rest of that file is in
+    MLTTUniverses.TypingProperties.DeclarativeBoundaries and
+    MLTTUniverses.TypingProperties.WeakDeclarativeInstance. The cases of the universes are in
     MLTTUniverses.TypingProperties.WeakeningCasesUniv.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
@@ -19,12 +19,25 @@
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTUniverses.Syntax Require Import All.
-From Loquat.MLTTUniverses Require Import GenericConsequences DeclarativeTyping
+From Loquat.MLTTUniverses Require Import GenericTyping GenericConsequences DeclarativeTyping
   DeclarativeInstances DeclarativeInduction.
-From Loquat.MLTTUniverses.TypingProperties Require Import WeakeningCases
+From Loquat.LibLogRel Require Import WeakeningCasesSigId.
+From Loquat.MLTTUniverses.TypingProperties Require Import
   WeakeningCasesUniv.
 
 Import DeclarativeTypingData.
+
+(** The declarative rules that LibLogRel's cases of Σ and identity
+    types apply. *)
+#[local] Instance WkSigIdRules_de : WkSigIdRules (term := term) (ta := de) :=
+  {| wkr_concons := @concons; wkr_wfId := @wftTypeId; wkr_var := @wfVar;
+     wkr_pair := @wfTermPair; wkr_fst := @wfTermFst; wkr_snd := @wfTermSnd;
+     wkr_refl := @wfTermRefl; wkr_idElim := @wfTermIdElim;
+     wkr_pairCong := @TermPairCong; wkr_pairEta := @TermPairEta;
+     wkr_fstCong := @TermFstCong; wkr_fstBeta := @TermFstBeta;
+     wkr_sndCong := @TermSndCong; wkr_sndBeta := @TermSndBeta;
+     wkr_reflCong := @TermReflCong; wkr_idElimCong := @TermIdElim;
+     wkr_idElimRefl := @TermIdElimRefl |}.
 
 (** ** Stability by weakening *)
 
