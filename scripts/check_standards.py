@@ -43,6 +43,7 @@ SYSTEM_IMPORTS = {
     "MLTTUniverses": "LibLogRel",
     "MLTTUnivalence": "MLTTUniverses LibLogRel",
     "MLTTTarget": "LibLogRel",
+    "MLTTTarget_Ind": "MLTTTarget LibLogRel",
     "MLTTSigmaId_WeakJ": "LibLogRel",
     "MLTTSigmaId_WeakJ_to_MLTTSigmaId": "MLTTSigmaId_WeakJ MLTTSigmaId LibLogRel",
     "MLTTTarget_to_CartesianTarget": "MLTTTarget CartesianTarget LibRen",

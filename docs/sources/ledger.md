@@ -27,6 +27,7 @@ The rows are kept in the files of `ledger/`, one per system:
 - [`ledger/MLTTUniverses.md`](ledger/MLTTUniverses.md): D3.
 - [`ledger/MLTTUnivalence.md`](ledger/MLTTUnivalence.md): D4.
 - [`ledger/MLTTTarget.md`](ledger/MLTTTarget.md): D5.
+- [`ledger/MLTTTarget_Ind.md`](ledger/MLTTTarget_Ind.md): D5-Ind.
 - [`ledger/MLTTSigmaId_WeakJ.md`](ledger/MLTTSigmaId_WeakJ.md): D2-W.
 - [`ledger/MLTTSigmaId_WeakJ_to_MLTTSigmaId.md`](ledger/MLTTSigmaId_WeakJ_to_MLTTSigmaId.md):
   the translation of D2-W into D2.

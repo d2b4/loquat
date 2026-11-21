@@ -29,10 +29,10 @@ element of the family into a universe `U l`, so the eliminator's type
 and each induction hypothesis's are decoded by `El`, D5's universes
 being Tarski's; and λ carries its domain, as D5's does.
 
-- (i7) The assembly, the row D5-Ind, in its own directory
-  `theories/MLTTTarget/Inductive/`, as D5-Sig's is `Signature/` and
-  D5-Lvl's `Levels/`; `Families/` keeps the feature generic over the
-  terms. Planned again on 2026-11-20, after (i6), by item 6 of the
+- (i7) The assembly, the row D5-Ind, in its own system directory
+  `theories/MLTTTarget_Ind/`, which imports `MLTTTarget` (decision of
+  2026-11-20 in `docs/process/decisions.md`); `Families/` keeps the
+  feature generic over the terms. Planned again on 2026-11-20, after (i6), by item 6 of the
   owner's decision of 2026-11-19 (`docs/process/decisions-archive.md`):
   of the D5 files the assembly needs, those whose statements a system
   owns and whose proofs only apply lemmas are converted to classes, the
@@ -57,14 +57,6 @@ being Tarski's; and λ carries its domain, as D5's does.
   attempt of at most two batches. Lines under `scripts/` go to the
   other session through a backlog line while two sessions share the
   repository.
-  - (i7a) The closed syntax: D5-Ind's terms, D5's formers with the
-    three forms; renaming and substitution and their laws; the
-    instances of `LibLogRel`'s `TermFormers` classes and of
-    `Schema.v`'s and `SchemaLaws.v`'s; the notations. D5's files:
-    `AutoSubst/`'s `Ast`, `AstComp`, `AstCompSubst`, `AstExt`,
-    `AstLaws` and `AstSubst`, near-copies of D3's, and `AstNotations`
-    and `Extra` and `Notations.v`, identical to D3's. D5-Ind's would be
-    near-copies of D5's, so its first batches are the library attempt.
   - (i7b) Untyped reduction and normal forms: `Syntax/`'s
     `UntypedReduction`, `UntypedReductionLemmas`, `NormalForms`,
     `NormalFormsRen`, `NormalFormsCanonical` and `WeakeningLemmas`,
@@ -79,7 +71,11 @@ being Tarski's; and λ carries its domain, as D5's does.
     `GenericTypingBundle.v` and `GenericTypingProperties.v`,
     near-copies of D3's; `GenericAll.v`, `GenericConsequences.v`,
     `GenericDeterminism.v`, `GenericTyping.v` and
-    `GenericTypingRenToWk.v`, identical.
+    `GenericTypingRenToWk.v`, identical, with the instances of
+    `LibLogRel`'s `TermFormers` classes that D5 gives in
+    `GenericTyping.v`; and `Notations.v`, identical to D5's, which
+    can take no new identical pair (`docs/standards/systems-and-layers.md`),
+    so its lines go into a file of D5-Ind's own.
   - (i7d) Stab, weakening and substitution: `TypingProperties/`'s
     `WeakeningCases`, `WeakeningCasesUniv`, `ConvCtx`, `Boundary`,
     `DeclarativeBoundaries`, `SubstitutionConv` and `Stability`,
@@ -141,7 +137,9 @@ being Tarski's; and λ carries its domain, as D5's does.
   - (i7g) Dec: the `Algorithmic*` files (`ConvCompleteness`,
     `DeepNormalisation`, `IntermediateData` and `AlgorithmicInstances`
     identical to D3's, the others near-copies) and `Checker/`, planned
-    when (i7f) lands.
+    when (i7f) lands, with the decidable equality of terms, which
+    Equations does not derive for the family forms' lists
+    (`MLTTTarget_Ind/AutoSubst/Extra.v`).
   - (i7h) Cons: `TypingProperties/Consistency.v`, planned with (i7g).
 
 Not planned: mutual and nested families, and argument types depending

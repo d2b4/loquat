@@ -270,6 +270,7 @@ two together.
 | `MLTTUniverses` | `LibLogRel` |
 | `MLTTUnivalence` | `MLTTUniverses`, `LibLogRel` |
 | `MLTTTarget` | `LibLogRel` |
+| `MLTTTarget_Ind` | `MLTTTarget` (its feature `Families/`, the schema of inductive families), `LibLogRel` |
 | `MLTTSigmaId_WeakJ` | `LibLogRel` |
 | `MLTTSigmaId_WeakJ_to_MLTTSigmaId` | `MLTTSigmaId_WeakJ`, `MLTTSigmaId` and `LibLogRel`, as a translation |
 | `MLTTTarget_to_CartesianTarget` | `MLTTTarget` and `CartesianTarget`, as a translation, and `LibRen` (C5's renamings) |

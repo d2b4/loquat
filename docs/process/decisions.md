@@ -79,6 +79,41 @@ Each plan states the choice. The reasons are the entries below, or,
 for a line naming only dates, the entries of those dates in
 [decisions-archive.md](decisions-archive.md).
 
+- 2026-11-20, [`../plans/d5-families.md`](../plans/d5-families.md),
+  part (i7): where D5-Ind's assembly lives. Options: (a)
+  `theories/MLTTTarget/Inductive/`, as the plan said, beside D5-Sig's
+  `Signature/` and D5-Lvl's `Levels/`; (b) a system directory of its
+  own, `theories/MLTTTarget_Ind/`, importing `MLTTTarget`. Chosen: (b).
+  D5-Ind's closed syntax restates D5's names for its own term type,
+  which D5-Sig and D5-Lvl do not, and `scripts/check_standards.py`
+  fails a name declared in two files of one system and a statement
+  stated twice in one system: under (a) the first files failed 65
+  statement checks and the name checks of their instances. The standard
+  "Variants are systems" (`../standards/systems-and-layers.md`) also
+  gives a variant its own directory. Reversing it moves the directory
+  and its import paths, and stops being cheap as (i7b) onward build on
+  it. Decided under the reversible-decision rule; the owner may
+  overturn it.
+
+- 2026-11-20, [`../plans/d5-families.md`](../plans/d5-families.md),
+  part (i7a): the library attempt for D5-Ind's σ-calculus laws, which
+  case on the syntax (owner decision of 2026-11-19, item 6: per-former
+  cases and a dispatcher in each system). Tried on a scratch copy for
+  extensionality of renaming: a class of each former's renaming
+  clause, a library lemma per former giving its case, and D5-Ind's
+  fixpoint dispatching Π's and natrec's cases to them. It compiled;
+  each dispatcher branch kept the length of the generated congruence
+  term it replaced (4 and 5 lines), and the library added 4 to 5 lines
+  per former and law, with a clause class per former and operation,
+  about 1,300 lines for 41 formers and 8 laws, saving no line in any
+  system. Chosen: a boundary, D5-Ind's laws written as D5's are, each
+  pair listed in `scripts/near-copy-pairs.txt`. Reversing it is the
+  library and three systems' dispatchers; it stays cheap until
+  D5-Ind's later layers build on these files. (i7b)'s
+  files, which also case on the syntax, make their own attempt; this
+  entry leaves when (i7b) lands. Decided under the reversible-decision
+  rule; the owner may overturn it.
+
 - 2026-11-20, [`../plans/d4-d5-cons.md`](../plans/d4-d5-cons.md),
   part (t): how the translation of D5 into C5 sends identity types.
   D5's J is based at the left end, its motive over `y` and
