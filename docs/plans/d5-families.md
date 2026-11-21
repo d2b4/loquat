@@ -58,15 +58,12 @@ being Tarski's; and λ carries its domain, as D5's does.
   other session through a backlog line while two sessions share the
   repository.
   - (i7b) Untyped reduction and normal forms: `Syntax/`'s
-    `UntypedReductionLemmas`, `NormalFormsRen` and `WeakeningLemmas`,
-    near-copies of D3's, and `Weakening`, `WeakeningSimpl` and `All`,
-    identical, whose lines go into a file of D5-Ind's own. The
-    family's cases: the renaming of the family's normal forms and of
-    the ι-step's reduct. The library attempts for normal forms over
-    eliminator frames, and for the reduction over a system's frames
-    and steps, saved no line (`scripts/near-copy-pairs.txt`);
-    `WeakeningSimpl`'s `bsimpl` may take
-    `LibLogRel/Syntax/AsimplLaws.v`'s `asimpl_with`. D5-Ind's
+    `UntypedReductionLemmas` and `WeakeningLemmas`, near-copies of
+    D3's, and `All`, identical, whose lines go into a file of D5-Ind's
+    own. The family's case: the renaming of the ι-step's reduct. The
+    library attempts for normal forms over eliminator frames, and for
+    the reduction over a system's frames and steps, saved no line
+    (`scripts/near-copy-pairs.txt`). D5-Ind's
     judgments read the global signature as a class, `Notations.v`'s
     `Signature`, from their context (decision of 2026-11-20 in
     `docs/process/decisions.md`), and the ι-step reduces to

@@ -26,6 +26,7 @@ not copied.
 | `MLTTTarget_Ind/AutoSubst/Extra.v` | adapted | `MLTTTarget/AutoSubst/Extra.v`, adapted from LogRel-Coq at `9ca549d`; decidable equality and the subterm relation left out; the instances of `SubstitutionLaws` and `SubstFunctionLaws` in `AstNotations.v` since 2026-11-20 |
 | `MLTTTarget_Ind/AutoSubst/FamilyInstances.v` | written | The instances of `MLTTTarget/Families/`'s classes of the three forms and of their laws under substitution at D5-Ind's terms |
 | `MLTTTarget_Ind/Syntax/NormalForms.v` | adapted | `MLTTTarget/Syntax/NormalForms.v`, adapted from LogRel-Coq at `9ca549d`; the family's cases written here |
-| `MLTTTarget_Ind/Syntax/NormalFormsCanonical.v` | adapted | `MLTTTarget/Syntax/NormalFormsCanonical.v`, adapted from LogRel-Coq at `9ca549d`; the family's cases written here |
+| `MLTTTarget_Ind/Syntax/NormalFormsCanonical.v` | adapted | `MLTTTarget/Syntax/NormalFormsCanonical.v` and `MLTTTarget/Syntax/NormalFormsRen.v`, adapted from LogRel-Coq at `9ca549d`; the family's cases written here |
 | `MLTTTarget_Ind/Notations.v` | adapted | `MLTTTarget/Notations.v` and `MLTTTarget/Syntax/Context.v`, adapted from LogRel-Coq at `9ca549d`; the class of the signature written here |
 | `MLTTTarget_Ind/Syntax/UntypedReduction.v` | adapted | `MLTTTarget/Syntax/UntypedReduction.v`, adapted from LogRel-Coq at `9ca549d`; the family's cases written here |
+| `MLTTTarget_Ind/Syntax/Weakening.v` | adapted | `MLTTTarget/Syntax/Weakening.v` and `MLTTTarget/Syntax/WeakeningSimpl.v`, adapted from LogRel-Coq at `9ca549d`; `bsimpl` by `LibLogRel/Syntax/AsimplLaws.v`'s `asimpl_with` |
