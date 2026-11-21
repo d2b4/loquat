@@ -323,7 +323,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeKanPiLaws.v` | written | C4's `NbeKanPiLaws.v` |
 | `CartesianTarget/NbeKanValid.v` | written | C4's `NbeKanValid.v` |
 | `CartesianTarget/NbeKanValidDsubst.v` | written | C4's `NbeKanValidDsubst.v` |
-| `CartesianTarget/NbeLineInstance.v` | written | C4's `NbeLineInstance.v` |
+| `CartesianTarget/NbeLineInstance.v` | written | C4's `NbeLineInstance.v`; LibCubical's `NbeKanRel.v`, at C5's instances and derivations |
 | `CartesianTarget/NbeNeLayers.v` | written | C4's `NbeNeLayers.v` |
 | `CartesianTarget/NbeSemCodesGlue.v` | written | C4's `NbeSemCodesGlue.v` |
 | `CartesianTarget/NbeSemGlue.v` | written | C4's `NbeSemGlue.v` |

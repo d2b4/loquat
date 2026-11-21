@@ -262,7 +262,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanWeak.v` | written | C3's `NbeKanWeak.v`, with the hypotheses of C4's `cper_glue_at` (`NbeKanWglue.v`) |
 | `CartesianUniverses/NbeKanGlueUng.v` | written | C3's `NbeKanGlueUng.v`, reading the interchange clause by inverting `teq_glue` |
 | `CartesianUniverses/NbeKanIcomPrem.v` | written | C3's `NbeKanIcomPrem.v` |
-| `CartesianUniverses/NbeLineInstance.v` | written | C3's `NbeLineInstance.v` |
+| `CartesianUniverses/NbeLineInstance.v` | written | C3's `NbeLineInstance.v`; LibCubical's `NbeKanRel.v`, at C4's instances and derivations |
 | `CartesianUniverses/NbeKanIcomB.v` | written | C3's `NbeKanIcomB.v` |
 | `CartesianUniverses/NbeKanIcomTube.v` | written | C3's `NbeKanIcomTube.v` |
 | `CartesianUniverses/NbeKanIcomFib.v` | written | C3's `NbeKanIcomFib.v`, with the clause of C4's relation at Σ on second projections, by `cper_kripke` |
