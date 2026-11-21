@@ -11,8 +11,9 @@
     MLTTTarget.TypingProperties.DeclarativeBoundaries and
     MLTTTarget.TypingProperties.WeakDeclarativeInstance. The cases of
     the universes are LibLogRel.WeakeningCasesUniv's, at the instance of
-    its rules given here, and those of booleans and sums are in
-    MLTTTarget.TypingProperties.WeakeningCasesSum.
+    its rules given here, and those of the unit type, booleans and sums
+    LibLogRel.WeakeningCasesSum's, at the instance of its rules given
+    here.
 
     System: MLTTTarget. Layer: syntactic metatheory.
 
@@ -23,8 +24,8 @@ From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericTyping GenericConsequences DeclarativeTyping
   DeclarativeInstances DeclarativeInduction.
-From Loquat.LibLogRel Require Import WeakeningCasesSigId WeakeningCasesUniv.
-From Loquat.MLTTTarget.TypingProperties Require Import WeakeningCasesSum.
+From Loquat.LibLogRel Require Import WeakeningCasesSigId WeakeningCasesUniv
+  WeakeningCasesSum.
 
 Import DeclarativeTypingData.
 
@@ -55,6 +56,31 @@ Import DeclarativeTypingData.
      wku_csigCong := @TermcSigCong; wku_cidCong := @TermcIdCong;
      wku_cliftCong := @TermcLiftCong; wku_cliftProd := @TermcLiftProd;
      wku_cliftSig := @TermcLiftSig; wku_cliftId := @TermcLiftId |}.
+
+(** The formers of the unit type, booleans and sums, as
+    GenericTypingProperties gives them, and the declarative rules that
+    LibLogRel's cases of these types apply. *)
+#[local] Hint Extern 0 (SumFormers.HasUnit _) => exact tUnit : typeclass_instances.
+#[local] Hint Extern 0 (SumFormers.HasTt _) => exact tTt : typeclass_instances.
+#[local] Hint Extern 0 (SumFormers.HasBool _) => exact tBool : typeclass_instances.
+#[local] Hint Extern 0 (SumFormers.HasTrue _) => exact tTrue : typeclass_instances.
+#[local] Hint Extern 0 (SumFormers.HasFalse _) => exact tFalse : typeclass_instances.
+#[local] Hint Extern 0 (SumFormers.HasBoolElim _) => exact tBoolElim : typeclass_instances.
+#[local] Hint Extern 0 (SumFormers.HasSum _) => exact tSum : typeclass_instances.
+#[local] Hint Extern 0 (SumFormers.HasInl _) => exact tInl : typeclass_instances.
+#[local] Hint Extern 0 (SumFormers.HasInr _) => exact tInr : typeclass_instances.
+#[local] Hint Extern 0 (SumFormers.HasSumElim _) => exact tSumElim : typeclass_instances.
+
+#[local] Instance WkSumRules_de : WkSumRules (term := term) (ta := de) :=
+  {| wks_bool := @wfTypeBool; wks_sum := @wfTypeSum;
+     wks_boolElim := @wfTermBoolElim; wks_inl := @wfTermInl;
+     wks_inr := @wfTermInr; wks_sumElim := @wfTermSumElim;
+     wks_sumCong := @TypeSumCong; wks_unitEta := @TermUnitEta;
+     wks_boolElimCong := @TermBoolElimCong;
+     wks_boolElimTrue := @TermBoolElimTrue;
+     wks_boolElimFalse := @TermBoolElimFalse; wks_inlCong := @TermInlCong;
+     wks_inrCong := @TermInrCong; wks_sumElimCong := @TermSumElimCong;
+     wks_sumElimInl := @TermSumElimInl; wks_sumElimInr := @TermSumElimInr |}.
 
 (** ** Stability by weakening *)
 

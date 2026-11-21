@@ -10,13 +10,14 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Syntax/Weakening.v at commit 9ca549d. This file is its last
-    part. wk_boolElim and wk_sumElim are written
-    here. Since 2026-11-04 wk_prod, wk_lam,
+    part. Since 2026-11-04 wk_prod, wk_lam,
     wk_sig, wk_pair, wk_fst, wk_snd, wk_Id, wk_refl and wk_idElim are
     LibLogRel.Syntax.PiLaws's and LibLogRel.Syntax.SigIdLaws's, named
     here, and wk_arr and wk_comp, which nothing used, are deleted.
     Since 2026-11-21 wk_cprod and wk_csig, written here before, are
-    LibLogRel.Syntax.CodeLaws's, named here.
+    LibLogRel.Syntax.CodeLaws's, and wk_boolElim and wk_sumElim, written
+    here before, LibLogRel.Syntax.SumLaws's, named here at the instance
+    of its laws written here.
 
     System: MLTTTarget. Layer: syntax.
 
@@ -29,6 +30,7 @@ From Loquat.MLTTTarget.AutoSubst Require Import Extra.
 From Loquat.MLTTTarget.Syntax Require Import NormalForms NormalFormsCanonical NormalFormsRen Weakening WeakeningSimpl.
 From Loquat.LibLogRel.Syntax Require Export WellWeakeningLemmas.
 From Loquat.LibLogRel.Syntax Require Export WeakeningSubstLemmas.
+From Loquat.LibLogRel.Syntax Require Import SumLaws.
 
 (** The generic lemmas with these terms filled in, so that rewriting
     with them finds the renaming of these terms. *)
@@ -166,12 +168,19 @@ Notation wk_csig :=
   (@Loquat.LibLogRel.Syntax.CodeLaws.wk_csig term Ren_term tEl cProd cSig cId
      CodeLaws_term).
 
-Lemma wk_boolElim {P ht hf b Δ Γ} (ρ : Δ ≤ Γ) :
-  tBoolElim P⟨wk_up tBool ρ⟩ ht⟨ρ⟩ hf⟨ρ⟩ b⟨ρ⟩ = (tBoolElim P ht hf b)⟨ρ⟩.
-Proof. now bsimpl. Qed.
+(** These terms satisfy the laws of renaming through the unit type, the
+    booleans and sums, by computation. *)
+#[global] Instance SumLaws_term : SumLaws (term := term) (Unit := tUnit)
+  (Tt := tTt) (Bool := tBool) (BTrue := tTrue) (BFalse := tFalse)
+  (BoolElim := tBoolElim) (Sum := tSum) (Inl := tInl) (Inr := tInr)
+  (SumElim := tSumElim).
+Proof. split; reflexivity. Qed.
 
-Lemma wk_sumElim {A B P hl hr s Δ Γ} (ρ : Δ ≤ Γ) :
-  tSumElim A⟨ρ⟩ B⟨ρ⟩ P⟨wk_up (tSum A B) ρ⟩ hl⟨wk_up A ρ⟩ hr⟨wk_up B ρ⟩ s⟨ρ⟩
-  = (tSumElim A B P hl hr s)⟨ρ⟩.
-Proof. now bsimpl. Qed.
+Notation wk_boolElim :=
+  (@Loquat.LibLogRel.Syntax.SumLaws.wk_boolElim term Ren_term tUnit tTt tBool
+     tTrue tFalse tBoolElim tSum tInl tInr tSumElim SumLaws_term).
+
+Notation wk_sumElim :=
+  (@Loquat.LibLogRel.Syntax.SumLaws.wk_sumElim term Ren_term tUnit tTt tBool
+     tTrue tFalse tBoolElim tSum tInl tInr tSumElim SumLaws_term).
 

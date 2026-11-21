@@ -16,7 +16,8 @@
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Syntax/Weakening.v at commit 9ca549d, as D5's file's header
     and ledger row record. The family's lemmas are written here. D5's
-    wk_cprod and wk_csig are LibLogRel.Syntax.CodeLaws's since
+    wk_cprod and wk_csig are LibLogRel.Syntax.CodeLaws's, and its
+    wk_boolElim and wk_sumElim LibLogRel.Syntax.SumLaws's, since
     2026-11-21.
 
     System: MLTTTarget_Ind. Layer: syntax.
@@ -156,15 +157,6 @@ Notation wk_idElim :=
   (@Loquat.LibLogRel.Syntax.SigIdLaws.wk_idElim term Ren_term Subst_term
      RenamingLaws_term tRel tSig tPair tFst tSnd tId tRefl tIdElim
      SigIdLaws_term).
-
-Lemma wk_boolElim {P ht hf b Δ Γ} (ρ : Δ ≤ Γ) :
-  tBoolElim P⟨wk_up tBool ρ⟩ ht⟨ρ⟩ hf⟨ρ⟩ b⟨ρ⟩ = (tBoolElim P ht hf b)⟨ρ⟩.
-Proof. now bsimpl. Qed.
-
-Lemma wk_sumElim {A B P hl hr s Δ Γ} (ρ : Δ ≤ Γ) :
-  tSumElim A⟨ρ⟩ B⟨ρ⟩ P⟨wk_up (tSum A B) ρ⟩ hl⟨wk_up A ρ⟩ hr⟨wk_up B ρ⟩ s⟨ρ⟩
-  = (tSumElim A B P hl hr s)⟨ρ⟩.
-Proof. now bsimpl. Qed.
 
 (** The family's forms under a weakening. *)
 

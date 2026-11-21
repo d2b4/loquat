@@ -9,8 +9,9 @@
     subst1_ren_wk_up, subst_ren_wk_up2, subst_ren_subst_mixed,
     subst_ren_subst_mixed2, wk_up_ren_subst, shift_subst_scons,
     shift_subst1, var0_wk1_id, eq_subst_scons, wk1_subst and ren_subst;
-    subst_scons_wk_id, its converse at the identity weakening, is
-    written here. Moved here from the copies of Syntax/WeakeningLemmas.v in MLTT,
+    subst_scons_wk_id, its converse at the identity weakening, and
+    subst_shift_ren_wk_up, for the branches of the eliminator of sums,
+    are written here. Moved here from the copies of Syntax/WeakeningLemmas.v in MLTT,
     MLTTSigmaId, MLTTSigmaId_WeakJ, MLTTUniverses and MLTTTarget, with
     the terms, their renaming, substitution and variables, and the laws
     of renaming and substitution made section variables; the variables
@@ -88,6 +89,12 @@ Proof. subst_pointwise. Qed.
 
 Lemma shift_subst_scons {B a Γ Δ} (ρ : Δ ≤ Γ) :
   B⟨↑⟩[a .: ρ >> ids] = B⟨ρ⟩.
+Proof. subst_pointwise. Qed.
+
+(** A term substituted for the first variable, keeping the others,
+    under a weakening lifted past one binder. *)
+Lemma subst_shift_ren_wk_up {Γ Δ P A B t} (ρ : Γ ≤ Δ) :
+  P[t .: ↑ >> ids]⟨wk_up A ρ⟩ = P⟨wk_up B ρ⟩[t⟨wk_up A ρ⟩ .: ↑ >> ids].
 Proof. subst_pointwise. Qed.
 
 (** [SubstLemmas.shift_one_eq], with the substitution and lifting
