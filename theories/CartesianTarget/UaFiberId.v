@@ -1,6 +1,6 @@
 (** Part (u5b3) of docs/plans/d4-d5-cons.md, in C5: the fibre
     of [f] over [b] by identity types, [Σ (x : T), Id B (f x) b], D5's
-    translated ([hfiber_id]), its family at an element, its renaming,
+    with its ends kept ([hfiber_id]), its family at an element, its renaming,
     its well-formedness, the parts and pairs of it and of the fibre by
     paths.
     Source: Written here, following Cohen, Coquand, Huber and Mörtberg,
@@ -8,7 +8,7 @@
     axiom, arXiv 1611.02108v1, §9.1 (p. 24): the identity
     types and the path types of a type are equivalent, so that a type is
     contractible by paths if, and only if, it is by identity types; here
-    for the fibres of a function, the translation of D5's.
+    for the fibres of a function, D5's with their ends kept.
     System: CartesianTarget. Layer: syntactic metatheory.
     License: MIT. *)
 From Loquat.CartesianTarget Require Import WeakGlueTyping UaRetract.
@@ -16,7 +16,7 @@ Import Loquat.CartesianTarget.RowWeakGlueTyping.R.
 
 (** * Fibres by identity types *)
 
-(** D5's fibre [Σ (x : T), Id B (f x) b] translated. *)
+(** D5's fibre [Σ (x : T), Id B (f x) b], its ends kept. *)
 Definition hfiber_id (T B : ty) (f b : tm) : ty :=
   TSigma T (TId (ty_ren S B) (app (tm_ren S f) (var 0)) (tm_ren S b)).
 

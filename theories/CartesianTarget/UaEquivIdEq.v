@@ -7,7 +7,7 @@
     Source: Written here, following Cohen, Coquand, Huber and Mörtberg,
     Cubical Type Theory: a constructive interpretation of the univalence
     axiom, arXiv 1611.02108v1, §9.1 (p. 24): the identity types, in
-    which D5's [isContr] and [Equiv] are translated here.
+    which D5's [isContr] and [Equiv] are read here, their ends kept.
     System: CartesianTarget. Layer: syntactic metatheory.
     License: MIT. *)
 From Loquat.CartesianTarget Require Import WeakGlueTyping UaPathId UaRetract UaFiberId UaEquivId UaEquivIdSig.

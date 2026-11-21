@@ -5,14 +5,14 @@
     converse, each a retract of the other ([fib_contr_paths],
     [fib_contr_to_id], [fib_contr_of_id]); and so maps both ways
     between C5's [is_equiv f] and [is_equiv_id f], D5's [isEquiv f]
-    translated ([is_equiv_to_id], [is_equiv_of_id],
+    with its ends kept ([is_equiv_to_id], [is_equiv_of_id],
     [is_equiv_to_id_typed], [is_equiv_of_id_typed]).
     Source: Written here, following Cohen, Coquand, Huber and Mörtberg,
     Cubical Type Theory: a constructive interpretation of the univalence
     axiom, arXiv 1611.02108v1, §9.1 (p. 24): the identity
     types and the path types of a type are equivalent, so that a type is
     contractible by paths if, and only if, it is by identity types; here
-    for the fibres of a function, the translation of D5's.
+    for the fibres of a function, D5's with their ends kept.
     System: CartesianTarget. Layer: syntactic metatheory.
     License: MIT. *)
 From Loquat.CartesianTarget Require Import WeakGlueTyping UaPathId UaRetract UaFiberId UaFiberMaps UaFiberRound.
@@ -114,11 +114,11 @@ Proof.
 Qed.
 
 (** D5's [isEquiv f], [Π (b : B), isContr (Σ (x : T), Id B (f x) b)],
-    translated. *)
+    its ends kept. *)
 Definition is_equiv_id (T B : ty) (f : tm) : ty :=
   TPi B (contr_id (hfiber_id (ty_ren S T) (ty_ren S B) (tm_ren S f) (var 0))).
 
-(** C5's [is_equiv f] to its translation, fibre by fibre. *)
+(** C5's [is_equiv f] to [is_equiv_id f], fibre by fibre. *)
 Definition is_equiv_to_id (T B : ty) (f p : tm) : tm :=
   lam (fib_contr_to_id (ty_ren S T) (ty_ren S B) (tm_ren S f) (var 0) (app (tm_ren S p) (var 0))).
 
@@ -143,7 +143,7 @@ Proof.
   apply Typing.T_lam; [exact HB | exact (Presupposition.has_ty_wf_ty _ _ _ _ Hb) | exact Hb].
 Qed.
 
-(** The translation of [is_equiv f] back to C5's, fibre by fibre. *)
+(** [is_equiv_id f] back to C5's [is_equiv f], fibre by fibre. *)
 Definition is_equiv_of_id (T B : ty) (f q : tm) : tm :=
   lam (fib_contr_of_id (ty_ren S T) (ty_ren S B) (tm_ren S f) (var 0) (app (tm_ren S q) (var 0))).
 

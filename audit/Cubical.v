@@ -2222,6 +2222,11 @@ Print Assumptions Loquat.CartesianTarget.UaEquivIdContr.equiv_id_line_typed.
 Print Assumptions Loquat.CartesianTarget.UaEquivIdContr.equiv_id_sig_contr_typed.
 Print Assumptions Loquat.CartesianTarget.UaEquivIdContr.ua_id_typed.
 
+From Loquat.CartesianTarget Require UaIdSym.
+
+Print Assumptions Loquat.CartesianTarget.UaIdSym.id_sym_typed.
+Print Assumptions Loquat.CartesianTarget.UaIdSym.id_sym_trefl.
+
 From Loquat.CartesianTarget Require Consistency ConsistencyEmpty.
 
 Print Assumptions Loquat.CartesianTarget.Consistency.consistency.

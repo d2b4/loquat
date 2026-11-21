@@ -1,5 +1,5 @@
-(** Part (u5b5) of docs/plans/d4-d5-cons.md, in C5: the image of D5's
-    [UA l] as a closed term ([ua_id], [ua_id_typed]). Along a path in
+(** Part (u5b5) of docs/plans/d4-d5-cons.md, in C5: D5's [UA l],
+    its ends kept, as a closed term ([ua_id], [ua_id_typed]). Along a path in
     [equiv_sig] from [x] to [z], the line of its codes and functions
     with a proof by identity types extended by UaIdExt.v's
     [is_equiv_id_ext] from the given proofs at the ends ([equiv_id_line],
@@ -14,7 +14,7 @@
     [(X : U) × Equiv A X] is contractible, and §9.1 (p. 24), the identity
     types. Differences: [A] is the decoding of a code [b] at a level
     [l]; equivalences have their fibres and contractibility by identity
-    types, D5's translated, and the contraction is UaEquivSigLeft.v's
+    types, D5's with their ends kept, and the contraction is UaEquivSigLeft.v's
     by paths, mapped to them and corrected at its ends.
     System: CartesianTarget. Layer: syntactic metatheory.
     License: MIT. *)
@@ -212,7 +212,8 @@ Proof.
 Qed.
 
 (** D5's [UA l], [Π (A : U l), isContr (Σ (X : U l), Equiv (El A) (El X))],
-    translated. *)
+    its ends kept; its image under the translation, which exchanges
+    them, is part (t5)'s. *)
 Example equiv_id_sig_var l : equiv_id_sig l (var 0) = TSigma (TU l) (equiv_id (TEl (var 1)) (TEl (var 0))).
 Proof. reflexivity. Qed.
 

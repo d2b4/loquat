@@ -159,6 +159,31 @@ for a line naming only dates, the entries of those dates in
   once (t4) lands. Decided under the reversible-decision rule; the
   owner may overturn it.
 
+- 2026-11-20, [`../plans/d4-d5-cons.md`](../plans/d4-d5-cons.md),
+  part (t5): how the image of D5's `UA l` is inhabited in C5. C5's
+  `ua_id l` (part (u5b5)) has `UA l`'s type with the ends of its
+  identity types kept, but the entry above sends D5's `Id A x y` to
+  C5's `TId A y x`, so `tr_ty (UA l)` is that type with every
+  identity's ends exchanged (checked on the normal forms of both: they
+  agree once the ends are swapped). Options: (a) C5's layer of
+  univalence by identity types (`contr_id`, `hfiber_id` and the files
+  above them, about 1,500 lines) restated in place with the ends
+  exchanged, which replaces `ua_id_typed` and the other audited
+  statements of those files, 16 in all; (b) that layer kept, and a reversed one built beside it
+  through a symmetry of C5's identity types by J (`UaIdSym.v`), whose
+  round trip is joined to the identity by a path, reading the path
+  core unchanged; (c) maps between the two orientations at
+  `Σ (X : U l), Equiv A X`, which need `isEquiv f` to be a proposition
+  by identity types, a proof the core avoided (the archive's
+  entry of 2026-11-20 on the route of (u5b)). Chosen: (b). Why: (a)
+  removes audited headline theorems, which rule 4 of
+  `selecting-work.md` leaves to the owner; (c) needs the most new
+  proof; (b) adds files and changes no landed statement. The headers
+  of the layer kept now say "its ends kept" where they said
+  "translated". Reversing it costs the parts (t5a) onward; it stops
+  being cheap once (t5d) lands. Decided under the reversible-decision
+  rule; the owner may overturn it.
+
 - 2026-11-20, [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md),
   (p6)'s item 2, the trial: how a rung reads a library file stated over
   classes. Options: (a) the library's names, resolved at the rung's

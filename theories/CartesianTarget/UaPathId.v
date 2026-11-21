@@ -4,7 +4,11 @@
     type as a path, by J at the motive [Path (fst x) a1] over the
     singleton ([id_to_path], [id_to_path_typed]); and a proof of
     contractibility by paths as one by identity types, D5's [isContr]
-    translated ([contr_to_id], [contr_to_id_typed]).
+    with its ends kept ([contr_to_id], [contr_to_id_typed]). Here and in
+    the files built on this one, "its ends kept" means D5's [Id A x y]
+    read as C5's [Id A x y]; the translation of D5 into C5 exchanges
+    the ends (MLTTTarget_to_CartesianTarget/Translation.v), so it sends
+    these types to their reversed forms.
 
     Source: Written here, following Cohen, Coquand, Huber and Mörtberg,
     Cubical Type Theory: a constructive interpretation of the univalence
@@ -162,7 +166,7 @@ Qed.
 
 (** * Contractibility by identity types *)
 
-(** D5's [isContr T] translated: [Σ (x : T), Π (y : T), Id T x y]. *)
+(** D5's [isContr T], its ends kept: [Σ (x : T), Π (y : T), Id T x y]. *)
 Definition contr_id (T : ty) : ty :=
   TSigma T (TPi (ty_ren S T) (TId (ty_ren S (ty_ren S T)) (var 1) (var 0))).
 

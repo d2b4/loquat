@@ -4,9 +4,9 @@
     element [path_to_id] of [contr_line]'s path, which is
     [id_to_path q] where [a] holds, composed along [id_round q], so
     that it is [q] where [a] holds ([id_ext], [id_ext_typed]). Then at
-    [Σ], the translation of D5's [isContr] ([contr_id_ext],
-    [contr_id_ext_typed]), pointwise ([pi_contr_id_ext]), and at the
-    translation of D5's [isEquiv f], given C5's [is_equiv f]
+    [Σ], D5's [isContr] with its ends kept ([contr_id_ext],
+    [contr_id_ext_typed]), pointwise ([pi_contr_id_ext]), and at
+    D5's [isEquiv f] with its ends kept, given C5's [is_equiv f]
     ([is_equiv_id_ext], [is_equiv_id_ext_typed]), as UaContrProp.v
     does by paths.
     Source: Written here, following Cohen, Coquand, Huber and Mörtberg,
@@ -188,7 +188,7 @@ Proof.
   apply Typing.T_lam; [exact HB | exact (Presupposition.has_ty_wf_ty _ _ _ _ Hb) | exact Hb].
 Qed.
 
-(** At the translated [isEquiv]: a partial proof extended, given C5's
+(** At D5's [isEquiv], its ends kept: a partial proof extended, given C5's
     [is_equiv f]. *)
 Definition is_equiv_id_ext (T B : ty) (f p : tm) (a : cof) (w : tm) : tm :=
   pi_contr_id_ext (hfiber_id (ty_ren S T) (ty_ren S B) (tm_ren S f) (var 0)) (is_equiv_paths_id T B f p) a w.
