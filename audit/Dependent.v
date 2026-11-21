@@ -642,13 +642,16 @@ Print Assumptions Loquat.MLTTTarget.Funext.ty_funext_axiom.
 Print Assumptions Loquat.MLTTTarget.ExamplesFunext.ty_funext_axiom_nat.
 Print Assumptions Loquat.MLTTTarget.ExamplesFunext.ty_funext_unit_family.
 
-From Loquat.MLTTTarget Require ExcludedMiddle ExcludedMiddleResize.
+From Loquat.MLTTTarget Require ExcludedMiddle ExcludedMiddleResize
+  ExcludedMiddleCons.
 
 Print Assumptions Loquat.MLTTTarget.ExcludedMiddle.wfc_lem_axioms.
 Print Assumptions Loquat.MLTTTarget.ExcludedMiddle.ty_lem_ua_axiom.
 Print Assumptions Loquat.MLTTTarget.ExcludedMiddle.ty_lem_axiom.
 Print Assumptions Loquat.MLTTTarget.ExcludedMiddleResize.ty_lem_resize.
 Print Assumptions Loquat.MLTTTarget.ExcludedMiddleResize.ty_lem_resize_axiom.
+Print Assumptions Loquat.MLTTTarget.ExcludedMiddleCons.well_resize_subst.
+Print Assumptions Loquat.MLTTTarget.ExcludedMiddleCons.no_empty_axioms_of_lem_axioms.
 
 (** * D5-Sig, a global signature over D5 *)
 
@@ -1257,6 +1260,7 @@ Print Assumptions Loquat.Certificates.ConsDependent.D2.canonical.
 Print Assumptions Loquat.Certificates.ConsDependent.D2W.consistent.
 Print Assumptions Loquat.Certificates.ConsDependent.D3.consistent.
 Print Assumptions Loquat.Certificates.ConsDependent.D3.canonical.
+Print Assumptions Loquat.Certificates.ConsDependent.D5.cons_axioms_of_lem_axioms.
 
 (** * Certificates of the Norm cells of section 6 *)
 

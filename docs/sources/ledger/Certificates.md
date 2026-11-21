@@ -28,7 +28,7 @@ covers, built from the cell's own theorems. Written here. No code is adapted.
 | File | Kind | Follows |
 | --- | --- | --- |
 | `Certificates/ConsCubical.v` | written | Written here (owner request of 2026-11-16, recorded in docs/process/decisions.md, items 2 and 3); each certificate restates its system's [Consistency.v] or [Canonicity.v]. |
-| `Certificates/ConsDependent.v` | written | Written here (owner request of 2026-11-16, recorded in docs/process/decisions.md, items 2 and 3); each certificate restates its system's [Consistency.v] or [Canonicity.v]. |
+| `Certificates/ConsDependent.v` | written | Written here (owner request of 2026-11-16, recorded in docs/process/decisions.md, items 2 and 3); each certificate restates its system's [Consistency.v] or [Canonicity.v], and D5's restates MLTTTarget.ExcludedMiddleCons. |
 | `Certificates/ConsNonDependent.v` | written | Written here (owner request of 2026-11-16, recorded in docs/process/decisions.md, items 2 and 3); each certificate restates its system's Cons theorem. |
 | `Certificates/DecCircle.v` | written | Written here, following [DecGlue.v]'s certificate of C2, unchanged but for its names; it restates C3's [Decision.v] and [CheckerDecision.v]. |
 | `Certificates/DecCubical.v` | written | Written here (owner request of 2026-10-22, recorded in docs/process/backlog.md); each certificate restates its system's [Decision.v], [CheckerDecision.v] and [FaceDecision.v]. |

@@ -4,11 +4,15 @@
     to a numeral), and for D2-W a [Consistent] record, which it proves
     through its translation into D2. Each record is over the
     [inhabited] of its system's declarative judgments in the empty
-    context, as D3's Dec certificate is.
+    context, as D3's Dec certificate is. For D5, whose Cons cell is not
+    present, T2 of the owner's decision of 2026-11-20 on D4's and D5's
+    Cons, item 3 (docs/process/decisions-archive.md): a [Consistent]
+    record for [lem_axioms (S n)] gives one for [axioms n].
 
     Source: Written here (owner request of 2026-11-16, recorded in
     docs/process/decisions.md, items 2 and 3); each certificate
-    restates its system's [Consistency.v] or [Canonicity.v].
+    restates its system's [Consistency.v] or [Canonicity.v], and D5's
+    restates MLTTTarget.ExcludedMiddleCons.
 
     System: Certificates. Layer: semantic metatheory.
 
@@ -27,6 +31,9 @@ From Loquat.MLTTSigmaId_WeakJ_to_MLTTSigmaId Require Consistency.
 From Loquat.MLTTUniverses.Syntax Require All.
 From Loquat.MLTTUniverses Require DeclarativeTyping DeclarativeInstances.
 From Loquat.MLTTUniverses.TypingProperties Require Consistency Canonicity.
+From Loquat.MLTTTarget.Syntax Require All.
+From Loquat.MLTTTarget Require DeclarativeTyping DeclarativeInstances Axioms
+  ExcludedMiddle ExcludedMiddleCons.
 
 (** * D1 *)
 
@@ -113,3 +120,22 @@ Proof.
 Qed.
 
 End D3.
+
+(** * D5 *)
+
+Module D5.
+Import Loquat.MLTTTarget.Syntax.All Loquat.MLTTTarget.DeclarativeTyping
+  Loquat.MLTTTarget.DeclarativeInstances Loquat.MLTTTarget.Axioms
+  Loquat.MLTTTarget.ExcludedMiddle.
+Import DeclarativeTypingData.
+
+(** T2: consistency under univalence and excluded middle up to [S n]
+    gives consistency under univalence and resizing up to [n]. *)
+Definition cons_axioms_of_lem_axioms n :
+  Consistent (fun t A => inhabited ([lem_axioms (S n) |-[de] t : A])) tEmpty ->
+  Consistent (fun t A => inhabited ([axioms n |-[de] t : A])) tEmpty :=
+  fun H => {| consistent t '(inhabits Ht) :=
+    Loquat.MLTTTarget.ExcludedMiddleCons.no_empty_axioms_of_lem_axioms n
+      (fun u Hu => consistent H u (inhabits Hu)) t Ht |}.
+
+End D5.

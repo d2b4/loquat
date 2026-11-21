@@ -14,7 +14,8 @@ experiment's list, in Cohen, Coquand, Huber and Mörtberg's numbering
 (`CartesianTarget/UaEquivIdContr.v`) inhabits D5's `UA l` with the
 ends of its identity types kept, but the translation exchanges them
 (below), so the image of `UA l` is `ua_id l`'s type reversed, which
-part (t5) inhabits. Delete
+`MLTTTarget_to_CartesianTarget/TranslationUa.v`'s `ua_rid` inhabits;
+T2 (decision item 3) is `MLTTTarget/ExcludedMiddleCons.v`. Delete
 this file in the batch that lands its last part; `git log --
 docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
 
@@ -27,15 +28,6 @@ docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
   is mechanized (univalence, through C5), which rests on the lemma and
   which on the paper model (owner decision of 2026-11-16, item 2).
   Split, each part split further when reached:
-  - (t5) D5's context of axioms with each `UA l` sent to a closed
-    term of C5 of its translation, and its other axioms as the owner's
-    decision of 2026-11-20 on D4's and D5's Cons under their axioms
-    (`docs/process/decisions-archive.md`) says. The translation of
-    `UA l` is `ua_id_typed`'s type with the ends of every identity
-    type exchanged, so C5's proof is read through a symmetry of
-    identity types, beside the layer with the ends kept (decision of
-    2026-11-20, `docs/process/decisions.md`). Split:
-    - (t5f) T2 (decision item 3), in D5.
   - (t6) D4: D3's syntax into D5's, or translated into C5 alone,
     chosen when reached.
   - (t7) The transfer of C5's `Consistent` to D4's and D5's contexts,
