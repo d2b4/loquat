@@ -240,7 +240,7 @@ Section TypingWk.
       eapply TypeTrans.
       + now eapply IHA.
       + now eapply IHB.
-    - intros * HD _ ihps _ ihixs.
+    - intros * HD _ _ _ ihps _ ihixs.
       exact (wk_tyeq_ind _ _ _ _ _ _ _ HD ihps ihixs).
     - intros Γ u t A B _ IHA _ IHt _ IHu ? ρ ?.
       cbn.
@@ -368,7 +368,7 @@ Section TypingWk.
       now econstructor.
     - intros * _ IHt _ IHt' ? ρ ?.
       now econstructor.
-    - intros * HD Hc _ ihps _ ihxs.
+    - intros * HD Hc _ _ _ ihps _ ihxs.
       exact (wk_tmeq_con _ _ _ _ _ _ _ _ _ HD Hc ihps ihxs).
     - intros * HD _ ihps _ ihP Hbs Hbs' _ ihbs _ ihixs _ iht.
       exact (wk_tmeq_elim _ _ _ _ _ _ _ _ _ _ _ _ _ _ HD ihps ihP Hbs Hbs' ihbs

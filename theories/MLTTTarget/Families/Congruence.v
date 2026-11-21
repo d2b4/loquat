@@ -50,12 +50,12 @@ Fixpoint tele_conv (Γ : list term) (pre ts us D : list term) : Type :=
     conversion and each type taken at the left-hand side. *)
 Class FamilyCongruence (Σ : fsig term) := {
   fam_ind_cong Γ d D ps ps' is is' :
-    nth_error Σ d = Some D ->
+    nth_error Σ d = Some D -> wf_context Γ ->
     tele_conv Γ nil ps ps' (d_pars D) ->
     tele_conv Γ nil is is' (inst_tele ps (d_idx D)) ->
     conv_type Γ (Ind d ps is) (Ind d ps' is') ;
   fam_con_cong Γ d D k c ps ps' xs xs' :
-    nth_error Σ d = Some D -> nth_error (d_ctors D) k = Some c ->
+    nth_error Σ d = Some D -> nth_error (d_ctors D) k = Some c -> wf_context Γ ->
     tele_conv Γ nil ps ps' (d_pars D) ->
     tele_conv Γ nil xs xs' (inst_tele ps (arg_tele d D c)) ->
     conv_term Γ (Ind d ps (con_ret c ps xs)) (Con d k ps xs) (Con d k ps' xs') ;

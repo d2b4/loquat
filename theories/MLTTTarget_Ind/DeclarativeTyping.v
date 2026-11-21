@@ -169,7 +169,7 @@ Section Definitions.
       | TypeTrans {Γ} {A B C} : [ Γ |- A ≅ B] -> [ Γ |- B ≅ C] ->
           [ Γ |- A ≅ C]
   (** **** Conversion of terms *)
-      | TypeIndCong {Γ d D ps ps' ixs ixs'} : nth_error Σ d = Some D ->
+      | TypeIndCong {Γ d D ps ps' ixs ixs'} : nth_error Σ d = Some D -> [|- Γ] ->
           TeleConvDecl Γ nil ps ps' (d_pars D) ->
           TeleConvDecl Γ nil ixs ixs' (inst_tele ps (d_idx D)) ->
           [Γ |- tInd d ps ixs ≅ tInd d ps' ixs']
@@ -310,7 +310,7 @@ Section Definitions.
           [ Γ |- t' ≅ t'' : A ] -> [ Γ |- t ≅ t'' : A ]
 
       | TermConCong {Γ d D k c ps ps' xs xs'} : nth_error Σ d = Some D ->
-          nth_error (d_ctors D) k = Some c ->
+          nth_error (d_ctors D) k = Some c -> [|- Γ] ->
           TeleConvDecl Γ nil ps ps' (d_pars D) ->
           TeleConvDecl Γ nil xs xs' (inst_tele ps (arg_tele d D c)) ->
           [Γ |- tCon d k ps xs ≅ tCon d k ps' xs' : tInd d ps (con_ret c ps xs)]

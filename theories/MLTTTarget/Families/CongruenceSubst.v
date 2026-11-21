@@ -70,14 +70,14 @@ Qed.
 
 (** The former's congruence under the substitution. *)
 Lemma fam_ind_cong_subst d D ps ps' is is' :
-  nth_error Σ d = Some D -> decl_scoped D ->
+  nth_error Σ d = Some D -> decl_scoped D -> wf_context Δ ->
   tele_conv Δ nil (map (subst1 σ) ps) (map (subst1 σ) ps') (tsub (d_pars D)) ->
   tele_conv Δ nil (map (subst1 σ) is) (map (subst1 σ) is')
     (tsub (inst_tele ps (d_idx D))) ->
   conv_type Δ (subst1 σ (Ind d ps is)) (subst1 σ (Ind d ps' is')).
 Proof.
-  intros HD Hsc Hps His. rewrite !Ind_subst.
-  apply (fam_ind_cong Δ d D); [exact HD|now apply pars_conv_subst|].
+  intros HD Hsc HΔ Hps His. rewrite !Ind_subst.
+  apply (fam_ind_cong Δ d D); [exact HD|exact HΔ|now apply pars_conv_subst|].
   apply inst_tele_conv_subst; [|exact His].
   rewrite (tsub_conv_length ps ps' _ Hps). apply Hsc.
 Qed.
@@ -85,20 +85,21 @@ Qed.
 (** A constructor's congruence under the substitution. *)
 Lemma fam_con_cong_subst d D k c ps ps' xs xs' :
   nth_error Σ d = Some D -> nth_error (d_ctors D) k = Some c -> decl_scoped D ->
+  wf_context Δ ->
   tele_conv Δ nil (map (subst1 σ) ps) (map (subst1 σ) ps') (tsub (d_pars D)) ->
   tele_conv Δ nil (map (subst1 σ) xs) (map (subst1 σ) xs')
     (tsub (inst_tele ps (arg_tele d D c))) ->
   conv_term Δ (subst1 σ (Ind d ps (con_ret c ps xs)))
     (subst1 σ (Con d k ps xs)) (subst1 σ (Con d k ps' xs')).
 Proof.
-  intros HD Hc Hsc Hps Hxs.
+  intros HD Hc Hsc HΔ Hps Hxs.
   pose proof (ctor_scoped_nth D k c Hsc Hc) as Hcs.
   pose proof (tsub_conv_length ps ps' _ Hps) as Hnp.
   assert (Hn : length (c_args c) <= length xs).
   { rewrite (tsub_conv_length xs xs' _ Hxs).
     unfold inst_tele, arg_tele. rewrite length_mapi, length_app, length_mapi. lia. }
   rewrite Ind_subst, !Con_subst, (con_ret_subst D c ps xs σ) by auto.
-  apply (fam_con_cong Δ d D k c); [exact HD|exact Hc|now apply pars_conv_subst|].
+  apply (fam_con_cong Δ d D k c); [exact HD|exact Hc|exact HΔ|now apply pars_conv_subst|].
   apply inst_tele_conv_subst; [|exact Hxs].
   rewrite Hnp. now apply arg_tele_scoped.
 Qed.

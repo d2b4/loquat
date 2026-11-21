@@ -57,30 +57,17 @@ being Tarski's; and λ carries its domain, as D5's does.
   attempt of at most two batches. Lines under `scripts/` go to the
   other session through a backlog line while two sessions share the
   repository.
-  - (i7d) Stab, weakening and substitution: `TypingProperties/`'s
-    `ConvCtx`, `Boundary`,
-    `DeclarativeBoundaries`, `SubstitutionConv` and `Stability`,
-    identical to D3's; `DeclarativeProperties`, `Substitution`,
-    `TypeConstructors`, `TypeUniqueness` and `WeakDeclarativeInstance`,
-    near-copies; `SubstitutionPremises`, D5's own. The family's cases
-    come from `Families/RulesSubst.v`, `SchemaSubst.v` and
-    `CongruenceSubst.v`. The weakening cases of Σ and identity types are
-    `LibLogRel/WeakeningCasesSigId.v`'s, those of the universes' codes
-    `LibLogRel/WeakeningCasesUniv.v`'s, and those of the unit type,
-    booleans and sums `LibLogRel/WeakeningCasesSum.v`'s, each over a
-    class of the declarative rules they apply, which each system
-    instantiates; for D5-Ind, with instances of
-    `LibLogRel/Syntax/CodeLaws.v` and `SumLaws.v`.
-    - (i7d4) The other files above, in the plan's order. D5-Ind's
-      weakening, `TypingProperties/DeclarativeProperties.v`, takes the
-      signature's scoping as the class `SignatureScoped`, and the
-      family's and the telescopes' cases are its
-      `WeakeningCasesFamily.v`'s, by `RulesSubst.v`'s and
-      `CongruenceSubst.v`'s instances under a substitution, which take
-      each premise substituted, as an induction's cases have them. Its
-      dispatch over D5-Ind's own induction keeps D5's lines, a boundary
-      that `scripts/near-copy-pairs.txt` records, as for
-      `DeclarativeInduction.v`.
+  - (i7d) Stab, substitution: `TypingProperties/`'s
+    `SubstitutionPremises`, D5's own, `Substitution`, a near-copy, and
+    `Stability`, identical to D3's, the syntactic part that `Validity/`
+    reads; D5-Ind's generic typing instance, its boundaries and its
+    weakening are its `TypingProperties/WeakDeclarativeInstance.v`,
+    `DeclarativeBoundaries.v` and `DeclarativeProperties.v`, each for
+    a signature whose declarations are scoped (`SignatureScoped`), and
+    the family's and the telescopes' cases under a substitution are
+    `Families/RulesSubst.v`'s and `CongruenceSubst.v`'s, which take
+    each premise substituted.
+    - (i7d4b) The three files above, in that order.
   - (i7e) The logical relation: `LogicalRelation/Definition/`'s `Def`,
     with the family's case, and `Unit`, `Bool` and `Sum`; the laws,
     which induct on the relation (`Escape`, `Irrelevance`, `Symmetry`,
@@ -122,7 +109,10 @@ being Tarski's; and λ carries its domain, as D5's does.
     `Normalisation`, `NormalisationDefinition`, `NormalisationType` and
     `DeepNormProperties`, identical, `DeepNormDefinition` and
     `SubjectReduction`, near-copies, and `SubjectReductionSteps`, D5's
-    own. The four rules' validity (`Families/ValidityTele.v`'s
+    own; and `TypingProperties/`'s `Boundary`, `SubstitutionConv`,
+    `ConvCtx`, `TypeConstructors` and `TypeUniqueness`, which read the
+    fundamental lemma, `Boundary`, `ConvCtx` and `SubstitutionConv`
+    identical to D3's and the others near-copies. The four rules' validity (`Families/ValidityTele.v`'s
     `VTyEq_Ind`, `ValidityCon.v`'s `VTmEq_Con`, `ValidityElim.v`'s
     `VTmEq_Elim`, `ValidityIota.v`'s `VTmEq_Iota`) takes as hypotheses
     what the dispatcher discharges: the formers' reducibility at
