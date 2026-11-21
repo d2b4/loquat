@@ -80,6 +80,19 @@ for a line naming only dates, the entries of those dates in
 [decisions-archive.md](decisions-archive.md).
 
 - 2026-11-20, [`../plans/d5-families.md`](../plans/d5-families.md),
+  part (i7b1): whether a family's former is a positive type
+  (`isPosType`, D5-Ind's `Syntax/NormalForms.v`), the types whose
+  elements algorithmic conversion compares by their weak-head normal
+  forms, without η-expansion. Options: (a) positive, as D5's natural
+  numbers, booleans, sums and identity types are; (b) not, as Π, Σ and
+  unit, which have η-laws, are not. Chosen: (a), since the families'
+  rules (`Families/Rules.v`'s `FamilyRules`: formation, constructors,
+  eliminator and ι) give no η-law. Reversing it deletes the
+  constructor `IndPos` and its cases; it stops being cheap once
+  (i7g)'s algorithmic conversion reads it. Decided under the
+  reversible-decision rule; the owner may overturn it.
+
+- 2026-11-20, [`../plans/d5-families.md`](../plans/d5-families.md),
   part (i7): where D5-Ind's assembly lives. Options: (a)
   `theories/MLTTTarget/Inductive/`, as the plan said, beside D5-Sig's
   `Signature/` and D5-Lvl's `Levels/`; (b) a system directory of its
