@@ -322,7 +322,6 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeKanPath.v` | written | C4's `NbeKanPath.v` |
 | `CartesianTarget/NbeKanPiBody.v` | written | C4's `NbeKanPiBody.v` |
 | `CartesianTarget/NbeKanPiLaws.v` | written | C4's `NbeKanPiLaws.v` |
-| `CartesianTarget/NbeKanRel.v` | written | C4's `NbeKanRel.v` |
 | `CartesianTarget/NbeKanValid.v` | written | C4's `NbeKanValid.v` |
 | `CartesianTarget/NbeKanValidDsubst.v` | written | C4's `NbeKanValidDsubst.v` |
 | `CartesianTarget/NbeLineInstance.v` | written | C4's `NbeLineInstance.v` |

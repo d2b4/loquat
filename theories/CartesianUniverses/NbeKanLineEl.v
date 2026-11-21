@@ -34,7 +34,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Stages.
-From Loquat.CartesianUniverses Require Export NbeKanRel NbeKanLineUniv NbePerLower.
+From Loquat.CartesianUniverses Require Export NbeLineInstance NbeKanLineUniv NbePerLower.
 From Loquat.CartesianUniverses Require Import NbeSemEl NbeNeApp NbeGlueCodes NbeKanValid NbeKanSelf
   NbeKanElNe NbeComEl NbeRegular NbePerLaws NbeKanUHyps NbeKanFiber NbeSimLevels NbeRegularRead.
 Import ListNotations.

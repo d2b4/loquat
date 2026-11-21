@@ -5,7 +5,8 @@
     and environments ([creg], [cereg]), equal computations
     ([comp_eq]), similar computations ([csim]), a composition's tube
     at a stage ([ctube]), the Kan predicate over a family of derivations
-    ([eper], [ckan_rel]), and the clause. The definitions are moved
+    ([eper], [ckan_rel], LibCubical's NbeKanRel.v's at this
+    rung's operations), and the clause. The definitions are moved
     here unchanged from NbePer.v, NbeRegular.v, NbeSimClo.v,
     NbeComStage.v and NbeKanRel.v, whose lemmas about them stay there.
     Part (n3d8h1b) states the clause stage by stage, at the decodings
@@ -35,6 +36,7 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Semantics.
 From Loquat.CartesianUniverses Require Import Abstraction SubstOrderSup.
 From Loquat.CartesianUniverses Require Export StageLaws Computations Similarity.
+From Loquat.LibCubical Require NbeKanRel.
 
 (** * Regularity and equality of computations *)
 
@@ -104,34 +106,13 @@ Definition ctube (t : tm) (rho : cenv) (delta sigma : stage) (x : dim) : comp :=
 (** * The Kan predicate over a family of derivations *)
 
 (** [eper E A ρ δ c c']: [c] and [c'] are related by the relation of a
-    derivation of [E] from the closure [A ρ δ] to itself. *)
-Definition eper (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop)
-  (A : ty) (rho : cenv) (delta : stage) (c c' : comp) : Prop :=
-  exists R, E A rho delta A rho delta R /\ R c c'.
-
-(** [ckan_rel E A A' ρ ρ' δ]: [ckan_at], with the lines' equality and
-    the relations at their closures read from [E]. *)
-Definition ckan_rel (E : ty -> cenv -> stage -> ty -> cenv -> stage -> crel -> Prop)
-  (A A' : ty) (rho rho' : cenv) (delta : stage) : Prop :=
-  forall r r1 r' r1' a a' t t' b b',
-  dsubst delta r = dsubst delta r1 -> dsubst delta r' = dsubst delta r1' ->
-  (forall sigma, Semantics.sat (dcomp sigma delta) a <-> Semantics.sat (dcomp sigma delta) a') ->
-  (forall sigma x, exists R, E A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
-     A' (cenv_shift sigma rho') (dscons x (dcomp sigma delta)) R) ->
-  eper E A rho (dscons (dsubst delta r) delta) (ceval b rho delta) (ceval b' rho' delta) ->
-  (forall sigma x, Semantics.sat (dcomp sigma delta) a ->
-     eper E A (cenv_shift sigma rho) (dscons x (dcomp sigma delta))
-       (ctube t rho delta sigma x) (ctube t' rho' delta sigma x)) ->
-  (forall sigma, Semantics.sat (dcomp sigma delta) a ->
-     eper E A (cenv_shift sigma rho) (dscons (dsubst (dcomp sigma delta) r) (dcomp sigma delta))
-       (ctube t rho delta sigma (dsubst (dcomp sigma delta) r))
-       (comp_shift sigma (ceval b rho delta))) ->
-  eper E A rho (dscons (dsubst delta r') delta)
-    (ceval (com A r r' a t b) rho delta) (ceval (com A' r1 r1' a' t' b') rho' delta) /\
-  (Semantics.sat delta a -> eper E A rho (dscons (dsubst delta r') delta)
-     (ceval (com A r r' a t b) rho delta) (ceval t' rho' (dscons (dsubst delta r') delta))) /\
-  (dsubst delta r = dsubst delta r' -> eper E A rho (dscons (dsubst delta r') delta)
-     (ceval (com A r r' a t b) rho delta) (ceval b' rho' delta)).
+    derivation of [E] from the closure [A ρ δ] to itself; and
+    [ckan_rel E A A' ρ ρ' δ]: [ckan_at], with the lines' equality and the
+    relations at their closures read from [E]. Both are LibCubical's,
+    at this rung's operations. *)
+Notation eper := NbeKanRel.eper.
+Notation ckan_rel :=
+  (NbeKanRel.ckan_rel dsubst dcomp dscons Semantics.sat com ceval comp_shift cenv_shift ctube).
 
 (** * The clause at the decodings *)
 

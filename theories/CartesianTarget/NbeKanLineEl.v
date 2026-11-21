@@ -29,7 +29,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianTarget Require Export NbeKanRel NbeKanLineUniv NbePerLower.
+From Loquat.CartesianTarget Require Export NbeLineInstance NbeKanLineUniv NbePerLower.
 From Loquat.CartesianTarget Require Import NbeGlueCodes NbeKanValid NbeKanSelf NbeKanElNe
   NbeKanFiber NbeSimLevels NbeRegularRead.
 Import ListNotations.

@@ -1,8 +1,9 @@
-(** Moves in C4's completeness model that its incoherent composition
-    needs (C4's Norm, part (n3d8g5d1), docs/plans/c4-norm.md): a line
-    at the identity stage reads at the stage itself; and an [unglue],
-    a type or a term at the instance of a line at [r] reads at the
-    stage that reads [r].
+(** Moves in C4's completeness model that its incoherent composition needs
+    (C4's Norm, part (n3d8g5d1), docs/plans/c4-norm.md): a line at the
+    identity stage reads at the stage itself; and an [unglue], a type or
+    a term at the instance of a line at [r] reads at the stage that
+    reads [r]. Then the lemmas of LibCubical's NbeKanRel.v at this
+    rung's instances and derivations, which these moves let them read.
 
     Source: Written here, following C3's NbeLineInstance.v
     (CartesianCircle), with C4's relations, which move along
@@ -23,6 +24,7 @@ From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Import NbeGlueEval NbeSemDsubst NbeSimClo
   NbeKanFill.
+From Loquat.LibCubical Require NbeKanRel.
 Import ListNotations.
 
 (** * Moving between a line at the identity and a stage *)
@@ -129,3 +131,15 @@ Lemma cper_r_tm1 X E0 D0 t r rho0 D d : cereg E0 -> cereg rho0 -> creg d ->
 Proof.
   intros G0 G Rd; exact (proj2 (cper_r_dsubst _ _ _ _ _ _ _ _ _ G0 G Rd (seq_sym _ _ (seq_dsubst1 D r)))).
 Qed.
+
+(** * LibCubical's NbeKanRel.v at this rung *)
+
+(** Its lemmas at this rung's instances and derivations, each field
+    reduced to this rung's own definition. *)
+Definition eper_cper := ltac:(nbe_at (@NbeKanRel.eper_cper _ _ _ _ _ _ _
+  teq (fun _ _ _ _ _ => iff_refl _))).
+Definition cper_eper := ltac:(nbe_at (@NbeKanRel.cper_eper _ _ _ _ _ _ _
+  teq (fun _ _ _ _ _ _ _ => iff_refl _) teq_refl_lvl cper_iff)).
+Definition ckan_rel_iff := ltac:(nbe_at (@NbeKanRel.ckan_rel_iff _ _ _ _ _ _ _
+  teq dvar (fun _ _ _ _ _ => iff_refl _) (fun _ _ _ _ _ _ _ => iff_refl _) teq_refl_lvl cper_iff
+  cteq_line_dvar)).

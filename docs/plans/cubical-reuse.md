@@ -348,11 +348,6 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
      of another C5 file outside the ten), an upper bound on the fields
      the trial's classes state; C5's other files import `NbeKan` 24
      times. Its parts:
-     - (2a2) `NbeKanRel` as a library file over the classes of
-       `theories/LibCubical/NbeModel.v`, the fields it reads added
-       there and to C4's and C5's `NbeModelInstance.v`, each rung's
-       copy deleted and its importers pointed at the instance files;
-       the build time of the 20 files measured again.
      - (2b) The other eight pairs, in import order.
      - (2c) The report: lines of the library files and instances
        against the copies' 2,392, the importers edited, the build

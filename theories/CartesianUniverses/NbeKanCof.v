@@ -17,7 +17,7 @@
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianUniverses Require Import Abstraction NbeCofLevels NbeComEl.
-From Loquat.CartesianUniverses Require Export NbeKanExt NbeKanRel.
+From Loquat.CartesianUniverses Require Export NbeKanExt NbeLineInstance.
 Import ListNotations.
 
 (** * Relations at cofinally equivalent environments *)
