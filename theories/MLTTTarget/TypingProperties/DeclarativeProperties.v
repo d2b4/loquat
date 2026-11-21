@@ -10,8 +10,8 @@
     given here; the rest of that file is in
     MLTTTarget.TypingProperties.DeclarativeBoundaries and
     MLTTTarget.TypingProperties.WeakDeclarativeInstance. The cases of
-    the universes are in MLTTTarget.TypingProperties.WeakeningCasesUniv,
-    and those of booleans and sums in
+    the universes are LibLogRel.WeakeningCasesUniv's, at the instance of
+    its rules given here, and those of booleans and sums are in
     MLTTTarget.TypingProperties.WeakeningCasesSum.
 
     System: MLTTTarget. Layer: syntactic metatheory.
@@ -23,9 +23,8 @@ From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericTyping GenericConsequences DeclarativeTyping
   DeclarativeInstances DeclarativeInduction.
-From Loquat.LibLogRel Require Import WeakeningCasesSigId.
-From Loquat.MLTTTarget.TypingProperties Require Import
-  WeakeningCasesUniv WeakeningCasesSum.
+From Loquat.LibLogRel Require Import WeakeningCasesSigId WeakeningCasesUniv.
+From Loquat.MLTTTarget.TypingProperties Require Import WeakeningCasesSum.
 
 Import DeclarativeTypingData.
 
@@ -40,6 +39,22 @@ Import DeclarativeTypingData.
      wkr_sndCong := @TermSndCong; wkr_sndBeta := @TermSndBeta;
      wkr_reflCong := @TermReflCong; wkr_idElimCong := @TermIdElim;
      wkr_idElimRefl := @TermIdElimRefl |}.
+
+(** The codes' formers, as GenericTypingProperties gives them, and the
+    declarative rules that LibLogRel's cases of the universes apply. *)
+#[local] Hint Extern 0 (LevelFormers.HasCProd _) => exact cProd : typeclass_instances.
+#[local] Hint Extern 0 (LevelFormers.HasCSig _) => exact cSig : typeclass_instances.
+#[local] Hint Extern 0 (LevelFormers.HasCId _) => exact cId : typeclass_instances.
+
+#[local] Instance WkUnivRules_de : WkUnivRules (term := term) (ta := de) :=
+  {| wku_el := @wfTypeEl; wku_cprod := @wfTermcProd; wku_csig := @wfTermcSig;
+     wku_cid := @wfTermcId; wku_clift := @wfTermcLift;
+     wku_elCong := @TypeElCong; wku_elProd := @TypeElProd;
+     wku_elSig := @TypeElSig; wku_elId := @TypeElId;
+     wku_elLift := @TypeElLift; wku_cprodCong := @TermcProdCong;
+     wku_csigCong := @TermcSigCong; wku_cidCong := @TermcIdCong;
+     wku_cliftCong := @TermcLiftCong; wku_cliftProd := @TermcLiftProd;
+     wku_cliftSig := @TermcLiftSig; wku_cliftId := @TermcLiftId |}.
 
 (** ** Stability by weakening *)
 

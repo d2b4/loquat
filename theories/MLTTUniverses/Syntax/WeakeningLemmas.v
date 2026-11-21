@@ -10,10 +10,12 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Syntax/Weakening.v at commit 9ca549d. This file is its last
-    part. wk_cprod and wk_csig are written here. Since 2026-11-04 wk_prod, wk_lam,
+    part. Since 2026-11-04 wk_prod, wk_lam,
     wk_sig, wk_pair, wk_fst, wk_snd, wk_Id, wk_refl and wk_idElim are
     LibLogRel.Syntax.PiLaws's and LibLogRel.Syntax.SigIdLaws's, named
     here, and wk_arr and wk_comp, which nothing used, are deleted.
+    Since 2026-11-21 wk_cprod and wk_csig, written here before, are
+    LibLogRel.Syntax.CodeLaws's, named here.
 
     System: MLTTUniverses. Layer: syntax.
 
@@ -155,11 +157,11 @@ Notation wk_idElim :=
      RenamingLaws_term tRel tSig tPair tFst tSnd tId tRefl tIdElim
      SigIdLaws_term).
 
-Lemma wk_cprod {a b Γ Δ} (ρ : Δ ≤ Γ) :
-  cProd a⟨ρ⟩ b⟨wk_up (tEl a) ρ⟩ = (cProd a b)⟨ρ⟩.
-Proof. now bsimpl. Qed.
+Notation wk_cprod :=
+  (@Loquat.LibLogRel.Syntax.CodeLaws.wk_cprod term Ren_term tEl cProd cSig cId
+     CodeLaws_term).
 
-Lemma wk_csig {a b Γ Δ} (ρ : Δ ≤ Γ) :
-  cSig a⟨ρ⟩ b⟨wk_up (tEl a) ρ⟩ = (cSig a b)⟨ρ⟩.
-Proof. now bsimpl. Qed.
+Notation wk_csig :=
+  (@Loquat.LibLogRel.Syntax.CodeLaws.wk_csig term Ren_term tEl cProd cSig cId
+     CodeLaws_term).
 

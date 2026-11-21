@@ -15,7 +15,9 @@
     itself adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/Syntax/Weakening.v at commit 9ca549d, as D5's file's header
-    and ledger row record. The family's lemmas are written here.
+    and ledger row record. The family's lemmas are written here. D5's
+    wk_cprod and wk_csig are LibLogRel.Syntax.CodeLaws's since
+    2026-11-21.
 
     System: MLTTTarget_Ind. Layer: syntax.
 
@@ -162,14 +164,6 @@ Proof. now bsimpl. Qed.
 Lemma wk_sumElim {A B P hl hr s Δ Γ} (ρ : Δ ≤ Γ) :
   tSumElim A⟨ρ⟩ B⟨ρ⟩ P⟨wk_up (tSum A B) ρ⟩ hl⟨wk_up A ρ⟩ hr⟨wk_up B ρ⟩ s⟨ρ⟩
   = (tSumElim A B P hl hr s)⟨ρ⟩.
-Proof. now bsimpl. Qed.
-
-Lemma wk_cprod {a b Γ Δ} (ρ : Δ ≤ Γ) :
-  cProd a⟨ρ⟩ b⟨wk_up (tEl a) ρ⟩ = (cProd a b)⟨ρ⟩.
-Proof. now bsimpl. Qed.
-
-Lemma wk_csig {a b Γ Δ} (ρ : Δ ≤ Γ) :
-  cSig a⟨ρ⟩ b⟨wk_up (tEl a) ρ⟩ = (cSig a b)⟨ρ⟩.
 Proof. now bsimpl. Qed.
 
 (** The family's forms under a weakening. *)

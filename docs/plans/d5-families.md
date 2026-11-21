@@ -58,18 +58,20 @@ being Tarski's; and λ carries its domain, as D5's does.
   other session through a backlog line while two sessions share the
   repository.
   - (i7d) Stab, weakening and substitution: `TypingProperties/`'s
-    `WeakeningCasesUniv`, `ConvCtx`, `Boundary`,
+    `ConvCtx`, `Boundary`,
     `DeclarativeBoundaries`, `SubstitutionConv` and `Stability`,
     identical to D3's; `DeclarativeProperties`, `Substitution`,
     `TypeConstructors`, `TypeUniqueness` and `WeakDeclarativeInstance`,
     near-copies; `WeakeningCasesSum` and `SubstitutionPremises`, D5's
     own. The family's cases come from `Families/RulesSubst.v`,
     `SchemaSubst.v` and `CongruenceSubst.v`. The weakening cases of Σ and identity types are
-    `LibLogRel/WeakeningCasesSigId.v`'s, over a class of the
-    declarative rules they apply, which each system instantiates.
-    - (i7d2) The cases of the universes' codes (`WeakeningCasesUniv`)
-      and of unit, booleans and sums (`WeakeningCasesSum`) in the same
-      form, in LibLogRel.
+    `LibLogRel/WeakeningCasesSigId.v`'s, and those of the universes'
+    codes `LibLogRel/WeakeningCasesUniv.v`'s, each over a class of the
+    declarative rules they apply, which each system instantiates; for
+    D5-Ind, with an instance of `LibLogRel/Syntax/CodeLaws.v`.
+    - (i7d2b) The cases of unit, booleans and sums
+      (`WeakeningCasesSum`) in the form of
+      `LibLogRel/WeakeningCasesUniv.v`, in LibLogRel.
     - (i7d3) D5-Ind's weakening, `DeclarativeProperties`, with the
       family's and the telescopes' cases. `RulesSubst.v`'s lemmas take
       a hypothesis on every typing in Γ, where a case of the mutual

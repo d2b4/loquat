@@ -16,7 +16,8 @@
     substitution of arrows, Π and Σ types is LibLogRel.Syntax.PiLaws's
     and LibLogRel.Syntax.SigIdLaws's, named here, with the instance of
     LibLogRel.Syntax.FormerLaws moved here from the axioms' file, and
-    arr_ren1, which nothing used, is deleted.
+    arr_ren1, which nothing used, is deleted. The instance of
+    LibLogRel.Syntax.CodeLaws is written here.
 
     System: MLTTTarget. Layer: syntax.
 
@@ -30,7 +31,7 @@ From Loquat.MLTTTarget.AutoSubst Require Export AstNotations.
 From Loquat.LibLogRel.AutoSubst Require Export SubstNotations.
 From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.LibLogRel.Syntax Require Import SubstitutionLaws PiLaws
-  SigIdLaws FormerLaws ElimLaws ElimSuccLaws.
+  SigIdLaws FormerLaws ElimLaws ElimSuccLaws CodeLaws.
 From Loquat.LibLogRel.Syntax Require Export SubstLemmas.
 
 (* Export UnscopedNotations.
@@ -89,6 +90,13 @@ Proof. split; reflexivity. Qed.
 Proof. split; reflexivity. Qed.
 
 #[global] Instance FormerLaws_term : FormerLaws (term := term) (Sort := tSort).
+Proof. split; reflexivity. Qed.
+
+(** These terms satisfy the laws of renaming through the codes of Π, Σ
+    and identity types, by computation. *)
+
+#[global] Instance CodeLaws_term : CodeLaws (term := term) (CProd := cProd)
+  (CSig := cSig) (CId := cId).
 Proof. split; reflexivity. Qed.
 
 (** These terms satisfy the laws of substitution through the
