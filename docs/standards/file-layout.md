@@ -6,7 +6,11 @@ take in a file at once. The 250 is a guideline:
 fail. Split by concept: syntax, typing, stability lemmas, the logical
 relation, its fundamental lemma. A file over 250 lines that is still one
 subject stays whole, as does an adapted file whose split would lose its
-correspondence to the source. Never compress code, join lines or drop
+correspondence to the source. A subject that has no counterpart in a
+file's source or in the file it restates, such as a system's instances
+of a library's classes, goes into a file of its own when it would take
+that file over 250 lines, so that the file keeps its correspondence
+(reviews of 2026-11-20 and 2026-11-21 found the kind twice). Never compress code, join lines or drop
 comments to get under the guideline: a hard limit bought short files
 at the price of readable ones.
 

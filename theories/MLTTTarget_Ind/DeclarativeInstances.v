@@ -2,16 +2,14 @@
     conversion for D5-Ind, and the instances that bind the typing
     notations to the declarative judgments: D5's
     (MLTTTarget/DeclarativeInstances.v), with the neutral conversion of
-    a family's eliminator, and the instances of Families/Rules.v's
-    FamilyRules and Families/Congruence.v's FamilyCongruence at the
-    judgments, the telescope judgments read as tele_ty and tele_conv.
+    a family's eliminator.
 
     Source: Adapted from D5's DeclarativeInstances.v, itself adapted
     from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard, Pédrot and
     Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/DeclarativeTyping.v at commit 9ca549d. The eliminator's
-    neutral conversion, after D5's of the natural numbers, and the
-    instances of the two classes are written here.
+    neutral conversion, after D5's of the natural numbers, is written
+    here.
 
     System: MLTTTarget_Ind. Layer: specification.
 
@@ -22,7 +20,7 @@ From Stdlib Require Import List.
 From Loquat.MLTTTarget_Ind.AutoSubst Require Import FamilyInstances.
 From Loquat.MLTTTarget_Ind.Syntax Require Import All.
 From Loquat.MLTTTarget_Ind Require Import DeclarativeTyping.
-From Loquat.MLTTTarget.Families Require Import Schema Rules Congruence.
+From Loquat.MLTTTarget.Families Require Import Schema.
 From Loquat.LibLogRel Require Import GenericJudgments.
 
 Set Primitive Projections.
@@ -215,54 +213,3 @@ Module WeakDeclarativeTypingData.
   #[export] Instance ConvNeuConv_WeakDecl {Σ : Signature} : ConvNeuConv de := WeakDeclNeutralConversion.
 
 End WeakDeclarativeTypingData.
-
-(** ** The families' rules at the declarative judgments *)
-
-Section FamilyInstances.
-  Context {Σ : Signature}.
-  Import DeclarativeTypingData.
-
-  (** The telescope judgments are Families/Rules.v's [tele_ty] and
-      Families/Congruence.v's [tele_conv] at the judgments. *)
-  Lemma tele_typing_ty Γ pre ts D :
-    TeleTypingDecl Γ pre ts D -> tele_ty (ta := de) Γ pre ts D.
-  Proof. induction 1; cbn; [exact tt | split; assumption]. Qed.
-
-  Lemma tele_ty_typing Γ pre ts D :
-    tele_ty (ta := de) Γ pre ts D -> TeleTypingDecl Γ pre ts D.
-  Proof.
-    revert pre D; induction ts as [|t ts IH]; intros pre [|A D] H; cbn in H;
-      try contradiction; [constructor|].
-    destruct H as [Ht H]; constructor; [exact Ht | now apply IH].
-  Qed.
-
-  Lemma tele_conv_conv Γ pre ts us D :
-    TeleConvDecl Γ pre ts us D -> tele_conv (ta := de) Γ pre ts us D.
-  Proof. induction 1; cbn; [exact tt | split; assumption]. Qed.
-
-  Lemma tele_conv_decl Γ pre ts us D :
-    tele_conv (ta := de) Γ pre ts us D -> TeleConvDecl Γ pre ts us D.
-  Proof.
-    revert pre us D; induction ts as [|t ts IH]; intros pre [|u us] [|A D] H;
-      cbn in H; try contradiction; [constructor|].
-    destruct H as [Ht H]; constructor; [exact Ht | now apply IH].
-  Qed.
-
-  #[export] Instance FamilyRules_Decl : FamilyRules (ta := de) Σ.
-  Proof.
-    split; intros.
-    - eapply wfTypeInd; eauto using tele_ty_typing.
-    - eapply wfTermCon; eauto using tele_ty_typing.
-    - eapply wfTermElim; eauto using tele_ty_typing.
-    - eapply TermElimIota; eauto using tele_ty_typing.
-  Qed.
-
-  #[export] Instance FamilyCongruence_Decl : FamilyCongruence (ta := de) Σ.
-  Proof.
-    split; intros.
-    - eapply TypeIndCong; eauto using tele_conv_decl.
-    - eapply TermConCong; eauto using tele_conv_decl.
-    - eapply TermElimCong; eauto using tele_conv_decl.
-  Qed.
-
-End FamilyInstances.
