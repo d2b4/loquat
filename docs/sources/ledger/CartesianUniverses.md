@@ -222,7 +222,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeComBool.v` | written | C3's `NbeComBool.v` |
 | `CartesianUniverses/NbeSemComPrem.v` | written | C3's `NbeSemComPrem.v` |
 | `CartesianUniverses/NbeSemComBool.v` | written | C3's `NbeSemComBool.v` |
-| `CartesianUniverses/NbeModelInstance.v` | written | LibCubical's `NbeModel.v`, `NbeKan.v`, `NbeKanBool.v`, `NbeKanU.v`, `NbeKanExt.v` and `NbeKanMove.v`, at C4's definitions and lemmas |
+| `CartesianUniverses/NbeModelInstance.v` | written | LibCubical's `NbeModel.v`, `NbeKan.v`, `NbeKanBool.v`, `NbeKanU.v`, `NbeKanExt.v` and `NbeKanMove.v`, at C4's definitions and lemmas; the moves of `cper` and `cteq` to cofinally equivalent environments from C4's `NbeKanCof.v` |
 | `CartesianUniverses/NbeSplitFun.v` | written | C4's `NbeSplit.v` |
 | `CartesianUniverses/NbeKanUFun.v` | written | C4's `NbeSplit.v` and `NbeKanU.v`; C3 has no universes |
 | `CartesianUniverses/NbeKanUHyps.v` | written | C4's `ceenv_ren_shift` (`NbeNeApp.v`) and `comp_eq_eval_kripke` (`NbeSubst.v`); C3 has no universes |
@@ -271,7 +271,7 @@ published version), §2.12 for the universes, with D3's codes and lifts
 | `CartesianUniverses/NbeKanIcomAlign.v` | written | C3's `NbeKanIcomAlign.v`, with the lines of `T` equal read from the Glue lines' by `cteq_glue_on_r` (`NbeKan.v`) |
 | `CartesianUniverses/NbeKanAlignTube.v` | written | C3's `NbeKanAlignTube.v`, with C4's PER laws and `cper_split`, which ask no equal types |
 | `CartesianUniverses/NbeKanAlign.v` | written | C3's `NbeKanAlign.v`, with C4's PER laws and `cper_split`, without C3's line at the identity |
-| `CartesianUniverses/NbeKanCof.v` | written | LibCubical's `NbeKanExt.v`, then C4's, with the cofinal moves of `teq_cof_lvl` (`NbeCofLevels.v`); C3 has no universes |
+| `CartesianUniverses/NbeKanCof.v` | written | Here; its move of the Kan predicate, after LibCubical's `NbeKanExt.v` with the cofinal moves of `teq_cof_lvl` (`NbeCofLevels.v`), went to LibCubical's `NbeKanMove.v` and C4's `NbeModelInstance.v`; C3 has no universes |
 | `CartesianUniverses/NbeKanSim.v` | written | C4's `NbeKanCof.v`, with the moves of `teq_sim_lvl` (`NbeSimLevels.v`) at the identity renaming; C3 has no universes |
 | `CartesianUniverses/NbeKanPiAny.v` | written | C4's `NbeKanGlueAny.v`; C3 has no universes |
 | `CartesianUniverses/NbeKanSigmaAny.v` | written | C4's `NbeKanPiAny.v`; C3 has no universes |

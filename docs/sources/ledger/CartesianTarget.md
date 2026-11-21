@@ -292,7 +292,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSemComPrem.v` | written | C4's `NbeSemComPrem.v` |
 | `CartesianTarget/NbeSemLiftCodes.v` | written | C4's `NbeSemLiftCodes.v` |
 | `CartesianTarget/NbeAbsEquiv.v` | written | C4's `NbeAbsEquiv.v` |
-| `CartesianTarget/NbeModelInstance.v` | written | LibCubical's `NbeModel.v`, `NbeKan.v`, `NbeKanBool.v`, `NbeKanU.v`, `NbeKanExt.v` and `NbeKanMove.v`, at C5's definitions and lemmas |
+| `CartesianTarget/NbeModelInstance.v` | written | LibCubical's `NbeModel.v`, `NbeKan.v`, `NbeKanBool.v`, `NbeKanU.v`, `NbeKanExt.v` and `NbeKanMove.v`, at C5's definitions and lemmas; the moves of `cper` and `cteq` to cofinally equivalent environments from C5's `NbeKanCof.v` |
 | `CartesianTarget/NbeLower.v` | written | C4's `NbeLower.v` |
 | `CartesianTarget/NbeSemComBool.v` | written | C4's `NbeSemComBool.v` |
 | `CartesianTarget/NbeEquivLower.v` | written | C4's `NbeEquivLower.v` |

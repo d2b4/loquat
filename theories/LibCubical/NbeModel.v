@@ -9,7 +9,8 @@
     model's base: Kan composition, evaluation with fuel and its order,
     computations and their environments, their regularity and
     cofinality, and the relations [cper] and [cteq] with the laws the
-    predicate's proofs use. [NbePi], [NbeSigma] and [NbePath] give a
+    predicate's proofs use, among them their moves to cofinally
+    equivalent environments (NbeKanMove.v's [ckan_at_cof]). [NbePi], [NbeSigma] and [NbePath] give a
     former's composition and its equation of evaluation, and [NbeGlue]
     also the readings of a Glue type on its cofibration. [NbeBool] gives
     the rung's equality of computations, its readings of normal forms,
@@ -26,8 +27,9 @@
     Source: Written here, for the shared cubical library; the fields
     are the definitions and lemmas of C4's and C5's own files that their
     copies of [NbeKan.v], [NbeKanBool.v], [NbeKanU.v] and
-    [NbeKanExt.v], and of the
-    case on the cofibration in [NbeKanGlueOn.v], used
+    [NbeKanExt.v], of the
+    case on the cofibration in [NbeKanGlueOn.v] and of the move to
+    cofinally equivalent environments in [NbeKanCof.v], used
     (CartesianUniverses, CartesianTarget).
 
     System: LibCubical. Layer: algorithms.
@@ -84,6 +86,7 @@ Class NbeBase (dim cof ty tm rd : Type) `{NbeInterval dim cof} := {
   ccof : comp dim rd -> comp dim rd -> Prop;
   creg : comp dim rd -> Prop;
   cereg : (nat -> comp dim rd) -> Prop;
+  cenv_cof : (nat -> comp dim rd) -> (nat -> comp dim rd) -> Prop;
   cper : ty -> (nat -> comp dim rd) -> (nat -> dim) -> comp dim rd -> comp dim rd -> Prop;
   cteq : nat -> ty -> (nat -> comp dim rd) -> (nat -> dim) ->
     ty -> (nat -> comp dim rd) -> (nat -> dim) -> Prop;
@@ -97,21 +100,32 @@ Class NbeBase (dim cof ty tm rd : Type) `{NbeInterval dim cof} := {
   cat_le : forall rho m m', cereg rho -> m <= m' -> env_le (cat rho m) (cat rho m');
   creg_eval : forall t rho delta, cereg rho -> creg (ceval t rho delta);
   creg_shift : forall tau c, creg c -> creg (comp_shift tau c);
+  ccof_shift : forall tau c d, ccof c d -> ccof (comp_shift tau c) (comp_shift tau d);
   cereg_shift : forall tau rho, cereg rho -> cereg (cenv_shift tau rho);
   ccof_refl : forall c, ccof c c;
   ccof_sym : forall c d, ccof c d -> ccof d c;
   ccof_trans : forall c d e, ccof c d -> ccof d e -> ccof c e;
+  cenv_cof_sym : forall rho rho', cenv_cof rho rho' -> cenv_cof rho' rho;
+  cenv_cof_shift : forall tau rho rho', cenv_cof rho rho' ->
+    cenv_cof (cenv_shift tau rho) (cenv_shift tau rho');
+  ccof_eval : forall t rho rho' delta, cereg rho -> cereg rho' -> cenv_cof rho rho' ->
+    ccof (ceval t rho delta) (ceval t rho' delta);
   cper_l_ccof : forall X rho delta c c' d,
     cereg rho -> creg c' -> ccof c c' -> cper X rho delta c d -> cper X rho delta c' d;
   cper_r_ccof : forall X rho delta c d d',
     cereg rho -> creg d' -> ccof d d' -> cper X rho delta c d -> cper X rho delta c d';
+  cper_cof : forall A rho rho1 delta c c' d d', cereg rho -> cereg rho1 -> cenv_cof rho rho1 ->
+    creg d -> creg d' -> ccof c d -> ccof c' d' -> cper A rho delta c c' -> cper A rho1 delta d d';
   cper_sym : forall A rho delta c c', cereg rho -> cper A rho delta c c' -> cper A rho delta c' c;
   cper_trans : forall A rho delta c c' c'', cereg rho ->
     cper A rho delta c c' -> cper A rho delta c' c'' -> cper A rho delta c c'';
   cper_shift : forall A rho delta c c' sigma, cereg rho -> cper A rho delta c c' ->
     cper A (cenv_shift sigma rho) (dcomp sigma delta) (comp_shift sigma c) (comp_shift sigma c');
   cteq_sym : forall l A rho delta A' rho' delta', cereg rho -> cereg rho' ->
-    cteq l A rho delta A' rho' delta' -> cteq l A' rho' delta' A rho delta }.
+    cteq l A rho delta A' rho' delta' -> cteq l A' rho' delta' A rho delta;
+  cteq_cof : forall l A rho delta A' rho' delta' rho1 rho1', cereg rho -> cereg rho' ->
+    cereg rho1 -> cereg rho1' -> cenv_cof rho rho1 -> cenv_cof rho' rho1' ->
+    cteq l A rho delta A' rho' delta' -> cteq l A rho1 delta A' rho1' delta' }.
 
 (** * The formers *)
 

@@ -4,13 +4,15 @@
     [cteq] along them ([ckan_at_move]) (part (p6), item 2 of
     docs/plans/cubical-reuse.md). The rungs' NbeKanSim.v take it at
     similarity, and their NbeKanSb.v at the relation up to a
-    substitution of terms. Stated over the classes of NbeModel.v, whose
-    instances are C4's and C5's.
+    substitution of terms, and [ckan_at_cof] is its case at cofinally
+    equivalent environments, which their NbeKanCof.v take. Stated over
+    the classes of NbeModel.v, whose instances are C4's and C5's.
 
     Source: Written here, following C4's and C5's NbeKanMove.v
     (CartesianUniverses, CartesianTarget), identical but for their
     headers and imports, whose proof it keeps; C4's was moved from its
-    NbeKanSim.v.
+    NbeKanSim.v. [ckan_at_cof] replaces their NbeKanCof.v's own proof,
+    which repeated this one at cofinal equivalence.
 
     System: LibCubical. Layer: algorithms.
 
@@ -88,6 +90,38 @@ Proof.
 Qed.
 
 End Move.
+
+(** * Along cofinally equivalent environments *)
+
+Section Cof.
+Context {dim cof ty tm rd : Type} {HI : NbeInterval dim cof}
+  {HB : NbeBase dim cof ty tm rd} {HBool : NbeBool dim cof ty tm rd}.
+
+(** The Kan predicate moves to cofinally equivalent regular
+    environments: [ckan_at_move] at regular environments related by
+    [cenv_cof] and at cofinally equivalent computations, in either
+    direction. *)
+Theorem ckan_at_cof l A A' rho rho' delta rho2 rho2' :
+  cereg rho -> cereg rho' -> cereg rho2 -> cereg rho2' ->
+  cenv_cof rho rho2 -> cenv_cof rho' rho2' ->
+  ckan_at l A A' rho rho' delta -> ckan_at l A A' rho2 rho2' delta.
+Proof.
+  intros G G' G2 G2' E E'.
+  refine (ckan_at_move (fun _ x y => cereg x /\ cereg y /\ cenv_cof y x) (fun _ => ccof)
+    _ _ _ _ _ _ true _ _ _ _ _ _ _ _ G G' G2 G2' (Logic.conj G2 (Logic.conj G E))
+    (Logic.conj G2' (Logic.conj G' E'))).
+  - intros _ x y (X & Y & H); exact (Logic.conj Y (Logic.conj X (cenv_cof_sym _ _ H))).
+  - intros _ sigma x y (X & Y & H).
+    exact (Logic.conj (cereg_shift _ _ X) (Logic.conj (cereg_shift _ _ Y) (cenv_cof_shift _ _ _ H))).
+  - intros _ t x y d (X & Y & H); exact (ccof_sym _ _ (ccof_eval _ _ _ _ Y X H)).
+  - intros _ sigma c d; apply ccof_shift.
+  - intros _ X rho0 rho3 d0 c c' d d' R0 R3 (_ & _ & H) _ _ Rd Rd' Hc Hc'.
+    exact (cper_cof _ _ _ _ _ _ _ _ R0 R3 H Rd Rd' (ccof_sym _ _ Hc) (ccof_sym _ _ Hc')).
+  - intros _ l0 X rho0 d0 X' rho0' d0' rho3 rho3' R0 R0' R3 R3' (_ & _ & H) (_ & _ & H').
+    exact (cteq_cof _ _ _ _ _ _ _ _ _ R0 R0' R3 R3' H H').
+Qed.
+
+End Cof.
 
 (** * Examples *)
 

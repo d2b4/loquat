@@ -484,7 +484,7 @@ identical theories/CartesianTarget/NbeElPrem.v theories/CartesianUniverses/NbeEl
 identical theories/CartesianTarget/NbeEquivContr.v theories/CartesianUniverses/NbeEquivContr.v  imports C5's NbeContrEq, NbePerLeft and more
 identical theories/CartesianTarget/NbeIsEquivEq.v theories/CartesianUniverses/NbeIsEquivEq.v  imports C5's NbeEquivContr, IdentityEquiv and NbePerLeft
 identical theories/CartesianTarget/NbeKanWhcom.v theories/CartesianUniverses/NbeKanWhcom.v  imports C5's NbeKanWtube, NbeSemDsubst and ComGlue
-identical theories/CartesianTarget/NbeKanCof.v theories/CartesianUniverses/NbeKanCof.v  imports C5's NbeCofLevels, NbeComEl and more
+identical theories/CartesianTarget/NbeKanCof.v theories/CartesianUniverses/NbeKanCof.v  imports C5's NbeComEl, NbeKanIcomPrem and NbeLineInstance
 identical theories/CartesianTarget/NbeKanEl.v theories/CartesianUniverses/NbeKanEl.v  imports C5's NbeElPrem, NbeKanIcomPrem and more
 identical theories/CartesianTarget/NbeKanIcomFib.v theories/CartesianUniverses/NbeKanIcomFib.v  imports C5's NbeKanIcomTube, NbePlam and more
 identical theories/CartesianTarget/NbeKanIcomKan.v theories/CartesianUniverses/NbeKanIcomKan.v  imports C5's NbeKanIcomContr, NbeKanAlign and more

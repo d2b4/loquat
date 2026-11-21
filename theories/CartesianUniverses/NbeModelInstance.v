@@ -24,6 +24,7 @@ From Loquat.LibCubical Require Import NbeModel.
 From Loquat.CartesianUniverses Require Import NbeRelations NbeRegular NbeShiftLaws NbeExtReadings
   NbePerSym NbeReflectBool NbeComRead NbeComBool NbeCperStat.
 From Loquat.CartesianUniverses Require NbeUnglueCross.
+From Loquat.CartesianUniverses Require NbeCofReadings NbeCofLevels.
 From Loquat.CartesianUniverses Require ComU NbeGlueReadings NbeSplit NbeSemEl EvalSimilar.
 From Loquat.CartesianUniverses Require NbeSemDsubst NbeSubst.
 From Loquat.LibCubical Require NbeKan NbeKanBool NbeKanU NbeKanExt NbeKanMove.
@@ -60,6 +61,29 @@ Proof.
   apply Loquat.CartesianInterval.Stages.seq_dsubst1.
 Qed.
 
+(** Computations related at a closure, moved to a cofinally equivalent
+    environment and to cofinally equivalent computations. *)
+Lemma cper_cof A rho rho1 delta c c' d d' :
+  Loquat.CartesianUniverses.NbeKanClause.cereg rho -> Loquat.CartesianUniverses.NbeKanClause.cereg rho1 -> Loquat.CartesianUniverses.NbeKanClause.cenv_cof rho rho1 ->
+  Loquat.CartesianUniverses.NbeKanClause.creg d -> Loquat.CartesianUniverses.NbeKanClause.creg d' -> Loquat.CartesianUniverses.NbeKanClause.ccof c d -> Loquat.CartesianUniverses.NbeKanClause.ccof c' d' ->
+  Loquat.CartesianUniverses.NbeCtx.cper A rho delta c c' -> Loquat.CartesianUniverses.NbeCtx.cper A rho1 delta d d'.
+Proof.
+  intros G G1 E Rd Rd' Hc Hc' (l & R & D & H).
+  destruct (Loquat.CartesianUniverses.NbeCofLevels.teq_cof_lvl _ _ _ _ _ _ _ _ D G G) as (M & X).
+  exists l, R; split; [exact (M _ _ G1 G1 E E) | exact (X _ _ _ _ H Hc Hc' Rd Rd')].
+Qed.
+
+(** Equal type closures, moved to cofinally equivalent environments. *)
+Lemma cteq_cof l A rho delta A' rho' delta' rho1 rho1' :
+  Loquat.CartesianUniverses.NbeKanClause.cereg rho -> Loquat.CartesianUniverses.NbeKanClause.cereg rho' ->
+  Loquat.CartesianUniverses.NbeKanClause.cereg rho1 -> Loquat.CartesianUniverses.NbeKanClause.cereg rho1' ->
+  Loquat.CartesianUniverses.NbeKanClause.cenv_cof rho rho1 -> Loquat.CartesianUniverses.NbeKanClause.cenv_cof rho' rho1' ->
+  Loquat.CartesianUniverses.NbeCtx.cteq l A rho delta A' rho' delta' -> Loquat.CartesianUniverses.NbeCtx.cteq l A rho1 delta A' rho1' delta'.
+Proof.
+  intros G G' G1 G1' E E' (R & D); exists R.
+  exact (proj1 (Loquat.CartesianUniverses.NbeCofLevels.teq_cof_lvl _ _ _ _ _ _ _ _ D G G') _ _ G1 G1' E E').
+Qed.
+
 #[export] Instance c4_interval : NbeInterval Loquat.CartesianInterval.Syntax.dim Loquat.CartesianInterval.Syntax.cof := {
   dsubst := Loquat.CartesianInterval.Syntax.dsubst; dcomp := Loquat.CartesianInterval.Stages.dcomp; dscons := Loquat.CartesianInterval.Syntax.dscons;
   dshift := Loquat.CartesianInterval.Syntax.dshift; dup := Loquat.CartesianInterval.Syntax.dup;
@@ -88,7 +112,10 @@ Qed.
   cper_l_ccof := Loquat.CartesianUniverses.NbeSubstWk.cper_l_ccof;
   cper_r_ccof := Loquat.CartesianUniverses.NbeSubstWk.cper_r_ccof;
   cper_sym := Loquat.CartesianUniverses.NbeCtx.cper_sym; cper_trans := Loquat.CartesianUniverses.NbeCtx.cper_trans;
-  cper_shift := Loquat.CartesianUniverses.NbeCperStat.cper_shift; cteq_sym := Loquat.CartesianUniverses.NbeCtx.cteq_sym }.
+  cper_shift := Loquat.CartesianUniverses.NbeCperStat.cper_shift; cteq_sym := Loquat.CartesianUniverses.NbeCtx.cteq_sym;
+  cenv_cof := Loquat.CartesianUniverses.NbeKanClause.cenv_cof; ccof_shift := Loquat.CartesianUniverses.NbeCofReadings.ccof_shift;
+  cenv_cof_sym := Loquat.CartesianUniverses.NbeCofReadings.cenv_cof_sym; cenv_cof_shift := Loquat.CartesianUniverses.NbeCofReadings.cenv_cof_shift;
+  ccof_eval := Loquat.CartesianUniverses.NbeCofReadings.ccof_eval; cper_cof := cper_cof; cteq_cof := cteq_cof }.
 
 #[export] Instance c4_pi : NbePi Loquat.CartesianInterval.Syntax.dim Loquat.CartesianInterval.Syntax.cof Loquat.CartesianUniverses.Syntax.ty Loquat.CartesianUniverses.Syntax.tm Loquat.CartesianUniverses.Domain.rd := {
   TPi := Loquat.CartesianUniverses.Syntax.TPi; com_pi := Loquat.CartesianUniverses.KanEquations.com_pi;
@@ -161,7 +188,7 @@ Ltac nbe_at t :=
   let T' := eval cbn [NbeModel.dsubst NbeModel.dcomp NbeModel.dscons NbeModel.sat NbeModel.csubst
     NbeModel.call NbeModel.decide0 NbeModel.com NbeModel.eval NbeModel.rle NbeModel.env_le
     NbeModel.cat NbeModel.ceval NbeModel.comp_shift NbeModel.cenv_shift NbeModel.ctube
-    NbeModel.ccof NbeModel.creg NbeModel.cereg NbeModel.cper NbeModel.cteq NbeModel.TPi
+    NbeModel.ccof NbeModel.creg NbeModel.cereg NbeModel.cenv_cof NbeModel.cper NbeModel.cteq NbeModel.TPi
     NbeModel.com_pi NbeModel.TSigma NbeModel.com_sigma NbeModel.TPath NbeModel.com_path
     NbeModel.TGlue NbeModel.com_glue NbeModel.dvar NbeModel.comp_eq NbeModel.cnf
     NbeModel.rnfs NbeModel.TBool NbeModel.bool_rel NbeModel.ceq NbeModel.cor NbeModel.TU
@@ -175,7 +202,7 @@ Ltac nbe_def t :=
   let u' := eval cbn [NbeModel.dsubst NbeModel.dcomp NbeModel.dscons NbeModel.sat NbeModel.csubst
     NbeModel.call NbeModel.decide0 NbeModel.com NbeModel.eval NbeModel.rle NbeModel.env_le
     NbeModel.cat NbeModel.ceval NbeModel.comp_shift NbeModel.cenv_shift NbeModel.ctube
-    NbeModel.ccof NbeModel.creg NbeModel.cereg NbeModel.cper NbeModel.cteq NbeModel.TPi
+    NbeModel.ccof NbeModel.creg NbeModel.cereg NbeModel.cenv_cof NbeModel.cper NbeModel.cteq NbeModel.TPi
     NbeModel.com_pi NbeModel.TSigma NbeModel.com_sigma NbeModel.TPath NbeModel.com_path
     NbeModel.TGlue NbeModel.com_glue NbeModel.dvar NbeModel.comp_eq NbeModel.cnf
     NbeModel.rnfs NbeModel.TBool NbeModel.bool_rel NbeModel.ceq NbeModel.cor NbeModel.TU
@@ -244,3 +271,5 @@ Definition ckan_fill_later :=
 
 Definition ckan_at_move :=
   ltac:(nbe_at (@NbeKanMove.ckan_at_move _ _ _ _ _ c4_interval c4_base c4_bool)).
+Definition ckan_at_cof :=
+  ltac:(nbe_at (@NbeKanMove.ckan_at_cof _ _ _ _ _ c4_interval c4_base c4_bool)).
