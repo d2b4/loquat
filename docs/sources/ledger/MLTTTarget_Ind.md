@@ -30,3 +30,4 @@ not copied.
 | `MLTTTarget_Ind/Notations.v` | adapted | `MLTTTarget/Notations.v` and `MLTTTarget/Syntax/Context.v`, adapted from LogRel-Coq at `9ca549d`; the class of the signature written here |
 | `MLTTTarget_Ind/Syntax/UntypedReduction.v` | adapted | `MLTTTarget/Syntax/UntypedReduction.v`, adapted from LogRel-Coq at `9ca549d`; the family's cases written here |
 | `MLTTTarget_Ind/Syntax/Weakening.v` | adapted | `MLTTTarget/Syntax/Weakening.v` and `MLTTTarget/Syntax/WeakeningSimpl.v`, adapted from LogRel-Coq at `9ca549d`; `bsimpl` by `LibLogRel/Syntax/AsimplLaws.v`'s `asimpl_with` |
+| `MLTTTarget_Ind/Syntax/WeakeningLemmas.v` | adapted | `MLTTTarget/Syntax/WeakeningLemmas.v`, adapted from LogRel-Coq at `9ca549d`; the family forms' weakenings written here |

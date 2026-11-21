@@ -57,12 +57,19 @@ being Tarski's; and λ carries its domain, as D5's does.
   attempt of at most two batches. Lines under `scripts/` go to the
   other session through a backlog line while two sessions share the
   repository.
-  - (i7b) Untyped reduction and normal forms: `Syntax/`'s
-    `UntypedReductionLemmas` and `WeakeningLemmas`, near-copies of
-    D3's, and `All`, identical, whose lines go into a file of D5-Ind's
-    own. The family's case: the renaming of the ι-step's reduct. The
-    library attempts for normal forms over eliminator frames, and for
-    the reduction over a system's frames and steps, saved no line
+  - (i7b) Untyped reduction: `Syntax/`'s `UntypedReductionLemmas`, a
+    near-copy of D3's, and `All`, identical, whose lines go into a file
+    of D5-Ind's own. The family's case: the renaming of the ι-step's
+    reduct, in both directions (`oredalg_wk`, `oredalg_str`), and the
+    eliminator's congruence at its scrutinee. `iota_eta` commutes with
+    a renaming only at a constructor scoped over its parameters
+    (`SchemaLaws.v`'s `ctor_scoped`), with as many parameters and
+    arguments as it declares and a branch for it, since `fam_dflt` and
+    `inst` past its terms are variables; the ι-step's premises give
+    none of these, so the step takes them as premises, or the lemmas
+    take the signature's scoping as a hypothesis, chosen when reached.
+    The library attempts for normal forms over eliminator frames, and
+    for the reduction over a system's frames and steps, saved no line
     (`scripts/near-copy-pairs.txt`). D5-Ind's
     judgments read the global signature as a class, `Notations.v`'s
     `Signature`, from their context (decision of 2026-11-20 in
