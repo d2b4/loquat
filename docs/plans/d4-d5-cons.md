@@ -35,11 +35,11 @@ docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
     type exchanged, so C5's proof is read through a symmetry of
     identity types, beside the layer with the ends kept (decision of
     2026-11-20, `docs/process/decisions.md`). Split:
-    - (t5d) The reversed `Equiv` and its Σ over a universe, and the
-      contraction of `UaEquivIdContr.v` at them: a closed term of type
-      `tr_ty (UA l)`. It restates its kept files at the reversed
-      identity types, as the fibre's, `isEquiv`'s and the extension's
-      files did
+    - (t5d) The contraction of `UaEquivIdContr.v` at the reversed
+      `Equiv` and its Σ over a universe (`UaEquivRidSig.v`,
+      `UaEquivRidEq.v`): a closed term of type `tr_ty (UA l)`. It
+      restates its kept file at the reversed identity types, as the
+      fibre's, `isEquiv`'s, the extension's and the Σ's files did
       (decision of 2026-11-21, `docs/process/decisions.md`).
     - (t5e) `ua_axioms n` (decision item 1), and a C5 substitution
       from the empty context to `tr_ctx (ua_axioms n)` by (t5d)'s
