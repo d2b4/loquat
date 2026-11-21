@@ -2,8 +2,10 @@
     contractibility, propositions, fibres and equivalences, univalence
     and propositional resizing at each level, and the context that
     assumes them up to a level (axioms, AxiomsContext), with their laws
-    of renaming and substitution. Univalence at the universe of level l
-    is Π (A : U l), isContr (Σ (B : U l), El A ≃ El B), and resizing is
+    of renaming and substitution, and the context that assumes
+    univalence alone up to a level (ua_axioms). Univalence at the
+    universe of level l is Π (A : U l), isContr (Σ (B : U l), El A ≃
+    El B), and resizing is
     Π (P : U (S l)), isProp (El P) → Σ (Q : U l), El Q ≃ El P. A
     context is finite, so it assumes the axioms up to a level, not at
     every level.
@@ -91,6 +93,14 @@ Fixpoint axioms (n : nat) : list term :=
   match n with
   | 0 => ε ,, UA 0 ,, Resize 0
   | S m => axioms m ,, UA (S m) ,, Resize (S m)
+  end.
+
+(** The context that assumes univalence alone for every level up to
+    [n], lowest level first. *)
+Fixpoint ua_axioms (n : nat) : list term :=
+  match n with
+  | 0 => ε ,, UA 0
+  | S m => ua_axioms m ,, UA (S m)
   end.
 
 (** A context with the axioms extends [axioms n] for some [n]. *)

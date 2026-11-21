@@ -35,9 +35,6 @@ docs/plans/d4-d5-cons.md` lists the batches that took parts from it.
     type exchanged, so C5's proof is read through a symmetry of
     identity types, beside the layer with the ends kept (decision of
     2026-11-20, `docs/process/decisions.md`). Split:
-    - (t5e) `ua_axioms n` (decision item 1), and a C5 substitution
-      from the empty context to `tr_ctx (ua_axioms n)` by
-      `UaEquivRidContr.v`'s `ua_rid l`, of type `tr_ty (UA l)`.
     - (t5f) T2 (decision item 3), in D5.
   - (t6) D4: D3's syntax into D5's, or translated into C5 alone,
     chosen when reached.

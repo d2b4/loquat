@@ -1,7 +1,8 @@
 (** The axioms of D5 as types of D5, as D4 states them over D3:
     contractibility, propositions, fibres and equivalences, univalence
-    and propositional resizing at each level, and the context that
-    assumes them up to a level (D5Context).
+    and propositional resizing at each level, the context that assumes
+    them up to a level (D5Context), and the one that assumes univalence
+    alone (ua_axioms).
 
     Source: Written here, following the HoTT book (Univalent Foundations
     Program, Homotopy Type Theory: Univalent Foundations of Mathematics,
@@ -75,6 +76,10 @@ Notation Resize := UnivalenceAxioms.Resize.
 (** The context that assumes univalence and resizing for every level
     up to [n], lowest level first. *)
 Notation axioms := UnivalenceAxioms.axioms.
+
+(** The context that assumes univalence alone for every level up to
+    [n], lowest level first. *)
+Notation ua_axioms := UnivalenceAxioms.ua_axioms.
 
 (** A context of D5 extends [axioms n] for some [n]; D5's judgments are
     the declarative judgments in such contexts. *)
