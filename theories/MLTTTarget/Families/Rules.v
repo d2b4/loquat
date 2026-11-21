@@ -3,8 +3,9 @@
     against a telescope, each entry instantiated by the terms before
     it, and a class of the four rules over a signature (a family's
     formation, its constructors, its eliminator and the ι-rule), which
-    the variant's judgments are to instantiate. A telescope's typing is
-    carried along a map of typings, such as a substitution's.
+    the variant's judgments are to instantiate. A telescope's step is
+    carried along a substitution, from its head's and its tail's typings
+    substituted.
 
     Source: Written here, following the scratch file Typing.v of the
     experiment "Inductive families on a small system"
@@ -125,21 +126,20 @@ Proof.
   destruct H as [_ H]. f_equal. exact (IH _ _ H).
 Qed.
 
-(** A telescope's typing under a map of typings, such as a
-    substitution's. *)
-Lemma tele_ty_subst Γ Δ (σ : nat -> term) pre ts D :
-  (forall A t, typing Γ A t -> typing Δ (subst1 σ A) (subst1 σ t)) ->
-  tele_ty Γ pre ts D ->
-  tele_ty Δ (map (subst1 σ) pre) (map (subst1 σ) ts)
-    (mapi (fun j A => subst1 (upn_subst j σ) A) (length pre) D).
+(** A telescope's step under a substitution: its head's typing and
+    its tail's, each substituted, give the telescope's, as the cases of
+    an induction over the judgments have them. *)
+Lemma tele_ty_cons_subst Δ (σ : nat -> term) pre t ts A D :
+  typing Δ (subst1 σ (subst1 (inst pre) A)) (subst1 σ t) ->
+  tele_ty Δ (map (subst1 σ) (pre ++ t :: nil)) (map (subst1 σ) ts)
+    (mapi (fun j A => subst1 (upn_subst j σ) A) (length (pre ++ t :: nil)) D) ->
+  tele_ty Δ (map (subst1 σ) pre) (map (subst1 σ) (t :: ts))
+    (mapi (fun j A => subst1 (upn_subst j σ) A) (length pre) (A :: D)).
 Proof.
-  intros Hsub. revert pre D; induction ts as [|t ts IH];
-    intros pre [|A D] H; cbn in *; try contradiction; [exact tt|].
-  destruct H as [Ht H]. split.
-  - rewrite <- inst_subst_comm. now apply Hsub.
-  - specialize (IH _ _ H). rewrite map_app in IH. cbn in IH.
-    rewrite length_app in IH. cbn in IH.
-    now rewrite Nat.add_1_r in IH.
+  intros Ht H. cbn. split.
+  - rewrite <- inst_subst_comm. exact Ht.
+  - rewrite map_app, length_app in H. cbn in H.
+    now rewrite Nat.add_1_r in H.
 Qed.
 
 End Schema_rules.

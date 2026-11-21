@@ -71,12 +71,16 @@ being Tarski's; and λ carries its domain, as D5's does.
     class of the declarative rules they apply, which each system
     instantiates; for D5-Ind, with instances of
     `LibLogRel/Syntax/CodeLaws.v` and `SumLaws.v`.
-    - (i7d3) D5-Ind's weakening, `DeclarativeProperties`, with the
-      family's and the telescopes' cases. `RulesSubst.v`'s lemmas take
-      a hypothesis on every typing in Γ, where a case of the mutual
-      induction has its premises' only: the case may need their
-      telescope lemmas restated from the premises' hypotheses.
-    - (i7d4) The other files above, in the plan's order.
+    - (i7d4) The other files above, in the plan's order. D5-Ind's
+      weakening, `TypingProperties/DeclarativeProperties.v`, takes the
+      signature's scoping as the class `SignatureScoped`, and the
+      family's and the telescopes' cases are its
+      `WeakeningCasesFamily.v`'s, by `RulesSubst.v`'s and
+      `CongruenceSubst.v`'s instances under a substitution, which take
+      each premise substituted, as an induction's cases have them. Its
+      dispatch over D5-Ind's own induction keeps D5's lines, a boundary
+      that `scripts/near-copy-pairs.txt` records, as for
+      `DeclarativeInduction.v`.
   - (i7e) The logical relation: `LogicalRelation/Definition/`'s `Def`,
     with the family's case, and `Unit`, `Bool` and `Sum`; the laws,
     which induct on the relation (`Escape`, `Irrelevance`, `Symmetry`,

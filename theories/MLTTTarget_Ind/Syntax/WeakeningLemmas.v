@@ -18,7 +18,7 @@
     and ledger row record. The family's lemmas are written here. D5's
     wk_cprod and wk_csig are LibLogRel.Syntax.CodeLaws's, and its
     wk_boolElim and wk_sumElim LibLogRel.Syntax.SumLaws's, since
-    2026-11-21.
+    2026-11-21; the instances of both classes are given here.
 
     System: MLTTTarget_Ind. Layer: syntax.
 
@@ -29,6 +29,7 @@ From Loquat.MLTTTarget_Ind.AutoSubst Require Import Extra.
 From Loquat.MLTTTarget_Ind.Syntax Require Import Weakening.
 From Loquat.LibLogRel.Syntax Require Export WellWeakeningLemmas.
 From Loquat.LibLogRel.Syntax Require Export WeakeningSubstLemmas.
+From Loquat.LibLogRel.Syntax Require Import CodeLaws SumLaws.
 
 (** The generic lemmas with these terms filled in, so that rewriting
     with them finds the renaming of these terms. *)
@@ -157,6 +158,19 @@ Notation wk_idElim :=
   (@Loquat.LibLogRel.Syntax.SigIdLaws.wk_idElim term Ren_term Subst_term
      RenamingLaws_term tRel tSig tPair tFst tSnd tId tRefl tIdElim
      SigIdLaws_term).
+
+(** These terms satisfy the laws of renaming through the codes of Π, Σ
+    and identity types, and through the unit type, the booleans and
+    sums, by computation. *)
+#[global] Instance CodeLaws_term : CodeLaws (term := term) (CProd := cProd)
+  (CSig := cSig) (CId := cId).
+Proof. split; reflexivity. Qed.
+
+#[global] Instance SumLaws_term : SumLaws (term := term) (Unit := tUnit)
+  (Tt := tTt) (Bool := tBool) (BTrue := tTrue) (BFalse := tFalse)
+  (BoolElim := tBoolElim) (Sum := tSum) (Inl := tInl) (Inr := tInr)
+  (SumElim := tSumElim).
+Proof. split; reflexivity. Qed.
 
 (** The family's forms under a weakening. *)
 

@@ -4,9 +4,9 @@
     left-hand terms before it, and a class of the congruences of a
     family's former, its constructors and its eliminator in conversion
     over a signature, which the variant's judgments are to instantiate.
-    A telescope's conversion is carried along a map of conversions, such
-    as a substitution's, and follows from its typing where conversion is
-    reflexive.
+    A telescope's step is carried along a substitution, from its head's
+    and its tail's conversions substituted, and a telescope's conversion
+    follows from its typing where conversion is reflexive.
 
     Source: Written here, following the congruence rules of D5's
     declarative judgments (MLTTTarget/DeclarativeTyping.v, its
@@ -85,21 +85,19 @@ Proof.
   destruct H as [_ H]. destruct (IH _ _ _ H) as [H1 H2]. split; f_equal; assumption.
 Qed.
 
-(** A telescope's conversion under a map of conversions, such as a
-    substitution's. *)
-Lemma tele_conv_subst Γ Δ (σ : nat -> term) pre ts us D :
-  (forall A t u, conv_term Γ A t u -> conv_term Δ (subst1 σ A) (subst1 σ t) (subst1 σ u)) ->
-  tele_conv Γ pre ts us D ->
-  tele_conv Δ (map (subst1 σ) pre) (map (subst1 σ) ts) (map (subst1 σ) us)
-    (mapi (fun j A => subst1 (upn_subst j σ) A) (length pre) D).
+(** A telescope's step under a substitution: its head's conversion
+    and its tail's, each substituted, give the telescope's. *)
+Lemma tele_conv_cons_subst Δ (σ : nat -> term) pre t u ts us A D :
+  conv_term Δ (subst1 σ (subst1 (inst pre) A)) (subst1 σ t) (subst1 σ u) ->
+  tele_conv Δ (map (subst1 σ) (pre ++ t :: nil)) (map (subst1 σ) ts) (map (subst1 σ) us)
+    (mapi (fun j A => subst1 (upn_subst j σ) A) (length (pre ++ t :: nil)) D) ->
+  tele_conv Δ (map (subst1 σ) pre) (map (subst1 σ) (t :: ts)) (map (subst1 σ) (u :: us))
+    (mapi (fun j A => subst1 (upn_subst j σ) A) (length pre) (A :: D)).
 Proof.
-  intros Hsub. revert pre us D; induction ts as [|t ts IH];
-    intros pre [|u us] [|A D] H; cbn in *; try contradiction; [exact tt|].
-  destruct H as [Ht H]. split.
-  - rewrite <- inst_subst_comm. now apply Hsub.
-  - specialize (IH _ _ _ H). rewrite map_app in IH. cbn in IH.
-    rewrite length_app in IH. cbn in IH.
-    now rewrite Nat.add_1_r in IH.
+  intros Ht H. cbn. split.
+  - rewrite <- inst_subst_comm. exact Ht.
+  - rewrite map_app, length_app in H. cbn in H.
+    now rewrite Nat.add_1_r in H.
 Qed.
 
 (** A typed telescope is convertible to itself, where conversion is
