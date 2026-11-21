@@ -1108,6 +1108,13 @@ From Loquat.MLTTTarget.Levels Require LevelLiftNeu.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftNeu.lifts_neutral_conv_gap.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftNeu.plift_neutral_gap.
 
+From Loquat.MLTTTarget.Levels Require LevelLiftNorm.
+
+Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftNorm.plstep_spec.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftNorm.plnorm_fuel.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftNorm.ptm_plwhnf.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftNorm.pty_plwhnf.
+
 From Loquat.MLTTTarget.Levels Require LevelNormalisation.
 
 Print Assumptions Loquat.MLTTTarget.Levels.LevelNormalisation.ptm_norm.

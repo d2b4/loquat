@@ -31,8 +31,17 @@ Done parts: `git log -- theories/MLTTTarget/Levels`.
       constraints), with the levels of the two sides' types; its
       level comparisons are exact by `LevelEntailSplit.v`'s
       `centails_iff`, for any constraints, `LevelLiftConv.v`'s
-      `lgap_eqb`'s three among them. Planned again into parts
-      when it starts: the polymorphic weak-head normalization with
-      `LevelLiftSteps.v`'s steps, the conversion up to levels and
-      gaps, bidirectional typing, and the completeness of each at an
-      instance.
+      `lgap_eqb`'s three among them. Its terms are compared in the
+      forms `LevelLiftNorm.v`'s `plwhnf` reaches, at a fuel
+      `ptm_plwhnf` and `pty_plwhnf` say exists.
+      - (l5d3b2) The stuck forms: a typed term with no step, its
+        constants unfolded as their instance does, has at every
+        assignment meeting the constraints an instance in D5's
+        weak-head normal form, of the head its form gives; a lift's
+        conditions hold on typed terms, by inversion at an instance
+        and `centails_iff`.
+      - (l5d3b3) The conversion up to levels and gaps, on fuel, its
+        soundness, and its completeness at the instances.
+      - (l5d3b4) Bidirectional typing, the decisions of the uses'
+        conditions and of the constraints' consistency, and the
+        certificate.
