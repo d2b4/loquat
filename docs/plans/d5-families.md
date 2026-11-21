@@ -57,16 +57,22 @@ being Tarski's; and λ carries its domain, as D5's does.
   attempt of at most two batches. Lines under `scripts/` go to the
   other session through a backlog line while two sessions share the
   repository.
-  - (i7c) The judgments, the Spec cell, over D5-Ind's
-    `DeclarativeTyping.v`, whose judgments take any signature, the
-    check of `Schema.v` left to the metatheory that needs it, and over
-    its `DeclarativeInduction.v` and `DeclarativeInstances.v`:
-    `GenericTypingBundle.v` and `GenericTypingProperties.v`,
-    near-copies of D3's; `GenericAll.v`, `GenericConsequences.v`,
-    `GenericDeterminism.v`, `GenericTyping.v` and
-    `GenericTypingRenToWk.v`, identical, with the instances of
-    `LibLogRel`'s `TermFormers` classes that D5 gives in
-    `GenericTyping.v`.
+  - (i7c2) D5's generic interface's level classes stated once:
+    `GenericTypingProperties.v`'s `WfTypeLevelProperties`,
+    `TypingLevelProperties`, `ConvTypeLevelProperties` and
+    `ConvTermLevelProperties` in `theories/LibLogRel/LevelTypingProperties.v`,
+    and `GenericTypingBundle.v`'s `ConvNeuLevelProperties`,
+    `RedTypeElProperties` and `RedTermLevelProperties`, with
+    `redtywf_el`, `redtmwf_det` and `isWfPair_isPair`, in
+    `theories/LibLogRel/LevelRedProperties.v`, over classes of the
+    formers (unit, booleans, sums, codes, decodings and lifts) as
+    `LibLogRel`'s other classes are over `TermFormers.v`'s; D3's, D5's
+    and D5-Ind's `GenericTypingProperties.v`, `GenericTypingBundle.v`
+    and `GenericDeterminism.v` then name them at their terms, D3's
+    classes being D5's less unit, booleans and sums, and D5-Ind's
+    eliminator's fields stay its own. D5-Ind's copies wait on it
+    (`scripts/near-copy-pairs.txt`). A conversion keeps every audited
+    statement of D3 and D5.
   - (i7d) Stab, weakening and substitution: `TypingProperties/`'s
     `WeakeningCases`, `WeakeningCasesUniv`, `ConvCtx`, `Boundary`,
     `DeclarativeBoundaries`, `SubstitutionConv` and `Stability`,
@@ -101,6 +107,10 @@ being Tarski's; and λ carries its domain, as D5's does.
     from `fam_ind_cong` and a conversion of the parameters to add to
     `IndRedTy`. The term on the right is related to itself at the
     swapped data, by `IndRedTmEqTop_lrefl` there.
+    The bundle's `RedTermLevelProperties` gains the ι-step's typed
+    reduction with the dispatcher, its shape that of `LogRelElim.v`'s
+    `iotaL`, since the untyped step reduces to `iota_eta` and the
+    judgmental rule to `iota_rhs`.
   - (i7f) Validity, the fundamental lemma, and the Safe and Norm cells:
     `Validity/`'s `Escape`, `Expansion`, `Substitution` and `Validity`
     and its introductions `Decoding`, `Empty`, `Id`, `LiftCodes`,
