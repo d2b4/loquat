@@ -6,7 +6,8 @@
     the cofinal closures of [clsame] (C4's Norm, part (n3d8h1d1a),
     docs/plans/c4-norm.md).
 
-    Source: Written here, after C4's NbeKanExt.v, whose [ckan_at_ext]
+    Source: Written here, after LibCubical's NbeKanExt.v, then C4's
+    own, whose [ckan_at_ext]
     moves the predicate along equal environments, with the cofinal
     moves of NbeCofLevels.v's [teq_cof_lvl]; C3 (CartesianCircle) has
     no universes, and needs no such move.
@@ -17,7 +18,7 @@
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianUniverses Require Import Abstraction NbeCofLevels NbeComEl.
-From Loquat.CartesianUniverses Require Export NbeKanExt NbeLineInstance.
+From Loquat.CartesianUniverses Require Export NbeKanIcomPrem NbeLineInstance.
 Import ListNotations.
 
 (** * Relations at cofinally equivalent environments *)

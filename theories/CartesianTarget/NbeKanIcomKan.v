@@ -19,7 +19,7 @@
     License: MIT. *)
 
 From Loquat.CartesianTarget Require Export NbeKanIcomContr NbeKanAlign.
-From Loquat.CartesianTarget Require Import NbeKanExt ComGlueLaws.
+From Loquat.CartesianTarget Require Import ComGlueLaws.
 
 (** * Parts read with a dimension inserted *)
 

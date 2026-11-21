@@ -28,7 +28,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Export NbeKanCoeEquivPair.
-From Loquat.CartesianTarget Require Import NbeSemIdEquiv NbeSplit NbeKanExt NbeIsEquivEq.
+From Loquat.CartesianTarget Require Import NbeSemIdEquiv NbeSplit NbeIsEquivEq.
 Import ListNotations.
 
 (** * The function *)

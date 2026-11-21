@@ -23,7 +23,7 @@
 From Stdlib Require Import List Lia.
 From Loquat.CartesianInterval Require Import StageDecisions.
 From Loquat.CartesianUniverses Require Import NbeRegular NbeNeApp NbeShiftLaws NbeRenLaws NbePerRen NbeSubst
-  NbeSubstWk NbeCperStat NbeSemEl NbeKanExt ComU.
+  NbeSubstWk NbeCperStat NbeSemEl ComU.
 From Loquat.CartesianUniverses Require Export NbeKanUFun.
 Import ListNotations.
 

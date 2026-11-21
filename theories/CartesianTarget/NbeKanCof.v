@@ -15,7 +15,7 @@
 
 From Stdlib Require Import List Lia.
 From Loquat.CartesianTarget Require Import NbeCofLevels NbeComEl.
-From Loquat.CartesianTarget Require Export NbeKanExt NbeLineInstance.
+From Loquat.CartesianTarget Require Export NbeKanIcomPrem NbeLineInstance.
 Import ListNotations.
 
 (** * Relations at cofinally equivalent environments *)

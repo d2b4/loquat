@@ -28,7 +28,7 @@
 
 From Loquat.CartesianInterval Require Import Stages InstanceLaws.
 From Loquat.CartesianUniverses Require Export NbeKanIcomContr NbeKanAlign.
-From Loquat.CartesianUniverses Require Import NbeKanFiber NbeKanFill NbeKanExt NbeSemDsubst ComGlueLaws.
+From Loquat.CartesianUniverses Require Import NbeKanFiber NbeKanFill NbeSemDsubst ComGlueLaws.
 
 (** * Parts read with a dimension inserted *)
 

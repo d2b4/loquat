@@ -17,12 +17,16 @@
     predicate at [bool] reads (NbeKanBool.v). [NbeU] gives the rung's
     universes, the code that composition there evaluates as, and the
     split and the substitution of a dimension that its readings take
-    (NbeKanU.v). A computation
+    (NbeKanU.v). [NbeBool] also gives the laws of stages and of equal
+    environments, and the moves of [cper] and [cteq] to equal
+    environments and stages, that the predicate's invariance under
+    them reads (NbeKanExt.v). A computation
     is a sequence over fuel of values, each a function of a stage.
 
     Source: Written here, for the shared cubical library; the fields
     are the definitions and lemmas of C4's and C5's own files that their
-    copies of [NbeKan.v], [NbeKanBool.v] and [NbeKanU.v], and of the
+    copies of [NbeKan.v], [NbeKanBool.v], [NbeKanU.v] and
+    [NbeKanExt.v], and of the
     case on the cofibration in [NbeKanGlueOn.v], used
     (CartesianUniverses, CartesianTarget).
 
@@ -36,6 +40,10 @@ Class NbeInterval (dim cof : Type) := {
   dsubst : (nat -> dim) -> dim -> dim;
   dcomp : (nat -> dim) -> (nat -> dim) -> nat -> dim;
   dscons : dim -> (nat -> dim) -> nat -> dim;
+  (** The stage that shifts every dimension, and a stage lifted past
+    a dimension. *)
+  dshift : nat -> dim;
+  dup : (nat -> dim) -> nat -> dim;
   sat : (nat -> dim) -> cof -> Prop;
   csubst : (nat -> dim) -> cof -> cof;
   call : cof -> cof;
@@ -62,6 +70,7 @@ Definition comp (dim rd : Type) : Type := nat -> (nat -> dim) -> rd.
 
 Class NbeBase (dim cof ty tm rd : Type) `{NbeInterval dim cof} := {
   com : ty -> dim -> dim -> cof -> tm -> tm -> tm;
+  ty_dsubst : (nat -> dim) -> ty -> ty;
   eval : nat -> tm -> (nat -> (nat -> dim) -> rd) -> (nat -> dim) -> (nat -> dim) -> rd;
   rle : rd -> rd -> Prop;
   env_le : (nat -> (nat -> dim) -> rd) -> (nat -> (nat -> dim) -> rd) -> Prop;
@@ -165,7 +174,13 @@ Class NbeBool (dim cof ty tm rd : Type) `{NbeBase dim cof ty tm rd} := {
   dcomp_dscons : forall sigma x delta,
     seq (dscons (dsubst sigma x) (dcomp sigma delta)) (dcomp sigma (dscons x delta));
   dscons_seq : forall x sigma tau, seq sigma tau -> seq (dscons x sigma) (dscons x tau);
+  dsubst_seq : forall sigma tau r, seq sigma tau -> dsubst sigma r = dsubst tau r;
+  dcomp_seq : forall sigma sigma' tau tau', seq sigma sigma' -> seq tau tau' ->
+    seq (dcomp sigma tau) (dcomp sigma' tau');
+  dcomp_assoc : forall sigma tau delta,
+    seq (dcomp (dcomp sigma tau) delta) (dcomp sigma (dcomp tau delta));
   sat_mono : forall delta sigma a, sat delta a -> sat (dcomp sigma delta) a;
+  sat_ext : forall sigma tau a, seq sigma tau -> sat sigma a <-> sat tau a;
   sat_csubst : forall theta delta a, sat theta (csubst delta a) <-> sat (dcomp theta delta) a;
   stage_cases : forall r r' a (D : nat -> dim),
     dsubst D r = dsubst D r' \/
@@ -183,10 +198,25 @@ Class NbeBool (dim cof ty tm rd : Type) `{NbeBase dim cof ty tm rd} := {
   comp_eq_shift_eval : forall tau t rho delta, cereg rho ->
     comp_eq (comp_shift tau (ceval t rho delta)) (ceval t (cenv_shift tau rho) (dcomp tau delta));
   comp_eq_shift_dvar : forall c, creg c -> comp_eq (comp_shift dvar c) c;
+  comp_eq_shift : forall tau c d, comp_eq c d -> comp_eq (comp_shift tau c) (comp_shift tau d);
   ceenv_shift_dvar : forall rho, cereg rho -> ceenv comp_eq (cenv_shift dvar rho) rho;
+  ceenv_shift : forall tau rho rho', ceenv comp_eq rho rho' ->
+    ceenv comp_eq (cenv_shift tau rho) (cenv_shift tau rho');
+  ceenv_shift_comp : forall sigma tau rho, cereg rho ->
+    ceenv comp_eq (cenv_shift sigma (cenv_shift tau rho)) (cenv_shift (dcomp sigma tau) rho);
   ccof_comp_eq : forall c d, comp_eq c d -> ccof c d;
   ctube_eval : forall t rho delta sigma x,
     ctube t rho delta sigma x = ceval t (cenv_shift sigma rho) (dscons x (dcomp sigma delta));
+  (** The relations moved to equal environments and stages, and to
+    equal computations. *)
+  cper_eenv : forall A rho rho1 delta delta1 c c', cereg rho -> cereg rho1 ->
+    ceenv comp_eq rho rho1 -> seq delta delta1 -> cper A rho delta c c' -> cper A rho1 delta1 c c';
+  cper_ext : forall A rho delta c c' d d', cereg rho -> comp_eq c d -> comp_eq c' d' ->
+    creg d -> creg d' -> cper A rho delta c c' -> cper A rho delta d d';
+  cteq_eenv : forall l A rho delta A' rho' delta' rho1 delta1 rho1' delta1',
+    cereg rho -> cereg rho' -> cereg rho1 -> cereg rho1' ->
+    ceenv comp_eq rho rho1 -> seq delta delta1 -> ceenv comp_eq rho' rho1' -> seq delta' delta1' ->
+    cteq l A rho delta A' rho' delta' -> cteq l A rho1 delta1 A' rho1' delta1';
 
   (** The rung's normal forms read off a computation at a stage, and
     their laws. *)

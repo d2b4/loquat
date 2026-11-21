@@ -23,7 +23,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require NbeStageCases.
 From Loquat.CartesianTarget Require Export NbeKanAlign.
-From Loquat.CartesianTarget Require Import NbeKanExt NbeKanIcomTube NbeSplit NbeUnglueCross ComGlue.
+From Loquat.CartesianTarget Require Import NbeKanIcomTube NbeSplit NbeUnglueCross ComGlue.
 Import ListNotations.
 
 (** * Composition at a Glue type, stage by stage *)

@@ -29,7 +29,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import InstanceLaws.
 From Loquat.CartesianUniverses Require Export NbeKanCoeEquivPair.
-From Loquat.CartesianUniverses Require Import NbeSemIdEquiv NbeSplit NbeKanExt NbeIsEquivEq.
+From Loquat.CartesianUniverses Require Import NbeSemIdEquiv NbeSplit NbeIsEquivEq.
 Import ListNotations.
 
 (** * The function *)

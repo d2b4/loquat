@@ -348,8 +348,8 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
      of another C5 file outside the ten), an upper bound on the fields
      the trial's classes state; C5's other files import `NbeKan` 24
      times. Its parts:
-     - (2b) The other five pairs, in import order: `NbeKanExt`,
-       `NbeKanCof`, `NbeKanMove`, `NbeKanSb` and `NbeKanSim`.
+     - (2b) The other four pairs, in import order: `NbeKanCof`,
+       `NbeKanMove`, `NbeKanSb` and `NbeKanSim`.
      - (2c) The report: lines of the library files and instances
        against the copies' 2,392, the importers edited, the build
        times, the fields per class; then the question to the owner,

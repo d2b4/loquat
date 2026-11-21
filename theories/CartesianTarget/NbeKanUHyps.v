@@ -21,7 +21,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List Lia.
-From Loquat.CartesianTarget Require Import NbeNeApp NbePerRen NbeCperStat NbeKanExt ComU.
+From Loquat.CartesianTarget Require Import NbeNeApp NbePerRen NbeCperStat NbeKanIcomPrem ComU.
 From Loquat.CartesianTarget Require Export NbeKanUFun.
 Import ListNotations.
 

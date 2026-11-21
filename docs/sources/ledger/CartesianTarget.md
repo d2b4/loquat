@@ -292,7 +292,7 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeSemComPrem.v` | written | C4's `NbeSemComPrem.v` |
 | `CartesianTarget/NbeSemLiftCodes.v` | written | C4's `NbeSemLiftCodes.v` |
 | `CartesianTarget/NbeAbsEquiv.v` | written | C4's `NbeAbsEquiv.v` |
-| `CartesianTarget/NbeModelInstance.v` | written | LibCubical's `NbeModel.v`, `NbeKan.v`, `NbeKanBool.v` and `NbeKanU.v`, at C5's definitions and lemmas |
+| `CartesianTarget/NbeModelInstance.v` | written | LibCubical's `NbeModel.v`, `NbeKan.v`, `NbeKanBool.v`, `NbeKanU.v` and `NbeKanExt.v`, at C5's definitions and lemmas |
 | `CartesianTarget/NbeLower.v` | written | C4's `NbeLower.v` |
 | `CartesianTarget/NbeSemComBool.v` | written | C4's `NbeSemComBool.v` |
 | `CartesianTarget/NbeEquivLower.v` | written | C4's `NbeEquivLower.v` |
@@ -346,7 +346,6 @@ for the identity type, with D5's empty type, unit and sums
 | `CartesianTarget/NbeElPrem.v` | written | C4's `NbeElPrem.v` |
 | `CartesianTarget/NbeEquivContr.v` | written | C4's `NbeEquivContr.v` |
 | `CartesianTarget/NbeIsEquivEq.v` | written | C4's `NbeIsEquivEq.v` |
-| `CartesianTarget/NbeKanExt.v` | written | C4's `NbeKanExt.v` |
 | `CartesianTarget/NbeKanGlueUng.v` | written | C4's `NbeKanGlueUng.v` |
 | `CartesianTarget/NbeKanIcomAlign.v` | written | C4's `NbeKanIcomAlign.v` |
 | `CartesianTarget/NbeKanIcomB.v` | written | C4's `NbeKanIcomB.v` |
