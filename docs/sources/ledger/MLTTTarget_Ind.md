@@ -31,3 +31,5 @@ not copied.
 | `MLTTTarget_Ind/Syntax/UntypedReduction.v` | adapted | `MLTTTarget/Syntax/UntypedReduction.v`, adapted from LogRel-Coq at `9ca549d`; the family's cases written here |
 | `MLTTTarget_Ind/Syntax/Weakening.v` | adapted | `MLTTTarget/Syntax/Weakening.v` and `MLTTTarget/Syntax/WeakeningSimpl.v`, adapted from LogRel-Coq at `9ca549d`; `bsimpl` by `LibLogRel/Syntax/AsimplLaws.v`'s `asimpl_with` |
 | `MLTTTarget_Ind/Syntax/WeakeningLemmas.v` | adapted | `MLTTTarget/Syntax/WeakeningLemmas.v`, adapted from LogRel-Coq at `9ca549d`; the family forms' weakenings written here |
+| `MLTTTarget_Ind/Syntax/UntypedReductionLemmas.v` | adapted | `MLTTTarget/Syntax/UntypedReductionLemmas.v`, adapted from LogRel-Coq at `9ca549d`; the ι-reduct's renaming, the ι-step's cases and the eliminator's congruence written here, by `Families/IotaEtaSubst.v` |
+| `MLTTTarget_Ind/Syntax/All.v` | adapted | `MLTTTarget/Syntax/All.v`, adapted from LogRel-Coq at `9ca549d`, at D5-Ind's syntax files |

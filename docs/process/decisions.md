@@ -125,23 +125,21 @@ for a line naming only dates, the entries of those dates in
   overturn it.
 
 - 2026-11-20, [`../plans/d5-families.md`](../plans/d5-families.md),
-  part (i7a): the library attempt for D5-Ind's σ-calculus laws, which
-  case on the syntax (owner decision of 2026-11-19, item 6: per-former
-  cases and a dispatcher in each system). Tried on a scratch copy for
-  extensionality of renaming: a class of each former's renaming
-  clause, a library lemma per former giving its case, and D5-Ind's
-  fixpoint dispatching Π's and natrec's cases to them. It compiled;
-  each dispatcher branch kept the length of the generated congruence
-  term it replaced (4 and 5 lines), and the library added 4 to 5 lines
-  per former and law, with a clause class per former and operation,
-  about 1,300 lines for 41 formers and 8 laws, saving no line in any
-  system. Chosen: a boundary, D5-Ind's laws written as D5's are, each
-  pair listed in `scripts/near-copy-pairs.txt`. Reversing it is the
-  library and three systems' dispatchers; it stays cheap until
-  D5-Ind's later layers build on these files. (i7b)'s
-  files, which also case on the syntax, make their own attempt; this
-  entry leaves when (i7b) lands. Decided under the reversible-decision
-  rule; the owner may overturn it.
+  part (i7b5): what makes D5-Ind's ι-reduct commute with a renaming,
+  which `oredalg_wk` and `oredalg_str` need. It commutes only at a
+  constructor scoped over its family's parameters, with as many
+  parameters as the family declares, a branch for the constructor and
+  as many arguments as it takes. Options: (a) all four as premises of
+  the ι-step (`UntypedReduction.v`'s `elimCon`); (b) the scoping as a
+  hypothesis of the lemmas, that every declaration of the signature is
+  scoped, with the three lengths still premises of the step, since no
+  property of the signature gives them. Chosen: (a): the lemmas keep
+  D5's statements, and every eliminator a well-typed term reduces meets
+  the four, the scoping by `Schema.v`'s check of the signature and the
+  lengths by the eliminator's typing. Reversing it moves one premise to
+  the lemmas' hypotheses; it stops being cheap once (i7c)'s judgments
+  read the step. Decided under the reversible-decision rule; the owner
+  may overturn it.
 
 - 2026-11-20, [`../plans/d4-d5-cons.md`](../plans/d4-d5-cons.md),
   part (t): how the translation of D5 into C5 sends identity types.

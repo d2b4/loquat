@@ -23,7 +23,7 @@ From Loquat.LibLogRel Require Import Utils Tactics.
 From Loquat.MLTTTarget_Ind Require Import Notations.
 From Loquat.MLTTTarget_Ind.AutoSubst Require Import Extra FamilyInstances.
 From Loquat.MLTTTarget_Ind.Syntax Require Import NormalForms.
-From Loquat.MLTTTarget.Families Require Import Schema IotaEta.
+From Loquat.MLTTTarget.Families Require Import Schema SchemaLaws IotaEta.
 
 Section Reduction.
 Context {Σ : Signature}.
@@ -127,6 +127,8 @@ Inductive OneRedAlg : term -> term -> Type :=
   [ tElim d ps P bs is t ⤳ tElim d ps P bs is t' ]
 | elimCon {d D k c ps P bs is ps' xs} :
   nth_error Σ d = Some D -> nth_error (d_ctors D) k = Some c ->
+  ctor_scoped (length (d_pars D)) c -> length ps = length (d_pars D) -> k < length bs ->
+  length (c_args c) + length (c_recs c) <= length xs ->
   [ tElim d ps P bs is (tCon d k ps' xs) ⤳ iota_eta (Lam := tLambda) (App := tApp) d ps P bs k c xs ]
 
 where "[ t ⤳ t' ]" := (OneRedAlg t t') : typing_scope.
@@ -239,7 +241,12 @@ Example elim_nat_zero (P bz bs : term) :
               d_ctors := cons Z (cons {| c_args := nil; c_recs := cons (Datatypes.pair None nil : recarg term) nil;
                                          c_ret := nil |} nil) |} in
   OneRedAlg (Σ := cons N nil) (tElim 0 nil P (cons bz (cons bs nil)) nil (tCon 0 0 nil nil)) bz.
-Proof. intros Z N. exact (elimCon (Σ := cons N nil) (d := 0) (D := N) (k := 0) (c := Z) eq_refl eq_refl). Qed.
+Proof.
+  intros Z N. refine (elimCon (Σ := cons N nil) (d := 0) (D := N) (k := 0) (c := Z) eq_refl eq_refl _ eq_refl _ _).
+  - repeat split; constructor.
+  - repeat constructor.
+  - apply le_n.
+Qed.
 
 (** The notations of the section, which its end removes, over the
     signature in the context. *)
