@@ -137,3 +137,8 @@ Lemma tr_axioms n : tr_ctx (D4A.axioms n) = Loquat.MLTTTarget.Axioms.axioms n.
 Proof.
   induction n as [|n IH]; [reflexivity|]; cbn; f_equal; f_equal; exact IH.
 Qed.
+
+Lemma tr_ua_axioms n : tr_ctx (D4A.ua_axioms n) = Loquat.MLTTTarget.Axioms.ua_axioms n.
+Proof.
+  induction n as [|n IH]; [reflexivity|]; cbn; f_equal; exact IH.
+Qed.

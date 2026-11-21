@@ -80,6 +80,10 @@ Notation Resize := UnivalenceAxioms.Resize.
     up to [n], lowest level first. *)
 Notation axioms := UnivalenceAxioms.axioms.
 
+(** The context that assumes univalence alone for every level up to
+    [n], lowest level first. *)
+Notation ua_axioms := UnivalenceAxioms.ua_axioms.
+
 (** A context of D4 extends [axioms n] for some [n]; D4's judgments are
     D3's judgments in such contexts. *)
 Notation D4Context := UnivalenceAxioms.AxiomsContext.

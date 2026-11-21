@@ -85,27 +85,11 @@ moves to the end of the list above.
   (`../experiments/decider-timing.md`, "The other systems'
   deciders"), by the route D5's took there: not asked yet (item 5 of
   the owner's decision of 2026-11-18, [the archive](decisions-archive.md)).
-- 2026-11-20: owner decision of 2026-11-20 on D4's and D5's Cons
-  under their axioms ([the archive](decisions-archive.md)): T1, by
-  the plan `../plans/d4-d5-cons.md`, which with T2 (D4's and D5's, in
-  the files the plan names) fills D4's and D5's Cons cells.
-- 2026-11-16: D4's and D5's Cons under the axioms go by the route of
-  the owner's decision of 2026-11-16 ([the archive](decisions-archive.md)):
-  univalence by translating D4 and D5 into C5, whose Norm and Cons
-  (which includes `Consistent`) are present since 2026-11-19, C5's Dec
-  not needed (owner decision of 2026-11-18, [the archive](decisions-archive.md)), its univalence step about
-  nine to ten batches of C5 terms and their typing, with no new rule
-  (the experiment `../experiments/univalence-c5.md`), split in
-  [`../plans/d4-d5-cons.md`](../plans/d4-d5-cons.md) with the
-  translation after it; resizing by D5's lemma `LEM (S l) → Resize l`
-  (`MLTTTarget/ExcludedMiddleResize.v`) and a model on paper. No other
-  model is chosen, and no classical model in Loquat is asked for. When
-  these cells land, the map's note says which part is mechanized
-  (univalence, through C5), which rests on the lemma and which on the
-  paper model. The citations of that entry (de Jong and Escardó,
-  arXiv 2111.00482, p. 8:2, 8:3 and Proposition 2.7 (i); Kapulkin and
-  Lumsdaine, arXiv 1211.2851) are the owner's, to check against the
-  works before a header or the map cites them.
+- 2026-11-16: the citations of the owner's decision of that day on
+  D4's and D5's Cons ([the archive](decisions-archive.md)): de Jong
+  and Escardó, arXiv 2111.00482, p. 8:2, 8:3 and Proposition 2.7 (i);
+  Kapulkin and Lumsdaine, arXiv 1211.2851. They are the owner's, to
+  check against the works before a header or the map cites them.
 - 2026-11-17: the owner's references in the decision on level
   variables, read by the relaying side as abstracts only: Kovács,
   "Generalized Universe Hierarchies and First-Class Universe Levels"

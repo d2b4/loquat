@@ -64,7 +64,7 @@ SYSTEM_IMPORTS = {
     "FeaturePilot_Classes": "CartesianInterval CartesianInterval_Conj LibCubical",
     "FeaturePilot_Indexed": "CartesianInterval CartesianInterval_Conj LibCubical",
     "LibCert": "",
-    "Certificates": "LibCert STLC SystemT STLC_Intrinsic STLC_Scoped STLC_NbE SystemF Linear Graded Fuzz NumFuzz Cost AARA Session LibGrades MLTT MLTTSigmaId MLTTSigmaId_WeakJ MLTTSigmaId_WeakJ_to_MLTTSigmaId MLTTUniverses MLTTUnivalence MLTTUnivalence_to_MLTTTarget MLTTTarget CartesianInterval CartesianInterval_Conj CartesianPaths CartesianPaths_SNe CartesianPiSigma CartesianGlue CartesianGlue_Plain CartesianCircle CartesianUniverses CartesianUniverses_SNe CartesianTarget",
+    "Certificates": "LibCert STLC SystemT STLC_Intrinsic STLC_Scoped STLC_NbE SystemF Linear Graded Fuzz NumFuzz Cost AARA Session LibGrades MLTT MLTTSigmaId MLTTSigmaId_WeakJ MLTTSigmaId_WeakJ_to_MLTTSigmaId MLTTUniverses MLTTUnivalence MLTTUnivalence_to_MLTTTarget MLTTTarget MLTTTarget_to_CartesianTarget CartesianInterval CartesianInterval_Conj CartesianPaths CartesianPaths_SNe CartesianPiSigma CartesianGlue CartesianGlue_Plain CartesianCircle CartesianUniverses CartesianUniverses_SNe CartesianTarget",
 }
 
 EXCEPTIONS = "scripts/duplicate-exceptions.txt"

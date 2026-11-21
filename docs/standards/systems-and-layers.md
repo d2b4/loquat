@@ -291,4 +291,4 @@ two together.
 | `FeaturePilot_Classes` | `CartesianInterval` and `CartesianInterval_Conj` (the instances of the interval) and `LibCubical` (the pilot's features) |
 | `FeaturePilot_Indexed` | `CartesianInterval` and `CartesianInterval_Conj` (the interval at each) and `LibCubical` (the pilot's indexed syntax) |
 | `LibCert` | nothing |
-| `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session, D1 to D5 with D2-W and its translation into D2 (`MLTTSigmaId_WeakJ_to_MLTTSigmaId`) and D4's embedding into D5 (`MLTTUnivalence_to_MLTTTarget`), C1a to C1c with C1a-Conj and C1b-SNe, C2, C2-Plain, C3, C4, C4-SNe and C5 |
+| `Certificates` | `LibCert`, `LibGrades`, and the systems whose certificates it gives: STLC to Session, D1 to D5 with D2-W and its translation into D2 (`MLTTSigmaId_WeakJ_to_MLTTSigmaId`), D4's embedding into D5 (`MLTTUnivalence_to_MLTTTarget`) and D5's translation into C5 (`MLTTTarget_to_CartesianTarget`), C1a to C1c with C1a-Conj and C1b-SNe, C2, C2-Plain, C3, C4, C4-SNe and C5 |
