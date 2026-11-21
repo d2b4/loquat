@@ -106,6 +106,23 @@ for a line naming only dates, the entries of those dates in
   D5-Lvl is built. The owner overturned that entry's "when" on
   2026-11-18; the features queue in the backlog holds the order.
 
+- 2026-11-20, [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md),
+  (p6)'s item 2: which ten C4 and C5 identical pairs of one subject the
+  owner's trial converts. Options: the semantic rules (`NbeSem*`,
+  nine pairs, 350 names of C5's other files used by them); the gluing
+  of Kan composition (`GluingKan*`, twelve, 416); Kan composition in
+  the normalization model (`NbeKan*`, thirty, of which a cluster of
+  ten rooted at `NbeKan` uses 258). Chosen: the `NbeKan` cluster
+  (`NbeKan`, `NbeKanBool`, `NbeKanGlueOn`, `NbeKanU`, `NbeKanRel`,
+  `NbeKanExt`, `NbeKanCof`, `NbeKanMove`, `NbeKanSb`, `NbeKanSim`),
+  since `NbeKan*` is the largest subject, so the trial's measures
+  extend to the most files, and the cluster is closed under imports
+  among identical pairs but for one, so each library file imports
+  library files; `NbeSem*` has nine pairs, not ten. Reversing it costs
+  only the plan's lines until (2a) lands; after that, the converted
+  pairs' library files and instances. Decided under the
+  reversible-decision rule; the owner may overturn it.
+
 ## Reversible decisions on process
 
 - 2026-11-20: decided under the reversible-decision rule; the owner

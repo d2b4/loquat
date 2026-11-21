@@ -334,6 +334,33 @@ build time and the `.vo` size (`docs/experiments/cubical-reuse.md`):
      lines, edits and build time against the copies; put the result to
      the owner, with options (a) the sweep, (b) the identical pairs
      only, or stop. The rest of the conversion waits for that answer.
+     The trial's pairs (decision of 2026-11-20 under the
+     reversible-decision rule, `../process/decisions.md`): C4's and
+     C5's `NbeKan`, `NbeKanBool`, `NbeKanGlueOn`, `NbeKanU`,
+     `NbeKanRel`, `NbeKanExt`, `NbeKanCof`, `NbeKanMove`, `NbeKanSb`
+     and `NbeKanSim`, Kan composition in the normalization model: 20
+     files, 2,392 non-blank lines. Among identical pairs the ten are
+     closed under imports, but for `NbeKanExt`'s import of
+     `NbeKanIcomPrem`, a near-copy pair. Baseline: the ten C5 files
+     use 258 names declared in C5's other files (identifiers of each
+     file matching a `Lemma`, `Theorem`, `Corollary`, `Definition`,
+     `Fixpoint`, `Inductive`, `Record`, `Notation`, `Let` or `Fact`
+     of another C5 file outside the ten), an upper bound on the fields
+     the trial's classes state; C5's other files import `NbeKan` 24
+     times. Its parts:
+     - (2a) The interface and the first pairs: the classes, one per
+       former where a field belongs to one, with C4's and C5's
+       instances, and `NbeKan` and `NbeKanRel` as library files over
+       them, each rung's copies deleted and their importers pointed at
+       the library; the build time of the 20 files measured before
+       the first conversion, from `dune build --trace-file` over a
+       build that recompiles them, and again after each part.
+     - (2b) The other eight pairs, in import order.
+     - (2c) The report: lines of the library files and instances
+       against the copies' 2,392, the importers edited, the build
+       times, the fields per class; then the question to the owner,
+       with options (a) the sweep, (b) the identical pairs only, or
+       stop, in `../process/decisions.md` and the backlog.
   Identical files that route (b) could not take in (p3), and files that
   differ between rungs, stay restated with their reasons: route (g) is
   not adopted (owner decision of 2026-11-13).
