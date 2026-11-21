@@ -333,9 +333,10 @@ Notes.
   statements. It departs from D2 also in substitution, by induction on
   derivations (decided 2026-10-19), and in soundness of algorithmic
   conversion, by uniqueness of types.
-- Its Dec decides the declarative judgments in `inhabited`, under
-  `inhabited` preconditions (decided 2026-10-20 by the batch that made
-  the intermediate tag an instance).
+- Its Dec decides the declarative judgments in `inhabited`: typing
+  under `inhabited` preconditions (decided 2026-10-20 by the batch that
+  made the intermediate tag an instance), conversion given the
+  derivations of its two sides.
 - D4 is D3's judgments over a context that begins with univalence and
   propositional resizing for each level up to a bound, as closed types
   of D3 assumed as variables (decided 2026-10-19 by the batch that
@@ -1047,16 +1048,4 @@ fixing it gains, what builds on it, and a fix sized to one batch. When two syste
 differently, that is not a defect: it is how variants compare
 techniques.
 
-- The map's D3 note on Dec claims more than D3's deciders prove
-  (review of D3 of 2026-11-21): it says Dec decides the declarative
-  judgments "under `inhabited` preconditions", but only typing's
-  deciders (`wf_ty_dec`, `typing_dec`, `well_typed_dec`) take
-  `inhabited` preconditions; `conv_ty_dec` and `conv_tm_dec`
-  (`MLTTUniverses/Checker/Decidability.v`) take the derivations of both
-  sides, as the file's header and the section's note on the Dec
-  certificates say. Fixing it makes the note say what the formal
-  statements do (`AGENTS.md`, "A statement says what it proves").
-  Nothing builds on the note; D4's and D5's notes take D3's Dec by
-  reference and inherit the overstatement. The fix, small: the note's
-  sentence restricted to typing, with conversion given the derivations
-  of its sides; the section's other notes grepped for the same claim.
+No defect is open.
