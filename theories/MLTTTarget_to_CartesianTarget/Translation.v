@@ -136,9 +136,6 @@ Lemma up_subst_pointwise sigma tau : (forall n, tau n = tr_tm (sigma n)) ->
   forall n, C.up tau n = tr_tm (up_term_term sigma n).
 Proof. intros H [|n]; [reflexivity |]; cbn; rewrite H; symmetry; apply tr_tm_ren. Qed.
 
-Lemma tm_subst_var_ren xi t : C.tm_subst (fun n => C.var (xi n)) t = C.tm_ren xi t.
-Proof. rewrite <- (SubstLaws.tm_subst_id (C.tm_ren xi t)), SubstLaws.tm_subst_ren; reflexivity. Qed.
-
 Lemma step_app_subst tau h :
   C.tm_subst (C.up (C.up tau)) (step_app h) = step_app (C.tm_subst tau h).
 Proof.
@@ -151,7 +148,7 @@ Lemma sing_subst_subst tau P :
   = C.ty_subst sing_subst (C.ty_subst (C.up (C.up tau)) P).
 Proof.
   rewrite !SubstLaws.ty_subst_comp; apply SubstLaws.ty_subst_ext; intros [|[|n]]; try reflexivity.
-  cbn; unfold C.up; cbn; rewrite !SubstLaws.tm_subst_ren; symmetry; exact (tm_subst_var_ren S (tau n)).
+  cbn; unfold C.up; cbn; rewrite !SubstLaws.tm_subst_ren; symmetry; exact (SubstLaws.tm_subst_var_ren S (tau n)).
 Qed.
 
 Lemma trefl_subst tau a : C.tm_subst tau (KanEquations.trefl a) = KanEquations.trefl (C.tm_subst tau a).

@@ -138,6 +138,7 @@ Local Notation gen x := (x ty tm dim var dvar dscons dshift ty_ren tm_ren
   (only parsing).
 
 Definition ty_subst_var_ren := gen TermSubst.ty_subst_var_ren.
+Definition tm_subst_var_ren := gen TermSubst.tm_subst_var_ren.
 Definition ty_ren_subst1 := gen TermSubst.ty_ren_subst1.
 Definition ty_dsubst_subst1 := gen TermSubst.ty_dsubst_subst1.
 Definition ty_subst_subst1 := gen TermSubst.ty_subst_subst1.

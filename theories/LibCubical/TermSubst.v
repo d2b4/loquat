@@ -111,6 +111,11 @@ Section TermSubst.
     rewrite <- (ty_subst_id (ty_ren xi A)), ty_subst_ren; reflexivity.
   Qed.
 
+  Lemma tm_subst_var_ren xi t : tm_subst (fun k => var (xi k)) t = tm_ren xi t.
+  Proof.
+    rewrite <- (tm_subst_id (tm_ren xi t)), tm_subst_ren; reflexivity.
+  Qed.
+
   (** * Single substitutions *)
 
   (** A term weakened past a variable, at any term: a substitution that

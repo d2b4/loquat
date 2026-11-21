@@ -48,9 +48,6 @@ Lemma csv_dshift phi Gamma A A' : csv phi Gamma A A' ->
   csem_ty_eq (cshift_ctx phi) (dshift_ctx Gamma) (ty_dshift A) (ty_dshift A').
 Proof. intros H; pose proof (H dshift) as H1; rewrite dctx_dshift in H1; exact H1. Qed.
 
-Lemma tm_subst_var_ren xi t : tm_subst (fun k => var (xi k)) t = tm_ren xi t.
-Proof. rewrite <- (tm_subst_id t) at 2; rewrite tm_ren_subst; reflexivity. Qed.
-
 Lemma csem_ty_wk phi Gamma A B B' : csem_wf_ty phi Gamma A -> csem_ty_eq phi Gamma B B' ->
   csem_ty_eq phi (A :: Gamma) (ty_ren S B) (ty_ren S B').
 Proof.

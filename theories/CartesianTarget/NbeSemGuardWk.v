@@ -36,7 +36,7 @@ Lemma csem_wk_dc phi Gamma P t u A :
 Proof.
   intros HP H zeta.
   pose proof (csem_tm_subst_dc _ _ _ _ _ _ _ (csem_subst_dc_wk _ _ _ HP) H zeta) as E.
-  rewrite !NbeSemEquiv.tm_subst_var_ren, ty_subst_var_ren in E; exact E.
+  rewrite !SubstLaws.tm_subst_var_ren, ty_subst_var_ren in E; exact E.
 Qed.
 
 Lemma cgv_wk phi Gamma PT cg kg t u A :
