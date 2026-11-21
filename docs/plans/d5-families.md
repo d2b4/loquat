@@ -57,17 +57,19 @@ being Tarski's; and λ carries its domain, as D5's does.
   attempt of at most two batches. Lines under `scripts/` go to the
   other session through a backlog line while two sessions share the
   repository.
-  - (i7d) Stab, substitution: `TypingProperties/`'s
-    `SubstitutionPremises`, D5's own, `Substitution`, a near-copy, and
-    `Stability`, identical to D3's, the syntactic part that `Validity/`
-    reads; D5-Ind's generic typing instance, its boundaries and its
-    weakening are its `TypingProperties/WeakDeclarativeInstance.v`,
-    `DeclarativeBoundaries.v` and `DeclarativeProperties.v`, each for
-    a signature whose declarations are scoped (`SignatureScoped`), and
-    the family's and the telescopes' cases under a substitution are
-    `Families/RulesSubst.v`'s and `CongruenceSubst.v`'s, which take
-    each premise substituted.
-    - (i7d4b) The three files above, in that order.
+  - (i7d5) The premises of the substitution theorem, in
+    `theories/LibLogRel/SubstPremises.v`, generic over the terms and
+    `LibLogRel`'s classes of the judgments: the predicates `SbTy` to
+    `SbTmEq`, `sb_var`, `sb_lift`, the context and lifted substitution
+    under J's binders, and `elimSuccHypTy_subst` by
+    `Syntax/ElimSuccLaws.v`'s class. D3's
+    `TypingProperties/Substitution.v` and D5's and D5-Ind's
+    `TypingProperties/SubstitutionPremises.v` lose their copies; the
+    tactics `sb` and its helpers call each system's own `asimpl`,
+    `bsimpl` and `substify`, so they stay with each system, beside its
+    dispatch or as a parameter of the library's. The lines of
+    `scripts/near-copy-pairs.txt` for D5-Ind's
+    `SubstitutionPremises.v` wait on this part.
   - (i7e) The logical relation: `LogicalRelation/Definition/`'s `Def`,
     with the family's case, and `Unit`, `Bool` and `Sum`; the laws,
     which induct on the relation (`Escape`, `Irrelevance`, `Symmetry`,
