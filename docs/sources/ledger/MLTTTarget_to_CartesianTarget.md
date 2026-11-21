@@ -17,3 +17,4 @@ former and code to its namesake and D5's `Id A x y` to C5's
 | `MLTTTarget_to_CartesianTarget/TranslationForms.v` | written | — |
 | `MLTTTarget_to_CartesianTarget/TranslationTyping.v` | written | — |
 | `MLTTTarget_to_CartesianTarget/TranslationId.v` | written | — |
+| `MLTTTarget_to_CartesianTarget/TranslationJ.v` | written | — |

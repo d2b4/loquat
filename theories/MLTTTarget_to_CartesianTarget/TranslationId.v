@@ -5,7 +5,7 @@
     at [x], typed at C5's identity type by TransportTyping.v's
     [has_ty_trefl] ([tr_refl_case]); two such pairs at convertible
     ends are convertible, by C5's rule of the pairs' congruence
-    ([tr_refl_cong_case]). The cases at J's rules remain hypotheses.
+    ([tr_refl_cong_case]). The cases at J's rules hold by TranslationJ.v.
 
     Source: Written here, by the route of the owner's decision of
     2026-11-16 (docs/process/decisions-archive.md): D4's and D5's Cons

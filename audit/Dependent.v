@@ -1231,7 +1231,7 @@ Print Assumptions Loquat.MLTTSigmaId_WeakJ_to_MLTTSigmaId.Typing.tr_typing.
 Print Assumptions Loquat.MLTTSigmaId_WeakJ_to_MLTTSigmaId.Consistency.consistency_closed.
 
 From Loquat.MLTTTarget_to_CartesianTarget Require Translation TranslationForms
-  TranslationTyping TranslationId.
+  TranslationTyping TranslationId TranslationJ.
 
 Print Assumptions Loquat.MLTTTarget_to_CartesianTarget.Translation.tr_ren.
 Print Assumptions Loquat.MLTTTarget_to_CartesianTarget.Translation.tr_subst.
@@ -1240,6 +1240,10 @@ Print Assumptions Loquat.MLTTTarget_to_CartesianTarget.TranslationForms.step_app
 Print Assumptions Loquat.MLTTTarget_to_CartesianTarget.TranslationTyping.tr_decl.
 Print Assumptions Loquat.MLTTTarget_to_CartesianTarget.TranslationId.tr_refl_case.
 Print Assumptions Loquat.MLTTTarget_to_CartesianTarget.TranslationId.tr_refl_cong_case.
+Print Assumptions Loquat.MLTTTarget_to_CartesianTarget.TranslationJ.tr_idelim_case.
+Print Assumptions Loquat.MLTTTarget_to_CartesianTarget.TranslationJ.tr_idelim_cong_case.
+Print Assumptions Loquat.MLTTTarget_to_CartesianTarget.TranslationJ.tr_idelim_refl_case.
+Print Assumptions Loquat.MLTTTarget_to_CartesianTarget.TranslationJ.tr_judgments.
 
 (** * Certificates of the Cons cells of section 6 *)
 

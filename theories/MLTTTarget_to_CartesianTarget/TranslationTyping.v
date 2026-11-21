@@ -7,8 +7,8 @@
     except the five rules of reflexivity and J (the typing of [tRefl]
     and of [tIdElim], their congruences, and J's computation on
     [tRefl]), which are the theorem's hypotheses, each the induction's
-    case at its rule ([refl_case] to [idelim_refl_case]), for part
-    (t4) to discharge.
+    case at its rule ([refl_case] to [idelim_refl_case]), which
+    TranslationId.v and TranslationJ.v discharge ([tr_judgments]).
     Source: Written here, by the route of the owner's decision of
     2026-11-16 (docs/process/decisions-archive.md): D4's and D5's Cons
     under univalence by a translation into C5.
