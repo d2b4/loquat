@@ -57,19 +57,6 @@ being Tarski's; and λ carries its domain, as D5's does.
   attempt of at most two batches. Lines under `scripts/` go to the
   other session through a backlog line while two sessions share the
   repository.
-  - (i7c2) D5's generic interface's level classes stated once, in
-    one part left, converting D3's, D5's and D5-Ind's files and keeping
-    every audited statement of D3 and D5:
-    - (i7c2c) `GenericTypingBundle.v`'s `ConvNeuLevelProperties`,
-      `RedTypeElProperties` and `RedTermLevelProperties`, with
-      `redtywf_el`, `redtmwf_det` and `isWfPair_isPair`, in
-      `theories/LibLogRel/LevelRedProperties.v`, over the same
-      classes of the formers, unit, booleans and sums apart as in
-      `theories/LibLogRel/SumTypingProperties.v`; D3's, D5's and
-      D5-Ind's `GenericTypingBundle.v` and `GenericDeterminism.v` then
-      name them, and D5-Ind's
-      eliminator's fields stay its own. D5-Ind's copies wait on it
-      (`scripts/near-copy-pairs.txt`).
   - (i7d) Stab, weakening and substitution: `TypingProperties/`'s
     `WeakeningCases`, `WeakeningCasesUniv`, `ConvCtx`, `Boundary`,
     `DeclarativeBoundaries`, `SubstitutionConv` and `Stability`,
@@ -104,7 +91,7 @@ being Tarski's; and λ carries its domain, as D5's does.
     from `fam_ind_cong` and a conversion of the parameters to add to
     `IndRedTy`. The term on the right is related to itself at the
     swapped data, by `IndRedTmEqTop_lrefl` there.
-    The bundle's `RedTermLevelProperties` gains the ι-step's typed
+    The bundle's `RedTermElimProperties` gains the ι-step's typed
     reduction with the dispatcher, its shape that of `LogRelElim.v`'s
     `iotaL`, since the untyped step reduces to `iota_eta` and the
     judgmental rule to `iota_rhs`.

@@ -29,7 +29,7 @@ Section CodesUnitBoolSum.
   Proof.
     intros [S h]; apply (VTyEq_red_l h (VTyEq_unit (ex_intro _ S h))).
     intros Δ σ σ' hσ; destruct (VCtx_wf h hσ) as [wfΔ].
-    exact (inhabits (redty_elUnit wfΔ)).
+    cbn; exact (inhabits (redty_elUnit wfΔ)).
   Qed.
 
   Theorem VTyEq_El_cBool {l Γ j} :
@@ -37,7 +37,7 @@ Section CodesUnitBoolSum.
   Proof.
     intros [S h]; apply (VTyEq_red_l h (VTyEq_bool (ex_intro _ S h))).
     intros Δ σ σ' hσ; destruct (VCtx_wf h hσ) as [wfΔ].
-    exact (inhabits (redty_elBool wfΔ)).
+    cbn; exact (inhabits (redty_elBool wfΔ)).
   Qed.
 
   Theorem VTyEq_El_cSum {l Γ j a b} :
@@ -49,7 +49,7 @@ Section CodesUnitBoolSum.
     intros Δ σ σ' hσ.
     destruct (escape_RedTmEq (proj2 (VTmEq_at ha h _ _ _ hσ))) as [[tya _ _]].
     destruct (escape_RedTmEq (proj2 (VTmEq_at hb h _ _ _ hσ))) as [[tyb _ _]].
-    exact (inhabits (redty_elSum tya tyb)).
+    cbn; exact (inhabits (redty_elSum tya tyb)).
   Qed.
 
   (** ** Lifts *)
@@ -60,7 +60,7 @@ Section CodesUnitBoolSum.
   Proof.
     intros [S h] hl; apply (VTmEq_red_l h (VTmEq_cUnit (ex_intro _ S h) hl)).
     intros Δ σ σ' hσ; destruct (VCtx_wf h hσ) as [wfΔ].
-    exact (inhabits (redtm_liftUnit wfΔ)).
+    cbn; exact (inhabits (redtm_liftUnit wfΔ)).
   Qed.
 
   Theorem VTmEq_cLift_cBool {l Γ j} :
@@ -69,7 +69,7 @@ Section CodesUnitBoolSum.
   Proof.
     intros [S h] hl; apply (VTmEq_red_l h (VTmEq_cBool (ex_intro _ S h) hl)).
     intros Δ σ σ' hσ; destruct (VCtx_wf h hσ) as [wfΔ].
-    exact (inhabits (redtm_liftBool wfΔ)).
+    cbn; exact (inhabits (redtm_liftBool wfΔ)).
   Qed.
 
   Theorem VTmEq_cLift_cSum {l Γ j a b} :
@@ -82,7 +82,7 @@ Section CodesUnitBoolSum.
     intros Δ σ σ' hσ.
     destruct (escape_RedTmEq (proj2 (VTmEq_at ha h _ _ _ hσ))) as [[tya _ _]].
     destruct (escape_RedTmEq (proj2 (VTmEq_at hb h _ _ _ hσ))) as [[tyb _ _]].
-    exact (inhabits (redtm_liftSum tya tyb)).
+    cbn; exact (inhabits (redtm_liftSum tya tyb)).
   Qed.
 
 End CodesUnitBoolSum.

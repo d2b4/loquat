@@ -180,7 +180,7 @@ Module IntermediateNeuProperties.
     - intros *; apply int_neu_snd.
   Qed.
 
-  #[export, refine] Instance ConvNeuLevelIntProperties : ConvNeuLevelProperties (ta := ai) := {}.
+  #[export, refine] Instance ConvNeuLevelIntProperties : ConvNeuLevelProperties ai := {}.
   Proof.
     all: unfold_ai.
     - intros *; apply int_neu_IdElim.

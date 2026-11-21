@@ -51,9 +51,9 @@ Section EmptyEquivTyping.
   `{!ConvTypeProperties ta} `{!ConvTypeLevelProperties ta}
   `{!ConvTermBaseProperties ta} `{!ConvTermProperties ta}
   `{!ConvTermLevelProperties ta}
-  `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties ta} `{!ConvNeuLevelProperties}
-  `{!RedTypeProperties ta} `{!RedTypeElProperties}
-  `{!RedTermBaseProperties ta} `{!RedTermProperties ta} `{!RedTermLevelProperties}.
+  `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties ta} `{!ConvNeuLevelProperties ta}
+  `{!RedTypeProperties ta} `{!RedTypeElProperties ta}
+  `{!RedTermBaseProperties ta} `{!RedTermProperties ta} `{!RedTermLevelProperties ta}.
 
   (** The decoding of the empty code, a type converting to [Empty]. *)
   Lemma wft_El_empty {Γ} l : [|- Γ] -> [Γ |- tEl (cEmpty l)].

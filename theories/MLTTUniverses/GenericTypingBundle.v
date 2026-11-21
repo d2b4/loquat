@@ -5,9 +5,10 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/GenericTyping.v at commit 9ca549d. The neutral conversion
-    of lifts and the reductions of decoding and lifts are written here;
-    the neutral conversion and the typed reduction of types and of
-    terms that name no term constructor come from
+    of J and of lifts and the reductions of decoding, J and lifts, first
+    written here, come from LibLogRel.LevelRedProperties; the neutral
+    conversion and the typed reduction of types and of terms that name
+    no term constructor come from
     LibLogRel.ConvNeuBaseProperties, LibLogRel.RedTypeProperties and
     LibLogRel.RedTermBaseProperties, and those of the other term
     constructors but J from LibLogRel.SigIdConvNeuProperties and
@@ -22,21 +23,20 @@ From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericTyping GenericTypingProperties.
 From Loquat.LibLogRel Require Export RedTypeProperties RedTermBaseProperties
-  ConvNeuBaseProperties SigIdConvNeuProperties SigIdRedTermProperties.
+  ConvNeuBaseProperties SigIdConvNeuProperties SigIdRedTermProperties
+  LevelRedProperties.
 
 (** The properties of neutral conversion and of typed reduction of
     types and of terms that mention no term constructor are generic
     over the terms and come from LibLogRel.ConvNeuBaseProperties,
     LibLogRel.RedTypeProperties and LibLogRel.RedTermBaseProperties,
     which this file re-exports; the classes are named here for this
-    system's terms, neutral terms and untyped reduction. Those of
-    decoding are the class RedTypeElProperties below. The neutral
+    system's terms, neutral terms and untyped reduction. The neutral
     conversion and the typed reduction of terms that mention term
     constructors but J and lifts are those of the systems
     with one universe and come from LibLogRel.SigIdConvNeuProperties and
-    LibLogRel.SigIdRedTermProperties, also re-exported; this file's
-    classes ConvNeuLevelProperties and RedTermLevelProperties keep the
-    rest. *)
+    LibLogRel.SigIdRedTermProperties, also re-exported; the others
+    are named below. *)
 
 Notation RedTypeProperties ta :=
   (Loquat.LibLogRel.RedTypeProperties.RedTypeProperties
@@ -55,100 +55,19 @@ Notation RedTermProperties ta :=
   (Loquat.LibLogRel.SigIdRedTermProperties.RedTermProperties
     (term := term) (elimSuccHypTy := elimSuccHypTy) (ta := ta)).
 
-Section GenericTyping.
+(** The neutral conversion of J and of lifts, and the typed reduction
+    of decodings, of J and of lifts, are those of the systems whose
+    universes are a hierarchy of codes and come from
+    LibLogRel.LevelRedProperties, also re-exported; the classes are
+    named here for this system's terms. *)
 
-  Context `{ta : tag}
-    `{!WfContext ta} `{!WfType ta} `{!Typing ta} `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
-    `{!RedType ta} `{!RedTerm ta}.
-
-  Class ConvNeuLevelProperties :=
-  {
-    convneu_IdElim {Γ A A' x x' P P' hr hr' y y' e e'} :
-      (* Parameters well formed: required by declarative instance *)
-      [Γ |- A] ->
-      [Γ |- x : A] ->
-      [Γ |- A ≅ A'] ->
-      [Γ |- x ≅ x' : A] ->
-      [Γ ,, A ,, tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0) |- P ≅ P'] ->
-      [Γ |- hr ≅ hr' : P[tRefl A x .: x..]] ->
-      [Γ |- y ≅ y' : A] ->
-      [Γ |- e ~ e' : tId A x y] ->
-      [Γ |- tIdElim A x P hr y e ~ tIdElim A' x' P' hr' y' e' : P[e .: y..]];
-    convneu_lift {Γ l n n'} :
-      [Γ |- n ~ n' : U l] ->
-      [Γ |- cLift n ~ cLift n' : U (S l)] ;
-  }.
-
-  Class RedTypeElProperties :=
-  {
-    redty_el {Γ l a a'} :
-      [ Γ |- a ⤳* a' : U l] -> [Γ |- tEl a ⤳* tEl a' ] ;
-    redty_elU {Γ l j} :
-      [|- Γ] -> j < l -> [Γ |- tEl (cU l j) ⤳* U j] ;
-    redty_elNat {Γ l} :
-      [|- Γ] -> [Γ |- tEl (cNat l) ⤳* tNat] ;
-    redty_elEmpty {Γ l} :
-      [|- Γ] -> [Γ |- tEl (cEmpty l) ⤳* tEmpty] ;
-    redty_elProd {Γ l a b} :
-      [Γ |- a : U l] -> [Γ ,, tEl a |- b : U l] ->
-      [Γ |- tEl (cProd a b) ⤳* tProd (tEl a) (tEl b)] ;
-    redty_elSig {Γ l a b} :
-      [Γ |- a : U l] -> [Γ ,, tEl a |- b : U l] ->
-      [Γ |- tEl (cSig a b) ⤳* tSig (tEl a) (tEl b)] ;
-    redty_elId {Γ l a x y} :
-      [Γ |- a : U l] -> [Γ |- x : tEl a] -> [Γ |- y : tEl a] ->
-      [Γ |- tEl (cId a x y) ⤳* tId (tEl a) x y] ;
-    redty_elLift {Γ l n} :
-      [Γ |- n : U l] -> whne n ->
-      [Γ |- tEl (cLift n) ⤳* tEl n] ;
-  }.
-
-  Class RedTermLevelProperties :=
-  {
-    redtm_idElimRefl {Γ A x P hr y A' z} :
-      [Γ |- A] ->
-      [Γ |- x : A] ->
-      [Γ ,, A ,, tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0) |- P] ->
-      [Γ |- hr : P[tRefl A x .: x..]] ->
-      [Γ |- y : A] ->
-      [Γ |- A'] ->
-      [Γ |- z : A] ->
-      [Γ |- A ≅ A'] ->
-      [Γ |- x ≅ y : A] ->
-      [Γ |- x ≅ z : A] ->
-      [Γ |- tIdElim A x P hr y (tRefl A' z) ⤳* hr : P[tRefl A' z .: y..]];
-    redtm_idElim {Γ A x P hr y e e'} :
-      [Γ |- A] ->
-      [Γ |- x : A] ->
-      [Γ ,, A ,, tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0) |- P] ->
-      [Γ |- hr : P[tRefl A x .: x..]] ->
-      [Γ |- y : A] ->
-      [Γ |- e ⤳* e' : tId A x y] ->
-      [Γ |- tIdElim A x P hr y e ⤳* tIdElim A x P hr y e' : P[e .: y..]];
-    redtm_lift {Γ l a a'} :
-      [Γ |- a ⤳* a' : U l] ->
-      [Γ |- cLift a ⤳* cLift a' : U (S l)] ;
-    redtm_liftU {Γ l j} :
-      [|- Γ] -> j < l ->
-      [Γ |- cLift (cU l j) ⤳* cU (S l) j : U (S l)] ;
-    redtm_liftNat {Γ l} :
-      [|- Γ] ->
-      [Γ |- cLift (cNat l) ⤳* cNat (S l) : U (S l)] ;
-    redtm_liftEmpty {Γ l} :
-      [|- Γ] ->
-      [Γ |- cLift (cEmpty l) ⤳* cEmpty (S l) : U (S l)] ;
-    redtm_liftProd {Γ l a b} :
-      [Γ |- a : U l] -> [Γ ,, tEl a |- b : U l] ->
-      [Γ |- cLift (cProd a b) ⤳* cProd (cLift a) (cLift b) : U (S l)] ;
-    redtm_liftSig {Γ l a b} :
-      [Γ |- a : U l] -> [Γ ,, tEl a |- b : U l] ->
-      [Γ |- cLift (cSig a b) ⤳* cSig (cLift a) (cLift b) : U (S l)] ;
-    redtm_liftId {Γ l a x y} :
-      [Γ |- a : U l] -> [Γ |- x : tEl a] -> [Γ |- y : tEl a] ->
-      [Γ |- cLift (cId a x y) ⤳* cId (cLift a) x y : U (S l)] ;
-  }.
-
-End GenericTyping.
+Notation ConvNeuLevelProperties ta :=
+  (Loquat.LibLogRel.LevelRedProperties.ConvNeuLevelProperties (term := term) (ta := ta)).
+Notation RedTypeElProperties ta :=
+  (Loquat.LibLogRel.LevelRedProperties.RedTypeElProperties
+    (term := term) (whne := whne) (ta := ta)).
+Notation RedTermLevelProperties ta :=
+  (Loquat.LibLogRel.LevelRedProperties.RedTermLevelProperties (term := term) (ta := ta)).
 
 (** This class bundles together the various predicate and relations, and their
 properties all together. Most of the logical relation is constructed over an
@@ -175,12 +94,12 @@ Class GenericTypingProperties `(ta : tag)
   convtm_level_prop :: ConvTermLevelProperties ta ;
   convne_base_prop :: ConvNeuBaseProperties ta ;
   convne_prop :: ConvNeuProperties ta ;
-  convne_level_prop :: ConvNeuLevelProperties ;
+  convne_level_prop :: ConvNeuLevelProperties ta ;
   redty_prop :: RedTypeProperties ta ;
-  redty_el_prop :: RedTypeElProperties ;
+  redty_el_prop :: RedTypeElProperties ta ;
   redtm_base_prop :: RedTermBaseProperties ta ;
   redtm_prop :: RedTermProperties ta ;
-  redtm_level_prop :: RedTermLevelProperties ;
+  redtm_level_prop :: RedTermLevelProperties ta ;
 }.
 
 (** Hints for gen_typing *)

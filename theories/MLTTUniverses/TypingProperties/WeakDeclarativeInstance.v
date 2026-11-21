@@ -175,7 +175,7 @@ Module WeakDeclarativeTypingProperties.
   - intros ????? []; split; now econstructor.
   Qed.
 
-  #[export, refine] Instance ConvNeuLevelDeclProperties : ConvNeuLevelProperties (ta := de) := {}.
+  #[export, refine] Instance ConvNeuLevelDeclProperties : ConvNeuLevelProperties de := {}.
   Proof.
   - intros * ??????? []; split; now econstructor.
   - intros * []; split; now econstructor.
@@ -236,7 +236,7 @@ Module WeakDeclarativeTypingProperties.
     + now econstructor.
   Qed.
 
-  #[export, refine] Instance RedTermLevelDeclProperties : RedTermLevelProperties (ta := de) := {}.
+  #[export, refine] Instance RedTermLevelDeclProperties : RedTermLevelProperties de := {}.
   Proof.
   - intros **; split; refold.
     + econstructor; tea.
@@ -295,7 +295,7 @@ Module WeakDeclarativeTypingProperties.
     + now econstructor.
   Qed.
 
-  #[export, refine] Instance RedTypeElDeclProperties : RedTypeElProperties (ta := de) := {}.
+  #[export, refine] Instance RedTypeElDeclProperties : RedTypeElProperties de := {}.
   Proof.
   - intros.
     now eapply redtydecl_el.

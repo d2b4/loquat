@@ -74,7 +74,7 @@ Module IntermediateTypingProperties.
     - red; by_de (redty_trans (ta := de)).
   Qed.
 
-  #[export, refine] Instance RedTypeElIntProperties : RedTypeElProperties (ta := ai) := {}.
+  #[export, refine] Instance RedTypeElIntProperties : RedTypeElProperties ai := {}.
   Proof.
     all: unfold_ai.
     - by_de (redty_el (ta := de)).
@@ -84,10 +84,15 @@ Module IntermediateTypingProperties.
     - by_de (redty_elProd (ta := de)).
     - by_de (redty_elSig (ta := de)).
     - by_de (redty_elId (ta := de)).
+    - by_de (redty_elLift (ta := de)).
+  Qed.
+
+  #[export, refine] Instance RedTypeElSumIntProperties : RedTypeElSumProperties ai := {}.
+  Proof.
+    all: unfold_ai.
     - by_de (redty_elUnit (ta := de)).
     - by_de (redty_elBool (ta := de)).
     - by_de (redty_elSum (ta := de)).
-    - by_de (redty_elLift (ta := de)).
   Qed.
 
   #[export, refine] Instance RedTermBaseIntProperties : RedTermBaseProperties ai := {}.
@@ -116,17 +121,11 @@ Module IntermediateTypingProperties.
     - by_de (redtm_snd (ta := de)).
   Qed.
 
-  #[export, refine] Instance RedTermLevelIntProperties : RedTermLevelProperties (ta := ai) := {}.
+  #[export, refine] Instance RedTermLevelIntProperties : RedTermLevelProperties ai := {}.
   Proof.
     all: unfold_ai.
     - by_de (redtm_idElimRefl (ta := de)).
     - by_de (redtm_idElim (ta := de)).
-    - by_de (redtm_boolElimTrue (ta := de)).
-    - by_de (redtm_boolElimFalse (ta := de)).
-    - by_de (redtm_boolElim (ta := de)).
-    - by_de (redtm_sumElimInl (ta := de)).
-    - by_de (redtm_sumElimInr (ta := de)).
-    - by_de (redtm_sumElim (ta := de)).
     - by_de (redtm_lift (ta := de)).
     - by_de (redtm_liftU (ta := de)).
     - by_de (redtm_liftNat (ta := de)).
@@ -134,6 +133,17 @@ Module IntermediateTypingProperties.
     - by_de (redtm_liftProd (ta := de)).
     - by_de (redtm_liftSig (ta := de)).
     - by_de (redtm_liftId (ta := de)).
+  Qed.
+
+  #[export, refine] Instance RedTermSumIntProperties : RedTermSumProperties ai := {}.
+  Proof.
+    all: unfold_ai.
+    - by_de (redtm_boolElimTrue (ta := de)).
+    - by_de (redtm_boolElimFalse (ta := de)).
+    - by_de (redtm_boolElim (ta := de)).
+    - by_de (redtm_sumElimInl (ta := de)).
+    - by_de (redtm_sumElimInr (ta := de)).
+    - by_de (redtm_sumElim (ta := de)).
     - by_de (redtm_liftUnit (ta := de)).
     - by_de (redtm_liftBool (ta := de)).
     - by_de (redtm_liftSum (ta := de)).

@@ -5,10 +5,12 @@
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
     theories/GenericTyping.v at commit 9ca549d. The neutral conversion
-    of lifts and of the eliminators of booleans and sums, and the
-    reductions of decoding, lifts and those eliminators, are written
-    here; the neutral conversion and the typed reduction of types and
-    of terms that name no term constructor come from
+    of J, lifts and the eliminators of booleans and sums, and the
+    reductions of decoding, J, lifts and those eliminators, first
+    written in D3 and here, come from LibLogRel.LevelRedProperties and
+    LibLogRel.SumRedProperties; the neutral conversion and the typed
+    reduction of types and of terms that name no term constructor come
+    from
     LibLogRel.ConvNeuBaseProperties, LibLogRel.RedTypeProperties and
     LibLogRel.RedTermBaseProperties, and those of the other term
     constructors but J from LibLogRel.SigIdConvNeuProperties and
@@ -23,21 +25,20 @@ From Stdlib Require Import CRelationClasses ssrbool.
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericTyping GenericTypingProperties.
 From Loquat.LibLogRel Require Export RedTypeProperties RedTermBaseProperties
-  ConvNeuBaseProperties SigIdConvNeuProperties SigIdRedTermProperties.
+  ConvNeuBaseProperties SigIdConvNeuProperties SigIdRedTermProperties
+  LevelRedProperties SumRedProperties.
 
 (** The properties of neutral conversion and of typed reduction of
     types and of terms that mention no term constructor are generic
     over the terms and come from LibLogRel.ConvNeuBaseProperties,
     LibLogRel.RedTypeProperties and LibLogRel.RedTermBaseProperties,
     which this file re-exports; the classes are named here for this
-    system's terms, neutral terms and untyped reduction. Those of
-    decoding are the class RedTypeElProperties below. The neutral
+    system's terms, neutral terms and untyped reduction. The neutral
     conversion and the typed reduction of terms that mention term
     constructors but J, lifts, booleans and sums are those of the systems
     with one universe and come from LibLogRel.SigIdConvNeuProperties and
-    LibLogRel.SigIdRedTermProperties, also re-exported; this file's
-    classes ConvNeuLevelProperties and RedTermLevelProperties keep the
-    rest. *)
+    LibLogRel.SigIdRedTermProperties, also re-exported; the others
+    are named below. *)
 
 Notation RedTypeProperties ta :=
   (Loquat.LibLogRel.RedTypeProperties.RedTypeProperties
@@ -56,181 +57,26 @@ Notation RedTermProperties ta :=
   (Loquat.LibLogRel.SigIdRedTermProperties.RedTermProperties
     (term := term) (elimSuccHypTy := elimSuccHypTy) (ta := ta)).
 
-Section GenericTyping.
+(** The neutral conversion of J and of lifts, and the typed reduction
+    of decodings, of J and of lifts, are those of the systems whose
+    universes are a hierarchy of codes and come from
+    LibLogRel.LevelRedProperties, and those of the unit type, booleans
+    and sums from LibLogRel.SumRedProperties, both re-exported; the
+    classes are named here for this system's terms. *)
 
-  Context `{ta : tag}
-    `{!WfContext ta} `{!WfType ta} `{!Typing ta} `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
-    `{!RedType ta} `{!RedTerm ta}.
-
-  Class ConvNeuLevelProperties :=
-  {
-    convneu_IdElim {Γ A A' x x' P P' hr hr' y y' e e'} :
-      (* Parameters well formed: required by declarative instance *)
-      [Γ |- A] ->
-      [Γ |- x : A] ->
-      [Γ |- A ≅ A'] ->
-      [Γ |- x ≅ x' : A] ->
-      [Γ ,, A ,, tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0) |- P ≅ P'] ->
-      [Γ |- hr ≅ hr' : P[tRefl A x .: x..]] ->
-      [Γ |- y ≅ y' : A] ->
-      [Γ |- e ~ e' : tId A x y] ->
-      [Γ |- tIdElim A x P hr y e ~ tIdElim A' x' P' hr' y' e' : P[e .: y..]];
-    convneu_boolElim {Γ P P' ht ht' hf hf' b b'} :
-        [Γ ,, tBool |- P ≅ P'] ->
-        [Γ |- ht ≅ ht' : P[tTrue..]] ->
-        [Γ |- hf ≅ hf' : P[tFalse..]] ->
-        [Γ |- b ~ b' : tBool] ->
-        [Γ |- tBoolElim P ht hf b ~ tBoolElim P' ht' hf' b' : P[b..]] ;
-    convneu_sumElim {Γ A A' B B' P P' hl hl' hr hr' s s'} :
-      (* Parameters well formed: required by declarative instance *)
-      [Γ |- A] ->
-      [Γ |- B] ->
-      [Γ |- A ≅ A'] ->
-      [Γ |- B ≅ B'] ->
-      [Γ ,, tSum A B |- P ≅ P'] ->
-      [Γ ,, A |- hl ≅ hl' : P[tInl A⟨↑⟩ B⟨↑⟩ (tRel 0)]⇑] ->
-      [Γ ,, B |- hr ≅ hr' : P[tInr A⟨↑⟩ B⟨↑⟩ (tRel 0)]⇑] ->
-      [Γ |- s ~ s' : tSum A B] ->
-      [Γ |- tSumElim A B P hl hr s ~ tSumElim A' B' P' hl' hr' s' : P[s..]] ;
-    convneu_lift {Γ l n n'} :
-      [Γ |- n ~ n' : U l] ->
-      [Γ |- cLift n ~ cLift n' : U (S l)] ;
-  }.
-
-  Class RedTypeElProperties :=
-  {
-    redty_el {Γ l a a'} :
-      [ Γ |- a ⤳* a' : U l] -> [Γ |- tEl a ⤳* tEl a' ] ;
-    redty_elU {Γ l j} :
-      [|- Γ] -> j < l -> [Γ |- tEl (cU l j) ⤳* U j] ;
-    redty_elNat {Γ l} :
-      [|- Γ] -> [Γ |- tEl (cNat l) ⤳* tNat] ;
-    redty_elEmpty {Γ l} :
-      [|- Γ] -> [Γ |- tEl (cEmpty l) ⤳* tEmpty] ;
-    redty_elProd {Γ l a b} :
-      [Γ |- a : U l] -> [Γ ,, tEl a |- b : U l] ->
-      [Γ |- tEl (cProd a b) ⤳* tProd (tEl a) (tEl b)] ;
-    redty_elSig {Γ l a b} :
-      [Γ |- a : U l] -> [Γ ,, tEl a |- b : U l] ->
-      [Γ |- tEl (cSig a b) ⤳* tSig (tEl a) (tEl b)] ;
-    redty_elId {Γ l a x y} :
-      [Γ |- a : U l] -> [Γ |- x : tEl a] -> [Γ |- y : tEl a] ->
-      [Γ |- tEl (cId a x y) ⤳* tId (tEl a) x y] ;
-    redty_elUnit {Γ l} :
-      [|- Γ] -> [Γ |- tEl (cUnit l) ⤳* tUnit] ;
-    redty_elBool {Γ l} :
-      [|- Γ] -> [Γ |- tEl (cBool l) ⤳* tBool] ;
-    redty_elSum {Γ l a b} :
-      [Γ |- a : U l] -> [Γ |- b : U l] ->
-      [Γ |- tEl (cSum a b) ⤳* tSum (tEl a) (tEl b)] ;
-    redty_elLift {Γ l n} :
-      [Γ |- n : U l] -> whne n ->
-      [Γ |- tEl (cLift n) ⤳* tEl n] ;
-  }.
-
-  Class RedTermLevelProperties :=
-  {
-    redtm_idElimRefl {Γ A x P hr y A' z} :
-      [Γ |- A] ->
-      [Γ |- x : A] ->
-      [Γ ,, A ,, tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0) |- P] ->
-      [Γ |- hr : P[tRefl A x .: x..]] ->
-      [Γ |- y : A] ->
-      [Γ |- A'] ->
-      [Γ |- z : A] ->
-      [Γ |- A ≅ A'] ->
-      [Γ |- x ≅ y : A] ->
-      [Γ |- x ≅ z : A] ->
-      [Γ |- tIdElim A x P hr y (tRefl A' z) ⤳* hr : P[tRefl A' z .: y..]];
-    redtm_idElim {Γ A x P hr y e e'} :
-      [Γ |- A] ->
-      [Γ |- x : A] ->
-      [Γ ,, A ,, tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0) |- P] ->
-      [Γ |- hr : P[tRefl A x .: x..]] ->
-      [Γ |- y : A] ->
-      [Γ |- e ⤳* e' : tId A x y] ->
-      [Γ |- tIdElim A x P hr y e ⤳* tIdElim A x P hr y e' : P[e .: y..]];
-    redtm_boolElimTrue {Γ P ht hf} :
-      [Γ ,, tBool |- P ] ->
-      [Γ |- ht : P[tTrue..]] ->
-      [Γ |- hf : P[tFalse..]] ->
-      [Γ |- tBoolElim P ht hf tTrue ⤳* ht : P[tTrue..]] ;
-    redtm_boolElimFalse {Γ P ht hf} :
-      [Γ ,, tBool |- P ] ->
-      [Γ |- ht : P[tTrue..]] ->
-      [Γ |- hf : P[tFalse..]] ->
-      [Γ |- tBoolElim P ht hf tFalse ⤳* hf : P[tFalse..]] ;
-    redtm_boolElim {Γ P ht hf b b'} :
-      [Γ ,, tBool |- P ] ->
-      [Γ |- ht : P[tTrue..]] ->
-      [Γ |- hf : P[tFalse..]] ->
-      [Γ |- b ⤳* b' : tBool] ->
-      [Γ |- tBoolElim P ht hf b ⤳* tBoolElim P ht hf b' : P[b..]] ;
-    redtm_sumElimInl {Γ A B P hl hr A' B' a} :
-      [Γ |- A] ->
-      [Γ |- B] ->
-      [Γ ,, tSum A B |- P] ->
-      [Γ ,, A |- hl : P[tInl A⟨↑⟩ B⟨↑⟩ (tRel 0)]⇑] ->
-      [Γ ,, B |- hr : P[tInr A⟨↑⟩ B⟨↑⟩ (tRel 0)]⇑] ->
-      [Γ |- A'] ->
-      [Γ |- B'] ->
-      [Γ |- A ≅ A'] ->
-      [Γ |- B ≅ B'] ->
-      [Γ |- a : A] ->
-      [Γ |- tSumElim A B P hl hr (tInl A' B' a) ⤳* hl[a..] : P[(tInl A' B' a)..]] ;
-    redtm_sumElimInr {Γ A B P hl hr A' B' b} :
-      [Γ |- A] ->
-      [Γ |- B] ->
-      [Γ ,, tSum A B |- P] ->
-      [Γ ,, A |- hl : P[tInl A⟨↑⟩ B⟨↑⟩ (tRel 0)]⇑] ->
-      [Γ ,, B |- hr : P[tInr A⟨↑⟩ B⟨↑⟩ (tRel 0)]⇑] ->
-      [Γ |- A'] ->
-      [Γ |- B'] ->
-      [Γ |- A ≅ A'] ->
-      [Γ |- B ≅ B'] ->
-      [Γ |- b : B] ->
-      [Γ |- tSumElim A B P hl hr (tInr A' B' b) ⤳* hr[b..] : P[(tInr A' B' b)..]] ;
-    redtm_sumElim {Γ A B P hl hr s s'} :
-      [Γ |- A] ->
-      [Γ |- B] ->
-      [Γ ,, tSum A B |- P] ->
-      [Γ ,, A |- hl : P[tInl A⟨↑⟩ B⟨↑⟩ (tRel 0)]⇑] ->
-      [Γ ,, B |- hr : P[tInr A⟨↑⟩ B⟨↑⟩ (tRel 0)]⇑] ->
-      [Γ |- s ⤳* s' : tSum A B] ->
-      [Γ |- tSumElim A B P hl hr s ⤳* tSumElim A B P hl hr s' : P[s..]] ;
-    redtm_lift {Γ l a a'} :
-      [Γ |- a ⤳* a' : U l] ->
-      [Γ |- cLift a ⤳* cLift a' : U (S l)] ;
-    redtm_liftU {Γ l j} :
-      [|- Γ] -> j < l ->
-      [Γ |- cLift (cU l j) ⤳* cU (S l) j : U (S l)] ;
-    redtm_liftNat {Γ l} :
-      [|- Γ] ->
-      [Γ |- cLift (cNat l) ⤳* cNat (S l) : U (S l)] ;
-    redtm_liftEmpty {Γ l} :
-      [|- Γ] ->
-      [Γ |- cLift (cEmpty l) ⤳* cEmpty (S l) : U (S l)] ;
-    redtm_liftProd {Γ l a b} :
-      [Γ |- a : U l] -> [Γ ,, tEl a |- b : U l] ->
-      [Γ |- cLift (cProd a b) ⤳* cProd (cLift a) (cLift b) : U (S l)] ;
-    redtm_liftSig {Γ l a b} :
-      [Γ |- a : U l] -> [Γ ,, tEl a |- b : U l] ->
-      [Γ |- cLift (cSig a b) ⤳* cSig (cLift a) (cLift b) : U (S l)] ;
-    redtm_liftId {Γ l a x y} :
-      [Γ |- a : U l] -> [Γ |- x : tEl a] -> [Γ |- y : tEl a] ->
-      [Γ |- cLift (cId a x y) ⤳* cId (cLift a) x y : U (S l)] ;
-    redtm_liftUnit {Γ l} :
-      [|- Γ] ->
-      [Γ |- cLift (cUnit l) ⤳* cUnit (S l) : U (S l)] ;
-    redtm_liftBool {Γ l} :
-      [|- Γ] ->
-      [Γ |- cLift (cBool l) ⤳* cBool (S l) : U (S l)] ;
-    redtm_liftSum {Γ l a b} :
-      [Γ |- a : U l] -> [Γ |- b : U l] ->
-      [Γ |- cLift (cSum a b) ⤳* cSum (cLift a) (cLift b) : U (S l)] ;
-  }.
-
-End GenericTyping.
+Notation ConvNeuLevelProperties ta :=
+  (Loquat.LibLogRel.LevelRedProperties.ConvNeuLevelProperties (term := term) (ta := ta)).
+Notation RedTypeElProperties ta :=
+  (Loquat.LibLogRel.LevelRedProperties.RedTypeElProperties
+    (term := term) (whne := whne) (ta := ta)).
+Notation RedTermLevelProperties ta :=
+  (Loquat.LibLogRel.LevelRedProperties.RedTermLevelProperties (term := term) (ta := ta)).
+Notation ConvNeuSumProperties ta :=
+  (Loquat.LibLogRel.SumRedProperties.ConvNeuSumProperties (term := term) (ta := ta)).
+Notation RedTypeElSumProperties ta :=
+  (Loquat.LibLogRel.SumRedProperties.RedTypeElSumProperties (term := term) (ta := ta)).
+Notation RedTermSumProperties ta :=
+  (Loquat.LibLogRel.SumRedProperties.RedTermSumProperties (term := term) (ta := ta)).
 
 (** This class bundles together the various predicate and relations, and their
 properties all together. Most of the logical relation is constructed over an
@@ -261,12 +107,15 @@ Class GenericTypingProperties `(ta : tag)
   convtm_sum_prop :: ConvTermSumProperties ta ;
   convne_base_prop :: ConvNeuBaseProperties ta ;
   convne_prop :: ConvNeuProperties ta ;
-  convne_level_prop :: ConvNeuLevelProperties ;
+  convne_level_prop :: ConvNeuLevelProperties ta ;
+  convne_sum_prop :: ConvNeuSumProperties ta ;
   redty_prop :: RedTypeProperties ta ;
-  redty_el_prop :: RedTypeElProperties ;
+  redty_el_prop :: RedTypeElProperties ta ;
+  redty_el_sum_prop :: RedTypeElSumProperties ta ;
   redtm_base_prop :: RedTermBaseProperties ta ;
   redtm_prop :: RedTermProperties ta ;
-  redtm_level_prop :: RedTermLevelProperties ;
+  redtm_level_prop :: RedTermLevelProperties ta ;
+  redtm_sum_prop :: RedTermSumProperties ta ;
 }.
 
 (** Hints for gen_typing *)

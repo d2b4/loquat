@@ -62,9 +62,9 @@ Section FunextTyping.
   `{!ConvTypeProperties ta} `{!ConvTypeLevelProperties ta}
   `{!ConvTermBaseProperties ta} `{!ConvTermProperties ta}
   `{!ConvTermLevelProperties ta}
-  `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties ta} `{!ConvNeuLevelProperties}
-  `{!RedTypeProperties ta} `{!RedTypeElProperties}
-  `{!RedTermBaseProperties ta} `{!RedTermProperties ta} `{!RedTermLevelProperties}.
+  `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties ta} `{!ConvNeuLevelProperties ta}
+  `{!RedTypeProperties ta} `{!RedTypeElProperties ta}
+  `{!RedTermBaseProperties ta} `{!RedTermProperties ta} `{!RedTermLevelProperties ta}.
 
   Lemma wft_Funext {Γ} l : [|- Γ] -> [Γ |- Funext l].
   Proof.

@@ -206,12 +206,16 @@ Module WeakDeclarativeTypingProperties.
   - intros ????? []; split; now econstructor.
   Qed.
 
-  #[export, refine] Instance ConvNeuLevelDeclProperties : ConvNeuLevelProperties (ta := de) := {}.
+  #[export, refine] Instance ConvNeuLevelDeclProperties : ConvNeuLevelProperties de := {}.
   Proof.
   - intros * ??????? []; split; now econstructor.
+  - intros * []; split; now econstructor.
+  Qed.
+
+  #[export, refine] Instance ConvNeuSumDeclProperties : ConvNeuSumProperties de := {}.
+  Proof.
   - intros * ??? []; split; now econstructor.
   - intros * ??????? []; split; now econstructor.
-  - intros * []; split; now econstructor.
   Qed.
 
   #[export, refine] Instance RedTermBaseDeclProperties : RedTermBaseProperties de := {}.
@@ -269,7 +273,7 @@ Module WeakDeclarativeTypingProperties.
     + now econstructor.
   Qed.
 
-  #[export, refine] Instance RedTermLevelDeclProperties : RedTermLevelProperties (ta := de) := {}.
+  #[export, refine] Instance RedTermLevelDeclProperties : RedTermLevelProperties de := {}.
   Proof.
   - intros **; split; refold.
     + econstructor; tea.
@@ -286,6 +290,38 @@ Module WeakDeclarativeTypingProperties.
     + now econstructor.
     + now eapply redalg_idElim.
     + econstructor; tea; now (eapply TypeRefl + eapply TermRefl).
+  - intros * [? r ?]; split; refold.
+    + now econstructor.
+    + now apply redalg_lift.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  Qed.
+
+  #[export, refine] Instance RedTermSumDeclProperties : RedTermSumProperties de := {}.
+  Proof.
   - intros; split.
     + econstructor; tea.
       econstructor; now eapply boundary_tm_ctx.
@@ -320,34 +356,6 @@ Module WeakDeclarativeTypingProperties.
     + now econstructor.
     + now eapply redalg_sumElim.
     + econstructor; tea; now (eapply TypeRefl + eapply TermRefl).
-  - intros * [? r ?]; split; refold.
-    + now econstructor.
-    + now apply redalg_lift.
-    + now econstructor.
-  - intros; split.
-    + econstructor; now econstructor.
-    + eapply redalg_one_step; constructor.
-    + now econstructor.
-  - intros; split.
-    + econstructor; now econstructor.
-    + eapply redalg_one_step; constructor.
-    + now econstructor.
-  - intros; split.
-    + econstructor; now econstructor.
-    + eapply redalg_one_step; constructor.
-    + now econstructor.
-  - intros; split.
-    + econstructor; now econstructor.
-    + eapply redalg_one_step; constructor.
-    + now econstructor.
-  - intros; split.
-    + econstructor; now econstructor.
-    + eapply redalg_one_step; constructor.
-    + now econstructor.
-  - intros; split.
-    + econstructor; now econstructor.
-    + eapply redalg_one_step; constructor.
-    + now econstructor.
   - intros; split.
     + econstructor; now econstructor.
     + eapply redalg_one_step; constructor.
@@ -374,7 +382,7 @@ Module WeakDeclarativeTypingProperties.
     + now econstructor.
   Qed.
 
-  #[export, refine] Instance RedTypeElDeclProperties : RedTypeElProperties (ta := de) := {}.
+  #[export, refine] Instance RedTypeElDeclProperties : RedTypeElProperties de := {}.
   Proof.
   - intros.
     now eapply redtydecl_el.
@@ -404,19 +412,23 @@ Module WeakDeclarativeTypingProperties.
     + now econstructor.
   - intros; split.
     + econstructor; now econstructor.
-    + eapply redalg_one_step; constructor.
-    + now econstructor.
-  - intros; split.
-    + econstructor; now econstructor.
-    + eapply redalg_one_step; constructor.
-    + now econstructor.
-  - intros; split.
-    + econstructor; now econstructor.
-    + eapply redalg_one_step; constructor.
-    + now econstructor.
-  - intros; split.
-    + econstructor; now econstructor.
     + eapply redalg_one_step; now constructor.
+    + now econstructor.
+  Qed.
+
+  #[export, refine] Instance RedTypeElSumDeclProperties : RedTypeElSumProperties de := {}.
+  Proof.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
+    + now econstructor.
+  - intros; split.
+    + econstructor; now econstructor.
+    + eapply redalg_one_step; constructor.
     + now econstructor.
   Qed.
 

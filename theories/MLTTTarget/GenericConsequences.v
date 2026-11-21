@@ -1,70 +1,24 @@
 (** First consequences of the generic typing interface of D5:
     well-typed reduction. Conversion up to equality of indices is
     generic over the terms and comes from LibLogRel.GenericProperties,
-    and the lemmas on well-typed reduction, but for redtywf_el, from
-    LibLogRel.SigIdGenericConsequences; this file re-exports the first two. The first lemmas on well-formed
+    and the lemmas on well-typed reduction from
+    LibLogRel.SigIdGenericConsequences, which this file re-exports;
+    redtywf_el, for decodings, from LibLogRel.LevelRedProperties, which
+    GenericTypingBundle.v re-exports. The first lemmas on well-formed
     reduction of types (tyr_wf_l, redty_red, redtywf_red, redtywf_refl
-    and redtywf_trans) from LibLogRel.RedTypeProperties, and those on
-    well-formed reduction of terms (tmr_wf_l, redtm_red, redtmwf_red,
-    redtmwf_refl, redtmwf_trans, redtmwf_wk and redtmwf_conv) from
-    LibLogRel.RedTermBaseProperties.
+    and redtywf_trans) come from LibLogRel.RedTypeProperties, and those
+    on well-formed reduction of terms (tmr_wf_l, redtm_red,
+    redtmwf_red, redtmwf_refl, redtmwf_trans, redtmwf_wk and
+    redtmwf_conv) from LibLogRel.RedTermBaseProperties.
 
     Source: Adapted from LogRel-Coq (Adjedj, Lennon-Bertrand, Maillard,
     Pédrot and Pujet, Martin-Löf à la Coq, CPP 2024), file
-    theories/GenericTyping.v at commit 9ca549d. redtywf_el, for
-    decodings, is written here.
+    theories/GenericTyping.v at commit 9ca549d; its lemmas moved to the
+    LibLogRel files named above.
 
     System: MLTTTarget. Layer: semantic metatheory.
 
     License: MIT; adapted from LogRel-Coq, notice in
     docs/sources/licenses/LogRel-Coq.txt. *)
 
-From Stdlib Require Import CRelationClasses ssrbool.
-From Loquat.MLTTTarget.Syntax Require Import All.
-From Loquat.MLTTTarget Require Import GenericTyping GenericTypingProperties GenericTypingBundle.
 From Loquat.LibLogRel Require Export GenericProperties SigIdGenericConsequences.
-
-(** ** Easy consequences of the previous properties. *)
-
-Section GenericConsequences.
-  Context `{ta : tag}
-  `{!WfContext ta} `{!WfType ta} `{!Typing ta}
-  `{!ConvType ta} `{!ConvTerm ta} `{!ConvNeuConv ta}
-  `{!RedType ta} `{!RedTerm ta}
-  `{!WfContextProperties} `{!WfTypeBaseProperties ta} `{!WfTypeProperties ta}
-  `{!WfTypeLevelProperties ta}
-  `{!TypingBaseProperties ta} `{!TypingProperties ta}
-  `{!TypingLevelProperties ta} `{!ConvTypeBaseProperties ta}
-  `{!ConvTypeProperties ta} `{!ConvTypeLevelProperties ta}
-  `{!ConvTermBaseProperties ta} `{!ConvTermProperties ta}
-  `{!ConvTermLevelProperties ta}
-  `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties ta} `{!ConvNeuLevelProperties}
-  `{!RedTypeProperties ta} `{!RedTypeElProperties}
-  `{!RedTermBaseProperties ta} `{!RedTermProperties ta} `{!RedTermLevelProperties}.
-
-  (** *** Properties of well-typed reduction *)
-
-  #[local] Hint Resolve tyr_wf_l tmr_wf_l : gen_typing.
-  #[local] Hint Resolve redty_wk redty_el redty_refl redtm_wk redtm_refl | 2 : gen_typing.
-  (* The fields that mention a term former taken by instance resolution
-     are hints under a pattern. *)
-  #[local] Hint Extern 2 [ _ |- tApp _ _ ⤳* _ : _ ] =>
-    simple eapply redtm_app : gen_typing.
-  #[local] Hint Extern 2 [ _ |- tApp (tLambda _ _) _ ⤳* _ : _ ] =>
-    simple eapply redtm_beta : gen_typing.
-  #[local] Hint Extern 2 [ _ |- tNatElim _ _ _ tZero ⤳* _ : _ ] =>
-    simple eapply redtm_natElimZero : gen_typing.
-  #[local] Hint Extern 2 [ _ |- tNatElim _ _ _ (tSucc _) ⤳* _ : _ ] =>
-    simple eapply redtm_natElimSucc : gen_typing.
-  #[local] Hint Resolve  redtm_conv | 6 : gen_typing.
-
-  #[local] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redty_red : gen_typing.
-  #[local] Hint Extern 2 (RedClosureAlg _ _) => simple eapply redtm_red : gen_typing.
-
-  Lemma redtywf_el {Γ l a a'} :
-      [ Γ |- a :⤳*: a' : U l] -> [Γ |- tEl a :⤳*: tEl a' ].
-  Proof.
-    intros []; constructor; gen_typing.
-  Qed.
-
-End GenericConsequences.

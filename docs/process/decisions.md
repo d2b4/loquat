@@ -281,6 +281,20 @@ for a line naming only dates, the entries of those dates in
   D5-Lvl is built. The owner overturned that entry's "when" on
   2026-11-18; the features queue in the backlog holds the order.
 
+- 2026-11-21, [`../plans/d5-families.md`](../plans/d5-families.md),
+  part (i7c2c): whether `redtmwf_det` and `isWfPair_isPair` move to
+  `LibLogRel/LevelRedProperties.v` with the classes, as the part named
+  them. Options: (a) move them, the audit then naming `LibLogRel`'s
+  lemma for D3's and D5's `redtmwf_det`; (b) keep them in each
+  system's `GenericDeterminism.v`, as `LibLogRel/GenericDeterminism.v`
+  kept D1's, D2's and D2-W's. Chosen: (b): `redtmwf_det` is a headline
+  theorem audited at D3's and D5's names, which the part was to keep,
+  and `isWfPair_isPair` names each system's own `isWfPair` and
+  `isPair`; only `redtywf_el` moved. Reversing it moves two lemmas and
+  edits the audit's two lines; it stays cheap while nothing but the
+  logical relation's pair cases reads them. Decided under the
+  reversible-decision rule; the owner may overturn it.
+
 ## Reversible decisions on process
 
 - 2026-11-20: decided under the reversible-decision rule; the owner

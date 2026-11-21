@@ -87,7 +87,6 @@ identical theories/MLTTSigmaId/Validity/Introductions/Sigma.v theories/MLTTSigma
 identical theories/MLTTTarget/AlgorithmicExamples.v theories/MLTTUniverses/AlgorithmicExamples.v
 identical theories/MLTTTarget/Examples.v theories/MLTTUniverses/Examples.v
 identical theories/MLTTTarget/ExamplesUniverses.v theories/MLTTUniverses/ExamplesUniverses.v
-identical theories/MLTTTarget/GenericConsequences.v theories/MLTTUniverses/GenericConsequences.v
 identical theories/MLTTTarget/GenericDeterminism.v theories/MLTTUniverses/GenericDeterminism.v
 identical theories/MLTTTarget/GenericTyping.v theories/MLTTUniverses/GenericTyping.v
 identical theories/MLTTTarget/Algorithmic/ConvCompleteness.v theories/MLTTUniverses/Algorithmic/ConvCompleteness.v

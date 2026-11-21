@@ -34,9 +34,9 @@ Section AxiomsTyping.
   `{!ConvTypeProperties ta} `{!ConvTypeLevelProperties ta}
   `{!ConvTermBaseProperties ta} `{!ConvTermProperties ta}
   `{!ConvTermLevelProperties ta}
-  `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties ta} `{!ConvNeuLevelProperties}
-  `{!RedTypeProperties ta} `{!RedTypeElProperties}
-  `{!RedTermBaseProperties ta} `{!RedTermProperties ta} `{!RedTermLevelProperties}.
+  `{!ConvNeuBaseProperties ta} `{!ConvNeuProperties ta} `{!ConvNeuLevelProperties ta}
+  `{!RedTypeProperties ta} `{!RedTypeElProperties ta}
+  `{!RedTermBaseProperties ta} `{!RedTermProperties ta} `{!RedTermLevelProperties ta}.
 
   Lemma wft_UA {Γ} l : [|- Γ] -> [Γ |- UA l].
   Proof.
