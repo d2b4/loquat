@@ -1108,6 +1108,11 @@ From Loquat.MLTTTarget.Levels Require LevelLiftNeu.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftNeu.lifts_neutral_conv_gap.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftNeu.plift_neutral_gap.
 
+From Loquat.MLTTTarget.Levels Require LevelConstUnfold.
+
+Print Assumptions Loquat.MLTTTarget.Levels.LevelConstUnfold.pinst_pdelta.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelConstUnfold.pinst_pax.
+
 From Loquat.MLTTTarget.Levels Require LevelLiftLeaf.
 
 Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftLeaf.leaf_ok_typed.

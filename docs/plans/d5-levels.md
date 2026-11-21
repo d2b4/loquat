@@ -34,10 +34,11 @@ Done parts: `git log -- theories/MLTTTarget/Levels`.
       `lgap_eqb`'s three among them. Its terms are compared in the
       forms `LevelLiftNorm.v`'s `plwhnf` reaches, at a fuel
       `ptm_plwhnf` and `pty_plwhnf` say exists.
-      - (l5d3b2b) The stuck forms: a typed term with no step, its
-        constants unfolded as their instance does, and each of its
-        lifts typed as the lift rule types it (its code at the lift's
-        source level, below its target: `LevelLiftLeaf.v`'s
+      - (l5d3b2b2) The stuck forms: a typed term with no step, its
+        definitions' constants unfolded by `LevelConstUnfold.v`'s
+        `pdelta` (an axiom's instance is a variable, `pinst_pax`), and
+        each of its lifts typed as the lift rule types it (its code at
+        the lift's source level, below its target: `LevelLiftLeaf.v`'s
         hypotheses, under which `lift_step_typed` steps at every code
         former), has at every assignment meeting the constraints an
         instance in D5's weak-head normal form, of the head its form
