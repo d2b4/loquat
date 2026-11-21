@@ -1099,6 +1099,11 @@ Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftConv.pconvtm_lift_refl.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftConv.pconvtm_lift_lift.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftConv.pconvtm_lift_gapb.
 
+From Loquat.MLTTTarget.Levels Require LevelLiftNeu.
+
+Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftNeu.lifts_neutral_conv_gap.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftNeu.plift_neutral_gap.
+
 From Loquat.MLTTTarget.Levels Require LevelNormalisation.
 
 Print Assumptions Loquat.MLTTTarget.Levels.LevelNormalisation.ptm_norm.
