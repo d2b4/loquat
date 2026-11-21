@@ -19,7 +19,7 @@
     License: MIT. *)
 
 From Stdlib Require Import List.
-From Loquat.CartesianUniverses Require Export NbeKan.
+From Loquat.CartesianUniverses Require Export NbeModelInstance.
 From Loquat.CartesianUniverses Require Import NbeLineInstance.
 Import ListNotations.
 

@@ -20,7 +20,7 @@
 From Stdlib Require Import List Lia.
 From Loquat.CartesianInterval Require Import Unify.
 From Loquat.CartesianTarget Require Import NbeStageCases.
-From Loquat.CartesianTarget Require Export NbeKan.
+From Loquat.CartesianTarget Require Export NbeModelInstance.
 From Loquat.CartesianTarget Require Export NbeCofS1 NbeS1Agree.
 From Loquat.CartesianTarget Require Import NbeSemS1.
 Import ListNotations.

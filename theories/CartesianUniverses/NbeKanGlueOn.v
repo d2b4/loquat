@@ -30,7 +30,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision StageDecisions.
-From Loquat.CartesianUniverses Require Export NbeKan.
+From Loquat.CartesianUniverses Require Export NbeModelInstance.
 From Loquat.CartesianUniverses Require Import NbeUnglueCross NbePerUnfold.
 Import ListNotations.
 

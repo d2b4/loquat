@@ -28,7 +28,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws StageDecisions.
 From Loquat.CartesianUniverses Require Import ComU EvalSimilar NbeNeApp NbeSemEl NbeSplit NbeCperStat NbeSubstWk NbeCtx.
-From Loquat.CartesianUniverses Require Export NbeKan NbeGlueReadings.
+From Loquat.CartesianUniverses Require Export NbeModelInstance NbeGlueReadings.
 Import ListNotations.
 
 (** The relation at a universe does not depend on the closure. *)

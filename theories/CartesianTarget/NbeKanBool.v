@@ -13,7 +13,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Import NbeStageCases NbeCperStat.
-From Loquat.CartesianTarget Require Export NbeKan.
+From Loquat.CartesianTarget Require Export NbeModelInstance.
 Import ListNotations.
 
 (** * The equations at [bool] *)

@@ -24,7 +24,7 @@
 
     License: MIT. *)
 
-From Loquat.CartesianTarget Require Import NbeKan NbeKanSelf NbeSumStab NbeSumOutPart NbeSumHead.
+From Loquat.CartesianTarget Require Import NbeModelInstance NbeKanSelf NbeSumStab NbeSumOutPart NbeSumHead.
 
 (** * Heads under renamings *)
 

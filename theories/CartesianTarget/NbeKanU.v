@@ -19,7 +19,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Import NbeStageCases.
 From Loquat.CartesianTarget Require Import ComU EvalSimilar NbeSplit.
-From Loquat.CartesianTarget Require Export NbeKan NbeGlueReadings.
+From Loquat.CartesianTarget Require Export NbeModelInstance NbeGlueReadings.
 Import ListNotations.
 
 (** The relation at a universe does not depend on the closure. *)

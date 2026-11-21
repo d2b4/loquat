@@ -21,7 +21,7 @@
 
     License: MIT. *)
 
-From Loquat.CartesianTarget Require Import NbeComId NbeSumPrem NbeKan NbeSemPath.
+From Loquat.CartesianTarget Require Import NbeComId NbeSumPrem NbeModelInstance NbeSemPath.
 From Loquat.CartesianTarget Require Export NbeIdPart.
 
 (** * The premises at the path type *)

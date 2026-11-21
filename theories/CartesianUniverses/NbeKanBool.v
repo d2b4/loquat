@@ -30,7 +30,7 @@
 
 From Stdlib Require Import List Arith Lia.
 From Loquat.CartesianInterval Require Import Semantics Decision StageCases.
-From Loquat.CartesianUniverses Require Export NbeKan.
+From Loquat.CartesianUniverses Require Export NbeModelInstance.
 From Loquat.CartesianUniverses Require Import NbeNeIf NbeCperStat NbePerSym NbeExtReadings
   NbeShiftLaws.
 Import ListNotations.

@@ -20,7 +20,7 @@
 
     License: MIT. *)
 
-From Loquat.CartesianTarget Require Import NbeSemPath NbeKan NbeRbSum.
+From Loquat.CartesianTarget Require Import NbeSemPath NbeModelInstance NbeRbSum.
 From Loquat.CartesianTarget Require Export NbeSumPart.
 
 (** * The premises at the part *)

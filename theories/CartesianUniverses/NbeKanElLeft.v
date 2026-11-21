@@ -34,7 +34,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision InstanceLaws.
 From Loquat.CartesianUniverses Require Export NbeKanEl.
-From Loquat.CartesianUniverses Require Import NbeKanSelf NbeKan NbeKanIcomPrem NbeComEl NbeShiftLaws
+From Loquat.CartesianUniverses Require Import NbeKanSelf NbeModelInstance NbeKanIcomPrem NbeComEl NbeShiftLaws
   NbeSemDsubst NbeCperStat.
 Import ListNotations.
 

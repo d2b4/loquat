@@ -21,7 +21,7 @@
 From Stdlib Require Import List Lia.
 From Loquat.CartesianInterval Require Import Unify.
 From Loquat.CartesianTarget Require Export NbeComSum NbeKanPremRb.
-From Loquat.CartesianTarget Require Import NbeRbSum NbeKan.
+From Loquat.CartesianTarget Require Import NbeRbSum NbeModelInstance.
 Import ListNotations.
 
 (** A reading that reads back at a sum reads something at the identity

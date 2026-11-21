@@ -558,7 +558,7 @@ date and the verdict.
 | `CartesianCircle/NbeS1indCtx.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4) | 2026-11-12 | matches: cites Fig. 2 for `T_s1ind` and `E_loop` |
 | `CartesianGlue/NbeKan.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4) | 2026-11-12 | matches: a Glue type is its `T` under its cofibration, and `hcom` and `coe` take their type as an argument |
 | `CartesianCircle/NbeKan.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4) | 2026-11-12 | matches: as C2's |
-| `CartesianUniverses/NbeKan.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4) | 2026-11-12 | matches: as C2's |
+| `LibCubical/NbeKan.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4) | 2026-11-12 | matches: as C2's |
 | `CartesianGlue/Evaluation.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 2 (p. 4) | 2026-11-12 | matches at Fig. 2: a Glue type is its `T` under its cofibration, and the Kan operations are operations on types |
 | `CartesianGlue/Domain.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | differs, says so: the neutral `unglue` holds no equivalence, and the normal Glue type and `englue` hold their parts as partial normal forms, as the figure's; reflection lazy off the cofibration and `abort` for the equivalence named as departures |
 | `CartesianGlue/Evaluation.v` | Sterling and Angiuli, arXiv 2101.11479v2 | Fig. 7 (p. 9) | 2026-11-12 | matches: reification at a Glue type reads the base and, under the cofibration, the part, as `englue([φ ↪ ↓a], ↓b)`; its departures named |

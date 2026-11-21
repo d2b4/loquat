@@ -27,7 +27,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianUniverses Require Export NbeSemCom.
-From Loquat.CartesianUniverses Require Import NbeKan ComLaws ComU.
+From Loquat.CartesianUniverses Require Import NbeModelInstance ComLaws ComU.
 Import ListNotations.
 
 (** * A composition and a term it unfolds to *)

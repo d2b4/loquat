@@ -22,7 +22,7 @@
 
     License: MIT. *)
 
-From Loquat.CartesianTarget Require Import NbeKan NbeComId NbeCperStat NbeKanSelf NbeIdLeft.
+From Loquat.CartesianTarget Require Import NbeModelInstance NbeComId NbeCperStat NbeKanSelf NbeIdLeft.
 
 (** * The base and the tube of the right side *)
 

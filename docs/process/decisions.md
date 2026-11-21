@@ -95,6 +95,21 @@ for a line naming only dates, the entries of those dates in
   once (t4) lands. Decided under the reversible-decision rule; the
   owner may overturn it.
 
+- 2026-11-20, [`../plans/cubical-reuse.md`](../plans/cubical-reuse.md),
+  (p6)'s item 2, the trial: how a rung reads a library file stated over
+  classes. Options: (a) the library's names, resolved at the rung's
+  instances, so that its statements carry the classes' fields as
+  projections of the instances; (b) the rung's instance file giving each
+  library definition and lemma under its own name, its type or body
+  reduced by `cbn` to the rung's own constants (`nbe_def`, `nbe_at` in
+  `NbeModelInstance.v`). Chosen: (b). Under (a), C5's build stopped at
+  eleven proof steps in five files before it reached their importers
+  (`rewrite`, `congruence` and `apply` do not see through a projection
+  of an instance), each needing a reduction step; under (b) no importer changed but for its import line. Reversing
+  it costs the alias lines of the two instance files and the proofs
+  that (a) stops, so it stops being cheap as (2b) adds pairs. Decided
+  under the reversible-decision rule; the owner may overturn it.
+
 - [`../plans/d5-families.md`](../plans/d5-families.md), which part
   (i7) builds on: 2026-11-17, how D5-Ind reuses D5 and by which
   technique; 2026-11-17, the form of the family's case of the logical

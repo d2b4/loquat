@@ -22,7 +22,7 @@
 
 From Stdlib Require Import List.
 From Loquat.CartesianTarget Require Export NbeElPrem NbeKanSelf.
-From Loquat.CartesianTarget Require Import NbeSimNe NbeKan.
+From Loquat.CartesianTarget Require Import NbeSimNe NbeModelInstance.
 Import ListNotations.
 
 (** * A Glue type whose cofibration holds along the line *)

@@ -20,7 +20,7 @@
 From Stdlib Require Import List Lia.
 From Loquat.CartesianInterval Require Import Unify.
 From Loquat.CartesianTarget Require Export NbeComId NbeKanPremRb.
-From Loquat.CartesianTarget Require Import NbeKan.
+From Loquat.CartesianTarget Require Import NbeModelInstance.
 Import ListNotations.
 
 (** A reading that reads back at an identity type reads something at

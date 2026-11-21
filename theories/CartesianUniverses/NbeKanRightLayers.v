@@ -23,7 +23,7 @@
 From Stdlib Require Import List.
 From Loquat.CartesianInterval Require Import Decision StageDecisions Stages.
 From Loquat.CartesianUniverses Require Export NbeElPrem NbeKanSelf.
-From Loquat.CartesianUniverses Require Import NbeKan NbeKanIcomPrem NbeComEl NbeSimNe NbeExtReadings NbeRegular.
+From Loquat.CartesianUniverses Require Import NbeModelInstance NbeKanIcomPrem NbeComEl NbeSimNe NbeExtReadings NbeRegular.
 Import ListNotations.
 
 (** * A Glue type whose cofibration holds along the line *)
