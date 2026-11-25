@@ -4,7 +4,7 @@
     Source: Written here, in the form of J in D5's
     MLTTTarget.LogicalRelation.Introductions.Id (after LogRel-Coq
     at commit 9ca549d, its IdElimRedEq), for the sums of
-    MLTTTarget.LogicalRelation.Definition.Sum. Split from
+    LibLogRel's LogRelUnitBoolSumProp. Split from
     MLTTTarget.LogicalRelation.Introductions.Sum, whose injections it
     uses.
 

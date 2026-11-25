@@ -4,7 +4,7 @@
     Source: Written here, in the form of D5's
     MLTTTarget.LogicalRelation.Introductions.Nat and .Empty (after
     LogRel-Coq at commit 9ca549d, its natRed, zeroRed and natElimRedEq),
-    for the booleans of MLTTTarget.LogicalRelation.Definition.Bool.
+    for the booleans of LibLogRel's LogRelUnitBoolSumProp.
     The code's proof ([RedTmEq_cBool]) is LibLogRel's
     LogRelIntroConstCodeProp.v.
 

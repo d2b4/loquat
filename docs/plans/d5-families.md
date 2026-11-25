@@ -58,7 +58,10 @@ being Tarski's; and λ carries its domain, as D5's does.
   other session through a backlog line while two sessions share the
   repository.
   - (i7e) The logical relation: `LogicalRelation/Definition/`'s `Def`,
-    with the family's case, and `Unit`, `Bool` and `Sum`; the laws,
+    with the family's case, whose unit, boolean and sum cases' data and
+    term relations, and those cases' weakening, symmetry, transitivity
+    and reflection of neutrals, are `LibLogRel`'s `LogRelUnitBoolSum*.v`
+    since its first part, (i7e1); the laws,
     which induct on the relation (`Escape`, `Irrelevance`, `Symmetry`,
     `Transitivity`, `Weakening`, `Reduction`, `Neutral`, `Normalising`,
     `Cumulativity`, `Inversion` and their `*Cases*` files), per-former

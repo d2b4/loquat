@@ -23,8 +23,8 @@ From Stdlib Require Import CRelationClasses Arith.
 From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
-From Loquat.MLTTTarget.LogicalRelation Require Import Escape Irrelevance
-  SymmetryCasesUnitBoolSum.
+From Loquat.MLTTTarget.LogicalRelation Require Import Escape Irrelevance.
+From Loquat.LibLogRel Require Import LogRelUnitBoolSumCasesProp.
 From Loquat.LibLogRel Require Import LogRelSymmetryCasesProp LogRelSymmetryParamProp.
 
 Section Symmetry.

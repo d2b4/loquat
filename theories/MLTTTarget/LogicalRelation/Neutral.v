@@ -23,7 +23,8 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.LogicalRelation Require Import Escape Symmetry
-  Transitivity NeutralCases Weakening NeutralCasesUnitBoolSum.
+  Transitivity NeutralCases Weakening.
+From Loquat.LibLogRel Require Import LogRelUnitBoolSumNeutralProp.
 From Loquat.LibLogRel Require LogRelNeutralParamProp.
 From Loquat.LibLogRel Require Import LogRelPropLaws.
 
@@ -64,8 +65,8 @@ Section Neutral.
     - exact (EmptyRedTmEq_reflect redA n n' ln ln' tyn tyn' hc).
     - exact (IdRedTmEq_reflect IA RT n n' ln ln' tyn tyn' hc).
     - exact (UnitRedTmEq_reflect redA n n' ln ln' tyn tyn' hc).
-    - exact (BoolRedTmEq_reflect redA n n' ln ln' tyn tyn' hc).
-    - exact (SumRedTmEq_reflect SA RL RR n n' ln ln' tyn tyn' hc).
+    - exact (BoolRedTmEq_reflect BoolPos redA n n' ln ln' tyn tyn' hc).
+    - exact (SumRedTmEq_reflect (@SumPos) SA RL RR n n' ln ln' tyn tyn' hc).
   Qed.
 
   Lemma RedTmEq_neu {l Γ A n n'} :

@@ -5,7 +5,7 @@
     Source: Written here, in the form of D5's
     MLTTTarget.LogicalRelation.Introductions.Empty and .Nat (after
     LogRel-Coq at commit 9ca549d, its emptyRed and natRed), for the
-    unit type of MLTTTarget.LogicalRelation.Definition.Unit.
+    unit type of LibLogRel's LogRelUnitBoolSumProp.
     The code's proof ([RedTmEq_cUnit]) is LibLogRel's
     LogRelIntroConstCodeProp.v.
 

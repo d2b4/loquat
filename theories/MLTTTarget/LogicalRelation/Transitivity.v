@@ -25,12 +25,33 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.LogicalRelation Require Import Escape Irrelevance
-  Symmetry TransitivityCases TransitivityCasesUnitBoolSum.
+  Symmetry TransitivityCases.
+From Loquat.LibLogRel Require Import LogRelUnitBoolSumTransProp.
 From Loquat.LibLogRel Require Import LogRelTransitivityParamProp
   LogRelTransitivityPartsProp.
 
 Section Transitivity.
   Context `{GenericTypingProperties}.
+
+  (** The facts of D5's booleans and injections that LibLogRel's
+      LogRelUnitBoolSumTransProp takes: weak-head normal, not neutral,
+      the injections injective and distinct. *)
+  Let whne_tTrue : whne tTrue -> False.
+  Proof. intros w; inversion w. Qed.
+  Let whne_tFalse : whne tFalse -> False.
+  Proof. intros w; inversion w. Qed.
+  Let whne_tInl A B a : whne (tInl A B a) -> False.
+  Proof. intros w; inversion w. Qed.
+  Let whne_tInr A B b : whne (tInr A B b) -> False.
+  Proof. intros w; inversion w. Qed.
+  Let tInl_inj A A' B B' a a' :
+    tInl A B a = tInl A' B' a' -> A = A' /\ B = B' /\ a = a'.
+  Proof. intros e; injection e; auto. Qed.
+  Let tInr_inj A A' B B' b b' :
+    tInr A B b = tInr A' B' b' -> A = A' /\ B = B' /\ b = b'.
+  Proof. intros e; injection e; auto. Qed.
+  Let tInl_tInr A A' B B' a b : tInl A B a = tInr A' B' b -> False.
+  Proof. discriminate. Qed.
 
   (** LibLogRel's statement of transitivity for one derivation, and its
       factor lemma, at this system's relation. *)
@@ -168,7 +189,8 @@ Section Transitivity.
     3: { split; [apply (LRBool _ _
         {| BoolRedTy_redL := redA; BoolRedTy_redR := redC |}); exact hE|].
       intros t u v htu huv; apply hE; apply hE in htu; apply hE' in huv.
-      exact (BoolRedTmEq_trans htu huv). }
+      exact (BoolRedTmEq_trans whnf_tTrue whnf_tFalse whne_tTrue whne_tFalse
+        htu huv). }
     (* Sums: the summands compose by induction. *)
     3: { same_whnf rR rL' e.
       assert (e' : SumRedTy_outTy SB =
@@ -187,7 +209,8 @@ Section Transitivity.
       - apply (LRSum _ _ SAC RL RR hLAC hRAC).
         eapply RelEquiv_trans; [exact hE|exact hAC].
       - intros t u v htu huv; apply hE, hAC; apply hE in htu; apply hE' in huv.
-        exact (SumRedTmEq_trans SA SB e' RL RR RL' RR' hLtr hRtr htu huv). }
+        exact (SumRedTmEq_trans (@whnf_tInl) (@whnf_tInr) whne_tInl whne_tInr
+          tInl_inj tInr_inj tInl_tInr SA SB e' RL RR RL' RR' hLtr hRtr htu huv). }
     (* Universes: the codes' decodings compose at the lower level. *)
     - cbn in hE, hE'; same_whnf redB redB' e; injection e as <-.
       rewrite (LogRelBelow_lt l j hj) in hE.

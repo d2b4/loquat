@@ -12,7 +12,7 @@
     The file is D3's MLTTUniverses.LogicalRelation.TransitivityCases,
     with the cases of unit, booleans and sums in LR_rel_equiv and its
     imports giving D5's terms and judgments; the other new cases are in
-    MLTTTarget.LogicalRelation.TransitivityCasesUnitBoolSum.
+    LibLogRel's LogRelUnitBoolSumTransProp.v.
 
     System: MLTTTarget. Layer: semantic metatheory.
 

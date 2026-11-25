@@ -27,7 +27,8 @@ From Loquat.MLTTTarget.Syntax Require Import All.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.MLTTTarget.LogicalRelation.Definition Require Import Def.
 From Loquat.MLTTTarget.LogicalRelation Require Import Symmetry
-  Transitivity WeakeningCasesUnitBoolSum.
+  Transitivity.
+From Loquat.LibLogRel Require Import LogRelUnitBoolSumCasesProp.
 From Loquat.LibLogRel Require Import LogRelWeakeningCasesProp
   LogRelWeakeningParamProp.
 

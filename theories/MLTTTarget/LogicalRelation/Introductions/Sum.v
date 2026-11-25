@@ -5,7 +5,7 @@
     Source: Written here, in the form of D5's
     MLTTTarget.LogicalRelation.Introductions.Id (after LogRel-Coq at
     commit 9ca549d, its IdRed and reflRed), for the sums of
-    MLTTTarget.LogicalRelation.Definition.Sum, whose summands' term
+    LibLogRel's LogRelUnitBoolSumProp, whose summands' term
     relations are reducible equality at the summands.
 
     System: MLTTTarget. Layer: semantic metatheory.

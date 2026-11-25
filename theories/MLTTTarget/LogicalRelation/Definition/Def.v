@@ -22,7 +22,8 @@
     argument up to equivalence, and whose per_univ_elem recurs on the
     level, here structurally rather than by well-founded recursion.
     The relation is D3's MLTTUniverses.LogicalRelation.Definition.Def,
-    with the cases of unit, booleans and sums written here.
+    with the cases of unit, booleans and sums written here, their data
+    and term relations LibLogRel's LogRelUnitBoolSumProp.
 
     The data and term relations of the cases (RedRel, URedTy,
     URedTmEq, neRedTy, PiRedTmEq, SigRedTmEq, NatRedTmEq,
@@ -45,8 +46,7 @@ From Loquat.LibLogRel Require Import NotationsLogRel.
 From Loquat.MLTTTarget Require Import GenericAll.
 From Loquat.LibLogRel Require Export LogRelPreludeProp LogRelUniverseProp
   LogRelNeutralProp LogRelPiProp LogRelSigProp LogRelNatProp LogRelEmptyProp
-  LogRelIdProp.
-From Loquat.MLTTTarget.LogicalRelation.Definition Require Export Unit Bool Sum.
+  LogRelIdProp LogRelUnitBoolSumProp.
 
 (** ** The cases' data, named for this system's terms *)
 
