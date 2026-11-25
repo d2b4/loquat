@@ -1118,6 +1118,12 @@ From Loquat.MLTTTarget.Levels Require LevelLiftLeaf.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftLeaf.leaf_ok_typed.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftLeaf.lift_step_typed.
 
+From Loquat.MLTTTarget.Levels Require LevelLiftStuck.
+
+Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftStuck.pinst_nostep.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftStuck.ptm_stuck_whnf.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftStuck.pty_stuck_whnf.
+
 From Loquat.MLTTTarget.Levels Require LevelLiftNorm.
 
 Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftNorm.plstep_spec.

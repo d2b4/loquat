@@ -34,15 +34,21 @@ Done parts: `git log -- theories/MLTTTarget/Levels`.
       `lgap_eqb`'s three among them. Its terms are compared in the
       forms `LevelLiftNorm.v`'s `plwhnf` reaches, at a fuel
       `ptm_plwhnf` and `pty_plwhnf` say exists.
-      - (l5d3b2b2) The stuck forms: a typed term with no step, its
-        definitions' constants unfolded by `LevelConstUnfold.v`'s
-        `pdelta` (an axiom's instance is a variable, `pinst_pax`), and
-        each of its lifts typed as the lift rule types it (its code at
-        the lift's source level, below its target: `LevelLiftLeaf.v`'s
-        hypotheses, under which `lift_step_typed` steps at every code
-        former), has at every assignment meeting the constraints an
-        instance in D5's weak-head normal form, of the head its form
-        gives. A lift typed otherwise may have no step and an instance
+      - (l5d3b2b2b) The stuck forms from typing: a typed term with no
+        step, its definitions' constants unfolded by
+        `LevelConstUnfold.v`'s `pdelta`, each of its lifts typed as the
+        lift rule types it, and no decoding of a lift on its head spine,
+        has its spine in order (`LevelLiftStuck.v`'s `pspine_ok`), so an
+        instance in D5's weak-head normal form (`ptm_stuck_whnf`): an
+        axiom's use has a variable as its instance (`pinst_pax`, under
+        `kn`'s shift), a lift so typed of a code of a fixed level meets
+        its step's conditions (`LevelLiftLeaf.v`'s `leaf_ok_typed`), and
+        no eliminator's argument is a lift, a lift being typed at a
+        universe at every instance. A decoding of a lift of a neutral
+        code has no step by `plstep` while its instance steps (D5's
+        `elLift`); the decider removes such lifts first, by
+        `LevelCtxCodes.v`'s conversion of `pEl (pLift e1 e2 a)` with
+        `pEl a`. A lift typed otherwise may have no step and an instance
         not in weak-head normal form (`LevelLiftLeaf.v`'s
         `plift_stuck_typed`), so the decider is for judgments whose
         lifts are typed so, and the Dec cell partial (decision of
