@@ -13,24 +13,23 @@
     convertible substitutions, which D2 also states, is not proved here.
     well_subst_lift and well_subst_single, written here, are instances
     of LibLogRel's SubstBasics, restated for the audit; they were in
-    TypingProperties/SubstitutionBasics.v until 2026-11-16.
-    elimSuccHypTy_subst is adapted from LogRel-Coq (Adjedj,
-    Lennon-Bertrand, Maillard, Pédrot and Pujet, Martin-Löf à la Coq,
-    CPP 2024), file theories/LogicalRelation/Introductions/Nat.v at
-    commit 9ca549d.
+    TypingProperties/SubstitutionBasics.v until 2026-11-16. The
+    predicates proved, the variable case and the binder lemmas of the
+    cases are LibLogRel's SubstPremises at the declarative rules, moved
+    there from this file by part (i7d5) of docs/plans/d5-families.md;
+    the tactics that close a rule's premises stay here.
 
     System: MLTTUniverses. Layer: syntactic metatheory.
 
-    License: MIT; elimSuccHypTy_subst adapted from LogRel-Coq, notice in
-    docs/sources/licenses/LogRel-Coq.txt. *)
+    License: MIT. *)
 
 From Stdlib Require Import CRelationClasses.
 From Loquat.MLTTUniverses.Syntax Require Import All.
 From Loquat.MLTTUniverses Require Import GenericAll DeclarativeTyping
   DeclarativeInstances DeclarativeInduction.
-From Loquat.MLTTUniverses.TypingProperties Require Import DeclarativeProperties
-  DeclarativeBoundaries WeakDeclarativeInstance.
-From Loquat.LibLogRel Require SubstBasics.
+From Loquat.MLTTUniverses.TypingProperties Require Import DeclarativeBoundaries
+  WeakDeclarativeInstance.
+From Loquat.LibLogRel Require SubstBasics SubstPremises.
 
 Import DeclarativeTypingData WeakDeclarativeTypingProperties.
 
@@ -49,73 +48,31 @@ Lemma well_subst_single (Γ : context) A a :
   [Γ |-s a.. : Γ ,, A].
 Proof. exact (SubstBasics.well_subst_single A a). Qed.
 
-(** The predicates proved by substitution, one for each judgment. *)
+(** LibLogRel's SubstPremises at the declarative rules and these
+    terms: the predicates proved by substitution, one for each
+    judgment; the variable case; a substitution lifted under a binder;
+    the context of the motive of J and the substitution lifted over
+    it; the type of the successor case substituted. *)
 
-Definition SbTy (Γ : context) (A : term) :=
-  forall Δ σ, [|- Δ] -> [Δ |-s σ : Γ] -> [Δ |- A[σ]].
-Definition SbTm (Γ : context) (A t : term) :=
-  forall Δ σ, [|- Δ] -> [Δ |-s σ : Γ] -> [Δ |- t[σ] : A[σ]].
-Definition SbTyEq (Γ : context) (A B : term) :=
-  forall Δ σ, [|- Δ] -> [Δ |-s σ : Γ] -> [Δ |- A[σ] ≅ B[σ]].
-Definition SbTmEq (Γ : context) (A t u : term) :=
-  forall Δ σ, [|- Δ] -> [Δ |-s σ : Γ] -> [Δ |- t[σ] ≅ u[σ] : A[σ]].
-
-Lemma sb_var {Γ Δ σ n decl} : in_ctx Γ n decl -> [Δ |-s σ : Γ] ->
-  [Δ |- σ n : decl[σ]].
-Proof.
-  intros hin; revert Δ σ; induction hin; intros Δ σ hσ.
-  all: inversion hσ; subst.
-  - eapply typing_meta_conv; tea; now asimpl.
-  - eapply typing_meta_conv.
-    1: now eapply (IHhin _ (↑ >> σ)).
-    now asimpl.
-Qed.
-
-Lemma elimSuccHypTy_subst {P} σ :
-  elimSuccHypTy P[up_term_term σ] = (elimSuccHypTy P)[σ].
-Proof.
-  unfold elimSuccHypTy.
-  cbn. rewrite shift_up_eq.
-  erewrite liftSubstComm.
-  rewrite up_liftSubst_eq.
-  now rewrite wk1_ren.
-  Unshelve. all: tea; constructor.
-Qed.
-
-Lemma sb_lift {Γ Δ A A' σ} : [Δ |- A'] -> [Δ |-s σ : Γ] -> A[σ] = A' ->
-  [Δ,, A' |-s up_term_term σ : Γ,, A].
-Proof. intros ?? <-; now eapply well_subst_lift. Qed.
-
-(** The context of the motive of J, and the substitution lifted over it. *)
-
-Lemma sb_idElim_ctx {Γ Δ A x σ} : [|- Δ] -> [Δ |-s σ : Γ] -> SbTy Γ A ->
-  SbTm Γ A x ->
-  [|- Δ,, A[σ],, tId A[σ]⟨@wk1 Δ A[σ]⟩ x[σ]⟨@wk1 Δ A[σ]⟩ (tRel 0)].
-Proof.
-  intros ?? ihA ihx.
-  assert [Δ |- A[σ]] by now eapply ihA.
-  assert [|- Δ,, A[σ]] by now constructor.
-  constructor; tea.
-  constructor.
-  - now eapply typing_wk.
-  - eapply typing_wk; tea; now eapply ihx.
-  - rewrite wk1_ren_on; econstructor; tea; constructor.
-Qed.
-
-Lemma sb_idElim_subst {Γ Δ A x σ} : [|- Δ] -> [Δ |-s σ : Γ] -> SbTy Γ A ->
-  SbTm Γ A x ->
-  [Δ,, A[σ],, tId A[σ]⟨@wk1 Δ A[σ]⟩ x[σ]⟨@wk1 Δ A[σ]⟩ (tRel 0) |-s
-    up_term_term (up_term_term σ) : Γ,, A,, tId A⟨@wk1 Γ A⟩ x⟨@wk1 Γ A⟩ (tRel 0)].
-Proof.
-  intros ?? ihA ihx.
-  pose proof (sb_idElim_ctx (Γ := Γ) (σ := σ) ltac:(tea) ltac:(tea) ihA ihx) as hctx.
-  eapply sb_lift.
-  - now eapply boundary_ctx_tip.
-  - eapply sb_lift; tea.
-    + now eapply ihA.
-    + reflexivity.
-  - rewrite !wk1_ren_on; now asimpl.
-Qed.
+Notation SbTy := (SubstPremises.SbTy (term := term) (ta := de)).
+Notation SbTm := (SubstPremises.SbTm (term := term) (ta := de)).
+Notation SbTyEq := (SubstPremises.SbTyEq (term := term) (ta := de)).
+Notation SbTmEq := (SubstPremises.SbTmEq (term := term) (ta := de)).
+Notation sb_var := (SubstPremises.sb_var (term := term) (ta := de)).
+Notation sb_lift := (SubstPremises.sb_lift (term := term) (ta := de)
+  subst_term upRen_term_term up_term_term).
+Notation sb_idElim_ctx := (SubstPremises.sb_idElim_ctx (term := term)
+  (ta := de) (Rel := tRel) (Prod := tProd) (Lam := tLambda) (App := tApp)
+  (Sig := tSig) (Id := tId)).
+Notation sb_idElim_subst := (SubstPremises.sb_idElim_subst (term := term)
+  (ta := de) (Rel := tRel) (Prod := tProd) (Lam := tLambda) (App := tApp)
+  (Sig := tSig) (Pair := tPair) (Fst := tFst) (Snd := tSnd) (Id := tId)
+  (Refl := tRefl) (IdElim := tIdElim)
+  subst_term upRen_term_term up_term_term).
+Notation elimSuccHypTy_subst := (SubstPremises.elimSuccHypTy_subst
+  (term := term) (Rel := tRel) (Prod := tProd) (Lam := tLambda) (App := tApp)
+  (Nat := tNat) (Succ := tSucc)
+  subst_term upRen_term_term up_term_term elimSuccHypTy (fun _ => eq_refl)).
 
 (** Closing the premises of a rule from the induction hypotheses. *)
 
@@ -147,7 +104,8 @@ Ltac sb_prem :=
   first [ eassumption | multimatch goal with H : _ |- _ => sb_use H end | sb_eq ].
 
 Ltac sb C :=
-  unfold SbTy, SbTm, SbTyEq, SbTmEq in *; intros; cbn in *;
+  unfold SubstPremises.SbTy, SubstPremises.SbTm, SubstPremises.SbTyEq,
+    SubstPremises.SbTmEq in *; intros; cbn in *;
   lazymatch goal with
   | |- [ _ |-[ de ] _ : _ ] => eapply typing_meta_conv; [ eapply C | ]
   | |- [ _ |-[ de ] _ ≅ _ : _ ] => eapply convtm_meta_conv; [ eapply C | | ]

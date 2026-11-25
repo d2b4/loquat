@@ -38,7 +38,7 @@ Section Nat.
   (** The syntax's equations and the relation's rules for ℕ. *)
   Local Notation e_nat := (fun _ => eq_refl).
   Local Notation e_zero := (fun _ => eq_refl).
-  Local Notation e_hyp_subst := (fun P σ => eq_sym (@elimSuccHypTy_subst P σ)).
+  Local Notation e_hyp_subst := (fun P σ => eq_sym (elimSuccHypTy_subst σ)).
   Local Notation h_nat := (fun _ _ w => RedTyEq_nat w).
   Local Notation h_succ := (fun _ _ _ _ h => RedTmEq_succ h).
   Local Notation h_elim := (fun _ _ _ _ _ _ _ _ _ _ tyP tyQ cPQ hPQ hz hSuc hs hn =>
