@@ -62,6 +62,7 @@ each rule is stated once.
 - `firstorder` or `eauto` over hypotheses that hold derivations (a gluing clause's parts, `gfam`, `gglue_parts`; `teq` derivations): `Command got signal KILL` from dune, out of memory, or a search past every limit. Destruct the existentials by name, name the hypothesis, or bound the search (`eapply H; eauto 1`). (2026-11-06)
 - `rewrite <- !L` with `L : f x = g (f' x)`, where `f` also unfolds inside `g (f' x)` (`is_equiv` on both sides): rewrites forever, and the compile hangs rather than failing. Rewrite once per instance, naming its arguments. A `rewrite ?sym-lemma` loops the same way. (2026-10-22)
 - `Hint Resolve` of a class field whose conclusion names a former found by instance resolution (`ty_app`, conclusion `[Γ |- App f a : …]`), in `gen_typing`: the hint matches any application, and the file ran past ten minutes. Register it under a pattern, `Hint Extern 2 [ _ |- tApp _ _ : _ ] => simple eapply ty_app`. (2026-11-02)
+- A `-` bullet that closes the first goal, then `all: tac` for the rest: "Attempt to save an incomplete proof" with no tactic failing, since after a closed bullet `all:` sees no focused goal. Close the first goal with `1: { ... }` instead (2026-11-25, LevelLiftStuckTyped.v).
 
 ## Rocq: `apply`, `refine` and unification
 

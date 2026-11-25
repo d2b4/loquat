@@ -1124,6 +1124,12 @@ Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftStuck.pinst_nostep.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftStuck.ptm_stuck_whnf.
 Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftStuck.pty_stuck_whnf.
 
+From Loquat.MLTTTarget.Levels Require LevelLiftStuckTyped.
+
+Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftStuckTyped.inst_gaps_zero.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftStuckTyped.ptm_spine_ok.
+Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftStuckTyped.ptm_stuck_typed_whnf.
+
 From Loquat.MLTTTarget.Levels Require LevelLiftNorm.
 
 Print Assumptions Loquat.MLTTTarget.Levels.LevelLiftNorm.plstep_spec.

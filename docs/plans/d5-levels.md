@@ -34,25 +34,21 @@ Done parts: `git log -- theories/MLTTTarget/Levels`.
       `lgap_eqb`'s three among them. Its terms are compared in the
       forms `LevelLiftNorm.v`'s `plwhnf` reaches, at a fuel
       `ptm_plwhnf` and `pty_plwhnf` say exists.
-      - (l5d3b2b2b) The stuck forms from typing: a typed term with no
-        step, its definitions' constants unfolded by
-        `LevelConstUnfold.v`'s `pdelta`, each of its lifts typed as the
-        lift rule types it, and no decoding of a lift on its head spine,
-        has its spine in order (`LevelLiftStuck.v`'s `pspine_ok`), so an
-        instance in D5's weak-head normal form (`ptm_stuck_whnf`): an
-        axiom's use has a variable as its instance (`pinst_pax`, under
-        `kn`'s shift), a lift so typed of a code of a fixed level meets
-        its step's conditions (`LevelLiftLeaf.v`'s `leaf_ok_typed`), and
-        no eliminator's argument is a lift, a lift being typed at a
-        universe at every instance. A decoding of a lift of a neutral
-        code has no step by `plstep` while its instance steps (D5's
-        `elLift`); the decider removes such lifts first, by
-        `LevelCtxCodes.v`'s conversion of `pEl (pLift e1 e2 a)` with
-        `pEl a`. A lift typed otherwise may have no step and an instance
-        not in weak-head normal form (`LevelLiftLeaf.v`'s
-        `plift_stuck_typed`), so the decider is for judgments whose
-        lifts are typed so, and the Dec cell partial (decision of
-        2026-11-21 in `docs/process/decisions.md`).
+      - (l5d3b2b2c) The stuck forms of a well-formed type, as
+        `LevelLiftStuckTyped.v`'s `ptm_stuck_typed_whnf` gives them for
+        a typed term, its decoding's code typed by D5's generation of
+        types; and the forms the decider compares brought within
+        `pspine_hyp`: a lift under a decoding removed by
+        `LevelCtxCodes.v`'s `pconv_el_lift` (D5's `elLift` steps it at
+        the instance, `plstep` does not), and a lift as an
+        eliminator's argument whose gap the constraints make zero
+        removed by a conversion of a lift at equal levels with its
+        code, to be stated. A lift typed otherwise than by the lift
+        rule may have no step and an instance not in weak-head normal
+        form (`LevelLiftLeaf.v`'s `plift_stuck_typed`), so the decider
+        is for judgments whose lifts are typed so, and the Dec cell
+        partial (decision of 2026-11-21 in
+        `docs/process/decisions.md`).
       - (l5d3b3) The conversion up to levels and gaps, on fuel, its
         soundness, and its completeness at the instances.
       - (l5d3b4) Bidirectional typing, the decisions of the uses'
