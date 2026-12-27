@@ -60,7 +60,11 @@ instructions pull apart, the earlier of these wins (owner, 2026-11-20).
    cell claims no more than the formal statement does. An honest
    `partial` is worth more than a `present` that overstates.
 3. **The owner's decisions**, written into the rules, plans and
-   backlog queues they change.
+   backlog queues they change. For a question that a rule here sends to
+   the owner, a session may follow Danblick's
+   [Settling a question without Dan](https://github.com/d2b4/danblick/blob/main/y2026/m12/d27/feijoa_foundations/settling-a-question.md)
+   instead of asking. That page lists what always stays with the owner
+   (owner, 2026-12-26).
 4. **The rules that `make verify` checks.**
 5. **Guidelines and conventions**: file length, proof length, naming,
    layers. They yield to an adapted source and to judgment.
