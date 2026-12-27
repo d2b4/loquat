@@ -173,7 +173,11 @@ by number.
    inform it. When asking, record an entry in
    [decisions.md](decisions.md) with the options and a recommendation,
    leave one line under the backlog's "Questions for the owner"
-   pointing to it, and take the next unblocked item meanwhile.
+   pointing to it, and take the next unblocked item meanwhile. Instead
+   of asking, a session may follow the page on settling questions that
+   `AGENTS.md`, "What outranks what", links to. The vision, the target
+   system, the four commitments and anything outside the repository
+   always stay with the owner.
 5. **Report what you decided.** The session's final message lists
    every decision made under rule 3 since the last report, so the
    owner sees each one within a day.
