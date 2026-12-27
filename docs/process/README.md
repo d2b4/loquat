@@ -118,4 +118,5 @@ widely.
 the list of what stays with the owner (rule 4), and the substance of a
 rule the owner decided, which its "(owner, date)" marks. A session may
 reword or merge such a rule, keeping the tag; removing or weakening it
-is a question for the owner.
+is a question for the owner, or for a procedure accepted as rule 4
+describes.

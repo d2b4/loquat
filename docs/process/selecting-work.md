@@ -174,6 +174,13 @@ by number.
    [decisions.md](decisions.md) with the options and a recommendation,
    leave one line under the backlog's "Questions for the owner"
    pointing to it, and take the next unblocked item meanwhile.
+
+   Instead of asking, a session may settle one of these questions with
+   a procedure accepted under Danblick's
+   [Accepting a procedure that replaces asking Dan](https://github.com/d2b4/danblick/blob/main/y2026/m12/d27/feijoa_foundations/review/accepting-a-procedure.md).
+   That page lists what always stays with the owner, which includes
+   the vision, the target system, the four commitments and anything
+   outside the repository (owner, 2026-12-26).
 5. **Report what you decided.** The session's final message lists
    every decision made under rule 3 since the last report, so the
    owner sees each one within a day.
