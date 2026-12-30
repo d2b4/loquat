@@ -61,10 +61,13 @@ instructions pull apart, the earlier of these wins (owner, 2026-11-20).
    `partial` is worth more than a `present` that overstates.
 3. **The owner's decisions**, written into the rules, plans and
    backlog queues they change. For a question that a rule here sends to
-   the owner, a session may follow Danblick's
-   [Settling a question without Dan](https://github.com/d2b4/danblick/blob/main/y2026/m12/d27/feijoa_foundations/settling-a-question.md)
-   instead of asking (owner, 2026-12-26). That page lists what always
-   stays with the owner.
+   the owner, a session may follow the steps
+   in Feijoa's
+   [Settling a question without the owner](https://github.com/d2b4/feijoa/blob/main/docs/organization.md#settling-a-question-without-the-owner)
+   instead of asking (owner, 2026-12-26). Items 2 to 6 of
+   [the list above them](https://github.com/d2b4/feijoa/blob/main/docs/organization.md#what-stays-with-the-owner)
+   always stay with the owner here too, and so does what this
+   repository is for.
 4. **The rules that `make verify` checks.**
 5. **Guidelines and conventions**: file length, proof length, naming,
    layers. They yield to an adapted source and to judgment.
